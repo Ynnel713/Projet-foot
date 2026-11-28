@@ -201,6 +201,22 @@ class ReceptionEvent:
 
 
 @dataclass(frozen=True)
+class AerialSelectionEvent:
+    """Sélection des joueurs qui attaquent un ballon aérien, à son lancement (ticket v2-realisme/15a2) : `team` l'équipe
+    qui passe, `context` le cas d'usage (type de remise, ou « passe lobée » en jeu), `receiver` le receveur visé et
+    `receiver_eligible` s'il atteint un point du vol à temps, `attackers` et `defenders` les joueurs retenus de chaque
+    équipe (nom, marge en s), dans l'ordre de la sélection."""
+    minute: float
+    team: str
+    context: str
+    receiver: str | None
+    receiver_eligible: bool
+    attackers: tuple[tuple[str, float], ...]
+    defenders: tuple[tuple[str, float], ...]
+    contested: bool = False  # ballon disputé : un défenseur retenu y arrive au plus tard avec le receveur
+
+
+@dataclass(frozen=True)
 class ScanEvent:
     """Début d'un scan, tour de tête qui rafraîchit la mémoire de perception (ticket v2-realisme/08c) : `has_ball` si le
     joueur portait le ballon."""
@@ -357,6 +373,7 @@ class MatchTrace:
     shots: list[ShotEvent] = field(default_factory=list)  # tirs et leur issue (ticket v2-collectif/28b)
     scans: list[ScanEvent] = field(default_factory=list)  # scans, un événement par début (ticket v2-realisme/08c)
     receptions: list[ReceptionEvent] = field(default_factory=list)  # contrôles et leur type (ticket v2-realisme/07c)
+    aerial_selections: list[AerialSelectionEvent] = field(default_factory=list)  # ballons aériens (v2-realisme/15a2)
     chances: list[ChanceEvent] = field(default_factory=list)  # grosses occasions, avec ou sans tir (ticket 28c)
     reaction_delays_s: dict[str, float] = field(default_factory=dict)  # par joueur (Anticipation, ticket v2-collectif/03)
     # Minute du coup d'envoi de la 2e période (ticket v2-coach-et-gestion-de-match/07) ; None tant qu'elle n'est pas

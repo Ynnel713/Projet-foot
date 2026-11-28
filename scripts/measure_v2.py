@@ -400,6 +400,8 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                 for event in trace.chances:  # grosses occasions (ticket v2-collectif/28c)
                     collector.on_chance(event)
                 collector.on_events(trace.events)  # contrôles ratés par tranche (ticket v2-realisme/19d)
+                collector.on_throw_in_causes(trace.events)  # cause des touches (ticket v2-realisme/15a2, réserve A4)
+                collector.on_aerial_selections(getattr(trace, "aerial_selections", []))  # ticket v2-realisme/15a2
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
                 collector.on_receptions(trace.receptions)  # mémoire du receveur (ticket v2-realisme/08b)
                 collector.on_scans(trace.scans, trace.receptions)  # scans (ticket v2-realisme/08c)
@@ -922,6 +924,26 @@ def report(c: Collector, detail: bool = False) -> dict:
     for key, v in sorted(k.items()):  # réceptions contrôlées par origine, dont « centre » en l'air (v2-hauteur-ballon/02a1)
         if key.startswith(("réceptions contrôlées, origine : ", "réceptions contrôlées, tranche : ",  # tranche : 03a
                            "réceptions contrôlées du gardien, tranche : ")):  # gardien : 03b
+            out[f"{key} par match"] = v / n
+    # ballon aérien (ticket v2-realisme/15a2) : joueurs qui l'attaquent par équipe et par cas d'usage ; réceptions
+    # aériennes, distance à l'adversaire le plus proche (réserve A3 du 15a1) ; cause des touches (réserve A4)
+    for key, v in sorted(k.items()):
+        if key.startswith("ballons aériens : ") and key.endswith(" : lancés"):
+            group = key[len("ballons aériens : "):-len(" : lancés")]
+            out[f"ballons aériens : {group} : lancés par match"] = v / n
+            for what in ("attaquants de l'équipe qui passe", "attaquants de l'équipe qui défend"):
+                out[f"ballons aériens : {group} : {what} (moyenne)"] = k[f"ballons aériens : {group} : {what}"] / max(1, v)
+            for what in ("receveur éligible", "avec défenseur retenu", "disputés"):
+                out[f"ballons aériens : {group} : {what} (part)"] = k[f"ballons aériens : {group} : {what}"] / max(1, v)
+    aerial = k["réceptions aériennes mesurées"]
+    out["réceptions aériennes mesurées par match"] = aerial / n
+    out["réceptions aériennes : distance à l'adversaire le plus proche (m)"] = (
+        k["réceptions aériennes : distance à l'adversaire le plus proche (somme, m)"] / max(1, aerial))
+    for gap in ("2", "5"):
+        out[f"réceptions aériennes : adversaire à moins de {gap} m (part)"] = (
+            k[f"réceptions aériennes : adversaire à moins de {gap} m"] / max(1, aerial))
+    for key, v in sorted(k.items()):
+        if key.startswith("touches, cause : "):
             out[f"{key} par match"] = v / n
     for key, v in sorted(k.items()):  # issue et origine des grosses occasions (ticket v2-collectif/28c)
         if key.startswith(("grosses occasions, issue : ", "grosses occasions, origine : ")):

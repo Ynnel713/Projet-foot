@@ -7,6 +7,7 @@ import random
 
 import pytest
 
+from v2engine.anticipation import aerial_selection
 from v2engine.ball_state import BallState
 from v2engine.bloc import builds_up
 from v2engine.decision import LONG_BALL_WON, choose_action, evaluate_options
@@ -156,7 +157,9 @@ def test_lofted_pass_flies_like_a_long_restart_and_is_traced() -> None:
     ball.log = EventLog(events)
     rivals = [p for p in players if p.team != keeper.team]
     _execute(ball, keeper, action, players, rivals, GOAL, None, 0.0, False, None, None, lost=False)
-    assert ball.readers == {} and ball.receiver == "BU"
+    # lecteurs : les défenseurs retenus sur le ballon aérien (ticket v2-realisme/15a2 ; vides avant ce ticket)
+    selected = aerial_selection(players, "away", ball.position, ball.velocity, ball.z, ball.vz)
+    assert ball.readers == {name: point for name, point, _ in selected} and ball.receiver == "BU"
     flight = flight_time_s(keeper.position.distance_to(action.target.position), ball.velocity.length(),
                            TICK_SECONDS, airborne=True)  # en vol : traînée seule (ticket v2-realisme/14a2b)
     assert ball.z == 0.0 and ball.vz == pytest.approx(launch_vz(flight, ball.velocity.length()))  # vol vers la cible (v2-hauteur-ballon/02a1)

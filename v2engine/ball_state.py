@@ -115,6 +115,13 @@ class BallState:
     # le receveur visé attaque le ballon de la tête, sans le laisser descendre à sa poitrine. Posé au lancement, remis à
     # faux au ballon posé (`_ground`).
     set_piece_cross: bool = False
+    # Sélection sur ballon aérien (ticket v2-realisme/15a2), posée au lancement et tenue jusqu'au premier contact (sol ou
+    # joueur) : coéquipiers du receveur retenus et leur point d'attaque (les défenseurs retenus sont dans `readers`),
+    # et ballon disputé (un adversaire retenu y arrive au plus tard avec le receveur : il l'attaque de la tête).
+    aerial_support: dict[str, Vec2] = field(default_factory=dict)
+    aerial_contested: bool = False
+    # Sélections tracées (`trace.AerialSelectionEvent`), mesure seule ; None hors trace.
+    aerial_log: list | None = None
 
     @property
     def first_drop(self) -> bool:

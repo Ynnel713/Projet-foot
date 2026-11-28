@@ -6,6 +6,8 @@ ballon va s'arrêter plutôt que sa position actuelle. L'interception elle-même
 
 from __future__ import annotations
 
+from functools import cmp_to_key
+
 from v2engine import freinage, hauteur
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
@@ -106,6 +108,13 @@ def aerial_attack_point(player: PlayerState, position: Vec2, velocity: Vec2, z: 
     premier instant où le bas du ballon passe sous `ceiling` (par défaut son plafond, la tête en saut :
     `portee.player_ceiling_m`) et où il peut être, à sa vitesse de pointe, au plus tard quand le ballon y passe. Horizontal : traînée seule (`freinage.distance_after(...,
     airborne=True)`, ticket 14a2b) ; vertical : chute libre jusqu'au sol. Aucun point atteignable : le point de chute."""
+    return _aerial_attack(player, position, velocity, z, vz, ceiling)[0]
+
+
+def _aerial_attack(player: PlayerState, position: Vec2, velocity: Vec2, z: float, vz: float,
+                   ceiling: float | None = None) -> tuple[Vec2, float | None]:
+    """`aerial_attack_point` et la marge d'arrivée du joueur en ce point (s, temps du ballon moins temps du joueur ;
+    None s'il n'atteint aucun point du vol à temps : point de chute)."""
     flight = hauteur.time_to_ground(z, vz)
     speed, direction = velocity.length(), velocity.normalized()
     ceiling = player_ceiling_m(player) if ceiling is None else ceiling
@@ -121,9 +130,41 @@ def aerial_attack_point(player: PlayerState, position: Vec2, velocity: Vec2, z: 
         if hauteur.height_at(z, vz, t)[0] > ceiling:
             continue  # au-dessus de lui : le ballon passe
         point = at(t)
-        if player.position.distance_to(point) / pace <= t + ARRIVAL_EPSILON_S:
-            return clamp_to_pitch(point)  # borné au terrain (ticket v2-collectif/29)
-    return clamp_to_pitch(at(flight))
+        arrival = player.position.distance_to(point) / pace
+        if arrival <= t + ARRIVAL_EPSILON_S:
+            return clamp_to_pitch(point), t - arrival  # borné au terrain (ticket v2-collectif/29)
+    return clamp_to_pitch(at(flight)), None
+
+
+# Sélection des joueurs qui attaquent un ballon aérien (ticket v2-realisme/15a2). Constantes validées au ticket 15a
+# (27/11/2026) : au plus deux joueurs de champ par équipe, éligibles au point d'attaque sous la tête (marge 0 s), classés
+# par marge ; à marge égale à `ARRIVAL_EPSILON_S` près, départage par le nom ; gardien exclu.
+AERIAL_ATTACKERS_PER_TEAM = 2
+
+
+def _by_margin(a: tuple[str, Vec2, float], b: tuple[str, Vec2, float]) -> int:
+    """Plus grande marge d'abord ; à `ARRIVAL_EPSILON_S` près, ordre des noms (jamais `hash()`)."""
+    if abs(a[2] - b[2]) > ARRIVAL_EPSILON_S:
+        return -1 if a[2] > b[2] else 1
+    return (a[0] > b[0]) - (a[0] < b[0])
+
+
+def aerial_selection(players: list[PlayerState], team: str, position: Vec2, velocity: Vec2, z: float, vz: float,
+                     receiver: str | None = None, passer: str | None = None) -> list[tuple[str, Vec2, float]]:
+    """Joueurs de champ de `team` qui attaquent le premier vol d'un ballon aérien : (nom, point d'attaque sous la tête,
+    marge en s), au plus `AERIAL_ATTACKERS_PER_TEAM`, éligibles seulement (point du vol atteint à temps, critère de
+    `aerial_attack_point`). Le `receiver` éligible est toujours retenu, en tête ; non éligible, il ne prend pas de place
+    (décision du propriétaire du 27/11/2026). Le `passer` n'en fait pas partie : il ne touche pas sa passe."""
+    eligible = []
+    for player in players:
+        if player.team != team or player.poste == "GK" or player.name == passer:
+            continue
+        point, margin = _aerial_attack(player, position, velocity, z, vz)
+        if margin is not None:
+            eligible.append((player.name, point, margin))
+    eligible.sort(key=cmp_to_key(_by_margin))
+    first = [e for e in eligible if e[0] == receiver]
+    return (first + [e for e in eligible if e[0] != receiver])[:AERIAL_ATTACKERS_PER_TEAM]
 
 
 def receiving_point(player: PlayerState, ball) -> Vec2:
@@ -131,10 +172,13 @@ def receiving_point(player: PlayerState, ball) -> Vec2:
     (`aerial_attack_point`, ticket v2-realisme/15a1) à hauteur de poitrine (`portee.player_body_ceiling_m` : le receveur
     que personne ne conteste amortit le ballon plutôt que de le jouer de la tête, décision du propriétaire du
     27/11/2026 ; le point sous la tête sert au ballon disputé, ticket 15a2 ; centre de coup de pied arrêté dans la
-    surface, `ball.set_piece_cross` : sous la tête, option 2 du propriétaire du 28/11/2026) ; sinon `meeting_point`
+    surface, `ball.set_piece_cross` : sous la tête, option 2 du propriétaire du 28/11/2026 ; ballon disputé,
+    `ball.aerial_contested` : sous la tête, décision du propriétaire du 28/11/2026, ticket 15a2) ; sinon `meeting_point`
     (ballon au sol, ou après son premier contact au sol : `ball.landed`, ticket v2-hauteur-ballon/02c). Lu par le
     receveur et par la défense."""
     if not ball.landed and hauteur.time_to_ground(ball.z, ball.vz) > 0.0:
-        ceiling = player_ceiling_m(player) if ball.set_piece_cross else player_body_ceiling_m(player)
+        # ballon disputé (un adversaire retenu y arrive au plus tard avec lui, ticket 15a2) : il l'attaque de la tête
+        ceiling = player_ceiling_m(player) if ball.set_piece_cross or ball.aerial_contested \
+            else player_body_ceiling_m(player)
         return aerial_attack_point(player, ball.position, ball.velocity, ball.z, ball.vz, ceiling)
     return meeting_point(player, ball.position, ball.velocity)

@@ -48,6 +48,8 @@ COVER_BEHIND_PRESSER_M = 3.0
 # Rôles défensifs (presseur, couverture, marquage) : `defense.py` (ticket v2-collectif/07).
 PORTEUR, APPEL, SOUTIEN, RECEVEUR, LECTURE, BALLON_LIBRE, REPLACEMENT = (
     "porteur", "appel", "soutien", "receveur visé", "lecture de passe", "ballon libre", "replacement")
+# Coéquipier du receveur retenu pour attaquer un ballon aérien (ticket v2-realisme/15a2) : il va à son point d'attaque.
+ATTAQUE_AERIENNE = "attaque aérienne"
 # En possession, le joueur qui ne fait pas d'appel tient sa place de référence (ticket v2-realisme/02f).
 TENIR = "tenir sa place"
 # Qui fait un appel (ticket v2-realisme/02g ; constantes proposées par Claude, validées par délégation du propriétaire,
@@ -203,6 +205,8 @@ def interpret(player: PlayerState, ball: BallState, seen: Perception, runs_enabl
         return _runs_or_holds(player, ball, players, situation, runs, now_s)
     if seen.is_receiver:
         return RECEVEUR
+    if ball.holder is None and player.name in ball.aerial_support:  # retenu sur le ballon aérien (ticket 15a2)
+        return ATTAQUE_AERIENNE
     if runs_enabled and ball.holder is None and ball.receiver is not None and ball.last_pass_team == player.team \
             and player.poste != "GK":
         # passe de son équipe en l'air : il poursuit son appel, sans courir au ballon (ticket 06) ; qui appelle se
@@ -332,6 +336,10 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == RECEVEUR:
         point = receiving_point(player, ball)  # point d'attaque aérien sur le premier vol (ticket v2-realisme/15a1)
         return make(role, "venir au ballon", point, reason="passe pour lui, il va à sa rencontre")
+    if role == ATTAQUE_AERIENNE:
+        point = ball.aerial_support.get(player.name, ball.position)
+        return make(role, "attaquer le ballon", point, reason="ballon aérien, il va le disputer",
+                    distance_m=player.position.distance_to(point))
     if role == LECTURE:
         return make(role, "couper la passe", seen.read_point, reason="passe lue, il court l'intercepter",
                          distance_m=player.position.distance_to(seen.read_point))

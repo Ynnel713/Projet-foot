@@ -550,6 +550,7 @@ class Collector:
 
     def _reset_match(self) -> None:
         self.goals: Counter = Counter()
+        self.last_aerial_reception: tuple[str, float, float] | None = None  # réception aérienne déjà comptée (15a2)
         # tacle en dernier recours (ticket v2-realisme/11h) : contexte du dernier tirage, renoncements par équipe du porteur
         self.tackle_ctx: tuple[PlayerState, PlayerState, bool, bool, float] | None = None
         self.renounced_pair: dict[tuple[str, str], float] = {}  # (tacleur, porteur) -> dernier renoncement (s)
@@ -1471,6 +1472,50 @@ class Collector:
             self.count[f"profil {level} : fautes"] += 1
 
     # --- tick ---
+    def _aerial_reception(self, ball, by_name: dict[str, PlayerState]) -> None:
+        """Réception d'un ballon aérien (origine « centre », première retombée, ticket v2-hauteur-ballon/02c) : distance
+        du receveur à l'adversaire le plus proche au tick du contrôle (ticket v2-realisme/15a2, réserve A3 du 15a1).
+        Lu sur l'état du ballon à chaque tick, valable aussi sur le code d'avant la sélection aérienne."""
+        came = getattr(ball, "came_from", None)
+        if ball.holder is None or came is None or came[0] != ball.holder or came[1] != "centre":
+            return
+        key = (came[0], round(came[2].x, 3), round(came[2].y, 3))
+        if key == self.last_aerial_reception:
+            return
+        self.last_aerial_reception = key
+        receiver = by_name.get(came[0])
+        if receiver is None:
+            return
+        gap = min((p.position.distance_to(receiver.position) for p in by_name.values() if p.team != receiver.team),
+                  default=0.0)
+        self.count["réceptions aériennes mesurées"] += 1
+        self.count["réceptions aériennes : distance à l'adversaire le plus proche (somme, m)"] += gap
+        self.count["réceptions aériennes : adversaire à moins de 2 m"] += gap < 2.0
+        self.count["réceptions aériennes : adversaire à moins de 5 m"] += gap < 5.0
+
+    def on_aerial_selections(self, events) -> None:
+        """Sélections sur ballon aérien (ticket v2-realisme/15a2), par cas d'usage (type de remise, passe lobée)."""
+        for e in events:
+            for group in ("tous", e.context):
+                self.count[f"ballons aériens : {group} : lancés"] += 1
+                self.count[f"ballons aériens : {group} : attaquants de l'équipe qui passe"] += len(e.attackers)
+                self.count[f"ballons aériens : {group} : attaquants de l'équipe qui défend"] += len(e.defenders)
+                self.count[f"ballons aériens : {group} : receveur éligible"] += e.receiver_eligible
+                self.count[f"ballons aériens : {group} : avec défenseur retenu"] += bool(e.defenders)
+                self.count[f"ballons aériens : {group} : disputés"] += getattr(e, "contested", False)
+
+    def on_throw_in_causes(self, events) -> None:
+        """Cause des touches (ticket v2-realisme/15a2, réserve A4 du 15a1) : le dernier événement du ballon avant la
+        sortie (journal 19b), avec son précisé (relance longue, talonnade, type de remise...)."""
+        for event in events:
+            if event.kind == REMISE and event.detail == "touche":
+                cause = events[event.cause] if event.cause is not None else None
+                label = "aucune" if cause is None else cause.kind + (f" ({cause.detail})" if cause.detail else "")
+                self.count[f"touches, cause : {label}"] += 1
+                # touche pour l'équipe de l'événement qui précède : ballon sorti par l'adversaire
+                if cause is not None:
+                    self.count["touches, cause : même équipe que la remise"] += cause.team == event.team
+
     def on_tick(self, now_s: float, players: list[PlayerState], ball, scoring_team: str | None, dt: float = 0.1) -> None:
         minute = now_s / 60.0
         self.now = now_s
@@ -1483,6 +1528,7 @@ class Collector:
         self.count["hauteur : ticks mode incohérent"] += (getattr(ball, "mode", "sol") == "aérien") != (z > 0.5)
         self.count["hauteur : ticks en l'air"] += z > 0.0
         self.count["hauteur : ticks au-dessus du plafond de vol (24,9 m)"] += z > 24.9
+        self._aerial_reception(ball, by_name)  # ticket v2-realisme/15a2 (réserve A3 du 15a1)
         self._free_ball_chase(ball)  # avant `_possession` : `self.team` est encore l'équipe qui avait le ballon
         if self.pass_open is not None and ball.holder is None and ball.receiver is None:
             # sans contact : sortie ou sifflée avec remise adverse, perdue (18h) ; morte ou remise pour soi, non perdue (18g)

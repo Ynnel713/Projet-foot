@@ -21,7 +21,7 @@ from v2engine.condition import effective_rating, intrinsic_rating
 from v2engine.trace import (ARRET, BUT, CONTRE, CONTROLE_RATE, DUEL_EPAULE, FAUTE, HORS_JEU, PASSE, PERTE, REMISE,
                             TOUCHE_LONGUE, EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
-from v2engine.anticipation import pass_readers, reaction_delay_s
+from v2engine.anticipation import ARRIVAL_EPSILON_S, aerial_selection, pass_readers, reaction_delay_s
 from v2engine.ball_state import BallState, ShotFlight
 from v2engine.bloc import Bloc, build_up_pressed, builds_up
 from v2engine.danger import danger
@@ -61,7 +61,8 @@ from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, HELD, OVER, 
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
-                            DepthCoverRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord)
+                            DepthCoverRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord,
+                            AerialSelectionEvent)
 from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
 
 # But adverse d'une équipe, par convention de ce moteur (voir `formation.initial_positions`,
@@ -618,14 +619,46 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
         ball.readers = {}
         _launch_aerial(ball, taker.position.distance_to(target.position))
         ball.set_piece_cross = r.kind == CORNER and in_penalty_area(taker.team, target.position)  # 15a1
+        _select_aerial(ball, players, taker.team, r.kind, now_s)
     else:
         ball.readers = pass_readers(taker.position, ball.velocity, target.position, opponents)
+        _end_aerial_selection(ball)
 
 
 def _ground(ball: BallState) -> None:
     """Ballon posé au sol (ticket v2-hauteur-ballon/02a1) : hauteur et vitesse verticale nulles, mode « sol »."""
     ball.mode, ball.z, ball.vz, ball.landed = SOL, 0.0, 0.0, False
     ball.set_piece_cross = False
+    _end_aerial_selection(ball)
+
+
+def _end_aerial_selection(ball: BallState) -> None:
+    """Fin de la sélection sur ballon aérien (ticket v2-realisme/15a2) : coéquipiers retenus libérés, ballon plus
+    disputé. Les défenseurs retenus (`readers`) sont libérés par l'appelant."""
+    ball.aerial_support, ball.aerial_contested = {}, False
+
+
+def _select_aerial(ball: BallState, players: list[PlayerState], team: str, context: str, now_s: float) -> None:
+    """Sélection des joueurs qui attaquent un ballon aérien qui vient d'être lancé (ticket v2-realisme/15a2) : au plus
+    deux joueurs de champ éligibles par équipe (`anticipation.aerial_selection`). Défenseurs retenus : lecteurs de la
+    passe (`readers`, rôle LECTURE, point de lecture = leur point d'attaque) ; coéquipiers du receveur retenus :
+    `aerial_support` ; ballon disputé si un défenseur retenu arrive au plus tard avec le receveur. Tenue jusqu'au
+    premier contact (sol ou joueur), puis règle du ballon libre (11g)."""
+    other = "away" if team == "home" else "home"
+    mates = aerial_selection(players, team, ball.position, ball.velocity, ball.z, ball.vz, ball.receiver,
+                             ball.released_by)
+    rivals = aerial_selection(players, other, ball.position, ball.velocity, ball.z, ball.vz)
+    ball.readers = {name: point for name, point, _ in rivals}
+    ball.aerial_support = {name: point for name, point, _ in mates if name != ball.receiver}
+    # disputé : un défenseur retenu y est au plus tard en même temps que le receveur (marge au moins égale, à l'epsilon
+    # près) ; receveur non éligible : dès qu'un défenseur est retenu (décision du propriétaire du 28/11/2026)
+    own = next((margin for name, _, margin in mates if name == ball.receiver), None)
+    ball.aerial_contested = any(own is None or margin >= own - ARRIVAL_EPSILON_S for _, _, margin in rivals)
+    if ball.aerial_log is not None:
+        ball.aerial_log.append(AerialSelectionEvent(
+            now_s / 60.0, team, context, ball.receiver, any(name == ball.receiver for name, _, _ in mates),
+            tuple((name, margin) for name, _, margin in mates), tuple((name, margin) for name, _, margin in rivals),
+            ball.aerial_contested))
 
 
 def _launch_aerial(ball: BallState, distance_m: float) -> None:
@@ -935,8 +968,10 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             _launch_aerial(ball, holder.position.distance_to(action.target.position))
             # coup franc lobé vers la surface : centre de coup de pied arrêté (ticket v2-realisme/15a1)
             ball.set_piece_cross = set_piece and in_penalty_area(holder.team, action.target.position)
+            _select_aerial(ball, players, holder.team, "passe lobée", now_s)
         else:
             ball.readers = pass_readers(holder.position, ball.velocity, action.target.position, opponents)
+            _end_aerial_selection(ball)
         # Hors-jeu (ticket v2-collectif/23) : jugement AU DÉPART, sur les positions réelles. Le signalement ne
         # vaut coup franc que si l'un de ces joueurs touche ensuite le ballon.
         mates = [p for p in players if p.team == holder.team and p.name != holder.name]
@@ -1031,6 +1066,9 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
     height = hauteur.step_height(z0, vz0, dt)
     if height.first_contact_s is not None:
         ball.landed = True  # premier contact au sol pendant ce pas (02c)
+        if in_first_flight:  # fin de la sélection aérienne (15a2) : règle du 11g ; ses lecteurs, seuls possibles en vol
+            ball.readers = {}
+            _end_aerial_selection(ball)
     ball.z, ball.vz = height.z, height.vz
     ball.velocity = ball.velocity * height.horizontal_keep
     ball.mode = AERIEN if hauteur.is_aerial(ball.z) else SOL  # pour l'API seulement ; contacts : plafonds (03a)
@@ -1181,8 +1219,9 @@ def _contact_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool
     ballon jusqu'à sa poitrine (`portee.player_body_ceiling_m`) : personne ne le lui conteste encore (ticket
     v2-realisme/15a1, option A du propriétaire du 27/11/2026 ; le ballon disputé reprend la tête au 15a2). Centre de
     coup de pied arrêté dans la surface (`ball.set_piece_cross`, corner ou coup franc, option 2 du propriétaire du
-    28/11/2026, réserve A1 de l'expert) : le receveur garde sa tête. Après le premier contact au sol, plafond ordinaire."""
-    if in_first_flight and player.name == ball.receiver and not ball.set_piece_cross:
+    28/11/2026, réserve A1 de l'expert) ou ballon disputé (`ball.aerial_contested`, un adversaire retenu qui y arrive au
+    plus tard avec lui, ticket 15a2) : le receveur garde sa tête. Après le premier contact au sol, plafond ordinaire."""
+    if in_first_flight and player.name == ball.receiver and not ball.set_piece_cross and not ball.aerial_contested:
         return portee.player_body_ceiling_m(player)
     return portee.player_ceiling_m(player)
 
@@ -1398,6 +1437,7 @@ def simulate_match(
 
     trace = MatchTrace(home=home_club.name, away=away_club.name, tick_seconds=tick_seconds * record_every)
     ball.log = EventLog(trace.events)  # journal des événements (ticket v2-realisme/19b)
+    ball.aerial_log = trace.aerial_selections  # sélections sur ballon aérien (ticket v2-realisme/15a2)
 
     memory = PerceptionMemory(players, 0.0)  # ce que chacun a vu des autres (ticket v2-realisme/08b) : décision du porteur (08d), marquage et ligne (08e)
     scans = ScanTracker()  # tours de tête qui rafraîchissent cette mémoire (ticket v2-realisme/08c)
@@ -1453,6 +1493,7 @@ def simulate_match(
                 p.position, p.velocity = p.home_target, Vec2(0.0, 0.0)
             ball = BallState(position=Vec2(PITCH_LENGTH_M / 2.0, PITCH_WIDTH_M / 2.0), velocity=Vec2(0.0, 0.0))
             ball.log = EventLog(trace.events)  # le journal continue en 2e période (ticket v2-realisme/19b)
+            ball.aerial_log = trace.aerial_selections
             ball.restart = kickoff("away" if first == "home" else "home", players, i * tick_seconds, dead_s=0.0)
             situations = SituationTracker(delays_s=dict(trace.reaction_delays_s))
             memory = PerceptionMemory(players, i * tick_seconds)  # tous alignés : chacun connaît la place de tous

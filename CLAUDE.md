@@ -18,6 +18,12 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 - Attendu : **3 668 passés, 0 ignoré, 14 désélectionnés** (28/11/2026, session cloud, après le `v2-realisme/15a1`). Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
 - UI, dans `ui/` : `npm run build` (OK) et `npm run lint` (0 erreur, 5 avertissements).
 - Mesures : `scripts/measure_geometry.py` (V1, graine d'audit 20260923), `scripts/measure_v2.py` et `scripts/v2_indicators.py` (V2).
+- **Séries de matchs V2** (incident du 28/11/2026, `v2-realisme/15a2` : 3 h 30 de calcul perdues, une série tuée par manque de mémoire à 7 Go) :
+  - au-delà de 5 matchs, toujours `uv run python -m scripts.bench_series N --processus 3 --json …` ; `measure_v2 N` seul (un processus, toutes les valeurs brutes en mémoire) est réservé aux essais de 1 à 5 matchs. Reprendre la commande de la série précédente du chantier (en-tête de son `.txt` dans `.scratch/<chantier>/mesures/`) ;
+  - une seule série à la fois (session cloud : 4 cœurs, 15 Go) ; avant/après : l'une après l'autre ;
+  - au lancement : vérifier l'en-tête (« N matchs sur 3 processus : durée machine estimée … ») et annoncer l'heure de fin prévue ;
+  - lancer la série détachée (`setsid nohup … < /dev/null &`), jamais comme enfant d'une commande d'attente en arrière-plan : celle-ci est coupée au bout de 2 h et emporte ses enfants (série « avant » perdue une seconde fois le 28/11/2026) ;
+  - surveillance : attendre la fin du processus (`kill -0 <pid>`), pas seulement l'apparition du fichier résultat ; à la fin, résultat absent : `dmesg | grep -i oom` et rapport immédiat. Au-delà de 1,5 fois la durée annoncée : vérifier `ps` (temps écoulé, mémoire) au lieu d'attendre.
 
 ## Règles de modification
 - Le résultat sportif (score, buts, cartons, remplacements) est fixé par le moteur ; rendu et narration l'habillent sans le changer.
