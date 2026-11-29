@@ -1,0 +1,207 @@
+{
+ "ticket": "v2-ecran-match/22c2",
+ "methode": "image figée (lecture arrêtée vers 1 min de match, 85 s après le lancement), même trace (22-trace-figee.json) ; avant = état e671f1c ; comparaison pixel par pixel des captures pleine page à 6 tailles (la première, 1280 × 800, prise juste après le figement, la dernière, 1280 × 801, en fin de série)",
+ "variantes": {
+  "c2": "correctif livré (relief en trait + deux SVG, couche du jeu en will-change)",
+  "c2-relief-seul": "relief en trait seul",
+  "c2-sans-wc": "relief en trait + deux SVG sans will-change"
+ },
+ "comparaison_a_l_etat_courant": {
+  "c2": {
+   "1280x800": {
+    "differents": 4477,
+    "ecart_max": 48,
+    "boite": [
+     11,
+     207,
+     1045,
+     757
+    ]
+   },
+   "1920x1080": {
+    "differents": 8753,
+    "ecart_max": 58,
+    "boite": [
+     27,
+     201,
+     1679,
+     1037
+    ]
+   },
+   "1366x768": {
+    "differents": 4423,
+    "ecart_max": 21,
+    "boite": [
+     22,
+     171,
+     1130,
+     725
+    ]
+   },
+   "1024x768": {
+    "differents": 2614,
+    "ecart_max": 26,
+    "boite": [
+     19,
+     241,
+     810,
+     725
+    ]
+   },
+   "390x844": {
+    "differents": 1033,
+    "ecart_max": 16,
+    "boite": [
+     22,
+     322,
+     367,
+     477
+    ]
+   },
+   "1280x801": {
+    "differents": 3870,
+    "ecart_max": 21,
+    "boite": [
+     22,
+     207,
+     1045,
+     758
+    ]
+   }
+  },
+  "c2-relief-seul": {
+   "1280x800": {
+    "differents": 1785,
+    "ecart_max": 32,
+    "boite": [
+     11,
+     208,
+     998,
+     757
+    ]
+   },
+   "1920x1080": {
+    "differents": 3942,
+    "ecart_max": 12,
+    "boite": [
+     27,
+     201,
+     1597,
+     1037
+    ]
+   },
+   "1366x768": {
+    "differents": 1888,
+    "ecart_max": 8,
+    "boite": [
+     22,
+     172,
+     1079,
+     725
+    ]
+   },
+   "1024x768": {
+    "differents": 999,
+    "ecart_max": 8,
+    "boite": [
+     18,
+     241,
+     776,
+     725
+    ]
+   },
+   "390x844": {
+    "differents": 559,
+    "ecart_max": 7,
+    "boite": [
+     12,
+     323,
+     357,
+     801
+    ]
+   },
+   "1280x801": {
+    "differents": 1534,
+    "ecart_max": 7,
+    "boite": [
+     22,
+     208,
+     998,
+     758
+    ]
+   }
+  },
+  "c2-sans-wc": {
+   "1280x800": {
+    "differents": 1725,
+    "ecart_max": 38,
+    "boite": [
+     21,
+     208,
+     998,
+     757
+    ]
+   },
+   "1920x1080": {
+    "differents": 3942,
+    "ecart_max": 12,
+    "boite": [
+     27,
+     201,
+     1597,
+     1037
+    ]
+   },
+   "1366x768": {
+    "differents": 1888,
+    "ecart_max": 8,
+    "boite": [
+     22,
+     172,
+     1079,
+     725
+    ]
+   },
+   "1024x768": {
+    "differents": 997,
+    "ecart_max": 8,
+    "boite": [
+     19,
+     241,
+     776,
+     725
+    ]
+   },
+   "390x844": {
+    "differents": 559,
+    "ecart_max": 7,
+    "boite": [
+     12,
+     323,
+     357,
+     801
+    ]
+   },
+   "1280x801": {
+    "differents": 1534,
+    "ecart_max": 7,
+    "boite": [
+     22,
+     208,
+     998,
+     758
+    ]
+   }
+  }
+ },
+ "lecture": "les écarts sont sur les bords seulement (contour des ronds, traits de cap, mailles du filet ; carte 22c2/carte-des-differences-1280x801.png) ; le relief en trait compte pour 1 534 pixels (écart ≤ 7/255 à 1280 × 801, ≤ 12 à 1920 × 1080) ; la séparation en deux SVG n'ajoute rien (c2-sans-wc = c2-relief-seul) ; la couche propre du jeu (will-change) ajoute le reste (anticrénelage des bords composé sur le fond au lieu d'être dessiné dessus) ; indiscernable au zoom × 3 (22c2/zoom-joueurs-avant-apres-diff.png)",
+ "fonctionnel": {
+  "clic_joueur": "touche le groupe cliquable du joueur et le sélectionne (invite « Touchez un joueur » 1 → 0), comme l'état courant",
+  "survol_banc": "touche le siège de l'entraîneur sur la couche du fond, titre « Entraîneur », comme l'état courant",
+  "couches": [
+   "fond",
+   "jeu"
+  ]
+ },
+ "decision": "écarts d'anticrénelage des bords acceptés par le propriétaire le 29/11/2026 (« J'accepte »)"
+}

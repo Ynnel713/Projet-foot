@@ -59,13 +59,21 @@ const WARMING_UP = 3; // remplaçants de champ qui s'échauffent en 2e période
 // remplaçants assis ; en 2e période, quelques remplaçants de champ trottinent le long de la ligne de touche, de leur
 // côté du terrain (mouvement de va-et-vient purement décoratif, fonction du temps de match lu).
 // échauffement à partir du coup d'envoi de la 2e période, après le temps additionnel de la 1re (ticket coach/03)
-const Bench = memo(function Bench({ lineup, side, color, seconds, warmUpFromS }) {
-  const warmers = seconds >= warmUpFromS ? lineup.bench.filter((p) => p.poste !== "GK").slice(0, WARMING_UP) : [];
+// Ticket v2-ecran-match/22c2 : le banc est dessiné en deux parties, la partie assise (immobile) sur le fond statique,
+// les remplaçants qui s'échauffent sur le terrain animé, à la même place dans l'ordre de dessin (juste après le banc).
+function benchLayout(lineup, side, warming) {
+  const warmers = warming ? lineup.bench.filter((p) => p.poste !== "GK").slice(0, WARMING_UP) : [];
   const seated = lineup.bench.filter((p) => !warmers.includes(p));
   const seats = seated.length + 1; // + l'entraîneur, au bout côté ligne médiane
   const length = seats * SEAT + 1;
   const x0 = side < 0 ? L / 2 - BENCH_GAP - length : L / 2 + BENCH_GAP;
   const seatX = (i) => (side < 0 ? x0 + length - 0.5 - SEAT * (i + 0.5) : x0 + 0.5 + SEAT * (i + 0.5));
+  return { warmers, seated, length, x0, seatX };
+}
+
+// Partie assise : ne dépend que de l'entrée dans l'échauffement (`warming`), pas du temps qui court.
+const BenchSeats = memo(function BenchSeats({ lineup, side, color, warming }) {
+  const { seated, length, x0, seatX } = benchLayout(lineup, side, warming);
   // sièges et remplaçants : ronds et chiffres projetés (jamais écrasés) ; les bancs eux-mêmes sont à plat
   const seat = project(seatX(0), BENCH_Y);
   return (
@@ -90,6 +98,16 @@ const Bench = memo(function Bench({ lineup, side, color, seconds, warmUpFromS })
           </g>
         );
       })}
+    </g>
+  );
+});
+
+// Remplaçants qui s'échauffent : bougent avec le temps de match lu (`seconds`), dessinés sur le terrain animé.
+const BenchWarmers = memo(function BenchWarmers({ lineup, side, color, seconds, warming }) {
+  const { warmers } = benchLayout(lineup, side, warming);
+  if (!warmers.length) return null;
+  return (
+    <g style={{ pointerEvents: "visiblePainted" }}>
       {warmers.map((p, i) => {
         // va-et-vient sur 12 m, chacun décalé, sur l'herbe entre la ligne de touche et le bas de la pelouse
         const phase = seconds * 0.35 + i * 2.1;
@@ -268,82 +286,96 @@ export default function V2Pitch({ tick, seconds, warmUpFromS, numbers, lineups, 
     />
   );
   // bancs : immobiles avant l'échauffement, inutile de leur passer le temps qui court
-  const benchSeconds = seconds >= warmUpFromS ? seconds : 0;
+  const warming = seconds >= warmUpFromS;
+  const benchSeconds = warming ? seconds : 0;
+  const viewBox = `${-MARGIN} ${-MARGIN * COS} ${L + 2 * MARGIN} ${height}`;
+  const aspectRatio = `${L + 2 * MARGIN} / ${height}`;
+  // Deux SVG superposés, même boîte et même viewBox (ticket v2-ecran-match/22c2) : dessous, le fond immobile (pelouse,
+  // lignes, partie assise des bancs), jamais redessiné pendant la lecture ; dessus, tout ce qui bouge, sur sa propre
+  // couche de composition (`will-change`), dans le même ordre de dessin qu'avant. Le SVG du dessus laisse passer le
+  // pointeur (infobulles des bancs, dessous) ; joueurs et remplaçants à l'échauffement le reprennent.
   return (
-    <svg
-      viewBox={`${-MARGIN} ${-MARGIN * COS} ${L + 2 * MARGIN} ${height}`}
-      className={className}
-      style={{ aspectRatio: `${L + 2 * MARGIN} / ${height}` }}
-    >
-      <PitchGround />
-      {lineups && <Bench lineup={lineups.home} side={-1} color="var(--team-home)" seconds={benchSeconds} warmUpFromS={warmUpFromS} />}
-      {lineups && <Bench lineup={lineups.away} side={1} color="var(--team-away)" seconds={benchSeconds} warmUpFromS={warmUpFromS} />}
+    <>
+      <svg viewBox={viewBox} className={className} style={{ aspectRatio }} data-pitch-layer="fond">
+        <PitchGround />
+        {lineups && <BenchSeats lineup={lineups.home} side={-1} color="var(--team-home)" warming={warming} />}
+        {lineups && <BenchSeats lineup={lineups.away} side={1} color="var(--team-away)" warming={warming} />}
+      </svg>
+      <svg
+        viewBox={viewBox}
+        className={className}
+        style={{ aspectRatio, pointerEvents: "none", willChange: "transform" }}
+        data-pitch-layer="jeu"
+      >
+        {lineups && <BenchWarmers lineup={lineups.home} side={-1} color="var(--team-home)" seconds={benchSeconds} warming={warming} />}
+        {lineups && <BenchWarmers lineup={lineups.away} side={1} color="var(--team-away)" seconds={benchSeconds} warming={warming} />}
 
-      {/* 2. ombres au sol */}
-      {players.map((p) => (
-        <ellipse
-          key={`shadow-${p.name}`}
-          cx={p.ground.x}
-          cy={p.ground.y}
-          rx={PLAYER_R * SHADOW_K}
-          ry={PLAYER_R * SHADOW_K * COS}
-          fill="black"
-          opacity={SHADOW_OPACITY}
-          style={{ pointerEvents: "none" }}
-        />
-      ))}
-      {shadow && (
-        <ellipse
-          data-ball-shadow=""
-          cx={ballGround.x}
-          cy={ballGround.y}
-          rx={shadow.r}
-          ry={shadow.r * COS}
-          fill="black"
-          opacity={shadow.opacity}
-          style={{ pointerEvents: "none" }}
-        />
-      )}
+        {/* 2. ombres au sol */}
+        {players.map((p) => (
+          <ellipse
+            key={`shadow-${p.name}`}
+            cx={p.ground.x}
+            cy={p.ground.y}
+            rx={PLAYER_R * SHADOW_K}
+            ry={PLAYER_R * SHADOW_K * COS}
+            fill="black"
+            opacity={SHADOW_OPACITY}
+            style={{ pointerEvents: "none" }}
+          />
+        ))}
+        {shadow && (
+          <ellipse
+            data-ball-shadow=""
+            cx={ballGround.x}
+            cy={ballGround.y}
+            rx={shadow.r}
+            ry={shadow.r * COS}
+            fill="black"
+            opacity={shadow.opacity}
+            style={{ pointerEvents: "none" }}
+          />
+        )}
 
-      {/* 3. joueurs entrés dans un filet (derrière une ligne de but, pas au-delà du poteau proche) : sous les buts */}
-      {players.filter(inNet).map((p) => (
-        <PlayerMarker key={p.name} player={p} number={numbers[p.name]} selected={p.name === selected} onSelect={onSelect} />
-      ))}
+        {/* 3. joueurs entrés dans un filet (derrière une ligne de but, pas au-delà du poteau proche) : sous les buts */}
+        {players.filter(inNet).map((p) => (
+          <PlayerMarker key={p.name} player={p} number={numbers[p.name]} selected={p.name === selected} onSelect={onSelect} />
+        ))}
 
-      {/* 4. buts en hauteur ; un ballon dans un but est dessiné entre ses parties du fond et celles qui le couvrent
-          (ticket v2-hauteur-ballon/02b2) */}
-      <GoalFrame x={0} out={-1} {...bulge(wave, 0)} {...(ballInGoal ? under(over0) : ALL_PARTS)} />
-      <GoalFrame x={L} out={1} {...bulge(wave, L)} {...(ballInGoal ? under(overL) : ALL_PARTS)} />
-      {ballInGoal && ball}
-      {ballInGoal && <GoalFrame x={0} out={-1} {...bulge(wave, 0)} {...over0} />}
-      {ballInGoal && <GoalFrame x={L} out={1} {...bulge(wave, L)} {...overL} />}
+        {/* 4. buts en hauteur ; un ballon dans un but est dessiné entre ses parties du fond et celles qui le couvrent
+            (ticket v2-hauteur-ballon/02b2) */}
+        <GoalFrame x={0} out={-1} {...bulge(wave, 0)} {...(ballInGoal ? under(over0) : ALL_PARTS)} />
+        <GoalFrame x={L} out={1} {...bulge(wave, L)} {...(ballInGoal ? under(overL) : ALL_PARTS)} />
+        {ballInGoal && ball}
+        {ballInGoal && <GoalFrame x={0} out={-1} {...bulge(wave, 0)} {...over0} />}
+        {ballInGoal && <GoalFrame x={L} out={1} {...bulge(wave, L)} {...overL} />}
 
-      {/* 5. joueurs sur le terrain, triés du fond vers l'avant : vrais cercles, avec le trait de leur cap (ticket
-          v2-realisme/07a) ; par-dessus les filets (le rond d'un gardien collé à sa ligne n'est pas vu à travers le filet) */}
-      {players.filter((p) => !inNet(p)).map((p) => (
-        <PlayerMarker key={p.name} player={p} number={numbers[p.name]} selected={p.name === selected} onSelect={onSelect} />
-      ))}
+        {/* 5. joueurs sur le terrain, triés du fond vers l'avant : vrais cercles, avec le trait de leur cap (ticket
+            v2-realisme/07a) ; par-dessus les filets (le rond d'un gardien collé à sa ligne n'est pas vu à travers le filet) */}
+        {players.filter((p) => !inNet(p)).map((p) => (
+          <PlayerMarker key={p.name} player={p} number={numbers[p.name]} selected={p.name === selected} onSelect={onSelect} />
+        ))}
 
-      {/* 6. ballon hors des buts : par-dessus tout */}
-      {!ballInGoal && ball}
+        {/* 6. ballon hors des buts : par-dessus tout */}
+        {!ballInGoal && ball}
 
-      {/* 7. nom du porteur, sous son rond ; le contour sombre le garde lisible sur la pelouse comme sur les lignes */}
-      {holder && (
-        <text
-          x={holder.body.x}
-          y={holder.body.y + 3.2}
-          textAnchor="middle"
-          fontSize={1.8}
-          fontWeight="bold"
-          fill="white"
-          stroke="black"
-          strokeWidth={0.35}
-          paintOrder="stroke"
-          style={{ pointerEvents: "none" }}
-        >
-          {holder.name}
-        </text>
-      )}
-    </svg>
+        {/* 7. nom du porteur, sous son rond ; le contour sombre le garde lisible sur la pelouse comme sur les lignes */}
+        {holder && (
+          <text
+            x={holder.body.x}
+            y={holder.body.y + 3.2}
+            textAnchor="middle"
+            fontSize={1.8}
+            fontWeight="bold"
+            fill="white"
+            stroke="black"
+            strokeWidth={0.35}
+            paintOrder="stroke"
+            style={{ pointerEvents: "none" }}
+          >
+            {holder.name}
+          </text>
+        )}
+      </svg>
+    </>
   );
 }

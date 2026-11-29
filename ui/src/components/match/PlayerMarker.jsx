@@ -10,19 +10,21 @@ const RELIEF = 0.1; // éclaircissement maximal, au bord haut gauche
 const RELIEF_INNER = 0.75; // le relief commence à 75 % du rayon (un numéro à deux chiffres tient sous 0,93 m du centre)
 const SELECTED_RING = 0.4; // anneau du joueur sélectionné (m)
 
-// Dégradé et masque partagés par tous les marqueurs (un seul <defs>, coût de rendu borné), en unités de la boîte du rond.
+// Relief sans masque (ticket v2-ecran-match/22c2 : le masque coûtait environ 5 images/s au ralenti × 6) : un trait
+// circulaire au milieu de l'anneau (rayon RING_MID, largeur RING_W) couvre exactement l'anneau de RELIEF_INNER du rayon au
+// bord. Le dégradé est en unités de la boîte du cercle tracé (rayon RING_MID, plus petit que le rond) : ses arrêts sont
+// recalés pour tomber aux mêmes points de l'écran qu'avec la boîte du rond (t' = t × R / R' + (R' − R) / 2R').
+const RING_MID = PLAYER_R * (1 + RELIEF_INNER) / 2;
+const RING_W = PLAYER_R * (1 - RELIEF_INNER);
+const restop = (t) => (t * PLAYER_R) / RING_MID + (RING_MID - PLAYER_R) / (2 * RING_MID);
+
+// Dégradé partagé par tous les marqueurs (un seul <defs>, coût de rendu borné), en unités de la boîte du cercle tracé.
 export function ReliefDefs() {
   return (
-    <>
-      <linearGradient id="v2-relief" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0.15" stopColor="#fff" stopOpacity={RELIEF} />
-        <stop offset="0.5" stopColor="#fff" stopOpacity={0} />
-      </linearGradient>
-      <mask id="v2-relief-ring" maskContentUnits="objectBoundingBox">
-        <circle cx={0.5} cy={0.5} r={0.5} fill="white" />
-        <circle cx={0.5} cy={0.5} r={0.5 * RELIEF_INNER} fill="black" />
-      </mask>
-    </>
+    <linearGradient id="v2-relief" x1="0" y1="0" x2="1" y2="1">
+      <stop offset={restop(0.15)} stopColor="#fff" stopOpacity={RELIEF} />
+      <stop offset={restop(0.5)} stopColor="#fff" stopOpacity={0} />
+    </linearGradient>
   );
 }
 
@@ -49,7 +51,7 @@ export function PlayerNumber({ x, y, value, team, size = 1.4 }) {
 // `player` : joueur de l'image, avec ses points projetés `body` (centre du rond) et `nose` (bout du trait de cap).
 export default function PlayerMarker({ player: p, number, selected, onSelect }) {
   return (
-    <g onClick={() => onSelect(selected ? null : p.name)} style={{ cursor: "pointer" }}>
+    <g onClick={() => onSelect(selected ? null : p.name)} style={{ cursor: "pointer", pointerEvents: "visiblePainted" }}>
       <line
         x1={p.body.x}
         y1={p.body.y}
@@ -73,9 +75,10 @@ export default function PlayerMarker({ player: p, number, selected, onSelect }) 
         data-relief=""
         cx={p.body.x}
         cy={p.body.y}
-        r={PLAYER_R}
-        fill="url(#v2-relief)"
-        mask="url(#v2-relief-ring)"
+        r={RING_MID}
+        fill="none"
+        stroke="url(#v2-relief)"
+        strokeWidth={RING_W}
         style={{ pointerEvents: "none" }}
       />
       <PlayerNumber x={p.body.x} y={p.body.y} value={number} team={p.team} />
