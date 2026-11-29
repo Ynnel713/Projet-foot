@@ -31,6 +31,9 @@ const { chromium } = require("playwright");
     });
     await page.goto(`${base}/v2`);
     await page.getByRole("button", { name: "Lancer le match" }).click();
+    // ticket 22c1 : état dont l'étiquette contient « souris-hors » : pointeur déplacé dans le coin haut gauche après le
+    // clic (sinon il reste au centre du terrain, là où était le bouton, et Chrome refait un test de survol à chaque image)
+    if (label.includes("souris-hors")) await page.mouse.move(1, 1);
     // même fenêtre pour tous les états (ticket 22) : terrain présent, puis 10 s de lecture et 30 s de mesure. Le banc du
     // 02b2 attendait `[data-ball]` (apparu au 21a) jusqu'à 60 s : avant le 21a, la mesure tombait après l'arrêt de la
     // lecture (vers 1 min de match sur cette trace, après le premier but), sur une page immobile.

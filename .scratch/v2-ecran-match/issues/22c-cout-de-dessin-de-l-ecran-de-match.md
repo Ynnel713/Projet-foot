@@ -17,7 +17,7 @@
 
 **Estimation** (27/11/2026) : analyse (variantes, traces) 60 min, proposition 20 min, développement 30 min, tests et mesures 45 min, intégration 30 min ; total 3 h 05 ; confiance faible. Au-delà du seuil de 2 h : à découper avant le code en « mesure et proposition » (1 h 20) et « correction » (selon les décisions). Temps machine à part : environ 8 variantes × 3 passages × 1 min 40, plus suite complète.
 
-**Status:** à faire
+**Status:** découpé (29/11/2026, accord du propriétaire : « Vas y », partie 1 d'abord) en `22c1-mesure-du-cout-de-dessin.md` (mesure et proposition) et `22c2-correction-du-cout-de-dessin.md` (correction selon les décisions du propriétaire). Ticket chapeau : ne pas l'implémenter tel quel.
 
 ## Acceptance criteria
 
