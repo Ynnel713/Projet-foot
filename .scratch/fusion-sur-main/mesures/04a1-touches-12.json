@@ -1,0 +1,286 @@
+[
+ {
+  "match": 0,
+  "remises": {
+   "remise|engagement": 5,
+   "remise|sortie de but": 7,
+   "remise|coup franc": 9,
+   "remise|corner": 5,
+   "remise|touche": 12
+  },
+  "causes_touche": {
+   "passe | None": 10,
+   "passe | relance longue": 1,
+   "touche longue | None": 1
+  },
+  "restarts": {
+   "engagement": 5,
+   "sortie de but": 7,
+   "coup franc": 9,
+   "corner": 5,
+   "touche": 12
+  },
+  "passes": 1394
+ },
+ {
+  "match": 1,
+  "remises": {
+   "remise|engagement": 8,
+   "remise|sortie de but": 14,
+   "remise|touche": 17,
+   "remise|coup franc": 10,
+   "remise|corner": 3
+  },
+  "causes_touche": {
+   "duel d'épaule | égalité": 1,
+   "passe | None": 12,
+   "contre | None": 1,
+   "remise | engagement": 1,
+   "contrôle raté | None": 1,
+   "duel d'épaule | plus fort": 1
+  },
+  "restarts": {
+   "engagement": 8,
+   "sortie de but": 14,
+   "touche": 17,
+   "coup franc": 10,
+   "corner": 3
+  },
+  "passes": 1310
+ },
+ {
+  "match": 2,
+  "remises": {
+   "remise|engagement": 6,
+   "remise|sortie de but": 12,
+   "remise|coup franc": 18,
+   "remise|touche": 12,
+   "remise|corner": 4
+  },
+  "causes_touche": {
+   "contre | None": 1,
+   "passe | None": 7,
+   "contrôle raté | None": 2,
+   "duel d'épaule | égalité": 1,
+   "tir | en vol": 1
+  },
+  "restarts": {
+   "engagement": 6,
+   "sortie de but": 12,
+   "coup franc": 18,
+   "touche": 12,
+   "corner": 4
+  },
+  "passes": 1292
+ },
+ {
+  "match": 3,
+  "remises": {
+   "remise|engagement": 10,
+   "remise|touche": 11,
+   "remise|coup franc": 10,
+   "remise|sortie de but": 12,
+   "remise|corner": 5
+  },
+  "causes_touche": {
+   "contre | None": 1,
+   "passe | None": 9,
+   "tir | en vol": 1
+  },
+  "restarts": {
+   "engagement": 10,
+   "touche": 11,
+   "coup franc": 10,
+   "sortie de but": 12,
+   "corner": 5
+  },
+  "passes": 1325
+ },
+ {
+  "match": 4,
+  "remises": {
+   "remise|engagement": 8,
+   "remise|coup franc": 13,
+   "remise|touche": 11,
+   "remise|sortie de but": 16,
+   "remise|corner": 8
+  },
+  "causes_touche": {
+   "passe | None": 7,
+   "duel d'épaule | plus fort": 1,
+   "contrôle raté | None": 1,
+   "tir | en vol": 1,
+   "remise | sortie de but": 1
+  },
+  "restarts": {
+   "engagement": 8,
+   "coup franc": 13,
+   "touche": 11,
+   "sortie de but": 16,
+   "corner": 8
+  },
+  "passes": 1206
+ },
+ {
+  "match": 5,
+  "remises": {
+   "remise|engagement": 6,
+   "remise|sortie de but": 12,
+   "remise|touche": 12,
+   "remise|coup franc": 16,
+   "remise|corner": 6
+  },
+  "causes_touche": {
+   "passe | None": 10,
+   "contrôle raté | None": 1,
+   "duel d'épaule | plus fort": 1
+  },
+  "restarts": {
+   "engagement": 6,
+   "sortie de but": 12,
+   "touche": 12,
+   "coup franc": 16,
+   "corner": 6
+  },
+  "passes": 1253
+ },
+ {
+  "match": 6,
+  "remises": {
+   "remise|engagement": 6,
+   "remise|sortie de but": 7,
+   "remise|corner": 8,
+   "remise|touche": 11,
+   "remise|coup franc": 18
+  },
+  "causes_touche": {
+   "passe | None": 8,
+   "contre | None": 3
+  },
+  "restarts": {
+   "engagement": 6,
+   "sortie de but": 7,
+   "corner": 8,
+   "touche": 11,
+   "coup franc": 18
+  },
+  "passes": 1374
+ },
+ {
+  "match": 7,
+  "remises": {
+   "remise|engagement": 8,
+   "remise|corner": 8,
+   "remise|sortie de but": 6,
+   "remise|coup franc": 13,
+   "remise|touche": 11
+  },
+  "causes_touche": {
+   "passe | None": 11
+  },
+  "restarts": {
+   "engagement": 8,
+   "corner": 8,
+   "sortie de but": 6,
+   "coup franc": 13,
+   "touche": 11
+  },
+  "passes": 1357
+ },
+ {
+  "match": 8,
+  "remises": {
+   "remise|engagement": 7,
+   "remise|touche": 15,
+   "remise|coup franc": 21,
+   "remise|corner": 3,
+   "remise|sortie de but": 8
+  },
+  "causes_touche": {
+   "passe | None": 12,
+   "duel d'épaule | plus fort": 1,
+   "remise | sortie de but": 1,
+   "contre | None": 1
+  },
+  "restarts": {
+   "engagement": 7,
+   "touche": 15,
+   "coup franc": 21,
+   "corner": 3,
+   "sortie de but": 8
+  },
+  "passes": 1296
+ },
+ {
+  "match": 9,
+  "remises": {
+   "remise|engagement": 4,
+   "remise|coup franc": 16,
+   "remise|touche": 14,
+   "remise|sortie de but": 8,
+   "remise|corner": 2
+  },
+  "causes_touche": {
+   "passe | None": 11,
+   "passe | relance longue": 1,
+   "contre | None": 1,
+   "contrôle raté | None": 1
+  },
+  "restarts": {
+   "engagement": 4,
+   "coup franc": 16,
+   "touche": 14,
+   "sortie de but": 8,
+   "corner": 2
+  },
+  "passes": 1361
+ },
+ {
+  "match": 10,
+  "remises": {
+   "remise|engagement": 4,
+   "remise|sortie de but": 14,
+   "remise|coup franc": 16,
+   "remise|corner": 2,
+   "remise|touche": 6
+  },
+  "causes_touche": {
+   "passe | None": 3,
+   "tir | en vol": 1,
+   "contre | None": 2
+  },
+  "restarts": {
+   "engagement": 4,
+   "sortie de but": 14,
+   "coup franc": 16,
+   "corner": 2,
+   "touche": 6
+  },
+  "passes": 1341
+ },
+ {
+  "match": 11,
+  "remises": {
+   "remise|engagement": 9,
+   "remise|touche": 17,
+   "remise|corner": 6,
+   "remise|sortie de but": 8,
+   "remise|coup franc": 9
+  },
+  "causes_touche": {
+   "duel d'épaule | plus faible": 1,
+   "passe | None": 10,
+   "contre | None": 4,
+   "contrôle raté | None": 1,
+   "duel d'épaule | égalité": 1
+  },
+  "restarts": {
+   "engagement": 9,
+   "touche": 17,
+   "corner": 6,
+   "sortie de but": 8,
+   "coup franc": 9
+  },
+  "passes": 1328
+ }
+]

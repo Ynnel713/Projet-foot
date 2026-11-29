@@ -8,6 +8,8 @@
 
 **Attributs :** Tackling (part de possession propre, à placer dans un contexte du registre `v2engine/contextes.py` : la réussite du tacle et sa propreté sont deux effets, à justifier contre R1).
 
+**Repris du `fusion-sur-main/04a1` (29/11/2026, réserve A2 de l'expert)** : aucune touche ne naît aujourd'hui d'un tacle gagné ni d'une perte au contact (0 sur 149 touches, 12 matchs du banc ; le duel d'épaule en produit 8 ; touches 12,4 par match contre environ 42 en réalité) ; avant le code, fixer le gain attendu en touches par match (chiffre réel de la part des touches nées d'un duel : à chercher, sinon « non trouvé ») et le vérifier avec `.scratch/fusion-sur-main/mesures/04a1-touches.py`.
+
 **Constantes à proposer avant le code :** part de possession propre à Tackling 11, 55, 99 ; par type de tacle (le glissé déviant plus souvent). Chiffre réel : non trouvé à ce jour (part des tacles réussis où l'équipe du tacleur garde le ballon).
 
 **Blocked by:** 05d, 11d (livrés) ; 04j pour le volet glissé.

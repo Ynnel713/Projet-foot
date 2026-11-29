@@ -1,0 +1,14 @@
+12 matchs ; remises par type et par match : {'engagement': 6.75, 'sortie de but': 10.33, 'coup franc': 14.08, 'corner': 5.0, 'touche': 12.42}
+journal, remises par détail et par match : {'remise|engagement': 6.75, 'remise|sortie de but': 10.33, 'remise|coup franc': 14.08, 'remise|corner': 5.0, 'remise|touche': 12.42}
+touches (journal) par match : 12.42 ; causes :
+  passe | None                                    9.17 par match (74 %)
+  contre | None                                   1.17 par match (9 %)
+  contrôle raté | None                            0.58 par match (5 %)
+  duel d'épaule | plus fort                       0.33 par match (3 %)
+  tir | en vol                                    0.33 par match (3 %)
+  duel d'épaule | égalité                         0.25 par match (2 %)
+  passe | relance longue                          0.17 par match (1 %)
+  remise | sortie de but                          0.17 par match (1 %)
+  touche longue | None                            0.08 par match (1 %)
+  remise | engagement                             0.08 par match (1 %)
+  duel d'épaule | plus faible                     0.08 par match (1 %)
