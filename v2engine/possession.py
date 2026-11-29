@@ -32,6 +32,29 @@ _DIFFICULTY_PER_M = 1.8  # au-delà de 10 m : 25 m -> 37, 35 m -> 55, 45 m -> 73
 # (même seuil que les remises jouées long, `restart.LONG_RESTART_M`).
 LONG_BALL_DIFFICULTY_PER_M = 0.8
 LONG_PASS_M = 25.0
+# Relance au pied du gardien (ticket v2-attributs-restants/03c1 ; chiffres réels non trouvés pour la relation note-distance,
+# ordres de grandeur : dégagement et sortie de but d'un gardien de haut niveau, 50 à 65 m ; constantes proposées par Claude
+# et validées par délégation du propriétaire le 23/11/2026). Kicking (exécution) remplace Passing dans la précision d'un
+# long ballon du gardien en l'air (relance longue en jeu, sortie de but jouée long) et règle sa vitesse de frappe
+# plafond : `MAX_PASS_MPS` à la référence `KICKING_REFERENCE_NOTE` (médiane des 50 gardiens notés de Ligue 1 de la base,
+# de 35 à 80), + `KICK_SPEED_PER_POINT_MPS` par point, bornée à `KICK_SPEED_BOUNDS_MPS` : portée 72 m à 35, 77,5 m à 60,
+# 82 m à 80, 86 m à 99 avec la loi de freinage de la base (52,9 à 65,4 m sous le frottement de la branche d'origine ; report
+# fusion-sur-main/02b, vitesses inchangées). Un gardien sans note ou sans cette colonne vaut la référence.
+KICKING_REFERENCE_NOTE = 60.0
+KICK_SPEED_PER_POINT_MPS = 0.1
+KICK_SPEED_BOUNDS_MPS = (26.5, 34.0)
+# Relance à la main (ticket v2-attributs-restants/03c2 ; ordres de grandeur : lancer à la main d'un gardien de haut niveau,
+# 30 à 40 m, relation note-distance non trouvée ; constantes proposées par Claude et validées par délégation du
+# propriétaire le 23/11/2026). Ballon en main (`PlayerState.in_hands`), une passe au sol vers un coéquipier à portée de
+# bras se joue à la main : Throwing (exécution) remplace Passing dans sa précision. Portée : `THROW_RANGE_M` à la
+# référence `THROWING_REFERENCE_NOTE` (médiane des 50 gardiens notés de Ligue 1 de la base, de 25 à 80), +
+# `THROW_RANGE_PER_POINT_M` par point, bornée à `THROW_RANGE_BOUNDS_M` (21 m à 25, 37,5 m à 80). Au-delà, il dégage au pied
+# (long ballon en l'air, Kicking) ou pose le ballon et passe au pied (Passing). Le choix du receveur ne change pas (ADR
+# 0002) : la valeur d'une passe lit la même précision que l'exécution.
+THROWING_REFERENCE_NOTE = 55.0
+THROW_RANGE_M = 30.0
+THROW_RANGE_PER_POINT_M = 0.3
+THROW_RANGE_BOUNDS_M = (20.0, 40.0)
 _PRESSURE_DIFFICULTY = 15.0  # adversaire au contact du joueur, nulle à `PRESSURE_RADIUS_M`
 _MARKED_DIFFICULTY = 10.0  # receveur avec un adversaire à moins de `_MARKED_RADIUS_M`
 _MARKED_RADIUS_M = 2.0
@@ -150,12 +173,56 @@ def one_touch_precision(passer: PlayerState) -> float:
     return _ONE_TOUCH_PRECISION_POINTS[-1][1]
 
 
+def kicking(keeper: PlayerState) -> float:
+    """Note de Kicking du gardien (ticket v2-attributs-restants/03c1) ; la référence s'il n'a pas de notes ou pas cette
+    colonne."""
+    if not keeper.attributes or "Kicking" not in keeper.attributes:
+        return KICKING_REFERENCE_NOTE
+    return float(effective_rating(keeper, "Kicking"))
+
+
+def keeper_kick(passer: PlayerState, lofted: bool) -> bool:
+    """Vrai pour un long ballon du gardien au pied, en l'air (ticket 03c1) : Kicking règle sa précision et sa portée."""
+    return lofted and passer.poste == "GK"
+
+
+def throwing(keeper: PlayerState) -> float:
+    """Note de Throwing du gardien (ticket 03c2) ; la référence s'il n'a pas de notes ou pas cette colonne."""
+    if not keeper.attributes or "Throwing" not in keeper.attributes:
+        return THROWING_REFERENCE_NOTE
+    return float(effective_rating(keeper, "Throwing"))
+
+
+def throw_range_m(note: float = THROWING_REFERENCE_NOTE) -> float:
+    """Portée (m) d'une relance à la main du gardien de Throwing `note` (`THROW_RANGE_M` à la référence)."""
+    reach = THROW_RANGE_M + THROW_RANGE_PER_POINT_M * (note - THROWING_REFERENCE_NOTE)
+    return min(THROW_RANGE_BOUNDS_M[1], max(THROW_RANGE_BOUNDS_M[0], reach))
+
+
+def keeper_throw(passer: PlayerState, receiver: PlayerState, lofted: bool) -> bool:
+    """Vrai pour une relance à la main (ticket 03c2) : gardien ballon en main, passe au sol, receveur à portée de bras."""
+    return passer.in_hands and not lofted and passer.poste == "GK" \
+        and passer.position.distance_to(receiver.position) <= throw_range_m(throwing(passer))
+
+
+def kick_speed_cap_mps(note: float = KICKING_REFERENCE_NOTE) -> float:
+    """Vitesse de frappe plafond (m/s) d'un long ballon du gardien de Kicking `note` (`MAX_PASS_MPS` à la référence)."""
+    speed = MAX_PASS_MPS + KICK_SPEED_PER_POINT_MPS * (note - KICKING_REFERENCE_NOTE)
+    return min(KICK_SPEED_BOUNDS_MPS[1], max(KICK_SPEED_BOUNDS_MPS[0], speed))
+
+
+def _speed_cap_mps(passer: PlayerState, lofted: bool) -> float:
+    return kick_speed_cap_mps(kicking(passer)) if keeper_kick(passer, lofted) else MAX_PASS_MPS
+
+
 def pass_accuracy_probability(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
                               backheel: bool = False, one_touch: bool = False, lofted: bool = False) -> float:
     """Chance que la passe parte où le passeur la destine (sinon déviée, `pass_aim`) : Passing contre la difficulté de
-    CETTE passe ; Technique pour une talonnade (ticket v2-realisme/07e) ; jouée de première, précision du geste en plus
-    (`one_touch_precision`, ticket v2-collectif/31a)."""
-    skill = effective_rating(passer, "Technique") if backheel else effective_rating(passer, "Passing")
+    CETTE passe ; Technique pour une talonnade (ticket v2-realisme/07e) ; Kicking pour un long ballon du gardien en l'air
+    (ticket v2-attributs-restants/03c1), Throwing pour sa relance à la main (03c2) ; jouée de première, précision du geste en plus (`one_touch_precision`, ticket
+    v2-collectif/31a)."""
+    skill = effective_rating(passer, "Technique") if backheel else kicking(passer) if keeper_kick(passer, lofted) \
+        else throwing(passer) if keeper_throw(passer, receiver, lofted) else effective_rating(passer, "Passing")
     accurate = duel_probability(skill, pass_difficulty(passer, receiver, opponents, backheel, lofted), **_SUCCESS)
     return accurate * one_touch_precision(passer) if one_touch else accurate
 
@@ -211,15 +278,22 @@ def missed_control_velocity(player: PlayerState, ball_velocity: Vec2, opponents:
     return Vec2(direction.x * cos_a - direction.y * sin_a, direction.x * sin_a + direction.y * cos_a) * speed
 
 
-def _launch_speed(distance_m: float) -> float:
-    """Vitesse de départ pour que le ballon, freiné, arrive à `IDEAL_ARRIVAL_MPS` après `distance_m`."""
-    return min(MAX_PASS_MPS, freinage.launch_speed(distance_m, IDEAL_ARRIVAL_MPS))
+def _launch_speed(distance_m: float, cap_mps: float = MAX_PASS_MPS) -> float:
+    """Vitesse de départ pour que le ballon, freiné, arrive à `IDEAL_ARRIVAL_MPS` après `distance_m` (plafond `cap_mps`,
+    long ballon du gardien selon Kicking, ticket v2-attributs-restants/03c1)."""
+    return min(cap_mps, freinage.launch_speed(distance_m, IDEAL_ARRIVAL_MPS))
 
 
-def max_pass_reach_m() -> float:
-    """Distance la plus longue qu'une passe frappée au plafond (`MAX_PASS_MPS`) parcourt avant d'être morte
+def max_pass_reach_m(cap_mps: float = MAX_PASS_MPS) -> float:
+    """Distance la plus longue qu'une passe frappée au plafond (`MAX_PASS_MPS`, ou `cap_mps`) parcourt avant d'être morte
     (`BALL_STOPPED_MPS`) : environ 77,5 m (`freinage`, ticket v2-realisme/14a2a)."""
-    return freinage.distance_to_slow(MAX_PASS_MPS, BALL_STOPPED_MPS)
+    return freinage.distance_to_slow(cap_mps, BALL_STOPPED_MPS)
+
+
+def keeper_kick_reach_m(keeper: PlayerState) -> float:
+    """Portée (m) d'un long ballon du gardien `keeper` selon son Kicking (ticket 03c1) : 77,5 m à la référence (loi de
+    freinage de la base ; 58 m sous le frottement de la branche d'origine)."""
+    return max_pass_reach_m(kick_speed_cap_mps(kicking(keeper)))
 
 
 def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[PlayerState] = (),
@@ -227,7 +301,7 @@ def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[Playe
     """Point visé par une passe de `passer` vers `target`. Réussie (Passing contre difficulté) : là où le receveur
     VA être, d'autant plus précisément que le dosage est bon. Ratée : déviée de 25 à 50 % de sa longueur (18h)."""
     distance = passer.position.distance_to(target.position)
-    speed = _launch_speed(distance)
+    speed = _launch_speed(distance, _speed_cap_mps(passer, lofted))
     arrival = max(BALL_STOPPED_MPS, freinage.arrival_speed(speed, distance))  # < 6 m/s si plafonnée (passe > ~66 m)
     travel_s = freinage.time_to_slow(speed, arrival)
     aim = target.position + target.velocity * (travel_s * dosage_quality(passer))  # dans la course, selon le dosage
@@ -245,7 +319,8 @@ def pass_velocity(passer: PlayerState, target: PlayerState, opponents: Sequence[
     aim = pass_aim(passer, target, opponents, backheel, one_touch, lofted)
     quality = dosage_quality(passer)
     error = _DOSAGE_ERROR[0] + (_DOSAGE_ERROR[1] - _DOSAGE_ERROR[0]) * quality
-    speed = min(MAX_PASS_MPS, _launch_speed(passer.position.distance_to(aim)) * (1.0 + PASSE.uniform(-error, error)))
+    cap = _speed_cap_mps(passer, lofted)  # long ballon du gardien : plafond selon Kicking (ticket 03c1)
+    speed = min(cap, _launch_speed(passer.position.distance_to(aim), cap) * (1.0 + PASSE.uniform(-error, error)))
     return (aim - passer.position).normalized() * speed
 
 

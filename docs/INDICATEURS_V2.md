@@ -1951,4 +1951,21 @@ Report des tickets `v2-realisme/03f`, `v2-attributs-restants/03b1` et `03b2` (m�
 | Corners | 4,04 | 4,36 | + 0,32 [− 0,42 ; + 1,06] |
 | xG après frappe moins buts (cadrés jugés) | − 0,01 | − 0,54 | − 0,52 [− 0,83 ; − 0,21] |
 
-**Lecture.** La répartition des arrêts suit Handling (gardiens de la base autour de 60) et les prises relâchées, comptées « repoussées » : même sens qu'au `03b2` sur la branche (captés 53,0 → 49,1 %, repoussés 32,1 → 32,6 % dont relâchés). Buts, tirs, arrêts et corners restent dans le bruit. **Écart nouveau, visible sur la base seulement** (l'indicateur n'existait pas sur la branche) : l'xG après frappe, calé sur le gardien moyen (Reflexes et One on Ones à 75, médiane des gardiens de Ligue 1), sous-estime les buts de 0,54 par match ; les gardiens réels ont une moyenne plus basse (71,6 au relevé du `03b1`) et l'effet n'est pas symétrique. Décision du propriétaire à prendre (calibration `v2-collectif/22c` ou note de référence du gardien moyen). Ballon relâché : avec la loi de freinage de la base, il s'arrête à 0,3 à 1,6 m du gardien (1 à 2 m/s), au lieu de 1 à 3 m visés au `03b2` ; constante `FUMBLE_SPEED_MPS` à reproposer au propriétaire.
+**Lecture.** La répartition des arrêts suit Handling (gardiens de la base autour de 60), les prises relâchées, comptées « repoussées », et, pour une part notable (environ 5 points sur 9, calcul de l'expert à la clôture), la difficulté de l'arrêt qui monte avec la chance du tir depuis que les notes du gardien n'y entrent plus (retrait de la dérogation A8 de `shot_probability`) : même sens qu'au `03b2` sur la branche (captés 53,0 → 49,1 %, repoussés 32,1 → 32,6 % dont relâchés). Buts, tirs, arrêts et corners restent dans le bruit. **Écart nouveau, visible sur la base seulement** (l'indicateur n'existait pas sur la branche) : l'xG après frappe, calé sur le gardien moyen (Reflexes et One on Ones à 75, médiane des gardiens de Ligue 1), sous-estime les buts de 0,54 par match ; les gardiens réels ont une moyenne plus basse (71,6 au relevé du `03b1`) et l'effet n'est pas symétrique. Décision du propriétaire à prendre (calibration `v2-collectif/22c` ou note de référence du gardien moyen). Ballon relâché : avec la loi de freinage de la base, il s'arrête à 0,3 à 1,6 m du gardien (1 à 2 m/s), au lieu de 1 à 3 m visés au `03b2` ; `FUMBLE_SPEED_MPS` relevé à 1,6 à 2,7 m/s au `fusion-sur-main/02b` (décision du propriétaire du 29/11/2026) : arrêt à 1,04 à 2,83 m.
+
+## 83. Sorties et relances du gardien reportées sur la base : Rushing Out, Eccentricity, Kicking, Throwing (ticket fusion-sur-main/02b, 50 matchs appariés, 29/11/2026)
+
+Report des tickets `v2-attributs-restants/03b3a`, `03b3b`, `03c1` et `03c2` (mécanismes et mesures d'origine, séries forcées comprises : sections 67 à 70 du patch `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch`) sur la base après le `fusion-sur-main/02a`. Constantes de la branche inchangées. Kicking : la vitesse de frappe plafond reste celle de la branche (30 m/s à 60, 0,1 m/s par point, 26,5 à 34 m/s) ; la portée suit la loi de freinage de la base : 72 m à 35, 77,5 m à 60, 82 m à 80, 86 m à 99 (52,9 à 65,4 m sous le frottement de la branche). Ballon relâché (réserve A2 du `02a`, décision du propriétaire) : `FUMBLE_SPEED_MPS` relevé de 1 à 2 m/s à 1,6 à 2,7 m/s, arrêt à 1,04 à 2,83 m du gardien.
+
+**Série appariée** (`bench_series 50 --processus 4`, `--comparer` ; avant : série après le `02a`).
+
+| Par match | Avant | Après | Écart apparié |
+|---|---|---|---|
+| Buts | 4,72 | 4,02 | − 0,70 [− 1,54 ; + 0,14] |
+| Tirs par équipe | 14,69 | 14,10 | − 0,59 [− 1,85 ; + 0,67] |
+| Arrêts | 5,96 | 6,18 | + 0,22 [− 0,71 ; + 1,15] |
+| Sorties du gardien | 2,40 | 3,32 | + 0,92 [+ 0,13 ; + 1,71] |
+| Distance moyenne du gardien à son but | | | + 0,48 m [+ 0,30 ; + 0,65] |
+| Sorties de but jouées long | 62,5 % | 58,8 % | − 5,4 pts [− 11,1 ; + 0,3] |
+
+**Lecture.** Le gardien sort plus souvent et se tient plus haut (Rushing Out, Eccentricity), même sens que sur la branche (sorties + 46 % de Rushing Out 25 à 90, § 67 du patch). La baisse des buts reste dans le bruit (l'intervalle contient 0) ; sur la branche, les séries réelles des quatre tickets montraient au contraire de légères hausses (+ 0,10 à + 0,20) : à surveiller au `22c`. Les séries forcées de la branche (notes fixées à 25 / 55 / 90, etc.) ne sont pas rejouées : l'effet de chaque note reste prouvé par les scènes de test reprises ; la série appariée vérifie l'équilibre du match.

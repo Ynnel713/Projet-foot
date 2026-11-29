@@ -59,8 +59,8 @@ def test_better_reflexes_concede_less_and_matter_from_close() -> None:
     assert chance(8.0, 99) < chance(8.0, 75) == pytest.approx(chance(8.0, 40))
     assert chance(6.0, 99) == pytest.approx(chance(6.0, 40))
     # de loin, le vol laisse à tout gardien le temps de plonger au plus loin : Reflexes ne joue presque plus. Rapport
-    # 12 m / 20 m : plus de 10 sur la branche d'origine, 8,5 sur la base de la fusion (fusion-sur-main/02a), dont la loi
-    # de freinage (tickets v2-realisme/14a1 à 14a2b) allonge le vol ; seuil ramené à 5, l'égalité à 28 m reste
+    # 12 m / 20 m : plus de 10 sur la branche d'origine, 8,5 mesuré sur la base de la fusion (fusion-sur-main/02a, cause
+    # non établie : modèle du tir de la base) ; seuil ramené à 5, l'égalité à 28 m reste
     assert chance(12.0, 40) - chance(12.0, 99) > 5.0 * (chance(20.0, 40) - chance(20.0, 99))
     assert chance(28.0, 40) == pytest.approx(chance(28.0, 99))
 

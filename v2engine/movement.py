@@ -256,6 +256,9 @@ class PlayerState:
     # taille (m) de la fiche (`Player.taille_fm`), `None` si inconnue : repli sur la médiane du poste
     # (`portee.neutral_height_m`, ticket v2-hauteur-ballon/03a)
     height_m: float | None = None
+    # gardien qui a le ballon en main (ticket v2-attributs-restants/03c2) : il l'a capté, ou pris dans sa surface sur un
+    # ballon qui ne vient pas de son équipe ; retombe à faux dès qu'il ne l'a plus (`match.simulate_match`)
+    in_hands: bool = False
 
 
 def turn_toward(facing: Vec2, desired: Vec2, max_angle_rad: float) -> Vec2:
@@ -358,4 +361,5 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
                             turn_rate_rad_s(agility) * dt),
         facing_run=facing_run,
         height_m=state.height_m,  # taille de la fiche (ticket v2-hauteur-ballon/03a)
+        in_hands=state.in_hands,  # ballon en main, tenu d'un pas à l'autre (ticket v2-attributs-restants/03c2)
     )

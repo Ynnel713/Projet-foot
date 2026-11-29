@@ -809,7 +809,9 @@ SAVE_HELD_BOUNDS = (0.10, 0.90)  # part captée jamais nulle (parade d'exception
 FUMBLE_SHARE = 0.04  # part des prises relâchées, gardien moyen
 FUMBLE_PER_POINT = 0.00075  # part relâchée en moins par point de Handling au-dessus de la référence
 FUMBLE_BOUNDS = (0.005, 0.10)  # boulette jamais exclue, même pour un très bon gardien
-FUMBLE_SPEED_MPS = (1.0, 2.0)  # ballon relâché : vitesse au départ du gardien (s'arrête à 1 à 3 m de lui)
+# ballon relâché : vitesse au départ du gardien ; il s'arrête à 1 à 3 m de lui (1,04 à 2,83 m avec la loi de freinage de la
+# base ; relevée de (1,0 ; 2,0), décision du propriétaire du 29/11/2026, réserve A2 du fusion-sur-main/02a)
+FUMBLE_SPEED_MPS = (1.6, 2.7)
 FUMBLE_ANGLE_DEG = 60.0  # ballon relâché : écart maximal avec la perpendiculaire à la ligne de but, vers le terrain
 FUMBLED = "relâché"  # issue interne : une prise manquée, rangée avec `PARRIED` dans la trace
 

@@ -83,10 +83,12 @@ def test_a_fumbled_ball_drops_slowly_in_front_of_the_keeper() -> None:
         assert velocity.x < 0.0  # vers le terrain
         assert abs(math.degrees(math.atan2(velocity.y, -velocity.x))) <= shooting.FUMBLE_ANGLE_DEG + 1e-9
         speed = velocity.length()
-        assert 1.0 <= speed <= 2.0
+        assert shooting.FUMBLE_SPEED_MPS[0] <= speed <= shooting.FUMBLE_SPEED_MPS[1]
         # arrêté à moins de 3 m de lui ; loi de freinage de la base (`freinage`, tickets v2-realisme/14a1 à 14a2b),
         # reprise à la fusion (fusion-sur-main/02a) à la place du frottement exponentiel de la branche
         assert freinage.distance_to_slow(speed, BALL_STOPPED_MPS) < 3.0
+        # arrêté à au moins 1 m de lui (réserve A2 du fusion-sur-main/02a, vitesse relevée)
+        assert 1.0 <= freinage.distance_to_slow(speed, 0.0) <= 3.0
 
 
 def _save(monkeypatch, keeper, fumbled: bool):
