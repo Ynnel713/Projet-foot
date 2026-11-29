@@ -15,7 +15,7 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 ## Commandes
 - API + UI : `uv run uvicorn api.main:app --port 8000` et `npm run dev --prefix ui` (Vite :5173). (`simulafoot.bat` : ancien poste Windows.)
 - Tests : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider` (environ 10 min en session cloud). Toujours via `uv run` : `pytest` nu échoue (ticket 9). Marqueur `integration` exclu par défaut (`-m integration`, ~30 min).
-- Attendu : **3 668 passés, 0 ignoré, 14 désélectionnés** (28/11/2026, session cloud, après le `v2-realisme/15a1`). Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
+- Attendu : **3 684 passés, 0 ignoré, 14 désélectionnés** (29/11/2026, session cloud, après le `v2-realisme/15b`). Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
 - UI, dans `ui/` : `npm run build` (OK) et `npm run lint` (0 erreur, 5 avertissements).
 - Mesures : `scripts/measure_geometry.py` (V1, graine d'audit 20260923), `scripts/measure_v2.py` et `scripts/v2_indicators.py` (V2).
 - **Séries de matchs V2** (incident du 28/11/2026, `v2-realisme/15a2` : 3 h 30 de calcul perdues, une série tuée par manque de mémoire à 7 Go) :

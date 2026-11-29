@@ -74,8 +74,10 @@ TRANSITION = {
     "Balance": ("17/11/2026", "v2-attributs-contextes/06"),
     "Vision": ("17/11/2026", _REST),
     "Reflexes": ("17/11/2026", "v2-attributs-restants/03b"),
-    # Jumping Reach : lu pour la hauteur atteinte en saut (ticket v2-hauteur-ballon/03a) ; second contexte au duel aérien
-    "Jumping Reach": ("27/11/2026", "v2-realisme/15b"),
+    # Jumping Reach : lu pour la hauteur atteinte en saut (ticket v2-hauteur-ballon/03a) ; le duel aérien (15b) relit
+    # cette hauteur en mètres, pas la note (cumul hors registre, décision du propriétaire du 28/11/2026) : second
+    # contexte du registre renvoyé au ticket 08
+    "Jumping Reach": ("27/11/2026", _REST),
     "One on Ones": ("17/11/2026", "v2-attributs-restants/03b"),
     "Handling": ("17/11/2026", "v2-attributs-restants/03b"),
     **{attribute: ("17/11/2026", _REST) for attribute in (

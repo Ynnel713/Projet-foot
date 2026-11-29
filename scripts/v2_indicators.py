@@ -1504,6 +1504,20 @@ class Collector:
                 self.count[f"ballons aériens : {group} : avec défenseur retenu"] += bool(e.defenders)
                 self.count[f"ballons aériens : {group} : disputés"] += getattr(e, "contested", False)
 
+    def on_aerial_duels(self, events) -> None:
+        """Duels aériens (ticket v2-realisme/15b) : nombre, gagnés par le premier arrivé, par le plus haut (hauteur
+        atteinte), et chance moyenne du plus haut."""
+        for e in events:
+            self.count["duels aériens"] += 1
+            self.count["duels aériens : gagnés par le premier arrivé"] += e.winner == e.first
+            if abs(e.first_reach_m - e.rival_reach_m) > 1e-9:
+                higher_first = e.first_reach_m > e.rival_reach_m
+                self.count["duels aériens : hauteurs différentes"] += 1
+                self.count["duels aériens : gagnés par le plus haut"] += (e.winner == e.first) == higher_first
+                self.count["duels aériens : chance du plus haut (somme)"] += (e.probability if higher_first
+                                                                              else 1.0 - e.probability)
+                self.count["duels aériens : écart de hauteur (somme, m)"] += abs(e.first_reach_m - e.rival_reach_m)
+
     def on_throw_in_causes(self, events) -> None:
         """Cause des touches (ticket v2-realisme/15a2, réserve A4 du 15a1) : le dernier événement du ballon avant la
         sortie (journal 19b), avec son précisé (relance longue, talonnade, type de remise...)."""

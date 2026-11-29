@@ -402,6 +402,7 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                 collector.on_events(trace.events)  # contrôles ratés par tranche (ticket v2-realisme/19d)
                 collector.on_throw_in_causes(trace.events)  # cause des touches (ticket v2-realisme/15a2, réserve A4)
                 collector.on_aerial_selections(getattr(trace, "aerial_selections", []))  # ticket v2-realisme/15a2
+                collector.on_aerial_duels(getattr(trace, "aerial_duels", []))  # ticket v2-realisme/15b
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
                 collector.on_receptions(trace.receptions)  # mémoire du receveur (ticket v2-realisme/08b)
                 collector.on_scans(trace.scans, trace.receptions)  # scans (ticket v2-realisme/08c)
@@ -935,6 +936,13 @@ def report(c: Collector, detail: bool = False) -> dict:
                 out[f"ballons aériens : {group} : {what} (moyenne)"] = k[f"ballons aériens : {group} : {what}"] / max(1, v)
             for what in ("receveur éligible", "avec défenseur retenu", "disputés"):
                 out[f"ballons aériens : {group} : {what} (part)"] = k[f"ballons aériens : {group} : {what}"] / max(1, v)
+    duels = k["duels aériens"]  # ticket v2-realisme/15b
+    out["duels aériens par match"] = duels / n
+    out["duels aériens : gagnés par le premier arrivé (part)"] = k["duels aériens : gagnés par le premier arrivé"] / max(1, duels)
+    unequal = k["duels aériens : hauteurs différentes"]
+    out["duels aériens : gagnés par le plus haut (part)"] = k["duels aériens : gagnés par le plus haut"] / max(1, unequal)
+    out["duels aériens : chance moyenne du plus haut"] = k["duels aériens : chance du plus haut (somme)"] / max(1, unequal)
+    out["duels aériens : écart de hauteur moyen (m)"] = k["duels aériens : écart de hauteur (somme, m)"] / max(1, unequal)
     aerial = k["réceptions aériennes mesurées"]
     out["réceptions aériennes mesurées par match"] = aerial / n
     out["réceptions aériennes : distance à l'adversaire le plus proche (m)"] = (

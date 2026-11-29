@@ -14,6 +14,8 @@
 
 **Bloque :** 15d, 15f ; 31b (ajouté le 26/11/2026, audit des combinaisons).
 
+**Repris du 15b (réserve A2 de l'expert, acceptée par le propriétaire le 28/11/2026, « A2 au 15c »)** : le receveur visé que le 15a2 juge non contesté garde son contact poitrine même quand un rival entre dans la fenêtre du duel ; poser `ball.aerial_contested = True` dans `match._wins_aerial_duel` dès qu'un rival est trouvé au premier vol, et tester qu'une réception disputée se fait de la tête.
+
 **Status:** à faire (constantes à proposer avant le code)
 
 ## Estimation

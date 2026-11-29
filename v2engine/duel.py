@@ -13,7 +13,7 @@ from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
 from v2engine.contextes import CHOIX_DEFENSIF, contextual_rating
 from v2engine.flux import ARBITRAGE, DUEL
-from v2engine.geometry import in_penalty_area
+from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 
 # Taux de BASE (tentatives par seconde de contact) auquel un adversaire à portée tente un tacle
@@ -371,3 +371,48 @@ def resolve_shoulder_duel(a: PlayerState, b: PlayerState) -> ShoulderResult:
     issue = "plus fort" if gap > 0 else "plus faible" if gap < 0 else "égalité"
     in_own_box = in_penalty_area(loser.team, loser.position)  # surface que défend le chargeur
     return ShoulderResult(winner, loser, DUEL.random() < shoulder_foul_probability(winner, in_own_box), issue)
+
+
+# Duel aérien (ticket v2-realisme/15b, constantes validées par le propriétaire le 28/11/2026). Deux joueurs de champ
+# adverses qui peuvent toucher le même ballon aérien à moins de `AERIAL_DUEL_WINDOW_S` l'un de l'autre se le disputent :
+# le gagnant le touche, le perdant le laisse passer. Chance de gagner : courbe logistique de trois écarts, bornée à
+# [10 %, 90 %] (jamais 0 ni 100 %) :
+# - hauteur atteinte (taille + détente, `portee.player_ceiling_m`, même grandeur que l'éligibilité : Jumping Reach n'est
+#   pas relu, décision du propriétaire du 28/11/2026) : 0,25 m d'écart, le reste égal -> 75 % ;
+# - placement au contact (Strength seule) : 10 points d'écart -> 55 % ;
+# - élan (vitesse vers le ballon au contact, plafonnée à 7 m/s) : 1 m/s d'écart -> 53 %.
+# Repères réels : taille et réussite aérienne corrélées à r = 0,39 seulement (K League, Kim & Kim) ; aucun pourcentage
+# tête à tête par écart de taille trouvé. Fenêtre, poids de Strength et de l'élan : non trouvé (ordres de grandeur).
+AERIAL_DUEL_WINDOW_S = 0.15
+AERIAL_DUEL_PER_M = math.log(0.75 / 0.25) / 0.25
+AERIAL_DUEL_PER_STRENGTH_POINT = math.log(0.55 / 0.45) / 10.0
+AERIAL_DUEL_PER_MPS = math.log(0.53 / 0.47)
+AERIAL_DUEL_MOMENTUM_MAX_MPS = 7.0
+AERIAL_DUEL_MIN_PROB, AERIAL_DUEL_MAX_PROB = 0.10, 0.90
+
+
+def aerial_momentum_mps(player: PlayerState, ball_at: Vec2) -> float:
+    """Élan du joueur au duel aérien : sa vitesse vers le point du ballon (`ball_at`), de 0 à
+    `AERIAL_DUEL_MOMENTUM_MAX_MPS` ; sous le ballon (moins de 5 cm), toute sa vitesse."""
+    to_ball = ball_at - player.position
+    distance = math.hypot(to_ball.x, to_ball.y)
+    if distance < 0.05:
+        toward = player.velocity.length()
+    else:
+        toward = (player.velocity.x * to_ball.x + player.velocity.y * to_ball.y) / distance
+    return max(0.0, min(AERIAL_DUEL_MOMENTUM_MAX_MPS, toward))
+
+
+def aerial_duel_probability(a: PlayerState, b: PlayerState, a_reach_m: float, b_reach_m: float,
+                            a_momentum_mps: float, b_momentum_mps: float) -> float:
+    """Chance que `a` gagne le duel aérien face à `b` : hauteurs atteintes (m), Strength, élans (m/s) ; symétrique,
+    `p(a, b) + p(b, a) = 1`."""
+    x = (AERIAL_DUEL_PER_M * (a_reach_m - b_reach_m)
+         + AERIAL_DUEL_PER_STRENGTH_POINT * (effective_rating(a, "Strength") - effective_rating(b, "Strength"))
+         + AERIAL_DUEL_PER_MPS * (a_momentum_mps - b_momentum_mps))
+    return max(AERIAL_DUEL_MIN_PROB, min(AERIAL_DUEL_MAX_PROB, 1.0 / (1.0 + math.exp(-x))))
+
+
+def resolve_aerial_duel(probability: float) -> bool:
+    """Tire le duel aérien (flux DUEL) : vrai si le joueur dont `probability` est la chance le gagne."""
+    return DUEL.random() < probability

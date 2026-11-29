@@ -217,6 +217,23 @@ class AerialSelectionEvent:
 
 
 @dataclass(frozen=True)
+class AerialDuelEvent:
+    """Duel aérien (ticket v2-realisme/15b) : `first` le joueur qui atteignait le ballon le premier, `rival` l'adversaire
+    qui pouvait le toucher dans la fenêtre du duel, leurs hauteurs atteintes (m), `probability` la chance de `first`,
+    `winner` le gagnant, qui touche le ballon. Mesure seule."""
+    minute: float
+    first: str
+    first_team: str
+    rival: str
+    first_reach_m: float
+    rival_reach_m: float
+    probability: float
+    winner: str
+    x: float = 0.0
+    y: float = 0.0
+
+
+@dataclass(frozen=True)
 class ScanEvent:
     """Début d'un scan, tour de tête qui rafraîchit la mémoire de perception (ticket v2-realisme/08c) : `has_ball` si le
     joueur portait le ballon."""
@@ -374,6 +391,7 @@ class MatchTrace:
     scans: list[ScanEvent] = field(default_factory=list)  # scans, un événement par début (ticket v2-realisme/08c)
     receptions: list[ReceptionEvent] = field(default_factory=list)  # contrôles et leur type (ticket v2-realisme/07c)
     aerial_selections: list[AerialSelectionEvent] = field(default_factory=list)  # ballons aériens (v2-realisme/15a2)
+    aerial_duels: list[AerialDuelEvent] = field(default_factory=list)  # duels aériens (v2-realisme/15b)
     chances: list[ChanceEvent] = field(default_factory=list)  # grosses occasions, avec ou sans tir (ticket 28c)
     reaction_delays_s: dict[str, float] = field(default_factory=dict)  # par joueur (Anticipation, ticket v2-collectif/03)
     # Minute du coup d'envoi de la 2e période (ticket v2-coach-et-gestion-de-match/07) ; None tant qu'elle n'est pas

@@ -26,7 +26,8 @@ from v2engine.ball_state import BallState, ShotFlight
 from v2engine.bloc import Bloc, build_up_pressed, builds_up
 from v2engine.danger import danger
 from v2engine.evitement import avoid_teammates
-from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDER_PUSH_M, SHOULDER_PUSH_STEPS,
+from v2engine.duel import (AERIAL_DUEL_WINDOW_S, CONTACT_MIN_CLOSING_MPS, aerial_duel_probability,
+                           aerial_momentum_mps, resolve_aerial_duel, SHOULDER_COOLDOWN_S, SHOULDER_PUSH_M, SHOULDER_PUSH_STEPS,
                            after_contact_delay_s,
                            after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
@@ -62,7 +63,7 @@ from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
                             DepthCoverRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord,
-                            AerialSelectionEvent)
+                            AerialSelectionEvent, AerialDuelEvent)
 from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
 
 # But adverse d'une équipe, par convention de ce moteur (voir `formation.initial_positions`,
@@ -636,6 +637,7 @@ def _end_aerial_selection(ball: BallState) -> None:
     """Fin de la sélection sur ballon aérien (ticket v2-realisme/15a2) : coéquipiers retenus libérés, ballon plus
     disputé. Les défenseurs retenus (`readers`) sont libérés par l'appelant."""
     ball.aerial_support, ball.aerial_contested = {}, False
+    ball.aerial_beaten = set()  # duels aériens perdus sur ce ballon (15b)
 
 
 def _select_aerial(ball: BallState, players: list[PlayerState], team: str, context: str, now_s: float) -> None:
@@ -1068,7 +1070,9 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         ball.landed = True  # premier contact au sol pendant ce pas (02c)
         if in_first_flight:  # fin de la sélection aérienne (15a2) : règle du 11g ; ses lecteurs, seuls possibles en vol
             ball.readers = {}
+            beaten = ball.aerial_beaten  # battus d'un duel aérien (15b) : jusqu'à l'instant du rebond, pas avant
             _end_aerial_selection(ball)
+            ball.aerial_beaten = beaten
     ball.z, ball.vz = height.z, height.vz
     ball.velocity = ball.velocity * height.horizontal_keep
     ball.mode = AERIEN if hauteur.is_aerial(ball.z) else SOL  # pour l'API seulement ; contacts : plafonds (03a)
@@ -1107,6 +1111,12 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             continue  # il vient de rater son contrôle : le ballon lui échappe
         if now_s < ball.unsettled_until_s.get(player.name, 0.0):
             continue  # déséquilibré après un contact perdu (ticket v2-realisme/12c) : il ne joue pas ce ballon
+        if player.name in ball.aerial_beaten and (height.first_contact_s is None or contact_s < height.first_contact_s):
+            continue  # il a perdu le duel aérien sur ce ballon (ticket v2-realisme/15b) : il le laisse passer jusqu'au sol
+        if (airborne and player.name not in ball.offside_watch
+                and not _wins_aerial_duel(player, contact_s, start, ball.position, dt, z0, vz0, height.first_contact_s,
+                                          players, ball, now_s, in_first_flight)):
+            continue  # duel aérien perdu : le ballon va à l'adversaire, à son instant de contact
         if player.name in ball.offside_watch:
             # Il touche le ballon en position de hors-jeu : coup franc indirect, même si le contrôle échoue
             # (« s'il le touche, c'est sifflé, point barre », directive du 28/10/2026).
@@ -1181,7 +1191,100 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             ball.position = clamp_to_pitch(player.position + ball.velocity.normalized() * CONTROL_RADIUS_M)
             ball.control_ban_until_s[player.name] = now_s + MISS_RETRY_S
         break
+    if height.first_contact_s is not None:
+        ball.aerial_beaten = set()  # au sol, les duels aériens perdus sont oubliés, après les contacts du pas (15b)
     return None
+
+
+def _free_to_play(player: PlayerState, ball: BallState, now_s: float) -> bool:
+    """Le joueur peut jouer ce ballon : ni écarté après un coup franc, ni après un contrôle raté, ni déséquilibré
+    (mêmes filtres que la boucle de contact de `_step_loose_ball`), ni battu dans un duel aérien sur ce ballon (15b)."""
+    return (now_s >= ball.offside_out_until.get(player.name, 0.0)
+            and now_s >= ball.control_ban_until_s.get(player.name, 0.0)
+            and now_s >= ball.unsettled_until_s.get(player.name, 0.0)
+            and player.name not in ball.aerial_beaten and player.name not in ball.offside_watch)
+
+
+def _window_shares(r0: Vec2, r1: Vec2, radius: float) -> tuple[float, float, float] | None:
+    """Entrée, sortie (parts 0 à 1 du segment relatif `r0` -> `r1`) dans le disque de rayon `radius`, et distance la
+    plus courte ; `None` si le segment n'y entre pas."""
+    seg = r1 - r0
+    a = seg.x * seg.x + seg.y * seg.y
+    if a < 1e-12:
+        return (0.0, 1.0, r0.length()) if r0.length() < radius else None
+    b = 2.0 * (r0.x * seg.x + r0.y * seg.y)
+    c = r0.x * r0.x + r0.y * r0.y - radius * radius
+    disc = b * b - 4.0 * a * c
+    if disc < 0.0:
+        return None
+    root = math.sqrt(disc)
+    entry, out = (-b - root) / (2.0 * a), (-b + root) / (2.0 * a)
+    if out < 0.0 or entry > 1.0:
+        return None
+    s = min(1.0, max(0.0, -(r0.x * seg.x + r0.y * seg.y) / a))
+    return max(0.0, entry), min(1.0, out), (r0 + seg * s).length()
+
+
+def _aerial_rival(first: PlayerState, contact_s: float, start: Vec2, end: Vec2, dt: float, z0: float, vz0: float,
+                  ground_s: float | None, players: list[PlayerState], ball: BallState,
+                  now_s: float) -> tuple[PlayerState, float, Vec2] | None:
+    """Adversaire de champ de `first` qui peut toucher le ballon aérien dans les `AERIAL_DUEL_WINDOW_S` qui suivent
+    l'instant de contact de `first` (`contact_s`, depuis le début du pas), à son plafond (`portee.player_ceiling_m`)
+    et au-dessus de ses pieds : le plus tôt arrivé (puis le plus proche, puis le nom). Ballon et joueurs prolongés en
+    ligne droite sur la fenêtre. Rend (rival, instant de son contact, point du ballon à l'instant de `first`)."""
+    ball_v = (end - start) * (1.0 / dt)
+    at = start + ball_v * contact_s
+    window_end = at + ball_v * AERIAL_DUEL_WINDOW_S
+    best = None
+    for q in players:
+        if q.team == first.team or q.poste == "GK" or not _free_to_play(q, ball, now_s):
+            continue
+        q0 = q.position - q.velocity * (dt - contact_s)  # sa place à l'instant de contact de `first`
+        shares = _window_shares(at - q0, window_end - (q0 + q.velocity * AERIAL_DUEL_WINDOW_S), _reach_radius(q, ball))
+        if shares is None:
+            continue
+        ceiling = portee.player_ceiling_m(q)
+        reach = _reach_instant(z0, vz0, ceiling, contact_s + shares[0] * AERIAL_DUEL_WINDOW_S,
+                               contact_s + shares[1] * AERIAL_DUEL_WINDOW_S, ground_s)
+        if reach is None:
+            continue
+        z = max(0.0, hauteur.height_at(z0, vz0, reach)[0])
+        if portee.player_band(q, min(z, ceiling)) == portee.PIED:
+            continue  # ballon à ses pieds : pas un duel aérien
+        key = (reach, shares[2], q.name)
+        if best is None or key < best[0]:
+            best = (key, q)
+    return None if best is None else (best[1], best[0][0], at)
+
+
+def _wins_aerial_duel(player: PlayerState, contact_s: float, start: Vec2, end: Vec2, dt: float, z0: float, vz0: float,
+                      ground_s: float | None, players: list[PlayerState], ball: BallState, now_s: float,
+                      in_first_flight: bool) -> bool:
+    """Duel aérien (ticket v2-realisme/15b) : `player`, premier à toucher le ballon en vol, joueur de champ, au-dessus de
+    ses pieds, le dispute à l'adversaire qui peut le toucher dans la fenêtre (`_aerial_rival`). Chance : hauteurs
+    atteintes, Strength, élans (`duel.aerial_duel_probability`), tirée sur le flux DUEL. Vrai s'il garde le contact
+    (pas de rival, ou duel gagné) ; perdu, il est battu sur ce ballon (`ball.aerial_beaten`) et le rival le touche à
+    son instant. Tracé (`trace.AerialDuelEvent`), sans entrée au journal des événements."""
+    if player.poste == "GK":
+        return True  # gardien : mains (03b) ; sorties aériennes au v2-attributs-restants/03a
+    ceiling = _contact_ceiling(player, ball, in_first_flight)
+    if portee.player_band(player, min(max(0.0, hauteur.height_at(z0, vz0, contact_s)[0]), ceiling)) == portee.PIED:
+        return True
+    found = _aerial_rival(player, contact_s, start, end, dt, z0, vz0, ground_s, players, ball, now_s)
+    if found is None:
+        return True
+    rival, _, at = found
+    first_reach, rival_reach = portee.player_ceiling_m(player), portee.player_ceiling_m(rival)
+    probability = aerial_duel_probability(player, rival, first_reach, rival_reach,
+                                          aerial_momentum_mps(player, at), aerial_momentum_mps(rival, at))
+    wins = resolve_aerial_duel(probability)
+    loser = rival if wins else player
+    ball.aerial_beaten.add(loser.name)
+    if ball.aerial_duel_log is not None:
+        ball.aerial_duel_log.append(AerialDuelEvent(now_s / 60.0, player.name, player.team, rival.name, first_reach,
+                                                    rival_reach, probability, (player if wins else rival).name,
+                                                    at.x, at.y))
+    return wins
 
 
 def _orient(player: PlayerState, ball_velocity: Vec2, oriented: bool) -> None:
@@ -1438,6 +1541,7 @@ def simulate_match(
     trace = MatchTrace(home=home_club.name, away=away_club.name, tick_seconds=tick_seconds * record_every)
     ball.log = EventLog(trace.events)  # journal des événements (ticket v2-realisme/19b)
     ball.aerial_log = trace.aerial_selections  # sélections sur ballon aérien (ticket v2-realisme/15a2)
+    ball.aerial_duel_log = trace.aerial_duels  # duels aériens (ticket v2-realisme/15b)
 
     memory = PerceptionMemory(players, 0.0)  # ce que chacun a vu des autres (ticket v2-realisme/08b) : décision du porteur (08d), marquage et ligne (08e)
     scans = ScanTracker()  # tours de tête qui rafraîchissent cette mémoire (ticket v2-realisme/08c)
@@ -1494,6 +1598,7 @@ def simulate_match(
             ball = BallState(position=Vec2(PITCH_LENGTH_M / 2.0, PITCH_WIDTH_M / 2.0), velocity=Vec2(0.0, 0.0))
             ball.log = EventLog(trace.events)  # le journal continue en 2e période (ticket v2-realisme/19b)
             ball.aerial_log = trace.aerial_selections
+            ball.aerial_duel_log = trace.aerial_duels
             ball.restart = kickoff("away" if first == "home" else "home", players, i * tick_seconds, dead_s=0.0)
             situations = SituationTracker(delays_s=dict(trace.reaction_delays_s))
             memory = PerceptionMemory(players, i * tick_seconds)  # tous alignés : chacun connaît la place de tous

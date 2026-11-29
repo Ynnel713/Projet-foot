@@ -122,6 +122,10 @@ class BallState:
     aerial_contested: bool = False
     # Sélections tracées (`trace.AerialSelectionEvent`), mesure seule ; None hors trace.
     aerial_log: list | None = None
+    # Duel aérien (ticket v2-realisme/15b) : joueurs qui ont perdu un duel sur ce ballon et le laissent passer, jusqu'au
+    # premier contact (sol ou joueur) ; duels tracés (`trace.AerialDuelEvent`), mesure seule, None hors trace.
+    aerial_beaten: set[str] = field(default_factory=set)
+    aerial_duel_log: list | None = None
 
     @property
     def first_drop(self) -> bool:

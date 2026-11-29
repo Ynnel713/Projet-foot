@@ -12,6 +12,8 @@
 
 **Bloque :** rien.
 
+**Repris du 15b (réserve A1 de l'expert, acceptée par le propriétaire le 28/11/2026, « A1 au 15f »)** : `AerialDuelEvent.winner` est le gagnant tiré, pas le joueur qui touche le ballon ; ajouter l'indicateur « part des duels suivis du contact du gagnant » et réviser le modèle (projection en ligne droite sur 0,15 s) si la part tombe sous environ 80 %.
+
 **Status:** à faire
 
 ## Estimation
