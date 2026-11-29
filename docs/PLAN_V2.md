@@ -53,6 +53,8 @@
 
 Rappel : passes par match 1 091 (repère 890 à 940), notées au `v2-collectif/22a` ; course du passeur après sa passe (une-deux) : `v2-realisme/31a`.
 
+23. **Fluidité de l'écran de match V2 (29/11/2026, prochain ticket de la file écran) : `v2-ecran-match/22d`** (1 h 25, confiance moyenne ; ticket `.scratch/v2-ecran-match/issues/22d-couches-du-terrain-autonomes.md`) : `V2Pitch` doit superposer lui-même ses deux SVG (fond et jeu, depuis le `22c2`) au lieu de compter sur l'appelant ; conteneur positionné interne, contrat en commentaire, test de structure ; affichage et fluidité inchangés (captures sur l'image figée, 3 passages alternés à ordre permuté contre `443e8c9`). Chaîne déjà livrée : `22` (diagnostic : banc du 02b2 biaisé, page immobile avant le 21a), `22b` (SVG du terrain en position absolue), `22c1` (coût de dessin mesuré élément par élément), `22c2` (relief sans masque, fond statique séparé : 95 et 99 % de `443e8c9`). Banc de mesure à réutiliser tel quel : `.scratch/v2-ecran-match/mesures/22-banc.sh` et `22-fps.js` (worktree par état, trace figée d'empreinte `22-trace-figee.json`, compteurs Chrome et contrôle d'animation archivés). Indépendant du moteur (`ui/` seulement) : peut avancer en parallèle de la chaîne aérienne (`v2-realisme/15a2` → `15e`).
+
 ## Décisions architecturales
 
 - Module V2 entièrement séparé du code V1 ; aucun fichier protégé modifié (D-V01).
