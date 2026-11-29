@@ -14,7 +14,7 @@
 
 **Bloque :** `10o` (sortir fort sur le receveur dos au jeu), `40`, `v2-collectif/22a` ; `04s`, `42` (ajoutés le 24/11/2026).
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `10l` (29/11/2026, décision du propriétaire du 29/11/2026, `fusion-sur-main/01b`) : ne pas implémenter ; même mécanisme que le `10l` (audit du 26/11/2026), vu du côté du receveur ; ce volet est reversé dans sa section « Ajout (fusion) ».
 
 ## Estimation
 

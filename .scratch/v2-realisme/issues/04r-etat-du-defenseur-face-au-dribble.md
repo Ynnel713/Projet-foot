@@ -16,7 +16,7 @@
 
 **Blocked by:** `04g` (premier geste), `12a`, `12b`, `07f` (livrés) ; `v2-attributs-contextes/01` et `02` (livrés).
 
-**Bloque :** `04h`, `04k`, `04l`, `04m`, `04n`, `39`, `v2-collectif/22a` ; `10o`, `21c6` (volet « défenseur battu »), `04s`, ajoutés le 24/11/2026.
+**Bloque :** `04h`, `04k`, `04l`, `04m`, `04n`, `39`, `v2-collectif/22a` ; `10o`, `21c6` (volet « défenseur battu »), `04s`, ajoutés le 24/11/2026 ; `04o` (état du défenseur lu par le retournement au contact, ajouté le 29/11/2026, fusion).
 
 **Status:** à faire (constantes à proposer avant le code)
 

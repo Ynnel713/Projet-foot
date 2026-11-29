@@ -14,9 +14,15 @@
 
 **Blocked by:** 04a (livré) ; 04i (pour la protection).
 
-**Bloque :** 04q (validation).
+**Bloque :** 04q (validation) ; `v2-collectif/22a` (ajouté le 29/11/2026, fusion).
 
 **Status:** à faire (constantes à proposer avant le code)
+
+## Ajout (fusion du 29/11/2026)
+
+Volet durée, repris du `04t` (branche, 24/11/2026, éléments du propriétaire sur les duels, point 2 « limite de la protection ») : avec la protection (`04i`), le risque croît aussi avec la **durée passée au contact sans solution** (fatigue de la protection, plafond proposé) ; un porteur protégé ne garde pas le ballon aussi longtemps qu'il le veut face à trois adversaires. Mise en garde du `04t` reprise : la gêne des autres gestes (contrôle, passe, tir) n'est changée qu'après mesure et décision du propriétaire, pour ne pas déplacer leurs calibrations (cohérent avec le périmètre ci-dessus). Facultatif A5 de la clôture `projet/tickets-duels` : compter les adversaires change la signature de la fonction de risque, et l'effet de la durée demande de mémoriser un état (confiance de l'estimation à revoir). Texte complet : `04t-pression-de-plusieurs-adversaires.md` (clos).
+
+**Estimation révisée (29/11/2026, fusion)** : 1 h 55 + 20 min (durée sous pression) = 2 h 15 ; au-delà du seuil de 2 h : découpage à examiner au lancement (adversaires supplémentaires, puis durée).
 
 ## Estimation
 

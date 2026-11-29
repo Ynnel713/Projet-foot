@@ -12,7 +12,7 @@
 
 **Bloque :** `15e` (seconds ballons disputés au sol), `42`, `v2-collectif/22a`.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `11t` (29/11/2026, décision du propriétaire du 29/11/2026, `fusion-sur-main/01b`) : ne pas implémenter ; même sujet que le `11t` (audit du 26/11/2026) ; contenu utile reversé dans sa section « Ajout (fusion) ».
 
 ## Estimation
 

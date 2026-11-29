@@ -16,11 +16,14 @@ La valeur de l'option (décision) lit ce même risque : un joueur collé à un d
 
 **Constantes à proposer avant le code :** facteur de risque par côté, effet de l'engagement du défenseur, durée de l'avantage gagné. Chiffre réel : non trouvé à ce jour (part des retournements réussis sous contact).
 
-**Blocked by:** 04i (protection), 10l (marqueur collé).
-
-**Bloque :** 04q (validation), 04n (le choix des gestes l'inclut).
+**Blocked by:** 04i (protection), 10l (marqueur collé) ; `04r` (état du défenseur, ajouté le 29/11/2026, fusion) ; `11u` (issue du retournement raté, ajouté le 29/11/2026, fusion).
+**Bloque :** 04q (validation), 04n (le choix des gestes l'inclut) ; `04s` (le choix entre les issues appelle ce risque), `v2-collectif/22a` (ajouté le 29/11/2026, fusion).
 
 **Status:** à faire (constantes à proposer avant le code)
+
+## Ajout (fusion du 29/11/2026)
+
+Repris du `04s` (branche, 24/11/2026, éléments du propriétaire sur les duels, point 1 « jeu dos au but »), recentré le 29/11/2026 sur le seul choix (`fusion-sur-main/01b`) : le risque du retournement au contact lit aussi **l'espace de chaque côté** du porteur (un côté fermé par un adversaire ou la ligne réduit la réussite de ce côté), **l'état du défenseur** tel que le décrit le `04r` (élan, appuis, orientation, distance : un défenseur lancé ou décalé se fait tourner plus souvent ; même lecture que pour le dribble, pas une seconde) et **l'équilibre du porteur** (contact perdu récent, `12c`). Raté : ballon perdu ou contré, issue commune du `11u`. Attributs : pas de contexte « pivoter au contact » (celui proposé au `04s` est abandonné) ; Strength passe par le contact existant (`11b`, `duel.contact_share`), Agility par la rotation (`07f`), sans bonus ; la Technique des gestes de retournement reste aux tickets de gestes (`04m`, ci-dessus « Hors de ce ticket »). Scène reprise du `04s` : défenseur Strength 99 contre 11, retournements réussis moins fréquents face au 99.
 
 ## Estimation
 

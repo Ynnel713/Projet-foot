@@ -31,6 +31,8 @@ La profondeur de repli est un paramètre d'équipe, lisible plus tard par le sty
 
 **Dépendance non réciproque :** 01f (livré) n'est pas modifié ; sa ligne « Bloque » ne cite pas 10m1.
 
+**Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `09k` (montée ou ligne figée sur un signal du jeu, 24/11/2026) : même ligne, déclencheur différent ; à livrer sans double réglage de la hauteur.
+
 **Status:** à faire (bloqué par la mesure préalable sur 20 matchs ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
 
 ## Estimation

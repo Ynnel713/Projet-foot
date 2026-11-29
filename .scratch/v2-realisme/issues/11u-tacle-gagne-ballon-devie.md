@@ -12,9 +12,15 @@
 
 **Blocked by:** 05d, 11d (livrés) ; 04j pour le volet glissé.
 
-**Bloque :** 04q (validation).
+**Bloque :** 04q (validation) ; `11t` (issues communes), `04s` (retournement raté : ballon contré), `04o` (issue du retournement raté), `15e`, `v2-collectif/22a` (ajouté le 29/11/2026, fusion).
 
 **Status:** à faire (constantes à proposer avant le code)
+
+## Ajout (fusion du 29/11/2026)
+
+Élargi au contenu du `11w` (branche, 24/11/2026, éléments du propriétaire sur les duels, point 3 « les issues possibles d'un duel ») : une **seule résolution des issues** pour le tacle, le duel d'épaule (`11c`) et le ballon disputé (`11t`) : **gain net** (le gagnant maîtrise et enchaîne ; la part de possession propre selon Tackling, ci-dessus, en est le cas du tacle) ; **ballon contré** (le contact touche le ballon sans le maîtriser ; il part libre selon la déviation du `05d` et devient un second ballon, `15e`) ; **perte** (le porteur garde le ballon mais recule ou perd sa course, contact perdu du `12c`) ; **faute** (règles existantes, `match._foul`, gravité `21b`). La part de chaque issue vient de l'écart de qualité déjà calculé par chaque duel (net pour un écart large, contré pour un écart serré), sans changer la chance de gagner le duel. Le ballon qui échappe au porteur sans duel (`11n`, Balance) reste distinct : pas de double comptage. Facultatif A4 de la clôture `projet/tickets-duels` : le critère « même graine, même gagnant » ne vaut que duel par duel, en scène ; tirer l'issue sur un flux séparé pour le tenir sur un match. Mot « perte » : « duel perdu, le porteur conserve » (facultatif A3). Texte complet : `11w-issues-du-duel.md` (clos).
+
+**Estimation révisée (29/11/2026, fusion)** : 1 h 40 + 40 min (trois duels au lieu du tacle seul, issue « perte », flux séparé) = 2 h 20 ; au-delà du seuil de 2 h : découpage à examiner au lancement (tacle d'abord, puis duel d'épaule et ballon disputé).
 
 ## Estimation
 

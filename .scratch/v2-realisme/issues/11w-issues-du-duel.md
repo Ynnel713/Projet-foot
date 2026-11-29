@@ -17,7 +17,7 @@ La part de chaque issue est tirée de l'écart de qualité (le gagnant net d'un 
 
 **Bloque :** `11v`, `04s` (retournement raté), `15e`, `42`, `v2-collectif/22a`.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `11u` (29/11/2026, décision du propriétaire du 29/11/2026, `fusion-sur-main/01b`) : ne pas implémenter ; même sujet que le `11u` (audit du 26/11/2026), plus large : le `11u` est élargi aux trois duels dans sa section « Ajout (fusion) ».
 
 ## Estimation
 

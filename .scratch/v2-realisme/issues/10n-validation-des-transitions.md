@@ -31,6 +31,8 @@ Le rapport, sur cette série, reprend aussi les indicateurs existants (repli, pe
 
 **Dépendance non réciproque :** 01e (livré) n'est pas modifié ; sa ligne « Bloque » ne cite pas 10n.
 
+**Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `41` (métriques défensives de match, buts concédés par origine) : même définition de la contre-attaque.
+
 **Status:** à faire
 
 ## Estimation

@@ -11,11 +11,17 @@
 
 **Attributs :** aucun.
 
-**Blocked by:** 04i, 04o, 04p, 10l, 11t, 11u (et 11n pour le volet Balance).
+**Blocked by:** 04i, 04o, 04p, 10l, 11t, 11u (et 11n pour le volet Balance) ; `04s` (issues dos au but) (ajouté le 29/11/2026, fusion).
 
 **Bloque :** `v2-collectif/22a` (calibration des duels).
 
 **Status:** à faire (cibles chiffrées à proposer au propriétaire avant le code)
+
+## Ajout (fusion du 29/11/2026)
+
+Repris du `42` (branche, 24/11/2026, éléments du propriétaire sur les duels, points 4 et 5) : mesurer aussi les **réceptions dos au but et leurs issues** (remise, retournement, conservation, jeu vers un côté, choix du `04s`) ; piège « aimant » : le tirage de dépossession du `04a` (perte sans geste défensif tracé) est mesuré à part ; scènes fixes en plus de la série. Texte complet : `42-validation-des-duels-et-du-jeu-dos-au-but.md` (clos).
+
+**Estimation révisée (29/11/2026, fusion)** : 1 h 55 + 15 min (issues dos au but, tirage de dépossession) = 2 h 10 ; seuil de 2 h dépassé de peu, découpage non nécessaire a priori (banc seulement).
 
 ## Estimation
 

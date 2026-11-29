@@ -14,7 +14,7 @@
 
 **Blocked by:** `04s`, `04t`, `11v`, `11w` ; `04i`, `10p` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien (écarts signalés en tickets séparés).
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `04q` (29/11/2026, décision du propriétaire du 29/11/2026, `fusion-sur-main/01b`) : ne pas implémenter ; même validation que le `04q` (audit du 26/11/2026) ; ses mesures en plus sont reversées dans sa section « Ajout (fusion) ».
 
 ## Estimation
 

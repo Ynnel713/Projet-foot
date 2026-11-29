@@ -16,6 +16,8 @@
 
 **Bloque :** `10j`, `40`, `41`, `v2-collectif/22a`.
 
+**Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `10m1` (hauteur de repli à la perte et remontée de la ligne, audit du 26/11/2026) : déclencheur différent (perte du ballon), même ligne ; à livrer sans double réglage de la hauteur.
+
 **Status:** à faire (constantes à proposer avant le code)
 
 ## Estimation

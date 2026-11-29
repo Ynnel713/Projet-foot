@@ -16,9 +16,15 @@ Le choix dépend de ce qu'il perçoit (08b) : distance et vitesse de la passe, z
 
 **Blocked by:** 07c, 08b, `v2-attributs-contextes/04a` (livrés).
 
-**Bloque :** 04o (retournement au contact), 04q (validation).
+**Bloque :** 04o (retournement au contact), 04q (validation) ; `10o` (sortir fort sur le receveur dos au jeu), `04s`, `40`, `v2-collectif/22a` (ajouté le 29/11/2026, fusion) ; `04i` (volet « dès la réception », déjà déclaré par le `04i` ; réciprocité rétablie le 29/11/2026).
 
 **Status:** à faire (constantes à proposer avant le code)
+
+## Ajout (fusion du 29/11/2026)
+
+Volet receveur, repris du `10p` (branche, 24/11/2026, éléments du propriétaire sur la défense et les duels) : un receveur qui a un adversaire au contact dans son dos (à moins d'une distance proposée, côté but) ne peut pas s'ouvrir vers le but avant la réception : il reçoit dos au jeu (`07c`, durée du `07d`) et ne se retourne ensuite qu'en éliminant (gestes du dribble, retournement du `04o`) ou en remise (choix du `04s`) ; le marqueur peut aller au contact au moment du contrôle (duel d'épaule du `11c`, Strength) ou couper la passe s'il la lit (`anticipation.pass_readers`, existant). Deux défenseurs différents (point 1 du 24/11) : celui qui pousse fort dans le dos et celui qui contourne ou anticipe ; le receveur qui a scanné (`08c`) sait lequel il a dans le dos. L'effet de la note vient de la distance de marquage existante (un bon marqueur est collé plus souvent), sans courbe nouvelle. L'issue du contact côté porteur relève du `04i` quand il est livré (renvoi, pas une dépendance : le `04i` attend déjà le `10l`). Texte complet : `10p-marqueur-colle-empecher-de-se-retourner.md` (clos).
+
+**Estimation révisée (29/11/2026, fusion)** : 2 h 05 + 20 min (volet receveur) = 2 h 25 ; au-delà du seuil de 2 h : découpage à examiner au lancement (conduite du défenseur, puis contrainte du receveur).
 
 ## Estimation
 

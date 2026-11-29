@@ -14,11 +14,15 @@ Les chances dépendent de l'**avance à l'arrivée**, de l'**élan** (vitesse ve
 
 **Constantes à proposer avant le code :** fenêtre de simultanéité, poids de l'avance, de l'élan et de l'équilibre, partage gain / contré / faute. Chiffre réel : part des duels au sol qui finissent en ballon libre, à sourcer, sinon « non trouvé ».
 
-**Blocked by:** 05d, 11c, 12c, 21c1 (livrés ou à vérifier) ; `11l` (chasseur désigné stable, pour qu'un seul joueur par équipe arrive).
+**Blocked by:** 05d, 11c, 12c, 21c1 (livrés ou à vérifier) ; `11l` (chasseur désigné stable, pour qu'un seul joueur par équipe arrive) ; `11u` (issues communes des duels) (ajouté le 29/11/2026, fusion).
 
-**Bloque :** 04q (validation) ; `v2-collectif/22a` (volume de duels et de fautes).
+**Bloque :** 04q (validation) ; `v2-collectif/22a` (volume de duels et de fautes) ; `15e` (seconds ballons disputés au sol) (ajouté le 29/11/2026, fusion).
 
 **Status:** à faire (constantes à proposer avant le code)
+
+## Ajout (fusion du 29/11/2026)
+
+Repris du `11v` (branche, 24/11/2026, éléments du propriétaire sur les duels, points 3 et 5), fusionné ici : les issues du duel sont celles, communes, du `11u` élargi (gain net, ballon contré, perte, faute), plus de partage propre au `11t` ; le joueur vif gagne en arrivant le premier (physique : Acceleration, Agility, Anticipation qui a lancé sa course plus tôt, `11g`), sans bonus de plus, le joueur lourd gagne au contact ; l'équilibre se lit sur le contact perdu récent (`12c`). Bravery : réserve A1 de l'expert à la clôture `projet/tickets-duels` (24/11/2026, acceptée par le propriétaire : « J'accepte ») : poser la frontière avec Aggression avant les constantes ; Bravery = ne pas retirer la jambe une fois le duel engagé (rayon « le bas retire la jambe ») ; Aggression = décider d'aller au duel, et la faute ; Bravery est un contexte de plus (déjà prévue pour l'aérien `15b` et les blessures `09b`), pas le second. Scènes reprises : deux joueurs face à face sur un ballon arrêté à 0,1 s d'écart (duel, pas de prise automatique du premier) ; l'un lancé, l'autre à l'arrêt (le lancé gagne plus souvent) ; Strength 99 contre 11 à élan égal ; joueur venant de perdre un contact, désavantagé. Texte complet : `11v-ballon-dispute-a-l-arrivee.md` (clos).
 
 ## Estimation
 

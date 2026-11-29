@@ -7,12 +7,12 @@
 **What to build:**
 - **Fermer l'intérieur** : hors ligne de passe ou de tir plus dangereuse à fermer, le presseur se place côté axe et but, de façon à pousser le porteur vers la touche ou la zone la moins dangereuse (même monnaie que `danger.py`) ; pied faible du porteur : volet fait seulement quand `v2-attributs-restants/04a` est livré.
 - **Temporiser** : porteur lancé face à lui, sans soutien défensif à portée, le presseur recule en gardant sa distance d'arrêt (pas de duel), jusqu'à l'arrivée d'un partenaire ou jusqu'à une zone où le danger impose d'engager (surface, dernier défenseur : urgence du `11h`).
-- **Sortir fort** : porteur qui reçoit dos au jeu ou contrôle mal (ballon loin du pied, `04e`, `26a`), le presseur engage tout de suite (lien `10p`).
+- **Sortir fort** : porteur qui reçoit dos au jeu ou contrôle mal (ballon loin du pied, `04e`, `26a`), le presseur engage tout de suite (lien `10l`).
 - **Ne pas plonger** : le tacle sur une feinte ou un geste reste réglé par le « choix défensif » (`v2-attributs-contextes/04a`) et la lecture du `04r` ; rien de nouveau ici.
 
 **Attributs (ADR 0002) :** aucun nouveau : distance par Aggression (existant) ; engager ou attendre par le contexte « choix défensif » existant, étendu au presseur sans ballon disputé (à valider : réintroduit le volet abandonné au `v2-attributs-contextes/04a`, décision explicite du propriétaire avant le code). Pas de double comptage avec le `04r` (état du défenseur battu).
 
-**Blocked by:** `v2-collectif/08`, `10k`, `v2-attributs-contextes/04a` (livrés) ; `04r` (lecture du défenseur face au dribble) ; `10p` (volet « sortir fort » sur le receveur dos au jeu).
+**Blocked by:** `v2-collectif/08`, `10k`, `v2-attributs-contextes/04a` (livrés) ; `04r` (lecture du défenseur face au dribble) ; `10l` (volet « sortir fort » sur le receveur dos au jeu).
 
 **Bloque :** `40`, `v2-collectif/22a`.
 

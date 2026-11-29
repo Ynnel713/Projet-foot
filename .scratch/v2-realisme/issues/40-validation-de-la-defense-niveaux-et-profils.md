@@ -12,7 +12,7 @@
 
 **Attributs :** aucun (mesure).
 
-**Blocked by:** `10j` ; `08g`, `09k`, `10o`, `10p` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien (écarts signalés en tickets séparés).
+**Blocked by:** `10j` ; `08g`, `09k`, `10o`, `10l` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien (écarts signalés en tickets séparés).
 
 **Status:** à faire (constantes à proposer avant le code)
 

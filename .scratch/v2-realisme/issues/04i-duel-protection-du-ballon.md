@@ -8,7 +8,7 @@
 
 **Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur la technique, point 1 « prise de balle sous pression, dos au jeu » et point 2 « dribble de conservation »).** Deux cas s'ajoutent à la protection en conduite : (1) **dès la réception** : un receveur pressé dans le dos met le corps entre le presseur et le ballon au premier contact (Strength pour tenir le contact) ; la direction de sa touche relève du seul `36` (pas de second choix de direction ici) ; (2) **conservation de côté** : sous pression sans solution, le porteur garde le ballon dans un petit périmètre (distance du ballon au pied courte, `04e`), en attendant un soutien (`25c`) ou le bon moment (tempo, `34`). Les bras et la hanche restent légaux tant que le contact irrégulier (`21c5`) ne les sanctionne pas.
 
-**Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur les duels et le jeu de corps, point 2 « protection de balle »).** La protection garde le ballon du côté opposé à l'adversaire, à une distance du pied ni collée ni trop longue (`04e`), et le porteur pivote par petits pas pour garder l'adversaire derrière lui plutôt que de rester figé (déplacement court, cible qui tourne autour du ballon). Ancrage à l'impact : Strength tient le contact ; Balance joue après un contact perdu (`12c`), sans double comptage. Limite : avec un deuxième adversaire ou une protection qui dure sans solution, le risque croît (`04t`) ; le retournement au contact et le choix entre remise, retournement, conservation et jeu vers un côté sont au `04s`.
+**Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur les duels et le jeu de corps, point 2 « protection de balle »).** La protection garde le ballon du côté opposé à l'adversaire, à une distance du pied ni collée ni trop longue (`04e`), et le porteur pivote par petits pas pour garder l'adversaire derrière lui plutôt que de rester figé (déplacement court, cible qui tourne autour du ballon). Ancrage à l'impact : Strength tient le contact ; Balance joue après un contact perdu (`12c`), sans double comptage. Limite : avec un deuxième adversaire ou une protection qui dure sans solution, le risque croît (`04p`) ; le retournement au contact et le choix entre remise, retournement, conservation et jeu vers un côté sont au `04s`.
 
 **Attributs :** Strength (tenue du contact)
 
@@ -16,7 +16,7 @@
 
 **Blocked by:** 04a (Conduite : même risque de perte à l'évaluation et à la résolution); 04e (distance du ballon au pied, volet conservation, ajouté le 24/11/2026); 07c (Réception de face, de profil ou dos au jeu); 11b (Collision asymétrique : Strength) ; volet « dès la réception » du complément du 26/11/2026 : 10l (marqueur collé).
 
-**Bloque :** 21c (ajouté le 10/11/2026, audit de la roadmap) ; 04o, 04p, 04q (ajoutés le 26/11/2026, audit duels et dos au but) ; `10p` (ajouté le 24/11/2026) ; `04s`, `04t`, `42` (ajoutés le 24/11/2026, éléments sur les duels ; renumérotés à la fusion, `fusion-sur-main/01a`).
+**Bloque :** 21c (ajouté le 10/11/2026, audit de la roadmap) ; 04o, 04p, 04q (ajoutés le 26/11/2026, audit duels et dos au but) ; `04s` (ajouté le 24/11/2026, éléments sur les duels ; les trois autres tickets de cette liste du 24/11 ont été fusionnés le 29/11/2026 dans des tickets déjà cités ici, voir `fusion-sur-main/01b`).
 
 **Status:** à faire (constantes à proposer avant le code)
 

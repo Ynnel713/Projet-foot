@@ -10,6 +10,8 @@
 
 **Blocked by:** `10j` ; `09k` (volet hors-jeux, si livré) ; `v2-attributs-restants/09a` (volet cartons, si livré). La mesure peut tourner avant sur ce qui existe. **Bloque :** rien.
 
+**Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `10n` (validation des transitions) : une seule définition de la contre-attaque (récupération sur l'adversaire, conclusion dans les 15 s), dans `scripts/v2_indicators.py`, écrite par le premier livré (règle du `10n`).
+
 **Status:** à faire (constantes à proposer avant le code)
 
 ## Estimation

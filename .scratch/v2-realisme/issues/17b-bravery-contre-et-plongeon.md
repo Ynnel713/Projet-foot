@@ -8,11 +8,13 @@
 
 **Attributs :** Bravery
 
-**Ajout du 24/11/2026 (éléments du propriétaire sur les duels, point 3 « courage »).** Bravery a un second contexte prévu au `11v` (ballon disputé au contact) ; les deux contextes sont déclarés au registre, avec des poids distincts.
+**Ajout du 24/11/2026 (éléments du propriétaire sur les duels, point 3 « courage »).** Bravery a un contexte de plus prévu au `11t` (ballon disputé au contact ; frontière avec Aggression posée dans son « Ajout (fusion) ») ; chaque contexte est déclaré au registre, avec des poids distincts.
 
 **Blocked by:** 05c (Contre : le défenseur touche réellement le tir); 03e (Gardien : fermer l'angle dans un face-à-face).
 
-**Bloque :** rien (le `11v` déclare le second contexte de Bravery sans attendre ce ticket).
+**Bloque :** rien.
+
+Le ticket du ballon disputé (`11t`) déclare son contexte de Bravery sans attendre ce ticket.
 
 **Status:** à faire (constantes à proposer avant le code)
 
