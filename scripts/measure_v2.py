@@ -404,6 +404,8 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                 collector.on_aerial_selections(getattr(trace, "aerial_selections", []))  # ticket v2-realisme/15a2
                 collector.on_aerial_duels(getattr(trace, "aerial_duels", []))  # ticket v2-realisme/15b
                 collector.on_headers(getattr(trace, "headers", []))  # ticket v2-realisme/15c
+                collector.on_second_balls(getattr(trace, "aerial_duels", []), trace.receptions,
+                                          getattr(trace, "aerial_selections", []))  # ticket v2-realisme/15e
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
                 collector.on_receptions(trace.receptions)  # mémoire du receveur (ticket v2-realisme/08b)
                 collector.on_scans(trace.scans, trace.receptions)  # scans (ticket v2-realisme/08c)
@@ -946,8 +948,12 @@ def report(c: Collector, detail: bool = False) -> dict:
     out["duels aériens : écart de hauteur moyen (m)"] = k["duels aériens : écart de hauteur (somme, m)"] / max(1, unequal)
     headers = k["têtes jouées"]  # ticket v2-realisme/15c
     out["têtes jouées par match"] = headers / n
-    for kind in ("tête au but", "remise de la tête", "dégagement de la tête"):
+    for kind in ("tête au but", "remise de la tête", "dégagement de la tête", "tête déviée dans le duel"):
         out[f"têtes jouées : {kind} (part)"] = k[f"têtes jouées : {kind}"] / max(1, headers)
+    duels_2 = k["seconds ballons : duels"]  # ticket v2-realisme/15e
+    out["seconds ballons : joueurs envoyés par match"] = k["seconds ballons : joueurs envoyés"] / n
+    for who in ("équipe du gagnant", "équipe du perdant", "personne", "par un joueur envoyé"):
+        out[f"seconds ballons : {who} (part des duels)"] = k[f"seconds ballons : {who}"] / max(1, duels_2)
     head_shots = k["têtes au but"]
     out["têtes au but par match"] = head_shots / n
     out["têtes au but : cadrées (part)"] = k["têtes au but : cadrées"] / max(1, head_shots)

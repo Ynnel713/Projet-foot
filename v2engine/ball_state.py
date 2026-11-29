@@ -127,6 +127,11 @@ class BallState:
     # premier contact (sol ou joueur) ; duels tracés (`trace.AerialDuelEvent`), mesure seule, None hors trace.
     aerial_beaten: set[str] = field(default_factory=set)
     aerial_duel_log: list | None = None
+    # Seconds ballons (ticket v2-realisme/15e) : joueur de chaque équipe envoyé vers la zone de retombée probable, et ce
+    # point ; tenu comme la sélection, jusqu'au premier contact. Chance du dernier duel aérien tranché sur ce ballon (premier
+    # arrivé), pour la déviation du duel ; None sans duel.
+    second_ball: dict[str, Vec2] = field(default_factory=dict)
+    aerial_duel_probability: float | None = None
     header_log: list | None = None  # têtes jouées (`trace.HeaderEvent`, ticket v2-realisme/15c), mesure seule
 
     @property

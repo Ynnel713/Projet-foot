@@ -214,6 +214,7 @@ class AerialSelectionEvent:
     attackers: tuple[tuple[str, float], ...]
     defenders: tuple[tuple[str, float], ...]
     contested: bool = False  # ballon disputé : un défenseur retenu y arrive au plus tard avec le receveur
+    second_ball: tuple[str, ...] = ()  # joueurs envoyés au second ballon (ticket v2-realisme/15e)
 
 
 @dataclass(frozen=True)

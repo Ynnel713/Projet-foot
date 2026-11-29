@@ -416,3 +416,22 @@ def aerial_duel_probability(a: PlayerState, b: PlayerState, a_reach_m: float, b_
 def resolve_aerial_duel(probability: float) -> bool:
     """Tire le duel aérien (flux DUEL) : vrai si le joueur dont `probability` est la chance le gagne."""
     return DUEL.random() < probability
+
+
+# Tête déviée dans le duel (ticket v2-realisme/15e, recommandation du 29/11/2026, validée par délégation du propriétaire) :
+# deux têtes au contact, le gagnant ne joue pas toujours un ballon propre ; il est dévié (`possession.deflect`, 05d) avec
+# la chance `AERIAL_DEFLECTION_MAX` x serrage, serrage = 1 - |2p - 1| (p la chance de gain du premier arrivé) : 50 % sur
+# un duel à 50/50, 25 % à 75/25, 10 % à 90/10. Heading n'y entre pas (anti double comptage : sa qualité joue sur la tête
+# jouée, 15c). Part réelle des duels aériens qui finissent en ballon dévié : non trouvée.
+AERIAL_DEFLECTION_MAX = 0.5
+
+
+def aerial_deflection_probability(probability: float) -> float:
+    """Chance que le gagnant d'un duel aérien dont la chance du premier arrivé était `probability` dévie le ballon."""
+    return AERIAL_DEFLECTION_MAX * (1.0 - abs(2.0 * probability - 1.0))
+
+
+def deflected_in_duel(probability: float) -> bool:
+    """Tire la déviation du ballon dans le duel (flux DUEL)."""
+    return DUEL.random() < aerial_deflection_probability(probability)
+

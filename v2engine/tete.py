@@ -32,6 +32,7 @@ from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_ar
 from v2engine.movement import PlayerState
 
 TETE_AU_BUT, REMISE, DEGAGEMENT = "tête au but", "remise de la tête", "dégagement de la tête"
+DEVIEE = "tête déviée dans le duel"  # ballon dévié au contact des deux têtes (ticket v2-realisme/15e)
 
 HEADER_SPEED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 19.0), (55.0, 22.0), (99.0, 25.0))  # m/s
 HEADER_DIRECTION_SIGMA_POINTS: tuple[tuple[float, float], ...] = ((11.0, 20.0), (55.0, 12.0), (99.0, 5.0))  # degrés

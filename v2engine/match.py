@@ -21,18 +21,19 @@ from v2engine.condition import effective_rating, intrinsic_rating
 from v2engine.trace import (ARRET, BUT, CONTRE, CONTROLE_RATE, DUEL_EPAULE, FAUTE, HORS_JEU, PASSE, PERTE, REMISE,
                             TOUCHE_LONGUE, EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
-from v2engine.anticipation import ARRIVAL_EPSILON_S, aerial_selection, pass_readers, reaction_delay_s
+from v2engine.anticipation import (ARRIVAL_EPSILON_S, aerial_selection, pass_readers, reaction_delay_s,
+                                   second_ball_player, second_ball_point)
 from v2engine.ball_state import BallState, ShotFlight
 from v2engine.bloc import Bloc, build_up_pressed, builds_up
 from v2engine.danger import danger
 from v2engine.evitement import avoid_teammates
-from v2engine.duel import (AERIAL_DUEL_WINDOW_S, CONTACT_MIN_CLOSING_MPS, aerial_duel_probability,
+from v2engine.duel import (AERIAL_DUEL_WINDOW_S, CONTACT_MIN_CLOSING_MPS, aerial_duel_probability, deflected_in_duel,
                            aerial_momentum_mps, resolve_aerial_duel, SHOULDER_COOLDOWN_S, SHOULDER_PUSH_M, SHOULDER_PUSH_STEPS,
                            after_contact_delay_s,
                            after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
                            best_placed_tackler)
-from v2engine.flux import ARBITRAGE, PASSE as PASSE_FLUX, PERCEPTION, TIR, seed_streams
+from v2engine.flux import ARBITRAGE, DUEL as DUEL_FLUX, PASSE as PASSE_FLUX, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, step
@@ -47,7 +48,7 @@ from v2engine.defense import (COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE
                               own_goal)
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
-from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
+from v2engine.possession import (BALL_STOPPED_MPS, DEFLECTION_RESTITUTION, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
                                  missed_control_velocity, pass_success_probability, pass_velocity, PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s, IDEAL_ARRIVAL_MPS)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
@@ -64,7 +65,7 @@ from v2engine.transition import TransitionPlay
 from v2engine.trace import (BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
                             DepthCoverRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord,
                             AerialSelectionEvent, AerialDuelEvent, HeaderEvent)
-from v2engine.tete import (TETE_AU_BUT, choose_header, clearance_direction, clearance_distance_m,
+from v2engine.tete import (DEVIEE, TETE_AU_BUT, choose_header, clearance_direction, clearance_distance_m,
                            header_direction_sigma_rad, header_speed_mps, turned)
 from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
 
@@ -640,6 +641,7 @@ def _end_aerial_selection(ball: BallState) -> None:
     disputé. Les défenseurs retenus (`readers`) sont libérés par l'appelant."""
     ball.aerial_support, ball.aerial_contested = {}, False
     ball.aerial_beaten = set()  # duels aériens perdus sur ce ballon (15b)
+    ball.second_ball, ball.aerial_duel_probability = {}, None  # seconds ballons, dernier duel (15e)
 
 
 def _select_aerial(ball: BallState, players: list[PlayerState], team: str, context: str, now_s: float) -> None:
@@ -658,11 +660,22 @@ def _select_aerial(ball: BallState, players: list[PlayerState], team: str, conte
     # près) ; receveur non éligible : dès qu'un défenseur est retenu (décision du propriétaire du 28/11/2026)
     own = next((margin for name, _, margin in mates if name == ball.receiver), None)
     ball.aerial_contested = any(own is None or margin >= own - ARRIVAL_EPSILON_S for _, _, margin in rivals)
+    # seconds ballons (ticket v2-realisme/15e) : les deux équipes attaquent ce ballon ; chacune envoie un joueur non
+    # retenu vers la zone de retombée probable, en deçà du point du duel (milieu des deux premiers points d'attaque)
+    ball.second_ball = {}
+    if mates and rivals:
+        duel_at = (mates[0][1] + rivals[0][1]) * 0.5
+        point = second_ball_point(duel_at, ball.velocity)
+        taken = {name for name, _, _ in mates} | {name for name, _, _ in rivals} | {ball.receiver, ball.released_by}
+        for side in (team, other):
+            name = second_ball_player(players, side, point, taken)
+            if name is not None:
+                ball.second_ball[name] = point
     if ball.aerial_log is not None:
         ball.aerial_log.append(AerialSelectionEvent(
             now_s / 60.0, team, context, ball.receiver, any(name == ball.receiver for name, _, _ in mates),
             tuple((name, margin) for name, _, margin in mates), tuple((name, margin) for name, _, margin in rivals),
-            ball.aerial_contested))
+            ball.aerial_contested, tuple(ball.second_ball)))
 
 
 def _launch_aerial(ball: BallState, distance_m: float) -> None:
@@ -1090,8 +1103,9 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         if in_first_flight:  # fin de la sélection aérienne (15a2) : règle du 11g ; ses lecteurs, seuls possibles en vol
             ball.readers = {}
             beaten = ball.aerial_beaten  # battus d'un duel aérien (15b) : jusqu'à l'instant du rebond, pas avant
+            duel_chance = ball.aerial_duel_probability  # chance du duel tranché, pour sa déviation (15e)
             _end_aerial_selection(ball)
-            ball.aerial_beaten = beaten
+            ball.aerial_beaten, ball.aerial_duel_probability = beaten, duel_chance
     ball.z, ball.vz = height.z, height.vz
     ball.velocity = ball.velocity * height.horizontal_keep
     ball.mode = AERIEN if hauteur.is_aerial(ball.z) else SOL  # pour l'API seulement ; contacts : plafonds (03a)
@@ -1142,7 +1156,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         if player.name in ball.aerial_beaten and (height.first_contact_s is None or contact_s < height.first_contact_s):
             continue  # il a perdu le duel aérien sur ce ballon (ticket v2-realisme/15b) : il le laisse passer jusqu'au sol
         disputed = False  # un duel aérien a eu lieu sur ce contact (15b) : le gagnant joue de la tête (15c)
-        beaten = frozenset()
+        beaten, duel_chance = frozenset(), None
         if airborne and player.name not in ball.offside_watch:
             keeps, disputed = _wins_aerial_duel(player, contact_s, start, ball.position, dt, z0, vz0,
                                                 height.first_contact_s, players, ball, now_s, in_first_flight)
@@ -1150,6 +1164,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 continue  # duel aérien perdu : le ballon va à l'adversaire, à son instant de contact
             disputed = disputed or bool(ball.aerial_beaten)  # gagnant d'un duel tranché plus tôt sur ce ballon
             beaten = frozenset(ball.aerial_beaten)  # lu avant `_ground`, qui oublie les battus
+            duel_chance = ball.aerial_duel_probability  # lu avant `_ground` (15e)
         if player.name in ball.offside_watch:
             # Il touche le ballon en position de hors-jeu : coup franc indirect, même si le contrôle échoue
             # (« s'il le touche, c'est sifflé, point barre », directive du 28/10/2026).
@@ -1183,8 +1198,14 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         ball.released_by = None  # quelqu'un d'autre a touché le ballon : le passeur peut de nouveau le jouer
         _clear_offside(ball)
         if disputed and band == portee.TETE:
-            # duel aérien gagné de la tête (ticket v2-realisme/15c) : pas de contrôle, le ballon est joué aussitôt
-            _play_header(ball, player, players, now_s, received, fouls, shots, memory, beaten)
+            # duel aérien gagné de la tête (ticket v2-realisme/15c) : pas de contrôle, le ballon est joué aussitôt ; duel
+            # serré : il peut n'être que dévié au contact des deux têtes (ticket v2-realisme/15e)
+            if duel_chance is not None and deflected_in_duel(duel_chance):
+                at = start + (ball.position - start) * (contact_s / dt) if dt > 0.0 else ball.position
+                z_at, vz_at = hauteur.height_at(z0, vz0, contact_s)
+                _deflect_in_duel(ball, player, at, max(0.0, z_at), vz_at, now_s)
+            else:
+                _play_header(ball, player, players, now_s, received, fouls, shots, memory, beaten)
             break
         if attempt_control(player, ball.velocity, opponents):
             # jeu à une touche (ticket v2-collectif/31a) : passe au sol qui lui est destinée, joueur de champ ; il décide
@@ -1317,6 +1338,7 @@ def _wins_aerial_duel(player: PlayerState, contact_s: float, start: Vec2, end: V
     probability = aerial_duel_probability(player, rival, first_reach, rival_reach,
                                           aerial_momentum_mps(player, at), aerial_momentum_mps(rival, at))
     wins = resolve_aerial_duel(probability)
+    ball.aerial_duel_probability = probability  # pour la déviation du duel (15e)
     loser = rival if wins else player
     ball.aerial_beaten.add(loser.name)
     if ball.aerial_duel_log is not None:
@@ -1324,6 +1346,25 @@ def _wins_aerial_duel(player: PlayerState, contact_s: float, start: Vec2, end: V
                                                     rival_reach, probability, (player if wins else rival).name,
                                                     at.x, at.y))
     return wins, True
+
+
+def _deflect_in_duel(ball: BallState, player: PlayerState, at: Vec2, z_at: float, vz_in: float, now_s: float) -> None:
+    """Tête déviée dans le duel (ticket v2-realisme/15e) : le ballon, arrivé à `at` avec sa vitesse horizontale et la
+    vitesse verticale `vz_in`, touche la tête du gagnant sans être joué ; déviation physique du 05d (`possession.deflect`,
+    corps de rayon `CONTROL_RADIUS_M` centré sur le joueur, flux DUEL), vitesse verticale renvoyée vers le haut avec la
+    même restitution, depuis la hauteur du contact `z_at` (réserve A1 de l'expert : pas du sol) ; ballon libre, que le
+    dévieur ne rejoue pas aussitôt. Tracé comme une tête (`HeaderEvent`), au
+    journal comme un contrôle raté (le ballon lui échappe)."""
+    ball.velocity = deflect(ball.velocity, at, player.position, CONTROL_RADIUS_M, DUEL_FLUX)
+    ball.position = clamp_to_pitch(player.position + ball.velocity.normalized() * CONTROL_RADIUS_M)
+    ball.z, ball.vz = z_at, DEFLECTION_RESTITUTION * abs(vz_in)  # repart de la tête, vers le haut
+    ball.holder, ball.receiver, ball.readers, ball.pass_from = None, None, {}, None
+    ball.last_toucher = player.name
+    ball.control_ban_until_s[player.name] = now_s + MISS_RETRY_S
+    _log(ball, now_s, CONTROLE_RATE, player.team, player.name, DEVIEE)
+    if ball.header_log is not None:
+        ball.header_log.append(HeaderEvent(now_s / 60.0, player.team, player.name, DEVIEE, None, ball.velocity.length(),
+                                           player.position.x, player.position.y))
 
 
 @dataclass(frozen=True)

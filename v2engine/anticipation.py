@@ -182,3 +182,37 @@ def receiving_point(player: PlayerState, ball) -> Vec2:
             else player_body_ceiling_m(player)
         return aerial_attack_point(player, ball.position, ball.velocity, ball.z, ball.vz, ceiling)
     return meeting_point(player, ball.position, ball.velocity)
+
+
+# Seconds ballons (ticket v2-realisme/15e, recommandation du 29/11/2026, validée par délégation du propriétaire : « Considère
+# que je valide automatiquement toutes tes recommandations ») : au lancement d'un ballon aérien que les deux équipes
+# attaquent (15a2), chacune envoie son joueur de champ le plus proche qui n'est ni retenu, ni receveur, ni passeur, ni
+# gardien, à `SECOND_BALL_MAX_RUN_M` au plus, vers la zone de retombée probable : `SECOND_BALL_BACK_M` en deçà du point du
+# duel, côté passeur (la tête du défenseur, le plus souvent gagnant, renvoie le ballon d'où il vient ; la remise de
+# l'attaquant passe par la sélection aérienne suivante). Distance réelle de retombée d'un second ballon : non trouvée
+# (consigne d'entraînement courante : milieux à 8 à 12 m du duel, ordre de grandeur).
+SECOND_BALL_BACK_M = 10.0
+SECOND_BALL_MAX_RUN_M = 25.0
+
+
+def second_ball_point(duel_point: Vec2, velocity: Vec2) -> Vec2:
+    """Zone de retombée probable d'un second ballon : `SECOND_BALL_BACK_M` en deçà du point du duel, dans le sens inverse
+    du vol (côté passeur), ramenée dans le terrain."""
+    speed = velocity.length()
+    if speed < 1e-9:
+        return duel_point
+    return clamp_to_pitch(duel_point - velocity * (SECOND_BALL_BACK_M / speed))
+
+
+def second_ball_player(players: list[PlayerState], team: str, point: Vec2, excluded: set[str]) -> str | None:
+    """Joueur de champ de `team` qui va au second ballon : le plus proche de `point` (puis le nom), hors `excluded`, à
+    `SECOND_BALL_MAX_RUN_M` au plus ; `None` sinon."""
+    best = None
+    for player in players:
+        if player.team != team or player.poste == "GK" or player.name in excluded:
+            continue
+        distance = player.position.distance_to(point)
+        if distance <= SECOND_BALL_MAX_RUN_M and (best is None or (distance, player.name) < best[0]):
+            best = ((distance, player.name), player.name)
+    return None if best is None else best[1]
+

@@ -77,6 +77,7 @@ LONG_PASS_M = 32.0
 # passe au gardien (vitesse du tir freinée, `freinage.speed_after`). Tranches de lecture, sans effet sur le jeu.
 SAVE_DISTANCE_BANDS = ((11.0, "moins de 11 m"), (18.0, "11-18 m"), (25.0, "18-25 m"), (math.inf, "25 m et plus"))
 SAVE_SPEED_BANDS = ((18.0, "moins de 18 m/s"), (24.0, "18-24 m/s"), (math.inf, "24 m/s et plus"))
+SECOND_BALL_WINDOW_S = 6.0  # seconds ballons : premier contrôle réussi dans les 6 s après le duel (ticket v2-realisme/15e)
 # Sortie d'un tir contré par rapport à la direction du tir (ticket v2-realisme/05d) : effleuré (il continue), dévié,
 # renvoyé de côté, renvoyé vers le tireur.
 BLOCK_EXIT_BANDS = ((45.0, "0-45°"), (90.0, "45-90°"), (135.0, "90-135°"), (math.inf, "135-180°"))
@@ -1521,6 +1522,27 @@ class Collector:
                 self.count["duels aériens : chance du plus haut (somme)"] += (e.probability if higher_first
                                                                               else 1.0 - e.probability)
                 self.count["duels aériens : écart de hauteur (somme, m)"] += abs(e.first_reach_m - e.rival_reach_m)
+
+    def on_second_balls(self, duels, receptions, selections) -> None:
+        """Seconds ballons (ticket v2-realisme/15e) : après chaque duel aérien, premier contrôle réussi dans les
+        `SECOND_BALL_WINDOW_S` : par l'équipe du gagnant du duel, par l'autre, ou personne ; et par un joueur envoyé au
+        second ballon (`AerialSelectionEvent.second_ball` de la dernière sélection avant le duel)."""
+        window = SECOND_BALL_WINDOW_S / 60.0
+        order = sorted(receptions, key=lambda r: r.minute)
+        for selection in selections:
+            self.count["seconds ballons : joueurs envoyés"] += len(getattr(selection, "second_ball", ()))
+        for duel in duels:
+            self.count["seconds ballons : duels"] += 1
+            other = "away" if duel.first_team == "home" else "home"
+            winner_team = duel.first_team if duel.winner == duel.first else other
+            sent = next((tuple(getattr(s, "second_ball", ())) for s in reversed(selections) if s.minute <= duel.minute),
+                        ())
+            nxt = next((r for r in order if duel.minute < r.minute <= duel.minute + window), None)
+            if nxt is None:
+                self.count["seconds ballons : personne"] += 1
+                continue
+            self.count["seconds ballons : " + ("équipe du gagnant" if nxt.team == winner_team else "équipe du perdant")] += 1
+            self.count["seconds ballons : par un joueur envoyé"] += nxt.player in sent
 
     def on_headers(self, events) -> None:
         """Têtes jouées sans contrôle par le gagnant d'un duel aérien (ticket v2-realisme/15c), par geste."""

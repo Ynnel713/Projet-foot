@@ -50,6 +50,8 @@ PORTEUR, APPEL, SOUTIEN, RECEVEUR, LECTURE, BALLON_LIBRE, REPLACEMENT = (
     "porteur", "appel", "soutien", "receveur visé", "lecture de passe", "ballon libre", "replacement")
 # Coéquipier du receveur retenu pour attaquer un ballon aérien (ticket v2-realisme/15a2) : il va à son point d'attaque.
 ATTAQUE_AERIENNE = "attaque aérienne"
+# Joueur non retenu envoyé vers la zone de retombée probable d'un ballon aérien disputé (ticket v2-realisme/15e).
+SECOND_BALLON = "second ballon"
 # En possession, le joueur qui ne fait pas d'appel tient sa place de référence (ticket v2-realisme/02f).
 TENIR = "tenir sa place"
 # Qui fait un appel (ticket v2-realisme/02g ; constantes proposées par Claude, validées par délégation du propriétaire,
@@ -207,6 +209,8 @@ def interpret(player: PlayerState, ball: BallState, seen: Perception, runs_enabl
         return RECEVEUR
     if ball.holder is None and player.name in ball.aerial_support:  # retenu sur le ballon aérien (ticket 15a2)
         return ATTAQUE_AERIENNE
+    if ball.holder is None and player.name in ball.second_ball:  # envoyé au second ballon (ticket 15e)
+        return SECOND_BALLON
     if runs_enabled and ball.holder is None and ball.receiver is not None and ball.last_pass_team == player.team \
             and player.poste != "GK":
         # passe de son équipe en l'air : il poursuit son appel, sans courir au ballon (ticket 06) ; qui appelle se
@@ -339,6 +343,10 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == ATTAQUE_AERIENNE:
         point = ball.aerial_support.get(player.name, ball.position)
         return make(role, "attaquer le ballon", point, reason="ballon aérien, il va le disputer",
+                    distance_m=player.position.distance_to(point))
+    if role == SECOND_BALLON:
+        point = ball.second_ball.get(player.name, ball.position)
+        return make(role, "se placer au second ballon", point, reason="ballon aérien disputé, il attend la retombée",
                     distance_m=player.position.distance_to(point))
     if role == LECTURE:
         return make(role, "couper la passe", seen.read_point, reason="passe lue, il court l'intercepter",

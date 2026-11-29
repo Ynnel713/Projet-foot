@@ -8,6 +8,8 @@ from __future__ import annotations
 import math
 from dataclasses import replace
 
+import pytest
+
 from v2engine import match
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
@@ -22,6 +24,12 @@ from tests.scenes import player
 
 TRIALS = 300
 CADRES = ("but", "capté", "repoussé", "claqué")
+
+
+@pytest.fixture(autouse=True)
+def _sans_deviation(monkeypatch) -> None:
+    """La tête jouée du 15c, sans la déviation du duel du 15e (testée dans `test_v2_seconds_ballons.py`)."""
+    monkeypatch.setattr(match, "deflected_in_duel", lambda probability: False)
 
 
 def _pair(x: float, y: float = 34.0, **home_attributes: int):
