@@ -2,7 +2,7 @@
 
 **What to build:** reporter sur la base le code de `v2-attributs-restants/01` (le centre, Crossing), avec ses tests, réécrit sur le vol et la réception de centre de la base (`hauteur.py`, `v2-hauteur-ballon/02c`).
 
-**Blocked by:** 01a, 02.
+**Blocked by:** 01a, 02b.
 
 **Bloque :** 04.
 

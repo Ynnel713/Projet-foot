@@ -12,7 +12,7 @@
 
 **Status:** livré (22/11/2026), validé expert + QC
 
-**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, à reporter : `fusion-sur-main/02`.
+**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, reporté par `fusion-sur-main/02a` (29/11/2026) ; les « § 66 » de ce ticket renvoient au patch `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch` ; mesures sur la base : `docs/INDICATEURS_V2.md` § 82.
 
 ## Estimation
 

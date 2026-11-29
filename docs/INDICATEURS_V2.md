@@ -1935,3 +1935,20 @@ Temps machine : 114 s par match sur 4 processus, environ 55 min par niveau. Dét
 ## Sections 64 à 81 : mesures de la branche fusionnée (29/11/2026)
 
 Les sections 64 à 81 ont été écrites sur la branche `claude/festive-bohr-1khrhb` (22-24/11/2026 : gardien, centre, jeu aérien, modèle de hauteur abandonné). À la fusion (`fusion-sur-main/01a`), la base a gardé son propre modèle ; ces sections sont conservées dans `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch` et seront reprises, remesurées sur la base, par les tickets de report `fusion-sur-main/02` à `04`. Les tickets de la branche qui citent « § 64 » à « § 81 » renvoient à ce patch. **La numérotation des nouvelles sections reprend à 82.**
+
+## 82. Arrêt du gardien reporté sur la base : élan, Reflexes, One on Ones, Handling (ticket fusion-sur-main/02a, 50 matchs appariés, 29/11/2026)
+
+Report des tickets `v2-realisme/03f`, `v2-attributs-restants/03b1` et `03b2` (mécanismes et mesures d'origine : sections 64, 65 et 66 du patch `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch`) sur le moteur de la base, qui a depuis la hauteur des tirs et les mains du gardien (`v2-hauteur-ballon/02a2`, `03b`) et la loi de freinage (`v2-realisme/14a1` à `14a2b`). Un seul calcul de l'arrêt : l'écart pris depuis les appuis du gardien à la frappe et son élan (03f), sa réaction selon Reflexes et sa portée debout en face-à-face selon One on Ones (03b1), le plafond de ses mains (base), puis la part captée selon Handling et la prise relâchée (03b2). Constantes de la branche inchangées.
+
+**Série appariée** (`PYTHONHASHSEED=0 uv run python -m scripts.bench_series 50 --processus 4`, comparaison `--comparer` ; avant : base `4178d8c` ; après : base + report).
+
+| Par match | Avant | Après | Écart apparié |
+|---|---|---|---|
+| Buts | 4,58 | 4,72 | + 0,14 [− 0,66 ; + 0,94] |
+| Tirs par équipe | 14,51 | 14,69 | + 0,18 [− 0,88 ; + 1,24] |
+| Arrêts | 6,36 | 5,96 | − 0,40 [− 1,34 ; + 0,54] |
+| Arrêts captés / repoussés / claqués | 61,6 / 23,9 / 14,5 % | 53,7 / 29,9 / 16,4 % | captés − 9,0 pts [− 17,5 ; − 0,6], repoussés + 6,7 pts [+ 0,3 ; + 13,0] |
+| Corners | 4,04 | 4,36 | + 0,32 [− 0,42 ; + 1,06] |
+| xG après frappe moins buts (cadrés jugés) | − 0,01 | − 0,54 | − 0,52 [− 0,83 ; − 0,21] |
+
+**Lecture.** La répartition des arrêts suit Handling (gardiens de la base autour de 60) et les prises relâchées, comptées « repoussées » : même sens qu'au `03b2` sur la branche (captés 53,0 → 49,1 %, repoussés 32,1 → 32,6 % dont relâchés). Buts, tirs, arrêts et corners restent dans le bruit. **Écart nouveau, visible sur la base seulement** (l'indicateur n'existait pas sur la branche) : l'xG après frappe, calé sur le gardien moyen (Reflexes et One on Ones à 75, médiane des gardiens de Ligue 1), sous-estime les buts de 0,54 par match ; les gardiens réels ont une moyenne plus basse (71,6 au relevé du `03b1`) et l'effet n'est pas symétrique. Décision du propriétaire à prendre (calibration `v2-collectif/22c` ou note de référence du gardien moyen). Ballon relâché : avec la loi de freinage de la base, il s'arrête à 0,3 à 1,6 m du gardien (1 à 2 m/s), au lieu de 1 à 3 m visés au `03b2` ; constante `FUMBLE_SPEED_MPS` à reproposer au propriétaire.

@@ -54,10 +54,11 @@ from v2engine.roles import role_of
 from v2engine import freinage, hauteur, portee
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
                               award, exit_point, foul_restart, is_aerial, kickoff, restart_target)
-from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M, WIDE,
-                               block_reach_m, draw_shot_error, ground_strike_m, keeper_reach_m, line_height_m, neutral_xg,
-                               occasion_quality, parry_velocity, post_shot_xg, save_outcome, shank_velocity, shot_error_sigma,
-                               shot_probability)
+from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
+                               WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
+                               keeper_handling, keeper_profile, keeper_reach_m, keeper_toward_mps, line_height_m, neutral_xg,
+                               occasion_quality, one_on_one, parry_velocity, post_shot_xg, save_outcome, shank_velocity,
+                               shot_error_sigma, shot_probability)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
@@ -444,10 +445,10 @@ def _shank(ball: BallState, shooter: PlayerState, goal: Vec2, now_s: float) -> N
 def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: float, players: list[PlayerState],
                     now_s: float, shots: list[ShotEvent] | None) -> bool:
     """Arrêt par portée (ticket v2-realisme/05b) : quand le ballon passe au plus près du gardien pendant ce pas, il
-    l'atteint si l'écart tient dans sa portée à cet instant (`shooting.keeper_reach_m`) et si le bas du ballon passe sous
-    son plafond (`portee.player_ceiling_m` : mains dans sa surface, tranches de champ hors de sa surface, ticket
-    v2-hauteur-ballon/03b ; même modèle que sur le ballon libre). Jugé une fois par tir ; le temps de vol et l'écart sont
-    tracés. Atteint : arrêt avec l'issue du ticket 28b. Retourne vrai si le gardien a touché."""
+    l'atteint si l'écart tient dans sa portée à cet instant (`shooting.keeper_reach_m`, élan de la frappe compris, ticket
+    03f) et si le bas du ballon passe sous son plafond (`portee.player_ceiling_m` : mains dans sa surface, tranches de
+    champ hors de sa surface, ticket v2-hauteur-ballon/03b ; même modèle que sur le ballon libre). Jugé une fois par
+    tir ; le temps de vol, l'écart et l'élan sont tracés. Atteint : arrêt avec l'issue du ticket 28b. Retourne vrai si le gardien a touché."""
     done = flight.origin.distance_to(start)
     step = start.distance_to(end)
     if done + step < flight.keeper_at_m:
@@ -459,7 +460,13 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     keeper = _goalkeeper("away" if flight.team == "home" else "home", players)
     if keeper is None:
         return False
-    gap = keeper.position.distance_to(point)
+    # ticket 03f (réserve A1 de l'expert) : écart pris depuis ses appuis de la frappe, comme à l'évaluation
+    # (`shooting._keeper_cover`) ; son élan de la frappe vers le point de passage (lancé du bon côté ou à contre-pied)
+    # remplace la dérive de son inertie pendant le vol, qui n'est pas comptée en plus
+    at = flight.keeper_from if flight.keeper_from is not None else keeper.position
+    gap = at.distance_to(point)
+    moving = flight.keeper_velocity
+    toward = keeper_toward_mps(moving, at, point) if moving is not None else 0.0
     # au-dessus de ses mains (03b) : il ne l'atteint pas, quel que soit l'écart ; xG après frappe 1 (tir cadré qu'il ne
     # peut pas toucher, même règle que sans gardien)
     above = hauteur.step_height(ball.z, ball.vz, share * dt).z > portee.player_ceiling_m(keeper)
@@ -467,18 +474,24 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     if rank >= 0:
         shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap,
                               keeper_speed_mps=ball.velocity.length(),  # vitesse au début du pas (réserve A4, 05h)
-                              post_shot_xg=1.0 if above else post_shot_xg(gap, elapsed))  # ticket 06a
-    if above or gap > keeper_reach_m(elapsed):
+                              keeper_toward_mps=toward,
+                              post_shot_xg=1.0 if above else post_shot_xg(gap, elapsed, toward))  # ticket 06a
+    profile = flight.keeper_profile or keeper_profile(None, False)
+    if above or gap > keeper_reach_m(elapsed, toward, *profile):
         return False
     goal = _OPPONENT_GOAL[flight.team]
-    outcome = save_outcome(flight.chance, flight.origin, goal)
+    handling = keeper_handling(keeper)
+    outcome = save_outcome(flight.chance, flight.origin, goal, handling)
+    fumbled = False
     if outcome == HELD and not in_penalty_area(flight.team, keeper.position):
         outcome = PARRIED  # hors de sa surface, jamais à la main (ticket v2-realisme/03d)
+    elif outcome == HELD and fumbles(handling):
+        outcome, fumbled = PARRIED, True  # prise relâchée (ticket v2-attributs-restants/03b2)
     if rank >= 0:
-        shots[rank] = replace(shots[rank], outcome=outcome)
+        shots[rank] = replace(shots[rank], outcome=outcome, fumbled=fumbled)
     ball.shot_flight = None
     _log(ball, now_s, ARRET, keeper.team, keeper.name, outcome)
-    _keeper_save(ball, keeper, outcome, flight.origin, goal, flight.team, players, now_s, point)
+    _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point)
     return True
 
 
@@ -527,7 +540,8 @@ def _blocked(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: fl
 def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec2, goal: Vec2, shooter_team: str,
                  players: list[PlayerState], now_s: float, at: Vec2) -> None:
     """Suite d'un arrêt (ticket v2-collectif/28b) au point de contact `at` (réserve A2 du 05b) : capté, le gardien a le
-    ballon, amené à ce point (ponytail : pas de plongeon animé) ; repoussé ou claqué, le ballon repart de ce point, libre."""
+    ballon, amené à ce point (ponytail : pas de plongeon animé) ; repoussé, claqué ou relâché (`FUMBLED`, ticket 03b2),
+    le ballon repart de ce point, libre."""
     if outcome == HELD:
         keeper.position = clamp_to_pitch(at)
         ball.holder = keeper.name
@@ -538,7 +552,10 @@ def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec
         return
     ball.holder = None
     _ground(ball)  # touché : repart du sol, comme tout ballon touché (02a1, repris au 02a2 ; vraie parade : ticket 03)
-    ball.velocity = parry_velocity(origin, goal, at, outcome, SHOT_SPEED_MPS)
+    if outcome == FUMBLED:  # relâché : ballon lent devant lui (ticket 03b2)
+        ball.velocity = fumble_velocity(goal, origin)
+    else:
+        ball.velocity = parry_velocity(origin, goal, at, outcome, SHOT_SPEED_MPS)
     ball.position = clamp_to_pitch(at + ball.velocity.normalized() * CONTROL_RADIUS_M)
     ball.last_toucher = keeper.name
     ball.control_ban_until_s[keeper.name] = now_s + MISS_RETRY_S
@@ -866,7 +883,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
                                        xg=neutral_xg(holder, goal, keeper, opponents),
                                        post_shot_xg=0.0 if outcome == SHANKED else None))
             _log(ball, now_s, TIR_EVENT, holder.team, holder.name, outcome)
-        error = draw_shot_error(holder, goal, opponents, keeper)  # visée selon le gardien (ticket v2-realisme/05l)
+        error = draw_shot_error(holder, goal, opponents, keeper)  # côté visé au sort, sans lire le gardien (ticket 05l)
         if error is None:
             record(SHANKED)  # dévissé (ticket v2-collectif/35b)
             _shank(ball, holder, goal, now_s)
@@ -891,7 +908,9 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         flight.on_target = (to_line >= 0.0 and abs(arrival.y - GOAL_CENTER_Y) < GOAL_WIDTH_M / 2.0
                             and SHOT_AIM_HEIGHT_M + to_line * flight.slope < GOAL_HEIGHT_M)
         if keeper is not None:
-            flight.keeper_from = keeper.position
+            flight.keeper_from, flight.keeper_velocity = keeper.position, keeper.velocity  # appuis à la frappe (03f)
+            # ses notes sur l'arrêt (ticket v2-attributs-restants/03b1) : Reflexes, One on Ones en face-à-face
+            flight.keeper_profile = keeper_profile(keeper, one_on_one(holder, goal, opponents))
         if shots is not None and (not flight.on_target or keeper is None):  # xG après frappe (06a) : hors cadre 0
             shots[-1] = replace(shots[-1], post_shot_xg=1.0 if flight.on_target else 0.0)
         if flight.on_target and keeper is not None:

@@ -14,7 +14,7 @@
 
 **Status:** livré (22/11/2026), validé expert + QC
 
-**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, à reporter : `fusion-sur-main/02`.
+**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, reporté par `fusion-sur-main/02a` (29/11/2026) ; les « § 64 » de ce ticket renvoient au patch `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch` ; mesures sur la base : `docs/INDICATEURS_V2.md` § 82.
 
 **Note du 26/11/2026 (`v2-hauteur-ballon/02a2`)** : réserve A2 du `v2-collectif/28b` (ballon claqué qui franchit la ligne entre les poteaux, environ 39 %, lu comme claqué au-dessus de la barre) **non reprise** au 02a2 : le tir a sa hauteur, pas la parade (il faudrait une loi verticale de la parade, donc des constantes). Un ballon repoussé ou claqué repart du sol (`match._keeper_save`). Renvoyée ici avec la parade (le `03a`, livré, ne la couvre pas).
 

@@ -1,7 +1,7 @@
 """Tirs et gardien (Phase 4, docs/PLAN_V2.md) : un porteur du ballon proche du but adverse tente
 sa chance -- qualité de l'occasion (angle entre les poteaux, distance, défenseurs dans le cône, position du
-gardien, pression, ticket v2-collectif/28a), exécution par Finishing (surface) ou Long Shots (dehors) contre
-Reflexes/One on Ones/Handling (gardien), voir `shot_probability`. Jalon
+gardien, pression, ticket v2-collectif/28a), exécution par Finishing (surface) ou Long Shots (dehors), voir `shot_probability` ; gardien : portée
+physique selon Reflexes et One on Ones (`keeper_profile`, ticket v2-attributs-restants/03b1). Jalon
 du premier plan (US-29) : à la fin de cette phase, un score émerge entièrement du moteur, plus
 aucun résultat décidé à l'avance (IA de décision placeholder, D-V08 : un porteur à portée tente
 toujours sa chance, pas de lecture tactique de quand tirer)."""
@@ -89,16 +89,6 @@ BLOCK_REACTION_S = 0.10
 _NEUTRAL_KEEPER_RATING = 60.0
 
 
-def _keeper_rating(keeper: PlayerState | None) -> float:
-    if keeper is None:
-        return _NEUTRAL_KEEPER_RATING
-    return (
-        0.5 * effective_rating(keeper, "Reflexes")
-        + 0.3 * effective_rating(keeper, "One on Ones")
-        + 0.2 * effective_rating(keeper, "Handling")
-    )
-
-
 def _relative(origin: Vec2, axis: Vec2, point: Vec2) -> float:
     """Angle (rad) de `point` vu depuis `origin`, relatif à la direction `axis`."""
     offset = point - origin
@@ -181,10 +171,11 @@ def shooting_note(shooter: PlayerState) -> int:
 def shot_probability(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
                      opponents: list[PlayerState]) -> float:
     """Chance qu'un tir de `shooter` vers `goal` (centre du but) devienne un but s'il n'est pas contré (ticket 28a) :
-    chance de l'endroit, exécution du tireur (Finishing ou Long Shots) contre le gardien (A8), position du gardien,
+    chance de l'endroit, exécution du tireur (Finishing ou Long Shots), position du gardien,
     pression subie (amortie par Composure seulement). Jamais garantie, jamais nulle."""
+    # dérogation A8 levée au ticket v2-attributs-restants/03b1 : les notes du gardien jouent sur sa portée physique
+    # (`keeper_profile`), plus sur cette chance
     skill = (duel_probability(shooting_note(shooter), _NEUTRAL_KEEPER_RATING) / 0.5) ** SHOOTER_SKILL_EXPONENT
-    skill *= duel_probability(_NEUTRAL_KEEPER_RATING, _keeper_rating(keeper)) / 0.5
     pressed = 1.0 - shot_pressure(shooter, goal, opponents) * shot_composure_factor(shooter)
     chance = base_chance(shooter.position, goal) * skill * keeper_position_factor(shooter.position, goal, keeper)
     return max(_MIN_SHOT_PROBABILITY, min(_MAX_SHOT_PROBABILITY, chance * pressed))
@@ -337,10 +328,72 @@ KEEPER_DIVE_REACH_M = 2.8
 KEEPER_DIVE_MPS = 6.0
 
 
-def keeper_reach_m(elapsed_s: float) -> float:
-    """Portée latérale du gardien (m) `elapsed_s` après la frappe."""
-    dive = KEEPER_DIVE_MPS * max(0.0, elapsed_s - KEEPER_REACTION_S)
-    return min(KEEPER_DIVE_REACH_M, KEEPER_STANDING_REACH_M + dive)
+# Appuis au moment du tir (ticket v2-realisme/03f, proposé le 22/11/2026, validé par délégation permanente du
+# propriétaire du 05/11/2026) : pendant sa réaction, le gardien garde son élan de la frappe (comme l'adversaire de
+# `decision.REACTION_S`) ; déjà lancé vers le ballon, sa portée de ce côté grandit de sa vitesse vers lui fois le temps
+# d'élan, `min(temps de vol, KEEPER_REACTION_S)` ; à contre-pied, elle baisse d'autant (jamais sous 0). Aucune constante
+# nouvelle ; part de la vitesse gardée pendant la réaction : non trouvée (toute, comme au `decision`).
+
+
+def keeper_reach_m(elapsed_s: float, toward_mps: float = 0.0, reaction_s: float = KEEPER_REACTION_S,
+                   standing_m: float = KEEPER_STANDING_REACH_M) -> float:
+    """Portée latérale du gardien (m) `elapsed_s` après la frappe ; `toward_mps` : sa vitesse à la frappe vers le point
+    de passage du ballon (négative à contre-pied, ticket v2-realisme/03f) ; `reaction_s` et `standing_m` : son temps de
+    réaction et sa portée debout (`keeper_profile`, ticket v2-attributs-restants/03b1), gardien moyen par défaut."""
+    dive = KEEPER_DIVE_MPS * max(0.0, elapsed_s - reaction_s)
+    carry = toward_mps * min(max(0.0, elapsed_s), reaction_s)
+    return max(0.0, min(KEEPER_DIVE_REACH_M, standing_m + dive) + carry)
+
+
+# Notes du gardien sur l'arrêt (ticket v2-attributs-restants/03b1, proposé le 22/11/2026, retenu par délégation du
+# propriétaire ; gardien moyen calé sur la médiane des gardiens de Ligue 1 de la base, choix du propriétaire du
+# 22/11/2026). Reflexes règle son temps de réaction sur tir : `KEEPER_REACTION_S` à `KEEPER_REFERENCE_NOTE`, moins
+# `KEEPER_REFLEX_S_PER_POINT` par point au-dessus (99 : 0,20 s ; 40 : 0,44 s ; gardiens de Ligue 1, 55 à 85 : 0,38 à
+# 0,26 s), borné par `KEEPER_REACTION_BOUNDS_S`. Pente choisie pour qu'un 99 plonge encore sur une frappe de 8 m
+# (0,24 s de vol jusqu'à lui) : Reflexes sort la frappe à bout portant (carte).
+# One on Ones règle sa portée debout en face-à-face (`one_on_one`) : couvrir, rester debout ; `KEEPER_STANDING_REACH_M`
+# à la référence, plus `KEEPER_ONE_ON_ONE_M_PER_POINT` par point (99 : 1,20 m ; 40 : 0,70 m), borné par
+# `KEEPER_STANDING_BOUNDS_M` ; hors face-à-face, portée debout du gardien moyen. Chiffres réels (temps de réaction d'un
+# gardien selon son niveau, portée debout en face-à-face) : non trouvés, ordres de grandeur.
+KEEPER_REFERENCE_NOTE = 75.0
+KEEPER_REFLEX_S_PER_POINT = 0.004
+KEEPER_REACTION_BOUNDS_S = (0.18, 0.45)
+KEEPER_ONE_ON_ONE_M_PER_POINT = 0.0085
+KEEPER_STANDING_BOUNDS_M = (0.6, 1.25)
+# Face-à-face (ticket v2-realisme/03e, déplacé ici au 03b1 pour servir aussi à l'arrêt) : un adversaire de champ à
+# `ONE_ON_ONE_RANGE_M` ou moins du but, sans défenseur de champ sur sa ligne de tir.
+ONE_ON_ONE_RANGE_M = 25.0
+
+
+def one_on_one(shooter: PlayerState, goal: Vec2, defenders: list[PlayerState]) -> bool:
+    """Vrai si `shooter` est seul face au gardien : à `ONE_ON_ONE_RANGE_M` ou moins de `goal`, aucun défenseur de champ
+    de `defenders` sur sa ligne de tir (`gardien.face_to_face`)."""
+    return shooter.position.distance_to(goal) <= ONE_ON_ONE_RANGE_M and block_probability(shooter, goal, defenders) == 0.0
+
+
+def keeper_profile(keeper: PlayerState | None, face_to_face: bool) -> tuple[float, float]:
+    """(temps de réaction en s, portée debout en m) du gardien sur un tir (ticket 03b1) ; gardien moyen s'il n'a pas de
+    notes (`None`, effectif synthétique) ou s'il est la copie neutre de l'xG (`NEUTRAL_ATTRIBUTES`)."""
+    if keeper is None or keeper.attributes is None or keeper.attributes is NEUTRAL_ATTRIBUTES:
+        return KEEPER_REACTION_S, KEEPER_STANDING_REACH_M
+    low, high = KEEPER_REACTION_BOUNDS_S
+    reflexes = effective_rating(keeper, "Reflexes") - KEEPER_REFERENCE_NOTE
+    reaction = min(high, max(low, KEEPER_REACTION_S - KEEPER_REFLEX_S_PER_POINT * reflexes))
+    if not face_to_face:
+        return reaction, KEEPER_STANDING_REACH_M
+    low, high = KEEPER_STANDING_BOUNDS_M
+    duel = effective_rating(keeper, "One on Ones") - KEEPER_REFERENCE_NOTE
+    return reaction, min(high, max(low, KEEPER_STANDING_REACH_M + KEEPER_ONE_ON_ONE_M_PER_POINT * duel))
+
+
+def keeper_toward_mps(keeper_velocity: Vec2, keeper_at: Vec2, point: Vec2) -> float:
+    """Vitesse du gardien (m/s) vers `point`, où le ballon passe au plus près de lui (ticket v2-realisme/03f) ; 0 si le
+    ballon passe sur lui."""
+    offset = point - keeper_at
+    gap = offset.length()
+    if gap < 1e-9:
+        return 0.0
+    return (keeper_velocity.x * offset.x + keeper_velocity.y * offset.y) / gap
 
 
 _ENGINE_TICK_S = 0.1  # pas de la boucle de match (`match.TICK_SECONDS`, égalité gardée par un test)
@@ -360,36 +413,49 @@ def _flight_distance_m(elapsed_s: float) -> float:
     return freinage.distance_after(MAX_PASS_MPS, elapsed_s, _ENGINE_TICK_S, airborne=True)
 
 
-def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2) -> tuple[float, float] | tuple[()] | None:
+def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_velocity: Vec2 = Vec2(0.0, 0.0),
+                  profile: tuple[float, float] = (KEEPER_REACTION_S, KEEPER_STANDING_REACH_M)
+                  ) -> tuple[float, float] | tuple[()] | None:
     """Angles (relatifs à `axis`) des tirs que le gardien atteint : ceux qui traversent sa portée avant la ligne de but,
     soit le disque de portée coupé par la ligne, vu du tireur (`match._keeper_reaches` mesure l'écart au plus près du
     gardien, ou sur la ligne si le ballon la franchit avant). Chaque bord a sa portée, au temps de vol jusqu'au point
-    de passage (tangence ou ligne de but). `()` : aucun ; `None` : tous (tireur dans sa portée)."""
+    de passage (tangence ou ligne de but). `()` : aucun ; `None` : tous (tireur dans sa portée). Ticket 03f : chaque
+    bord a aussi l'élan du gardien vers lui (`keeper_velocity`, sa vitesse à la frappe), pris en travers de l'axe du tir
+    pour la tangence et le long de la ligne pour le bord sur la ligne. Ticket 03b1 : `profile`, temps de réaction et
+    portée debout du gardien (`keeper_profile`)."""
+    reaction, standing = profile
+
+    def reach_at(elapsed: float, toward: float) -> float:
+        return keeper_reach_m(elapsed, toward, reaction, standing)
+
     offset = keeper_at - origin
     distance, along = offset.length(), offset.x * axis.x + offset.y * axis.y
-    if distance <= keeper_reach_m(0.0):
+    if distance <= reach_at(0.0, 0.0):
         return None
     if along <= 0.0:
         return ()  # gardien derrière le tireur, hors de portée : le ballon s'éloigne de lui
     side = 1.0 if origin.x > goal.x else -1.0  # côté terrain de la ligne de but
     centre, depth = _relative(origin, axis, keeper_at), keeper_at.x - goal.x
     angles = []
+    across = keeper_velocity.y * axis.x - keeper_velocity.x * axis.y  # vers la gauche de l'axe (angles croissants)
     for sign in (-1.0, 1.0):
-        reach = keeper_reach_m(_flight_time_s(distance))
+        toward = sign * across
+        reach = reach_at(_flight_time_s(distance), toward)
         for _ in range(3):  # portée au temps de vol jusqu'au point de tangence (point fixe, converge vite)
-            reach = keeper_reach_m(_flight_time_s(math.sqrt(max(0.0, distance * distance - reach * reach))))
+            reach = reach_at(_flight_time_s(math.sqrt(max(0.0, distance * distance - reach * reach))), toward)
         if reach >= distance:
             return None
         turn = centre + sign * math.asin(reach / distance)
         heading = Vec2(axis.x * math.cos(turn) - axis.y * math.sin(turn), axis.x * math.sin(turn) + axis.y * math.cos(turn))
         if (origin.x + heading.x * math.sqrt(distance * distance - reach * reach) - goal.x) * side >= 0.0:
             angles.append(turn)  # tangence encore devant la ligne
-        reach = keeper_reach_m(_flight_time_s(distance))
+        toward = sign * keeper_velocity.y  # bord sur la ligne : de ce côté en y
+        reach = reach_at(_flight_time_s(distance), toward)
         for _ in range(3):  # bord de la portée sur la ligne de but, au temps de vol jusqu'à lui
             if abs(depth) >= reach:
                 break
             point = Vec2(goal.x, keeper_at.y + sign * math.sqrt(reach * reach - depth * depth))
-            reach = keeper_reach_m(_flight_time_s(origin.distance_to(point)))
+            reach = reach_at(_flight_time_s(origin.distance_to(point)), toward)
         if abs(depth) < reach:
             angles.append(_relative(origin, axis, Vec2(goal.x, keeper_at.y + sign * math.sqrt(reach * reach - depth * depth))))
     return (min(angles), max(angles)) if angles else ()
@@ -518,7 +584,8 @@ def _block_covers(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]
 
 
 def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
-                 sigma: float) -> tuple[list[tuple[float, float]], list[tuple[float, float]], float]:
+                 sigma: float, opponents: list[PlayerState] = ()
+                 ) -> tuple[list[tuple[float, float]], list[tuple[float, float]], float]:
     """Écarts de tir qui donnent un but en largeur : l'angle du but privé de l'angle que couvre le gardien
     (`_keeper_cover`). Sans gardien identifiable (effectif synthétique), repli neutre comme `keeper_position_factor` :
     gardien bien placé, à `KEEPER_REFERENCE_M` de sa ligne sur l'axe du tir. Rend aussi les écarts du but que le
@@ -529,7 +596,9 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
     tir ne passe au-dessus (ballon encore au ras du sol)."""
     low, high, axis = _goal_angle(shooter.position, goal)
     keeper_at = keeper.position if keeper is not None else goal + (shooter.position - goal).normalized() * KEEPER_REFERENCE_M
-    covered = _keeper_cover(shooter.position, goal, axis, keeper_at)
+    velocity = keeper.velocity if keeper is not None else Vec2(0.0, 0.0)  # élan à la frappe (ticket 03f)
+    profile = keeper_profile(keeper, one_on_one(shooter, goal, list(opponents)))  # notes du gardien (ticket 03b1)
+    covered = _keeper_cover(shooter.position, goal, axis, keeper_at, velocity, profile)
     if covered is None:
         return [], [], 0.0  # le ballon passe forcément à sa portée
     if not covered or covered[1] <= low or covered[0] >= high:
@@ -555,7 +624,7 @@ def _flight_shares(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
     au centre du but ; avec `aims` (rad, ticket v2-realisme/05l), la liste des trois parts pour chaque visée, découpes calculées une fois."""
     sigma = shot_error_sigma(shooter, goal, opponents)
     _, under = on_target_axes(shooter, goal, opponents)
-    scoring, kept_out, over_hands = _goal_angles(shooter, goal, keeper, sigma)
+    scoring, kept_out, over_hands = _goal_angles(shooter, goal, keeper, sigma, opponents)
     covers = _block_covers(shooter, goal, opponents, sigma)
     cuts = sorted({-math.inf, math.inf, *(c for span in scoring + kept_out for c in span),
                    *(c for c_lo, c_hi, _, _ in covers for c in (c_lo, c_hi))})
@@ -594,7 +663,8 @@ def physical_shot_chance(shooter: PlayerState, goal: Vec2, keeper: PlayerState |
     ballon gaussien (`shot_error_sigma`, note, pression et Composure comprises), dévissé (`draw_shot_error`), cadre
     (entre les poteaux, sous la barre), arrêt si le ballon passe à la portée du gardien (`keeper_reach_m`) au temps de
     vol jusqu'à lui et si le ballon passe sous son plafond (mains dans sa surface, ticket v2-hauteur-ballon/03b) ;
-    gardien immobile pendant le vol (réserve A1 du 05h). Quelques `erf`, aucune constante nouvelle.
+    gardien immobile pendant le vol (réserve A1 du 05h), avec son élan de la frappe pendant sa réaction (ticket 03f).
+    Quelques `erf`, aucune constante nouvelle.
     Approximation : largeur et hauteur supposées indépendantes, comme au 35b. Toute modification de la résolution
     (gardien, cadrage, contre, vitesse du tir) se reporte ici ; contrôle : `scripts/shot_calibration.py`."""
     kept, (goal_share, _, _), _ = _aimed(shooter, goal, keeper, opponents)
@@ -644,9 +714,10 @@ def neutral_open_chance(shooter: PlayerState, goal: Vec2, keeper: PlayerState | 
     return physical_shot_chance(neutral, goal, neutral_keeper, rivals)
 
 
-def post_shot_xg(gap_m: float, elapsed_s: float) -> float:
-    """xG après frappe d'un tir cadré qui passe à `gap_m` du gardien `elapsed_s` après la frappe."""
-    return 1.0 / (1.0 + math.exp(-(gap_m - keeper_reach_m(elapsed_s)) / PSXG_SPREAD_M))
+def post_shot_xg(gap_m: float, elapsed_s: float, toward_mps: float = 0.0) -> float:
+    """xG après frappe d'un tir cadré qui passe à `gap_m` du gardien `elapsed_s` après la frappe ; `toward_mps` : son
+    élan à la frappe vers le ballon (ticket 03f)."""
+    return 1.0 / (1.0 + math.exp(-(gap_m - keeper_reach_m(elapsed_s, toward_mps)) / PSXG_SPREAD_M))
 
 
 def draw_shot_error(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState],
@@ -713,8 +784,8 @@ def shank_velocity(shooter: PlayerState, goal: Vec2, shot_speed: float) -> Vec2:
 # Issue d'un tir cadré arrêté (ticket v2-collectif/28b, constantes proposées le 05/11/2026, validées par délégation du
 # propriétaire). Opta classe les arrêts (capté, repoussé, du bout des gants...) sans publier de répartition ; aucune
 # étude publique sur les seconds ballons : ordres de grandeur. Repère : environ 20 % des corners viennent d'un arrêt
-# (relevé de 200 matchs PL et Championship, sans méthode publiée). Gardien neutre (A8) jusqu'au ticket
-# v2-attributs-restants/03b : ni Handling ni Reflexes ici. Ni la force ni la hauteur du tir n'existent encore
+# (relevé de 200 matchs PL et Championship, sans méthode publiée). Depuis le ticket v2-attributs-restants/03b2,
+# Handling règle la part captée et les ballons relâchés (plus bas). Ni la force ni la hauteur du tir n'existent encore
 # (v2-hauteur-ballon/02a, v2-attributs-restants/10a) : la difficulté passe par la chance de but et l'excentrement.
 HELD, PARRIED, TIPPED = "capté", "repoussé", "claqué"
 SAVE_DIFFICULTY_REF = 0.30  # chance de but au-delà de laquelle l'arrêt est le plus difficile possible
@@ -726,26 +797,73 @@ PARRY_ANGLE_DEG = (25.0, 80.0)  # repoussé : angle avec la ligne de but, du cô
 TIP_WIDE_M = (0.5, 3.0)  # claqué : point de sortie derrière la ligne, au-delà du poteau (ordre de grandeur)
 _CENTRAL_SHOT = 0.1  # excentrement en dessous duquel le côté de la repoussée est tiré au hasard
 
+# Prise de balle du gardien (ticket v2-attributs-restants/03b2, constantes proposées et validées par délégation du
+# propriétaire le 22/11/2026). Repères réels (part captée et ballons relâchés selon le niveau du gardien) : non trouvés,
+# ordres de grandeur. Gardien moyen : Handling 60, médiane des gardiens de Ligue 1 de la base ; un gardien sans note
+# (effectif synthétique, copie neutre de l'xG) vaut le gardien moyen. Handling déplace la part captée (99 : + 0,195 ;
+# 40 : − 0,10) ; une prise peut être relâchée (`FUMBLED`), ballon lent tombé devant le gardien, compté « repoussé » dans
+# les statistiques et marqué dans la trace : 4 % des prises à 60, 1,1 % à 99, 5,5 % à 40.
+HANDLING_REFERENCE_NOTE = 60.0
+HANDLING_HELD_PER_POINT = 0.005  # part captée en plus par point de Handling au-dessus de la référence
+SAVE_HELD_BOUNDS = (0.10, 0.90)  # part captée jamais nulle (parade d'exception d'un gardien faible), jamais sûre
+FUMBLE_SHARE = 0.04  # part des prises relâchées, gardien moyen
+FUMBLE_PER_POINT = 0.00075  # part relâchée en moins par point de Handling au-dessus de la référence
+FUMBLE_BOUNDS = (0.005, 0.10)  # boulette jamais exclue, même pour un très bon gardien
+FUMBLE_SPEED_MPS = (1.0, 2.0)  # ballon relâché : vitesse au départ du gardien (s'arrête à 1 à 3 m de lui)
+FUMBLE_ANGLE_DEG = 60.0  # ballon relâché : écart maximal avec la perpendiculaire à la ligne de but, vers le terrain
+FUMBLED = "relâché"  # issue interne : une prise manquée, rangée avec `PARRIED` dans la trace
+
 
 def excentricity(origin: Vec2, goal: Vec2) -> float:
     """0 pour un tir face au but, 1 pour un tir parti à `SAVE_EXCENTRIC_REF_M` ou plus de l'axe."""
     return min(1.0, abs(origin.y - goal.y) / SAVE_EXCENTRIC_REF_M)
 
 
-def save_shares(chance: float, origin: Vec2, goal: Vec2) -> tuple[float, float, float]:
-    """Parts (capté, repoussé, claqué) d'un arrêt, selon la chance de but du tir (`shot_probability`) et son
-    excentrement : un tir dangereux est moins souvent capté, un tir excentré plus souvent claqué en corner."""
+def keeper_handling(keeper: PlayerState | None) -> float:
+    """Note de Handling du gardien (ticket 03b2) ; gardien moyen s'il n'a pas de notes (`None`, effectif synthétique)
+    ou s'il est la copie neutre de l'xG (`NEUTRAL_ATTRIBUTES`)."""
+    if keeper is None or keeper.attributes is None or keeper.attributes is NEUTRAL_ATTRIBUTES:
+        return HANDLING_REFERENCE_NOTE
+    return effective_rating(keeper, "Handling")
+
+
+def save_shares(chance: float, origin: Vec2, goal: Vec2,
+                handling: float = HANDLING_REFERENCE_NOTE) -> tuple[float, float, float]:
+    """Parts (capté, repoussé, claqué) d'un arrêt, selon la chance de but du tir (`shot_probability`), son
+    excentrement et la prise de balle du gardien (Handling, ticket 03b2) : un tir dangereux est moins souvent capté, un
+    tir excentré plus souvent claqué en corner, un gardien sûr de ses mains capte plus."""
     difficulty = min(1.0, chance / SAVE_DIFFICULTY_REF)
     held = SAVE_HELD_SHARE[0] + (SAVE_HELD_SHARE[1] - SAVE_HELD_SHARE[0]) * difficulty
+    held += HANDLING_HELD_PER_POINT * (handling - HANDLING_REFERENCE_NOTE)
+    held = min(SAVE_HELD_BOUNDS[1], max(SAVE_HELD_BOUNDS[0], held))
     out = SAVE_OUT_SHARE[0] + (SAVE_OUT_SHARE[1] - SAVE_OUT_SHARE[0]) * excentricity(origin, goal)
     return held, (1.0 - held) * (1.0 - out), (1.0 - held) * out
 
 
-def save_outcome(chance: float, origin: Vec2, goal: Vec2) -> str:
+def save_outcome(chance: float, origin: Vec2, goal: Vec2, handling: float = HANDLING_REFERENCE_NOTE) -> str:
     """Tire l'issue d'un arrêt : `HELD`, `PARRIED` ou `TIPPED` (un tirage)."""
-    held, parried, _ = save_shares(chance, origin, goal)
+    held, parried, _ = save_shares(chance, origin, goal, handling)
     r = TIR.random()
     return HELD if r < held else PARRIED if r < held + parried else TIPPED
+
+
+def fumble_share(handling: float = HANDLING_REFERENCE_NOTE) -> float:
+    """Part des prises que le gardien relâche (ticket 03b2) : rare, jamais nulle, plus fréquente pour un gardien faible."""
+    share = FUMBLE_SHARE - FUMBLE_PER_POINT * (handling - HANDLING_REFERENCE_NOTE)
+    return min(FUMBLE_BOUNDS[1], max(FUMBLE_BOUNDS[0], share))
+
+
+def fumbles(handling: float = HANDLING_REFERENCE_NOTE) -> bool:
+    """Tire si une prise est relâchée (un tirage, seulement sur une prise)."""
+    return TIR.random() < fumble_share(handling)
+
+
+def fumble_velocity(goal: Vec2, origin: Vec2) -> Vec2:
+    """Vitesse du ballon relâché (ticket 03b2) : lent, vers le terrain, à au plus `FUMBLE_ANGLE_DEG` de la
+    perpendiculaire à la ligne de but ; il s'arrête devant le gardien, dans sa surface (seconde occasion)."""
+    into_pitch = 1.0 if origin.x > goal.x else -1.0
+    angle = math.radians(TIR.uniform(-FUMBLE_ANGLE_DEG, FUMBLE_ANGLE_DEG))
+    return Vec2(into_pitch * math.cos(angle), math.sin(angle)) * TIR.uniform(*FUMBLE_SPEED_MPS)
 
 
 def _shot_side(origin: Vec2, goal: Vec2) -> float:

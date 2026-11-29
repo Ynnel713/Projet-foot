@@ -87,9 +87,11 @@ ANNOUNCED = sorted(announced_with_effect(STATES))
 
 def test_the_carte_is_read_with_its_announced_attributes() -> None:
     # 52 lignes d'attributs le 14/11/2026, dont 27 annoncées avec effet (23 « branché », Dribbling, Finishing,
-    # Balance et Handling) ; Jumping Reach et Taille branchés le 27/11/2026 (ticket v2-hauteur-ballon/03a)
+    # Balance et Handling) ; Jumping Reach et Taille branchés le 27/11/2026 (ticket v2-hauteur-ballon/03a) ; Reflexes
+    # et One on Ones « branché » au ticket v2-attributs-restants/03b1, Handling (prise de balle) au ticket 03b2
     assert len(STATES) >= 50
-    assert {"Pace", "Dribbling", "Finishing", "Balance", "Handling", "Jumping Reach", "Taille"} <= set(ANNOUNCED)
+    assert {"Pace", "Dribbling", "Finishing", "Balance", "Reflexes", "One on Ones", "Handling", "Jumping Reach",
+            "Taille"} <= set(ANNOUNCED)
     assert {"Natural Fitness", "Heading"}.isdisjoint(ANNOUNCED)
 
 
@@ -120,6 +122,13 @@ def mini_match() -> tuple[list[PlayerState], str]:
     players = (_build_players(home, "home", initial_positions(home, attacking_right=True))
                + _build_players(away, "away", initial_positions(away, attacking_right=False)))
     return players, next(p.name for p in players if p.team == "home" and p.poste in ("MC", "MDC", "MOC"))
+
+
+def relance_du_gardien() -> tuple[list[PlayerState], str]:
+    """Mini-match, ballon au gardien : sa relance longue provoque des ballons aériens disputés (ticket
+    fusion-sur-main/02a, scène de Jumping Reach)."""
+    players, _ = mini_match()
+    return players, next(p.name for p in players if p.team == "home" and p.poste == "GK")
 
 
 def duel() -> tuple[list[PlayerState], str]:
@@ -163,8 +172,10 @@ PLANS = {
     "Stamina": Plan(mini_match, 120.0, 10),
     # n'agissent que sur un ballon qui passe entre les plafonds des deux profils (tête en saut, ticket
     # v2-hauteur-ballon/03a) ou sur la chance de contre évaluée : rare en 60 s (aucune divergence sur 3 graines),
-    # première divergence de l'un et de l'autre à la graine 2 en 120 s, pas 881 (27/11/2026)
-    "Jumping Reach": Plan(mini_match, 120.0, 10),
+    # première divergence de l'un et de l'autre à la graine 2 en 120 s, pas 881 (27/11/2026). Jumping Reach : depuis le
+    # report de l'arrêt du gardien (fusion-sur-main/02a, tirs et arrêts changés), première divergence à la graine 33 en
+    # 120 s ; scène de la relance du gardien (ballons aériens disputés), graine 10 au pas 130 (29/11/2026)
+    "Jumping Reach": Plan(relance_du_gardien, 30.0, 20),
     "Taille": Plan(mini_match, 120.0, 10),
 }
 

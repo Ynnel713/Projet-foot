@@ -231,6 +231,7 @@ class ShotEvent:
     keeper_time_s: float | None = None
     keeper_gap_m: float | None = None
     keeper_speed_mps: float | None = None  # vitesse du ballon quand il passe au gardien (réserve A4 du 05h)
+    keeper_toward_mps: float | None = None  # élan du gardien à la frappe vers le ballon, négatif à contre-pied (ticket 03f)
     # Contre physique (ticket v2-realisme/05c) : point de contact du tir contré.
     block_x: float | None = None
     block_y: float | None = None
@@ -242,6 +243,7 @@ class ShotEvent:
     # Hauteur (ticket v2-hauteur-ballon/02a2) : bas du ballon (m) quand le tir en vol franchit la ligne de but ; `None` s'il
     # ne l'a pas franchie (arrêté, contré, dévissé, penalty).
     line_z_m: float | None = None
+    fumbled: bool = False  # arrêt « repoussé » qui était une prise relâchée par le gardien (ticket v2-attributs-restants/03b2)
 
 
 @dataclass(frozen=True)
