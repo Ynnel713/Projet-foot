@@ -6,11 +6,13 @@
 
 **What to build:** un receveur qui a un adversaire au contact dans son dos (à moins d'une distance proposée, côté but) ne peut pas s'ouvrir vers le but avant la réception : il reçoit dos au jeu (`07c`, durée du `07d`) et ne se retourne ensuite qu'en éliminant (gestes du dribble) ou en remise ; le marqueur peut aller au contact au moment du contrôle (duel d'épaule du `11c`, Strength) ou couper la passe s'il la lit (`anticipation.pass_readers`, existant). L'effet de la note vient de la distance de marquage existante (un bon marqueur est collé plus souvent), sans courbe nouvelle.
 
+**Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur les duels et le jeu de corps, point 1 « ancrage à l'impact » et « d'où arrive la pression »).** Deux défenseurs différents : celui qui pousse fort dans le dos (contact au contrôle, duel d'épaule du `11c` gagné par Strength, le receveur ancré le tient) et celui qui contourne ou anticipe (il coupe la passe s'il la lit, `anticipation.pass_readers`). Le receveur qui a scanné (`08c`) sait lequel il a dans le dos ; l'issue de sa réception (remise, retournement, conservation, jeu vers un côté) est au `04p`.
+
 **Attributs (ADR 0002) :** aucun nouveau : Marking (distance, existant), Strength (contact, `11c`), Aggression (fréquence d'engagement, existante). Côté attaquant, la protection du ballon reste au `04i`.
 
 **Blocked by:** `07c`, `07d`, `11c` (livrés) ; `04i` (protection du ballon dos au défenseur, pour l'issue du contact).
 
-**Bloque :** `10l` (sortir fort sur le receveur dos au jeu), `40`, `v2-collectif/22a`.
+**Bloque :** `10l` (sortir fort sur le receveur dos au jeu), `40`, `v2-collectif/22a` ; `04p`, `42` (ajoutés le 24/11/2026).
 
 **Status:** à faire (constantes à proposer avant le code)
 

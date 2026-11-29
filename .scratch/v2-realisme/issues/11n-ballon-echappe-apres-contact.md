@@ -10,6 +10,8 @@
 
 **Constantes à proposer avant le code (valeurs indicatives, non validées) :** probabilité d'échappée au contact perdu, de 25 % à Balance 1 à 5 % à Balance 99 ; vitesse du ballon échappé 2 à 4 m/s. Chiffre réel : à chercher (part des pertes de balle sur contact en Ligue 1) ou « non trouvé ».
 
+**Ajout du 24/11/2026 (éléments du propriétaire sur les duels).** Distinct du « ballon contré » du `11u` : ici, aucun duel ne touche le ballon, le porteur le perd après un contact perdu (Balance) ; au `11u`, le ballon est touché dans le duel. Les deux sont tracés à part, sans double comptage.
+
 **Blocked by:** 11i (livré).
 
 **Bloque :** rien.

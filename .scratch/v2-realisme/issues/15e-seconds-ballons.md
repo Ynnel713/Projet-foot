@@ -6,9 +6,11 @@
 
 **What to build:** Les joueurs non sélectionnés (15a) se placent autour de la zone probable de retombée ; un ballon dévié par le duel part selon la déviation physique (05d).
 
+**Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur les duels et le jeu de corps, point 3 « duel accroché, ballon dévié »).** Les seconds ballons ne viennent pas que du jeu aérien : un duel au sol contré (`11u`) ou un ballon disputé (`11t`) en produit aussi ; les joueurs proches s'en approchent de la même façon (sans aimant : chacun garde sa place si le ballon est loin de sa zone).
+
 **Attributs :** aucun
 
-**Blocked by:** 15a (Qui attaque la trajectoire aérienne); 05d (Déviation du ballon au contact d'un corps).
+**Blocked by:** 15a (Qui attaque la trajectoire aérienne); 05d (Déviation du ballon au contact d'un corps) ; volet au sol : `11u`, `11t` (ajoutés le 24/11/2026).
 
 **Bloque :** 15f.
 
