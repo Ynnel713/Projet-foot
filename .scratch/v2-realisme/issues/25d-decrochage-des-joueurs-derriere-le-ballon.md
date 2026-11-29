@@ -6,6 +6,8 @@
 
 **What to build:** un décrochage, qui étend la sélection « vers le porteur » du 25c (même mécanisme, pas un second rôle concurrent) : ouvert aux milieux (tous rôles) et aux attaquants pivots, et aux défenseurs en phase de construction (25b), quand le porteur a moins de solutions que le seuil validé ou qu'il est pressé. Plafond séparé de celui des appels vers l'avant (un ou deux décrochages à la fois, valeur validée), pour ne pas vider la profondeur. Le joueur qui décroche entraîne ou non son marqueur : c'est le marqueur (`defense.py`) qui décide, rien n'est scripté.
 
+**Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur les duels et le jeu de corps, point 1 « préparation avant la réception »).** Le pivot qui décroche choisit son intervalle (entre les lignes, dans le dos d'un milieu, ou au contact d'un défenseur central pour le fixer) et adapte sa course pour que la ligne de passe ne soit pas coupée (lignes qui se ferment, `33`). La réception elle-même et ses issues sont aux `10p` et `04s`.
+
 **Attributs :** Off the Ball (moment, rayon existant), Teamwork (accepter de quitter sa place ; rayon existant de tolérance). Pas de nouvel effet attendu.
 
 **Blocked by:** 25a, 25b, 25c.

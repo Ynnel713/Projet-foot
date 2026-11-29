@@ -1931,3 +1931,7 @@ Résultats réels de ces 50 matchs (indicatifs, échantillon court ; favori, nul
 **Mémoire.** Un processus neuf par match (`max_tasks_per_child=1`) : le cache sans borne de `v2engine.movement._lerp` grossit d'environ 200 Mo par match dans un même processus (336 836 entrées en 30 min de jeu ; 449, 599 puis 872 Mo de pic après 1, 2, 3 matchs). Une première série de 25 matchs par processus a été tuée par manque de mémoire (3,5 Go). Correction du moteur hors de ce ticket (tâche proposée au propriétaire). `scripts/bench_series.py` enchaîne les matchs dans les mêmes processus : à surveiller sur les longues séries.
 
 Temps machine : 114 s par match sur 4 processus, environ 55 min par niveau. Déterminisme : deux matchs rejoués identiques à la série (empreintes égal `cd181bad…`, moyen `b56ce8e7…`, gros `3923929f…`).
+
+## Sections 64 à 81 : mesures de la branche fusionnée (29/11/2026)
+
+Les sections 64 à 81 ont été écrites sur la branche `claude/festive-bohr-1khrhb` (22-24/11/2026 : gardien, centre, jeu aérien, modèle de hauteur abandonné). À la fusion (`fusion-sur-main/01a`), la base a gardé son propre modèle ; ces sections sont conservées dans `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch` et seront reprises, remesurées sur la base, par les tickets de report `fusion-sur-main/02` à `04`. Les tickets de la branche qui citent « § 64 » à « § 81 » renvoient à ce patch. **La numérotation des nouvelles sections reprend à 82.**
