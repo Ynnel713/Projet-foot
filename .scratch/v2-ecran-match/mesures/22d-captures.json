@@ -1,0 +1,116 @@
+{
+ "ticket": "v2-ecran-match/22d",
+ "methode": "même trace figée (22-trace-figee.json, régénérée sur 145a292 : empreintes identiques) ; lecture mise en pause 85 s après le lancement (bouton Pause), image figée vérifiée (deux captures à 2 s d'intervalle identiques) ; avant = 6be093c (22c2 livré), après = correctif ; 6 tailles sur la même page ; comparaison pixel par pixel (22d-compare.py) ; scripts : 22d-captures.cjs",
+ "comparaison": {
+  "1280x800": {
+   "differents": 0,
+   "ecart_max": 0
+  },
+  "1920x1080": {
+   "differents": 0,
+   "ecart_max": 0
+  },
+  "1366x768": {
+   "differents": 0,
+   "ecart_max": 0
+  },
+  "1024x768": {
+   "differents": 0,
+   "ecart_max": 0
+  },
+  "390x844": {
+   "differents": 0,
+   "ecart_max": 0
+  },
+  "1280x801": {
+   "differents": 0,
+   "ecart_max": 0
+  }
+ },
+ "boites_des_couches": {
+  "avant": {
+   "1280x800": [
+    "fond,228,111,824,572",
+    "jeu,228,111,824,572"
+   ],
+   "1920x1080": [
+    "fond,228,111,1464,852",
+    "jeu,228,111,1464,852"
+   ],
+   "1366x768": [
+    "fond,228,111,910,540",
+    "jeu,228,111,910,540"
+   ],
+   "1024x768": [
+    "fond,208,111,608,540",
+    "jeu,208,111,608,540"
+   ],
+   "390x844": [
+    "fond,8,91,374,636",
+    "jeu,8,91,374,636"
+   ],
+   "1280x801": [
+    "fond,228,111,824,573",
+    "jeu,228,111,824,573"
+   ]
+  },
+  "apres": {
+   "1280x800": [
+    "fond,228,111,824,572",
+    "jeu,228,111,824,572"
+   ],
+   "1920x1080": [
+    "fond,228,111,1464,852",
+    "jeu,228,111,1464,852"
+   ],
+   "1366x768": [
+    "fond,228,111,910,540",
+    "jeu,228,111,910,540"
+   ],
+   "1024x768": [
+    "fond,208,111,608,540",
+    "jeu,208,111,608,540"
+   ],
+   "390x844": [
+    "fond,8,91,374,636",
+    "jeu,8,91,374,636"
+   ],
+   "1280x801": [
+    "fond,228,111,824,573",
+    "jeu,228,111,824,573"
+   ]
+  }
+ },
+ "fonctionnel": {
+  "avant": {
+   "banc": "Entraîneur",
+   "banc_couche": "fond",
+   "joueur_touche": true
+  },
+  "apres": {
+   "banc": "Entraîneur",
+   "banc_couche": "fond",
+   "joueur_touche": true
+  }
+ },
+ "fige": {
+  "avant": true,
+  "apres": true
+ },
+ "premier_essai": "sans pause, la dernière capture (1280 × 801) différait sur tout le terrain : la lecture n'était pas figée (positions des joueurs différentes entre les deux états) ; les 5 autres tailles ne différaient que par le curseur de la frise ; essai écarté, refait avec pause",
+ "fluidite": {
+  "serie": "22d-ordre-permute (22-fps-resultats.jsonl)",
+  "moyennes_ips": {
+   "443e8c9": 54.22,
+   "6be093c": 54.94,
+   "22d": 55.28
+  },
+  "rapport_22d_sur_443e8c9": "101,9 %",
+  "ordre": [
+   "443e8c9 avant 22d",
+   "22d 443e8c9 avant",
+   "avant 22d 443e8c9"
+  ],
+  "controle_animation": "mutations du terrain en 1 s après chaque fenêtre : 13 090 à 15 060, jamais 0"
+ }
+}

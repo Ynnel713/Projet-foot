@@ -55,6 +55,10 @@ const BENCH_GAP = 4; // des bancs à la ligne médiane (m)
 const SEAT = 1.6; // largeur d'un siège (m)
 const WARMING_UP = 3; // remplaçants de champ qui s'échauffent en 2e période
 
+// Couches du terrain (ticket v2-ecran-match/22d) : chacune remplit le conteneur du terrain, la seconde par-dessus la
+// première (ordre du document).
+const LAYER_CLASS = "absolute inset-0 w-full h-full rounded-[inherit]";
+
 // Banc d'une équipe sous le terrain (`side` -1 : à gauche de la ligne médiane, 1 : à droite) : entraîneur et
 // remplaçants assis ; en 2e période, quelques remplaçants de champ trottinent le long de la ligne de touche, de leur
 // côté du terrain (mouvement de va-et-vient purement décoratif, fonction du temps de match lu).
@@ -236,8 +240,8 @@ const PitchGround = memo(function PitchGround() {
   );
 });
 
-// `className` : taille de l'élément (l'écran de match lui donne toute sa case, ticket v2-ecran-match/04) ; le dessin garde
-// ses proportions et se centre dans la boîte (preserveAspectRatio par défaut).
+// `className` : taille du terrain, appliquée à son conteneur (l'écran de match lui donne toute sa case, ticket
+// v2-ecran-match/04) ; le dessin garde ses proportions et se centre dans la boîte (preserveAspectRatio par défaut).
 // `ballLook` : aspect du ballon (ticket v2-ecran-match/21a) : `dir` (direction du déplacement dans le repère de la vue),
 // `speed` (m/s) et `playbackSpeed` (figement du motif), `trail` (longueur de la traînée, m) ; absent = motif figé, sans traînée.
 // `wave` : ondulation du filet sur un but (ticket v2-ecran-match/21b, `utils/v2NetWave.js`) : `{ x, k }`, x = ligne de
@@ -290,21 +294,28 @@ export default function V2Pitch({ tick, seconds, warmUpFromS, numbers, lineups, 
   const benchSeconds = warming ? seconds : 0;
   const viewBox = `${-MARGIN} ${-MARGIN * COS} ${L + 2 * MARGIN} ${height}`;
   const aspectRatio = `${L + 2 * MARGIN} / ${height}`;
-  // Deux SVG superposés, même boîte et même viewBox (ticket v2-ecran-match/22c2) : dessous, le fond immobile (pelouse,
-  // lignes, partie assise des bancs), jamais redessiné pendant la lecture ; dessus, tout ce qui bouge, sur sa propre
-  // couche de composition (`will-change`), dans le même ordre de dessin qu'avant. Le SVG du dessus laisse passer le
-  // pointeur (infobulles des bancs, dessous) ; joueurs et remplaçants à l'échauffement le reprennent.
+  // Contrat des couches (tickets v2-ecran-match/22c2 et 22d) :
+  // - deux SVG superposés, même boîte et même viewBox : dessous, le fond immobile (pelouse, lignes, partie assise des
+  //   bancs), jamais redessiné pendant la lecture ; dessus, tout ce qui bouge, dans le même ordre de dessin qu'avant ;
+  // - la superposition est assurée ici : un conteneur positionné (`relative`, sauf si l'appelant le place lui-même)
+  //   porte le `className` et les proportions de l'appelant, les deux SVG le remplissent en `absolute inset-0` ;
+  //   l'arrondi éventuel du conteneur est repris par les deux couches (`rounded-[inherit]`) ;
+  // - pointeur : le SVG du jeu le laisse passer (`pointer-events: none`, infobulles des bancs, dessous) ; joueurs et
+  //   remplaçants à l'échauffement le reprennent (`visiblePainted`) ;
+  // - le SVG du jeu a sa propre couche de composition (`will-change: transform`) : sans elle, la fluidité retombe sous la
+  //   cible du 22c2 (mesures du 22c2).
+  const placed = /(^|\s)(absolute|fixed|relative|sticky)(\s|$)/.test(className);
   return (
-    <>
-      <svg viewBox={viewBox} className={className} style={{ aspectRatio }} data-pitch-layer="fond">
+    <div className={placed ? className : `relative ${className}`} style={{ aspectRatio }} data-pitch="">
+      <svg viewBox={viewBox} className={LAYER_CLASS} data-pitch-layer="fond">
         <PitchGround />
         {lineups && <BenchSeats lineup={lineups.home} side={-1} color="var(--team-home)" warming={warming} />}
         {lineups && <BenchSeats lineup={lineups.away} side={1} color="var(--team-away)" warming={warming} />}
       </svg>
       <svg
         viewBox={viewBox}
-        className={className}
-        style={{ aspectRatio, pointerEvents: "none", willChange: "transform" }}
+        className={LAYER_CLASS}
+        style={{ pointerEvents: "none", willChange: "transform" }}
         data-pitch-layer="jeu"
       >
         {lineups && <BenchWarmers lineup={lineups.home} side={-1} color="var(--team-home)" seconds={benchSeconds} warming={warming} />}
@@ -376,6 +387,6 @@ export default function V2Pitch({ tick, seconds, warmUpFromS, numbers, lineups, 
           </text>
         )}
       </svg>
-    </>
+    </div>
   );
 }
