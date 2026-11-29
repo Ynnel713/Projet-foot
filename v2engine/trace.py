@@ -217,6 +217,21 @@ class AerialSelectionEvent:
 
 
 @dataclass(frozen=True)
+class HeaderEvent:
+    """Tête jouée (ticket v2-realisme/15c) : le joueur de champ qui a gagné un duel aérien joue le ballon de la tête au
+    lieu de le contrôler ; `kind` le geste (`tete.TETE_AU_BUT`, `REMISE`, `DEGAGEMENT`), `target` le coéquipier servi
+    par une remise, `speed_mps` la vitesse de départ du ballon. Mesure seule."""
+    minute: float
+    team: str
+    player: str
+    kind: str
+    target: str | None
+    speed_mps: float
+    x: float
+    y: float
+
+
+@dataclass(frozen=True)
 class AerialDuelEvent:
     """Duel aérien (ticket v2-realisme/15b) : `first` le joueur qui atteignait le ballon le premier, `rival` l'adversaire
     qui pouvait le toucher dans la fenêtre du duel, leurs hauteurs atteintes (m), `probability` la chance de `first`,
@@ -275,6 +290,7 @@ class ShotEvent:
     # Hauteur (ticket v2-hauteur-ballon/02a2) : bas du ballon (m) quand le tir en vol franchit la ligne de but ; `None` s'il
     # ne l'a pas franchie (arrêté, contré, dévissé, penalty).
     line_z_m: float | None = None
+    header: bool = False  # tête au but (ticket v2-realisme/15c)
 
 
 @dataclass(frozen=True)
@@ -392,6 +408,7 @@ class MatchTrace:
     receptions: list[ReceptionEvent] = field(default_factory=list)  # contrôles et leur type (ticket v2-realisme/07c)
     aerial_selections: list[AerialSelectionEvent] = field(default_factory=list)  # ballons aériens (v2-realisme/15a2)
     aerial_duels: list[AerialDuelEvent] = field(default_factory=list)  # duels aériens (v2-realisme/15b)
+    headers: list[HeaderEvent] = field(default_factory=list)  # têtes jouées sans contrôle (v2-realisme/15c)
     chances: list[ChanceEvent] = field(default_factory=list)  # grosses occasions, avec ou sans tir (ticket 28c)
     reaction_delays_s: dict[str, float] = field(default_factory=dict)  # par joueur (Anticipation, ticket v2-collectif/03)
     # Minute du coup d'envoi de la 2e période (ticket v2-coach-et-gestion-de-match/07) ; None tant qu'elle n'est pas

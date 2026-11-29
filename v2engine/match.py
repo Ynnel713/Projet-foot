@@ -32,7 +32,7 @@ from v2engine.duel import (AERIAL_DUEL_WINDOW_S, CONTACT_MIN_CLOSING_MPS, aerial
                            after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
                            best_placed_tackler)
-from v2engine.flux import ARBITRAGE, PERCEPTION, TIR, seed_streams
+from v2engine.flux import ARBITRAGE, PASSE as PASSE_FLUX, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, step
@@ -49,13 +49,13 @@ from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
 from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
                                  missed_control_velocity, pass_success_probability, pass_velocity, PRESSURE_RADIUS_M,
-                                 orients_control, reception_delay_s)
+                                 orients_control, reception_delay_s, IDEAL_ARRIVAL_MPS)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
 from v2engine.roles import role_of
 from v2engine import freinage, hauteur, portee
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
                               award, exit_point, foul_restart, is_aerial, kickoff, restart_target)
-from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M, WIDE,
+from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, HEADER_XG_FACTOR, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M, WIDE,
                                block_reach_m, draw_shot_error, ground_strike_m, keeper_reach_m, line_height_m, neutral_xg,
                                occasion_quality, parry_velocity, post_shot_xg, save_outcome, shank_velocity, shot_error_sigma,
                                shot_probability)
@@ -63,7 +63,9 @@ from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
                             DepthCoverRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord,
-                            AerialSelectionEvent, AerialDuelEvent)
+                            AerialSelectionEvent, AerialDuelEvent, HeaderEvent)
+from v2engine.tete import (TETE_AU_BUT, choose_header, clearance_direction, clearance_distance_m,
+                           header_direction_sigma_rad, header_speed_mps, turned)
 from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
 
 # But adverse d'une équipe, par convention de ce moteur (voir `formation.initial_positions`,
@@ -480,7 +482,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
         shots[rank] = replace(shots[rank], outcome=outcome)
     ball.shot_flight = None
     _log(ball, now_s, ARRET, keeper.team, keeper.name, outcome)
-    _keeper_save(ball, keeper, outcome, flight.origin, goal, flight.team, players, now_s, point)
+    _keeper_save(ball, keeper, outcome, flight.origin, goal, flight.team, players, now_s, point, flight.speed_mps)
     return True
 
 
@@ -527,7 +529,7 @@ def _blocked(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: fl
 
 
 def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec2, goal: Vec2, shooter_team: str,
-                 players: list[PlayerState], now_s: float, at: Vec2) -> None:
+                 players: list[PlayerState], now_s: float, at: Vec2, shot_speed_mps: float = SHOT_SPEED_MPS) -> None:
     """Suite d'un arrêt (ticket v2-collectif/28b) au point de contact `at` (réserve A2 du 05b) : capté, le gardien a le
     ballon, amené à ce point (ponytail : pas de plongeon animé) ; repoussé ou claqué, le ballon repart de ce point, libre."""
     if outcome == HELD:
@@ -540,7 +542,7 @@ def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec
         return
     ball.holder = None
     _ground(ball)  # touché : repart du sol, comme tout ballon touché (02a1, repris au 02a2 ; vraie parade : ticket 03)
-    ball.velocity = parry_velocity(origin, goal, at, outcome, SHOT_SPEED_MPS)
+    ball.velocity = parry_velocity(origin, goal, at, outcome, shot_speed_mps)  # tête : sa vitesse de départ (15c)
     ball.position = clamp_to_pitch(at + ball.velocity.normalized() * CONTROL_RADIUS_M)
     ball.last_toucher = keeper.name
     ball.control_ban_until_s[keeper.name] = now_s + MISS_RETRY_S
@@ -888,20 +890,28 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.last_toucher, ball.released_by, ball.receiver, ball.readers = holder.name, None, None, {}
         return None
     if action.kind == "shot":
+        header = getattr(action, "header", False)  # tête au but (ticket v2-realisme/15c)
+        speed = header_speed_mps(holder) if header else SHOT_SPEED_MPS
         _settle_advantage(ball, fouls)  # un tir réalise l'avantage (loi 12 ; réserve A1 de l'expert, ticket 30)
         _clear_offside(ball)  # la passe signalée est morte : le ballon est tiré
-        opponents = [p for p in players if p.team != holder.team]
+        # tête (15c) : l'adversaire battu dans le duel aérien, encore en l'air, ne gêne ni ne contre cette tête
+        beaten = getattr(action, "beaten", frozenset())
+        opponents = [p for p in players if p.team != holder.team and p.name not in beaten]
         shot_at = holder.position
 
         def record(outcome: str) -> None:  # tir tracé avec son issue (ticket v2-collectif/28b)
             if shots is not None:
+                # tête (15c) : qualité et xG neutre de la frappe au même endroit x `HEADER_XG_FACTOR` (estimateurs)
+                factor = HEADER_XG_FACTOR if header else 1.0
                 shots.append(ShotEvent(now_s / 60.0, holder.team, holder.name, shot_at.x, shot_at.y,
-                                       occasion_quality(holder, goal, keeper, opponents), outcome,
+                                       factor * occasion_quality(holder, goal, keeper, opponents), outcome,
                                        _shot_origin(ball, holder, set_piece),
-                                       xg=neutral_xg(holder, goal, keeper, opponents),
-                                       post_shot_xg=0.0 if outcome == SHANKED else None))
+                                       xg=factor * neutral_xg(holder, goal, keeper, opponents),
+                                       post_shot_xg=0.0 if outcome == SHANKED else None, header=header))
             _log(ball, now_s, TIR_EVENT, holder.team, holder.name, outcome)
-        error = draw_shot_error(holder, goal, opponents, keeper)  # visée selon le gardien (ticket v2-realisme/05l)
+        # visée selon le gardien (ticket v2-realisme/05l) ; tête : Heading, jamais dévissée (15c)
+        error = (draw_shot_error(holder, goal, opponents, keeper, header=True) if header
+                 else draw_shot_error(holder, goal, opponents, keeper))
         if error is None:
             record(SHANKED)  # dévissé (ticket v2-collectif/35b)
             _shank(ball, holder, goal, now_s)
@@ -914,9 +924,11 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         c, s = math.cos(error[0]), math.sin(error[0])
         heading = Vec2(axis.x * c - axis.y * s, axis.x * s + axis.y * c)
         ball.holder = None
-        ball.velocity = heading * SHOT_SPEED_MPS
+        ball.velocity = heading * speed
         flight = ShotFlight(holder.team, shot_at, math.tan(error[1]), len(shots) - 1 if shots is not None else -1,
-                            shot_probability(holder, goal, keeper, opponents))
+                            shot_probability(holder, goal, keeper, opponents, header=True) if header
+                            else shot_probability(holder, goal, keeper, opponents), speed_mps=speed)
+        flight.tried |= beaten  # le battu du duel ne contre pas la tête (15c)
         # Point d'arrivée sur la ligne et passage au plus près du gardien (ticket v2-realisme/05b) : il ne va que sur
         # un tir qui finira dans le cadre.
         to_line = (goal.x - shot_at.x) / heading.x if abs(heading.x) > 1e-9 else -1.0
@@ -940,10 +952,12 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         # (décision du propriétaire du 27/11/2026) : la hauteur à la ligne décide de l'issue.
         _ground(ball)
         if to_line > 0.0:
-            at_line = line_height_m(flight.slope, shot_error_sigma(holder, goal, opponents), to_line, 2.0 * BALL_RADIUS_M)
+            sigma = shot_error_sigma(holder, goal, opponents, header=True) if header else \
+                shot_error_sigma(holder, goal, opponents)
+            at_line = line_height_m(flight.slope, sigma, to_line, 2.0 * BALL_RADIUS_M)
             landing = ground_strike_m(at_line, to_line)
             ball.vz = hauteur.launch_vz_to(max(0.0, at_line), freinage.stepped_travel_time_s(
-                landing, SHOT_SPEED_MPS, TICK_SECONDS, airborne=True))
+                landing, speed, TICK_SECONDS, airborne=True))
         ball.shot_flight = flight
         ball.shot_wide = not flight.on_target  # hors du cadre (ticket v2-realisme/03k)
         ball.last_toucher = ball.released_by = holder.name
@@ -974,21 +988,26 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         else:
             ball.readers = pass_readers(holder.position, ball.velocity, action.target.position, opponents)
             _end_aerial_selection(ball)
-        # Hors-jeu (ticket v2-collectif/23) : jugement AU DÉPART, sur les positions réelles. Le signalement ne
-        # vaut coup franc que si l'un de ces joueurs touche ensuite le ballon.
-        mates = [p for p in players if p.team == holder.team and p.name != holder.name]
-        _clear_offside(ball)
-        flagged = offside_at_pass(holder.team, ball.position, mates, opponents)
-        if flagged:
-            ball.offside_watch = set(flagged)
-            # « Play the whistle » : les défenseurs qui voient le drapeau lèvent la main et attendent (ils ne
-            # s'arrêtent pas : le moteur ne siffle qu'au contact du ballon).
-            for opponent in opponents:
-                if PERCEPTION.random() < sees_the_flag_probability(effective_rating(opponent, "Anticipation")):
-                    ball.hesitation[opponent.name] = now_s + HESITATION_S
+        _flag_offside(ball, holder, players, now_s)
     else:
         ball.velocity = Vec2(0.0, 0.0)  # conduite : le ballon suit le porteur (voir `simulate_match`)
     return None
+
+
+def _flag_offside(ball: BallState, passer: PlayerState, players: list[PlayerState], now_s: float) -> None:
+    """Hors-jeu (ticket v2-collectif/23) : jugement AU DÉPART de la passe, sur les positions réelles. Le signalement ne
+    vaut coup franc que si l'un de ces joueurs touche ensuite le ballon."""
+    mates = [p for p in players if p.team == passer.team and p.name != passer.name]
+    opponents = [p for p in players if p.team != passer.team]
+    _clear_offside(ball)
+    flagged = offside_at_pass(passer.team, ball.position, mates, opponents)
+    if flagged:
+        ball.offside_watch = set(flagged)
+        # « Play the whistle » : les défenseurs qui voient le drapeau lèvent la main et attendent (ils ne
+        # s'arrêtent pas : le moteur ne siffle qu'au contact du ballon).
+        for opponent in opponents:
+            if PERCEPTION.random() < sees_the_flag_probability(effective_rating(opponent, "Anticipation")):
+                ball.hesitation[opponent.name] = now_s + HESITATION_S
 
 
 def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: float,
@@ -1093,13 +1112,22 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
     # Ballon en vol (ticket v2-hauteur-ballon/03a) : chacun le touche au premier instant de son passage à portée où le
     # ballon est sous son plafond (`portee`), sinon il passe au-dessus ; le premier qui l'atteint tente le premier. Au
     # sol, instant d'entrée et ordre de `_ball_contacts` inchangés.
+    # Receveur visé qui allait à la poitrine (15a1) alors qu'un adversaire peut lui disputer le ballon à l'instant où sa
+    # tête l'atteindrait : il l'attaque de la tête, ballon disputé (ticket v2-realisme/15c, réserve A2 de l'expert au 15b).
     reachable = []
     for entry, gap, player in _ball_contacts(start, ball.position, dt, players, ball):
         contact_s = entry * dt
         if airborne:
-            contact_s = _reach_instant(z0, vz0, _contact_ceiling(player, ball, in_first_flight), entry * dt,
-                                       _exit_share(start, ball.position, dt, player, _reach_radius(player, ball)) * dt,
-                                       height.first_contact_s)
+            exit_s = _exit_share(start, ball.position, dt, player, _reach_radius(player, ball)) * dt
+            ceiling = _contact_ceiling(player, ball, in_first_flight)
+            if player.name == ball.receiver and ceiling < portee.player_ceiling_m(player):
+                head_s = _reach_instant(z0, vz0, portee.player_ceiling_m(player), entry * dt, exit_s,
+                                        height.first_contact_s)
+                if head_s is not None and _aerial_rival(player, head_s, start, ball.position, dt, z0, vz0,
+                                                        height.first_contact_s, players, ball, now_s) is not None:
+                    ball.aerial_contested = True
+                    ceiling = portee.player_ceiling_m(player)
+            contact_s = _reach_instant(z0, vz0, ceiling, entry * dt, exit_s, height.first_contact_s)
             if contact_s is None:
                 continue  # le ballon passe au-dessus de lui
         reachable.append((contact_s, gap, player))
@@ -1113,10 +1141,15 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             continue  # déséquilibré après un contact perdu (ticket v2-realisme/12c) : il ne joue pas ce ballon
         if player.name in ball.aerial_beaten and (height.first_contact_s is None or contact_s < height.first_contact_s):
             continue  # il a perdu le duel aérien sur ce ballon (ticket v2-realisme/15b) : il le laisse passer jusqu'au sol
-        if (airborne and player.name not in ball.offside_watch
-                and not _wins_aerial_duel(player, contact_s, start, ball.position, dt, z0, vz0, height.first_contact_s,
-                                          players, ball, now_s, in_first_flight)):
-            continue  # duel aérien perdu : le ballon va à l'adversaire, à son instant de contact
+        disputed = False  # un duel aérien a eu lieu sur ce contact (15b) : le gagnant joue de la tête (15c)
+        beaten = frozenset()
+        if airborne and player.name not in ball.offside_watch:
+            keeps, disputed = _wins_aerial_duel(player, contact_s, start, ball.position, dt, z0, vz0,
+                                                height.first_contact_s, players, ball, now_s, in_first_flight)
+            if not keeps:
+                continue  # duel aérien perdu : le ballon va à l'adversaire, à son instant de contact
+            disputed = disputed or bool(ball.aerial_beaten)  # gagnant d'un duel tranché plus tôt sur ce ballon
+            beaten = frozenset(ball.aerial_beaten)  # lu avant `_ground`, qui oublie les battus
         if player.name in ball.offside_watch:
             # Il touche le ballon en position de hors-jeu : coup franc indirect, même si le contrôle échoue
             # (« s'il le touche, c'est sifflé, point barre », directive du 28/10/2026).
@@ -1149,6 +1182,10 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         ball.receiver = None
         ball.released_by = None  # quelqu'un d'autre a touché le ballon : le passeur peut de nouveau le jouer
         _clear_offside(ball)
+        if disputed and band == portee.TETE:
+            # duel aérien gagné de la tête (ticket v2-realisme/15c) : pas de contrôle, le ballon est joué aussitôt
+            _play_header(ball, player, players, now_s, received, fouls, shots, memory, beaten)
+            break
         if attempt_control(player, ball.velocity, opponents):
             # jeu à une touche (ticket v2-collectif/31a) : passe au sol qui lui est destinée, joueur de champ ; il décide
             # dès le tick suivant, et contrôle comme avant si son choix n'est pas une passe sans rotation
@@ -1259,21 +1296,23 @@ def _aerial_rival(first: PlayerState, contact_s: float, start: Vec2, end: Vec2, 
 
 def _wins_aerial_duel(player: PlayerState, contact_s: float, start: Vec2, end: Vec2, dt: float, z0: float, vz0: float,
                       ground_s: float | None, players: list[PlayerState], ball: BallState, now_s: float,
-                      in_first_flight: bool) -> bool:
+                      in_first_flight: bool) -> tuple[bool, bool]:
     """Duel aérien (ticket v2-realisme/15b) : `player`, premier à toucher le ballon en vol, joueur de champ, au-dessus de
     ses pieds, le dispute à l'adversaire qui peut le toucher dans la fenêtre (`_aerial_rival`). Chance : hauteurs
     atteintes, Strength, élans (`duel.aerial_duel_probability`), tirée sur le flux DUEL. Vrai s'il garde le contact
     (pas de rival, ou duel gagné) ; perdu, il est battu sur ce ballon (`ball.aerial_beaten`) et le rival le touche à
-    son instant. Tracé (`trace.AerialDuelEvent`), sans entrée au journal des événements."""
+    son instant. Tracé (`trace.AerialDuelEvent`), sans entrée au journal des événements. Rend (garde le contact, duel
+    disputé) : le second vrai seulement si un rival a été trouvé (le gagnant joue alors de la tête, ticket 15c)."""
     if player.poste == "GK":
-        return True  # gardien : mains (03b) ; sorties aériennes au v2-attributs-restants/03a
+        return True, False  # gardien : mains (03b) ; sorties aériennes au v2-attributs-restants/03a
     ceiling = _contact_ceiling(player, ball, in_first_flight)
     if portee.player_band(player, min(max(0.0, hauteur.height_at(z0, vz0, contact_s)[0]), ceiling)) == portee.PIED:
-        return True
+        return True, False
     found = _aerial_rival(player, contact_s, start, end, dt, z0, vz0, ground_s, players, ball, now_s)
     if found is None:
-        return True
+        return True, False
     rival, _, at = found
+    ball.aerial_contested = True  # ballon disputé (réserve A2 de l'expert au 15b, ticket 15c)
     first_reach, rival_reach = portee.player_ceiling_m(player), portee.player_ceiling_m(rival)
     probability = aerial_duel_probability(player, rival, first_reach, rival_reach,
                                           aerial_momentum_mps(player, at), aerial_momentum_mps(rival, at))
@@ -1284,7 +1323,58 @@ def _wins_aerial_duel(player: PlayerState, contact_s: float, start: Vec2, end: V
         ball.aerial_duel_log.append(AerialDuelEvent(now_s / 60.0, player.name, player.team, rival.name, first_reach,
                                                     rival_reach, probability, (player if wins else rival).name,
                                                     at.x, at.y))
-    return wins
+    return wins, True
+
+
+@dataclass(frozen=True)
+class _HeaderShot:
+    """Tête au but (ticket v2-realisme/15c), exécutée par le chemin du tir (`_execute`) avec `header` vrai."""
+    kind: str = "shot"
+    header: bool = True
+    beaten: frozenset = frozenset()  # adversaires battus dans le duel aérien : ni pression ni contre sur cette tête
+
+
+def _play_header(ball: BallState, player: PlayerState, players: list[PlayerState], now_s: float, received: str,
+                 fouls: list[FoulEvent] | None, shots: list[ShotEvent] | None,
+                 memory: PerceptionMemory | None, beaten: frozenset = frozenset()) -> None:
+    """Le gagnant d'un duel aérien joue le ballon de la tête (ticket v2-realisme/15c, geste choisi par
+    `tete.choose_header`) : tête au but par la résolution physique du tir (05a, Heading à la place de Finishing, ballon
+    à `tete.header_speed_mps`), sans pression ni contre de l'adversaire battu dans le duel (`beaten`) ; remise de la tête, en l'air, au coéquipier choisi (direction tirée selon Heading,
+    vitesse de la passe plafonnée à celle de sa tête, sélection aérienne 15a2 et hors-jeu comme une passe) ; dégagement
+    de la tête, en l'air, à l'opposé de son but (`tete.clearance_distance_m`). Tracé (`trace.HeaderEvent`)."""
+    mates = [p for p in players if p.team == player.team]
+    opponents = [p for p in players if p.team != player.team]
+    kind, target = choose_header(player, mates, opponents)
+    ball.position = player.position
+    ball.came_from = (player.name, received, player.position)  # origine d'une tête au but (28b)
+    if kind == TETE_AU_BUT:
+        keeper = _goalkeeper("away" if player.team == "home" else "home", players)
+        _execute(ball, player, _HeaderShot(beaten=beaten), players, opponents, _OPPONENT_GOAL[player.team], keeper, now_s, False,
+                 fouls, shots, lost=False, memory=memory)
+    else:
+        if target is not None:
+            distance = player.position.distance_to(target.position)
+            speed = min(header_speed_mps(player), freinage.launch_speed(distance, IDEAL_ARRIVAL_MPS))
+            aim = (target.position - player.position).normalized()
+        else:
+            distance, speed, aim = clearance_distance_m(player), header_speed_mps(player), clearance_direction(player)
+        ball.velocity = turned(aim, header_direction_sigma_rad(player), PASSE_FLUX) * speed
+        _log(ball, now_s, PASSE, player.team, player.name, kind, target.name if target is not None else None)
+        ball.holder = None
+        ball.pass_from = player.position
+        ball.last_toucher = ball.released_by = player.name
+        ball.last_pass_team = player.team
+        ball.receiver = target.name if target is not None else None
+        ball.plan = None
+        ball.readers = {}
+        _launch_aerial(ball, distance)
+        _select_aerial(ball, players, player.team, kind, now_s)
+        if target is not None:
+            _flag_offside(ball, player, players, now_s)
+    if ball.header_log is not None:
+        ball.header_log.append(HeaderEvent(now_s / 60.0, player.team, player.name, kind,
+                                           target.name if target is not None else None, ball.velocity.length(),
+                                           player.position.x, player.position.y))
 
 
 def _orient(player: PlayerState, ball_velocity: Vec2, oriented: bool) -> None:
@@ -1542,6 +1632,7 @@ def simulate_match(
     ball.log = EventLog(trace.events)  # journal des événements (ticket v2-realisme/19b)
     ball.aerial_log = trace.aerial_selections  # sélections sur ballon aérien (ticket v2-realisme/15a2)
     ball.aerial_duel_log = trace.aerial_duels  # duels aériens (ticket v2-realisme/15b)
+    ball.header_log = trace.headers  # têtes jouées (ticket v2-realisme/15c)
 
     memory = PerceptionMemory(players, 0.0)  # ce que chacun a vu des autres (ticket v2-realisme/08b) : décision du porteur (08d), marquage et ligne (08e)
     scans = ScanTracker()  # tours de tête qui rafraîchissent cette mémoire (ticket v2-realisme/08c)
@@ -1599,6 +1690,7 @@ def simulate_match(
             ball.log = EventLog(trace.events)  # le journal continue en 2e période (ticket v2-realisme/19b)
             ball.aerial_log = trace.aerial_selections
             ball.aerial_duel_log = trace.aerial_duels
+            ball.header_log = trace.headers
             ball.restart = kickoff("away" if first == "home" else "home", players, i * tick_seconds, dead_s=0.0)
             situations = SituationTracker(delays_s=dict(trace.reaction_delays_s))
             memory = PerceptionMemory(players, i * tick_seconds)  # tous alignés : chacun connaît la place de tous

@@ -1371,6 +1371,10 @@ class Collector:
                 self.count[key + " (somme)"] += value
                 self.count[key + " (tirs)"] += 1
         self._decompose_shot(event)
+        if getattr(event, "header", False):  # tête au but (ticket v2-realisme/15c)
+            self.count["têtes au but"] += 1
+            self.count["têtes au but : cadrées"] += event.outcome in ("but", "capté", "repoussé", "claqué")
+            self.count["têtes au but : buts"] += event.outcome == "but"
         exit_deg = getattr(event, "block_exit_deg", None)
         if exit_deg is not None:  # direction de sortie des tirs contrés (ticket v2-realisme/05d)
             band = next(label for limit, label in BLOCK_EXIT_BANDS if exit_deg < limit)
@@ -1517,6 +1521,12 @@ class Collector:
                 self.count["duels aériens : chance du plus haut (somme)"] += (e.probability if higher_first
                                                                               else 1.0 - e.probability)
                 self.count["duels aériens : écart de hauteur (somme, m)"] += abs(e.first_reach_m - e.rival_reach_m)
+
+    def on_headers(self, events) -> None:
+        """Têtes jouées sans contrôle par le gagnant d'un duel aérien (ticket v2-realisme/15c), par geste."""
+        for e in events:
+            self.count["têtes jouées"] += 1
+            self.count[f"têtes jouées : {e.kind}"] += 1
 
     def on_throw_in_causes(self, events) -> None:
         """Cause des touches (ticket v2-realisme/15a2, réserve A4 du 15a1) : le dernier événement du ballon avant la

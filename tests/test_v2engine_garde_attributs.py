@@ -87,10 +87,11 @@ ANNOUNCED = sorted(announced_with_effect(STATES))
 
 def test_the_carte_is_read_with_its_announced_attributes() -> None:
     # 52 lignes d'attributs le 14/11/2026, dont 27 annoncées avec effet (23 « branché », Dribbling, Finishing,
-    # Balance et Handling) ; Jumping Reach et Taille branchés le 27/11/2026 (ticket v2-hauteur-ballon/03a)
+    # Balance et Handling) ; Jumping Reach et Taille branchés le 27/11/2026 (ticket v2-hauteur-ballon/03a) ; Heading le
+    # 29/11/2026 (ticket v2-realisme/15c)
     assert len(STATES) >= 50
-    assert {"Pace", "Dribbling", "Finishing", "Balance", "Handling", "Jumping Reach", "Taille"} <= set(ANNOUNCED)
-    assert {"Natural Fitness", "Heading"}.isdisjoint(ANNOUNCED)
+    assert {"Pace", "Dribbling", "Finishing", "Balance", "Handling", "Jumping Reach", "Taille", "Heading"} <= set(ANNOUNCED)
+    assert {"Natural Fitness", "Bravery"}.isdisjoint(ANNOUNCED)
 
 
 def test_every_attribute_announced_with_effect_is_read_by_the_engine() -> None:

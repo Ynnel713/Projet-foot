@@ -403,6 +403,7 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                 collector.on_throw_in_causes(trace.events)  # cause des touches (ticket v2-realisme/15a2, réserve A4)
                 collector.on_aerial_selections(getattr(trace, "aerial_selections", []))  # ticket v2-realisme/15a2
                 collector.on_aerial_duels(getattr(trace, "aerial_duels", []))  # ticket v2-realisme/15b
+                collector.on_headers(getattr(trace, "headers", []))  # ticket v2-realisme/15c
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
                 collector.on_receptions(trace.receptions)  # mémoire du receveur (ticket v2-realisme/08b)
                 collector.on_scans(trace.scans, trace.receptions)  # scans (ticket v2-realisme/08c)
@@ -943,6 +944,15 @@ def report(c: Collector, detail: bool = False) -> dict:
     out["duels aériens : gagnés par le plus haut (part)"] = k["duels aériens : gagnés par le plus haut"] / max(1, unequal)
     out["duels aériens : chance moyenne du plus haut"] = k["duels aériens : chance du plus haut (somme)"] / max(1, unequal)
     out["duels aériens : écart de hauteur moyen (m)"] = k["duels aériens : écart de hauteur (somme, m)"] / max(1, unequal)
+    headers = k["têtes jouées"]  # ticket v2-realisme/15c
+    out["têtes jouées par match"] = headers / n
+    for kind in ("tête au but", "remise de la tête", "dégagement de la tête"):
+        out[f"têtes jouées : {kind} (part)"] = k[f"têtes jouées : {kind}"] / max(1, headers)
+    head_shots = k["têtes au but"]
+    out["têtes au but par match"] = head_shots / n
+    out["têtes au but : cadrées (part)"] = k["têtes au but : cadrées"] / max(1, head_shots)
+    out["têtes au but : converties (part)"] = k["têtes au but : buts"] / max(1, head_shots)
+    out["buts de la tête (part des buts tracés)"] = k["têtes au but : buts"] / max(1, k["tirs : but"])
     aerial = k["réceptions aériennes mesurées"]
     out["réceptions aériennes mesurées par match"] = aerial / n
     out["réceptions aériennes : distance à l'adversaire le plus proche (m)"] = (

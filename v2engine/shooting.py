@@ -171,19 +171,22 @@ def shot_pressure(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]
     return penalty
 
 
-def shooting_note(shooter: PlayerState) -> int:
-    """Exécution du tir (ticket 28a) : Finishing dans la surface de réparation, Long Shots en dehors, jamais les deux."""
+def shooting_note(shooter: PlayerState, header: bool = False) -> int:
+    """Exécution du tir (ticket 28a) : Finishing dans la surface de réparation, Long Shots en dehors, jamais les deux ;
+    tête au but (ticket v2-realisme/15c) : Heading seul, à la place des deux."""
+    if header:
+        return effective_rating(shooter, "Heading")
     if in_penalty_area(shooter.team, shooter.position):
         return effective_rating(shooter, "Finishing")
     return effective_rating(shooter, "Long Shots")
 
 
 def shot_probability(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
-                     opponents: list[PlayerState]) -> float:
+                     opponents: list[PlayerState], header: bool = False) -> float:
     """Chance qu'un tir de `shooter` vers `goal` (centre du but) devienne un but s'il n'est pas contré (ticket 28a) :
     chance de l'endroit, exécution du tireur (Finishing ou Long Shots) contre le gardien (A8), position du gardien,
     pression subie (amortie par Composure seulement). Jamais garantie, jamais nulle."""
-    skill = (duel_probability(shooting_note(shooter), _NEUTRAL_KEEPER_RATING) / 0.5) ** SHOOTER_SKILL_EXPONENT
+    skill = (duel_probability(shooting_note(shooter, header), _NEUTRAL_KEEPER_RATING) / 0.5) ** SHOOTER_SKILL_EXPONENT
     skill *= duel_probability(_NEUTRAL_KEEPER_RATING, _keeper_rating(keeper)) / 0.5
     pressed = 1.0 - shot_pressure(shooter, goal, opponents) * shot_composure_factor(shooter)
     chance = base_chance(shooter.position, goal) * skill * keeper_position_factor(shooter.position, goal, keeper)
@@ -272,15 +275,24 @@ SHANK_SHARE = 0.04
 # positions sur 6. 2,5 m : 58,5 % et 81 % d'arrêts dans et hors de la surface, la note compte partout. Lecture : un tir
 # de match vise à côté du gardien, pas au ras du poteau (placement parfait réservé au penalty) ; mesure directe non trouvée.
 AIM_INSIDE_POST_M = 2.5
+# Tête au but (ticket v2-realisme/15c, recommandation du 29/11/2026, validée par délégation du propriétaire) : même loi
+# que la frappe (visée, écart gaussien, hauteur à la ligne), note Heading à la place de Finishing, écart multiplié par
+# `HEADER_SIGMA_FACTOR`, ballon plus lent (`tete.header_speed_mps`). Repères réels : conversion des têtes en Premier
+# League 9,9 à 12,2 % (2018-19 à 2020-21, premierleague.com) ; à lieu égal, une tête se convertit environ deux fois moins
+# qu'une frappe (StatsBomb, « How do Headers compare to Shots? »). Facteur calé en scène sur ce rapport (voir le ticket).
+HEADER_SIGMA_FACTOR = 1.8
+HEADER_XG_FACTOR = 0.5  # xG neutre d'une tête : celui de la frappe au même endroit x 0,5 (StatsBomb, même source)
 SHANK_SPEED_SHARE = 0.4
 SHANK_ANGLE_DEG = (40.0, 90.0)
 
 
-def shot_error_sigma(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]) -> float:
-    """Écart-type (rad) de l'écart du ballon à la visée : plus petit pour une bonne note, plus grand sous pression."""
-    skill = (duel_probability(shooting_note(shooter), _NEUTRAL_KEEPER_RATING) / 0.5) ** SHOOTER_SKILL_EXPONENT
+def shot_error_sigma(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState], header: bool = False) -> float:
+    """Écart-type (rad) de l'écart du ballon à la visée : plus petit pour une bonne note, plus grand sous pression ; tête
+    au but (ticket v2-realisme/15c) : note Heading, écart multiplié par `HEADER_SIGMA_FACTOR`."""
+    skill = (duel_probability(shooting_note(shooter, header), _NEUTRAL_KEEPER_RATING) / 0.5) ** SHOOTER_SKILL_EXPONENT
     pressure = shot_pressure(shooter, goal, opponents) * shot_composure_factor(shooter)
-    return SHOT_ERROR_SIGMA_RAD * (1.0 + SHOT_ERROR_PRESSURE_GAIN * pressure) / skill
+    sigma = SHOT_ERROR_SIGMA_RAD * (1.0 + SHOT_ERROR_PRESSURE_GAIN * pressure) / skill
+    return sigma * HEADER_SIGMA_FACTOR if header else sigma
 
 
 def _inside(half_angle: float, sigma: float) -> float:
@@ -650,15 +662,18 @@ def post_shot_xg(gap_m: float, elapsed_s: float) -> float:
 
 
 def draw_shot_error(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState],
-                    keeper: PlayerState | None = None) -> tuple[float, float] | None:
+                    keeper: PlayerState | None = None, header: bool = False) -> tuple[float, float] | None:
     """Tir en vol (ticket v2-realisme/05a) : écarts d'angle tirés au départ, en largeur (rad, autour de l'axe vers le centre
     du but) et en hauteur (rad, autour de la visée à `SHOT_AIM_HEIGHT_M`) ; `None` pour un tir dévissé. Mêmes lois que
     `classify_unscored` (35b), sans tirage du but : l'issue se lit sur la ligne. Dévissé : `SHANK_SHARE` x (écart
     relatif)² des tirs hors du cadre, soit la même part des tirs ratés qu'au 35b. Depuis le ticket v2-realisme/05l,
     l'écart en largeur se tire autour d'un côté du but tiré au sort (`aim_angles`), plus autour du centre du but ;
-    `keeper` est gardé pour la signature (le tireur ne lit pas le gardien)."""
-    sigma = shot_error_sigma(shooter, goal, opponents)
+    `keeper` est gardé pour la signature (le tireur ne lit pas le gardien). Tête au but (`header`, ticket
+    v2-realisme/15c) : écart de `shot_error_sigma(..., header=True)`, jamais dévissée (la tête mal prise est dans l'écart)."""
+    sigma = shot_error_sigma(shooter, goal, opponents, header)
     aim = aim_angles(shooter, goal)[0 if TIR.random() < 0.5 else 1]  # côté tiré au sort (ticket v2-realisme/05l)
+    if header:
+        return aim + TIR.gauss(0.0, sigma), TIR.gauss(0.0, sigma)
     if TIR.random() < _shank_share(shooter, goal, opponents, aim):
         return None
     return aim + TIR.gauss(0.0, sigma), TIR.gauss(0.0, sigma)

@@ -32,6 +32,7 @@ class ShotFlight:
     elapsed_s: float = 0.0
     keeper_from: Vec2 | None = None  # position du gardien adverse à la frappe : il y reste pendant le vol (réserve A1, 05h)
     tried: set[str] = field(default_factory=set)  # défenseurs qui ont déjà tenté de contrer ce tir (ticket 05c)
+    speed_mps: float = 30.0  # vitesse de départ (`match.SHOT_SPEED_MPS`, tête : `tete.header_speed_mps`, ticket 15c)
 
 
 @dataclass
@@ -126,6 +127,7 @@ class BallState:
     # premier contact (sol ou joueur) ; duels tracés (`trace.AerialDuelEvent`), mesure seule, None hors trace.
     aerial_beaten: set[str] = field(default_factory=set)
     aerial_duel_log: list | None = None
+    header_log: list | None = None  # têtes jouées (`trace.HeaderEvent`, ticket v2-realisme/15c), mesure seule
 
     @property
     def first_drop(self) -> bool:

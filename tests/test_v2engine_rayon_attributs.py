@@ -78,6 +78,9 @@ TRANSITION = {
     # cette hauteur en mètres, pas la note (cumul hors registre, décision du propriétaire du 28/11/2026) : second
     # contexte du registre renvoyé au ticket 08
     "Jumping Reach": ("27/11/2026", _REST),
+    # Heading : lu pour le jeu de tête (ticket v2-realisme/15c, un seul usage : qualité du geste une fois au contact) ;
+    # contextes du registre renvoyés au ticket 08, comme Jumping Reach
+    "Heading": ("29/11/2026", _REST),
     "One on Ones": ("17/11/2026", "v2-attributs-restants/03b"),
     "Handling": ("17/11/2026", "v2-attributs-restants/03b"),
     **{attribute: ("17/11/2026", _REST) for attribute in (
@@ -411,7 +414,6 @@ COVERAGE_EXCEPTIONS = {
     "Determination": "v2-collectif/21 ; v2-coach-et-gestion-de-match/02 et 04",
     "Bravery": "v2-realisme/17b",
     "Leadership": "v2-realisme/17c",
-    "Heading": "v2-realisme/15c",
     "Crossing": "v2-attributs-restants/01 et 11",
     "Corners": "v2-realisme/16d",
     "Free Kick Taking": "v2-realisme/16e",
