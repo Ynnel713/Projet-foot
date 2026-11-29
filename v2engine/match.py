@@ -47,7 +47,8 @@ from v2engine.defense import (COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
 from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
-                                 missed_control_velocity, pass_success_probability, pass_velocity, PRESSURE_RADIUS_M,
+                                 missed_control_velocity, pass_launch, pass_success_probability, pass_velocity,
+                                 PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
 from v2engine.roles import role_of
@@ -111,6 +112,7 @@ FAILED_TACKLE_RECOVERY_S = 1.5
 TICK_SECONDS = 0.1
 TALONNADE = "talonnade"  # précision d'une passe en talonnade dans le journal (ticket v2-realisme/07e)
 RELANCE_LONGUE = "relance longue"  # précision d'une relance longue en l'air (ticket v2-collectif/15a)
+CENTRE = "centre"  # précision d'un centre dans le journal (ticket v2-attributs-restants/01)
 # Avantage (ticket v2-collectif/30, validé le 04/11/2026) : l'arbitre laisse jouer si l'équipe fautée garde le ballon
 # là où il vaut au moins ADVANTAGE_DANGER_MIN sur la carte du danger (`danger.danger`, environ 60 m de son propre but
 # et au-delà) ; il revient à la faute si elle le perd dans les ADVANTAGE_S secondes (« quelques secondes », loi 12 ;
@@ -941,10 +943,12 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
     if action.kind == "pass":
         backheel = getattr(action, "backheel", False)
         lofted = getattr(action, "lofted", False)  # relance longue en l'air (ticket v2-collectif/15a)
+        cross = getattr(action, "cross", False)  # centre, en l'air aussi (ticket v2-attributs-restants/01)
         _log(ball, now_s, PASSE, holder.team, holder.name,
-             TALONNADE if backheel else RELANCE_LONGUE if lofted else None, action.target.name)
-        ball.velocity = pass_velocity(holder, action.target, [p for p in players if p.team != holder.team], backheel,
-                                      getattr(action, "one_touch", False), lofted)  # de première (ticket v2-collectif/31a)
+             TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted else None, action.target.name)
+        ball.velocity, aim = pass_launch(holder, action.target, [p for p in players if p.team != holder.team], backheel,
+                                         getattr(action, "one_touch", False), lofted,  # de première (ticket 31a)
+                                         cross=cross)
         ball.pass_from = holder.position
         ball.holder = None
         ball.released_by = holder.name
@@ -955,7 +959,9 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         opponents = [p for p in players if p.team != holder.team]
         if lofted:  # vol aérien (ticket v2-collectif/29) : touchable seulement sous le seuil « aérien » (02a1)
             ball.readers = {}
-            _launch_aerial(ball, holder.position.distance_to(action.target.position))
+            # centre (ticket v2-attributs-restants/01) : il retombe sur le point visé, où Crossing l'a placé ; relance
+            # longue : vers son receveur, comme avant (report fusion-sur-main/03)
+            _launch_aerial(ball, holder.position.distance_to(aim if cross else action.target.position))
             # coup franc lobé vers la surface : centre de coup de pied arrêté (ticket v2-realisme/15a1)
             ball.set_piece_cross = set_piece and in_penalty_area(holder.team, action.target.position)
         else:

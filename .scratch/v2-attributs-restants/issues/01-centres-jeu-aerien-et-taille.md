@@ -16,7 +16,7 @@
 
 **Status:** livré (23/11/2026), validé expert + QC (périmètre réduit au centre le 05/11/2026 ; jeu aérien : `v2-realisme/15a` à `15f`)
 
-**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, à reporter : `fusion-sur-main/03`.
+**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, reporté par `fusion-sur-main/03` (29/11/2026) ; les « § 75 » de ce ticket renvoient au patch `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch` ; mesures sur la base : `docs/INDICATEURS_V2.md` § 84.
 
 ## Estimation (23/11/2026, périmètre réduit au centre)
 

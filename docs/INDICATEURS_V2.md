@@ -1969,3 +1969,34 @@ Report des tickets `v2-attributs-restants/03b3a`, `03b3b`, `03c1` et `03c2` (mé
 | Sorties de but jouées long | 62,5 % | 58,8 % | − 5,4 pts [− 11,1 ; + 0,3] |
 
 **Lecture.** Le gardien sort plus souvent et se tient plus haut (Rushing Out, Eccentricity), même sens que sur la branche (sorties + 46 % de Rushing Out 25 à 90, § 67 du patch). La baisse des buts reste dans le bruit (l'intervalle contient 0) ; sur la branche, les séries réelles des quatre tickets montraient au contraire de légères hausses (+ 0,10 à + 0,20) : à surveiller au `22c`. Les séries forcées de la branche (notes fixées à 25 / 55 / 90, etc.) ne sont pas rejouées : l'effet de chaque note reste prouvé par les scènes de test reprises ; la série appariée vérifie l'équilibre du match.
+
+**Mesures en match complémentaires** (demandées par l'expert à la clôture du `02b`, reportées au `fusion-sur-main/03`, réserve A3 acceptée ; scripts de la branche `03b3b-serie.py` et `03c-serie.py`, 50 matchs, état du `02b`, mêmes matchs que la série « après » : 4,02 buts par match).
+
+| Indicateur (par gardien et par match) | Base, après le `02b` | Branche (§ 68 à 70 du patch) |
+|---|---|---|
+| Sorties inattendues (Eccentricity) | 0,120 ; 0 sous 41, 0,286 de 41 à 59, 0,148 à 60 et plus ; 1 ballon gagné sur 12, 1 but encaissé dans les 15 s | 0,18 ; 1 sur 18 ; 2 buts |
+| Lancers à la main (Throwing) | 1,27 ; 10,8 m (90e centile 16,5) ; 95,2 % gardés | 1,22 ; 10,5 m (17,0) ; 97,5 % |
+| Longs ballons au pied (Kicking) | 4,28 ; 31,0 m (90e centile 46,8) ; 81,0 % gardés | 4,36 ; 41,4 m (53,9) ; 85,8 % |
+| Sorties de but jouées long | 55,2 % | 57,7 % |
+
+Les quatre attributs agissent en match sur la base. Les longs ballons du gardien y sont plus courts que sur la branche (réserve A2 du `02b`, acceptée : cause probable le modèle de hauteur de la base, non démontrée ; mesure « avant » sur `ec6cc03` prévue au `v2-realisme/15e` ou au `v2-collectif/22c`).
+
+## 84. Le centre reporté sur la base : Crossing (ticket fusion-sur-main/03, 50 matchs appariés, 29/11/2026)
+
+Report du ticket `v2-attributs-restants/01` (mécanisme et mesures d'origine : section 75 du patch `.scratch/fusion-sur-main/branche-carte-et-indicateurs.patch`) sur la base après le `fusion-sur-main/02b`. Mécanisme et constantes de la branche inchangés : centre envisagé dans la zone de centre vers chaque coéquipier de champ dans la surface, passe en l'air dont Crossing règle la précision et le dosage. Sur la base : vitesse et point visé par la loi de freinage (`possession.pass_launch`), vol par `_launch_aerial` (hauteur du `v2-hauteur-ballon/02a1`) ; le centre retombe sur le point visé, la relance longue garde son vol vers le receveur.
+
+**Série appariée** (`bench_series 50 --processus 4`, `--comparer` ; avant : série après le `02b`).
+
+| Indicateur | Avant | Après | Branche (§ 75 du patch) |
+|---|---|---|---|
+| Centres par équipe et par match | 0 | 1,50 | 1,54 |
+| Centres réussis | | 51,3 % | 46,8 % (gardés par l'équipe du centreur) |
+| Tirs nés d'un centre | 1,0 % | 2,2 % | 1,3 → 2,0 % |
+| Réceptions contrôlées sur centre, par match | 13,4 | 15,7 | |
+| Buts par match | 4,02 | 4,74 | 5,18 → 4,32 |
+| Tirs par équipe | 14,10 | 14,61 | 15,6 → 14,6 |
+| Passes réussies | 82,4 % | 82,4 % | 84,0 → 83,8 % |
+
+Écarts appariés : réceptions sur centre + 2,3 [+ 0,9 ; + 3,7] (significatif) ; buts + 0,72 [− 0,11 ; + 1,55], tirs + 0,51 [− 0,63 ; + 1,65], possession − 0,15 s [− 0,63 ; + 0,34] : dans le bruit. 177 indicateurs significatifs sur 2 941 (environ 147 attendus par hasard).
+
+**Lecture.** Le centre agit sur la base comme sur la branche : même fréquence (rare : 1,5 par équipe contre 15 à 20 en réalité, les attaquants n'attaquant pas la surface, chantier `v2-realisme/43`), réussite et part des tirs nés d'un centre du même ordre. Les buts remontent de 0,72 après la baisse de 0,70 du `02b` : deux écarts de signe opposé dans le bruit, à suivre au `22c`.

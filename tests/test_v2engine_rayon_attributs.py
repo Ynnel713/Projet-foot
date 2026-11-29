@@ -83,6 +83,8 @@ TRANSITION = {
     "Jumping Reach": ("27/11/2026", "v2-realisme/15b"),
     "Rushing Out (Tendency)": ("22/11/2026", _REST),
     "Eccentricity": ("22/11/2026", _REST),
+    # Crossing : précision et dosage du centre (ticket v2-attributs-restants/01) ; second contexte, centres variés (11)
+    "Crossing": ("23/11/2026", "v2-attributs-restants/11"),
     **{attribute: ("17/11/2026", _REST) for attribute in (
         "Pace", "Acceleration", "Stamina", "Agility", "Strength", "Aggression", "Tackling", "Marking", "Teamwork",
         "Off the Ball", "Composure", "Passing", "Dribbling", "First Touch")},
@@ -415,7 +417,6 @@ COVERAGE_EXCEPTIONS = {
     "Bravery": "v2-realisme/17b",
     "Leadership": "v2-realisme/17c",
     "Heading": "v2-realisme/15c",
-    "Crossing": "v2-attributs-restants/01 et 11",
     "Corners": "v2-realisme/16d",
     "Free Kick Taking": "v2-realisme/16e",
     "Long Throws": "v2-realisme/16f",
