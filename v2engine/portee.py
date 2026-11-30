@@ -12,8 +12,10 @@ Au-dessus, le ballon passe.
 
 Détente selon Jumping Reach : linéaire de 0,35 m (note 1) à 0,75 m (note 99). Mesure directe non trouvée ; repères : saut
 sans élan des footballeurs professionnels 0,35 à 0,45 m (Haugen et al. 2013), 0,71 m cité pour Ronaldo (presse, 2019).
-Jumping Reach ne sert qu'ici, à la hauteur atteinte : le duel aérien (`v2-attributs-restants/01`) ne départage que les
-joueurs éligibles, sans le relire (`docs/CARTE_ATTRIBUTS_V2.md`, règle anti double comptage).
+Jumping Reach ne sert qu'ici, à la hauteur atteinte ; le duel aérien (`duel_aerien`, ticket v2-realisme/15b1, report
+`fusion-sur-main/04b1`) reprend cette même taille et cette même détente dans sa hauteur effective, sans bonus en plus
+(décision du propriétaire du 30/11/2026 : « Règle de la branche » ; `docs/CARTE_ATTRIBUTS_V2.md`, règle anti double
+comptage).
 
 Mains du gardien (ticket v2-hauteur-ballon/03b) : dans sa surface, le gardien joue le ballon bras levés, jusqu'à
 `z + r ≤ 1,258 H + détente` (épaule 0,818 + bras 0,186 + avant-bras 0,146 + main 0,108, Winter) ; hors de sa surface, il

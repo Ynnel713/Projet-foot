@@ -1,0 +1,9 @@
+12 matchs ; duels aériens par match : 0.00 (é.-t. par match 0.00)
+(1) ballons aériens par origine : lancés par match ; première réception contrôlée dans les 6 s (part des lancés)
+    sortie de but       7.00 ; tranches {'tête': 0.893, 'corps': 0.024, 'pied': 0.024} ; interceptions 0.167 ; sans réception 0.060
+    relance longue      5.58 ; tranches {'pied': 0.433, 'tête': 0.552} ; interceptions 0.642 ; sans réception 0.015
+    corner              3.25 ; tranches {'tête': 0.949, 'pied': 0.026} ; interceptions 0.333 ; sans réception 0.026
+    engagement          2.75 ; tranches {'corps': 0.667, 'tête': 0.212, 'mains': 0.061, 'pied': 0.03} ; interceptions 0.000 ; sans réception 0.030
+    centre              1.83 ; tranches {'pied': 0.364, 'tête': 0.545, 'corps': 0.045} ; interceptions 0.500 ; sans réception 0.045
+(2) phase : passes au sol par match 12.83 (é.-t. par match 5.49) ; touches « passe | None » 0.00 (é.-t. par match 0.00) ; taux ‰ 0.00 (é.-t. par match 0.00)
+(2) hors  : passes au sol par match 1283.42 (é.-t. par match 61.98) ; touches « passe | None » 7.17 (é.-t. par match 2.34) ; taux ‰ 5.64 (é.-t. par match 1.98)

@@ -413,6 +413,7 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                 collector.on_events(trace.events)  # contrôles ratés par tranche (ticket v2-realisme/19d)
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
                 collector.on_aerial(trace.aerial)  # retenus sur ballon aérien (ticket v2-realisme/15a2)
+                collector.on_aerial_duels(trace.aerial_duels)  # duels aériens (ticket v2-realisme/15b1)
                 collector.on_receptions(trace.receptions)  # mémoire du receveur (ticket v2-realisme/08b)
                 collector.on_scans(trace.scans, trace.receptions)  # scans (ticket v2-realisme/08c)
                 if profile:  # indicateurs cibles par équipe (ticket v2-realisme/24)
@@ -953,6 +954,17 @@ def report(c: Collector, detail: bool = False) -> dict:
             out[f"ballons aériens, origine : {origin} : lancés par match"] = v / n
             out[f"ballons aériens, origine : {origin} : disputés (part)"] = (
                 k[f"ballon aérien, origine : {origin} : disputés"] / max(1, v))
+    # duels aériens loyaux (ticket v2-realisme/15b1, report fusion-sur-main/04b1) : par match, gagnés par le plus grand
+    # (tailles différentes à 1 cm près), par le joueur que le ballon atteignait le premier, par origine
+    duels = k["duels aériens"]
+    out["duels aériens par match"] = duels / n
+    out["duels aériens gagnés par le plus grand (part, tailles différentes)"] = k["duels aériens gagnés : plus grand"] / max(
+        1, k["duels aériens gagnés : plus grand"] + k["duels aériens gagnés : plus petit"])
+    out["duels aériens gagnés par le premier au ballon (part)"] = (
+        k["duels aériens gagnés par le premier au ballon"] / max(1, duels))
+    for key, v in sorted(k.items()):
+        if key.startswith("duels aériens, origine : "):
+            out[f"{key} par match"] = v / n
     for key, v in sorted(k.items()):  # issue et origine des grosses occasions (ticket v2-collectif/28c)
         if key.startswith(("grosses occasions, issue : ", "grosses occasions, origine : ")):
             out[f"{key} (part)"] = v / max(1, k["grosses occasions"])

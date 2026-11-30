@@ -20,7 +20,7 @@ Repères : 1,95 m contre 1,70 m, autres notes égales : 80 % ; 10 cm d'écart : 
 
 **Blocked by:** `15a3` (livré), `11b` (livré), `12c` (livré). **Bloque :** `15b2`, `15b3`, `15c`, `15f`.
 
-**Status:** livré (24/11/2026), validé expert + QC
+**Status:** livré (24/11/2026), validé expert + QC ; reporté sur la base (réécrit sur `portee`) par `fusion-sur-main/04b1` (30/11/2026)
 
 **Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, à reporter : `fusion-sur-main/04`.
 

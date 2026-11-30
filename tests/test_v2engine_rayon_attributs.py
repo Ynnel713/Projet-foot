@@ -79,8 +79,10 @@ TRANSITION = {
     "Reflexes": ("22/11/2026", _REST),
     "One on Ones": ("22/11/2026", _REST),
     "Handling": ("22/11/2026", _REST),
-    # Jumping Reach : lu pour la hauteur atteinte en saut (ticket v2-hauteur-ballon/03a) ; second contexte au duel aérien
-    "Jumping Reach": ("27/11/2026", "v2-realisme/15b"),
+    # Jumping Reach : lu pour la hauteur atteinte en saut (ticket v2-hauteur-ballon/03a), réutilisée telle quelle par le
+    # duel aérien (ticket v2-realisme/15b1, report fusion-sur-main/04b1 ; capacité physique R5, pas un contexte du
+    # registre) ; second contexte du registre à trouver (30/11/2026)
+    "Jumping Reach": ("27/11/2026", _REST),
     "Rushing Out (Tendency)": ("22/11/2026", _REST),
     "Eccentricity": ("22/11/2026", _REST),
     # Crossing : précision et dosage du centre (ticket v2-attributs-restants/01) ; second contexte, centres variés (11)

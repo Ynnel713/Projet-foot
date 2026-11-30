@@ -10,7 +10,7 @@
 
 **Estimation** (29/11/2026) : analyse 25 min, report 50 min, tests 30 min, intégration 25 min ; total 2 h 10 ; confiance faible. Temps machine à part : série, suite, déterminisme.
 
-**Status:** à faire
+**Status:** découpé (30/11/2026, décision du propriétaire : « 04b1 puis 04b2 ») en `04b1` (duel loyal et retombée, mesures reportées du 04a2) et `04b2` (fautes du duel). Règle du duel (30/11/2026) : « Règle de la branche » (la détente entre dans la hauteur effective, sans bonus). Ticket chapeau.
 
 ## Acceptance criteria
 

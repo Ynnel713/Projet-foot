@@ -172,6 +172,26 @@ class RestartEvent:
 
 
 @dataclass(frozen=True)
+class AerialDuelRecord:
+    """Duel aérien loyal (ticket v2-realisme/15b1, report fusion-sur-main/04b1), trace seulement : gagnant et perdant,
+    équipe du gagnant, leurs tailles (m), la chance qu'avait le gagnant, la hauteur du bas du ballon au contact (m), le
+    joueur que le ballon atteignait le premier (`first`), le lieu, et l'origine du ballon aérien en cours (`kind`,
+    `BallState.aerial_kind`, `None` hors sélection : rebond, déviation)."""
+    minute: float
+    winner: str
+    loser: str
+    team: str
+    winner_height_m: float
+    loser_height_m: float
+    probability: float
+    ball_z_m: float
+    first: str
+    x: float
+    y: float
+    kind: str | None = None
+
+
+@dataclass(frozen=True)
 class AerialRecord:
     """Joueurs retenus d'une équipe sur un ballon aérien, à son lancement (ticket v2-realisme/15a2, report
     fusion-sur-main/04a2), trace seulement : `passing` l'équipe qui l'a lancé, joueurs dans l'ordre de leur rang (vide :
@@ -375,6 +395,7 @@ class MatchTrace:
     scans: list[ScanEvent] = field(default_factory=list)  # scans, un événement par début (ticket v2-realisme/08c)
     receptions: list[ReceptionEvent] = field(default_factory=list)  # contrôles et leur type (ticket v2-realisme/07c)
     aerial: list[AerialRecord] = field(default_factory=list)  # retenus sur ballon aérien (ticket v2-realisme/15a2)
+    aerial_duels: list[AerialDuelRecord] = field(default_factory=list)  # duels aériens (ticket v2-realisme/15b1)
     chances: list[ChanceEvent] = field(default_factory=list)  # grosses occasions, avec ou sans tir (ticket 28c)
     reaction_delays_s: dict[str, float] = field(default_factory=dict)  # par joueur (Anticipation, ticket v2-collectif/03)
     # Minute du coup d'envoi de la 2e période (ticket v2-coach-et-gestion-de-match/07) ; None tant qu'elle n'est pas

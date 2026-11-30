@@ -1167,6 +1167,18 @@ class Collector:
             else:
                 self.count["ballon aérien : receveur retenu"] += r.receiver in r.players
 
+    def on_aerial_duels(self, records) -> None:
+        """Duels aériens loyaux (ticket v2-realisme/15b1, report fusion-sur-main/04b1), `trace.AerialDuelRecord` :
+        nombre, gagnés par le plus grand, le plus petit ou à taille égale (à 1 cm près), gagnés par le joueur que le
+        ballon atteignait le premier, par origine du ballon aérien."""
+        for r in records:
+            self.count["duels aériens"] += 1
+            gap = round(r.winner_height_m - r.loser_height_m, 2)
+            issue = "plus grand" if gap > 0 else "plus petit" if gap < 0 else "même taille"
+            self.count[f"duels aériens gagnés : {issue}"] += 1
+            self.count["duels aériens gagnés par le premier au ballon"] += r.winner == r.first
+            self.count[f"duels aériens, origine : {r.kind}"] += 1
+
     def on_receptions(self, receptions) -> None:
         """Mémoire du receveur sur les adversaires qu'il ne voit pas à la réception (ticket v2-realisme/08b) ; un joueur
         qui les voit tous ne compte pas (âge nul)."""

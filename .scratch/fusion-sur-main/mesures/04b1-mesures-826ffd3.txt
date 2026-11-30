@@ -1,0 +1,4 @@
+12 matchs ; duels aériens par match : 0.00 (é.-t. par match 0.00)
+(1) ballons aériens par origine : lancés par match ; première réception contrôlée dans les 6 s (part des lancés)
+(2) phase : passes au sol par match 15.67 (é.-t. par match 8.24) ; touches « passe | None » 0.08 (é.-t. par match 0.28) ; taux ‰ 2.78 (é.-t. par match 9.21)
+(2) hors  : passes au sol par match 1288.33 (é.-t. par match 54.88) ; touches « passe | None » 9.08 (é.-t. par match 2.47) ; taux ‰ 7.05 (é.-t. par match 1.87)
