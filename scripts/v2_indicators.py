@@ -18,7 +18,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 
 import v2engine.cerveau as cerveau
-from v2engine.cerveau import APPEL, BALLON_LIBRE, CHASE_RADIUS_M, OPPONENT_GOAL, TENIR, nearest_of_team
+from v2engine.cerveau import (APPEL, ATTAQUE_SURFACE, BALLON_LIBRE, CHASE_RADIUS_M, OPPONENT_GOAL, TENIR,
+                              nearest_of_team)
 from v2engine.attributes import player_attribute
 from v2engine.condition import effective_rating
 from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, after_contact_delay_s, after_contact_speed_loss,
@@ -598,6 +599,7 @@ class Collector:
         self.shot_chasers: dict[str, bool] = {}  # joueur de champ en course vers un tir en vol (ticket v2-realisme/03k)
         self.call_episodes: Counter = Counter()  # épisodes APPEL (rôle APPEL après un autre rôle), par joueur
         self.call_state: dict[str, tuple[str, float, tuple]] = {}  # joueur -> (APPEL / TENIR, depuis, possession)
+        self.box_attack_since: dict[str, float] = {}  # joueur -> début de son rôle « attaque de la surface » (31b2)
         self.possession_switches: Counter = Counter()  # passages APPEL <-> TENIR dans une même possession, par joueur
         self.max_callers: dict[str, int] = {}  # situation -> plus d'appelants simultanés d'une équipe en possession
         self.place_acc: dict[tuple[str, str], list[float]] = {}  # (joueur, phase) -> [échantillons, profondeur, côté]
@@ -1374,6 +1376,16 @@ class Collector:
         self.roles[name] = role
         if role == APPEL and previous != APPEL:
             self.call_episodes[name] += 1
+        # attaque de la surface (ticket v2-realisme/31b2) : épisodes, durée, fins en moins de 1,5 s (va-et-vient)
+        if role == ATTAQUE_SURFACE and previous != ATTAQUE_SURFACE:
+            self.count["attaque de la surface, épisodes"] += 1
+            self.box_attack_since[name] = self.now
+        elif previous == ATTAQUE_SURFACE and role != ATTAQUE_SURFACE and name in self.box_attack_since:
+            duration = self.now - self.box_attack_since.pop(name)
+            self.count["attaque de la surface, épisodes terminés"] += 1
+            self.count["attaque de la surface, épisodes terminés en moins de 1,5 s"] += duration < SHORT_SWITCH_S
+            self.count["attaque de la surface, durée cumulée des épisodes terminés (s)"] += duration
+            self.count[f"attaque de la surface, rôle qui suit : {role}"] += 1
         if role in (APPEL, TENIR):
             if self.last_call_role.get(name, role) != role:
                 self.role_switches[name] += 1
@@ -1688,6 +1700,9 @@ class Collector:
         self.max_callers[situation] = max(self.max_callers.get(situation, 0), callers)
         self.count["appelants simultanés, somme : " + situation] += callers
         self.count["appelants simultanés, instants : " + situation] += 1
+        box = sum(1 for p in players if p.team == self.team and self.roles.get(p.name) == ATTAQUE_SURFACE)  # 31b2
+        self.count["attaquants de surface simultanés, somme : " + situation] += box
+        self.count["attaquants de surface simultanés, instants avec : " + situation] += box > 0
         cap = cerveau.CALLER_CAP.get(situation)  # plafond du moteur (lu à l'appel : `--sans-tenir` le vide)
         if cap is not None and callers > cap:
             self.count["appelants simultanés au-dessus du plafond, instants : " + situation] += 1

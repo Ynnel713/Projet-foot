@@ -32,3 +32,6 @@ Confiance : moyenne. Temps machine, non compté : série de 50 matchs (environ 4
 - [ ] Déterminisme à graine fixée ; suite complète au compte attendu ; durée réelle relevée
 
 ## Comments
+
+**Ajout du 30/11/2026 (décision du propriétaire à la clôture du `31b2`, réserve A3 de l'expert)** : ajouter au banc un indicateur direct des buts encaissés en transition (après une perte), absent jusque-là ; le `31b2` a rapporté à la place les tirs de contre et la garde derrière le ballon (dans le bruit sur 50 matchs).
+

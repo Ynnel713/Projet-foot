@@ -1,0 +1,146 @@
+10 matchs, 4 processus : environ 5 min
+    0 AJ Auxerre 1-2 AS Monaco  centres 3
+    1 Angers SCO 5-0 ESTAC Troyes  centres 3
+    2 FC Lorient 2-3 FC Toulouse  centres 3
+    3 LOSC Lille 4-2 Le Havre AC  centres 8
+    4 Le Mans FC 1-8 OGC Nice  centres 4
+    5 Olympique Lyon 3-4 Olympique Marseille  centres 8
+    6 Paris FC 2-9 Paris Saint-Germain  centres 7
+    7 RC Lens 2-2 RC Strasbourg Alsace  centres 3
+    8 Stade Brestois 29 4-6 Stade Rennais FC  centres 7
+    9 AJ Auxerre 1-4 AS Monaco  centres 3
+matchs : 10
+entrées dans la zone, par équipe et par match : 35.050
+temps dans la zone, par équipe et par match (s) : 50.060
+centres joués, par équipe et par match : 2.450
+centres réussis (part) : 0.286
+centres suivis d'un tir en 5 s (part) : 0.265
+buts sur centre (part des buts) : 0.015
+1 s après l'entrée : avancée du porteur depuis l'entrée (m) : moyenne : 1.469
+1 s après l'entrée : avancée du porteur depuis l'entrée (m) : quartiles : 0.5 / 1.4 / 2.4 (n = 398)
+1 s après l'entrée : avant-dernier défenseur (m) : moyenne : 17.812
+1 s après l'entrée : avant-dernier défenseur (m) : quartiles : 11.6 / 17.9 / 23.7 (n = 398)
+1 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m) : moyenne : 20.812
+1 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m) : quartiles : 13.8 / 22.1 / 27.6 (n = 398)
+1 s après l'entrée : coéquipiers dans la surface : moyenne : 0.550
+1 s après l'entrée : ligne du hors-jeu (m) : moyenne : 17.793
+1 s après l'entrée : ligne du hors-jeu (m) : quartiles : 11.6 / 17.8 / 23.7 (n = 398)
+1 s après l'entrée : porteur (m) : moyenne : 26.896
+1 s après l'entrée : porteur (m) : quartiles : 23.2 / 29.2 / 32.1 (n = 398)
+1 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m) : moyenne : 3.000
+1 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m) : quartiles : 0.9 / 3.0 / 5.2 (n = 398)
+2 s après l'entrée : avancée du porteur depuis l'entrée (m) : moyenne : 3.523
+2 s après l'entrée : avancée du porteur depuis l'entrée (m) : quartiles : 2.0 / 3.2 / 4.7 (n = 181)
+2 s après l'entrée : avant-dernier défenseur (m) : moyenne : 13.913
+2 s après l'entrée : avant-dernier défenseur (m) : quartiles : 10.4 / 13.1 / 17.9 (n = 181)
+2 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m) : moyenne : 21.000
+2 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m) : quartiles : 13.8 / 22.3 / 27.9 (n = 181)
+2 s après l'entrée : coéquipiers dans la surface : moyenne : 0.751
+2 s après l'entrée : ligne du hors-jeu (m) : moyenne : 13.880
+2 s après l'entrée : ligne du hors-jeu (m) : quartiles : 10.4 / 13.1 / 17.9 (n = 181)
+2 s après l'entrée : porteur (m) : moyenne : 24.526
+2 s après l'entrée : porteur (m) : quartiles : 21.2 / 26.1 / 29.8 (n = 181)
+2 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m) : moyenne : 7.087
+2 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m) : quartiles : 3.6 / 8.1 / 10.6 (n = 181)
+3 s après l'entrée : avancée du porteur depuis l'entrée (m) : moyenne : 5.608
+3 s après l'entrée : avancée du porteur depuis l'entrée (m) : quartiles : 3.7 / 5.4 / 7.1 (n = 74)
+3 s après l'entrée : avant-dernier défenseur (m) : moyenne : 10.745
+3 s après l'entrée : avant-dernier défenseur (m) : quartiles : 8.6 / 11.2 / 13.4 (n = 74)
+3 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m) : moyenne : 21.151
+3 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m) : quartiles : 13.1 / 22.7 / 29.3 (n = 74)
+3 s après l'entrée : coéquipiers dans la surface : moyenne : 1.108
+3 s après l'entrée : ligne du hors-jeu (m) : moyenne : 10.743
+3 s après l'entrée : ligne du hors-jeu (m) : quartiles : 8.6 / 11.2 / 13.4 (n = 74)
+3 s après l'entrée : porteur (m) : moyenne : 21.645
+3 s après l'entrée : porteur (m) : quartiles : 17.9 / 23.4 / 27.4 (n = 74)
+3 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m) : moyenne : 10.405
+3 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m) : quartiles : 5.7 / 12.5 / 15.9 (n = 74)
+au départ du centre : attaquants à 40 m ou moins : moyenne : 4.327
+au départ du centre : avant-dernier défenseur (m) : moyenne : 9.159
+au départ du centre : avant-dernier défenseur (m) : quartiles : 6.2 / 9.6 / 11.0 (n = 49)
+au départ du centre : coéquipiers dans la surface : moyenne : 2.000
+au départ du centre : ligne du hors-jeu (m) : moyenne : 9.124
+au départ du centre : ligne du hors-jeu (m) : quartiles : 6.2 / 9.6 / 11.0 (n = 49)
+au départ du centre : porteur (m) : moyenne : 19.839
+au départ du centre : porteur (m) : quartiles : 14.2 / 19.4 / 25.9 (n = 49)
+au départ du centre : écart à la ligne, attaquant de surface (m) : moyenne : 6.238
+au départ du centre : écart à la ligne, attaquant de surface (m) : quartiles : 3.6 / 6.4 / 8.3 (n = 102)
+au départ du centre : écart à la ligne, attaquant en appel (m) : moyenne : 7.103
+au départ du centre : écart à la ligne, attaquant en appel (m) : quartiles : 3.6 / 6.9 / 8.7 (n = 118)
+au départ du centre : écart à la ligne, par attaquant (m) : moyenne : 14.632
+au départ du centre : écart à la ligne, par attaquant (m) : quartiles : 5.7 / 9.6 / 25.2 (n = 212)
+avant-dernier défenseur : distance à la ligne de but (m) : moyenne : 20.898
+coéquipiers dans la surface : moyenne : 0.427
+coéquipiers à la lisière : moyenne : 0.361
+ligne du hors-jeu : distance à la ligne de but (m) : moyenne : 20.827
+meilleur attaquant : distance à la surface (m) : moyenne : 7.269
+porteur : distance à la ligne de but (m) : moyenne : 28.816
+à l'entrée : attaquants à 40 m ou moins : moyenne : 3.476
+à l'entrée : avant-dernier défenseur (m) : moyenne : 20.898
+à l'entrée : avant-dernier défenseur (m) : quartiles : 13.8 / 22.1 / 27.9 (n = 701)
+à l'entrée : coéquipiers dans la surface : moyenne : 0.427
+à l'entrée : ligne du hors-jeu (m) : moyenne : 20.827
+à l'entrée : ligne du hors-jeu (m) : quartiles : 13.7 / 22.0 / 27.9 (n = 701)
+à l'entrée : porteur (m) : moyenne : 28.816
+à l'entrée : porteur (m) : quartiles : 25.0 / 31.1 / 34.8 (n = 701)
+à l'entrée : écart à la ligne, attaquant de surface (m) : moyenne : 4.422
+à l'entrée : écart à la ligne, attaquant de surface (m) : quartiles : 1.8 / 3.7 / 6.4 (n = 995)
+à l'entrée : écart à la ligne, attaquant en appel (m) : moyenne : 4.541
+à l'entrée : écart à la ligne, attaquant en appel (m) : quartiles : 1.7 / 3.7 / 6.6 (n = 1469)
+à l'entrée : écart à la ligne, par attaquant (m) : moyenne : 8.714
+à l'entrée : écart à la ligne, par attaquant (m) : quartiles : 2.5 / 5.9 / 13.3 (n = 2437)
+écart de valeur : choisie - meilleur centre : moyenne : 0.009
+coéquipiers dans la surface : 0 (part) : 0.755
+coéquipiers dans la surface : 1 (part) : 0.093
+coéquipiers dans la surface : 2 (part) : 0.124
+coéquipiers dans la surface : 3 et plus (part) : 0.029
+coéquipiers à la lisière : 0 (part) : 0.726
+coéquipiers à la lisière : 1 (part) : 0.198
+coéquipiers à la lisière : 2 (part) : 0.064
+coéquipiers à la lisière : 3 et plus (part) : 0.011
+issue : centre (part) : 0.070
+issue : passe au sol (part) : 0.571
+issue : perte (part) : 0.019
+issue : sortie de zone en conduite (part) : 0.340
+issue : tir (part) : 0.001
+à l'entrée : attaquant au-delà de la ligne (part) : 0.076
+à l'entrée : attaquant bloqué à la ligne (en appel, 2 m ou moins) (part) : 0.117
+à l'entrée : attaquant en jeu, en retrait (part) : 0.794
+à l'entrée : attaquant en jeu, à 2 m ou moins (part) : 0.014
+à l'entrée : attaquant, rôle appel (part) : 0.195
+à l'entrée : attaquant, rôle attaque de la surface (part) : 0.408
+à l'entrée : attaquant, rôle ballon aérien (part) : 0.002
+à l'entrée : attaquant, rôle lecture de passe (part) : 0.000
+à l'entrée : attaquant, rôle marquage (part) : 0.005
+à l'entrée : attaquant, rôle presseur (part) : 0.004
+à l'entrée : attaquant, rôle receveur visé (part) : 0.000
+à l'entrée : attaquant, rôle replacement (part) : 0.054
+à l'entrée : attaquant, rôle repli (part) : 0.005
+à l'entrée : attaquant, rôle tenir sa place (part) : 0.327
+à l'entrée : ligne tenue par la défense (part) : 0.959
+à l'entrée : ligne tenue par le ballon (part) : 0.041
+1 s après l'entrée : ligne tenue par la défense (part) : 0.970
+1 s après l'entrée : ligne tenue par le ballon (part) : 0.030
+2 s après l'entrée : ligne tenue par la défense (part) : 0.967
+2 s après l'entrée : ligne tenue par le ballon (part) : 0.033
+3 s après l'entrée : ligne tenue par la défense (part) : 0.986
+3 s après l'entrée : ligne tenue par le ballon (part) : 0.014
+au départ du centre : attaquant au-delà de la ligne (part) : 0.014
+au départ du centre : attaquant bloqué à la ligne (en appel, 2 m ou moins) (part) : 0.042
+au départ du centre : attaquant en jeu, en retrait (part) : 0.939
+au départ du centre : attaquant en jeu, à 2 m ou moins (part) : 0.005
+au départ du centre : attaquant, rôle appel (part) : 0.075
+au départ du centre : attaquant, rôle attaque de la surface (part) : 0.481
+au départ du centre : attaquant, rôle tenir sa place (part) : 0.443
+au départ du centre : ligne tenue par la défense (part) : 0.980
+au départ du centre : ligne tenue par le ballon (part) : 0.020
+raison : centre choisi (part) : 0.068
+raison : cible présente, autre option préférée (part) : 0.290
+raison : pas de cible (aucun coéquipier dans la surface, hors-jeu évident exclu) (part) : 0.642
+décision : centre (part) : 0.051
+décision : conduite (part) : 0.509
+décision : passe au sol (part) : 0.438
+décision : shot (part) : 0.002
+sans centre : aucune cible (part) : 0.827
+sans centre : une cible au moins (part) : 0.173
+durée (min) : 6.846

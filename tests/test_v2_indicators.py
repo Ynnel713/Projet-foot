@@ -1294,3 +1294,25 @@ def test_pass_out_of_play_for_the_opponent_counts_as_lost() -> None:
         c.on_tick(0.1 * (k + 1), players, ball, None)
     base = f"{ind.PASS_PREFIX}toutes : "
     assert c.count[base + "passes"] == 3 and c.count[base + "non perdues"] == 2
+
+
+def test_box_attack_episodes_and_simultaneous_attackers_are_counted() -> None:
+    """Rôle « attaque de la surface » (ticket v2-realisme/31b2) : épisodes, durée, fins courtes, rôle qui suit, et
+    attaquants de surface simultanés de l'équipe en possession, à part des appelants."""
+    c = ind.Collector(geometry_every_s=1e9)
+    players = [_p("X", "home", 30, 30), _p("Y", "home", 32, 30), _p("H0", "home", 31, 30), _p("A0", "away", 60, 30)]
+    c.on_tick(0.0, players, _ball(31, 30, "H0"), None)
+    c.on_role("X", ind.ATTAQUE_SURFACE)
+    c.on_role("Y", ind.APPEL)
+    c.on_tick(0.1, players, _ball(31, 30, "H0"), None)
+    assert sum(v for k, v in c.count.items() if k.startswith("attaquants de surface simultanés, somme")) == 1
+    assert sum(v for k, v in c.count.items() if k.startswith("appelants simultanés, somme")) == 1  # Y seul
+    c.on_tick(1.0, players, _ball(31, 30, "H0"), None)
+    c.on_role("X", ind.TENIR)  # fin après 1 s : épisode court
+    c.on_role("X", ind.ATTAQUE_SURFACE)
+    c.on_tick(4.0, players, _ball(31, 30, "H0"), None)
+    c.on_role("X", ind.APPEL)  # fin après 3 s
+    assert c.count["attaque de la surface, épisodes"] == 2
+    assert c.count["attaque de la surface, épisodes terminés"] == 2
+    assert c.count["attaque de la surface, épisodes terminés en moins de 1,5 s"] == 1
+    assert c.count["attaque de la surface, rôle qui suit : " + ind.TENIR] == 1

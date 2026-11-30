@@ -769,6 +769,22 @@ def report(c: Collector, detail: bool = False) -> dict:
         / max(1, k["passages APPEL / TENIR dans une possession"]))
     out["appels arrêtés dans une possession, en moins de 1,5 s (part des APPEL qui se terminent par TENIR)"] = (
         k["appels arrêtés dans une possession, en moins de 1,5 s"] / max(1, k["appels arrêtés dans une possession"]))
+    # attaque de la surface (ticket v2-realisme/31b2) : comptée à part des appelants
+    ended = k["attaque de la surface, épisodes terminés"]
+    out["attaque de la surface : épisodes par match"] = k["attaque de la surface, épisodes"] / n
+    out["attaque de la surface : durée moyenne d'un épisode (s)"] = (
+        k["attaque de la surface, durée cumulée des épisodes terminés (s)"] / max(1, ended))
+    out["attaque de la surface : épisodes terminés en moins de 1,5 s (part)"] = (
+        k["attaque de la surface, épisodes terminés en moins de 1,5 s"] / max(1, ended))
+    for key, v in sorted(k.items()):
+        if key.startswith("attaque de la surface, rôle qui suit : "):
+            out[f"{key} (part)"] = v / max(1, ended)
+        elif key.startswith("attaquants de surface simultanés, somme : "):
+            situation = key.removeprefix("attaquants de surface simultanés, somme : ")
+            instants = k["appelants simultanés, instants : " + situation]
+            out[f"attaquants de surface simultanés d'une équipe en possession, moyenne : {situation}"] = v / max(1, instants)
+            out[f"attaquants de surface : part des instants de possession avec au moins un : {situation}"] = (
+                k["attaquants de surface simultanés, instants avec : " + situation] / max(1, instants))
     for key, v in sorted(k.items()):  # rôle des joueurs que le banc compte comme appelants (réserve A1 du 02g)
         if key.startswith("appels du banc, rôle au départ : "):
             out[f"{key} (part)"] = v / max(1, k["appels"])

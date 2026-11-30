@@ -294,10 +294,13 @@ class CrossProbe:
             gap = _depth(team, p.position.x) - line_depth  # > 0 : en jeu, en retrait de la ligne ; < 0 : au-delà
             role = self.roles.get(p.name, "?")
             self.add(f"{moment} : écart à la ligne, par attaquant (m)", gap)
-            if role == "appel":
+            calling = role in ("appel", "attaque de la surface")  # rôle du 31b1 : une course, comme un appel (31b2)
+            if calling:
                 self.add(f"{moment} : écart à la ligne, attaquant en appel (m)", gap)
+            if role == "attaque de la surface":
+                self.add(f"{moment} : écart à la ligne, attaquant de surface (m)", gap)
             state = "au-delà de la ligne" if gap < 0.0 else \
-                "bloqué à la ligne (en appel, 2 m ou moins)" if role == "appel" and gap <= BLOCKED_GAP_M else \
+                "bloqué à la ligne (en appel, 2 m ou moins)" if calling and gap <= BLOCKED_GAP_M else \
                 "en jeu, à 2 m ou moins" if gap <= BLOCKED_GAP_M else "en jeu, en retrait"
             self.count[f"{moment} : attaquant {state}"] += 1
             self.count[f"{moment} : attaquant, rôle {role}"] += 1
