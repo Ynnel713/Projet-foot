@@ -9,6 +9,7 @@ from dataclasses import replace
 
 import pytest
 
+from v2engine import duel_aerien
 from v2engine.ball_state import BallState
 from v2engine.duel import after_contact_delay_s, contact_share
 from v2engine.duel_aerien import (DUEL_MAX, DUEL_MIN, DUEL_RADIUS_M, DUEL_SCALE_M, LANDING_S, PLACEMENT_M, RUN_UP_MPS,
@@ -29,6 +30,14 @@ def _p(name: str, team: str, height: float, jumping: int = 50, strength: int = 5
                        acceleration=60, stamina=60, home_target=Vec2(x, y),
                        attributes={"Jumping Reach": jumping, "Strength": strength, "Balance": balance},
                        height_m=height)
+
+
+@pytest.fixture(autouse=True)
+def _no_aerial_fouls(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Duel loyal seul (15b1) : les fautes du duel aérien (15b2, report 04b2, `tests/test_v2engine_fautes_aeriennes.py`)
+    sont neutralisées, sinon une faute sifflée arrête certains duels de la scène."""
+    for situation in duel_aerien.FOUL_FACTOR:
+        monkeypatch.setitem(duel_aerien.FOUL_FACTOR, situation, 0.0)
 
 
 def test_constants_validated_by_the_owner() -> None:

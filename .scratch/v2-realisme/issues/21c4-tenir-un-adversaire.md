@@ -42,3 +42,12 @@ Temps machine, non compté : suite complète (environ 10 min) ; mesure 50 matchs
 - [ ] Durée réelle relevée, comparée à l'estimation et expliquée si l'écart dépasse 30 % (rapport de clôture et `docs/agents/suivi-estimations.md`)
 - [ ] Déterminisme à graine fixée : mêmes empreintes sur deux exécutions
 - [ ] Suite V2 verte ; V1 inchangée ; compte de la suite complète comparé à l'attendu de `CLAUDE.md`
+
+## Suggestions du propriétaire (30/11/2026, pendant le `fusion-sur-main/04b2`)
+
+Décision du propriétaire : « Finir 04b2, tableau aux 21c ». Chaque geste a **une condition de déclenchement** (pas un tirage uniforme), **un attribut qui le règle** (fréquence) et **un attribut qui le tempère** (discernement, Decisions). Même grammaire que la charge dans le dos (`21c3`), elle-même reprise du tacle par derrière (`v2-realisme/11h` : Aggression règle la fréquence, Decisions la tempère, prudence de surface du `21c1`) : la réutiliser, ne pas la réinventer. Constantes à proposer au propriétaire au lancement ; règle anti double comptage (`docs/CARTE_ATTRIBUTS_V2.md`) à vérifier pour chaque attribut ajouté.
+
+| Geste | Qui | Contexte typique | Attributs (suggestion) |
+|---|---|---|---|
+| Tirage de maillot ou de bras | défenseur | sur corner, coup franc | Aggression, Marking |
+| Montée au dos (climbing), au démarrage de l'appel | défenseur | l'attaquant démarre son appel | Aggression, Marking |

@@ -14,6 +14,8 @@
 
 - [ ] Scène : attaquant de 1,95 m premier atteint par un ballon qui descend, défenseur de 1,80 m à 0,6 m : duel, le défenseur gagne environ 20 %
 - [ ] Série appariée : duels aériens par match, part gagnée par le premier au ballon et par le plus grand ; buts, tirs, centres réussis
+- [ ] Réserve A1 de l'expert au 04b2 (acceptée par le propriétaire : « J'accepte, mesure au 04b3 ») : contacts et fautes aériennes par situation remesurés, cible proche de la branche (environ 5,5 contacts de côté, 2 par derrière, 1 bascule et 0,8 faute aérienne par match ; base au 04b2 : 1,58 / 0,84 / 5,64 et 1,28) ; la scène ci-dessus vérifie aussi « situation = contact de côté, pas bascule »
+- [ ] Total des fautes et cartons jaunes des fautes aériennes (à surveiller, réserve du 04b2)
 - [ ] Suite complète au compte attendu ; déterminisme à graine fixée
 
 ## Comments

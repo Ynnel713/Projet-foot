@@ -31,7 +31,7 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
                            after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
                            best_placed_tackler)
-from v2engine.flux import ARBITRAGE, PERCEPTION, TIR, seed_streams
+from v2engine.flux import ARBITRAGE, DUEL, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, step
@@ -54,8 +54,10 @@ from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minu
 from v2engine.roles import role_of
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine import freinage, hauteur, portee
-from v2engine.duel_aerien import AerialDuelResult, LANDING_S, jumped
-from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial_rival
+from v2engine.duel_aerien import BASCULE, AerialChallenge, AerialDuelResult, LANDING_S, jumped
+from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
+from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
+from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial_rival, under as aerial_under
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
                               award, exit_point, foul_restart, is_aerial, kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
@@ -65,7 +67,7 @@ from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HEL
                                shot_error_sigma, shot_probability)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
-from v2engine.trace import (AerialDuelRecord, AerialRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
+from v2engine.trace import (AerialChallengeRecord, AerialDuelRecord, AerialRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
                             DepthCoverRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord)
 from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
 
@@ -703,7 +705,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                shots: list[ShotEvent] | None = None,
                receptions: list[ReceptionEvent] | None = None,
                memory: PerceptionMemory | None = None,
-               aerial_duels: list[AerialDuelRecord] | None = None) -> str | None:
+               aerial_duels: list[AerialDuelRecord] | None = None,
+               aerial_challenges: list[AerialChallengeRecord] | None = None) -> str | None:
     """Avance le ballon d'un tick (mutation en place) : si un joueur le contrôle déjà, un
     adversaire à portée directe peut d'abord tenter un tacle (Phase 3, Tackling/Strength/
     Balance/Aggression ; au plus un par confrontation, v2-socle/03) ; sinon, après son temps de réception (`possession.reception_delay_s`, v2-socle/06)
@@ -858,7 +861,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, set_piece, fouls, shots,
                         lost=action.kind == "dribble" and dribble_lost(holder, rivals), memory=memory)
     return _step_loose_ball(ball, dt, players, now_s, decisions, offsides, modes, restarts, fouls, shots, receptions,
-                            memory, aerial_duels)
+                            memory, aerial_duels, aerial_challenges)
 
 
 def _record_decision(decisions: list[DecisionRecord] | None, memory: PerceptionMemory | None, holder: PlayerState,
@@ -1029,7 +1032,8 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                      modes: dict[str, str] | None, restarts: list[RestartEvent] | None, fouls: list[FoulEvent] | None,
                      shots: list[ShotEvent] | None, receptions: list[ReceptionEvent] | None,
                      memory: PerceptionMemory | None = None,
-                     aerial_duels: list[AerialDuelRecord] | None = None) -> str | None:
+                     aerial_duels: list[AerialDuelRecord] | None = None,
+                     aerial_challenges: list[AerialChallengeRecord] | None = None) -> str | None:
     """Ballon sans porteur : vol, contacts, sorties, buts (suite de `_step_ball`)."""
     ball.engaged_holder = None  # ballon libre : les confrontations en cours sont finies (v2-socle/03)
     if ball.shot_for is not None:
@@ -1156,8 +1160,15 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                      if airborne else 0.0)
         band = portee.player_band(player, z_contact) if airborne else portee.PIED
         duel = None
-        if airborne and band == portee.TETE:  # duel aérien loyal (ticket v2-realisme/15b1, report fusion-sur-main/04b1)
-            contester = aerial_rival(player, players, z_contact, lambda p: _cannot_contest(p, ball, now_s))
+        if airborne and band == portee.TETE:  # duel aérien loyal (15b1, report 04b1), ses fautes (15b2, report 04b2)
+            excluded = lambda p: _cannot_contest(p, ball, now_s)  # noqa: E731
+            contester = aerial_rival(player, players, z_contact, excluded)
+            beneath = aerial_under(player, players, z_contact, excluded) if contester is None else None
+            if contester is not None or beneath is not None:
+                contact = (aerial_challenge(player, contester) if contester is not None
+                           else AerialChallenge(BASCULE, beneath, player))
+                if _aerial_foul(ball, contact, players, now_s, fouls, aerial_challenges):
+                    return None  # coup franc sifflé : le ballon est mort
             if contester is not None:
                 duel = resolve_aerial_duel(player, contester)
                 if aerial_duels is not None:
@@ -1237,6 +1248,27 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             _land(ball, duel, z_contact, now_s)
         break
     return None
+
+
+def _aerial_foul(ball: BallState, contact: AerialChallenge, players: list[PlayerState], now_s: float,
+                 fouls: list[FoulEvent] | None, challenges: list[AerialChallengeRecord] | None) -> bool:
+    """Faute du duel aérien (ticket v2-realisme/15b2, report fusion-sur-main/04b2) : tirée pour le fautif possible de
+    la situation ; sifflée tout de suite au lieu de la victime (ballon libre : pas d'avantage, comme le duel d'épaule
+    du 11c ; un avantage en cours est acquis). Gravité propre au duel aérien. Rend vrai si la faute est sifflée."""
+    probability = aerial_foul_chance(contact)
+    foul = DUEL.random() < probability
+    fouler, victim = contact.fouler, contact.victim
+    severity = foul_severity(AERIAL_RECKLESS_SHARE, AERIAL_EXCESSIVE_SHARE) if foul else ""
+    if challenges is not None:
+        challenges.append(AerialChallengeRecord(
+            minute=now_s / 60.0, situation=contact.situation, fouler=fouler.name, victim=victim.name, team=fouler.team,
+            probability=probability, foul=foul, severity=severity, x=victim.position.x, y=victim.position.y))
+    if foul:
+        event = FoulEvent(now_s / 60.0, fouler.team, fouler.name, victim.name, victim.position.x, victim.position.y,
+                          severity, "coup franc")
+        _settle_advantage(ball, fouls)
+        _whistle(ball, event, players, now_s, fouls)
+    return foul
 
 
 def _cannot_contest(player: PlayerState, ball: BallState, now_s: float) -> bool:
@@ -1610,7 +1642,8 @@ def simulate_match(
         memory.update(players, i * tick_seconds, scanning)
         scoring_team = _step_ball(ball, tick_seconds, players, i * tick_seconds, trace.decisions, trace.offsides,
                                   transition.mode, trace.restarts, trace.fouls,
-                                  trace.shots, trace.receptions, memory, trace.aerial_duels)
+                                  trace.shots, trace.receptions, memory, trace.aerial_duels,
+                                  trace.aerial_challenges)
         _record_aerial(ball, i * tick_seconds / 60.0, last_aerial, trace.aerial)  # ticket v2-realisme/15a2
         for p in players:  # il n'a plus le ballon : plus en main (ticket v2-attributs-restants/03c2)
             if p.in_hands and ball.holder != p.name:

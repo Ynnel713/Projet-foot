@@ -16,7 +16,7 @@ Gravité propre au duel aérien : 20 % d'inconsidérées (jaune), 1 % d'excès d
 
 **Blocked by:** `15b1`. **Bloque :** `15f`.
 
-**Status:** livré (24/11/2026), validé expert + QC
+**Status:** livré (24/11/2026), validé expert + QC ; reporté sur la base (réécrit sur `portee`) par `fusion-sur-main/04b2` (30/11/2026)
 
 **Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, à reporter : `fusion-sur-main/04`.
 

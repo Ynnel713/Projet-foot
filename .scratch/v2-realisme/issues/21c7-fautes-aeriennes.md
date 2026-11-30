@@ -37,3 +37,16 @@ Temps machine, non compté : suite complète (environ 10 min) ; mesure 50 matchs
 - [ ] Durée réelle relevée, comparée à l'estimation et expliquée si l'écart dépasse 30 % (rapport de clôture et `docs/agents/suivi-estimations.md`)
 - [ ] Déterminisme à graine fixée : mêmes empreintes sur deux exécutions
 - [ ] Suite V2 verte ; V1 inchangée ; compte de la suite complète comparé à l'attendu de `CLAUDE.md`
+
+## Suggestions du propriétaire (30/11/2026, pendant le `fusion-sur-main/04b2`)
+
+Décision du propriétaire : « Finir 04b2, tableau aux 21c ». Chaque geste a **une condition de déclenchement** (pas un tirage uniforme), **un attribut qui le règle** (fréquence) et **un attribut qui le tempère** (discernement, Decisions). Même grammaire que la charge dans le dos (`21c3`), elle-même reprise du tacle par derrière (`v2-realisme/11h` : Aggression règle la fréquence, Decisions la tempère, prudence de surface du `21c1`) : la réutiliser, ne pas la réinventer. Constantes à proposer au propriétaire au lancement ; règle anti double comptage (`docs/CARTE_ATTRIBUTS_V2.md`) à vérifier pour chaque attribut ajouté.
+
+| Geste | Qui | Contexte typique | Attributs (suggestion) |
+|---|---|---|---|
+| Montée au dos (climbing) | défenseur | l'attaquant démarre son appel ; en l'air : saut dans le dos | Aggression, Marking |
+| Coup de coude | les deux | duel épaule contre épaule | Aggression, Bravery, Strength |
+| Charge en l'air | les deux | deux joueurs arrivent ensemble | Bravery, Aggression, Decisions |
+| Sortie du gardien en retard (volet aérien) | gardien | ballon aérien dans la surface | Bravery, Decisions, Anticipation |
+
+Déjà en place sur la base depuis le `fusion-sur-main/04b2` (report du `v2-realisme/15b2`, constantes du 24/11/2026) : trois situations du duel aérien, épaule contre épaule (0,10 × faute d'un tacle ; fautif possible : le gagnant du contact, Strength), par derrière (0,50 ; plus de 120° du cap de la victime), bascule (0,80) ; gravité propre (20 % jaune, 1 % rouge : le coup de coude n'y est qu'une gravité, pas un geste déclenché). Ce ticket les remplacerait ou les affinerait par des gestes à condition de déclenchement. Bravery n'est lu nulle part (à créer, `17b`).

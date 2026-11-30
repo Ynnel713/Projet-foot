@@ -32,7 +32,8 @@ import v2engine.bloc as bloc_module
 import v2engine.cerveau as cerveau
 import v2engine.defense as defense
 import v2engine.match as match
-from v2engine.duel import attempt_tackle_probability
+from v2engine.duel import CARELESS, EXCESSIVE, RECKLESS, attempt_tackle_probability
+from v2engine.duel_aerien import BASCULE, BEHIND, SIDE
 from v2engine.flux import DUEL
 from v2engine.shooting import NEUTRAL_ATTRIBUTES
 from v2engine.trace import CONTROLE_RATE, PASSE, PERTE
@@ -414,6 +415,7 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
                 collector.on_aerial(trace.aerial)  # retenus sur ballon aérien (ticket v2-realisme/15a2)
                 collector.on_aerial_duels(trace.aerial_duels)  # duels aériens (ticket v2-realisme/15b1)
+                collector.on_aerial_challenges(trace.aerial_challenges)  # fautes aériennes (ticket v2-realisme/15b2)
                 collector.on_receptions(trace.receptions)  # mémoire du receveur (ticket v2-realisme/08b)
                 collector.on_scans(trace.scans, trace.receptions)  # scans (ticket v2-realisme/08c)
                 if profile:  # indicateurs cibles par équipe (ticket v2-realisme/24)
@@ -965,6 +967,15 @@ def report(c: Collector, detail: bool = False) -> dict:
     for key, v in sorted(k.items()):
         if key.startswith("duels aériens, origine : "):
             out[f"{key} par match"] = v / n
+    # fautes du duel aérien (ticket v2-realisme/15b2, report fusion-sur-main/04b2) : par match, contacts et part sifflée
+    # par situation, gravité
+    out["fautes aériennes par match"] = k["fautes aériennes"] / n
+    for s in (SIDE, BEHIND, BASCULE):
+        out[f"duels aériens : contacts {s} par match"] = k[f"duels aériens : contacts {s}"] / n
+        out[f"fautes aériennes : {s} (part des contacts)"] = (
+            k[f"fautes aériennes : {s}"] / max(1, k[f"duels aériens : contacts {s}"]))
+    for g in (CARELESS, RECKLESS, EXCESSIVE):
+        out[f"fautes aériennes : gravité {g} (part)"] = k[f"fautes aériennes : gravité {g}"] / max(1, k["fautes aériennes"])
     for key, v in sorted(k.items()):  # issue et origine des grosses occasions (ticket v2-collectif/28c)
         if key.startswith(("grosses occasions, issue : ", "grosses occasions, origine : ")):
             out[f"{key} (part)"] = v / max(1, k["grosses occasions"])

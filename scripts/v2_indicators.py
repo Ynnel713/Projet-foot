@@ -1179,6 +1179,17 @@ class Collector:
             self.count["duels aériens gagnés par le premier au ballon"] += r.winner == r.first
             self.count[f"duels aériens, origine : {r.kind}"] += 1
 
+    def on_aerial_challenges(self, records) -> None:
+        """Contacts des duels aériens jugés par l'arbitre (ticket v2-realisme/15b2, report fusion-sur-main/04b2),
+        `trace.AerialChallengeRecord` : par situation (épaule contre épaule, par derrière, bascule), contacts, fautes
+        sifflées et leur gravité."""
+        for r in records:
+            self.count[f"duels aériens : contacts {r.situation}"] += 1
+            if r.foul:
+                self.count["fautes aériennes"] += 1
+                self.count[f"fautes aériennes : {r.situation}"] += 1
+                self.count[f"fautes aériennes : gravité {r.severity}"] += 1
+
     def on_receptions(self, receptions) -> None:
         """Mémoire du receveur sur les adversaires qu'il ne voit pas à la réception (ticket v2-realisme/08b) ; un joueur
         qui les voit tous ne compte pas (âge nul)."""

@@ -1,0 +1,10 @@
+12 matchs (par match ; écart-type par match entre parenthèses)
+  buts                         3.92 (1.61) ; total 47
+  penaltys                     0.00 (0.00) ; total 0
+  fautes_aeriennes             1.42 (1.19) ; total 17
+  duels                        2.17 (1.46) ; total 26
+  duel_buts_gagnant            0.00 (0.00) ; total 0
+  duel_buts_autre              0.08 (0.28) ; total 1
+  interceptions                8.42 (3.75) ; total 101
+  inter_buts_intercepteur      0.17 (0.37) ; total 2
+  inter_buts_autre             0.08 (0.28) ; total 1
