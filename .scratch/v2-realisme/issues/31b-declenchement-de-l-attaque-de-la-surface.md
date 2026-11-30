@@ -12,9 +12,9 @@ Rôle nouveau du cerveau (par exemple « attaque de la surface »), tracé. Les 
 
 **Attributs :** aucun rôle nouveau (délai d'appel existant : Off the Ball).
 
-**Blocked by:** `31a`. **Bloque :** `31c`, `31d`, `31e`.
+**Blocked by:** `31a`, `31b0`. **Bloque :** `31c`, `31d`, `31e`.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** à faire (constantes validées le 30/11/2026)
 
 ## Estimation
 
@@ -30,9 +30,16 @@ Confiance : faible (interaction avec `CALLER_CAP`, `02f` tenir et `02g` appel à
 
 ## Acceptance criteria
 
-- [ ] Constantes validées avant le code
+- [x] Constantes validées avant le code (30/11/2026)
 - [ ] Scène : ailier avec le ballon dans la zone de centre : le nombre validé d'attaquants part vers la surface ; porteur hors zone et loin : personne
 - [ ] Série : coéquipiers dans la surface au moment d'un centre possible et centres par équipe relevés (avant / après), buts encaissés en transition rapportés
 - [ ] Déterminisme à graine fixée ; suite complète au compte attendu ; durée réelle relevée
 
 ## Comments
+
+**Décisions du propriétaire (30/11/2026), après la mesure du `31b0`** : piste « déclenchement seul » (ni appel qui franchit la ligne au départ du centre, ni retouche de la défense `10h`) ; constantes proposées validées « telles quelles » :
+- déclenchement : porteur dans la zone de centre, ou en conduite vers elle à 15 m ou moins, ou passe en cours vers un receveur dans la zone ;
+- nombre : 2 attaquants de base, 3 quand l'équipe a plus d'attaquants près de la surface que l'adversaire n'a de défenseurs dans sa surface ; comptés à part des appelants ordinaires (`CALLER_CAP`) ;
+- priorité : avant-centre, puis ailier opposé, puis milieu offensif le plus proche ;
+- maintien : 2 s après la sortie du porteur de la zone.
+Mesure par attaquant découpée en `31b0` (décision du propriétaire du 30/11/2026).

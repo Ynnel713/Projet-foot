@@ -32,3 +32,27 @@ def test_probe_leaves_the_match_unchanged() -> None:
     assert probed["compteurs"].get("entrées dans la zone", 0) > 0
     summary = aggregate([probed])
     assert summary["matchs"] == 1 and "centres joués, par équipe et par match" in summary
+
+
+def test_per_attacker_line_measure_is_recorded() -> None:
+    """Mesure par attaquant (ticket v2-realisme/31b) : écart à la ligne relevé à l'entrée, distribution en quartiles."""
+    probed = play(0, duration_minutes=3.0, probe=True)
+    assert "à l'entrée : ligne du hors-jeu (m)" in probed["valeurs"]
+    summary = aggregate([probed])
+    assert "à l'entrée : écart à la ligne, par attaquant (m) : quartiles" in summary
+
+
+def test_line_split_between_ball_and_defence() -> None:
+    """Réserve A1 du 31b0 : avant-dernier défenseur et porteur relevés à part de la ligne du hors-jeu."""
+    probed = play(0, duration_minutes=3.0, probe=True)
+    for key in ("à l'entrée : avant-dernier défenseur (m)", "à l'entrée : porteur (m)",
+                "1 s après l'entrée : avant-dernier défenseur (m)"):
+        assert key in probed["valeurs"]
+    assert sum(c for k, c in probed["compteurs"].items() if k.startswith("à l'entrée : ligne tenue par ")) > 0
+
+
+def test_paired_retreat_on_the_same_episodes() -> None:
+    """Réserve A1 du passage 2 (31b0) : recul de l'avant-dernier défenseur mesuré sur les mêmes passages."""
+    probed = play(0, duration_minutes=3.0, probe=True)
+    assert "1 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m)" in probed["valeurs"]
+    assert "1 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m)" in probed["valeurs"]

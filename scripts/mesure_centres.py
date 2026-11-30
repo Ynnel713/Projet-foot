@@ -16,6 +16,7 @@ import hashlib
 import json
 import math
 import random
+import statistics
 import sys
 import time
 from collections import Counter
@@ -33,6 +34,12 @@ AUDIT_SEED = 20260923  # graines du banc (`scripts.measure_v2`)
 APPROACH_M = 15.0  # approche de la zone de centre relevée (ticket 31a)
 EDGE_DEPTH_M = (PENALTY_AREA_DEPTH_M, 22.0)  # lisière : 16,5 à 22 m de la ligne de but, dans la largeur de la surface
 SHOT_AFTER_CROSS_S = 5.0
+# Mesure par attaquant (ticket v2-realisme/31b, étape de mesure) : coéquipiers de champ à `FORWARD_DEPTH_M` ou moins de
+# la ligne de but, écart de chacun à la ligne du hors-jeu ; « bloqué » : en appel, en jeu, à `BLOCKED_GAP_M` ou moins
+# de la ligne ; ligne et surface relevées aussi `FOLLOW_UP_S` secondes après l'entrée (porteur toujours dans la zone).
+FORWARD_DEPTH_M = 40.0
+BLOCKED_GAP_M = 2.0
+FOLLOW_UP_S = (1.0, 2.0, 3.0)
 MOVING_MPS = 0.5  # en conduite : vitesse au moins égale
 SECONDS_PER_MATCH = 75.0  # un match de 90 min sur un processus (`scripts.bench_series`)
 PARALLEL_EFFICIENCY = 0.65
@@ -101,6 +108,7 @@ class CrossProbe:
         self.episode: dict | None = None
         self.pending_cross: tuple[str, float] | None = None
         self.crosses: list[tuple[str, float]] = []
+        self.players: list = []
 
     def add(self, key: str, value: float) -> None:
         self.values.setdefault(key, []).append(value)
@@ -135,6 +143,7 @@ class CrossProbe:
                 self.count[f"centres joués : {passer.team}"] += 1
                 self.pending_cross = (passer.team, self.now)
                 self.crosses.append((passer.team, self.now))
+                self._snapshot("au départ du centre", passer, self.players)
                 if self.episode is not None and self.episode["holder"] == passer.name:
                     self.episode["outcome"] = "centre"
             elif self.episode is not None and self.episode["holder"] == passer.name and "outcome" not in self.episode:
@@ -175,7 +184,7 @@ class CrossProbe:
 
     # --- observateur ----------------------------------------------------------------------------------------------
     def on_tick(self, now_s: float, players, ball) -> None:
-        dt, self.now = now_s - self.now, now_s
+        dt, self.now, self.players = now_s - self.now, now_s, players
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder is not None else None
         if self.pending_cross is not None and holder is not None:  # premier contrôle après le centre
             team, _ = self.pending_cross
@@ -197,6 +206,18 @@ class CrossProbe:
                 self.count["entrées en conduite" if holder.name == self.last_holder else "réceptions dans la zone"] += 1
         elif holder is not None and holder.poste != "GK":
             self._approach(holder)
+        if self.episode is not None and zone:  # suite de l'entrée (31b) : la défense recule-t-elle ?
+            pending = self.episode["follow"]
+            if pending and now_s - self.episode["t0"] >= pending[0]:
+                moment = f"{pending.pop(0):.0f} s après l'entrée"
+                self._snapshot(moment, holder, players, per_attacker=False)
+                # mêmes passages qu'à l'entrée (réserve A1 du passage 2, 31b0) : recul apparié, sans effet de sélection
+                second = second_last_defender_progress(holder.team, [p for p in players if p.team != holder.team])
+                self.add(f"{moment} : avant-dernier défenseur à l'entrée, mêmes passages (m)", self.episode["second0"])
+                self.add(f"{moment} : recul de l'avant-dernier défenseur depuis l'entrée (m)",
+                         self.episode["second0"] - (PITCH_LENGTH_M - second))
+                self.add(f"{moment} : avancée du porteur depuis l'entrée (m)",
+                         self.episode["holder0"] - _depth(holder.team, holder.position.x))
         self.last_holder = holder.name if holder is not None else self.last_holder
         self.last_in_zone = zone
 
@@ -242,7 +263,44 @@ class CrossProbe:
             self.add("ligne du hors-jeu : distance à la ligne de but (m)", PITCH_LENGTH_M - line)
             self.add("avant-dernier défenseur : distance à la ligne de but (m)", PITCH_LENGTH_M - second)
         self.add("porteur : distance à la ligne de but (m)", _depth(team, holder.position.x))
-        self.episode = {"holder": holder.name, "team": team}
+        self._snapshot("à l'entrée", holder, players)
+        self.episode = {"holder": holder.name, "team": team, "t0": self.now, "follow": list(FOLLOW_UP_S),
+                        "second0": PITCH_LENGTH_M - second, "holder0": _depth(team, holder.position.x)} \
+            if second is not None else {"holder": holder.name, "team": team, "t0": self.now, "follow": []}
+
+    def _snapshot(self, moment: str, holder, players, per_attacker: bool = True) -> None:
+        """Ligne du hors-jeu, coéquipiers dans la surface et, par attaquant, écart à la ligne (ticket 31b, mesure)."""
+        team = holder.team
+        opponents = [p for p in players if p.team != team]
+        line = offside_line(team, holder.position, opponents)
+        if line is None:
+            return
+        line_depth = PITCH_LENGTH_M - line
+        mates = [p for p in players if p.team == team and p.name != holder.name and p.poste != "GK"]
+        self.add(f"{moment} : ligne du hors-jeu (m)", line_depth)
+        # la ligne est le plus proche du but du ballon et de l'avant-dernier défenseur : relevés à part (réserve A1 du
+        # 31b0), pour distinguer une défense qui recule d'un porteur qui avance
+        second_depth = PITCH_LENGTH_M - second_last_defender_progress(team, opponents)
+        self.add(f"{moment} : avant-dernier défenseur (m)", second_depth)
+        self.add(f"{moment} : porteur (m)", _depth(team, holder.position.x))
+        self.count[f"{moment} : ligne tenue par " + ("le ballon" if _depth(team, holder.position.x) < second_depth
+                                                     else "la défense")] += 1
+        self.add(f"{moment} : coéquipiers dans la surface", sum(in_penalty_area(team, p.position) for p in mates))
+        if not per_attacker:
+            return
+        forwards = [p for p in mates if _depth(team, p.position.x) <= FORWARD_DEPTH_M]
+        self.add(f"{moment} : attaquants à {FORWARD_DEPTH_M:.0f} m ou moins", len(forwards))
+        for p in forwards:
+            gap = _depth(team, p.position.x) - line_depth  # > 0 : en jeu, en retrait de la ligne ; < 0 : au-delà
+            role = self.roles.get(p.name, "?")
+            self.add(f"{moment} : écart à la ligne, par attaquant (m)", gap)
+            if role == "appel":
+                self.add(f"{moment} : écart à la ligne, attaquant en appel (m)", gap)
+            state = "au-delà de la ligne" if gap < 0.0 else \
+                "bloqué à la ligne (en appel, 2 m ou moins)" if role == "appel" and gap <= BLOCKED_GAP_M else \
+                "en jeu, à 2 m ou moins" if gap <= BLOCKED_GAP_M else "en jeu, en retrait"
+            self.count[f"{moment} : attaquant {state}"] += 1
+            self.count[f"{moment} : attaquant, rôle {role}"] += 1
 
     def _close(self, outcome: str) -> None:
         self.count[f"issue : {outcome}"] += 1
@@ -305,7 +363,18 @@ def aggregate(results: list[dict]) -> dict:
     out["buts sur centre (part des buts)"] = count["buts, origine centre"] / max(1, count["buts"])
     for k, v in sorted(values.items()):
         out[f"{k} : moyenne"] = sum(v) / len(v)
+        if len(v) >= 4 and any(t in k for t in (" : ligne du hors-jeu", "écart à la ligne", " : avant-dernier défenseur",
+                                                 " : porteur (m)", "recul de l'avant-dernier",
+                                                 "mêmes passages", "avancée du porteur")):  # distribution (31b0)
+            q1, med, q3 = statistics.quantiles(v, n=4)
+            out[f"{k} : quartiles"] = f"{q1:.1f} / {med:.1f} / {q3:.1f} (n = {len(v)})"
     for prefix in ("coéquipiers dans la surface : ", "coéquipiers à la lisière : ", "issue : "):
+        total = sum(c for k, c in count.items() if k.startswith(prefix))
+        for k, c in sorted(count.items()):
+            if k.startswith(prefix):
+                out[f"{k} (part)"] = c / max(1, total)
+    moments = ("à l'entrée", "1 s après l'entrée", "2 s après l'entrée", "3 s après l'entrée", "au départ du centre")
+    for prefix in [f"{m} : {what}" for m in moments for what in ("attaquant ", "attaquant, rôle ", "ligne tenue par ")]:
         total = sum(c for k, c in count.items() if k.startswith(prefix))
         for k, c in sorted(count.items()):
             if k.startswith(prefix):
