@@ -396,6 +396,8 @@ Natural Fitness agit entre les matchs : hors de ces phases, avec le branchement 
 
 **`v2-realisme/10d` livré (19/11/2026), validé expert + QC** (périmètre réduit par le propriétaire) : l'écran du milieu devant la défense (droite ballon-but, 8 m devant la ligne, ballon à plus de 6 m de l'axe) n'a eu aucun effet sur 100 matchs appariés (passes reçues en zone 14 − 0,1 %, IC ± 5,6 % ; buts, tirs, hors-jeu sans écart significatif) ; diagnostic : le ballon est reçu derrière l'écran, dans la poche avant la ligne (écran entre receveur et but dans 20 % des cas) : écran retiré, suite au ticket `10d2` (en attente d'une référence réelle). Livré : indicateur des passes reçues en zone 14 (29,5 par match, 2,84 % des passes reçues), place du receveur dans la trace ; jeu inchangé.
 
+**`acceleration-v2/01a` livré (30/11/2026), validé expert + QC** (chantier `acceleration-v2`, demande du propriétaire : des matchs plus rapides à simuler) : `Vec2` passe d'une dataclass gelée à une classe à `__slots__` immuable (même contrat) ; les bornes `min`/`max` de `_s_curve` et de `clamp_to_pitch` sont réécrites en comparaisons équivalentes ; `step` calcule ses normes une seule fois, et `_step_player` n'utilise plus `dataclasses.replace`. Résultat identique au bit près (empreintes de 4 matchs, rapport `measure_v2`) ; un match de 90 min est 14,8 % plus court. Suites : `01b` (modules de jeu), `01c` (suite pytest).
+
 ### Bloquée par
 
 - Phase 4

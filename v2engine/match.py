@@ -1323,7 +1323,14 @@ def _step_player(
                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
                  avoid.target_velocity, look_at=look_at, turning=turning)
-    return replace(moved, avoid_side=avoid.side, avoid_side_until_s=avoid.side_until_s)
+    # `step` rend un nouvel état : ses deux champs d'évitement sont posés en place, sans `dataclasses.replace` (copie
+    # complète des champs, ticket acceleration-v2/01a) ; copie gardée si un appelant lui substitue une fonction qui rend
+    # l'état reçu
+    if moved is player:
+        return replace(moved, avoid_side=avoid.side, avoid_side_until_s=avoid.side_until_s)
+    moved.avoid_side = avoid.side
+    moved.avoid_side_until_s = avoid.side_until_s
+    return moved
 
 
 def _record_pressers(defense: DefensiveRoles, players: list[PlayerState], minute: float, last: dict[str, str],

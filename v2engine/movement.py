@@ -322,21 +322,25 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
 
     # Montée en vitesse : forme exacte en pas discret (indépendante de `dt`). Si elle ferait ralentir (baisse
     # d'intensité, arrivée, changement de direction), le joueur freine à `decel` (Agility, 12a) vers la vitesse visée.
+    # normes gardées en variables locales (ticket acceleration-v2/01a) : même `hypot` des mêmes valeurs, calculé une fois
     velocity = state.velocity
+    speed = velocity.length()
     candidate = desired_velocity + (velocity - desired_velocity) * math.exp(-dt / accel_tau_s(state.acceleration))
-    if candidate.length() >= velocity.length():
+    if candidate.length() >= speed:
         new_velocity = candidate
     else:
         delta = desired_velocity - velocity
         brake = decel * dt
-        new_velocity = desired_velocity if delta.length() <= brake else velocity + delta * (brake / delta.length())
+        delta_length = delta.length()
+        new_velocity = desired_velocity if delta_length <= brake else velocity + delta * (brake / delta_length)
     new_velocity = limit_turn(velocity, new_velocity, lateral_max_mps2(agility), dt)  # virage (12b)
+    new_speed = new_velocity.length()
 
     # vitesse moyenne du pas (trapèzes) : exacte pour un freinage constant, très proche pour l'exponentielle
     new_position = clamp_to_pitch(state.position + (velocity + new_velocity) * (0.5 * dt))
-    facing_run = faces_run(state.facing_run, new_velocity.length(), target - new_position, look_at, new_position,
+    facing_run = faces_run(state.facing_run, new_speed, target - new_position, look_at, new_position,
                            target_velocity, effective_max_speed * _DIRECTION_SPEED_POINTS[-1][1])
-    run_direction = new_velocity if new_velocity.length() >= 0.5 or not facing_run else target - new_position
+    run_direction = new_velocity if new_speed >= 0.5 or not facing_run else target - new_position
     return PlayerState(
         name=state.name,
         team=state.team,
@@ -351,9 +355,9 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         attributes=state.attributes,
         role=state.role,
         condition=PlayerCondition(energy=spend_energy(state.condition.energy, state.stamina,
-                                                      0.5 * (velocity.length() + new_velocity.length()), dt),
+                                                      0.5 * (speed + new_speed), dt),
                                   sprint_energy=spend_sprint_energy(state.condition.sprint_energy, state.stamina,
-                                                                    0.5 * (velocity.length() + new_velocity.length()), dt)),
+                                                                    0.5 * (speed + new_speed), dt)),
         facing=turn_toward(state.facing, desired_facing(new_position, run_direction, look_at, turning, facing_run),
                             turn_rate_rad_s(agility) * dt),
         facing_run=facing_run,
