@@ -1,0 +1,49 @@
+10 matchs, 4 processus : environ 5 min
+    0 AJ Auxerre 0-2 AS Monaco  centres 6
+    1 Angers SCO 4-1 ESTAC Troyes  centres 4
+    2 FC Lorient 3-2 FC Toulouse  centres 2
+    3 LOSC Lille 5-2 Le Havre AC  centres 2
+    4 Le Mans FC 0-5 OGC Nice  centres 1
+    5 Olympique Lyon 4-1 Olympique Marseille  centres 0
+    6 Paris FC 1-9 Paris Saint-Germain  centres 5
+    7 RC Lens 1-1 RC Strasbourg Alsace  centres 3
+    8 Stade Brestois 29 0-3 Stade Rennais FC  centres 6
+    9 AJ Auxerre 0-3 AS Monaco  centres 1
+matchs : 10
+entrées dans la zone, par équipe et par match : 34.100
+temps dans la zone, par équipe et par match (s) : 52.100
+centres joués, par équipe et par match : 1.500
+centres réussis (part) : 0.233
+centres suivis d'un tir en 5 s (part) : 0.033
+buts sur centre (part des buts) : 0.000
+avant-dernier défenseur : distance à la ligne de but (m) : moyenne : 20.439
+coéquipiers dans la surface : moyenne : 0.227
+coéquipiers à la lisière : moyenne : 0.327
+ligne du hors-jeu : distance à la ligne de but (m) : moyenne : 20.372
+meilleur attaquant : distance à la surface (m) : moyenne : 7.552
+porteur : distance à la ligne de but (m) : moyenne : 28.606
+écart de valeur : choisie - meilleur centre : moyenne : 0.011
+coéquipiers dans la surface : 0 (part) : 0.818
+coéquipiers dans la surface : 1 (part) : 0.139
+coéquipiers dans la surface : 2 (part) : 0.040
+coéquipiers dans la surface : 3 et plus (part) : 0.003
+coéquipiers à la lisière : 0 (part) : 0.732
+coéquipiers à la lisière : 1 (part) : 0.218
+coéquipiers à la lisière : 2 (part) : 0.041
+coéquipiers à la lisière : 3 et plus (part) : 0.009
+issue : centre (part) : 0.044
+issue : passe au sol (part) : 0.572
+issue : perte (part) : 0.018
+issue : sortie de zone en conduite (part) : 0.364
+issue : tir (part) : 0.003
+raison : centre choisi (part) : 0.039
+raison : cible présente, autre option préférée (part) : 0.183
+raison : pas de cible (aucun coéquipier dans la surface, hors-jeu évident exclu) (part) : 0.777
+décision : centre (part) : 0.030
+décision : conduite (part) : 0.553
+décision : passe au sol (part) : 0.414
+décision : shot (part) : 0.003
+sans centre : aucune cible (part) : 0.882
+sans centre : une cible au moins (part) : 0.118
+durée (min) : 7.305
+
