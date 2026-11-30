@@ -407,6 +407,10 @@ Natural Fitness agit entre les matchs : hors de ces phases, avec le branchement 
 
 Résultat identique au bit près (empreintes de 4 matchs, `measure_v2` avec et sans `--profil`). Un match de 90 min est encore 13 à 15 % plus court qu'après le 01a. Suite : `01b2` (`bloc.reference`, `defense`).
 
+**`acceleration-v2/01b2` livré (30/11/2026), validé expert + QC** (clos sur diagnostic) : une mémoire de `bloc.reference` serait exacte, mais seuls 20 % des appels se répètent dans un même pas (gain estimé 3 à 4 %) ; non codée.
+
+**`acceleration-v2/01c` livré (30/11/2026), validé expert + QC** : `pytest-xdist` en dépendance de développement ; la suite complète tourne sur 4 processus (`pytest -n 4`) en environ 4 min au lieu de 13, avec les mêmes 3 694 tests passés (rapports JUnit comparés). La commande série reste valable.
+
 ### Bloquée par
 
 - Phase 4

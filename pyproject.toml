@@ -20,6 +20,9 @@ dev = [
     # package lui-même, juste de ce script utilitaire hors src/ligue1sim.
     "beautifulsoup4>=4.12",
     "curl_cffi>=0.6",
+    # Suite sur plusieurs processus (ticket acceleration-v2/01c, 30/11/2026) :
+    # `pytest -n 4`, environ 4 min contre 13 en série ; la commande série reste valable.
+    "pytest-xdist>=3.6",
 ]
 
 [tool.uv]
