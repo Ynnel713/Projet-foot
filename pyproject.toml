@@ -21,7 +21,7 @@ dev = [
     "beautifulsoup4>=4.12",
     "curl_cffi>=0.6",
     # Suite sur plusieurs processus (ticket acceleration-v2/01c, 30/11/2026) :
-    # `pytest -n 4`, environ 4 min contre 13 en série ; la commande série reste valable.
+    # `-n auto` par défaut dans `addopts` ci-dessous, environ 4 min contre 13 en série (`-n 0`).
     "pytest-xdist>=3.6",
 ]
 
@@ -57,4 +57,7 @@ pythonpath = ["engine", "."]
 markers = [
     "integration: tests d'intégration lourds (~30 min, 100 matchs simulés). Lancer via pytest -m integration.",
 ]
-addopts = "-m 'not integration'"
+# Ticket acceleration-v2/01c et clôture projet/xdist-par-defaut (30/11/2026) : suite répartie sur tous les
+# cœurs par défaut (pytest-xdist, `-n auto`), environ 4 min au lieu de 13 en session cloud ; `-n 0` pour la
+# série (débogage avec `pdb`, sorties dans l'ordre).
+addopts = "-m 'not integration' -n auto"

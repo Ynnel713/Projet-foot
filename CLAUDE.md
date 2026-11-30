@@ -14,8 +14,8 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 
 ## Commandes
 - API + UI : `uv run uvicorn api.main:app --port 8000` et `npm run dev --prefix ui` (Vite :5173). (`simulafoot.bat` : ancien poste Windows.)
-- Tests : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider` (environ 10 min en session cloud). Toujours via `uv run` : `pytest` nu échoue (ticket 9). Marqueur `integration` exclu par défaut (`-m integration`, ~30 min).
-- Attendu : **3 668 passés, 0 ignoré, 14 désélectionnés** (28/11/2026, session cloud, après le `v2-realisme/15a1`). Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
+- Tests : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider` (environ 4 min en session cloud : réparti sur tous les cœurs par défaut, `-n auto` dans `addopts` ; `-n 0` pour la série, environ 13 min). Toujours via `uv run` : `pytest` nu échoue (ticket 9). Marqueur `integration` exclu par défaut (`-m integration`, ~30 min en série).
+- Attendu : **3 694 passés, 0 ignoré, 14 désélectionnés** (30/11/2026, session cloud, après le `acceleration-v2/01c`). En parallèle, le résumé n'affiche pas les désélectionnés (`-n 0` les montre). Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
 - UI, dans `ui/` : `npm run build` (OK) et `npm run lint` (0 erreur, 5 avertissements).
 - Mesures : `scripts/measure_geometry.py` (V1, graine d'audit 20260923), `scripts/measure_v2.py` et `scripts/v2_indicators.py` (V2).
 
