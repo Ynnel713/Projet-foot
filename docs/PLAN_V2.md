@@ -398,6 +398,15 @@ Natural Fitness agit entre les matchs : hors de ces phases, avec le branchement 
 
 **`acceleration-v2/01a` livré (30/11/2026), validé expert + QC** (chantier `acceleration-v2`, demande du propriétaire : des matchs plus rapides à simuler) : `Vec2` passe d'une dataclass gelée à une classe à `__slots__` immuable (même contrat) ; les bornes `min`/`max` de `_s_curve` et de `clamp_to_pitch` sont réécrites en comparaisons équivalentes ; `step` calcule ses normes une seule fois, et `_step_player` n'utilise plus `dataclasses.replace`. Résultat identique au bit près (empreintes de 4 matchs, rapport `measure_v2`) ; un match de 90 min est 14,8 % plus court. Suites : `01b` (modules de jeu), `01c` (suite pytest).
 
+**`acceleration-v2/01b` livré (30/11/2026), validé expert + QC** (réserve acceptée : gain sous le critère de 15 %) :
+- Tables de vol du ballon mémorisées et lues par dichotomie, avec un verrou d'écriture pour les matchs simultanés de l'API.
+- Recherche du gardien sorti limitée au désigné sur ballon libre.
+- `_cut_chance` calculé en flottants.
+- Observation de la perception construite sur place.
+- Lecture unique des notes à champ dédié.
+
+Résultat identique au bit près (empreintes de 4 matchs, `measure_v2` avec et sans `--profil`). Un match de 90 min est encore 13 à 15 % plus court qu'après le 01a. Suite : `01b2` (`bloc.reference`, `defense`).
+
 ### Bloquée par
 
 - Phase 4

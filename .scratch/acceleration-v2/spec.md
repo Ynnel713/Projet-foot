@@ -15,5 +15,6 @@ Optimisations **à résultat identique bit à bit** : même empreinte sha256 (po
 ## Tickets
 
 - `01a` : briques de bas niveau (`Vec2`, courbes d'attributs, lecture des notes, pas de mouvement).
-- `01b` : calculs des modules de jeu (freinage, bloc, défense, décision), après le 01a.
+- `01b` : calculs des modules de jeu (freinage, possession, perception), après le 01a.
+- `01b2` : `bloc.reference` et `defense.update` (mémoire par pas à prouver), après le 01b.
 - `01c` : suite pytest (tests de matchs les plus lents), après le relevé des durées.

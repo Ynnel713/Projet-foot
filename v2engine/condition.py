@@ -36,6 +36,7 @@ FAMILIES: dict[str, str] = {
 # Physiques recopiés dans `PlayerState` à la construction (chemin chaud de `movement.step`) : lus par leur champ,
 # qui peut différer de la fiche (profil forcé d'un banc).
 _FIELDS = {"Pace": "pace", "Acceleration": "acceleration", "Stamina": "stamina"}
+_MISSING = object()  # champ absent de `player` (lecture unique de `effective_rating`)
 
 
 @dataclass(frozen=True)
@@ -63,6 +64,8 @@ def effective_rating(player, attribute: str, context=None) -> float:
     """Note que `player` exprime à cet instant pour `attribute`. `context` : situation de l'action (minute, effort),
     lue par les tickets 20 ; sans effet ici. Aujourd'hui : la note intrinsèque, à l'identique."""
     field = _FIELDS.get(attribute)
-    if field is not None and hasattr(player, field):
-        return getattr(player, field)
+    if field is not None:  # une seule lecture (ticket acceleration-v2/01b), même résultat que `hasattr` puis `getattr`
+        value = getattr(player, field, _MISSING)
+        if value is not _MISSING:
+            return value
     return player_attribute(player, attribute)

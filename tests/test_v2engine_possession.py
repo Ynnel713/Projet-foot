@@ -96,3 +96,35 @@ def test_holder_without_available_teammate_keeps_the_ball() -> None:
 
     assert ball.holder == "Seul"
     assert ball.velocity == Vec2(0.0, 0.0)
+
+
+def _reference_cut_chance(start: Vec2, end: Vec2, opponent) -> float:
+    """Écriture en `Vec2` d'avant le ticket acceleration-v2/01b."""
+    from v2engine import possession
+    path = end - start
+    length = path.length()
+    if length < 1e-9:
+        return 0.0
+    direction = path * (1.0 / length)
+    rel = opponent.position - start
+    along = rel.x * direction.x + rel.y * direction.y
+    if not 0.0 < along < length:
+        return 0.0
+    gap = opponent.position.distance_to(start + direction * along)
+    table = possession._CUT_NEAR_PASSER if along <= possession._NEAR_PASSER_M else possession._CUT_ON_PATH
+    return next((chance for limit, chance in table if gap < limit), 0.0)
+
+
+def test_cut_chance_in_floats_is_bit_identical_to_the_vec2_form() -> None:
+    import random
+    from types import SimpleNamespace
+
+    from v2engine.possession import _cut_chance
+
+    rng = random.Random(20261130)
+    for _ in range(5000):
+        start = Vec2(rng.uniform(0.0, 105.0), rng.uniform(0.0, 68.0))
+        end = start if rng.random() < 0.02 else Vec2(rng.uniform(0.0, 105.0), rng.uniform(0.0, 68.0))
+        near = start + (end - start) * rng.uniform(-0.2, 1.2) + Vec2(rng.gauss(0.0, 2.0), rng.gauss(0.0, 2.0))
+        opponent = SimpleNamespace(position=near)
+        assert _cut_chance(start, end, opponent) == _reference_cut_chance(start, end, opponent)

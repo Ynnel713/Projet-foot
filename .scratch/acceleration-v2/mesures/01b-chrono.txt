@@ -1,0 +1,16 @@
+# Ticket 01b, 30/11/2026 : 4 matchs de 90 min, avant = état après le 01a (8e4635c), après = arbre de travail ; côte à côte, même conteneur (2 processus, 4 cœurs)
+# Chrono 1 (code final du 01b)
+0 2-1 181ef2b67a8056b6 114.3s	0 2-1 181ef2b67a8056b6 99.0s
+1 0-0 4b5a9fe9b6213ea5 118.6s	1 0-0 4b5a9fe9b6213ea5 99.4s
+2 1-1 fe333e502e7a7caf 111.7s	2 1-1 fe333e502e7a7caf 96.4s
+3 3-3 5cede36108a72bfb 118.6s	3 3-3 5cede36108a72bfb 99.9s
+# Chrono 2 (avec une série de retouches de movement.py retirée ensuite, sans gain mesurable)
+0 2-1 181ef2b67a8056b6 116.1s	0 2-1 181ef2b67a8056b6 100.6s
+1 0-0 4b5a9fe9b6213ea5 116.1s	1 0-0 4b5a9fe9b6213ea5 99.7s
+2 1-1 fe333e502e7a7caf 107.7s	2 1-1 fe333e502e7a7caf 95.8s
+3 3-3 5cede36108a72bfb 113.1s	3 3-3 5cede36108a72bfb 97.7s
+# Chrono 3 (code final, verrou de A1 compris ; suite complète lancée en même temps : 3 processus sur 4 cœurs)
+0 2-1 181ef2b67a8056b6 111.8s	0 2-1 181ef2b67a8056b6 98.2s
+1 0-0 4b5a9fe9b6213ea5 112.2s	1 0-0 4b5a9fe9b6213ea5 96.8s
+2 1-1 fe333e502e7a7caf 108.2s	2 1-1 fe333e502e7a7caf 94.2s
+3 3-3 5cede36108a72bfb 115.6s	3 3-3 5cede36108a72bfb 101.5s

@@ -111,16 +111,20 @@ def dosage_quality(passer: PlayerState) -> float:
 
 def _cut_chance(start: Vec2, end: Vec2, opponent: PlayerState) -> float:
     """Chance (table du 18g) que `opponent` touche le premier une passe de `start` vers `end`."""
-    path = end - start
-    length = path.length()
+    # en flottants, sans `Vec2` intermédiaires (ticket acceleration-v2/01b : 570 000 appels par quart d'heure) : mêmes
+    # opérations, dans le même ordre, que `end - start`, `path * (1 / length)`, `start + direction * along`
+    sx, sy = start.x, start.y
+    px, py = end.x - sx, end.y - sy
+    length = math.hypot(px, py)
     if length < 1e-9:
         return 0.0
-    direction = path * (1.0 / length)
-    rel = opponent.position - start
-    along = rel.x * direction.x + rel.y * direction.y
+    inverse = 1.0 / length
+    dx, dy = px * inverse, py * inverse
+    ox, oy = opponent.position.x, opponent.position.y
+    along = (ox - sx) * dx + (oy - sy) * dy
     if not 0.0 < along < length:
         return 0.0
-    gap = opponent.position.distance_to(start + direction * along)
+    gap = math.hypot(ox - (sx + dx * along), oy - (sy + dy * along))
     table = _CUT_NEAR_PASSER if along <= _NEAR_PASSER_M else _CUT_ON_PATH
     return next((chance for limit, chance in table if gap < limit), 0.0)
 

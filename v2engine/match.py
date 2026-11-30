@@ -1314,11 +1314,14 @@ def _step_player(
     if player.poste == "GK":
         priority = intention.action in KEEPER_TO_BALL_ACTIONS
     else:
-        keeper_out = intentions is not None and any(
-            p.poste == "GK" and p.team == player.team and p.name in intentions
-            and intentions[p.name].action in KEEPER_TO_BALL_ACTIONS for p in players or [])
-        priority = intention.role == RECEVEUR or (intention.role == BALLON_LIBRE and not keeper_out
-                                                  and nearest_field_player(player, ball, players or [player]))
+        # gardien sorti cherché seulement pour le désigné sur ballon libre, le seul qui le lit (ticket acceleration-v2/01b :
+        # la recherche, sans effet de bord, parcourait les 22 joueurs pour chaque joueur de champ à chaque pas)
+        priority = intention.role == RECEVEUR or (
+            intention.role == BALLON_LIBRE
+            and not (intentions is not None and any(
+                p.poste == "GK" and p.team == player.team and p.name in intentions
+                and intentions[p.name].action in KEEPER_TO_BALL_ACTIONS for p in players or []))
+            and nearest_field_player(player, ball, players or [player]))
     avoid = avoid_teammates(player, intention.target, intention.intensity, players or [], ball.holder, minute * 60.0,
                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
