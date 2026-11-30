@@ -107,6 +107,15 @@ class PressRecord:
 
 
 @dataclass(frozen=True)
+class BoxAttackRecord:
+    """Changement des attaquants de surface désignés d'une équipe (ticket v2-realisme/31b1), trace seulement : joueurs
+    dans l'ordre de leur rang (vide : fin du déclenchement). Une désignation court jusqu'au changement suivant."""
+    minute: float
+    team: str
+    players: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class AerialRecord:
     """Changement des joueurs désignés d'une équipe sur un ballon aérien (ticket v2-realisme/15a), trace seulement :
     joueurs (vide : plus personne, le ballon n'est plus en l'air), point visé, instant du contact depuis ce pas (s) et
@@ -420,6 +429,7 @@ class MatchTrace:
     decisions: list[DecisionRecord] = field(default_factory=list)
     situations: list[SituationRecord] = field(default_factory=list)
     aerial: list[AerialRecord] = field(default_factory=list)  # désignés sur ballon aérien (ticket v2-realisme/15a)
+    box_attacks: list[BoxAttackRecord] = field(default_factory=list)  # attaquants de surface (ticket v2-realisme/31b1)
     aerial_duels: list[AerialDuelRecord] = field(default_factory=list)  # duels aériens (ticket v2-realisme/15b1)
     aerial_challenges: list[AerialChallengeRecord] = field(default_factory=list)  # fautes aériennes (v2-realisme/15b2)
     headers: list[HeaderRecord] = field(default_factory=list)  # gestes de la tête (ticket v2-realisme/15c1)

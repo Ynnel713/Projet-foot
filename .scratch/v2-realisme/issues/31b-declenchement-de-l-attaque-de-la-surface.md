@@ -14,7 +14,7 @@ Rôle nouveau du cerveau (par exemple « attaque de la surface »), tracé. Les 
 
 **Blocked by:** `31a`, `31b0`. **Bloque :** `31c`, `31d`, `31e`.
 
-**Status:** à faire (constantes validées le 30/11/2026)
+**Status:** découpé (30/11/2026) en `31b1` (règle, rôle, trace, scènes) et `31b2` (indicateurs et série)
 
 ## Estimation
 
@@ -43,3 +43,11 @@ Confiance : faible (interaction avec `CALLER_CAP`, `02f` tenir et `02g` appel à
 - priorité : avant-centre, puis ailier opposé, puis milieu offensif le plus proche ;
 - maintien : 2 s après la sortie du porteur de la zone.
 Mesure par attaquant découpée en `31b0` (décision du propriétaire du 30/11/2026).
+
+**Précisions du propriétaire (30/11/2026), après l'analyse de l'architecte** (défauts proposés, validés tels quels) :
+- « attaquants près de la surface » (règle des 3) : coéquipiers de champ dans la surface ou à sa lisière (22 m ou moins de la ligne de but, dans la largeur de la surface), comparés aux adversaires de champ dans leur surface ; le nombre (2 ou 3) est fixé au déclenchement et ne varie plus ;
+- « en conduite vers la zone » : la direction de conduite décidée par le porteur le rapproche de la zone (sans seuil de vitesse) ; le maintien de 2 s vaut aussi pour une approche qui n'entre pas ;
+- « passe vers un receveur dans la zone » : point où il recevra le ballon ;
+- priorité : avant-centre (postes BU et ATT, puis SA ; avec deux attaquants, le plus proche de la surface d'abord), puis ailier du côté opposé au ballon, puis milieu offensif (poste MOC, puis mezzala ou box to box, le plus proche de la surface) ; poste manquant : le suivant dans l'ordre, le nombre est gardé ; jamais le porteur, le receveur, le gardien ni un joueur écarté pour hors-jeu ;
+- course : cible provisoire (jusqu'au `31c`) au point de la surface le plus proche, 2 m vers l'intérieur (constante validée), ramenée à la ligne du hors-jeu s'il la respecte ; intensité d'un appel ordinaire (Off the Ball), sprint conservé en contre-attaque ; déclenchement aussi sur coup franc excentré et corner joués court ;
+- organisation : découpage en `31b1` puis `31b2` (estimation de l'architecte : environ 3 h au total).

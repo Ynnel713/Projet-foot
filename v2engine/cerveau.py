@@ -13,6 +13,7 @@ from dataclasses import dataclass, replace
 from functools import partial
 
 from v2engine.anticipation import loose_ball_target, meeting_point
+from v2engine.attaque_surface import box_target
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
@@ -72,7 +73,10 @@ HORS_JEU = "hors-jeu"
 REPLI = "repli"
 # Ballon mort (ticket v2-collectif/29) : le preneur va jouer la remise en jeu.
 REMISE = "remise en jeu"
-_OFFENSIVE_ROLES = (PORTEUR, APPEL, SOUTIEN, RECEVEUR, TENIR)
+# Attaque de la surface quand un coéquipier peut centrer (ticket v2-realisme/31b1) : désignés par
+# `attaque_surface.select_box_attackers`, comptés à part des appelants (CALLER_CAP).
+ATTAQUE_SURFACE = "attaque de la surface"
+_OFFENSIVE_ROLES = (PORTEUR, APPEL, SOUTIEN, RECEVEUR, TENIR, ATTAQUE_SURFACE)
 
 
 @dataclass(frozen=True)
@@ -158,8 +162,16 @@ def _call_rank(p: PlayerState, ball: BallState, runs: dict, now_s: float, forwar
 
 def _runs_or_holds(player: PlayerState, ball: BallState, players: list[PlayerState], situation: str | None,
                    runs: dict | None, now_s: float) -> str:
-    """Rôle du coéquipier du porteur : APPEL s'il fait partie des CALLER_CAP[situation] premiers au classement de
-    `_call_rank`, et que son délai (Off the Ball, `call_delay_s`) est écoulé ; sinon TENIR (ticket v2-realisme/02g)."""
+    """Rôle du coéquipier du porteur : ATTAQUE_SURFACE s'il est désigné pour attaquer la surface (ticket
+    v2-realisme/31b1), une fois son délai d'appel écoulé ; sinon APPEL s'il fait partie des CALLER_CAP[situation]
+    premiers au classement de `_call_rank` (désignés exclus), et que son délai (Off the Ball, `call_delay_s`) est
+    écoulé ; sinon TENIR (ticket v2-realisme/02g)."""
+    box = ball.box_attack.get(player.name)
+    if box is not None:  # attaque de la surface (ticket 31b1) : après son délai d'appel, sauf s'il appelait déjà
+        ball.callers.pop(player.name, None)  # compté à part des appelants
+        ready = box.was_caller or situation not in CALL_DELAY_SITUATIONS \
+            or now_s - box.since_s >= player_call_delay_s(player)
+        return ATTAQUE_SURFACE if ready else TENIR
     # Sa situation perçue peut retarder sur la réalité (délai de réaction, `SituationTracker.perceived`) : tant qu'il croit
     # encore défendre alors que son équipe a le ballon, il suit la règle de la transition offensive.
     cap = CALLER_CAP.get(TRANSITION_OFFENSIVE if situation in (DEFENSE_PLACEE, TRANSITION_DEFENSIVE) else situation)
@@ -171,7 +183,7 @@ def _runs_or_holds(player: PlayerState, ball: BallState, players: list[PlayerSta
     if mine is not None:
         for p in players:
             if (p is not player and p.team == player.team and p.poste != "GK" and p.name != ball.holder
-                    and p.name != ball.receiver):
+                    and p.name != ball.receiver and p.name not in ball.box_attack):  # désignés : à part (31b1)
                 other = _call_rank(p, ball, runs, now_s, forward)
                 if other is not None and other < mine:
                     better += 1
@@ -325,6 +337,25 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         deep_or_counter = counter or len(runs.get(player.name, ())) == 3  # appel dans le dos tenu (3e terme)
         return make(role, "se démarquer", target, run_intensity(player, deep_or_counter), mate=mate,
                     reason="appel vers un espace libre")  # intensité selon le rôle (ticket v2-realisme/12d)
+    if role == ATTAQUE_SURFACE:
+        # Ticket v2-realisme/31b1 : vers la surface (cible provisoire, 31c), recalculée à chaque pas car la ligne recule
+        # devant lui ; ramenée à la ligne du hors-jeu s'il la respecte (un tirage par désignation, Off the Ball).
+        target = box_target(player.team, player.position)
+        line = offside_line(player.team, ball.position, [p for p in players if p.team != player.team])
+        if line is not None:
+            if player.name not in ball.box_onside:
+                ball.box_onside[player.name] = respects_the_line(player)
+            if ball.box_onside[player.name]:
+                target = clamp_to_onside(player.team, target, line)
+        if runs is not None:  # son ancien appel n'occupe plus d'espace et ne le rend pas prioritaire ensuite
+            runs.pop(player.name, None)
+        forward = 1.0 if player.team == "home" else -1.0
+        # sprint en contre-attaque, devant le ballon seulement, comme un appel (décision du propriétaire du 30/11/2026)
+        counter = transition is not None and transition.mode.get(player.team) == CONTRE_ATTAQUE \
+            and situation == TRANSITION_OFFENSIVE and forward * (player.position.x - ball.position.x) > 0.0
+        mate = seen.holder.name if seen.holder is not None else ball.receiver
+        return make(role, "attaquer la surface", target, run_intensity(player, counter), mate=mate,
+                    reason="centre possible, il attaque la surface", distance_m=player.position.distance_to(target))
     if role == TENIR:  # ticket v2-realisme/02f : même seuil de Teamwork que sans ballon (`Bloc.replacement`)
         if bloc is None or situation is None:  # sans bloc (tests unitaires) : sa place de départ
             return make(role, "se replacer", player.home_target, replacement_intensity(player, True),
