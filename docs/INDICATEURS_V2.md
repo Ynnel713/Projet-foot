@@ -2000,3 +2000,34 @@ Report du ticket `v2-attributs-restants/01` (mécanisme et mesures d'origine : s
 Écarts appariés : réceptions sur centre + 2,3 [+ 0,9 ; + 3,7] (significatif) ; buts + 0,72 [− 0,11 ; + 1,55], tirs + 0,51 [− 0,63 ; + 1,65], possession − 0,15 s [− 0,63 ; + 0,34] : dans le bruit. 177 indicateurs significatifs sur 2 941 (environ 147 attendus par hasard).
 
 **Lecture.** Le centre agit sur la base comme sur la branche : même fréquence (rare : 1,5 par équipe contre 15 à 20 en réalité, les attaquants n'attaquant pas la surface, chantier `v2-realisme/43`), réussite et part des tirs nés d'un centre du même ordre. Les buts remontent de 0,72 après la baisse de 0,70 du `02b` : deux écarts de signe opposé dans le bruit, à suivre au `22c`.
+
+## 85. Qui attaque un ballon aérien : sélection au lancement (ticket fusion-sur-main/04a2, le 15a2 de main, 50 matchs appariés, 29/11/2026)
+
+Règle de main (décision du propriétaire du 29/11/2026 ; constantes du 15a validées le 27/11/2026) : au lancement d'un ballon en l'air, au plus deux joueurs de champ éligibles par équipe au point d'attaque du 15a1 (sous la tête), marge 0 s, départage par le nom, receveur éligible toujours retenu, gardien et passeur exclus (le passeur, « à temps » à marge nulle au lancement, se figeait sur place : réserve A1 de l'expert, passage 1, corrigée) ; sélection tenue jusqu'au premier contact. Coéquipier retenu : rôle « ballon aérien » vers son point ; défenseur retenu : rôle « lecture » vers son point (sans devenir lecteur de passe). Le receveur garde sa tête si le ballon est disputé ou sur un centre dans la surface (centre du jeu compris, réserve A1 du `fusion-sur-main/03`). Mécanisme de la branche (recalcul à chaque instant, `v2-realisme/15a`, `15a4`, `15a3`, § 76 à 78 du patch) non repris.
+
+**Séries appariées** (`bench_series 50 --processus 4`, `--comparer`). Matchs 0 à 49 : avant = série après le `fusion-sur-main/03`. Matchs 50 à 99 (`--debut 50`, vérification V1 de l'expert au passage 2) : avant = worktree de `826ffd3`. Les colonnes Avant / Après sont celles des matchs 0 à 49 ; pour les lignes touches, corners, buts et passes longues, l'écart est donné sur chaque série puis regroupé sur 100 matchs (moyenne des deux écarts, erreur type de chaque série = demi-largeur de l'intervalle / 1,96).
+
+| Indicateur | Avant (0–49) | Après (0–49) | Écart apparié |
+|---|---|---|---|
+| Ballons aériens lancés par match | | 21,3 | |
+| dont sorties de but / relances longues / corners / engagements / centres | | 7,3 / 5,5 / 3,2 / 2,9 / 2,4 | |
+| Disputés (un défenseur au moins retenu) | | 87 % (engagements 10 %, autres 99 à 100 %) | |
+| Joueurs retenus, équipe qui passe / qui défend (moyenne) ; receveur retenu | | 1,90 / 1,69 ; 99,3 % | |
+| Passes longues réussies (plus de 32 m ; repère réel environ 50 %, § 04a1) | 69,2 % | 65,1 % | 0–49 : − 4,8 pts [− 7,6 ; − 2,1] ; 50–99 : − 3,8 pts [− 6,7 ; − 0,8] ; 100 matchs : − 4,3 ± 2,0 pts |
+| Réceptions de la tête, par match | 1,9 | 14,1 | + 12,2 [+ 10,6 ; + 13,8] |
+| Réceptions aériennes contrôlées (« centre »), par match | 15,7 | 12,3 | − 3,4 [− 4,6 ; − 2,2] |
+| Centres réussis | 51,3 % | 35,0 % | − 7,8 pts [− 20,1 ; + 4,5] |
+| Touches par match (repère réel ≈ 42) | 12,24 | 10,96 | 0–49 : − 1,28 [− 2,52 ; − 0,04] ; 50–99 : − 0,78 [− 1,93 ; + 0,37] ; **100 matchs : − 1,03 [− 1,87 ; − 0,19]** |
+| Corners par match | 4,20 | 3,46 | 0–49 : − 0,74 [− 1,35 ; − 0,13] ; 50–99 : + 0,62 [− 0,11 ; + 1,35] ; 100 matchs : − 0,06 ± 0,48, bruit |
+| Sorties de but par match | 10,90 | 11,96 | + 1,06 [− 0,05 ; + 2,17] |
+| Buts par match | 4,74 | 4,04 | 0–49 : − 0,70 [− 1,58 ; + 0,18] ; 50–99 : − 0,60 [− 1,50 ; + 0,30] ; 100 matchs : − 0,65 [− 1,28 ; − 0,02] |
+| Tirs par équipe | 14,61 | 14,49 | − 0,12 [− 0,99 ; + 0,75] |
+| Passes réussies | 82,4 % | 82,4 % | + 0,04 pt [− 0,4 ; + 0,5] |
+
+Indicateurs significatifs : 220 sur 2 919 (matchs 0 à 49) puis 149 sur 2 929 (matchs 50 à 99), environ 146 attendus par hasard : l'excès de la première série ne se reproduit pas ; hors indicateurs aériens, le changement n'agit pas au-delà du bruit.
+
+**Touches par cause et réceptions aériennes** (réserves A1 du `04a1` et A3 du `15a1` ; script `.scratch/fusion-sur-main/mesures/04a1-touches.py`, instantané enregistré le plus proche de la réception (réserve A3 de l'expert au 04a2, passage 1), mêmes 12 matchs, avant `826ffd3` / après ; sorties `04a2-touches-avant.txt`, `04a2-touches-apres.txt`) : touches 12,42 → 9,50, après une passe 9,17 → 7,17, après un contre 1,17 → 0,58 ; réceptions aériennes contrôlées 15,6 → 12,3 par match ; adversaire le plus proche à la réception aérienne : médiane 1,68 → 1,71 m, moyenne 5,28 → 6,09 m, à moins de 2 m 58 → 53 %.
+
+**Origine de la baisse des touches** (vérification V2 de l'expert au passage 2 ; script hors dépôt sur le modèle de `04a1-touches.py`, mêmes 12 matchs, avant `826ffd3` / après) : passes au sol (événements « passe » sans détail) 1 304 → 1 296 par match (écart-type par match environ 55), inchangées ; taux de sortie en touche par passe au sol 7,03 → 5,58 ‰ (écart-type par match environ 1,9 ; environ 1,9 erreur type, limite), surtout au tiers médian du passeur (6,58 → 5,33 par match ; défensif 0,83 → 0,50, offensif 1,75 → 1,33) ; touches liées à un ballon aérien : 0,17 de cause aérienne avant, 0 de cause aérienne et 0,50 dans les 4 s d'une sélection après ; corners : 5,00 → 3,33 sur ces 12 matchs, surtout après un contre (3,42 → 1,50), baisse que la série des matchs 50 à 99 ne reproduit pas.
+
+**Lecture.** Le ballon aérien est disputé : deux joueurs par équipe environ, le receveur l'attaque de la tête (réceptions de la tête × 7). Le moteur se rapproche du réel sur les passes longues (− 4,3 points sur 100 matchs, vers 50 %) et sur les centres réussis (vers 20 à 25 %). Corners : bruit (− 0,74 puis + 0,62). Touches : baisse d'environ 1 par match sur 100 matchs (− 1,03 [− 1,87 ; − 0,19], environ − 8 %), qui éloigne le moteur du repère réel d'environ 42. Mécanisme : passes au sol en nombre inchangé (1 304 → 1 296), taux de sortie en touche par passe au sol 7,0 → 5,6 ‰ (limite), surtout au tiers médian (6,6 → 5,3) ; touches liées aux ballons aériens au plus 0,5 par match : l'hypothèse des défenseurs qui touchent les ballons aériens avant leur sortie est écartée ; cause indirecte non identifiée (piste non mesurée : placement après les phases aériennes), à reprendre au `22a` ou au `04b`. Écart accepté par le propriétaire le 30/11/2026 (« J'accepte, enquête au 22a/04b » ; réserve A1 du `04a1`, réserve A2 de l'expert au 04a2, passage 2). Buts : − 0,65 [− 1,28 ; − 0,02] sur 100 matchs, limite, vers le réel (environ 2,7) ; à suivre. La distance au défenseur à la réception aérienne bouge peu. Décomposition par origine livrée ici ; tranche touchée par cas et interceptions des ballons aériens : reportées au `04b` (duel aérien), réserve A2 de l'expert au passage 1.

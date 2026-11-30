@@ -12,7 +12,7 @@
 
 **Status:** livré (24/11/2026), validé expert + QC
 
-**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; code absent de la base `main` retenue pour la fusion, à reporter : `fusion-sur-main/04`.
+**Fusion (29/11/2026)** : livré sur la branche `claude/festive-bohr-1khrhb` ; **sans objet sur la base** (décision du propriétaire du 29/11/2026 : « Règle de main ») : la sélection y est faite une fois au lancement et tenue jusqu'au premier contact (`v2-realisme/15a2`, porté par `fusion-sur-main/04a2`), ce ticket corrigeait l'instabilité du recalcul à chaque instant ; code non reporté.
 
 ## Estimation
 

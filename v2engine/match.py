@@ -52,6 +52,7 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
 from v2engine.roles import role_of
+from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine import freinage, hauteur, portee
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
                               award, exit_point, foul_restart, is_aerial, kickoff, restart_target)
@@ -62,7 +63,7 @@ from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HEL
                                shot_error_sigma, shot_probability)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
-from v2engine.trace import (BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
+from v2engine.trace import (AerialRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
                             DepthCoverRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord)
 from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
 
@@ -113,6 +114,7 @@ TICK_SECONDS = 0.1
 TALONNADE = "talonnade"  # précision d'une passe en talonnade dans le journal (ticket v2-realisme/07e)
 RELANCE_LONGUE = "relance longue"  # précision d'une relance longue en l'air (ticket v2-collectif/15a)
 CENTRE = "centre"  # précision d'un centre dans le journal (ticket v2-attributs-restants/01)
+COUP_FRANC_LOBE = "coup franc lobé"  # origine d'un ballon aérien (trace, ticket v2-realisme/15a2)
 # Avantage (ticket v2-collectif/30, validé le 04/11/2026) : l'arbitre laisse jouer si l'équipe fautée garde le ballon
 # là où il vaut au moins ADVANTAGE_DANGER_MIN sur la carte du danger (`danger.danger`, environ 60 m de son propre but
 # et au-delà) ; il revient à la faute si elle le perd dans les ADVANTAGE_S secondes (« quelques secondes », loi 12 ;
@@ -641,6 +643,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
         ball.readers = {}
         _launch_aerial(ball, taker.position.distance_to(target.position))
         ball.set_piece_cross = r.kind == CORNER and in_penalty_area(taker.team, target.position)  # 15a1
+        _select_aerial(ball, players, taker, target.name, r.kind)  # qui attaque le ballon (ticket v2-realisme/15a2)
     else:
         ball.readers = pass_readers(taker.position, ball.velocity, target.position, opponents)
 
@@ -649,6 +652,34 @@ def _ground(ball: BallState) -> None:
     """Ballon posé au sol (ticket v2-hauteur-ballon/02a1) : hauteur et vitesse verticale nulles, mode « sol »."""
     ball.mode, ball.z, ball.vz, ball.landed = SOL, 0.0, 0.0, False
     ball.set_piece_cross = False
+    _clear_aerial(ball)
+
+
+def _clear_aerial(ball: BallState) -> None:
+    """Fin de la sélection sur ballon aérien (ticket v2-realisme/15a2) : au premier contact, sol ou joueur."""
+    ball.aerial_attackers, ball.aerial_from, ball.aerial_contested, ball.aerial_kind = {}, None, False, None
+
+
+def _select_aerial(ball: BallState, players: list[PlayerState], passer: PlayerState, receiver: str | None,
+                   kind: str) -> None:
+    """Joueurs retenus sur le ballon aérien qui vient d'être lancé par `passer` (ticket v2-realisme/15a2) ; tracés par la
+    boucle du match (`_record_aerial`, nouvelle sélection repérée par `aerial_seq`)."""
+    ball.aerial_attackers = select_attackers(ball, players, passer.team, receiver, passer.name)
+    ball.aerial_from, ball.aerial_kind = passer.name, kind  # origine : relance longue, centre, remise... (A2, 04a2)
+    ball.aerial_contested = contested(ball.aerial_attackers, passer.team)
+    ball.aerial_seq += 1
+
+
+def _record_aerial(ball: BallState, minute: float, last: list[int], records: list[AerialRecord]) -> None:
+    """Trace la sélection du dernier ballon aérien lancé, une fois (ticket v2-realisme/15a2)."""
+    if ball.aerial_seq == last[0] or ball.aerial_from is None:
+        return
+    last[0] = ball.aerial_seq
+    for team in ("home", "away"):
+        mine = sorted(((n, a) for n, a in ball.aerial_attackers.items() if a.team == team), key=lambda e: e[1].rank)
+        records.append(AerialRecord(minute, team, ball.last_pass_team == team, tuple(n for n, _ in mine),
+                                    tuple((a.point.x, a.point.y) for _, a in mine), tuple(a.margin_s for _, a in mine),
+                                    ball.receiver, ball.aerial_kind))
 
 
 def _launch_aerial(ball: BallState, distance_m: float) -> None:
@@ -682,6 +713,10 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
     passive, comme en Phase 1, pas un rebond volontaire). Retourne l'équipe qui vient de marquer
     ("home"/"away"), ou `None`. Ballon sorti : remise en jeu (ticket v2-collectif/29). Fautes et avantage : ticket
     v2-collectif/30."""
+    # sélection sur ballon aérien tenue jusqu'au premier contact, sol ou joueur (ticket v2-realisme/15a2)
+    if ball.aerial_from is not None and (ball.holder is not None or ball.restart is not None or ball.landed
+                                         or ball.shot_flight is not None or ball.last_toucher != ball.aerial_from):
+        _clear_aerial(ball)
     if _check_advantage(ball, players, now_s, fouls):
         return None
     if ball.restart is not None:
@@ -962,8 +997,11 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             # centre (ticket v2-attributs-restants/01) : il retombe sur le point visé, où Crossing l'a placé ; relance
             # longue : vers son receveur, comme avant (report fusion-sur-main/03)
             _launch_aerial(ball, holder.position.distance_to(aim if cross else action.target.position))
-            # coup franc lobé vers la surface : centre de coup de pied arrêté (ticket v2-realisme/15a1)
-            ball.set_piece_cross = set_piece and in_penalty_area(holder.team, action.target.position)
+            # centre dans la surface : coup franc lobé (15a1) ou centre du jeu (réserve A1 du fusion-sur-main/03, décision du
+            # propriétaire « Corriger au ticket 04 ») : le receveur visé garde sa tête
+            ball.set_piece_cross = (set_piece or cross) and in_penalty_area(holder.team, action.target.position)
+            _select_aerial(ball, players, holder, action.target.name,  # qui attaque le ballon (ticket v2-realisme/15a2)
+                           CENTRE if cross else COUP_FRANC_LOBE if set_piece else RELANCE_LONGUE)
         else:
             ball.readers = pass_readers(holder.position, ball.velocity, action.target.position, opponents)
         # Hors-jeu (ticket v2-collectif/23) : jugement AU DÉPART, sur les positions réelles. Le signalement ne
@@ -1060,6 +1098,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
     height = hauteur.step_height(z0, vz0, dt)
     if height.first_contact_s is not None:
         ball.landed = True  # premier contact au sol pendant ce pas (02c)
+        _clear_aerial(ball)  # premier contact : fin de la sélection sur ballon aérien (ticket v2-realisme/15a2)
     ball.z, ball.vz = height.z, height.vz
     ball.velocity = ball.velocity * height.horizontal_keep
     ball.mode = AERIEN if hauteur.is_aerial(ball.z) else SOL  # pour l'API seulement ; contacts : plafonds (03a)
@@ -1215,7 +1254,7 @@ def _contact_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool
     v2-realisme/15a1, option A du propriétaire du 27/11/2026 ; le ballon disputé reprend la tête au 15a2). Centre de
     coup de pied arrêté dans la surface (`ball.set_piece_cross`, corner ou coup franc, option 2 du propriétaire du
     28/11/2026, réserve A1 de l'expert) : le receveur garde sa tête. Après le premier contact au sol, plafond ordinaire."""
-    if in_first_flight and player.name == ball.receiver and not ball.set_piece_cross:
+    if in_first_flight and player.name == ball.receiver and not ball.head_for_receiver:
         return portee.player_body_ceiling_m(player)
     return portee.player_ceiling_m(player)
 
@@ -1350,8 +1389,11 @@ def _step_player(
         keeper_out = intentions is not None and any(
             p.poste == "GK" and p.team == player.team and p.name in intentions
             and intentions[p.name].action in KEEPER_TO_BALL_ACTIONS for p in players or [])
-        priority = intention.role == RECEVEUR or (intention.role == BALLON_LIBRE and not keeper_out
-                                                  and nearest_field_player(player, ball, players or [player]))
+        # ballon aérien : le premier retenu de son équipe a la priorité, comme le receveur (ticket v2-realisme/15a2)
+        aerial = ball.aerial_attackers.get(player.name)
+        first_aerial = intention.role == BALLON_AERIEN and aerial is not None and aerial.rank == 0
+        priority = intention.role == RECEVEUR or first_aerial or (
+            intention.role == BALLON_LIBRE and not keeper_out and nearest_field_player(player, ball, players or [player]))
     avoid = avoid_teammates(player, intention.target, intention.intensity, players or [], ball.holder, minute * 60.0,
                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
@@ -1457,6 +1499,7 @@ def simulate_match(
     last_exit: dict[str, tuple[str, bool, bool, bool]] = {}  # dernier état tracé de chaque central (ticket v2-realisme/10b)
     last_depth: dict[str, str] = {}  # dernier couvreur de la profondeur tracé, par équipe (ticket v2-realisme/10c)
     late = LateSetPiece()
+    last_aerial = [0]  # dernière sélection sur ballon aérien tracée (ticket v2-realisme/15a2)
     i = 0
     while True:
         minute = i * tick_seconds / 60.0
@@ -1522,6 +1565,7 @@ def simulate_match(
         scoring_team = _step_ball(ball, tick_seconds, players, i * tick_seconds, trace.decisions, trace.offsides,
                                   transition.mode, trace.restarts, trace.fouls,
                                   trace.shots, trace.receptions, memory)
+        _record_aerial(ball, i * tick_seconds / 60.0, last_aerial, trace.aerial)  # ticket v2-realisme/15a2
         for p in players:  # il n'a plus le ballon : plus en main (ticket v2-attributs-restants/03c2)
             if p.in_hands and ball.holder != p.name:
                 p.in_hands = False

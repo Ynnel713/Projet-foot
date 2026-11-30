@@ -6,6 +6,8 @@ ballon va s'arrêter plutôt que sa position actuelle. L'interception elle-même
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from v2engine import freinage, hauteur
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
@@ -100,12 +102,30 @@ AERIAL_SAMPLE_S = 0.1  # pas d'échantillonnage de la trajectoire, celui de `mee
 ARRIVAL_EPSILON_S = 1e-6
 
 
-def aerial_attack_point(player: PlayerState, position: Vec2, velocity: Vec2, z: float, vz: float,
-                        ceiling: float | None = None) -> Vec2:
+@dataclass(frozen=True)
+class AerialReach:
+    """Point d'attaque aérien de `aerial_attack` : le point, l'instant (s, depuis maintenant) où le bas du ballon y passe
+    sous le plafond, l'instant où le joueur peut y être à sa vitesse de pointe, et s'il y est à temps (`on_time`, marge
+    nulle à `ARRIVAL_EPSILON_S` près). Pas à temps nulle part : le point de chute, à l'instant de la chute."""
+    point: Vec2
+    contact_s: float
+    arrival_s: float
+    on_time: bool
+
+    @property
+    def margin_s(self) -> float:
+        """Avance du joueur sur le ballon au point (s) ; négative s'il n'y est pas à temps."""
+        return self.contact_s - self.arrival_s
+
+
+def aerial_attack(player: PlayerState, position: Vec2, velocity: Vec2, z: float, vz: float,
+                  ceiling: float | None = None) -> AerialReach:
     """Point du premier vol d'un ballon en l'air (`z`, `vz`, convention de `hauteur`) où `player` peut le jouer : le
     premier instant où le bas du ballon passe sous `ceiling` (par défaut son plafond, la tête en saut :
-    `portee.player_ceiling_m`) et où il peut être, à sa vitesse de pointe, au plus tard quand le ballon y passe. Horizontal : traînée seule (`freinage.distance_after(...,
-    airborne=True)`, ticket 14a2b) ; vertical : chute libre jusqu'au sol. Aucun point atteignable : le point de chute."""
+    `portee.player_ceiling_m`) et où il peut être, à sa vitesse de pointe, au plus tard quand le ballon y passe. Horizontal :
+    traînée seule (`freinage.distance_after(..., airborne=True)`, ticket 14a2b) ; vertical : chute libre jusqu'au sol.
+    Aucun point atteignable : le point de chute (`on_time` faux). Ticket v2-realisme/15a1 ; marge et instants exposés
+    pour la sélection du 15a2 (report `fusion-sur-main/04a2`)."""
     flight = hauteur.time_to_ground(z, vz)
     speed, direction = velocity.length(), velocity.normalized()
     ceiling = player_ceiling_m(player) if ceiling is None else ceiling
@@ -121,9 +141,18 @@ def aerial_attack_point(player: PlayerState, position: Vec2, velocity: Vec2, z: 
         if hauteur.height_at(z, vz, t)[0] > ceiling:
             continue  # au-dessus de lui : le ballon passe
         point = at(t)
-        if player.position.distance_to(point) / pace <= t + ARRIVAL_EPSILON_S:
-            return clamp_to_pitch(point)  # borné au terrain (ticket v2-collectif/29)
-    return clamp_to_pitch(at(flight))
+        arrival = player.position.distance_to(point) / pace
+        if arrival <= t + ARRIVAL_EPSILON_S:
+            return AerialReach(clamp_to_pitch(point), t, arrival, True)  # borné au terrain (ticket v2-collectif/29)
+    landing = at(flight)
+    return AerialReach(clamp_to_pitch(landing), flight, player.position.distance_to(landing) / pace, False)
+
+
+def aerial_attack_point(player: PlayerState, position: Vec2, velocity: Vec2, z: float, vz: float,
+                        ceiling: float | None = None) -> Vec2:
+    """Point d'attaque aérien de `player` (`aerial_attack`) : le premier point du vol où il peut jouer le ballon à
+    temps, sinon le point de chute."""
+    return aerial_attack(player, position, velocity, z, vz, ceiling).point
 
 
 def receiving_point(player: PlayerState, ball) -> Vec2:
@@ -135,6 +164,6 @@ def receiving_point(player: PlayerState, ball) -> Vec2:
     (ballon au sol, ou après son premier contact au sol : `ball.landed`, ticket v2-hauteur-ballon/02c). Lu par le
     receveur et par la défense."""
     if not ball.landed and hauteur.time_to_ground(ball.z, ball.vz) > 0.0:
-        ceiling = player_ceiling_m(player) if ball.set_piece_cross else player_body_ceiling_m(player)
+        ceiling = player_ceiling_m(player) if ball.head_for_receiver else player_body_ceiling_m(player)
         return aerial_attack_point(player, ball.position, ball.velocity, ball.z, ball.vz, ceiling)
     return meeting_point(player, ball.position, ball.velocity)

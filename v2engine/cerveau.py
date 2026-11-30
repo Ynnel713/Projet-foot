@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from functools import partial
 
+from v2engine.jeu_aerien import BALLON_AERIEN
 from v2engine.anticipation import loose_ball_target, receiving_point
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
@@ -102,12 +103,21 @@ class Perception:
     ball_distance: float
 
 
+def _aerial_read_point(player: PlayerState, ball: BallState) -> Vec2 | None:
+    """Défenseur retenu sur un ballon aérien adverse (ticket v2-realisme/15a2) : il lit le ballon à son point d'attaque
+    (rôle `LECTURE`), sans entrer dans `ball.readers` (son rayon de contact reste le sien)."""
+    attacker = ball.aerial_attackers.get(player.name)
+    if attacker is None or attacker.team == ball.last_pass_team:
+        return None
+    return attacker.point
+
+
 def perceive(player: PlayerState, ball: BallState, players: list[PlayerState]) -> Perception:
     loose = ball.holder is None
     return Perception(
         holder=None if loose else next((p for p in players if p.name == ball.holder), None),
         is_receiver=loose and player.name == ball.receiver,
-        read_point=ball.readers.get(player.name) if loose else None,
+        read_point=(ball.readers.get(player.name) or _aerial_read_point(player, ball)) if loose else None,
         ball_distance=ball.position.distance_to(player.position),
     )
 
@@ -203,6 +213,9 @@ def interpret(player: PlayerState, ball: BallState, seen: Perception, runs_enabl
         return _runs_or_holds(player, ball, players, situation, runs, now_s)
     if seen.is_receiver:
         return RECEVEUR
+    # ballon aérien de son équipe : le coéquipier retenu va à son point d'attaque (ticket v2-realisme/15a2)
+    if ball.holder is None and player.name in ball.aerial_attackers and ball.last_pass_team == player.team:
+        return BALLON_AERIEN
     if runs_enabled and ball.holder is None and ball.receiver is not None and ball.last_pass_team == player.team \
             and player.poste != "GK":
         # passe de son équipe en l'air : il poursuit son appel, sans courir au ballon (ticket 06) ; qui appelle se
@@ -332,6 +345,10 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == RECEVEUR:
         point = receiving_point(player, ball)  # point d'attaque aérien sur le premier vol (ticket v2-realisme/15a1)
         return make(role, "venir au ballon", point, reason="passe pour lui, il va à sa rencontre")
+    if role == BALLON_AERIEN:
+        point = ball.aerial_attackers[player.name].point
+        return make(role, "attaquer le ballon", point, reason="ballon aérien de son équipe, il va à son point d'attaque",
+                    distance_m=player.position.distance_to(point))
     if role == LECTURE:
         return make(role, "couper la passe", seen.read_point, reason="passe lue, il court l'intercepter",
                          distance_m=player.position.distance_to(seen.read_point))

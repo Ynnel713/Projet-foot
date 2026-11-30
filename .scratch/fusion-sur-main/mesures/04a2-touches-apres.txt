@@ -1,0 +1,13 @@
+12 matchs ; remises par type et par match : {'engagement': 6.42, 'sortie de but': 12.33, 'coup franc': 15.0, 'corner': 3.33, 'touche': 9.5}
+journal, remises par détail et par match : {'remise|engagement': 6.42, 'remise|sortie de but': 12.33, 'remise|coup franc': 15.0, 'remise|corner': 3.33, 'remise|touche': 9.5}
+réceptions aériennes (centre) : 12.33 par match ; adversaire le plus proche : moyenne 6.09 m, médiane 1.71 m, à moins de 2 m 53%
+touches (journal) par match : 9.50 ; causes :
+  passe | None                                    7.17 par match (75 %)
+  duel d'épaule | plus fort                       0.67 par match (7 %)
+  contre | None                                   0.58 par match (6 %)
+  remise | sortie de but                          0.25 par match (3 %)
+  duel d'épaule | plus faible                     0.25 par match (3 %)
+  contrôle raté | None                            0.17 par match (2 %)
+  touche longue | None                            0.17 par match (2 %)
+  tir | en vol                                    0.17 par match (2 %)
+  remise | engagement                             0.08 par match (1 %)

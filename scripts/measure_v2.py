@@ -412,6 +412,7 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                     collector.on_chance(event)
                 collector.on_events(trace.events)  # contrôles ratés par tranche (ticket v2-realisme/19d)
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
+                collector.on_aerial(trace.aerial)  # retenus sur ballon aérien (ticket v2-realisme/15a2)
                 collector.on_receptions(trace.receptions)  # mémoire du receveur (ticket v2-realisme/08b)
                 collector.on_scans(trace.scans, trace.receptions)  # scans (ticket v2-realisme/08c)
                 if profile:  # indicateurs cibles par équipe (ticket v2-realisme/24)
@@ -937,6 +938,21 @@ def report(c: Collector, detail: bool = False) -> dict:
         if key.startswith(("réceptions contrôlées, origine : ", "réceptions contrôlées, tranche : ",  # tranche : 03a
                            "réceptions contrôlées du gardien, tranche : ")):  # gardien : 03b
             out[f"{key} par match"] = v / n
+    # qui attaque un ballon aérien (ticket v2-realisme/15a2, report fusion-sur-main/04a2)
+    launched = k["ballon aérien : lancés"]
+    out["ballons aériens lancés par match"] = launched / n
+    out["joueurs qui attaquent un ballon aérien, équipe qui passe (moyenne)"] = (
+        k["ballon aérien : retenus, équipe qui passe"] / max(1, launched))
+    out["joueurs qui attaquent un ballon aérien, équipe qui défend (moyenne)"] = (
+        k["ballon aérien : retenus, équipe qui défend"] / max(1, launched))
+    out["ballons aériens disputés (part)"] = k["ballon aérien : disputés"] / max(1, launched)
+    out["ballons aériens, receveur retenu (part)"] = k["ballon aérien : receveur retenu"] / max(1, launched)
+    for key, v in sorted(k.items()):  # par origine (réserve A2 de l'expert au 04a2)
+        if key.startswith("ballon aérien, origine : ") and key.endswith(" : lancés"):
+            origin = key[len("ballon aérien, origine : "):-len(" : lancés")]
+            out[f"ballons aériens, origine : {origin} : lancés par match"] = v / n
+            out[f"ballons aériens, origine : {origin} : disputés (part)"] = (
+                k[f"ballon aérien, origine : {origin} : disputés"] / max(1, v))
     for key, v in sorted(k.items()):  # issue et origine des grosses occasions (ticket v2-collectif/28c)
         if key.startswith(("grosses occasions, issue : ", "grosses occasions, origine : ")):
             out[f"{key} (part)"] = v / max(1, k["grosses occasions"])

@@ -8,9 +8,9 @@
 
 **Bloque :** 15b, 15e, 16a, 16f.
 
-**Status:** à faire
+**Status:** implémenté (29/11/2026) par `fusion-sur-main/04a2` (validation et clôture sur ce ticket)
 
-**Fusion (29/11/2026)** : implémenté au `fusion-sur-main/04a2` (décision du propriétaire du 29/11/2026 : « Règle de main », la sélection de la branche `15a`, `15a4`, `15a3` n'est pas reprise). Préalables A2 et A4 (réserves du `15a1`) traités au `fusion-sur-main/04a1` : repère réel des passes longues réussies environ 50 % (47 à 52 %, passes de plus de 32 m, Premier League, Opta) ; touches trop rares : deux hypothèses chiffrées, aucune touche après un tacle gagné ou une perte au contact (structurel : `11u` ; dégagement de la tête absent : `15d`) et trop peu de passes qui sortent (0,71 % des passes : `v2-collectif/22a`) ; effet du 15a2 sur les touches mesuré au `fusion-sur-main/04a2`.
+**Fusion (29/11/2026)** : porté par le `fusion-sur-main/04a2` (décision du propriétaire du 29/11/2026 : « Règle de main », la sélection de la branche `15a`, `15a4`, `15a3` n'est pas reprise). Préalables A2 et A4 (réserves du `15a1`) traités au `fusion-sur-main/04a1` : repère réel des passes longues réussies environ 50 % (47 à 52 %, passes de plus de 32 m, Premier League, Opta) ; touches trop rares : deux hypothèses chiffrées, aucune touche après un tacle gagné ou une perte au contact (structurel : `11u` ; dégagement de la tête absent : `15d`) et trop peu de passes qui sortent (0,71 % des passes : `v2-collectif/22a`) ; effet du 15a2 sur les touches mesuré au `fusion-sur-main/04a2`.
 
 ## Estimation
 

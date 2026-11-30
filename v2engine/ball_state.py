@@ -120,6 +120,22 @@ class BallState:
     # le receveur visé attaque le ballon de la tête, sans le laisser descendre à sa poitrine. Posé au lancement, remis à
     # faux au ballon posé (`_ground`).
     set_piece_cross: bool = False
+    # Ballon aérien (ticket v2-realisme/15a2, report fusion-sur-main/04a2) : joueurs retenus de chaque équipe, par nom
+    # (`jeu_aerien.AerialAttacker`), choisis au lancement par `jeu_aerien.select_attackers` et tenus jusqu'au premier
+    # contact (sol ou joueur) ; `aerial_from` le joueur qui l'a lancé ; `aerial_contested` un adversaire au moins est retenu
+    # (le receveur visé garde alors sa tête, ballon disputé).
+    aerial_attackers: dict = field(default_factory=dict)
+    aerial_from: str | None = None
+    aerial_contested: bool = False
+    aerial_seq: int = 0  # numéro de la dernière sélection (trace, une fois par ballon lancé)
+    aerial_kind: str | None = None  # origine du ballon aérien : relance longue, centre, coup franc lobé, remise (trace)
+
+    @property
+    def head_for_receiver(self) -> bool:
+        """Le receveur visé attaque le ballon de la tête au lieu de le laisser descendre à sa poitrine : centre dans la
+        surface (coup de pied arrêté, option 2 du propriétaire du 28/11/2026 ; centre du jeu, réserve A1 du
+        fusion-sur-main/03) ou ballon disputé (ticket v2-realisme/15a2)."""
+        return self.set_piece_cross or self.aerial_contested
 
     @property
     def first_drop(self) -> bool:

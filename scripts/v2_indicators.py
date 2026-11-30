@@ -1151,6 +1151,22 @@ class Collector:
                     self.count[f"rotation : {kind} décidés avec rotation"] += 1
                     self.count[f"rotation : {kind}, durée (somme, s)"] += d.rotation_s
 
+    def on_aerial(self, records) -> None:
+        """Joueurs retenus sur chaque ballon aérien lancé (ticket v2-realisme/15a2, report fusion-sur-main/04a2) : une ligne
+        par équipe et par ballon."""
+        for r in records:
+            side = "équipe qui passe" if r.passing else "équipe qui défend"
+            self.count["ballon aérien : lancés"] += r.passing
+            if r.passing:  # par origine (réserve A2 de l'expert au 04a2)
+                self.count[f"ballon aérien, origine : {r.kind} : lancés"] += 1
+            elif r.players:
+                self.count[f"ballon aérien, origine : {r.kind} : disputés"] += 1
+            self.count[f"ballon aérien : retenus, {side}"] += len(r.players)
+            if not r.passing:
+                self.count["ballon aérien : disputés"] += bool(r.players)
+            else:
+                self.count["ballon aérien : receveur retenu"] += r.receiver in r.players
+
     def on_receptions(self, receptions) -> None:
         """Mémoire du receveur sur les adversaires qu'il ne voit pas à la réception (ticket v2-realisme/08b) ; un joueur
         qui les voit tous ne compte pas (âge nul)."""
