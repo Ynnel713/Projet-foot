@@ -32,6 +32,7 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 
 ## Estimer la durée d'un ticket
 - Tout ticket porte une estimation en travail effectif : analyse, développement, tests, intégration et vérifications, total, confiance (élevée, moyenne, faible), hypothèses. Le temps machine (suite complète, séries de matchs) est noté à part, hors total.
+- Avant de commencer : demander au propriétaire si son PC est disponible pour les séries de matchs (`docs/agents/poste-pc.md`) ; sinon, ou sans réponse, tout se fait dans le cloud.
 - Avant de commencer : annoncer l'estimation du ticket. Si le périmètre change en cours de route : annoncer la nouvelle estimation avant de continuer.
 - À la clôture : temps réellement passé, comparé à l'estimation ; cause expliquée si l'écart dépasse 30 %. Intégré au rapport de clôture et ajouté au registre `docs/agents/suivi-estimations.md`.
 - Un ticket estimé au-delà d'environ 2 h est examiné pour découpage avant le code (seuil indicatif).
