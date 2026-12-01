@@ -25,9 +25,11 @@ def test_box_distance_and_edge() -> None:
 
 
 def test_probe_leaves_the_match_unchanged() -> None:
-    """Mêmes empreintes avec et sans relevé : les branchements ne tirent rien et ne changent rien."""
-    probed = play(0, duration_minutes=3.0, probe=True)
-    plain = play(0, duration_minutes=3.0, probe=False)
+    """Mêmes empreintes avec et sans relevé : les branchements ne tirent rien et ne changent rien. 5 min de jeu : depuis
+    la garde derrière le ballon (report fusion-sur-main/05c), les 3 premières minutes du match 0 n'ont plus d'entrée dans
+    la zone ; 5 min en ont 3."""
+    probed = play(0, duration_minutes=5.0, probe=True)
+    plain = play(0, duration_minutes=5.0, probe=False)
     assert probed["empreinte"] == plain["empreinte"]
     assert probed["compteurs"].get("entrées dans la zone", 0) > 0
     summary = aggregate([probed])

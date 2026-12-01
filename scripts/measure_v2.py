@@ -746,6 +746,20 @@ def report(c: Collector, detail: bool = False) -> dict:
         k["attaque de la surface, durée cumulée des épisodes terminés (s)"] / max(1, ended))
     out["attaque de la surface : épisodes terminés en moins de 1,5 s (part)"] = (
         k["attaque de la surface, épisodes terminés en moins de 1,5 s"] / max(1, ended))
+    # garde derrière le ballon et transitions encaissées (ticket v2-realisme/31e)
+    guard = k["garde, instants d'attaque de la surface"]
+    out["garde : joueurs de champ derrière le ballon pendant l'attaque de la surface, moyenne"] = (
+        k["garde, joueurs derrière le ballon (somme)"] / max(1, guard))
+    out["garde : joueurs de champ derrière l'adversaire le plus avancé, moyenne"] = (
+        k["garde, joueurs derrière l'adversaire le plus avancé (somme)"] / max(1, guard))
+    out["garde : moins de 3 joueurs derrière le ballon (part des instants)"] = (
+        k["garde, instants avec moins de 3 joueurs derrière le ballon"] / max(1, guard))
+    out["garde : moins de 2 joueurs derrière l'adversaire le plus avancé (part des instants)"] = (
+        k["garde, instants avec moins de 2 joueurs derrière l'adversaire le plus avancé"] / max(1, guard))
+    out["buts en transition (15 s ou moins après la récupération), par match"] = (
+        k["buts en transition (15 s ou moins après la récupération)"] / n)
+    out["buts encaissés dans les 15 s après un centre, par match"] = k["buts encaissés dans les 15 s après un centre"] / n
+    out["tirs encaissés dans les 15 s après un centre, par match"] = k["tirs encaissés dans les 15 s après un centre"] / n
     for key, v in sorted(k.items()):
         if key.startswith("attaque de la surface, rôle qui suit : "):
             out[f"{key} (part)"] = v / max(1, ended)

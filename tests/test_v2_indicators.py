@@ -1316,3 +1316,27 @@ def test_box_attack_episodes_and_simultaneous_attackers_are_counted() -> None:
     assert c.count["attaque de la surface, épisodes terminés"] == 2
     assert c.count["attaque de la surface, épisodes terminés en moins de 1,5 s"] == 1
     assert c.count["attaque de la surface, rôle qui suit : " + ind.TENIR] == 1
+
+
+def test_guard_transition_goals_and_counters_after_a_cross_are_counted() -> None:
+    """Ticket v2-realisme/31e : garde pendant l'attaque de la surface (joueurs derrière le ballon et côté but de
+    l'adversaire le plus avancé), tirs et buts encaissés dans les 15 s après un centre, buts en transition."""
+    c = ind.Collector(geometry_every_s=1e9)
+    players = [_p("H0", "home", 90, 10), _p("D1", "home", 50, 30), _p("D2", "home", 48, 40), _p("M", "home", 60, 34),
+               _p("S", "away", 52, 30), _p("A0", "away", 95, 34)]
+    ball = _ball(90, 10, "H0")
+    ball.box_triggers = {"home": object()}
+    c.on_tick(0.0, players, ball, None)
+    assert c.count["garde, instants d'attaque de la surface"] == 1
+    assert c.count["garde, joueurs derrière le ballon (somme)"] == 3
+    assert c.count["garde, joueurs derrière l'adversaire le plus avancé (somme)"] == 2  # D1 et D2, pas M
+    assert c.count["garde, instants avec moins de 2 joueurs derrière l'adversaire le plus avancé"] == 0
+    c.on_pass(players[0], players[1], cross=True)  # centre du domicile à t = 0
+    c.on_shot(players[4], 10.0)  # tir de l'équipe qui a subi le centre, 10 s plus tard
+    c.on_shot(players[4], 20.0)  # au-delà de 15 s : non compté
+    assert c.count["tirs encaissés dans les 15 s après un centre"] == 1
+    lost = _ball(52, 30, "S")  # l'extérieur récupère à t = 12 s et marque à t = 14 s
+    c.on_tick(12.0, players, lost, None)
+    c.on_tick(14.0, players, lost, "away")
+    assert c.count["buts encaissés dans les 15 s après un centre"] == 1
+    assert c.count["buts en transition (15 s ou moins après la récupération)"] == 1

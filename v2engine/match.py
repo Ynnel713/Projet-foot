@@ -34,7 +34,7 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
 from v2engine.flux import ARBITRAGE, DUEL, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
-from v2engine.attaque_surface import BoxAttacker, select_box_attackers
+from v2engine.attaque_surface import BoxAttacker, select_box_attackers, select_box_guard
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, step
 from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, nearest_field_player,
                               think)
@@ -1742,6 +1742,7 @@ def simulate_match(
         # attaque de la surface : désignés de chaque équipe quand un coéquipier peut centrer (ticket v2-realisme/31b1)
         ball.box_attack = select_box_attackers(ball, players, i * tick_seconds)
         _record_box_attack(ball.box_attack, minute, last_box, trace.box_attacks)
+        ball.box_guard = select_box_guard(ball, players, i * tick_seconds)  # garde derrière le ballon (ticket 31e)
         played = played_minute(minute, trace.second_half_start_minute, half_tick * tick_seconds / 60.0)
         players = [_step_player(p, ball, tick_seconds, minute, players, runs, intentions, situations, bloc, defense,
                                 transition, played_minute=played, scanning=p.name in scanning) for p in players]

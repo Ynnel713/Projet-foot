@@ -18,7 +18,21 @@ surface, sans tirage :
   laisse la place au suivant ; jamais le porteur, le receveur, le gardien ni un joueur écarté pour hors-jeu. Un désigné
   garde sa place tant que le déclenchement dure et qu'il reste éligible.
 
-Le rôle et la course sont dans `cerveau` (« attaque de la surface »), comptés à part des appelants (`CALLER_CAP`)."""
+Le rôle et la course sont dans `cerveau` (« attaque de la surface »), comptés à part des appelants (`CALLER_CAP`).
+
+Garde derrière le ballon (ticket v2-realisme/31e ; constantes proposées par Claude, validées par délégation du
+propriétaire le 30/11/2026 ; chiffres réels non trouvés, repère d'expertise : deux défenseurs centraux et un milieu
+défensif restent derrière une attaque de la surface) : tant que le déclenchement dure, l'équipe désigne aussi, sans
+tirage de sélection, `GUARD_DEFENDERS` défenseurs (centraux d'abord, puis latéral du côté opposé au ballon, puis l'autre
+latéral ; le plus reculé d'abord) et `GUARD_MIDFIELDERS` milieu (MDC ou MC de rôle défensif ou relayeur d'abord, puis
+tout MDC ou MC ; le plus reculé d'abord) ; un emplacement sans candidat est pris par le joueur de champ le plus reculé
+qui reste. Jamais un attaquant de surface, le porteur, le receveur, le gardien ni un joueur écarté pour hors-jeu. Un
+gardé reste désigné tant que le déclenchement dure et qu'il reste éligible. Teamwork : un tirage par désignation
+(`defense.leave_probability`, courbe de l'équilibre du ticket v2-collectif/06) ; l'indiscipliné monte quand même, sa
+place n'est pas reprise. Sa place (`guard_place`) : sa place dans le bloc, jamais à moins de `GUARD_BEHIND_BALL_M`
+derrière le ballon ; un défenseur de la garde reste en plus à `GUARD_CUSHION_M` côté but du joueur de champ adverse le
+plus avancé, et le défenseur de la garde le plus proche d'un adversaire resté dans sa moitié se place entre lui et son
+but, à `GUARD_CUSHION_M`. Le latéral qui n'est pas de la garde ne fait pas d'appel pendant le déclenchement (`cerveau`)."""
 
 from __future__ import annotations
 
@@ -29,6 +43,8 @@ from ligue1sim.pitch_geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M
 from v2engine.anticipation import receiving_point
 from v2engine.ball_state import BallState
 from v2engine.decision import CROSS_ZONE_DEPTH_M, in_cross_zone
+from v2engine.defense import leave_probability
+from v2engine.flux import DEFENSE
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 from v2engine.off_ball import player_call_delay_s
@@ -40,6 +56,14 @@ HOLD_S = 2.0  # maintien après la fin du déclenchement
 BASE_COUNT = 2  # attaquants de surface ; un de plus quand l'équipe a le nombre près de la surface
 EDGE_DEPTH_M = 22.0  # lisière : jusqu'à 22 m de la ligne de but, dans la largeur de la surface
 BOX_INNER_MARGIN_M = 2.0  # cible provisoire (jusqu'au 31c) : 2 m à l'intérieur de la surface
+
+GUARD_DEFENDERS = 2  # garde derrière le ballon (ticket 31e) : deux défenseurs et un milieu
+GUARD_MIDFIELDERS = 1
+GUARD_BEHIND_BALL_M = 10.0  # un gardé se tient au moins 10 m derrière le ballon
+GUARD_CUSHION_M = 3.0  # et un défenseur de la garde 3 m côté but de l'adversaire le plus avancé
+GUARD_FLOOR_M = 15.0  # jamais plus près de son but que la dernière ligne la plus basse avec ballon (`bloc`, 09j)
+DEFENSE_SLOT, MIDFIELD_SLOT = "défense", "milieu"
+HOLDING_ROLES = ("sentinelle", "récupérateur", "regista", "milieu relayeur")
 
 STRIKER_POSTES = ("BU", "ATT")
 WINGER_POSTES = ("AG", "AD")
@@ -55,6 +79,15 @@ class BoxAttacker:
     since_s: float
     rank: int
     was_caller: bool = False
+
+
+@dataclass(frozen=True)
+class BoxGuard:
+    """Gardé derrière le ballon (ticket 31e) : `team`, emplacement (`slot` : défense ou milieu), et `stays` : il tient la
+    garde (Teamwork, un tirage à la désignation) ; sinon il monte quand même et joue comme sans garde."""
+    team: str
+    slot: str
+    stays: bool
 
 
 @dataclass
@@ -207,3 +240,86 @@ def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: flo
     for name in [n for n in ball.box_onside if n not in chosen]:  # tirage du hors-jeu : un par désignation
         del ball.box_onside[name]
     return chosen
+
+
+def _own_depth(team: str, position: Vec2) -> float:
+    """Distance à son propre but (ligne de but que `team` défend)."""
+    return PITCH_LENGTH_M - depth(team, position)
+
+
+def _guard_rank(p: PlayerState, slot: str, ball: BallState) -> tuple | None:
+    """Rang d'un joueur pour un emplacement de la garde (plus petit = d'abord), ou None hors de cet emplacement."""
+    if slot == DEFENSE_SLOT:
+        if p.poste == "DC":
+            tier = 0
+        elif p.poste in ("LB", "RB"):  # latéral du côté opposé au ballon d'abord
+            tier = 1 if (p.position.y - PITCH_WIDTH_M / 2.0) * (ball.position.y - PITCH_WIDTH_M / 2.0) < 0.0 else 2
+        else:
+            return None
+    elif p.poste in ("MDC", "MC"):
+        tier = 0 if (p.role or DEFAULT_ROLE.get(p.poste, "")) in HOLDING_ROLES else 1
+    else:
+        return None
+    return (tier, _own_depth(p.team, p.position), p.name)
+
+
+def select_box_guard(ball: BallState, players: list[PlayerState], now_s: float) -> dict[str, BoxGuard]:
+    """Garde de chaque équipe dont l'attaque de la surface est déclenchée (par nom), après `select_box_attackers`
+    (ticket v2-realisme/31e). Sélection sans tirage ; un tirage de Teamwork par nouvelle désignation (flux DEFENSE)."""
+    previous = ball.box_guard
+    chosen: dict[str, BoxGuard] = {}
+    for team in ("home", "away"):
+        if team not in ball.box_triggers:
+            continue
+        pool = [p for p in players if p.team == team and p.poste != "GK" and p.name not in ball.box_attack
+                and p.name not in (ball.holder, ball.receiver) and now_s >= ball.offside_out_until.get(p.name, 0.0)]
+        for slot, count in ((DEFENSE_SLOT, GUARD_DEFENDERS), (MIDFIELD_SLOT, GUARD_MIDFIELDERS)):
+            ranked = []
+            for p in pool:
+                rank = _guard_rank(p, slot, ball)
+                if p.name in chosen or rank is None:
+                    continue
+                kept = p.name in previous and previous[p.name].slot == slot
+                ranked.append(((0 if kept else 1,) + rank, p))
+            picks = [p for _, p in sorted(ranked, key=lambda r: r[0])[:count]]
+            if len(picks) < count:  # emplacement sans candidat : le plus reculé de ceux qui restent
+                rest = sorted((p for p in pool if p.name not in chosen and p not in picks),
+                              key=lambda p: (0 if p.name in previous else 1, _own_depth(team, p.position), p.name))
+                picks += rest[:count - len(picks)]
+            for p in picks:
+                old = previous.get(p.name)
+                stays = old.stays if old is not None else DEFENSE.random() >= leave_probability(p)
+                chosen[p.name] = BoxGuard(team, slot, stays)
+    return chosen
+
+
+def guard_place(player: PlayerState, base: Vec2, ball: BallState, players: list[PlayerState]) -> tuple[Vec2, str | None]:
+    """Place d'un gardé (ticket 31e) à partir de sa place dans le bloc `base`, et nom de l'adversaire qu'il couvre (ou
+    None) : au moins `GUARD_BEHIND_BALL_M` derrière le ballon ; un défenseur de la garde aussi à `GUARD_CUSHION_M` côté
+    but de l'adversaire de champ le plus avancé ; le défenseur de la garde le plus proche d'un adversaire resté dans sa
+    moitié se place entre lui et son but. Jamais plus près de son but que `GUARD_FLOOR_M`."""
+    team, guard = player.team, ball.box_guard[player.name]
+    home = team == "home"
+    cap = _own_depth(team, ball.position) - GUARD_BEHIND_BALL_M
+    covered = None
+    target = base
+    if guard.slot == DEFENSE_SLOT:
+        rivals = [p for p in players if p.team != team and p.poste != "GK"]
+        if rivals:
+            deepest = min(rivals, key=lambda p: (_own_depth(team, p.position), p.name))
+            cap = min(cap, _own_depth(team, deepest.position) - GUARD_CUSHION_M)
+            if _own_depth(team, deepest.position) <= PITCH_LENGTH_M / 2.0:  # resté haut, dans sa moitié
+                defenders = [p for p in players if ball.box_guard.get(p.name) is not None
+                             and ball.box_guard[p.name].team == team and ball.box_guard[p.name].slot == DEFENSE_SLOT
+                             and ball.box_guard[p.name].stays]
+                marker = min(defenders, key=lambda p: (p.position.distance_to(deepest.position), p.name))
+                if marker is player:  # entre lui et son but, à la distance de garde
+                    goal = Vec2(0.0 if home else PITCH_LENGTH_M, PITCH_WIDTH_M / 2.0)
+                    to_goal = goal - deepest.position
+                    step = to_goal.normalized() * min(GUARD_CUSHION_M, to_goal.length()) \
+                        if to_goal.length() > 1e-9 else Vec2(0.0, 0.0)
+                    target, covered = deepest.position + step, deepest.name
+    cap = max(cap, GUARD_FLOOR_M)
+    if _own_depth(team, target) > cap:
+        target = Vec2(cap if home else PITCH_LENGTH_M - cap, target.y)
+    return target, covered

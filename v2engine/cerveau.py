@@ -14,7 +14,7 @@ from functools import partial
 
 from v2engine.jeu_aerien import BALLON_AERIEN
 from v2engine.anticipation import loose_ball_target, receiving_point
-from v2engine.attaque_surface import box_target
+from v2engine.attaque_surface import box_target, guard_place
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
@@ -76,7 +76,10 @@ REMISE = "remise en jeu"
 # Attaque de la surface quand un coéquipier peut centrer (ticket v2-realisme/31b1) : désignés par
 # `attaque_surface.select_box_attackers`, comptés à part des appelants (CALLER_CAP).
 ATTAQUE_SURFACE = "attaque de la surface"
-_OFFENSIVE_ROLES = (PORTEUR, APPEL, SOUTIEN, RECEVEUR, TENIR, ATTAQUE_SURFACE)
+# Garde derrière le ballon pendant l'attaque de la surface (ticket v2-realisme/31e) : désignés par
+# `attaque_surface.select_box_guard`, ils ne font pas d'appel et couvrent les attaquants adverses restés haut.
+GARDE = "garde derrière le ballon"
+_OFFENSIVE_ROLES = (PORTEUR, APPEL, SOUTIEN, RECEVEUR, TENIR, ATTAQUE_SURFACE, GARDE)
 
 
 @dataclass(frozen=True)
@@ -155,7 +158,8 @@ def _call_rank(p: PlayerState, ball: BallState, runs: dict, now_s: float, forwar
     if role in CALLER_ROLES:
         tier = 0
     elif role in CALLER_IF_FREE:
-        if role == "latéral" and (p.position.y - GOAL_CENTER_Y) * (ball.position.y - GOAL_CENTER_Y) >= 0.0:
+        if role == "latéral" and ((p.position.y - GOAL_CENTER_Y) * (ball.position.y - GOAL_CENTER_Y) >= 0.0
+                                  or p.team in ball.box_triggers):  # attaque de la surface : il reste (ticket 31e)
             return None
         tier = 1
     else:
@@ -175,6 +179,10 @@ def _runs_or_holds(player: PlayerState, ball: BallState, players: list[PlayerSta
     v2-realisme/31b1), une fois son délai d'appel écoulé ; sinon APPEL s'il fait partie des CALLER_CAP[situation]
     premiers au classement de `_call_rank` (désignés exclus), et que son délai (Off the Ball, `call_delay_s`) est
     écoulé ; sinon TENIR (ticket v2-realisme/02g)."""
+    guard = ball.box_guard.get(player.name)
+    if guard is not None and guard.stays:  # garde derrière le ballon (ticket 31e) : pas d'appel
+        ball.callers.pop(player.name, None)
+        return GARDE
     box = ball.box_attack.get(player.name)
     if box is not None:  # attaque de la surface (ticket 31b1) : après son délai d'appel, sauf s'il appelait déjà
         ball.callers.pop(player.name, None)  # compté à part des appelants
@@ -192,7 +200,8 @@ def _runs_or_holds(player: PlayerState, ball: BallState, players: list[PlayerSta
     if mine is not None:
         for p in players:
             if (p is not player and p.team == player.team and p.poste != "GK" and p.name != ball.holder
-                    and p.name != ball.receiver and p.name not in ball.box_attack):  # désignés : à part (31b1)
+                    and p.name != ball.receiver and p.name not in ball.box_attack  # désignés : à part (31b1)
+                    and not (p.name in ball.box_guard and ball.box_guard[p.name].stays)):  # garde (31e)
                 other = _call_rank(p, ball, runs, now_s, forward)
                 if other is not None and other < mine:
                     better += 1
@@ -361,6 +370,28 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         mate = seen.holder.name if seen.holder is not None else ball.receiver
         return make(role, "attaquer la surface", target, run_intensity(player, counter), mate=mate,
                     reason="centre possible, il attaque la surface", distance_m=player.position.distance_to(target))
+    if role == GARDE:  # ticket v2-realisme/31e : sa place dans le bloc, derrière le ballon, côté but des attaquants restés haut
+        now_s = minute * 60.0
+        base = bloc.reference(player, ball.position, situation, now_s) if bloc is not None and situation is not None \
+            else player.home_target
+        target, covered = guard_place(player, base, ball, players)
+        if covered is not None:  # il couvre comme un défenseur couvre (allure de l'attaquant suivi, ticket 18d)
+            rival = next(p for p in players if p.name == covered)
+            return make(role, "couvrir", target, follow_intensity(player, rival.velocity), mate=covered,
+                        reason="attaque de la surface, il couvre l'attaquant resté haut",
+                        distance_m=player.position.distance_to(target), target_velocity=rival.velocity)
+        if target == base and bloc is not None and situation is not None:  # rien à corriger : il tient sa place (02f)
+            place = bloc.replacement(player, ball.position, situation, now_s)
+            if place is None:
+                return make(role, "tenir sa place", player.position,
+                            reason="attaque de la surface, il garde sa place derrière le ballon")
+            return make(role, "se replacer", place, replacement_intensity(player, True),
+                        reason="attaque de la surface, il garde sa place derrière le ballon",
+                        distance_m=player.position.distance_to(place))
+        # place ramenée derrière le ballon ou côté but de l'adversaire le plus avancé : il y court (course sans ballon)
+        return make(role, "se replacer", target, replacement_intensity(player, target == base),
+                    reason="attaque de la surface, il reste derrière le ballon",
+                    distance_m=player.position.distance_to(target))
     if role == TENIR:  # ticket v2-realisme/02f : même seuil de Teamwork que sans ballon (`Bloc.replacement`)
         if bloc is None or situation is None:  # sans bloc (tests unitaires) : sa place de départ
             return make(role, "se replacer", player.home_target, replacement_intensity(player, True),
