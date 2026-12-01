@@ -30,6 +30,12 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 - Imports entre modules par leur API publique uniquement (ticket 19).
 - Développement en session cloud Linux uniquement, environnement `projet-foot` : son setup script installe PowerShell 7 (liens `powershell` et `powershell.exe`, pour le verrou et `valider-etape`), les venvs Python (racine et `simulafoot_nlg/`) et les dépendances npm de `ui/`. Fins de ligne : garder celles du fichier modifié.
 
+## Branches et sessions (décision du 01/12/2026)
+- **Une seule branche de référence : `main`.** Toute branche de travail en part, et y revient sur demande du propriétaire (voir « Terminer une tâche » : jamais sur `main` sans demande).
+- **Au début de chaque session**, avant tout ticket : `git fetch origin main`, puis fusionner `main` dans la branche de travail. Il ne faut pas attendre une semaine. Conflit sur du code : s'arrêter et prévenir le propriétaire avant de résoudre.
+- **Jamais deux sessions sur le même chantier en même temps.** Avant de démarrer, vérifier qu'aucune autre session n'avance sur le même chantier (branches récentes, `git log origin/main`, statut `en cours` des tickets) ; en cas de doute, demander au propriétaire.
+- **Pendant tout chantier de fusion** (aujourd'hui `fusion-sur-main`, jusqu'à sa clôture) : aucun nouveau ticket hors des tickets du chantier de fusion lui-même, ni sur une autre branche ni dans un autre chantier (le `v2-realisme/31g` attend la fin de la fusion), pour ne pas allonger la liste à reporter. La branche du chantier de fusion (aujourd'hui `claude/fusion-sur-main`) est alors la branche de référence : la remise à niveau sur `main` se fait par ses tickets, pas au début de chaque session.
+
 ## Estimer la durée d'un ticket
 - Tout ticket porte une estimation en travail effectif : analyse, développement, tests, intégration et vérifications, total, confiance (élevée, moyenne, faible), hypothèses. Le temps machine (suite complète, séries de matchs) est noté à part, hors total.
 - Avant de commencer : annoncer l'estimation du ticket. Si le périmètre change en cours de route : annoncer la nouvelle estimation avant de continuer.
