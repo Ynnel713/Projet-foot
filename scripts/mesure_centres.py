@@ -114,6 +114,8 @@ class CrossProbe:
         self.cross_side = 1.0  # côté du centreur au départ du dernier centre (zones à l'arrivée, ticket 31d)
         self.crosses: list[tuple[str, float]] = []
         self.cross_aim: tuple[str, Vec2, bool] | None = None  # receveur visé, point visé, coureur qui arrive (43g)
+        self.cross_header_open = False  # centre en vol sans contact encore (diagnostic de la tête, 43h)
+        self.header_watch: dict | None = None
         self.players: list = []
 
     def add(self, key: str, value: float) -> None:
@@ -122,7 +124,27 @@ class CrossProbe:
     # --- branchements ---------------------------------------------------------------------------------------------
     def install(self):
         real = {"think": match.think, "choose_action": match.choose_action, "pass_launch": match.pass_launch,
-                "_pass_option": decision._pass_option}
+                "_pass_option": decision._pass_option, "_header_choice": match._header_choice,
+                "header_options": decision.header_options}
+
+        def header_options(holder, options, goal, mode, players, ball_velocity):
+            kept = real["header_options"](holder, options, goal, mode, players, ball_velocity)
+            if self.header_watch is not None:  # tête d'attaquant au premier contact d'un centre (ticket 43h)
+                self.header_watch.update(holder=holder, options=options, kept=kept, goal=goal, players=players,
+                                         ball_velocity=ball_velocity)
+            return kept
+
+        def header_choice(player, players, *args, **kwargs):
+            watch = self.pending_cross is not None and self.cross_header_open
+            if watch:
+                self.cross_header_open = False  # premier contact de la tête : un seul relevé par centre
+                self.header_watch = {"attacker": player.team == self.pending_cross[0]}
+            action = real["_header_choice"](player, players, *args, **kwargs)
+            if watch:
+                if self.header_watch["attacker"] and "kept" in self.header_watch:
+                    self._header_diagnosis(self.header_watch, action)
+                self.header_watch = None
+            return action
 
         def think(player, *args, **kwargs):
             intention = real["think"](player, *args, **kwargs)
@@ -148,6 +170,7 @@ class CrossProbe:
                 self.count["centres joués"] += 1
                 self.count[f"centres joués : {passer.team}"] += 1
                 self.pending_cross = (passer.team, self.now)
+                self.cross_header_open = True
                 self.cross_side = 1.0 if passer.position.y >= PITCH_WIDTH_M / 2.0 else -1.0
                 self.crosses.append((passer.team, self.now))
                 self._snapshot("au départ du centre", passer, self.players)
@@ -164,11 +187,53 @@ class CrossProbe:
 
         match.think, match.choose_action, match.pass_launch = think, choose_action, pass_launch
         decision._pass_option = pass_option
+        match._header_choice, decision.header_options = header_choice, header_options
 
         def restore() -> None:
             match.think, match.choose_action, match.pass_launch = real["think"], real["choose_action"], real["pass_launch"]
             decision._pass_option = real["_pass_option"]
+            match._header_choice, decision.header_options = real["_header_choice"], real["header_options"]
         return restore
+
+    # --- tête de l'attaquant au premier contact d'un centre (ticket v2-realisme/43h, diagnostic) -------------------
+    def _header_diagnosis(self, w: dict, action) -> None:
+        """Pourquoi l'attaquant amortit : options RÉELLES au contact (`decision.header_options`), geste pris (choix sur
+        les valeurs perçues). Cause d'un amorti : tir impossible (plus de `HEADER_SHOT_RANGE_M`, ou pas d'option de tir),
+        amorti meilleur en valeur réelle, ou geste de la tête meilleur mais amorti pris (erreur de perception)."""
+        holder, kept, options = w["holder"], w["kept"], w["options"]
+        distance = holder.position.distance_to(w["goal"])
+        gesture = "amorti" if action is None else {"shot": "tir", "pass": "remise", "clearance": "dégagement"}.get(
+            action.kind, action.kind)
+        shots = [o.value for o in kept if o.kind == "shot"]
+        heads = [o.value for o in kept if o.kind == "pass" and o.one_touch]
+        feet = [o for o in kept if not decision.header_gesture(o)]
+        raw_feet = [o.value for o in options if not decision.header_gesture(o) and not o.backheel]
+        opponents = [p for p in w["players"] if p.team != holder.team]
+        control = decision.control_probability(holder, w["ball_velocity"], opponents)
+        tag = "tête d'attaquant au premier contact"
+        self.count[f"{tag} : geste {gesture}"] += 1
+        self.add(f"{tag} : distance au but (m)", distance)
+        self.add(f"{tag} : gêne", decision.pressure(holder, opponents))
+        self.add(f"{tag} : chance de contrôle (amorti)", control)
+        if gesture != "amorti":
+            return
+        best = kept[0] if kept else None
+        if not shots:
+            cause = "tir impossible, plus de 16 m" if distance > decision.HEADER_SHOT_RANGE_M else "tir impossible, autre"
+        elif best is not None and not decision.header_gesture(best):
+            cause = "amorti meilleur en valeur réelle"
+        else:
+            cause = "geste de la tête meilleur, amorti pris (perception)"
+        self.count[f"{tag}, amorti : cause : {cause}"] += 1
+        if shots:
+            self.add(f"{tag}, amorti avec tir possible : valeur du tir de la tête", max(shots))
+        if heads:
+            self.add(f"{tag}, amorti : valeur de la meilleure remise de la tête", max(heads))
+        if feet:
+            self.add(f"{tag}, amorti : valeur du meilleur jeu au pied (après contrôle pondéré)", feet[0].value)
+            self.count[f"{tag}, amorti : meilleur jeu au pied : {feet[0].kind}"] += 1
+        if raw_feet:
+            self.add(f"{tag}, amorti : valeur du meilleur jeu au pied (ballon supposé contrôlé)", max(raw_feet))
 
     # --- décisions dans la zone -----------------------------------------------------------------------------------
     def on_zone_decision(self, holder, action, one_touch: bool) -> None:
@@ -202,6 +267,7 @@ class CrossProbe:
             self._arrival(team, players)
             self.count["centres réussis"] += holder.team == team
             self.pending_cross = None
+            self.cross_header_open = False
         zone = holder is not None and holder.poste != "GK" and in_zone(holder)
         if self.episode is not None and (holder is None or holder.name != self.episode["holder"] or not zone):
             if holder is not None and holder.name == self.episode["holder"]:
@@ -449,7 +515,10 @@ def aggregate(results: list[dict]) -> dict:
             if k.startswith(prefix):
                 out[f"{k} (part)"] = c / max(1, total)
     for prefix in ("raison : ", "décision : ", "sans centre : ", "premier contact : ",  # premier contact : 43f
-                   "tête au premier contact, attaquant : ", "tête au premier contact, défenseur : "):
+                   "tête au premier contact, attaquant : ", "tête au premier contact, défenseur : ",
+                   "tête d'attaquant au premier contact : geste ",  # diagnostic de la tête : 43h
+                   "tête d'attaquant au premier contact, amorti : cause : ",
+                   "tête d'attaquant au premier contact, amorti : meilleur jeu au pied : "):
         total = sum(c for k, c in count.items() if k.startswith(prefix))
         for k, c in sorted(count.items()):
             if k.startswith(prefix):

@@ -113,6 +113,36 @@ def test_target_distance_to_the_aim_at_the_cross_arrival() -> None:
     assert probe.values["à l'arrivée du centre : receveur visé (déjà dans la surface), distance au point visé (m)"] == [3.0]
 
 
+def test_header_diagnosis_classifies_the_cushion() -> None:
+    """Ticket v2-realisme/43h : cause d'un amorti de l'attaquant au premier contact d'un centre (tir impossible au-delà
+    de 16 m, amorti meilleur en valeur réelle, geste de la tête meilleur mais amorti pris)."""
+    from scripts.mesure_centres import CrossProbe
+    from tests.scenes import player
+    from v2engine.decision import Action
+    goal = Vec2(105.0, 34.0)
+    mate = player("AG", x=98.0, y=30.0, poste="AG")
+
+    def diagnose(x: float, kept, action) -> CrossProbe:
+        probe = CrossProbe()
+        holder = player("BU", x=x, y=34.0, poste="BU")
+        probe._header_diagnosis({"holder": holder, "options": kept, "kept": kept, "goal": goal,
+                                 "players": [holder, mate], "ball_velocity": Vec2(-10.0, 0.0)}, action)
+        return probe
+    dribble = Action("dribble", 0.30, point=Vec2(97.0, 34.0))
+    shot = Action("shot", 0.20)
+    far = diagnose(80.0, [dribble], None)  # 25 m du but : pas de tir de la tête
+    assert far.count["tête d'attaquant au premier contact, amorti : cause : tir impossible, plus de 16 m"] == 1
+    worse = diagnose(95.0, [dribble, shot], None)  # tir possible, mais le jeu au pied vaut plus
+    assert worse.count["tête d'attaquant au premier contact, amorti : cause : amorti meilleur en valeur réelle"] == 1
+    assert worse.values["tête d'attaquant au premier contact, amorti avec tir possible : valeur du tir de la tête"] == [0.2]
+    misread = diagnose(95.0, [Action("shot", 0.40), dribble], None)  # le tir valait plus : erreur de perception
+    assert misread.count["tête d'attaquant au premier contact, amorti : cause : geste de la tête meilleur, amorti pris "
+                         "(perception)"] == 1
+    taken = diagnose(95.0, [Action("shot", 0.40), dribble], Action("shot", 0.40))
+    assert taken.count["tête d'attaquant au premier contact : geste tir"] == 1
+    assert not any("amorti : cause" in k for k in taken.count)
+
+
 def test_first_contact_after_a_cross_is_classified() -> None:
     """Ticket v2-realisme/43f : premier contact après un centre, lu dans la trace (tête et son geste, contrôle, gardien,
     aucun contact en 4 s) ; à égalité, la tête passe avant le contrôle qui suit un amorti."""
