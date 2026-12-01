@@ -210,6 +210,21 @@ class AerialChallengeRecord:
 
 
 @dataclass(frozen=True)
+class HeaderRecord:
+    """Contact de la tête d'un joueur de champ (ticket v2-realisme/15c1, report fusion-sur-main/04c), trace seulement :
+    le geste choisi (`gesture` : remise, tir, dégagement ou amorti), le coéquipier visé d'une remise, la hauteur du
+    ballon au contact et le lieu."""
+    minute: float
+    team: str
+    player: str
+    gesture: str
+    target: str | None
+    ball_z_m: float
+    x: float
+    y: float
+
+
+@dataclass(frozen=True)
 class AerialRecord:
     """Joueurs retenus d'une équipe sur un ballon aérien, à son lancement (ticket v2-realisme/15a2, report
     fusion-sur-main/04a2), trace seulement : `passing` l'équipe qui l'a lancé, joueurs dans l'ordre de leur rang (vide :
@@ -337,6 +352,9 @@ class FoulEvent:
 
 # Journal des événements (ticket v2-realisme/19b) : types d'événements.
 PASSE, CONTROLE_RATE, PERTE, TOUCHE_LONGUE = "passe", "contrôle raté", "perte", "touche longue"
+DEGAGEMENT = "dégagement"  # dégagement de la tête (ticket v2-realisme/15c1)
+# gestes de la tête (ticket v2-realisme/15c1), `HeaderRecord.gesture`
+TETE_REMISE, TETE_TIR, TETE_DEGAGEMENT, TETE_AMORTI = "remise", "tir", "dégagement", "amorti"
 TIR, CONTRE, ARRET, BUT = "tir", "contre", "arrêt", "but"
 REMISE, FAUTE, HORS_JEU = "remise", "faute", "hors-jeu"
 DUEL_EPAULE = "duel d'épaule"  # ticket v2-realisme/11c : `player` le gagnant, `other` le perdant
@@ -415,6 +433,7 @@ class MatchTrace:
     aerial: list[AerialRecord] = field(default_factory=list)  # retenus sur ballon aérien (ticket v2-realisme/15a2)
     aerial_duels: list[AerialDuelRecord] = field(default_factory=list)  # duels aériens (ticket v2-realisme/15b1)
     aerial_challenges: list[AerialChallengeRecord] = field(default_factory=list)  # fautes aériennes (15b2)
+    headers: list[HeaderRecord] = field(default_factory=list)  # gestes de la tête (ticket v2-realisme/15c1, 04c)
     chances: list[ChanceEvent] = field(default_factory=list)  # grosses occasions, avec ou sans tir (ticket 28c)
     reaction_delays_s: dict[str, float] = field(default_factory=dict)  # par joueur (Anticipation, ticket v2-collectif/03)
     # Minute du coup d'envoi de la 2e période (ticket v2-coach-et-gestion-de-match/07) ; None tant qu'elle n'est pas

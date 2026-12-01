@@ -1190,6 +1190,13 @@ class Collector:
                 self.count[f"fautes aériennes : {r.situation}"] += 1
                 self.count[f"fautes aériennes : gravité {r.severity}"] += 1
 
+    def on_headers(self, records) -> None:
+        """Contacts de la tête des joueurs de champ (ticket v2-realisme/15c1, report fusion-sur-main/04c),
+        `trace.HeaderRecord` : geste choisi."""
+        for r in records:
+            self.count["têtes"] += 1
+            self.count[f"têtes : {r.gesture}"] += 1
+
     def on_receptions(self, receptions) -> None:
         """Mémoire du receveur sur les adversaires qu'il ne voit pas à la réception (ticket v2-realisme/08b) ; un joueur
         qui les voit tous ne compte pas (âge nul)."""
