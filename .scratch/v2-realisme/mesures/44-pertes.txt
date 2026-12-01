@@ -1,0 +1,242 @@
+﻿100 matchs, 19 processus : environ 11 min
+    0 AJ Auxerre 0-5 AS Monaco  pertes près de son but 23
+    1 Angers SCO 4-2 ESTAC Troyes  pertes près de son but 35
+    2 FC Lorient 2-1 FC Toulouse  pertes près de son but 25
+    3 LOSC Lille 6-2 Le Havre AC  pertes près de son but 30
+    4 Le Mans FC 1-5 OGC Nice  pertes près de son but 32
+    5 Olympique Lyon 4-2 Olympique Marseille  pertes près de son but 28
+    6 Paris FC 2-9 Paris Saint-Germain  pertes près de son but 27
+    7 RC Lens 1-4 RC Strasbourg Alsace  pertes près de son but 30
+    8 Stade Brestois 29 1-5 Stade Rennais FC  pertes près de son but 18
+    9 AJ Auxerre 0-5 AS Monaco  pertes près de son but 20
+   10 Angers SCO 5-4 ESTAC Troyes  pertes près de son but 19
+   11 FC Lorient 0-5 FC Toulouse  pertes près de son but 14
+   12 LOSC Lille 9-2 Le Havre AC  pertes près de son but 36
+   13 Le Mans FC 0-10 OGC Nice  pertes près de son but 23
+   14 Olympique Lyon 2-5 Olympique Marseille  pertes près de son but 26
+   15 Paris FC 1-7 Paris Saint-Germain  pertes près de son but 29
+   16 RC Lens 5-3 RC Strasbourg Alsace  pertes près de son but 20
+   17 Stade Brestois 29 1-4 Stade Rennais FC  pertes près de son but 22
+   18 AJ Auxerre 1-0 AS Monaco  pertes près de son but 30
+   19 Angers SCO 3-3 ESTAC Troyes  pertes près de son but 21
+   20 FC Lorient 5-5 FC Toulouse  pertes près de son but 24
+   21 LOSC Lille 7-8 Le Havre AC  pertes près de son but 34
+   22 Le Mans FC 1-8 OGC Nice  pertes près de son but 38
+   23 Olympique Lyon 1-7 Olympique Marseille  pertes près de son but 16
+   24 Paris FC 2-6 Paris Saint-Germain  pertes près de son but 30
+   25 RC Lens 3-4 RC Strasbourg Alsace  pertes près de son but 29
+   26 Stade Brestois 29 0-2 Stade Rennais FC  pertes près de son but 26
+   27 AJ Auxerre 1-1 AS Monaco  pertes près de son but 25
+   28 Angers SCO 2-4 ESTAC Troyes  pertes près de son but 19
+   29 FC Lorient 2-1 FC Toulouse  pertes près de son but 24
+   30 LOSC Lille 2-0 Le Havre AC  pertes près de son but 25
+   31 Le Mans FC 0-7 OGC Nice  pertes près de son but 24
+   32 Olympique Lyon 4-3 Olympique Marseille  pertes près de son but 30
+   33 Paris FC 2-11 Paris Saint-Germain  pertes près de son but 26
+   34 RC Lens 3-4 RC Strasbourg Alsace  pertes près de son but 23
+   35 Stade Brestois 29 3-4 Stade Rennais FC  pertes près de son but 25
+   36 AJ Auxerre 0-0 AS Monaco  pertes près de son but 22
+   37 Angers SCO 6-0 ESTAC Troyes  pertes près de son but 21
+   38 FC Lorient 3-4 FC Toulouse  pertes près de son but 29
+   39 LOSC Lille 4-2 Le Havre AC  pertes près de son but 23
+   40 Le Mans FC 0-8 OGC Nice  pertes près de son but 27
+   41 Olympique Lyon 3-5 Olympique Marseille  pertes près de son but 29
+   42 Paris FC 2-8 Paris Saint-Germain  pertes près de son but 35
+   43 RC Lens 3-4 RC Strasbourg Alsace  pertes près de son but 10
+   44 Stade Brestois 29 1-6 Stade Rennais FC  pertes près de son but 23
+   45 AJ Auxerre 1-4 AS Monaco  pertes près de son but 20
+   46 Angers SCO 3-2 ESTAC Troyes  pertes près de son but 21
+   47 FC Lorient 1-4 FC Toulouse  pertes près de son but 27
+   48 LOSC Lille 4-1 Le Havre AC  pertes près de son but 28
+   49 Le Mans FC 0-11 OGC Nice  pertes près de son but 20
+   50 Olympique Lyon 4-4 Olympique Marseille  pertes près de son but 28
+   51 Paris FC 1-10 Paris Saint-Germain  pertes près de son but 23
+   52 RC Lens 3-4 RC Strasbourg Alsace  pertes près de son but 19
+   53 Stade Brestois 29 1-4 Stade Rennais FC  pertes près de son but 32
+   54 AJ Auxerre 1-0 AS Monaco  pertes près de son but 18
+   55 Angers SCO 4-5 ESTAC Troyes  pertes près de son but 27
+   56 FC Lorient 5-3 FC Toulouse  pertes près de son but 32
+   57 LOSC Lille 6-2 Le Havre AC  pertes près de son but 31
+   58 Le Mans FC 0-3 OGC Nice  pertes près de son but 32
+   59 Olympique Lyon 3-3 Olympique Marseille  pertes près de son but 24
+   60 Paris FC 0-5 Paris Saint-Germain  pertes près de son but 32
+   61 RC Lens 3-2 RC Strasbourg Alsace  pertes près de son but 20
+   62 Stade Brestois 29 1-9 Stade Rennais FC  pertes près de son but 24
+   63 AJ Auxerre 3-1 AS Monaco  pertes près de son but 26
+   64 Angers SCO 2-2 ESTAC Troyes  pertes près de son but 22
+   65 FC Lorient 2-3 FC Toulouse  pertes près de son but 22
+   66 LOSC Lille 8-1 Le Havre AC  pertes près de son but 34
+   67 Le Mans FC 2-7 OGC Nice  pertes près de son but 36
+   68 Olympique Lyon 3-2 Olympique Marseille  pertes près de son but 30
+   69 Paris FC 0-4 Paris Saint-Germain  pertes près de son but 35
+   70 RC Lens 2-6 RC Strasbourg Alsace  pertes près de son but 19
+   71 Stade Brestois 29 3-3 Stade Rennais FC  pertes près de son but 30
+   72 AJ Auxerre 1-1 AS Monaco  pertes près de son but 11
+   73 Angers SCO 2-3 ESTAC Troyes  pertes près de son but 20
+   74 FC Lorient 5-1 FC Toulouse  pertes près de son but 28
+   75 LOSC Lille 3-4 Le Havre AC  pertes près de son but 29
+   76 Le Mans FC 3-4 OGC Nice  pertes près de son but 28
+   77 Olympique Lyon 4-1 Olympique Marseille  pertes près de son but 27
+   78 Paris FC 1-7 Paris Saint-Germain  pertes près de son but 26
+   79 RC Lens 2-2 RC Strasbourg Alsace  pertes près de son but 21
+   80 Stade Brestois 29 0-6 Stade Rennais FC  pertes près de son but 25
+   81 AJ Auxerre 2-1 AS Monaco  pertes près de son but 19
+   82 Angers SCO 0-6 ESTAC Troyes  pertes près de son but 19
+   83 FC Lorient 5-1 FC Toulouse  pertes près de son but 22
+   84 LOSC Lille 8-2 Le Havre AC  pertes près de son but 22
+   85 Le Mans FC 1-8 OGC Nice  pertes près de son but 29
+   86 Olympique Lyon 2-1 Olympique Marseille  pertes près de son but 34
+   87 Paris FC 2-6 Paris Saint-Germain  pertes près de son but 29
+   88 RC Lens 1-1 RC Strasbourg Alsace  pertes près de son but 21
+   89 Stade Brestois 29 2-4 Stade Rennais FC  pertes près de son but 30
+   90 AJ Auxerre 3-3 AS Monaco  pertes près de son but 17
+   91 Angers SCO 3-0 ESTAC Troyes  pertes près de son but 18
+   92 FC Lorient 1-2 FC Toulouse  pertes près de son but 27
+   93 LOSC Lille 2-1 Le Havre AC  pertes près de son but 29
+   94 Le Mans FC 0-4 OGC Nice  pertes près de son but 20
+   95 Olympique Lyon 1-6 Olympique Marseille  pertes près de son but 22
+   96 Paris FC 0-3 Paris Saint-Germain  pertes près de son but 21
+   97 RC Lens 2-5 RC Strasbourg Alsace  pertes près de son but 16
+   98 Stade Brestois 29 3-3 Stade Rennais FC  pertes près de son but 11
+   99 AJ Auxerre 1-2 AS Monaco  pertes près de son but 10
+matchs : 100
+pertes près de son but par match : 24.880
+pertes près de son but suivies d'un but en 15 s, par match : 1.990
+pertes par type :
+    passe au sol interceptée : 1186 (48%)
+    relance longue interceptée : 384 (15%)
+    contrôle raté : 362 (15%)
+    remise en jeu interceptée (sortie de but) : 242 (10%)
+    conduite perdue : 156 (6%)
+    dégagement de la tête perdu : 69 (3%)
+    taclé : 50 (2%)
+    perdu pendant la rotation : 28 (1%)
+    remise en jeu interceptée (corner) : 7 (0%)
+    remise en jeu interceptée (touche) : 4 (0%)
+pertes suivies d'un but par type (part des pertes de ce type) :
+    passe au sol interceptée : 85 / 1186 (7%)
+    relance longue interceptée : 52 / 384 (14%)
+    contrôle raté : 26 / 362 (7%)
+    remise en jeu interceptée (sortie de but) : 15 / 242 (6%)
+    conduite perdue : 13 / 156 (8%)
+    dégagement de la tête perdu : 3 / 69 (4%)
+    taclé : 2 / 50 (4%)
+    perdu pendant la rotation : 2 / 28 (7%)
+    remise en jeu interceptée (corner) : 1 / 7 (14%)
+    remise en jeu interceptée (touche) : 0 / 4 (0%)
+pertes par famille :
+    central : 835 (34%)
+    gardien : 561 (23%)
+    latéral : 345 (14%)
+    milieu : 308 (12%)
+    milieu défensif : 271 (11%)
+    offensif : 168 (7%)
+pertes suivies d'un but par famille (part des pertes de ce famille) :
+    central : 56 / 835 (7%)
+    gardien : 95 / 561 (17%)
+    latéral : 16 / 345 (5%)
+    milieu : 14 / 308 (5%)
+    milieu défensif : 11 / 271 (4%)
+    offensif : 7 / 168 (4%)
+pertes liées à une décision : 1734 / 2488
+pertes liées, par pression :
+    1 : 868 (50%)
+    2 ou plus : 781 (45%)
+    0 : 85 (5%)
+décisions près de son but, par pression :
+    1 : 10562 (54%)
+    2 ou plus : 7433 (38%)
+    0 : 1734 (9%)
+pertes liées, par cause :
+    sans décision (réception, tacle) : 754 (30%)
+    choix risqué alors qu'une passe sûre existait : 632 (25%)
+    passe sûre perdue (exécution) : 566 (23%)
+    relance longue choisie et perdue : 382 (15%)
+    aucune passe sûre, jeu long jouable ignoré : 152 (6%)
+    aucune passe sûre ni jeu long : 2 (0%)
+décisions : sans passe sûre (85 %) : 8%
+décisions : sans passe à 70 % : 1%
+décisions : passes sûres en moyenne : 2.930
+décisions : qui offre la passe sûre :
+    central : 15086 (26%)
+    milieu : 10383 (18%)
+    latéral : 9695 (17%)
+    offensif : 9313 (16%)
+    gardien : 7094 (12%)
+    milieu défensif : 6207 (11%)
+décisions : où est la passe sûre :
+    à hauteur : 14964 (26%)
+    à hauteur, écartée : 10408 (18%)
+    derrière : 9756 (17%)
+    devant : 9245 (16%)
+    devant, écartée : 8459 (15%)
+    derrière, écartée : 4946 (9%)
+décisions : jeu long jouable : 98%
+décisions : sans passe sûre et jeu long jouable non joué : 7%
+décisions : relance longue envisagée par le moteur : 53%
+décisions : relance longue mieux valorisée que le choix : 3%
+décisions : action choisie :
+    pass : 15032 (76%)
+    dribble : 4100 (21%)
+    pass longue : 597 (3%)
+pertes liées : sans passe sûre (85 %) : 17%
+pertes liées : sans passe à 70 % : 3%
+pertes liées : passes sûres en moyenne : 2.320
+pertes liées : qui offre la passe sûre :
+    central : 1023 (25%)
+    milieu : 732 (18%)
+    latéral : 691 (17%)
+    offensif : 634 (16%)
+    gardien : 511 (13%)
+    milieu défensif : 433 (11%)
+pertes liées : où est la passe sûre :
+    à hauteur : 1006 (25%)
+    derrière : 739 (18%)
+    à hauteur, écartée : 709 (18%)
+    devant : 625 (16%)
+    devant, écartée : 617 (15%)
+    derrière, écartée : 328 (8%)
+pertes liées : jeu long jouable : 99%
+pertes liées : sans passe sûre et jeu long jouable non joué : 9%
+pertes liées : relance longue envisagée par le moteur : 60%
+pertes liées : relance longue mieux valorisée que le choix : 16%
+pertes liées : action choisie :
+    pass : 1199 (69%)
+    pass longue : 382 (22%)
+    dribble : 153 (9%)
+décisions près de son but, par famille du porteur :
+    central : 7322 (37%)
+    latéral : 3321 (17%)
+    milieu : 3030 (15%)
+    milieu défensif : 2385 (12%)
+    gardien : 2021 (10%)
+    offensif : 1650 (8%)
+calibration pass (chance annoncée : gardé réel, n) :
+    0.1-0.2 : 24% (n = 217)
+    0.5-0.6 : 56% (n = 96)
+    0.6-0.7 : 70% (n = 168)
+    0.7-0.8 : 78% (n = 1217)
+    0.8-0.9 : 87% (n = 1695)
+    0.9-1.0 : 96% (n = 11620)
+calibration dribble (chance annoncée : gardé réel, n) :
+    0.9-1.0 : 96% (n = 4100)
+buts encaissés :
+    buts : 622 (6.22 par match)
+    buts : aucune passe sûre, jeu long jouable ignoré : 8 (0.08 par match)
+    buts : choix risqué alors qu'une passe sûre existait : 38 (0.38 par match)
+    buts : passe sûre perdue (exécution) : 38 (0.38 par match)
+    buts : relance longue choisie et perdue : 50 (0.50 par match)
+    buts : sans décision (réception, tacle) : 48 (0.48 par match)
+    buts : type : conduite perdue : 11 (0.11 par match)
+    buts : type : contrôle raté : 24 (0.24 par match)
+    buts : type : dégagement de la tête perdu : 3 (0.03 par match)
+    buts : type : passe au sol interceptée : 74 (0.74 par match)
+    buts : type : perdu pendant la rotation : 2 (0.02 par match)
+    buts : type : relance longue interceptée : 50 (0.50 par match)
+    buts : type : remise en jeu interceptée (corner) : 1 (0.01 par match)
+    buts : type : remise en jeu interceptée (sortie de but) : 15 (0.15 par match)
+    buts : type : taclé : 2 (0.02 par match)
+    buts après une perte hors de sa zone : 73 (0.73 par match)
+    buts après une perte près de son but : 182 (1.82 par match)
+séquences de conduite des défenseurs centraux par match (toutes zones) : 43.390
+durée (min) : 15.300
