@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from v2engine.geometry import Vec2
 
 if TYPE_CHECKING:
+    from v2engine.attaque_surface import BoxAttacker, BoxTrigger
     from v2engine.restart import Restart
     from v2engine.trace import EventLog, FoulEvent
 
@@ -151,6 +152,13 @@ class BallState:
     pass_from: Vec2 | None = None
     rebound: bool = False
     came_from: tuple[str, str, Vec2] | None = None
+    # Attaque de la surface (ticket v2-realisme/31b1) : désignés de chaque équipe, par nom, posés à chaque pas par
+    # `attaque_surface.select_box_attackers` ; déclenchement de chaque équipe ; tirage « il respecte la ligne », un par
+    # désignation (posé à sa première décision, retiré avec la désignation).
+    box_attack: dict[str, BoxAttacker] = field(default_factory=dict)
+    box_triggers: dict[str, BoxTrigger] = field(default_factory=dict)
+    box_onside: dict[str, bool] = field(default_factory=dict)
+    box_restart_taker: str | None = None  # tireur d'une touche ou d'un corner, tant qu'il garde le ballon (31b1)
     # Journal des événements du match (ticket v2-realisme/19b) : None hors match tracé (scènes de test qui n'en ont pas besoin).
     log: EventLog | None = None
 

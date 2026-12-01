@@ -12,9 +12,9 @@ Rôle nouveau du cerveau (par exemple « attaque de la surface »), tracé. Les 
 
 **Attributs :** aucun rôle nouveau (délai d'appel existant : Off the Ball).
 
-**Blocked by:** `43a`. **Bloque :** `43c`, `43d`, `43e`.
+**Blocked by:** `43a`, `43b0`. **Bloque :** `43c`, `43d`, `43e`.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** découpé (30/11/2026) en `43b1` (règle, rôle, trace, scènes) et `43b2` (indicateurs et série), livrés par report sur la base (01/12/2026, `fusion-sur-main/05b`)
 
 ## Estimation
 
@@ -30,9 +30,24 @@ Confiance : faible (interaction avec `CALLER_CAP`, `02f` tenir et `02g` appel à
 
 ## Acceptance criteria
 
-- [ ] Constantes validées avant le code
+- [x] Constantes validées avant le code (30/11/2026)
 - [ ] Scène : ailier avec le ballon dans la zone de centre : le nombre validé d'attaquants part vers la surface ; porteur hors zone et loin : personne
 - [ ] Série : coéquipiers dans la surface au moment d'un centre possible et centres par équipe relevés (avant / après), buts encaissés en transition rapportés
 - [ ] Déterminisme à graine fixée ; suite complète au compte attendu ; durée réelle relevée
 
 ## Comments
+
+**Décisions du propriétaire (30/11/2026), après la mesure du `43b0`** : piste « déclenchement seul » (ni appel qui franchit la ligne au départ du centre, ni retouche de la défense `10h`) ; constantes proposées validées « telles quelles » :
+- déclenchement : porteur dans la zone de centre, ou en conduite vers elle à 15 m ou moins, ou passe en cours vers un receveur dans la zone ;
+- nombre : 2 attaquants de base, 3 quand l'équipe a plus d'attaquants près de la surface que l'adversaire n'a de défenseurs dans sa surface ; comptés à part des appelants ordinaires (`CALLER_CAP`) ;
+- priorité : avant-centre, puis ailier opposé, puis milieu offensif le plus proche ;
+- maintien : 2 s après la sortie du porteur de la zone.
+Mesure par attaquant découpée en `43b0` (décision du propriétaire du 30/11/2026).
+
+**Précisions du propriétaire (30/11/2026), après l'analyse de l'architecte** (défauts proposés, validés tels quels) :
+- « attaquants près de la surface » (règle des 3) : coéquipiers de champ dans la surface ou à sa lisière (22 m ou moins de la ligne de but, dans la largeur de la surface), comparés aux adversaires de champ dans leur surface ; le nombre (2 ou 3) est fixé au déclenchement et ne varie plus ;
+- « en conduite vers la zone » : la direction de conduite décidée par le porteur le rapproche de la zone (sans seuil de vitesse) ; le maintien de 2 s vaut aussi pour une approche qui n'entre pas ;
+- « passe vers un receveur dans la zone » : point où il recevra le ballon ;
+- priorité : avant-centre (postes BU et ATT, puis SA ; avec deux attaquants, le plus proche de la surface d'abord), puis ailier du côté opposé au ballon, puis milieu offensif (poste MOC, puis mezzala ou box to box, le plus proche de la surface) ; poste manquant : le suivant dans l'ordre, le nombre est gardé ; jamais le porteur, le receveur, le gardien ni un joueur écarté pour hors-jeu ;
+- course : cible provisoire (jusqu'au `43c`) au point de la surface le plus proche, 2 m vers l'intérieur (constante validée), ramenée à la ligne du hors-jeu s'il la respecte ; intensité d'un appel ordinaire (Off the Ball), sprint conservé en contre-attaque ; déclenchement aussi sur coup franc excentré et corner joués court ;
+- organisation : découpage en `43b1` puis `43b2` (estimation de l'architecte : environ 3 h au total).

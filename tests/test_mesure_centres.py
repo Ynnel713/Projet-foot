@@ -45,8 +45,10 @@ def test_per_attacker_line_measure_is_recorded() -> None:
 
 
 def test_line_split_between_ball_and_defence() -> None:
-    """Réserve A1 du 31b0 : avant-dernier défenseur et porteur relevés à part de la ligne du hors-jeu."""
-    probed = play(0, duration_minutes=3.0, probe=True)
+    """Réserve A1 du 31b0 : avant-dernier défenseur et porteur relevés à part de la ligne du hors-jeu. 8 min de jeu :
+    depuis l'attaque de la surface (report fusion-sur-main/05b), les 3 premières minutes du match 0 n'ont qu'une entrée,
+    sans relevé 1 s après ; 8 min en ont 6."""
+    probed = play(0, duration_minutes=8.0, probe=True)
     for key in ("à l'entrée : avant-dernier défenseur (m)", "à l'entrée : porteur (m)",
                 "1 s après l'entrée : avant-dernier défenseur (m)"):
         assert key in probed["valeurs"]
@@ -54,7 +56,8 @@ def test_line_split_between_ball_and_defence() -> None:
 
 
 def test_paired_retreat_on_the_same_episodes() -> None:
-    """Réserve A1 du passage 2 (31b0) : recul de l'avant-dernier défenseur mesuré sur les mêmes passages."""
-    probed = play(0, duration_minutes=3.0, probe=True)
+    """Réserve A1 du passage 2 (31b0) : recul de l'avant-dernier défenseur mesuré sur les mêmes passages. 8 min de jeu,
+    comme ci-dessus (report fusion-sur-main/05b)."""
+    probed = play(0, duration_minutes=8.0, probe=True)
     assert "1 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m)" in probed["valeurs"]
     assert "1 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m)" in probed["valeurs"]

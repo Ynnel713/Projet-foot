@@ -1,4 +1,4 @@
-"""Relevé des centres (V2, ticket v2-realisme/31a, réutilisé par le 31f) : sans changer le moteur, à chaque instant
+r"""Relevé des centres (V2, ticket v2-realisme/31a, réutilisé par le 31f) : sans changer le moteur, à chaque instant
 où un porteur entre dans la zone de centre (`decision.in_cross_zone`) ou s'en approche (à `APPROACH_M` ou moins, en
 conduite vers elle), relève qui est dans la surface adverse et à sa lisière, ce qu'ils font (rôle du cerveau), où sont
 le meilleur attaquant et la ligne du hors-jeu, ce que fait le porteur et pourquoi il ne centre pas (aucune cible, ou
@@ -7,7 +7,7 @@ une cible moins bien valorisée qu'une autre option), puis les centres joués, r
 Les branchements enveloppent des fonctions du moteur sans tirage ni effet : mêmes matchs qu'à `measure_v2` (mêmes
 graines `AUDIT_SEED + i`), mêmes empreintes (test `tests/test_mesure_centres.py`).
 
-Usage : uv run python -m scripts.mesure_centres 10 --processus 4 [--debut 0] [--json centres.json]"""
+Usage (PC) : .venv\Scripts\python.exe -m scripts.mesure_centres 10 --processus 19 [--debut 0] [--json centres.json]"""
 
 from __future__ import annotations
 
@@ -294,10 +294,13 @@ class CrossProbe:
             gap = _depth(team, p.position.x) - line_depth  # > 0 : en jeu, en retrait de la ligne ; < 0 : au-delà
             role = self.roles.get(p.name, "?")
             self.add(f"{moment} : écart à la ligne, par attaquant (m)", gap)
-            if role == "appel":
+            calling = role in ("appel", "attaque de la surface")  # rôle du 31b1 : une course, comme un appel (31b2)
+            if calling:
                 self.add(f"{moment} : écart à la ligne, attaquant en appel (m)", gap)
+            if role == "attaque de la surface":
+                self.add(f"{moment} : écart à la ligne, attaquant de surface (m)", gap)
             state = "au-delà de la ligne" if gap < 0.0 else \
-                "bloqué à la ligne (en appel, 2 m ou moins)" if role == "appel" and gap <= BLOCKED_GAP_M else \
+                "bloqué à la ligne (en appel, 2 m ou moins)" if calling and gap <= BLOCKED_GAP_M else \
                 "en jeu, à 2 m ou moins" if gap <= BLOCKED_GAP_M else "en jeu, en retrait"
             self.count[f"{moment} : attaquant {state}"] += 1
             self.count[f"{moment} : attaquant, rôle {role}"] += 1

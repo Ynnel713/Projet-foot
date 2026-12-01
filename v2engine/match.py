@@ -34,6 +34,7 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
 from v2engine.flux import ARBITRAGE, DUEL, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
+from v2engine.attaque_surface import BoxAttacker, select_box_attackers
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, step
 from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, nearest_field_player,
                               think)
@@ -67,7 +68,7 @@ from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HEL
                                shot_error_sigma, shot_probability)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
-from v2engine.trace import (AerialChallengeRecord, AerialDuelRecord, AerialRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
+from v2engine.trace import (AerialChallengeRecord, AerialDuelRecord, AerialRecord, BoxAttackRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
                             DepthCoverRecord, HeaderRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord)
 from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
 
@@ -1572,6 +1573,18 @@ def _step_player(
     return replace(moved, avoid_side=avoid.side, avoid_side_until_s=avoid.side_until_s)
 
 
+def _record_box_attack(attackers: dict[str, BoxAttacker], minute: float, last: dict[str, tuple[str, ...]],
+                       records: list[BoxAttackRecord]) -> None:
+    """Trace les changements d'attaquants de surface désignés de chaque équipe (ticket v2-realisme/31b1)."""
+    for team in ("home", "away"):
+        names = tuple(n for n, _ in sorted(((n, a) for n, a in attackers.items() if a.team == team),
+                                           key=lambda e: e[1].rank))
+        if names == last.get(team, ()):
+            continue
+        last[team] = names
+        records.append(BoxAttackRecord(minute, team, names))
+
+
 def _record_pressers(defense: DefensiveRoles, players: list[PlayerState], minute: float, last: dict[str, str],
                      records: list[PressRecord]) -> None:
     """Trace les changements de presseur de chaque équipe (ticket v2-realisme/10a), lecture seule."""
@@ -1667,6 +1680,7 @@ def simulate_match(
     end_tick: int | None = None
     last_situation: dict[str, str] = {}  # dernière situation tracée par équipe
     last_presser: dict[str, str] = {}  # dernier presseur tracé par équipe (ticket v2-realisme/10a)
+    last_box: dict[str, tuple[str, ...]] = {}  # derniers attaquants de surface tracés par équipe (ticket 31b1)
     last_exit: dict[str, tuple[str, bool, bool, bool]] = {}  # dernier état tracé de chaque central (ticket v2-realisme/10b)
     last_depth: dict[str, str] = {}  # dernier couvreur de la profondeur tracé, par équipe (ticket v2-realisme/10c)
     late = LateSetPiece()
@@ -1725,6 +1739,9 @@ def simulate_match(
             if last_depth.get(team, "") != cover:
                 last_depth[team] = cover
                 trace.depth_covers.append(DepthCoverRecord(minute, team, cover))
+        # attaque de la surface : désignés de chaque équipe quand un coéquipier peut centrer (ticket v2-realisme/31b1)
+        ball.box_attack = select_box_attackers(ball, players, i * tick_seconds)
+        _record_box_attack(ball.box_attack, minute, last_box, trace.box_attacks)
         played = played_minute(minute, trace.second_half_start_minute, half_tick * tick_seconds / 60.0)
         players = [_step_player(p, ball, tick_seconds, minute, players, runs, intentions, situations, bloc, defense,
                                 transition, played_minute=played, scanning=p.name in scanning) for p in players]

@@ -107,6 +107,15 @@ class PressRecord:
 
 
 @dataclass(frozen=True)
+class BoxAttackRecord:
+    """Changement des attaquants de surface désignés d'une équipe (ticket v2-realisme/31b1), trace seulement : joueurs
+    dans l'ordre de leur rang (vide : fin du déclenchement). Une désignation court jusqu'au changement suivant."""
+    minute: float
+    team: str
+    players: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class LineExitRecord:
     """Changement d'état d'un défenseur central (ticket v2-realisme/10b), trace seulement : `exit` vrai quand il presse,
     marque ou couvre (`role`) à plus de 10 m de sa place de référence sans ballon sans être plus près de son but
@@ -421,6 +430,7 @@ class MatchTrace:
     goals: list[GoalEvent] = field(default_factory=list)
     decisions: list[DecisionRecord] = field(default_factory=list)
     situations: list[SituationRecord] = field(default_factory=list)
+    box_attacks: list[BoxAttackRecord] = field(default_factory=list)  # attaquants de surface (ticket v2-realisme/31b1)
     pressers: list[PressRecord] = field(default_factory=list)  # changements de presseur (ticket v2-realisme/10a)
     line_exits: list[LineExitRecord] = field(default_factory=list)  # sorties des centraux (ticket v2-realisme/10b)
     depth_covers: list[DepthCoverRecord] = field(default_factory=list)  # couverture de la profondeur (v2-realisme/10c)
