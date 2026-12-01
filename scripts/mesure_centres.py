@@ -108,6 +108,7 @@ class CrossProbe:
         self.approach_holder: str | None = None
         self.episode: dict | None = None
         self.pending_cross: tuple[str, float] | None = None
+        self.cross_side = 1.0  # côté du centreur au départ du dernier centre (zones à l'arrivée, ticket 31d)
         self.crosses: list[tuple[str, float]] = []
         self.players: list = []
 
@@ -143,6 +144,7 @@ class CrossProbe:
                 self.count["centres joués"] += 1
                 self.count[f"centres joués : {passer.team}"] += 1
                 self.pending_cross = (passer.team, self.now)
+                self.cross_side = 1.0 if passer.position.y >= PITCH_WIDTH_M / 2.0 else -1.0
                 self.crosses.append((passer.team, self.now))
                 self._snapshot("au départ du centre", passer, self.players)
                 if self.episode is not None and self.episode["holder"] == passer.name:
@@ -189,6 +191,7 @@ class CrossProbe:
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder is not None else None
         if self.pending_cross is not None and holder is not None:  # premier contrôle après le centre
             team, _ = self.pending_cross
+            self._arrival(team, players)
             self.count["centres réussis"] += holder.team == team
             self.pending_cross = None
         zone = holder is not None and holder.poste != "GK" and in_zone(holder)
@@ -309,11 +312,24 @@ class CrossProbe:
                 self.add(f"{moment} : écart à la ligne, attaquant en appel (m)", gap)
             if role == "attaque de la surface":
                 self.add(f"{moment} : écart à la ligne, attaquant de surface (m)", gap)
+                # arrive-t-il lancé (ticket v2-realisme/31d) : sa vitesse à cet instant
+                self.add(f"{moment} : vitesse, attaquant de surface (m/s)", p.velocity.length())
             state = "au-delà de la ligne" if gap < 0.0 else \
                 "bloqué à la ligne (en appel, 2 m ou moins)" if calling and gap <= BLOCKED_GAP_M else \
                 "en jeu, à 2 m ou moins" if gap <= BLOCKED_GAP_M else "en jeu, en retrait"
             self.count[f"{moment} : attaquant {state}"] += 1
             self.count[f"{moment} : attaquant, rôle {role}"] += 1
+
+    def _arrival(self, team: str, players) -> None:
+        """À l'arrivée du centre (premier contrôle, ticket v2-realisme/31d, réserve A1 de l'expert) : zones de la surface
+        occupées par l'équipe du centreur et vitesse de ses attaquants de surface."""
+        mates = [p for p in players if p.team == team and p.poste != "GK"]
+        occupied = sum(any(p.position.distance_to(zone_spot(team, z, self.cross_side)) <= ZONE_REACHED_M for p in mates)
+                       for z in (NEAR_POST, FAR_POST, PENALTY_SPOT, CUT_BACK))
+        self.add("à l'arrivée du centre : zones occupées", occupied)
+        for p in mates:
+            if self.roles.get(p.name) == "attaque de la surface":
+                self.add("à l'arrivée du centre : vitesse, attaquant de surface (m/s)", p.velocity.length())
 
     def _close(self, outcome: str) -> None:
         self.count[f"issue : {outcome}"] += 1

@@ -31,6 +31,21 @@ deux poteaux) ; milieu : point de penalty, retrait, second
 poteau, premier poteau ; il prend la première zone libre. La cible reste ramenée à la ligne du hors-jeu pour qui la
 respecte, tant que le centre n'est pas parti (31b1).
 
+Appels nourris par les attributs (ticket v2-realisme/31d ; option A du propriétaire du 24/11/2026 ; constantes proposées
+par Claude, validées par délégation du propriétaire ; chiffres réels non trouvés), chacun dans son rôle existant (règle R1) :
+- lire que le centre devient probable (Anticipation) : le désigné part après son délai de réaction (`reaction_delay_s`),
+  qui remplace pour ce rôle le délai d'appel d'Off the Ball ;
+- moment, zone et intensité de l'appel (Off the Ball), deux tirages à la désignation (flux DECISION) : il règle sa course
+  (`timing_probability`) : tant que le centre n'arrive pas (centreur qui conduit encore vers la zone de centre), il
+  attend `STAGING_M` en retrait de sa zone, puis l'attaque lancé dès que le ballon est dans la zone (même pendant la
+  réception) ou part vers un receveur qui l'y recevra, à l'intensité de l'appel dans la profondeur ; sinon il y va
+  tout de suite et l'attend ; il lit la zone libre (`zone_read_probability`) : parmi les zones encore libres, celle dont
+  le défenseur de champ le plus proche est le plus loin, au lieu de la zone par défaut de son poste ;
+- reprise après un effort (Work Rate) : un joueur déjà désigné dans les `REPEAT_WINDOW_S` dernières secondes (centre
+  qui ne part pas, porteur qui revient) repart avec la chance `repeat_probability`, un tirage par déclenchement ; s'il
+  ne repart pas, il est écarté de ce déclenchement et le suivant dans l'ordre prend sa place (le nombre est gardé) ;
+  l'intensité de l'appel n'en dépend pas.
+
 Garde derrière le ballon (ticket v2-realisme/31e ; constantes proposées par Claude, validées par délégation du
 propriétaire le 30/11/2026 ; chiffres réels non trouvés, repère d'expertise : deux défenseurs centraux et un milieu
 défensif restent derrière une attaque de la surface) : tant que le déclenchement dure, l'équipe désigne aussi, sans
@@ -52,10 +67,12 @@ from dataclasses import dataclass
 
 from ligue1sim.pitch_geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M
 from v2engine.anticipation import receiving_point
+from v2engine.attributes import success_probability
+from v2engine.condition import effective_rating
 from v2engine.ball_state import BallState
 from v2engine.decision import CROSS_ZONE_DEPTH_M, in_cross_zone
 from v2engine.defense import BOX_ZONES, leave_probability
-from v2engine.flux import DEFENSE
+from v2engine.flux import DECISION, DEFENSE
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 from v2engine.off_ball import player_call_delay_s
@@ -72,6 +89,12 @@ ZONE_PREFERENCES = {0: (NEAR_POST, PENALTY_SPOT, FAR_POST, CUT_BACK), 1: (FAR_PO
                     2: (FAR_POST, PENALTY_SPOT, NEAR_POST, CUT_BACK), 3: (PENALTY_SPOT, CUT_BACK, FAR_POST, NEAR_POST),
                     4: (PENALTY_SPOT, CUT_BACK, FAR_POST, NEAR_POST)}  # rang de priorité (`_priority`) -> zones
 ZONE_REACHED_M = 3.0  # zone occupée : un attaquant à 3 m ou moins de son point (mesure)
+# Attributs (ticket 31d) : (valeur à la note 62, amplitude, min, max) de `success_probability` ; repères 11 / 55 / 99
+_BOX_TIMING = (0.55, 0.35, 0.2, 0.9)  # Off the Ball : règle sa course pour arriver lancé (11 -> 0,2 ; 99 -> 0,9)
+_BOX_ZONE_READ = (0.5, 0.35, 0.15, 0.85)  # Off the Ball : lit la zone libre (11 -> 0,15 ; 99 -> 0,85)
+_BOX_REPEAT = (0.75, 0.25, 0.5, 0.95)  # Work Rate : repart après une course déjà faite (11 -> 0,5 ; 99 -> 0,95)
+STAGING_M = 6.0  # attente en retrait de sa zone, vers son propre but, tant que le centre n'arrive pas
+REPEAT_WINDOW_S = 10.0  # une désignation de moins de 10 s compte comme une course déjà faite
 
 GUARD_DEFENDERS = 2  # garde derrière le ballon (ticket 31e) : deux défenseurs et un milieu
 GUARD_MIDFIELDERS = 1
@@ -96,6 +119,8 @@ class BoxAttacker:
     rank: int
     was_caller: bool = False
     zone: str = PENALTY_SPOT  # zone de course (ticket 31c)
+    timed: bool = False  # il règle sa course pour arriver lancé (Off the Ball, ticket 31d)
+    launched: bool = False  # le centre est arrivé une fois depuis sa désignation : il reste lancé (réserve A1 du 31d)
 
 
 @dataclass(frozen=True)
@@ -115,6 +140,59 @@ class BoxTrigger:
     last_s: float
     count: int
     side: float = 1.0
+    repeats: dict[str, bool] | None = None  # tirage de reprise de chaque joueur déjà désigné (Work Rate, ticket 31d)
+
+
+def _curve(note: float, curve: tuple[float, float, float, float]) -> float:
+    baseline, amplitude, low, high = curve
+    return success_probability(note, baseline=baseline, amplitude=amplitude, min_prob=low, max_prob=high)
+
+
+def timing_probability(off_the_ball: float) -> float:
+    """Chance de régler sa course pour arriver lancé au départ du centre (Off the Ball, ticket 31d)."""
+    return _curve(off_the_ball, _BOX_TIMING)
+
+
+def zone_read_probability(off_the_ball: float) -> float:
+    """Chance de choisir la zone libre plutôt que la zone par défaut de son poste (Off the Ball, ticket 31d)."""
+    return _curve(off_the_ball, _BOX_ZONE_READ)
+
+
+def repeat_probability(work_rate: float) -> float:
+    """Chance de repartir dans la surface après une course déjà faite (Work Rate, ticket 31d)."""
+    return _curve(work_rate, _BOX_REPEAT)
+
+
+def cross_coming(team: str, ball: BallState, players: list[PlayerState]) -> bool:
+    """Le centre arrive-t-il (ticket 31d) : un coéquipier a le ballon dans la zone de centre, même pendant sa réception,
+    ou une passe de son équipe part vers un receveur qui la recevra dans la zone ? (Pas pendant une simple conduite vers
+    la zone : c'est là que le coureur qui règle sa course attend.)"""
+    goal = Vec2(OPPONENT_GOAL_X[team], PITCH_WIDTH_M / 2.0)
+    if ball.holder is not None:
+        holder = next((p for p in players if p.name == ball.holder), None)
+        return holder is not None and holder.team == team and holder.poste != "GK" \
+            and in_cross_zone(holder.position, goal)
+    return _crosser_point(team, ball, players) is not None
+
+
+def staging_spot(team: str, spot: Vec2) -> Vec2:
+    """Point d'attente, `STAGING_M` en retrait de la zone, vers son propre but (ticket 31d)."""
+    return Vec2(spot.x - STAGING_M if team == "home" else spot.x + STAGING_M, spot.y)
+
+
+def _free_zone(team: str, side: float, free: list[str], players: list[PlayerState]) -> str:
+    """Parmi les zones libres, celle dont le défenseur de champ adverse le plus proche est le plus loin (ticket 31d)."""
+    rivals = [p.position for p in players if p.team != team and p.poste != "GK"]
+
+    def room(zone: str) -> float:
+        spot = zone_spot(team, zone, side)
+        return min((spot.distance_to(r) for r in rivals), default=math.inf)
+    return max(free, key=lambda z: (room(z), -free.index(z)))
+
+
+def self_team(players: list[PlayerState], name: str) -> str | None:
+    """Équipe du joueur `name`, ou None."""
+    return next((p.team for p in players if p.name == name), None)
 
 
 def depth(team: str, position: Vec2) -> float:
@@ -216,7 +294,9 @@ def _priority(p: PlayerState, team: str, ball: BallState, kept: bool = False) ->
 
 
 def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: float) -> dict[str, BoxAttacker]:
-    """Désignés de chaque équipe (par nom) à `now_s` ; met à jour `ball.box_triggers`. Sans tirage."""
+    """Désignés de chaque équipe (par nom) à `now_s` ; met à jour `ball.box_triggers`. Sélection sans tirage ; tirages
+    d'Off the Ball (zone libre, réglage de la course) à chaque nouvelle désignation et de Work Rate (reprise après une
+    course déjà faite) une fois par joueur et par déclenchement (ticket 31d)."""
     from v2engine.cerveau import (
         CALLER_MEMORY_S,  # import local : `cerveau` importe ce module
     )
@@ -246,6 +326,11 @@ def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: flo
         elif trigger is None or now_s - trigger.last_s > HOLD_S:
             ball.box_triggers.pop(team, None)
             continue
+        # le centre arrive (ticket 31d) : verrou des coureurs qui règlent leur course, jusqu'à la fin de leur désignation
+        coming = cross_coming(team, ball, players)
+        for name in (ball.holder, ball.receiver):  # qui reçoit le ballon (une remise) n'a pas « déjà couru » (A2 du 31d)
+            if name is not None and self_team(players, name) == team:
+                ball.box_runs.pop(name, None)
         candidates = []
         for p in players:
             if p.team != team or p.poste == "GK" or p.name in (ball.holder, ball.receiver) \
@@ -256,23 +341,45 @@ def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: flo
                 candidates.append((p, rank))
         kept = sorted((c for c in candidates if c[0].name in previous), key=lambda c: previous[c[0].name].rank)
         fresh = sorted((c for c in candidates if c[0].name not in previous), key=lambda c: c[1])
-        picked = (kept + fresh)[:trigger.count]
+        # reprise après une course déjà faite (Work Rate, ticket 31d) : un tirage par joueur et par déclenchement, dans
+        # l'ordre de priorité, seulement tant qu'il reste des places
+        if trigger.repeats is None:
+            trigger.repeats = {}
+        willing = []
+        for c in fresh:
+            if len(kept) + len(willing) >= trigger.count:
+                break
+            name = c[0].name
+            if now_s - ball.box_runs.get(name, -math.inf) <= REPEAT_WINDOW_S:
+                if name not in trigger.repeats:
+                    trigger.repeats[name] = DECISION.random() < repeat_probability(effective_rating(c[0], "Work Rate"))
+                if not trigger.repeats[name]:
+                    continue
+            willing.append(c)
+        picked = (kept + willing)[:trigger.count]
         taken = {previous[p.name].zone for p, _ in picked if p.name in previous}  # zones gardées (ticket 31c)
         for p, priority in picked:
             rank = sum(1 for a in chosen.values() if a.team == team)
             if p.name in previous:
                 old = previous[p.name]
-                chosen[p.name] = BoxAttacker(team, old.since_s, rank, old.was_caller, old.zone)
+                chosen[p.name] = BoxAttacker(team, old.since_s, rank, old.was_caller, old.zone, old.timed,
+                                             old.launched or coming)
             else:
                 # il appelait déjà (choisi, délai écoulé, encore récent) : il part sans nouveau délai
                 call = ball.callers.get(p.name)
                 was_caller = call is not None and now_s - call[1] <= CALLER_MEMORY_S \
                     and now_s - call[0] >= player_call_delay_s(p)
-                zone = next(z for z in ZONE_PREFERENCES[priority[0]] if z not in taken)  # première zone libre
+                free = [z for z in ZONE_PREFERENCES[priority[0]] if z not in taken]
+                off_the_ball = effective_rating(p, "Off the Ball")  # deux tirages à la désignation (ticket 31d)
+                reads = DECISION.random() < zone_read_probability(off_the_ball)
+                timed = DECISION.random() < timing_probability(off_the_ball)
+                zone = _free_zone(team, trigger.side, free, players) if reads else free[0]
                 taken.add(zone)
-                chosen[p.name] = BoxAttacker(team, now_s, rank, was_caller, zone)
+                chosen[p.name] = BoxAttacker(team, now_s, rank, was_caller, zone, timed, coming)
     for name in [n for n in ball.box_onside if n not in chosen]:  # tirage du hors-jeu : un par désignation
         del ball.box_onside[name]
+    for name in chosen:  # dernière fois désigné : course déjà faite (ticket 31d)
+        ball.box_runs[name] = now_s
     return chosen
 
 

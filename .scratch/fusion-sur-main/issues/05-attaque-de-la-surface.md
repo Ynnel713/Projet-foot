@@ -22,12 +22,12 @@
 
 **Estimation** (01/12/2026, essai d'application du code de chaque ticket sur la base `265c756` : `31a`, `31b0`, `31b2` s'appliquent sans conflit ; `31b1` en conflit dans `ball_state`, `cerveau`, `match`, `trace` et un test ; `31e` dans `ball_state`, `cerveau`, `match` ; `31c` dans `cerveau` ; `31d` dans `ball_state`, `cerveau`) : somme des sous-tickets, environ 8 h de travail effectif ; confiance moyenne. Temps machine à part (PC) : un relevé de 10 matchs, quatre séries de 50 matchs (environ 10 à 17 min chacune), un déterminisme et une suite complète par sous-ticket.
 
-**Status:** découpé (01/12/2026) en `05a` à `05e`
+**Status:** livré (01/12/2026) : `05a` à `05e` livrés, validés expert + QC
 
 ## Acceptance criteria
 
-- [ ] Sous-tickets livrés, validés expert + QC
-- [ ] Séries de 50 matchs par sous-ticket qui change le jeu, comparées aux séries livrées sur la branche (§ 82 à § 87 de `docs/INDICATEURS_V2.md` sur la branche ; sur la base, ces numéros sont déjà pris par les § 82 à § 89 du chantier : nouveaux paragraphes à partir du § 90)
-- [ ] Tickets `43*` de la base mis à jour
+- [x] Sous-tickets livrés, validés expert + QC (`05a` à `05e`, 01/12/2026)
+- [x] Séries de 50 matchs par sous-ticket qui change le jeu (PC ; `docs/INDICATEURS_V2.md` § 90 à 94), comparées aux séries livrées sur la branche (§ 82 à § 87 de `docs/INDICATEURS_V2.md` sur la branche ; sur la base, ces numéros sont déjà pris par les § 82 à § 89 du chantier : nouveaux paragraphes à partir du § 90)
+- [x] Tickets `43*` de la base mis à jour (`43a`, `43b`, `43b0` à `43b2`, `43c`, `43d`, `43e` ; `43g` repris, à faire)
 
 ## Comments
