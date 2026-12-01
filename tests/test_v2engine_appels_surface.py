@@ -197,7 +197,9 @@ def _cross_scene():
             p.position = p.home_target = Vec2(86.0, 30.0)
     scene = Scene.full(players, holder="AD", start_s=60.0)
     scene.ball.dribble = ("AD", Vec2(97.0, 6.0))
-    seed_scene(1)
+    # graine 2 (1 avant le ticket v2-realisme/43g) : le tirage de Vision du centreur sur les coureurs qui arrivent décale
+    # le flux DECISION ; à la graine 1, il joue désormais au sol vers le MOC et aucun centre ne vole (2, 4, 5, 10 : centre)
+    seed_scene(2)
     return scene
 
 

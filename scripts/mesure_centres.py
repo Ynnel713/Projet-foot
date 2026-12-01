@@ -113,6 +113,7 @@ class CrossProbe:
         self.pending_cross: tuple[str, float] | None = None
         self.cross_side = 1.0  # côté du centreur au départ du dernier centre (zones à l'arrivée, ticket 31d)
         self.crosses: list[tuple[str, float]] = []
+        self.cross_aim: tuple[str, Vec2, bool] | None = None  # receveur visé, point visé, coureur qui arrive (43g)
         self.players: list = []
 
     def add(self, key: str, value: float) -> None:
@@ -155,7 +156,11 @@ class CrossProbe:
             elif self.episode is not None and self.episode["holder"] == passer.name and "outcome" not in self.episode:
                 self.episode["outcome"] = "passe en l'air" if (len(args) > 3 and args[3]) or kwargs.get("lofted") \
                     else "passe au sol"
-            return real["pass_launch"](passer, target, *args, **kwargs)
+            launched = real["pass_launch"](passer, target, *args, **kwargs)
+            if kwargs.get("cross"):  # point visé et receveur (ticket 43g) : coureur qui arrive si visé ailleurs qu'où il est
+                real_target = next((p for p in self.players if p.name == target.name), target)
+                self.cross_aim = (target.name, launched[1], real_target.position.distance_to(target.position) > 0.5)
+            return launched
 
         match.think, match.choose_action, match.pass_launch = think, choose_action, pass_launch
         decision._pass_option = pass_option
@@ -330,6 +335,14 @@ class CrossProbe:
         occupied = sum(any(p.position.distance_to(zone_spot(team, z, self.cross_side)) <= ZONE_REACHED_M for p in mates)
                        for z in (NEAR_POST, FAR_POST, PENALTY_SPOT, CUT_BACK))
         self.add("à l'arrivée du centre : zones occupées", occupied)
+        if self.cross_aim is not None:  # réserve A1 du 43g : le receveur visé est-il à son point quand le ballon arrive ?
+            name, aim, arriving = self.cross_aim
+            target = next((p for p in players if p.name == name), None)
+            if target is not None:
+                kind = "coureur qui arrive" if arriving else "déjà dans la surface"
+                self.add(f"à l'arrivée du centre : receveur visé ({kind}), distance au point visé (m)",
+                         target.position.distance_to(aim))
+            self.cross_aim = None
         for p in mates:
             if self.roles.get(p.name) == "attaque de la surface":
                 self.add("à l'arrivée du centre : vitesse, attaquant de surface (m/s)", p.velocity.length())
@@ -420,7 +433,8 @@ def aggregate(results: list[dict]) -> dict:
         out[f"{k} : moyenne"] = sum(v) / len(v)
         if len(v) >= 4 and any(t in k for t in (" : ligne du hors-jeu", "écart à la ligne", " : avant-dernier défenseur",
                                                  " : porteur (m)", "recul de l'avant-dernier",
-                                                 "mêmes passages", "avancée du porteur")):  # distribution (31b0)
+                                                 "mêmes passages", "avancée du porteur",
+                                                 "distance au point visé")):  # distribution (31b0 ; 43g)
             q1, med, q3 = statistics.quantiles(v, n=4)
             out[f"{k} : quartiles"] = f"{q1:.1f} / {med:.1f} / {q3:.1f} (n = {len(v)})"
     for prefix in ("coéquipiers dans la surface : ", "coéquipiers à la lisière : ", "issue : "):

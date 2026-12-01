@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from v2engine import attaque_surface, cerveau
+from v2engine import attaque_surface, cerveau, decision
 from v2engine.attaque_surface import (GUARD_BEHIND_BALL_M, GUARD_CUSHION_M, BoxGuard, guard_place,
                                       select_box_attackers, select_box_guard)
 from v2engine.ball_state import BallState
@@ -136,7 +136,11 @@ def _guarded(scene: Scene) -> tuple[int, int]:
             sum(1 for p in field if p.position.x < deepest))
 
 
-def test_in_a_full_scene_the_guard_holds_and_covers_the_striker_deterministically() -> None:
+def test_in_a_full_scene_the_guard_holds_and_covers_the_striker_deterministically(monkeypatch) -> None:
+    # ticket v2-realisme/43g : le centreur ne lit pas les coureurs qui arrivent (horizon nul), pour que le déclenchement
+    # dure toute la scène (4 s) : ce test porte sur la garde, pas sur le moment du centre (centre plus tôt : scène écourtée)
+    monkeypatch.setattr(decision, "CROSS_RUNNER_HORIZON_S", 0.0)
+
     def play() -> tuple[list[tuple[int, int]], list[float], list[str]]:
         scene = Scene.full(_team(), holder="AD", start_s=60.0)
         seed_scene(7)

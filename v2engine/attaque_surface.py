@@ -76,6 +76,7 @@ from v2engine.flux import DECISION, DEFENSE
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 from v2engine.off_ball import player_call_delay_s
+from v2engine.offside import clamp_to_onside, offside_line
 from v2engine.restart import CORNER, THROW_IN
 from v2engine.roles import DEFAULT_ROLE
 
@@ -224,6 +225,25 @@ def zone_spot(team: str, zone: str, side: float) -> Vec2:
     zone_depth, offset = next((d, o) for name, d, o in BOX_ZONES if name == zone)
     x = OPPONENT_GOAL_X[team] - zone_depth if team == "home" else zone_depth
     return Vec2(x, PITCH_WIDTH_M / 2.0 + (1.0 if side >= 0.0 else -1.0) * offset)
+
+
+def reception_spots(team: str, ball: BallState, players: list[PlayerState]) -> dict[str, Vec2]:
+    """Point de réception de chaque attaquant de surface désigné de `team` (ticket v2-realisme/43g), lu par le centreur :
+    sa zone (côté du déclenchement), ramenée à la ligne du hors-jeu s'il la respecte, comme la cible de son rôle
+    (`cerveau`). Tirage « il respecte la ligne » pas encore fait (il l'est dans `cerveau`) : ramené. Aucun tirage ici."""
+    trigger = ball.box_triggers.get(team)
+    if trigger is None:
+        return {}
+    line = offside_line(team, ball.position, [p for p in players if p.team != team])
+    spots: dict[str, Vec2] = {}
+    for name, box in ball.box_attack.items():
+        if box.team != team:
+            continue
+        spot = zone_spot(team, box.zone, trigger.side)
+        if line is not None and ball.box_onside.get(name, True):
+            spot = clamp_to_onside(team, spot, line)
+        spots[name] = spot
+    return spots
 
 
 def near_box(team: str, position: Vec2) -> bool:

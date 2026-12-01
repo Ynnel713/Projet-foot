@@ -97,6 +97,22 @@ def test_zones_and_speed_at_the_cross_arrival_are_recorded() -> None:
     assert probe.values["à l'arrivée du centre : vitesse, attaquant de surface (m/s)"] == [4.0]
 
 
+def test_target_distance_to_the_aim_at_the_cross_arrival() -> None:
+    """Réserve A1 du 43g : à l'arrivée du centre, distance du receveur visé au point visé, coureur qui arrive (visé
+    ailleurs qu'où il était) ou déjà dans la surface."""
+    from scripts.mesure_centres import CrossProbe
+    from tests.scenes import player
+    probe = CrossProbe()
+    bu = player("BU", x=96.0, y=34.0, poste="BU")
+    probe.cross_aim = ("BU", Vec2(94.0, 34.0), True)
+    probe._arrival("home", [bu])
+    assert probe.values["à l'arrivée du centre : receveur visé (coureur qui arrive), distance au point visé (m)"] == [2.0]
+    assert probe.cross_aim is None  # une mesure par centre
+    probe.cross_aim = ("BU", Vec2(96.0, 37.0), False)
+    probe._arrival("home", [bu])
+    assert probe.values["à l'arrivée du centre : receveur visé (déjà dans la surface), distance au point visé (m)"] == [3.0]
+
+
 def test_first_contact_after_a_cross_is_classified() -> None:
     """Ticket v2-realisme/43f : premier contact après un centre, lu dans la trace (tête et son geste, contrôle, gardien,
     aucun contact en 4 s) ; à égalité, la tête passe avant le contrôle qui suit un amorti."""

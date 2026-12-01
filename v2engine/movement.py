@@ -130,6 +130,22 @@ def accel_tau_s(acceleration: float) -> float:
     return _lerp(acceleration, _TAU_POINTS)
 
 
+def distance_covered_m(start_speed: float, max_speed: float, tau_s: float, duration_s: float) -> float:
+    """Distance (m) parcourue en `duration_s` en ligne droite, depuis `start_speed` vers `max_speed`, selon la montée en
+    vitesse de `step` (v(t) = vmax + (v0 - vmax)·e^(-t/τ), τ selon Acceleration) intégrée : vmax·T - (vmax - v0)·τ·(1 -
+    e^(-T/τ)). Sans freinage, virage ni fatigue (ticket v2-realisme/43g, réserve A1 de l'expert)."""
+    return max_speed * duration_s - (max_speed - start_speed) * tau_s * (1.0 - math.exp(-duration_s / tau_s))
+
+
+def reach_in_m(state: PlayerState, point: Vec2, duration_s: float) -> float:
+    """Distance que `state` couvre en `duration_s` vers `point` (ticket v2-realisme/43g) : depuis sa vitesse dans cette
+    direction (nulle s'il s'en éloigne), mêmes Pace et Acceleration que `step` (`distance_covered_m`)."""
+    to_point = point - state.position
+    length = to_point.length()
+    start = max(0.0, (state.velocity.x * to_point.x + state.velocity.y * to_point.y) / length) if length > 0.0 else 0.0
+    return distance_covered_m(start, max_speed_mps(state.pace), accel_tau_s(state.acceleration), duration_s)
+
+
 def decel_max_mps2(agility: float) -> float:
     """Freinage maximal (m/s²) selon Agility (ticket v2-realisme/12a)."""
     return _lerp(agility, _DECEL_POINTS)

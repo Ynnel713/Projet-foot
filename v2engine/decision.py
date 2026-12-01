@@ -21,7 +21,7 @@ from v2engine import freinage
 from v2engine.flux import DECISION, DUEL, PERCEPTION
 from ligue1sim.pitch_geometry import PENALTY_AREA_WIDTH_M
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
-from v2engine.movement import PlayerState, max_speed_mps, turn_rate_rad_s
+from v2engine.movement import PlayerState, max_speed_mps, reach_in_m, turn_rate_rad_s
 from v2engine.off_ball import OPEN_LANE_PROBABILITY
 from v2engine.offside import is_clearly_offside, pass_margin_m, perceived_defence_line
 from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, LONG_PASS_M, control_probability,
@@ -170,6 +170,15 @@ LONG_BALL_POSTES = frozenset({"BU", "ATT", "SA", "AG", "AD", "MOC"})
 # aérien (`v2-realisme/15b`). Repères réels (cités de mémoire, à confirmer) : 20 à 25 % de centres réussis, 15 à 20
 # centres par équipe et par match. Centres variés (tendu, en retrait) : ticket 11.
 CROSS_ZONE_DEPTH_M = 35.0
+# Coureurs qui arrivent (ticket v2-realisme/43g ; constantes proposées par Claude, validées par le propriétaire le
+# 01/12/2026 ; chiffres réels non trouvés) : le centreur compte aussi comme cible un attaquant de surface désigné encore
+# hors de la surface, au point où il recevra le centre (sa zone, ramenée à la ligne du hors-jeu s'il la respecte,
+# `attaque_surface.reception_spots`), s'il peut l'atteindre en `CROSS_RUNNER_HORIZON_S` (un centre de 25 à 35 m vole
+# environ 1,5 à 2,5 s), depuis sa vitesse vers ce point, avec la montée en vitesse du moteur (Pace, Acceleration ;
+# `movement.distance_covered_m`, réserve A1 de l'expert : un coureur arrêté couvre environ 9 m en 2 s, lancé 17 m) et si le centreur lit sa course : Vision, courbe de la passe clé
+# (`key_pass_spot_probability`, 99 -> 90 %, 55 -> 50 %, 11 -> 10 %), un tirage par coureur et par décision (flux DECISION).
+# Le centre vise alors ce point, pas sa position du moment (`Action.spot`).
+CROSS_RUNNER_HORIZON_S = 2.0
 
 
 def in_cross_zone(position: Vec2, goal: Vec2) -> bool:
@@ -257,6 +266,8 @@ class Action:
     # meilleures valeurs réelles d'une passe courte (au sol) et d'une relance longue, quand une relance longue était
     # envisagée : le « pourquoi » du choix court ou long au journal des décisions (ticket v2-collectif/15a)
     short_long: tuple[float | None, float] | None = None
+    # centre vers un coureur qui arrive (ticket v2-realisme/43g) : point de réception visé ; `None` : là où est le receveur
+    spot: Vec2 | None = None
 
 
 def turn_angle_deg(facing: Vec2, direction: Vec2) -> float:
@@ -385,7 +396,8 @@ def visible_teammates(holder: PlayerState, teammates: list[PlayerState], goal: V
 def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2, keeper: PlayerState | None,
                      mode: str | None = None, planned: str | None = None,
                      seen_opponents: list[PlayerState] | None = None, one_touch: bool = False,
-                     build_up: bool = False, pressed: bool = False) -> list[Action]:
+                     build_up: bool = False, pressed: bool = False,
+                     box_runners: dict[str, Vec2] | None = None) -> list[Action]:
     """Les options du porteur avec leur valeur FACTUELLE (ticket v2-collectif/33 : danger attendu, vraies capacités),
     de la meilleure à la moins bonne : un tir à portée (`SHOOTING_RANGE_M`), une passe par coéquipier envisagé (Vision),
     une conduite par direction (`DRIBBLE_DIRECTIONS_DEG`). `mode` : choix de
@@ -397,7 +409,9 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     porteur (au contact, il la sent), les coéquipiers et le gardien restent réels. `one_touch` : le receveur juge ses
     passes sans rotation comme jouées de première (précision du geste, ticket v2-collectif/31a). `build_up` : porteur
     dans sa zone de construction, relances longues en l'air envisagées en plus (ticket v2-collectif/15a). `pressed` :
-    construction sous pressing, le porteur peut y lire un troisième homme (ticket v2-collectif/15b1)."""
+    construction sous pressing, le porteur peut y lire un troisième homme (ticket v2-collectif/15b1). `box_runners` :
+    attaquants de surface désignés de son équipe et leur point de réception (ticket v2-realisme/43g), cibles de centre
+    possibles même hors de la surface."""
     opponents = [p for p in players if p.team != holder.team]
     mates = [p for p in players if p.team == holder.team and p.name != holder.name]
     # Hors-jeu (ticket v2-collectif/23, deuxième passe du 28/10/2026) : le porteur ne sert pas un coéquipier qu'il
@@ -474,17 +488,22 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
             options.append(option)
     if not one_touch and in_cross_zone(holder.position, goal):  # centre (ticket v2-attributs-restants/01)
         for mate in mates:
-            if mate.poste == "GK" or not in_penalty_area(team, mate.position) \
-                    or is_clearly_offside(team, mate.position, holder.position, opponents, margin, seen_line):
+            if mate.poste == "GK":
                 continue
-            turn = rotation_delay_s(holder, mate.position - holder.position, PASS_FREE_CONE_DEG)
-            option = _pass_option(holder, mate, opponents, seen_full, team, mode, share, held, margin, seen_line, gene,
+            # coureur qui arrive (ticket v2-realisme/43g) : évalué et visé à son point de réception, par son double
+            spot = None if in_penalty_area(team, mate.position) else _arriving_spot(holder, mate, box_runners)
+            aimed = mate if spot is None else replace(mate, position=spot, velocity=Vec2(0.0, 0.0))
+            if not in_penalty_area(team, aimed.position) \
+                    or is_clearly_offside(team, aimed.position, holder.position, opponents, margin, seen_line):
+                continue
+            turn = rotation_delay_s(holder, aimed.position - holder.position, PASS_FREE_CONE_DEG)
+            option = _pass_option(holder, aimed, opponents, seen_full, team, mode, share, held, margin, seen_line, gene,
                                   turn, False, lofted=True, cross=True)
             if seen_opponents is not None:
-                option = replace(option, seen_value=_pass_option(holder, mate, seen_opponents, seen_full, team, mode,
+                option = replace(option, seen_value=_pass_option(holder, aimed, seen_opponents, seen_full, team, mode,
                                                                  share, held, margin, seen_line, gene, turn, False,
                                                                  lofted=True, cross=True).value)
-            options.append(option)
+            options.append(option if spot is None else replace(option, target=mate, spot=spot))
     if planned is not None and mode != CONTRE_ATTAQUE:  # sort du plan, pour la mesure (ticket 14)
         # abandonné : la cible est vue mais la ligne s'est fermée ; non vu : hors de sa Vision ou hors-jeu évident
         target = next((m for m in teammates if m.name == held), None)
@@ -493,6 +512,20 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
             else PLAN_DROPPED
         options = [replace(o, plan=state) for o in options]
     return sorted(options, key=lambda a: a.value, reverse=True)
+
+
+def _arriving_spot(holder: PlayerState, mate: PlayerState, box_runners: dict[str, Vec2] | None) -> Vec2 | None:
+    """Point de réception d'un attaquant de surface désigné encore hors de la surface (ticket v2-realisme/43g), s'il
+    l'atteint en `CROSS_RUNNER_HORIZON_S` (montée en vitesse depuis sa vitesse vers ce point) et si le centreur lit sa
+    course (Vision, un tirage) ; sinon `None`."""
+    spot = (box_runners or {}).get(mate.name)
+    if spot is None:
+        return None
+    # réserve A1 de l'expert : distance couverte en `CROSS_RUNNER_HORIZON_S` avec la montée en vitesse du moteur
+    # (`movement.step`, τ selon Acceleration), depuis sa vitesse vers son point : un coureur arrêté n'est pas un coureur lancé
+    if mate.position.distance_to(spot) > reach_in_m(mate, spot, CROSS_RUNNER_HORIZON_S):
+        return None
+    return spot if DECISION.random() < key_pass_spot_probability(effective_rating(holder, "Vision")) else None
 
 
 def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerState],
@@ -519,7 +552,7 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
             return 1.0 + THIRD_MAN_BONUS if line is not None and _from_own_goal(team, n.position.x) > line else 1.0
         best_next, nxt = max(((pass_success_probability(mate, n, opponents) * danger(n.position, team) * broken(n),
                                n.name)
-                              for n in seen_full if n is not mate
+                              for n in seen_full if n.name != mate.name  # son double compris (ticket 43g)
                               and not is_clearly_offside(team, n.position, mate.position, opponents, margin,
                                                          seen_line)),
                              key=lambda vn: vn[0], default=(0.0, None))
@@ -676,7 +709,7 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
                   felt: dict[int, float] | None = None, set_piece: bool = False,
                   seen_opponents: list[PlayerState] | None = None, one_touch: bool = False,
                   build_up: bool = False, pressed: bool = False, header: bool = False,
-                  ball_velocity: Vec2 | None = None) -> Action:
+                  ball_velocity: Vec2 | None = None, box_runners: dict[str, Vec2] | None = None) -> Action:
     """Prend l'option qu'il CROIT la meilleure (ticket 33) : valeur réelle brouillée par sa perception (Decisions,
     Composure sous pression), conduites jugées avec son Anticipation. Deux options proches font hésiter même un très
     bon joueur ; un joueur faible se trompe surtout entre options voisines. `planned` : ticket v2-collectif/14.
@@ -689,9 +722,10 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     relances longues envisagées (ticket v2-collectif/15a). `pressed` : sous pressing, troisième homme (15b1).
     `header` : contact de la tête (ticket v2-realisme/15c1), options restreintes et dégagement (`header_options`) ;
     `holder` est alors son double aux notes du geste neutres (`header_twin`) et `one_touch` vrai ; `ball_velocity` :
-    vitesse du ballon qui arrive, pour la chance de l'amortir."""
+    vitesse du ballon qui arrive, pour la chance de l'amortir. `box_runners` : coureurs de surface et leur point de
+    réception (ticket v2-realisme/43g, `evaluate_options`)."""
     options = evaluate_options(holder, players, goal, keeper, mode, planned, seen_opponents, one_touch, build_up,
-                               pressed)
+                               pressed, box_runners)
     incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     if header:
         options = header_options(holder, options, goal, mode, players, incoming)

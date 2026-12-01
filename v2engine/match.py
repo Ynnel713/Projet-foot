@@ -34,7 +34,7 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
 from v2engine.flux import ARBITRAGE, DUEL, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
-from v2engine.attaque_surface import BoxAttacker, select_box_attackers, select_box_guard
+from v2engine.attaque_surface import BoxAttacker, reception_spots, select_box_attackers, select_box_guard
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, step
 from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, nearest_field_player,
                               think)
@@ -837,10 +837,14 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         # le tireur, reste à sa vraie place ; la résolution (passe, tir, conduite) reste sur les vraies positions
         seen_opponents = memory.perceived_opponents(holder, rivals, now_s, keeper.name if keeper else None) \
             if memory is not None else None
+        # coureurs de surface qui arrivent (ticket v2-realisme/43g) : transmis seulement s'il y en a (sans eux, même appel
+        # qu'avant, que les scènes de test remplacent par des fonctions sans ce mot-clé)
+        runners = reception_spots(holder.team, ball, players)
         action = choose_action(holder, players, goal, keeper, (modes or {}).get(holder.team), planned,  # ticket 11
                                ball.felt[1], set_piece, seen_opponents, False,
                                builds_up(holder),  # zone de construction : relance longue envisagée (15a)
-                               build_up_pressed(holder, players))  # sous pressing : troisième homme (15b1)
+                               build_up_pressed(holder, players),  # sous pressing : troisième homme (15b1)
+                               **({"box_runners": runners} if runners else {}))
         if set_piece:
             r, ball.set_piece = ball.set_piece, None
             if restarts is not None:
@@ -990,7 +994,10 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         cross = getattr(action, "cross", False)  # centre, en l'air aussi (ticket v2-attributs-restants/01)
         _log(ball, now_s, PASSE, holder.team, holder.name,
              TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted else None, action.target.name)
-        ball.velocity, aim = pass_launch(holder, action.target, [p for p in players if p.team != holder.team], backheel,
+        # centre vers un coureur qui arrive (ticket v2-realisme/43g) : visé à son point de réception, pas où il est
+        spot = getattr(action, "spot", None)
+        aimed = action.target if spot is None else replace(action.target, position=spot, velocity=Vec2(0.0, 0.0))
+        ball.velocity, aim = pass_launch(holder, aimed, [p for p in players if p.team != holder.team], backheel,
                                          getattr(action, "one_touch", False), lofted,  # de première (ticket 31a)
                                          cross=cross)
         ball.pass_from = holder.position
@@ -1008,7 +1015,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             _launch_aerial(ball, holder.position.distance_to(aim if cross else action.target.position))
             # centre dans la surface : coup franc lobé (15a1) ou centre du jeu (réserve A1 du fusion-sur-main/03, décision du
             # propriétaire « Corriger au ticket 04 ») : le receveur visé garde sa tête
-            ball.set_piece_cross = (set_piece or cross) and in_penalty_area(holder.team, action.target.position)
+            ball.set_piece_cross = (set_piece or cross) and in_penalty_area(holder.team, aimed.position)
             _select_aerial(ball, players, holder, action.target.name,  # qui attaque le ballon (ticket v2-realisme/15a2)
                            CENTRE if cross else COUP_FRANC_LOBE if set_piece else RELANCE_LONGUE)
         else:
