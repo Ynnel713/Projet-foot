@@ -56,3 +56,20 @@ def test_paired_retreat_on_the_same_episodes() -> None:
     probed = play(0, duration_minutes=3.0, probe=True)
     assert "1 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m)" in probed["valeurs"]
     assert "1 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m)" in probed["valeurs"]
+
+
+def test_zones_occupied_at_the_cross_are_counted() -> None:
+    """Ticket v2-realisme/31c : zones de la surface occupées (3 m ou moins de leur point) au départ du centre."""
+    from scripts.mesure_centres import CrossProbe
+    from tests.scenes import player
+    probe = CrossProbe()
+    crosser = player("AD", x=92.0, y=6.0, poste="AD")  # côté y < 34 : premier poteau en (101, 31)
+    mates = [player("BU", x=100.0, y=31.5, poste="BU"), player("AG", x=99.0, y=39.0, poste="AG"),
+             player("MOC", x=80.0, y=34.0, poste="MOC")]
+    rivals = [player("D", "away", x=98.0, y=34.0, poste="DC"), player("E", "away", x=97.0, y=30.0, poste="DC"),
+              player("G", "away", x=104.0, y=34.0, poste="GK")]
+    probe._snapshot("au départ du centre", crosser, [crosser] + mates + rivals)
+    assert probe.count["au départ du centre : zone occupée : premier poteau"] == 1
+    assert probe.count["au départ du centre : zone occupée : second poteau"] == 1
+    assert probe.count["au départ du centre : zone occupée : point de penalty"] == 0
+    assert probe.values["au départ du centre : zones occupées"] == [2]

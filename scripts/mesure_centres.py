@@ -27,6 +27,7 @@ from ligue1sim.pitch_geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M
 from ligue1sim.season import CLUBS_PATH
 from scripts.graines_validation import check_series
 from v2engine import decision, match
+from v2engine.attaque_surface import CUT_BACK, FAR_POST, NEAR_POST, PENALTY_SPOT, ZONE_REACHED_M, zone_spot
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.offside import offside_line, progress, second_last_defender_progress
 
@@ -286,6 +287,15 @@ class CrossProbe:
         self.count[f"{moment} : ligne tenue par " + ("le ballon" if _depth(team, holder.position.x) < second_depth
                                                      else "la défense")] += 1
         self.add(f"{moment} : coéquipiers dans la surface", sum(in_penalty_area(team, p.position) for p in mates))
+        if moment == "au départ du centre":  # zones de la surface occupées (ticket v2-realisme/31c)
+            side = 1.0 if holder.position.y >= PITCH_WIDTH_M / 2.0 else -1.0
+            occupied = 0
+            for zone in (NEAR_POST, FAR_POST, PENALTY_SPOT, CUT_BACK):
+                spot = zone_spot(team, zone, side)
+                hit = any(p.position.distance_to(spot) <= ZONE_REACHED_M for p in mates)
+                self.count[f"{moment} : zone occupée : {zone}"] += hit
+                occupied += hit
+            self.add(f"{moment} : zones occupées", occupied)
         if not per_attacker:
             return
         forwards = [p for p in mates if _depth(team, p.position.x) <= FORWARD_DEPTH_M]
@@ -387,6 +397,9 @@ def aggregate(results: list[dict]) -> dict:
         for k, c in sorted(count.items()):
             if k.startswith(prefix):
                 out[f"{k} (part)"] = c / max(1, total)
+    for k, c in sorted(count.items()):  # zones de la surface occupées au départ du centre (ticket v2-realisme/31c)
+        if k.startswith("au départ du centre : zone occupée : "):
+            out[f"{k} (part des centres)"] = c / max(1, count["centres joués"])
     out["compteurs"] = dict(sorted(count.items()))
     return out
 

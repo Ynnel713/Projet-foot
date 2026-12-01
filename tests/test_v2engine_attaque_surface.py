@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from v2engine import cerveau
-from v2engine.attaque_surface import (BOX_INNER_MARGIN_M, HOLD_S, box_distance, box_target, cross_zone_distance,
+from v2engine.attaque_surface import (HOLD_S, box_distance, cross_zone_distance, zone_spot,
                                       select_box_attackers, triggered)
 from v2engine.ball_state import BallState
 from v2engine.geometry import Vec2, in_penalty_area
@@ -38,9 +38,11 @@ def test_zone_box_and_target_geometry() -> None:
     assert cross_zone_distance("home", Vec2(60.0, 6.0)) == 10.0
     assert cross_zone_distance("away", Vec2(15.0, 63.0)) == 0.0
     assert box_distance("home", Vec2(100.0, 34.0)) == 0.0
-    target = box_target("home", Vec2(80.0, 60.0))  # 2 m à l'intérieur des bords de la surface
-    assert in_penalty_area("home", target)
-    assert abs(target.x - (105.0 - 16.5 + BOX_INNER_MARGIN_M)) < 1e-9 and abs(target.y - (34.0 + 20.16 - 2.0)) < 1e-9
+    # zones de course (ticket 31c) : géométrie des zones de la défense (10f), côté du centreur
+    assert zone_spot("home", "premier poteau", -1.0) == Vec2(101.0, 31.0)
+    assert zone_spot("home", "second poteau", -1.0) == Vec2(100.0, 38.0)
+    assert zone_spot("away", "point de penalty", 1.0) == Vec2(11.0, 34.0)
+    assert zone_spot("away", "retrait", 1.0) == Vec2(13.0, 40.0)
 
 
 def test_winger_in_the_cross_zone_sends_the_striker_and_the_far_winger() -> None:
@@ -233,3 +235,98 @@ def test_in_a_full_scene_the_two_designated_players_attack_the_box_deterministic
     assert first[2] == second[2]  # mêmes empreintes à graine fixée
     assert first[0] == {"BU", "AG"}  # dans le pipeline réel : les deux désignés, et eux seuls
     assert first[1] > 3.0  # l'ailier opposé court vers la surface
+
+
+# --- Cibles de course dans la surface (ticket v2-realisme/31c) ------------------------------------------------------
+def _zones(chosen: dict, team: str = "home") -> dict[str, str]:
+    return {n: a.zone for n, a in chosen.items() if a.team == team}
+
+
+def test_each_attacker_gets_a_distinct_zone_by_poste_on_the_crosser_side() -> None:
+    from v2engine.attaque_surface import FAR_POST, NEAR_POST, PENALTY_SPOT
+    players = _team(bu_at=(92.0, 34.0), moc_at=(85.0, 30.0), defenders_in_box=1)  # surnombre : 3 désignés
+    ball = _ball()
+    chosen = select_box_attackers(ball, players, 0.0)
+    assert _zones(chosen) == {"BU": NEAR_POST, "AG": FAR_POST, "MOC": PENALTY_SPOT}
+    assert ball.box_triggers["home"].side == -1.0  # centreur côté y = 6
+    # deux attaquants axiaux : ils se partagent les poteaux ; en surnombre, l'ailier opposé prend le point de penalty
+    for in_box, expected in ((2, {"BU": NEAR_POST, "SA": FAR_POST}),
+                             (1, {"BU": NEAR_POST, "SA": FAR_POST, "AG": PENALTY_SPOT})):
+        players = [p for p in _team(defenders_in_box=in_box) if p.name != "MOC"] + [player("SA", x=88.0, y=45.0, poste="SA")]
+        for p in players:
+            if p.name == "BU":
+                p.position = Vec2(88.0, 34.0)
+        assert _zones(select_box_attackers(_ball(), players, 0.0)) == expected
+
+
+def test_zones_are_kept_while_designated_and_the_side_survives_the_cross_flight() -> None:
+    players, ball = _team(), _ball()
+    ball.box_attack = select_box_attackers(ball, players, 0.0)
+    first = _zones(ball.box_attack)
+    # centre en vol vers l'autre côté de l'axe : plus de déclenchement vrai, côté du centreur gardé (maintien de 2 s)
+    ball.holder, ball.receiver, ball.last_pass_team = None, "MOC", "home"  # centre vers un non-désigné, dans la surface
+    next(p for p in players if p.name == "MOC").position = Vec2(99.0, 42.0)
+    ball.position, ball.velocity = Vec2(96.0, 30.0), Vec2(2.0, 20.0)
+    ball.box_attack = select_box_attackers(ball, players, 0.5)
+    assert _zones(ball.box_attack) == first and ball.box_triggers["home"].side == -1.0
+
+
+def test_the_run_targets_the_zone_and_stops_at_the_line_while_the_cross_has_not_left(monkeypatch) -> None:
+    from v2engine.attaque_surface import zone_spot
+    players, ball = _team(), _ball()
+    ball.box_attack = select_box_attackers(ball, players, 0.0)
+    monkeypatch.setattr(cerveau, "respects_the_line", lambda p: True)
+    for name in ("BU", "AG"):
+        p = next(q for q in players if q.name == name)
+        intention = cerveau.decide(p, cerveau.ATTAQUE_SURFACE, ball, cerveau.perceive(p, ball, players), players, 1.0,
+                                   {}, DERNIER_TIERS)
+        line = cerveau.offside_line("home", ball.position, [q for q in players if q.team == "away"])
+        spot = zone_spot("home", ball.box_attack[name].zone, -1.0)
+        assert intention.target == cerveau.clamp_to_onside("home", spot, line)
+        assert ball.box_attack[name].zone in intention.reason
+
+
+def test_in_a_full_scene_three_attackers_reach_three_distinct_zones_onside() -> None:
+    from v2engine.attaque_surface import ZONE_REACHED_M, zone_spot
+
+    def play():
+        players = _team(bu_at=(90.0, 34.0), moc_at=(84.0, 30.0), defenders_in_box=1)
+        scene = Scene.full(players, holder="AD", start_s=60.0)
+        scene.ball.next_decision_s = 62.5  # le centreur garde le ballon 2,5 s (tête levée, il attend ses appels)
+        seed_scene(7)
+        offside: list[str] = []
+
+        def watch(s: Scene) -> bool:  # tant que le porteur n'a pas joué (le hors-jeu se juge au départ du ballon)
+            if s.ball.holder != "AD":
+                return False
+            line = cerveau.offside_line("home", s.ball.position, [p for p in s.players if p.team == "away"])
+            for name in s.ball.box_attack:
+                p = s.get(name)
+                if line is not None and s.ball.box_onside.get(name) and p.position.x > line + 0.05:
+                    offside.append(name)
+            return False
+
+        seen: dict = {}
+
+        def follow(s: Scene) -> bool:  # dernier état connu de l'attaque de la surface, et distance de chacun à sa zone
+            watch(s)
+            trigger = s.ball.box_triggers.get("home")
+            if trigger is not None and s.ball.box_attack:
+                zones = _zones(s.ball.box_attack)
+                seen.setdefault("zones", zones)  # à la désignation
+                gaps = {n: s.get(n).position.distance_to(zone_spot("home", z, trigger.side)) for n, z in zones.items()}
+                seen.setdefault("start", gaps)
+                best = seen.setdefault("best", {})
+                best.update({n: min(g, best.get(n, g)) for n, g in gaps.items()})
+            return False
+
+        run(scene, 3.0, follow)
+        progress = {n: seen["start"][n] - g for n, g in seen["best"].items()}
+        return seen["zones"], progress, offside, scene.log
+
+    first, second = play(), play()
+    assert first[3] == second[3]  # mêmes empreintes à graine fixée
+    zones, progress, offside, _ = first
+    assert sorted(zones.values()) == ["point de penalty", "premier poteau", "second poteau"]  # jamais deux sur une zone
+    assert set(progress) == {"BU", "AG", "MOC"} and all(gain > ZONE_REACHED_M for gain in progress.values())
+    assert not offside  # qui respecte la ligne ne la dépasse pas tant que le centre n'est pas parti
