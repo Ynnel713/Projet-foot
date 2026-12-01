@@ -25,6 +25,7 @@ dans `match`). Aucun `hash()`, aucune horloge : seul tirage, le gagnant, sur le 
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from v2engine.condition import effective_rating
@@ -66,18 +67,21 @@ def win_probability(a: PlayerState, b: PlayerState) -> float:
     return min(DUEL_MAX, max(DUEL_MIN, 1.0 / (1.0 + math.exp(-gap / DUEL_SCALE_M))))
 
 
-def rival(player: PlayerState, players: list[PlayerState], z: float, excluded) -> PlayerState | None:
+def rival(player: PlayerState, players: list[PlayerState], z: float, excluded,
+          reaches: Callable[[PlayerState], bool] | None = None) -> PlayerState | None:
     """Adversaire qui dispute à `player` le ballon dont le bas est à `z` mètres : joueur de champ adverse à moins de
-    `DUEL_RADIUS_M`, dont le plafond (`portee.player_ceiling_m`, tête en saut) atteint lui aussi cette hauteur et que
-    `excluded(p)` n'écarte pas (déséquilibré, écarté de l'action, contrôle raté, hors-jeu à la passe) ; le plus proche,
-    puis par nom. Aucun duel pour un gardien dans sa surface (ballon à la main) : sa sortie aérienne est le ticket
-    v2-attributs-restants/03a."""
+    `DUEL_RADIUS_M`, qui atteint lui aussi le ballon et que `excluded(p)` n'écarte pas (déséquilibré, écarté de
+    l'action, contrôle raté, hors-jeu à la passe) ; le plus proche, puis par nom. Il atteint le ballon si `reaches(p)`
+    (ticket `fusion-sur-main/04b3` : le match juge chacun à son propre instant d'atteinte pendant le pas) ; sans
+    `reaches`, si son plafond (`portee.player_ceiling_m`, tête en saut) atteint `z`. Aucun duel pour un gardien dans
+    sa surface (ballon à la main) : sa sortie aérienne est le ticket v2-attributs-restants/03a."""
     if uses_hands(player):
         return None
+    can_reach = reaches if reaches is not None else (lambda p: player_ceiling_m(p) >= z)
     candidates = [p for p in players
                   if p.team != player.team and p.poste != "GK"
                   and p.position.distance_to(player.position) <= DUEL_RADIUS_M
-                  and player_ceiling_m(p) >= z and not excluded(p)]
+                  and not excluded(p) and can_reach(p)]
     if not candidates:
         return None
     return min(candidates, key=lambda p: (p.position.distance_to(player.position), p.name))
@@ -150,16 +154,19 @@ def challenge(a: PlayerState, b: PlayerState) -> AerialChallenge:
     return AerialChallenge(situation, a, b) if a_pushes else AerialChallenge(situation, b, a)
 
 
-def under(jumper: PlayerState, players: list[PlayerState], z: float, excluded) -> PlayerState | None:
-    """Adversaire qui reste sous `jumper` (bascule) : joueur de champ adverse à moins de `DUEL_RADIUS_M`, dont le
-    plafond (`portee.player_ceiling_m`) n'atteint pas le ballon à `z` mètres et que `excluded(p)` n'écarte pas ;
-    seulement si `jumper` a sauté et ne joue pas à la main ; le plus proche, puis par nom."""
+def under(jumper: PlayerState, players: list[PlayerState], z: float, excluded,
+          reaches: Callable[[PlayerState], bool] | None = None) -> PlayerState | None:
+    """Adversaire qui reste sous `jumper` (bascule) : joueur de champ adverse à moins de `DUEL_RADIUS_M`, qui n'atteint
+    pas le ballon (même règle que `rival` : `reaches(p)` faux, ou sans `reaches`, plafond sous `z`) et que
+    `excluded(p)` n'écarte pas ; seulement si `jumper` a sauté et ne joue pas à la main ; le plus proche, puis par
+    nom."""
     if uses_hands(jumper) or not jumped(jumper, z):
         return None
+    can_reach = reaches if reaches is not None else (lambda p: player_ceiling_m(p) >= z)
     candidates = [p for p in players
                   if p.team != jumper.team and p.poste != "GK"
                   and p.position.distance_to(jumper.position) <= DUEL_RADIUS_M
-                  and player_ceiling_m(p) < z and not excluded(p)]
+                  and not excluded(p) and not can_reach(p)]
     if not candidates:
         return None
     return min(candidates, key=lambda p: (p.position.distance_to(jumper.position), p.name))

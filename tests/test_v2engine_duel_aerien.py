@@ -12,13 +12,14 @@ import pytest
 from v2engine import duel_aerien
 from v2engine.ball_state import BallState
 from v2engine.duel import after_contact_delay_s, contact_share
-from v2engine.duel_aerien import (DUEL_MAX, DUEL_MIN, DUEL_RADIUS_M, DUEL_SCALE_M, LANDING_S, PLACEMENT_M, RUN_UP_MPS,
+from v2engine.duel_aerien import (BASCULE, DUEL_MAX, DUEL_MIN, DUEL_RADIUS_M, DUEL_SCALE_M, LANDING_S, PLACEMENT_M,
+                                  RUN_UP_MPS, SIDE, under,
                                   STANDING_JUMP_SHARE, effective_height_m, rival, win_probability)
 from v2engine.geometry import Vec2
 from v2engine.match import _step_ball
 from v2engine.movement import PlayerState
 from v2engine.portee import player_ceiling_m, player_jump_m
-from v2engine.trace import AerialDuelRecord
+from v2engine.trace import AerialChallengeRecord, AerialDuelRecord
 from tests.scenes import seed_scene
 
 RUN = Vec2(5.0, 0.0)
@@ -159,3 +160,55 @@ def test_record_and_determinism() -> None:
     assert {a.winner, a.loser} == {"Grand", "Petit"} and a.first in ("Grand", "Petit")
     assert (a.winner_height_m, a.loser_height_m) in ((1.95, 1.70), (1.70, 1.95))
     assert a.ball_z_m == pytest.approx(2.1, abs=0.1) and 0.10 <= a.probability <= 0.90
+
+
+def _descending(home: PlayerState, away: PlayerState, seed: int) -> tuple[BallState, list[AerialDuelRecord],
+                                                                         list[AerialChallengeRecord]]:
+    """Un pas de 0,1 s : ballon qui descend à 3 m/s, au plafond du grand quand il arrive sur les deux joueurs collés
+    (0,6 m l'un de l'autre, ticket fusion-sur-main/04b3)."""
+    players = [replace(home, position=Vec2(50.0, 33.7)), replace(away, position=Vec2(50.0, 34.3))]
+    ball = _ball(player_ceiling_m(home) + 0.02)
+    ball.vz = -3.0
+    duels, challenges = [], []
+    seed_scene(seed)
+    _step_ball(ball, 0.1, players, 10.0, aerial_duels=duels, aerial_challenges=challenges)
+    return ball, duels, challenges
+
+
+def test_scene_the_shorter_defender_contests_at_his_own_reach_instant() -> None:
+    """Ticket fusion-sur-main/04b3 (réserve A2 de l'expert au 04b1) : le grand attaquant touche le premier un ballon qui
+    descend ; le défenseur plus petit collé à lui l'atteint un rien plus bas pendant le même pas : il le dispute, en
+    contact épaule contre épaule (pas une bascule), et en gagne environ 30 % (courbe validée, 15 cm d'écart)."""
+    attacker, defender = _p("Attaquant", "home", 1.95), _p("Defenseur", "away", 1.80)
+    assert player_ceiling_m(defender) < player_ceiling_m(attacker) + 0.02  # au contact du grand, hors de sa portée
+    won, n = 0, 400
+    for seed in range(n):
+        ball, duels, challenges = _descending(attacker, defender, seed)
+        [duel] = duels
+        assert duel.first == "Attaquant" and ball.last_toucher == duel.winner
+        assert [c.situation for c in challenges] == [SIDE]
+        won += duel.winner == "Defenseur"
+    assert won / n == pytest.approx(win_probability(defender, attacker), abs=0.05)
+    assert win_probability(defender, attacker) == pytest.approx(0.30, abs=0.01)
+
+
+def test_a_ball_that_stays_above_him_during_the_step_is_still_a_bascule() -> None:
+    """Le défenseur n'atteint pas le ballon à son propre instant (ballon qui ne descend pas assez pendant le pas) :
+    pas de duel, bascule comme avant (04b2)."""
+    attacker, defender = _p("Attaquant", "home", 1.85, jumping=99), _p("Defenseur", "away", 1.60, jumping=1)
+    players = [replace(attacker, position=Vec2(50.0, 33.8)), replace(defender, position=Vec2(50.0, 34.4))]
+    ball = _ball(player_ceiling_m(defender) + 0.06)  # chute de 0,05 m sur le pas : il reste au-dessus de lui
+    duels, challenges = [], []
+    seed_scene(3)
+    _step_ball(ball, 0.1, players, 10.0, aerial_duels=duels, aerial_challenges=challenges)
+    assert duels == [] and [c.situation for c in challenges] == [BASCULE]
+
+
+def test_reaches_replaces_the_height_test_in_rival_and_under() -> None:
+    tall, short = _p("Grand", "home", 1.95), _p("Petit", "away", 1.70)
+    z = player_ceiling_m(short) + 0.01  # trop haut pour lui à cette hauteur
+    assert rival(tall, [tall, short], z, lambda p: False) is None
+    assert rival(tall, [tall, short], z, lambda p: False, lambda p: True) is short  # il l'atteint à son instant
+    assert under(tall, [tall, short], z, lambda p: False, lambda p: True) is None
+    assert under(tall, [tall, short], z, lambda p: False, lambda p: False) is short
+    assert rival(tall, [tall, short], 2.1, lambda p: False, lambda p: False) is None

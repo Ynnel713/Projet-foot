@@ -54,7 +54,7 @@ from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minu
 from v2engine.roles import role_of
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine import freinage, hauteur, portee
-from v2engine.duel_aerien import BASCULE, AerialChallenge, AerialDuelResult, LANDING_S, jumped
+from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
 from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial_rival, under as aerial_under
@@ -1162,8 +1162,11 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         duel = None
         if airborne and band == portee.TETE:  # duel aérien loyal (15b1, report 04b1), ses fautes (15b2, report 04b2)
             excluded = lambda p: _cannot_contest(p, ball, now_s)  # noqa: E731
-            contester = aerial_rival(player, players, z_contact, excluded)
-            beneath = aerial_under(player, players, z_contact, excluded) if contester is None else None
+            # chacun à son propre instant d'atteinte (ticket fusion-sur-main/04b3, réserve A2 de l'expert au 04b1)
+            reaches = lambda p, t=contact_s: _reaches_after(p, start, ball.position, dt, z0, vz0, t,
+                                                            height.first_contact_s)
+            contester = aerial_rival(player, players, z_contact, excluded, reaches)
+            beneath = aerial_under(player, players, z_contact, excluded, reaches) if contester is None else None
             if contester is not None or beneath is not None:
                 contact = (aerial_challenge(player, contester) if contester is not None
                            else AerialChallenge(BASCULE, beneath, player))
@@ -1323,6 +1326,24 @@ def _reach_instant(z0: float, vz0: float, ceiling: float, t_in: float, t_out: fl
     if ground_s is not None and t_in >= ground_s:
         return None
     return portee.first_reachable_s(z0, vz0, ceiling, t_in, t_out if ground_s is None else min(t_out, ground_s))
+
+
+def _reaches_after(rival: PlayerState, start: Vec2, end: Vec2, dt: float, z0: float, vz0: float, contact_s: float,
+                   ground_s: float | None) -> bool:
+    """L'adversaire `rival` atteint-il le ballon en vol à son propre instant (ticket fusion-sur-main/04b3, réserve A2
+    de l'expert au 04b1) : entre le contact du premier atteint (`contact_s`) et la fin du pas, tant que le ballon est
+    à `DUEL_RADIUS_M` ou moins de lui (mouvement relatif, comme `_contacts`), le bas du ballon passe-t-il sous son
+    plafond (`portee.player_ceiling_m`, tête en saut) ? Même calcul d'instant que le premier atteint
+    (`_reach_instant`), sans constante nouvelle. Un défenseur plus petit collé à un grand qui touche le premier un
+    ballon qui descend le dispute ainsi un rien plus bas, au lieu de rester dessous."""
+    near = _contacts(start, end, dt, [rival], None, DUEL_RADIUS_M)
+    if not near:
+        return False
+    t_in = max(contact_s, near[0][0] * dt)
+    t_out = _exit_share(start, end, dt, rival, DUEL_RADIUS_M) * dt
+    if t_in > t_out:
+        return False
+    return _reach_instant(z0, vz0, portee.player_ceiling_m(rival), t_in, t_out, ground_s) is not None
 
 
 def _contact_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool) -> float:
