@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from v2engine.geometry import Vec2
 
 if TYPE_CHECKING:
-    from v2engine.attaque_surface import BoxAttacker, BoxTrigger
+    from v2engine.attaque_surface import BoxAttacker, BoxGuard, BoxTrigger
     from v2engine.jeu_aerien import AerialAttacker
     from v2engine.restart import Restart
     from v2engine.trace import EventLog, FoulEvent
@@ -133,6 +133,9 @@ class BallState:
     box_triggers: dict[str, BoxTrigger] = field(default_factory=dict)
     box_onside: dict[str, bool] = field(default_factory=dict)
     box_restart_taker: str | None = None  # tireur d'une touche ou d'un corner, tant qu'il garde le ballon (31b1)
+    # Garde derrière le ballon pendant l'attaque de la surface (ticket v2-realisme/31e), par nom, posée à chaque pas par
+    # `attaque_surface.select_box_guard`.
+    box_guard: dict[str, BoxGuard] = field(default_factory=dict)
     # Journal des événements du match (ticket v2-realisme/19b) : None hors match tracé (scènes de test qui n'en ont pas besoin).
     log: EventLog | None = None
 

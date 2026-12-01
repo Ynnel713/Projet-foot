@@ -600,6 +600,7 @@ class Collector:
         self.call_episodes: Counter = Counter()  # épisodes APPEL (rôle APPEL après un autre rôle), par joueur
         self.call_state: dict[str, tuple[str, float, tuple]] = {}  # joueur -> (APPEL / TENIR, depuis, possession)
         self.box_attack_since: dict[str, float] = {}  # joueur -> début de son rôle « attaque de la surface » (31b2)
+        self.last_cross: dict[str, float] = {}  # équipe -> instant de son dernier centre (ticket v2-realisme/31e)
         self.possession_switches: Counter = Counter()  # passages APPEL <-> TENIR dans une même possession, par joueur
         self.max_callers: dict[str, int] = {}  # situation -> plus d'appelants simultanés d'une équipe en possession
         self.place_acc: dict[tuple[str, str], list[float]] = {}  # (joueur, phase) -> [échantillons, profondeur, côté]
@@ -651,6 +652,8 @@ class Collector:
         deep = is_deep_pass(passer.team, target.position, self.players)
         self.count["passes en profondeur"] += deep
         self.count["centres"] += cross  # ticket v2-attributs-restants/01
+        if cross:
+            self.last_cross[passer.team] = self.now  # contres encaissés après un centre (ticket v2-realisme/31e)
         self.pending_pass = (passer.team, target.name, length, deep, cross)
         self._line_at_pass(passer)
         self.team_passes += 1
@@ -685,6 +688,10 @@ class Collector:
         if last is not None and last[1] == shooter.team and now_s - last[0] <= COUNTER_WINDOW_S:
             camp = "camp adverse" if progress(shooter.team, last[3].x) > PITCH_LENGTH_M / 2.0 else "propre camp"
             self.count["tirs de contre, récupération " + camp] += 1
+        # ticket v2-realisme/31e : tir de l'équipe qui vient de subir un centre, dans les 15 s
+        crossed = self.last_cross.get("away" if shooter.team == "home" else "home")
+        self.count["tirs encaissés dans les 15 s après un centre"] += (
+            crossed is not None and 0.0 <= now_s - crossed <= COUNTER_WINDOW_S)
 
     def on_shot_context(self, shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponents) -> None:
         """Au tir (ticket v2-realisme/03b) : chance du tir (`shot_probability`) et position du gardien adverse, à l'écart de la
@@ -1556,6 +1563,14 @@ class Collector:
             # but marqué moins de 15 s après un renoncement au tacle (tacle évité par 11h) subi par l'équipe qui marque (11h)
             self.count["buts encaissés dans les 15 s après un renoncement"] += (
                 now_s - self.renounced_by.get(scoring_team, -1e9) <= 15.0)
+            # ticket v2-realisme/31e (réserve A3 de l'expert au 31b2) : but en transition, 15 s ou moins après que
+            # l'équipe qui marque a récupéré le ballon ; et but de l'équipe qui vient de subir un centre
+            last = self.recoveries[-1] if self.recoveries else None
+            self.count["buts en transition (15 s ou moins après la récupération)"] += (
+                last is not None and last[1] == scoring_team and now_s - last[0] <= COUNTER_WINDOW_S)
+            crossed = self.last_cross.get("away" if scoring_team == "home" else "home")
+            self.count["buts encaissés dans les 15 s après un centre"] += (
+                crossed is not None and 0.0 <= now_s - crossed <= COUNTER_WINDOW_S)
             self.minutes.on_goal(minute, scoring_team,  # ticket v2-realisme/19d
                                  [(p.name, p.team) for p in players if p.poste != "GK"])
             self._close_possession(now_s)
@@ -1566,6 +1581,7 @@ class Collector:
         self._follow_exits(ball, by_name)
         if self.team is not None:
             self._callers(players)
+            self._guard(players, ball)
             self._runs(now_s, players, ball)
         self._retreat(now_s, players, ball)
         self._pressing(now_s, players, ball, by_name, dt)
@@ -1706,6 +1722,27 @@ class Collector:
         cap = cerveau.CALLER_CAP.get(situation)  # plafond du moteur (lu à l'appel : `--sans-tenir` le vide)
         if cap is not None and callers > cap:
             self.count["appelants simultanés au-dessus du plafond, instants : " + situation] += 1
+
+    def _guard(self, players, ball) -> None:
+        """Garde derrière le ballon pendant l'attaque de la surface (ticket v2-realisme/31e) : à chaque instant où l'équipe
+        en possession a un déclenchement actif, ses joueurs de champ derrière le ballon (porteur exclu), et ceux plus
+        près de leur but que le joueur de champ adverse le plus avancé (ils couvrent les attaquants restés haut)."""
+        triggers = getattr(ball, "box_triggers", {})
+        if self.team not in triggers:
+            return
+        team = self.team
+        ball_p = progress(team, ball.position.x)
+        mates = [progress(team, p.position.x) for p in players
+                 if p.team == team and p.poste != "GK" and p.name != ball.holder]
+        rivals = [progress(team, p.position.x) for p in players if p.team != team and p.poste != "GK"]
+        deepest_rival = min(rivals) if rivals else math.inf
+        behind = sum(1 for x in mates if x < ball_p)
+        covering = sum(1 for x in mates if x < deepest_rival)
+        self.count["garde, instants d'attaque de la surface"] += 1
+        self.count["garde, joueurs derrière le ballon (somme)"] += behind
+        self.count["garde, joueurs derrière l'adversaire le plus avancé (somme)"] += covering
+        self.count["garde, instants avec moins de 3 joueurs derrière le ballon"] += behind < 3
+        self.count["garde, instants avec moins de 2 joueurs derrière l'adversaire le plus avancé"] += covering < 2
 
     def _log_run(self, name: str, run: _Run, end_s: float, where: Vec2) -> None:
         """Un appel du banc est compté ; on garde le rôle que le joueur avait au départ de la course (02h, réserve A1 du

@@ -32,7 +32,7 @@ from typing import TypeVar
 
 from v2engine.anticipation import reaction_delay_s
 from v2engine.ball_state import BallState
-from v2engine.attaque_surface import select_box_attackers
+from v2engine.attaque_surface import select_box_attackers, select_box_guard
 from v2engine.bloc import Bloc
 from v2engine.cerveau import Intention
 from v2engine.defense import DefensiveRoles
@@ -122,6 +122,7 @@ def run(scene: Scene, seconds: float, until: Callable[[Scene], bool] | None = No
                                  scene.situations.current if scene.situations is not None else None)
         # attaque de la surface (ticket v2-realisme/31b1), comme dans le match
         scene.ball.box_attack = select_box_attackers(scene.ball, scene.players, now)
+        scene.ball.box_guard = select_box_guard(scene.ball, scene.players, now)  # garde (ticket v2-realisme/31e)
         scene.players = [_step_player(p, scene.ball, dt, now / 60.0, scene.players, scene.runs, scene.intentions,
                                       scene.situations, scene.bloc, scene.defense, scene.transition)
                          for p in scene.players]
