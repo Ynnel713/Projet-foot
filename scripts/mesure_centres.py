@@ -35,6 +35,9 @@ AUDIT_SEED = 20260923  # graines du banc (`scripts.measure_v2`)
 APPROACH_M = 15.0  # approche de la zone de centre relevée (ticket 31a)
 EDGE_DEPTH_M = (PENALTY_AREA_DEPTH_M, 22.0)  # lisière : 16,5 à 22 m de la ligne de but, dans la largeur de la surface
 SHOT_AFTER_CROSS_S = 5.0
+# premier contact après un centre (ticket v2-realisme/43f) : fenêtre de mesure, au-delà le ballon est réputé sorti ou
+# libre (un centre de 25 à 35 m vole environ 1,5 à 2,5 s) ; paramètre de mesure, sans effet sur le jeu
+CROSS_CONTACT_WINDOW_S = 4.0
 # Mesure par attaquant (ticket v2-realisme/31b, étape de mesure) : coéquipiers de champ à `FORWARD_DEPTH_M` ou moins de
 # la ligne de but, écart de chacun à la ligne du hors-jeu ; « bloqué » : en appel, en jeu, à `BLOCKED_GAP_M` ou moins
 # de la ligne ; ligne et surface relevées aussi `FOLLOW_UP_S` secondes après l'entrée (porteur toujours dans la zone).
@@ -345,9 +348,32 @@ class CrossProbe:
             after = [s for s in shots if s[0] == team and t < s[1] <= t + SHOT_AFTER_CROSS_S]
             self.count["centres suivis d'un tir (5 s)"] += bool(after)
             self.count["centres suivis d'un but (5 s)"] += any(s[2] == "but" for s in after)
+        self._first_contacts(trace)
         self.count["tirs, origine centre"] += sum(e.origin == "centre" for e in trace.shots)
         self.count["buts, origine centre"] += sum(e.origin == "centre" and e.outcome == "but" for e in trace.shots)
         self.count["buts"] += trace.home_goals + trace.away_goals
+
+
+    def _first_contacts(self, trace) -> None:
+        """Premier contact après chaque centre (ticket v2-realisme/43f), lu dans la trace : première tête (`headers`,
+        geste du 15c1) ou premier contrôle (`receptions`) dans les `CROSS_CONTACT_WINDOW_S` qui suivent ; à égalité, la
+        tête (un amorti de la tête est suivi de son contrôle). Gardien, coéquipier du centreur ou défenseur."""
+        touches = sorted([(h.minute * 60.0, 0, h.team, "", "tête", h.gesture) for h in trace.headers]
+                         + [(r.minute * 60.0, 1, r.team, r.poste, "pied", None) for r in trace.receptions])
+        for team, t in self.crosses:
+            first = next((x for x in touches if t < x[0] <= t + CROSS_CONTACT_WINDOW_S), None)
+            if first is None:
+                self.count["premier contact : aucun en 4 s (sortie, ballon libre)"] += 1
+                continue
+            _, _, who, poste, part, gesture = first
+            if poste == "GK":
+                kind = "gardien"
+            else:
+                side = "attaquant" if who == team else "défenseur"
+                kind = f"{part}, {side}"  # pied : tout contrôle hors tête (pied, poitrine)
+                if part == "tête":
+                    self.count[f"tête au premier contact, {side} : geste {gesture}"] += 1
+            self.count[f"premier contact : {kind}"] += 1
 
 
 def fingerprint(trace) -> str:
@@ -408,7 +434,8 @@ def aggregate(results: list[dict]) -> dict:
         for k, c in sorted(count.items()):
             if k.startswith(prefix):
                 out[f"{k} (part)"] = c / max(1, total)
-    for prefix in ("raison : ", "décision : ", "sans centre : "):
+    for prefix in ("raison : ", "décision : ", "sans centre : ", "premier contact : ",  # premier contact : 43f
+                   "tête au premier contact, attaquant : ", "tête au premier contact, défenseur : "):
         total = sum(c for k, c in count.items() if k.startswith(prefix))
         for k, c in sorted(count.items()):
             if k.startswith(prefix):

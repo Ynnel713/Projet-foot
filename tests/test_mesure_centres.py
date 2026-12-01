@@ -95,3 +95,28 @@ def test_zones_and_speed_at_the_cross_arrival_are_recorded() -> None:
     probe._arrival("home", [bu, player("MOC", x=80.0, y=34.0, poste="MOC")])
     assert probe.values["à l'arrivée du centre : zones occupées"] == [1]  # premier poteau
     assert probe.values["à l'arrivée du centre : vitesse, attaquant de surface (m/s)"] == [4.0]
+
+
+def test_first_contact_after_a_cross_is_classified() -> None:
+    """Ticket v2-realisme/43f : premier contact après un centre, lu dans la trace (tête et son geste, contrôle, gardien,
+    aucun contact en 4 s) ; à égalité, la tête passe avant le contrôle qui suit un amorti."""
+    from types import SimpleNamespace as NS
+
+    from scripts.mesure_centres import CrossProbe
+    probe = CrossProbe()
+    probe.crosses = [("home", 60.0), ("home", 120.0), ("home", 180.0), ("away", 240.0), ("home", 300.0)]
+    trace = NS(headers=[NS(minute=61.5 / 60.0, team="home", gesture="tir"),  # centre 1 : tête de l'attaquant
+                        NS(minute=121.0 / 60.0, team="away", gesture="dégagement"),  # centre 2 : tête du défenseur...
+                        NS(minute=241.0 / 60.0, team="away", gesture="amorti")],  # centre 4 : amorti du centreur
+               receptions=[NS(minute=121.0 / 60.0, team="home", poste="BU"),  # ... avant ce contrôle, même instant
+                           NS(minute=182.0 / 60.0, team="away", poste="GK"),  # centre 3 : capté par le gardien
+                           NS(minute=241.0 / 60.0, team="away", poste="AG"),  # contrôle après l'amorti
+                           NS(minute=306.0 / 60.0, team="home", poste="BU")])  # centre 5 : 6 s plus tard, hors fenêtre
+    probe._first_contacts(trace)
+    assert probe.count["premier contact : tête, attaquant"] == 2  # centres 1 et 4 (l'extérieur centre au 4)
+    assert probe.count["premier contact : tête, défenseur"] == 1
+    assert probe.count["premier contact : gardien"] == 1
+    assert probe.count["premier contact : aucun en 4 s (sortie, ballon libre)"] == 1
+    assert probe.count["tête au premier contact, attaquant : geste tir"] == 1
+    assert probe.count["tête au premier contact, attaquant : geste amorti"] == 1
+    assert probe.count["tête au premier contact, défenseur : geste dégagement"] == 1
