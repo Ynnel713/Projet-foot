@@ -4,7 +4,7 @@ Règle : `CLAUDE.md`, section « Estimer la durée d'un ticket » (05/11/2026). 
 
 ## Corrections retenues (ticket 01g, 10/11/2026)
 
-Analyse : `uv run python -m scripts.analyse_estimations` (55 lignes au 10/11/2026, lignes 05a, 05b, 05c, 05h reclassées en « exécution » par la revue du 01g ; sortie dans `.scratch/v2-realisme/mesures/01g-analyse.md`). Décision du propriétaire : « Ok avec ta recommandation ».
+Analyse : `.venv\Scripts\python.exe -m scripts.analyse_estimations` sur le PC Windows (`uv run python -m scripts.analyse_estimations` en session cloud Linux) (55 lignes au 10/11/2026, lignes 05a, 05b, 05c, 05h reclassées en « exécution » par la revue du 01g ; sortie dans `.scratch/v2-realisme/mesures/01g-analyse.md`). Décision du propriétaire : « Ok avec ta recommandation ».
 
 - **D'abord, par poste :** l'intégration est sous-estimée (réel / estimé ≈ 1,5 toutes catégories, ≈ 1,9 en validation, ≈ 1,9 en mesure) et le développement légèrement surestimé (≈ 0,9). Une nouvelle estimation augmente donc la part « intégration » et réduit un peu le développement.
 - **Ensuite, repère secondaire par catégorie** (médiane réel / estimé arrondie à 0,05, à partir de 5 tickets) : validation 1,30 ; décision 1,10 ; données 0,90 ; mesure 1,00 ; placement 0,85 ; 1,00 pour les catégories de moins de 5 tickets (exécution, autre, physique, documentation, perception, écran, architecture).

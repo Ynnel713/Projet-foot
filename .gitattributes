@@ -1,0 +1,11 @@
+# Fichiers du dispositif de validation : leurs empreintes de reference
+# (.claude/qc/empreintes.json, integrite.ps1) sont calculees sur les octets en LF.
+# Sous Windows (core.autocrlf=true), git les ecrirait en CRLF et le verrou de
+# commit les verrait modifies (projet/poste-local-agents, 01/12/2026).
+.claude/agents/controle-qualite.md eol=lf
+.claude/agents/expert.md eol=lf
+.claude/skills/valider-etape/SKILL.md eol=lf
+.claude/skills/valider-ticket-simulafoot/cloture.py eol=lf
+.claude/qc/append.ps1 eol=lf
+.claude/qc/verrou-commit.ps1 eol=lf
+.claude/qc/detection-git.ps1 eol=lf
