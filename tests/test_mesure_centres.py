@@ -73,3 +73,17 @@ def test_zones_occupied_at_the_cross_are_counted() -> None:
     assert probe.count["au départ du centre : zone occupée : second poteau"] == 1
     assert probe.count["au départ du centre : zone occupée : point de penalty"] == 0
     assert probe.values["au départ du centre : zones occupées"] == [2]
+
+
+def test_zones_and_speed_at_the_cross_arrival_are_recorded() -> None:
+    """Ticket v2-realisme/31d (réserve A1) : zones occupées et vitesse des attaquants de surface à l'arrivée du centre."""
+    from scripts.mesure_centres import CrossProbe
+    from tests.scenes import player
+    probe = CrossProbe()
+    bu = player("BU", x=100.0, y=31.5, poste="BU")
+    bu.velocity = Vec2(4.0, 0.0)
+    probe.roles["BU"] = "attaque de la surface"
+    probe.cross_side = -1.0
+    probe._arrival("home", [bu, player("MOC", x=80.0, y=34.0, poste="MOC")])
+    assert probe.values["à l'arrivée du centre : zones occupées"] == [1]  # premier poteau
+    assert probe.values["à l'arrivée du centre : vitesse, attaquant de surface (m/s)"] == [4.0]

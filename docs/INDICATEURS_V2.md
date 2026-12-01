@@ -2280,3 +2280,8 @@ Interceptions : pas d'indicateur direct dans le banc ; pertes de balle et grosse
 
 **Lecture.** Les attaquants occupent les zones que la défense tient, les centres et les têtes augmentent ; les buts en plus viennent de tirs plus proches du but, pas d'un volume de tirs : le niveau de buts (6,8 par match) est à reprendre par la calibration générale (`22a` à `22c`). Zones souvent vides au départ du centre : timing au `31d`.
 
+## 87. Appels dans la surface nourris par les attributs (ticket v2-realisme/31d, 50 matchs appariés et 10 matchs de relevé, 01/12/2026)
+
+**Mesure** (série « avant » : la série « après » du § 86 ; comparaison `.scratch/v2-realisme/mesures/31d-comparaison.txt`, valeurs absolues `31c-apres-agrege.json` et `31d-apres-agrege.json`). Centres par équipe 3,89 → 3,34 (− 0,55 [− 1,09 ; − 0,01]) ; centres réussis 22,6 → 21,0 %, têtes 20,4 → 19,5, buts par match 6,80 → 6,16, tirs par équipe 17,0 → 16,4, hors-jeu, transitions : dans le bruit. Relevé (61 puis 60 centres) : vitesse des attaquants de surface au départ du centre 3,56 → 3,81 m/s, à l'arrivée 3,81 → 4,32 m/s ; zones occupées au départ du centre 0,66 → 0,75 ; centres réussis 15 → 27 %. Versions écartées : attente jusqu'à la fin de la réception (vitesse au départ 3,07 m/s, zones 0,32), puis sans verrou (demi-tour pendant le vol du centre, rejet A1 de l'expert).
+
+**Lecture.** Effets des attributs démontrés en scène ; en match, attaquants plus rapides au départ et à l'arrivée du centre, centres mieux réussis ; moins de centres, parce que le coureur qui règle sa course n'est pas encore une cible dans la surface quand le porteur décide : valeur du centre (cibles sur le point d'arriver) au `31f`.

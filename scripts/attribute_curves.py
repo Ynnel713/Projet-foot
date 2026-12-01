@@ -15,6 +15,7 @@ import json
 from collections.abc import Callable
 
 import v2engine.anticipation as anticipation
+import v2engine.attaque_surface as attaque_surface
 import v2engine.bloc as bloc
 import v2engine.decision as decision
 import v2engine.defense as defense
@@ -130,12 +131,15 @@ MECHANISMS: list[tuple[str, str, str, Callable[[float], float]]] = [
     ("Off the Ball", "trouve le meilleur espace", "courbe", off_ball.best_space_probability),
     ("Off the Ball", "intensité de l'appel (hors profondeur)", "courbe",
      _with("Off the Ball", lambda p: off_ball.run_intensity(p, False))),
+    ("Off the Ball", "règle sa course dans la surface (arrive lancé)", "courbe", attaque_surface.timing_probability),
+    ("Off the Ball", "lit la zone libre de la surface", "courbe", attaque_surface.zone_read_probability),
     ("Flair", "idée de talonnade", "courbe", _with("Flair", decision.backheel_idea_probability)),
     ("Aggression", "tente le tacle (par s)", "courbe", duel.attempt_tackle_probability),
     ("Aggression", "faute sur tacle", "courbe", duel.foul_probability),
     ("Aggression", "distance d'arrêt au pressing (m)", "courbe", _with("Aggression", defense.stop_distance_m)),
     ("Work Rate", "intensité du pressing", "courbe", _with("Work Rate", defense.press_intensity)),
     ("Work Rate", "repos entre deux pressings (s)", "courbe", _with("Work Rate", defense.press_rest_s)),
+    ("Work Rate", "repart dans la surface après une course", "courbe", attaque_surface.repeat_probability),
     ("Work Rate", "intensité du replacement", "courbe", _with("Work Rate", lambda p: defense.replacement_intensity(p, False))),
     ("Pace", "vitesse de pointe (km/h)", "linéaire", lambda n: max_speed_mps(n) * 3.6),
 ]

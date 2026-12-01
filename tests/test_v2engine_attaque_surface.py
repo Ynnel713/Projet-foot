@@ -118,6 +118,7 @@ def test_the_number_is_fixed_at_the_trigger_and_a_designated_player_keeps_his_pl
     assert _names(ball.box_attack) == ["BU", "AG"]  # nombre fixé, désignés gardés
     ball.box_triggers.clear()  # nouveau déclenchement : nombre et classement refaits
     ball.box_attack = {}
+    ball.box_runs.clear()  # sans course déjà faite (la reprise après un effort, ticket 31d, est testée à part)
     assert _names(select_box_attackers(ball, players, 2.0)) == ["BU", "SA", "AG"]
 
 
@@ -286,8 +287,13 @@ def test_the_run_targets_the_zone_and_stops_at_the_line_while_the_cross_has_not_
         assert ball.box_attack[name].zone in intention.reason
 
 
-def test_in_a_full_scene_three_attackers_reach_three_distinct_zones_onside() -> None:
+def test_in_a_full_scene_three_attackers_reach_three_distinct_zones_onside(monkeypatch) -> None:
+    from v2engine import attaque_surface
     from v2engine.attaque_surface import ZONE_REACHED_M, zone_spot
+    # zones par défaut des postes : le choix de la zone libre (Off the Ball, ticket 31d) est testé à part ; course
+    # directe, sans attente en retrait
+    monkeypatch.setattr(attaque_surface, "zone_read_probability", lambda note: 0.0)
+    monkeypatch.setattr(attaque_surface, "timing_probability", lambda note: 0.0)
 
     def play():
         players = _team(bu_at=(90.0, 34.0), moc_at=(84.0, 30.0), defenders_in_box=1)
@@ -295,10 +301,12 @@ def test_in_a_full_scene_three_attackers_reach_three_distinct_zones_onside() -> 
         scene.ball.next_decision_s = 62.5  # le centreur garde le ballon 2,5 s (tête levée, il attend ses appels)
         seed_scene(7)
         offside: list[str] = []
+        respecting: set[str] = set()
 
         def watch(s: Scene) -> bool:  # tant que le porteur n'a pas joué (le hors-jeu se juge au départ du ballon)
             if s.ball.holder != "AD":
                 return False
+            respecting.update(n for n, kept in s.ball.box_onside.items() if kept)
             line = cerveau.offside_line("home", s.ball.position, [p for p in s.players if p.team == "away"])
             for name in s.ball.box_attack:
                 p = s.get(name)
@@ -322,11 +330,12 @@ def test_in_a_full_scene_three_attackers_reach_three_distinct_zones_onside() -> 
 
         run(scene, 3.0, follow)
         progress = {n: seen["start"][n] - g for n, g in seen["best"].items()}
-        return seen["zones"], progress, offside, scene.log
+        return seen["zones"], progress, offside, scene.log, respecting, scene.ball.holder
 
     first, second = play(), play()
     assert first[3] == second[3]  # mêmes empreintes à graine fixée
-    zones, progress, offside, _ = first
+    zones, progress, offside, _, respecting, holder = first
     assert sorted(zones.values()) == ["point de penalty", "premier poteau", "second poteau"]  # jamais deux sur une zone
     assert set(progress) == {"BU", "AG", "MOC"} and all(gain > ZONE_REACHED_M for gain in progress.values())
     assert not offside  # qui respecte la ligne ne la dépasse pas tant que le centre n'est pas parti
+    assert respecting and holder != "AD"  # au moins un respecte la ligne, et le ballon est parti (réserve A2 du 31c)

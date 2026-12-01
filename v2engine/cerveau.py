@@ -12,8 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from functools import partial
 
-from v2engine.anticipation import loose_ball_target, meeting_point
-from v2engine.attaque_surface import guard_place, zone_spot
+from v2engine.anticipation import loose_ball_target, meeting_point, reaction_delay_s
+from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, zone_spot
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
@@ -175,10 +175,12 @@ def _runs_or_holds(player: PlayerState, ball: BallState, players: list[PlayerSta
         ball.callers.pop(player.name, None)
         return GARDE
     box = ball.box_attack.get(player.name)
-    if box is not None:  # attaque de la surface (ticket 31b1) : après son délai d'appel, sauf s'il appelait déjà
+    if box is not None:  # attaque de la surface (ticket 31b1) : après son délai, sauf s'il appelait déjà
         ball.callers.pop(player.name, None)  # compté à part des appelants
+        # il lit que le centre devient probable : délai de réaction d'Anticipation (ticket 31d), à la place du délai
+        # d'appel d'Off the Ball
         ready = box.was_caller or situation not in CALL_DELAY_SITUATIONS \
-            or now_s - box.since_s >= player_call_delay_s(player)
+            or now_s - box.since_s >= reaction_delay_s(player)
         return ATTAQUE_SURFACE if ready else TENIR
     # Sa situation perçue peut retarder sur la réalité (délai de réaction, `SituationTracker.perceived`) : tant qu'il croit
     # encore défendre alors que son équipe a le ballon, il suit la règle de la transition offensive.
@@ -353,6 +355,13 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         box = ball.box_attack[player.name]
         trigger = ball.box_triggers.get(player.team)
         target = zone_spot(player.team, box.zone, trigger.side if trigger is not None else 1.0)
+        # Ticket 31d (Off the Ball) : qui règle sa course attend en retrait tant que le centre n'est pas encore arrivé
+        # (conduite vers la zone de centre), puis attaque sa zone lancé et le reste jusqu'à la fin de sa désignation, vol du
+        # centre compris (réserve A1 de l'expert) ; sinon il y va tout de suite
+        waiting = box.timed and not (box.launched or cross_coming(player.team, ball, players))
+        launched = box.timed and not waiting
+        if waiting:
+            target = staging_spot(player.team, target)
         line = offside_line(player.team, ball.position, [p for p in players if p.team != player.team])
         if line is not None:
             if player.name not in ball.box_onside:
@@ -366,9 +375,11 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         counter = transition is not None and transition.mode.get(player.team) == CONTRE_ATTAQUE \
             and situation == TRANSITION_OFFENSIVE and forward * (player.position.x - ball.position.x) > 0.0
         mate = seen.holder.name if seen.holder is not None else ball.receiver
-        return make(role, "attaquer la surface", target, run_intensity(player, counter), mate=mate,
-                    reason=f"centre possible, il attaque la surface ({box.zone})",
-                    distance_m=player.position.distance_to(target))
+        why = f"il règle sa course, il attend que le centre arrive ({box.zone})" if waiting else \
+            f"le centre arrive, il attaque sa zone lancé ({box.zone})" if launched else \
+            f"centre possible, il attaque la surface ({box.zone})"
+        return make(role, "attaquer la surface", target, run_intensity(player, counter or launched), mate=mate,
+                    reason=why, distance_m=player.position.distance_to(target))
     if role == GARDE:  # ticket v2-realisme/31e : sa place dans le bloc, derrière le ballon, côté but des attaquants restés haut
         now_s = minute * 60.0
         base = bloc.reference(player, ball.position, situation, now_s) if bloc is not None and situation is not None \

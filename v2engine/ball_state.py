@@ -136,6 +136,8 @@ class BallState:
     # Garde derrière le ballon pendant l'attaque de la surface (ticket v2-realisme/31e), par nom, posée à chaque pas par
     # `attaque_surface.select_box_guard`.
     box_guard: dict[str, BoxGuard] = field(default_factory=dict)
+    # dernier instant où chaque joueur était attaquant de surface désigné (reprise après un effort, ticket 31d)
+    box_runs: dict[str, float] = field(default_factory=dict)
     # Journal des événements du match (ticket v2-realisme/19b) : None hors match tracé (scènes de test qui n'en ont pas besoin).
     log: EventLog | None = None
 
