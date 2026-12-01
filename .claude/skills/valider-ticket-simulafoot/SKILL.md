@@ -18,7 +18,7 @@ Un ticket n'est **validé** que si l'expert rend `APPROVED` (ou `APPROVED_WITH_R
 - `FICHIERS` : les seuls fichiers du ticket. Le dépôt contient souvent des modifications préexistantes non liées : ne les inclus pas ; en cas de doute, demande.
 - `SCRATCH/<NN>-diff.patch` : `git diff BASE -- FICHIERS` ; liste en plus les fichiers nouveaux non suivis (l'expert les lira).
 - `EMPREINTE` : `python -I S empreinte --base BASE FICHIERS`.
-- `SCRATCH/<NN>-tests.txt` : sortie de `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider` sur l'état actuel (compte passés / ignorés / désélectionnés), et des mesures déjà faites pour le ticket.
+- `SCRATCH/<NN>-tests.txt` : sortie de la suite complète (PC : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` ; cloud : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider`, machine indiquée) sur l'état actuel (compte passés / ignorés / désélectionnés), et des mesures déjà faites pour le ticket.
 
 ## 3. Revue experte (contexte indépendant)
 

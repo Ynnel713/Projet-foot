@@ -13,9 +13,10 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 - Tickets de chantier : `.scratch/<chantier>/issues/NN-*.md` (format : `docs/agents/issue-tracker.md`). Domaine : `GLOSSARY.md`, `docs/adr/` (`docs/agents/domain.md`).
 
 ## Commandes
-- API + UI : `uv run uvicorn api.main:app --port 8000` et `npm run dev --prefix ui` (Vite :5173). (`simulafoot.bat` : ancien poste Windows.)
-- Tests : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider` (environ 17 min en session cloud, voir « Travail machine »). Toujours via `uv run` : `pytest` nu échoue (ticket 9). Marqueur `integration` exclu par défaut (`-m integration`, ~30 min).
-- Attendu : **3 770 passés, 0 ignoré, 14 désélectionnés** (30/11/2026, session cloud, après le `fusion-sur-main/04b2`). Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
+Poste de développement : le PC Windows du propriétaire (voir « Poste de développement »). Python s'y lance **toujours** par `.venv\Scripts\python.exe -m <module>`, jamais `uv run` ni `pytest.exe` (bloqués par le Contrôle intelligent des applications) ; scripts lancés comme modules (`-m scripts.bench_series`).
+- Application : `simulafoot.bat` (double-clic, à la racine) lance l'API (port 8000) et l'UI (Vite :5173) et ouvre le navigateur. À la main : `.venv\Scripts\python.exe -m uvicorn api.main:app --port 8000` et `npm run dev --prefix ui`.
+- Tests (PowerShell) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`. `pytest` nu échoue (ticket 9). Marqueur `integration` exclu par défaut (`-m integration`, ~30 min). Session cloud Linux, si elle sert encore : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider` (environ 17 min).
+- Attendu : **3 770 passés, 0 ignoré, 14 désélectionnés** (30/11/2026, session cloud Linux, après le `fusion-sur-main/04b2` ; 3 773 avec le `04b3`, cloud, 01/12/2026). Compte à rétablir sur le PC à la première suite complète locale, puis à citer avec la machine. Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
 - UI, dans `ui/` : `npm run build` (OK) et `npm run lint` (0 erreur, 5 avertissements).
 - Mesures : `scripts/measure_geometry.py` (V1, graine d'audit 20260923), `scripts/measure_v2.py` et `scripts/v2_indicators.py` (V2).
 
@@ -28,7 +29,12 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 - Toute constante produit est proposée au propriétaire avant d'être codée.
 - Modifications ciblées sur le ticket traité. Un test qui échoue se corrige ; il n'est ni supprimé ni désélectionné.
 - Imports entre modules par leur API publique uniquement (ticket 19).
-- Développement en session cloud Linux uniquement, environnement `projet-foot` : son setup script installe PowerShell 7 (liens `powershell` et `powershell.exe`, pour le verrou et `valider-etape`), les venvs Python (racine et `simulafoot_nlg/`) et les dépendances npm de `ui/`. Fins de ligne : garder celles du fichier modifié.
+- Fins de ligne : garder celles du fichier modifié.
+
+## Poste de développement (décision du 01/12/2026)
+- **Développement en local, sur le PC Windows du propriétaire** (`C:\simulafoot`, 20 processeurs logiques), et plus en session cloud. Détails du poste : `docs/agents/poste-pc.md`. L'environnement cloud `projet-foot` (Linux, PowerShell 7) reste décrit pour mémoire.
+- **Empreintes et références établies sous Linux** : à graine égale, un match n'est pas identique au bit près entre Linux et Windows (les moyennes concordent, vérification du 30/11/2026). Les empreintes de déterminisme et les valeurs exactes citées avant le 01/12/2026 (tickets, tests, comptes) viennent du cloud : ne pas les comparer à celles du PC. Désormais : déterminisme = deux exécutions sur le PC, mêmes empreintes ; toute nouvelle référence est mesurée sur le PC et citée avec la machine (« PC » ou « cloud »). Comparaison avant/après : les deux séries sur la même machine.
+- Le verrou de commit et `valider-etape` passent par `powershell` (Windows PowerShell 5.1 du poste).
 
 ## Branches et sessions (décision du 01/12/2026)
 - **Une seule branche de référence : `main`.** Toute branche de travail en part, et y revient sur demande du propriétaire (voir « Terminer une tâche » : jamais sur `main` sans demande).
@@ -48,8 +54,8 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 - À la fin d'un ticket : expliquer ce qui a été fait, dire si c'est concluant (chiffres à l'appui, ce qui reste incertain) et suggérer le ticket logique suivant, avec la raison.
 
 ## Travail machine (décision du 23/11/2026, après les séries perdues du `v2-hauteur-ballon/02a1`)
-- Avant de lancer : calculer la durée, l'annoncer, et fixer le `timeout` de la tâche de fond à environ deux fois cette durée (2 h au plus) ; sans `timeout`, la limite par défaut (30 min) arrête la tâche sans résultat. Au-delà d'environ 1 h, découper en tranches successives avec `--debut` (une tâche par tranche, chacune sous 1 h). Repères en session cloud (4 cœurs) : un match de 90 min ≈ 75 s sur un processus ; `bench_series` à 4 processus ≈ 0,8 min par match (50 matchs : 38 à 39 min mesurées, 48 min affichées au lancement) ; suite complète ≈ 17 min.
-- Séries de matchs : `scripts.bench_series --processus 4` (comparaison `--comparer avant.json apres.json`) ; série « avant » dans un worktree de la révision de base ; jamais `measure_v2` seul au-delà de 10 matchs (un seul processus).
+- Avant de lancer : calculer la durée, l'annoncer, et fixer le `timeout` de la tâche de fond à environ deux fois cette durée (2 h au plus) ; sans `timeout`, la limite par défaut (30 min) arrête la tâche sans résultat. Au-delà d'environ 1 h, découper en tranches successives avec `--debut` (une tâche par tranche, chacune sous 1 h). Repères sur le PC (20 processeurs logiques) : `bench_series` 50 matchs ≈ 9 à 10 min, 100 matchs ≈ 10 min à `--processus 19` ; suite complète : à mesurer. Repères en session cloud (4 cœurs), pour mémoire : un match de 90 min ≈ 75 s sur un processus ; `bench_series` à 4 processus ≈ 0,8 min par match ; suite complète ≈ 17 min.
+- Séries de matchs : `.venv\Scripts\python.exe -m scripts.bench_series --processus 19` sur le PC (comparaison `--comparer avant.json apres.json`) ; série « avant » dans un worktree de la révision de base ; jamais `measure_v2` seul au-delà de 10 matchs (un seul processus).
 - Un seul travail lourd à la fois (suite complète, série) : en parallèle, ils se ralentissent et dépassent leur délai.
 - Code figé pendant un travail machine : relire le diff avant de lancer ; une modification pendant une suite ou une série invalide son résultat, à relancer.
 - Une tâche arrêtée par son délai est signalée au propriétaire avec sa cause, puis relancée avec un délai corrigé.
@@ -60,7 +66,7 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 3. Déterminisme : mêmes empreintes sur deux exécutions (V2 : à graine fixée) ; mesure avant/après sur le pipeline réel si le comportement change.
 4. Rapport séparant tests réussis, échoués, non exécutés, et points à vérifier à l'écran ; il donne aussi la durée estimée et la durée réelle (voir « Estimer la durée d'un ticket »).
 5. Ticket : clôture par `/valider-ticket-simulafoot` (voir ci-dessous).
-6. Commit avec les seuls hunks de la tâche, puis push sur la branche de travail de la session juste après (conteneur éphémère : un commit non poussé se perd) ; jamais sur `main` sans demande. Dans la documentation, un commit se cite par son préfixe, lu dans `git log`, jamais de mémoire.
+6. Commit avec les seuls hunks de la tâche, puis push sur la branche de travail juste après (sauvegarde sur GitHub) ; jamais sur `main` sans demande. Dans la documentation, un commit se cite par son préfixe, lu dans `git log`, jamais de mémoire.
 
 ## Clôture des tickets et verrou de commit
 - Un ticket devient `livré (JJ/MM/AAAA), validé expert + QC` seulement avec **deux verdicts** : `APPROVED` du sous-agent `expert` (ou `APPROVED_WITH_RESERVATIONS`, chaque réserve acceptée par le propriétaire) **et** `VALIDÉ` du contrôle qualité. Avant : `implémenté (JJ/MM/AAAA) — en attente de /valider-ticket-simulafoot`. Les anciens statuts (« livré, validé QC ») restent tels quels.
