@@ -423,6 +423,11 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         point = receiving_point(player, ball)  # point d'attaque aérien sur le premier vol (ticket v2-realisme/15a1)
         return make(role, "venir au ballon", point, reason="passe pour lui, il va à sa rencontre")
     if role == BALLON_AERIEN:
+        if player.name in ball.let_drop:  # il laisse descendre (ticket v2-realisme/43i) : sous la poitrine, pas la tête
+            point = receiving_point(player, ball)
+            return make(role, "laisser descendre le ballon", point,
+                        reason="seul sous le ballon, il le laisse descendre pour le contrôler de la poitrine",
+                        distance_m=player.position.distance_to(point))
         point = ball.aerial_attackers[player.name].point
         return make(role, "attaquer le ballon", point, reason="ballon aérien de son équipe, il va à son point d'attaque",
                     distance_m=player.position.distance_to(point))

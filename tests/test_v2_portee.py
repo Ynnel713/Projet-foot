@@ -13,6 +13,7 @@ import pytest
 import v2engine.match as match
 import v2engine.portee as portee
 from v2engine.ball_state import BallState
+from v2engine.decision import Action
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.hauteur import height_at, step_height
 from v2engine.match import BALL_RADIUS_M, CONTROL_RADIUS_M, _exit_share, _step_ball
@@ -99,10 +100,18 @@ def test_ballon_a_2_5_m_passe_au_dessus_d_un_defenseur_de_1_70_m(monkeypatch) ->
     assert ball.holder is None and ball.last_toucher != "Petit"
 
 
+def _heads_it(monkeypatch) -> None:
+    """Au contact de la tête, il joue un geste de la tête (dégagement) : depuis le ticket v2-realisme/43i, un joueur seul
+    n'amortit plus de la tête (il laisse descendre) ; ces scènes jugent la portée, pas le geste."""
+    monkeypatch.setattr(match, "_header_choice",
+                        lambda player, *a, **k: Action("clearance", 1.0, point=player.position + Vec2(20.0, 0.0)))
+
+
 def test_ballon_a_2_5_m_repris_par_un_joueur_de_1_90_m_a_detente_elevee(monkeypatch) -> None:
+    _heads_it(monkeypatch)
     tall = _tall("Grand", 1.90, 99)
     ball = _pass_over(monkeypatch, 2.5, 0.0, [tall])
-    assert ball.holder == "Grand"
+    assert ball.last_toucher == "Grand"  # il l'atteint de la tête
 
 
 def test_ballon_a_0_5_m_touche_par_un_joueur_de_1_60_m(monkeypatch) -> None:
@@ -124,8 +133,9 @@ def test_ballon_qui_redescend_sous_le_plafond_pendant_son_passage_est_touche_en_
     z_entry, vz0 = ceiling + 0.08, -12.0
     z0 = z_entry - vz0 * entry_s + 0.5 * 9.81 * entry_s ** 2
     assert height_at(z0, vz0, entry_s)[0] > ceiling  # au-dessus à son entrée
+    _heads_it(monkeypatch)  # geste de la tête (43i : plus d'amorti de la tête)
     ball = _pass_over(monkeypatch, z0, vz0, [mate], x0=x0)
-    assert ball.holder == "R"
+    assert ball.last_toucher == "R"
     assert ball.came_from[1] == "centre"
 
 
@@ -142,8 +152,9 @@ def test_premier_qui_atteint_le_ballon_sous_son_plafond_tente_le_premier(monkeyp
     t_a = first_reachable_s(z0, vz0, ceil_a, entry_a, 1.0)
     entry_b = entry_a + 0.15 / SPEED
     assert t_a is not None and t_a > entry_b
+    _heads_it(monkeypatch)  # geste de la tête (43i : plus d'amorti de la tête)
     ball = _pass_over(monkeypatch, z0, vz0, [a, b], x0=x0)
-    assert ball.holder == "B"
+    assert ball.last_toucher == "B"
 
 
 def test_first_reachable_s() -> None:
@@ -164,12 +175,19 @@ def test_exit_share_sur_une_ligne_droite() -> None:
 def test_tranche_tracee_a_la_reception(monkeypatch) -> None:
     monkeypatch.setattr(match, "attempt_control", lambda *a, **k: True)
     receptions = []
-    for z, band in ((0.0, PIED), (1.3, CORPS), (1.9, TETE)):
+    for z, band in ((0.0, PIED), (1.3, CORPS)):
         mate = _tall("R", 1.83, 60, team="home")
         ball = BallState(position=Vec2(AT.x - 1.5, AT.y), velocity=Vec2(SPEED, 0.0), last_pass_team="home",
                          pass_from=Vec2(40.0, AT.y), z=z, vz=0.0, landed=True)
         match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions)
         assert receptions[-1].band == band
+    # tête (ticket v2-realisme/43i) : plus de contrôle de la tête ; seul, il laisse descendre, aucune réception
+    mate = _tall("R", 1.83, 60, team="home")
+    ball = BallState(position=Vec2(AT.x - 1.5, AT.y), velocity=Vec2(SPEED, 0.0), last_pass_team="home",
+                     pass_from=Vec2(40.0, AT.y), z=1.9, vz=0.0, landed=True)
+    count = len(receptions)
+    match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions)
+    assert len(receptions) == count and ball.let_drop == {"R"}
 
 
 # --- contres ---
@@ -187,7 +205,8 @@ def test_tir_au_dessus_de_la_tete_du_defenseur_n_est_pas_contre(monkeypatch, aim
 
 def test_tranche_au_plafond_exact_est_la_tete(monkeypatch) -> None:
     """Ballon qui passe sous le plafond pendant le passage : l'instant calculé tombe sur le plafond, la tranche est la
-    tête même si l'arrondi le laisse un rien au-dessus."""
+    tête même si l'arrondi le laisse un rien au-dessus. Depuis le ticket v2-realisme/43i, la tranche tête se voit au
+    geste : seul, il laisse descendre le ballon (aucune réception), au lieu de le contrôler de la tête."""
     receptions = []
     monkeypatch.setattr(match, "attempt_control", lambda *a, **k: True)
     mate = player("R", team="home", x=AT.x, y=AT.y)
@@ -196,7 +215,7 @@ def test_tranche_au_plafond_exact_est_la_tete(monkeypatch) -> None:
     ball = BallState(position=Vec2(AT.x - CONTROL_RADIUS_M - SPEED * entry_s, AT.y), velocity=Vec2(SPEED, 0.0),
                      last_pass_team="home", pass_from=Vec2(40.0, AT.y), z=z0, vz=vz0)
     match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions)
-    assert receptions[-1].band == TETE
+    assert receptions == [] and ball.let_drop == {"R"}  # tranche tête : laisser descendre (43i)
 
 
 def test_la_taille_survit_au_pas_de_deplacement() -> None:

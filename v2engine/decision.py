@@ -709,7 +709,8 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
                   felt: dict[int, float] | None = None, set_piece: bool = False,
                   seen_opponents: list[PlayerState] | None = None, one_touch: bool = False,
                   build_up: bool = False, pressed: bool = False, header: bool = False,
-                  ball_velocity: Vec2 | None = None, box_runners: dict[str, Vec2] | None = None) -> Action:
+                  ball_velocity: Vec2 | None = None, box_runners: dict[str, Vec2] | None = None,
+                  cushion: bool = True) -> Action:
     """Prend l'option qu'il CROIT la meilleure (ticket 33) : valeur réelle brouillée par sa perception (Decisions,
     Composure sous pression), conduites jugées avec son Anticipation. Deux options proches font hésiter même un très
     bon joueur ; un joueur faible se trompe surtout entre options voisines. `planned` : ticket v2-collectif/14.
@@ -723,12 +724,13 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     `header` : contact de la tête (ticket v2-realisme/15c1), options restreintes et dégagement (`header_options`) ;
     `holder` est alors son double aux notes du geste neutres (`header_twin`) et `one_touch` vrai ; `ball_velocity` :
     vitesse du ballon qui arrive, pour la chance de l'amortir. `box_runners` : coureurs de surface et leur point de
-    réception (ticket v2-realisme/43g, `evaluate_options`)."""
+    réception (ticket v2-realisme/43g, `evaluate_options`). `cushion` faux (contact de la tête disputé, ticket
+    v2-realisme/43i) : pas d'amorti, gestes de la tête seulement (`header_options`)."""
     options = evaluate_options(holder, players, goal, keeper, mode, planned, seen_opponents, one_touch, build_up,
                                pressed, box_runners)
     incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     if header:
-        options = header_options(holder, options, goal, mode, players, incoming)
+        options = header_options(holder, options, goal, mode, players, incoming, cushion)
     if set_piece:
         options = [o for o in options if o.kind != "dribble"] or options
     # frappe de loin (ticket v2-realisme/18m) : la marge fait partie de la règle de choix, perçue comme réelle ; le
@@ -802,14 +804,19 @@ def in_own_half(player: PlayerState) -> bool:
 
 
 def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode: str | None,
-                   players: list[PlayerState], ball_velocity: Vec2) -> list[Action]:
+                   players: list[PlayerState], ball_velocity: Vec2, cushion: bool = True) -> list[Action]:
     """Options au contact de la tête (ticket v2-realisme/15c1) : le tir à `HEADER_SHOT_RANGE_M` au plus, les passes
     de première à `HEADER_PASS_RANGE_M` au plus deviennent des gestes de la tête ; conduites et passes après rotation
     restent, elles valent l'amorti (contrôle puis jeu au pied) ; un tir plus loin, une passe de première plus longue
     sont écartés (ni de la tête ni de première). Dans sa moitié, un dégagement en plus, valeur dans la monnaie
     commune : son équipe le récupère à l'arrivée avec `CLEARANCE_KEEP_SHARE`, sinon l'adversaire l'a là. Amorti : les
     options au pied supposent le ballon contrôlé ; leur valeur est pondérée par la chance de réussir le contrôle
-    (`possession.control_probability`, même loi que la réception), le contrôle raté perdant le ballon sur place."""
+    (`possession.control_probability`, même loi que la réception), le contrôle raté perdant le ballon sur place.
+    Ticket v2-realisme/43i : l'amorti est joué en laissant descendre le ballon jusqu'à la poitrine (`match`) ; `cushion`
+    faux (ballon disputé) : pas d'amorti ; hors de sa moitié, s'il n'a ni tir ni remise à portée, dernier recours : la
+    remise de la tête la moins mauvaise, sans limite de distance (réserve A2 de l'expert : jamais de tir de la tête
+    au-delà de `HEADER_SHOT_RANGE_M`) ; le dégagement reste dans sa moitié (un dégagement vers la ligne de but adverse y
+    vaudrait le danger du but : 30 % des têtes d'attaquant au premier passage), sauf filet de sécurité sans aucun geste."""
     cushioned = header_cushion(holder, players, mode, ball_velocity)
     kept = []
     for o in options:
@@ -819,11 +826,15 @@ def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode:
             continue
         if o.backheel:  # pas de talonnade de la tête (réserve A3 de l'expert) ; déviation vers l'arrière : 15c2
             continue
-        if not header_gesture(o):  # amorti, puis jeu au pied
+        if not header_gesture(o):  # amorti (laisser descendre, 43i), puis jeu au pied
+            if not cushion:
+                continue
             o = replace(o, value=cushioned(o.value),
                         seen_value=None if o.seen_value is None else cushioned(o.seen_value))
         kept.append(o)
-    if in_own_half(holder):
+    if not cushion and not kept and not in_own_half(holder):  # disputé, ni tir ni remise à portée (43i)
+        kept = [o for o in options if o.kind == "pass" and o.one_touch and not o.backheel]  # remise seulement (A2)
+    if in_own_half(holder) or (not cushion and not kept):  # disputé sans aucun geste : jamais sans option
         point = clearance_point(holder)
         value = option_value(holder, mode, CLEARANCE_KEEP_SHARE, danger(point, holder.team), point)
         kept.append(Action("clearance", value, point=point))

@@ -116,6 +116,7 @@ class CrossProbe:
         self.cross_aim: tuple[str, Vec2, bool] | None = None  # receveur visé, point visé, coureur qui arrive (43g)
         self.cross_header_open = False  # centre en vol sans contact encore (diagnostic de la tête, 43h)
         self.header_watch: dict | None = None
+        self.let_drop_by: str | None = None  # attaquant qui laisse descendre le ballon (43i)
         self.players: list = []
 
     def add(self, key: str, value: float) -> None:
@@ -127,8 +128,8 @@ class CrossProbe:
                 "_pass_option": decision._pass_option, "_header_choice": match._header_choice,
                 "header_options": decision.header_options}
 
-        def header_options(holder, options, goal, mode, players, ball_velocity):
-            kept = real["header_options"](holder, options, goal, mode, players, ball_velocity)
+        def header_options(holder, options, goal, mode, players, ball_velocity, *args, **kwargs):
+            kept = real["header_options"](holder, options, goal, mode, players, ball_velocity, *args, **kwargs)
             if self.header_watch is not None:  # tête d'attaquant au premier contact d'un centre (ticket 43h)
                 self.header_watch.update(holder=holder, options=options, kept=kept, goal=goal, players=players,
                                          ball_velocity=ball_velocity)
@@ -202,8 +203,11 @@ class CrossProbe:
         amorti meilleur en valeur réelle, ou geste de la tête meilleur mais amorti pris (erreur de perception)."""
         holder, kept, options = w["holder"], w["kept"], w["options"]
         distance = holder.position.distance_to(w["goal"])
+        # `None` : amorti, joué depuis le ticket 43i en laissant descendre le ballon jusqu'à la poitrine
         gesture = "amorti" if action is None else {"shot": "tir", "pass": "remise", "clearance": "dégagement"}.get(
             action.kind, action.kind)
+        if action is None:
+            self.let_drop_by = holder.name  # issue relevée au porteur suivant (`on_tick`, 43i)
         shots = [o.value for o in kept if o.kind == "shot"]
         heads = [o.value for o in kept if o.kind == "pass" and o.one_touch]
         feet = [o for o in kept if not decision.header_gesture(o)]
@@ -268,6 +272,11 @@ class CrossProbe:
             self.count["centres réussis"] += holder.team == team
             self.pending_cross = None
             self.cross_header_open = False
+            if self.let_drop_by is not None:  # laisser descendre (ticket 43i) : qui a le ballon ensuite ?
+                outcome = "contrôlé par lui" if holder.name == self.let_drop_by else \
+                    "pris par un coéquipier" if holder.team == team else "pris par l'adversaire"
+                self.count[f"tête d'attaquant au premier contact, laisser descendre : issue : {outcome}"] += 1
+                self.let_drop_by = None
         zone = holder is not None and holder.poste != "GK" and in_zone(holder)
         if self.episode is not None and (holder is None or holder.name != self.episode["holder"] or not zone):
             if holder is not None and holder.name == self.episode["holder"]:
@@ -428,6 +437,16 @@ class CrossProbe:
             self.count["centres suivis d'un tir (5 s)"] += bool(after)
             self.count["centres suivis d'un but (5 s)"] += any(s[2] == "but" for s in after)
         self._first_contacts(trace)
+        # tirs et buts de la tête, toutes situations (ticket 43i) : tête « tir » et le tir du même joueur au même instant
+        headed = {(h.player, round(h.minute * 60.0, 3)) for h in trace.headers if h.gesture == "tir"}
+        self.count["tirs de la tête"] += len(headed)
+        for h in trace.headers:  # par distance au but (réserve A2 de l'expert au 43i)
+            if h.gesture == "tir":
+                goal_x = PITCH_LENGTH_M if h.team == "home" else 0.0
+                far = math.hypot(h.x - goal_x, h.y - PITCH_WIDTH_M / 2.0) >= decision.HEADER_SHOT_RANGE_M
+                self.count["tirs de la tête à 16 m ou plus" if far else "tirs de la tête à moins de 16 m"] += 1
+        self.count["buts de la tête"] += sum(e.outcome == "but" and (e.player, round(e.minute * 60.0, 3)) in headed
+                                             for e in trace.shots)
         self.count["tirs, origine centre"] += sum(e.origin == "centre" for e in trace.shots)
         self.count["buts, origine centre"] += sum(e.origin == "centre" and e.outcome == "but" for e in trace.shots)
         self.count["buts"] += trace.home_goals + trace.away_goals
@@ -495,6 +514,9 @@ def aggregate(results: list[dict]) -> dict:
     out["centres réussis (part)"] = count["centres réussis"] / max(1, count["centres joués"])
     out["centres suivis d'un tir en 5 s (part)"] = count["centres suivis d'un tir (5 s)"] / max(1, count["centres joués"])
     out["buts sur centre (part des buts)"] = count["buts, origine centre"] / max(1, count["buts"])
+    out["tirs de la tête par match"] = count["tirs de la tête"] / max(1, n)  # 43i
+    out["tirs de la tête à 16 m ou plus, par match"] = count["tirs de la tête à 16 m ou plus"] / max(1, n)
+    out["buts de la tête (part des buts)"] = count["buts de la tête"] / max(1, count["buts"])
     for k, v in sorted(values.items()):
         out[f"{k} : moyenne"] = sum(v) / len(v)
         if len(v) >= 4 and any(t in k for t in (" : ligne du hors-jeu", "écart à la ligne", " : avant-dernier défenseur",
@@ -518,7 +540,8 @@ def aggregate(results: list[dict]) -> dict:
                    "tête au premier contact, attaquant : ", "tête au premier contact, défenseur : ",
                    "tête d'attaquant au premier contact : geste ",  # diagnostic de la tête : 43h
                    "tête d'attaquant au premier contact, amorti : cause : ",
-                   "tête d'attaquant au premier contact, amorti : meilleur jeu au pied : "):
+                   "tête d'attaquant au premier contact, amorti : meilleur jeu au pied : ",
+                   "tête d'attaquant au premier contact, laisser descendre : issue : "):  # 43i
         total = sum(c for k, c in count.items() if k.startswith(prefix))
         for k, c in sorted(count.items()):
             if k.startswith(prefix):

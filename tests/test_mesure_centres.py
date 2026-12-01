@@ -141,6 +141,7 @@ def test_header_diagnosis_classifies_the_cushion() -> None:
     taken = diagnose(95.0, [Action("shot", 0.40), dribble], Action("shot", 0.40))
     assert taken.count["tête d'attaquant au premier contact : geste tir"] == 1
     assert not any("amorti : cause" in k for k in taken.count)
+    assert worse.let_drop_by == "BU" and taken.let_drop_by is None  # amorti : il laisse descendre (43i), issue suivie
 
 
 def test_first_contact_after_a_cross_is_classified() -> None:
@@ -151,7 +152,7 @@ def test_first_contact_after_a_cross_is_classified() -> None:
     from scripts.mesure_centres import CrossProbe
     probe = CrossProbe()
     probe.crosses = [("home", 60.0), ("home", 120.0), ("home", 180.0), ("away", 240.0), ("home", 300.0)]
-    trace = NS(headers=[NS(minute=61.5 / 60.0, team="home", gesture="tir"),  # centre 1 : tête de l'attaquant
+    trace = NS(headers=[NS(minute=61.5 / 60.0, team="home", gesture="tir", x=95.0, y=34.0),  # centre 1 : tête de l'attaquant
                         NS(minute=121.0 / 60.0, team="away", gesture="dégagement"),  # centre 2 : tête du défenseur...
                         NS(minute=241.0 / 60.0, team="away", gesture="amorti")],  # centre 4 : amorti du centreur
                receptions=[NS(minute=121.0 / 60.0, team="home", poste="BU"),  # ... avant ce contrôle, même instant
@@ -159,6 +160,14 @@ def test_first_contact_after_a_cross_is_classified() -> None:
                            NS(minute=241.0 / 60.0, team="away", poste="AG"),  # contrôle après l'amorti
                            NS(minute=306.0 / 60.0, team="home", poste="BU")])  # centre 5 : 6 s plus tard, hors fenêtre
     probe._first_contacts(trace)
+    trace.shots, trace.home_goals, trace.away_goals = [NS(minute=61.5 / 60.0, player="X", outcome="but", origin="centre",
+                                                          team="home")], 1, 0
+    for h, name in zip(trace.headers, ("X", "Y", "Z")):
+        h.player = name
+    probe.crosses = []
+    probe.finish(trace)  # tirs et buts de la tête (43i) : la tête « tir » de X et son but au même instant
+    assert probe.count["tirs de la tête"] == 1 and probe.count["buts de la tête"] == 1
+    assert probe.count["tirs de la tête à moins de 16 m"] == 1  # à 10 m du but (réserve A2 du 43i)
     assert probe.count["premier contact : tête, attaquant"] == 2  # centres 1 et 4 (l'extérieur centre au 4)
     assert probe.count["premier contact : tête, défenseur"] == 1
     assert probe.count["premier contact : gardien"] == 1

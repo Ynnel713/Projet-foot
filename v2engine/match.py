@@ -664,6 +664,7 @@ def _ground(ball: BallState) -> None:
 def _clear_aerial(ball: BallState) -> None:
     """Fin de la sélection sur ballon aérien (ticket v2-realisme/15a2) : au premier contact, sol ou joueur."""
     ball.aerial_attackers, ball.aerial_from, ball.aerial_contested, ball.aerial_kind = {}, None, False, None
+    ball.let_drop = set()  # laisser descendre (ticket v2-realisme/43i) : fini au premier contact
 
 
 def _select_aerial(ball: BallState, players: list[PlayerState], passer: PlayerState, receiver: str | None,
@@ -1171,6 +1172,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                      if airborne else 0.0)
         band = portee.player_band(player, z_contact) if airborne else portee.PIED
         duel = None
+        challenged = False  # un adversaire lui dispute le ballon de la tête, ou se trouve sous lui (ticket 43i)
         if airborne and band == portee.TETE:  # duel aérien loyal (15b1, report 04b1), ses fautes (15b2, report 04b2)
             excluded = lambda p: _cannot_contest(p, ball, now_s)  # noqa: E731
             # chacun à son propre instant d'atteinte (ticket fusion-sur-main/04b3, réserve A2 de l'expert au 04b1)
@@ -1178,6 +1180,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                                                             height.first_contact_s)
             contester = aerial_rival(player, players, z_contact, excluded, reaches)
             beneath = aerial_under(player, players, z_contact, excluded, reaches) if contester is None else None
+            challenged = contester is not None or beneath is not None
             if contester is not None or beneath is not None:
                 contact = (aerial_challenge(player, contester) if contester is not None
                            else AerialChallenge(BASCULE, beneath, player))
@@ -1194,6 +1197,16 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                         kind=ball.aerial_kind))
                 player = duel.winner
                 band = portee.player_band(player, min(z_contact, portee.player_ceiling_m(player)))
+        # geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : joueur de champ, ballon en l'air touché
+        # dans la tranche de la tête ; choisi avant le contact (ticket v2-realisme/43i, option A du propriétaire du
+        # 01/12/2026) : plus d'amorti de la tête ; seul sous le ballon, l'amorti devient « laisser descendre » (il ne le
+        # touche pas, il le contrôlera plus bas, à la poitrine) ; disputé, gestes de la tête seulement
+        headed = airborne and band == portee.TETE and player.poste != "GK"
+        gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=not challenged) \
+            if headed else None
+        if headed and gesture is None:
+            ball.let_drop.add(player.name)
+            continue  # un autre peut toucher le ballon avant qu'il descende
         last = ball.log.last_event() if ball.log is not None else None
         if last is not None and last.kind in _LOST_BY and last.team != player.team:  # perte de balle (ticket 19b)
             _log(ball, now_s, PERTE, last.team, last.player, _LOST_BY[last.kind], player.name)
@@ -1213,11 +1226,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         ball.receiver = None
         ball.released_by = None  # quelqu'un d'autre a touché le ballon : le passeur peut de nouveau le jouer
         _clear_offside(ball)
-        # geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : joueur de champ, ballon en l'air
-        # touché dans la tranche de la tête ; un geste en une touche part tout de suite, sinon il amortit (contrôle)
-        headed = airborne and band == portee.TETE and player.poste != "GK"
-        gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity) if headed else None
-        if headed and headers is not None:
+        if headed and headers is not None:  # geste de la tête choisi plus haut (ticket 43i)
             headers.append(HeaderRecord(
                 minute=now_s / 60.0, team=player.team, player=player.name,
                 gesture=_HEADER_GESTURE[gesture.kind] if gesture is not None else TETE_AMORTI,
@@ -1280,11 +1289,12 @@ _HEADER_GESTURE = {"pass": TETE_REMISE, "shot": TETE_TIR, "clearance": TETE_DEGA
 
 
 def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float, modes: dict[str, str] | None,
-                   memory: PerceptionMemory | None, ball_velocity: Vec2):
+                   memory: PerceptionMemory | None, ball_velocity: Vec2, cushion: bool = True):
     """Geste choisi au contact de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : options jugées en une
     touche par son double aux notes du geste neutres (`decision.header_twin`, provisoire), sur les adversaires qu'il
     perçoit (08d) ; rend l'action si elle se joue de la tête (tir, passe de première, dégagement), `None` pour
-    l'amorti."""
+    l'amorti, qui est « laisser descendre » (ticket v2-realisme/43i). `cushion` faux (ballon disputé, 43i) : pas
+    d'amorti, il joue toujours un geste de la tête."""
     twin = header_twin(player)
     opponent_team = "away" if player.team == "home" else "home"
     keeper = _goalkeeper(opponent_team, players)
@@ -1292,7 +1302,8 @@ def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float
     seen = memory.perceived_opponents(player, rivals, now_s, keeper.name if keeper else None) \
         if memory is not None else None
     action = choose_action(twin, players, _OPPONENT_GOAL[player.team], keeper, (modes or {}).get(player.team), None,
-                           {}, False, seen, one_touch=True, header=True, ball_velocity=ball_velocity)
+                           {}, False, seen, one_touch=True, header=True, ball_velocity=ball_velocity,
+                           **({} if cushion else {"cushion": False}))  # sans amorti : seulement si disputé (43i)
     return action if header_gesture(action) else None
 
 
@@ -1434,6 +1445,8 @@ def _contact_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool
     coup de pied arrêté dans la surface (`ball.set_piece_cross`, corner ou coup franc, option 2 du propriétaire du
     28/11/2026, réserve A1 de l'expert) : le receveur garde sa tête. Après le premier contact au sol, plafond ordinaire."""
     if in_first_flight and player.name == ball.receiver and not ball.head_for_receiver:
+        return portee.player_body_ceiling_m(player)
+    if player.name in ball.let_drop:  # il laisse descendre le ballon jusqu'à sa poitrine (ticket v2-realisme/43i)
         return portee.player_body_ceiling_m(player)
     return portee.player_ceiling_m(player)
 

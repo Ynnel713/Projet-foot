@@ -164,6 +164,8 @@ def receiving_point(player: PlayerState, ball) -> Vec2:
     (ballon au sol, ou après son premier contact au sol : `ball.landed`, ticket v2-hauteur-ballon/02c). Lu par le
     receveur et par la défense."""
     if not ball.landed and hauteur.time_to_ground(ball.z, ball.vz) > 0.0:
-        ceiling = player_ceiling_m(player) if ball.head_for_receiver else player_body_ceiling_m(player)
+        # il laisse descendre le ballon (ticket v2-realisme/43i) : à hauteur de poitrine, même si le ballon est disputé
+        head = ball.head_for_receiver and player.name not in ball.let_drop
+        ceiling = player_ceiling_m(player) if head else player_body_ceiling_m(player)
         return aerial_attack_point(player, ball.position, ball.velocity, ball.z, ball.vz, ceiling)
     return meeting_point(player, ball.position, ball.velocity)

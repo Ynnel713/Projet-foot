@@ -160,6 +160,8 @@ def _contact_band(monkeypatch, name: str, receiver: str | None, landed: bool = F
         elapsed += TICK_SECONDS
         if receptions:
             return receptions[0].band
+        if name in ball.let_drop:  # ticket v2-realisme/43i : atteint dans la tranche tête, seul, il le laisse descendre
+            return TETE
     raise AssertionError("aucun contact")
 
 

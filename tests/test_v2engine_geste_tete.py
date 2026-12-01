@@ -110,14 +110,27 @@ def _contact(players: list[PlayerState], z: float, x: float, seed: int, speed: f
     return ball, headers, shots
 
 
+LET_DROP = "laisse descendre"  # ticket v2-realisme/43i : seul, plus d'amorti de la tête ; aucune tête tracée
+
+
+def _gesture(ball: BallState, headers: list[HeaderRecord], name: str) -> HeaderRecord | str:
+    """Geste au contact de la tête : la tête tracée, ou, s'il n'a pas touché le ballon, « laisse descendre » (43i)."""
+    if not headers:
+        assert ball.let_drop == {name}
+        return LET_DROP
+    [record] = headers
+    return record
+
+
 def test_scene_free_header_in_front_of_goal_is_a_shot() -> None:
     striker = _p("Attaquant", "home", 96.0, 34.0)
     keeper = _p("Gardien", "away", 104.0, 34.0, poste="GK")
     gestures = Counter()
     for seed in range(40):
-        ball, [record], shots = _contact([striker, keeper], 1.9, 96.0, seed)
-        gestures[record.gesture] += 1
-        if record.gesture == TETE_TIR:
+        ball, headers, shots = _contact([striker, keeper], 1.9, 96.0, seed)
+        record = _gesture(ball, headers, "Attaquant")
+        gestures[record if record == LET_DROP else record.gesture] += 1
+        if record != LET_DROP and record.gesture == TETE_TIR:
             assert len(shots) == 1 and shots[0].player == "Attaquant" and ball.holder is None
     assert gestures[TETE_TIR] >= 30  # seul à 9 m, sans coéquipier : il tire de la tête
 
@@ -143,11 +156,13 @@ def test_scene_header_pass_to_a_free_mate() -> None:
     mate = _p("Libre", "home", 72.0, 34.0)
     gestures = Counter()
     for seed in range(40):
-        ball, [record], _ = _contact([passer, mate], 1.9, 60.0, seed)
-        gestures[record.gesture] += 1
-        if record.gesture == TETE_REMISE:
+        ball, headers, _ = _contact([passer, mate], 1.9, 60.0, seed)
+        record = _gesture(ball, headers, "Passeur")
+        gestures[record if record == LET_DROP else record.gesture] += 1
+        if record != LET_DROP and record.gesture == TETE_REMISE:
             assert record.target == "Libre" and ball.receiver == "Libre" and ball.holder is None
-    assert gestures[TETE_REMISE] + gestures[TETE_AMORTI] == 40 and gestures[TETE_REMISE] > 0
+    # seul sous le ballon : remise de la tête ou il le laisse descendre (43i, l'amorti de la tête n'existe plus)
+    assert gestures[TETE_REMISE] + gestures[LET_DROP] == 40 and gestures[TETE_REMISE] > 0 and gestures[TETE_AMORTI] == 0
 
 
 def test_no_header_gesture_for_keeper_or_ball_below_the_head() -> None:

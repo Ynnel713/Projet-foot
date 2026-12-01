@@ -39,3 +39,8 @@ Temps machine, non compté : suite complète (environ 40 min).
 - [ ] Durée réelle relevée, comparée à l'estimation et expliquée si l'écart dépasse 30 % (rapport de clôture et `docs/agents/suivi-estimations.md`)
 - [ ] Déterminisme à graine fixée : mêmes empreintes sur deux exécutions
 - [ ] Suite V2 verte ; V1 inchangée ; compte de la suite complète comparé à l'attendu de `CLAUDE.md`
+
+## Comments
+
+**Précision du propriétaire (01/12/2026, pendant le `43i`) :** « éviter les dégagements dans l'axe pour les défenseurs également (même si ça peut arriver mais c'est risqué) ». À appliquer ici : le dégagement va de préférence vers l'extérieur ; l'axe reste possible mais sa valeur porte le risque (ballon qui retombe devant son but, dans la zone la plus dangereuse). État du moteur (vérifié le 01/12/2026) : `decision.clearance_point` envoie le ballon à `CLEARANCE_DISTANCE_M` (30 m) droit devant, donc dans l'axe pour un défenseur central ; seul le dégagement de la tête existe (aucun dégagement au pied). Depuis le `43i`, le dégagement n'est offert que dans sa moitié. Le choix de la direction ne dépend pas de la physique de la tête : ce ticket peut être traité avant le `15c2`, la précision selon Heading restant au `15c2`.
+
