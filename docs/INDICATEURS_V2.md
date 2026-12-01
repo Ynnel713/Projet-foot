@@ -2089,3 +2089,14 @@ Mécanisme du § 81 de la branche (`v2-realisme/15c1`), réécrit sur `portee` :
 
 **Lecture.** Les gestes se répartissent comme sur la branche, un peu plus de remises et de dégagements, un peu moins d'amortis ; têtes au but rares (0,22 par match), à revoir avec les `15c2` à `15c4` ; l'amorti reste dominant parce que la loi du contrôle réussit presque toujours à hauteur de tête (constat de la branche, difficulté de l'amorti aérien au `15c2`). Pas d'effet mesurable sur buts, tirs, fautes et passes. Les penaltys reviennent au niveau d'avant le 04b3 (0,16 sur la série de `9b9d2c8`) : la série d'après le 04b3 (0,02) était probablement basse par hasard ; à surveiller sur les séries suivantes.
 
+## 90. Relevé des centres et mesure par attaquant sur la base (ticket fusion-sur-main/05a, report des 31a et 31b0 de la branche, `43a` et `43b0` de la base, 10 matchs, 01/12/2026, PC)
+
+Script `scripts/mesure_centres.py` repris de la branche sans changement (moteur inchangé, empreintes identiques avec et sans relevé) ; 10 matchs du banc, graines `AUDIT_SEED + 0..9`, 10 processus, 2,7 min ; sortie `.scratch/fusion-sur-main/mesures/05a-releve.txt` et `.json`. Comparaison aux § 82 et § 83 de la branche (cloud, avant le report du jeu aérien sur la base), base (PC, après le `04c`) entre parenthèses quand elle diffère :
+
+- Entrées dans la zone de centre : 34,1 par équipe et par match (34,15) ; temps dans la zone 52,1 s (47,3).
+- À l'entrée : coéquipiers dans la surface 0,23 (0,26), à la lisière 0,33 (0,38) ; attaquants à 40 m ou moins de la ligne de but 3,5 (3,7) ; écart à la ligne du hors-jeu par attaquant 3,1 / 7,7 / 15,7 m (3,2 / 7,8 / 16,0, quartiles) ; au-delà de la ligne 8,3 % (8,0), bloqués à la ligne 8,6 % (7,8), en jeu et en retrait 81,5 % (82,5).
+- La défense recule : ligne du hors-jeu (médiane) 21,5 m à l'entrée (20,8), 16,7 à 1 s (15,7), 12,2 à 2 s (12,0), 10,9 à 3 s (10,8), 10,0 au départ du centre (10,5) ; coéquipiers dans la surface 0,28 / 0,33 / 0,51 à 1, 2 et 3 s (0,29 / 0,30 / 0,47) : l'espace s'ouvre, personne n'y entre.
+- Issue de la présence dans la zone : passe au sol 57,2 % (61,2), sortie en conduite 36,4 % (33,4), centre 4,4 % (3,7), perte 1,8 % (1,6).
+- Centres : 1,50 par équipe et par match (1,25), au départ 1,33 coéquipier dans la surface (1,24) ; réussis 23,3 % (40,0) ; suivis d'un tir en 5 s 3,3 % (12,0) ; 25 centres seulement sur 10 matchs : parts très bruitées.
+
+**Lecture.** Les mêmes conclusions que sur la branche valent sur la base : la défense recule jusqu'à 10 à 11 m de sa ligne de but dans les 3 s qui suivent l'entrée dans la zone de centre, et les attaquants ne suivent pas (0,26 coéquipier dans la surface à l'entrée, 0,47 à 3 s) ; le centre n'a presque jamais de cible. Le report du jeu aérien (lot 04) ne change pas ce diagnostic, qui fonde la règle du `05b` (`31b1` de la branche).
