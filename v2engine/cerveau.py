@@ -14,7 +14,7 @@ from functools import partial
 
 from v2engine.jeu_aerien import BALLON_AERIEN
 from v2engine.anticipation import loose_ball_target, receiving_point
-from v2engine.attaque_surface import box_target, guard_place
+from v2engine.attaque_surface import guard_place, zone_spot
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
@@ -352,9 +352,12 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         return make(role, "se démarquer", target, run_intensity(player, deep_or_counter), mate=mate,
                     reason="appel vers un espace libre")  # intensité selon le rôle (ticket v2-realisme/12d)
     if role == ATTAQUE_SURFACE:
-        # Ticket v2-realisme/31b1 : vers la surface (cible provisoire, 31c), recalculée à chaque pas car la ligne recule
-        # devant lui ; ramenée à la ligne du hors-jeu s'il la respecte (un tirage par désignation, Off the Ball).
-        target = box_target(player.team, player.position)
+        # Ticket v2-realisme/31b1 : vers sa zone de la surface (ticket 31c : premier poteau, second poteau, point de
+        # penalty, retrait, côté du centreur), recalculée à chaque pas car la ligne recule devant lui ; ramenée à la ligne
+        # du hors-jeu s'il la respecte (un tirage par désignation, Off the Ball).
+        box = ball.box_attack[player.name]
+        trigger = ball.box_triggers.get(player.team)
+        target = zone_spot(player.team, box.zone, trigger.side if trigger is not None else 1.0)
         line = offside_line(player.team, ball.position, [p for p in players if p.team != player.team])
         if line is not None:
             if player.name not in ball.box_onside:
@@ -369,7 +372,8 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
             and situation == TRANSITION_OFFENSIVE and forward * (player.position.x - ball.position.x) > 0.0
         mate = seen.holder.name if seen.holder is not None else ball.receiver
         return make(role, "attaquer la surface", target, run_intensity(player, counter), mate=mate,
-                    reason="centre possible, il attaque la surface", distance_m=player.position.distance_to(target))
+                    reason=f"centre possible, il attaque la surface ({box.zone})",
+                    distance_m=player.position.distance_to(target))
     if role == GARDE:  # ticket v2-realisme/31e : sa place dans le bloc, derrière le ballon, côté but des attaquants restés haut
         now_s = minute * 60.0
         base = bloc.reference(player, ball.position, situation, now_s) if bloc is not None and situation is not None \

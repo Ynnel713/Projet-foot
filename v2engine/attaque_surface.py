@@ -20,6 +20,17 @@ surface, sans tirage :
 
 Le rôle et la course sont dans `cerveau` (« attaque de la surface »), comptés à part des appelants (`CALLER_CAP`).
 
+Cibles de course (ticket v2-realisme/31c ; constantes proposées par Claude, validées par délégation du propriétaire le
+30/11/2026) : chaque désigné reçoit à sa désignation une zone de la surface, distincte de celles de ses coéquipiers et
+gardée tant qu'il reste désigné. Les zones sont celles que la défense tient (`defense.BOX_ZONES`, ticket 10f : premier
+poteau, point de penalty, second poteau, retrait), placées selon le côté du centreur (`BoxTrigger.side`, côté du porteur
+ou du point de réception tant que le déclenchement est vrai, gardé pendant le vol du centre). Préférences, dans l'ordre :
+avant-centre : premier poteau, point de penalty, second poteau, retrait ; second attaquant et ailier opposé : second
+poteau (dans le dos du défenseur), point de penalty, premier poteau, retrait (deux attaquants axiaux se partagent les
+deux poteaux) ; milieu : point de penalty, retrait, second
+poteau, premier poteau ; il prend la première zone libre. La cible reste ramenée à la ligne du hors-jeu pour qui la
+respecte, tant que le centre n'est pas parti (31b1).
+
 Garde derrière le ballon (ticket v2-realisme/31e ; constantes proposées par Claude, validées par délégation du
 propriétaire le 30/11/2026 ; chiffres réels non trouvés, repère d'expertise : deux défenseurs centraux et un milieu
 défensif restent derrière une attaque de la surface) : tant que le déclenchement dure, l'équipe désigne aussi, sans
@@ -43,7 +54,7 @@ from ligue1sim.pitch_geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M
 from v2engine.anticipation import receiving_point
 from v2engine.ball_state import BallState
 from v2engine.decision import CROSS_ZONE_DEPTH_M, in_cross_zone
-from v2engine.defense import leave_probability
+from v2engine.defense import BOX_ZONES, leave_probability
 from v2engine.flux import DEFENSE
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.movement import PlayerState
@@ -55,7 +66,12 @@ APPROACH_M = 15.0  # conduite vers la zone de centre, à cette distance ou moins
 HOLD_S = 2.0  # maintien après la fin du déclenchement
 BASE_COUNT = 2  # attaquants de surface ; un de plus quand l'équipe a le nombre près de la surface
 EDGE_DEPTH_M = 22.0  # lisière : jusqu'à 22 m de la ligne de but, dans la largeur de la surface
-BOX_INNER_MARGIN_M = 2.0  # cible provisoire (jusqu'au 31c) : 2 m à l'intérieur de la surface
+# Zones de course (ticket 31c), mêmes noms et mêmes points que la défense (`defense.BOX_ZONES`, ticket 10f)
+NEAR_POST, PENALTY_SPOT, FAR_POST, CUT_BACK = "premier poteau", "point de penalty", "second poteau", "retrait"
+ZONE_PREFERENCES = {0: (NEAR_POST, PENALTY_SPOT, FAR_POST, CUT_BACK), 1: (FAR_POST, PENALTY_SPOT, NEAR_POST, CUT_BACK),
+                    2: (FAR_POST, PENALTY_SPOT, NEAR_POST, CUT_BACK), 3: (PENALTY_SPOT, CUT_BACK, FAR_POST, NEAR_POST),
+                    4: (PENALTY_SPOT, CUT_BACK, FAR_POST, NEAR_POST)}  # rang de priorité (`_priority`) -> zones
+ZONE_REACHED_M = 3.0  # zone occupée : un attaquant à 3 m ou moins de son point (mesure)
 
 GUARD_DEFENDERS = 2  # garde derrière le ballon (ticket 31e) : deux défenseurs et un milieu
 GUARD_MIDFIELDERS = 1
@@ -79,6 +95,7 @@ class BoxAttacker:
     since_s: float
     rank: int
     was_caller: bool = False
+    zone: str = PENALTY_SPOT  # zone de course (ticket 31c)
 
 
 @dataclass(frozen=True)
@@ -92,10 +109,12 @@ class BoxGuard:
 
 @dataclass
 class BoxTrigger:
-    """Déclenchement d'une équipe : début, dernier instant où il était vrai, nombre fixé à son début."""
+    """Déclenchement d'une équipe : début, dernier instant où il était vrai, nombre fixé à son début, et côté du centreur
+    (+1 : y au-dessus de l'axe ; ticket 31c), relu tant que le déclenchement est vrai."""
     start_s: float
     last_s: float
     count: int
+    side: float = 1.0
 
 
 def depth(team: str, position: Vec2) -> float:
@@ -120,14 +139,13 @@ def box_distance(team: str, position: Vec2) -> float:
     return math.hypot(deep, wide)
 
 
-def box_target(team: str, position: Vec2) -> Vec2:
-    """Point le plus proche de `position` dans la surface que `team` attaque, réduite de `BOX_INNER_MARGIN_M` de chaque
-    côté (cible provisoire, jusqu'aux cibles du ticket 31c)."""
-    m = BOX_INNER_MARGIN_M
-    d = min(max(depth(team, position), m), PENALTY_AREA_DEPTH_M - m)
-    half = PENALTY_AREA_WIDTH_M / 2.0 - m
-    y = min(max(position.y, PITCH_WIDTH_M / 2.0 - half), PITCH_WIDTH_M / 2.0 + half)
-    return Vec2(OPPONENT_GOAL_X[team] - d if team == "home" else d, y)
+def zone_spot(team: str, zone: str, side: float) -> Vec2:
+    """Point de la zone `zone` de la surface que `team` attaque, le centreur du côté `side` (ticket 31c) : même géométrie
+    que les zones que la défense tient (`defense.BOX_ZONES`, ticket 10f : distance à la ligne de but, décalage côté
+    ballon)."""
+    zone_depth, offset = next((d, o) for name, d, o in BOX_ZONES if name == zone)
+    x = OPPONENT_GOAL_X[team] - zone_depth if team == "home" else zone_depth
+    return Vec2(x, PITCH_WIDTH_M / 2.0 + (1.0 if side >= 0.0 else -1.0) * offset)
 
 
 def near_box(team: str, position: Vec2) -> bool:
@@ -143,21 +161,30 @@ def _reception_point(ball: BallState, receiver: PlayerState) -> Vec2:
 
 def triggered(team: str, ball: BallState, players: list[PlayerState]) -> bool:
     """Un coéquipier peut-il centrer, ou va-t-il le pouvoir (porteur dans la zone, conduite vers elle, passe vers elle) ?"""
+    return _crosser_point(team, ball, players) is not None
+
+
+def _crosser_point(team: str, ball: BallState, players: list[PlayerState]) -> Vec2 | None:
+    """Où est (ou sera) le centreur quand le déclenchement est vrai : le porteur, ou le point de réception ; sinon None."""
     goal = Vec2(OPPONENT_GOAL_X[team], PITCH_WIDTH_M / 2.0)
     if ball.holder is not None:
         holder = next((p for p in players if p.name == ball.holder), None)
         if holder is None or holder.team != team or holder.poste == "GK" or holder.name == ball.box_restart_taker:
-            return False
+            return None
         if in_cross_zone(holder.position, goal):
-            return True
+            return holder.position
         here = cross_zone_distance(team, holder.position)
         if ball.dribble is None or ball.dribble[0] != holder.name or here > APPROACH_M:
-            return False
-        return cross_zone_distance(team, ball.dribble[1]) < here  # sa conduite le rapproche de la zone
+            return None
+        # sa conduite le rapproche de la zone
+        return holder.position if cross_zone_distance(team, ball.dribble[1]) < here else None
     if ball.receiver is None or ball.last_pass_team != team:
-        return False
+        return None
     receiver = next((p for p in players if p.name == ball.receiver), None)
-    return receiver is not None and in_cross_zone(_reception_point(ball, receiver), goal)
+    if receiver is None:
+        return None
+    point = _reception_point(ball, receiver)
+    return point if in_cross_zone(point, goal) else None
 
 
 def _possession(ball: BallState, players: list[PlayerState]) -> str | None:
@@ -205,15 +232,17 @@ def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: flo
         if ball.restart is not None or (owner is not None and owner != team):
             ball.box_triggers.pop(team, None)  # ballon mort ou perdu : rendu tout de suite
             continue
-        if triggered(team, ball, players):
+        crosser = _crosser_point(team, ball, players)
+        if crosser is not None:
+            side = 1.0 if crosser.y >= PITCH_WIDTH_M / 2.0 else -1.0
             if trigger is None or now_s - trigger.last_s > HOLD_S:
                 near = sum(1 for p in players if p.team == team and p.poste != "GK" and near_box(team, p.position))
                 held = sum(1 for p in players if p.team != team and p.poste != "GK"
                            and in_penalty_area(team, p.position))
-                trigger = BoxTrigger(now_s, now_s, BASE_COUNT + (1 if near > held else 0))
+                trigger = BoxTrigger(now_s, now_s, BASE_COUNT + (1 if near > held else 0), side)
                 ball.box_triggers[team] = trigger
             else:
-                trigger.last_s = now_s
+                trigger.last_s, trigger.side = now_s, side
         elif trigger is None or now_s - trigger.last_s > HOLD_S:
             ball.box_triggers.pop(team, None)
             continue
@@ -227,16 +256,21 @@ def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: flo
                 candidates.append((p, rank))
         kept = sorted((c for c in candidates if c[0].name in previous), key=lambda c: previous[c[0].name].rank)
         fresh = sorted((c for c in candidates if c[0].name not in previous), key=lambda c: c[1])
-        for p, _ in (kept + fresh)[:trigger.count]:
+        picked = (kept + fresh)[:trigger.count]
+        taken = {previous[p.name].zone for p, _ in picked if p.name in previous}  # zones gardées (ticket 31c)
+        for p, priority in picked:
             rank = sum(1 for a in chosen.values() if a.team == team)
             if p.name in previous:
-                chosen[p.name] = BoxAttacker(team, previous[p.name].since_s, rank, previous[p.name].was_caller)
+                old = previous[p.name]
+                chosen[p.name] = BoxAttacker(team, old.since_s, rank, old.was_caller, old.zone)
             else:
                 # il appelait déjà (choisi, délai écoulé, encore récent) : il part sans nouveau délai
                 call = ball.callers.get(p.name)
                 was_caller = call is not None and now_s - call[1] <= CALLER_MEMORY_S \
                     and now_s - call[0] >= player_call_delay_s(p)
-                chosen[p.name] = BoxAttacker(team, now_s, rank, was_caller)
+                zone = next(z for z in ZONE_PREFERENCES[priority[0]] if z not in taken)  # première zone libre
+                taken.add(zone)
+                chosen[p.name] = BoxAttacker(team, now_s, rank, was_caller, zone)
     for name in [n for n in ball.box_onside if n not in chosen]:  # tirage du hors-jeu : un par désignation
         del ball.box_onside[name]
     return chosen
