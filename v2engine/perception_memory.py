@@ -68,9 +68,11 @@ class PerceptionMemory:
             memory = self._seen.get(observer.name)
             if memory is None:
                 memory = self._seen[observer.name] = {}
+            # observation construite sur place (même tuple que `_observation`, ticket acceleration-v2/01b : 22 × 21 par pas)
             for p in (players if observer.name in scanning else seen_by(observer, players)):
                 if p is not observer:
-                    memory[p.name] = self._observation(p, now_s)
+                    position, velocity = p.position, p.velocity
+                    memory[p.name] = (position.x, position.y, velocity.x, velocity.y, now_s)
             if len(memory) < len(players) - 1:
                 for p in players:
                     if p is not observer and p.name not in memory:

@@ -85,3 +85,20 @@ def test_the_guard_catches_a_raw_read() -> None:
     tree = ast.parse("x = player_attribute(p, 'Passing') + p.pace + effective_rating(p, 'Pace')")
     assert _offenders("decision", tree) == {("player_attribute", "decision"), ("pace", "decision")}
     assert _offenders("movement", tree) == {("player_attribute", "movement")}
+
+
+def test_effective_rating_reads_a_dedicated_field_once_or_falls_back_to_the_sheet() -> None:
+    """Ticket acceleration-v2/01b : une seule lecture du champ dédié ; sans ce champ (ou s'il lève `AttributeError`,
+    comme `hasattr` le traitait), la fiche."""
+
+    class Raising:
+        attributes = {"Pace": 42}
+
+        @property
+        def pace(self):
+            raise AttributeError("pace")
+
+    assert effective_rating(SimpleNamespace(pace=77, attributes={"Pace": 10}), "Pace") == 77
+    assert effective_rating(SimpleNamespace(attributes={"Pace": 10}), "Pace") == 10
+    assert effective_rating(Raising(), "Pace") == 42
+    assert effective_rating(SimpleNamespace(attributes=None), "Pace") == 60

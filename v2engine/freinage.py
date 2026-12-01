@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import bisect
 import math
+import threading
 from functools import lru_cache
 
 from v2engine.geometry import Vec2
@@ -255,15 +256,56 @@ def _stepped_path(speed_mps: float, dt: float) -> tuple[tuple[float, ...], tuple
     return tuple(done), tuple(speeds)
 
 
+# Tables de vol déjà parcourues (ticket acceleration-v2/01b) : (vitesse, pas) -> [pas déjà calculés (distance cumulée au
+# début du pas, vitesse), fins de pas (distance cumulée à la fin du pas), état suivant [distance, vitesse]]. Les
+# estimateurs relisent presque toujours la même table (30 m/s au pas de 0,1 s : 291 328 des 291 330 demandes d'un match de
+# 10 min) ; une passe aérienne en ajoute une par vitesse. Mémoire bornée : vidée au-delà de `_AIR_TABLES_MAX` tables.
+# Chaque pas est calculé par les mêmes opérations que la boucle d'origine : valeurs identiques au bit près.
+_AIR_TABLES: dict[tuple[float, float], tuple[list[tuple[float, float]], list[float], list[float]]] = {}
+_AIR_TABLES_MAX = 64
+# Prolongement d'une table sous verrou (réserve A1 de l'expert au 01b : l'API joue des matchs dans des fils d'exécution
+# du même processus ; deux fils qui prolongeraient la même table en même temps y écriraient un pas en double). Les
+# lectures se font sans verrou : un pas n'est visible dans `ends` qu'une fois écrit dans `steps`.
+_AIR_LOCK = threading.Lock()
+
+
+def _air_table(speed_mps: float, dt: float) -> tuple[list[tuple[float, float]], list[float], list[float]]:
+    key = (speed_mps, dt)
+    table = _AIR_TABLES.get(key)
+    if table is None:
+        if len(_AIR_TABLES) >= _AIR_TABLES_MAX:
+            _AIR_TABLES.clear()
+        table = _AIR_TABLES[key] = ([], [], [0.0, speed_mps])
+    return table
+
+
+def _air_extend(table: tuple[list[tuple[float, float]], list[float], list[float]], dt: float, seen: int) -> bool:
+    """Porte la table au-delà de `seen` pas (le nombre que l'appelant a vu) ; faux à la fin de table (vitesse sous
+    `_AIR_FLOOR_MPS`). Si un autre fil l'a déjà prolongée entre-temps, rien n'est ajouté."""
+    steps, ends, state = table
+    with _AIR_LOCK:
+        if len(steps) > seen:
+            return True
+        total, speed = state
+        if not speed >= _AIR_FLOOR_MPS:  # même arrêt que `while speed >= _AIR_FLOOR_MPS` (NaN compris)
+            return False
+        steps.append((total, speed))
+        state[0] = total + speed * dt
+        ends.append(state[0])
+        state[1] = _air_speed_after(speed, dt)
+        return True
+
+
 def _air_steps(speed_mps: float, dt: float):
     """Boucle du moteur en vol (traînée seule) : (distance cumulée au début du pas, vitesse pendant le pas), jusqu'à la fin
-    de table `_AIR_FLOOR_MPS`. Paresseuse et sans cache : les vitesses des passes aériennes varient d'une passe à l'autre
-    et la table complète compte des milliers de pas."""
-    total, speed = 0.0, speed_mps
-    while speed >= _AIR_FLOOR_MPS:
-        yield total, speed
-        total += speed * dt
-        speed = _air_speed_after(speed, dt)
+    de table `_AIR_FLOOR_MPS`. Paresseuse : la table complète compte des milliers de pas, elle n'est prolongée que jusqu'au
+    pas demandé, puis relue par les appels suivants à la même vitesse et au même pas (ticket acceleration-v2/01b)."""
+    table = _air_table(speed_mps, dt)
+    steps = table[0]
+    index = 0
+    while index < len(steps) or _air_extend(table, dt, index):
+        yield steps[index]
+        index += 1
 
 
 def distance_after(speed_mps: float, t: float, dt: float = 0.0, airborne: bool = False) -> float:
@@ -298,10 +340,19 @@ def stepped_travel_time_s(distance_m: float, speed_mps: float, dt: float, airbor
     if speed_mps <= 0.0 or dt <= 0.0:
         return None
     if airborne:
-        for index, (done, speed) in enumerate(_air_steps(speed_mps, dt)):
-            if done + speed * dt >= distance_m:
-                return (index + (distance_m - done) / (speed * dt)) * dt
-        return None
+        # premier pas dont la fin atteint `distance_m` : recherche dichotomique dans la table (fins croissantes), même
+        # pas que la boucle `done + speed * dt >= distance_m` d'avant le ticket acceleration-v2/01b
+        if distance_m != distance_m:
+            return None  # NaN : aucune fin de pas ne l'atteint, comme dans la boucle
+        table = _air_table(speed_mps, dt)
+        steps, ends = table[0], table[1]
+        while not (ends and ends[-1] >= distance_m) and _air_extend(table, dt, len(ends)):
+            pass
+        index = bisect.bisect_left(ends, distance_m)
+        if index == len(ends):
+            return None
+        done, speed = steps[index]
+        return (index + (distance_m - done) / (speed * dt)) * dt
     done, speeds = _stepped_path(speed_mps, dt)
     step = bisect.bisect_right(done, distance_m) - 1
     if done[step] + speeds[step] * dt < distance_m:

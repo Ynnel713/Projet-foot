@@ -1558,19 +1558,29 @@ def _step_player(
     if player.poste == "GK":
         priority = intention.action in KEEPER_TO_BALL_ACTIONS
     else:
-        keeper_out = intentions is not None and any(
-            p.poste == "GK" and p.team == player.team and p.name in intentions
-            and intentions[p.name].action in KEEPER_TO_BALL_ACTIONS for p in players or [])
-        # ballon aérien : le premier retenu de son équipe a la priorité, comme le receveur (ticket v2-realisme/15a2)
+        # gardien sorti cherché seulement pour le désigné sur ballon libre, le seul qui le lit (ticket acceleration-v2/01b :
+        # la recherche, sans effet de bord, parcourait les 22 joueurs pour chaque joueur de champ à chaque pas) ; ballon
+        # aérien : le premier retenu de son équipe a la priorité, comme le receveur (ticket v2-realisme/15a2)
         aerial = ball.aerial_attackers.get(player.name)
         first_aerial = intention.role == BALLON_AERIEN and aerial is not None and aerial.rank == 0
         priority = intention.role == RECEVEUR or first_aerial or (
-            intention.role == BALLON_LIBRE and not keeper_out and nearest_field_player(player, ball, players or [player]))
+            intention.role == BALLON_LIBRE
+            and not (intentions is not None and any(
+                p.poste == "GK" and p.team == player.team and p.name in intentions
+                and intentions[p.name].action in KEEPER_TO_BALL_ACTIONS for p in players or []))
+            and nearest_field_player(player, ball, players or [player]))
     avoid = avoid_teammates(player, intention.target, intention.intensity, players or [], ball.holder, minute * 60.0,
                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
                  avoid.target_velocity, look_at=look_at, turning=turning)
-    return replace(moved, avoid_side=avoid.side, avoid_side_until_s=avoid.side_until_s)
+    # `step` rend un nouvel état : ses deux champs d'évitement sont posés en place, sans `dataclasses.replace` (copie
+    # complète des champs, ticket acceleration-v2/01a) ; copie gardée si un appelant lui substitue une fonction qui rend
+    # l'état reçu
+    if moved is player:
+        return replace(moved, avoid_side=avoid.side, avoid_side_until_s=avoid.side_until_s)
+    moved.avoid_side = avoid.side
+    moved.avoid_side_until_s = avoid.side_until_s
+    return moved
 
 
 def _record_box_attack(attackers: dict[str, BoxAttacker], minute: float, last: dict[str, tuple[str, ...]],

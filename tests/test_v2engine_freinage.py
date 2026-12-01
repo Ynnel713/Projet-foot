@@ -221,3 +221,95 @@ def test_ground_ball_keeps_the_rolling_law_in_the_engine() -> None:
     _step_ball(ball, TICK_SECONDS, [], 0.0)
     assert ball.velocity.x == pytest.approx(freinage.speed_after(20.0, TICK_SECONDS))
     assert ball.velocity.x < freinage.speed_after(20.0, TICK_SECONDS, airborne=True)
+
+
+def _reference_air_steps(speed_mps: float, dt: float):
+    """Boucle en vol d'avant le ticket acceleration-v2/01b (sans table mémorisée)."""
+    total, speed = 0.0, speed_mps
+    while speed >= freinage._AIR_FLOOR_MPS:
+        yield total, speed
+        total += speed * dt
+        speed = freinage._air_speed_after(speed, dt)
+
+
+def _reference_air_travel(distance_m: float, speed_mps: float, dt: float) -> float | None:
+    for index, (done, speed) in enumerate(_reference_air_steps(speed_mps, dt)):
+        if done + speed * dt >= distance_m:
+            return (index + (distance_m - done) / (speed * dt)) * dt
+    return None
+
+
+def _reference_air_distance(speed_mps: float, t: float, dt: float) -> float:
+    step, last = int(t / dt + 1e-9), 0.0
+    for index, (done, speed) in enumerate(_reference_air_steps(speed_mps, dt)):
+        if index == step:
+            return done + speed * (t - step * dt)
+        last = done + speed * dt
+    return last
+
+
+@pytest.mark.parametrize("speed", [30.0, 12.5, 25.0, 0.15, 0.1, 41.3])
+def test_cached_air_table_gives_the_same_times_and_distances(speed: float) -> None:
+    """Ticket acceleration-v2/01b : table de vol mémorisée et recherche dichotomique, mêmes valeurs au bit près que la
+    boucle d'origine, dans un ordre de demandes quelconque (table prolongée à la demande, relue ensuite)."""
+    freinage._AIR_TABLES.clear()
+    distances = [60.0, 0.5, 3.0, 1e-6, 15.0, 2.9999, 80.0, 1e6, math.inf, math.nan, 0.0, -1.0]
+    for dt in (0.1, 0.05):
+        for d in distances:
+            got = freinage.stepped_travel_time_s(d, speed, dt, airborne=True)
+            want = 0.0 if d <= 0.0 else _reference_air_travel(d, speed, dt)
+            assert got == want or (got is None and want is None), (speed, dt, d)
+        for t in (0.0, 0.05, 0.1, 0.37, 1.0, 2.5, 30.0, 1e4):
+            got = freinage.distance_after(speed, t, dt, airborne=True)
+            want = 0.0 if t <= 0.0 else _reference_air_distance(speed, t, dt)
+            assert got == want, (speed, dt, t)
+
+
+def test_air_tables_are_bounded_and_interleaved_reads_agree() -> None:
+    freinage._AIR_TABLES.clear()
+    for i in range(3 * freinage._AIR_TABLES_MAX):
+        freinage.stepped_travel_time_s(5.0, 10.0 + i * 0.01, 0.1, airborne=True)
+    assert len(freinage._AIR_TABLES) <= freinage._AIR_TABLES_MAX
+    freinage._AIR_TABLES.clear()
+    a, b = freinage._air_steps(30.0, 0.1), freinage._air_steps(30.0, 0.1)  # deux lectures entrelacées d'une table neuve
+    from_a = [next(a) for _ in range(5)]
+    from_b = [next(b) for _ in range(8)]  # prolonge la table au-delà de ce que `a` a lu
+    from_a += [next(a) for _ in range(3)]  # `a` reprend sur les pas ajoutés par `b`
+    expected = [s for _, s in zip(range(8), _reference_air_steps(30.0, 0.1))]
+    assert from_a == from_b == expected
+
+
+def test_air_tables_stay_exact_when_threads_extend_them_together() -> None:
+    """Réserve A1 de l'expert au 01b : l'API joue des matchs dans des fils d'exécution ; deux fils qui prolongent la même
+    table en même temps n'y écrivent jamais un pas en double."""
+    import sys
+    import threading
+
+    distances = [0.5 + 0.37 * i for i in range(200)]
+    expected = [_reference_air_travel(d, 30.0, 0.1) for d in distances]
+    errors: list[str] = []
+    old = sys.getswitchinterval()
+    sys.setswitchinterval(1e-6)  # changements de fil aussi fréquents que possible
+    try:
+        for _ in range(30):
+            freinage._AIR_TABLES.clear()
+            start = threading.Barrier(4)
+
+            def worker(order: list[int]) -> None:
+                start.wait()
+                for i in order:
+                    if freinage.stepped_travel_time_s(distances[i], 30.0, 0.1, airborne=True) != expected[i]:
+                        errors.append(f"distance {distances[i]}")
+
+            orders = [list(range(200)), list(range(199, -1, -1)), list(range(0, 200, 3)), list(range(1, 200, 2))]
+            threads = [threading.Thread(target=worker, args=(o,)) for o in orders]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+            steps, ends, _ = freinage._AIR_TABLES[(30.0, 0.1)]
+            assert steps == [s for _, s in zip(range(len(steps)), _reference_air_steps(30.0, 0.1))]
+            assert len(ends) == len(steps)
+    finally:
+        sys.setswitchinterval(old)
+    assert not errors

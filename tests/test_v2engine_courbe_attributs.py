@@ -50,3 +50,24 @@ def test_curve_is_centred_on_the_median_note() -> None:
     assert success_probability(80) == pytest.approx(0.6 + 0.35 * shaped)
     shaped = math.tanh(2.0 * -12.0 / 51.0) / math.tanh(2.0)  # 50 : t = -12/51
     assert success_probability(50) == pytest.approx(0.6 + 0.35 * shaped)
+
+
+def _reference_s_curve(t: float, slope: float, baseline: float, amplitude: float, low: float, high: float) -> float:
+    """Écriture d'avant le ticket acceleration-v2/01a, avec `min`/`max` : la réécriture en comparaisons doit rendre
+    exactement la même valeur."""
+    clamped_t = max(-1.0, min(1.0, t))
+    shaped = math.tanh(slope * clamped_t) / math.tanh(slope)
+    return max(low, min(high, baseline + shaped * amplitude))
+
+
+@pytest.mark.parametrize("baseline,amplitude,low,high", _SETTINGS)
+def test_curves_are_bit_identical_to_the_min_max_form(baseline: float, amplitude: float, low: float,
+                                                      high: float) -> None:
+    for note in [n / 4.0 for n in range(-40, 440)] + [0, 11, 62, 99, 150, math.inf, -math.inf]:
+        t = (note - 62.0) / (37.0 if note >= 62.0 else 51.0)
+        expected = _reference_s_curve(t, 2.0, baseline, amplitude, low, high)
+        assert success_probability(note, baseline=baseline, amplitude=amplitude, min_prob=low, max_prob=high) \
+            == expected
+    for a in range(0, 100, 7):
+        for d in range(0, 100, 9):
+            assert duel_probability(a, d) == _reference_s_curve((a - d) / 40.0, 1.0, 0.5, 0.4, 0.05, 0.95)

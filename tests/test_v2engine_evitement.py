@@ -231,3 +231,27 @@ def test_keeper_coming_out_has_priority_with_the_real_brain(monkeypatch) -> None
     assert scene.intentions["G"].role == "gardien" and scene.intentions["G"].action == "aller au ballon"
     assert seen["G"][0] is True and seen["G"][1].side == 0  # il va droit au ballon
     assert seen["D"][0] is False
+
+
+@pytest.mark.parametrize("step_returns_input", [False, True])
+def test_step_player_sets_the_avoid_side_without_touching_its_input(monkeypatch, step_returns_input) -> None:
+    """Ticket acceleration-v2/01a : `_step_player` pose le côté d'évitement sur l'état rendu par `step` (nouvel objet)
+    sans `dataclasses.replace` ; l'état reçu n'est jamais modifié, même si `step` est remplacé par une fonction qui le
+    rend tel quel."""
+    import v2engine.match as match
+    from v2engine.ball_state import BallState
+
+    from types import SimpleNamespace
+
+    a = _runner("A", "home", 50.0, 34.0, 6.0)
+    mate = _runner("B", "home", 54.0, 34.0, 0.0)
+    monkeypatch.setattr(match, "avoid_teammates", lambda *args, **kwargs: SimpleNamespace(
+        target=Vec2(70.0, 34.0), intensity=1.0, target_velocity=Vec2(0.0, 0.0), side=LEFT, side_until_s=0.2))
+    if step_returns_input:
+        monkeypatch.setattr(match, "step", lambda state, *args, **kwargs: state)
+    before = replace(a)
+    ball = BallState(position=Vec2(80.0, 34.0), velocity=Vec2(0.0, 0.0), holder=None)
+    moved = match._step_player(a, ball, 0.1, 0.0, [a, mate])
+    assert a == before  # l'entrée est intacte
+    assert moved is not a
+    assert (moved.avoid_side, moved.avoid_side_until_s) == (LEFT, 0.2)

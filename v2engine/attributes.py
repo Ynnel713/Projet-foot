@@ -55,14 +55,25 @@ _SUCCESS_SLOPE = 2.0
 _DUEL_SLOPE = 1.0
 
 
+_TANH_SLOPE: dict[float, float] = {}  # tanh(pente), par pente (deux pentes en jeu)
+
+
 def _s_curve(t: float, slope: float, baseline: float, amplitude: float, min_prob: float, max_prob: float) -> float:
     """Forme commune à `success_probability` et `duel_probability` (ticket v2-realisme/24) : `t` (-1 à 1) mappé en
     probabilité par une courbe en S, `tanh(slope·t) / tanh(slope)` -- pente maximale au centre (la note médiane, où
     sont la plupart des joueurs), aplatie vers les extrêmes ; `t = ±1` donne toujours `baseline ± amplitude`. Bornée à
     [min_prob, max_prob] (jamais 0 ni 1, règle "jamais binaire" du guide)."""
-    clamped_t = max(-1.0, min(1.0, t))
-    shaped = math.tanh(slope * clamped_t) / math.tanh(slope)
-    return max(min_prob, min(max_prob, baseline + shaped * amplitude))
+    # Bornes écrites en comparaisons, chemin chaud (1 M d'appels par quart d'heure de jeu, ticket acceleration-v2/01a) :
+    # chaque ligne rend exactement ce que rendait `max(-1.0, min(1.0, t))` puis `max(min_prob, min(max_prob, p))` (même
+    # choix d'opérande, NaN et zéro signé compris) ; `tanh(slope)` est lu dans un cache (même valeur).
+    clamped_t = 1.0 if not t < 1.0 else t
+    clamped_t = clamped_t if clamped_t > -1.0 else -1.0
+    norm = _TANH_SLOPE.get(slope)
+    if norm is None:
+        norm = _TANH_SLOPE[slope] = math.tanh(slope)
+    value = baseline + math.tanh(slope * clamped_t) / norm * amplitude
+    value = max_prob if not value < max_prob else value
+    return value if value > min_prob else min_prob
 
 
 def success_probability(note: float, *, baseline: float = 0.6, amplitude: float = 0.35,
