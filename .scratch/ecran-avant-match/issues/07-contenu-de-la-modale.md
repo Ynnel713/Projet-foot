@@ -1,7 +1,7 @@
 # AM-07 — Contenu de la modale : onglets, groupes, grille de mini-cartes — 2 h (moyenne)
 
 **Status:** à faire
-**Blocked by:** 06, 01
+**Blocked by:** 06, 01, 02b
 
 Chantier : `.scratch/ecran-avant-match/spec.md`.
 

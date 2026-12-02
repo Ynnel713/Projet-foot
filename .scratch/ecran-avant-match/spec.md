@@ -63,11 +63,12 @@ ui/src/hooks/useMatchSetup.js
 | 00 | Choix visuels à valider (jetons) | — | 0 h 30 |
 | 01 | Catalogue des équipes (API) | — | 1 h 45 |
 | 02 | V2 : jouer une sélection | — | 1 h 30 (faible) |
+| 02b | Un seul gardien titulaire (réserve A1 d'AM-02) | 02 | 1 h 20 |
 | 03 | Fondations UI (logo, thème d'équipe, normalisation) | 00, 01 | 1 h 30 |
 | 04 | Écran face-à-face (cartes + VS) | 03 | 2 h |
 | 05 | Barre d'actions (Lancer, Équipes aléatoires) | 04 | 1 h 15 |
 | 06 | Coquille de la modale | 03 | 1 h 30 |
-| 07 | Contenu de la modale (onglets, rail, grille) | 06, 01 | 2 h |
+| 07 | Contenu de la modale (onglets, rail, grille) | 06, 01, 02b | 2 h |
 | 08 | Recherche intelligente | 07 | 1 h 15 |
 | 09 | Aléatoire dans le filtre actif | 07 | 0 h 45 |
 | 10 | Finitions et recette | 02 à 09 | 1 h 30 |

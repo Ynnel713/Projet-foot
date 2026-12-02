@@ -211,10 +211,15 @@ def intention_segments(trace: MatchTrace) -> list[PlayerIntentionsOut]:
 
 def _find_club(name: str):
     """`load_all_clubs` renvoie des `ClubOption` (résumé léger pour un sélecteur) -- `.as_club()`
-    donne le `Club` complet (effectif) qu'attend `simulate_match`."""
+    donne le `Club` complet (effectif) qu'attend `simulate_match`. Une sélection nationale complète (nom exact, emoji
+    drapeau compris : "🇫🇷 France") est aussi acceptée (ticket ecran-avant-match/02) : ses joueurs (18 dans le
+    classeur au 02/12/2026), transposés depuis leur club avec leur profil complet, forment un `Club` comme un autre."""
     for option in load_all_clubs(CLUBS_PATH):
         if option.name == name:
             return option.as_club()
+    for team in load_national_teams(CLUBS_PATH):
+        if team.name == name:
+            return team
     raise HTTPException(status_code=404, detail=f"Club introuvable : {name!r}")
 
 
