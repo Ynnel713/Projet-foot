@@ -37,6 +37,8 @@ export const getV2Match = (id, fromTick, fromBall = 0, fromEvent = 0) =>
   request(`/api/v2/matches/${id}?from_tick=${fromTick}&from_ball=${fromBall}&from_event=${fromEvent}`);
 // Feuille de match V2 : titulaires et remplaçants numérotés, entraîneur.
 export const getV2Lineup = (club) => request(`/api/v2/lineup?club=${encodeURIComponent(club)}`);
+// Catalogue de l'écran avant-match (ticket ecran-avant-match/01) : clubs et sélections, groupe d'affichage, couleurs.
+export const getV2Teams = () => request("/api/v2/teams");
 
 export const createCompetition = (body) =>
   request("/api/competitions", { method: "POST", body: JSON.stringify(body) });

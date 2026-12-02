@@ -8,13 +8,17 @@ from __future__ import annotations
 
 import math
 import threading
+import unicodedata
 import uuid
 from dataclasses import dataclass
+from functools import lru_cache
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from ligue1sim.clubs import load_all_clubs
+from ligue1sim.clubs import list_perso_clubs, load_all_clubs
+from ligue1sim.nations import confederation, load_national_teams
 from ligue1sim.coaches import coach_name, preferred_formations
 from ligue1sim.kits import CLUB_KIT, kit_for
 from ligue1sim.lineup import bench, pick_best_formation
@@ -263,6 +267,100 @@ def numbered_lineup(club) -> LineupOut:
 @router.get("/lineup", response_model=LineupOut)
 def club_lineup(club: str) -> LineupOut:  # nom en paramètre de requête : certains noms de club contiennent un « / »
     return numbered_lineup(_find_club(club))
+
+
+# Catalogue des équipes de l'écran avant-match (chantier ecran-avant-match, AM-01) : groupes d'affichage dans l'ordre
+# de la spec, chacun avec ses sources (championnat pour un club, confédération pour une sélection) ; le sous-groupe est
+# la source elle-même (Angleterre : Premier League puis Championship).
+_CLUB_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Angleterre", ("Premier League", "Championship")),
+    ("France", ("Ligue 1",)),
+    ("Belgique", ("Jupiler Pro League",)),
+    ("Italie", ("Serie A",)),
+    ("Pays-Bas", ("Eredivisie",)),
+    ("Espagne", ("LaLiga",)),
+    ("Portugal", ("Liga Portugal",)),
+    ("Allemagne", ("Bundesliga",)),
+    ("Autres clubs", ("Autres clubs",)),
+)
+_NATION_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Europe", ("UEFA",)),
+    ("Amérique du Sud", ("CONMEBOL",)),
+    ("Afrique", ("CAF",)),
+    ("Asie", ("AFC",)),
+    ("Amérique du Nord et centrale", ("CONCACAF",)),
+    ("Océanie", ("OFC",)),
+)
+
+_REGIONAL_INDICATOR_A = 0x1F1E6  # 🇦
+_BLACK_FLAG = 0x1F3F4  # 🏴, préfixe des drapeaux de subdivision (Angleterre, Écosse, Pays de Galles)
+_TAG_A, _TAG_Z = 0xE0061, 0xE007A
+
+
+def _flag_code(emoji: str) -> str | None:
+    """Code drapeau (flagcdn) d'un emoji drapeau : "fr" pour 🇫🇷, "gb-eng" pour le drapeau anglais ; None sinon.
+    Même décodage que `parseFlaggedName` (ui/src/utils/flags.js)."""
+    points = [ord(c) for c in emoji]
+    if len(points) == 2 and all(_REGIONAL_INDICATOR_A <= p <= _REGIONAL_INDICATOR_A + 25 for p in points):
+        return "".join(chr(ord("a") + p - _REGIONAL_INDICATOR_A) for p in points)
+    if points and points[0] == _BLACK_FLAG:
+        code = "".join(chr(ord("a") + p - _TAG_A) for p in points[1:] if _TAG_A <= p <= _TAG_Z)
+        return f"{code[:2]}-{code[2:]}" if len(code) > 2 else (code or None)
+    return None
+
+
+def split_flag(name: str) -> tuple[str | None, str]:
+    """(code drapeau, nom sans l'emoji) : "🇫🇷 France" -> ("fr", "France") ; un nom sans emoji drapeau en tête est
+    rendu tel quel, avec None ("Real Madrid" -> (None, "Real Madrid"))."""
+    head, sep, rest = name.partition(" ")
+    code = _flag_code(head) if sep else None
+    return (code, rest) if code else (None, name)
+
+
+def _sort_key(text: str) -> str:
+    """Clé de tri insensible aux accents et à la casse ("Égypte" se range avec les E)."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
+
+
+class TeamOut(BaseModel):
+    """Une équipe proposée par l'écran avant-match. `name` est l'identifiant envoyé au moteur, `display_name` le nom
+    affiché (sans emoji drapeau). Pas de force (`strength`) : exclue de l'écran par le propriétaire."""
+    kind: Literal["club", "nation"]
+    name: str
+    display_name: str
+    group: str
+    subgroup: str
+    color: str
+    secondary: str
+    known_kit: bool
+    flag_code: str | None = None
+
+
+def _team_out(kind: str, name: str, source: str, groups) -> tuple[tuple[int, int, str], TeamOut]:
+    group_index, (group, sources) = next(
+        ((i, g) for i, g in enumerate(groups) if source in g[1]), (len(groups) - 1, groups[-1]))
+    flag, display = split_flag(name) if kind == "nation" else (None, name)
+    kit = kit_for(name)
+    team = TeamOut(kind=kind, name=name, display_name=display, group=group, subgroup=source, color=kit.primary,
+                   secondary=kit.secondary, known_kit=name in CLUB_KIT, flag_code=flag)
+    subgroup_index = sources.index(source) if source in sources else len(sources)
+    return (group_index, subgroup_index, _sort_key(display)), team
+
+
+@lru_cache(maxsize=1)
+def team_catalog() -> tuple[TeamOut, ...]:
+    """Clubs jouables (`list_perso_clubs`) puis sélections complètes (`load_national_teams`), rangés par groupe dans
+    l'ordre de la spec, puis par nom d'affichage. Calculé une fois (les deux sources sont déjà en cache)."""
+    clubs = [_team_out("club", c.name, c.championnat, _CLUB_GROUPS) for c in list_perso_clubs(CLUBS_PATH)]
+    nations = [_team_out("nation", t.name, confederation(CLUBS_PATH, t.name), _NATION_GROUPS)
+               for t in load_national_teams(CLUBS_PATH)]
+    by_key = lambda pair: pair[0]  # noqa: E731 -- jamais comparer deux TeamOut à clé égale
+    return tuple(team for _, team in sorted(clubs, key=by_key) + sorted(nations, key=by_key))
+
+
+@router.get("/teams", response_model=list[TeamOut])
+def list_teams() -> list[TeamOut]:
+    return list(team_catalog())
 
 
 def _tick_out(tick) -> TickOut:
