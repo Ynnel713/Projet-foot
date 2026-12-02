@@ -62,8 +62,24 @@ Une couleur = un sens, sans exception.
 - Uniquement pour marquer un changement d'état (score qui tombe, rang qui change), 150 à 250 ms, `ease-out`. S'appuie sur `framer-motion`.
 - `prefers-reduced-motion` toujours respecté.
 
+## Écran avant-match (exception, AM-00, 02/12/2026)
+L'avant-match (choix des deux équipes d'un match amical V2) est un moment de « spectacle » au sens de la direction : il reçoit des effets interdits ailleurs, **sur cet écran seulement** (chantier `.scratch/ecran-avant-match/`, maquette `maquettes/00-jetons.html`). Les jetons sont dans `ui/src/index.css`.
+
+| Élément | Jeton ou classe | Valeur |
+|---|---|---|
+| Bouton « LANCER LE MATCH » | `kickoff`, `kickoff-ink`, `rounded-cta` | Fond ivoire `#F2EFE6`, texte `#0B0F14` (16,7:1), Barlow Condensed 20 px gras, majuscules, interlettrage 0,18 em (0,12 em sur mobile), hauteur 56 px, rayon 16 px, jamais sur deux lignes ; au survol, liseré aux couleurs des deux équipes et élévation de 2 px. Sur mobile, pleine largeur au-dessus du tirage aléatoire. |
+| Carte d'équipe | `rounded-hero`, `am-halo`, `am-stripe` | Rayon 24 px, bordure blanche à 10 %, halo radial de la couleur du club à 35 %, filet de 4 px en haut (principale vers secondaire) |
+| Couleur du halo | `uiColor` (`utils/teamColors.js`) | Variante d'interface de la couleur principale : un club sombre reste visible (PSG `#293657` → `#737DA3`) |
+| Logo | `am-logo-glow` | Ombre colorée (couleur du club à 45 %, flou 32 px) |
+| Bloc « VS » | `am-glass` | Disque de 96 px (72 px sur mobile) en verre dépoli, « VS » Barlow Condensed 32 px italique |
+| Équipe sans kit connu | `team-fallback` | Halo neutre `#5C6878`, écusson par défaut |
+| Durées | `--am-hover-ms`, `--am-dialog-ms`, `--am-roll-ms` | 200 ms (survol), 280 ms (modale), 500 ms (tirage aléatoire), toutes coupées sous `prefers-reduced-motion` |
+
+Le reste de l'application garde les règles ci-dessus (pas de halo, pas d'ombre, rayons 8 et 12 px, bouton principal `accent`).
+
 ## Decisions Log
 | Date | Décision | Rationale |
 |------|----------|-----------|
 | 2026-10-15 | Création initiale | /design — palette claire vert gazon/orange, Cabinet Grotesk + Plus Jakarta Sans. Jamais appliquée : l'UI est restée sur Inter, bleu marine et or. |
 | 2026-11-01 | Refonte (lot 1) : direction « la loge de presse, de nuit » | Audit UX/UI du 01/11/2026, validé par le propriétaire. Demande : sombre, sobre, premium, dense sans surcharge. Fond d'écran du stade retiré (bruit derrière le contenu), une couleur = un sens (l'or désignait 4 choses, 3 verts coexistaient), Barlow Condensed + IBM Plex Sans (personnalité « retransmission » sans effet jeu vidéo, chiffres alignés), plancher de 11 px (77 occurrences sous 12 px dont 8-9 px), bleu d'action assombri pour passer le contraste AA avec du texte blanc. |
+| 2026-12-02 | Écran avant-match : variante premium (AM-00) | Choix du propriétaire sur maquette (« ok la variante A est superbe ») : halo, ombre du logo, verre dépoli, bouton ivoire, rayons 24/16 px et durées 200/280/500 ms, en exception limitée à cet écran ; halo lu sur `uiColor` (défaut vu sur la maquette : halo du PSG invisible) ; bouton jamais sur deux lignes (défaut de la maquette relevé par le propriétaire). |

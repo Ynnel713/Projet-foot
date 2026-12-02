@@ -14,6 +14,12 @@
       "port": 8610
     },
     {
+      "name": "maquettes-statiques",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "http.server", "8620", "--bind", "127.0.0.1"],
+      "port": 8620
+    },
+    {
       "name": "streamlit-canvas-preview",
       "runtimeExecutable": ".venv/Scripts/streamlit.exe",
       "runtimeArgs": ["run", "apps/streamlit_preview.py", "--server.headless", "true", "--server.port", "8600"],

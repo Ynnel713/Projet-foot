@@ -20,3 +20,7 @@ Chantier : `.scratch/ecran-avant-match/spec.md`.
   sans logo : écusson, aucune image cassée.
 - **Tests** : `node --test` pour `normalize` et `teamTheme` (ajoutés au script `test` de `ui/package.json`).
 - **Estimation** : analyse 15 min, développement 45 min, tests 20 min, vérifications 10 min ; total 1 h 30 (moyenne).
+
+## Comments
+
+- 02/12/2026 (clôture d'AM-00) : à traiter ici ou en AM-04, remarques facultatives de l'expert : durées `--am-*-ms` à 0 sous `prefers-reduced-motion` ; repli `var(--c1, var(--color-team-fallback))` dans `am-halo`, `am-stripe`, `am-logo-glow` ; `-webkit-backdrop-filter` pour `am-glass`. Le halo se calcule sur `uiColor` (décision AM-00).

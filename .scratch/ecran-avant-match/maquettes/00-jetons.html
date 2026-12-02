@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM-00 — jetons de l'écran avant-match</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0f14; --surface:#121821; --surface-2:#18202b; --line:#232d3a; --g100:#e8edf3; --g400:#9aa7b8; --accent:#2f6fe4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--g100); font-family:"IBM Plex Sans",sans-serif; padding:24px; }
+  h1 { font-family:"Barlow Condensed"; font-weight:700; font-size:32px; margin:0 0 4px; }
+  h2 { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; margin:32px 0 4px; letter-spacing:.02em; }
+  p.note { color:var(--g400); font-size:13px; margin:0 0 16px; max-width:900px; }
+  .stage { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px; max-width:1000px; }
+  .card { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; padding:28px 20px; background:var(--surface); }
+  .side { font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--g400); }
+  .name { font-family:"Barlow Condensed"; font-weight:700; font-size:36px; text-transform:uppercase; letter-spacing:.03em; color:#fff; line-height:1.05; }
+  .formation { font-family:"Barlow Condensed"; font-weight:600; font-size:18px; letter-spacing:.15em; padding:4px 12px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); }
+  .change { font-size:13px; color:var(--g100); background:transparent; border:1px solid rgba(255,255,255,.15); padding:0 16px; min-height:44px; font-family:inherit; }
+  .logo { width:144px; height:144px; object-fit:contain; }
+  .vs { display:grid; place-items:center; width:96px; height:96px; border-radius:50%; font-family:"Barlow Condensed"; font-weight:700; font-style:italic; font-size:32px; letter-spacing:.05em; }
+  .actions { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:center; max-width:1000px; margin-top:24px; }
+  .cta { height:56px; padding:0 40px; border:0; font-family:"Barlow Condensed"; font-weight:700; font-size:20px; text-transform:uppercase; letter-spacing:.18em; cursor:pointer; white-space:nowrap; }
+  .random { height:48px; padding:0 20px; background:transparent; color:var(--g100); border:1px solid rgba(255,255,255,.2); font-family:inherit; font-size:14px; display:flex; gap:8px; align-items:center; white-space:nowrap; }
+  .caption { font-size:11px; color:var(--g400); text-align:center; margin-top:6px; }
+  /* Mobile : cartes empilées, VS entre les deux, bouton principal pleine largeur au-dessus du tirage aléatoire */
+  @media (max-width: 767.98px) {
+    body { padding:16px; }
+    .stage { grid-template-columns:1fr !important; justify-items:stretch; }
+    .stage .vs { justify-self:center; width:72px; height:72px; font-size:26px; }
+    .name { font-size:30px; }
+    .logo, .fallback { width:112px; height:112px; }
+    .actions { flex-direction:column-reverse; align-items:stretch; }
+    .cta { width:100%; padding:0 16px; letter-spacing:.12em; }
+    .random { justify-content:center; }
+  }
+
+  /* Variante A : proposition premium (exceptions à DESIGN.md) */
+  .A .card { border:1px solid rgba(255,255,255,.1); border-radius:24px; }
+  .A .card::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--c1) 35%, transparent), transparent 70%); }
+  .A .card::after { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+  .A .logo { filter:drop-shadow(0 12px 32px color-mix(in oklab, var(--c1) 45%, transparent)); }
+  .A .formation, .A .change { border-radius:999px; }
+  .A .vs { border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); backdrop-filter:blur(24px); box-shadow:inset 0 1px 0 rgba(255,255,255,.15); }
+  .A .cta { background:#f2efe6; color:#0b0f14; border-radius:16px; }
+  .A .cta.hover { transform:translateY(-2px); box-shadow:0 0 0 2px var(--bg), 0 0 0 4px transparent; outline:2px solid; outline-offset:2px; outline-color:#e3bd17; }
+  .A .random { border-radius:16px; }
+
+  /* Variante B : conforme à DESIGN.md (bandeau plein, sans halo ni ombre, rayons 12/8) */
+  .B .card { border:1px solid var(--line); border-radius:12px; }
+  .B .card::after { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--c1); }
+  .B .formation, .B .change { border-radius:8px; }
+  .B .vs { background:var(--surface-2); border:1px solid var(--line); }
+  .B .cta { background:var(--accent); color:#fff; border-radius:8px; }
+  .B .random { border-radius:8px; }
+
+  .stripe { display:inline-block; width:14px; height:14px; vertical-align:middle; border:1px solid rgba(255,255,255,.2); }
+  .fallback { display:grid; place-items:center; width:144px; height:144px; }
+</style>
+</head>
+<body>
+<h1>AM-00 — Jetons de l'écran avant-match</h1>
+<p class="note">Maquette statique : deux variantes côte à côte avec les vraies couleurs de kit du moteur (Paris Saint-Germain #293657 / #7d2537, RC Lens #e3bd17 / #ef1f37) et les vrais logos du dépôt. A = proposition premium (s'écarte de DESIGN.md) ; B = la même chose en restant dans DESIGN.md.</p>
+
+<h2>Variante A — proposition premium</h2>
+<div class="A">
+  <div class="stage">
+    <article class="card" style="--c1:#293657;--c2:#7d2537">
+      <img class="logo" src="../../../ui/public/logos/clubs/paris-saint-germain.png" alt="">
+      <span class="side">Domicile</span><span class="name">Paris Saint-Germain</span>
+      <span class="formation">4-3-3</span><button class="change">Changer d'équipe</button>
+    </article>
+    <div class="vs">VS</div>
+    <article class="card" style="--c1:#e3bd17;--c2:#ef1f37">
+      <img class="logo" src="../../../ui/public/logos/clubs/rc-lens.png" alt="">
+      <span class="side">Extérieur</span><span class="name">RC Lens</span>
+      <span class="formation">3-4-3</span><button class="change">Changer d'équipe</button>
+    </article>
+  </div>
+  <div class="actions">
+    <button class="random">🎲 Équipes aléatoires</button>
+    <button class="cta">Lancer le match</button>
+    <div><button class="cta hover">Lancer le match</button><div class="caption">au survol</div></div>
+  </div>
+</div>
+
+<h2>Variante B — conforme à DESIGN.md</h2>
+<div class="B">
+  <div class="stage">
+    <article class="card" style="--c1:#293657;--c2:#7d2537">
+      <img class="logo" src="../../../ui/public/logos/clubs/paris-saint-germain.png" alt="">
+      <span class="side">Domicile</span><span class="name">Paris Saint-Germain</span>
+      <span class="formation">4-3-3</span><button class="change">Changer d'équipe</button>
+    </article>
+    <div class="vs">VS</div>
+    <article class="card" style="--c1:#e3bd17;--c2:#ef1f37">
+      <img class="logo" src="../../../ui/public/logos/clubs/rc-lens.png" alt="">
+      <span class="side">Extérieur</span><span class="name">RC Lens</span>
+      <span class="formation">3-4-3</span><button class="change">Changer d'équipe</button>
+    </article>
+  </div>
+  <div class="actions">
+    <button class="random">🎲 Équipes aléatoires</button>
+    <button class="cta">Lancer le match</button>
+  </div>
+</div>
+
+<h2>Variante A, halo lu sur la couleur d'interface (`uiColor` : PSG #293657 → #737da3, Angers #191919 → #808080)</h2>
+<div class="A">
+  <div class="stage" style="grid-template-columns:320px 320px">
+    <article class="card" style="--c1:#737da3;--c2:#7d2537">
+      <img class="logo" src="../../../ui/public/logos/clubs/paris-saint-germain.png" alt="">
+      <span class="side">Domicile</span><span class="name">Paris Saint-Germain</span>
+      <span class="formation">4-3-3</span><button class="change">Changer d'équipe</button>
+    </article>
+    <article class="card" style="--c1:#808080;--c2:#ebebeb">
+      <img class="logo" src="../../../ui/public/logos/clubs/angers-sco.png" alt="">
+      <span class="side">Extérieur</span><span class="name">Angers SCO</span>
+      <span class="formation">4-4-2</span><button class="change">Changer d'équipe</button>
+    </article>
+  </div>
+</div>
+
+<h2>Repli : équipe sans kit connu (variante A, halo neutre #5c6878)</h2>
+<div class="A">
+  <div class="stage" style="grid-template-columns:320px">
+    <article class="card" style="--c1:#5c6878;--c2:#3a4554">
+      <svg class="fallback" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L88 18 V48 C88 72 70 88 50 95 C30 88 12 72 12 48 V18 Z" fill="#1f2834" stroke="#3a4554" stroke-width="2"/><text x="50" y="60" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="30" fill="#9aa7b8">FCX</text></svg>
+      <span class="side">Extérieur</span><span class="name">Club sans kit</span>
+      <span class="formation">4-4-2</span><button class="change">Changer d'équipe</button>
+    </article>
+  </div>
+</div>
+</body>
+</html>

@@ -20,6 +20,14 @@
   --color-gold: #e3b341;
   /* Gazon des petits terrains d'illustration (fiche joueur). */
   --color-pitch: #0d3320;
+  /* Écran avant-match (chantier ecran-avant-match, AM-00, décisions du propriétaire du 02/12/2026) : exceptions à la
+     règle générale, limitées à cet écran (docs/DESIGN.md, « Écran avant-match »). Bouton « LANCER LE MATCH » ivoire,
+     texte sombre (16,7:1) ; halo neutre d'une équipe sans kit connu ; rayons de la carte d'équipe et du bouton. */
+  --color-kickoff: #f2efe6;
+  --color-kickoff-ink: #0b0f14;
+  --color-team-fallback: #5c6878;
+  --radius-hero: 24px;
+  --radius-cta: 16px;
   /* accent = aplat de bouton (texte blanc 4,65:1) ; link = texte bleu sur fond sombre. */
   --color-accent: #2f6fe4;
   --color-link: #6ea1ff;
@@ -94,6 +102,30 @@
   .live-btn-pulse, .live-blink { animation: none; }
   /* traînée du ballon de l'écran V2 (ticket v2-ecran-match/21a) : retirée si l'utilisateur demande moins d'animations */
   [data-ball-trail] { display: none; }
+}
+
+/* Écran avant-match (AM-00) : effets réservés à cet écran. `--c1` et `--c2` : couleurs de l'équipe posées sur la carte,
+   `--c1` étant sa variante d'interface (`uiColor` de utils/teamColors.js, qui éclaircit une couleur trop sombre :
+   sans elle le halo d'un club sombre, PSG ou Angers, disparaît sur le fond). Durées : survol, modale, tirage aléatoire. */
+:root {
+  --am-hover-ms: 200ms;
+  --am-dialog-ms: 280ms;
+  --am-roll-ms: 500ms;
+}
+@utility am-halo {
+  background-image: radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--c1) 35%, transparent), transparent 70%);
+}
+@utility am-stripe {
+  background-image: linear-gradient(90deg, var(--c1), var(--c2));
+}
+@utility am-logo-glow {
+  filter: drop-shadow(0 12px 32px color-mix(in oklab, var(--c1) 45%, transparent));
+}
+@utility am-glass {
+  background-color: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15);
 }
 
 html,
