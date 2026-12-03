@@ -52,7 +52,7 @@ def list_perso_club_pool() -> list[ClubSummary]:
 
 @router.get("/nations", response_model=list[NationSummary])
 def list_nations() -> list[NationSummary]:
-    """Sélections nationales complètes (23/23), groupées par confédération --
+    """Sélections nationales complètes (18/18), groupées par confédération --
     pour l'écran dédié "Sélections nationales" ET pour la Compétition Perso,
     qui mélange clubs et sélections sans restriction (voir
     `competitions.create_competition`)."""

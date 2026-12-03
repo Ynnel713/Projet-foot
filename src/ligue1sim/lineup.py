@@ -310,7 +310,15 @@ def _assign_slots(
 
     if unfilled_far:
         backfill = sorted((p for p in eligible if p.name not in used), key=lambda p: -p.note)
-        for player, (_, band) in zip(backfill, unfilled_far):
+        for options, band in unfilled_far:
+            # Un gardien ne dépanne pas dans le champ (ticket ecran-avant-match/02b : l'Espagne, sans latéral droit,
+            # titularisait son second gardien en défense) ; il ne reste candidat que s'il n'y a plus que des gardiens,
+            # pour toujours aligner 11 joueurs.
+            pool = [p for p in backfill if (p.poste == GOALKEEPER) == (GOALKEEPER in options)] or backfill
+            if not pool:
+                break
+            player = pool[0]
+            backfill.remove(player)
             xi.append(player)
             player_bands[player.name] = band
 
@@ -362,6 +370,8 @@ def _select_by_group_quota(eligible: list[Player], quotas: dict[str, int]) -> li
     shortfall = 11 - len(xi)
     if shortfall > 0:
         backfill = sorted((p for p in eligible if p.name not in used_names), key=lambda p: -p.note)
+        if any(p.poste == GOALKEEPER for p in xi):  # un second gardien seulement à défaut de joueur de champ (02b)
+            backfill.sort(key=lambda p: p.poste == GOALKEEPER)  # tri stable : l'ordre des notes est conservé
         xi.extend(backfill[:shortfall])
 
     return xi

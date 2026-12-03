@@ -55,7 +55,7 @@ Les deux frontends partagent le **même moteur** : tout `src/ligue1sim/` (le "c�
 | Championnat (les 9 ligues) | `season.py` + `schedule.py` (round-robin 1/2/4 manches) | Championnat pur |
 | Coupe du Monde | `world_cup.py` | 32 sélections, 4 chapeaux de 8, 8 poules de 4, élimination directe |
 | Ligue des Champions | `champions_league.py` | 36 clubs (onglet dédié), 4 chapeaux de 9, 9 poules de 4, élimination directe — approximation assumée du vrai format Swiss à 36 |
-| Sélections nationales (hors CDM) | `nations.py` | Sélections COMPLET (23/23) uniquement, utilisables dans la Compétition Perso |
+| Sélections nationales (hors CDM) | `nations.py` | Sélections COMPLET (18/18) uniquement, utilisables dans la Compétition Perso |
 | Compétition Perso | `custom_competition.py` | Championnat libre, élimination directe, ou poules + élimination — clubs ET sélections mélangeables |
 
 Poules (`groups.py`) et tableau à élimination (`knockout.py`, gère les exemptions et les confrontations à 1/2/4 manches) sont des modules génériques réutilisés par toutes les compétitions à ce format, plutôt que dupliqués.

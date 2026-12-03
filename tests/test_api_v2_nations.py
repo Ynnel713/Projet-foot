@@ -8,6 +8,8 @@ import pytest
 from fastapi import HTTPException
 
 from api.routers.v2 import _find_club, club_lineup
+from ligue1sim.clubs import list_perso_clubs
+from ligue1sim.lineup import pick_best_formation
 from ligue1sim.nations import load_national_teams
 from ligue1sim.season import CLUBS_PATH
 from v2engine.match import simulate_match
@@ -44,3 +46,14 @@ def test_short_match_between_national_teams() -> None:
     assert trace.ticks and trace.ticks[-1].minute >= 3
     assert {p.team for p in trace.ticks[0].players} == {"home", "away"}
     assert len(trace.ticks[0].players) == 22
+
+
+def test_one_goalkeeper_in_every_starting_eleven() -> None:
+    """Ticket ecran-avant-match/02b : l'Espagne (aucun latéral droit) titularisait David Raya en défense."""
+    teams = [c.as_club() for c in list_perso_clubs(CLUBS_PATH)] + load_national_teams(CLUBS_PATH)
+    assert len(teams) == 214 + 91
+    for team in teams:
+        lineup = pick_best_formation(team)
+        assert len(lineup.players) == 11 and sum(p.poste == "GK" for p in lineup.players) == 1, team.name
+    spain = club_lineup("🇪🇸 Espagne")
+    assert [p.poste for p in spain.starters].count("GK") == 1 and spain.starters[0].poste == "GK"

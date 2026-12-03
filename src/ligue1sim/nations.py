@@ -1,11 +1,11 @@
 """Sélections nationales : parse les 5 onglets continentaux (Europe/Afrique/
 Amérique/Asie/Océanie) de data/joueurs.xlsx en objets `Club`-compatibles, un
-par pays marqué COMPLET (23/23) -- conformément à la notice, seules les
+par pays marqué COMPLET (18/18 au 02/12/2026) -- conformément à la notice, seules les
 sélections complètes sont proposées en jeu (les autres se complètent au fur
 et à mesure que de nouveaux joueurs sont ajoutés/notés dans la feuille
 principale).
 
-Chaque bloc de pays y liste ses 23 joueurs avec seulement leur poste au sens
+Chaque bloc de pays y liste ses joueurs (18 au 02/12/2026) avec seulement leur poste au sens
 large (Gardien/Défenseur/Milieu/Attaquant), pas leur poste précis
 (RB/LB/MOC/...) : on recroise donc par ID avec "Infos principales" (déjà
 chargé via `clubs.load_all_clubs`) pour reconstruire des `Player` complets
@@ -56,10 +56,10 @@ def _players_by_id(path: str) -> dict[int, Player]:
 
 
 def _country_blocks(sheet_df: pd.DataFrame) -> list[tuple[str, bool, pd.DataFrame]]:
-    """[(nom du pays avec son drapeau, sélection complète (23/23) ?, lignes
+    """[(nom du pays avec son drapeau, sélection complète (« COMPLET ») ?, lignes
     joueurs du bloc)], en parcourant l'onglet ligne par ligne : chaque pays y
     est un bloc "titre (drapeau + statut) / composition / [manquants] /
-    en-tête Poste-ID-Prénom-Nom-Club-Moyenne / 23 lignes joueurs / séparateur
+    en-tête Poste-ID-Prénom-Nom-Club-Moyenne / lignes joueurs (18) / séparateur
     vide" (voir le docstring du module)."""
     blocks: list[tuple[str, bool, pd.DataFrame]] = []
     n = len(sheet_df)
@@ -88,7 +88,7 @@ def _country_blocks(sheet_df: pd.DataFrame) -> list[tuple[str, bool, pd.DataFram
 
 def load_national_teams(path: str, *, complete_only: bool = True) -> list[Club]:
     """Une sélection par pays (nom = drapeau + pays, ex. "🇫🇷 France"),
-    limité par défaut aux sélections COMPLET (23/23). Mis en cache (5 gros
+    limité par défaut aux sélections COMPLET (18/18). Mis en cache (5 gros
     onglets à parser, voir clubs.py pour le même besoin côté clubs) : appeler
     `clear_cache()` si le classeur est modifié en cours de session."""
     teams, complete_names = _load_all_national_teams(path)

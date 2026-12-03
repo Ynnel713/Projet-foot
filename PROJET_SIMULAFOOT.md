@@ -653,7 +653,7 @@ Séquence par journée/manche : lire les indisponibilités héritées → simule
 | Championnat (9 championnats) | `season.py` + `schedule.py` | Round-robin 1/2/4 manches |
 | Coupe du Monde | `world_cup.py` | 32 sélections, 4 chapeaux de 8, poules de 4, élimination |
 | Ligue des Champions | `champions_league.py` | 36 clubs en 4 chapeaux de 9 ; phase de ligue unique (8 matchs par club, 144 matchs, 8 journées), 8 premiers qualifiés, barrages 9e-24e en aller-retour, puis 8es, quarts, demies en aller-retour et finale sèche |
-| Sélections nationales (hors CDM) | `nations.py` | Sélections complètes (23/23) |
+| Sélections nationales (hors CDM) | `nations.py` | Sélections complètes (18/18) |
 | Compétition Perso | `custom_competition.py` | Libre, élimination, ou hybride poules + élimination |
 
 ### 14.8 Compo persistée, sérialisation et tirs au but

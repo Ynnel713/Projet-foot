@@ -371,3 +371,41 @@ class TestSelectBestXiCoherentBricolage:
         names = {p.name for p in lineup.players}
         assert "versatile" in names
         assert len(lineup.players) == 8  # GK + 4 MID + 2 ATT(quota) + 1 dépannage DEF via poste secondaire
+
+
+# Ticket ecran-avant-match/02b : un gardien ne dépanne jamais dans le champ (l'Espagne, sans latéral droit, titularisait
+# son second gardien en défense).
+def _squad_without_right_back() -> list[Player]:
+    return [
+        _player("GK", 80, "gk1"), _player("GK", 95, "gk2"),
+        _player("LB", 70, "lb1"), _player("LB", 69, "lb2"), _player("DC", 75, "dc1"), _player("DC", 74, "dc2"),
+        _player("MDC", 72, "mdc"), _player("MC", 73, "mc1"), _player("MC", 66, "mc2"), _player("AD", 71, "ad"),
+        _player("AG", 70, "ag"), _player("MOC", 74, "moc"), _player("BU", 76, "bu1"), _player("BU", 60, "bu2"),
+    ]
+
+
+def test_goalkeeper_never_fills_an_outfield_slot() -> None:
+    club = Club(name="Sans latéral droit", players=_squad_without_right_back())
+    lineup = select_best_xi(club, "4-2-3-1")
+    keepers = [p.name for p in lineup.players if p.poste == "GK"]
+    assert len(lineup.players) == 11 and keepers == ["gk2"]  # le mieux noté dans les cages, l'autre sur le banc
+    assert "gk1" not in {p.name for p in lineup.players}
+
+
+def test_goalkeeper_fills_an_outfield_slot_only_when_nobody_else_is_left() -> None:
+    players = [p for p in _squad_without_right_back() if p.name not in {"mc2", "bu2", "lb2"}]  # 11 joueurs, 2 gardiens
+    lineup = select_best_xi(Club(name="Effectif court", players=players), "4-2-3-1")
+    assert len(lineup.players) == 11  # onze joueurs alignés quand l'effectif le permet, quitte à dépanner un gardien
+    assert sum(p.poste == "GK" for p in lineup.players) == 2
+
+
+def test_quota_fallback_prefers_outfield_players_to_a_second_goalkeeper() -> None:
+    players = [
+        _player("GK", 90, "gk1"), _player("GK", 85, "gk2"),
+        _player("DC", 70, "dc1"), _player("DC", 70, "dc2"), _player("DC", 70, "dc3"),
+        _player("MC", 70, "mc1"), _player("MC", 70, "mc2"), _player("MC", 70, "mc3"),
+        _player("BU", 70, "bu1"), _player("BU", 70, "bu2"), _player("BU", 60, "bu3"), _player("BU", 60, "bu4"),
+    ]
+    lineup = select_best_xi(Club(name="Quotas", players=players), "5-3-2")  # dispositif absent de l'onglet
+    assert len(lineup.players) == 11
+    assert [p.name for p in lineup.players if p.poste == "GK"] == ["gk1"]

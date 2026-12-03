@@ -97,7 +97,7 @@ def _club_universe(players_path: str) -> dict[str, str]:
 @lru_cache(maxsize=None)
 def _nation_universe(players_path: str) -> dict[str, str]:
     """{nom FR sans drapeau: nom Club.name AVEC drapeau} pour les sélections
-    complètes (23/23) -- voir nations.load_national_teams."""
+    complètes (18/18) -- voir nations.load_national_teams."""
     teams = load_national_teams(players_path, complete_only=True)
     return {(t.name.split(" ", 1)[1] if " " in t.name else t.name): t.name for t in teams}
 
