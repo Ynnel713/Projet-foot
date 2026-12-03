@@ -35,3 +35,9 @@ Chantier : `.scratch/ecran-avant-match/spec.md`.
   vivier sur deux lignes au plus à 375 px ; formation identique à celle de `/api/v2/lineup`.
 - **Tests** : `npm run build`, `npm run lint` (0 erreur) ; captures à 375, 768, 1280 et 1920 px.
 - **Estimation** : analyse 15 min, développement 1 h 05, tests 15 min, vérifications 25 min ; total 2 h (moyenne).
+
+## Comments
+- 03/12/2026 (clôture d'AM-03) : remarques facultatives de l'expert à traiter ici : `error` de `useMatchSetup` (séparer
+  catalogue et feuilles de match, ou effacer dans `setTeam`) ; motif `HEX` de `teamTheme` aligné sur `valid()` de
+  `teamColors.js` (`#rgb`) ; vérifier à l'écran halo et ombre du logo (`--c1-ui`) et filet (`--c1`, `--c2`) pour PSG,
+  Angers et un club sans kit.

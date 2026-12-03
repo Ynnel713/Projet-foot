@@ -104,26 +104,36 @@
   [data-ball-trail] { display: none; }
 }
 
-/* Écran avant-match (AM-00) : effets réservés à cet écran. `--c1` et `--c2` : couleurs de l'équipe posées sur la carte,
-   `--c1` étant sa variante d'interface (`uiColor` de utils/teamColors.js, qui éclaircit une couleur trop sombre :
-   sans elle le halo d'un club sombre, PSG ou Angers, disparaît sur le fond). Durées : survol, modale, tirage aléatoire. */
+/* Écran avant-match (AM-00) : effets réservés à cet écran. Variables posées sur la carte par `teamTheme`
+   (utils/teamTheme.js, AM-03) : `--c1` et `--c2`, couleurs du maillot (filet) ; `--c1-ui`, variante d'interface de
+   `--c1` (`uiColor` de utils/teamColors.js, qui éclaircit une couleur trop sombre : sans elle le halo d'un club sombre,
+   PSG ou Angers, disparaît sur le fond), pour le halo et l'ombre du logo. Sans thème, repli `--color-team-fallback`.
+   Durées : survol, modale, tirage aléatoire ; à 0 sous prefers-reduced-motion. */
 :root {
   --am-hover-ms: 200ms;
   --am-dialog-ms: 280ms;
   --am-roll-ms: 500ms;
 }
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --am-hover-ms: 0ms;
+    --am-dialog-ms: 0ms;
+    --am-roll-ms: 0ms;
+  }
+}
 @utility am-halo {
-  background-image: radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--c1) 35%, transparent), transparent 70%);
+  background-image: radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--c1-ui, var(--color-team-fallback)) 35%, transparent), transparent 70%);
 }
 @utility am-stripe {
-  background-image: linear-gradient(90deg, var(--c1), var(--c2));
+  background-image: linear-gradient(90deg, var(--c1, var(--color-team-fallback)), var(--c2, var(--color-team-fallback)));
 }
 @utility am-logo-glow {
-  filter: drop-shadow(0 12px 32px color-mix(in oklab, var(--c1) 45%, transparent));
+  filter: drop-shadow(0 12px 32px color-mix(in oklab, var(--c1-ui, var(--color-team-fallback)) 45%, transparent));
 }
 @utility am-glass {
   background-color: rgb(255 255 255 / 0.06);
   border: 1px solid rgb(255 255 255 / 0.15);
+  -webkit-backdrop-filter: blur(24px); /* anciens Safari iOS */
   backdrop-filter: blur(24px);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15);
 }

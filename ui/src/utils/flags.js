@@ -60,6 +60,8 @@ export function parseFlaggedName(name) {
   return code ? { code, label: match[2] } : { code: null, label: name };
 }
 
-export function flagUrl(code) {
-  return code ? `https://flagcdn.com/w40/${code}.png` : null;
+// `width` : largeur de l'image servie par flagcdn (40 par défaut, pour les petites puces ; 160 pour un grand logo,
+// écran avant-match AM-03). flagcdn ne sert que certaines largeurs (20, 40, 80, 160, 320...).
+export function flagUrl(code, width = 40) {
+  return code ? `https://flagcdn.com/w${width}/${code}.png` : null;
 }
