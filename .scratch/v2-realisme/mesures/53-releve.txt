@@ -1,0 +1,153 @@
+﻿100 matchs, 10 processus : environ 31 min
+    0 AJ Auxerre 1-3 AS Monaco  décisions 2349
+    1 Angers SCO 3-2 ESTAC Troyes  décisions 1992
+    2 FC Lorient 2-1 FC Toulouse  décisions 2019
+    3 LOSC Lille 6-4 Le Havre AC  décisions 2104
+    4 Le Mans FC 1-9 OGC Nice  décisions 1930
+    5 Olympique Lyon 1-3 Olympique Marseille  décisions 2002
+    6 Paris FC 0-7 Paris Saint-Germain  décisions 2160
+    7 RC Lens 1-3 RC Strasbourg Alsace  décisions 2263
+    8 Stade Brestois 29 1-6 Stade Rennais FC  décisions 2046
+    9 AJ Auxerre 1-2 AS Monaco  décisions 2076
+   10 Angers SCO 2-2 ESTAC Troyes  décisions 1981
+   11 FC Lorient 0-1 FC Toulouse  décisions 2131
+   12 LOSC Lille 6-1 Le Havre AC  décisions 2056
+   13 Le Mans FC 0-8 OGC Nice  décisions 1978
+   14 Olympique Lyon 7-9 Olympique Marseille  décisions 2027
+   15 Paris FC 1-4 Paris Saint-Germain  décisions 2258
+   16 RC Lens 2-1 RC Strasbourg Alsace  décisions 2221
+   17 Stade Brestois 29 1-5 Stade Rennais FC  décisions 2201
+   18 AJ Auxerre 1-0 AS Monaco  décisions 2266
+   19 Angers SCO 3-4 ESTAC Troyes  décisions 1967
+   20 FC Lorient 1-0 FC Toulouse  décisions 1992
+   21 LOSC Lille 5-5 Le Havre AC  décisions 1776
+   22 Le Mans FC 1-6 OGC Nice  décisions 1991
+   23 Olympique Lyon 2-4 Olympique Marseille  décisions 1846
+   24 Paris FC 2-8 Paris Saint-Germain  décisions 2390
+   25 RC Lens 1-3 RC Strasbourg Alsace  décisions 2166
+   26 Stade Brestois 29 1-2 Stade Rennais FC  décisions 2036
+   27 AJ Auxerre 2-2 AS Monaco  décisions 2071
+   28 Angers SCO 5-2 ESTAC Troyes  décisions 2097
+   29 FC Lorient 1-3 FC Toulouse  décisions 1840
+   30 LOSC Lille 8-1 Le Havre AC  décisions 1962
+   31 Le Mans FC 0-5 OGC Nice  décisions 2120
+   32 Olympique Lyon 3-3 Olympique Marseille  décisions 1999
+   33 Paris FC 1-7 Paris Saint-Germain  décisions 2117
+   34 RC Lens 3-1 RC Strasbourg Alsace  décisions 2281
+   35 Stade Brestois 29 3-3 Stade Rennais FC  décisions 1923
+   36 AJ Auxerre 2-2 AS Monaco  décisions 2074
+   37 Angers SCO 2-5 ESTAC Troyes  décisions 2155
+   38 FC Lorient 3-2 FC Toulouse  décisions 1954
+   39 LOSC Lille 3-2 Le Havre AC  décisions 1980
+   40 Le Mans FC 0-10 OGC Nice  décisions 1990
+   41 Olympique Lyon 2-3 Olympique Marseille  décisions 2147
+   42 Paris FC 0-5 Paris Saint-Germain  décisions 2153
+   43 RC Lens 2-1 RC Strasbourg Alsace  décisions 2218
+   44 Stade Brestois 29 3-4 Stade Rennais FC  décisions 2114
+   45 AJ Auxerre 1-1 AS Monaco  décisions 2171
+   46 Angers SCO 7-0 ESTAC Troyes  décisions 2080
+   47 FC Lorient 0-1 FC Toulouse  décisions 1942
+   48 LOSC Lille 10-3 Le Havre AC  décisions 2004
+   49 Le Mans FC 1-8 OGC Nice  décisions 2023
+   50 Olympique Lyon 2-5 Olympique Marseille  décisions 2244
+   51 Paris FC 1-3 Paris Saint-Germain  décisions 1983
+   52 RC Lens 0-1 RC Strasbourg Alsace  décisions 2139
+   53 Stade Brestois 29 2-3 Stade Rennais FC  décisions 2002
+   54 AJ Auxerre 2-4 AS Monaco  décisions 2049
+   55 Angers SCO 7-2 ESTAC Troyes  décisions 1986
+   56 FC Lorient 2-2 FC Toulouse  décisions 1928
+   57 LOSC Lille 7-0 Le Havre AC  décisions 1916
+   58 Le Mans FC 0-5 OGC Nice  décisions 1984
+   59 Olympique Lyon 2-1 Olympique Marseille  décisions 1982
+   60 Paris FC 4-2 Paris Saint-Germain  décisions 2204
+   61 RC Lens 5-1 RC Strasbourg Alsace  décisions 2243
+   62 Stade Brestois 29 2-5 Stade Rennais FC  décisions 2175
+   63 AJ Auxerre 0-1 AS Monaco  décisions 1930
+   64 Angers SCO 4-2 ESTAC Troyes  décisions 2076
+   65 FC Lorient 1-1 FC Toulouse  décisions 2075
+   66 LOSC Lille 5-2 Le Havre AC  décisions 1868
+   67 Le Mans FC 0-3 OGC Nice  décisions 1959
+   68 Olympique Lyon 2-2 Olympique Marseille  décisions 1972
+   69 Paris FC 2-6 Paris Saint-Germain  décisions 2186
+   70 RC Lens 2-1 RC Strasbourg Alsace  décisions 1972
+   71 Stade Brestois 29 0-4 Stade Rennais FC  décisions 2115
+   72 AJ Auxerre 1-5 AS Monaco  décisions 2190
+   73 Angers SCO 2-1 ESTAC Troyes  décisions 1950
+   74 FC Lorient 0-4 FC Toulouse  décisions 1943
+   75 LOSC Lille 4-3 Le Havre AC  décisions 1859
+   76 Le Mans FC 0-9 OGC Nice  décisions 2032
+   77 Olympique Lyon 2-4 Olympique Marseille  décisions 2142
+   78 Paris FC 2-7 Paris Saint-Germain  décisions 2304
+   79 RC Lens 2-2 RC Strasbourg Alsace  décisions 2376
+   80 Stade Brestois 29 1-1 Stade Rennais FC  décisions 2140
+   81 AJ Auxerre 2-2 AS Monaco  décisions 2217
+   82 Angers SCO 2-2 ESTAC Troyes  décisions 1941
+   83 FC Lorient 5-2 FC Toulouse  décisions 2074
+   84 LOSC Lille 5-3 Le Havre AC  décisions 2102
+   85 Le Mans FC 2-7 OGC Nice  décisions 1888
+   86 Olympique Lyon 3-1 Olympique Marseille  décisions 2032
+   87 Paris FC 1-7 Paris Saint-Germain  décisions 2185
+   88 RC Lens 1-1 RC Strasbourg Alsace  décisions 2297
+   89 Stade Brestois 29 0-3 Stade Rennais FC  décisions 2037
+   90 AJ Auxerre 1-0 AS Monaco  décisions 2096
+   91 Angers SCO 1-3 ESTAC Troyes  décisions 2035
+   92 FC Lorient 2-3 FC Toulouse  décisions 2131
+   93 LOSC Lille 7-0 Le Havre AC  décisions 2075
+   94 Le Mans FC 0-5 OGC Nice  décisions 1886
+   95 Olympique Lyon 3-6 Olympique Marseille  décisions 2115
+   96 Paris FC 1-6 Paris Saint-Germain  décisions 2008
+   97 RC Lens 0-0 RC Strasbourg Alsace  décisions 2182
+   98 Stade Brestois 29 1-3 Stade Rennais FC  décisions 2060
+   99 AJ Auxerre 0-5 AS Monaco  décisions 2205
+matchs : 100
+décisions relevées : 207129
+dont transition neutre (analyse principale) : 148201 (71.6%)
+par type :
+    conduite : 60442
+    passe au sol : 87385
+    passe en l'air : 374
+non résolues par horizon :
+    1.5 : 7896
+    3 : 8263
+    5 : 10756
+valeur annoncée et réalisée (transition neutre) :
+    conduite : {'annoncée': 0.028, 'réalisée 1.5 s': 0.0274, 'annoncée - réalisée 1.5 s (IC par match)': '-0.0013 ± 0.0008 [-0.0021 ; -0.0005]', 'réalisée 3 s': 0.0278, 'annoncée - réalisée 3 s (IC par match)': '-0.0022 ± 0.0015 [-0.0037 ; -0.0007]', 'réalisée 5 s': 0.0293, 'annoncée - réalisée 5 s (IC par match)': '-0.0039 ± 0.0022 [-0.0062 ; -0.0017]'}
+    passe au sol : {'annoncée': 0.015, 'réalisée 1.5 s': 0.0147, 'annoncée - réalisée 1.5 s (IC par match)': '0.0003 ± 0.0002 [0.0001 ; 0.0005]', 'réalisée 3 s': 0.0148, 'annoncée - réalisée 3 s (IC par match)': '0.0000 ± 0.0003 [-0.0003 ; 0.0003]', 'réalisée 5 s': 0.0147, 'annoncée - réalisée 5 s (IC par match)': '0.0000 ± 0.0005 [-0.0005 ; 0.0005]'}
+    passe en l'air : {'annoncée': -0.001, 'réalisée 1.5 s': -0.0111, 'annoncée - réalisée 1.5 s (IC par match)': '0.0108 ± 0.0053 [0.0055 ; 0.0161]', 'réalisée 3 s': -0.0101, 'annoncée - réalisée 3 s (IC par match)': '0.0097 ± 0.0053 [0.0044 ; 0.0151]', 'réalisée 5 s': -0.0091, 'annoncée - réalisée 5 s (IC par match)': '0.0092 ± 0.0051 [0.0041 ; 0.0143]'}
+écart conduite - écart passe au sol, 1.5 s (IC par match) : -0.0016 ± 0.0008 [-0.0024 ; -0.0008]
+écart conduite - écart passe au sol, 3 s (IC par match) : -0.0022 ± 0.0015 [-0.0037 ; -0.0007]
+écart conduite - écart passe au sol, 5 s (IC par match) : -0.0040 ± 0.0021 [-0.0061 ; -0.0018]
+conduite trop valorisée par rapport à la passe (10 % de l'annoncée des conduites, IC excluant 0) : False
+conduite surestimée à 3 s (IC excluant 0) : False
+passe au sol surestimée à 3 s (IC excluant 0) : False
+passe en l'air surestimée à 3 s (IC excluant 0) : True
+hypothèse 3 (passe au sol sous-évaluée : réalisée > annoncée, IC excluant 0) : False
+hypothèse 4 (classement conduite / passe inversé entre 1,5 s et 5 s) : False
+calibration à 3 s, conduite :
+    Q1 : annoncée 0.0083 / réalisée 0.0066 (n = 11131)
+    Q2 : annoncée 0.0137 / réalisée 0.0105 (n = 11131)
+    Q3 : annoncée 0.0177 / réalisée 0.0130 (n = 11131)
+    Q4 : annoncée 0.0221 / réalisée 0.0186 (n = 11131)
+    Q5 : annoncée 0.0666 / réalisée 0.0901 (n = 11132)
+calibration à 3 s, passe au sol :
+    Q1 : annoncée 0.0032 / réalisée 0.0071 (n = 16807)
+    Q2 : annoncée 0.0100 / réalisée 0.0102 (n = 16807)
+    Q3 : annoncée 0.0131 / réalisée 0.0125 (n = 16807)
+    Q4 : annoncée 0.0166 / réalisée 0.0150 (n = 16807)
+    Q5 : annoncée 0.0315 / réalisée 0.0293 (n = 16807)
+calibration à 3 s, passe en l'air :
+    Q1 : annoncée -0.0057 / réalisée -0.0159 (n = 49)
+    Q2 : annoncée -0.0022 / réalisée -0.0166 (n = 49)
+    Q3 : annoncée -0.0009 / réalisée -0.0125 (n = 50)
+    Q4 : annoncée 0.0004 / réalisée -0.0043 (n = 49)
+    Q5 : annoncée 0.0023 / réalisée -0.0014 (n = 50)
+conduite : chance de garder annoncée / réelle (1,5 s) : 0.893 / 0.915
+hypothèse 1 (garder réel à plus de 5 points sous l'annoncé) : False
+conduite : danger au départ / annoncé au point libre / atteint : 0.0282 / 0.0297 / 0.0304
+conduite : gain de danger annoncé / atteint : 0.0015 / 0.0022
+hypothèse 2 (danger atteint à plus de 20 % sous l'annoncé) : False
+conduite : distance annoncée / parcourue (m) : 2.39 / 2.54
+conduite : terminée avant 1,5 s (ballon lâché ou perdu) : 76.9%
+passe au sol : réussite annoncée / reçue par un coéquipier : 0.859 / 0.856 (n = 125051)
+passe en l'air : réussite annoncée / reçue par un coéquipier : 0.463 / 0.428 (n = 362)
+durée (min) : 23.4

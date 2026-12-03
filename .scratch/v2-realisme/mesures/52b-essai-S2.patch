@@ -1,0 +1,54 @@
+diff --git a/v2engine/decision.py b/v2engine/decision.py
+index deb50c8..e0bbc6e 100644
+--- a/v2engine/decision.py
++++ b/v2engine/decision.py
+@@ -221,7 +221,15 @@ _TRANSITION_WEIGHTS = {None: (1.0, 1.0), CONTRE_ATTAQUE: (1.3, 0.7), CONSERVATIO
+ # `scripts/measure_v2_meilleur_choix.py`. Composure : erreur multipliée par 1 + gêne x k, k 99 -> 0,2, 55 -> 0,6,
+ # 11 -> 1 (rien sans adversaire à moins de 5 m). Anticipation : part de l'élan des adversaires (pendant leur temps de
+ # réaction) qu'il prolonge en jugeant l'espace libre (99 -> 100 %, 55 -> 65 %, 11 -> 30 %).
+-_ERROR_POINTS = ((11.0, 1.1), (40.0, 0.42), (55.0, 0.36), (75.0, 0.26), (99.0, 0.08))  # (Decisions, part de la meilleure valeur)
++# Recalé le 03/12/2026 (ticket v2-realisme/52a, banc `scripts/banc_tirage_choix.py`, accepté par le propriétaire) avec
++# la structure S2 (une erreur par option, conduites de même valeur perçue comptées une fois) : l'ancien réglage
++# (1,1 / 0,42 / 0,36 / 0,26 / 0,08) ne tenait plus la courbe depuis la multiplication des options. 3,0 à la note 11 est
++# la borne haute de la recherche du banc (choix presque au hasard), pas une valeur calée.
++_ERROR_POINTS = ((11.0, 3.0), (40.0, 0.66), (55.0, 0.33), (75.0, 0.11), (99.0, 0.06))  # (Decisions, part de la meilleure valeur)
++# Conduites de même valeur (ticket v2-realisme/52a, réserve A2) : une direction dont la valeur perçue diffère de moins de
++# 1 % de la meilleure valeur réelle d'une direction déjà retenue (dans l'ordre des directions) n'est pas une option de
++# plus ; sans espace, garder le ballon est une option, pas cinq.
++SAME_DRIBBLE_VALUE = 0.01
+ # Meilleur choix suivi : choix qui perd moins de 10 % de la valeur du meilleur (« erreur légère » du panneau) ; entre
+ # deux options presque équivalentes, prendre l'une ou l'autre n'est pas une erreur (validé le 04/11/2026).
+ BEST_CHOICE_TOLERANCE = 0.1
+@@ -799,17 +807,24 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
+     for index in range(len(real_dribbles)):
+         if index not in felt:
+             felt[index] = PERCEPTION.gauss(0.0, 1.0)
+-    # 1) direction qu'il retient : la meilleure à ses yeux, avec son erreur gardée sur chaque direction
+-    drive = max((o for o in options if o.kind == "dribble"), default=None,
+-                key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma)
+-    # 2) cette conduite contre chaque passe et le tir, une erreur fraîche par option
++    # une erreur par option (structure S2, ticket v2-realisme/52a) : chaque direction de conduite avec son erreur gardée
++    # pendant la possession, les directions de même valeur perçue comptées une fois ; chaque passe et le tir, une
++    # erreur fraîche. Le nombre de passes ne leur donne plus de prime sur une conduite retenue seule (ticket 51).
++    same = SAME_DRIBBLE_VALUE * max(abs(choice_value(best)), 1e-9)
++    kept: list[Action] = []
++    for option in sorted((o for o in options if o.kind == "dribble"), key=lambda o: direction.get(o.point, 0)):
++        value = seen_as.get(option.point, option).value
++        if all(abs(value - seen_as.get(k.point, k).value) >= same for k in kept):
++            kept.append(option)
+     perceived = []
+-    for option in ([drive] if drive is not None else []) + [o for o in options if o.kind != "dribble"]:
+-        seen = seen_as.get(option.point, option) if option.kind == "dribble" else option
+-        seen_value = seen.value if seen.seen_value is None else seen.seen_value  # tir et passe : valeur perçue (08d)
++    for option in kept:
++        seen = seen_as.get(option.point, option)
++        perceived.append((seen.value + felt[direction[option.point]] * sigma, option, seen.point))
++    for option in (o for o in options if o.kind != "dribble"):
++        seen_value = option.value if option.seen_value is None else option.seen_value  # valeur perçue (08d)
+         if option.kind == "shot":
+             seen_value -= margin  # frappe de loin : nettement meilleure ou rien (ticket v2-realisme/18m)
+-        perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point))
++        perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, option.point))
+     _, chosen, point = max(perceived, key=lambda t: t[0])
+     # valeur perdue, en part de la meilleure ; une option presque équivalente compte comme le meilleur choix
+     gap = (choice_value(best) - choice_value(chosen)) / max(abs(choice_value(best)), 1e-9)
