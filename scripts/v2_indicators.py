@@ -544,14 +544,20 @@ def long_ball_kept(events, start) -> bool | None:
     """Le long ballon `start` (événement du journal) est-il gardé par son équipe ? La première action qui suit dans le
     journal tranche (`_HELD_BY`, ou une perte) ; contrôle raté, duel, faute ou hors-jeu ne tranchent pas. `None` si le
     match finit ou qu'un engagement ouvre une autre chaîne avant."""
+    return long_ball_settler(events, start)[0]
+
+
+def long_ball_settler(events, start) -> tuple[bool | None, object | None]:
+    """Comme `long_ball_kept`, avec en plus l'événement qui tranche (`None` s'il n'y en a pas) ; lu par le relevé des
+    relances longues du gardien (ticket v2-collectif/15e2a)."""
     for event in events[start.id + 1:]:
         if event.cause is None:
-            return None
+            return None, None
         if event.kind == PERTE:
-            return event.team != start.team
+            return event.team != start.team, event
         if event.kind in _HELD_BY:
-            return event.team == start.team
-    return None
+            return event.team == start.team, event
+    return None, None
 
 
 class Collector:

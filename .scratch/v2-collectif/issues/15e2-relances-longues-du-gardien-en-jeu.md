@@ -12,7 +12,7 @@
 
 **Blocked by :** `15e1` (indicateur des longs ballons gardés). **Bloque :** rien.
 
-**Status:** à faire (périmètre et estimation à préciser au lancement)
+**Status:** découpé (03/12/2026, décision du propriétaire : « Je valide ») en `15e2a` (relevé, seuils validés) et `15e2b` (correction)
 
 ## Estimation (provisoire)
 

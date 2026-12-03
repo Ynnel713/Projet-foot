@@ -1,0 +1,207 @@
+﻿matchs : 100
+buts par match : 6.220
+gardien en jeu :
+    par match : 2.53
+    gardés : 58 / 253 (23%)
+    premier au contact :
+        un adversaire : 176 / 253 (70%)
+        la cible : 49 / 253 (19%)
+        personne : 21 / 253 (8%)
+        un autre coéquipier : 7 / 253 (3%)
+    gardés selon le premier au contact :
+        un adversaire : 0 / 176 (0%)
+        la cible : 47 / 49 (96%)
+        personne : 4 / 21 (19%)
+        un autre coéquipier : 7 / 7 (100%)
+    duel aérien : 59 / 253 (23%)
+    duels aériens gagnés : 26 / 59 (44%)
+    envoyés au ballon (passeur ; adversaire) : 1.96 ; 1.95
+    cible marquée au départ : 52 / 253 (21%)
+    gardés, cible marquée / libre : 11 / 52 (21%) ; 47 / 201 (23%)
+    retombée :
+        None : 123 / 253 (49%)
+        sa moitié : 89 / 253 (35%)
+        moitié adverse, avant 35 m du but : 39 / 253 (15%)
+        à 35 m du but adverse ou moins : 2 / 253 (1%)
+    gardés selon la retombée :
+        None : 2 / 123 (2%)
+        sa moitié : 40 / 89 (45%)
+        moitié adverse, avant 35 m du but : 16 / 39 (41%)
+        à 35 m du but adverse ou moins : 0 / 2 (0%)
+    longueur (m) : 35.2 (médiane 35.4, n = 130)
+    écart au point visé (m) : 5.8 (médiane 3.4, n = 130)
+    retombée précise (5 m) : 85 / 130 (65%)
+    gardés, précise / imprécise : 40 / 85 (47%) ; 16 / 45 (36%)
+    perdus par match : 1.95
+    perdus suivis d'un tir adverse en 15 s : 89 / 195 (46%)
+    perdus suivis d'un but en 15 s : 44 / 195 (23%)
+    buts encaissés en 15 s après une perte, par match : 0.44
+    causes des pertes :
+        contré au départ (touché par un adversaire avant de retomber) : 121 / 195 (62%)
+        duel aérien perdu : 33 / 195 (17%)
+        personne au contact (sortie, coup de sifflet) : 17 / 195 (9%)
+        adversaire seul au contact, retombée imprécise : 12 / 195 (6%)
+        adversaire seul au contact, retombée précise : 10 / 195 (5%)
+        son équipe au contact, puis perdu : 2 / 195 (1%)
+    buts selon la cause :
+        contré au départ (touché par un adversaire avant de retomber) : 42 / 44 (95%)
+        adversaire seul au contact, retombée précise : 1 / 44 (2%)
+        duel aérien perdu : 1 / 44 (2%)
+    à la perte : gardien à sa ligne (m) : 14.0 (médiane 12.1, n = 195)
+    à la perte suivie d'un but : gardien à sa ligne (m) : 11.6 (médiane 11.4, n = 44)
+    à la perte : coéquipiers entre le ballon et son but : 3.2 (médiane 1.0, n = 195)
+    à la perte suivie d'un but : coéquipiers entre le ballon et son but : 0.5 (médiane 0.0, n = 44)
+    à la perte : longueur du bloc (m) : 38.2 (médiane 36.7, n = 195)
+    à la perte suivie d'un but : longueur du bloc (m) : 39.6 (médiane 38.0, n = 44)
+    à la perte : ballon à son but (m) : 29.4 (médiane 20.3, n = 195)
+    à la perte suivie d'un but : ballon à son but (m) : 14.2 (médiane 12.7, n = 44)
+    départ : relevés : 253
+    départ : origine du ballon :
+        passe d'un coéquipier : 176 / 253 (70%)
+        arrêt (capté) : 64 / 253 (25%)
+        ballon libre : 8 / 253 (3%)
+        récupération : 2 / 253 (1%)
+        dégagement : 1 / 253 (0%)
+        remise : 1 / 253 (0%)
+        contre : 1 / 253 (0%)
+    départ : ballon en main : 68 / 253 (27%)
+    départ : pression (adversaires à 5 m) :
+        1 : 140 / 253 (55%)
+        2 : 113 / 253 (45%)
+    départ : distance à son but (m) : 17.2 (médiane 15.2, n = 253)
+    départ : poste de la cible :
+        BU : 114 / 253 (45%)
+        AD : 62 / 253 (25%)
+        AG : 50 / 253 (20%)
+        MOC : 27 / 253 (11%)
+    départ : distance de la cible (m) : 38.7 (médiane 38.3, n = 253)
+    départ : chance réelle en l'air : 0.9 (médiane 0.9, n = 253)
+    départ : au moins une passe courte sûre : 119 / 253 (47%)
+    départ : relance longue mieux valorisée que la meilleure courte : 180 / 253 (71%)
+    gardés selon l'origine du ballon :
+        passe d'un coéquipier : 43 / 176 (24%)
+        arrêt (capté) : 11 / 64 (17%)
+        ballon libre : 2 / 8 (25%)
+        récupération : 1 / 2 (50%)
+        dégagement : 0 / 1 (0%)
+        remise : 0 / 1 (0%)
+        contre : 1 / 1 (100%)
+sortie de but :
+    par match : 7.48
+    gardés : 477 / 748 (64%)
+    premier au contact :
+        la cible : 419 / 748 (56%)
+        un adversaire : 218 / 748 (29%)
+        personne : 57 / 748 (8%)
+        un autre coéquipier : 54 / 748 (7%)
+    gardés selon le premier au contact :
+        la cible : 410 / 419 (98%)
+        un adversaire : 0 / 218 (0%)
+        personne : 13 / 57 (23%)
+        un autre coéquipier : 54 / 54 (100%)
+    duel aérien : 333 / 748 (45%)
+    duels aériens gagnés : 173 / 333 (52%)
+    envoyés au ballon (passeur ; adversaire) : 1.98 ; 1.87
+    cible marquée au départ : 79 / 748 (11%)
+    gardés, cible marquée / libre : 32 / 79 (41%) ; 445 / 669 (67%)
+    retombée :
+        sa moitié : 725 / 748 (97%)
+        moitié adverse, avant 35 m du but : 23 / 748 (3%)
+    gardés selon la retombée :
+        sa moitié : 467 / 725 (64%)
+        moitié adverse, avant 35 m du but : 10 / 23 (43%)
+    longueur (m) : 32.9 (médiane 30.1, n = 748)
+    écart au point visé (m) : 3.2 (médiane 1.9, n = 748)
+    retombée précise (5 m) : 631 / 748 (84%)
+    gardés, précise / imprécise : 404 / 631 (64%) ; 73 / 117 (62%)
+    perdus par match : 2.71
+    perdus suivis d'un tir adverse en 15 s : 38 / 271 (14%)
+    perdus suivis d'un but en 15 s : 5 / 271 (2%)
+    buts encaissés en 15 s après une perte, par match : 0.05
+    causes des pertes :
+        duel aérien perdu : 160 / 271 (59%)
+        adversaire seul au contact, retombée précise : 52 / 271 (19%)
+        personne au contact (sortie, coup de sifflet) : 44 / 271 (16%)
+        son équipe au contact, puis perdu : 9 / 271 (3%)
+        adversaire seul au contact, retombée imprécise : 6 / 271 (2%)
+    buts selon la cause :
+        duel aérien perdu : 2 / 5 (40%)
+        adversaire seul au contact, retombée précise : 2 / 5 (40%)
+        personne au contact (sortie, coup de sifflet) : 1 / 5 (20%)
+    à la perte : gardien à sa ligne (m) : 6.7 (médiane 5.8, n = 271)
+    à la perte suivie d'un but : gardien à sa ligne (m) : 7.3 (médiane 5.7, n = 5)
+    à la perte : coéquipiers entre le ballon et son but : 6.0 (médiane 6.0, n = 271)
+    à la perte suivie d'un but : coéquipiers entre le ballon et son but : 7.2 (médiane 7.0, n = 5)
+    à la perte : longueur du bloc (m) : 37.1 (médiane 37.5, n = 271)
+    à la perte suivie d'un but : longueur du bloc (m) : 35.3 (médiane 33.3, n = 5)
+    à la perte : ballon à son but (m) : 37.3 (médiane 34.7, n = 271)
+    à la perte suivie d'un but : ballon à son but (m) : 39.2 (médiane 37.7, n = 5)
+central en jeu :
+    par match : 2.6
+    gardés : 68 / 260 (26%)
+    premier au contact :
+        un adversaire : 165 / 260 (63%)
+        la cible : 60 / 260 (23%)
+        personne : 26 / 260 (10%)
+        un autre coéquipier : 9 / 260 (3%)
+    gardés selon le premier au contact :
+        un adversaire : 0 / 165 (0%)
+        la cible : 55 / 60 (92%)
+        personne : 4 / 26 (15%)
+        un autre coéquipier : 9 / 9 (100%)
+    duel aérien : 84 / 260 (32%)
+    duels aériens gagnés : 30 / 84 (36%)
+    envoyés au ballon (passeur ; adversaire) : 1.92 ; 1.99
+    cible marquée au départ : 54 / 260 (21%)
+    gardés, cible marquée / libre : 8 / 54 (15%) ; 60 / 206 (29%)
+    retombée :
+        moitié adverse, avant 35 m du but : 104 / 260 (40%)
+        None : 86 / 260 (33%)
+        sa moitié : 60 / 260 (23%)
+        à 35 m du but adverse ou moins : 10 / 260 (4%)
+    gardés selon la retombée :
+        moitié adverse, avant 35 m du but : 37 / 104 (36%)
+        None : 3 / 86 (3%)
+        sa moitié : 25 / 60 (42%)
+        à 35 m du but adverse ou moins : 3 / 10 (30%)
+    longueur (m) : 34.3 (médiane 33.5, n = 174)
+    écart au point visé (m) : 5.7 (médiane 3.5, n = 174)
+    retombée précise (5 m) : 113 / 174 (65%)
+    gardés, précise / imprécise : 50 / 113 (44%) ; 15 / 61 (25%)
+    perdus par match : 1.92
+    perdus suivis d'un tir adverse en 15 s : 38 / 192 (20%)
+    perdus suivis d'un but en 15 s : 7 / 192 (4%)
+    buts encaissés en 15 s après une perte, par match : 0.07
+    causes des pertes :
+        contré au départ (touché par un adversaire avant de retomber) : 83 / 192 (43%)
+        duel aérien perdu : 54 / 192 (28%)
+        personne au contact (sortie, coup de sifflet) : 22 / 192 (11%)
+        adversaire seul au contact, retombée imprécise : 15 / 192 (8%)
+        adversaire seul au contact, retombée précise : 13 / 192 (7%)
+        son équipe au contact, puis perdu : 5 / 192 (3%)
+    buts selon la cause :
+        contré au départ (touché par un adversaire avant de retomber) : 7 / 7 (100%)
+    à la perte : gardien à sa ligne (m) : 9.5 (médiane 9.3, n = 192)
+    à la perte suivie d'un but : gardien à sa ligne (m) : 4.5 (médiane 2.4, n = 7)
+    à la perte : coéquipiers entre le ballon et son but : 5.4 (médiane 6.0, n = 192)
+    à la perte suivie d'un but : coéquipiers entre le ballon et son but : 1.9 (médiane 2.0, n = 7)
+    à la perte : longueur du bloc (m) : 37.4 (médiane 37.2, n = 192)
+    à la perte suivie d'un but : longueur du bloc (m) : 40.2 (médiane 39.9, n = 7)
+    à la perte : ballon à son but (m) : 43.4 (médiane 47.7, n = 192)
+    à la perte suivie d'un but : ballon à son but (m) : 15.0 (médiane 16.5, n = 7)
+    départ : relevés : 260
+    départ : pression (adversaires à 5 m) :
+        1 : 132 / 260 (51%)
+        2 : 125 / 260 (48%)
+        0 : 3 / 260 (1%)
+    départ : distance à son but (m) : 25.3 (médiane 28.5, n = 260)
+    départ : poste de la cible :
+        BU : 121 / 260 (47%)
+        AG : 59 / 260 (23%)
+        AD : 57 / 260 (22%)
+        MOC : 23 / 260 (9%)
+    départ : distance de la cible (m) : 36.9 (médiane 36.2, n = 260)
+    départ : chance réelle en l'air : 0.9 (médiane 0.9, n = 260)
+    départ : au moins une passe courte sûre : 215 / 260 (83%)
+    départ : relance longue mieux valorisée que la meilleure courte : 119 / 260 (46%)
+    gardés selon l'origine du ballon :
