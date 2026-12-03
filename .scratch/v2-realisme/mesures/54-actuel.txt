@@ -1,0 +1,150 @@
+﻿100 matchs, 10 processus : environ 31 min
+    0 AJ Auxerre 1-3 AS Monaco  conduites 935  tirs 21
+    1 Angers SCO 3-2 ESTAC Troyes  conduites 699  tirs 36
+    2 FC Lorient 2-1 FC Toulouse  conduites 758  tirs 38
+    3 LOSC Lille 6-4 Le Havre AC  conduites 845  tirs 46
+    4 Le Mans FC 1-9 OGC Nice  conduites 761  tirs 38
+    5 Olympique Lyon 1-3 Olympique Marseille  conduites 763  tirs 23
+    6 Paris FC 0-7 Paris Saint-Germain  conduites 854  tirs 31
+    7 RC Lens 1-3 RC Strasbourg Alsace  conduites 943  tirs 33
+    8 Stade Brestois 29 1-6 Stade Rennais FC  conduites 786  tirs 32
+    9 AJ Auxerre 1-2 AS Monaco  conduites 741  tirs 17
+   10 Angers SCO 2-2 ESTAC Troyes  conduites 649  tirs 25
+   11 FC Lorient 0-1 FC Toulouse  conduites 777  tirs 21
+   12 LOSC Lille 6-1 Le Havre AC  conduites 801  tirs 35
+   13 Le Mans FC 0-8 OGC Nice  conduites 837  tirs 40
+   14 Olympique Lyon 7-9 Olympique Marseille  conduites 790  tirs 45
+   15 Paris FC 1-4 Paris Saint-Germain  conduites 887  tirs 26
+   16 RC Lens 2-1 RC Strasbourg Alsace  conduites 926  tirs 26
+   17 Stade Brestois 29 1-5 Stade Rennais FC  conduites 849  tirs 30
+   18 AJ Auxerre 1-0 AS Monaco  conduites 856  tirs 19
+   19 Angers SCO 3-4 ESTAC Troyes  conduites 701  tirs 42
+   20 FC Lorient 1-0 FC Toulouse  conduites 766  tirs 22
+   21 LOSC Lille 5-5 Le Havre AC  conduites 661  tirs 46
+   22 Le Mans FC 1-6 OGC Nice  conduites 791  tirs 36
+   23 Olympique Lyon 2-4 Olympique Marseille  conduites 689  tirs 34
+   24 Paris FC 2-8 Paris Saint-Germain  conduites 915  tirs 33
+   25 RC Lens 1-3 RC Strasbourg Alsace  conduites 890  tirs 24
+   26 Stade Brestois 29 1-2 Stade Rennais FC  conduites 813  tirs 29
+   27 AJ Auxerre 2-2 AS Monaco  conduites 750  tirs 25
+   28 Angers SCO 5-2 ESTAC Troyes  conduites 737  tirs 32
+   29 FC Lorient 1-3 FC Toulouse  conduites 655  tirs 33
+   30 LOSC Lille 8-1 Le Havre AC  conduites 696  tirs 42
+   31 Le Mans FC 0-5 OGC Nice  conduites 919  tirs 29
+   32 Olympique Lyon 3-3 Olympique Marseille  conduites 745  tirs 24
+   33 Paris FC 1-7 Paris Saint-Germain  conduites 794  tirs 37
+   34 RC Lens 3-1 RC Strasbourg Alsace  conduites 924  tirs 29
+   35 Stade Brestois 29 3-3 Stade Rennais FC  conduites 717  tirs 36
+   36 AJ Auxerre 2-2 AS Monaco  conduites 823  tirs 21
+   37 Angers SCO 2-5 ESTAC Troyes  conduites 772  tirs 33
+   38 FC Lorient 3-2 FC Toulouse  conduites 766  tirs 35
+   39 LOSC Lille 3-2 Le Havre AC  conduites 739  tirs 38
+   40 Le Mans FC 0-10 OGC Nice  conduites 781  tirs 38
+   41 Olympique Lyon 2-3 Olympique Marseille  conduites 800  tirs 33
+   42 Paris FC 0-5 Paris Saint-Germain  conduites 834  tirs 39
+   43 RC Lens 2-1 RC Strasbourg Alsace  conduites 881  tirs 22
+   44 Stade Brestois 29 3-4 Stade Rennais FC  conduites 841  tirs 36
+   45 AJ Auxerre 1-1 AS Monaco  conduites 823  tirs 21
+   46 Angers SCO 7-0 ESTAC Troyes  conduites 733  tirs 37
+   47 FC Lorient 0-1 FC Toulouse  conduites 707  tirs 25
+   48 LOSC Lille 10-3 Le Havre AC  conduites 712  tirs 40
+   49 Le Mans FC 1-8 OGC Nice  conduites 826  tirs 47
+   50 Olympique Lyon 2-5 Olympique Marseille  conduites 920  tirs 34
+   51 Paris FC 1-3 Paris Saint-Germain  conduites 746  tirs 40
+   52 RC Lens 0-1 RC Strasbourg Alsace  conduites 817  tirs 27
+   53 Stade Brestois 29 2-3 Stade Rennais FC  conduites 785  tirs 30
+   54 AJ Auxerre 2-4 AS Monaco  conduites 774  tirs 26
+   55 Angers SCO 7-2 ESTAC Troyes  conduites 684  tirs 35
+   56 FC Lorient 2-2 FC Toulouse  conduites 717  tirs 29
+   57 LOSC Lille 7-0 Le Havre AC  conduites 718  tirs 38
+   58 Le Mans FC 0-5 OGC Nice  conduites 816  tirs 46
+   59 Olympique Lyon 2-1 Olympique Marseille  conduites 773  tirs 29
+   60 Paris FC 4-2 Paris Saint-Germain  conduites 868  tirs 31
+   61 RC Lens 5-1 RC Strasbourg Alsace  conduites 931  tirs 34
+   62 Stade Brestois 29 2-5 Stade Rennais FC  conduites 856  tirs 33
+   63 AJ Auxerre 0-1 AS Monaco  conduites 748  tirs 23
+   64 Angers SCO 4-2 ESTAC Troyes  conduites 787  tirs 43
+   65 FC Lorient 1-1 FC Toulouse  conduites 811  tirs 20
+   66 LOSC Lille 5-2 Le Havre AC  conduites 724  tirs 40
+   67 Le Mans FC 0-3 OGC Nice  conduites 832  tirs 37
+   68 Olympique Lyon 2-2 Olympique Marseille  conduites 755  tirs 37
+   69 Paris FC 2-6 Paris Saint-Germain  conduites 817  tirs 31
+   70 RC Lens 2-1 RC Strasbourg Alsace  conduites 788  tirs 29
+   71 Stade Brestois 29 0-4 Stade Rennais FC  conduites 803  tirs 21
+   72 AJ Auxerre 1-5 AS Monaco  conduites 847  tirs 28
+   73 Angers SCO 2-1 ESTAC Troyes  conduites 678  tirs 40
+   74 FC Lorient 0-4 FC Toulouse  conduites 714  tirs 35
+   75 LOSC Lille 4-3 Le Havre AC  conduites 693  tirs 40
+   76 Le Mans FC 0-9 OGC Nice  conduites 780  tirs 36
+   77 Olympique Lyon 2-4 Olympique Marseille  conduites 860  tirs 40
+   78 Paris FC 2-7 Paris Saint-Germain  conduites 911  tirs 28
+   79 RC Lens 2-2 RC Strasbourg Alsace  conduites 971  tirs 27
+   80 Stade Brestois 29 1-1 Stade Rennais FC  conduites 830  tirs 23
+   81 AJ Auxerre 2-2 AS Monaco  conduites 895  tirs 21
+   82 Angers SCO 2-2 ESTAC Troyes  conduites 686  tirs 35
+   83 FC Lorient 5-2 FC Toulouse  conduites 790  tirs 26
+   84 LOSC Lille 5-3 Le Havre AC  conduites 819  tirs 35
+   85 Le Mans FC 2-7 OGC Nice  conduites 747  tirs 40
+   86 Olympique Lyon 3-1 Olympique Marseille  conduites 779  tirs 31
+   87 Paris FC 1-7 Paris Saint-Germain  conduites 895  tirs 47
+   88 RC Lens 1-1 RC Strasbourg Alsace  conduites 959  tirs 22
+   89 Stade Brestois 29 0-3 Stade Rennais FC  conduites 790  tirs 24
+   90 AJ Auxerre 1-0 AS Monaco  conduites 840  tirs 28
+   91 Angers SCO 1-3 ESTAC Troyes  conduites 758  tirs 29
+   92 FC Lorient 2-3 FC Toulouse  conduites 814  tirs 36
+   93 LOSC Lille 7-0 Le Havre AC  conduites 768  tirs 29
+   94 Le Mans FC 0-5 OGC Nice  conduites 778  tirs 39
+   95 Olympique Lyon 3-6 Olympique Marseille  conduites 828  tirs 36
+   96 Paris FC 1-6 Paris Saint-Germain  conduites 768  tirs 35
+   97 RC Lens 0-0 RC Strasbourg Alsace  conduites 865  tirs 18
+   98 Stade Brestois 29 1-3 Stade Rennais FC  conduites 827  tirs 29
+   99 AJ Auxerre 0-5 AS Monaco  conduites 841  tirs 26
+matchs (référence) : 100
+buts par match (référence) : 5.46
+bornes des tranches (valeur annoncée des conduites) : [0.0107, 0.0145, 0.0181, 0.0241]
+conduites par match (référence) : 798.6
+après la conduite et la passe au sol (référence) :
+    conduites, 30 derniers mètres : n = 20679, tir dans les 3 s 20.3%, but dans les 5 s 3.65%, xG neutre du tir 0.138
+    passes au sol, 30 derniers mètres : n = 15429, tir dans les 3 s 4.3%, but dans les 5 s 1.33%, xG neutre du tir 0.144
+    conduites, milieu (35-70 m) : n = 44491, tir dans les 3 s 0.0%, but dans les 5 s 0.02%, xG neutre du tir 0.031
+    passes au sol, milieu (35-70 m) : n = 86431, tir dans les 3 s 0.0%, but dans les 5 s 0.01%, xG neutre du tir 0.081
+    conduites, 30 derniers mètres, par tranche (bornes des conduites) :
+        Q1 : n = 0, tir 3 s nan%, but 5 s nan%
+        Q2 : n = 0, tir 3 s nan%, but 5 s nan%
+        Q3 : n = 16, tir 3 s 0.0%, but 5 s 0.00%
+        Q4 : n = 5069, tir 3 s 2.4%, but 5 s 0.45%
+        Q5 : n = 15594, tir 3 s 26.2%, but 5 s 4.69%
+    passes au sol, 30 derniers mètres, par tranche (bornes des conduites) :
+        Q1 : n = 3210, tir 3 s 2.6%, but 5 s 0.59%
+        Q2 : n = 1690, tir 3 s 1.9%, but 5 s 0.59%
+        Q3 : n = 2025, tir 3 s 1.4%, but 5 s 0.49%
+        Q4 : n = 2842, tir 3 s 2.1%, but 5 s 0.60%
+        Q5 : n = 5662, tir 3 s 8.1%, but 5 s 2.63%
+    tirs après conduite / après passe au sol de même tranche, 30 derniers mètres (IC 95 % par match) : 3.08 [2.81 ; 3.41]
+    hypothèse 2 : conduite qui mène au tir (rapport au moins 1,5, IC au-dessus de 1) : True
+défense du porteur (référence) :
+    conduites, 30 derniers mètres : dépossédé / adversaire au départ / à la décision suivante (m) : 9.6% / 1.45 / 1.53
+    conduites, milieu (35-70 m) : dépossédé / adversaire au départ / à la décision suivante (m) : 7.9% / 1.57 / 1.59
+    dépossession : 30 derniers mètres - milieu (IC 95 %) : +1.64% [+0.99% ; +2.30%]
+    adversaire à la décision suivante : 30 derniers mètres - milieu, m (IC 95 %) : -0.06 [-0.10 ; -0.02]
+    hypothèse 3 : porteur peu défendu près de la surface : False
+tirs et buts (référence) :
+    tirs par équipe et par match : 15.98
+    tirs à moins de 11 m : 28.5% (conversion 25.7%)
+    tirs à 11-18 m : 50.8% (conversion 15.4%)
+    tirs à 18-25 m : 17.1% (conversion 10.6%)
+    tirs à 25 m et plus : 3.7% (conversion 4.3%)
+    part des tirs hors de la surface (repère R1 : 31,7 %) : 23.0%
+    hypothèse 4 : tirs trop proches (hors surface sous 25 %) : True
+    tirs appariés à une décision de tir (défenseur le plus proche connu) : 2978 sur 3196
+    défenseur le plus proche au tir (m), moyenne / médiane : 1.60 / 1.19
+    part des tirs sans défenseur à 2 m : 18.7%
+    hypothèse 4 : tirs trop libres (plus de 30 % sans défenseur à 2 m) : False
+    origine dribble : 52.6% des tirs, xG neutre moyen 0.145, conversion 15.3%
+    origine passe ou centre : 34.5% des tirs, xG neutre moyen 0.167, conversion 18.0%
+    origine autre : 12.9% des tirs, xG neutre moyen 0.192, conversion 22.0%
+    buts sur tir relevés : 546
+    part des buts après une conduite de l'équipe dans les 5 s : 55.9%
+    part des buts après une conduite de Q5 dans les 5 s : 51.8%
+    hypothèse 5 : au moins 50 % des buts suivent une conduite : True
+durée (min) : 20.7

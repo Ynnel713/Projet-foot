@@ -7,7 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts.mesure_valeur_conduites import Track, aggregate, kind_of, play
+from scripts.mesure_valeur_conduites import Track, ValueProbe, aggregate, kind_of, play
+from tests.scenes import player
 from v2engine.danger import danger, loss_cost
 from v2engine.geometry import Vec2
 from v2engine.trace import BUT
@@ -54,6 +55,16 @@ def test_kind_of() -> None:
     assert kind_of(SimpleNamespace(kind="pass", lofted=False, cross=False)) == "passe au sol"
     assert kind_of(SimpleNamespace(kind="pass", lofted=True, cross=True)) is None
     assert kind_of(SimpleNamespace(kind="shot")) is None
+
+
+def test_announced_danger_without_free_point() -> None:
+    """Réserve A1 du ticket 53 : sans point libre, danger annoncé au porteur et distance nulle, comme le moteur."""
+    holder = player("Porteur", "home", 50.0, 34.0)
+    glued = player("Def", "away", 51.0, 34.0)
+    action = SimpleNamespace(kind="dribble", value=0.0, point=Vec2(55.0, 34.0))
+    rec = ValueProbe.announce(holder, [glued], action, 0.0, None)
+    assert rec["danger annoncé"] == pytest.approx(danger(holder.position, "home"))
+    assert rec["distance annoncée"] == 0.0
 
 
 def test_engine_unchanged_by_the_probe() -> None:

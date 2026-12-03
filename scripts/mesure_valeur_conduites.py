@@ -129,8 +129,10 @@ class ValueProbe:
         gene = pressure(holder, rivals)
         if kind == "conduite":
             heading = chosen_direction(holder, action.point)
+            # rien de libre : le moteur valorise le danger au porteur (`danger(reached or holder.position)`), distance
+            # nulle (réserve A1 du ticket 53, corrigée au 54)
             point = decision.free_point(holder, rivals, heading, 1.0, decision.dribble_speed_factor(holder, gene)) \
-                or holder.position + heading * decision.DRIBBLE_STEP_M
+                or holder.position
             rec.update({"garder annoncé": decision.keep_ball_probability(holder, gene),
                         "danger annoncé": danger(point, holder.team),
                         "distance annoncée": holder.position.distance_to(point)})

@@ -1,0 +1,100 @@
+﻿50 matchs, 10 processus : environ 15 min
+    0 AJ Auxerre 3-12 AS Monaco  conduites 2320  tirs 50
+    1 Angers SCO 9-3 ESTAC Troyes  conduites 1924  tirs 52
+    2 FC Lorient 9-5 FC Toulouse  conduites 2273  tirs 54
+    3 LOSC Lille 18-2 Le Havre AC  conduites 1923  tirs 78
+    4 Le Mans FC 2-11 OGC Nice  conduites 1960  tirs 74
+    5 Olympique Lyon 6-12 Olympique Marseille  conduites 2428  tirs 61
+    6 Paris FC 2-11 Paris Saint-Germain  conduites 2326  tirs 67
+    7 RC Lens 6-6 RC Strasbourg Alsace  conduites 2469  tirs 49
+    8 Stade Brestois 29 3-9 Stade Rennais FC  conduites 1907  tirs 47
+    9 AJ Auxerre 1-3 AS Monaco  conduites 2174  tirs 44
+   10 Angers SCO 3-4 ESTAC Troyes  conduites 1687  tirs 48
+   11 FC Lorient 5-8 FC Toulouse  conduites 2150  tirs 59
+   12 LOSC Lille 9-6 Le Havre AC  conduites 1992  tirs 66
+   13 Le Mans FC 3-12 OGC Nice  conduites 1918  tirs 74
+   14 Olympique Lyon 6-8 Olympique Marseille  conduites 2747  tirs 51
+   15 Paris FC 3-13 Paris Saint-Germain  conduites 2663  tirs 69
+   16 RC Lens 11-7 RC Strasbourg Alsace  conduites 2550  tirs 54
+   17 Stade Brestois 29 6-6 Stade Rennais FC  conduites 1880  tirs 61
+   18 AJ Auxerre 2-11 AS Monaco  conduites 2607  tirs 46
+   19 Angers SCO 7-6 ESTAC Troyes  conduites 2011  tirs 54
+   20 FC Lorient 5-5 FC Toulouse  conduites 2178  tirs 48
+   21 LOSC Lille 11-2 Le Havre AC  conduites 1950  tirs 62
+   22 Le Mans FC 0-11 OGC Nice  conduites 1844  tirs 69
+   23 Olympique Lyon 4-10 Olympique Marseille  conduites 2272  tirs 65
+   24 Paris FC 5-13 Paris Saint-Germain  conduites 2510  tirs 74
+   25 RC Lens 7-2 RC Strasbourg Alsace  conduites 2698  tirs 40
+   26 Stade Brestois 29 4-8 Stade Rennais FC  conduites 2093  tirs 53
+   27 AJ Auxerre 5-9 AS Monaco  conduites 2311  tirs 53
+   28 Angers SCO 7-3 ESTAC Troyes  conduites 1909  tirs 53
+   29 FC Lorient 7-6 FC Toulouse  conduites 1778  tirs 64
+   30 LOSC Lille 8-4 Le Havre AC  conduites 1932  tirs 56
+   31 Le Mans FC 3-9 OGC Nice  conduites 1857  tirs 80
+   32 Olympique Lyon 7-5 Olympique Marseille  conduites 2278  tirs 61
+   33 Paris FC 5-20 Paris Saint-Germain  conduites 2809  tirs 69
+   34 RC Lens 10-7 RC Strasbourg Alsace  conduites 2395  tirs 51
+   35 Stade Brestois 29 6-6 Stade Rennais FC  conduites 1871  tirs 49
+   36 AJ Auxerre 2-0 AS Monaco  conduites 2228  tirs 41
+   37 Angers SCO 13-5 ESTAC Troyes  conduites 1721  tirs 65
+   38 FC Lorient 10-10 FC Toulouse  conduites 1786  tirs 61
+   39 LOSC Lille 9-5 Le Havre AC  conduites 2271  tirs 52
+   40 Le Mans FC 0-17 OGC Nice  conduites 2119  tirs 67
+   41 Olympique Lyon 2-6 Olympique Marseille  conduites 2128  tirs 70
+   42 Paris FC 1-10 Paris Saint-Germain  conduites 2527  tirs 61
+   43 RC Lens 7-4 RC Strasbourg Alsace  conduites 2382  tirs 60
+   44 Stade Brestois 29 8-4 Stade Rennais FC  conduites 2333  tirs 51
+   45 AJ Auxerre 6-14 AS Monaco  conduites 2414  tirs 57
+   46 Angers SCO 9-3 ESTAC Troyes  conduites 1632  tirs 59
+   47 FC Lorient 8-4 FC Toulouse  conduites 2017  tirs 63
+   48 LOSC Lille 4-3 Le Havre AC  conduites 2026  tirs 62
+   49 Le Mans FC 2-13 OGC Nice  conduites 1988  tirs 89
+matchs (référence) : 50
+buts par match (référence) : 13.24
+bornes des tranches (valeur annoncée des conduites) : [0.0132, 0.018, 0.0243, 0.069]
+conduites par match (référence) : 2163.3
+après la conduite et la passe au sol (référence) :
+    conduites, 30 derniers mètres : n = 51068, tir dans les 3 s 15.1%, but dans les 5 s 4.81%, xG neutre du tir 0.174
+    passes au sol, 30 derniers mètres : n = 5513, tir dans les 3 s 8.2%, but dans les 5 s 3.63%, xG neutre du tir 0.205
+    conduites, milieu (35-70 m) : n = 40542, tir dans les 3 s 0.0%, but dans les 5 s 0.04%, xG neutre du tir 0.079
+    passes au sol, milieu (35-70 m) : n = 23190, tir dans les 3 s 0.0%, but dans les 5 s 0.01%, xG neutre du tir 0.087
+    conduites, 30 derniers mètres, par tranche (bornes des conduites) :
+        Q1 : n = 0, tir 3 s nan%, but 5 s nan%
+        Q2 : n = 50, tir 3 s 0.0%, but 5 s 0.00%
+        Q3 : n = 8112, tir 3 s 2.2%, but 5 s 0.73%
+        Q4 : n = 21272, tir 3 s 16.9%, but 5 s 4.62%
+        Q5 : n = 21634, tir 3 s 18.1%, but 5 s 6.54%
+    passes au sol, 30 derniers mètres, par tranche (bornes des conduites) :
+        Q1 : n = 650, tir 3 s 1.5%, but 5 s 1.08%
+        Q2 : n = 503, tir 3 s 2.2%, but 5 s 1.39%
+        Q3 : n = 930, tir 3 s 3.9%, but 5 s 1.08%
+        Q4 : n = 2778, tir 3 s 9.3%, but 5 s 4.14%
+        Q5 : n = 652, tir 3 s 21.3%, but 5 s 9.36%
+    tirs après conduite / après passe au sol de même tranche, 30 derniers mètres (IC 95 % par match) : 1.11 [0.98 ; 1.28]
+    hypothèse 2 : conduite qui mène au tir (rapport au moins 1,5, IC au-dessus de 1) : False
+défense du porteur (référence) :
+    conduites, 30 derniers mètres : dépossédé / adversaire au départ / à la décision suivante (m) : 9.0% / 1.49 / 1.53
+    conduites, milieu (35-70 m) : dépossédé / adversaire au départ / à la décision suivante (m) : 7.1% / 1.80 / 1.77
+    dépossession : 30 derniers mètres - milieu (IC 95 %) : +1.95% [+1.39% ; +2.54%]
+    adversaire à la décision suivante : 30 derniers mètres - milieu, m (IC 95 %) : -0.24 [-0.28 ; -0.20]
+    hypothèse 3 : porteur peu défendu près de la surface : False
+tirs et buts (référence) :
+    tirs par équipe et par match : 29.63
+    tirs à moins de 11 m : 37.6% (conversion 32.4%)
+    tirs à 11-18 m : 47.7% (conversion 18.1%)
+    tirs à 18-25 m : 13.4% (conversion 10.1%)
+    tirs à 25 m et plus : 1.3% (conversion 12.8%)
+    part des tirs hors de la surface (repère R1 : 31,7 %) : 14.8%
+    hypothèse 4 : tirs trop proches (hors surface sous 25 %) : True
+    tirs appariés à une décision de tir (défenseur le plus proche connu) : 2761 sur 2963
+    défenseur le plus proche au tir (m), moyenne / médiane : 1.67 / 1.19
+    part des tirs sans défenseur à 2 m : 23.6%
+    hypothèse 4 : tirs trop libres (plus de 30 % sans défenseur à 2 m) : False
+    origine dribble : 59.6% des tirs, xG neutre moyen 0.184, conversion 20.9%
+    origine passe ou centre : 27.7% des tirs, xG neutre moyen 0.220, conversion 21.2%
+    origine autre : 12.8% des tirs, xG neutre moyen 0.224, conversion 31.5%
+    buts sur tir relevés : 662
+    part des buts après une conduite de l'équipe dans les 5 s : 78.2%
+    part des buts après une conduite de Q5 dans les 5 s : 52.4%
+    hypothèse 5 : au moins 50 % des buts suivent une conduite : True
+durée (min) : 8.9
