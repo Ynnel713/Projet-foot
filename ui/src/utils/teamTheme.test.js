@@ -36,3 +36,7 @@ test("secondaire absente : la principale la remplace ; même entrée, même rés
   assert.deepEqual(teamTheme(team), { "--c1": "#c51c1c", "--c2": "#c51c1c", "--c1-ui": teamTheme(team)["--c1-ui"] });
   assert.deepEqual(teamTheme(team), teamTheme({ ...team }));
 });
+
+test("forme courte #rgb acceptée, comme dans teamColors.js", () => {
+  assert.equal(teamTheme({ color: "#FFF", secondary: "#000", known_kit: true })["--c1"], "#fff");
+});

@@ -6,7 +6,7 @@ import { uiColor } from "./teamColors.js";
 // Repli neutre d'un club sans kit connu (gris par défaut de l'API) : jeton `--color-team-fallback` de index.css (AM-00).
 export const TEAM_FALLBACK = "#5c6878";
 
-const HEX = /^#[0-9a-f]{6}$/i;
+const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i; // mêmes formes que `valid` de teamColors.js (remarque A2 d'AM-03)
 
 // `--c1` : couleur principale du maillot ; `--c2` : secondaire (la principale si elle manque) ; `--c1-ui` : variante
 // d'interface de la principale, éclaircie jusqu'à 4,5:1 sur le fond de l'écran (règle `uiColor` de teamColors.js) --

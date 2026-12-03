@@ -17,3 +17,9 @@ Chantier : `.scratch/ecran-avant-match/spec.md`.
   (mêmes appels `startV2Match` et `getV2Lineup`, sans second appel si la lineup est en cache).
 - **Tests** : `node --test` du tirage (générateur injecté) ; build, lint ; essai réel d'un lancement.
 - **Estimation** : analyse 10 min, développement 40 min, tests 15 min, vérifications 10 min ; total 1 h 15 (moyenne).
+
+## Comments
+- 03/12/2026 (clôture d'AM-04) : l'écran face-à-face est en aperçu (`/v2?apercu=1`, `components/match/setup/`) ; le
+  lancement se branche ici sur `useMatchSetup` (feuilles de match en cache : `loadLineup`) et doit appeler
+  `saveLastMatch` comme l'ancien écran. Remarque A1 de l'expert à AM-04, ici ou en AM-07 : après un échec du catalogue,
+  remplacer les squelettes par un état vide ou un bouton « Réessayer ».

@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { getPersoClubs, getV2Lineup, getV2Match, startV2Match } from "../api/client";
 import MatchScreen from "../components/match/MatchScreen";
 import MatchSetup from "../components/match/MatchSetup";
+import FaceOffSetup from "../components/match/setup/MatchSetup";
 import useMatchPlayback, { SPEED_OPTIONS } from "../hooks/useMatchPlayback";
+import { saveLastMatch } from "../utils/teamCatalog";
 
 // Le rejeu démarre quand une minute de match est calculée (120 images de 0,5 s depuis le ticket v2-correctifs-ecran/04a,
 // 60 images de 1 s avant) ; le reste arrive pendant qu'on regarde.
@@ -77,6 +79,7 @@ export default function V2Match() {
     setLaunching(true);
     setError(null);
     setComputed(0);
+    saveLastMatch(globalThis.localStorage, home, away); // affiche d'ouverture de l'écran avant-match (AM-04)
     const run = ++runRef.current;
     try {
       const [{ id }, homeLineup, awayLineup] = await Promise.all([
@@ -113,6 +116,12 @@ export default function V2Match() {
     } finally {
       if (run === runRef.current) setLaunching(false);
     }
+  }
+
+  // Nouvel écran avant-match en aperçu (`/v2?apercu=1`, décision du propriétaire du 03/12/2026) jusqu'à ce que la
+  // modale de choix et le lancement existent (tickets AM-05 à AM-07) ; l'ancien écran reste celui par défaut.
+  if (!playback.trace && new URLSearchParams(window.location.search).get("apercu") === "1") {
+    return <FaceOffSetup onBack={() => navigate("/")} />;
   }
 
   if (!playback.trace) {

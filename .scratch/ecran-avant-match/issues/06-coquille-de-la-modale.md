@@ -20,3 +20,8 @@ Chantier : `.scratch/ecran-avant-match/spec.md`.
   vérifié au clavier ; aucune animation sous `prefers-reduced-motion`.
 - **Tests** : build, lint ; parcours clavier complet ; lecture de l'arbre d'accessibilité (rôle `dialog`, nom).
 - **Estimation** : analyse 15 min, développement 45 min, tests 15 min, vérifications 15 min ; total 1 h 30 (moyenne).
+
+## Comments
+- 03/12/2026 (clôture d'AM-04) : « Changer d'équipe » ouvre déjà l'état `picker` de `useMatchSetup` (`openPicker`,
+  `closePicker`, `choose`) ; la modale le lit ici. Vérifier ensuite l'animation de changement d'équipe des cartes et le
+  rendu sous `prefers-reduced-motion` (non vérifiables en AM-04).

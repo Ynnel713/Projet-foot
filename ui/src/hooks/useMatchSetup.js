@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getV2Lineup, getV2Teams } from "../api/client";
+import { initialTeams, readLastMatch } from "../utils/teamCatalog";
 
 // État de l'écran avant-match (chantier ecran-avant-match, AM-03) : catalogue des équipes, équipes choisies, modale de
 // choix, feuilles de match. Branché sur l'écran aux tickets 04 à 07.
@@ -33,39 +34,49 @@ export function loadLineup(name) {
   return lineupPromises.get(name);
 }
 
-// `home`, `away` : équipes du catalogue (objets de `/api/v2/teams`) ou null ; `picker` : modale ouverte et côté qu'elle
-// remplit ; `lineups` : feuilles de match déjà reçues, par nom d'équipe (formation et couleurs des cartes).
+// `home`, `away` : équipes du catalogue (objets de `/api/v2/teams`) ou null ; à l'ouverture, le dernier match lancé,
+// sinon l'affiche par défaut (`initialTeams`, AM-04) ; `picker` : modale ouverte et côté qu'elle remplit ; `lineups` :
+// feuilles de match déjà reçues, par nom d'équipe (formation et couleurs des cartes). Erreurs séparées (remarque A1 de
+// l'expert à AM-03) : `error` pour le catalogue, `lineupError` pour une feuille de match, effacée au choix suivant.
 export default function useMatchSetup() {
   const [teams, setTeams] = useState(null);
   const [error, setError] = useState(null);
+  const [lineupError, setLineupError] = useState(null);
   const [home, setHome] = useState(null);
   const [away, setAway] = useState(null);
   const [picker, setPicker] = useState({ open: false, side: "home" });
   const [lineups, setLineups] = useState({});
 
+  // Demande (ou reprend du cache) la feuille de match d'une équipe ; les setters d'état sont stables, d'où le
+  // `useCallback` sans dépendance.
+  const requestLineup = useCallback((name) => {
+    loadLineup(name)
+      .then((lineup) => setLineups((prev) => (prev[name] ? prev : { ...prev, [name]: lineup })))
+      .catch(() => setLineupError(`Impossible de charger la composition de ${name}.`));
+  }, []);
+
   useEffect(() => {
     let alive = true;
     loadCatalog()
-      .then((list) => alive && setTeams(list))
+      .then((list) => {
+        if (!alive) return;
+        setTeams(list);
+        const start = initialTeams(list, readLastMatch(globalThis.localStorage));
+        setHome((current) => current ?? start.home);
+        setAway((current) => current ?? start.away);
+        for (const team of [start.home, start.away]) if (team) requestLineup(team.name);
+      })
       .catch(() => alive && setError("Impossible de charger les équipes."));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [requestLineup]);
 
-  const fetchLineup = useCallback((name) => {
-    loadLineup(name)
-      .then((lineup) => setLineups((prev) => (prev[name] ? prev : { ...prev, [name]: lineup })))
-      .catch(() => setError(`Impossible de charger la composition de ${name}.`));
-  }, []);
-
-  const setTeam = useCallback(
-    (side, team) => {
-      (side === "home" ? setHome : setAway)(team);
-      if (team) fetchLineup(team.name);
-    },
-    [fetchLineup],
-  );
+  const setTeam = useCallback((side, team) => {
+    (side === "home" ? setHome : setAway)(team);
+    setLineupError(null);
+    if (team) requestLineup(team.name);
+  }, [requestLineup]);
 
   const openPicker = useCallback((side) => setPicker({ open: true, side }), []);
   const closePicker = useCallback(() => setPicker((prev) => ({ ...prev, open: false })), []);
@@ -77,5 +88,5 @@ export default function useMatchSetup() {
     [picker.side, setTeam, closePicker],
   );
 
-  return { teams, error, home, away, picker, lineups, setTeam, openPicker, closePicker, choose };
+  return { teams, error, lineupError, home, away, picker, lineups, setTeam, openPicker, closePicker, choose };
 }

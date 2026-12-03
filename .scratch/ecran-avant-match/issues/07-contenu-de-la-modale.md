@@ -25,3 +25,7 @@ Chantier : `.scratch/ecran-avant-match/spec.md`.
 - **Tests** : `node --test` de la navigation (index suivant selon le nombre de colonnes) ; build, lint ; captures à 375 et
   1280 px.
 - **Estimation** : analyse 15 min, développement 1 h 05, tests 20 min, vérifications 20 min ; total 2 h (moyenne).
+
+## Comments
+- 03/12/2026 (clôture d'AM-04) : à la fin de ce ticket, le nouvel écran peut devenir celui de `/v2` (retirer le
+  paramètre `apercu` de `V2Match.jsx`, décision du propriétaire du 03/12/2026) si AM-05 et AM-06 sont livrés.
