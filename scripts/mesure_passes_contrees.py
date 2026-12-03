@@ -38,12 +38,18 @@ from scripts.graines_validation import check_series
 from scripts.v2_indicators import long_ball_settler
 from v2engine import match
 from v2engine.bloc import BUILD_UP_ZONE_M
+from v2engine.condition import effective_rating
+from v2engine.decision import perception_error
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
-from v2engine.possession import LONG_PASS_M, PRESSURE_RADIUS_M, pass_success_probability
+from v2engine.possession import LONG_PASS_M, PRESSURE_RADIUS_M, pass_success_probability, pressure
 from v2engine.trace import BUT, CONTROLE_RATE, PASSE, PERTE
 from v2engine.vision import unseen
 
 AUDIT_SEED = 20260923  # graines du banc (`scripts.measure_v2`)
+# bruit de décision (ticket v2-realisme/50, seuils validés par le propriétaire le 03/12/2026)
+DECISIONS_BANDS = ((40.0, "0-40"), (55.0, "40-55"), (65.0, "55-65"), (75.0, "65-75"), (math.inf, "75-100"))
+COMPOSURE_BANDS = ((40.0, "0-40"), (60.0, "40-60"), (75.0, "60-75"), (math.inf, "75-100"))
+OPTION_BANDS = ((6, "1-5"), (11, "6-10"), (16, "11-15"), (math.inf, "16 et plus"))
 CONTRE_S = 0.3  # contrée au départ : touchée par un adversaire dans les 0,3 s après la frappe
 CONTRE_LARGE_S = 0.5  # donné aussi à 0,5 s
 FRONT_DEG = 30.0  # devant le passeur : à 30° ou moins de l'axe de la passe (comme `decision.LAUNCH_BLOCK_CONE_DEG`)
@@ -192,6 +198,7 @@ class PassProbe:
             return None
         backheel, one_touch = getattr(action, "backheel", False), getattr(action, "one_touch", False)
         rivals = [p for p in players if p.team != holder.team]
+        gene = pressure(holder, rivals)
         mates = [p for p in players if p.team == holder.team and p.name != holder.name]
         target = action.target
         chance, real = costs(holder, target, rivals, backheel, one_touch)
@@ -216,7 +223,11 @@ class PassProbe:
                 "chance réelle": chance, "chance perçue": perceived_chance, "sûres": safe,
                 "meilleure": bool(getattr(action, "best", True)), "écart de valeur": getattr(action, "gap", 0.0),
                 "options": getattr(action, "considered", 1), "rotation": getattr(action, "rotation_s", 0.0),
-                "de première": bool(one_touch), "adversaires": opponents}
+                "de première": bool(one_touch), "adversaires": opponents,
+                # bruit de décision (ticket 50) : notes, gêne, écart-type relatif de l'erreur, meilleur choix réel
+                "decisions": effective_rating(holder, "Decisions"), "composure": effective_rating(holder, "Composure"),
+                "gêne": gene, "erreur": perception_error(holder, gene),
+                "meilleur type": getattr(action, "best_kind", None)}
 
     def install(self):
         real = {"choose_action": match.choose_action, "_record_decision": match._record_decision,
@@ -456,7 +467,43 @@ def aggregate(results: list[dict]) -> dict:
         label: f"{c / t:.0%} / {s / t:.0%} (n = {t})" for label, (t, c, s) in
         sorted(near.items(), key=lambda kv: [g for _, g in GAP_BANDS].index(kv[0])) if t >= CALIBRATION_MIN}
     out.update(near_passer_fit(pool))
+    out.update(noise_profile(pool))
     return out
+
+
+def noise_profile(pool: list[dict]) -> dict:
+    """Bruit de décision (ticket v2-realisme/50) : part des passes qui ne sont pas le meilleur choix, par Decisions,
+    Composure, pression et nombre d'options ; profil des passes contrées par bruit ; écart-type relatif de l'erreur."""
+    def by(key, bands=None) -> dict:
+        get = (lambda r: band(r[key], bands)) if bands else (lambda r: r[key])
+        total, miss = Counter(get(r) for r in pool), Counter(get(r) for r in pool if not r["meilleure"])
+        order = [b for _, b in bands] if bands else sorted(total)
+        return {str(k): _share(miss[k], total[k]) for k in order if total[k]}
+    noisy = [r for r in pool if r["contre"] is not None and r["hypothèse"] == NOT_BEST]
+    out: dict = {"pas le meilleur choix, par Decisions": by("decisions", DECISIONS_BANDS),
+                 "pas le meilleur choix, par Composure": by("composure", COMPOSURE_BANDS),
+                 "pas le meilleur choix, par pression": by("pression"),
+                 "pas le meilleur choix, par nombre d'options": by("options", OPTION_BANDS)}
+    for label, key, bands in (("Decisions", "decisions", DECISIONS_BANDS), ("Composure", "composure", COMPOSURE_BANDS),
+                              ("nombre d'options", "options", OPTION_BANDS)):
+        out[f"contrées par bruit, par {label}"] = _shares_of(Counter(band(r[key], bands) for r in noisy), len(noisy),
+                                                             [b for _, b in bands])
+    out["contrées par bruit, par pression"] = _shares_of(Counter(r["pression"] for r in noisy), len(noisy),
+                                                         ["0", "1", "2 ou plus"])
+    out["contrées par bruit, meilleur choix réel"] = _shares_of(Counter(str(r["meilleur type"]) for r in noisy),
+                                                               len(noisy), None)
+    for label, group in (("toutes les passes", pool), ("pas le meilleur choix", [r for r in pool if not r["meilleure"]]),
+                         ("meilleur choix", [r for r in pool if r["meilleure"]]), ("contrées par bruit", noisy)):
+        n = max(1, len(group))
+        out[f"{label} : erreur relative moyenne / chance réelle moyenne / gêne moyenne (n)"] = (
+            f"{sum(r['erreur'] for r in group) / n:.3f} / {sum(r['chance réelle'] for r in group) / n:.3f} / "
+            f"{sum(r['gêne'] for r in group) / n:.3f} (n = {len(group)})")
+    return out
+
+
+def _shares_of(counter: Counter, total: int, order) -> dict:
+    keys = order if order is not None else [k for k, _ in counter.most_common()]
+    return {str(k): _share(counter[k], total) for k in keys if counter[k]}
 
 
 def near_passer_fit(pool: list[dict]) -> dict:

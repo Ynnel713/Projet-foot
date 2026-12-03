@@ -6,7 +6,7 @@ from __future__ import annotations
 import pytest
 
 from scripts.mesure_passes_contrees import (MOVED, NOT_BEST, UNCOUNTED, UNSEEN, VALUED, aggregate, axis_geometry, band,
-                                            calibration_bin, DIST_BANDS, flags, hypothesis, near_passer_fit, play,
+                                            calibration_bin, DIST_BANDS, flags, hypothesis, near_passer_fit, noise_profile, play,
                                             zone)
 from v2engine.geometry import Vec2
 
@@ -66,3 +66,18 @@ def test_near_passer_fit_counts_first_toucher_by_gap() -> None:
     assert cells["1-1,25 m"] == "1.000 / 0.500 (n = 2)"  # A (contré dans les 0,3 s) et C (premier plus tard)
     assert cells["1,25-1,5 m"] == "0.000 / 0.000 (n = 1)"  # B jamais premier
     assert "0-0,5 m" not in cells  # D au-delà de 3 m d'avancée : hors du relevé
+
+
+def test_noise_profile_counts_choices_that_are_not_the_best() -> None:
+    """Ticket 50 : part des passes qui ne sont pas le meilleur choix, par bande, et profil des passes contrées par
+    bruit de décision."""
+    def rec(best, decisions, options, contre=None, hyp=None):
+        return {"meilleure": best, "decisions": decisions, "composure": 50.0, "pression": "1", "options": options,
+                "contre": contre, "hypothèse": hyp, "meilleur type": "dribble", "erreur": 0.4, "chance réelle": 0.7,
+                "gêne": 0.5}
+    pool = [rec(True, 30.0, 3), rec(False, 30.0, 12, "X", NOT_BEST), rec(False, 80.0, 12), rec(True, 80.0, 20)]
+    out = noise_profile(pool)
+    assert out["pas le meilleur choix, par Decisions"] == {"0-40": "1 / 2 (50.0%)", "75-100": "1 / 2 (50.0%)"}
+    assert out["pas le meilleur choix, par nombre d'options"]["11-15"] == "2 / 2 (100.0%)"
+    assert out["contrées par bruit, par Decisions"] == {"0-40": "1 / 1 (100.0%)"}
+    assert out["contrées par bruit, meilleur choix réel"] == {"dribble": "1 / 1 (100.0%)"}
