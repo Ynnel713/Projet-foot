@@ -1,0 +1,150 @@
+﻿100 matchs, 10 processus : environ 31 min
+    0 AJ Auxerre 1-3 AS Monaco  épisodes 475  tirs 21
+    1 Angers SCO 3-2 ESTAC Troyes  épisodes 385  tirs 36
+    2 FC Lorient 2-1 FC Toulouse  épisodes 393  tirs 38
+    3 LOSC Lille 6-4 Le Havre AC  épisodes 402  tirs 46
+    4 Le Mans FC 1-9 OGC Nice  épisodes 383  tirs 38
+    5 Olympique Lyon 1-3 Olympique Marseille  épisodes 395  tirs 23
+    6 Paris FC 0-7 Paris Saint-Germain  épisodes 419  tirs 31
+    7 RC Lens 1-3 RC Strasbourg Alsace  épisodes 461  tirs 33
+    8 Stade Brestois 29 1-6 Stade Rennais FC  épisodes 396  tirs 32
+    9 AJ Auxerre 1-2 AS Monaco  épisodes 391  tirs 17
+   10 Angers SCO 2-2 ESTAC Troyes  épisodes 376  tirs 25
+   11 FC Lorient 0-1 FC Toulouse  épisodes 415  tirs 21
+   12 LOSC Lille 6-1 Le Havre AC  épisodes 389  tirs 35
+   13 Le Mans FC 0-8 OGC Nice  épisodes 397  tirs 40
+   14 Olympique Lyon 7-9 Olympique Marseille  épisodes 367  tirs 45
+   15 Paris FC 1-4 Paris Saint-Germain  épisodes 431  tirs 26
+   16 RC Lens 2-1 RC Strasbourg Alsace  épisodes 447  tirs 26
+   17 Stade Brestois 29 1-5 Stade Rennais FC  épisodes 444  tirs 30
+   18 AJ Auxerre 1-0 AS Monaco  épisodes 472  tirs 19
+   19 Angers SCO 3-4 ESTAC Troyes  épisodes 407  tirs 42
+   20 FC Lorient 1-0 FC Toulouse  épisodes 401  tirs 22
+   21 LOSC Lille 5-5 Le Havre AC  épisodes 344  tirs 46
+   22 Le Mans FC 1-6 OGC Nice  épisodes 385  tirs 36
+   23 Olympique Lyon 2-4 Olympique Marseille  épisodes 361  tirs 34
+   24 Paris FC 2-8 Paris Saint-Germain  épisodes 428  tirs 33
+   25 RC Lens 1-3 RC Strasbourg Alsace  épisodes 441  tirs 24
+   26 Stade Brestois 29 1-2 Stade Rennais FC  épisodes 388  tirs 29
+   27 AJ Auxerre 2-2 AS Monaco  épisodes 423  tirs 25
+   28 Angers SCO 5-2 ESTAC Troyes  épisodes 406  tirs 32
+   29 FC Lorient 1-3 FC Toulouse  épisodes 361  tirs 33
+   30 LOSC Lille 8-1 Le Havre AC  épisodes 366  tirs 42
+   31 Le Mans FC 0-5 OGC Nice  épisodes 401  tirs 29
+   32 Olympique Lyon 3-3 Olympique Marseille  épisodes 392  tirs 24
+   33 Paris FC 1-7 Paris Saint-Germain  épisodes 401  tirs 37
+   34 RC Lens 3-1 RC Strasbourg Alsace  épisodes 470  tirs 29
+   35 Stade Brestois 29 3-3 Stade Rennais FC  épisodes 360  tirs 36
+   36 AJ Auxerre 2-2 AS Monaco  épisodes 395  tirs 21
+   37 Angers SCO 2-5 ESTAC Troyes  épisodes 417  tirs 33
+   38 FC Lorient 3-2 FC Toulouse  épisodes 403  tirs 35
+   39 LOSC Lille 3-2 Le Havre AC  épisodes 394  tirs 38
+   40 Le Mans FC 0-10 OGC Nice  épisodes 394  tirs 38
+   41 Olympique Lyon 2-3 Olympique Marseille  épisodes 400  tirs 33
+   42 Paris FC 0-5 Paris Saint-Germain  épisodes 381  tirs 39
+   43 RC Lens 2-1 RC Strasbourg Alsace  épisodes 422  tirs 22
+   44 Stade Brestois 29 3-4 Stade Rennais FC  épisodes 414  tirs 36
+   45 AJ Auxerre 1-1 AS Monaco  épisodes 438  tirs 21
+   46 Angers SCO 7-0 ESTAC Troyes  épisodes 400  tirs 37
+   47 FC Lorient 0-1 FC Toulouse  épisodes 400  tirs 25
+   48 LOSC Lille 10-3 Le Havre AC  épisodes 366  tirs 40
+   49 Le Mans FC 1-8 OGC Nice  épisodes 414  tirs 47
+   50 Olympique Lyon 2-5 Olympique Marseille  épisodes 434  tirs 34
+   51 Paris FC 1-3 Paris Saint-Germain  épisodes 356  tirs 40
+   52 RC Lens 0-1 RC Strasbourg Alsace  épisodes 423  tirs 27
+   53 Stade Brestois 29 2-3 Stade Rennais FC  épisodes 385  tirs 30
+   54 AJ Auxerre 2-4 AS Monaco  épisodes 410  tirs 26
+   55 Angers SCO 7-2 ESTAC Troyes  épisodes 400  tirs 35
+   56 FC Lorient 2-2 FC Toulouse  épisodes 376  tirs 29
+   57 LOSC Lille 7-0 Le Havre AC  épisodes 372  tirs 38
+   58 Le Mans FC 0-5 OGC Nice  épisodes 397  tirs 46
+   59 Olympique Lyon 2-1 Olympique Marseille  épisodes 377  tirs 29
+   60 Paris FC 4-2 Paris Saint-Germain  épisodes 403  tirs 31
+   61 RC Lens 5-1 RC Strasbourg Alsace  épisodes 460  tirs 34
+   62 Stade Brestois 29 2-5 Stade Rennais FC  épisodes 419  tirs 33
+   63 AJ Auxerre 0-1 AS Monaco  épisodes 367  tirs 23
+   64 Angers SCO 4-2 ESTAC Troyes  épisodes 421  tirs 43
+   65 FC Lorient 1-1 FC Toulouse  épisodes 409  tirs 20
+   66 LOSC Lille 5-2 Le Havre AC  épisodes 355  tirs 40
+   67 Le Mans FC 0-3 OGC Nice  épisodes 388  tirs 37
+   68 Olympique Lyon 2-2 Olympique Marseille  épisodes 370  tirs 37
+   69 Paris FC 2-6 Paris Saint-Germain  épisodes 430  tirs 31
+   70 RC Lens 2-1 RC Strasbourg Alsace  épisodes 387  tirs 29
+   71 Stade Brestois 29 0-4 Stade Rennais FC  épisodes 409  tirs 21
+   72 AJ Auxerre 1-5 AS Monaco  épisodes 435  tirs 28
+   73 Angers SCO 2-1 ESTAC Troyes  épisodes 371  tirs 40
+   74 FC Lorient 0-4 FC Toulouse  épisodes 396  tirs 35
+   75 LOSC Lille 4-3 Le Havre AC  épisodes 353  tirs 40
+   76 Le Mans FC 0-9 OGC Nice  épisodes 401  tirs 36
+   77 Olympique Lyon 2-4 Olympique Marseille  épisodes 416  tirs 40
+   78 Paris FC 2-7 Paris Saint-Germain  épisodes 438  tirs 28
+   79 RC Lens 2-2 RC Strasbourg Alsace  épisodes 452  tirs 27
+   80 Stade Brestois 29 1-1 Stade Rennais FC  épisodes 419  tirs 23
+   81 AJ Auxerre 2-2 AS Monaco  épisodes 463  tirs 21
+   82 Angers SCO 2-2 ESTAC Troyes  épisodes 389  tirs 35
+   83 FC Lorient 5-2 FC Toulouse  épisodes 424  tirs 26
+   84 LOSC Lille 5-3 Le Havre AC  épisodes 405  tirs 35
+   85 Le Mans FC 2-7 OGC Nice  épisodes 392  tirs 40
+   86 Olympique Lyon 3-1 Olympique Marseille  épisodes 390  tirs 31
+   87 Paris FC 1-7 Paris Saint-Germain  épisodes 404  tirs 47
+   88 RC Lens 1-1 RC Strasbourg Alsace  épisodes 463  tirs 22
+   89 Stade Brestois 29 0-3 Stade Rennais FC  épisodes 374  tirs 24
+   90 AJ Auxerre 1-0 AS Monaco  épisodes 412  tirs 28
+   91 Angers SCO 1-3 ESTAC Troyes  épisodes 396  tirs 29
+   92 FC Lorient 2-3 FC Toulouse  épisodes 444  tirs 36
+   93 LOSC Lille 7-0 Le Havre AC  épisodes 408  tirs 29
+   94 Le Mans FC 0-5 OGC Nice  épisodes 367  tirs 39
+   95 Olympique Lyon 3-6 Olympique Marseille  épisodes 401  tirs 36
+   96 Paris FC 1-6 Paris Saint-Germain  épisodes 378  tirs 35
+   97 RC Lens 0-0 RC Strasbourg Alsace  épisodes 423  tirs 18
+   98 Stade Brestois 29 1-3 Stade Rennais FC  épisodes 388  tirs 29
+   99 AJ Auxerre 0-5 AS Monaco  épisodes 441  tirs 26
+matchs : 100
+buts par match : 5.46
+épisodes de conduite :
+    épisodes, 30 derniers mètres : n = 7644 (76.4 par match), gain moyen 2.32 m en 1.25 s ; issues : tir 19.5%, passe 72.8%, perte 5.6%, autre 2.1%
+    vitesse de progression vers le but, 30 derniers mètres (m/s, IC 95 %) : 1.85 [1.82 ; 1.89]
+    épisodes, milieu (35-70 m) : n = 25464 (254.6 par match), gain moyen 1.94 m en 1.01 s ; issues : tir 0.1%, passe 92.4%, perte 4.4%, autre 3.1%
+    vitesse de progression vers le but, milieu (35-70 m) (m/s, IC 95 %) : 1.92 [1.90 ; 1.94]
+    vitesse 30 derniers mètres / milieu (IC 95 %) : 0.96 [0.94 ; 0.98]
+    (a) progression non freinée (au moins 80 % du milieu) : True
+chemin du but :
+    décisions de conduite avec un défenseur barrant, surface (IC 95 %) : 90.7% [88.8% ; 92.4%]
+    décisions de conduite avec un défenseur barrant, 30 derniers mètres hors surface (IC 95 %) : 73.7% [72.3% ; 74.9%]
+    décisions de conduite avec un défenseur barrant, 30 derniers mètres (IC 95 %) : 77.9% [76.7% ; 79.0%]
+    décisions de conduite avec un défenseur barrant, milieu (35-70 m) (IC 95 %) : 79.1% [78.4% ; 79.7%]
+    (a) chemin rarement barré (moins de 50 % dans les 30 derniers mètres) : False
+tacles :
+    tacles, porteur en surface : 1.21 tentés par match, réussite 21.5%, 1.3 min de possession adverse par match
+    tentatives par minute de possession adverse, surface (IC 95 %) : 0.95 [0.79 ; 1.10]
+    tacles, porteur en 30 derniers mètres hors surface : 6.21 tentés par match, réussite 22.2%, 5.0 min de possession adverse par match
+    tentatives par minute de possession adverse, 30 derniers mètres hors surface (IC 95 %) : 1.25 [1.16 ; 1.33]
+    tacles, porteur en milieu (35-70 m) : 26.11 tentés par match, réussite 22.1%, 30.4 min de possession adverse par match
+    tentatives par minute de possession adverse, milieu (35-70 m) (IC 95 %) : 0.86 [0.83 ; 0.89]
+    tentatives dans la surface / hors surface dans les 30 derniers mètres (IC 95 %) : 0.76 [0.62 ; 0.89]
+    (a) prudence de surface (au plus la moitié) : False
+dépossession :
+    dépossession sans les tirs contrés, 30 derniers mètres (IC 95 %) : 9.3% [8.6% ; 9.9%]
+    dépossession sans les tirs contrés, milieu (IC 95 %) : 7.9% [7.6% ; 8.3%]
+    écart 30 derniers mètres - milieu (IC 95 %) : +1.32% [+0.62% ; +2.00%]
+tirs :
+    tirs relevés : 3196
+    tirs par équipe et par match : 15.98
+    tirs précédés d'une conduite du tireur dans les 3 s (IC 95 %) : 50.4% [48.6% ; 52.2%]
+    distance conduite par le tireur avant le tir (m), moyenne / médiane : 4.04 / 2.94
+    qualité annoncée moyenne / buts par tir : 0.178 / 0.171
+    buts / qualité annoncée (IC 95 %) : 0.96 [0.90 ; 1.02]
+    (b) tir surévalué (buts au moins 20 % sous l'annoncé, IC sous 0,80) : False
+    qualité annoncée Q1 : annoncée 0.037 / buts par tir 0.034 (n = 639)
+    qualité annoncée Q2 : annoncée 0.091 / buts par tir 0.083 (n = 639)
+    qualité annoncée Q3 : annoncée 0.137 / buts par tir 0.147 (n = 639)
+    qualité annoncée Q4 : annoncée 0.206 / buts par tir 0.191 (n = 639)
+    qualité annoncée Q5 : annoncée 0.419 / buts par tir 0.398 (n = 640)
+    tirs avec xG neutre (non contrés, hors penalty) : 3168
+    xG neutre moins de 0,05 : 19.9%
+    xG neutre 0,05-0,10 : 21.0%
+    xG neutre 0,10-0,30 : 47.3%
+    xG neutre 0,30 et plus : 11.8%
+    tirs à moins de 0,05 d'xG neutre (IC 95 %) : 19.9% [17.6% ; 22.3%]
+    (b) tirs sur faibles occasions (plus de 40 %) : False
+durée (min) : 21.4

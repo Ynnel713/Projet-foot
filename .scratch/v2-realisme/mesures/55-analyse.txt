@@ -1,0 +1,48 @@
+﻿matchs : 100
+buts par match : 5.46
+épisodes de conduite :
+    épisodes, 30 derniers mètres : n = 7644 (76.4 par match), gain moyen 2.32 m en 1.25 s ; issues : tir 19.5%, passe 72.8%, perte 5.6%, autre 2.1%
+    vitesse de progression vers le but, 30 derniers mètres (m/s, IC 95 %) : 1.85 [1.82 ; 1.89]
+    épisodes, milieu (35-70 m) : n = 25464 (254.6 par match), gain moyen 1.94 m en 1.01 s ; issues : tir 0.1%, passe 92.4%, perte 4.4%, autre 3.1%
+    vitesse de progression vers le but, milieu (35-70 m) (m/s, IC 95 %) : 1.92 [1.90 ; 1.94]
+    vitesse 30 derniers mètres / milieu (IC 95 %) : 0.96 [0.94 ; 0.98]
+    (a) progression non freinée (au moins 80 % du milieu) : True
+chemin du but :
+    décisions de conduite avec un défenseur barrant, surface (IC 95 %) : 90.7% [88.8% ; 92.4%]
+    décisions de conduite avec un défenseur barrant, 30 derniers mètres hors surface (IC 95 %) : 73.7% [72.3% ; 74.9%]
+    décisions de conduite avec un défenseur barrant, 30 derniers mètres (IC 95 %) : 77.9% [76.7% ; 79.0%]
+    décisions de conduite avec un défenseur barrant, milieu (35-70 m) (IC 95 %) : 79.1% [78.4% ; 79.7%]
+    (a) chemin rarement barré (moins de 50 % dans les 30 derniers mètres) : False
+tacles :
+    tacles, porteur en surface : 1.21 tentés par match, réussite 21.5%, 1.3 min de possession adverse par match
+    tentatives par minute de possession adverse, surface (IC 95 %) : 0.95 [0.79 ; 1.10]
+    tacles, porteur en 30 derniers mètres hors surface : 6.21 tentés par match, réussite 22.2%, 5.0 min de possession adverse par match
+    tentatives par minute de possession adverse, 30 derniers mètres hors surface (IC 95 %) : 1.25 [1.16 ; 1.33]
+    tacles, porteur en milieu (35-70 m) : 26.11 tentés par match, réussite 22.1%, 30.4 min de possession adverse par match
+    tentatives par minute de possession adverse, milieu (35-70 m) (IC 95 %) : 0.86 [0.83 ; 0.89]
+    tentatives dans la surface / hors surface dans les 30 derniers mètres (IC 95 %) : 0.76 [0.62 ; 0.89]
+    (a) prudence de surface (au plus la moitié) : False
+dépossession :
+    dépossession sans les tirs contrés, 30 derniers mètres (IC 95 %) : 9.3% [8.6% ; 9.9%]
+    dépossession sans les tirs contrés, milieu (IC 95 %) : 7.9% [7.6% ; 8.3%]
+    écart 30 derniers mètres - milieu (IC 95 %) : +1.32% [+0.62% ; +2.00%]
+tirs :
+    tirs relevés : 3196
+    tirs par équipe et par match : 15.98
+    tirs précédés d'une conduite du tireur dans les 3 s (IC 95 %) : 50.4% [48.6% ; 52.2%]
+    distance conduite par le tireur avant le tir (m), moyenne / médiane : 4.04 / 2.94
+    qualité annoncée moyenne / buts par tir : 0.178 / 0.171
+    buts / qualité annoncée (IC 95 %) : 0.96 [0.90 ; 1.02]
+    (b) tir surévalué (buts au moins 20 % sous l'annoncé, IC sous 0,80) : False
+    qualité annoncée Q1 : annoncée 0.037 / buts par tir 0.034 (n = 639)
+    qualité annoncée Q2 : annoncée 0.091 / buts par tir 0.083 (n = 639)
+    qualité annoncée Q3 : annoncée 0.137 / buts par tir 0.147 (n = 639)
+    qualité annoncée Q4 : annoncée 0.206 / buts par tir 0.191 (n = 639)
+    qualité annoncée Q5 : annoncée 0.419 / buts par tir 0.398 (n = 640)
+    tirs avec xG neutre défini (penaltys exclus) : 3168
+    xG neutre moins de 0,05 : 19.9%
+    xG neutre 0,05-0,10 : 21.0%
+    xG neutre 0,10-0,30 : 47.3%
+    xG neutre 0,30 et plus : 11.8%
+    tirs à moins de 0,05 d'xG neutre (IC 95 %) : 19.9% [17.6% ; 22.3%]
+    (b) tirs sur faibles occasions (plus de 40 %) : False
