@@ -38,6 +38,7 @@ import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 
 import numpy as np
 
@@ -160,8 +161,9 @@ def _restore(state) -> None:
 class ChoiceProbe:
     """Recalcul des couches du choix à côté de chaque décision du porteur (branchements sans tirage)."""
 
-    def __init__(self, match_index: int) -> None:
+    def __init__(self, match_index: int, export: bool = False) -> None:
         self.match_index = match_index
+        self.export = export  # situations pour le banc du tirage (ticket v2-realisme/52a)
         self.records: list[dict] = []
         self.last_options: list | None = None
         self.mismatch = 0  # décisions où le recalcul ne retrouve pas le meilleur choix ou l'écart du moteur
@@ -234,6 +236,16 @@ class ChoiceProbe:
             "types": {k: situation.kinds[i] for k, i in chosen.items()},
             "meilleur": best, "cause": first_cause(best), "simulé": sims,
             "écart perçu": {k: v for k, v in gaps.items() if v}})
+        if self.export:
+            # situation du banc (52a) : types (d, p, s), valeurs réelles en part de la meilleure (signe gardé),
+            # multiplicateur de l'erreur sous pression (Composure) ; l'erreur de base se déduit de Decisions
+            gene = pressure(holder, rivals)
+            base = decision.perception_error(holder, 0.0)
+            self.records[-1]["situation"] = {
+                "types": "".join(k[0] for k in situation.kinds),
+                "valeurs": [round(v / scale, 5) for v in situation.real],
+                "échelle": round(max(abs(max(situation.real)), 1e-3) / scale, 5),  # écart-type : erreur x échelle
+                "multiplicateur": round(decision.perception_error(holder, gene) / base, 5) if base > 0 else 1.0}
 
     def install(self):
         real_choose, real_evaluate = match.choose_action, decision.evaluate_options
@@ -272,10 +284,10 @@ def fingerprint(trace) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True) -> dict:
-    """Un match du banc (graine `AUDIT_SEED + i`), relevé ou non."""
+def play(i: int, duration_minutes: float = 90.0, probe: bool = True, export: bool = False) -> dict:
+    """Un match du banc (graine `AUDIT_SEED + i`), relevé ou non ; `export` : situations du banc (52a) comprises."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
-    collector = ChoiceProbe(i)
+    collector = ChoiceProbe(i, export)
     restore = collector.install() if probe else (lambda: None)
     try:
         random.seed(AUDIT_SEED + i)
@@ -363,6 +375,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--processus", type=int, default=1)
     parser.add_argument("--debut", type=int, default=0)
     parser.add_argument("--json")
+    parser.add_argument("--export", help="fichier des situations pour le banc du tirage (ticket 52a)")
     args = parser.parse_args(argv)
     check_series(args.debut, args.matchs)
     workers = max(1, min(args.processus, args.matchs))
@@ -370,11 +383,17 @@ def main(argv: list[str] | None = None) -> None:
     print(f"{args.matchs} matchs, {workers} processus : environ {expected:.0f} min", flush=True)
     started = time.perf_counter()
     indices = range(args.debut, args.debut + args.matchs)
+    run = partial(play, export=bool(args.export))
     if workers == 1:
-        results = [play(i) for i in indices]
+        results = [run(i) for i in indices]
     else:
         with ProcessPoolExecutor(workers) as pool:
-            results = list(pool.map(play, indices))
+            results = list(pool.map(run, indices))
+    if args.export:
+        with open(args.export, "w", encoding="utf-8") as f:
+            json.dump([{"match": r["match"], "situations": [
+                dict(d["situation"], decisions=round(d["decisions"], 3), meilleur=d["meilleur type"])
+                for d in r["décisions"]]} for r in results], f, ensure_ascii=False)
     for r in results:
         print(f"  {r['match']:3d} {r['affiche']}  décisions {len(r['décisions'])}", flush=True)
     out = aggregate(results)
