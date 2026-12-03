@@ -33,14 +33,15 @@ def _rec(**opp) -> dict:
 def test_hypothesis_priority() -> None:
     assert hypothesis(_rec(**{"écart décision": 1.5, "écart frappe": 0.3, "coût réel": 0.05})) == MOVED
     assert hypothesis(_rec(**{"coût réel": 0.03, "non vu": True})) == UNCOUNTED
-    assert hypothesis(_rec(**{"non vu": True})) == UNSEEN
+    assert hypothesis(_rec(**{"non vu": True})) == VALUED  # hors du champ mais perçu à son coût (senti, 48 ; 49)
+    assert hypothesis(_rec(**{"non vu": True, "coût perçu": 0.1})) == UNSEEN  # hors du champ et mal perçu
     assert hypothesis(_rec(**{"coût perçu": None})) == UNSEEN  # absent de sa perception
     assert hypothesis(_rec(**{"coût perçu": 0.2})) == UNSEEN  # vu, mais cru bien moins gênant
     assert hypothesis(_rec(**{"coût réel": 0.15, "coût perçu": 0.1})) == VALUED  # risque faible mais compté et vu
     assert hypothesis(dict(_rec(), meilleure=False)) == NOT_BEST
     assert hypothesis(_rec()) == VALUED
     assert hypothesis({"contre": None, "adversaires": {}}) is None
-    both = dict(_rec(**{"non vu": True}), meilleure=False)
+    both = dict(_rec(**{"coût perçu": 0.1}), meilleure=False)
     assert flags(both) == [UNSEEN, NOT_BEST]  # cumulables
 
 

@@ -58,7 +58,7 @@ OFF_AXIS_M = 1.0  # entré dans l'axe après la décision : à plus de 1 m de la
 ON_AXIS_M = 0.5  # ... et à moins de 0,5 m à la frappe
 KEPT_COST = 8.0  # adversaires gardés au détail : à 8 m ou moins du passeur, à la décision ou à la frappe
 UNCOUNTED_COST = 0.05  # chiffrage : coût réel, à la décision, de l'adversaire qui contre au-dessous de 0,05 (non compté)
-PERCEIVED_SHARE = 0.5  # perception : non vu, absent de sa perception, ou perçu à moins de la moitié de son coût réel
+PERCEIVED_SHARE = 0.5  # perception : absent de sa perception, ou perçu à moins de la moitié de son coût réel (49)
 SAFE_STRICT = 0.85  # passe courte sûre (comme le 44)
 SHORT_MAX_M = LONG_PASS_M  # passe courte : 25 m au plus
 ZONE_M = BUILD_UP_ZONE_M  # près de son but : 35 m ou moins
@@ -71,7 +71,7 @@ PARALLEL_EFFICIENCY = 0.65
 
 MOVED, UNCOUNTED, UNSEEN, NOT_BEST, VALUED = (
     "entré dans l'axe après la décision", "adversaire non compté par la chance réelle (chiffrage)",
-    "adversaire non vu (perception)", "option qui n'était pas la meilleure (bruit de décision)",
+    "adversaire mal perçu (perception)", "option qui n'était pas la meilleure (bruit de décision)",
     "risque connu, option la mieux valorisée (valorisation)")
 HYPOTHESES = (MOVED, UNCOUNTED, UNSEEN, NOT_BEST, VALUED)
 
@@ -134,8 +134,10 @@ def costs(holder, target, opponents, backheel: bool, one_touch: bool) -> tuple[f
 
 
 def misperceived(opp: dict) -> bool:
-    """Le passeur ne le voyait pas (`vision.unseen`), ne l'avait pas en mémoire, ou le croyait bien moins gênant."""
-    return opp["non vu"] or opp["coût perçu"] is None or opp["coût perçu"] < PERCEIVED_SHARE * opp["coût réel"]
+    """Le passeur ne l'avait pas dans sa perception, ou le croyait bien moins gênant (moins de la moitié de son coût
+    réel). Hors de son champ de vision mais senti (ticket v2-realisme/48) ou bien mémorisé, il est perçu : ce n'est plus
+    la vue qui compte (ticket v2-realisme/49, réserve A2 du 48)."""
+    return opp["coût perçu"] is None or opp["coût perçu"] < PERCEIVED_SHARE * opp["coût réel"]
 
 
 def hypothesis(rec: dict) -> str | None:
