@@ -22,6 +22,7 @@ de modèle, à recaler avec la calibration provisoire (18d).
 
 from __future__ import annotations
 
+import math
 from collections.abc import Collection
 from dataclasses import dataclass, replace
 
@@ -32,6 +33,12 @@ from v2engine.vision import seen_by
 
 EXTRAPOLATION_HORIZON_S = 2.0
 _NOW_S = 1e-9  # une observation de cet instant est une vue : âge nul
+# Adversaire senti (ticket v2-realisme/48, R1 et C1, validés par le propriétaire le 03/12/2026) : à la décision, le porteur
+# perçoit à sa vraie place tout adversaire à `SENSED_RADIUS_M` ou moins de lui, même hors de son champ de vision (contact,
+# bruit des appuis, voix : environ un pas et un bras tendu). Chiffre réel : non trouvé ; choisi sur le relevé du ticket 47
+# (adversaire qui contre une passe sans être vu : 1,6 m du porteur en médiane, 68 % à 2 m ou moins). Seul le porteur en
+# profite (`perceived_opponents`) ; la mémoire, le marquage et la ligne défensive restent sur la vue.
+SENSED_RADIUS_M = 2.0
 # Seuils de MESURE seulement (ticket v2-realisme/08d), aucun effet : une position perçue vieille et très fausse (le « fantôme »
 # du 08b, réserve A2 de l'expert) ; ni constante produit ni plafond de confiance.
 STALE_AGE_S = 4.0
@@ -106,12 +113,15 @@ class PerceptionMemory:
                             real: str | None = None) -> list[PlayerState]:
         """Les `opponents` tels que `observer` les perçoit (ticket v2-realisme/08d) : ceux qu'il voit à cet instant tels
         quels, les autres à leur position perçue (`perceived_position`) avec la dernière vitesse vue. `real` : nom d'un
-        joueur gardé à sa vraie place (le gardien, que le tireur a devant lui)."""
+        joueur gardé à sa vraie place (le gardien, que le tireur a devant lui). Un adversaire à `SENSED_RADIUS_M` ou moins
+        est senti : à sa vraie place, même hors du champ de vision (ticket v2-realisme/48)."""
         share = anticipation_share(observer)
         seen = []
+        ox, oy, hypot = observer.position.x, observer.position.y, math.hypot
         for other in opponents:
             _, _, vx, vy, seen_s = self._seen[observer.name][other.name]
-            if other.name == real or now_s - seen_s <= _NOW_S:
+            sensed = hypot(other.position.x - ox, other.position.y - oy) <= SENSED_RADIUS_M
+            if other.name == real or now_s - seen_s <= _NOW_S or sensed:
                 seen.append(other)
             else:
                 seen.append(replace(other, position=self.perceived_position(observer, other.name, now_s, share),
