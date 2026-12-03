@@ -49,6 +49,10 @@ CONTRE_LARGE_S = 0.5  # donné aussi à 0,5 s
 FRONT_DEG = 30.0  # devant le passeur : à 30° ou moins de l'axe de la passe (comme `decision.LAUNCH_BLOCK_CONE_DEG`)
 DIST_BANDS = ((1.0, "0-1 m"), (2.0, "1-2 m"), (3.0, "2-3 m"), (5.0, "3-5 m"), (math.inf, "5 m et plus"))
 GAP_BANDS = ((0.5, "0-0,5 m"), (1.0, "0,5-1 m"), (1.5, "1-1,5 m"), (2.0, "1,5-2 m"), (3.0, "2-3 m"))
+# ajustement de la table de coupe près du passeur (ticket v2-realisme/47) : tranches plus fines, jusqu'à 6 m (limite de
+# `_CUT_NEAR_PASSER`)
+FIT_BANDS = ((0.5, "0-0,5 m"), (1.0, "0,5-1 m"), (1.25, "1-1,25 m"), (1.5, "1,25-1,5 m"), (2.0, "1,5-2 m"),
+             (3.0, "2-3 m"), (6.0, "3-6 m"))
 NEAR_PASSER_M = 3.0  # calibration du contact près du passeur : avancée de 3 m au plus le long de la passe
 OFF_AXIS_M = 1.0  # entré dans l'axe après la décision : à plus de 1 m de la trajectoire à la décision...
 ON_AXIS_M = 0.5  # ... et à moins de 0,5 m à la frappe
@@ -309,6 +313,7 @@ def outcomes(trace, kicks: list[dict]) -> None:
         rec["contrée 0,5"] = first is not None and rec["premier"] == "adversaire" and \
             rec["contact"] <= CONTRE_LARGE_S + 1e-6
         rec["contre"] = first[1] if rec["contrée"] else None
+        rec["premier joueur"] = None if first is None else first[1]  # premier contact, toute la passe (ticket 47)
         event = passes.get((rec["joueur"], round(t0, 3)))
         kept = None if event is None else long_ball_settler(trace.events, event)[0]
         rec["gardée"] = kept
@@ -448,7 +453,30 @@ def aggregate(results: list[dict]) -> dict:
     out["près du passeur (avancée 3 m au plus), par écart : contre réel / coût annoncé (n)"] = {
         label: f"{c / t:.0%} / {s / t:.0%} (n = {t})" for label, (t, c, s) in
         sorted(near.items(), key=lambda kv: [g for _, g in GAP_BANDS].index(kv[0])) if t >= CALIBRATION_MIN}
+    out.update(near_passer_fit(pool))
     return out
+
+
+def near_passer_fit(pool: list[dict]) -> dict:
+    """Ajustement de la table de coupe près du passeur (ticket v2-realisme/47, méthode du 18j) : pour chaque adversaire
+    à une avancée de 3 m au plus le long de la passe, à la frappe, part des cas où il est le premier à toucher le
+    ballon (toute la passe, et dans les 0,3 s), par tranche d'écart à la trajectoire. À comparer à `_CUT_NEAR_PASSER`."""
+    cells: dict[str, list[int]] = {}
+    for r in pool:
+        for name, o in r["adversaires"].items():
+            if not 0.0 < o["avancée frappe"] <= NEAR_PASSER_M:
+                continue
+            label = band(o["écart frappe"], FIT_BANDS)
+            if label is None:
+                continue
+            cell = cells.setdefault(label, [0, 0, 0])
+            cell[0] += 1
+            cell[1] += r.get("premier joueur") == name
+            cell[2] += r["contre"] == name
+    order = [g for _, g in FIT_BANDS]
+    return {"près du passeur (avancée 3 m au plus), par écart fin : premier au contact, toute la passe / dans les 0,3 s (n)": {
+        label: f"{f / t:.3f} / {c / t:.3f} (n = {t})" for label, (t, f, c) in
+        sorted(cells.items(), key=lambda kv: order.index(kv[0]))}}
 
 
 def main(argv: list[str] | None = None) -> None:

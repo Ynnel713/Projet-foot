@@ -6,7 +6,8 @@ from __future__ import annotations
 import pytest
 
 from scripts.mesure_passes_contrees import (MOVED, NOT_BEST, UNCOUNTED, UNSEEN, VALUED, aggregate, axis_geometry, band,
-                                            calibration_bin, DIST_BANDS, flags, hypothesis, play, zone)
+                                            calibration_bin, DIST_BANDS, flags, hypothesis, near_passer_fit, play,
+                                            zone)
 from v2engine.geometry import Vec2
 
 
@@ -52,3 +53,15 @@ def test_probe_leaves_the_match_unchanged() -> None:
     assert all(p["premier"] in (None, "adversaire", "cible", "coéquipier") for p in probed["passes"])
     summary = aggregate([probed])
     assert summary["matchs"] == 1 and "hypothèse retenue (par priorité)" in summary
+
+
+def test_near_passer_fit_counts_first_toucher_by_gap() -> None:
+    """Ticket 47 : part des adversaires près du passeur premiers au contact, par tranche fine d'écart."""
+    def opp(along, gap):
+        return {"avancée frappe": along, "écart frappe": gap}
+    pool = [{"premier joueur": "A", "contre": "A", "adversaires": {"A": opp(1.0, 1.1), "B": opp(2.0, 1.4)}},
+            {"premier joueur": "C", "contre": None, "adversaires": {"C": opp(2.5, 1.2), "D": opp(4.0, 0.2)}}]
+    cells = next(iter(near_passer_fit(pool).values()))
+    assert cells["1-1,25 m"] == "1.000 / 0.500 (n = 2)"  # A (contré dans les 0,3 s) et C (premier plus tard)
+    assert cells["1,25-1,5 m"] == "0.000 / 0.000 (n = 1)"  # B jamais premier
+    assert "0-0,5 m" not in cells  # D au-delà de 3 m d'avancée : hors du relevé

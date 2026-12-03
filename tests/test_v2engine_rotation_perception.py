@@ -8,7 +8,7 @@ from dataclasses import replace
 
 import v2engine.match as match
 from v2engine.ball_state import BallState
-from v2engine.decision import OPEN_LANE_PROBABILITY, Action
+from v2engine.decision import LANE_CLOSED_DROP, OPEN_LANE_PROBABILITY, Action
 from v2engine.geometry import Vec2
 from v2engine.match import _step_ball
 from tests.scenes import player
@@ -66,4 +66,5 @@ def test_believed_chance_is_kept_at_the_decision(monkeypatch) -> None:
     _step_ball(far, 0.1, players, 0.0, memory=_Memory({"Coupeur": Vec2(42.0, 50.0)}))
     near = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder=holder.name)
     _step_ball(near, 0.1, players, 0.0, memory=_Memory({}))
-    assert far.pending[3] > 0.9 > OPEN_LANE_PROBABILITY > near.pending[3]
+    # écart à la mesure de la ligne qui se ferme, pas de valeurs absolues (réserve A3 du ticket 46)
+    assert near.pending[3] < OPEN_LANE_PROBABILITY and far.pending[3] - near.pending[3] >= LANE_CLOSED_DROP

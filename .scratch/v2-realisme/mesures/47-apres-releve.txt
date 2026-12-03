@@ -1,0 +1,229 @@
+﻿100 matchs, 19 processus : environ 15 min
+    0 AJ Auxerre 3-3 AS Monaco  passes au sol 1439, contrées 80
+    1 Angers SCO 1-2 ESTAC Troyes  passes au sol 1319, contrées 76
+    2 FC Lorient 5-0 FC Toulouse  passes au sol 1244, contrées 74
+    3 LOSC Lille 6-2 Le Havre AC  passes au sol 1249, contrées 65
+    4 Le Mans FC 2-6 OGC Nice  passes au sol 1120, contrées 66
+    5 Olympique Lyon 3-3 Olympique Marseille  passes au sol 1243, contrées 66
+    6 Paris FC 1-11 Paris Saint-Germain  passes au sol 1231, contrées 53
+    7 RC Lens 1-2 RC Strasbourg Alsace  passes au sol 1202, contrées 80
+    8 Stade Brestois 29 2-3 Stade Rennais FC  passes au sol 1193, contrées 65
+    9 AJ Auxerre 2-2 AS Monaco  passes au sol 1308, contrées 73
+   10 Angers SCO 0-4 ESTAC Troyes  passes au sol 1197, contrées 54
+   11 FC Lorient 1-1 FC Toulouse  passes au sol 1233, contrées 63
+   12 LOSC Lille 4-2 Le Havre AC  passes au sol 1245, contrées 57
+   13 Le Mans FC 1-6 OGC Nice  passes au sol 1089, contrées 43
+   14 Olympique Lyon 2-3 Olympique Marseille  passes au sol 1124, contrées 59
+   15 Paris FC 1-7 Paris Saint-Germain  passes au sol 1267, contrées 59
+   16 RC Lens 3-0 RC Strasbourg Alsace  passes au sol 1234, contrées 50
+   17 Stade Brestois 29 2-2 Stade Rennais FC  passes au sol 1230, contrées 59
+   18 AJ Auxerre 0-3 AS Monaco  passes au sol 1340, contrées 69
+   19 Angers SCO 1-2 ESTAC Troyes  passes au sol 1196, contrées 69
+   20 FC Lorient 3-1 FC Toulouse  passes au sol 1135, contrées 50
+   21 LOSC Lille 2-1 Le Havre AC  passes au sol 1202, contrées 68
+   22 Le Mans FC 0-10 OGC Nice  passes au sol 1094, contrées 44
+   23 Olympique Lyon 1-5 Olympique Marseille  passes au sol 1154, contrées 64
+   24 Paris FC 4-7 Paris Saint-Germain  passes au sol 1376, contrées 70
+   25 RC Lens 3-3 RC Strasbourg Alsace  passes au sol 1281, contrées 67
+   26 Stade Brestois 29 2-6 Stade Rennais FC  passes au sol 1247, contrées 84
+   27 AJ Auxerre 2-0 AS Monaco  passes au sol 1279, contrées 63
+   28 Angers SCO 3-3 ESTAC Troyes  passes au sol 1273, contrées 59
+   29 FC Lorient 1-1 FC Toulouse  passes au sol 1181, contrées 72
+   30 LOSC Lille 1-2 Le Havre AC  passes au sol 1031, contrées 40
+   31 Le Mans FC 0-6 OGC Nice  passes au sol 1189, contrées 56
+   32 Olympique Lyon 5-6 Olympique Marseille  passes au sol 1173, contrées 63
+   33 Paris FC 3-4 Paris Saint-Germain  passes au sol 1215, contrées 57
+   34 RC Lens 1-4 RC Strasbourg Alsace  passes au sol 1313, contrées 67
+   35 Stade Brestois 29 1-0 Stade Rennais FC  passes au sol 1197, contrées 68
+   36 AJ Auxerre 1-0 AS Monaco  passes au sol 1280, contrées 62
+   37 Angers SCO 4-1 ESTAC Troyes  passes au sol 1174, contrées 54
+   38 FC Lorient 0-1 FC Toulouse  passes au sol 1194, contrées 65
+   39 LOSC Lille 8-3 Le Havre AC  passes au sol 1127, contrées 65
+   40 Le Mans FC 2-8 OGC Nice  passes au sol 1150, contrées 47
+   41 Olympique Lyon 6-2 Olympique Marseille  passes au sol 1184, contrées 54
+   42 Paris FC 1-7 Paris Saint-Germain  passes au sol 1292, contrées 54
+   43 RC Lens 4-3 RC Strasbourg Alsace  passes au sol 1244, contrées 62
+   44 Stade Brestois 29 4-5 Stade Rennais FC  passes au sol 1286, contrées 77
+   45 AJ Auxerre 2-1 AS Monaco  passes au sol 1357, contrées 63
+   46 Angers SCO 8-2 ESTAC Troyes  passes au sol 1303, contrées 67
+   47 FC Lorient 2-4 FC Toulouse  passes au sol 1173, contrées 65
+   48 LOSC Lille 3-2 Le Havre AC  passes au sol 1153, contrées 54
+   49 Le Mans FC 0-6 OGC Nice  passes au sol 1152, contrées 58
+   50 Olympique Lyon 3-2 Olympique Marseille  passes au sol 1188, contrées 56
+   51 Paris FC 0-4 Paris Saint-Germain  passes au sol 1252, contrées 71
+   52 RC Lens 5-4 RC Strasbourg Alsace  passes au sol 1219, contrées 48
+   53 Stade Brestois 29 0-4 Stade Rennais FC  passes au sol 1132, contrées 57
+   54 AJ Auxerre 5-0 AS Monaco  passes au sol 1244, contrées 78
+   55 Angers SCO 4-0 ESTAC Troyes  passes au sol 1235, contrées 61
+   56 FC Lorient 4-6 FC Toulouse  passes au sol 1200, contrées 56
+   57 LOSC Lille 5-4 Le Havre AC  passes au sol 1251, contrées 55
+   58 Le Mans FC 0-4 OGC Nice  passes au sol 1093, contrées 53
+   59 Olympique Lyon 3-2 Olympique Marseille  passes au sol 1139, contrées 46
+   60 Paris FC 3-6 Paris Saint-Germain  passes au sol 1270, contrées 75
+   61 RC Lens 3-0 RC Strasbourg Alsace  passes au sol 1225, contrées 57
+   62 Stade Brestois 29 3-4 Stade Rennais FC  passes au sol 1209, contrées 49
+   63 AJ Auxerre 2-2 AS Monaco  passes au sol 1218, contrées 76
+   64 Angers SCO 3-1 ESTAC Troyes  passes au sol 1277, contrées 67
+   65 FC Lorient 3-4 FC Toulouse  passes au sol 1187, contrées 55
+   66 LOSC Lille 4-1 Le Havre AC  passes au sol 1127, contrées 60
+   67 Le Mans FC 1-4 OGC Nice  passes au sol 1052, contrées 51
+   68 Olympique Lyon 2-4 Olympique Marseille  passes au sol 1226, contrées 61
+   69 Paris FC 1-7 Paris Saint-Germain  passes au sol 1215, contrées 49
+   70 RC Lens 2-0 RC Strasbourg Alsace  passes au sol 1203, contrées 63
+   71 Stade Brestois 29 2-3 Stade Rennais FC  passes au sol 1176, contrées 62
+   72 AJ Auxerre 1-0 AS Monaco  passes au sol 1156, contrées 71
+   73 Angers SCO 2-1 ESTAC Troyes  passes au sol 1177, contrées 59
+   74 FC Lorient 3-2 FC Toulouse  passes au sol 1100, contrées 58
+   75 LOSC Lille 2-2 Le Havre AC  passes au sol 1164, contrées 50
+   76 Le Mans FC 0-7 OGC Nice  passes au sol 1076, contrées 47
+   77 Olympique Lyon 4-2 Olympique Marseille  passes au sol 1149, contrées 51
+   78 Paris FC 0-11 Paris Saint-Germain  passes au sol 1242, contrées 56
+   79 RC Lens 5-2 RC Strasbourg Alsace  passes au sol 1262, contrées 74
+   80 Stade Brestois 29 2-2 Stade Rennais FC  passes au sol 1191, contrées 64
+   81 AJ Auxerre 1-1 AS Monaco  passes au sol 1224, contrées 63
+   82 Angers SCO 5-1 ESTAC Troyes  passes au sol 1223, contrées 71
+   83 FC Lorient 3-2 FC Toulouse  passes au sol 1187, contrées 58
+   84 LOSC Lille 5-4 Le Havre AC  passes au sol 1104, contrées 58
+   85 Le Mans FC 0-10 OGC Nice  passes au sol 960, contrées 41
+   86 Olympique Lyon 2-4 Olympique Marseille  passes au sol 1205, contrées 52
+   87 Paris FC 0-8 Paris Saint-Germain  passes au sol 1265, contrées 47
+   88 RC Lens 1-5 RC Strasbourg Alsace  passes au sol 1228, contrées 64
+   89 Stade Brestois 29 3-2 Stade Rennais FC  passes au sol 1256, contrées 75
+   90 AJ Auxerre 2-2 AS Monaco  passes au sol 1274, contrées 72
+   91 Angers SCO 5-1 ESTAC Troyes  passes au sol 1212, contrées 58
+   92 FC Lorient 5-1 FC Toulouse  passes au sol 1184, contrées 62
+   93 LOSC Lille 6-3 Le Havre AC  passes au sol 1162, contrées 51
+   94 Le Mans FC 0-12 OGC Nice  passes au sol 1032, contrées 61
+   95 Olympique Lyon 3-1 Olympique Marseille  passes au sol 1174, contrées 59
+   96 Paris FC 1-2 Paris Saint-Germain  passes au sol 1150, contrées 35
+   97 RC Lens 2-3 RC Strasbourg Alsace  passes au sol 1210, contrées 56
+   98 Stade Brestois 29 1-1 Stade Rennais FC  passes au sol 1223, contrées 81
+   99 AJ Auxerre 4-3 AS Monaco  passes au sol 1334, contrées 68
+matchs : 100
+buts par match : 5.730
+passes au sol relevées par match : 1205.740
+passes au sol du journal par match (coups de pied arrêtés compris) : 1225.370
+contrées au départ (0,3 s) : 6087 / 120574 (5.0%)
+contrées au départ (0,5 s) : 7634 / 120574 (6.3%)
+contrées au départ par match : 60.870
+passes au sol perdues : 21234 / 120574 (17.6%)
+dont contrées au départ : 6087 / 21234 (28.7%)
+contrées : gardées quand même : 0 / 6087 (0.0%)
+contrées : but encaissé dans les 15 s, par match : 0.390
+perdues sans contre : but encaissé dans les 15 s, par match : 0.810
+contrées, par zone :
+    milieu : 3725 / 82850 (4.5%)
+    près du but adverse (35 m) : 1982 / 23040 (8.6%)
+    près de son but (35 m) : 380 / 14684 (2.6%)
+contrées, par famille du passeur :
+    offensif : 2883 / 41639 (6.9%)
+    milieu : 922 / 25635 (3.6%)
+    latéral : 1026 / 20089 (5.1%)
+    central : 780 / 19968 (3.9%)
+    milieu défensif : 425 / 11815 (3.6%)
+    gardien : 51 / 1428 (3.6%)
+contrées, par pression :
+    2 ou plus : 4240 / 61108 (6.9%)
+    1 : 1822 / 49310 (3.7%)
+    0 : 25 / 10156 (0.2%)
+contrées, de première ou non :
+    après contrôle : 5640 / 102910 (5.5%)
+    de première : 447 / 17664 (2.5%)
+contrées, avec ou sans rotation :
+    sans rotation : 3314 / 67484 (4.9%)
+    rotation : 2773 / 53090 (5.2%)
+contrées, option la meilleure ou non :
+    pas la meilleure : 5170 / 65478 (7.9%)
+    meilleure : 917 / 55096 (1.7%)
+contrées, passe sûre disponible :
+    oui : 4121 / 106717 (3.9%)
+    non : 1966 / 13857 (14.2%)
+contrées, adversaire le plus proche devant à la frappe :
+    aucun à 8 m : 2057 / 102822 (2.0%)
+    5 m et plus : 334 / 8874 (3.8%)
+    3-5 m : 727 / 3789 (19.2%)
+    1-2 m : 1585 / 2433 (65.1%)
+    2-3 m : 1042 / 2280 (45.7%)
+    0-1 m : 342 / 376 (91.0%)
+contrées, adversaire le plus proche devant à la décision :
+    aucun à 8 m : 2421 / 103005 (2.4%)
+    5 m et plus : 388 / 8719 (4.5%)
+    3-5 m : 687 / 3617 (19.0%)
+    1-2 m : 1328 / 2449 (54.2%)
+    2-3 m : 922 / 2243 (41.1%)
+    0-1 m : 341 / 541 (63.0%)
+qui contre : distance au passeur à la frappe :
+    1-2 m : 2757
+    2-3 m : 1350
+    0-1 m : 1078
+    3-5 m : 776
+    5 m et plus : 126
+qui contre : devant (30°) à la frappe : 3685 / 6087 (60.5%)
+qui contre : écart à la trajectoire à la décision :
+    0,5-1 m : 2870
+    1-1,5 m : 1334
+    0-0,5 m : 1206
+    1,5-2 m : 431
+    2-3 m : 233
+    3 m et plus : 13
+qui contre : écart à la trajectoire à la frappe :
+    0,5-1 m : 3441
+    1-1,5 m : 1165
+    0-0,5 m : 1098
+    1,5-2 m : 262
+    2-3 m : 114
+    3 m et plus : 7
+qui contre : non vu à la décision : 3466 / 6087 (56.9%)
+qui contre : coût réel moyen à la décision : 0.240
+qui contre : coût réel moyen à la frappe : 0.245
+qui contre : coût perçu moyen à la décision (non perçu = 0) : 0.144
+contrées : délai décision-frappe moyen (s) : 0.070
+toutes : délai décision-frappe moyen (s) : 0.070
+contrées : chance réelle moyenne à la décision : 0.637
+contrées : chance perçue moyenne à la décision : 0.745
+contrées : chance réelle moyenne à la frappe : 0.634
+hypothèse retenue (par priorité) :
+    entré dans l'axe après la décision : 11 / 6087 (0.2%)
+    adversaire non compté par la chance réelle (chiffrage) : 509 / 6087 (8.4%)
+    adversaire non vu (perception) : 3150 / 6087 (51.7%)
+    option qui n'était pas la meilleure (bruit de décision) : 1854 / 6087 (30.5%)
+    risque connu, option la mieux valorisée (valorisation) : 563 / 6087 (9.2%)
+    sans détail : 0 / 6087 (0.0%)
+buts encaissés après une passe contrée, par hypothèse (par match) :
+    entré dans l'axe après la décision : 0.0
+    adversaire non compté par la chance réelle (chiffrage) : 0.05
+    adversaire non vu (perception) : 0.21
+    option qui n'était pas la meilleure (bruit de décision) : 0.06
+    risque connu, option la mieux valorisée (valorisation) : 0.07
+    sans détail : 0.0
+hypothèses vraies (cumulables) :
+    entré dans l'axe après la décision : 11 / 6087 (0.2%)
+    adversaire non compté par la chance réelle (chiffrage) : 513 / 6087 (8.4%)
+    adversaire non vu (perception) : 3466 / 6087 (56.9%)
+    option qui n'était pas la meilleure (bruit de décision) : 5170 / 6087 (84.9%)
+calibration (chance réelle à la décision : contrées, gardées, n) :
+    0.0-0.1 : contrées 90%, gardées 10% (n = 48)
+    0.1-0.2 : contrées 64%, gardées 24% (n = 337)
+    0.2-0.3 : contrées 52%, gardées 40% (n = 1651)
+    0.3-0.4 : contrées 18%, gardées 43% (n = 478)
+    0.4-0.5 : contrées 17%, gardées 51% (n = 1222)
+    0.5-0.6 : contrées 15%, gardées 54% (n = 3355)
+    0.6-0.7 : contrées 14%, gardées 63% (n = 6473)
+    0.7-0.8 : contrées 13%, gardées 70% (n = 15242)
+    0.8-0.9 : contrées 3%, gardées 80% (n = 24062)
+    0.9-1.0 : contrées 1%, gardées 91% (n = 67706)
+près du passeur (avancée 3 m au plus), par écart : contre réel / coût annoncé (n) :
+    0-0,5 m : 75% / 55% (n = 1272)
+    0,5-1 m : 22% / 21% (n = 14876)
+    1-1,5 m : 6% / 7% (n = 14796)
+    1,5-2 m : 2% / 3% (n = 9427)
+    2-3 m : 0% / 1% (n = 12752)
+près du passeur (avancée 3 m au plus), par écart fin : premier au contact, toute la passe / dans les 0,3 s (n) :
+    0-0,5 m : 0.748 / 0.745 (n = 1272)
+    0,5-1 m : 0.228 / 0.223 (n = 14876)
+    1-1,25 m : 0.086 / 0.080 (n = 8231)
+    1,25-1,5 m : 0.051 / 0.045 (n = 6565)
+    1,5-2 m : 0.024 / 0.018 (n = 9427)
+    2-3 m : 0.009 / 0.003 (n = 12752)
+    3-6 m : 0.003 / 0.000 (n = 23813)
+durée (min) : 13.100

@@ -89,7 +89,11 @@ _HARDEST_CONTROL = _BASE_DIFFICULTY + _CONTROL_DIFFICULTY_PER_MPS * (MAX_PASS_MP
 # 24 945 (écart prévu / non perdue + 0,1 point au total ; `.scratch/v2-realisme/mesures/18j-ajustement.txt`), validé par
 # délégation du propriétaire le 12/11/2026.
 _NEAR_PASSER_M = 3.0
-_CUT_NEAR_PASSER = ((0.5, 0.82), (1.0, 0.21), (6.0, 0.02))  # (distance max à la trajectoire en m, chance de coupe)
+# Près du passeur, cinq tranches au lieu de trois (ticket v2-realisme/47, constante validée par le propriétaire le
+# 03/12/2026) : remesurée sur 100 matchs (120 706 passes au sol, part des adversaires premiers au contact par tranche,
+# `.scratch/v2-realisme/mesures/47-avant-releve.txt`) ; la tranche unique de 1 à 6 m (0,02) sous-estimait l'adversaire
+# à 1-1,5 m de la ligne (0,07 mesuré) et surestimait celui à 2 m et plus (0,004).
+_CUT_NEAR_PASSER = ((0.5, 0.72), (1.0, 0.23), (1.5, 0.07), (2.0, 0.03), (6.0, 0.005))  # (écart max en m, chance de coupe)
 _CUT_ON_PATH = ((1.0, 0.43), (2.0, 0.25), (3.0, 0.12), (4.0, 0.07), (5.0, 0.03), (6.0, 0.02))
 # passe précise : adversaires qui croisent la trajectoire sans y être au départ (0,05 au 18g, 0,01 au 18i, validé le
 # 12/11/2026 : mesurée 0,007 à 0,009 sur 50 matchs ; l'ancien terme comptait surtout le ballon passé à côté du receveur ;
