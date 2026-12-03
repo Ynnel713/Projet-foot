@@ -867,7 +867,10 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         if turn > 0.0:
             ball.dribble = None
             target = getattr(action, "target", None)
-            chance = pass_success_probability(holder, target, rivals, getattr(action, "backheel", False),
+            # chance qu'il croyait à la décision, sur les adversaires qu'il percevait (ticket v2-realisme/46, R1) : un
+            # adversaire qu'il ne voyait pas et qu'il découvre dans sa ligne en se retournant la ferme (`lane_closed_during_turn`)
+            believed = rivals if seen_opponents is None else seen_opponents
+            chance = pass_success_probability(holder, target, believed, getattr(action, "backheel", False),
                                               lofted=getattr(action, "lofted", False)) if action.kind == "pass" else 1.0
             ball.pending = (holder.name, action, now_s + turn, chance)
             ball.next_decision_s = now_s + turn
