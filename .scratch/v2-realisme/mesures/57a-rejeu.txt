@@ -1,0 +1,42 @@
+﻿part arrêtée des cadrés, rejeu, dans la surface :
+    observé : 50.7%
+    repère : 60%
+    plongeon 6, réaction 0.30, portée 2.8 : 52.3%
+    plongeon 6, réaction 0.30, portée 3.2 : 52.3%
+    plongeon 6, réaction 0.25, portée 2.8 : 57.0%
+    plongeon 6, réaction 0.25, portée 3.2 : 57.0%
+    plongeon 6, réaction 0.20, portée 2.8 : 63.7%
+    plongeon 6, réaction 0.20, portée 3.2 : 63.7%
+    plongeon 8, réaction 0.30, portée 2.8 : 54.7%
+    plongeon 8, réaction 0.30, portée 3.2 : 54.7%
+    plongeon 8, réaction 0.25, portée 2.8 : 60.9%
+    plongeon 8, réaction 0.25, portée 3.2 : 60.9%
+    plongeon 8, réaction 0.20, portée 2.8 : 68.1%
+    plongeon 8, réaction 0.20, portée 3.2 : 68.3%
+    plongeon 10, réaction 0.30, portée 2.8 : 57.4%
+    plongeon 10, réaction 0.30, portée 3.2 : 57.4%
+    plongeon 10, réaction 0.25, portée 2.8 : 64.4%
+    plongeon 10, réaction 0.25, portée 3.2 : 64.5%
+    plongeon 10, réaction 0.20, portée 2.8 : 69.7%
+    plongeon 10, réaction 0.20, portée 3.2 : 70.1%
+part arrêtée des cadrés, rejeu, hors de la surface :
+    observé : 67.1%
+    repère : 85%
+    plongeon 6, réaction 0.30, portée 2.8 : 73.1%
+    plongeon 6, réaction 0.30, portée 3.2 : 73.1%
+    plongeon 6, réaction 0.25, portée 2.8 : 81.9%
+    plongeon 6, réaction 0.25, portée 3.2 : 82.4%
+    plongeon 6, réaction 0.20, portée 2.8 : 84.7%
+    plongeon 6, réaction 0.20, portée 3.2 : 86.1%
+    plongeon 8, réaction 0.30, portée 2.8 : 81.5%
+    plongeon 8, réaction 0.30, portée 3.2 : 82.9%
+    plongeon 8, réaction 0.25, portée 2.8 : 86.1%
+    plongeon 8, réaction 0.25, portée 3.2 : 88.0%
+    plongeon 8, réaction 0.20, portée 2.8 : 87.0%
+    plongeon 8, réaction 0.20, portée 3.2 : 89.4%
+    plongeon 10, réaction 0.30, portée 2.8 : 85.2%
+    plongeon 10, réaction 0.30, portée 3.2 : 87.0%
+    plongeon 10, réaction 0.25, portée 2.8 : 86.6%
+    plongeon 10, réaction 0.25, portée 3.2 : 88.9%
+    plongeon 10, réaction 0.20, portée 2.8 : 88.0%
+    plongeon 10, réaction 0.20, portée 3.2 : 90.3%
