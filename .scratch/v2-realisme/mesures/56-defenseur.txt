@@ -1,0 +1,15 @@
+﻿100 matchs, 10 processus : environ 31 min
+défenseur proche :
+    vitesse vers le but, 30 derniers mètres, avec défenseur barrant à 5 m (m/s, IC 95 %) : 1.93 [1.89 ; 1.96] (n = 13796)
+    vitesse vers le but, 30 derniers mètres, sans défenseur barrant à 5 m (m/s, IC 95 %) : 2.66 [2.59 ; 2.74] (n = 5895)
+    part des pas de conduite avec un défenseur barrant à 5 m, 30 derniers mètres : 70.1%
+    vitesse vers le but, surface, avec défenseur barrant à 5 m (m/s, IC 95 %) : 1.69 [1.63 ; 1.75] (n = 4158)
+    vitesse vers le but, surface, sans défenseur barrant à 5 m (m/s, IC 95 %) : 1.87 [1.65 ; 2.10] (n = 705)
+    part des pas de conduite avec un défenseur barrant à 5 m, surface : 85.5%
+    vitesse vers le but, milieu (35-70 m), avec défenseur barrant à 5 m (m/s, IC 95 %) : 2.00 [1.98 ; 2.02] (n = 27172)
+    vitesse vers le but, milieu (35-70 m), sans défenseur barrant à 5 m (m/s, IC 95 %) : 2.36 [2.34 ; 2.39] (n = 14813)
+    part des pas de conduite avec un défenseur barrant à 5 m, milieu (35-70 m) : 64.7%
+    avec / sans défenseur proche, 30 derniers mètres (IC 95 %) : 0.72 [0.70 ; 0.74]
+    avec / sans défenseur proche, milieu (IC 95 %) : 0.85 [0.84 ; 0.86]
+    (a') défenseur proche sans effet (au moins 80 %) : False
+durée (min) : 29.4

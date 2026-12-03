@@ -1,0 +1,15 @@
+﻿conversion (relevé du 54) :
+    matchs : 100
+    tirs par équipe et par match : 15.98
+    part des tirs hors de la surface (repère 31,7 %) : 23.0%
+    conversion dans la surface (repère 14.7%, IC 95 %) : 19.3% [17.8% ; 20.8%]
+    conversion dans la surface / repère : 1.31
+    conversion hors de la surface (repère 4.2%, IC 95 %) : 9.7% [7.4% ; 12.1%]
+    conversion hors de la surface / repère : 2.30
+    conversion totale (IC 95 %) : 17.1% [15.8% ; 18.4%]
+    (c) chance de but trop généreuse (1,25 fois le repère, IC au-dessus) : True
+    buts sur tir par match (moteur) : 5.46
+    mêmes tirs aux taux réels par zone : 3.93
+    mêmes tirs aux taux réels et répartition réelle des zones : 3.63
+    excès dû à la conversion à zone égale (buts par match) : 1.53
+    excès dû à la répartition des zones (buts par match) : 0.29
