@@ -159,6 +159,15 @@ THIRD_MAN_BONUS = 0.5
 # là où elle retombe. Decisions et Composure jouent par la perception, comme pour toute option.
 LONG_BALL_WON = 0.5
 LONG_BALL_POSTES = frozenset({"BU", "ATT", "SA", "AG", "AD", "MOC"})
+# Contre au départ d'une relance longue (ticket v2-collectif/15e2b, R2, constantes validées par le propriétaire le
+# 03/12/2026) : un ballon frappé en l'air n'a pas encore pris de hauteur au premier mètre ; un adversaire à
+# `LAUNCH_BLOCK_M` ou moins du porteur, à `LAUNCH_BLOCK_CONE_DEG` ou moins de l'axe de la frappe, le contre (taux mesuré
+# dans le moteur, scène et 20 matchs : 83 à 92 %). Le porteur le voit : la réussite de cette relance est multipliée par
+# (1 - `LAUNCH_BLOCK_PROBABILITY`). Pas pour un ballon lâché des mains (Loi 12, `match.HANDS_RELEASE_PROTECTED_M`) ni
+# pour un centre. Fréquence réelle d'un dégagement contré : non trouvée.
+LAUNCH_BLOCK_M = 2.0
+LAUNCH_BLOCK_CONE_DEG = 30.0
+LAUNCH_BLOCK_PROBABILITY = 0.9
 
 # Centre (ticket v2-attributs-restants/01, constantes validées par le propriétaire le 23/11/2026) : le porteur dans les
 # `CROSS_ZONE_DEPTH_M` derniers mètres, hors de la largeur de la surface (plus de `PENALTY_AREA_WIDTH_M` / 2 de l'axe),
@@ -528,6 +537,29 @@ def _arriving_spot(holder: PlayerState, mate: PlayerState, box_runners: dict[str
     return spot if DECISION.random() < key_pass_spot_probability(effective_rating(holder, "Vision")) else None
 
 
+def launch_blocked(holder: PlayerState, aim: Vec2, opponents: list[PlayerState]) -> bool:
+    """Un adversaire contre-t-il au départ une relance en l'air du porteur vers `aim` (ticket v2-collectif/15e2b, R2) ?
+    Oui s'il est à `LAUNCH_BLOCK_M` ou moins du porteur et à `LAUNCH_BLOCK_CONE_DEG` ou moins de l'axe de la frappe.
+    Jamais pour un ballon lâché des mains par le gardien (Loi 12)."""
+    if holder.in_hands and holder.poste == "GK":
+        return False
+    ax, ay = aim.x - holder.position.x, aim.y - holder.position.y
+    axis = math.hypot(ax, ay)
+    if axis < 1e-6:
+        return False
+    for rival in opponents:
+        rx, ry = rival.position.x - holder.position.x, rival.position.y - holder.position.y
+        gap = math.hypot(rx, ry)
+        if gap > LAUNCH_BLOCK_M:
+            continue
+        if gap < 1e-6:
+            return True
+        cos = max(-1.0, min(1.0, (rx * ax + ry * ay) / (gap * axis)))
+        if math.degrees(math.acos(cos)) <= LAUNCH_BLOCK_CONE_DEG:
+            return True
+    return False
+
+
 def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerState],
                  seen_full: list[PlayerState], team: str, mode: str | None, share: float, held: str | None,
                  margin: float, seen_line: float, gene: float, turn: float, backheel: bool,
@@ -539,6 +571,8 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
     # le ballon arrive (v2-socle/04) ; en l'air, rien ne la coupe en vol et la retombée se dispute (ticket 15a)
     success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * LONG_BALL_WON if lofted \
         else pass_success_probability(holder, mate, opponents, backheel, one_touch)
+    if lofted and not cross and launch_blocked(holder, mate.position, opponents):  # ticket v2-collectif/15e2b, R2
+        success *= 1.0 - LAUNCH_BLOCK_PROBABILITY
     # temps disponible : il garde le ballon assez longtemps pour jouer (A9 reclassé au ticket 13)
     keep = success * (1.0 - PRESSURE_KEEP_SHARE * pressure(mate, opponents))
     now = danger(mate.position, team)

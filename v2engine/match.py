@@ -108,6 +108,10 @@ RECEIVER_REACH_M = BLOCK_WIDTH_M
 # Essai sur 12 matchs : passes chez l'adversaire 11,7 % (0,41 m) ; 13,3 % (0,7 m) ; 14,9 % (1,0 m), repère 15 à 20 %.
 # Donnée réelle de la portée : non trouvée.
 READER_REACH_M = RECEIVER_REACH_M
+# Relance du gardien lâchée des mains (ticket v2-collectif/15e2b, R1, validé par le propriétaire le 03/12/2026) : la
+# Loi 12 punit le joueur qui empêche le gardien de lâcher le ballon des mains ou tente de le jouer pendant qu'il le
+# lâche ; aucun adversaire ne touche donc le ballon à moins de `HANDS_RELEASE_PROTECTED_M` de son point de lâcher.
+HANDS_RELEASE_PROTECTED_M = 2.0
 # Un duel par confrontation (v2-socle/03, validé le 25/10/2026) : un défenseur tente au plus un tacle
 # tant qu'il reste à moins de CONFRONTATION_END_M du même porteur ; un tacle raté l'élimine
 # FAILED_TACKLE_RECOVERY_S (temps pour se relever et se replacer). Durée réelle non trouvée : ordre de grandeur.
@@ -641,6 +645,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
     ball.velocity = pass_velocity(taker, target, opponents, lofted=aerial and taker.poste == "GK")
     ball.pass_from, ball.rebound, ball.shot_wide = taker.position, False, False
     ball.last_toucher = ball.released_by = taker.name
+    ball.hands_release = None
     ball.last_pass_team = taker.team
     ball.receiver = target.name
     ball.plan = None
@@ -741,6 +746,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         _ground(ball)  # ballon tenu : au sol (ticket v2-hauteur-ballon/02a1)
         ball.last_toucher = holder.name
         ball.released_by = None  # ballon tenu : plus de passe en cours (sa passe, s'il en fait une, le redéfinit)
+        ball.hands_release = None
 
         if ball.engaged_holder != holder.name:  # nouveau porteur : nouvelles confrontations
             ball.engaged, ball.engaged_holder = set(), holder.name
@@ -986,6 +992,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.shot_flight = flight
         ball.shot_wide = not flight.on_target  # hors du cadre (ticket v2-realisme/03k)
         ball.last_toucher = ball.released_by = holder.name
+        ball.hands_release = None
         ball.receiver, ball.readers, ball.last_pass_team = None, {}, holder.team
         return None
 
@@ -1004,6 +1011,8 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.pass_from = holder.position
         ball.holder = None
         ball.released_by = holder.name
+        # relance lâchée des mains par le gardien : protégée au départ (ticket v2-collectif/15e2b, R1, Loi 12)
+        ball.hands_release = (holder.team, holder.position) if holder.in_hands and holder.poste == "GK" else None
         ball.last_pass_team = holder.team
         ball.receiver = action.target.name
         follow = getattr(action, "follow", None)
@@ -1225,6 +1234,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         ball.readers = {}  # la passe est finie, contrôlée ou non : personne ne court plus la couper
         ball.receiver = None
         ball.released_by = None  # quelqu'un d'autre a touché le ballon : le passeur peut de nouveau le jouer
+        ball.hands_release = None
         _clear_offside(ball)
         if headed and headers is not None:  # geste de la tête choisi plus haut (ticket 43i)
             headers.append(HeaderRecord(
@@ -1329,6 +1339,7 @@ def _head(ball: BallState, player: PlayerState, action, players: list[PlayerStat
         ball.readers = {}
         _launch_aerial(ball, distance)
         ball.last_toucher = ball.released_by = player.name
+        ball.hands_release = None
         ball.receiver, ball.last_pass_team = None, player.team
         _select_aerial(ball, players, player, None, DEGAGEMENT_TETE)
         # hors-jeu au départ, comme une passe (ticket v2-collectif/23) : sifflé si l'un d'eux touche ensuite le ballon
@@ -1480,6 +1491,10 @@ def _ball_contacts(start: Vec2, end: Vec2, dt: float, players: list[PlayerState]
                    ball: BallState) -> list[tuple[float, float, PlayerState]]:
     """`_contacts` du ballon en jeu : `CONTROL_RADIUS_M` pour tous, sauf le receveur visé de la passe en cours, à
     `RECEIVER_REACH_M` (ticket v2-realisme/18i), et les défenseurs qui l'ont lue, à `READER_REACH_M` (ticket 18j)."""
+    if ball.hands_release is not None:  # relance lâchée des mains (ticket v2-collectif/15e2b, R1, Loi 12)
+        team, point = ball.hands_release
+        if start.distance_to(point) < HANDS_RELEASE_PROTECTED_M:
+            players = [p for p in players if p.team == team]
     if ball.receiver is None and not ball.readers:
         return _contacts(start, end, dt, players, ball.released_by)
     others = [p for p in players if p.name != ball.receiver and p.name not in ball.readers]

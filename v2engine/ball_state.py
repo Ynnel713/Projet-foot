@@ -66,6 +66,9 @@ class BallState:
     # Décalage restant du perdant d'un duel d'épaule : vecteur par pas et nombre de pas restants (réserve A2 du 11c).
     shoulder_push: dict[str, tuple[Vec2, int]] = field(default_factory=dict)
     released_by: str | None = None  # passeur de la passe en cours : il ne la touche pas en la lâchant (ticket 25)
+    # Relance lâchée des mains par le gardien (ticket v2-collectif/15e2b, Loi 12) : (équipe du gardien, point de lâcher) ;
+    # aucun adversaire ne la touche à moins de `match.HANDS_RELEASE_PROTECTED_M` de ce point. Vidé au premier contact.
+    hands_release: tuple[str, Vec2] | None = None
     # Hors-jeu (ticket v2-collectif/23) : joueurs signalés au départ de la passe en cours. Vidé dès que quelqu'un
     # contrôle le ballon, qu'il meurt ou qu'un coup franc est donné.
     offside_watch: set[str] = field(default_factory=set)
