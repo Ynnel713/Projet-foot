@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getV2Lineup, getV2Teams } from "../api/client";
 import { initialTeams, readLastMatch } from "../utils/teamCatalog";
+import { drawTeams } from "../utils/teamDraw";
 
 // État de l'écran avant-match (chantier ecran-avant-match, AM-03) : catalogue des équipes, équipes choisies, modale de
 // choix, feuilles de match. Branché sur l'écran aux tickets 04 à 07.
@@ -46,6 +47,7 @@ export default function useMatchSetup() {
   const [away, setAway] = useState(null);
   const [picker, setPicker] = useState({ open: false, side: "home" });
   const [lineups, setLineups] = useState({});
+  const [attempt, setAttempt] = useState(0); // nouvel essai de chargement du catalogue (« Réessayer », AM-05)
 
   // Demande (ou reprend du cache) la feuille de match d'une équipe ; les setters d'état sont stables, d'où le
   // `useCallback` sans dépendance.
@@ -70,7 +72,14 @@ export default function useMatchSetup() {
     return () => {
       alive = false;
     };
-  }, [requestLineup]);
+  }, [requestLineup, attempt]);
+
+  // Après un échec du catalogue (remarque A1 de l'expert à AM-04) : le cache a été vidé par `loadCatalog`, un nouvel
+  // essai refait la demande.
+  const retry = useCallback(() => {
+    setError(null);
+    setAttempt((n) => n + 1);
+  }, []);
 
   const setTeam = useCallback((side, team) => {
     (side === "home" ? setHome : setAway)(team);
@@ -88,5 +97,18 @@ export default function useMatchSetup() {
     [picker.side, setTeam, closePicker],
   );
 
-  return { teams, error, lineupError, home, away, picker, lineups, setTeam, openPicker, closePicker, choose };
+  // « Équipes aléatoires » (AM-05) : deux équipes distinctes du même type (`drawTeams`).
+  const randomize = useCallback(
+    (rng) => {
+      const draw = drawTeams(teams, rng);
+      if (!draw) return;
+      setTeam("home", draw.home);
+      setTeam("away", draw.away);
+    },
+    [teams, setTeam],
+  );
+
+  return {
+    teams, error, lineupError, home, away, picker, lineups, setTeam, openPicker, closePicker, choose, randomize, retry,
+  };
 }

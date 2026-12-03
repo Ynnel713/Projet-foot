@@ -29,3 +29,7 @@ Chantier : `.scratch/ecran-avant-match/spec.md`.
 ## Comments
 - 03/12/2026 (clôture d'AM-04) : à la fin de ce ticket, le nouvel écran peut devenir celui de `/v2` (retirer le
   paramètre `apercu` de `V2Match.jsx`, décision du propriétaire du 03/12/2026) si AM-05 et AM-06 sont livrés.
+- 03/12/2026 (clôture d'AM-05) : remarque A1 de l'expert à reprendre ici : l'aperçu reçoit l'état `error` de
+  `V2Match.jsx`, partagé avec l'ancien écran ; séparer l'erreur de lancement de l'erreur de chargement, l'effacer au
+  changement d'équipe, et ne plus appeler `getPersoClubs` quand le nouvel écran devient celui par défaut. Contrôles
+  visuels restants : état « Réessayer », liseré de survol du bouton principal, `prefers-reduced-motion`.

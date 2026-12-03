@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getPersoClubs, getV2Lineup, getV2Match, startV2Match } from "../api/client";
+import { getPersoClubs, getV2Match, startV2Match } from "../api/client";
 import MatchScreen from "../components/match/MatchScreen";
 import MatchSetup from "../components/match/MatchSetup";
 import FaceOffSetup from "../components/match/setup/MatchSetup";
+import { loadLineup } from "../hooks/useMatchSetup";
 import useMatchPlayback, { SPEED_OPTIONS } from "../hooks/useMatchPlayback";
 import { saveLastMatch } from "../utils/teamCatalog";
 
@@ -71,21 +72,24 @@ export default function V2Match() {
     // `begin` et `setSpeed` sont stables : effet de montage seulement
   }, [begin, setSpeed]);
 
-  async function handleLaunch() {
-    if (!home || !away || home === away) {
-      setError("Choisis deux clubs différents.");
+  // `homeName`, `awayName` : équipes choisies par l'écran de réglage, l'ancien (menus) ou le nouveau (AM-05). Les feuilles
+  // de match passent par le cache de `useMatchSetup` (`loadLineup`) : une feuille déjà demandée par une carte d'équipe
+  // n'est pas redemandée.
+  async function handleLaunch(homeName, awayName) {
+    if (!homeName || !awayName || homeName === awayName) {
+      setError("Choisis deux équipes différentes.");
       return;
     }
     setLaunching(true);
     setError(null);
     setComputed(0);
-    saveLastMatch(globalThis.localStorage, home, away); // affiche d'ouverture de l'écran avant-match (AM-04)
+    saveLastMatch(globalThis.localStorage, homeName, awayName); // affiche d'ouverture de l'écran avant-match (AM-04)
     const run = ++runRef.current;
     try {
       const [{ id }, homeLineup, awayLineup] = await Promise.all([
-        startV2Match({ home, away }),
-        getV2Lineup(home),
-        getV2Lineup(away),
+        startV2Match({ home: homeName, away: awayName }),
+        loadLineup(homeName),
+        loadLineup(awayName),
       ]);
       setLineups({ home: homeLineup, away: awayLineup });
       let ticks = [];
@@ -121,7 +125,15 @@ export default function V2Match() {
   // Nouvel écran avant-match en aperçu (`/v2?apercu=1`, décision du propriétaire du 03/12/2026) jusqu'à ce que la
   // modale de choix et le lancement existent (tickets AM-05 à AM-07) ; l'ancien écran reste celui par défaut.
   if (!playback.trace && new URLSearchParams(window.location.search).get("apercu") === "1") {
-    return <FaceOffSetup onBack={() => navigate("/")} />;
+    return (
+      <FaceOffSetup
+        onBack={() => navigate("/")}
+        onLaunch={handleLaunch}
+        launching={launching}
+        progress={computed > 0 ? Math.floor((computed * 100) / START_BUFFER_TICKS) : launching ? 0 : null}
+        launchError={error}
+      />
+    );
   }
 
   if (!playback.trace) {
@@ -135,7 +147,7 @@ export default function V2Match() {
         error={error}
         launching={launching}
         progress={computed > 0 ? Math.floor((computed * 100) / START_BUFFER_TICKS) : null}
-        onLaunch={handleLaunch}
+        onLaunch={() => handleLaunch(home, away)}
         onBack={() => navigate("/")}
       />
     );
