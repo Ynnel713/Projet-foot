@@ -596,6 +596,13 @@ def report(c: Collector, detail: bool = False) -> dict:
         "touches jouées long (part)": k["remises jouées long : touche"] / max(1, k["remises : touche"]),
         "sorties de but jouées long (part)": k["remises jouées long : sortie de but"] / max(1, k["remises : sortie de but"]),
         "corners joués long (part)": k["remises jouées long : corner"] / max(1, k["remises : corner"]),
+        # longs ballons du gardien gardés par son équipe (ticket v2-collectif/15e1)
+        "longs ballons du gardien, sortie de but (par match)": k["longs ballons du gardien : sortie de but"] / n,
+        "longs ballons du gardien gardés, sortie de but (part)":
+            k["longs ballons du gardien gardés : sortie de but"] / max(1, k["longs ballons du gardien : sortie de but"]),
+        "longs ballons du gardien, en jeu (par match)": k["longs ballons du gardien : en jeu"] / n,
+        "longs ballons du gardien gardés, en jeu (part)":
+            k["longs ballons du gardien gardés : en jeu"] / max(1, k["longs ballons du gardien : en jeu"]),
         "temps de jeu effectif (part)": 1.0 - k["temps de ballon mort (s)"] / (60.0 * played),
         "tacles par match": k["tacles"] / n,
         # issues du tir (ticket v2-collectif/28b) : sur les tirs tracés, contrés et penaltys compris

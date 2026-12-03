@@ -12,7 +12,7 @@
 
 **Bloque :** `v2-collectif/22a`.
 
-**Status:** à faire (critères à proposer avant le code)
+**Status:** découpé (03/12/2026, décision du propriétaire : « Découper 15e1 + 15e2 ») en `15e1` (remise du gardien jugée comme une relance en jeu) et `15e2` (relances longues du gardien en jeu, élargissement proposé par le diagnostic `v2-realisme/44`)
 
 ## Estimation
 

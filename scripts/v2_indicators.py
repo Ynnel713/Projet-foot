@@ -37,7 +37,8 @@ from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
 from v2engine.shooting import (base_chance, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
                                shooting_note)
 from v2engine.situation import POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE, SituationTracker
-from v2engine.trace import BUT, CONTROLE_RATE, DUEL_EPAULE, PASSE, PERTE, REMISE
+from v2engine.match import RELANCE_LONGUE
+from v2engine.trace import BUT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
 from scripts.v2_tranches import MinuteProfile
 
@@ -534,6 +535,25 @@ def approach_band(angle_deg: float) -> str:
     return "de face" if angle_deg < 60.0 else "de côté" if angle_deg <= 120.0 else "par derrière"
 
 
+# Ce qui tranche la possession après un long ballon (ticket v2-collectif/15e1) : passe, tir, dégagement, touche longue en
+# conduite ou remise en jeu, de l'équipe qui l'a ; perte, de l'équipe qui le perd ; but, de l'équipe qui marque.
+_HELD_BY = (PASSE, TIR, DEGAGEMENT, TOUCHE_LONGUE, REMISE, BUT)
+
+
+def long_ball_kept(events, start) -> bool | None:
+    """Le long ballon `start` (événement du journal) est-il gardé par son équipe ? La première action qui suit dans le
+    journal tranche (`_HELD_BY`, ou une perte) ; contrôle raté, duel, faute ou hors-jeu ne tranchent pas. `None` si le
+    match finit ou qu'un engagement ouvre une autre chaîne avant."""
+    for event in events[start.id + 1:]:
+        if event.cause is None:
+            return None
+        if event.kind == PERTE:
+            return event.team != start.team
+        if event.kind in _HELD_BY:
+            return event.team == start.team
+    return None
+
+
 class Collector:
     """Accumule les indicateurs d'un ou plusieurs matchs. Brancher `on_tick` sur `simulate_match(observer=...)`
     et les `on_*` sur les fonctions du moteur (voir `scripts/measure_v2.py`). Appeler `end_match()` après
@@ -564,6 +584,7 @@ class Collector:
         self.hi_by: Counter = Counter()  # course au-dessus de 19,8 km/h par joueur (m)
         self.levels: dict[str, str] = {}  # joueur -> niveau du profil testé ("haut"/"bas"), voir measure_v2
         self.poste: dict[str, str] = {}
+        self.goal_kicks_long: list[bool] = []  # sorties de but du match, jouées long ou non, dans l'ordre (ticket 15e1)
         # dernière hauteur de ligne par équipe : (instant, réelle perçue, sur vraies positions, dernier sens perçu, dernier sens réel)
         self.line_prev: dict[str, tuple[float, float, float, int, int]] = {}
         self.sprint = self.hi = self.total = 0.0
@@ -1329,6 +1350,7 @@ class Collector:
         tel que sur une passe ou une remise de son équipe qui le vise ; tout autre contact raté (interception manquée,
         ballon libre, passe visant un coéquipier) est compté à part. Un but contre son camp n'est pas un but personnel
         (réserve A3)."""
+        self._keeper_long_balls(events)
         for event in events:
             if event.kind == DUEL_EPAULE:  # duel d'épaule à la course (ticket v2-realisme/11c)
                 self.count["duels d'épaule"] += 1
@@ -1350,6 +1372,27 @@ class Collector:
                 self.minutes.count(event.minute, "contrôles ratés" if aimed else "contacts ratés", actor=event.player)
             elif event.kind == BUT and event.player is not None and self.minutes.team(event.player) == event.team:
                 self.minutes.count(event.minute, "buts personnels", actor=event.player)
+
+    def _keeper_long_balls(self, events) -> None:
+        """Longs ballons du gardien (ticket v2-collectif/15e1) : sortie de but jouée au-delà de `LONG_RESTART_M`
+        (`RestartEvent.long`, rapprochée dans l'ordre de son événement `REMISE`) et relance longue en jeu ; gardé si la
+        première action qui suit revient à son équipe (`long_ball_kept`)."""
+        long_flags = iter(self.goal_kicks_long)
+        self.goal_kicks_long = []
+        for event in events:
+            if event.kind == REMISE and event.detail == GOAL_KICK:
+                if not next(long_flags, False):
+                    continue
+                where = "sortie de but"
+            elif event.kind == PASSE and event.detail == RELANCE_LONGUE and self.poste.get(event.player) == "GK":
+                where = "en jeu"
+            else:
+                continue
+            kept = long_ball_kept(events, event)
+            if kept is None:
+                continue
+            self.count[f"longs ballons du gardien : {where}"] += 1
+            self.count[f"longs ballons du gardien gardés : {where}"] += kept
 
     def on_choice(self, kind: str, follow: str | None = None, plan: str | None = None) -> None:
         self.count["choix " + kind] += 1
@@ -1417,6 +1460,8 @@ class Collector:
         self.count["remises : " + event.kind] += 1
         self.count["remises jouées long : " + event.kind] += event.long
         self.count["temps de ballon mort (s)"] += event.dead_s
+        if event.kind == GOAL_KICK:  # rapprochée de son événement du journal dans `on_events` (ticket v2-collectif/15e1)
+            self.goal_kicks_long.append(event.long)
         if event.kind == "coup franc" and _final_third(event.team, event.x):
             self.count["coups francs du dernier tiers"] += 1
             self.count["coups francs du dernier tiers frappés"] += event.shot
