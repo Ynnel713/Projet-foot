@@ -32,6 +32,7 @@ import v2engine.bloc as bloc_module
 import v2engine.cerveau as cerveau
 import v2engine.defense as defense
 import v2engine.match as match
+from v2engine.couloirs import LANES
 from v2engine.duel import CARELESS, EXCESSIVE, RECKLESS, attempt_tackle_probability
 from v2engine.duel_aerien import BASCULE, BEHIND, SIDE
 from v2engine.flux import DUEL
@@ -703,6 +704,9 @@ def report(c: Collector, detail: bool = False) -> dict:
         "appels dans le dos par match": k["appels dans le dos"] / n,  # ticket v2-collectif/16
         "passes reçues en zone 14 par match": k["passes reçues en zone 14"] / n,  # ticket v2-realisme/10d
         "passes reçues en zone 14 (part des passes reçues)": k["passes reçues en zone 14"] / max(1, k["passes reçues"]),
+        # passes reçues par couloir (ticket v2-realisme/09c)
+        **{f"passes reçues, couloir : {name} (part des passes reçues)":
+           k["passes reçues, couloir : " + name] / max(1, k["passes reçues"]) for name in LANES},
         "pressings par match": k["pressings"] / n,
         "pressings suivis d'une récupération en 5 s (part)": k["pressings suivis d'une récupération en 5 s"] / max(1, k["pressings"]),
         "profil haut : temps de pressing par match (s)": k["profil haut : temps de pressing (s)"] / n,

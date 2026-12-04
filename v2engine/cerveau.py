@@ -26,8 +26,10 @@ from v2engine.gardien import FACE_A_FACE, GARDIEN, INTERVENTION, PLACEMENT, RELA
 from v2engine import gardien
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState
+from v2engine.couloirs import half_space, into_lane
 from v2engine.off_ball import (COUNTER_RUN_DEPTH_M, RUN_INTERVAL_S, SPACE_HOLD_MAX_S, SPACE_REACHED_M,
-                               choose_space, depth_run, full_lanes, player_call_delay_s, run_intensity)
+                               HALF_SPACE_ROLES, choose_space, depth_run, full_lanes, player_call_delay_s,
+                               run_intensity)
 from v2engine.offside import HESITATION_INTENSITY, clamp_to_onside, offside_line, respects_the_line
 from v2engine.possession import RECEPTION_SPEED_FACTOR, pressure
 from v2engine.restart import KICKOFF, REPLACING_INTENSITY, place
@@ -341,6 +343,9 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                                                                                if m.poste != "GK"])
             else:
                 hold, full = None, frozenset()
+            if hold is None and situation in (POSSESSION_INSTALLEE, DERNIER_TIERS) and player.role in HALF_SPACE_ROLES:
+                hold = half_space(player.team, player.home_target.y, ball.position.y)  # demi-espace (ticket 09c)
+                anchor = into_lane(player.team, anchor or player.home_target, hold)  # cherché depuis son demi-espace
             target = deep or choose_space(player, opponents, forward, anchor, passer, spots, hold, full)
             # Équilibre (ticket v2-collectif/06) : en possession installée, les deux joueurs de champ les plus reculés
             # restent derrière le ballon, sauf l'indiscipliné qui monte quand même (Teamwork, courbe du ticket 07).

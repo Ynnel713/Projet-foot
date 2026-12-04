@@ -32,6 +32,10 @@ COUNTER_RUN_DEPTH_M = 15.0
 # 04/12/2026 ; chiffre réel non trouvé) : en possession installée, un appel ne vise pas un couloir qui compte déjà
 # `LANE_LIMIT` coéquipiers de champ (positions, porteur compris).
 LANE_LIMIT = 4
+# Demi-espaces selon le rôle (ticket v2-realisme/09c, lot L05 ; proposé par Claude et retenu par délégation du
+# propriétaire le 04/12/2026 ; chiffre réel non trouvé) : en possession installée et au dernier tiers, ces rôles cherchent
+# leur espace d'abord dans leur demi-espace (`couloirs.half_space`) ; le joueur qui tient la largeur (09b) garde son couloir.
+HALF_SPACE_ROLES = frozenset({"milieu relayeur", "mezzala", "meneur", "ailier intérieur"})
 
 
 def full_lanes(team: str, mate_ys: Sequence[float]) -> frozenset[int]:

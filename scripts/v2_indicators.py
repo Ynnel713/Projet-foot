@@ -257,6 +257,16 @@ def zone(team: str, x: float) -> str:
     return ("tiers défensif", "tiers médian", "tiers offensif")[min(2, max(0, int(third)))]
 
 
+def in_own_half_space(team: str, home_y: float, y: float) -> bool:
+    """`y` est-il dans le demi-espace du côté de la place de départ `home_y` (ticket v2-realisme/09c) ? Un joueur parti
+    dans l'axe (à 1 m ou moins) compte dans l'un ou l'autre."""
+    lane = couloirs.lane(team, y)
+    side = couloirs.lateral(team, home_y)
+    if abs(side) <= 1.0:
+        return lane in couloirs.DEMI_ESPACES
+    return lane == couloirs.DEMI_ESPACES[0 if side < 0.0 else 1]
+
+
 def outfield(players: Sequence[PlayerState], team: str) -> list[PlayerState]:
     return [p for p in players if p.team == team and p.poste != "GK"]
 
@@ -659,6 +669,9 @@ class Collector:
         self.possession_switches: Counter = Counter()  # passages APPEL <-> TENIR dans une même possession, par joueur
         self.max_callers: dict[str, int] = {}  # situation -> plus d'appelants simultanés d'une équipe en possession
         self.place_acc: dict[tuple[str, str], list[float]] = {}  # (joueur, phase) -> [échantillons, profondeur, côté]
+        self.player_role: dict[str, str] = {}  # joueur -> rôle (`PlayerState.role`, tickets 09c et 09d)
+        # joueur -> [échantillons avec ballon en possession installée, dans son demi-espace] (ticket v2-realisme/09c)
+        self.half_space_time: dict[str, list[int]] = {}
         # joueur latéral -> [échantillons, du bon côté, échantillons hors transition, du bon côté hors transition]
         self.side_time: dict[str, list[int]] = {}
         # gardien (ticket v2-realisme/03a) : par gardien, distance maximale, somme et nombre d'échantillons (m à son but)
@@ -1272,6 +1285,7 @@ class Collector:
             if r.origin in RECEIVED_PASSES:  # passes reçues dans l'axe devant la surface (ticket v2-realisme/10d)
                 self.count["passes reçues"] += 1
                 self.count["passes reçues en zone 14"] += in_zone_14(r.team, r.x, r.y)
+                self.count["passes reçues, couloir : " + couloirs.LANES[couloirs.lane(r.team, r.y)]] += 1  # 09c
             # temps de possession individuelle par type de réception (ticket v2-realisme/07d) : la possession du joueur
             # qui commence au tick de sa réception ; hors receveurs qui pensent à jouer de première
             held = self.holds.get((r.player, round(r.minute * 60.0, 2)))
@@ -1682,6 +1696,7 @@ class Collector:
     def _speeds(self, players, minute, dt):
         for p in players:
             self.poste[p.name] = p.poste
+            self.player_role[p.name] = p.role  # place et demi-espace par rôle (tickets v2-realisme/09c, 09d)
             self.count[f"temps sur le terrain (s) : {p.poste}"] += dt  # dénominateur des scans par poste (ticket v2-realisme/08f)
             if p.poste == "GK":
                 far = p.position.distance_to(opponent_goal_center("away" if p.team == "home" else "home"))
@@ -2071,6 +2086,10 @@ class Collector:
             acc[0] += 1
             acc[1] += progress(team, p.position.x)
             acc[2] += lateral
+            if phase == "avec ballon" and self.situations.current[team] == POSSESSION_INSTALLEE:  # ticket 09c
+                h = self.half_space_time.setdefault(p.name, [0, 0])
+                h[0] += 1
+                h[1] += in_own_half_space(team, p.home_target.y, p.position.y)
             side = LATERAL_SIDE.get(p.poste)
             if side is not None:
                 ok = lateral * side > 0.0
@@ -2334,6 +2353,16 @@ class Collector:
             if poste and poste != "GK" and n:
                 self.stats[f"place moyenne {phase} : {poste} : profondeur (m)"].add(depth / n)
                 self.stats[f"place moyenne {phase} : {poste} : côté (m, négatif = gauche)"].add(lateral / n)
+        for (name, phase), (n, depth, lateral) in self.place_acc.items():  # par poste et rôle (ticket 09d)
+            poste, role = self.poste.get(name), self.player_role.get(name)
+            if poste and poste != "GK" and role and n:
+                self.stats[f"place moyenne {phase}, poste et rôle : {poste} {role} : profondeur (m)"].add(depth / n)
+                self.stats[f"place moyenne {phase}, poste et rôle : {poste} {role} : côté (m, négatif = gauche)"].add(
+                    lateral / n)
+        for name, (n, inside) in self.half_space_time.items():  # ticket 09c
+            role = self.player_role.get(name)
+            if role and n:
+                self.stats[f"possession installée : part du temps dans son demi-espace, rôle : {role}"].add(inside / n)
         for name, (n, ok, n_calm, ok_calm) in self.side_time.items():
             poste = self.poste[name]
             self.stats[f"part du temps du côté de son poste : {poste}"].add(ok / n)

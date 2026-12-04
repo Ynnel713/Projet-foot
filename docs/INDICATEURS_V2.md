@@ -2180,3 +2180,40 @@ Repère réel : non trouvé (pas de part d'occupation des couloirs publiée ; le
 | Passes réussies | 83,7 % | 83,9 % | + 0,20 pt ± 0,23 (bruit) |
 
 Autres écarts significatifs, faibles : contacts francs − 13 par match, appels des ailiers droits (AD) − 2,3 par match (AG − 0,6, bruit), contre-pressings − 4,2 par match. 209 indicateurs significatifs sur plusieurs centaines comparés (284 sans le fondu) : une partie relève des comparaisons multiples.
+
+## 97. Demi-espaces selon le rôle et formations asymétriques (lot `v2-realisme/L05`, tickets `09c` et `09d`, 04/12/2026, PC)
+
+**Indicateurs (banc).** `possession installée : part du temps dans son demi-espace, rôle : <rôle>` (échantillon de la géométrie, chaque seconde, avec ballon en possession installée ; demi-espace du côté de la place de départ, l'un ou l'autre pour un joueur parti dans l'axe à 1 m ou moins) ; `place moyenne <avec|sans> ballon, poste et rôle : <poste> <rôle> : profondeur (m)` et `: côté (m, négatif = gauche)` ; `passes reçues, couloir : <couloir> (part des passes reçues)`.
+
+**Demi-espaces (`09c`).** À l'appel, en possession installée et au dernier tiers, le milieu relayeur, la mezzala, le meneur et l'ailier intérieur (`off_ball.HALF_SPACE_ROLES`) cherchent leur espace depuis leur demi-espace (`couloirs.half_space`, point de recherche ramené dans le demi-espace, `couloirs.into_lane`) et écartent les espaces hors de leur demi-espace s'il en reste un dedans. Le joueur qui tient la largeur (`09b`) garde son couloir extérieur. La place de référence du bloc ne change pas. Constantes retenues par délégation du propriétaire ; repère réel : non trouvé (le demi-espace, entre les lignes, est la zone que le jeu de position confie aux relayeurs et aux ailiers intérieurs).
+
+Série avant/après (100 matchs, graines 0 à 99, avant `.scratch/v2-realisme/mesures/L05-avant-100.json` sur le moteur du `L04`, après `L05-09c-apres-ancre-100.json`, comparaison appariée `L05-09c-ancre-comparaison.log`) ; ± : demi-largeur de l'intervalle à 95 % :
+
+| Mesure | Avant | Après | Écart apparié |
+|---|---|---|---|
+| Temps dans son demi-espace : ailier intérieur | 64,4 % | 76,4 % | + 12,0 pts ± 1,2 |
+| meneur | 17,8 % | 25,9 % | + 8,1 pts ± 1,6 |
+| mezzala | 61,2 % | 67,1 % | + 5,9 pts ± 2,7 |
+| milieu relayeur | 40,2 % | 42,0 % | + 1,8 pt ± 0,8 |
+| Passes reçues dans les deux demi-espaces | 38,2 % | 38,9 % | + 0,73 pt ± 0,37 |
+| Possession installée : deux couloirs extérieurs occupés | 83,0 % | 82,5 % | − 0,5 pt ± 0,5 |
+| Buts par match | 4,98 | 5,36 | + 0,38 ± 0,65 (bruit) |
+| Tirs par équipe | 14,5 | 15,0 | + 0,5 ± 0,75 (bruit) |
+| Passes réussies | 83,9 % | 84,1 % | + 0,2 pt ± 0,25 (bruit) |
+| Centres par équipe | 6,21 | 5,73 | − 0,48 ± 0,46 (− 7,7 %, significatif ; réserve A1 de l'expert) |
+
+**Centres en baisse (réserve A1 de l'expert, point à surveiller).** − 7,7 % (première version : 5,96), dans le sens du « jeu axial » signalé par le propriétaire (section du jeu axial, « très peu de centres »). Cause d'abord supposée : au dernier tiers, la largeur tenue du `09b` ne s'applique pas à l'appel. Essai de correction après le passage 2 de l'expert (largeur tenue étendue à l'appel au dernier tiers, série `L05-09c-apres-largeur-100.json`, comparaison `L05-09c-largeur-comparaison.log`) : centres 5,76 (− 0,45 ± 0,45), deux couloirs extérieurs occupés au dernier tiers inchangés (+ 0,2 pt ± 1,2) ; sans effet, retiré (le code revu est celui de la série retenue). La baisse tient donc aux rôles eux-mêmes plutôt qu'à un couloir laissé vide : l'ailier intérieur, qui centrait depuis son couloir, joue davantage dans le demi-espace. Le centre revient au latéral, qui ne monte pas toujours. À reprendre avec la largeur au dernier tiers (dédoublement, `L48` ; rôles par formation, `13h`, lot `L07`) ; un correctif moteur (latéral qui double l'ailier intérieur, `L48`) serait un ticket à part, avec sa série avant/après.
+
+Première version, filtre seul sans ramener le point de recherche (`L05-09c-apres-100.json`) : + 4,6 points en moyenne des quatre rôles, sous le critère de + 5 : un relayeur placé dans l'axe n'avait souvent aucun espace candidat dans son demi-espace. 240 indicateurs significatifs sur plusieurs centaines comparés, surtout des strates de rendement par tranche de 15 minutes à faible effectif : comparaisons multiples.
+
+**Formations asymétriques (`09d`, sans code moteur).** Le rôle vient de la catégorie de chaque joueur (`roles.role_of`, 02c) et les places avec et sans ballon suivent le rôle (02d, 02e) : 12 compositions sur 18 de `pick_best_formation` sont asymétriques (piston d'un côté, latéral de l'autre ; ailier intérieur d'un côté, ailier de couloir de l'autre). Places moyennes de référence (série avant, profondeur depuis son but) :
+
+| Poste et rôle | Avec ballon : profondeur / côté | Sans ballon : profondeur / côté | Matchs |
+|---|---|---|---|
+| LB piston | 51,6 m / − 20,4 m | 37,0 m / − 16,1 m | 55 |
+| LB latéral | 45,7 m / − 18,5 m | 35,0 m / − 15,7 m | 89 |
+| RB latéral | 47,9 m / + 18,8 m | 37,1 m / + 15,4 m | 89 |
+| RB piston | 51,0 m / + 19,9 m | 37,0 m / + 16,0 m | 34 |
+| LB latéral défensif | 54,2 m / − 15,5 m | 47,6 m / − 13,6 m | 11 |
+
+Le latéral défensif (une seule équipe) est plus haut que le piston, avec et sans ballon, à l'inverse de son intention : échantillon d'un club, à relire avec les rôles par formation (`13h`, lot `L07`).

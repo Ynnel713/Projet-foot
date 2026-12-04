@@ -25,13 +25,14 @@ def test_box_distance_and_edge() -> None:
 
 
 def test_probe_leaves_the_match_unchanged() -> None:
-    """Mêmes empreintes avec et sans relevé : les branchements ne tirent rien et ne changent rien. 8 min de jeu : depuis
+    """Mêmes empreintes avec et sans relevé : les branchements ne tirent rien et ne changent rien. 16 min de jeu : depuis
     la garde derrière le ballon (report fusion-sur-main/05c), les 3 premières minutes du match 0 n'ont plus d'entrée dans
     la zone ; depuis les cibles de course (fusion-sur-main/05d), 5 min non plus ; 8 min en ont 6 (la durée change aussi
     l'instant de la mi-temps, donc toute la trajectoire du match) ; depuis la largeur tenue (v2-realisme/09b, lot L04), 8 min
-    n'en ont plus, 10 min en ont 2, 12 min en ont 7."""
-    probed = play(0, duration_minutes=12.0, probe=True)
-    plain = play(0, duration_minutes=12.0, probe=False)
+    n'en ont plus, 10 min en ont 2, 12 min en ont 7 ; depuis les demi-espaces (v2-realisme/09c, lot L05), 12 min n'en
+    ont plus, 14 min en ont 4, 16 min en ont 10."""
+    probed = play(0, duration_minutes=16.0, probe=True)
+    plain = play(0, duration_minutes=16.0, probe=False)
     assert probed["empreinte"] == plain["empreinte"]
     assert probed["compteurs"].get("entrées dans la zone", 0) > 0
     summary = aggregate([probed])
@@ -40,21 +41,22 @@ def test_probe_leaves_the_match_unchanged() -> None:
 
 def test_per_attacker_line_measure_is_recorded() -> None:
     """Mesure par attaquant (ticket v2-realisme/31b) : écart à la ligne relevé à l'entrée, distribution en quartiles.
-    8 min de jeu (3 min sur la branche) : sur la base (report fusion-sur-main/05a), les 3 premières minutes du match 0
+    16 min de jeu (3 min sur la branche) : sur la base (report fusion-sur-main/05a), les 3 premières minutes du match 0
     ne donnent que 2 écarts, sous les 4 qu'exigent les quartiles ; 8 min en donnaient 9. Depuis la largeur tenue
-    (v2-realisme/09b, lot L04), 8 min n'en donnent aucun : 12 min en donnent 7."""
-    probed = play(0, duration_minutes=12.0, probe=True)
+    (v2-realisme/09b, lot L04), 8 min n'en donnent aucun : 12 min en donnent 7. Depuis les demi-espaces (v2-realisme/09c,
+    lot L05), 12 min n'en donnent aucun : 16 min."""
+    probed = play(0, duration_minutes=16.0, probe=True)
     assert "à l'entrée : ligne du hors-jeu (m)" in probed["valeurs"]
     summary = aggregate([probed])
     assert "à l'entrée : écart à la ligne, par attaquant (m) : quartiles" in summary
 
 
 def test_line_split_between_ball_and_defence() -> None:
-    """Réserve A1 du 31b0 : avant-dernier défenseur et porteur relevés à part de la ligne du hors-jeu. 12 min de jeu :
+    """Réserve A1 du 31b0 : avant-dernier défenseur et porteur relevés à part de la ligne du hors-jeu. 16 min de jeu :
     depuis l'attaque de la surface (report fusion-sur-main/05b), les 3 premières minutes du match 0 n'ont qu'une entrée,
     sans relevé 1 s après ; depuis la table de coupe près du passeur (ticket v2-realisme/47), 8 min n'en ont plus
-    qu'une ; 12 min en ont 6."""
-    probed = play(0, duration_minutes=12.0, probe=True)
+    qu'une ; 12 min en ont 6 ; depuis les demi-espaces (v2-realisme/09c, lot L05), 12 min n'en ont plus : 16 min."""
+    probed = play(0, duration_minutes=16.0, probe=True)
     for key in ("à l'entrée : avant-dernier défenseur (m)", "à l'entrée : porteur (m)",
                 "1 s après l'entrée : avant-dernier défenseur (m)"):
         assert key in probed["valeurs"]
@@ -62,9 +64,9 @@ def test_line_split_between_ball_and_defence() -> None:
 
 
 def test_paired_retreat_on_the_same_episodes() -> None:
-    """Réserve A1 du passage 2 (31b0) : recul de l'avant-dernier défenseur mesuré sur les mêmes passages. 12 min de jeu,
-    comme ci-dessus (report fusion-sur-main/05b, ticket v2-realisme/47)."""
-    probed = play(0, duration_minutes=12.0, probe=True)
+    """Réserve A1 du passage 2 (31b0) : recul de l'avant-dernier défenseur mesuré sur les mêmes passages. 16 min de jeu,
+    comme ci-dessus (report fusion-sur-main/05b, ticket v2-realisme/47, lot L05)."""
+    probed = play(0, duration_minutes=16.0, probe=True)
     assert "1 s après l'entrée : recul de l'avant-dernier défenseur depuis l'entrée (m)" in probed["valeurs"]
     assert "1 s après l'entrée : avant-dernier défenseur à l'entrée, mêmes passages (m)" in probed["valeurs"]
 
