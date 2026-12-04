@@ -19,13 +19,21 @@ La profondeur de repli est un paramètre d'équipe, lisible plus tard par le sty
 
 **Prérequis bloquant (propriétaire, 26/11/2026) :** avant tout code, mesurer sur 20 matchs le temps entre l'arrivée du presseur à 3 m ou moins du porteur adverse et l'issue du duel (récupération, passe, élimination du presseur), et rapporter sa médiane et sa distribution. La durée de 1 s est alors confirmée, ou ajustée avec l'accord du propriétaire. 10m1 ne passe pas en code tant que cette mesure n'est pas faite et la constante confirmée ou ajustée.
 
+**Mesure préalable faite (04/12/2026, ticket `57e`, 100 matchs, PC, `scripts/mesure_recuperations.py`, sortie `mesures/57e-recuperations.txt`)** : 1 177 épisodes par match sous pression (adversaire de champ à 3 m ou moins du porteur en jeu).
+- Durée médiane 1,4 s, quartiles 0,9 et 2,5 s ; 34 % des épisodes résolus en 1 s ou moins.
+- Par issue : récupération 3 % (médiane 1,8 s), ballon joué 89 % (1,5 s), pression levée 8 % (0,9 s).
+- **Ajustement proposé : 1,5 s** au lieu de 1,0 s, à confirmer par le propriétaire avant le code. C'est une **proposition à revérifier** (réserve A2 de l'expert, `57e`). La mesure porte sur tous les porteurs pressés, sans regarder s'ils progressent. « Contenu dans deux épisodes sur trois à 1 s » est donc une borne haute de la fréquence de déclenchement de la règle. Au lancement : mesurer la fréquence réelle de déclenchement (porteur adverse après une récupération, sans progression ni passe), puis la vérifier par les critères avant/après (recul, hors-jeu, part suivie d'un tir).
+- Si ce ticket compare les joueurs derrière le ballon au tir après une récupération et au tir servi, les deux groupes doivent être disjoints (réserve A1 du `57e`).
+
+Constat du `57e` qui motive le ticket : l'équipe qui perd le ballon dans son tiers n'a que 3,16 joueurs de champ derrière lui ; 30,1 % de ces pertes finissent par un tir adverse (repère Opta 17 %), et 1,38 but par match (repère 0,3 à 0,6). Critères proposés en plus : part suivie d'un tir 17 % au plus, buts après une récupération haute 0,6 par match au plus.
+
 **Ordre (propriétaire, 26/11/2026) :** 10m1 vient après 13a et 09f ; ensuite 13j et 09g, puis 13b à 13f. Cette contrainte d'ordre n'est pas une dépendance technique.
 
 **Attributs :** aucun nouveau. Work Rate garde l'intensité du repli (ticket 10) ; Teamwork garde l'écart toléré à sa place.
 
 **Lien avec l'existant :** premier morceau de 10m. Le resserrement en largeur est au 10m2.
 
-**Blocked by:** 01f (livré) ; 13a et 09f (ordre décidé par le propriétaire le 26/11/2026, pas une dépendance technique) ; mesure préalable sur 20 matchs (voir Prérequis bloquant).
+**Blocked by:** 01f (livré) ; 13a et 09f (ordre décidé par le propriétaire le 26/11/2026, pas une dépendance technique) ; mesure préalable faite au `57e` (04/12/2026), constante de 1,5 s à confirmer par le propriétaire (voir Prérequis bloquant).
 
 **Bloque :** 10m2, 10n, `v2-collectif/22b`.
 
@@ -33,7 +41,7 @@ La profondeur de repli est un paramètre d'équipe, lisible plus tard par le sty
 
 **Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `09k` (montée ou ligne figée sur un signal du jeu, 24/11/2026) : même ligne, déclencheur différent ; à livrer sans double réglage de la hauteur.
 
-**Status:** à faire (bloqué par la mesure préalable sur 20 matchs ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
+**Status:** à faire (mesure préalable faite au `57e` ; durée de 1,5 s proposée, à confirmer par le propriétaire ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
 
 ## Estimation
 
