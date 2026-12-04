@@ -79,7 +79,17 @@ est possible -- porteur adverse non pressé (aucun défenseur à `PRESSED_M` ou 
 `DEPTH_SPACE_M` = 25 m au moins de son but --, le défenseur de la dernière ligne de la forme de départ le plus éloigné
 du ballon dans la largeur se place `DEPTH_DROP_M` = 3 m plus bas que la ligne, vers son but. Pas si un attaquant est
 déjà au-delà de la ligne : le décalage ne remet jamais en jeu, à cet instant, un attaquant hors jeu (piège du ticket
-23). Le défenseur retenu est lu dans `Bloc.depth_cover` (tracé, `MatchTrace.depth_covers`)."""
+23). Le défenseur retenu est lu dans `Bloc.depth_cover` (tracé, `MatchTrace.depth_covers`).
+
+Attaquant de pointe qui reste haut (ticket v2-realisme/09f, lot L01 ; constantes proposées par Claude et validées par
+délégation du propriétaire le 04/12/2026 ; chiffres réels non trouvés, ordre de grandeur tactique) : sans ballon, un
+seul joueur par équipe, l'attaquant de pointe (`Bloc.outlets`), ne descend pas sous `STAY_HIGH_MIN_M` = 45 m de son but.
+C'est l'avant-centre (poste BU ou ATT) dont le rôle est marqué « reste haut » (`STAY_HIGH_ROLES` : avant-centre, buteur
+axial, pivot) ; s'il y en a deux, le plus avancé de la formation de départ. Un « second attaquant » décroche : il n'est
+pas retenu. La hauteur est en deçà de la ligne médiane : dans sa moitié de terrain, il n'est jamais hors jeu au moment
+d'une passe (Loi 11). Il sort du bloc de 32 m seulement quand le bloc est bas ; la forme et la ligne des autres ne
+changent pas. Mesure préalable (19 matchs, PC, 04/12/2026) : ballon à moins de 25 m de son but, il était sous 45 m un
+quart du temps (médiane 51,5 m, 10e centile 37 m)."""
 
 from __future__ import annotations
 
@@ -167,6 +177,11 @@ GAP_MID_ATT_M = (10.0, 20.0)
 _LINE_POSTES = ({"DC"}, {"MDC", "MC", "MOC"}, {"BU"})
 _ON_AXIS_M = 1.0  # à moins de 1 m de l'axe, pas de côté : seule l'avance s'applique
 _WITHOUT_BALL = (DEFENSE_PLACEE, TRANSITION_DEFENSIVE)
+# Attaquant de pointe (ticket v2-realisme/09f) : hauteur minimale sans ballon, depuis son but (en deçà de la ligne
+# médiane : jamais hors jeu), rôles et postes qui restent hauts
+STAY_HIGH_MIN_M = 45.0
+STAY_HIGH_ROLES = frozenset({"avant-centre", "buteur axial", "pivot"})
+STAY_HIGH_POSTES = frozenset({"BU", "ATT"})
 
 
 def _progress(team: str, x: float) -> float:
@@ -348,11 +363,15 @@ class Bloc:
     # équipe en construction -> part de l'écartement gardée (1 sans pressing, 0,5 sous pressing haut), ticket 25b
     build_up: dict[str, float] = field(default_factory=dict)
     depth_cover: dict[str, str] = field(default_factory=dict)  # équipe -> défenseur qui couvre la profondeur (10c)
+    outlets: dict[str, str] = field(default_factory=dict)  # équipe -> attaquant de pointe qui reste haut (09f)
 
     @classmethod
     def from_players(cls, players: list[PlayerState]) -> Bloc:
-        shapes, shapes_ball, shapes_low = {}, {}, {}
+        shapes, shapes_ball, shapes_low, outlets = {}, {}, {}, {}
         for team in {p.team for p in players}:
+            forwards = [p for p in players if p.team == team and p.poste in STAY_HIGH_POSTES and p.role in STAY_HIGH_ROLES]
+            if forwards:  # le plus avancé de la formation de départ, puis l'ordre des noms (ticket 09f)
+                outlets[team] = min(forwards, key=lambda p: (-_progress(team, p.home_target.x), p.name)).name
             field_players = [p for p in players if p.team == team and p.poste != "GK"]
             if not field_players:  # équipe sans joueur de champ : pas de bloc, chacun garde sa place de départ
                 continue
@@ -362,7 +381,7 @@ class Bloc:
             shapes_low[team] = _shape_of([without_ball_place(p, deepest) for p in field_players])
         knots = {team: line_gap_knots([p for p in players if p.team == team], shape, team)
                  for team, shape in shapes_ball.items()}
-        return cls(shapes, shapes_ball, shapes_low, gap_knots=knots)
+        return cls(shapes, shapes_ball, shapes_low, gap_knots=knots, outlets=outlets)
 
     def update(self, players: list[PlayerState], ball: BallState, now_s: float = 0.0,
                memory: PerceptionMemory | None = None) -> None:
@@ -482,6 +501,8 @@ class Bloc:
         x = cx + offset.x * sx
         if not with_ball and self.depth_cover.get(player.team) == player.name:  # couverture de la profondeur (10c)
             x += -DEPTH_DROP_M if player.team == "home" else DEPTH_DROP_M
+        if not with_ball and self.outlets.get(player.team) == player.name:  # attaquant de pointe (ticket 09f)
+            x = max(x, STAY_HIGH_MIN_M) if player.team == "home" else min(x, PITCH_LENGTH_M - STAY_HIGH_MIN_M)
         knots = self.gap_knots.get(player.team) if with_ball else None
         if knots:  # écarts entre les lignes ramenés dans leurs bornes (ticket 09e)
             depth = _depth(shape, player.team, start, sx)

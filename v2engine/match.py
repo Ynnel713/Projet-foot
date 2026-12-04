@@ -24,6 +24,7 @@ from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des 
 from v2engine.anticipation import pass_readers, reaction_delay_s
 from v2engine.ball_state import BallState, ShotFlight
 from v2engine.bloc import Bloc, build_up_pressed, builds_up
+from v2engine.consignes import team_instructions
 from v2engine.danger import danger
 from v2engine.evitement import avoid_teammates
 from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDER_PUSH_M, SHOULDER_PUSH_STEPS,
@@ -1704,6 +1705,8 @@ def simulate_match(
     ball.restart = kickoff(first, players, 0.0, dead_s=0.0)
 
     trace = MatchTrace(home=home_club.name, away=away_club.name, tick_seconds=tick_seconds * record_every)
+    # consignes d'équipe (ticket v2-realisme/13a) : lues et tracées, sans effet sur le jeu
+    trace.instructions = {"home": team_instructions(home_club.name), "away": team_instructions(away_club.name)}
     ball.log = EventLog(trace.events)  # journal des événements (ticket v2-realisme/19b)
 
     memory = PerceptionMemory(players, 0.0)  # ce que chacun a vu des autres (ticket v2-realisme/08b) : décision du porteur (08d), marquage et ligne (08e)

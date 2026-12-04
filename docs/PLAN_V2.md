@@ -10,7 +10,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 
 | Lot | Titre | Tickets fusionnés | Estimation | Attend |
 |---|---|---|---|---|
-| [`L01`](../.scratch/v2-realisme/issues/L01-consignes-d-equipe-et-attaquant-de-pointe.md) | Consignes d'équipe et attaquant de pointe | `R/13a`, `R/09f` | 3 h 05 | — |
+| [`L01`](../.scratch/v2-realisme/issues/L01-consignes-d-equipe-et-attaquant-de-pointe.md) | Consignes d'équipe et attaquant de pointe | `R/13a`, `R/09f` | 3 h 05 | — (livré le 04/12/2026, validé expert + QC : consignes tracées sans effet, `v2engine/consignes.py` ; attaquant de pointe tenu à 45 m de son but sans ballon, `Bloc.outlets`) |
 | [`L02`](../.scratch/v2-realisme/issues/L02-repli-a-la-perte-et-coulissement.md) | Repli à la perte et coulissement | `R/10m1`, `R/10e` | 3 h 30 | `L01` |
 | [`L03`](../.scratch/v2-realisme/issues/L03-resserrement-a-la-perte-et-validation-des-transitions.md) | Resserrement à la perte et validation des transitions | `R/10m2`, `R/10n` | 2 h 25 | `L02` |
 | [`L04`](../.scratch/v2-realisme/issues/L04-couloirs-et-largeur-en-possession.md) | Couloirs et largeur en possession | `R/09a`, `R/09b` | 3 h 10 | — |

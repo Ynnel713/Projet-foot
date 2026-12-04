@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from v2engine.added_time import display_minute
 from v2engine.cerveau import Intention
+from v2engine.consignes import TeamInstructions
 from v2engine.geometry import Vec2
 
 
@@ -454,6 +455,8 @@ class MatchTrace:
     events: list[TraceEvent] = field(default_factory=list)  # journal ordonné, avec les causes (ticket v2-realisme/19b)
     # Piste du ballon à chaque pas du moteur, quel que soit le sous-échantillonnage des ticks (ticket v2-correctifs-ecran/04a).
     ball_track: list[BallPoint] = field(default_factory=list)
+    # Consignes d'équipe lues au coup d'envoi, « home » et « away » (ticket v2-realisme/13a) : tracées, sans effet.
+    instructions: dict[str, TeamInstructions] = field(default_factory=dict)
 
     def display_minute(self, minute: float) -> str:
         """Minute affichée (`12'`, `45+2'`, `90+4'`) d'un instant de la trace, pour le rendu et la narration."""

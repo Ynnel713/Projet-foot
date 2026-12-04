@@ -357,6 +357,62 @@ def test_a_wing_back_tracks_back_to_the_defensive_line_without_the_ball() -> Non
     assert xs["M0"] >= min(xs[f"D{i}"] for i in range(4)) - 1e-9  # jamais derrière la dernière ligne
 
 
+def _deep_defence(roles: dict[str, str]) -> tuple[Bloc, list[PlayerState], BallState]:
+    """Ticket 09f : domicile défend dans son camp, porteur adverse libre à 10 m de notre but, ligne au plancher."""
+    team = _with_roles(roles)
+    bloc = Bloc.from_players(team)
+    ball = BallState(position=Vec2(10.0, 34.0), velocity=Vec2(0.0, 0.0), holder="H")
+    bloc.update([*team, _p("H", 10.0, 34.0, team="away"), _p("S", 6.0, 30.0, poste="BU", team="away")], ball, 0.0)
+    return bloc, team, ball
+
+
+def test_the_lead_striker_stays_high_when_the_team_defends_deep() -> None:
+    from v2engine.bloc import STAY_HIGH_MIN_M
+    from v2engine.geometry import PITCH_LENGTH_M
+    assert STAY_HIGH_MIN_M <= PITCH_LENGTH_M / 2.0  # dans sa moitié : jamais hors jeu (Loi 11)
+    bloc, team, ball = _deep_defence({"A0": "avant-centre", "A1": "second attaquant"})
+    assert bloc.outlets == {"home": "A0"}
+    xs = {p.name: bloc.reference(p, ball.position, DEFENSE_PLACEE).x for p in team}
+    assert xs["A0"] >= STAY_HIGH_MIN_M - 1e-9
+    assert xs["A1"] < STAY_HIGH_MIN_M - 3.0  # le second attaquant reste dans le bloc, plus bas
+    # même scène sans attaquant de pointe : il serait descendu sous la hauteur ; la ligne et les autres ne bougent pas
+    plain, _, _ = _deep_defence({"A0": "avant-centre", "A1": "second attaquant"})
+    plain.outlets = {}
+    striker = next(p for p in team if p.name == "A0")
+    assert plain.reference(striker, ball.position, DEFENSE_PLACEE).x < STAY_HIGH_MIN_M - 3.0
+    assert bloc.lines == plain.lines
+    for p in team:
+        if p is not striker:
+            assert bloc.reference(p, ball.position, DEFENSE_PLACEE) == plain.reference(p, ball.position, DEFENSE_PLACEE)
+    # avec ballon, rien ne change ; bloc haut (ballon au centre) : la hauteur minimale ne joue pas
+    assert bloc.reference(striker, ball.position, POSSESSION_INSTALLEE) == \
+        plain.reference(striker, ball.position, POSSESSION_INSTALLEE)
+    high, high_plain = Bloc.from_players(team), Bloc.from_players(team)
+    high_plain.outlets = {}
+    assert high.reference(striker, CENTER_BALL, DEFENSE_PLACEE) == high_plain.reference(striker, CENTER_BALL, DEFENSE_PLACEE)
+    assert high.reference(striker, CENTER_BALL, DEFENSE_PLACEE).x > STAY_HIGH_MIN_M
+
+
+def test_one_striker_stays_high_per_team_the_most_advanced_one() -> None:
+    from v2engine.bloc import STAY_HIGH_MIN_M
+    team = [dataclasses.replace(p, home_target=Vec2(47.0, p.home_target.y)) if p.name == "A1" else p
+            for p in _with_roles({"A0": "pivot", "A1": "buteur axial"})]
+    bloc = Bloc.from_players(team)
+    assert bloc.outlets == {"home": "A1"}
+    # même hauteur : l'ordre des noms départage
+    assert Bloc.from_players(_with_roles({"A0": "pivot", "A1": "buteur axial"})).outlets == {"home": "A0"}
+    # un milieu au rôle d'avant-centre n'est pas retenu (poste BU ou ATT seulement)
+    assert Bloc.from_players(_with_roles({"M1": "avant-centre"})).outlets == {}
+    # équipe extérieure : symétrique
+    away = [dataclasses.replace(p, team="away", position=Vec2(105.0 - p.position.x, p.position.y),
+                                home_target=Vec2(105.0 - p.home_target.x, p.home_target.y),
+                                role="avant-centre" if p.name == "A0" else "") for p in TEAM]
+    bloc = Bloc.from_players(away)
+    ball = BallState(position=Vec2(87.0, 34.0), velocity=Vec2(0.0, 0.0), holder="H")
+    bloc.update([*away, _p("H", 87.0, 34.0), _p("S", 93.0, 30.0, poste="BU")], ball, 0.0)
+    assert bloc.reference(away[9], ball.position, DEFENSE_PLACEE).x <= 105.0 - STAY_HIGH_MIN_M + 1e-9
+
+
 def test_roles_redistribute_inside_the_low_block_without_moving_or_resizing_it() -> None:
     # critère 3 : 32 x 40 m, centre conservé
     plain = Bloc.from_players(TEAM)
