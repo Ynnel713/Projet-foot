@@ -13,6 +13,7 @@ from dataclasses import replace
 
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
+from v2engine.couloirs import lane, lane_counts
 from v2engine.flux import DECISION, PLACEMENT
 from v2engine.geometry import PITCH_LENGTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState
@@ -27,6 +28,15 @@ SPACE_HOLD_MAX_S = 3.0  # au plus tard, il en cherche un autre
 # Contre-attaque (ticket v2-collectif/11, validé le 01/11/2026) : un coéquipier devant le ballon cherche son espace
 # 15 m plus loin vers l'avant que sa place dans le bloc, sans dépasser la ligne du hors-jeu s'il la respecte.
 COUNTER_RUN_DEPTH_M = 15.0
+# Limite par couloir (ticket v2-realisme/09b, lot L04 ; proposée par Claude et retenue par délégation du propriétaire le
+# 04/12/2026 ; chiffre réel non trouvé) : en possession installée, un appel ne vise pas un couloir qui compte déjà
+# `LANE_LIMIT` coéquipiers de champ (positions, porteur compris).
+LANE_LIMIT = 4
+
+
+def full_lanes(team: str, mate_ys: Sequence[float]) -> frozenset[int]:
+    """Couloirs, vus par `team`, où se trouvent déjà `LANE_LIMIT` coéquipiers ou plus (`mate_ys` : leurs y)."""
+    return frozenset(i for i, n in enumerate(lane_counts(team, mate_ys)) if n >= LANE_LIMIT)
 
 # Appel dans le dos (ticket v2-collectif/16, validé le 02/11/2026). Volonté du coureur (Off the Ball), par recherche
 # d'espace : baseline, amplitude, min, max -> 99 : 60 %, 55 : 35 %, 11 : 10 %.
@@ -125,13 +135,17 @@ def depth_run(player: PlayerState, anchor: Vec2, ball: Vec2, line: float, holder
 
 
 def choose_space(player: PlayerState, opponents: list[PlayerState], forward: float, anchor: Vec2 | None = None,
-                 holder: PlayerState | None = None, mates: Sequence[Vec2] = ()) -> Vec2:
+                 holder: PlayerState | None = None, mates: Sequence[Vec2] = (), hold_lane: int | None = None,
+                 crowded_lanes: frozenset[int] = frozenset()) -> Vec2:
     """Point libre visé par `player` (coéquipier du porteur), autour de `anchor` (sa place dans le bloc, ticket
     v2-collectif/04 ; à défaut, sa place de formation). `forward` : +1 si son équipe attaque vers x croissant, -1
     sinon. Un espace à moins de `SPACING_MIN_M` d'un point de `mates` (coéquipiers et espaces qu'ils visent) est
     écarté, sauf s'il n'en reste aucun ; un espace trouvable par une passe de `holder` passe avant les autres
     (ticket v2-collectif/06). Puis un espace vaut sa distance à l'adversaire le plus proche ; à égalité, le plus
-    avancé gagne."""
+    avancé gagne.
+
+    Largeur (ticket v2-realisme/09b) : un espace hors de `hold_lane` (couloir extérieur qu'il tient), puis un espace
+    dans un couloir de `crowded_lanes` (déjà à la limite), sont écartés de la même façon, sauf s'il n'en reste aucun."""
     radius = search_radius_m(effective_rating(player, "Off the Ball"))
     origin = player.home_target if anchor is None else anchor
     candidates = [
@@ -141,6 +155,10 @@ def choose_space(player: PlayerState, opponents: list[PlayerState], forward: flo
     ]
     spaced = [c for c in candidates if all(c.distance_to(m) >= SPACING_MIN_M for m in mates)]
     candidates = spaced or candidates
+    if hold_lane is not None:
+        candidates = [c for c in candidates if lane(player.team, c.y) == hold_lane] or candidates
+    if crowded_lanes:
+        candidates = [c for c in candidates if lane(player.team, c.y) not in crowded_lanes] or candidates
 
     def openness(point: Vec2) -> tuple[bool, float]:
         reachable = holder is None or pass_success_probability(

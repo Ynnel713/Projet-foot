@@ -2147,3 +2147,36 @@ Script `scripts/mesure_centres.py` repris de la branche sans changement (moteur 
 - rappel des indicateurs existants : repli, latence 1,81 s, vitesse de recul 1,16 m/s, bloc reformé en 3,38 s ; pertes en transition 13,6 % des récupérations ; tirs de contre 0,77 (récupération dans son camp) et 7,31 (dans le camp adverse) par match ; buts en transition 1,44 par match.
 
 **Lecture.** Critère du `10n` sur l'origine des buts : avant (19e, cloud, 108 buts en 20 matchs) 95,4 % = 80,6 + 14,8, délai médian 3,3 s ; maintenant 77,0 % = 64,1 + 12,9, borne haute 80,7 % : sous 85 % et sous 90 %, aucun ticket n'est ouvert. Les buts gagnés sur l'adversaire viennent désormais surtout de possessions longues (délai médian 20 s) : la part des buts en contre-attaque directe (26 %) et le volume de buts (5,18 par match, réel environ 2,7) restent les écarts à traiter, renvoyés à la calibration (`L80`, `L81`, qui lisent ces indicateurs) ; aucun réglage ici. Comparaison Linux / PC : les valeurs du 19e viennent du cloud ; la définition est la même fonction.
+
+## 96. Couloirs et largeur en possession (lot `v2-realisme/L04`, tickets `09a` et `09b`, 04/12/2026, PC)
+
+**Définition (`09a`, `v2engine/couloirs.py`).** Cinq couloirs sur toute la longueur, limités par les lignes prolongées de la surface de réparation (13,84 m de chaque touche) et de la surface de but (24,84 m) : extérieur gauche, demi-espace gauche, axe (18,32 m), demi-espace droit, extérieur droit. Gauche et droite vus depuis le but de l'équipe. Convention courante du jeu de position, retenue par délégation du propriétaire. Échantillon : chaque seconde de jeu, joueurs de champ, par équipe et par situation de jeu perçue par l'équipe (`SituationTracker`).
+
+**Indicateurs.** `couloirs, <situation> : joueurs de champ, <couloir>` (moyenne) ; `<couloir extérieur> occupé (part)` ; `deux couloirs extérieurs occupés (part)` ; `joueurs du couloir le plus chargé`.
+
+**Référence avant le `09b`** (100 matchs, graines 0 à 99, moteur de `main` à `a989c3d`, `.scratch/v2-realisme/mesures/L04-avant-100.json` et `.log`) ; ± : demi-largeur de l'intervalle à 95 % de la moyenne par match :
+
+| Situation | Deux couloirs extérieurs occupés | Extérieur gauche / droit occupé | Joueurs : ext. G, demi G, axe, demi D, ext. D | Couloir le plus chargé |
+|---|---|---|---|---|
+| possession installée | 49,9 % ± 1,0 | 75,8 % / 72,1 % | 1,18 ; 1,69 ; 4,26 ; 1,73 ; 1,14 | 4,38 |
+| dernier tiers | 29,3 % | 63,7 % / 62,0 % | 0,98 ; 1,84 ; 4,38 ; 1,81 ; 0,98 | 4,57 |
+| transition offensive | 18,7 % | 51,1 % / 50,1 % | 0,73 ; 1,89 ; 4,75 ; 1,92 ; 0,71 | 4,89 |
+| transition défensive | 14,7 % | 48,9 % / 44,7 % | 0,68 ; 1,97 ; 4,77 ; 1,95 ; 0,62 | 4,93 |
+| défense placée | 7,4 % | 40,2 % / 39,1 % | 0,69 ; 1,80 ; 5,03 ; 1,81 ; 0,66 | 5,18 |
+
+Repère réel : non trouvé (pas de part d'occupation des couloirs publiée ; les principes du jeu de position demandent la largeur des deux côtés en attaque placée).
+
+**Largeur tenue (`09b`).** Avec ballon (possession installée et dernier tiers), le joueur de champ le plus large de la forme avec ballon, de chaque côté (`Bloc.wide`), garde sa place de référence à 23 m au moins de l'axe (11 m de la touche, demi-largeur de la forme avec ballon : le bloc calibré n'est pas élargi ballon au centre). La correction est entière tant que le ballon est à moins de 70 m du but de l'équipe et s'efface linéairement jusqu'à 80 m (`WIDTH_FADE_M`, réserve A1 de l'expert : elle suit le ballon, pas la situation perçue, pour que la place ne saute pas au passage au dernier tiers). En possession installée, quand il appelle, il choisit un espace dans son couloir s'il en trouve un, et un appelant écarte les espaces d'un couloir qui compte déjà 4 coéquipiers de champ (`off_ball.LANE_LIMIT`), sauf s'il n'en reste aucun. Série après (100 matchs, mêmes graines, `mesures/L04-09b-apres-fondu-100.json`, comparaison appariée `L04-09b-fondu-comparaison.log` ; première version, sans fondu et limitée à la possession installée : `L04-09b-apres-100.json`, 82,1 %) :
+
+| Mesure | Avant | Après | Écart apparié |
+|---|---|---|---|
+| Possession installée : deux couloirs extérieurs occupés | 49,9 % | 83,0 % | + 33,1 pts ± 0,9 |
+| Possession installée : extérieur gauche / droit occupé | 75,8 % / 72,1 % | 91,5 % / 90,7 % | |
+| Possession installée : couloir le plus chargé | 4,38 | 4,34 | − 0,05 ± 0,02 |
+| Dernier tiers : deux couloirs extérieurs occupés | 29,3 % | 42,6 % | + 13,4 pts ± 1,1 |
+| Largeur avec ballon | 42,9 m | 44,6 m | + 1,61 m ± 0,06 |
+| Buts par match | 5,18 | 4,98 | − 0,20 ± 0,59 (bruit) |
+| Tirs par équipe | 15,0 | 14,5 | − 0,49 ± 0,71 (bruit) |
+| Passes réussies | 83,7 % | 83,9 % | + 0,20 pt ± 0,23 (bruit) |
+
+Autres écarts significatifs, faibles : contacts francs − 13 par match, appels des ailiers droits (AD) − 2,3 par match (AG − 0,6, bruit), contre-pressings − 4,2 par match. 209 indicateurs significatifs sur plusieurs centaines comparés (284 sans le fondu) : une partie relève des comparaisons multiples.

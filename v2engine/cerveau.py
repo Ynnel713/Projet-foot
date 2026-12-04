@@ -27,7 +27,7 @@ from v2engine import gardien
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState
 from v2engine.off_ball import (COUNTER_RUN_DEPTH_M, RUN_INTERVAL_S, SPACE_HOLD_MAX_S, SPACE_REACHED_M,
-                               choose_space, depth_run, player_call_delay_s, run_intensity)
+                               choose_space, depth_run, full_lanes, player_call_delay_s, run_intensity)
 from v2engine.offside import HESITATION_INTENSITY, clamp_to_onside, offside_line, respects_the_line
 from v2engine.possession import RECEPTION_SPEED_FACTOR, pressure
 from v2engine.restart import KICKOFF, REPLACING_INTENSITY, place
@@ -336,7 +336,12 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
             held_for = held[0] if held and now_s - next_s <= SPACE_HOLD_MAX_S else None
             deep = line is not None and depth_run(player, anchor or player.home_target, ball.position, line, passer,
                                                   forward, spots, held_for)
-            target = deep or choose_space(player, opponents, forward, anchor, passer, spots)
+            if situation == POSSESSION_INSTALLEE and bloc is not None:  # largeur (ticket v2-realisme/09b)
+                hold, full = bloc.width_lane(player), full_lanes(player.team, [m.position.y for m in mates
+                                                                               if m.poste != "GK"])
+            else:
+                hold, full = None, frozenset()
+            target = deep or choose_space(player, opponents, forward, anchor, passer, spots, hold, full)
             # Équilibre (ticket v2-collectif/06) : en possession installée, les deux joueurs de champ les plus reculés
             # restent derrière le ballon, sauf l'indiscipliné qui monte quand même (Teamwork, courbe du ticket 07).
             if situation == POSSESSION_INSTALLEE and forward * (target.x - ball.position.x) > 0.0 \

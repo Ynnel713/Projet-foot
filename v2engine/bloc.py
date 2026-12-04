@@ -101,11 +101,13 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.ball_state import BallState
+from v2engine.couloirs import EXTERIEURS, lateral
 from v2engine.flux import PLACEMENT
 from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.offside import TRAP_DEPTH_M
 from v2engine.restart import GOAL_KICK
-from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE, TRANSITION_WINDOW_S
+from v2engine.situation import (DEFENSE_PLACEE, DERNIER_TIERS, FINAL_THIRD_M, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE,
+                                TRANSITION_WINDOW_S)
 
 if TYPE_CHECKING:
     from v2engine.perception_memory import PerceptionMemory
@@ -194,6 +196,20 @@ _WITHOUT_BALL = (DEFENSE_PLACEE, TRANSITION_DEFENSIVE)
 STAY_HIGH_MIN_M = 45.0
 STAY_HIGH_ROLES = frozenset({"avant-centre", "buteur axial", "pivot"})
 STAY_HIGH_POSTES = frozenset({"BU", "ATT"})
+# Largeur en possession (ticket v2-realisme/09b, lot L04 ; constantes proposées par Claude et retenues par délégation du
+# propriétaire le 04/12/2026 ; chiffres réels non trouvés, ordres de grandeur tactiques) : en possession installée, le
+# joueur de champ le plus large de la forme avec ballon, de chaque côté (`Bloc.wide`), tient le couloir extérieur : sa
+# place de référence reste à `WIDTH_HOLD_M` au moins de l'axe (11 m de la touche, 2,84 m dans le couloir extérieur).
+# 25 m proposés d'abord, ramenés à la demi-largeur de la forme avec ballon (`SHAPE_WITH_BALL`) avant toute mesure : ballon
+# au centre, le bloc calibré n'est pas élargi (1 m de bloc = environ 1,4 tir par équipe, ticket 04) ; la règle n'agit que
+# quand le bloc glisse vers le ballon et viderait le couloir opposé.
+WIDTH_HOLD_M = 23.0
+# Fondu de la règle au dernier tiers (réserve A1 de l'expert, 04/12/2026 ; proposé par Claude et retenu par délégation) :
+# entière tant que le ballon est à moins de `FINAL_THIRD_M` (70 m) du but de l'équipe, elle s'efface linéairement sur
+# `WIDTH_FADE_M` au-delà (nulle à 80 m), en possession installée comme au dernier tiers. Elle suit le ballon, pas la
+# situation perçue : la place ne saute pas quand l'équipe passe au dernier tiers (seuil sans hystérésis).
+WIDTH_FADE_M = 10.0
+_HELD_SITUATIONS = (POSSESSION_INSTALLEE, DERNIER_TIERS)
 
 
 def _progress(team: str, x: float) -> float:
@@ -397,6 +413,8 @@ class Bloc:
     build_up: dict[str, float] = field(default_factory=dict)
     depth_cover: dict[str, str] = field(default_factory=dict)  # équipe -> défenseur qui couvre la profondeur (10c)
     outlets: dict[str, str] = field(default_factory=dict)  # équipe -> attaquant de pointe qui reste haut (09f)
+    # équipe -> (joueur qui tient le couloir extérieur gauche, puis droit) en possession installée (ticket 09b)
+    wide: dict[str, tuple[str, str]] = field(default_factory=dict)
     # retour derrière le ballon (ticket 10m3) : équipe -> instant de sa dernière perte dans son camp, en cours ; équipe
     # du dernier porteur
     own_half_losses: dict[str, float] = field(default_factory=dict)
@@ -404,7 +422,7 @@ class Bloc:
 
     @classmethod
     def from_players(cls, players: list[PlayerState]) -> Bloc:
-        shapes, shapes_ball, shapes_low, outlets = {}, {}, {}, {}
+        shapes, shapes_ball, shapes_low, outlets, wide = {}, {}, {}, {}, {}
         for team in {p.team for p in players}:
             forwards = [p for p in players if p.team == team and p.poste in STAY_HIGH_POSTES and p.role in STAY_HIGH_ROLES]
             if forwards:  # le plus avancé de la formation de départ, puis l'ordre des noms (ticket 09f)
@@ -416,9 +434,23 @@ class Bloc:
             shapes_ball[team] = _shape_of([with_ball_place(p) for p in field_players])
             deepest = deepest_x(shapes[team], team)
             shapes_low[team] = _shape_of([without_ball_place(p, deepest) for p in field_players])
+            if len(field_players) >= 2:  # les plus larges de la forme avec ballon, puis l'ordre des noms (ticket 09b)
+                side = {p.name: lateral(team, with_ball_place(p).y) for p in field_players}
+                left = min(field_players, key=lambda p: (side[p.name], p.name)).name
+                # jamais le même joueur des deux côtés (réserve A5 de l'expert : écarts tous égaux)
+                right = min((p for p in field_players if p.name != left), key=lambda p: (-side[p.name], p.name)).name
+                wide[team] = (left, right)
         knots = {team: line_gap_knots([p for p in players if p.team == team], shape, team)
                  for team, shape in shapes_ball.items()}
-        return cls(shapes, shapes_ball, shapes_low, gap_knots=knots, outlets=outlets)
+        return cls(shapes, shapes_ball, shapes_low, gap_knots=knots, outlets=outlets, wide=wide)
+
+    def width_lane(self, player: PlayerState) -> int | None:
+        """Couloir extérieur que `player` tient en possession installée (indice de `couloirs.LANES`), ou None (ticket
+        09b)."""
+        pair = self.wide.get(player.team)
+        if pair is None or player.name not in pair:
+            return None
+        return EXTERIEURS[pair.index(player.name)]
 
     def update(self, players: list[PlayerState], ball: BallState, now_s: float = 0.0,
                memory: PerceptionMemory | None = None) -> None:
@@ -583,7 +615,23 @@ class Bloc:
         spread = self.build_up.get(player.team) if with_ball else None
         if spread is not None:  # placement de construction (ticket 25b)
             x, y = _build_up_place(player, x, y, spread)
+        if situation in _HELD_SITUATIONS:  # largeur tenue (ticket v2-realisme/09b), effacée au-delà de 70 m
+            y = self._held_width(player, y, _progress(player.team, ball.x))
         return clamp_to_pitch(Vec2(x, y))
+
+    def _held_width(self, player: PlayerState, y: float, ball_progress: float = 0.0) -> float:
+        """`y` ramené à `WIDTH_HOLD_M` au moins de l'axe, du côté de son couloir, si `player` tient un couloir extérieur
+        (ticket 09b) ; sinon `y` inchangé. `ball_progress` : distance du ballon au but de l'équipe ; au-delà de
+        `FINAL_THIRD_M`, la correction s'efface sur `WIDTH_FADE_M` (réserve A1 de l'expert)."""
+        held = self.width_lane(player)
+        if held is None:
+            return y
+        sign = -1.0 if held == EXTERIEURS[0] else 1.0  # gauche : écart à l'axe négatif
+        if lateral(player.team, y) * sign >= WIDTH_HOLD_M:
+            return y
+        held_y = _CENTER.y + sign * WIDTH_HOLD_M * (1.0 if player.team == "home" else -1.0)
+        weight = min(max((FINAL_THIRD_M + WIDTH_FADE_M - ball_progress) / WIDTH_FADE_M, 0.0), 1.0)
+        return y + (held_y - y) * weight
 
     def target(self, player: PlayerState, ball: Vec2, situation: str, now_s: float) -> Vec2:
         """Place visée : la référence, décalée sans ballon de l'erreur de Positioning du moment (placement défensif de

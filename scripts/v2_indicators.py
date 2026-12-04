@@ -31,7 +31,7 @@ from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 from v2engine.offside import offside_line
-from v2engine import freinage
+from v2engine import couloirs, freinage
 from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_probability, pressure
 from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
 from v2engine.shooting import (base_chance, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
@@ -2081,6 +2081,20 @@ class Collector:
                     t[2] += 1
                     t[3] += ok
 
+    def _lanes(self, team: str, pts: Sequence[Vec2]) -> None:
+        """Occupation des couloirs (ticket v2-realisme/09a) par `team`, dans la situation de jeu où elle se trouve : joueurs
+        de champ dans chaque couloir, part du temps avec chaque couloir extérieur occupé, avec les deux, et joueurs du
+        couloir le plus chargé. Un échantillon par appel à `_geometry`."""
+        situation = self.situations.current[team]
+        counts = couloirs.lane_counts(team, (p.y for p in pts))
+        for name, count in zip(couloirs.LANES, counts):
+            self.stats[f"couloirs, {situation} : joueurs de champ, {name}"].add(count)
+        for i in couloirs.EXTERIEURS:
+            self.stats[f"couloirs, {situation} : {couloirs.LANES[i]} occupé (part)"].add(float(counts[i] > 0))
+        self.stats[f"couloirs, {situation} : deux couloirs extérieurs occupés (part)"].add(
+            float(couloirs.outside_lanes_held(counts)))
+        self.stats[f"couloirs, {situation} : joueurs du couloir le plus chargé"].add(max(counts))
+
     def _keeper_behind_line(self, team: str, players, ball, height: float) -> None:
         """Ticket v2-realisme/03c : ballon à `BALL_DISTANCE_M[1]` ou plus du but de `team`, distance (m) de son gardien à sa
         ligne de but et écart à la ligne défensive réelle (hauteur moyenne de sa dernière ligne), par tranche de ligne."""
@@ -2160,6 +2174,7 @@ class Collector:
                 continue
             phase = "avec ballon" if team == self.team else "sans ballon"
             self._place(team, own, phase)
+            self._lanes(team, pts)  # ticket v2-realisme/09a
             seen = zone(self.team, ball.position.x) if self.team else "sans possession"  # vue de l'équipe en possession
             keys = {"zone": seen, "score": _score_state(self.goals, team), "minute": sl,
                     "situation": self.situations.current[team]}

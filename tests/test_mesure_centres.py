@@ -28,9 +28,10 @@ def test_probe_leaves_the_match_unchanged() -> None:
     """Mêmes empreintes avec et sans relevé : les branchements ne tirent rien et ne changent rien. 8 min de jeu : depuis
     la garde derrière le ballon (report fusion-sur-main/05c), les 3 premières minutes du match 0 n'ont plus d'entrée dans
     la zone ; depuis les cibles de course (fusion-sur-main/05d), 5 min non plus ; 8 min en ont 6 (la durée change aussi
-    l'instant de la mi-temps, donc toute la trajectoire du match)."""
-    probed = play(0, duration_minutes=8.0, probe=True)
-    plain = play(0, duration_minutes=8.0, probe=False)
+    l'instant de la mi-temps, donc toute la trajectoire du match) ; depuis la largeur tenue (v2-realisme/09b, lot L04), 8 min
+    n'en ont plus, 10 min en ont 2, 12 min en ont 7."""
+    probed = play(0, duration_minutes=12.0, probe=True)
+    plain = play(0, duration_minutes=12.0, probe=False)
     assert probed["empreinte"] == plain["empreinte"]
     assert probed["compteurs"].get("entrées dans la zone", 0) > 0
     summary = aggregate([probed])
@@ -40,8 +41,9 @@ def test_probe_leaves_the_match_unchanged() -> None:
 def test_per_attacker_line_measure_is_recorded() -> None:
     """Mesure par attaquant (ticket v2-realisme/31b) : écart à la ligne relevé à l'entrée, distribution en quartiles.
     8 min de jeu (3 min sur la branche) : sur la base (report fusion-sur-main/05a), les 3 premières minutes du match 0
-    ne donnent que 2 écarts, sous les 4 qu'exigent les quartiles ; 8 min en donnent 9."""
-    probed = play(0, duration_minutes=8.0, probe=True)
+    ne donnent que 2 écarts, sous les 4 qu'exigent les quartiles ; 8 min en donnaient 9. Depuis la largeur tenue
+    (v2-realisme/09b, lot L04), 8 min n'en donnent aucun : 12 min en donnent 7."""
+    probed = play(0, duration_minutes=12.0, probe=True)
     assert "à l'entrée : ligne du hors-jeu (m)" in probed["valeurs"]
     summary = aggregate([probed])
     assert "à l'entrée : écart à la ligne, par attaquant (m) : quartiles" in summary

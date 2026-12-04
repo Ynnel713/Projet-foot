@@ -18,7 +18,7 @@ from v2engine.cerveau import REPLACEMENT, think
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
 from v2engine.offside import TRAP_DEPTH_M
-from v2engine.situation import DEFENSE_PLACEE, POSSESSION_INSTALLEE
+from v2engine.situation import DEFENSE_PLACEE, POSSESSION_INSTALLEE, TRANSITION_OFFENSIVE
 
 
 def _p(name: str, x: float, y: float, poste: str = "MC", team: str = "home", **attrs: int) -> PlayerState:
@@ -58,8 +58,10 @@ def test_the_block_slides_with_the_ball_more_in_length_than_in_width() -> None:
     # sans ballon, le coulissement (ticket v2-realisme/10e) tire le bloc plus loin vers le ballon que BLOCK_SHIFT seul ;
     # avec ballon, le décalage en largeur reste BLOCK_SHIFT
     assert moved.y - center.y > 10.0 * BLOCK_SHIFT[1] + 0.5
-    _, _, center = _dims(bloc, CENTER_BALL, POSSESSION_INSTALLEE)
-    _, _, moved = _dims(bloc, CENTER_BALL + Vec2(10.0, 10.0), POSSESSION_INSTALLEE)
+    # transition offensive : avec ballon, sans la largeur tenue de la possession installée et du dernier tiers (ticket
+    # v2-realisme/09b), qui retient le joueur le plus large du côté opposé dans son couloir extérieur
+    _, _, center = _dims(bloc, CENTER_BALL, TRANSITION_OFFENSIVE)
+    _, _, moved = _dims(bloc, CENTER_BALL + Vec2(10.0, 10.0), TRANSITION_OFFENSIVE)
     assert math.isclose(moved.y - center.y, 10.0 * BLOCK_SHIFT[1])
 
 
@@ -352,8 +354,9 @@ def test_roles_redistribute_inside_the_block_without_moving_or_resizing_it() -> 
     team = _with_roles({"D0": "piston", "D3": "latéral défensif", "M1": "récupérateur", "M2": "box to box",
                         "A0": "pivot", "A1": "buteur axial"})
     bloc = Bloc.from_players(team)
-    pts = [bloc.reference(p, CENTER_BALL, POSSESSION_INSTALLEE) for p in team if p.poste != "GK"]
-    ref = [plain.reference(p, CENTER_BALL, POSSESSION_INSTALLEE) for p in TEAM if p.poste != "GK"]
+    # transition offensive : la forme avec ballon des rôles, sans la largeur tenue (ticket 09b)
+    pts = [bloc.reference(p, CENTER_BALL, TRANSITION_OFFENSIVE) for p in team if p.poste != "GK"]
+    ref = [plain.reference(p, CENTER_BALL, TRANSITION_OFFENSIVE) for p in TEAM if p.poste != "GK"]
     # depuis le ticket v2-realisme/09j, le bloc avec ballon se cale sur sa dernière ligne (et non plus sur son centre) :
     # les rôles ne déplacent pas cette ligne
     assert math.isclose(min(p.x for p in pts), min(p.x for p in ref), abs_tol=1e-6)
