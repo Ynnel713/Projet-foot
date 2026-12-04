@@ -43,12 +43,16 @@ from ligue1sim.lineup import pick_best_formation
 from scripts.v2_indicators import (BACKPEDAL_POSTES, CARRY_PREFIX, FLICKER_S, EXIT_STATES, LINE_GAP_LIMITS_M, LINE_JUMP_M, MARKING_GAP_M, PASS_PREFIX,
                                    APPROACH_BANDS, BALANCE_BANDS, ENGAGEMENT_RADIUS_M, STRENGTH_GAP_BANDS, Collector,
                                    quartiles, shot_decomposition, xg_calibration)
+from scripts.v2_chain import ERREUR, FAMILIES as ORIGIN_FAMILIES, RECUPERATION
 from scripts.v2_tranches import minute_report, player_report
 from scripts.graines_validation import check_series
 
 AUDIT_SEED = 20260923
 HIGH, LOW = 99, 11
 TICK_S = match.TICK_SECONDS  # le pas du produit (ticket v2-collectif/25) : le banc mesure le match regardé
+TRANSITION_COUNTS = ("contre-pressings", "pertes dans le jeu", "joueurs projetés : ",  # ticket 10n
+                     "tirs de l'adversaire dans les 15 s",
+                     "grosses occasions de l'adversaire dans les 15 s", "buts de l'adversaire dans les 15 s")
 
 
 def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
@@ -1022,6 +1026,17 @@ def report(c: Collector, detail: bool = False) -> dict:
     for key, v in sorted(k.items()):  # issue et origine des grosses occasions (ticket v2-collectif/28c)
         if key.startswith(("grosses occasions, issue : ", "grosses occasions, origine : ")):
             out[f"{key} (part)"] = v / max(1, k["grosses occasions"])
+    for key, v in sorted(k.items()):  # transitions (ticket v2-realisme/10n) : comptes par match
+        if key.startswith(TRANSITION_COUNTS):
+            out[f"{key}, par match"] = v / n
+    traced = sum(v for key, v in k.items() if key.startswith("buts, origine : "))  # origine des buts (19e, 10n)
+    out["buts dont l'origine est relevée, par match"] = traced / n
+    out["buts après un ballon gagné, par match"] = (k["buts, origine : " + RECUPERATION] + k["buts, origine : " + ERREUR]) / n
+    for family in ORIGIN_FAMILIES:
+        out[f"buts, origine : {family} (part)"] = k["buts, origine : " + family] / max(1, traced)
+    delays = c.stats.get("buts après un ballon gagné : délai origine-but (s)")
+    out["buts après un ballon gagné : délai origine-but médian (s)"] = (
+        statistics.median(delays.values) if delays and delays.values else None)
     in_situation = sum(v for key, v in k.items() if key.startswith("temps en "))
     for key, v in sorted(k.items()):
         if key.startswith("temps en "):

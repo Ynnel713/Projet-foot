@@ -36,10 +36,12 @@ from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_pro
 from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
 from v2engine.shooting import (base_chance, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
                                shooting_note)
-from v2engine.situation import POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE, SituationTracker
+from v2engine.situation import (POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE, TRANSITION_WINDOW_S,
+                                SituationTracker)
 from v2engine.match import RELANCE_LONGUE
 from v2engine.trace import BUT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
+from scripts.v2_chain import ERREUR, RECUPERATION, goal_origin, goals as goal_events
 from scripts.v2_tranches import MinuteProfile
 
 KMH = 1.0 / 3.6
@@ -71,6 +73,22 @@ ON_THE_LINE_M, NEAR_THE_LINE_M = 2.0, 5.0  # appel dans le dos ; jeu sur la lign
 TRANSITION_LOSS_S = 5.0
 COUNTER_WINDOW_S = 15.0
 RETREAT_SPEED_MPS, RETREAT_WINDOW_S = 1.0, 10.0
+# Transitions (ticket v2-realisme/10n, lot L03 ; seuils de mesure proposés par Claude, retenus par délégation du
+# propriétaire, 04/12/2026 ; docs/INDICATEURS_V2.md, section 95). Contre-pressing : après une perte dans le jeu, un
+# joueur de champ de l'équipe qui perd passe à PRESS_RADIUS_M ou moins du ballon dans la première seconde ; il prend fin
+# à la récupération, quand plus personne n'est à cette distance depuis 1 s (fin de la pression : abandon ou repli, que
+# le banc ne distingue pas), à un arrêt du jeu ou au bout de la fenêtre de transition du moteur (8 s).
+COUNTER_PRESS_START_S = 1.0
+COUNTER_PRESS_RELEASE_S = 1.0
+COUNTER_PRESS_FAST_S = 5.0
+PROJECTION_MARKS_S = (0.0, 3.0, 6.0)  # joueurs projetés au-delà du ballon après une récupération
+
+
+def counter_attack(loss_s: float, event_s: float) -> bool:
+    """Action de contre-attaque (ticket v2-realisme/10n, définition partagée avec `v2-mise-en-scene/01b` et le ticket
+    `41`) : l'événement (tir, grosse occasion, but) de l'équipe qui a récupéré le ballon a lieu `COUNTER_WINDOW_S` ou
+    moins après la perte adverse. Le banc vérifie en plus qu'aucun arrêt de jeu ni aucune autre perte n'est survenu."""
+    return 0.0 <= event_s - loss_s <= COUNTER_WINDOW_S
 # Repli (ticket v2-collectif/10) : vitesse vers son but, 1,5 s après la perte, des joueurs qui étaient devant le ballon
 CHOICE_AFTER_S = 1.5
 RECOVERY_CLASSES = ((5.0, "0-5 s"), (12.0, "5-12 s"), (15.0, "12-15 s"), (math.inf, "plus de 15 s"))
@@ -616,6 +634,15 @@ class Collector:
         self.length_out: dict[str, list[float]] = defaultdict(list)  # longueur sans ballon, par équipe
         self.loss_open: dict[str, float] = {}  # équipe qui a perdu -> instant de la perte
         self.retreat: list[dict] = []
+        # transitions (ticket v2-realisme/10n) : équipe du dernier porteur depuis la dernière remise en jeu ; pertes dans
+        # le jeu du match (instant, équipe qui perd, tiers de la perte vu de cette équipe) ; arrêts de jeu ; contre-pressing
+        # en cours ; récupération suivie pour les joueurs projetés
+        self.live_owner: str | None = None
+        self.live_holder: str | None = None  # dernier porteur depuis la dernière remise en jeu (joueur dépossédé, A1)
+        self.loss_log: list[tuple[float, str, str]] = []
+        self.breaks: list[float] = []
+        self.counter_press: dict | None = None
+        self.projection: dict | None = None
         self.runs: dict[str, _Run] = {}
         self.last_call_role: dict[str, str] = {}  # dernier rôle APPEL / TENIR du joueur (ticket 02g)
         self.role_switches: Counter = Counter()  # passages APPEL <-> TENIR, par joueur
@@ -716,6 +743,7 @@ class Collector:
         if last is not None and last[1] == shooter.team and now_s - last[0] <= COUNTER_WINDOW_S:
             camp = "camp adverse" if progress(shooter.team, last[3].x) > PITCH_LENGTH_M / 2.0 else "propre camp"
             self.count["tirs de contre, récupération " + camp] += 1
+        self._conceded_after_loss("tirs", shooter.team, now_s)  # ticket v2-realisme/10n
         # ticket v2-realisme/31e : tir de l'équipe qui vient de subir un centre, dans les 15 s
         crossed = self.last_cross.get("away" if shooter.team == "home" else "home")
         self.count["tirs encaissés dans les 15 s après un centre"] += (
@@ -1357,6 +1385,11 @@ class Collector:
         ballon libre, passe visant un coéquipier) est compté à part. Un but contre son camp n'est pas un but personnel
         (réserve A3)."""
         self._keeper_long_balls(events)
+        for goal in goal_events(events):  # origine des buts (ticket 19e), relevée dans la série (ticket v2-realisme/10n)
+            origin = goal_origin(events, goal)
+            self.count["buts, origine : " + origin.family] += 1
+            if origin.family in (RECUPERATION, ERREUR) and origin.delay_s is not None:
+                self.stats["buts après un ballon gagné : délai origine-but (s)"].add(origin.delay_s)
         for event in events:
             if event.kind == DUEL_EPAULE:  # duel d'épaule à la course (ticket v2-realisme/11c)
                 self.count["duels d'épaule"] += 1
@@ -1579,6 +1612,7 @@ class Collector:
         self.count["grosses occasions : danger au pic (somme)"] += event.danger
         self.count["grosses occasions, issue : " + event.outcome] += 1
         self.count["grosses occasions, origine : " + event.origin] += 1
+        self._conceded_after_loss("grosses occasions", event.team, event.peak_minute * 60.0)  # ticket v2-realisme/10n
 
     def on_foul(self, event) -> None:
         """Faute (ticket v2-collectif/30) ; `event` : `v2engine.trace.FoulEvent`."""
@@ -1640,6 +1674,7 @@ class Collector:
             self._runs(now_s, players, ball)
         self._retreat(now_s, players, ball)
         self._pressing(now_s, players, ball, by_name, dt)
+        self._transitions(now_s, players, ball, by_name, scoring_team)
         if now_s - self.last_sample >= self.every - 1e-9:
             self.last_sample = now_s
             self._geometry(now_s, players, ball, by_name)
@@ -1907,6 +1942,123 @@ class Collector:
             self.count[f"profil {level} : temps de pressing (s)"] += dt
             self.stats[f"profil {level} : distance presseur-porteur (m)"].add(presser.position.distance_to(holder.position))
 
+    # --- transitions (ticket v2-realisme/10n) ---
+    def _transitions(self, now_s, players, ball, by_name, scoring_team) -> None:
+        """Pertes dans le jeu (le porteur change d'équipe sans arrêt de jeu entre les deux, nouveau porteur hors gardien,
+        comme `bloc._track_losses` et le contre-pressing du moteur), contre-pressing, joueurs projetés après la
+        récupération, buts concédés dans les 15 s d'une perte."""
+        if scoring_team is not None:
+            self._conceded_after_loss("buts", scoring_team, now_s)
+        if scoring_team is not None or getattr(ball, "restart", None) is not None:
+            if self.live_owner is not None or self.counter_press is not None:
+                self.breaks.append(now_s)
+            self._end_counter_press(now_s, "arrêt du jeu")
+            self.live_owner = self.live_holder = self.projection = None
+            return
+        holder = by_name.get(ball.holder) if ball.holder else None
+        if holder is not None and holder.team != self.live_owner:
+            if self.counter_press is not None and self.counter_press["team"] == holder.team:
+                self._end_counter_press(now_s, "récupération")
+            if self.live_owner is not None and holder.poste != "GK":
+                lost = self.live_owner
+                where = zone(lost, ball.position.x)
+                self.loss_log.append((now_s, lost, where))
+                self.count[f"pertes dans le jeu, perte dans son {where}"] += 1
+                # réserve A1 de l'expert : le joueur dépossédé (dernier porteur) est noté, pour la variante collective
+                self.counter_press = {"team": lost, "t0": now_s, "zone": where, "pressed": None, "last": None,
+                                      "loser": self.live_holder, "others": False}
+                self.projection = {"team": holder.team, "t0": now_s, "done": set()}
+            else:  # prise du gardien : ni perte ni récupération suivies
+                self._end_counter_press(now_s, "prise du gardien")
+                self.projection = None
+            self.live_owner = holder.team
+        if holder is not None:
+            self.live_holder = holder.name
+        self._follow_counter_press(now_s, players, ball, holder)
+        self._follow_projection(now_s, players, ball)
+
+    def _follow_counter_press(self, now_s, players, ball, holder) -> None:
+        cp = self.counter_press
+        if cp is None:
+            return
+        elapsed = now_s - cp["t0"]
+        if elapsed > TRANSITION_WINDOW_S:  # fin datée au bout de la fenêtre (réserve A4 de l'expert)
+            self._end_counter_press(cp["t0"] + TRANSITION_WINDOW_S, "fin de la transition")
+            return
+        point = holder.position if holder is not None else ball.position
+        near = [p for p in outfield(players, cp["team"]) if p.position.distance_to(point) <= PRESS_RADIUS_M]
+        if near:
+            cp["last"] = now_s
+            if cp["pressed"] is None:
+                cp["pressed"] = now_s
+            if elapsed <= COUNTER_PRESS_START_S + 1e-9 and any(p.name != cp["loser"] for p in near):
+                cp["others"] = True  # un autre que le joueur dépossédé presse dans la première seconde (A1)
+        if cp["pressed"] is None:
+            if elapsed > COUNTER_PRESS_START_S:
+                self._end_counter_press(now_s, "sans pression")
+        elif now_s - cp["last"] >= COUNTER_PRESS_RELEASE_S - 1e-9:
+            self._end_counter_press(cp["last"], "fin de la pression")
+
+    def _end_counter_press(self, end_s: float, cause: str) -> None:
+        """Clôt le contre-pressing en cours : durée depuis la perte, cause de fin, récupération en moins de 5 s."""
+        cp, self.counter_press = self.counter_press, None
+        if cp is None:
+            return
+        if cp["pressed"] is None:
+            self.count["pertes dans le jeu sans contre-pressing"] += 1
+            return
+        duration = end_s - cp["t0"]
+        fast = 1.0 if cause == "récupération" and duration < COUNTER_PRESS_FAST_S else 0.0
+        self.count["contre-pressings"] += 1
+        self.count["contre-pressings, fin : " + cause] += 1
+        self.stats["contre-pressing : durée (s)"].add(duration)
+        self.stats["contre-pressing : durée (s), fin : " + cause].add(duration)
+        self.stats["contre-pressing : récupération en moins de 5 s (part)"].add(fast)
+        self.stats[f"contre-pressing : récupération en moins de 5 s (part), perte dans son {cp['zone']}"].add(fast)
+        # variante collective (réserve A1 de l'expert) : un autre que le joueur dépossédé presse dans la première seconde
+        self.stats["contre-pressing : collectif (part)"].add(1.0 if cp["others"] else 0.0)
+        if cp["others"]:
+            self.count["contre-pressings collectifs"] += 1
+            self.stats["contre-pressing collectif : durée (s)"].add(duration)
+            self.stats["contre-pressing collectif : récupération en moins de 5 s (part)"].add(fast)
+
+    def _follow_projection(self, now_s, players, ball) -> None:
+        """Joueurs de champ de l'équipe qui vient de récupérer, au-delà du ballon (plus près du but adverse) à 0, 3 et 6 s,
+        tant qu'elle garde le ballon sans arrêt de jeu."""
+        ep = self.projection
+        if ep is None:
+            return
+        if self.live_owner != ep["team"]:
+            self.projection = None
+            return
+        elapsed = now_s - ep["t0"]
+        ball_p = progress(ep["team"], ball.position.x)
+        for mark in PROJECTION_MARKS_S:
+            if mark not in ep["done"] and elapsed >= mark - 1e-9:
+                ep["done"].add(mark)
+                # réserve A2 de l'expert : échantillon conditionnel (possession encore en cours), effectif publié
+                self.count[f"joueurs projetés : récupérations suivies à {mark:g} s"] += 1
+                ahead = sum(1 for p in outfield(players, ep["team"]) if progress(ep["team"], p.position.x) > ball_p)
+                self.stats[f"joueurs projetés au-delà du ballon {mark:g} s après une récupération"].add(ahead)
+        if len(ep["done"]) == len(PROJECTION_MARKS_S):
+            self.projection = None
+
+    def _after_loss(self, team: str, at_s: float) -> str | None:
+        """Tiers de la perte adverse dont `team` profite à `at_s` (contre-attaque, `counter_attack`) : la dernière perte
+        dans le jeu avant `at_s` est celle de l'adversaire, sans arrêt de jeu depuis. None sinon."""
+        last = next((loss for loss in reversed(self.loss_log) if loss[0] <= at_s), None)
+        if last is None or last[1] == team or not counter_attack(last[0], at_s):
+            return None
+        if any(last[0] < b < at_s for b in self.breaks):
+            return None
+        return last[2]
+
+    def _conceded_after_loss(self, kind: str, team: str, at_s: float) -> None:
+        where = self._after_loss(team, at_s)
+        if where is not None:
+            self.count[f"{kind} de l'adversaire dans les 15 s d'une perte"] += 1
+            self.count[f"{kind} de l'adversaire dans les 15 s d'une perte, perte dans son {where}"] += 1
+
     def _place(self, team: str, own: Sequence[PlayerState], phase: str) -> None:
         """Place de chaque joueur de champ, vue de son propre but : profondeur (m depuis sa ligne de but) et côté (m depuis
         l'axe, négatif = gauche de l'équipe, positif = droite) ; et, pour les postes latéraux, part du temps passée du côté
@@ -2101,6 +2253,7 @@ class Collector:
 
     def end_match(self) -> None:
         self._close_pass_calibration(lost=False, received=False)  # dernière passe sans contact (ticket v2-realisme/18g)
+        self._end_counter_press(self.now, "fin du match")  # contre-pressing ouvert au coup de sifflet (réserve A4, 10n)
         self.matches += 1
         for name, d in self.dist.items():
             if self.poste.get(name) != "GK":

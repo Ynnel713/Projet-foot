@@ -87,6 +87,21 @@ def test_the_block_slides_toward_the_ball_side_and_the_far_side_tucks_in() -> No
     assert all(slide_offset(x, 0.0) == 0.0 for x in (-20.0, 0.0, 20.0))
 
 
+def test_the_block_tightens_at_the_loss_and_hands_over_to_set_defence_without_a_jump() -> None:
+    # ticket 10m2 (lot L03) : à la perte (transition défensive), la place de référence est déjà la forme sans ballon avec
+    # le coulissement du 10e ; au passage en défense placée, elle ne saute pas (même place, moins de 2 m d'écart)
+    from v2engine.situation import TRANSITION_DEFENSIVE
+    bloc = Bloc.from_players(TEAM)
+    for ball in (CENTER_BALL, Vec2(60.0, 60.0), Vec2(40.0, 8.0)):
+        with_ball = _dims(bloc, ball, POSSESSION_INSTALLEE)
+        at_loss = _dims(bloc, ball, TRANSITION_DEFENSIVE)
+        assert at_loss[1] < with_ball[1] - 4.0  # plus étroit que la forme avec ballon (46 m visés contre 40)
+        for p in TEAM:
+            if p.poste != "GK":
+                jump = bloc.reference(p, ball, TRANSITION_DEFENSIVE).distance_to(bloc.reference(p, ball, DEFENSE_PLACEE))
+                assert jump < 2.0
+
+
 def test_the_far_side_tightens_but_stays_occupied() -> None:
     bloc = Bloc.from_players(TEAM)
     ys = [bloc.reference(p, Vec2(52.5, 0.0), DEFENSE_PLACEE).y for p in TEAM if p.poste != "GK"]
