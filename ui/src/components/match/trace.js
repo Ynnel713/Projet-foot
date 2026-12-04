@@ -1,5 +1,5 @@
 import dims from "../../utils/pitchGeometry.json";
-import { clock, halfStart } from "../../utils/matchClock";
+import { clock, halfStart, runningClock } from "../../utils/matchClock";
 import { goalBall } from "../../utils/v2GoalBall";
 import { ballFromTrack, displayBall, playersBetween } from "../../utils/v2Spline";
 
@@ -8,7 +8,7 @@ export const L = dims.pitch_length_m;
 export const W = dims.pitch_width_m;
 // Début de la 2e période et minute affichée : `utils/matchClock.js` (déplacés tels quels par le ticket
 // v2-ecran-match/08, pour être testés sous node), ré-exportés ici pour les composants.
-export { clock, halfStart };
+export { clock, halfStart, runningClock };
 
 // Position à `seconds` de match, interpolée entre les deux ticks enregistrés qui l'encadrent. Les joueurs gardent
 // le même ordre d'un tick à l'autre (liste construite une fois côté moteur). Ticket v2-correctifs-ecran/04b : courbe

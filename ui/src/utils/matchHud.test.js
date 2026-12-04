@@ -1,7 +1,7 @@
 // HUD de l'écran Match (ticket v2-ecran-match/08) : `node --test` (script `npm test`).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clock } from "./matchClock.js";
+import { clock, runningClock } from "./matchClock.js";
 import { BADGES, matchBadge, revealedScore, revealedScorers, scorerText, hudName, goalBannerText } from "./matchHud.js";
 
 // Trace réduite : 2e période donnée par le moteur à la minute 48, 3 et 4 minutes annoncées.
@@ -17,6 +17,19 @@ test("minute affichée : libellés de clock() inchangés (déplacement seul)", (
   assert.deepEqual(clock(trace, 67.2), { second: true, label: "64'", announced: null });
   assert.deepEqual(clock(trace, 93), { second: true, label: "90+1'", announced: 4 });
   assert.deepEqual(clock(trace, 96.9), { second: true, label: "90+4'", announced: 4 });
+});
+
+test("horloge du HUD à la seconde : minutes et secondes, temps additionnel compris", () => {
+  assert.equal(runningClock(trace, 0), "00:00");
+  assert.equal(runningClock(trace, 5 + 7 / 60), "05:07");
+  assert.equal(runningClock(trace, 12.7), "12:42");
+  assert.equal(runningClock(trace, 44.99), "44:59");
+  assert.equal(runningClock(trace, 45), "45+0:00");
+  assert.equal(runningClock(trace, 46.5), "45+1:30");
+  assert.equal(runningClock(trace, 48), "45:00"); // début de la 2e période selon le moteur
+  assert.equal(runningClock(trace, 67.2), "64:12");
+  assert.equal(runningClock(trace, 96 + 7 / 60), "90+3:07");
+  assert.equal(runningClock({ second_half_start_minute: null }, 46), "45+1:00"); // en direct, 2e période inconnue
 });
 
 test("en direct, 2e période encore inconnue : on reste en 1re période, temps additionnel compris", () => {

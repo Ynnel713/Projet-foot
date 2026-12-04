@@ -68,7 +68,7 @@ export default function MatchHud({ trace, score, scorers, time, badge, offside, 
             data-zone="minute"
             className="font-display font-semibold tabular-nums text-white text-[24px] leading-none max-[959.98px]:text-[18px] [@media(max-height:499.98px)]:text-[18px]"
           >
-            {time.label}
+            {time.running ?? time.label}
           </span>
           {time.announced != null && <span className="text-data text-gray-400 tabular-nums">(+{time.announced})</span>}
           <span className="text-caption text-gray-400">{time.second ? "2e" : "1re"} période</span>

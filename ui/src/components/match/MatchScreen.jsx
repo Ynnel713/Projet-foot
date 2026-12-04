@@ -9,7 +9,7 @@ import MomentumTimeline from "./MomentumTimeline";
 import V2Pitch from "./V2Pitch";
 import { teamColors, teamColorVars } from "../../utils/teamColors";
 import { goalsByPlayer, lineupDensity } from "../../utils/lineupCards";
-import { L, clock, halfStart, interpolatedTick, rotated } from "./trace";
+import { L, clock, halfStart, interpolatedTick, rotated, runningClock } from "./trace";
 import { goalBannerText, matchBadge, revealedScore, revealedScorers } from "../../utils/matchHud";
 import { netWave } from "../../utils/v2NetWave";
 import { ballMotion, ballSpeed, trailLength } from "../../utils/v2BallLook";
@@ -117,7 +117,7 @@ export default function MatchScreen({ playback, lineups, selected, onSelect, onB
   const tick = interpolatedTick(trace, seconds);
   // Changement de camp à la mi-temps : le moteur garde « domicile attaque vers x croissant » tout le match (terrain
   // symétrique, rien n'y dépend du côté) ; l'écran tourne la scène d'un demi-tour en 2e période.
-  const time = clock(trace, tick.minute);
+  const time = { ...clock(trace, tick.minute), running: runningClock(trace, tick.minute) }; // HUD à la seconde
   const secondHalf = time.second;
   const view = secondHalf ? rotated(tick) : tick;
   // aspect du ballon (ticket v2-ecran-match/21a) : mouvement lu dans la piste (repère du moteur), direction retournée
