@@ -12,9 +12,9 @@
 
 **Attributs :** aucun (mesure).
 
-**Blocked by:** `10j` ; `08g`, `09k`, `10o`, `10l` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien (écarts signalés en tickets séparés).
+**Blocked by:** `10j` ; `08g`, `09k`, `10o`, `10l` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien (écarts signalés en tickets séparés). → lots : `L53`, `L20`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L54` (04/12/2026, `.scratch/v2-realisme/issues/L54-validation-de-la-defense.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

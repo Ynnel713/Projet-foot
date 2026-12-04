@@ -6,11 +6,11 @@
 
 **Attributs :** Technique (amortit), Finishing ou Long Shots inchangés.
 
-**Blocked by:** 34b, `v2-hauteur-ballon/02a`.
+**Blocked by:** 34b, `v2-hauteur-ballon/02a`. → lots : `L30`
 
 **Bloque :** 10a.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L31` (04/12/2026, `.scratch/v2-collectif/issues/L31-volee-et-difficulte-de-passe-selon-l-arrivee.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Hors de ce ticket :** pied fort et pied faible (`v2-attributs-restants/04a`, qui s'applique ensuite à chacun de ces gestes) ; choix du geste (placée, enroulée, `v2-attributs-restants/10a`).
 

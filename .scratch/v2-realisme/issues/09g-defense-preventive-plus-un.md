@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** complète `v2-collectif/06` et `10` (livrés, non modifiés).
 
-**Blocked by:** 02f (Tenir sa position en possession); 09f (Un attaquant reste haut quand l'équipe défend).
+**Blocked by:** 02f (Tenir sa position en possession); 09f (Un attaquant reste haut quand l'équipe défend). → lots : `L01`
 
-**Bloque :** 09h, 13c, 13d.
+**Bloque :** 09h, 13c, 13d. → lots : `L09`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L06` (04/12/2026, `.scratch/v2-realisme/issues/L06-defense-preventive-appels-en-arc-validation-de-l-occupation.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

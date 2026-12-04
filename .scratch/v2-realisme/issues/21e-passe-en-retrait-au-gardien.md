@@ -8,11 +8,11 @@
 
 **Attributs :** aucun nouveau (First Touch, Composure du gardien déjà lus par le contrôle).
 
-**Blocked by:** 16h ; `v2-attributs-restants/03c` (relances) ou `v2-collectif/32a` (passe en retrait), le premier livré des deux.
+**Blocked by:** 16h ; `v2-attributs-restants/03c` (relances) ou `v2-collectif/32a` (passe en retrait), le premier livré des deux. → lots : `L40`
 
 **Bloque :** rien.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L63` (04/12/2026, `.scratch/v2-realisme/issues/L63-coup-franc-indirect-et-passe-en-retrait-au-gardien.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

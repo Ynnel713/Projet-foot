@@ -12,7 +12,7 @@
 
 **Bloque :** rien.
 
-**Status:** à faire (cadrage : diagnostic d'abord ; leçon du 11j, refaire le diagnostic sur le moteur courant avant de coder)
+**Status:** fusionné dans `L44` (04/12/2026, `.scratch/v2-collectif/issues/L44-pressing-et-solutions-de-passe-contacts-entre-coequipiers.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (cadrage : diagnostic d'abord ; leçon du 11j, refaire le diagnostic sur le moteur courant avant de coder)
 
 ## Estimation
 

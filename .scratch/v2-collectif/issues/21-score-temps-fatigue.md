@@ -4,9 +4,9 @@
 
 **Attributs :** Determination, Leadership (indirect), Stamina, Concentration.
 
-**Blocked by:** 04, 12 ; `v2-realisme/20b` (ajouté le 10/11/2026, audit de la roadmap).
+**Blocked by:** 04, 12 ; `v2-realisme/20b` (ajouté le 10/11/2026, audit de la roadmap). → lots : `L70`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L73` (04/12/2026, `.scratch/v2-collectif/issues/L73-limites-connues-et-adaptation-au-score.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** Determination et Leadership étaient prévus en phase 10 : ce ticket en avance la partie collective. L'adaptation au score doit être exposée comme des paramètres (minute de début, amplitude) que `.scratch/v2-coach-et-gestion-de-match/issues/02-gestion-du-score-selon-le-coach.md` module par le style du coach, sans seconde mécanique.
 

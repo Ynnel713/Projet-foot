@@ -8,9 +8,9 @@
 
 **Attributs :** Heading (précision et puissance du geste, rôle nouveau).
 
-**Blocked by:** `15c1`. **Bloque :** `15c3`, `15c4`, `15d`.
+**Blocked by:** `15c1`. **Bloque :** `15c3`, `15c4`, `15d`. → lots : `L56`, `L57`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L55` (04/12/2026, `.scratch/v2-realisme/issues/L55-physique-de-la-tete-et-remise-de-la-tete.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

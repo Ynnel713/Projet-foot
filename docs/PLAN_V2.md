@@ -2,6 +2,137 @@
 
 > PRD source : `docs/PRD_PRODUIT.md` (US-27 à 29) · TRD source : `docs/TRD_V2.md` (D-V01 à D-V11). Premier jalon uniquement : un seul match isolé, jouable de bout en bout (score inclus) avant branchement aux compétitions existantes.
 
+## Révision de la feuille de route (04/12/2026, décision du propriétaire : « GO »)
+
+Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/revision-feuille-de-route.md`). Chaque lot a son fichier `.scratch/<chantier>/issues/<code>-*.md` ; les anciens tickets restent en place, au statut « fusionné dans `<lot>` (04/12/2026) », et leurs « Blocked by » / « Bloque » renvoient aux lots. Règles : une série avant/après par changement de comportement du moteur, mesures et outils regroupés librement, 300 à 400 lignes de code moteur au plus par lot, ordre du propriétaire conservé (`13a`, `09f`, puis `10m1` : `L01` puis `L02`), fichiers protégés inchangés. Mis de côté : `v2-realisme/52b` et `v2-coach-et-gestion-de-match/06` abandonnés, `v2-realisme/10d2` et `v2-attributs-restants/06` déclassés, `v2-realisme/15a2` clos. Liens entre lots complets après la revue de clôture : `L80` attend tous les lots `L01` à `L79` (tout ce qui change le jeu passe avant la calibration, 22/11/2026), chaque lot d'après la calibration attend `L82` ; `L06` attend `L23`. Seuil de découpage relevé de 2 h à 4 h (`CLAUDE.md`). Document des tickets restants : `docs/agents/tickets-restants-2026-12-04.pdf`.
+
+**Moteur avant la calibration**
+
+| Lot | Titre | Tickets fusionnés | Estimation | Attend |
+|---|---|---|---|---|
+| [`L01`](../.scratch/v2-realisme/issues/L01-consignes-d-equipe-et-attaquant-de-pointe.md) | Consignes d'équipe et attaquant de pointe | `R/13a`, `R/09f` | 3 h 05 | — |
+| [`L02`](../.scratch/v2-realisme/issues/L02-repli-a-la-perte-et-coulissement.md) | Repli à la perte et coulissement | `R/10m1`, `R/10e` | 3 h 30 | `L01` |
+| [`L03`](../.scratch/v2-realisme/issues/L03-resserrement-a-la-perte-et-validation-des-transitions.md) | Resserrement à la perte et validation des transitions | `R/10m2`, `R/10n` | 2 h 25 | `L02` |
+| [`L04`](../.scratch/v2-realisme/issues/L04-couloirs-et-largeur-en-possession.md) | Couloirs et largeur en possession | `R/09a`, `R/09b` | 3 h 10 | — |
+| [`L05`](../.scratch/v2-realisme/issues/L05-demi-espaces-et-formations-asymetriques.md) | Demi-espaces et formations asymétriques | `R/09c`, `R/09d` | 2 h 50 | `L04` |
+| [`L06`](../.scratch/v2-realisme/issues/L06-defense-preventive-appels-en-arc-validation-de-l-occupation.md) | Défense préventive, appels en arc, validation de l'occupation | `R/09g`, `R/09i`, `R/09h` | 4 h 20 | `L01`, `L04`, `L05`, `L23` |
+| [`L07`](../.scratch/v2-realisme/issues/L07-arbitrage-des-styles-et-roles-coherents.md) | Arbitrage des styles et rôles cohérents | `R/13j`, `R/13h` | 3 h 20 | `L01` |
+| [`L08`](../.scratch/v2-realisme/issues/L08-style-pressing-et-bloc-selon-l-energie.md) | Style pressing et bloc selon l'énergie | `R/13b`, `R/20e` | 3 h 40 | `L01`, `L07` |
+| [`L09`](../.scratch/v2-realisme/issues/L09-styles-defensif-et-offensif.md) | Styles défensif et offensif | `R/13c`, `R/13d` | 3 h 45 | `L01`, `L06`, `L07` |
+| [`L10`](../.scratch/v2-realisme/issues/L10-style-contre-attaque-et-consigne-de-largeur.md) | Style contre-attaque et consigne de largeur | `R/13e`, `R/13g` | 3 h 05 | `L01`, `L04`, `L07` |
+| [`L11`](../.scratch/v2-collectif/issues/L11-tempo-lecture-du-pressing-et-tempo-du-porteur.md) | Tempo : lecture du pressing et tempo du porteur | `C/15b3`, `R/34` | 4 h 25 | — |
+| [`L12`](../.scratch/v2-realisme/issues/L12-style-possession-et-note-du-coach.md) | Style possession et note du coach | `R/13f`, `R/13k` | 3 h 50 | `L01`, `L07`, `L08`, `L09`, `L10`, `L11` |
+| [`L13`](../.scratch/v2-realisme/issues/L13-validation-des-styles.md) | Validation des styles | `R/13l`, `R/13i` | 3 h 05 | `L07`, `L08`, `L09`, `L10`, `L12` |
+| [`L14`](../.scratch/v2-attributs-contextes/issues/L14-attributs-en-contexte-normes-et-flair.md) | Attributs en contexte : normes et Flair | `AC/07`, `AC/05` | 3 h 05 | — |
+| [`L15`](../.scratch/v2-attributs-contextes/issues/L15-attributs-en-contexte-positioning-et-balance.md) | Attributs en contexte : Positioning et Balance | `AC/04b`, `AC/06` | 4 h 05 | — |
+| [`L16`](../.scratch/v2-attributs-contextes/issues/L16-solde-de-la-liste-de-transition-partie-1.md) | Solde de la liste de transition, partie 1 | `AC/08` | 6 h 30 | `L14` |
+| [`L17`](../.scratch/v2-realisme/issues/L17-ballon-au-pied-du-porteur.md) | Ballon au pied du porteur | `R/04e`, `R/04f` | 4 h | — |
+| [`L18`](../.scratch/v2-realisme/issues/L18-contournement-et-defenseur-face-au-dribble.md) | Contournement et défenseur face au dribble | `R/04g`, `R/04r` | 3 h 45 | — |
+| [`L19`](../.scratch/v2-realisme/issues/L19-crochet-et-tacle-glisse.md) | Crochet et tacle glissé | `R/04h`, `R/04j` | 3 h 40 | `L18` |
+| [`L20`](../.scratch/v2-realisme/issues/L20-marquage-dos-au-but-et-cadrage-en-un-contre-un.md) | Marquage dos au but et cadrage en un contre un | `R/10l`, `R/10o` | 3 h 45 | `L18` |
+| [`L21`](../.scratch/v2-realisme/issues/L21-protection-du-ballon-et-pression-cumulee.md) | Protection du ballon et pression cumulée | `R/04i`, `R/04p` | 3 h 35 | `L17`, `L20` |
+| [`L22`](../.scratch/v2-realisme/issues/L22-chasseur-de-ballon-libre-et-tacle-gagne.md) | Chasseur de ballon libre et tacle gagné | `R/11l`, `R/11u` | 3 h | `L19` |
+| [`L23`](../.scratch/v2-realisme/issues/L23-ballon-dispute-au-sol-et-plafond-d-engagement.md) | Ballon disputé au sol et plafond d'engagement | `R/11t`, `R/28b` | 4 h 05 | `L22` |
+| [`L24`](../.scratch/v2-realisme/issues/L24-se-retourner-au-contact-et-jeu-dos-au-but.md) | Se retourner au contact et jeu dos au but | `R/04o`, `R/04s` | 4 h | `L18`, `L20`, `L21`, `L22` |
+| [`L25`](../.scratch/v2-realisme/issues/L25-feinte-et-changement-de-rythme.md) | Feinte et changement de rythme | `R/04k`, `R/04l` | 4 h | `L18`, `L19` |
+| [`L26`](../.scratch/v2-realisme/issues/L26-ballon-echappe-et-validation-des-duels.md) | Ballon échappé et validation des duels | `R/11n`, `R/04q` | 3 h 25 | `L20`, `L21`, `L22`, `L23`, `L24` |
+| [`L27`](../.scratch/v2-realisme/issues/L27-controle-imparfait-et-controle-oriente.md) | Contrôle imparfait et contrôle orienté | `R/26a`, `R/36` | 3 h 40 | `L17` |
+| [`L28`](../.scratch/v2-realisme/issues/L28-controle-aerien-et-prise-de-balle-en-course.md) | Contrôle aérien et prise de balle en course | `R/37`, `R/38` | 3 h 35 | `L17`, `L27` |
+| [`L29`](../.scratch/v2-realisme/issues/L29-physique-du-ballon-effet-rotation-validation.md) | Physique du ballon : effet, rotation, validation | `R/14b`, `R/14c`, `R/14d` | 4 h 20 | — |
+| [`L30`](../.scratch/v2-collectif/issues/L30-tir-de-premiere-intention-et-arrivee-du-ballon.md) | Tir de première intention et arrivée du ballon | `C/34a`, `C/34b` | 3 h 40 | — |
+| [`L31`](../.scratch/v2-collectif/issues/L31-volee-et-difficulte-de-passe-selon-l-arrivee.md) | Volée et difficulté de passe selon l'arrivée | `C/34d`, `C/36a` | 3 h 40 | `L27`, `L30` |
+| [`L32`](../.scratch/v2-collectif/issues/L32-puissance-de-frappe-et-course-du-tireur.md) | Puissance de frappe et course du tireur | `C/35a`, `C/34c` | 3 h 40 | `L30` |
+| [`L33`](../.scratch/v2-collectif/issues/L33-hauteur-visee-poteaux-et-barre.md) | Hauteur visée, poteaux et barre | `C/35d`, `C/35c` | 3 h 40 | — |
+| [`L34`](../.scratch/v2-realisme/issues/L34-tir-au-dessus-et-ballon-devie.md) | Tir au-dessus et ballon dévié | `R/05f`, `R/05i` | 3 h 40 | — |
+| [`L35`](../.scratch/v2-realisme/issues/L35-gardien-ballon-libre-et-placement-fin.md) | Gardien : ballon libre et placement fin | `R/03m`, `R/03n` | 3 h 35 | — |
+| [`L36`](../.scratch/v2-realisme/issues/L36-gardien-contre-pied-et-tir-masque.md) | Gardien : contre-pied et tir masqué | `R/03l`, `R/05k` | 3 h 55 | `L25`, `L29`, `L34` |
+| [`L37`](../.scratch/v2-attributs-restants/issues/L37-gardien-portee-du-plongeon-et-garde-fous.md) | Gardien : portée du plongeon et garde-fous | `AR/03d`, `R/32` | 3 h 20 | — |
+| [`L38`](../.scratch/v2-realisme/issues/L38-erreur-d-execution-continue-de-la-passe.md) | Erreur d'exécution continue de la passe | `R/23a` | 3 h 30 | — |
+| [`L39`](../.scratch/v2-realisme/issues/L39-centres-erreur-continue-et-variete.md) | Centres : erreur continue et variété | `R/23b`, `AR/11` | 3 h 25 | `L38` |
+| [`L40`](../.scratch/v2-collectif/issues/L40-passes-en-retrait-en-profondeur-et-lobees.md) | Passes en retrait, en profondeur et lobées | `C/32a`, `C/32b` | 3 h 40 | `L38` |
+| [`L41`](../.scratch/v2-realisme/issues/L41-lignes-de-passe-anticipees-et-validation-du-qi-foot.md) | Lignes de passe anticipées et validation du QI foot | `R/33`, `R/35` | 3 h 30 | `L11`, `L40` |
+| [`L42`](../.scratch/v2-realisme/issues/L42-joueur-libre-diagnostic-et-correction.md) | Joueur libre : diagnostic et correction | `R/30a`, `R/30b` | 4 h 25 | — |
+| [`L43`](../.scratch/v2-collectif/issues/L43-renversement-et-jeu-long-des-defenseurs.md) | Renversement et jeu long des défenseurs | `C/15d`, `C/15c` | 4 h 45 | `L04`, `L40`, `L42` |
+| [`L44`](../.scratch/v2-collectif/issues/L44-pressing-et-solutions-de-passe-contacts-entre-coequipiers.md) | Pressing et solutions de passe ; contacts entre coéquipiers | `C/27`, `R/11m` | 3 h 50 | — |
+| [`L45`](../.scratch/v2-realisme/issues/L45-espaces-candidats-et-soutien-en-angle.md) | Espaces candidats et soutien en angle | `R/25a`, `R/25c` | 3 h 50 | `L04` |
+| [`L46`](../.scratch/v2-realisme/issues/L46-decrochage-et-dezonage.md) | Décrochage et dézonage | `R/25d`, `R/25f` | 3 h 25 | `L04`, `L45` |
+| [`L47`](../.scratch/v2-realisme/issues/L47-fixer-un-defenseur-et-contre-appel.md) | Fixer un défenseur et contre-appel | `R/25e`, `R/25g` | 3 h 25 | `L06`, `L45` |
+| [`L48`](../.scratch/v2-realisme/issues/L48-dedoublement-et-passe-et-va.md) | Dédoublement et passe et va | `R/25i`, `R/31a` | 4 h 40 | `L04`, `L45` |
+| [`L49`](../.scratch/v2-realisme/issues/L49-validation-du-jeu-sans-ballon-et-des-combinaisons.md) | Validation du jeu sans ballon et des combinaisons | `R/25h`, `R/31b` | 2 h 55 | `L23`, `L31`, `L45`, `L46`, `L47`, `L48` |
+| [`L50`](../.scratch/v2-realisme/issues/L50-allure-continue-validation-de-la-physique-trajectoires-reell.md) | Allure continue, validation de la physique, trajectoires réelles | `R/29a`, `R/12g`, `R/27c` | 4 h 25 | `L49` |
+| [`L51`](../.scratch/v2-realisme/issues/L51-defense-centrale-sauts-de-place-et-profondeur-tenue.md) | Défense centrale : sauts de place et profondeur tenue | `R/10b3`, `R/10c2` | 3 h 20 | — |
+| [`L52`](../.scratch/v2-realisme/issues/L52-centre-en-retrait-et-trou-au-milieu.md) | Centre en retrait et trou au milieu | `R/10h`, `R/10i` | 3 h 10 | — |
+| [`L53`](../.scratch/v2-realisme/issues/L53-posture-du-defenseur-et-piege-du-hors-jeu.md) | Posture du défenseur et piège du hors-jeu | `R/08g`, `R/09k` | 3 h 30 | — |
+| [`L54`](../.scratch/v2-realisme/issues/L54-validation-de-la-defense.md) | Validation de la défense | `R/10j`, `R/40`, `R/41` | 4 h 45 | `L02`, `L20`, `L23`, `L51`, `L52`, `L53` |
+| [`L55`](../.scratch/v2-realisme/issues/L55-physique-de-la-tete-et-remise-de-la-tete.md) | Physique de la tête et remise de la tête | `R/15c2`, `R/15c4` | 3 h 40 | — |
+| [`L56`](../.scratch/v2-realisme/issues/L56-tete-au-but-et-tete-du-gardien.md) | Tête au but et tête du gardien | `R/15c3`, `R/15c1b` | 2 h 25 | `L55` |
+| [`L57`](../.scratch/v2-realisme/issues/L57-degagement-de-la-tete-et-seconds-ballons.md) | Dégagement de la tête et seconds ballons | `R/15d`, `R/15e` | 2 h 55 | `L22`, `L23`, `L55` |
+| [`L58`](../.scratch/v2-attributs-restants/issues/L58-gardien-dans-les-airs-et-validation-du-jeu-aerien.md) | Gardien dans les airs et validation du jeu aérien | `AR/03a`, `R/15f` | 2 h 55 | `L37`, `L39`, `L55`, `L56`, `L57` |
+| [`L59`](../.scratch/v2-realisme/issues/L59-tireurs-designes-et-touche-ordinaire.md) | Tireurs désignés et touche ordinaire | `R/16j`, `R/16k` | 2 h 55 | — |
+| [`L60`](../.scratch/v2-realisme/issues/L60-corner-placement-offensif-et-defense.md) | Corner : placement offensif et défense | `R/16a`, `R/16b` | 3 h 25 | `L01` |
+| [`L61`](../.scratch/v2-realisme/issues/L61-corner-appels-ecrans-et-execution.md) | Corner : appels, écrans et exécution | `R/16c`, `R/16d` | 3 h 30 | `L29`, `L39`, `L59`, `L60` |
+| [`L62`](../.scratch/v2-realisme/issues/L62-coup-franc-direct-et-touche-longue.md) | Coup franc direct et touche longue | `R/16e`, `R/16f` | 3 h 20 | `L29`, `L32`, `L59` |
+| [`L63`](../.scratch/v2-realisme/issues/L63-coup-franc-indirect-et-passe-en-retrait-au-gardien.md) | Coup franc indirect et passe en retrait au gardien | `R/16h`, `R/21e` | 3 h 20 | `L40` |
+| [`L64`](../.scratch/v2-realisme/issues/L64-coup-franc-centre-penalty-et-validation-des-coups-de-pied-ar.md) | Coup franc centré, penalty et validation des coups de pied arrêtés | `R/16i`, `AR/02a`, `R/16g` | 4 h 35 | `L59`, `L60`, `L61`, `L62`, `L63` |
+| [`L65`](../.scratch/v2-realisme/issues/L65-arbitre-ce-qu-il-voit-et-gravite-de-la-faute.md) | Arbitre : ce qu'il voit et gravité de la faute | `R/21a`, `R/21b` | 4 h | `L19` |
+| [`L66`](../.scratch/v2-realisme/issues/L66-fautes-de-contact-au-duel.md) | Fautes de contact au duel | `R/21c3`, `R/21c4`, `R/21c5` | 3 h 20 | `L18`, `L21` |
+| [`L67`](../.scratch/v2-realisme/issues/L67-fautes-du-gardien-et-fautes-aeriennes.md) | Fautes du gardien et fautes aériennes | `R/21c2`, `R/21c7` | 2 h 35 | — |
+| [`L68`](../.scratch/v2-realisme/issues/L68-faute-tactique-obstruction-et-severite-de-l-arbitre.md) | Faute tactique, obstruction et sévérité de l'arbitre | `R/21c6`, `R/21c8`, `R/21j` | 4 h 20 | `L18`, `L65`, `L66` |
+| [`L69`](../.scratch/v2-realisme/issues/L69-la-main-et-hors-jeu-cas-absents.md) | La main et hors-jeu, cas absents | `R/21d`, `R/21i` | 3 h 40 | `L63`, `L65` |
+| [`L70`](../.scratch/v2-realisme/issues/L70-fatigue-execution-et-lucidite.md) | Fatigue : exécution et lucidité | `R/20a`, `R/20b` | 3 h 40 | `L38` |
+| [`L71`](../.scratch/v2-realisme/issues/L71-recuperation-forme-du-jour-et-validation-de-la-fatigue.md) | Récupération, forme du jour et validation de la fatigue | `R/20c`, `R/20f`, `R/20d` | 4 h 05 | `L70` |
+| [`L72`](../.scratch/v2-collectif/issues/L72-surcharges-et-profils-individuels.md) | Surcharges et profils individuels | `C/17`, `C/19` | 3 h 40 | `L46`, `L47` |
+| [`L73`](../.scratch/v2-collectif/issues/L73-limites-connues-et-adaptation-au-score.md) | Limites connues et adaptation au score | `C/20`, `C/21` | 3 h 40 | `L70`, `L72` |
+| [`L74`](../.scratch/v2-realisme/issues/L74-bravery-et-leadership.md) | Bravery et Leadership | `R/17b`, `R/17c` | 2 h 55 | `L73` |
+| [`L75`](../.scratch/v2-attributs-restants/issues/L75-gestes-preferes-avant-la-calibration.md) | Gestes préférés avant la calibration | `AR/05a` | 2 h 45 | `L39`, `L61`, `L64`, `L72` |
+| [`L76`](../.scratch/v2-realisme/issues/L76-gestes-techniques-et-choix-du-geste.md) | Gestes techniques et choix du geste | `R/04m`, `R/04n` | 4 h 50 | `L14`, `L17`, `L18`, `L19`, `L21`, `L24`, `L25`, `L75` |
+| [`L77`](../.scratch/v2-collectif/issues/L77-passe-en-course-et-validation-de-la-technique.md) | Passe en course et validation de la technique | `C/36b`, `R/39` | 3 h 30 | `L18`, `L27`, `L28`, `L31`, `L32`, `L76` |
+| [`L78`](../.scratch/v2-coach-et-gestion-de-match/issues/L78-gestion-du-score-selon-le-coach.md) | Gestion du score selon le coach | `CG/02`, `CG/04` | 3 h 40 | `L58`, `L73` |
+| [`L79`](../.scratch/v2-coach-et-gestion-de-match/issues/L79-temps-additionnel-et-revision-a-la-mi-temps.md) | Temps additionnel et révision à la mi-temps | `CG/09`, `CG/10` | 3 h 10 | `L01`, `L12`, `L78` |
+
+**Calibration générale**
+
+| Lot | Titre | Tickets fusionnés | Estimation | Attend |
+|---|---|---|---|---|
+| [`L80`](../.scratch/v2-collectif/issues/L80-calibration-lot-1-volumes-passes-rythme.md) | Calibration, lot 1 : volumes, passes, rythme | `C/22a` | 2 h | `L01 à L79 (tous les lots du moteur avant la calibration)` |
+| [`L81`](../.scratch/v2-collectif/issues/L81-calibration-lot-2-tactique-collective.md) | Calibration, lot 2 : tactique collective | `C/22b` | 2 h | `L02`, `L03`, `L08`, `L43`, `L49`, `L50`, `L80` |
+| [`L82`](../.scratch/v2-collectif/issues/L82-calibration-lot-3-tirs-buts-arrets-de-jeu.md) | Calibration, lot 3 : tirs, buts, arrêts de jeu | `C/22c` | 2 h | `L33`, `L36`, `L81` |
+
+**Après la calibration**
+
+| Lot | Titre | Tickets fusionnés | Estimation | Attend |
+|---|---|---|---|---|
+| [`L83`](../.scratch/v2-attributs-restants/issues/L83-pied-fort-et-postes-naturels.md) | Pied fort et postes naturels | `AR/04a`, `AR/04b` | 3 h 40 | `L72`, `L82` |
+| [`L84`](../.scratch/v2-attributs-restants/issues/L84-finitions-et-lob-du-gardien.md) | Finitions et lob du gardien | `AR/10a`, `AR/10b` | 3 h 40 | `L35`, `L36`, `L65`, `L72`, `L82`, `L83` |
+| [`L85`](../.scratch/v2-attributs-restants/issues/L85-gestes-preferes-apres-calibration-et-sorties-de-but.md) | Gestes préférés après calibration et sorties de but | `AR/05b`, `C/15e2c` | 3 h 20 | `L75`, `L82`, `L83` |
+| [`L86`](../.scratch/v2-attributs-restants/issues/L86-cartons-prudence-et-simulation.md) | Cartons, prudence et simulation | `AR/09a`, `R/11o`, `R/21f` | 4 h 55 | `L64`, `L65`, `L79`, `L82` |
+| [`L87`](../.scratch/v2-coach-et-gestion-de-match/issues/L87-mecanique-du-remplacement-et-blessures.md) | Mécanique du remplacement et blessures | `CG/05a`, `AR/09b` | 3 h 40 | `L64`, `L71`, `L79`, `L82`, `L83`, `L86` |
+| [`L88`](../.scratch/v2-coach-et-gestion-de-match/issues/L88-remplacements-tactiques-et-blessures-sans-contact.md) | Remplacements tactiques et blessures sans contact | `CG/05b`, `R/20g` | 3 h 40 | `L78`, `L79`, `L82`, `L86`, `L87` |
+| [`L89`](../.scratch/v2-realisme/issues/L89-var-et-echauffourees.md) | VAR et échauffourées | `R/21g`, `R/21h`, `AR/09c` | 5 h | `L65`, `L69`, `L79`, `L82`, `L86` |
+| [`L90`](../.scratch/v2-coach-et-gestion-de-match/issues/L90-decision-de-remplacer-et-validation.md) | Décision de remplacer et validation | `CG/05c`, `CG/05d` | 3 h 30 | `L70`, `L78`, `L82`, `L86`, `L87`, `L88` |
+| [`L91`](../.scratch/v2-coach-et-gestion-de-match/issues/L91-jouer-a-dix.md) | Jouer à dix | `CG/08` | 2 h 05 | `L01`, `L07`, `L78`, `L82`, `L86`, `L87` |
+| [`L92`](../.scratch/v2-realisme/issues/L92-validation-independante.md) | Validation indépendante | `R/18c` | 1 h 20 | `L82` |
+
+**Écran et mise en scène, en parallèle**
+
+| Lot | Titre | Tickets fusionnés | Estimation | Attend |
+|---|---|---|---|---|
+| [`E01`](../.scratch/v2-mise-en-scene/issues/E01-sequences-d-occasion-et-taxonomie-des-moments.md) | Séquences d'occasion et taxonomie des moments | `MS/01a`, `MS/01b` | 2 h 55 | `L03`, `L49`, `L86`, `L89` |
+| [`E02`](../.scratch/v2-mise-en-scene/issues/E02-fenetres-selection-et-api-des-moments.md) | Fenêtres, sélection et API des moments | `MS/01c`, `MS/01d`, `MS/01e` | 3 h 20 | `E01` |
+| [`E03`](../.scratch/v2-ecran-match/issues/E03-selecteur-et-lecteur-des-moments.md) | Sélecteur et lecteur des moments | `EM/19`, `MS/01f`, `MS/01g` | 5 h 05 | `E02` |
+| [`E04`](../.scratch/v2-mise-en-scene/issues/E04-moments-cles-resume-et-validation-des-modes.md) | Moments clés, résumé et validation des modes | `MS/02`, `MS/03`, `MS/07a` | 3 h 35 | `E02`, `E03` |
+| [`E05`](../.scratch/v2-mise-en-scene/issues/E05-celebrations-et-panneau-du-joueur.md) | Célébrations et panneau du joueur | `MS/04`, `EM/15` | 3 h 40 | `E02` |
+| [`E06`](../.scratch/v2-mise-en-scene/issues/E06-gestes-visibles-et-reactions-des-joueurs.md) | Gestes visibles et réactions des joueurs | `MS/05`, `MS/06` | 3 h 40 | `L19`, `L36`, `L65`, `E05` |
+| [`E07`](../.scratch/ecran-avant-match/issues/E07-ecran-avant-match-modale.md) | Écran avant-match : modale | `EAM/06`, `EAM/07` | 3 h 40 | — |
+| [`E08`](../.scratch/ecran-avant-match/issues/E08-ecran-avant-match-recherche-et-recette.md) | Écran avant-match : recherche et recette | `EAM/08`, `EAM/09`, `EAM/10` | 5 h 20 | `E07` |
+| [`E09`](../.scratch/v2-ecran-match/issues/E09-finitions-de-l-ecran-et-validation-apres-calibration.md) | Finitions de l'écran et validation après calibration | `EM/16`, `MS/07b` | 2 h 30 | `L82`, `E04` |
+
+**Outillage**
+
+| Lot | Titre | Tickets fusionnés | Estimation | Attend |
+|---|---|---|---|---|
+| [`O01`](../.scratch/expert-dispositif/issues/O01-preuve-des-decisions-du-proprietaire.md) | Preuve des décisions du propriétaire | `XD/08` | 2 h | — |
+
 ## À faire en priorité (prochaine session, noté le 13/11/2026)
 
 **Ordre de la calibration (22/11/2026, décision du propriétaire, `projet/roadmap-22-11`)** : tout ce qui change le jeu passe avant la calibration générale (`v2-collectif/22a` à `22c`), rendu à l'écran excepté (`v2-ecran-match`, `v2-mise-en-scene`, `v2-hauteur-ballon/02b`). 65 tickets sans lien déclaré avec la calibration (styles, coups de pied arrêtés, arbitrage, physique du ballon, gestion du score…) sont ajoutés aux « Blocked by » du 22a. Exception maintenue : les tickets qui passent après la calibration avec un contrôle de non-régression (décision du 03/11/2026 : `v2-attributs-restants/04a`, `04b`, `09a` à `09c`, `10a`, `10b`). Le catalogue des gestes préférés `v2-attributs-restants/05` est découpé en `05a` (avant la calibration, dont les penchants du dribble lus par `v2-realisme/04n`) et `05b` (après) : l'incohérence 04n (avant) / 05 (après) est levée. Bilan au 22/11/2026 : 166 tickets restants, 136 avant la calibration, 3 de calibration, 18 après, 9 d'écran ; ordre sans cycle.

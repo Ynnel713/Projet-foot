@@ -14,9 +14,9 @@
 
 **Attributs :** Preferred moves.
 
-**Blocked by:** 05a (même mécanisme de biais) ; chaque ligne est branchée quand son ticket porteur est livré (04a, 09a, 09c, 10a, 10b ; `v2-mise-en-scene/04`) ; passe après `v2-collectif/22c` (contrôle de non-régression).
+**Blocked by:** 05a (même mécanisme de biais) ; chaque ligne est branchée quand son ticket porteur est livré (04a, 09a, 09c, 10a, 10b ; `v2-mise-en-scene/04`) ; passe après `v2-collectif/22c` (contrôle de non-régression). → lots : `L75`, `L83`, `L86`, `L89`, `L84`, `E05`, `L82`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L85` (04/12/2026, `.scratch/v2-attributs-restants/issues/L85-gestes-preferes-apres-calibration-et-sorties-de-but.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

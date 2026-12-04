@@ -10,13 +10,13 @@
 
 **Attributs :** Off the Ball (moment, rayon existant), Teamwork (accepter de quitter sa place ; rayon existant de tolérance). Pas de nouvel effet attendu.
 
-**Blocked by:** 25a, 25b, 25c.
+**Blocked by:** 25a, 25b, 25c. → lots : `L45`
 
-**Bloque :** 25f, 25h.
+**Bloque :** 25f, 25h. → lots : `L49`
 
 **Ticket 24 en cours :** toute courbe d'attribut de ce ticket passe par `success_probability` / `duel_probability`, dont la forme change au 24 ; les constantes de niveau sont proposées après la livraison du 24.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L46` (04/12/2026, `.scratch/v2-realisme/issues/L46-decrochage-et-dezonage.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -18,11 +18,11 @@ Le rapport, sur 50 matchs, reprend aussi les indicateurs existants (13, 14, 15, 
 
 **Lien avec l'existant :** ne duplique pas `04q` (dos au jeu sous contact, profils, pièges) ni `25h` (jeu sans ballon) : les remises et déviations de `04q` en sont un sous-ensemble, rapporté à part. Repères réels : une-deux non trouvée (ticket 14) ; troisième homme, définition réelle plus étroite (ticket 14) ; passes de première 7,4 à 9,3 % (`v2-collectif/31a`, StatsBomb). Remises et déviations : à chercher dans les données ouvertes StatsBomb (passe de première dont l'angle avec le ballon reçu est mesurable), sinon « non trouvé ».
 
-**Blocked by:** 31a, 25c, 15c, `v2-collectif/36a` ; 01e (livré : séries longues et intervalles).
+**Blocked by:** 31a, 25c, 15c, `v2-collectif/36a` ; 01e (livré : séries longues et intervalles). → lots : `L48`, `L45`, `L31`
 
-**Bloque :** `v2-collectif/22b`. Alimente `v2-mise-en-scene/01b` et `03` (bonus « belle construction » du Tier 2, ajouté à sa livraison ; 26/11/2026) sans les bloquer.
+**Bloque :** `v2-collectif/22b`. Alimente `v2-mise-en-scene/01b` et `03` (bonus « belle construction » du Tier 2, ajouté à sa livraison ; 26/11/2026) sans les bloquer. → lots : `L81`, `E01`
 
-**Status:** à faire (définitions et repères réels à proposer au propriétaire avant le code)
+**Status:** fusionné dans `L49` (04/12/2026, `.scratch/v2-realisme/issues/L49-validation-du-jeu-sans-ballon-et-des-combinaisons.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (définitions et repères réels à proposer au propriétaire avant le code)
 
 ## Estimation
 

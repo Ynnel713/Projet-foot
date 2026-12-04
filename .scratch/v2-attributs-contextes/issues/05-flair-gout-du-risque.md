@@ -10,7 +10,7 @@
 
 **Blocked by:** 01, 02.
 
-**Status:** à faire (contexte, poids et chiffres réels à proposer au propriétaire avant le code)
+**Status:** fusionné dans `L14` (04/12/2026, `.scratch/v2-attributs-contextes/issues/L14-attributs-en-contexte-normes-et-flair.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (contexte, poids et chiffres réels à proposer au propriétaire avant le code)
 
 ## Estimation
 

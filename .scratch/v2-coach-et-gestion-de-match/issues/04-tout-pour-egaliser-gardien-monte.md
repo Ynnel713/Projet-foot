@@ -10,7 +10,7 @@ C'est un **événement rare**, comme dans la réalité.
 
 **Blocked by:** 02, 03 ; v2-attributs-restants/01, 02b (corners et coups francs travaillés) et 03 (a, b ; Eccentricity au 03b).
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L78` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L78-gestion-du-score-selon-le-coach.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** risque de surcalibrage spectaculaire. Fréquence réelle (gardien monté sur coup de pied arrêté, puis but de gardien) à sourcer avant de fixer une constante ; à défaut, « non trouvé » et validation du propriétaire. Dans un match isolé (D-V09), « un but change le résultat » équivaut à « menée d'un but » ; la formulation générale servira pour les matchs à élimination directe.
 

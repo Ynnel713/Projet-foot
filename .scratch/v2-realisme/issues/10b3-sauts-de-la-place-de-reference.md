@@ -17,9 +17,9 @@
 
 **Blocked by:** 10b2 (Le défenseur central ne prend la couverture que si sa place reste tenue).
 
-**Bloque :** 10j (mesure de stabilité à refaire au 10j de toute façon).
+**Bloque :** 10j (mesure de stabilité à refaire au 10j de toute façon). → lots : `L54`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L51` (04/12/2026, `.scratch/v2-realisme/issues/L51-defense-centrale-sauts-de-place-et-profondeur-tenue.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

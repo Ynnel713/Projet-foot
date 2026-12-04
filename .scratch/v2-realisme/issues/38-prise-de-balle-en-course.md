@@ -10,11 +10,11 @@
 
 **Attributs (ADR 0002) :** aucun effet nouveau : Technique (« contrôle en pleine course », carte) agit par le calcul du `26a`, une fois par réception ; First Touch inchangé (chance d'orienter, `v2-collectif/31b`) ; Acceleration et Pace par la physique (R5), sans bonus.
 
-**Blocked by:** `36` (direction du contrôle), `04e`, `04f`, `26a`.
+**Blocked by:** `36` (direction du contrôle), `04e`, `04f`, `26a`. → lots : `L27`, `L17`
 
-**Bloque :** `39`, `v2-collectif/22a`.
+**Bloque :** `39`, `v2-collectif/22a`. → lots : `L77`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L28` (04/12/2026, `.scratch/v2-realisme/issues/L28-controle-aerien-et-prise-de-balle-en-course.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

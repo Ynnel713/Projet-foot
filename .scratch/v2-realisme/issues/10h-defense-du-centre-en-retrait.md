@@ -10,9 +10,9 @@
 
 **Blocked by:** 10f (Défense de la surface : premier poteau, second poteau, point de penalty, retrait).
 
-**Bloque :** 10j.
+**Bloque :** 10j. → lots : `L54`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L52` (04/12/2026, `.scratch/v2-realisme/issues/L52-centre-en-retrait-et-trou-au-milieu.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

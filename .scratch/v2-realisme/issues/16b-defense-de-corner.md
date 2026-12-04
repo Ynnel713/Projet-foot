@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/02b` : défense.
 
-**Blocked by:** 16a (Corner : placement offensif); 10f (Défense de la surface : premier poteau, second poteau, point de penalty, retrait); 13a (Consignes d'équipe : lecture des styles et structure neutre).
+**Blocked by:** 16a (Corner : placement offensif); 10f (Défense de la surface : premier poteau, second poteau, point de penalty, retrait); 13a (Consignes d'équipe : lecture des styles et structure neutre). → lots : `L01`
 
-**Bloque :** 16c, 16g, 16i (ajouté le 10/11/2026, audit de la roadmap).
+**Bloque :** 16c, 16g, 16i (ajouté le 10/11/2026, audit de la roadmap). → lots : `L61`, `L64`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L60` (04/12/2026, `.scratch/v2-realisme/issues/L60-corner-placement-offensif-et-defense.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

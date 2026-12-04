@@ -15,9 +15,9 @@
 
 **Blocked by:** 01d.
 
-**Bloque :** 01f ; 04 (règle de déduction du passeur). Alimente `v2-ecran-match/08c` et `10c` (passe décisive à afficher, petit ticket d'écran à ouvrir à la livraison) et remplace la moitié « passeur » du `v2-ecran-match/17`, sans les bloquer.
+**Bloque :** 01f ; 04 (règle de déduction du passeur). Alimente `v2-ecran-match/08c` et `10c` (passe décisive à afficher, petit ticket d'écran à ouvrir à la livraison) et remplace la moitié « passeur » du `v2-ecran-match/17`, sans les bloquer. → lots : `E03`, `E05`
 
-**Status:** à faire
+**Status:** fusionné dans `E02` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E02-fenetres-selection-et-api-des-moments.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

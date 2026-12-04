@@ -8,11 +8,11 @@
 
 **Attributs :** Off the Ball (moment de la feinte, rayon existant), Acceleration et Agility (exécution, rayons existants), Anticipation du marqueur (lire la feinte, rayon existant). Aucun nouvel effet.
 
-**Blocked by:** 25a, 09i (même course en deux temps).
+**Blocked by:** 25a, 09i (même course en deux temps). → lots : `L45`, `L06`
 
-**Bloque :** 25h.
+**Bloque :** 25h. → lots : `L49`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L47` (04/12/2026, `.scratch/v2-realisme/issues/L47-fixer-un-defenseur-et-contre-appel.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

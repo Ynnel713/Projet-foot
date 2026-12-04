@@ -10,9 +10,9 @@
 
 **Blocked by:** 02d (Place de référence avec ballon selon le rôle); 09a (Couloirs et demi-espaces : définition et mesure).
 
-**Bloque :** 09c, 09h, 13g ; `v2-collectif/15d` (ajouté le 21/11/2026, audit de réalisme) ; 25i (ajouté le 21/11/2026).
+**Bloque :** 09c, 09h, 13g ; `v2-collectif/15d` (ajouté le 21/11/2026, audit de réalisme) ; 25i (ajouté le 21/11/2026). → lots : `L05`, `L06`, `L10`, `L43`, `L48`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L04` (04/12/2026, `.scratch/v2-realisme/issues/L04-couloirs-et-largeur-en-possession.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

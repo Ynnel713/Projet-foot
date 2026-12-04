@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 09b (Occuper la largeur en possession); 09c (Occuper les demi-espaces selon le rôle); 09d (Formations asymétriques); 09e (Distances entre les lignes en possession); 09g (Défense préventive : un défenseur de plus que les attaquants restés haut); 09i (Appels en arc et appels temporisés) (ajouté le 10/11/2026, audit de la roadmap) ; `v2-realisme/28b` (ajouté le 21/11/2026, audit de réalisme du propriétaire).
+**Blocked by:** 09b (Occuper la largeur en possession); 09c (Occuper les demi-espaces selon le rôle); 09d (Formations asymétriques); 09e (Distances entre les lignes en possession); 09g (Défense préventive : un défenseur de plus que les attaquants restés haut); 09i (Appels en arc et appels temporisés) (ajouté le 10/11/2026, audit de la roadmap) ; `v2-realisme/28b` (ajouté le 21/11/2026, audit de réalisme du propriétaire). → lots : `L04`, `L05`, `L23`
 
 **Bloque :** rien.
 
-**Status:** à faire
+**Status:** fusionné dans `L06` (04/12/2026, `.scratch/v2-realisme/issues/L06-defense-preventive-appels-en-arc-validation-de-l-occupation.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

@@ -12,9 +12,9 @@
 
 **Blocked by:** `v2-collectif/29` (livré) ; 02g (livré).
 
-**Bloque :** 16g.
+**Bloque :** 16g. → lots : `L64`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L59` (04/12/2026, `.scratch/v2-realisme/issues/L59-tireurs-designes-et-touche-ordinaire.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

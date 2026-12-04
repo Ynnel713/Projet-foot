@@ -8,9 +8,9 @@
 
 **Blocked by:** 01, 02 (a, b), `v2-hauteur-ballon/03`.
 
-**Bloque :** `v2-coach-et-gestion-de-match/04` ; `v2-collectif/22a`.
+**Bloque :** `v2-coach-et-gestion-de-match/04` ; `v2-collectif/22a`. → lots : `L78`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L58` (04/12/2026, `.scratch/v2-attributs-restants/issues/L58-gardien-dans-les-airs-et-validation-du-jeu-aerien.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** Punching est une **tendance**, pas une qualité (`docs/TRD_V2.md`) : elle change le style, jamais le niveau.
 

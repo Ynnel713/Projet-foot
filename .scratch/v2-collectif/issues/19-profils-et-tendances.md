@@ -4,9 +4,9 @@
 
 **Attributs :** Flair, Teamwork, Vision, Decisions, Preferred Moves.
 
-**Blocked by:** 13, 18 ; `v2-realisme/25f` (ajouté le 14/11/2026).
+**Blocked by:** 13, 18 ; `v2-realisme/25f` (ajouté le 14/11/2026). → lots : `L46`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L72` (04/12/2026, `.scratch/v2-collectif/issues/L72-surcharges-et-profils-individuels.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** les tickets v2-cerveau-joueurs/05 et /06 sont absorbés ici (et dans le ticket 04 pour Teamwork sans ballon).
 

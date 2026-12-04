@@ -1,0 +1,39 @@
+# L27: Contrôle imparfait et contrôle orienté
+
+**Lot** de la révision de la feuille de route (décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)). **Périmètre :** contrôle continu (plus de tout ou rien) ; direction du contrôle orienté.
+
+**Tickets fusionnés** (fichiers d'origine conservés, statut « fusionné dans `L27` ») :
+
+- **`v2-realisme/26a`** (P1, 2 h ; change le jeu, série avant/après à part) : Contrôle imparfait continu, plus de tout ou rien. Fichier : `.scratch/v2-realisme/issues/26a-controle-imparfait-continu.md`.
+  - What to build : l'issue du contrôle devient continue, sur le principe de l'écart gaussien du tir (`v2-collectif/35b`) : distance et direction du ballon après le contact tirées autour de l'intention (pied, ou direction orientée du 31b), avec une dispersion qui croît avec la difficulté (vitesse et angle d'arrivée du ballon, hauteur, type de réception, pression) et décroît avec First Touch (Technique pour les ballons difficiles, rayons de la carte). Le joueur va chercher le ballon là où il est (physique de course existante) ; s'il est trop loin ou qu'un adversaire est plus près, le ballon est libre. Le contrôle raté actuel devient la queue de la distribution, pas un cas à part.
+- **`v2-realisme/36`** (P1, 2 h ; change le jeu, série avant/après à part) : Direction du contrôle orienté : vers l'espace, loin du presseur, vers la suite. Fichier : `.scratch/v2-realisme/issues/36-direction-du-controle-oriente.md`.
+  - What to build : au contact, le receveur qui oriente son contrôle choisit la **direction de sa touche** parmi quelques candidates, dans la monnaie commune de la décision (`decision.py`, `v2-collectif/33`), sur ce qu'il perçoit (`08b`, `08c`) : - vers l'**espace libre** le plus proche (candidats du `25a` s'il est livré, sinon points libres de la conduite) ; - **à l'opposé du presseur** (celui qu'il a vu au scan ; un presseur non perçu dans son dos n'est pas évité, d'où la valeur du scan) ; - dans l'axe de la **passe suivante préparée** (plan de passe du `v2-collectif/14`) ou de sa **course** (lien `38`). La touche pousse le ballon d'une courte distance dans cette direction (ballon à distance du pied, `04e`), le corps suit (`_orient`, rotation bornée du `07a`), et la réception se joue vers cette direction au lieu du but. L'issue de la touche (distance, écart) reste celle du `26a`, centrée sur la […]
+
+**Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
+
+**Blocked by :** `L17` (dépendances des tickets fusionnés, ramenées aux lots).
+
+**Bloque :** `L28`, `L31`, `L77`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
+
+**Status:** à faire
+
+## Estimation
+
+| Ticket | Estimation du ticket |
+|---|---|
+| `v2-realisme/26a` | 2 h |
+| `v2-realisme/36` | 2 h |
+| **Lot** (somme, moins 20 min par ticket fusionné) | **3 h 40** |
+
+Confiance : moyenne. Estimation à reprendre au lancement (analyse, développement, tests, intégration), selon la règle de `CLAUDE.md`.
+
+## Acceptance criteria
+
+- [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
+- [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
+- [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
+- [ ] Suite complète passée, compte comparé à l'attendu
+- [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
+
+## Comments
+

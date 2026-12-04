@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 19b, 19d, 20a, 20b, 20c, 12f.
+**Blocked by:** 19b, 19d, 20a, 20b, 20c, 12f. → lots : `L70`
 
-**Bloque :** `v2-collectif/22a`.
+**Bloque :** `v2-collectif/22a`. → lots : `L80`
 
-**Status:** à faire
+**Status:** fusionné dans `L71` (04/12/2026, `.scratch/v2-realisme/issues/L71-recuperation-forme-du-jour-et-validation-de-la-fatigue.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

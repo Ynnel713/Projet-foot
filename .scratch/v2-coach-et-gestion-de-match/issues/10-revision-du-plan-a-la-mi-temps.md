@@ -23,11 +23,11 @@
 
 **Lien avec l'existant :** ne duplique pas la gestion du score (02), qui continue d'agir en seconde période sur les consignes révisées. Ne duplique pas les remplacements de la pause (05a à 05c), qui choisissent des joueurs, pas des consignes.
 
-**Blocked by:** 07, `v2-realisme/06c` (livrés) ; 02 ; `v2-realisme/13a`, `13j`, `13k`.
+**Blocked by:** 07, `v2-realisme/06c` (livrés) ; 02 ; `v2-realisme/13a`, `13j`, `13k`. → lots : `L78`, `L01`
 
 **Bloque :** aucun.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L79` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L79-temps-additionnel-et-revision-a-la-mi-temps.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -16,7 +16,7 @@
 
 **Bloque :** `04q` (volet Balance de la validation des duels, déjà déclaré par le `04q` ; réciprocité rétablie le 29/11/2026, fusion).
 
-**Status:** à faire
+**Status:** fusionné dans `L26` (04/12/2026, `.scratch/v2-realisme/issues/L26-ballon-echappe-et-validation-des-duels.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

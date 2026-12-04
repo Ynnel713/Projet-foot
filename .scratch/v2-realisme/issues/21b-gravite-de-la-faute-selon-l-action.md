@@ -8,11 +8,11 @@
 
 **Attributs :** aucun nouveau (Aggression : fréquence, inchangé).
 
-**Blocked by:** 11d, 04j.
+**Blocked by:** 11d, 04j. → lots : `L19`
 
-**Bloque :** `v2-attributs-restants/09a` ; 21c ; 21h ; `v2-attributs-restants/10b` (ajouté le 10/11/2026, audit de la roadmap) ; 21j (ajouté le 14/11/2026) ; `21c8` (ajouté le 24/11/2026).
+**Bloque :** `v2-attributs-restants/09a` ; 21c ; 21h ; `v2-attributs-restants/10b` (ajouté le 10/11/2026, audit de la roadmap) ; 21j (ajouté le 14/11/2026) ; `21c8` (ajouté le 24/11/2026). → lots : `L86`, `L89`, `L84`, `L68`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L65` (04/12/2026, `.scratch/v2-realisme/issues/L65-arbitre-ce-qu-il-voit-et-gravite-de-la-faute.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

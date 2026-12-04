@@ -12,7 +12,7 @@
 
 **Blocked by:** rien (dépendances livrées : `v2-collectif/33`, `v2-realisme/08d`). **Bloque :** `v2-realisme/35` (volet de la validation, souple).
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L41` (04/12/2026, `.scratch/v2-realisme/issues/L41-lignes-de-passe-anticipees-et-validation-du-qi-foot.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

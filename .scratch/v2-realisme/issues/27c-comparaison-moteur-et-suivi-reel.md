@@ -8,11 +8,11 @@
 
 **Attributs :** aucun.
 
-**Blocked by:** 27b ; 25h (indicateurs du jeu sans ballon).
+**Blocked by:** 27b ; 25h (indicateurs du jeu sans ballon). → lots : `L49`
 
-**Bloque :** `v2-collectif/22b`.
+**Bloque :** `v2-collectif/22b`. → lots : `L81`
 
-**Status:** à faire
+**Status:** fusionné dans `L50` (04/12/2026, `.scratch/v2-realisme/issues/L50-allure-continue-validation-de-la-physique-trajectoires-reell.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

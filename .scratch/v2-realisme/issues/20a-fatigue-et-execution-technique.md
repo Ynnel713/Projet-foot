@@ -10,9 +10,9 @@
 
 **Blocked by:** 19a, 12e.
 
-**Bloque :** 20d ; `v2-collectif/22a`.
+**Bloque :** 20d ; `v2-collectif/22a`. → lots : `L71`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L70` (04/12/2026, `.scratch/v2-realisme/issues/L70-fatigue-execution-et-lucidite.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -23,9 +23,9 @@
 
 **Blocked by:** 01a.
 
-**Bloque :** 01c.
+**Bloque :** 01c. → lots : `E02`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E01` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E01-sequences-d-occasion-et-taxonomie-des-moments.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

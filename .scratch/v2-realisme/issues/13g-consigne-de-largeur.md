@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 09b (Occuper la largeur en possession).
+**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 09b (Occuper la largeur en possession). → lots : `L01`, `L04`
 
-**Bloque :** 13i.
+**Bloque :** 13i. → lots : `L13`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L10` (04/12/2026, `.scratch/v2-realisme/issues/L10-style-contre-attaque-et-consigne-de-largeur.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

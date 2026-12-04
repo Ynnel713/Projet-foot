@@ -1,0 +1,39 @@
+# L45: Espaces candidats et soutien en angle
+
+**Lot** de la révision de la feuille de route (décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)). **Périmètre :** espaces lus dans le jeu ; offrir une ligne de passe.
+
+**Tickets fusionnés** (fichiers d'origine conservés, statut « fusionné dans `L45` ») :
+
+- **`v2-realisme/25a`** (P1, 2 h ; change le jeu, série avant/après à part) : Espaces candidats lus dans le jeu, pas autour de la place. Fichier : `.scratch/v2-realisme/issues/25a-espaces-candidats-lus-dans-le-jeu.md`.
+  - What to build : les points candidats sont produits par la lecture du jeu, en plus de la grille actuelle : (1) points sur les lignes de passe ouvertes depuis le porteur (angles où aucun adversaire perçu ne coupe la ligne, 08b) ; (2) points entre les lignes adverses (derrière les milieux, devant les défenseurs perçus) ; (3) points dans le dos du marqueur. Chaque point est noté comme aujourd'hui (passe trouvable, espacement de 8 m) plus la distance à la place de référence (ancre de structure : Teamwork règle combien il accepte de s'en éloigner, rayon existant de `Bloc.replacement`). Off the Ball garde son rayon (jusqu'où il cherche, justesse du choix). Positions des adversaires : celles que le joueur perçoit (08b), pas les vraies.
+- **`v2-realisme/25c`** (P1, 2 h 10 ; change le jeu, série avant/après à part) : Soutien en angle : offrir une ligne de passe, pas courir au ballon. Fichier : `.scratch/v2-realisme/issues/25c-soutien-en-angle.md`.
+  - What to build : une sélection « vers le porteur » dans `_runs_or_holds`, à côté de la sélection des appelants du 02g : quand le porteur est pressé (presseur à moins de `PRESSED_M`) ou a moins de solutions que le seuil validé, au plus un coéquipier (plafond validé, séparé de `CALLER_CAP`) prend le rôle de soutien. Il est choisi parmi les plus proches non appelants, et vise un point à distance de passe courte (bornes validées) sur une ligne ouverte (candidats du 25a), de préférence en diagonale pour former un triangle avec un autre coéquipier proche. Si la ligne se ferme, il se décale (nouvelle recherche, délai d'Off the Ball). Ce mécanisme de sélection est le seul « vers le porteur » : le décrochage du 25d l'étend, il n'en crée pas un second (sinon deux rôles concurrents convergent sur le porteur et recréent le regroupement). La branche `SOUTIEN` morte est réutilisée pour ce rôle ou retirée, avec les […]
+
+**Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
+
+**Blocked by :** `L04` (dépendances des tickets fusionnés, ramenées aux lots).
+
+**Bloque :** `L46`, `L47`, `L48`, `L49`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
+
+**Status:** à faire
+
+## Estimation
+
+| Ticket | Estimation du ticket |
+|---|---|
+| `v2-realisme/25a` | 2 h |
+| `v2-realisme/25c` | 2 h 10 |
+| **Lot** (somme, moins 20 min par ticket fusionné) | **3 h 50** |
+
+Confiance : moyenne. Estimation à reprendre au lancement (analyse, développement, tests, intégration), selon la règle de `CLAUDE.md`.
+
+## Acceptance criteria
+
+- [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
+- [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
+- [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
+- [ ] Suite complète passée, compte comparé à l'attendu
+- [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
+
+## Comments
+

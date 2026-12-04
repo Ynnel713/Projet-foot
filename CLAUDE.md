@@ -46,7 +46,7 @@ Poste de développement : le PC Windows du propriétaire (voir « Poste de déve
 - Tout ticket porte une estimation en travail effectif : analyse, développement, tests, intégration et vérifications, total, confiance (élevée, moyenne, faible), hypothèses. Le temps machine (suite complète, séries de matchs) est noté à part, hors total.
 - Avant de commencer : annoncer l'estimation du ticket. Si le périmètre change en cours de route : annoncer la nouvelle estimation avant de continuer.
 - À la clôture : temps réellement passé, comparé à l'estimation ; cause expliquée si l'écart dépasse 30 %. Intégré au rapport de clôture et ajouté au registre `docs/agents/suivi-estimations.md`.
-- Un ticket estimé au-delà d'environ 2 h est examiné pour découpage avant le code (seuil indicatif).
+- Un ticket ou un lot estimé au-delà d'environ 4 h de travail effectif est examiné pour découpage avant le code (seuil indicatif, relevé de 2 h à 4 h le 04/12/2026 : sur le PC, les tickets vont plus vite, et regrouper réduit le coût fixe de chaque clôture). Un lot regroupe des tickets du même mécanisme ; il garde une série avant/après par changement de comportement du moteur et vise au plus 300 à 400 lignes de code moteur (`docs/agents/revision-feuille-de-route.md`).
 
 ## Informer le propriétaire (décision du 22/11/2026)
 - Avant d'attaquer un ticket : expliquer simplement en quoi il consiste et ce qu'il va changer concrètement dans le moteur (ce que fera le joueur ou le ballon autrement, quels calculs sont touchés), sans jargon de code.

@@ -6,11 +6,11 @@
 
 **Attributs :** tous.
 
-**Blocked by:** 22b ; `v2-realisme/27d` (ajouté le 14/11/2026) ; `v2-realisme/18m` (ajouté le 21/11/2026) ; `35d` (ajouté le 26/11/2026 : 35,4 % des tirs visés sous le sol depuis le `v2-hauteur-ballon/02a2`, base de calibration faussée sinon).
+**Blocked by:** 22b ; `v2-realisme/27d` (ajouté le 14/11/2026) ; `v2-realisme/18m` (ajouté le 21/11/2026) ; `35d` (ajouté le 26/11/2026 : 35,4 % des tirs visés sous le sol depuis le `v2-hauteur-ballon/02a2`, base de calibration faussée sinon). → lots : `L81`, `L33`
 
-**Bloque :** passent après la calibration, avec un simple contrôle de non-régression : `v2-attributs-restants/10a` et `10b`, `05b` (05 découpé le 22/11/2026, `05a` passe avant la calibration), `04a`, `04b`, `09a`, `09b`, `09c`. Bloque aussi `v2-mise-en-scene/07b` (second passage de la validation des modes de visionnage, ajouté le 26/11/2026).
+**Bloque :** passent après la calibration, avec un simple contrôle de non-régression : `v2-attributs-restants/10a` et `10b`, `05b` (05 découpé le 22/11/2026, `05a` passe avant la calibration), `04a`, `04b`, `09a`, `09b`, `09c`. Bloque aussi `v2-mise-en-scene/07b` (second passage de la validation des modes de visionnage, ajouté le 26/11/2026). → lots : `L84`, `E09`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L82` (04/12/2026, `.scratch/v2-collectif/issues/L82-calibration-lot-3-tirs-buts-arrets-de-jeu.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Acceptance criteria
 

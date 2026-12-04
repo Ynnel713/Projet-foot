@@ -1,6 +1,6 @@
 # EM-15 — Panneau « Analyse » du joueur sélectionné (E) — 60 min (élevée) — optionnel
 
-**Status:** à faire (chantier validé par le propriétaire le 07/11/2026 ; constantes à proposer avant le code)
+**Status:** fusionné dans `E05` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E05-celebrations-et-panneau-du-joueur.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (chantier validé par le propriétaire le 07/11/2026 ; constantes à proposer avant le code)
 
 Chantier : `.scratch/v2-ecran-match/spec.md` (audit, direction artistique, décisions).
 

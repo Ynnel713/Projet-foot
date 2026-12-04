@@ -22,11 +22,11 @@
 
 **Lien avec l'existant :** ne modifie pas la règle livrée au ticket 03 (Loi 7 : seul le temps réellement perdu est rattrapé). Les tickets de cause appellent la règle du point 1 au lieu de retoucher le fond chacun à sa façon.
 
-**Blocked by:** 03 (livré). La règle (point 1) est démarrable seule. Le bilan complet (point 2) se refait à la livraison de chaque cause : 05a, `v2-attributs-restants/09a`, `09b`, `09c`, `v2-realisme/20g`, `21g`, `21h`, qui listent ce ticket dans « Bloque ».
+**Blocked by:** 03 (livré). La règle (point 1) est démarrable seule. Le bilan complet (point 2) se refait à la livraison de chaque cause : 05a, `v2-attributs-restants/09a`, `09b`, `09c`, `v2-realisme/20g`, `21g`, `21h`, qui listent ce ticket dans « Bloque ». → lots : `L87`, `L86`, `L88`
 
-**Bloque :** 05a, `v2-attributs-restants/09a`, `09b`, `09c`, `v2-realisme/20g`, `21g`, `21h` (la règle commune doit exister avant qu'une cause retire sa part).
+**Bloque :** 05a, `v2-attributs-restants/09a`, `09b`, `09c`, `v2-realisme/20g`, `21g`, `21h` (la règle commune doit exister avant qu'une cause retire sa part). → lots : `L87`, `L86`, `L88`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L79` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L79-temps-additionnel-et-revision-a-la-mi-temps.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

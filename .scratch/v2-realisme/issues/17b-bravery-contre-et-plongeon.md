@@ -16,7 +16,7 @@
 
 Le ticket du ballon disputé (`11t`) déclare son contexte de Bravery sans attendre ce ticket.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L74` (04/12/2026, `.scratch/v2-realisme/issues/L74-bravery-et-leadership.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

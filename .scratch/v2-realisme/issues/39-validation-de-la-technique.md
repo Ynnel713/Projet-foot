@@ -15,9 +15,9 @@
 
 **Attributs :** aucun (mesure).
 
-**Blocked by:** `04n`, `04r`, `36`, `37`, `38` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien (écarts signalés en tickets séparés).
+**Blocked by:** `04n`, `04r`, `36`, `37`, `38` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien (écarts signalés en tickets séparés). → lots : `L76`, `L18`, `L27`, `L28`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L77` (04/12/2026, `.scratch/v2-collectif/issues/L77-passe-en-course-et-validation-de-la-technique.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -15,11 +15,11 @@
 
 **Constantes à proposer avant le code :** minimum et maximum de construction ; limite de suite (cas général et but) ; durée maximale d'un moment fusionné (au moins la plus longue fenêtre simple plus 5 s). La suite d'une grosse occasion part de `ChanceEvent.end`, instant où le danger passe sous le plancher (01a). L'écart de 5 s entre ancres est fixé par le propriétaire (26/11/2026).
 
-**Blocked by:** 01b.
+**Blocked by:** 01b. → lots : `E01`
 
 **Bloque :** 01d.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E02` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E02-fenetres-selection-et-api-des-moments.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

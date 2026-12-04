@@ -12,11 +12,11 @@
 
 **Attributs (ADR 0002) :** aucun nouveau : distance par Aggression (existant) ; engager ou attendre par le contexte « choix défensif » existant, étendu au presseur sans ballon disputé (à valider : réintroduit le volet abandonné au `v2-attributs-contextes/04a`, décision explicite du propriétaire avant le code). Pas de double comptage avec le `04r` (état du défenseur battu).
 
-**Blocked by:** `v2-collectif/08`, `10k`, `v2-attributs-contextes/04a` (livrés) ; `04r` (lecture du défenseur face au dribble) ; `10l` (volet « sortir fort » sur le receveur dos au jeu).
+**Blocked by:** `v2-collectif/08`, `10k`, `v2-attributs-contextes/04a` (livrés) ; `04r` (lecture du défenseur face au dribble) ; `10l` (volet « sortir fort » sur le receveur dos au jeu). → lots : `L18`
 
-**Bloque :** `40`, `v2-collectif/22a`.
+**Bloque :** `40`, `v2-collectif/22a`. → lots : `L54`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L20` (04/12/2026, `.scratch/v2-realisme/issues/L20-marquage-dos-au-but-et-cadrage-en-un-contre-un.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

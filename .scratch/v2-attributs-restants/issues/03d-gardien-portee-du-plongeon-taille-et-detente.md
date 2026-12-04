@@ -18,9 +18,9 @@
 
 **Blocked by:** `03b1` (livré).
 
-**Bloque :** `v2-collectif/22a` (tout ce qui change le jeu passe avant la calibration, décision du 22/11/2026) ; `03a` (même lecture de la taille du gardien, à partager).
+**Bloque :** `v2-collectif/22a` (tout ce qui change le jeu passe avant la calibration, décision du 22/11/2026) ; `03a` (même lecture de la taille du gardien, à partager). → lots : `L80`, `L58`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L37` (04/12/2026, `.scratch/v2-attributs-restants/issues/L37-gardien-portee-du-plongeon-et-garde-fous.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

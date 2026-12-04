@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** `v2-attributs-restants/02b` (chapeau des coups de pied arrêtés travaillés).
 
-**Blocked by:** 16a, 16b, 16e, 16h.
+**Blocked by:** 16a, 16b, 16e, 16h. → lots : `L60`, `L62`, `L63`
 
 **Bloque :** 16g.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L64` (04/12/2026, `.scratch/v2-realisme/issues/L64-coup-franc-centre-penalty-et-validation-des-coups-de-pied-ar.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -8,9 +8,9 @@
 
 **Attributs :** contexte « tête au but » (Heading, Finishing ; poids à proposer) ; Composure reste dans le tir existant (pas de double comptage).
 
-**Blocked by:** `15c2`. **Bloque :** `15f`.
+**Blocked by:** `15c2`. **Bloque :** `15f`. → lots : `L55`, `L58`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L56` (04/12/2026, `.scratch/v2-realisme/issues/L56-tete-au-but-et-tete-du-gardien.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

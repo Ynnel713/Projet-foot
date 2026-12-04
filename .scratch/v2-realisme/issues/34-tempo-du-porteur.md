@@ -12,9 +12,9 @@ Le cas de la construction sous pressing reste au `v2-collectif/15b3` (même méc
 
 **Attributs :** Decisions (choisir de temporiser ou d'accélérer, erreur de perception existante) ; Composure (sous pression, rôle existant) ; un contexte du registre (ADR 0002) si plusieurs se combinent, à proposer avant le code.
 
-**Blocked by:** `v2-collectif/15b3` (mécanisme du délai après contrôle). **Bloque :** `v2-realisme/13f` (tempo de style, qui le module) ; `v2-realisme/35` (volet de la validation, souple).
+**Blocked by:** `v2-collectif/15b3` (mécanisme du délai après contrôle). **Bloque :** `v2-realisme/13f` (tempo de style, qui le module) ; `v2-realisme/35` (volet de la validation, souple). → lots : `L12`, `L41`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L11` (04/12/2026, `.scratch/v2-collectif/issues/L11-tempo-lecture-du-pressing-et-tempo-du-porteur.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

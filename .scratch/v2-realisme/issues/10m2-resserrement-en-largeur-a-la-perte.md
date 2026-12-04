@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** second morceau de 10m ; réutilise la part de 10e, sans seconde mécanique.
 
-**Blocked by:** 10e (Coulissement) ; 10m1 (Repli en hauteur et remontée de la ligne).
+**Blocked by:** 10e (Coulissement) ; 10m1 (Repli en hauteur et remontée de la ligne). → lots : `L02`
 
-**Bloque :** 10n, `v2-collectif/22b`.
+**Bloque :** 10n, `v2-collectif/22b`. → lots : `L81`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L03` (04/12/2026, `.scratch/v2-realisme/issues/L03-resserrement-a-la-perte-et-validation-des-transitions.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

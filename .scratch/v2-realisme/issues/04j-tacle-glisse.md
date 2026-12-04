@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/07a` : tacle glissé ; termine la découpe (choix et diversité des gestes vérifiés ici).
 
-**Blocked by:** 04g (Duel un contre un : le contournement).
+**Blocked by:** 04g (Duel un contre un : le contournement). → lots : `L18`
 
-**Bloque :** 21b ; `v2-mise-en-scene/05` (ajouté le 10/11/2026, audit de la roadmap).
+**Bloque :** 21b ; `v2-mise-en-scene/05` (ajouté le 10/11/2026, audit de la roadmap). → lots : `L65`, `E06`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L19` (04/12/2026, `.scratch/v2-realisme/issues/L19-crochet-et-tacle-glisse.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

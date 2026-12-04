@@ -12,11 +12,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/07a` : crochet.
 
-**Blocked by:** 04g (Duel un contre un : le contournement); 04r (état du défenseur face au dribble, ajouté le 24/11/2026); 07a (Orientation du corps : état propre et rotation bornée); 07f (Agility : vitesse de rotation du corps).
+**Blocked by:** 04g (Duel un contre un : le contournement); 04r (état du défenseur face au dribble, ajouté le 24/11/2026); 07a (Orientation du corps : état propre et rotation bornée); 07f (Agility : vitesse de rotation du corps). → lots : `L18`
 
 **Bloque :** rien.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L19` (04/12/2026, `.scratch/v2-realisme/issues/L19-crochet-et-tacle-glisse.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

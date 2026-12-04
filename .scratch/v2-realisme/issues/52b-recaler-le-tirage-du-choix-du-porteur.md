@@ -12,7 +12,7 @@
 
 **Blocked by :** `52a` ; depuis l'essai rejeté, le diagnostic `53` (valeur des conduites, choisi par le propriétaire le 03/12/2026 : « Diagnostic des conduites ») et sa correction. **Bloque :** —
 
-**Status:** suspendu (03/12/2026) — essai en match rejeté, moteur laissé inchangé ; décision du propriétaire attendue (voir « Essai en match »)
+**Status:** abandonné (04/12/2026) — décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`) : essai S2 rejeté (buts 5,5 → 13,1) ; la série `53` à `57e` a montré que l'excès de buts vient des pertes de balle dans son propre tiers, pas du tirage du choix ; statut précédent : suspendu (03/12/2026) — essai en match rejeté, moteur laissé inchangé ; décision du propriétaire attendue (voir « Essai en match »)
 
 ## Proposition issue du `52a` (acceptée par le propriétaire le 03/12/2026 : « J'accepte, lance le 52b » ; réserve A3 levée)
 

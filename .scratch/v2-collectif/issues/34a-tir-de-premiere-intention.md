@@ -8,9 +8,9 @@
 
 **Blocked by:** 31 (jeu à une touche), 28b.
 
-**Bloque :** 34b, 34d, 10a.
+**Bloque :** 34b, 34d, 10a. → lots : `L31`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L30` (04/12/2026, `.scratch/v2-collectif/issues/L30-tir-de-premiere-intention-et-arrivee-du-ballon.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Hors de ce ticket :** pied fort et pied faible (`v2-attributs-restants/04a`, qui s'applique ensuite à chacun de ces gestes) ; choix du geste (placée, enroulée, `v2-attributs-restants/10a`).
 

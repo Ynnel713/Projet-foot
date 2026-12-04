@@ -13,11 +13,11 @@
 
 **Constantes à proposer avant le code :** nouvelle portée de Vision (`_VISION_RANGE_M`), chance de repérer un joueur libre hors portée, poids de l'espace devant le receveur, saturation d'une zone (rayon, nombre d'adversaires ; issue du 30a, partagée avec le 15d). Chiffres réels : passes de plus de 30 m par match et part des passes progressives (à sourcer, non trouvés à ce jour).
 
-**Blocked by:** 30a ; à coordonner avec `v2-collectif/22a` (passes par match déjà au-dessus du repère : 1 091 contre 890 à 940).
+**Blocked by:** 30a ; à coordonner avec `v2-collectif/22a` (passes par match déjà au-dessus du repère : 1 091 contre 890 à 940). → lots : `L80`
 
-**Bloque :** `v2-collectif/15d` (le renversement suppose de voir le côté opposé) ; `v2-collectif/22a`.
+**Bloque :** `v2-collectif/15d` (le renversement suppose de voir le côté opposé) ; `v2-collectif/22a`. → lots : `L43`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L42` (04/12/2026, `.scratch/v2-realisme/issues/L42-joueur-libre-diagnostic-et-correction.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

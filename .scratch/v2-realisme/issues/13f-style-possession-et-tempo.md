@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-coach-et-gestion-de-match/01` : Possession.
 
-**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 13j (Arbitrage des styles par phase) ; `v2-realisme/34` (tempo du porteur, mécanisme individuel que la consigne module ; ajouté le 24/11/2026).
+**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 13j (Arbitrage des styles par phase) ; `v2-realisme/34` (tempo du porteur, mécanisme individuel que la consigne module ; ajouté le 24/11/2026). → lots : `L01`, `L07`, `L11`
 
-**Bloque :** 13i, 13k, 13l.
+**Bloque :** 13i, 13k, 13l. → lots : `L13`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L12` (04/12/2026, `.scratch/v2-realisme/issues/L12-style-possession-et-note-du-coach.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

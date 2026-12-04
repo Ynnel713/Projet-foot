@@ -8,9 +8,9 @@
 
 **Blocked by:** 32a (même cadre de choix), `v2-hauteur-ballon/03`.
 
-**Bloque :** 22a ; 15d (ajouté le 21/11/2026, audit de réalisme).
+**Bloque :** 22a ; 15d (ajouté le 21/11/2026, audit de réalisme). → lots : `L80`, `L43`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L40` (04/12/2026, `.scratch/v2-collectif/issues/L40-passes-en-retrait-en-profondeur-et-lobees.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Chiffres réels :** part de passes lobées : **non trouvée, à sourcer**.
 

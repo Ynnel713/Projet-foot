@@ -20,11 +20,11 @@ Gain plus grand qu'un dribble simple s'il réussit, perte plus probable s'il rat
 
 **Lien avec l'existant :** complète le découpage de `v2-attributs-restants/07a` ; branche le geste préféré « Tries Tricks » (`v2-attributs-restants/05`).
 
-**Blocked by:** 04f (ballon jouable entre deux touches), 04g (contournement), 04h (crochet), 04i (protection), 04r (état du défenseur, ajouté le 24/11/2026), `v2-attributs-contextes/01` et `02`.
+**Blocked by:** 04f (ballon jouable entre deux touches), 04g (contournement), 04h (crochet), 04i (protection), 04r (état du défenseur, ajouté le 24/11/2026), `v2-attributs-contextes/01` et `02`. → lots : `L17`, `L18`, `L19`, `L21`
 
 **Bloque :** 04n.
 
-**Status:** à faire (constantes et chiffres réels à proposer avant le code)
+**Status:** fusionné dans `L76` (04/12/2026, `.scratch/v2-realisme/issues/L76-gestes-techniques-et-choix-du-geste.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes et chiffres réels à proposer avant le code)
 
 ## Estimation
 

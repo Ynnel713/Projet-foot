@@ -4,11 +4,11 @@
 
 **Attributs :** Vision, Decisions, Off the Ball, Flair.
 
-**Blocked by:** 14, 16 ; `v2-realisme/25e`, `25f` (ajoutés le 14/11/2026).
+**Blocked by:** 14, 16 ; `v2-realisme/25e`, `25f` (ajoutés le 14/11/2026). → lots : `L47`
 
 **Périmètre (14/11/2026) :** surcharges numériques et deux-contre-un ; l'appel leurre qui attire un défenseur relève de `v2-realisme/25e`, la permutation de `v2-realisme/25f`.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L72` (04/12/2026, `.scratch/v2-collectif/issues/L72-surcharges-et-profils-individuels.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 - [ ] Test de profils : deux équipes identiques tactiquement, avec des profils différents, ont des comportements différents et cohérents
 - [ ] Les deux-contre-un créés débouchent mesurablement plus souvent sur une progression

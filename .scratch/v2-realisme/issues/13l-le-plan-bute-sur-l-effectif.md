@@ -8,7 +8,7 @@
 
 **Attributs :** aucun nouveau (lecture des effets existants : Pace, Stamina, Technique, Passing, First Touch, Decisions).
 
-**Blocked by:** 13b, 13c, 13e, 13f, 13k, 20e ; 01e (séries longues et intervalles).
+**Blocked by:** 13b, 13c, 13e, 13f, 13k, 20e ; 01e (séries longues et intervalles). → lots : `L08`, `L09`, `L10`, `L12`
 
 **Dépendance non réciproque :** 20e n'est pas modifié par l'audit des styles du 26/11/2026 (ticket déjà couvert, laissé intact) ; sa ligne « Bloque » est à compléter de 13k et 13l à sa prochaine mise à jour.
 
@@ -18,7 +18,7 @@
 
 **Principe d'amplitude (propriétaire, 26/11/2026) :** l'impact des styles et de la note du coach reste modéré et réaliste. Un bon coach compense un peu un effectif moyen sans faire de miracle ; un coach moyen n'effondre pas une grande équipe. Le niveau de l'effectif reste le premier déterminant du résultat.
 
-**Status:** à faire
+**Status:** fusionné dans `L13` (04/12/2026, `.scratch/v2-realisme/issues/L13-validation-des-styles.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

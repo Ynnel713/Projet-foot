@@ -28,9 +28,9 @@ Les accélérations progressives (`movement.accel_tau_s`), le freinage (12a), le
 
 **Blocked by:** 27b (livré).
 
-**Bloque :** 12g (validation de la physique), `v2-collectif/22a` (calibration des volumes de course).
+**Bloque :** 12g (validation de la physique), `v2-collectif/22a` (calibration des volumes de course). → lots : `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L50` (04/12/2026, `.scratch/v2-realisme/issues/L50-allure-continue-validation-de-la-physique-trajectoires-reell.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

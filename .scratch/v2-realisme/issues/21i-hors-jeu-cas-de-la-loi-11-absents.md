@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** `v2-collectif/23` (hors-jeu livré) ; `v2-realisme/05d` (déviation) ; 21g (la VAR revoit ces cas sur un but).
 
-**Blocked by:** 19b, 21a, 16h.
+**Blocked by:** 19b, 21a, 16h. → lots : `L65`, `L63`
 
-**Bloque :** 21g.
+**Bloque :** 21g. → lots : `L89`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L69` (04/12/2026, `.scratch/v2-realisme/issues/L69-la-main-et-hors-jeu-cas-absents.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -8,11 +8,11 @@
 
 **Attributs :** attributs seuls (table poste/attributs, D-V07).
 
-**Blocked by:** 05a, 01, 02 ; `v2-attributs-restants/09a` et `09b` pour les cas « carton » et « blessure » (ajoutés à leur livraison, sans bloquer le reste).
+**Blocked by:** 05a, 01, 02 ; `v2-attributs-restants/09a` et `09b` pour les cas « carton » et « blessure » (ajoutés à leur livraison, sans bloquer le reste). → lots : `L87`, `L78`, `L86`
 
-**Bloque :** 05c, 05d (ajoutés le 26/11/2026, audit des remplacements).
+**Bloque :** 05c, 05d (ajoutés le 26/11/2026, audit des remplacements). → lots : `L90`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L88` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L88-remplacements-tactiques-et-blessures-sans-contact.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Acceptance criteria
 

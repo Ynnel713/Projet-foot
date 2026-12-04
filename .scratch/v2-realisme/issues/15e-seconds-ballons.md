@@ -12,11 +12,11 @@
 
 **Note du 27/11/2026** : le placement des joueurs non retenus par le 15a pour le second ballon est fait ici, pas au 15a (décision du propriétaire, découpage du 15a).
 
-**Blocked by:** 15a (Qui attaque la trajectoire aérienne, par le `15a2`); 05d (Déviation du ballon au contact d'un corps) ; volet au sol : `11u`, `11t` (ajoutés le 24/11/2026, renumérotés à la fusion).
+**Blocked by:** 15a (Qui attaque la trajectoire aérienne, par le `15a2`); 05d (Déviation du ballon au contact d'un corps) ; volet au sol : `11u`, `11t` (ajoutés le 24/11/2026, renumérotés à la fusion). → lots : `L22`, `L23`
 
-**Bloque :** 15f.
+**Bloque :** 15f. → lots : `L58`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L57` (04/12/2026, `.scratch/v2-realisme/issues/L57-degagement-de-la-tete-et-seconds-ballons.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

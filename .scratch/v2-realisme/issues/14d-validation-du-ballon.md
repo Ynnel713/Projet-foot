@@ -12,7 +12,7 @@
 
 **Bloque :** rien.
 
-**Status:** à faire
+**Status:** fusionné dans `L29` (04/12/2026, `.scratch/v2-realisme/issues/L29-physique-du-ballon-effet-rotation-validation.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

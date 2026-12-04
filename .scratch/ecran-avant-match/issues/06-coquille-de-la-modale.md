@@ -1,6 +1,6 @@
 # AM-06 — Coquille de la modale de sélection — 1 h 30 (moyenne)
 
-**Status:** à faire
+**Status:** fusionné dans `E07` (04/12/2026, `.scratch/ecran-avant-match/issues/E07-ecran-avant-match-modale.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 **Blocked by:** 03
 
 Chantier : `.scratch/ecran-avant-match/spec.md`.

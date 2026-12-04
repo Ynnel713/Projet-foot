@@ -12,11 +12,11 @@
 
 **Constantes à proposer avant le code :** part de possession propre à Tackling 11, 55, 99 ; par type de tacle (le glissé déviant plus souvent). Chiffre réel : non trouvé à ce jour (part des tacles réussis où l'équipe du tacleur garde le ballon).
 
-**Blocked by:** 05d, 11d (livrés) ; 04j pour le volet glissé.
+**Blocked by:** 05d, 11d (livrés) ; 04j pour le volet glissé. → lots : `L19`
 
-**Bloque :** 04q (validation) ; `11t` (issues communes), `04s` (retournement raté : ballon contré), `04o` (issue du retournement raté), `15e`, `v2-collectif/22a` (ajouté le 29/11/2026, fusion).
+**Bloque :** 04q (validation) ; `11t` (issues communes), `04s` (retournement raté : ballon contré), `04o` (issue du retournement raté), `15e`, `v2-collectif/22a` (ajouté le 29/11/2026, fusion). → lots : `L26`, `L23`, `L24`, `L57`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L22` (04/12/2026, `.scratch/v2-realisme/issues/L22-chasseur-de-ballon-libre-et-tacle-gagne.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Ajout (fusion du 29/11/2026)
 

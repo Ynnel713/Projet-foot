@@ -11,11 +11,11 @@
 
 **Attributs (ADR 0002) :** Aggression (fréquence, existante) ; Decisions (prudence de surface, `21c1`). Le défenseur « malin qui dose » n'a pas d'attribut de plus : à confirmer par le propriétaire (R1).
 
-**Blocked by:** `21c4` ; `21b` (gravité, occasion manifeste) ; `21a` (contact vu ou non, volet arbitre ; sinon tout contact au-delà du seuil est sifflé).
+**Blocked by:** `21c4` ; `21b` (gravité, occasion manifeste) ; `21a` (contact vu ou non, volet arbitre ; sinon tout contact au-delà du seuil est sifflé). → lots : `L66`, `L65`
 
-**Bloque :** `v2-collectif/22a`.
+**Bloque :** `v2-collectif/22a`. → lots : `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L68` (04/12/2026, `.scratch/v2-realisme/issues/L68-faute-tactique-obstruction-et-severite-de-l-arbitre.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

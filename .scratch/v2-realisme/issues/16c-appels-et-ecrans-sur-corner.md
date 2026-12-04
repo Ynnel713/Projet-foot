@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/02b` : appels.
 
-**Blocked by:** 16b (Corner : défense en zone, individuelle ou mixte); 11b (Collision asymétrique : Strength).
+**Blocked by:** 16b (Corner : défense en zone, individuelle ou mixte); 11b (Collision asymétrique : Strength). → lots : `L60`
 
-**Bloque :** 16g.
+**Bloque :** 16g. → lots : `L64`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L61` (04/12/2026, `.scratch/v2-realisme/issues/L61-corner-appels-ecrans-et-execution.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

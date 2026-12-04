@@ -14,11 +14,11 @@
 
 **Constantes à proposer avant le code :** durée du carton de contexte ; transition entre deux moments (coupure franche ou fondu court). **À trancher par le propriétaire :** le mode Buts sur un match sans but (passer directement à la carte de fin révèle le 0-0).
 
-**Blocked by:** 01e ; `v2-ecran-match/19` (composant du sélecteur, livré d'abord avec les modes grisés : ordre décidé le 19/11/2026).
+**Blocked by:** 01e ; `v2-ecran-match/19` (composant du sélecteur, livré d'abord avec les modes grisés : ordre décidé le 19/11/2026). → lots : `E02`
 
-**Bloque :** 01g, 02, 03.
+**Bloque :** 01g, 02, 03. → lots : `E04`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E03` (04/12/2026, `.scratch/v2-ecran-match/issues/E03-selecteur-et-lecteur-des-moments.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -12,9 +12,9 @@
 
 **Blocked by:** 15a (Qui attaque la trajectoire aérienne).
 
-**Bloque :** 16b, 16d, 16i (ajouté le 10/11/2026, audit de la roadmap).
+**Bloque :** 16b, 16d, 16i (ajouté le 10/11/2026, audit de la roadmap). → lots : `L61`, `L64`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L60` (04/12/2026, `.scratch/v2-realisme/issues/L60-corner-placement-offensif-et-defense.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

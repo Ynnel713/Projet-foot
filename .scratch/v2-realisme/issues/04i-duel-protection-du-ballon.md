@@ -14,11 +14,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/07a` : protection.
 
-**Blocked by:** 04a (Conduite : même risque de perte à l'évaluation et à la résolution); 04e (distance du ballon au pied, volet conservation, ajouté le 24/11/2026); 07c (Réception de face, de profil ou dos au jeu); 11b (Collision asymétrique : Strength) ; volet « dès la réception » du complément du 26/11/2026 : 10l (marqueur collé).
+**Blocked by:** 04a (Conduite : même risque de perte à l'évaluation et à la résolution); 04e (distance du ballon au pied, volet conservation, ajouté le 24/11/2026); 07c (Réception de face, de profil ou dos au jeu); 11b (Collision asymétrique : Strength) ; volet « dès la réception » du complément du 26/11/2026 : 10l (marqueur collé). → lots : `L17`, `L20`
 
-**Bloque :** 21c (ajouté le 10/11/2026, audit de la roadmap) ; 04o, 04p, 04q (ajoutés le 26/11/2026, audit duels et dos au but) ; `04s` (ajouté le 24/11/2026, éléments sur les duels ; les trois autres tickets de cette liste du 24/11 ont été fusionnés le 29/11/2026 dans des tickets déjà cités ici, voir `fusion-sur-main/01b`).
+**Bloque :** 21c (ajouté le 10/11/2026, audit de la roadmap) ; 04o, 04p, 04q (ajoutés le 26/11/2026, audit duels et dos au but) ; `04s` (ajouté le 24/11/2026, éléments sur les duels ; les trois autres tickets de cette liste du 24/11 ont été fusionnés le 29/11/2026 dans des tickets déjà cités ici, voir `fusion-sur-main/01b`). → lots : `L24`, `L26`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L21` (04/12/2026, `.scratch/v2-realisme/issues/L21-protection-du-ballon-et-pression-cumulee.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** Strength gagne le contact, Balance joue après (`v2-attributs-restants/07b`, règle R1) : ne pas faire jouer Balance ici.
 

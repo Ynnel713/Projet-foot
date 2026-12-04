@@ -13,11 +13,11 @@ Le changement de jeu en diagonale et le jeu long face au pressing restent au tic
 
 **Attributs :** Passing (exécution), Vision (voir l'espace), Decisions (choisir), Flair (options risquées). Rayons à fixer dans `docs/CARTE_ATTRIBUTS_V2.md`, sans double comptage.
 
-**Blocked by:** 33, 29, 16 (tous livrés) ; `v2-realisme/23a` (erreur d'exécution continue de la passe, ajouté le 10/11/2026). À livrer avec le 15.
+**Blocked by:** 33, 29, 16 (tous livrés) ; `v2-realisme/23a` (erreur d'exécution continue de la passe, ajouté le 10/11/2026). À livrer avec le 15. → lots : `L38`
 
-**Bloque :** 32b ; 22a.
+**Bloque :** 32b ; 22a. → lots : `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L40` (04/12/2026, `.scratch/v2-collectif/issues/L40-passes-en-retrait-en-profondeur-et-lobees.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Chiffres réels :** part de passes en retrait et en profondeur : **non trouvées, à sourcer**. Sans chiffre, chaque type apparaît au moins une fois sur 50 matchs et aucun ne domine. Rappel (ticket 22, base du 01/11/2026) : passes en profondeur à 0,2 %, cause principale du déficit de hors-jeu.
 

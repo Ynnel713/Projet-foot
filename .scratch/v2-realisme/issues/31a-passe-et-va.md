@@ -19,11 +19,11 @@
 
 **Lien avec l'existant :** ne recrée pas le plan de passe (14) ni la remise (`v2-collectif/31a`) ; ajoute la seule course du passeur. Distinct du dédoublement du latéral (`25i`, qui passe derrière le porteur) et du contre-appel (`25g`, qui se défait d'un marqueur sans passe préalable).
 
-**Blocked by:** 25a (espaces candidats) ; `v2-collectif/14`, `v2-collectif/31a`, 02g, 08e (livrés).
+**Blocked by:** 25a (espaces candidats) ; `v2-collectif/14`, `v2-collectif/31a`, 02g, 08e (livrés). → lots : `L45`
 
-**Bloque :** 31b ; `v2-collectif/22a` (réserve A2 du `v2-collectif/31a`).
+**Bloque :** 31b ; `v2-collectif/22a` (réserve A2 du `v2-collectif/31a`). → lots : `L49`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L48` (04/12/2026, `.scratch/v2-realisme/issues/L48-dedoublement-et-passe-et-va.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

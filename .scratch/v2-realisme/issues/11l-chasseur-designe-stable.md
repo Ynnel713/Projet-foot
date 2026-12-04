@@ -12,9 +12,9 @@
 
 **Blocked by:** 11k (livré).
 
-**Bloque :** `v2-realisme/28b` (ajouté le 21/11/2026, audit de réalisme).
+**Bloque :** `v2-realisme/28b` (ajouté le 21/11/2026, audit de réalisme). → lots : `L23`
 
-**Status:** à faire
+**Status:** fusionné dans `L22` (04/12/2026, `.scratch/v2-realisme/issues/L22-chasseur-de-ballon-libre-et-tacle-gagne.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

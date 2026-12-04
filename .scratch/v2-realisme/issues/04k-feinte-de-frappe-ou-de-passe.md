@@ -16,11 +16,11 @@ Sans double comptage avec la lecture de passe (`anticipation.pass_readers`) : la
 
 **Lien avec l'existant :** complète le découpage de `v2-attributs-restants/07a` (« Flair ajoute les gestes risqués »).
 
-**Blocked by:** 04g (contournement), 04h (crochet), 04r (état du défenseur, ajouté le 24/11/2026), `v2-attributs-contextes/01` et `02` (registre des contextes).
+**Blocked by:** 04g (contournement), 04h (crochet), 04r (état du défenseur, ajouté le 24/11/2026), `v2-attributs-contextes/01` et `02` (registre des contextes). → lots : `L18`, `L19`
 
-**Bloque :** 04n.
+**Bloque :** 04n. → lots : `L76`
 
-**Status:** à faire (constantes et chiffres réels à proposer avant le code)
+**Status:** fusionné dans `L25` (04/12/2026, `.scratch/v2-realisme/issues/L25-feinte-et-changement-de-rythme.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes et chiffres réels à proposer avant le code)
 
 ## Estimation
 

@@ -12,11 +12,11 @@
 
 **Lien avec l'existant :** remplace le « choix du geste » de `v2-attributs-restants/07a` ; à livrer avant la calibration (`v2-collectif/22a`), comme le prévoyait 07a.
 
-**Blocked by:** 04g, 04h, 04i, 04k, 04l, 04m, 04r, 04s (ajoutés le 24/11/2026) ; 04o (retournement au contact, déjà déclaré par le `04o` ; réciprocité rétablie le 29/11/2026, fusion) ; `v2-attributs-contextes/05` (Flair) ; `v2-attributs-restants/05a` pour les penchants (05 découpé le 22/11/2026 : la ligne « Conduite et dribble » passe avant la calibration, levée de l'incohérence avec le 05 qui passait après).
+**Blocked by:** 04g, 04h, 04i, 04k, 04l, 04m, 04r, 04s (ajoutés le 24/11/2026) ; 04o (retournement au contact, déjà déclaré par le `04o` ; réciprocité rétablie le 29/11/2026, fusion) ; `v2-attributs-contextes/05` (Flair) ; `v2-attributs-restants/05a` pour les penchants (05 découpé le 22/11/2026 : la ligne « Conduite et dribble » passe avant la calibration, levée de l'incohérence avec le 05 qui passait après). → lots : `L18`, `L19`, `L21`, `L25`, `L24`, `L14`, `L75`
 
-**Bloque :** `v2-collectif/22a` (calibration des volumes) ; `39` (ajouté le 24/11/2026).
+**Bloque :** `v2-collectif/22a` (calibration des volumes) ; `39` (ajouté le 24/11/2026). → lots : `L80`, `L77`
 
-**Status:** à faire (constantes et chiffres réels à proposer avant le code)
+**Status:** fusionné dans `L76` (04/12/2026, `.scratch/v2-realisme/issues/L76-gestes-techniques-et-choix-du-geste.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes et chiffres réels à proposer avant le code)
 
 ## Estimation
 

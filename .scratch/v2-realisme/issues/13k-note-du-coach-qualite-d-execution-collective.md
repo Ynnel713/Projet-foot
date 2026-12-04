@@ -17,13 +17,13 @@ Effet borné selon le principe d'amplitude ci-dessous, centré sur la moyenne de
 
 **Lien avec l'existant :** lit `coaches.coach_note` (lecture seule, D-V02) ; module les leviers des tickets 13b à 13f et 20e, sans mécanique parallèle.
 
-**Blocked by:** 13j ; 13b, 13c, 13e, 13f (leviers à moduler) ; 20e (intensité selon la capacité restante).
+**Blocked by:** 13j ; 13b, 13c, 13e, 13f (leviers à moduler) ; 20e (intensité selon la capacité restante). → lots : `L07`, `L08`, `L09`, `L10`
 
 **Dépendance non réciproque :** 20e n'est pas modifié par l'audit des styles du 26/11/2026 (ticket déjà couvert, laissé intact) ; sa ligne « Bloque » est à compléter de 13k et 13l à sa prochaine mise à jour.
 
-**Bloque :** 13i, 13l ; `v2-coach-et-gestion-de-match/10` (ajouté le 26/11/2026, audit de la gestion de match).
+**Bloque :** 13i, 13l ; `v2-coach-et-gestion-de-match/10` (ajouté le 26/11/2026, audit de la gestion de match). → lots : `L13`, `L79`
 
-**Status:** à faire (constantes à proposer avant le code ; estimation au-delà de 2 h : à examiner pour découpage avant le code, par exemple coordination d'un côté, gestion de l'effort de l'autre)
+**Status:** fusionné dans `L12` (04/12/2026, `.scratch/v2-realisme/issues/L12-style-possession-et-note-du-coach.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code ; estimation au-delà de 2 h : à examiner pour découpage avant le code, par exemple coordination d'un côté, gestion de l'effort de l'autre)
 
 ## Estimation
 

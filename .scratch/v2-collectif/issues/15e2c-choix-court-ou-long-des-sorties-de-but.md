@@ -8,9 +8,9 @@
 
 **Attributs :** à préciser.
 
-**Blocked by :** `15e2b` (les contres changent la valeur réelle des relances longues). **Bloque :** `v2-collectif/22a`.
+**Blocked by :** `15e2b` (les contres changent la valeur réelle des relances longues). **Bloque :** `v2-collectif/22a`. → lots : `L80`
 
-**Status:** à faire (critères et estimation à préciser au lancement)
+**Status:** fusionné dans `L85` (04/12/2026, `.scratch/v2-attributs-restants/issues/L85-gestes-preferes-apres-calibration-et-sorties-de-but.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (critères et estimation à préciser au lancement)
 
 ## Acceptance criteria
 

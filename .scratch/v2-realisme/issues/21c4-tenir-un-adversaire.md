@@ -10,11 +10,11 @@
 
 **Attributs :** Aggression (fréquence) ; Decisions (prudence de surface, 21c1).
 
-**Blocked by:** 21c1 ; volet (b) : 04g.
+**Blocked by:** 21c1 ; volet (b) : 04g. → lots : `L18`
 
-**Bloque :** `21c8` (ajouté le 24/11/2026).
+**Bloque :** `21c8` (ajouté le 24/11/2026). → lots : `L68`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L66` (04/12/2026, `.scratch/v2-realisme/issues/L66-fautes-de-contact-au-duel.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

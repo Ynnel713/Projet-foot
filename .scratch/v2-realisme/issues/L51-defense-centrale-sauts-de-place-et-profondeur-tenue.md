@@ -1,0 +1,39 @@
+# L51: Défense centrale : sauts de place et profondeur tenue
+
+**Lot** de la révision de la feuille de route (décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)). **Périmètre :** sauts de la place de référence ; couverture de la profondeur pendant la passe.
+
+**Tickets fusionnés** (fichiers d'origine conservés, statut « fusionné dans `L51` ») :
+
+- **`v2-realisme/10b3`** (P2, 1 h 50 ; change le jeu, série avant/après à part) : Sauts de la place de référence d'un défenseur central d'un tick à l'autre. Fichier : `.scratch/v2-realisme/issues/10b3-sauts-de-la-place-de-reference.md`.
+  - What to build : 1. Mesure : histogramme des écarts de `Bloc.reference` d'un central d'un tick à l'autre, porteur inchangé, ballon porté ; part des sauts de plus de 2 m ; cause (hauteur de ligne, écarts entre lignes, forme). 2. Si le saut est confirmé : lisser la place de référence utilisée pour les décisions défensives (proposition au propriétaire avant le code, sans constante nouvelle si possible). 3. Relancer `verif10b2.py` : les allers-retours de la couverture ne dépassent pas 13,8 par match (repère du 10b2) et baissent si le lissage est retenu.
+- **`v2-realisme/10c2`** (P2, 1 h 50 ; change le jeu, série avant/après à part) : Couverture de la profondeur tenue pendant la passe, stable et efficace. Fichier : `.scratch/v2-realisme/issues/10c2-couverture-de-la-profondeur-tenue.md`.
+  - What to build : 1. Garder le couvreur désigné pendant le vol du ballon ou quand il est libre, si la dernière possession était adverse, jusqu'au contrôle suivant ; la condition du hors-jeu a été jugée au départ de la passe. 2. Mesurer `MatchTrace.depth_covers` : nombre de changements par match et durée médiane d'un épisode. Sous environ 1 s, ajouter une hystérésis (maintien minimal, ou changement de couvreur seulement au-delà d'un écart de largeur), à proposer au propriétaire. 3. Recalibrer `DEPTH_DROP_M` face à la tolérance du Teamwork, ou assouplir la condition « personne au-delà de la ligne » : reculer seulement jusqu'au niveau de l'attaquant le plus avancé. Valeurs à proposer au propriétaire, mesure du hors-jeu obligatoire.
+
+**Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
+
+**Blocked by :** aucun lot ouvert (dépendances des tickets fusionnés, ramenées aux lots).
+
+**Bloque :** `L54`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
+
+**Status:** à faire
+
+## Estimation
+
+| Ticket | Estimation du ticket |
+|---|---|
+| `v2-realisme/10b3` | 1 h 50 |
+| `v2-realisme/10c2` | 1 h 50 |
+| **Lot** (somme, moins 20 min par ticket fusionné) | **3 h 20** |
+
+Confiance : moyenne. Estimation à reprendre au lancement (analyse, développement, tests, intégration), selon la règle de `CLAUDE.md`.
+
+## Acceptance criteria
+
+- [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
+- [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
+- [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
+- [ ] Suite complète passée, compte comparé à l'attendu
+- [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
+
+## Comments
+

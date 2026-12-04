@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/02b` : touches longues.
 
-**Blocked by:** 15a (Qui attaque la trajectoire aérienne) ; 16j (Tireurs désignés) (ajouté le 10/11/2026, audit de la roadmap).
+**Blocked by:** 15a (Qui attaque la trajectoire aérienne) ; 16j (Tireurs désignés) (ajouté le 10/11/2026, audit de la roadmap). → lots : `L59`
 
-**Bloque :** 16g.
+**Bloque :** 16g. → lots : `L64`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L62` (04/12/2026, `.scratch/v2-realisme/issues/L62-coup-franc-direct-et-touche-longue.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

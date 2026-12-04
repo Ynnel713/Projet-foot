@@ -17,7 +17,7 @@ Dans les deux cas : le sortant est tiré avec une probabilité qui augmente quan
 
 **Décision du propriétaire (02/11/2026) :** option (b) retenue ; modification de `events.py` autorisée pour ce ticket.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** abandonné (04/12/2026) — décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`) : remplacements de la V1 : animation V1 désactivée depuis le 24/10/2026, tickets V1 en sommeil supprimés le 27/11/2026 ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** changer l'entrant change la liste des buteurs possibles : les buteurs et les minutes de but peuvent changer pour une graine donnée. Feuille de match, animation et narration doivent rester cohérentes entre elles. Option (b) : la narration ne doit pas présenter le changement comme une réaction au score (l'équipe peut encore mener à ce moment). Retirer `random.shuffle` décale le flux `random` suivant (cartons des entrants) : garder le même nombre d'appels, ou accepter et noter ce décalage.
 

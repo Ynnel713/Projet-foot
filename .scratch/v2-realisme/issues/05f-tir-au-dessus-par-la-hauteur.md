@@ -16,7 +16,7 @@
 
 **Bloque :** rien.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L34` (04/12/2026, `.scratch/v2-realisme/issues/L34-tir-au-dessus-et-ballon-devie.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

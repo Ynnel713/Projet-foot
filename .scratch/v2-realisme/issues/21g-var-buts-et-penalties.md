@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 21a, 21d, 21f, 21i, 19b ; `v2-attributs-restants/09a` ; `v2-coach-et-gestion-de-match/09` (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match).
+**Blocked by:** 21a, 21d, 21f, 21i, 19b ; `v2-attributs-restants/09a` ; `v2-coach-et-gestion-de-match/09` (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match). → lots : `L65`, `L69`, `L86`, `L79`
 
-**Bloque :** 21h. Alimente `v2-mise-en-scene/01b` et `02` (moments VAR en Tier 1 : but annulé, penalty accordé ou retiré, ajoutés à sa livraison ; 26/11/2026) sans les bloquer.
+**Bloque :** 21h. Alimente `v2-mise-en-scene/01b` et `02` (moments VAR en Tier 1 : but annulé, penalty accordé ou retiré, ajoutés à sa livraison ; 26/11/2026) sans les bloquer. → lots : `E01`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L89` (04/12/2026, `.scratch/v2-realisme/issues/L89-var-et-echauffourees.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

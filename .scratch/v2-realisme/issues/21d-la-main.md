@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** `v2-realisme/07a` (orientation du corps), 21a ; `v2-hauteur-ballon/02a`.
+**Blocked by:** `v2-realisme/07a` (orientation du corps), 21a ; `v2-hauteur-ballon/02a`. → lots : `L65`
 
-**Bloque :** 21g.
+**Bloque :** 21g. → lots : `L89`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L69` (04/12/2026, `.scratch/v2-realisme/issues/L69-la-main-et-hors-jeu-cas-absents.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

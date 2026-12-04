@@ -18,9 +18,9 @@
 
 **Blocked by:** 10c (Couverture de la profondeur derrière la ligne).
 
-**Bloque :** 10j.
+**Bloque :** 10j. → lots : `L54`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L51` (04/12/2026, `.scratch/v2-realisme/issues/L51-defense-centrale-sauts-de-place-et-profondeur-tenue.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

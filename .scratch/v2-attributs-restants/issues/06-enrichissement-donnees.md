@@ -6,7 +6,7 @@
 
 **Blocked by:** —
 
-**Status:** à faire (le scraping connecté est une action du propriétaire ; Claude prépare la liste priorisée et vérifie le résultat)
+**Status:** déclassé (04/12/2026) — décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`) : hors lots : enrichissement des données, action du propriétaire (scraping connecté) ; Claude prépare la liste à la demande ; statut précédent : à faire (le scraping connecté est une action du propriétaire ; Claude prépare la liste priorisée et vérifie le résultat)
 
 **Point de vigilance :** une ligne laissée vide reste neutre ; ne jamais inventer un geste ou un pied fort. `(aucun)` est une valeur explicite, distincte de vide.
 

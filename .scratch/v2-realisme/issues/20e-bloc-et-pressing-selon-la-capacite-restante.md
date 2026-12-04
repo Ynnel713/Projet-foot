@@ -10,9 +10,9 @@
 
 **Blocked by:** 12e, 10a, 10c, 13b.
 
-**Bloque :** `v2-collectif/22b`.
+**Bloque :** `v2-collectif/22b`. → lots : `L81`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L08` (04/12/2026, `.scratch/v2-realisme/issues/L08-style-pressing-et-bloc-selon-l-energie.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

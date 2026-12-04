@@ -28,7 +28,7 @@ La valeur d'une passe est le danger de la case du receveur (grille xT, `danger.d
 
 **Bloque :** 30b.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L42` (04/12/2026, `.scratch/v2-realisme/issues/L42-joueur-libre-diagnostic-et-correction.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

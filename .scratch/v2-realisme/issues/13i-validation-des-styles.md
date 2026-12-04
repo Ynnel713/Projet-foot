@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 13b (Style Pressing); 13c (Style Défensif); 13d (Style Offensif); 13e (Style Contre-attaque); 13f (Style Possession et tempo); 13g (Consigne de largeur); 13h (Rôles cohérents avec la formation); 13j (Arbitrage des styles par phase); 13k (Note du coach); 13l (Le plan bute sur l'effectif); 01e (Banc : séries de 500 à 2 000 matchs, parallélisées, avec intervalles de confiance).
+**Blocked by:** 13b (Style Pressing); 13c (Style Défensif); 13d (Style Offensif); 13e (Style Contre-attaque); 13f (Style Possession et tempo); 13g (Consigne de largeur); 13h (Rôles cohérents avec la formation); 13j (Arbitrage des styles par phase); 13k (Note du coach); 13l (Le plan bute sur l'effectif); 01e (Banc : séries de 500 à 2 000 matchs, parallélisées, avec intervalles de confiance). → lots : `L08`, `L09`, `L10`, `L12`, `L07`
 
 **Bloque :** rien.
 
-**Status:** à faire
+**Status:** fusionné dans `L13` (04/12/2026, `.scratch/v2-realisme/issues/L13-validation-des-styles.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

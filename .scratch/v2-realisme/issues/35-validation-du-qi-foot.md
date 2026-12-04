@@ -13,9 +13,9 @@
 
 **Attributs :** aucun (mesure).
 
-**Blocked by:** `33`, `34`, `v2-collectif/32a` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien.
+**Blocked by:** `33`, `34`, `v2-collectif/32a` (volets correspondants seulement si livrés ; la validation peut tourner avant sur ce qui existe). **Bloque :** rien. → lots : `L11`, `L40`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L41` (04/12/2026, `.scratch/v2-realisme/issues/L41-lignes-de-passe-anticipees-et-validation-du-qi-foot.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

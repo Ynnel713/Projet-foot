@@ -6,11 +6,11 @@
 
 **Attributs :** Dribbling, One on Ones (gardien) ; Decisions, Flair.
 
-**Blocked by:** 10a, 03b, 07a ; `v2-realisme/21b` (gravité de la faute), `v2-realisme/03l` (gardien qui part tôt) ; `v2-hauteur-ballon/02a` (trajectoire en cloche) (ajouté le 10/11/2026, audit de la roadmap).
+**Blocked by:** 10a, 03b, 07a ; `v2-realisme/21b` (gravité de la faute), `v2-realisme/03l` (gardien qui part tôt) ; `v2-hauteur-ballon/02a` (trajectoire en cloche) (ajouté le 10/11/2026, audit de la roadmap). → lots : `L65`, `L36`
 
 **Bloque :** aucun.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L84` (04/12/2026, `.scratch/v2-attributs-restants/issues/L84-finitions-et-lob-du-gardien.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Acceptance criteria
 

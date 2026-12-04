@@ -17,11 +17,11 @@
 
 **Lien avec l'existant :** 05b (arrêt par portée, livré) ; 03f (appuis au moment du tir) ; 15c (tête : la tête croisée à bout portant est le cas typique) ; `v2-attributs-restants/02a` (le penalty réutilise la même anticipation).
 
-**Blocked by:** 03f, 07a ; `v2-attributs-restants/03b1` (03b découpé le 22/11/2026 : seul l'arrêt, 03b1, est un prérequis). Volets du 24/11/2026 dépendants : faux appel sur une feinte après `04k`, lecture de la hauteur après `05f`, de l'effet après `14b` ; chacun est fait seulement si son ticket est livré, sinon reporté (noté au lancement).
+**Blocked by:** 03f, 07a ; `v2-attributs-restants/03b1` (03b découpé le 22/11/2026 : seul l'arrêt, 03b1, est un prérequis). Volets du 24/11/2026 dépendants : faux appel sur une feinte après `04k`, lecture de la hauteur après `05f`, de l'effet après `14b` ; chacun est fait seulement si son ticket est livré, sinon reporté (noté au lancement). → lots : `L25`, `L34`, `L29`
 
-**Bloque :** `v2-mise-en-scene/05` ; `v2-attributs-restants/10b` (piqué sur un gardien parti tôt).
+**Bloque :** `v2-mise-en-scene/05` ; `v2-attributs-restants/10b` (piqué sur un gardien parti tôt). → lots : `E06`, `L84`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L36` (04/12/2026, `.scratch/v2-realisme/issues/L36-gardien-contre-pied-et-tir-masque.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

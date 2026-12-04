@@ -8,11 +8,11 @@
 
 **Attributs :** Aucun nouvel attribut (Pace et Acceleration règlent déjà la course, sans effet direct ici) ; Technique amortit le risque de timing comme au 34b.
 
-**Blocked by:** 34b, 35a.
+**Blocked by:** 34b, 35a. → lots : `L30`
 
-**Bloque :** 36b.
+**Bloque :** 36b. → lots : `L77`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L32` (04/12/2026, `.scratch/v2-collectif/issues/L32-puissance-de-frappe-et-course-du-tireur.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Hors de ce ticket :** pied fort et pied faible (`v2-attributs-restants/04a`, qui s'applique ensuite à chacun de ces gestes) ; choix du geste (placée, enroulée, `v2-attributs-restants/10a`).
 

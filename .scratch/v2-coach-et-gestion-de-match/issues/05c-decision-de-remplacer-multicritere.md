@@ -23,13 +23,13 @@
 
 **Constantes à proposer avant le code :** fenêtre de l'indice de performance ; poids des quatre termes ; seuil de décision et sa pente selon la minute ; majoration du carton selon le poste et le temps restant. Chiffres réels à sourcer, sinon « non trouvé » : part des joueurs avertis remplacés et minute de leur sortie ; minute du premier remplacement ; part des remplacements à la mi-temps.
 
-**Blocked by:** 05a, 05b, 02 ; `v2-realisme/19b`, `12e` (livrés) ; `v2-attributs-restants/09a` (terme « carton ») et `v2-realisme/20b` (terme « lucidité ») : dépendance partielle, comme au 05b. 05c peut être livré avant eux avec ces termes neutres (poids nul) ; chacun est branché et testé à la livraison de son ticket, qui le liste pour cela dans « Bloque ».
+**Blocked by:** 05a, 05b, 02 ; `v2-realisme/19b`, `12e` (livrés) ; `v2-attributs-restants/09a` (terme « carton ») et `v2-realisme/20b` (terme « lucidité ») : dépendance partielle, comme au 05b. 05c peut être livré avant eux avec ces termes neutres (poids nul) ; chacun est branché et testé à la livraison de son ticket, qui le liste pour cela dans « Bloque ». → lots : `L87`, `L88`, `L78`, `L86`, `L70`
 
 **Hors de ce ticket :** `v2-realisme/30a` (options offensives ignorées) et `25h` (jeu sans ballon), cités dans la demande comme sources de performance : ce sont un diagnostic et une validation du collectif, ils ne mesurent pas la performance d'un joueur pendant le match ; l'indice du point 1 la mesure.
 
 **Bloque :** 05d.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L90` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L90-decision-de-remplacer-et-validation.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

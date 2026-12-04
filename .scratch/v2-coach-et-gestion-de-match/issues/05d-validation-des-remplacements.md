@@ -25,11 +25,11 @@ Rapport sur 50 matchs, avec intervalles de confiance (`v2-realisme/01e`), compar
 
 **Lien avec l'existant :** ne duplique pas `v2-realisme/20d` (scènes de profils, sans remplacement réel) ; reprend en match les critères de mesure des 05a et 05b au lieu de les recalculer.
 
-**Blocked by:** 05a, 05b, 05c ; `v2-realisme/01e`, `06c` (livrés).
+**Blocked by:** 05a, 05b, 05c ; `v2-realisme/01e`, `06c` (livrés). → lots : `L87`, `L88`
 
-**Bloque :** aucun (passe après la calibration, comme 05b : contrôle de non-régression de `v2-collectif/22c`).
+**Bloque :** aucun (passe après la calibration, comme 05b : contrôle de non-régression de `v2-collectif/22c`). → lots : `L88`, `L82`
 
-**Status:** à faire (définitions et repères réels à proposer au propriétaire avant le code)
+**Status:** fusionné dans `L90` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L90-decision-de-remplacer-et-validation.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (définitions et repères réels à proposer au propriétaire avant le code)
 
 ## Estimation
 

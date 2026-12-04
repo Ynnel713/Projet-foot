@@ -16,11 +16,11 @@
 
 **Attributs :** Preferred moves.
 
-**Blocked by:** `v2-collectif/19` pour le principe ; chaque ligne est branchée quand son ticket porteur est livré (ouverts : `v2-collectif/19`, 01, 02a, 03c, 11 ; `v2-realisme/16d`, `16e`, `16f`, `16j`).
+**Blocked by:** `v2-collectif/19` pour le principe ; chaque ligne est branchée quand son ticket porteur est livré (ouverts : `v2-collectif/19`, 01, 02a, 03c, 11 ; `v2-realisme/16d`, `16e`, `16f`, `16j`). → lots : `L72`, `L64`, `L39`, `L61`
 
-**Bloque :** `v2-realisme/04n` (penchants de fréquence du geste de dribble : le 04n les lit dès que la ligne « Conduite et dribble » est branchée) ; `v2-collectif/22a`.
+**Bloque :** `v2-realisme/04n` (penchants de fréquence du geste de dribble : le 04n les lit dès que la ligne « Conduite et dribble » est branchée) ; `v2-collectif/22a`. → lots : `L76`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L75` (04/12/2026, `.scratch/v2-attributs-restants/issues/L75-gestes-preferes-avant-la-calibration.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

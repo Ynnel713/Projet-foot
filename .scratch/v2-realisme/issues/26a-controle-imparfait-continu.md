@@ -14,11 +14,11 @@
 
 **Ticket 24 en cours :** toute courbe d'attribut de ce ticket passe par `success_probability` / `duel_probability`, dont la forme change au 24 ; les constantes de niveau sont proposées après la livraison du 24.
 
-**Blocked by:** 07c, 07d, `v2-collectif/31b` (livrés) ; 04e, 04f (ballon devant le porteur, ballon jouable entre deux touches : à faire, ils posent la notion de ballon à distance du pied que ce ticket réutilise).
+**Blocked by:** 07c, 07d, `v2-collectif/31b` (livrés) ; 04e, 04f (ballon devant le porteur, ballon jouable entre deux touches : à faire, ils posent la notion de ballon à distance du pied que ce ticket réutilise). → lots : `L17`
 
-**Bloque :** `v2-collectif/36a` (même calcul de l'arrivée du ballon), `36`, `37`, `38` (ajoutés le 24/11/2026), `v2-collectif/22a`.
+**Bloque :** `v2-collectif/36a` (même calcul de l'arrivée du ballon), `36`, `37`, `38` (ajoutés le 24/11/2026), `v2-collectif/22a`. → lots : `L31`, `L28`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L27` (04/12/2026, `.scratch/v2-realisme/issues/L27-controle-imparfait-et-controle-oriente.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

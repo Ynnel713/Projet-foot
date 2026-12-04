@@ -15,9 +15,9 @@
 
 **Attributs :** Positioning (gardien, rôle nouveau, à inscrire à la carte) ; Anticipation seulement si un contexte du registre le justifie.
 
-**Blocked by:** `03f` (livré). **Bloque :** rien (le `v2-realisme/32` le mesure).
+**Blocked by:** `03f` (livré). **Bloque :** rien (le `v2-realisme/32` le mesure). → lots : `L37`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L35` (04/12/2026, `.scratch/v2-realisme/issues/L35-gardien-ballon-libre-et-placement-fin.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

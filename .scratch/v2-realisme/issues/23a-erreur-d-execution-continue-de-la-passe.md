@@ -12,9 +12,9 @@ La chance de passe (`pass_success_probability`) doit rester alignée sur la nouv
 
 **Blocked by:** 19a (façade des notes), 19c (garde probabiliste : chiffre l'écart actuel de la passe).
 
-**Bloque :** 23b ; `v2-collectif/32a`. Le `20a` branchera la fatigue sur cette loi d'écart s'il est livré après ; sinon, ce ticket la lit par la façade (aucune dépendance bloquante).
+**Bloque :** 23b ; `v2-collectif/32a`. Le `20a` branchera la fatigue sur cette loi d'écart s'il est livré après ; sinon, ce ticket la lit par la façade (aucune dépendance bloquante). → lots : `L39`, `L40`, `L70`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L38` (04/12/2026, `.scratch/v2-realisme/issues/L38-erreur-d-execution-continue-de-la-passe.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

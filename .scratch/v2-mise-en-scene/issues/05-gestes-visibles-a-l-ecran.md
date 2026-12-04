@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** `v2-realisme/19b`, `v2-realisme/04j`, `v2-realisme/03l` ; `v2-hauteur-ballon/02b`.
+**Blocked by:** `v2-realisme/19b`, `v2-realisme/04j`, `v2-realisme/03l` ; `v2-hauteur-ballon/02b`. → lots : `L19`, `L36`
 
 **Bloque :** rien.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E06` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E06-gestes-visibles-et-reactions-des-joueurs.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

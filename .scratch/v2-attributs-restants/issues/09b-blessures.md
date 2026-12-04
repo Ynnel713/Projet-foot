@@ -6,11 +6,11 @@
 
 **Attributs :** Bravery.
 
-**Blocked by:** 07a (contacts du duel), 09a (gravité de la faute), `v2-coach-et-gestion-de-match/05a` (remplacement forcé), `v2-coach-et-gestion-de-match/09` (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match) ; passe après `v2-collectif/22c`.
+**Blocked by:** 07a (contacts du duel), 09a (gravité de la faute), `v2-coach-et-gestion-de-match/05a` (remplacement forcé), `v2-coach-et-gestion-de-match/09` (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match) ; passe après `v2-collectif/22c`. → lots : `L86`, `L79`, `L82`
 
-**Bloque :** `v2-coach-et-gestion-de-match/05b` (cas « blessure ») ; `v2-realisme/20g` (blessures sans contact et crampes) (ajouté le 10/11/2026, audit de la roadmap) ; `v2-coach-et-gestion-de-match/08` (jouer à dix sans remplaçant, ajouté le 26/11/2026, audit de la gestion de match).
+**Bloque :** `v2-coach-et-gestion-de-match/05b` (cas « blessure ») ; `v2-realisme/20g` (blessures sans contact et crampes) (ajouté le 10/11/2026, audit de la roadmap) ; `v2-coach-et-gestion-de-match/08` (jouer à dix sans remplaçant, ajouté le 26/11/2026, audit de la gestion de match). → lots : `L88`, `L91`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L87` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L87-mecanique-du-remplacement-et-blessures.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Acceptance criteria
 

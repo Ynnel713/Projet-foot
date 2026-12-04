@@ -8,11 +8,11 @@
 
 **Attributs :** Heading (exécution), Decisions (choix)
 
-**Blocked by:** 15c (Qualité de la tête : Heading) ; depuis la découpe du 24/11/2026 : `15c1` (le dégagement devient une option du choix, provisoire) et `15c2` (physique de la tête).
+**Blocked by:** 15c (Qualité de la tête : Heading) ; depuis la découpe du 24/11/2026 : `15c1` (le dégagement devient une option du choix, provisoire) et `15c2` (physique de la tête). → lots : `L55`
 
-**Bloque :** 15f.
+**Bloque :** 15f. → lots : `L58`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L57` (04/12/2026, `.scratch/v2-realisme/issues/L57-degagement-de-la-tete-et-seconds-ballons.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

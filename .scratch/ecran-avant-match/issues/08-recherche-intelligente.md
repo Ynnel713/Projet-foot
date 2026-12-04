@@ -1,7 +1,7 @@
 # AM-08 — Recherche intelligente — 1 h 15 (moyenne)
 
-**Status:** à faire
-**Blocked by:** 07
+**Status:** fusionné dans `E08` (04/12/2026, `.scratch/ecran-avant-match/issues/E08-ecran-avant-match-recherche-et-recette.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
+**Blocked by:** 07 → lots : `E07`
 
 Chantier : `.scratch/ecran-avant-match/spec.md`.
 

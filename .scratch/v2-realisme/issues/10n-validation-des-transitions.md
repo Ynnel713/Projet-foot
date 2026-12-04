@@ -25,15 +25,15 @@ Le rapport, sur cette série, reprend aussi les indicateurs existants (repli, pe
 
 **Lien avec l'existant :** ne duplique pas 13i, qui mesure les signatures de style. Ce ticket mesure les transitions à style neutre ; ses indicateurs sont disponibles pour 13i, sans dépendance formelle.
 
-**Blocked by:** 10m1 (Repli en hauteur et remontée de la ligne) ; 10m2 (Resserrement en largeur) ; 01e (séries longues et intervalles).
+**Blocked by:** 10m1 (Repli en hauteur et remontée de la ligne) ; 10m2 (Resserrement en largeur) ; 01e (séries longues et intervalles). → lots : `L02`
 
-**Bloque :** `v2-collectif/22b`. Partage avec `v2-mise-en-scene/01b` la définition de l'action de contre-attaque (récupération sur l'adversaire, conclusion dans les 15 s) : une seule fonction publique dans `scripts/v2_indicators.py`, écrite par le premier livré (26/11/2026).
+**Bloque :** `v2-collectif/22b`. Partage avec `v2-mise-en-scene/01b` la définition de l'action de contre-attaque (récupération sur l'adversaire, conclusion dans les 15 s) : une seule fonction publique dans `scripts/v2_indicators.py`, écrite par le premier livré (26/11/2026). → lots : `L81`, `E01`
 
 **Dépendance non réciproque :** 01e (livré) n'est pas modifié ; sa ligne « Bloque » ne cite pas 10n.
 
 **Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `41` (métriques défensives de match, buts concédés par origine) : même définition de la contre-attaque.
 
-**Status:** à faire
+**Status:** fusionné dans `L03` (04/12/2026, `.scratch/v2-realisme/issues/L03-resserrement-a-la-perte-et-validation-des-transitions.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

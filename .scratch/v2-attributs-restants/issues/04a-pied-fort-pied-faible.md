@@ -8,11 +8,11 @@
 
 **Attributs :** Weak foot, Pieds.
 
-**Blocked by:** `v2-collectif/19` ; passe après `v2-collectif/22c` (contrôle de non-régression).
+**Blocked by:** `v2-collectif/19` ; passe après `v2-collectif/22c` (contrôle de non-régression). → lots : `L72`, `L82`
 
-**Bloque :** 10a (côté ouvert ou fermé selon le pied fort, sans bloquer) ; lignes « Pied » du catalogue, ticket 05b (05 découpé le 22/11/2026).
+**Bloque :** 10a (côté ouvert ou fermé selon le pied fort, sans bloquer) ; lignes « Pied » du catalogue, ticket 05b (05 découpé le 22/11/2026). → lots : `L84`, `L85`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L83` (04/12/2026, `.scratch/v2-attributs-restants/issues/L83-pied-fort-et-postes-naturels.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** Pieds est vide pour 61 % des joueurs. Proposer au propriétaire un repli (neutre, ou Weak foot = 5 → ambidextre) avant le code ; enrichissement des données au ticket 06.
 

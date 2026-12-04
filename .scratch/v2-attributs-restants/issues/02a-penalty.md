@@ -6,11 +6,11 @@
 
 **Attributs :** Penalty Taking, Composure (pression du penalty).
 
-**Blocked by:** `v2-collectif/29` (livré), `v2-collectif/30` (fautes sifflées) ; `v2-collectif/28a` et `28b` (calcul et issue du tir) ; `v2-realisme/16j` (tireurs désignés) (ajouté le 10/11/2026, audit de la roadmap).
+**Blocked by:** `v2-collectif/29` (livré), `v2-collectif/30` (fautes sifflées) ; `v2-collectif/28a` et `28b` (calcul et issue du tir) ; `v2-realisme/16j` (tireurs désignés) (ajouté le 10/11/2026, audit de la roadmap). → lots : `L59`
 
-**Bloque :** 09a ; 03 (a, b, c) ; `v2-coach-et-gestion-de-match/05a` ; `v2-collectif/22a`. Alimente le temps additionnel (`v2-coach-et-gestion-de-match/03`) sans le bloquer (décision Q14 du 03/11/2026).
+**Bloque :** 09a ; 03 (a, b, c) ; `v2-coach-et-gestion-de-match/05a` ; `v2-collectif/22a`. Alimente le temps additionnel (`v2-coach-et-gestion-de-match/03`) sans le bloquer (décision Q14 du 03/11/2026). → lots : `L86`, `L87`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L64` (04/12/2026, `.scratch/v2-realisme/issues/L64-coup-franc-centre-penalty-et-validation-des-coups-de-pied-ar.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Acceptance criteria
 

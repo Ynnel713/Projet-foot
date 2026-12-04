@@ -12,11 +12,11 @@
 
 **Ticket 24 en cours :** toute courbe d'attribut de ce ticket passe par `success_probability` / `duel_probability`, dont la forme change au 24 ; les constantes de niveau sont proposées après la livraison du 24.
 
-**Blocked by:** 09b (même fonction `choose_space`, contrainte de couloir à garder).
+**Blocked by:** 09b (même fonction `choose_space`, contrainte de couloir à garder). → lots : `L04`
 
-**Bloque :** 25c, 25d, 25e, 25f, 25g ; 25i (ajouté le 21/11/2026) ; 31a (ajouté le 26/11/2026, audit des combinaisons).
+**Bloque :** 25c, 25d, 25e, 25f, 25g ; 25i (ajouté le 21/11/2026) ; 31a (ajouté le 26/11/2026, audit des combinaisons). → lots : `L46`, `L47`, `L48`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L45` (04/12/2026, `.scratch/v2-realisme/issues/L45-espaces-candidats-et-soutien-en-angle.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

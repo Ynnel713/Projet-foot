@@ -33,15 +33,15 @@ Constat du `57e` qui motive le ticket : l'équipe qui perd le ballon dans son ti
 
 **Lien avec l'existant :** premier morceau de 10m. Le resserrement en largeur est au 10m2.
 
-**Blocked by:** 01f (livré) ; 13a et 09f (ordre décidé par le propriétaire le 26/11/2026, pas une dépendance technique) ; mesure préalable faite au `57e` (04/12/2026), constante de 1,5 s à confirmer par le propriétaire (voir Prérequis bloquant).
+**Blocked by:** 01f (livré) ; 13a et 09f (ordre décidé par le propriétaire le 26/11/2026, pas une dépendance technique) ; mesure préalable faite au `57e` (04/12/2026), constante de 1,5 s à confirmer par le propriétaire (voir Prérequis bloquant). → lots : `L01`
 
-**Bloque :** 10m2, 10n, `v2-collectif/22b`.
+**Bloque :** 10m2, 10n, `v2-collectif/22b`. → lots : `L03`, `L81`
 
 **Dépendance non réciproque :** 01f (livré) n'est pas modifié ; sa ligne « Bloque » ne cite pas 10m1.
 
 **Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `09k` (montée ou ligne figée sur un signal du jeu, 24/11/2026) : même ligne, déclencheur différent ; à livrer sans double réglage de la hauteur.
 
-**Status:** à faire (mesure préalable faite au `57e` ; durée de 1,5 s proposée, à confirmer par le propriétaire ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
+**Status:** fusionné dans `L02` (04/12/2026, `.scratch/v2-realisme/issues/L02-repli-a-la-perte-et-coulissement.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (mesure préalable faite au `57e` ; durée de 1,5 s proposée, à confirmer par le propriétaire ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
 
 ## Estimation
 

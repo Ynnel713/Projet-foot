@@ -12,7 +12,7 @@
 
 **Condition de lancement :** une référence réelle (passes reçues en zone 14 par match ou part des passes reçues) montrant que 29,5 par match est trop ; sinon le ticket reste en attente.
 
-**Status:** à faire (en attente d'une référence réelle ; constantes à proposer avant le code)
+**Status:** déclassé (04/12/2026) — décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`) : hors lots, en attente d'une référence réelle ; à rouvrir dans un lot quand un repère sera trouvé ; statut précédent : à faire (en attente d'une référence réelle ; constantes à proposer avant le code)
 
 ## Estimation
 

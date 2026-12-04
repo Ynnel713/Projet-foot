@@ -20,7 +20,7 @@ Les deux lectures se défendent : le dispositif ne dit pas explicitement quelle 
 
 **Estimation** (27/11/2026) : analyse 20 min, développement (règle et consigne) 20 min, tests 20 min, intégration 15 min ; total 1 h 15 ; confiance moyenne.
 
-**Status:** à faire
+**Status:** fusionné dans `O01` (04/12/2026, `.scratch/expert-dispositif/issues/O01-preuve-des-decisions-du-proprietaire.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Acceptance criteria
 

@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-coach-et-gestion-de-match/01` : Offensif.
 
-**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 13j (Arbitrage des styles par phase); 02g (Qui fait un appel, et quand); 09g (Défense préventive : un défenseur de plus que les attaquants restés haut).
+**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 13j (Arbitrage des styles par phase); 02g (Qui fait un appel, et quand); 09g (Défense préventive : un défenseur de plus que les attaquants restés haut). → lots : `L01`, `L07`, `L06`
 
-**Bloque :** 13i.
+**Bloque :** 13i. → lots : `L13`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L09` (04/12/2026, `.scratch/v2-realisme/issues/L09-styles-defensif-et-offensif.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

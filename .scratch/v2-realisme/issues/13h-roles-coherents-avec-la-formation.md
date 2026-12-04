@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 02c (Rôle de poste par défaut, porté par le joueur et tracé); 13a (Consignes d'équipe : lecture des styles et structure neutre).
+**Blocked by:** 02c (Rôle de poste par défaut, porté par le joueur et tracé); 13a (Consignes d'équipe : lecture des styles et structure neutre). → lots : `L01`
 
-**Bloque :** 13i ; `v2-coach-et-gestion-de-match/08` (ajouté le 26/11/2026, audit de la gestion de match).
+**Bloque :** 13i ; `v2-coach-et-gestion-de-match/08` (ajouté le 26/11/2026, audit de la gestion de match). → lots : `L13`, `L91`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L07` (04/12/2026, `.scratch/v2-realisme/issues/L07-arbitrage-des-styles-et-roles-coherents.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -12,9 +12,9 @@
 
 **Blocked by:** 19b.
 
-**Bloque :** 21d, 21f, 21g, 21i, 21j (ajouté le 14/11/2026) ; `v2-mise-en-scene/06` ; recommandé avant `v2-attributs-restants/09a` ; `21c8` (volet arbitre, ajouté le 24/11/2026).
+**Bloque :** 21d, 21f, 21g, 21i, 21j (ajouté le 14/11/2026) ; `v2-mise-en-scene/06` ; recommandé avant `v2-attributs-restants/09a` ; `21c8` (volet arbitre, ajouté le 24/11/2026). → lots : `L69`, `L86`, `L89`, `L68`, `E06`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L65` (04/12/2026, `.scratch/v2-realisme/issues/L65-arbitre-ce-qu-il-voit-et-gravite-de-la-faute.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

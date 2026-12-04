@@ -17,11 +17,11 @@
 
 **Constantes à proposer avant le code :** bornes de durée dans 10 à 15 minutes selon l'intérêt du match ; score minimal du Tier 2 ; N de non-répétition. **Aucune constante n'est proposée avant la mesure** du nombre de candidats Tier 2 par match (50 matchs, graine d'audit), faite en tête de ticket et rapportée : les fixer avant reviendrait à calibrer sur une hypothèse (décision du propriétaire, 26/11/2026).
 
-**Blocked by:** 01d, 01g, 02.
+**Blocked by:** 01d, 01g, 02. → lots : `E02`, `E03`
 
 **Bloque :** 07a.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E04` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E04-moments-cles-resume-et-validation-des-modes.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

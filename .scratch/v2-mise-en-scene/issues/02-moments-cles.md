@@ -11,11 +11,11 @@
 
 **Constantes à proposer avant le code :** durée cible du mode (repère, pas un plafond : Tier 1 jamais coupé).
 
-**Blocked by:** 01d (mode côté serveur), 01f (lecture).
+**Blocked by:** 01d (mode côté serveur), 01f (lecture). → lots : `E02`, `E03`
 
 **Bloque :** 03, 07a.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E04` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E04-moments-cles-resume-et-validation-des-modes.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

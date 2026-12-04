@@ -14,11 +14,11 @@
 
 **Constantes à proposer avant le code :** seuil de saturation (le même que celui du `v2-realisme/30b`, chiffré au `30a` : une seule définition), distance minimale du changement de côté, poids dans la décision. Chiffre réel à sourcer : nombre de changements de jeu par match (non trouvé à ce jour).
 
-**Blocked by:** `v2-realisme/30b` (voir le joueur libre : la portée de Vision actuelle, 30 m à la médiane, exclut le côté opposé), `v2-realisme/09a` (couloirs), `v2-realisme/09b` (occupation de la largeur), `v2-collectif/32b` (passe lobée), lui-même bloqué par `v2-hauteur-ballon/03` (portée selon la hauteur), qui attend `v2-hauteur-ballon/02a`.
+**Blocked by:** `v2-realisme/30b` (voir le joueur libre : la portée de Vision actuelle, 30 m à la médiane, exclut le côté opposé), `v2-realisme/09a` (couloirs), `v2-realisme/09b` (occupation de la largeur), `v2-collectif/32b` (passe lobée), lui-même bloqué par `v2-hauteur-ballon/03` (portée selon la hauteur), qui attend `v2-hauteur-ballon/02a`. → lots : `L42`, `L04`, `L40`
 
-**Bloque :** `v2-collectif/22b` (calibration tactique).
+**Bloque :** `v2-collectif/22b` (calibration tactique). → lots : `L81`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L43` (04/12/2026, `.scratch/v2-collectif/issues/L43-renversement-et-jeu-long-des-defenseurs.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

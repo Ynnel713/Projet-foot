@@ -12,11 +12,11 @@
 
 **Blocked by:** 25a.
 
-**Bloque :** 25d, 25h ; 31b (ajouté le 26/11/2026, audit des combinaisons).
+**Bloque :** 25d, 25h ; 31b (ajouté le 26/11/2026, audit des combinaisons). → lots : `L46`, `L49`
 
 **Ticket 24 en cours :** toute courbe d'attribut de ce ticket passe par `success_probability` / `duel_probability`, dont la forme change au 24 ; les constantes de niveau sont proposées après la livraison du 24.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L45` (04/12/2026, `.scratch/v2-realisme/issues/L45-espaces-candidats-et-soutien-en-angle.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

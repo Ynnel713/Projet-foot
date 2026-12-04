@@ -14,11 +14,11 @@ La touche pousse le ballon d'une courte distance dans cette direction (ballon à
 
 **Attributs (ADR 0002, poids à proposer) :** aucun effet nouveau d'attribut sur la réussite (First Touch reste la chance d'orienter, `v2-collectif/31b`) ; le choix de la direction passe par Decisions (erreur de perception existante) et la perception (Vision, scans) déjà branchées. À vérifier dans la carte : pas de second bonus de First Touch (R1).
 
-**Blocked by:** `26a` (dispersion autour de l'intention), `04e` (ballon à distance du pied) ; `v2-collectif/31b`, `08c` (livrés).
+**Blocked by:** `26a` (dispersion autour de l'intention), `04e` (ballon à distance du pied) ; `v2-collectif/31b`, `08c` (livrés). → lots : `L17`
 
-**Bloque :** `38`, `39`, `v2-collectif/22a`.
+**Bloque :** `38`, `39`, `v2-collectif/22a`. → lots : `L28`, `L77`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L27` (04/12/2026, `.scratch/v2-realisme/issues/L27-controle-imparfait-et-controle-oriente.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -6,11 +6,11 @@
 
 **Attributs :** Aggression ; geste « Winds Up Opponents ».
 
-**Blocked by:** 09a, `v2-collectif/30`, `v2-coach-et-gestion-de-match/09` (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match) ; passe après `v2-collectif/22c`.
+**Blocked by:** 09a, `v2-collectif/30`, `v2-coach-et-gestion-de-match/09` (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match) ; passe après `v2-collectif/22c`. → lots : `L86`, `L79`, `L82`
 
-**Bloque :** aucun. Alimente `v2-mise-en-scene/03` (les échauffourées s'ajoutent au résumé à leur livraison) sans le bloquer.
+**Bloque :** aucun. Alimente `v2-mise-en-scene/03` (les échauffourées s'ajoutent au résumé à leur livraison) sans le bloquer. → lots : `E04`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L89` (04/12/2026, `.scratch/v2-realisme/issues/L89-var-et-echauffourees.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Acceptance criteria
 

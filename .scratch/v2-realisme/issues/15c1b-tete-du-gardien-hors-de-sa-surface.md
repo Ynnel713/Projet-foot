@@ -12,7 +12,7 @@
 
 **Blocked by:** `15c1` (livré). **Bloque :** rien.
 
-**Status:** à faire (décision sur le duel aérien à prendre avant le code)
+**Status:** fusionné dans `L56` (04/12/2026, `.scratch/v2-realisme/issues/L56-tete-au-but-et-tete-du-gardien.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (décision sur le duel aérien à prendre avant le code)
 
 ## Estimation
 

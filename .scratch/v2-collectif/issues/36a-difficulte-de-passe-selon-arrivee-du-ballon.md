@@ -6,11 +6,11 @@
 
 **Attributs :** Technique (amortit), Passing inchangé.
 
-**Blocked by:** 31, 34b (même calcul de l'angle d'arrivée) ; `v2-realisme/26a` (ajouté le 14/11/2026).
+**Blocked by:** 31, 34b (même calcul de l'angle d'arrivée) ; `v2-realisme/26a` (ajouté le 14/11/2026). → lots : `L30`, `L27`
 
-**Bloque :** 36b ; `v2-realisme/31b` (ajouté le 26/11/2026, audit des combinaisons).
+**Bloque :** 36b ; `v2-realisme/31b` (ajouté le 26/11/2026, audit des combinaisons). → lots : `L77`, `L49`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L31` (04/12/2026, `.scratch/v2-collectif/issues/L31-volee-et-difficulte-de-passe-selon-l-arrivee.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Hors de ce ticket :** pied fort et pied faible (`v2-attributs-restants/04a`, qui s'applique ensuite à chacun de ces gestes) ; choix du geste (placée, enroulée, `v2-attributs-restants/10a`).
 

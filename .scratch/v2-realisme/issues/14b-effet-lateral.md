@@ -12,9 +12,9 @@
 
 **Blocked by:** 14a (Freinage du ballon au sol : roulement et air); `v2-hauteur-ballon/02a`.
 
-**Bloque :** 14c, 14d, 16d, 16e.
+**Bloque :** 14c, 14d, 16d, 16e. → lots : `L61`, `L62`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L29` (04/12/2026, `.scratch/v2-realisme/issues/L29-physique-du-ballon-effet-rotation-validation.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

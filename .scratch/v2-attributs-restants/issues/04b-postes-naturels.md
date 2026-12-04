@@ -6,11 +6,11 @@
 
 **Attributs :** Postes naturels.
 
-**Blocked by:** `v2-collectif/19` ; passe après `v2-collectif/22c` (contrôle de non-régression).
+**Blocked by:** `v2-collectif/19` ; passe après `v2-collectif/22c` (contrôle de non-régression). → lots : `L72`, `L82`
 
-**Bloque :** `v2-coach-et-gestion-de-match/05a` (entrant hors de son poste naturel).
+**Bloque :** `v2-coach-et-gestion-de-match/05a` (entrant hors de son poste naturel). → lots : `L87`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L83` (04/12/2026, `.scratch/v2-attributs-restants/issues/L83-pied-fort-et-postes-naturels.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Acceptance criteria
 

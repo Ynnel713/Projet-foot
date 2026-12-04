@@ -10,9 +10,9 @@
 
 **Blocked by:** 04e (Le ballon n'est plus collé au porteur).
 
-**Bloque :** `26a`, `38` (ajoutés le 24/11/2026).
+**Bloque :** `26a`, `38` (ajoutés le 24/11/2026). → lots : `L27`, `L28`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L17` (04/12/2026, `.scratch/v2-realisme/issues/L17-ballon-au-pied-du-porteur.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** ne pas cumuler le tirage du 04a et l'interception physique.
 

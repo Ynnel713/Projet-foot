@@ -10,9 +10,9 @@
 
 **Blocked by:** 01d (Banc : distance par poste, temps et distance à haute intensité, appels selon la définition sourcée).
 
-**Bloque :** 09b ; `v2-collectif/15d` (ajouté le 21/11/2026, audit de réalisme).
+**Bloque :** 09b ; `v2-collectif/15d` (ajouté le 21/11/2026, audit de réalisme). → lots : `L43`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L04` (04/12/2026, `.scratch/v2-realisme/issues/L04-couloirs-et-largeur-en-possession.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

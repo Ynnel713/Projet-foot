@@ -21,7 +21,7 @@ Sous « pressing haut » (4 adversaires et plus), 81 % des décisions d'un défe
 
 **Blocked by:** 15a, `v2-attributs-contextes/01` et `02`.
 
-**Status:** à faire (périmètre et constantes à valider par le propriétaire avant le code)
+**Status:** fusionné dans `L43` (04/12/2026, `.scratch/v2-collectif/issues/L43-renversement-et-jeu-long-des-defenseurs.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (périmètre et constantes à valider par le propriétaire avant le code)
 
 ## Estimation
 

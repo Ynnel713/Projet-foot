@@ -12,10 +12,10 @@
 
 **Attributs (ADR 0002, poids à proposer) :** *[retournement au contact : renvoyé au `04o` le 29/11/2026, sans contexte nouveau (Strength par le contact `11b`, Agility par la rotation) ; la suite de cette phrase, jusqu'à « Choix », est remplacée par l'« Ajout (fusion) » du `04o`]* ancien texte : contexte « pivoter au contact » (Strength pour tenir le contact pendant le pivot, Agility par la rotation existante sans bonus, Technique pour le geste) ; défenseur : Strength (contact) et lecture du geste du `04r` (contexte unique). Choix : Decisions (erreur de perception existante), Flair (goût du risque, `v2-attributs-contextes/05`). À vérifier dans la carte : Strength déjà lue au `04i` (tenir le ballon) ; le pivot est un contexte distinct, poids à justifier (R1).
 
-**Blocked by:** `04i` (protection), `10l` (marqueur collé), `04r` (état du défenseur), `11u` (retournement raté : ballon contré) ; `07d`, `07e`, `v2-collectif/31a` (livrés) ; `04o` (risque du retournement au contact, ajouté le 29/11/2026, fusion).
-**Bloque :** `04n` (le retournement entre dans le choix du geste), `04q`, `v2-collectif/22a`.
+**Blocked by:** `04i` (protection), `10l` (marqueur collé), `04r` (état du défenseur), `11u` (retournement raté : ballon contré) ; `07d`, `07e`, `v2-collectif/31a` (livrés) ; `04o` (risque du retournement au contact, ajouté le 29/11/2026, fusion). → lots : `L21`, `L20`, `L18`, `L22`
+**Bloque :** `04n` (le retournement entre dans le choix du geste), `04q`, `v2-collectif/22a`. → lots : `L76`, `L26`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L24` (04/12/2026, `.scratch/v2-realisme/issues/L24-se-retourner-au-contact-et-jeu-dos-au-but.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Ajout (fusion du 29/11/2026)
 

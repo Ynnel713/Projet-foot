@@ -14,9 +14,9 @@
 
 **Blocked by:** 04d (Vitesse de conduite selon Dribbling et la pression).
 
-**Bloque :** 04f ; `04i`, `26a`, `36`, `38` (ajoutés le 24/11/2026).
+**Bloque :** 04f ; `04i`, `26a`, `36`, `38` (ajoutés le 24/11/2026). → lots : `L21`, `L27`, `L28`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L17` (04/12/2026, `.scratch/v2-realisme/issues/L17-ballon-au-pied-du-porteur.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

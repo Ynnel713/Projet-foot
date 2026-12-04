@@ -13,11 +13,11 @@
 
 **Attributs :** Determination et Leadership (déjà dans v2-collectif/21) ; aucun nouveau.
 
-**Blocked by:** 01 ; v2-collectif/21 (qui doit exposer l'adaptation au score comme des paramètres modulables).
+**Blocked by:** 01 ; v2-collectif/21 (qui doit exposer l'adaptation au score comme des paramètres modulables). → lots : `L73`
 
-**Bloque :** 05b ; 05c (ajouté le 26/11/2026, audit des remplacements) ; 08, 10 (ajouté le 26/11/2026, audit de la gestion de match).
+**Bloque :** 05b ; 05c (ajouté le 26/11/2026, audit des remplacements) ; 08, 10 (ajouté le 26/11/2026, audit de la gestion de match). → lots : `L88`, `L90`, `L91`, `L79`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L78` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L78-gestion-du-score-selon-le-coach.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Point de vigilance :** effet réel du score sur la possession à sourcer (Lago-Peñas et Dellal 2010 ; Bloomfield et al. 2005 : l'équipe qui mène a en moyenne moins le ballon).
 

@@ -1,7 +1,7 @@
 # AM-10 — Finitions et recette de l'écran avant-match — 1 h 30 (moyenne)
 
-**Status:** à faire
-**Blocked by:** 02, 03, 04, 05, 06, 07, 08, 09
+**Status:** fusionné dans `E08` (04/12/2026, `.scratch/ecran-avant-match/issues/E08-ecran-avant-match-recherche-et-recette.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
+**Blocked by:** 02, 03, 04, 05, 06, 07, 08, 09 → lots : `E07`
 
 Chantier : `.scratch/ecran-avant-match/spec.md`.
 

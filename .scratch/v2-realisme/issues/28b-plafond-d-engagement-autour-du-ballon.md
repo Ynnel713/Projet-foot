@@ -14,11 +14,11 @@
 
 **Lien avec l'existant :** à coordonner avec `v2-collectif/27` (pressing et solutions de passe, à faire), qui touche les suiveurs ; pas de dépendance bloquante.
 
-**Blocked by:** 28a ; `11l` (chasseur désigné stable).
+**Blocked by:** 28a ; `11l` (chasseur désigné stable). → lots : `L22`
 
-**Bloque :** 09h, 10j, 25h (contrôles d'occupation, de défense et de jeu sans ballon après correction de la grappe).
+**Bloque :** 09h, 10j, 25h (contrôles d'occupation, de défense et de jeu sans ballon après correction de la grappe). → lots : `L06`, `L54`, `L49`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L23` (04/12/2026, `.scratch/v2-realisme/issues/L23-ballon-dispute-au-sol-et-plafond-d-engagement.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

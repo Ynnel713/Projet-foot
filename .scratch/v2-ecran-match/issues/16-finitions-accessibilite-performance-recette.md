@@ -1,6 +1,6 @@
 # EM-16 — Finitions, accessibilité, performance, recette (V/E) — 120 min (moyenne)
 
-**Status:** à faire (chantier validé par le propriétaire le 07/11/2026 ; constantes à proposer avant le code)
+**Status:** fusionné dans `E09` (04/12/2026, `.scratch/v2-ecran-match/issues/E09-finitions-de-l-ecran-et-validation-apres-calibration.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (chantier validé par le propriétaire le 07/11/2026 ; constantes à proposer avant le code)
 
 Chantier : `.scratch/v2-ecran-match/spec.md` (audit, direction artistique, décisions).
 

@@ -12,9 +12,9 @@
 
 **Blocked by:** 01f (Fabrique de scènes de test partagée).
 
-**Bloque :** 13j, 13b, 13c, 13d, 13e, 13f, 13g, 13h, 16b ; 10m1 (ordre décidé par le propriétaire le 26/11/2026) ; `v2-coach-et-gestion-de-match/08`, `10` (ajouté le 26/11/2026, audit de la gestion de match).
+**Bloque :** 13j, 13b, 13c, 13d, 13e, 13f, 13g, 13h, 16b ; 10m1 (ordre décidé par le propriétaire le 26/11/2026) ; `v2-coach-et-gestion-de-match/08`, `10` (ajouté le 26/11/2026, audit de la gestion de match). → lots : `L07`, `L08`, `L09`, `L10`, `L12`, `L60`, `L02`, `L91`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L01` (04/12/2026, `.scratch/v2-realisme/issues/L01-consignes-d-equipe-et-attaquant-de-pointe.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

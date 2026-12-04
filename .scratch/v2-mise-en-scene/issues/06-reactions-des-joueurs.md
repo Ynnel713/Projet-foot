@@ -8,11 +8,11 @@
 
 **Attributs :** aucun attribut de réussite ; tendances d'affichage seulement.
 
-**Blocked by:** 04 (même mécanisme d'étiquettes) ; `v2-realisme/19b`, `v2-realisme/21a`.
+**Blocked by:** 04 (même mécanisme d'étiquettes) ; `v2-realisme/19b`, `v2-realisme/21a`. → lots : `E05`, `L65`
 
 **Bloque :** rien.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E06` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E06-gestes-visibles-et-reactions-des-joueurs.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 15b (Duel aérien : taille, Jumping Reach, Strength au contact); 15c (Qualité de la tête : Heading); 15d (Dégagement défensif de la tête); 15e (Seconds ballons après un duel aérien) ; depuis le 24/11/2026 : `43` (attaquer la surface sur centre : sans centres, peu de jeu aérien à valider).
+**Blocked by:** 15b (Duel aérien : taille, Jumping Reach, Strength au contact); 15c (Qualité de la tête : Heading); 15d (Dégagement défensif de la tête); 15e (Seconds ballons après un duel aérien) ; depuis le 24/11/2026 : `43` (attaquer la surface sur centre : sans centres, peu de jeu aérien à valider). → lots : `L57`
 
 **Bloque :** rien.
 
-**Status:** à faire
+**Status:** fusionné dans `L58` (04/12/2026, `.scratch/v2-attributs-restants/issues/L58-gardien-dans-les-airs-et-validation-du-jeu-aerien.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

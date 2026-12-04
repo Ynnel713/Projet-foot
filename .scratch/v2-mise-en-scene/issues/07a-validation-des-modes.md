@@ -20,9 +20,9 @@
 
 **Blocked by:** 02, 03.
 
-**Bloque :** 07b.
+**Bloque :** 07b. → lots : `E09`
 
-**Status:** à faire
+**Status:** fusionné dans `E04` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E04-moments-cles-resume-et-validation-des-modes.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

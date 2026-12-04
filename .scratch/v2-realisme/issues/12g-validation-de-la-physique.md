@@ -12,7 +12,7 @@
 
 **Bloque :** rien.
 
-**Status:** à faire
+**Status:** fusionné dans `L50` (04/12/2026, `.scratch/v2-realisme/issues/L50-allure-continue-validation-de-la-physique-trajectoires-reell.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

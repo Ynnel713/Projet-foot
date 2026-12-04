@@ -4,9 +4,9 @@
 
 **Attributs :** Croisements : Passing × pression, Pace × Positioning, Vision × Decisions, Dribbling × Decisions.
 
-**Blocked by:** 18, 19.
+**Blocked by:** 18, 19. → lots : `L72`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L73` (04/12/2026, `.scratch/v2-collectif/issues/L73-limites-connues-et-adaptation-au-score.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 - [ ] Pour chaque cas, un test à situation égale montre la tendance, sans interdiction absolue
 - [ ] Effet des attributs probabiliste, jamais binaire ; courbes partagées de `attributes` ; rayon de chaque attribut conforme à `docs/CARTE_ATTRIBUTS_V2.md`, sans double comptage (ticket 18)

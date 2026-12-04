@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 09b (Occuper la largeur en possession); 02c (Rôle de poste par défaut, porté par le joueur et tracé).
+**Blocked by:** 09b (Occuper la largeur en possession); 02c (Rôle de poste par défaut, porté par le joueur et tracé). → lots : `L04`
 
-**Bloque :** 09h.
+**Bloque :** 09h. → lots : `L06`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L05` (04/12/2026, `.scratch/v2-realisme/issues/L05-demi-espaces-et-formations-asymetriques.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 08.
 
-**Status:** à faire
+**Status:** fusionné dans `L44` (04/12/2026, `.scratch/v2-collectif/issues/L44-pressing-et-solutions-de-passe-contacts-entre-coequipiers.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 **Pourquoi (31/10/2026) :** mesures du ticket 08 sur 20 matchs : 1,42 → 1,57 solutions faciles. L'ablation sur 10 mi-temps (`.scratch/v2-collectif/mesures-08/`, note de session) montre un effet réparti entre déclencheurs collectifs, course orientée, relais, arrêt et intensité (environ +0,05 chacun), sans coupable unique. Profils : Teamwork 99 laisse 1,69 solutions faciles contre 1,53 à 11 (sens inverse). Work Rate n'a presque aucun effet : une possession individuelle dure environ 1,9 s, moins que la fenêtre d'effort de 5 s.
 

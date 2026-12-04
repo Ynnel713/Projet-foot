@@ -10,11 +10,11 @@
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-coach-et-gestion-de-match/01` : Pressing.
 
-**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 13j (Arbitrage des styles par phase); 12e (Réserve d'énergie qui dépend de l'effort).
+**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 13j (Arbitrage des styles par phase); 12e (Réserve d'énergie qui dépend de l'effort). → lots : `L01`, `L07`
 
-**Bloque :** 13i, 13k, 13l, 20e (ajouté le 10/11/2026, audit de la roadmap).
+**Bloque :** 13i, 13k, 13l, 20e (ajouté le 10/11/2026, audit de la roadmap). → lots : `L13`, `L12`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L08` (04/12/2026, `.scratch/v2-realisme/issues/L08-style-pressing-et-bloc-selon-l-energie.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

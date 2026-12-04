@@ -1,0 +1,42 @@
+# L54: Validation de la défense
+
+**Lot** de la révision de la feuille de route (décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)). **Périmètre :** défense collective, niveaux et profils, métriques de match (mesures).
+
+**Tickets fusionnés** (fichiers d'origine conservés, statut « fusionné dans `L54` ») :
+
+- **`v2-realisme/10j`** (P1, 2 h 05 ; sans effet sur le jeu (mesure, outil ou structure)) : Validation de la défense collective. Fichier : `.scratch/v2-realisme/issues/10j-validation-de-la-defense.md`.
+  - What to build : Ajouter : sorties des centraux hors zone, attaquants libres dans la surface, axe devant la surface occupé, largeur selon le côté du ballon. Rapport sur 50 matchs.
+- **`v2-realisme/40`** (P2, 1 h 50 ; sans effet sur le jeu (mesure, outil ou structure)) : Validation de la défense : niveaux et profils de défenseurs. Fichier : `.scratch/v2-realisme/issues/40-validation-de-la-defense-niveaux-et-profils.md`.
+  - What to build : une validation sans réglage : - **Niveaux** : même poste, défenseur haut contre bas (Positioning, Anticipation, Marking, Tackling, Decisions, Composure, chacun seul puis ensemble), en scènes fixes et en série : erreurs de placement (écart à sa place, `bloc.positioning_error_m`), passes et appels lus (`anticipation.pass_readers`, `08e`), duels un contre un perdus, embarqué par un leurre (`25e` si livré), fautes et leur zone, relances réussies et pertes sous pression. - **Profils** (définis par des notes, pas par des étiquettes) : central relanceur (Passing, First Touch, Composure, Vision hautes, Pace moyenne), stoppeur (Aggression, Strength, Tackling hautes), défenseur de couverture (Positioning, Anticipation, Pace hautes), latéral défensif : chacun doit montrer sa signature (relances qui cassent une ligne ; duels tôt et fautes ; interventions en second rideau ; cadrage sur l'ailier, […]
+- **`v2-realisme/41`** (P2, 1 h 30 ; sans effet sur le jeu (mesure, outil ou structure)) : Métriques défensives de match : fautes, hors-jeux, relances, buts concédés. Fichier : `.scratch/v2-realisme/issues/41-metriques-defensives-de-match.md`.
+  - What to build : un rapport de match défensif, sans réglage, par équipe sur 50 matchs : fautes (total, milieu de terrain contre zone dangereuse, dans la surface), cartons (quand `v2-attributs-restants/09a` est livré) ; hors-jeux sifflés et situations limites (attaquant à moins de 0,5 m de la ligne au départ de la passe) ; réussite des passes des défenseurs, pertes dans son tiers et leurs suites (tir concédé dans les 10 s) ; buts concédés par origine (contre, passe dans le dos, coup de pied arrêté, un contre un, `19e`). Chaque métrique a sa définition dans `docs/INDICATEURS_V2.md` et son repère réel (sourcé ou « non trouvé ») ; un écart devient un ticket séparé.
+
+**Changements de comportement du moteur :** 0. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
+
+**Blocked by :** `L02`, `L20`, `L23`, `L51`, `L52`, `L53` (dépendances des tickets fusionnés, ramenées aux lots).
+
+**Bloque :** `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
+
+**Status:** à faire
+
+## Estimation
+
+| Ticket | Estimation du ticket |
+|---|---|
+| `v2-realisme/10j` | 2 h 05 |
+| `v2-realisme/40` | 1 h 50 |
+| `v2-realisme/41` | 1 h 30 |
+| **Lot** (somme, moins 20 min par ticket fusionné) | **4 h 45** |
+
+Confiance : élevée. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à examiner au lancement, et obligatoire si le diff de code moteur dépasse 400 lignes. Estimation à reprendre au lancement (analyse, développement, tests, intégration), selon la règle de `CLAUDE.md`.
+
+## Acceptance criteria
+
+- [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
+- [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
+- [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
+- [ ] Suite complète passée, compte comparé à l'attendu
+- [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
+
+## Comments
+

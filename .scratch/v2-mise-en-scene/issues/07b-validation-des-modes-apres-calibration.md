@@ -8,11 +8,11 @@
 
 **Attributs :** aucun.
 
-**Blocked by:** 07a ; `v2-collectif/22c`.
+**Blocked by:** 07a ; `v2-collectif/22c`. → lots : `E04`, `L82`
 
 **Bloque :** rien.
 
-**Status:** à faire
+**Status:** fusionné dans `E09` (04/12/2026, `.scratch/v2-ecran-match/issues/E09-finitions-de-l-ecran-et-validation-apres-calibration.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

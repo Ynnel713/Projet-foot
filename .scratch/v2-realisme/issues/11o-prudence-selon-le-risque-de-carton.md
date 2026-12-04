@@ -16,7 +16,7 @@
 
 **Bloque :** rien.
 
-**Status:** à faire (bloqué par 09a ; constantes à proposer avant le code)
+**Status:** fusionné dans `L86` (04/12/2026, `.scratch/v2-attributs-restants/issues/L86-cartons-prudence-et-simulation.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (bloqué par 09a ; constantes à proposer avant le code)
 
 ## Estimation
 

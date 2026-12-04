@@ -1,0 +1,39 @@
+# L84: Finitions et lob du gardien
+
+**Lot** de la révision de la feuille de route (décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)). **Périmètre :** placée, puissante, enroulée ; lob et dribble du gardien.
+
+**Tickets fusionnés** (fichiers d'origine conservés, statut « fusionné dans `L84` ») :
+
+- **`v2-attributs-restants/10a`** (priorité non renseignée, non estimé ; change le jeu, série avant/après à part) : Finitions : placée, puissante, enroulée, première intention. Fichier : `.scratch/v2-attributs-restants/issues/10a-finitions-du-tireur.md`.
+  - What to build : le tireur choisit **comment** finir selon la situation (distance, angle, gardien avancé ou sur sa ligne, pression, ballon reçu en mouvement ou arrêté) : frappe placée ou puissante (précision contre temps de réaction du gardien), enroulée (Technique), première intention ou volée (Technique), côté ouvert ou côté fermé selon la position du gardien (et le pied fort quand 04a est livré). Decisions choisit, Flair ajoute les options risquées, les gestes préférés biaisent seulement la fréquence.
+- **`v2-attributs-restants/10b`** (priorité non renseignée, non estimé ; change le jeu, série avant/après à part) : Lob et dribble du gardien. Fichier : `.scratch/v2-attributs-restants/issues/10b-lob-et-dribble-du-gardien.md`.
+  - What to build : deux finitions de plus, ouvertes quand le gardien sort (Rushing Out, ticket 03b) : le **lob** (par-dessus le gardien avancé) et le **dribble du gardien**, résolu par Dribbling contre One on Ones dans le duel un contre un du ticket 07a (pas de second duel en double). Gestes « Likes To Lob Keeper » et « Likes To Round Keeper » en penchants.
+
+**Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
+
+**Blocked by :** `L35`, `L36`, `L65`, `L72`, `L82`, `L83` (dépendances des tickets fusionnés, ramenées aux lots ; `L82` : la phase « Après la calibration » attend la fin de la calibration).
+
+**Bloque :** aucun lot.
+
+**Status:** à faire
+
+## Estimation
+
+| Ticket | Estimation du ticket |
+|---|---|
+| `v2-attributs-restants/10a` | non estimé (compté 2 h) |
+| `v2-attributs-restants/10b` | non estimé (compté 2 h) |
+| **Lot** (somme, moins 20 min par ticket fusionné) | **3 h 40** |
+
+Confiance : faible. Estimation à reprendre au lancement (analyse, développement, tests, intégration), selon la règle de `CLAUDE.md`.
+
+## Acceptance criteria
+
+- [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
+- [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
+- [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
+- [ ] Suite complète passée, compte comparé à l'attendu
+- [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
+
+## Comments
+

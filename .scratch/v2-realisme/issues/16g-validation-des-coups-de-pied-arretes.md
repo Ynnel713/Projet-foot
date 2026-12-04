@@ -8,11 +8,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 16b (Corner : défense en zone, individuelle ou mixte); 16c (Corner : appels et écrans); 16d (Corner : exécution (Corners)); 16e (Coup franc direct et mur); 16f (Touche longue (Long Throws)) ; 16i (Coup franc centré) ; 16k (Touche ordinaire) (ajouté le 10/11/2026, audit de la roadmap).
+**Blocked by:** 16b (Corner : défense en zone, individuelle ou mixte); 16c (Corner : appels et écrans); 16d (Corner : exécution (Corners)); 16e (Coup franc direct et mur); 16f (Touche longue (Long Throws)) ; 16i (Coup franc centré) ; 16k (Touche ordinaire) (ajouté le 10/11/2026, audit de la roadmap). → lots : `L60`, `L61`, `L62`, `L59`
 
 **Bloque :** rien.
 
-**Status:** à faire
+**Status:** fusionné dans `L64` (04/12/2026, `.scratch/v2-realisme/issues/L64-coup-franc-centre-penalty-et-validation-des-coups-de-pied-ar.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

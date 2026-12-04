@@ -20,11 +20,11 @@
 
 **Lien avec l'existant :** complète 13a (structure) ; ne duplique pas la gestion du score (`v2-coach-et-gestion-de-match/02`), qui module ensuite ces valeurs.
 
-**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre).
+**Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre). → lots : `L01`
 
-**Bloque :** 13b, 13c, 13d, 13e, 13f, 13k, 13i ; `v2-coach-et-gestion-de-match/08`, `10` (ajouté le 26/11/2026, audit de la gestion de match).
+**Bloque :** 13b, 13c, 13d, 13e, 13f, 13k, 13i ; `v2-coach-et-gestion-de-match/08`, `10` (ajouté le 26/11/2026, audit de la gestion de match). → lots : `L08`, `L09`, `L10`, `L12`, `L13`, `L91`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L07` (04/12/2026, `.scratch/v2-realisme/issues/L07-arbitrage-des-styles-et-roles-coherents.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

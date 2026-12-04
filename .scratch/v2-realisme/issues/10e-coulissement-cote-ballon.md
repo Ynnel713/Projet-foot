@@ -10,9 +10,9 @@
 
 **Blocked by:** 01f (Fabrique de scènes de test partagée).
 
-**Bloque :** 10j, 10m2 (ajouté le 26/11/2026, audit des transitions ; morceau de 10m).
+**Bloque :** 10j, 10m2 (ajouté le 26/11/2026, audit des transitions ; morceau de 10m). → lots : `L54`, `L03`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L02` (04/12/2026, `.scratch/v2-realisme/issues/L02-repli-a-la-perte-et-coulissement.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

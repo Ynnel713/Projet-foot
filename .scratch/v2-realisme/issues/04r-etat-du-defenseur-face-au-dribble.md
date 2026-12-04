@@ -16,9 +16,9 @@
 
 **Blocked by:** `04g` (premier geste), `12a`, `12b`, `07f` (livrés) ; `v2-attributs-contextes/01` et `02` (livrés).
 
-**Bloque :** `04h`, `04k`, `04l`, `04m`, `04n`, `39`, `v2-collectif/22a` ; `10o`, `21c6` (volet « défenseur battu »), `04s`, ajoutés le 24/11/2026 ; `04o` (état du défenseur lu par le retournement au contact, ajouté le 29/11/2026, fusion).
+**Bloque :** `04h`, `04k`, `04l`, `04m`, `04n`, `39`, `v2-collectif/22a` ; `10o`, `21c6` (volet « défenseur battu »), `04s`, ajoutés le 24/11/2026 ; `04o` (état du défenseur lu par le retournement au contact, ajouté le 29/11/2026, fusion). → lots : `L19`, `L25`, `L76`, `L77`, `L80`, `L20`, `L68`, `L24`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L18` (04/12/2026, `.scratch/v2-realisme/issues/L18-contournement-et-defenseur-face-au-dribble.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

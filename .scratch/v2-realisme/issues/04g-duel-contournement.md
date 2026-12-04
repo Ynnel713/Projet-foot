@@ -14,9 +14,9 @@
 
 **Blocked by:** 04a (Conduite : même risque de perte à l'évaluation et à la résolution).
 
-**Bloque :** 04h, 04j, 04r (ajouté le 24/11/2026), 21c (ajouté le 10/11/2026, audit de la roadmap).
+**Bloque :** 04h, 04j, 04r (ajouté le 24/11/2026), 21c (ajouté le 10/11/2026, audit de la roadmap). → lots : `L19`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L18` (04/12/2026, `.scratch/v2-realisme/issues/L18-contournement-et-defenseur-face-au-dribble.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

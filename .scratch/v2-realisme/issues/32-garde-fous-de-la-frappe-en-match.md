@@ -19,9 +19,9 @@
 
 **Expertise :** le relevé est à faire **avant** les tickets de geste : il sert de point de départ et de garde à chacun ; les seuils des scènes et des indicateurs absurdes sont des constantes de mesure, proposées au propriétaire avant le code.
 
-**Blocked by:** rien. **Bloque :** rien (recommandé avant `v2-collectif/34a`, `35a`, `v2-realisme/05f`).
+**Blocked by:** rien. **Bloque :** rien (recommandé avant `v2-collectif/34a`, `35a`, `v2-realisme/05f`). → lots : `L30`, `L34`
 
-**Status:** à faire (seuils des indicateurs et des scènes à proposer avant le code)
+**Status:** fusionné dans `L37` (04/12/2026, `.scratch/v2-attributs-restants/issues/L37-gardien-portee-du-plongeon-et-garde-fous.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (seuils des indicateurs et des scènes à proposer avant le code)
 
 ## Estimation
 

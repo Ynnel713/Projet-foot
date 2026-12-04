@@ -8,11 +8,11 @@
 
 **Attributs :** aucun (mesure).
 
-**Blocked by:** `10j` ; `09k` (volet hors-jeux, si livré) ; `v2-attributs-restants/09a` (volet cartons, si livré). La mesure peut tourner avant sur ce qui existe. **Bloque :** rien.
+**Blocked by:** `10j` ; `09k` (volet hors-jeux, si livré) ; `v2-attributs-restants/09a` (volet cartons, si livré). La mesure peut tourner avant sur ce qui existe. **Bloque :** rien. → lots : `L53`, `L86`
 
 **Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `10n` (validation des transitions) : une seule définition de la contre-attaque (récupération sur l'adversaire, conclusion dans les 15 s), dans `scripts/v2_indicators.py`, écrite par le premier livré (règle du `10n`).
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L54` (04/12/2026, `.scratch/v2-realisme/issues/L54-validation-de-la-defense.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

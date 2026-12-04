@@ -12,11 +12,11 @@
 
 **Constantes à proposer avant le code :** déclencheur (porteur fixé : distance du défenseur ; position du latéral), fréquence, limite de montée selon la défense préventive. Chiffre réel : dédoublements par match (non trouvé à ce jour).
 
-**Blocked by:** `25a` (espaces candidats), `09b` (occupation de la largeur).
+**Blocked by:** `25a` (espaces candidats), `09b` (occupation de la largeur). → lots : `L45`, `L04`
 
-**Bloque :** `25h` (validation du jeu sans ballon).
+**Bloque :** `25h` (validation du jeu sans ballon). → lots : `L49`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L48` (04/12/2026, `.scratch/v2-realisme/issues/L48-dedoublement-et-passe-et-va.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

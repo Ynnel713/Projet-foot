@@ -14,11 +14,11 @@ Les chances dépendent de l'**avance à l'arrivée**, de l'**élan** (vitesse ve
 
 **Constantes à proposer avant le code :** fenêtre de simultanéité, poids de l'avance, de l'élan et de l'équilibre, partage gain / contré / faute. Chiffre réel : part des duels au sol qui finissent en ballon libre, à sourcer, sinon « non trouvé ».
 
-**Blocked by:** 05d, 11c, 12c, 21c1 (livrés ou à vérifier) ; `11l` (chasseur désigné stable, pour qu'un seul joueur par équipe arrive) ; `11u` (issues communes des duels) (ajouté le 29/11/2026, fusion).
+**Blocked by:** 05d, 11c, 12c, 21c1 (livrés ou à vérifier) ; `11l` (chasseur désigné stable, pour qu'un seul joueur par équipe arrive) ; `11u` (issues communes des duels) (ajouté le 29/11/2026, fusion). → lots : `L22`
 
-**Bloque :** 04q (validation) ; `v2-collectif/22a` (volume de duels et de fautes) ; `15e` (seconds ballons disputés au sol) (ajouté le 29/11/2026, fusion).
+**Bloque :** 04q (validation) ; `v2-collectif/22a` (volume de duels et de fautes) ; `15e` (seconds ballons disputés au sol) (ajouté le 29/11/2026, fusion). → lots : `L26`, `L80`, `L57`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L23` (04/12/2026, `.scratch/v2-realisme/issues/L23-ballon-dispute-au-sol-et-plafond-d-engagement.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Ajout (fusion du 29/11/2026)
 

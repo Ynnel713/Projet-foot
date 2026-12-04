@@ -8,11 +8,11 @@
 
 **Attributs :** Stamina (via la fatigue) ; attributs seuls (table poste/attributs, D-V07) pour l'entrant ; Postes naturels (via 04b).
 
-**Blocked by:** 07 (livré), 03 ; `v2-collectif/12` ; `v2-attributs-restants/02a`, `02b` (arrêts de jeu, dépendance d'origine, sans doute levable : les tickets `v2-collectif/29` et `30` les fournissent) et `04b` ; `v2-realisme/12e`, `20c` (ajouté le 10/11/2026, audit de la roadmap) ; 09 (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match).
+**Blocked by:** 07 (livré), 03 ; `v2-collectif/12` ; `v2-attributs-restants/02a`, `02b` (arrêts de jeu, dépendance d'origine, sans doute levable : les tickets `v2-collectif/29` et `30` les fournissent) et `04b` ; `v2-realisme/12e`, `20c` (ajouté le 10/11/2026, audit de la roadmap) ; 09 (règle commune du fond du temps additionnel, ajouté le 26/11/2026, audit de la gestion de match). → lots : `L64`, `L79`
 
-**Bloque :** 05b ; `v2-attributs-restants/09b` (remplacement forcé) ; 05c, 05d (ajoutés le 26/11/2026, audit des remplacements).
+**Bloque :** 05b ; `v2-attributs-restants/09b` (remplacement forcé) ; 05c, 05d (ajoutés le 26/11/2026, audit des remplacements). → lots : `L88`, `L90`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L87` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L87-mecanique-du-remplacement-et-blessures.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Lien avec le temps additionnel (ticket 03, 04/11/2026) :** le fond de 2e période de `v2engine/added_time.BACKGROUND_S` (180 à 330 s) inclut aujourd'hui les remplacements. Quand ils sont joués ici, compter le temps perdu par remplacement dans `added_minutes` et retirer leur part du fond, pour ne pas les compter deux fois.
 

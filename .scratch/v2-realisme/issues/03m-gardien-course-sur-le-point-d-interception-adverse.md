@@ -10,9 +10,9 @@
 
 **Blocked by:** —
 
-**Bloque :** `v2-attributs-restants/10b` (lob : un gardien sorti à tort) ; `v2-collectif/22a`.
+**Bloque :** `v2-attributs-restants/10b` (lob : un gardien sorti à tort) ; `v2-collectif/22a`. → lots : `L84`, `L80`
 
-**Status:** à faire (critères à proposer avant le code)
+**Status:** fusionné dans `L35` (04/12/2026, `.scratch/v2-realisme/issues/L35-gardien-ballon-libre-et-placement-fin.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (critères à proposer avant le code)
 
 ## Estimation
 

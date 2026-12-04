@@ -10,7 +10,7 @@
 
 **Blocked by:** 01 (centres et jeu aérien), `v2-collectif/28b` (issue du tir), `v2-collectif/29` (mode de ballon, livré) ; `v2-realisme/23b` (erreur d'exécution continue du centre, ajouté le 10/11/2026).
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L39` (04/12/2026, `.scratch/v2-realisme/issues/L39-centres-erreur-continue-et-variete.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Origine (03/11/2026) :** demande du propriétaire (centres enroulés, au cordeau, en retrait ; décision Q10).
 

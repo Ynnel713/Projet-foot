@@ -10,9 +10,9 @@
 
 **Attributs :** aucun attribut de réussite ; geste préféré « Gets Crowd Going » en penchant (fréquence seulement).
 
-**Blocked by:** `v2-collectif/29`, `v2-mise-en-scene/01e` (règle de déduction du passeur depuis le journal, à reprendre telle quelle ; le ticket 01 a été découpé le 26/11/2026 et le moteur n'écrit plus le passeur).
+**Blocked by:** `v2-collectif/29`, `v2-mise-en-scene/01e` (règle de déduction du passeur depuis le journal, à reprendre telle quelle ; le ticket 01 a été découpé le 26/11/2026 et le moteur n'écrit plus le passeur). → lots : `E02`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `E05` (04/12/2026, `.scratch/v2-mise-en-scene/issues/E05-celebrations-et-panneau-du-joueur.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 **Constantes à proposer :** durée de chaque type de célébration ; poids des facteurs dans le choix.
 

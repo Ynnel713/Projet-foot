@@ -16,10 +16,10 @@ La valeur de l'option (décision) lit ce même risque : un joueur collé à un d
 
 **Constantes à proposer avant le code :** facteur de risque par côté, effet de l'engagement du défenseur, durée de l'avantage gagné. Chiffre réel : non trouvé à ce jour (part des retournements réussis sous contact).
 
-**Blocked by:** 04i (protection), 10l (marqueur collé) ; `04r` (état du défenseur, ajouté le 29/11/2026, fusion) ; `11u` (issue du retournement raté, ajouté le 29/11/2026, fusion).
-**Bloque :** 04q (validation), 04n (le choix des gestes l'inclut) ; `04s` (le choix entre les issues appelle ce risque), `v2-collectif/22a` (ajouté le 29/11/2026, fusion).
+**Blocked by:** 04i (protection), 10l (marqueur collé) ; `04r` (état du défenseur, ajouté le 29/11/2026, fusion) ; `11u` (issue du retournement raté, ajouté le 29/11/2026, fusion). → lots : `L21`, `L20`, `L18`, `L22`
+**Bloque :** 04q (validation), 04n (le choix des gestes l'inclut) ; `04s` (le choix entre les issues appelle ce risque), `v2-collectif/22a` (ajouté le 29/11/2026, fusion). → lots : `L26`, `L76`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L24` (04/12/2026, `.scratch/v2-realisme/issues/L24-se-retourner-au-contact-et-jeu-dos-au-but.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Ajout (fusion du 29/11/2026)
 

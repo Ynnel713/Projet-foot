@@ -14,11 +14,11 @@
 
 **Blocked by:** `09j`, `v2-collectif/23`, `08e` (livrés) ; `08g` (posture, pour la lecture de l'appel).
 
-**Bloque :** `10j`, `40`, `41`, `v2-collectif/22a`.
+**Bloque :** `10j`, `40`, `41`, `v2-collectif/22a`. → lots : `L54`, `L80`
 
 **Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `10m1` (hauteur de repli à la perte et remontée de la ligne, audit du 26/11/2026) : déclencheur différent (perte du ballon), même ligne ; à livrer sans double réglage de la hauteur.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L53` (04/12/2026, `.scratch/v2-realisme/issues/L53-posture-du-defenseur-et-piege-du-hors-jeu.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

@@ -10,9 +10,9 @@
 
 **Attributs :** les 16 ci-dessus ; contextes et poids à proposer au propriétaire, attribut par attribut (constantes produit).
 
-**Blocked by:** 02 ; `v2-collectif/15b1` (premier contexte de Vision et Anticipation) ; ticket 07 (pour repérer les contextes déjà prévus ailleurs).
+**Blocked by:** 02 ; `v2-collectif/15b1` (premier contexte de Vision et Anticipation) ; ticket 07 (pour repérer les contextes déjà prévus ailleurs). → lots : `L14`
 
-**Status:** à faire — à découper en lots avant le code
+**Status:** fusionné dans `L16` (04/12/2026, `.scratch/v2-attributs-contextes/issues/L16-solde-de-la-liste-de-transition-partie-1.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire — à découper en lots avant le code
 
 ## Estimation
 

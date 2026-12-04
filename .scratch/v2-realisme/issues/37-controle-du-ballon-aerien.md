@@ -10,11 +10,11 @@
 
 **Attributs (ADR 0002, poids à proposer) :** aucun effet nouveau : First Touch et Technique agissent par le calcul du `26a`, une fois par réception (R1). Balance : non (son rayon est l'après-contact, `12c`).
 
-**Blocked by:** `26a` (issue continue du contrôle) ; `v2-hauteur-ballon/03a`, `15c1` (livrés).
+**Blocked by:** `26a` (issue continue du contrôle) ; `v2-hauteur-ballon/03a`, `15c1` (livrés). → lots : `L27`
 
-**Bloque :** `39`, `v2-collectif/22a`.
+**Bloque :** `39`, `v2-collectif/22a`. → lots : `L77`, `L80`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L28` (04/12/2026, `.scratch/v2-realisme/issues/L28-controle-aerien-et-prise-de-balle-en-course.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

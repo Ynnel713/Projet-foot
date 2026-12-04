@@ -10,7 +10,7 @@
 
 **Blocked by:** 21c1.
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L67` (04/12/2026, `.scratch/v2-realisme/issues/L67-fautes-du-gardien-et-fautes-aeriennes.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

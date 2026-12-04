@@ -10,11 +10,11 @@
 
 **Attributs :** aucun
 
-**Blocked by:** 10a (Choix du presseur selon la zone et la responsabilité); 10b (Le défenseur central ne quitte sa ligne que couvert); 10b2 (couverture du central sans trou) ; 10b3 (sauts de la place de référence ; mesure de stabilité de la couverture à refaire, repère 13,8 allers-retours par match) ; 10c (Couverture de la profondeur derrière la ligne) ; 10c2 (couverture de la profondeur tenue, stable et efficace) ; 10d (Protection de l'axe : le milieu récupérateur fait écran); 10e (Coulissement : côté ballon serré, côté opposé resserré vers l'axe); 10g (Marquage dans la surface : homme ou zone); 10h (Défendre le centre en retrait); 10i (Compensation d'un trou au milieu) ; `v2-realisme/28b` (ajouté le 21/11/2026, audit de réalisme du propriétaire) ; `09k` (montée de la ligne au signal, ajouté le 24/11/2026).
+**Blocked by:** 10a (Choix du presseur selon la zone et la responsabilité); 10b (Le défenseur central ne quitte sa ligne que couvert); 10b2 (couverture du central sans trou) ; 10b3 (sauts de la place de référence ; mesure de stabilité de la couverture à refaire, repère 13,8 allers-retours par match) ; 10c (Couverture de la profondeur derrière la ligne) ; 10c2 (couverture de la profondeur tenue, stable et efficace) ; 10d (Protection de l'axe : le milieu récupérateur fait écran); 10e (Coulissement : côté ballon serré, côté opposé resserré vers l'axe); 10g (Marquage dans la surface : homme ou zone); 10h (Défendre le centre en retrait); 10i (Compensation d'un trou au milieu) ; `v2-realisme/28b` (ajouté le 21/11/2026, audit de réalisme du propriétaire) ; `09k` (montée de la ligne au signal, ajouté le 24/11/2026). → lots : `L51`, `L02`, `L52`, `L23`, `L53`
 
 **Bloque :** `40`, `41` (ajoutés le 24/11/2026).
 
-**Status:** à faire
+**Status:** fusionné dans `L54` (04/12/2026, `.scratch/v2-realisme/issues/L54-validation-de-la-defense.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire
 
 ## Estimation
 

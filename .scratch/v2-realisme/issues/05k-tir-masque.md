@@ -14,9 +14,9 @@
 
 **Blocked by :** 05b (arrêt par portée du gardien) ; 08a (géométrie de la vision).
 
-**Bloque :** `v2-collectif/22c` (calibration des tirs).
+**Bloque :** `v2-collectif/22c` (calibration des tirs). → lots : `L82`
 
-**Status :** à faire (constantes à proposer avant le code : largeur du masque, distance au gardien, retard)
+**Status :** fusionné dans `L36` (04/12/2026, `.scratch/v2-realisme/issues/L36-gardien-contre-pied-et-tir-masque.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code : largeur du masque, distance au gardien, retard)
 
 ## Estimation
 

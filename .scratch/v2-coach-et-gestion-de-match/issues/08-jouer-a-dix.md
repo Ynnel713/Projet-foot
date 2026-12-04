@@ -23,11 +23,11 @@ Le décalage se combine à la gestion du score (02) : une équipe à dix menée 
 
 **Constantes à proposer avant le code :** ampleur de chaque décalage (largeur, distance entre lignes, joueurs projetés, hauteur de déclenchement du pressing), priorité de l'axe. Chiffres réels à sourcer, sinon « non trouvé » : buts marqués et encaissés par minute après une expulsion, possession à 10 contre 11. Pistes non lues : Vecer, Kopriva et Ichiba (2009), effet du carton rouge ; Titman et al. (2015), cartons et intensités de buts.
 
-**Blocked by:** `v2-attributs-restants/09a` (l'expulsion) ; `09b` pour le cas « blessure sans remplaçant » (dépendance partielle : branché et testé à sa livraison) ; `v2-realisme/13a`, `13j`, `13h` (structure, budget, rôles) ; 02 (combinaison avec le score).
+**Blocked by:** `v2-attributs-restants/09a` (l'expulsion) ; `09b` pour le cas « blessure sans remplaçant » (dépendance partielle : branché et testé à sa livraison) ; `v2-realisme/13a`, `13j`, `13h` (structure, budget, rôles) ; 02 (combinaison avec le score). → lots : `L86`, `L01`, `L78`
 
-**Bloque :** aucun (passe après `v2-collectif/22c`, comme 09a et 05b : contrôle de non-régression).
+**Bloque :** aucun (passe après `v2-collectif/22c`, comme 09a et 05b : contrôle de non-régression). → lots : `L82`, `L88`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L91` (04/12/2026, `.scratch/v2-coach-et-gestion-de-match/issues/L91-jouer-a-dix.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Estimation
 

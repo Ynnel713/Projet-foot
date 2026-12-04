@@ -16,9 +16,9 @@ Le choix dépend de ce qu'il perçoit (08b) : distance et vitesse de la passe, z
 
 **Blocked by:** 07c, 08b, `v2-attributs-contextes/04a` (livrés).
 
-**Bloque :** 04o (retournement au contact), 04q (validation) ; `10o` (sortir fort sur le receveur dos au jeu), `04s`, `40`, `v2-collectif/22a` (ajouté le 29/11/2026, fusion) ; `04i` (volet « dès la réception », déjà déclaré par le `04i` ; réciprocité rétablie le 29/11/2026).
+**Bloque :** 04o (retournement au contact), 04q (validation) ; `10o` (sortir fort sur le receveur dos au jeu), `04s`, `40`, `v2-collectif/22a` (ajouté le 29/11/2026, fusion) ; `04i` (volet « dès la réception », déjà déclaré par le `04i` ; réciprocité rétablie le 29/11/2026). → lots : `L24`, `L26`, `L54`, `L80`, `L21`
 
-**Status:** à faire (constantes à proposer avant le code)
+**Status:** fusionné dans `L20` (04/12/2026, `.scratch/v2-realisme/issues/L20-marquage-dos-au-but-et-cadrage-en-un-contre-un.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
 ## Ajout (fusion du 29/11/2026)
 
