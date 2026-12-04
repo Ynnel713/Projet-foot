@@ -1,0 +1,211 @@
+﻿diff --git a/v2engine/bloc.py b/v2engine/bloc.py
+index 92101d4..066b84c 100644
+--- a/v2engine/bloc.py
++++ b/v2engine/bloc.py
+@@ -105,7 +105,7 @@ from v2engine.flux import PLACEMENT
+ from v2engine.movement import PlayerState, max_speed_mps
+ from v2engine.offside import TRAP_DEPTH_M
+ from v2engine.restart import GOAL_KICK
+-from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
++from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE, TRANSITION_WINDOW_S
+ 
+ if TYPE_CHECKING:
+     from v2engine.perception_memory import PerceptionMemory
+@@ -131,6 +131,17 @@ CUSHION_RUN_M = 30.0  # rabaissement de la ligne quand elle est plus lente que l
+ # bloc, mais un défenseur au Teamwork faible suit avec un retard -- c'est la faille qui laisse
+ # l'attaquant en jeu (le classique appel dans le dos d'une ligne qui monte). 99 -> 0 s, 55 -> 0,75 s, 11 -> 1,5 s.
+ LINE_LAG_MAX_S = 1.5
++# Repli à la perte (ticket v2-realisme/10m1, lot L02, constantes validées par le propriétaire le 04/12/2026 : « oui ») :
++# profondeur de la ligne sous le ballon (paramètre d'équipe, `Bloc.retreat_depth`), plancher du repli, durée de pression
++# qui contient le ballon, vitesse de remontée de la ligne une fois le ballon contenu
++RETREAT_DEPTH_M = 25.0
++RETREAT_FLOOR_M = 16.0
++CONTAINED_PRESS_S = 1.5
++LINE_RISE_MPS = 2.0
++_PRESS_PROGRESS_M = 1.0  # avancée du porteur pressé qui relance le compte (tolérance de mesure, pas une constante produit)
++# Ballon cédé par l'adversaire (déclencheurs du pressing d'équipe, ticket v2-collectif/10, et ballon contenu du 10m1)
++BACKWARD_MPS = 0.5  # porteur qui reçoit en reculant vers son but : vitesse vers son but au-delà de 0,5 m/s
++BACKWARD_PASS_M = 3.0  # passe en retrait : le receveur est au moins 3 m plus près de son but (réserve A2 de l'expert)
+ DEPTH_SPACE_M = 25.0  # couverture de la profondeur (ticket v2-realisme/10c) : espace minimal derrière la ligne
+ DEPTH_DROP_M = 3.0  # recul du défenseur couvreur sous la ligne
+ _DEPTH_MARGIN_M = 5.0  # le bloc garde sa dernière ligne à 5 m de son but (marge de `formation`), pas une constante produit
+@@ -189,6 +200,15 @@ def _progress(team: str, x: float) -> float:
+     return x if team == "home" else PITCH_LENGTH_M - x
+ 
+ 
++def gives_ground(receiver: PlayerState, previous_progress: float) -> bool:
++    """Le receveur d'une passe cède-t-il du terrain : passe en retrait (au moins `BACKWARD_PASS_M` plus près de son but
++    que le passeur, `previous_progress` = distance du passeur à ce but) ou réception en reculant vers son but (plus de
++    `BACKWARD_MPS`) ? Une seule définition : déclencheur du pressing d'équipe (`defense`) et ballon contenu (10m1)."""
++    toward_own_goal = -receiver.velocity.x if receiver.team == "home" else receiver.velocity.x
++    return _progress(receiver.team, receiver.position.x) < previous_progress - BACKWARD_PASS_M \
++        or toward_own_goal > BACKWARD_MPS
++
++
+ def builds_up(holder: PlayerState) -> bool:
+     """Le porteur est-il dans sa zone de construction (ticket 25b) : gardien ou défenseur (`BUILD_UP_BUILDERS`) dans
+     ses `BUILD_UP_ZONE_M` ? Lu aussi par la décision (relance courte ou longue, ticket v2-collectif/15a)."""
+@@ -342,6 +362,17 @@ def _shape_of(pts: list[Vec2]) -> _Shape:
+     return _Shape(Vec2(cx, cy), max(xs) - min(xs), max(ys) - min(ys), min(xs) - cx, max(xs) - cx)
+ 
+ 
++@dataclass
++class _Retreat:
++    """Repli en cours d'une équipe qui vient de perdre le ballon (ticket 10m1) : instant de la perte, porteur adverse
++    suivi et sa distance à son but, début de la pression en cours sur lui et sa distance à son but à ce moment."""
++    start_s: float
++    holder: str
++    holder_progress: float
++    press_since: float | None = None
++    press_progress: float = 0.0
++
++
+ @dataclass
+ class Bloc:
+     """Forme de départ de chaque équipe (`from_players`), erreurs de placement en cours et joueurs en train de se
+@@ -364,6 +395,13 @@ class Bloc:
+     build_up: dict[str, float] = field(default_factory=dict)
+     depth_cover: dict[str, str] = field(default_factory=dict)  # équipe -> défenseur qui couvre la profondeur (10c)
+     outlets: dict[str, str] = field(default_factory=dict)  # équipe -> attaquant de pointe qui reste haut (09f)
++    # repli à la perte (ticket 10m1) : profondeur de chaque équipe (paramètre, `RETREAT_DEPTH_M` par défaut), replis en
++    # cours, équipes dont la ligne remonte à `LINE_RISE_MPS` au plus, équipe du dernier porteur, instant de la mise à jour
++    retreat_depth: dict[str, float] = field(default_factory=dict)
++    retreats: dict[str, _Retreat] = field(default_factory=dict)
++    rising: set[str] = field(default_factory=set)
++    _owner: str | None = None
++    _last_s: float | None = None
+ 
+     @classmethod
+     def from_players(cls, players: list[PlayerState]) -> Bloc:
+@@ -391,6 +429,9 @@ class Bloc:
+         n'a pas vue ne fait pas redescendre la ligne. Sans mémoire : les vraies positions."""
+         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
+         self._update_build_up(players, ball, holder)
++        self._track_retreats(players, ball, holder, now_s)
++        dt = 0.0 if self._last_s is None else max(now_s - self._last_s, 0.0)
++        self._last_s = now_s
+         for team in self.shapes:
+             self.lines_ball[team] = with_ball_line(team, ball.position.x)  # ticket v2-realisme/09j
+             _remember(self.line_history_ball.setdefault(team, []), now_s, self.lines_ball[team])
+@@ -403,7 +444,11 @@ class Bloc:
+             if holder is not None and holder.team != team:
+                 gap = min(p.position.distance_to(holder.position) for p in own)
+                 free = min(max((gap - PRESSED_M) / (FREE_M - PRESSED_M), 0.0), 1.0)  # 0 pressé, 1 libre
+-                height += PRESSURE_STEP_M * (1.0 - 2.0 * free)
++                step = PRESSURE_STEP_M * (1.0 - 2.0 * free)
++                height += min(step, 0.0) if team in self.retreats else step  # en repli, le porteur pressé ne fait pas monter
++            if team in self.retreats:  # repli (10m1) : ligne à la profondeur de repli sous le ballon, pas sous le plancher
++                depth = self.retreat_depth.get(team, RETREAT_DEPTH_M)
++                pass  # ESSAI L02 : sans plafond sous le ballon
+             if memory is None:
+                 deepest = max(rivals, key=lambda p: -_progress(team, p.position.x))  # attaquant le plus près de notre but
+                 deepest_x = deepest.position.x
+@@ -419,6 +464,12 @@ class Bloc:
+             # ticket 23 : la ligne peut se tenir jusqu'à TRAP_DEPTH_M au-dessus de l'attaquant le plus avancé ;
+             # si elle est plus lente que lui, le gain de vitesse la fait redescendre (critère Pace du ticket 05).
+             height = min(height, _progress(team, deepest_x) + TRAP_DEPTH_M - gain)
++            previous = self.lines.get(team)
++            if team in self.rising and previous is not None:  # remontée après le repli (10m1), jamais freinée en descente
++                if height > previous + LINE_RISE_MPS * dt:
++                    height = previous + LINE_RISE_MPS * dt
++                else:
++                    self.rising.discard(team)
+             self.lines[team] = max(height, _DEPTH_MARGIN_M)
+             _remember(self.line_history.setdefault(team, []), now_s, self.lines[team])
+             # couverture de la profondeur (ticket v2-realisme/10c) : porteur adverse non pressé, espace dans le dos,
+@@ -430,6 +481,51 @@ class Bloc:
+                 far = max(last, key=lambda p: abs(p.position.y - ball.position.y))
+                 self.depth_cover[team] = far.name
+ 
++    def _track_retreats(self, players: list[PlayerState], ball: BallState, holder: PlayerState | None,
++                        now_s: float) -> None:
++        """Repli à la perte (ticket 10m1) : une perte dans le jeu (le porteur change d'équipe, hors gardien et hors
++        remise en jeu) ouvre le repli de l'équipe qui perd ; il dure jusqu'au ballon contenu -- passe adverse en retrait
++        ou réception en reculant (`gives_ground`), ou porteur adverse pressé (`PRESSED_M`) depuis `CONTAINED_PRESS_S`
++        sans progresser ni passer -- ou jusqu'à la fin de la transition (`TRANSITION_WINDOW_S`), ou la récupération.
++        Le repli fini, la ligne remonte à `LINE_RISE_MPS` au plus (`rising`)."""
++        if ball.restart is not None:  # remise en jeu (but compris) : ni perte ni repli
++            self.retreats.clear()
++            self.rising.clear()
++            self._owner = ball.restart.team
++            return
++        if holder is None:  # ballon en vol ou libre : la pression en cours s'interrompt
++            for retreat in self.retreats.values():
++                retreat.press_since = None
++            return
++        progress = _progress(holder.team, holder.position.x)
++        if self._owner is not None and holder.team != self._owner and holder.poste != "GK":
++            self.retreats[self._owner] = _Retreat(now_s, holder.name, progress)
++            self.rising.discard(self._owner)
++        self._owner = holder.team
++        self.retreats.pop(holder.team, None)  # ballon récupéré
++        for team, retreat in list(self.retreats.items()):
++            if now_s - retreat.start_s >= TRANSITION_WINDOW_S:
++                self._end_retreat(team)
++                continue
++            if holder.name != retreat.holder:  # passe reçue par un coéquipier du porteur
++                ceded = gives_ground(holder, retreat.holder_progress)
++                retreat.holder, retreat.holder_progress, retreat.press_since = holder.name, progress, None
++                if ceded:
++                    self._end_retreat(team)
++                    continue
++            own = [p for p in players if p.team == team and p.poste != "GK"]
++            if own and min(p.position.distance_to(holder.position) for p in own) <= PRESSED_M:
++                if retreat.press_since is None or progress > retreat.press_progress + _PRESS_PROGRESS_M:
++                    retreat.press_since, retreat.press_progress = now_s, progress
++                elif now_s - retreat.press_since >= CONTAINED_PRESS_S:
++                    self._end_retreat(team)
++            else:
++                retreat.press_since = None
++
++    def _end_retreat(self, team: str) -> None:
++        del self.retreats[team]
++        self.rising.add(team)
++
+     def _update_build_up(self, players: list[PlayerState], ball: BallState, holder: PlayerState | None) -> None:
+         """Phase de construction de chaque équipe (ticket 25b) et écartement gardé selon le pressing adverse. Ballon en vol
+         ou libre, hors remise : la phase continue jusqu'au contrôle suivant."""
+diff --git a/v2engine/defense.py b/v2engine/defense.py
+index a29dc28..5415f8e 100644
+--- a/v2engine/defense.py
++++ b/v2engine/defense.py
+@@ -133,7 +133,7 @@ from v2engine.attributes import success_probability
+ from v2engine.condition import effective_rating
+ from v2engine.contextes import REPLI_APRES_LA_PERTE, contextual_rating
+ from v2engine.ball_state import BallState
+-from v2engine.bloc import POSITIONING_REDRAW_S, Bloc
++from v2engine.bloc import BACKWARD_MPS, BACKWARD_PASS_M, POSITIONING_REDRAW_S, Bloc, gives_ground  # noqa: F401
+ from v2engine.flux import DEFENSE
+ from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+ from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps
+@@ -181,8 +181,8 @@ FOLLOW_M = 15.0
+ # 21 % des tirs de 16 à 25 m, 9 % contrés. 25 m : portée des frappes de loin retenues au 18m (8 tirs sur 167 au-delà).
+ SHOT_LANE_RANGE_M = 25.0
+ OPTION_RANGE_M = 40.0  # receveurs considérés par le presseur (même portée que l'indicateur des solutions de passe)
+-BACKWARD_MPS = 0.5  # porteur qui reçoit en reculant vers son but : vitesse vers son but au-delà de 0,5 m/s
+-BACKWARD_PASS_M = 3.0  # passe en retrait : le receveur est au moins 3 m plus près de son but (réserve A2 de l'expert)
++# passe en retrait (BACKWARD_PASS_M) et réception en reculant (BACKWARD_MPS) : définis dans `bloc` (`gives_ground`),
++# partagés avec le ballon contenu du repli (ticket v2-realisme/10m1, lot L02)
+ MISS_FRESH_S = 0.25  # un contrôle raté déclenche s'il date de moins de 0,25 s
+ HOLE_AWAY_M = 10.0  # compensations (ticket v2-collectif/09)
+ HOLE_FILLED_M = 5.0
+@@ -416,8 +416,7 @@ class DefensiveRoles:
+                     self.start_team_press("away" if missed.team == "home" else "home", players, now_s)
+         if holder is None:
+             return
+-        goal = own_goal(holder.team)
+-        progress = abs(holder.position.x - goal.x)
++        progress = abs(holder.position.x - own_goal(holder.team).x)
+         previous, self.last_holder = self.last_holder, (holder.name, holder.team, progress)
+         # perte dans le jeu (ticket v2-collectif/10) : ni ballon pris par le gardien, ni coup franc de hors-jeu
+         if previous is not None and previous[1] != holder.team and situations is not None \
+@@ -426,8 +425,7 @@ class DefensiveRoles:
+             self._counter_press(previous[1], players, ball, now_s)
+         if previous is None or previous[0] == holder.name or previous[1] != holder.team:
+             return
+-        backward = holder.velocity.x * (1.0 if goal.x > holder.position.x else -1.0) > BACKWARD_MPS
+-        if progress < previous[2] - BACKWARD_PASS_M or backward:
++        if gives_ground(holder, previous[2]):
+             self.start_team_press("away" if holder.team == "home" else "home", players, now_s)
+ 
+     def _lane(self, presser: PlayerState, holder: PlayerState, players: list[PlayerState],

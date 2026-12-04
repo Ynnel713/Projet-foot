@@ -131,6 +131,14 @@ CUSHION_RUN_M = 30.0  # rabaissement de la ligne quand elle est plus lente que l
 # bloc, mais un défenseur au Teamwork faible suit avec un retard -- c'est la faille qui laisse
 # l'attaquant en jeu (le classique appel dans le dos d'une ligne qui monte). 99 -> 0 s, 55 -> 0,75 s, 11 -> 1,5 s.
 LINE_LAG_MAX_S = 1.5
+# Coulissement sans ballon (ticket v2-realisme/10e, lot L02, validées par le propriétaire le 04/12/2026 : « oui », puis 50 %
+# au lieu de 25 % côté opposé, « ok avec ta recommandation », pour que le bloc se resserre au lieu de seulement glisser) :
+# part du décalage latéral du ballon suivie côté ballon (30 % pour tout le bloc avant), rentrée maximale du côté opposé
+# vers le centre du bloc, ballon sur la touche ; fondu entre les deux côtés (pas une constante produit)
+SLIDE_BALL_SIDE = 0.45
+SLIDE_FAR_TUCK = 0.5
+_SLIDE_BLEND_M = 10.0
+_SLIDE_AXIS_M = 1.0  # un joueur du côté opposé ne rentre pas à moins de 1 m de l'axe du terrain (garde du ticket 04)
 DEPTH_SPACE_M = 25.0  # couverture de la profondeur (ticket v2-realisme/10c) : espace minimal derrière la ligne
 DEPTH_DROP_M = 3.0  # recul du défenseur couvreur sous la ligne
 _DEPTH_MARGIN_M = 5.0  # le bloc garde sa dernière ligne à 5 m de son but (marge de `formation`), pas une constante produit
@@ -187,6 +195,21 @@ STAY_HIGH_POSTES = frozenset({"BU", "ATT"})
 def _progress(team: str, x: float) -> float:
     """Distance à son propre but, dans l'axe du terrain (domicile défend x = 0)."""
     return x if team == "home" else PITCH_LENGTH_M - x
+
+
+def slide_offset(lateral: float, ball_offset: float) -> float:
+    """Coulissement sans ballon (ticket 10e) : décalage en largeur ajouté à la place d'un joueur à `lateral` m du centre
+    du bloc (positif d'un côté), ballon à `ball_offset` m de l'axe du terrain. Côté ballon, il suit le ballon à
+    `SLIDE_BALL_SIDE` au lieu de `BLOCK_SHIFT[1]` ; côté opposé, il rentre vers le centre du bloc d'une part de son écart
+    qui croît jusqu'à `SLIDE_FAR_TUCK`, ballon sur la touche. Entre -`_SLIDE_BLEND_M` et +`_SLIDE_BLEND_M` du centre, les
+    deux effets se fondent (pas de saut d'un côté à l'autre)."""
+    if ball_offset == 0.0:
+        return 0.0
+    side = max(-1.0, min(1.0, lateral * math.copysign(1.0, ball_offset) / _SLIDE_BLEND_M))  # +1 côté ballon, -1 opposé
+    follow = (SLIDE_BALL_SIDE - BLOCK_SHIFT[1]) * ball_offset * max(side, 0.0)
+    reach = min(abs(ball_offset) / _CENTER.y, 1.0)  # 0 ballon dans l'axe, 1 sur la touche
+    tuck = -lateral * SLIDE_FAR_TUCK * reach * max(-side, 0.0)
+    return follow + tuck
 
 
 def builds_up(holder: PlayerState) -> bool:
@@ -508,6 +531,16 @@ class Bloc:
             depth = _depth(shape, player.team, start, sx)
             x += (remap_depth(knots, depth, player.poste) - depth) * (1.0 if player.team == "home" else -1.0)
         y = cy + offset.y * sy
+        if not with_ball:  # coulissement (ticket v2-realisme/10e)
+            before = y - _CENTER.y
+            y += slide_offset(offset.y * sy, ball.y - _CENTER.y)
+            if before * (ball.y - _CENTER.y) > 0.0 and abs(y - _CENTER.y) > abs(ball.y - _CENTER.y):
+                # côté ballon : le coulissement ne le pousse pas au-delà du ballon vers la touche (réserve A1 de l'expert)
+                y = _CENTER.y + math.copysign(max(abs(ball.y - _CENTER.y), abs(before)), before)
+            if before * (ball.y - _CENTER.y) < 0.0:  # côté opposé : il reste de son côté de l'axe du terrain (ticket 04)
+                keep = min(abs(before), _SLIDE_AXIS_M)
+                if (y - _CENTER.y) * before <= 0.0 or abs(y - _CENTER.y) < keep:
+                    y = _CENTER.y + math.copysign(keep, before)
         spread = self.build_up.get(player.team) if with_ball else None
         if spread is not None:  # placement de construction (ticket 25b)
             x, y = _build_up_place(player, x, y, spread)

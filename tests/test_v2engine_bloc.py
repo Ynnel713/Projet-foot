@@ -54,7 +54,37 @@ def test_the_block_slides_with_the_ball_more_in_length_than_in_width() -> None:
     bloc = Bloc.from_players(TEAM)
     _, _, center = _dims(bloc, CENTER_BALL, DEFENSE_PLACEE)
     _, _, moved = _dims(bloc, CENTER_BALL + Vec2(10.0, 10.0), DEFENSE_PLACEE)
-    assert math.isclose(moved.x - center.x, 10.0 * BLOCK_SHIFT[0]) and math.isclose(moved.y - center.y, 10.0 * BLOCK_SHIFT[1])
+    assert math.isclose(moved.x - center.x, 10.0 * BLOCK_SHIFT[0])
+    # sans ballon, le coulissement (ticket v2-realisme/10e) tire le bloc plus loin vers le ballon que BLOCK_SHIFT seul ;
+    # avec ballon, le décalage en largeur reste BLOCK_SHIFT
+    assert moved.y - center.y > 10.0 * BLOCK_SHIFT[1] + 0.5
+    _, _, center = _dims(bloc, CENTER_BALL, POSSESSION_INSTALLEE)
+    _, _, moved = _dims(bloc, CENTER_BALL + Vec2(10.0, 10.0), POSSESSION_INSTALLEE)
+    assert math.isclose(moved.y - center.y, 10.0 * BLOCK_SHIFT[1])
+
+
+def test_the_block_slides_toward_the_ball_side_and_the_far_side_tucks_in() -> None:
+    # ticket 10e : ballon sur la touche (y = 66) ; D3 (y = 52) est côté ballon, D0 (y = 16) côté opposé
+    from v2engine.bloc import SLIDE_BALL_SIDE, SLIDE_FAR_TUCK, slide_offset
+    bloc = Bloc.from_players(TEAM)
+    ball = Vec2(52.5, 66.0)
+    ref = {p.name: bloc.reference(p, ball, DEFENSE_PLACEE) for p in TEAM if p.poste != "GK"}
+    lateral = {"D0": -20.0, "D3": 20.0}  # écart au centre du bloc, forme 40 m de large (TEAM : 16 à 52, mise à l'échelle)
+    assert math.isclose(slide_offset(lateral["D3"], 32.0), (SLIDE_BALL_SIDE - BLOCK_SHIFT[1]) * 32.0)
+    assert math.isclose(slide_offset(lateral["D0"], 34.0), 20.0 * SLIDE_FAR_TUCK)  # ballon sur la touche : rentrée pleine
+    assert math.isclose(slide_offset(lateral["D0"], 17.0), 20.0 * SLIDE_FAR_TUCK / 2.0)  # à mi-chemin : moitié
+    assert slide_offset(0.0, 32.0) == 0.0 and slide_offset(15.0, 0.0) == 0.0
+    plain = {n: ref[n].y - slide_offset(lateral[n], 32.0) for n in lateral}  # place d'avant le 10e
+    assert ref["D3"].y > plain["D3"] + 1.0  # latéral côté ballon : plus près du ballon
+    assert ref["D3"].y <= ball.y + 1e-9  # mais jamais au-delà du ballon vers la touche (réserve A1 de l'expert)
+    near = bloc.reference(next(p for p in TEAM if p.name == "D3"), Vec2(52.5, 50.0), DEFENSE_PLACEE)
+    # ballon plus à l'intérieur que sa place d'avant le 10e (34 + 0,3 x 16 + 20 = 58,8) : le coulissement ne l'écarte pas plus
+    assert math.isclose(near.y, 34.0 + BLOCK_SHIFT[1] * 16.0 + 20.0)
+    assert abs(ref["D0"].y - 34.0) < abs(plain["D0"] - 34.0)  # latéral opposé : plus près de l'axe
+    width = max(p.y for p in ref.values()) - min(p.y for p in ref.values())
+    assert width < SHAPE_WITHOUT_BALL[1] - 2.0  # bloc compressé côté ballon
+    # ballon dans l'axe : rien ne change
+    assert all(slide_offset(x, 0.0) == 0.0 for x in (-20.0, 0.0, 20.0))
 
 
 def test_the_far_side_tightens_but_stays_occupied() -> None:

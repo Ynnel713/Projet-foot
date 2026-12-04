@@ -1,0 +1,29 @@
+﻿pertes dans le jeu : 4353 (229.1 par match)
+
+== tous : 4353 pertes (229.1 par match)
+  T = 1.0 s : contenu dans 68% des pertes, médiane 2.0 s après la perte ; retrait 57%, pressé 43%
+  T = 1.5 s : contenu dans 59% des pertes, médiane 2.8 s après la perte ; retrait 86%, pressé 14%
+  à 0 s (4353) : ballon  61.8 m, dernier défenseur  41.5 m, centre  57.3 m, ballon - dernier  20.5 m, ballon - centre   5.3 m
+  à 2 s (4160) : ballon  59.5 m, dernier défenseur  42.0 m, centre  56.8 m, ballon - dernier  17.4 m, ballon - centre   2.7 m
+  à 4 s (3786) : ballon  56.0 m, dernier défenseur  39.9 m, centre  53.4 m, ballon - dernier  16.6 m, ballon - centre   3.0 m
+
+== tiers défensif : 241 pertes (12.7 par match)
+  T = 1.0 s : contenu dans 57% des pertes, médiane 1.0 s après la perte ; retrait 34%, pressé 66%
+  T = 1.5 s : contenu dans 46% des pertes, médiane 2.8 s après la perte ; retrait 66%, pressé 34%
+  à 0 s (241) : ballon  28.9 m, dernier défenseur  22.8 m, centre  38.6 m, ballon - dernier   3.2 m, ballon - centre -11.7 m
+  à 2 s (211) : ballon  27.0 m, dernier défenseur  23.2 m, centre  38.5 m, ballon - dernier   1.8 m, ballon - centre -12.4 m
+  à 4 s (154) : ballon  26.4 m, dernier défenseur  20.7 m, centre  34.3 m, ballon - dernier   5.8 m, ballon - centre  -7.7 m
+
+== tiers médian : 2804 pertes (147.6 par match)
+  T = 1.0 s : contenu dans 68% des pertes, médiane 2.0 s après la perte ; retrait 56%, pressé 44%
+  T = 1.5 s : contenu dans 59% des pertes, médiane 2.8 s après la perte ; retrait 87%, pressé 13%
+  à 0 s (2804) : ballon  56.5 m, dernier défenseur  39.3 m, centre  54.4 m, ballon - dernier  17.0 m, ballon - centre   1.8 m
+  à 2 s (2688) : ballon  54.1 m, dernier défenseur  39.6 m, centre  54.0 m, ballon - dernier  14.3 m, ballon - centre  -0.1 m
+  à 4 s (2442) : ballon  51.1 m, dernier défenseur  37.3 m, centre  50.2 m, ballon - dernier  13.9 m, ballon - centre   0.9 m
+
+== tiers offensif : 1308 pertes (68.8 par match)
+  T = 1.0 s : contenu dans 70% des pertes, médiane 2.2 s après la perte ; retrait 61%, pressé 39%
+  T = 1.5 s : contenu dans 63% des pertes, médiane 2.8 s après la perte ; retrait 88%, pressé 12%
+  à 0 s (1308) : ballon  78.0 m, dernier défenseur  48.8 m, centre  66.2 m, ballon - dernier  30.3 m, ballon - centre  13.5 m
+  à 2 s (1261) : ballon  74.8 m, dernier défenseur  49.5 m, centre  65.7 m, ballon - dernier  26.2 m, ballon - centre  10.0 m
+  à 4 s (1190) : ballon  70.4 m, dernier défenseur  47.0 m, centre  61.6 m, ballon - dernier  23.5 m, ballon - centre   9.0 m

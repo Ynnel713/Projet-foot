@@ -41,7 +41,7 @@ Constat du `57e` qui motive le ticket : l'équipe qui perd le ballon dans son ti
 
 **Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `09k` (montée ou ligne figée sur un signal du jeu, 24/11/2026) : même ligne, déclencheur différent ; à livrer sans double réglage de la hauteur.
 
-**Status:** fusionné dans `L02` (04/12/2026, `.scratch/v2-realisme/issues/L02-repli-a-la-perte-et-coulissement.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (mesure préalable faite au `57e` ; durée de 1,5 s proposée, à confirmer par le propriétaire ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
+**Status:** à reprendre (04/12/2026 : essayé deux fois au `L02` et annulé selon ses critères ; reprise à concevoir : repli de toute l'équipe, contre-pressing compris, choix de jeu à soumettre au propriétaire ; bloque le `L03`) ; auparavant : fusionné dans `L02` (04/12/2026, `.scratch/v2-realisme/issues/L02-repli-a-la-perte-et-coulissement.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (mesure préalable faite au `57e` ; durée de 1,5 s proposée, à confirmer par le propriétaire ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
 
 ## Estimation
 
@@ -77,3 +77,7 @@ Au-delà de 2 h de 5 min, à cause du prérequis ajouté le 26/11/2026 : pas de 
 - [ ] Durée réelle relevée, comparée à l'estimation et expliquée si l'écart dépasse 30 % (rapport de clôture et `docs/agents/suivi-estimations.md`)
 - [ ] Déterminisme à graine fixée : mêmes empreintes sur deux exécutions
 - [ ] Suite V2 verte ; V1 inchangée ; compte de la suite complète comparé à l'attendu de `CLAUDE.md`
+
+## Essais du lot L02 (04/12/2026)
+
+Deux essais au lot `L02`, annulés selon les critères : le repli de la seule dernière ligne étire l'équipe entre le contre-pressing et la ligne (contres adverses 0,78 → 1,36 par match à 25 m sous le ballon ; bloc reformé plus lentement dans les deux essais). Chiffres, cause et code des essais : `L02-repli-a-la-perte-et-coulissement.md`, section « Rapport ». À reprendre sur toute l'équipe, contre-pressing compris (choix de jeu du propriétaire) ; la durée de 1,5 s pour le ballon contenu a été validée par le propriétaire le 04/12/2026.
