@@ -1,0 +1,27 @@
+﻿3168 tirs sur 100 matchs ; buts 0.166, chance évaluée 0.173
+par chance évaluée
+      [0 ; 0.03[    221 tirs  chance 0.011  observé 0.000 [0.000 ; 0.017]  calibrée
+   [0.03 ; 0.06[    320 tirs  chance 0.046  observé 0.044 [0.026 ; 0.072]  calibrée
+    [0.06 ; 0.1[    540 tirs  chance 0.080  observé 0.067 [0.049 ; 0.091]  calibrée
+     [0.1 ; 0.2[   1112 tirs  chance 0.142  observé 0.160 [0.140 ; 0.183]  calibrée
+    [0.2 ; 0.35[    694 tirs  chance 0.257  observé 0.238 [0.208 ; 0.271]  calibrée
+    [0.35 ; 0.5[    170 tirs  chance 0.416  observé 0.365 [0.296 ; 0.439]  calibrée
+    [0.5 ; 1.01[    111 tirs  chance 0.707  observé 0.640 [0.547 ; 0.723]  calibrée
+par distance (m)
+         [0 ; 8[    473 tirs  chance 0.319  observé 0.281 [0.243 ; 0.323]  calibrée
+        [8 ; 12[    642 tirs  chance 0.219  observé 0.207 [0.178 ; 0.240]  calibrée
+       [12 ; 16[    994 tirs  chance 0.156  observé 0.154 [0.133 ; 0.178]  calibrée
+       [16 ; 20[    690 tirs  chance 0.105  observé 0.113 [0.092 ; 0.139]  calibrée
+       [20 ; 25[    252 tirs  chance 0.082  observé 0.095 [0.065 ; 0.138]  calibrée
+     [25 ; 30.1[    116 tirs  chance 0.060  observé 0.043 [0.019 ; 0.097]  calibrée
+par angle (°)
+        [0 ; 15[    164 tirs  chance 0.072  observé 0.073 [0.042 ; 0.124]  calibrée
+       [15 ; 25[   1063 tirs  chance 0.103  observé 0.112 [0.094 ; 0.132]  calibrée
+       [25 ; 40[   1334 tirs  chance 0.180  observé 0.175 [0.156 ; 0.197]  calibrée
+    [40 ; 180.1[    607 tirs  chance 0.307  observé 0.265 [0.232 ; 0.302]  ÉCART
+contre, par chance de contre prévue
+      [0 ; 0.05[   1091 tirs  chance 0.006  observé 0.022 [0.015 ; 0.033]  ÉCART
+   [0.05 ; 0.15[    287 tirs  chance 0.096  observé 0.105 [0.074 ; 0.145]  calibrée
+    [0.15 ; 0.3[    532 tirs  chance 0.233  observé 0.263 [0.228 ; 0.302]  calibrée
+     [0.3 ; 0.5[    766 tirs  chance 0.390  observé 0.428 [0.394 ; 0.464]  ÉCART
+    [0.5 ; 1.01[    492 tirs  chance 0.598  observé 0.614 [0.570 ; 0.656]  calibrée

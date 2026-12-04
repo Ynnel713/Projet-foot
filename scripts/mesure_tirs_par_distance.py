@@ -153,14 +153,89 @@ def replay(shots: list[dict]) -> dict:
     return out
 
 
+# Tirs servis et non servis (ticket v2-realisme/57c). Repère R-assist, indicatif (analyse Opta d'environ deux saisons de
+# Premier League, blog « Intentional assists and shooting in the Premier League », extrait seul, page injoignable) :
+# conversion en jeu ouvert 14,09 % des tirs assistés, 6,71 % des non assistés ; équipe la plus assistée 46,95 %.
+SERVED = ("passe au sol", "passe en profondeur", "passe en retrait", "centre")
+UNSERVED = ("dribble", "récupération", "rebond")
+REAL_SERVED = 0.1409
+REAL_UNSERVED = 0.0671
+REAL_UNSERVED_SHARE_MIN = 1.0 - 0.4695
+CLOSE_M = 12.0
+MAX_PRESSURE = 0.40  # palier le plus haut de `shooting.SHOT_PRESSURE_TIERS` (défenseur à 1 m)
+# seuils validés (ticket 57c)
+UNSERVED_EXCESS = 1.25
+PRESSED_CLOSE = (0.15, 0.10)  # conversion d'au moins 15 %, IC au-dessus de 10 %
+
+
+def _open_play(s: dict) -> bool:
+    return s["origine"] in SERVED or s["origine"] in UNSERVED
+
+
+def _ci(results: list[dict], select, stat, fmt: str = "{:.1%}") -> tuple[str, tuple[float, float, float]]:
+    value, low, high = _bootstrap(results, lambda rs: stat(_pool(rs, select)))
+    return f"{fmt.format(value)} [{fmt.format(low)} ; {fmt.format(high)}]", (value, low, high)
+
+
+def _origin_group(results: list[dict], select) -> dict:
+    pool = _pool(results, select)
+    return {
+        "tirs": len(pool),
+        "conversion": _ci(results, select, STATS["conversion"])[0],
+        "xG neutre moyen": _ci(results, select, STATS["xG neutre moyen"])[0],
+        "distance moyenne (m)": _ci(results, select, lambda p: _ratio(sum(s["distance"] for s in p), len(p)),
+                                    "{:.1f}")[0],
+        f"part à moins de {CLOSE_M:g} m": _ci(results, select,
+                                              lambda p: _ratio(sum(s["distance"] < CLOSE_M for s in p), len(p)))[0],
+        "part sous la pression maximale": _ci(results, select,
+                                              lambda p: _ratio(sum(s["pression"] >= MAX_PRESSURE for s in p), len(p)))[0],
+        "part sans défenseur dans le cône": _ci(results, select,
+                                                lambda p: _ratio(sum(s["dans le cône"] == 0 for s in p), len(p)))[0],
+    }
+
+
+def origins(shots: list[dict]) -> dict:
+    """Tirs en jeu ouvert (coups francs et penaltys exclus) : servis contre non servis, face à R-assist."""
+    results = by_match(shots)
+    open_play = [s for s in shots if _open_play(s)]
+    out: dict = {"matchs": len(results), "tirs en jeu ouvert": len(open_play)}
+    out["part des tirs non servis (réel : au moins 53 %)"] = _ci(
+        results, _open_play, lambda p: _ratio(sum(s["origine"] in UNSERVED for s in p), len(p)))[0]
+    served, unserved = (lambda s: s["origine"] in SERVED), (lambda s: s["origine"] in UNSERVED)
+    out["tirs servis (repère 14,09 %)"] = _origin_group(results, served)
+    out["tirs non servis (repère 6,71 %)"] = _origin_group(results, unserved)
+    out["par origine"] = {o: _origin_group(results, lambda s, o=o: s["origine"] == o)
+                          for o in (*SERVED, *UNSERVED) if any(s["origine"] == o for s in shots)}
+    text, (value, low, _) = _ci(results, unserved, STATS["conversion"])
+    out["conversion des tirs non servis / repère"] = f"{value / REAL_UNSERVED:.2f}"
+    out["(u) tirs non servis trop efficaces (1,25 fois, IC au-dessus de 6,71 %)"] = bool(
+        value >= UNSERVED_EXCESS * REAL_UNSERVED and low > REAL_UNSERVED)
+    value, _, _ = _bootstrap(results, lambda rs: STATS["conversion"](_pool(rs, served)))
+    out["conversion des tirs servis / repère"] = f"{value / REAL_SERVED:.2f}"
+    close = {}
+    for label, low_p, high_p in (("nulle", 0.0, 1e-9), ("intermédiaire", 1e-9, MAX_PRESSURE),
+                                 ("maximale", MAX_PRESSURE, math.inf)):
+        def select(s, low_p=low_p, high_p=high_p):
+            return s["origine"] in UNSERVED and s["distance"] < CLOSE_M and low_p <= s["pression"] < high_p
+        text, interval_ = _ci(results, select, STATS["conversion"])
+        close[f"pression {label}"] = f"{text} (n = {len(_pool(results, select))})"
+        if label == "maximale":
+            pressed = interval_
+    out[f"tirs non servis à moins de {CLOSE_M:g} m, conversion selon la pression"] = close
+    out["(p) tirs de près efficaces sous la pression maximale (15 %, IC au-dessus de 10 %)"] = bool(
+        pressed[0] >= PRESSED_CLOSE[0] and pressed[1] > PRESSED_CLOSE[1])
+    return out
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("fichier", help="JSON d'un relevé de `scripts.shot_calibration relever`")
     parser.add_argument("--rejeu", action="store_true", help="rejeu hors ligne des arrêts sur la grille du `57b`")
+    parser.add_argument("--origine", action="store_true", help="tirs servis et non servis (ticket `57c`)")
     args = parser.parse_args(argv)
     with open(args.fichier, encoding="utf-8") as f:
         shots = json.load(f)
-    _print(replay(shots) if args.rejeu else analyse(shots))
+    _print(replay(shots) if args.rejeu else origins(shots) if args.origine else analyse(shots))
 
 
 if __name__ == "__main__":

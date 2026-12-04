@@ -1,0 +1,104 @@
+﻿matchs : 100
+tirs par match (penaltys exclus) : 26.1
+distance moyenne de tir (repère par équipe 13.6 à 16.07 m) : 11.85
+par tranche de distance (m) :
+    [0 ; 8[ :
+        tirs : 579
+        conversion : 28.8% [25.2% ; 32.5%]
+        xG neutre moyen : 30.0% [28.3% ; 31.6%]
+        chance annoncée moyenne (tireur réel) : 30.9% [29.1% ; 32.6%]
+        buts / xG neutre : 0.96 [0.85 ; 1.08]
+        buts / chance annoncée : 0.93 [0.83 ; 1.05]
+        part contrée : 34.5% [31.1% ; 38.4%]
+        part cadrée (non contrés) : 77.8% [74.0% ; 81.4%]
+        part arrêtée (cadrés) : 43.4% [37.8% ; 49.0%]
+        note de tir moyenne : 66.07 [64.85 ; 67.29]
+    [8 ; 12[ :
+        tirs : 845
+        conversion : 19.3% [16.6% ; 22.0%]
+        xG neutre moyen : 18.9% [18.2% ; 19.6%]
+        chance annoncée moyenne (tireur réel) : 20.0% [19.2% ; 20.8%]
+        buts / xG neutre : 1.02 [0.88 ; 1.15]
+        buts / chance annoncée : 0.96 [0.83 ; 1.09]
+        part contrée : 32.4% [29.6% ; 35.1%]
+        part cadrée (non contrés) : 56.9% [52.5% ; 61.2%]
+        part arrêtée (cadrés) : 49.8% [44.4% ; 55.6%]
+        note de tir moyenne : 68.09 [67.07 ; 69.08]
+    [12 ; 16[ :
+        tirs : 729
+        conversion : 14.0% [11.7% ; 16.5%]
+        xG neutre moyen : 11.2% [10.3% ; 12.1%]
+        chance annoncée moyenne (tireur réel) : 14.1% [13.2% ; 15.0%]
+        buts / xG neutre : 1.25 [1.04 ; 1.48]
+        buts / chance annoncée : 0.99 [0.84 ; 1.15]
+        part contrée : 23.0% [19.8% ; 26.3%]
+        part cadrée (non contrés) : 49.0% [44.5% ; 53.8%]
+        part arrêtée (cadrés) : 62.9% [56.9% ; 68.5%]
+        note de tir moyenne : 67.61 [66.53 ; 68.56]
+    [16 ; 20[ :
+        tirs : 266
+        conversion : 11.3% [7.5% ; 15.1%]
+        xG neutre moyen : 6.4% [5.1% ; 8.1%]
+        chance annoncée moyenne (tireur réel) : 10.5% [9.2% ; 12.1%]
+        buts / xG neutre : 1.76 [1.20 ; 2.41]
+        buts / chance annoncée : 1.07 [0.73 ; 1.40]
+        part contrée : 16.5% [12.6% ; 20.7%]
+        part cadrée (non contrés) : 45.0% [39.1% ; 50.9%]
+        part arrêtée (cadrés) : 70.0% [61.0% ; 78.6%]
+        note de tir moyenne : 65.58 [64.13 ; 67.00]
+    [20 ; 25[ :
+        tirs : 97
+        conversion : 11.3% [4.5% ; 18.5%]
+        xG neutre moyen : 9.7% [6.9% ; 12.6%]
+        chance annoncée moyenne (tireur réel) : 10.0% [7.1% ; 13.1%]
+        buts / xG neutre : 1.17 [0.56 ; 1.76]
+        buts / chance annoncée : 1.13 [0.53 ; 1.72]
+        part contrée : 21.6% [13.7% ; 31.5%]
+        part cadrée (non contrés) : 30.3% [20.0% ; 41.0%]
+        part arrêtée (cadrés) : 52.2% [31.6% ; 75.0%]
+        note de tir moyenne : 58.25 [55.59 ; 60.65]
+    [25 ; 30.1[ :
+        tirs : 94
+        conversion : 8.5% [3.4% ; 14.1%]
+        xG neutre moyen : 8.1% [6.0% ; 10.5%]
+        chance annoncée moyenne (tireur réel) : 8.4% [6.1% ; 10.9%]
+        buts / xG neutre : 1.05 [0.47 ; 1.66]
+        buts / chance annoncée : 1.01 [0.44 ; 1.62]
+        part contrée : 13.8% [6.6% ; 22.1%]
+        part cadrée (non contrés) : 30.9% [21.6% ; 40.2%]
+        part arrêtée (cadrés) : 68.0% [50.0% ; 84.6%]
+        note de tir moyenne : 61.35 [59.27 ; 63.21]
+par zone :
+    dans la surface :
+        tirs : 2316
+        conversion : 19.5% [18.0% ; 21.1%]
+        xG neutre moyen : 18.3% [17.5% ; 19.1%]
+        chance annoncée moyenne (tireur réel) : 20.2% [19.5% ; 20.8%]
+        buts / xG neutre : 1.06 [0.98 ; 1.16]
+        buts / chance annoncée : 0.97 [0.90 ; 1.04]
+        part contrée : 29.1% [27.1% ; 31.1%]
+        part cadrée (non contrés) : 58.4% [55.9% ; 60.8%]
+        part arrêtée (cadrés) : 53.0% [50.3% ; 55.7%]
+        note de tir moyenne : 67.43 [66.72 ; 68.12]
+        repère conversion : 14.7%
+        repère part arrêtée : 60%
+    hors de la surface :
+        tirs : 294
+        conversion : 10.2% [6.7% ; 14.0%]
+        xG neutre moyen : 8.7% [7.1% ; 10.4%]
+        chance annoncée moyenne (tireur réel) : 10.2% [8.6% ; 11.9%]
+        buts / xG neutre : 1.17 [0.81 ; 1.54]
+        buts / chance annoncée : 1.00 [0.69 ; 1.30]
+        part contrée : 15.6% [11.6% ; 19.9%]
+        part cadrée (non contrés) : 33.9% [28.1% ; 39.4%]
+        part arrêtée (cadrés) : 64.3% [54.8% ; 74.4%]
+        note de tir moyenne : 60.49 [59.09 ; 61.85]
+        repère conversion : 4.2%
+        repère part arrêtée : 85%
+buts / xG neutre au-delà de 16 m (IC 95 %) : 1.44 [1.09 ; 1.81]
+(n) notes des tireurs (1,25 et IC au-dessus de 1) : True
+buts / xG neutre en deçà de 16 m (IC 95 %) : 1.04 [0.96 ; 1.13]
+xG neutre moyen / repère, dans la surface : 1.25
+xG neutre moyen / repère, hors de la surface : 2.07
+(l) loi commune trop généreuse (1,25 fois le repère) : True
+cohérence buts / chance annoncée entre 0,9 et 1,1 par zone : True

@@ -1,0 +1,84 @@
+﻿matchs : 100
+tirs en jeu ouvert : 2579
+part des tirs non servis (réel : au moins 53 %) : 66.8% [65.0% ; 68.7%]
+tirs servis (repère 14,09 %) :
+    tirs : 857
+    conversion : 19.0% [16.5% ; 21.7%]
+    xG neutre moyen : 17.6% [16.5% ; 18.7%]
+    distance moyenne (m) : 12.2 [11.9 ; 12.5]
+    part à moins de 12 m : 50.4% [47.2% ; 53.7%]
+    part sous la pression maximale : 30.9% [27.3% ; 34.5%]
+    part sans défenseur dans le cône : 26.3% [23.2% ; 29.6%]
+tirs non servis (repère 6,71 %) :
+    tirs : 1722
+    conversion : 18.4% [16.7% ; 20.3%]
+    xG neutre moyen : 17.1% [16.2% ; 18.1%]
+    distance moyenne (m) : 11.5 [11.2 ; 11.8]
+    part à moins de 12 m : 57.6% [54.7% ; 60.4%]
+    part sous la pression maximale : 24.3% [21.9% ; 26.6%]
+    part sans défenseur dans le cône : 35.3% [32.6% ; 38.2%]
+par origine :
+    passe au sol :
+        tirs : 330
+        conversion : 16.4% [12.5% ; 20.1%]
+        xG neutre moyen : 14.1% [12.9% ; 15.4%]
+        distance moyenne (m) : 12.4 [11.9 ; 12.9]
+        part à moins de 12 m : 50.6% [45.1% ; 56.1%]
+        part sous la pression maximale : 25.8% [21.2% ; 30.2%]
+        part sans défenseur dans le cône : 28.8% [24.1% ; 33.9%]
+    passe en profondeur :
+        tirs : 216
+        conversion : 19.4% [14.4% ; 24.8%]
+        xG neutre moyen : 17.0% [15.0% ; 19.2%]
+        distance moyenne (m) : 13.4 [12.8 ; 14.1]
+        part à moins de 12 m : 37.5% [32.1% ; 42.9%]
+        part sous la pression maximale : 25.9% [19.3% ; 32.4%]
+        part sans défenseur dans le cône : 34.7% [28.9% ; 40.5%]
+    passe en retrait :
+        tirs : 122
+        conversion : 16.4% [9.5% ; 24.0%]
+        xG neutre moyen : 15.1% [12.8% ; 17.6%]
+        distance moyenne (m) : 12.2 [11.3 ; 13.1]
+        part à moins de 12 m : 56.6% [46.7% ; 66.1%]
+        part sous la pression maximale : 25.4% [17.7% ; 33.9%]
+        part sans défenseur dans le cône : 14.8% [9.0% ; 20.9%]
+    centre :
+        tirs : 189
+        conversion : 24.9% [19.2% ; 30.8%]
+        xG neutre moyen : 26.2% [23.3% ; 29.0%]
+        distance moyenne (m) : 10.4 [9.8 ; 11.0]
+        part à moins de 12 m : 60.8% [53.1% ; 68.3%]
+        part sous la pression maximale : 49.2% [42.2% ; 56.0%]
+        part sans défenseur dans le cône : 19.6% [14.8% ; 25.1%]
+    dribble :
+        tirs : 1450
+        conversion : 16.7% [14.8% ; 18.9%]
+        xG neutre moyen : 16.1% [15.1% ; 17.1%]
+        distance moyenne (m) : 11.1 [10.7 ; 11.4]
+        part à moins de 12 m : 60.3% [57.1% ; 63.4%]
+        part sous la pression maximale : 25.0% [22.6% ; 27.4%]
+        part sans défenseur dans le cône : 30.1% [27.5% ; 33.0%]
+    récupération :
+        tirs : 221
+        conversion : 29.9% [23.9% ; 36.0%]
+        xG neutre moyen : 24.0% [20.7% ; 27.4%]
+        distance moyenne (m) : 14.9 [14.0 ; 15.8]
+        part à moins de 12 m : 34.8% [28.6% ; 41.4%]
+        part sous la pression maximale : 16.7% [11.6% ; 22.5%]
+        part sans défenseur dans le cône : 73.8% [67.6% ; 79.3%]
+    rebond :
+        tirs : 51
+        conversion : 17.6% [7.8% ; 28.0%]
+        xG neutre moyen : 17.9% [14.0% ; 21.9%]
+        distance moyenne (m) : 7.9 [6.5 ; 9.3]
+        part à moins de 12 m : 80.4% [67.9% ; 90.9%]
+        part sous la pression maximale : 35.3% [21.3% ; 50.0%]
+        part sans défenseur dans le cône : 15.7% [6.2% ; 27.3%]
+conversion des tirs non servis / repère : 2.74
+(u) tirs non servis trop efficaces (1,25 fois, IC au-dessus de 6,71 %) : True
+conversion des tirs servis / repère : 1.35
+tirs non servis à moins de 12 m, conversion selon la pression :
+    pression nulle : 33.3% [26.1% ; 40.3%] (n = 189)
+    pression intermédiaire : 21.1% [17.3% ; 24.9%] (n = 503)
+    pression maximale : 17.0% [13.4% ; 21.0%] (n = 300)
+(p) tirs de près efficaces sous la pression maximale (15 %, IC au-dessus de 10 %) : True
