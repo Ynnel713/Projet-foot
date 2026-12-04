@@ -1,0 +1,59 @@
+﻿100 matchs, 10 processus : environ 31 min
+duels :
+    matchs : 100
+    surface :
+        confrontations par match : 43.0
+        part dépossédé (tacle) : 0.4%
+        part dépossédé (conduite) : 2.0%
+        part faute : 1.0%
+        part passé (tacle raté) : 0.5%
+        part passé (sans tacle) : 44.4%
+        part ballon joué : 51.6%
+        part sans tacle tenté (confrontations décidées) : 95.9% [95.0% ; 96.7%]
+        réussite du tacle tenté : 20.9% [13.8% ; 28.8%]
+        réussite du porteur (repère 36.7% à 52%) : 92.9% [91.8% ; 94.0%]
+    30 derniers mètres (surface comprise) :
+        confrontations par match : 203.3
+        part dépossédé (tacle) : 0.7%
+        part dépossédé (conduite) : 1.7%
+        part faute : 1.6%
+        part passé (tacle raté) : 0.7%
+        part passé (sans tacle) : 43.7%
+        part ballon joué : 51.6%
+        part sans tacle tenté (confrontations décidées) : 93.9% [93.4% ; 94.3%]
+        réussite du tacle tenté : 22.7% [19.7% ; 25.8%]
+        réussite du porteur (repère 36.7% à 52%) : 91.8% [91.3% ; 92.3%]
+    milieu (35-70 m) :
+        confrontations par match : 971.6
+        part dépossédé (tacle) : 0.6%
+        part dépossédé (conduite) : 1.3%
+        part faute : 1.2%
+        part passé (tacle raté) : 0.9%
+        part passé (sans tacle) : 46.9%
+        part ballon joué : 49.1%
+        part sans tacle tenté (confrontations décidées) : 94.5% [94.3% ; 94.7%]
+        réussite du tacle tenté : 21.9% [20.3% ; 23.4%]
+        réussite du porteur (repère 36.7% à 52%) : 93.9% [93.6% ; 94.1%]
+    partout :
+        confrontations par match : 1489.4
+        part dépossédé (tacle) : 0.6%
+        part dépossédé (conduite) : 1.3%
+        part faute : 1.3%
+        part passé (tacle raté) : 1.0%
+        part passé (sans tacle) : 46.5%
+        part ballon joué : 49.3%
+        part sans tacle tenté (confrontations décidées) : 94.4% [94.2% ; 94.5%]
+        réussite du tacle tenté : 21.0% [19.9% ; 22.3%]
+        réussite du porteur (repère 36.7% à 52%) : 93.6% [93.4% ; 93.8%]
+    pertes en conduite sans confrontation, par match : 15.4
+    (d) le porteur gagne trop (65 %, IC au-dessus de 52 %) : True
+    (t) le défenseur ne tente pas (au moins 50 % sans tacle) : True
+tirs :
+    conduite après une passe : 14.1% [12.3% ; 16.1%] (n = 1381, 44.2% des tirs en jeu ouvert)
+    conduite après une récupération ou un rebond : 20.7% [16.4% ; 25.6%] (n = 299, 9.6% des tirs en jeu ouvert)
+    non servis au sens strict (repère 6,71 %) : 20.2% [17.0% ; 23.7%] (n = 639, 20.5% des tirs en jeu ouvert)
+    servis au sens d'Opta, conduite après une passe comprise (repère 14,09 %) : 15.8% [14.4% ; 17.2%] (n = 2484, 79.5% des tirs en jeu ouvert)
+    non servis au sens strict / repère : 3.01
+    (u') non servis au sens strict trop efficaces (1,25 fois, IC au-dessus de 6,71 %) : True
+    servis au sens d'Opta / repère : 1.12
+durée (min) : 21.7
