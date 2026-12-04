@@ -16,7 +16,7 @@ from v2engine.jeu_aerien import BALLON_AERIEN
 from v2engine.anticipation import loose_ball_target, reaction_delay_s, receiving_point
 from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, zone_spot
 from v2engine.ball_state import BallState
-from v2engine.bloc import Bloc
+from v2engine.bloc import RETURN_BEHIND_M, Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
 from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, REST_DEFENDERS, ZONE_SURFACE,
                               DefensiveRoles, own_goal, replacement_intensity, follow_intensity,
@@ -434,12 +434,20 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == LECTURE:
         return make(role, "couper la passe", seen.read_point, reason="passe lue, il court l'intercepter",
                          distance_m=player.position.distance_to(seen.read_point))
+    behind_m = RETURN_BEHIND_M if bloc is not None and bloc.returns_behind(player) else 0.0
+    forward = 1.0 if player.team == "home" else -1.0
     if role == REPLACEMENT and situation == TRANSITION_DEFENSIVE and bloc is not None \
-            and (1.0 if player.team == "home" else -1.0) * (player.position.x - ball.position.x) > 0.0:
+            and forward * (player.position.x - ball.position.x) > -behind_m:
         # Repli (ticket v2-collectif/10) : devant le ballon à la perte, il rejoint sa place dans le bloc sans attendre
         # l'écart toléré (Teamwork), à l'intensité du contexte « repli après la perte » (Work Rate et Teamwork, courbe
         # du presseur ; ticket v2-attributs-contextes/03).
         place = bloc.target(player, ball.position, situation, minute * 60.0)
+        if behind_m:  # perte dans son camp (ticket v2-realisme/10m3) : il repasse au moins 3 m derrière le ballon
+            x = forward * min(forward * place.x, forward * ball.position.x - behind_m)
+            place = clamp_to_pitch(Vec2(x, place.y))
+            return make(REPLI, "repasser derrière le ballon", place, retreat_intensity(player),
+                        reason="ballon perdu dans son camp, il repasse derrière le ballon",
+                        distance_m=player.position.distance_to(place))
         return make(REPLI, "se replier", place, retreat_intensity(player), reason="ballon perdu, il revient dans le bloc",
                     distance_m=player.position.distance_to(place))
     if role == REPLACEMENT:
@@ -451,6 +459,9 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         if place is None:
             return make(role, "tenir sa place", player.position,
                         reason=f"loin du ballon, il tient sa place dans le bloc{phase}")
+        if behind_m and situation == TRANSITION_DEFENSIVE:  # 10m3, réserve A1 de l'expert : revenu derrière le ballon,
+            # il ne remonte pas au-delà de 3 m derrière lui tant que le retour dure (sans quoi il piétine à la limite)
+            place = clamp_to_pitch(Vec2(forward * min(forward * place.x, forward * ball.position.x - behind_m), place.y))
         return make(role, "se replacer", place, replacement_intensity(player, False),
                     reason=f"loin du ballon, il rejoint sa place dans le bloc{phase}",
                     distance_m=player.position.distance_to(place))

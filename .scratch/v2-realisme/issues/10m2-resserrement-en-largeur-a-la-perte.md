@@ -10,7 +10,7 @@
 
 **Lien avec l'existant :** second morceau de 10m ; réutilise la part de 10e, sans seconde mécanique.
 
-**Blocked by:** 10e (Coulissement) ; 10m1 (Repli en hauteur et remontée de la ligne). → lots : `L02`
+**Blocked by:** 10e (Coulissement, livré au `L02`) ; 10m1 retiré le 04/12/2026 (abandonné, le resserrement en largeur ne dépend pas de la hauteur de la ligne). → lots : `L02`
 
 **Bloque :** 10n, `v2-collectif/22b`. → lots : `L81`
 

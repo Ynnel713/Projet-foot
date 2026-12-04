@@ -11,7 +11,7 @@
 
 **Changements de comportement du moteur :** 1. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L02` (dépendances des tickets fusionnés, ramenées aux lots) ; et la **reprise du `10m1`** (repli de toute l'équipe, contre-pressing compris) : le `10m1` a été essayé puis annulé au `L02` (04/12/2026), et le `10m2` (resserrement à la perte) s'appuie sur lui. Voir le statut du `10m1`.
+**Blocked by :** `L02` (dépendances des tickets fusionnés, ramenées aux lots) ; `v2-realisme/10m3` (retour derrière le ballon après une perte dans son camp), pour le `10n` seulement : la validation des transitions vient après lui. Le `10m1` est abandonné (04/12/2026, décision du propriétaire) : le `10m2` ne l'attend plus.
 
 **Bloque :** `L80`, `L81`, `E01` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 

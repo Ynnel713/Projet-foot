@@ -41,7 +41,7 @@ Constat du `57e` qui motive le ticket : l'équipe qui perd le ballon dans son ti
 
 **Renvoi croisé (29/11/2026, fusion, sans dépendance) :** `09k` (montée ou ligne figée sur un signal du jeu, 24/11/2026) : même ligne, déclencheur différent ; à livrer sans double réglage de la hauteur.
 
-**Status:** à reprendre (04/12/2026 : essayé deux fois au `L02` et annulé selon ses critères ; reprise à concevoir : repli de toute l'équipe, contre-pressing compris, choix de jeu à soumettre au propriétaire ; bloque le `L03`) ; auparavant : fusionné dans `L02` (04/12/2026, `.scratch/v2-realisme/issues/L02-repli-a-la-perte-et-coulissement.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (mesure préalable faite au `57e` ; durée de 1,5 s proposée, à confirmer par le propriétaire ; constantes restantes à proposer avant le code : profondeur de repli, vitesse de remontée)
+**Status:** abandonné (04/12/2026, décision du propriétaire : « Abandonner, nouveau ticket » ; le recul de la ligne à la perte dégrade le jeu dans quatre séries sur quatre, voir « Rapport de la reprise » ; remplacé par `10m3`, retour derrière le ballon après une perte dans son camp) ; auparavant : reprise selon l'option A essayée et annulée, essayé deux fois au `L02`, fusionné dans `L02` (04/12/2026)
 
 ## Estimation
 
@@ -81,3 +81,49 @@ Au-delà de 2 h de 5 min, à cause du prérequis ajouté le 26/11/2026 : pas de 
 ## Essais du lot L02 (04/12/2026)
 
 Deux essais au lot `L02`, annulés selon les critères : le repli de la seule dernière ligne étire l'équipe entre le contre-pressing et la ligne (contres adverses 0,78 → 1,36 par match à 25 m sous le ballon ; bloc reformé plus lentement dans les deux essais). Chiffres, cause et code des essais : `L02-repli-a-la-perte-et-coulissement.md`, section « Rapport ». À reprendre sur toute l'équipe, contre-pressing compris (choix de jeu du propriétaire) ; la durée de 1,5 s pour le ballon contenu a été validée par le propriétaire le 04/12/2026.
+
+## Reprise (04/12/2026)
+
+Lancée sur demande du propriétaire (« Ok vas y », puis « Option a », 04/12/2026), après la fusion du `L02`. Branche `claude/v2-realisme-10m1`, partie de `main` à `7adc772`.
+
+**Choix de jeu du propriétaire (option A, 04/12/2026)** : contre-pressing ou repli selon l'endroit de la perte, la ligne médiane servant de limite (pas de nouvelle constante).
+- Perte dans le camp adverse (ballon à plus de 52,5 m du but de l'équipe qui perd) : contre-pressing inchangé (ticket `v2-collectif/10`), pas de repli.
+- Perte dans son camp : repli de toute l'équipe. Pas de contre-pressing collectif : seul le presseur du porteur (rôle habituel) le retarde, personne ne suit les receveurs proches. La dernière ligne vise 25 m sous le ballon (`RETREAT_DEPTH_M`), jamais sous 16 m de son but par l'effet du repli (`RETREAT_FLOOR_M`), et tout le bloc s'y cale (la forme est ancrée sur la dernière ligne). Le porteur pressé ne fait pas monter la ligne pendant le repli.
+- Fin du repli : ballon contenu (passe adverse en retrait d'au moins 3 m, réception en reculant, ou porteur pressé 1,5 s sans progresser, `CONTAINED_PRESS_S`), fin de la fenêtre de transition (8 s), récupération ou remise en jeu. Ensuite, la ligne remonte à 2 m/s au plus (`LINE_RISE_MPS`), règle du hors-jeu inchangée.
+- Constantes déjà validées par le propriétaire le 04/12/2026 (« oui », lot `L02`) ; une seule définition du ballon cédé (`gives_ground`), partagée par le pressing d'équipe et le repli.
+
+**Estimation** : analyse 30 min, développement 60 min, tests 40 min, intégration et mesures 30 min, documentation 30 min ; total 3 h 10, confiance moyenne. Hypothèse : le code des essais du `L02` (`mesures/L02-10m1-essai2.patch`) se réutilise. Temps machine hors total : une série de 100 matchs (environ 10 min), suite complète (environ 3 min).
+
+**Critères d'acceptation chiffrés** (posés avant le code ; série avant = `mesures/L02-10e-garde-100.json`, PC, même code que `main` à `7adc772`) :
+1. Scènes : perte dans son camp, ligne à 25 m sous le ballon (plancher 16 m), personne ne suit les receveurs ; perte dans le camp adverse, contre-pressing inchangé et pas de repli ; ballon contenu par passe en retrait, réception en reculant ou 1,5 s de pression sans progression, pas avant ; remontée à 2 m/s au plus ; fin à la fenêtre de transition, à la récupération et à toute remise en jeu ; une prise du gardien n'est pas une perte ; profondeur réglable par équipe.
+2. Tirs de contre après une récupération dans le camp adverse (perte dans son camp) : en baisse, écart significatif (7,68 par match avant).
+3. Tirs de contre après une récupération dans son camp (perte dans le camp adverse) : dans le bruit ou en baisse (0,88 avant).
+4. Temps pour reformer le bloc pas plus long (écart non significatif ou en baisse).
+5. Hors-jeu au moins 1,5 par match, intervalle rapporté.
+6. Buts et tirs par match dans le bruit, ou en baisse.
+7. Déterminisme : mêmes empreintes sur deux exécutions ; suite complète verte, compte comparé.
+
+### Rapport de la reprise (04/12/2026)
+
+**Bilan :** l'option A est **essayée puis annulée** selon ses critères 2 et 4. Deux essais de décomposition montrent que le recul de la ligne en est la cause, pas la suppression du contre-pressing. Aucun code n'est gardé : `mesures/10m1-reprise.patch` (code de l'option A) et `mesures/10m1-reprise-tests.py` (11 tests de scène, verts sur ce code).
+
+Séries de 100 matchs (PC), comparées à `mesures/L02-10e-garde-100.json` (même code que `main` à `7adc772`) :
+
+| Indicateur | Avant | Option A (repli et pas de contre-pressing, dans son camp) | Contre-pressing supprimé seul | Recul seul (contre-pressing gardé) |
+|---|---|---|---|---|
+| Tirs de contre, perte dans son camp | 7,68 | **8,61 (+0,93, significatif)** | −0,12, bruit | **+0,81 (significatif)** |
+| Tirs de contre, perte dans le camp adverse | 0,88 | 0,70 (bruit) | −0,07, bruit | −0,09, bruit |
+| Temps pour reformer le bloc (s) | 3,34 | **3,53 (+0,18, significatif)** | +0,05, bruit | **+0,13 (significatif)** |
+| Latence du repli (s) | 1,84 | 1,73 (significatif) | | 1,73 (significatif) |
+| Hors-jeu par match | 4,68 | 3,73 (−0,95, significatif) | −0,40, bruit | 3,78 (−0,90, significatif) |
+| Buts par match | 5,48 | 5,49 | 5,48 | 5,66 (bruit) |
+| Tirs par équipe | 15,62 | 16,08 (bruit) | 15,03 (bruit) | 16,06 (bruit) |
+| Écarts significatifs | | 420 / 3 037 | | 359 / 3 037 |
+
+Fichiers : `mesures/10m1-reprise-100.json` et `10m1-reprise-comparaison.log` ; `10m1-reprise-sans-repli-100.json` et `-comparaison.log` ; `10m1-reprise-repli-seul-100.json` et `-comparaison.log`.
+
+**Critères :** 1 (scènes) atteint ; 2 non tenu (contres en hausse) ; 3 atteint ; 4 non tenu (bloc reformé plus lentement) ; 5 atteint (3,73) ; 6 atteint ; 7 non exécuté (code annulé).
+
+**Lecture :** sur quatre séries (deux au `L02`, deux ici), faire descendre la dernière ligne sous le ballon après la perte augmente les tirs de contre adverses et ralentit le bloc. Le constat du `57e` (3,16 joueurs de champ derrière le ballon après une perte dans son tiers) porte sur le **nombre de joueurs qui repassent derrière le ballon**, pas sur la hauteur de la ligne : une ligne plus basse laisse plus d'espace devant elle sans ramener plus de joueurs. Supprimer le contre-pressing dans son camp est neutre.
+
+**Durée :** estimée 3 h 10. Arrêtée au constat, environ 1 h 30 réelles (analyse 30 min, développement 35 min, tests 15 min, documentation 10 min). Temps machine hors total : trois séries de 100 matchs (environ 10 min chacune). La suite complète n'a pas été lancée (code annulé).

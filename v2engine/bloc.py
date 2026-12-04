@@ -105,7 +105,7 @@ from v2engine.flux import PLACEMENT
 from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.offside import TRAP_DEPTH_M
 from v2engine.restart import GOAL_KICK
-from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE, TRANSITION_WINDOW_S
 
 if TYPE_CHECKING:
     from v2engine.perception_memory import PerceptionMemory
@@ -139,6 +139,10 @@ SLIDE_BALL_SIDE = 0.45
 SLIDE_FAR_TUCK = 0.5
 _SLIDE_BLEND_M = 10.0
 _SLIDE_AXIS_M = 1.0  # un joueur du côté opposé ne rentre pas à moins de 1 m de l'axe du terrain (garde du ticket 04)
+# Retour derrière le ballon (ticket v2-realisme/10m3, validé par le propriétaire le 04/12/2026 : « Oui, lance le ») :
+# après une perte dans son camp (`loses_in_own_half`), un joueur de champ devant le ballon, hors l'attaquant de pointe
+# (09f), vise sa place dans le bloc ramenée au moins à 3 m derrière le ballon, vers son but.
+RETURN_BEHIND_M = 3.0
 DEPTH_SPACE_M = 25.0  # couverture de la profondeur (ticket v2-realisme/10c) : espace minimal derrière la ligne
 DEPTH_DROP_M = 3.0  # recul du défenseur couvreur sous la ligne
 _DEPTH_MARGIN_M = 5.0  # le bloc garde sa dernière ligne à 5 m de son but (marge de `formation`), pas une constante produit
@@ -210,6 +214,12 @@ def slide_offset(lateral: float, ball_offset: float) -> float:
     reach = min(abs(ball_offset) / _CENTER.y, 1.0)  # 0 ballon dans l'axe, 1 sur la touche
     tuck = -lateral * SLIDE_FAR_TUCK * reach * max(-side, 0.0)
     return follow + tuck
+
+
+def loses_in_own_half(team: str, ball_x: float) -> bool:
+    """Une perte de `team` avec le ballon en `ball_x` est-elle dans son camp (ticket 10m3) : à moins de la moitié du
+    terrain de son but ? Ligne médiane, pas une nouvelle constante."""
+    return _progress(team, ball_x) < PITCH_LENGTH_M / 2.0
 
 
 def builds_up(holder: PlayerState) -> bool:
@@ -387,6 +397,10 @@ class Bloc:
     build_up: dict[str, float] = field(default_factory=dict)
     depth_cover: dict[str, str] = field(default_factory=dict)  # équipe -> défenseur qui couvre la profondeur (10c)
     outlets: dict[str, str] = field(default_factory=dict)  # équipe -> attaquant de pointe qui reste haut (09f)
+    # retour derrière le ballon (ticket 10m3) : équipe -> instant de sa dernière perte dans son camp, en cours ; équipe
+    # du dernier porteur
+    own_half_losses: dict[str, float] = field(default_factory=dict)
+    _owner: str | None = None
 
     @classmethod
     def from_players(cls, players: list[PlayerState]) -> Bloc:
@@ -414,6 +428,7 @@ class Bloc:
         n'a pas vue ne fait pas redescendre la ligne. Sans mémoire : les vraies positions."""
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
         self._update_build_up(players, ball, holder)
+        self._track_losses(ball, holder, now_s)
         for team in self.shapes:
             self.lines_ball[team] = with_ball_line(team, ball.position.x)  # ticket v2-realisme/09j
             _remember(self.line_history_ball.setdefault(team, []), now_s, self.lines_ball[team])
@@ -452,6 +467,30 @@ class Bloc:
                 last = [p for p in own if _progress(team, p.home_target.x) <= back + 1.0]
                 far = max(last, key=lambda p: abs(p.position.y - ball.position.y))
                 self.depth_cover[team] = far.name
+
+    def _track_losses(self, ball: BallState, holder: PlayerState | None, now_s: float) -> None:
+        """Pertes dans son camp en cours (ticket 10m3) : une perte dans le jeu (le porteur change d'équipe, hors
+        gardien et hors remise en jeu) avec le ballon dans le camp de l'équipe qui perd ouvre son retour derrière le
+        ballon ; il se ferme à la récupération, à toute remise en jeu (but compris) ou après `TRANSITION_WINDOW_S`."""
+        if ball.restart is not None:
+            self.own_half_losses.clear()
+            self._owner = ball.restart.team
+            return
+        for team in [t for t, start in self.own_half_losses.items() if now_s - start >= TRANSITION_WINDOW_S]:
+            del self.own_half_losses[team]
+        if holder is None:  # ballon en vol ou libre : rien ne change
+            return
+        if self._owner is not None and holder.team != self._owner and holder.poste != "GK" \
+                and loses_in_own_half(self._owner, ball.position.x):
+            self.own_half_losses[self._owner] = now_s
+        self._owner = holder.team
+        self.own_half_losses.pop(holder.team, None)  # ballon récupéré
+
+    def returns_behind(self, player: PlayerState) -> bool:
+        """`player` doit-il repasser derrière le ballon (ticket 10m3) : son équipe a perdu le ballon dans son camp il
+        y a moins de `TRANSITION_WINDOW_S`, et il n'est ni gardien ni l'attaquant de pointe qui reste haut (09f) ?"""
+        return player.team in self.own_half_losses and player.poste != "GK" \
+            and self.outlets.get(player.team) != player.name
 
     def _update_build_up(self, players: list[PlayerState], ball: BallState, holder: PlayerState | None) -> None:
         """Phase de construction de chaque équipe (ticket 25b) et écartement gardé selon le pressing adverse. Ballon en vol

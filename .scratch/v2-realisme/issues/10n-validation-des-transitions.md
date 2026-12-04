@@ -25,7 +25,7 @@ Le rapport, sur cette série, reprend aussi les indicateurs existants (repli, pe
 
 **Lien avec l'existant :** ne duplique pas 13i, qui mesure les signatures de style. Ce ticket mesure les transitions à style neutre ; ses indicateurs sont disponibles pour 13i, sans dépendance formelle.
 
-**Blocked by:** 10m1 (Repli en hauteur et remontée de la ligne) ; 10m2 (Resserrement en largeur) ; 01e (séries longues et intervalles). → lots : `L02`
+**Blocked by:** 10m3 (Retour derrière le ballon après une perte dans son camp ; remplace 10m1, abandonné le 04/12/2026) ; 10m2 (Resserrement en largeur) ; 01e (séries longues et intervalles). → lots : `L02`
 
 **Bloque :** `v2-collectif/22b`. Partage avec `v2-mise-en-scene/01b` la définition de l'action de contre-attaque (récupération sur l'adversaire, conclusion dans les 15 s) : une seule fonction publique dans `scripts/v2_indicators.py`, écrite par le premier livré (26/11/2026). → lots : `L81`, `E01`
 
