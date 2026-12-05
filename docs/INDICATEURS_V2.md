@@ -2240,3 +2240,22 @@ Séries (100 matchs, graines 0 à 99 ; `09g` : `.scratch/v2-realisme/mesures/L06
 | Appels en arc par match / plongées | — | — | 459 / 14,6 % | — | — |
 
 **Lecture.** Les instants sans « un de plus » viennent de la relance (ballon à moins de 35 m de son but : 40,5 % des instants ; au-delà de 52,5 m : 1,4 % puis 0 %) : les « restés haut » y sont les adversaires qui pressent, et il n'y a pas de joueur à retenir. La part moyenne ne bouge donc pas ; l'effet visible du `09g` est la baisse des hors-jeu. Les arcs sont brefs (médiane environ 0,9 s) et finissent le plus souvent par une passe déjà partie ; le coureur qui attend ne relance pas d'appel, d'où la baisse des appels dans le dos. Le hors-jeu par appel selon le profil Off the Ball n'est pas mesuré (le banc n'enregistre pas les hors-jeu par équipe).
+
+## 99. Appels en arc : passe vers un autre, plongée sans retour, arc de côté ; hors-jeu par profil (lot `v2-realisme/L06b`, 05/12/2026, PC)
+
+**Indicateurs (banc).** Avec `--profil` : `profil <haut|bas> : hors-jeu par équipe` (hors-jeu sifflés à l'équipe au profil haut ou bas, par match) et `profil <haut|bas> : hors-jeu pour 100 appels dans le dos` (mêmes hors-jeu rapportés aux appels dans le dos de l'équipe, ticket 16).
+
+**Moteur.** Le coureur d'un appel en arc (section 98) garde son point d'attente pendant une passe vers un autre coéquipier ; une fois plongé, il ne revient plus en arc pour cet appel. Le point d'attente (`off_ball.arc_point`) est aussi décalé de `ARC_SIDE_M` = 4 m le long de la ligne, à l'opposé du ballon (côté fixé au lancement de l'appel, `arc_side`, 5e terme de la mémoire des appels), à `ARC_TOUCH_MARGIN_M` = 1 m au moins de la touche ; le coureur déjà plus avancé que ce point garde sa hauteur.
+
+Séries (100 matchs, graines 0 à 99 ; ± : demi-largeur de l'intervalle à 95 % de l'écart apparié ; fichiers `.scratch/v2-realisme/mesures/L06b-*`) :
+
+| Mesure | `L06` | Après le lot | Écart |
+|---|---|---|---|
+| Buts par match | 5,16 | 5,07 | − 0,09 ± 0,59 |
+| Tirs par équipe | 15,3 | 15,0 | − 0,24 ± 0,71 |
+| Hors-jeu par match | 3,67 | 3,75 | + 0,08 ± 0,50 |
+| Appels en arc par match / plongées | 459 / 14,6 % | 329 / 19,9 % | − 130 ± 12 / + 5,3 pts ± 0,5 |
+
+Allers-retours (20 matchs, graines 0 à 19 ; script `l06b_allers_retours.py`, un appel suivi de son lancement à sa fin, type au tirage initial) : appels réglés avec au moins un aller-retour 28,9 % → 0,55 % ; demi-tours par appel réglé 1,00 → 0,83 fois ceux des appels non réglés ; tous les appels dans le dos, demi-tours − 12 %.
+
+Profils Off the Ball (50 matchs, une équipe à 99, l'autre à 11) : hors-jeu pour 100 appels dans le dos, profil haut 2,41 contre profil bas 4,52 (− 2,11 ± 1,21, significatif), déjà − 2,11 ± 1,03 sur le moteur du `L06`.

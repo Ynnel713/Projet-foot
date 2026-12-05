@@ -16,7 +16,7 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.couloirs import lane, lane_counts
 from v2engine.flux import DECISION, PLACEMENT
-from v2engine.geometry import PITCH_LENGTH_M, Vec2, clamp_to_pitch
+from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState
 from v2engine.offside import ONSIDE_MARGIN_M
 from v2engine.possession import pass_success_probability
@@ -44,6 +44,12 @@ HALF_SPACE_ROLES = frozenset({"milieu relayeur", "mezzala", "meneur", "ailier in
 # et son cap fait au plus `READY_ANGLE_DEG` avec la direction du point d'appel (il n'a pas le dos au coureur).
 ARC_BACK_M = 3.0
 READY_ANGLE_DEG = 90.0
+# Arc latéral (lot v2-realisme/L06b, réserve A3 du L06 ; proposé par Claude, retenu par délégation du propriétaire le
+# 05/12/2026, chiffre réel non trouvé) : le point d'attente est aussi décalé de `ARC_SIDE_M` le long de la ligne, à
+# l'opposé du ballon, à `ARC_TOUCH_MARGIN_M` au moins de la ligne de touche ; le coureur déjà plus avancé que ce point
+# ne recule pas, il garde sa hauteur et longe la ligne. La plongée vers le point d'appel est alors une diagonale.
+ARC_SIDE_M = 4.0
+ARC_TOUCH_MARGIN_M = 1.0
 
 
 def holder_ready(holder: PlayerState, ball, target: Vec2) -> bool:
@@ -58,9 +64,19 @@ def holder_ready(holder: PlayerState, ball, target: Vec2) -> bool:
     return cos >= math.cos(math.radians(READY_ANGLE_DEG)) - 1e-9
 
 
-def arc_point(target: Vec2, forward: float) -> Vec2:
-    """Point d'attente de l'appel en arc : `ARC_BACK_M` en retrait de `target`, vers son propre but (ticket 09i)."""
-    return Vec2(target.x - forward * ARC_BACK_M, target.y)
+def arc_side(target: Vec2, ball_y: float) -> float:
+    """Côté de l'attente d'un appel en arc, à l'opposé du ballon (+1 : y croissants) ; fixé au lancement de l'appel."""
+    return 1.0 if target.y >= ball_y else -1.0
+
+
+def arc_point(target: Vec2, forward: float, side: float, from_x: float) -> Vec2:
+    """Point d'attente de l'appel en arc (ticket 09i, lot L06b) : `ARC_BACK_M` en retrait de `target`, vers son propre
+    but, sans reculer derrière `from_x` (abscisse du coureur), et `ARC_SIDE_M` du côté `side` (`arc_side`, fixé au
+    lancement de l'appel), borné à `ARC_TOUCH_MARGIN_M` des lignes de touche."""
+    back = target.x - forward * ARC_BACK_M
+    x = from_x if forward * (from_x - back) > 0.0 and forward * (target.x - from_x) >= 0.0 else back
+    y = min(max(target.y + side * ARC_SIDE_M, ARC_TOUCH_MARGIN_M), PITCH_WIDTH_M - ARC_TOUCH_MARGIN_M)
+    return Vec2(x, y)
 
 
 def full_lanes(team: str, mate_ys: Sequence[float]) -> frozenset[int]:

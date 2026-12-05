@@ -29,7 +29,7 @@ from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitc
 from v2engine.movement import PlayerState
 from v2engine.couloirs import half_space, into_lane
 from v2engine.off_ball import (COUNTER_RUN_DEPTH_M, RUN_INTERVAL_S, SPACE_HOLD_MAX_S, SPACE_REACHED_M,
-                               HALF_SPACE_ROLES, arc_point, choose_space, depth_run, full_lanes, holder_ready,
+                               HALF_SPACE_ROLES, arc_point, arc_side, choose_space, depth_run, full_lanes, holder_ready,
                                player_call_delay_s, run_intensity)
 from v2engine.offside import HESITATION_INTENSITY, clamp_to_onside, offside_line, respects_the_line
 from v2engine.possession import RECEPTION_SPEED_FACTOR, pressure
@@ -306,7 +306,8 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         return make(role, "conduire", OPPONENT_GOAL[player.team], speed, reason="conduite vers le but")
     if role == APPEL:
         now_s = minute * 60.0
-        # 3e terme : porteur d'un appel dans le dos (16) ; 4e : il règle sa course, appel en arc (09i)
+        # 3e terme : porteur d'un appel dans le dos (16) ; 4e : il règle sa course, appel en arc (09i) ; 5e : côté de son
+        # attente, fixé au lancement de l'appel (lot L06b, réserve A1 de l'expert)
         target, next_s, *held = runs.get(player.name, (None, 0.0))
         forward = 1.0 if player.team == "home" else -1.0
         # Contre-attaque (ticket v2-collectif/11) : dès qu'il a perçu la récupération (Anticipation, délai de réaction),
@@ -365,18 +366,26 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
             if deep:  # appel en arc (ticket 09i) : un tirage d'Off the Ball par appel, gardé tant qu'il le tient
                 timed = held[1] if held_for is not None and len(held) > 1 \
                     else DECISION.random() < timing_probability(effective_rating(player, "Off the Ball"))
+                side = held[2] if held_for is not None and len(held) > 2 else arc_side(target, ball.position.y)
             runs[player.name] = (target, now_s + SPACE_HOLD_MAX_S) if not deep \
-                else (target, now_s + SPACE_HOLD_MAX_S, passer.name if passer is not None else held_for, timed)
+                else (target, now_s + SPACE_HOLD_MAX_S, passer.name if passer is not None else held_for, timed, side)
         mate = seen.holder.name if seen.holder is not None else ball.receiver  # passe en l'air : le receveur
         run = runs.get(player.name, ())
         deep_or_counter = counter or len(run) >= 3  # appel dans le dos tenu (3e terme)
         why = "appel vers un espace libre"
-        if not counter and len(run) == 4 and run[3] and seen.holder is not None:  # appel en arc (ticket 09i)
-            if holder_ready(seen.holder, ball, target):
+        # Passe en l'air vers un autre coéquipier (lot L06b, réserve A4 du L06) : il garde son point d'arc au lieu de
+        # sprinter vers son point d'appel pour revenir en arrière à la réception. Une fois plongé, il ne revient plus en
+        # arc pour cet appel (4e terme remis à faux, gardé tant que l'appel est tenu).
+        elsewhere = seen.holder is None and ball.receiver is not None and ball.receiver != player.name
+        if not counter and len(run) >= 4 and run[3] and (seen.holder is not None or elsewhere):  # appel en arc (09i)
+            if seen.holder is not None and holder_ready(seen.holder, ball, target):
                 why = "appel en arc : il plonge, le porteur peut jouer"
+                runs[player.name] = (*run[:3], False, *run[4:])
             else:  # il longe la ligne en retrait, à allure d'appel, en attendant que le porteur soit prêt
-                target, deep_or_counter = arc_point(target, forward), False
-                why = "appel en arc : il longe la ligne, le porteur n'est pas prêt"
+                side = run[4] if len(run) > 4 else arc_side(target, ball.position.y)  # côté fixé au lancement
+                target, deep_or_counter = arc_point(target, forward, side, player.position.x), False
+                why = "appel en arc : il longe la ligne, le porteur n'est pas prêt" if seen.holder is not None \
+                    else "appel en arc : il longe la ligne, la passe va à un autre"
         return make(role, "se démarquer", target, run_intensity(player, deep_or_counter), mate=mate,
                     reason=why)  # intensité selon le rôle (ticket v2-realisme/12d)
     if role == ATTAQUE_SURFACE:

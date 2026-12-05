@@ -622,6 +622,7 @@ class Collector:
         self.dist: Counter = Counter()
         self.hi_by: Counter = Counter()  # course au-dessus de 19,8 km/h par joueur (m)
         self.levels: dict[str, str] = {}  # joueur -> niveau du profil testé ("haut"/"bas"), voir measure_v2
+        self.offsides_by_level: Counter = Counter()  # hors-jeu sifflés par niveau du profil (lot v2-realisme/L06b, A2)
         self.poste: dict[str, str] = {}
         self.goal_kicks_long: list[bool] = []  # sorties de but du match, jouées long ou non, dans l'ordre (ticket 15e1)
         # dernière hauteur de ligne par équipe : (instant, réelle perçue, sur vraies positions, dernier sens perçu, dernier sens réel)
@@ -1512,6 +1513,9 @@ class Collector:
         """Hors-jeu sifflé (ticket v2-collectif/23) ; `event` : `v2engine.trace.OffsideEvent`."""
         self.count["hors-jeu"] += 1
         self.count["hors-jeu " + event.team] += 1
+        level = self.levels.get(event.player)
+        if level is not None:  # profils : hors-jeu de l'équipe au profil haut ou bas (lot v2-realisme/L06b, A2)
+            self.offsides_by_level[level] += 1
 
     def on_restart(self, event) -> None:
         """Remise en jeu jouée (ticket v2-collectif/29) ; `event` : `v2engine.trace.RestartEvent`."""
@@ -2401,6 +2405,12 @@ class Collector:
                 self.stats[f"profil {level} : appels par joueur"].add(per_player.get(name, 0))
                 self.stats[f"profil {level} : appels dans le dos par joueur"].add(self.deep_runs[name])
                 self.stats[f"profil {level} : km par joueur"].add(self.dist[name] / 1000.0)
+        for level in sorted(set(self.levels.values())):  # hors-jeu par profil (lot v2-realisme/L06b, réserve A2 du L06)
+            deep = sum(self.deep_runs[n] for n, lv in self.levels.items() if lv == level)
+            self.stats[f"profil {level} : hors-jeu par équipe"].add(self.offsides_by_level[level])
+            if deep:
+                self.stats[f"profil {level} : hors-jeu pour 100 appels dans le dos"].add(
+                    100.0 * self.offsides_by_level[level] / deep)
         for axis, pairs in self.follow.items():  # pente : part du déplacement du ballon suivie par le centre d'équipe
             if len(pairs) > 2:
                 self.stats[f"suivi du ballon par le bloc, {axis} (pente)"].add(slope(pairs))

@@ -180,4 +180,4 @@ def test_a_depth_run_takes_precedence_over_the_planned_space(monkeypatch) -> Non
                      plan=("R", "P", 9.5))
     runs = {"P": (Vec2(66.0, 30.0), 12.0)}
     decide(mate, APPEL, ball, perceive(mate, ball, players), players, 10.0 / 60.0, runs)
-    assert len(runs["P"]) == 4 and runs["P"][2] == "R"  # 4e terme : il règle sa course (appel en arc, 09i)
+    assert len(runs["P"]) == 5 and runs["P"][2] == "R"  # 4e terme : il règle sa course (09i) ; 5e : côté (L06b)
