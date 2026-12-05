@@ -457,6 +457,9 @@ class MatchTrace:
     ball_track: list[BallPoint] = field(default_factory=list)
     # Consignes d'équipe lues au coup d'envoi, « home » et « away » (ticket v2-realisme/13a) : tracées, sans effet.
     instructions: dict[str, TeamInstructions] = field(default_factory=dict)
+    # Style calculé de chaque titulaire à son poste (chantier v2-styles-joueurs, ticket 01) : tracé, sans effet sur le
+    # jeu tant que le rôle joué reste celui de `roles.team_roles` (bascule au ticket 02).
+    player_styles: dict[str, str] = field(default_factory=dict)
 
     def display_minute(self, minute: float) -> str:
         """Minute affichée (`12'`, `45+2'`, `90+4'`) d'un instant de la trace, pour le rendu et la narration."""

@@ -42,7 +42,12 @@ READERS = {"player_attribute", "effective_rating", "intrinsic_rating"}
 REGISTRY = "contextes"  # module du registre : ses lectures sont celles de `contextual_rating`
 CONTEXT_READER = "contextual_rating"
 # Lecteur -> modules où il peut être appelé (R6)
-READER_MODULES = {"player_attribute": {"attributes", "condition"}, "intrinsic_rating": {"condition", "match"}}
+READER_MODULES = {"player_attribute": {"attributes", "condition"},
+                  "intrinsic_rating": {"condition", "match", "style_joueur"}}
+# Style de joueur (chantier v2-styles-joueurs, ticket 01) : lu au chargement, comme `match._build_players`, sur la liste
+# des attributs de la famille de postes (nom non littéral) ; il classe un profil et ne calcule aucun effet (R1 sans
+# objet). Seule lecture non littérale tolérée hors du registre.
+STYLE_READER = ("style_joueur", "player_notes")
 
 # Cumuls d'une autre forme qu'une somme pondérée de notes, hors du registre (carte, section « Contextes ») :
 # attributs -> fonctions qui les lisent ensemble. Un mélange de ces attributs est toléré dans ces fonctions seulement.
@@ -220,7 +225,7 @@ def reads_outside_facade(modules) -> set[tuple[str, str, str]]:
             if module not in READER_MODULES.get(reader, {module}):
                 bad.add((module, where, f"{reader} réservé"))
             if (_name(call) is None and module not in READER_MODULES["player_attribute"]
-                    and (module, where) != (REGISTRY, CONTEXT_READER)):
+                    and (module, where) not in ((REGISTRY, CONTEXT_READER), STYLE_READER)):
                 bad.add((module, where, "nom non littéral"))
     return bad
 

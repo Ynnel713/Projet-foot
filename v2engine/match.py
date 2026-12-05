@@ -54,6 +54,7 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
 from v2engine.roles import team_roles
+from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine import freinage, hauteur, portee
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
@@ -1709,6 +1710,8 @@ def simulate_match(
     trace = MatchTrace(home=home_club.name, away=away_club.name, tick_seconds=tick_seconds * record_every)
     # consignes d'équipe (ticket v2-realisme/13a) : lues et tracées, sans effet sur le jeu
     trace.instructions = {"home": team_instructions(home_club.name), "away": team_instructions(away_club.name)}
+    # style calculé de chaque titulaire à son poste (chantier v2-styles-joueurs, ticket 01) : tracé, sans effet sur le jeu
+    trace.player_styles = {p.name: player_style(p, p.poste).style for p in home_lineup.players + away_lineup.players}
     ball.log = EventLog(trace.events)  # journal des événements (ticket v2-realisme/19b)
 
     memory = PerceptionMemory(players, 0.0)  # ce que chacun a vu des autres (ticket v2-realisme/08b) : décision du porteur (08d), marquage et ligne (08e)

@@ -135,6 +135,24 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 |---|---|---|---|---|
 | [`O01`](../.scratch/expert-dispositif/issues/O01-preuve-des-decisions-du-proprietaire.md) | Preuve des décisions du propriétaire | `XD/08` | 2 h | — |
 
+**Chantier `v2-styles-joueurs` : styles de joueurs calculés depuis les attributs** (demande et décisions du propriétaire du 05/12/2026, [`spec.md`](../.scratch/v2-styles-joueurs/spec.md)). Le style (piston, pivot, regista…) n'est plus lu dans la colonne « Catégorie », gardée comme jeu de contrôle : il est calculé par poste à partir des écarts des attributs à la moyenne du poste. Catalogue redéfini par le propriétaire le 05/12/2026 : 19 styles décrivant qui est le joueur (jamais une consigne d'équipe), toujours un style par joueur avec une intensité. Ordre : tickets `01` à `10` tout de suite, avant `L08` ; `11` et `12` après `L08` à `L12` et `L78` ; tout avant `L80`. Ticket `13` (choix du style par le coach) reporté.
+
+| Ticket | Titre | Estimation | Attend |
+|---|---|---|---|
+| [`01`](../.scratch/v2-styles-joueurs/issues/01-calcul-du-style-sans-effet.md) | Calcul du style, table de référence, tracé sans effet | 5 h 15 (révisée) | — (implémenté le 05/12/2026, en attente de validation : catalogue du propriétaire (19 styles), toujours un style avec une intensité, profil relatif, points forts d'abord, taille entière et pivot dès 1,80 m, styles inversés selon le pied ; accord avec la « Catégorie » 53,4 % ; aucun effet sur le jeu, empreintes identiques) |
+| [`02`](../.scratch/v2-styles-joueurs/issues/02-bascule-du-role-vers-le-style-calcule.md) | Bascule : le rôle du joueur vient du style calculé | 2 h 30 | `01` |
+| [`03`](../.scratch/v2-styles-joueurs/issues/03-style-affiche-api-et-interface.md) | Style affiché dans l'API et l'interface | 2 h | `01` |
+| [`04`](../.scratch/v2-styles-joueurs/issues/04-gardiens-libero-et-dominateur.md) | ~~Gardiens : libéro et dominateur~~ abandonné le 05/12/2026 (style unique « gardien ») | — | — |
+| [`05`](../.scratch/v2-styles-joueurs/issues/05-defenseurs-centraux-stoppeur-couvreur-relanceur.md) | Défenseurs centraux : stoppeur, libéro relanceur, défenseur de zone | 3 h 45 | `02` |
+| [`06`](../.scratch/v2-styles-joueurs/issues/06-lateraux-inverse-et-piston.md) | Latéraux : latéral défensif, piston, latéral inversé | 2 h 45 | `02`, `L07b` |
+| [`07`](../.scratch/v2-styles-joueurs/issues/07-milieux-reprise-des-roles-existants.md) | Milieux : sentinelle, regista, box to box, mezzala, meneur de jeu | 3 h | `02` |
+| [`08`](../.scratch/v2-styles-joueurs/issues/08-ailiers-attaquant-excentre-et-pied-fort.md) | Ailiers : ailier classique, ailier inversé, meneur excentré | 2 h 45 | `02`, `L07b` |
+| [`09`](../.scratch/v2-styles-joueurs/issues/09-attaquants-profondeur-et-pivot.md) | Attaquants (1) : attaquant de profondeur et pivot | 3 h 15 | `02` |
+| [`10`](../.scratch/v2-styles-joueurs/issues/10-attaquants-faux-neuf-et-pressant.md) | Attaquants (2) : faux neuf et renard des surfaces | 3 h 30 | `02`, `09` |
+| [`11`](../.scratch/v2-styles-joueurs/issues/11-expression-selon-consignes-et-score.md) | Expression des styles selon les consignes et le score | 3 h 45 | `05` à `10`, `L08` à `L12`, `L78` |
+| [`12`](../.scratch/v2-styles-joueurs/issues/12-validation-des-styles-de-joueurs.md) | Validation : chaque style se voit, aucun ne fabrique de la qualité | 3 h | `11` |
+| [`13`](../.scratch/v2-styles-joueurs/issues/13-choix-du-style-par-le-coach.md) | Choix du style par le coach (reporté) | ≈ 3 h | `03`, `11` |
+
 ## À faire en priorité (prochaine session, noté le 13/11/2026)
 
 **Ordre de la calibration (22/11/2026, décision du propriétaire, `projet/roadmap-22-11`)** : tout ce qui change le jeu passe avant la calibration générale (`v2-collectif/22a` à `22c`), rendu à l'écran excepté (`v2-ecran-match`, `v2-mise-en-scene`, `v2-hauteur-ballon/02b`). 65 tickets sans lien déclaré avec la calibration (styles, coups de pied arrêtés, arbitrage, physique du ballon, gestion du score…) sont ajoutés aux « Blocked by » du 22a. Exception maintenue : les tickets qui passent après la calibration avec un contrôle de non-régression (décision du 03/11/2026 : `v2-attributs-restants/04a`, `04b`, `09a` à `09c`, `10a`, `10b`). Le catalogue des gestes préférés `v2-attributs-restants/05` est découpé en `05a` (avant la calibration, dont les penchants du dribble lus par `v2-realisme/04n`) et `05b` (après) : l'incohérence 04n (avant) / 05 (après) est levée. Bilan au 22/11/2026 : 166 tickets restants, 136 avant la calibration, 3 de calibration, 18 après, 9 d'écran ; ordre sans cycle.
