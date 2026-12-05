@@ -166,7 +166,8 @@ const CROSSBAR = 2.44; // hauteur de la barre transversale (m)
 // `far`, `roof`, `near`, `frame` : parties à dessiner (filet latéral du fond, toit, filet latéral de devant, poteaux et
 // barre) ; le but est dessiné en deux passes autour d'un ballon qui est dedans (ticket v2-hauteur-ballon/02b2).
 const ALL_PARTS = { far: true, roof: true, near: true, frame: true };
-const GoalFrame = memo(function GoalFrame({ x, out, mid = 0, corner = 0, far, roof, near, frame }) {
+// `midY` : y du creux du fond (point touché par le ballon, ticket v2-correctifs-ecran/05), milieu du but par défaut.
+const GoalFrame = memo(function GoalFrame({ x, out, mid = 0, corner = 0, midY = W / 2, far, roof, near, frame }) {
   const ys = [W / 2 - GOAL_WIDTH / 2, W / 2 + GOAL_WIDTH / 2];
   const back = x + out * (NET + corner);
   const backMid = x + out * (NET + mid);
@@ -179,7 +180,7 @@ const GoalFrame = memo(function GoalFrame({ x, out, mid = 0, corner = 0, far, ro
     <g style={{ pointerEvents: "none" }}>
       {/* filet latéral du fond, toit, filet latéral de devant (vers la caméra), du plus lointain au plus proche */}
       {far && <polygon points={pts([x, ys[0], 0], [back, ys[0], 0], [back, ys[0], CROSSBAR], [x, ys[0], CROSSBAR])} {...net} />}
-      {roof && <polygon points={pts([x, ys[0], CROSSBAR], [back, ys[0], CROSSBAR], [backMid, W / 2, CROSSBAR], [back, ys[1], CROSSBAR], [x, ys[1], CROSSBAR])} {...net} />}
+      {roof && <polygon points={pts([x, ys[0], CROSSBAR], [back, ys[0], CROSSBAR], [backMid, midY, CROSSBAR], [back, ys[1], CROSSBAR], [x, ys[1], CROSSBAR])} {...net} />}
       {near && <polygon points={pts([x, ys[1], 0], [back, ys[1], 0], [back, ys[1], CROSSBAR], [x, ys[1], CROSSBAR])} {...net} />}
       {frame && <line x1={foot0.x} y1={foot0.y} x2={top0.x} y2={top0.y} {...stroke} />}
       {frame && <line x1={foot1.x} y1={foot1.y} x2={top1.x} y2={top1.y} {...stroke} />}
@@ -189,7 +190,10 @@ const GoalFrame = memo(function GoalFrame({ x, out, mid = 0, corner = 0, far, ro
 });
 
 // Recul du fond du filet en `x` pendant l'ondulation (0 pour l'autre filet et hors ondulation).
-const bulge = (wave, x) => (wave && wave.x === x ? { mid: WAVE_AMPLITUDE_M * wave.k, corner: WAVE_CORNER_M * wave.k } : {});
+const bulge = (wave, x) =>
+  wave && wave.x === x
+    ? { mid: WAVE_AMPLITUDE_M * wave.k, corner: WAVE_CORNER_M * wave.k, ...(wave.y != null && { midY: wave.y }) }
+    : {};
 
 // Filet des buts, pelouse et lignes : immobiles, dessinés une seule fois.
 const PitchGround = memo(function PitchGround() {

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { spansOf } from "../components/match/trace";
+import { skipTarget } from "../utils/v2DeadBall";
 
 // Boucle de lecture de l'écran V2 (ticket v2-ecran-match/01 : déplacée telle quelle depuis routes/V2Match.jsx).
 // Vitesses en multiples du TEMPS RÉEL (demande du propriétaire, 03/11/2026) : x1 par défaut ; liste x1, x1,5, x2,
@@ -16,6 +18,13 @@ const HALF_TIME_BANNER_MS = 3000; // bandeau « MI-TEMPS », en temps réel quel
 // Bandeaux de but et de coup d'envoi (ticket v2-ecran-match/13, décision du propriétaire du 19/11/2026) : 2 s réelles
 // quelle que soit la vitesse ; ils ne bloquent pas la lecture (contrairement au bandeau de mi-temps).
 const EVENT_BANNER_MS = 2000;
+// Temps mort sauté (ticket v2-correctifs-ecran/05, demande du propriétaire du 05/12/2026 : « un fondu très court ») :
+// après la pause ou la célébration (`utils/v2DeadBall.js`), fondu vers le noir en FADE_OUT_MS réelles, lecture figée,
+// saut à la reprise du jeu, puis retour en FADE_IN_MS réelles, lecture en cours. Sans fondu si le système demande
+// moins d'animations.
+const FADE_OUT_MS = 200;
+const FADE_IN_MS = 300;
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 export default function useMatchPlayback() {
   const [trace, setTrace] = useState(null);
@@ -33,6 +42,8 @@ export default function useMatchPlayback() {
   const [kickoffBanner, setKickoffBanner] = useState(false);
   const bannersRef = useRef({ announced: 0, goalUntil: 0, kickoffUntil: 0 }); // buts déjà annoncés, fins (horloge réelle)
   const traceRef = useRef(null); // dernière trace reçue, lue par la boucle de lecture sans la relancer à chaque lecture
+  const [fade, setFade] = useState(0); // voile du fondu d'un temps mort sauté (0 : aucun, 1 : noir)
+  const fadeRef = useRef(null); // { phase: "out" | "in", t0 (horloge réelle), target (s de match) }
 
   useEffect(() => {
     if (!playing || !traceRef.current) return undefined;
@@ -70,6 +81,30 @@ export default function useMatchPlayback() {
           next = Math.max(0, goal.minute * 60 - REPLAY_BEFORE_S);
         }
       }
+      // temps mort sauté (ticket v2-correctifs-ecran/05) : jamais pendant un ralenti ni le bandeau de mi-temps
+      const fading = fadeRef.current;
+      if (fading?.phase === "out") {
+        next = secondsRef.current; // fondu vers le noir : le match attend
+        const p = (now - fading.t0) / FADE_OUT_MS;
+        if (p >= 1) {
+          next = fading.target;
+          fadeRef.current = { phase: "in", t0: now };
+          setFade(1);
+        } else setFade(p);
+      } else if (fading?.phase === "in") {
+        const p = (now - fading.t0) / FADE_IN_MS;
+        if (p >= 1) {
+          fadeRef.current = null;
+          setFade(0);
+        } else setFade(1 - p);
+      } else if (!replayRef.current && !half.until && !(live.goals[replayedRef.current]?.minute * 60 <= next)) {
+        // pas de saut entre un but atteint et son ralenti (remarque A3 de l'expert, 05/12/2026)
+        const target = skipTarget(spansOf(live), next, live.second_half_start_minute ?? Infinity);
+        if (target != null) {
+          if (reducedMotion()) next = target;
+          else fadeRef.current = { phase: "out", t0: now, target };
+        }
+      }
       // bandeaux de but et de coup d'envoi : n'influent pas sur `next` (lecture inchangée)
       const banners = bannersRef.current;
       if (banners.kickoffUntil === -1) banners.kickoffUntil = now + EVENT_BANNER_MS; // compté dès la 1re image jouée
@@ -96,6 +131,20 @@ export default function useMatchPlayback() {
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
   }, [playing, speed, trace]);
+
+  // Pause pendant un fondu : saut achevé aussitôt, sans voile resté à mi-chemin (un changement de vitesse ou une trace
+  // reçue relancent la boucle, qui reprend le fondu là où il en était).
+  useEffect(() => {
+    const fading = fadeRef.current;
+    if (playing || !fading) return;
+    if (fading.phase === "out") {
+      secondsRef.current = fading.target;
+      setSeconds(fading.target);
+      setSeen((s) => Math.max(s, fading.target));
+    }
+    fadeRef.current = null;
+    setFade(0);
+  }, [playing]);
 
   // Nouvelle trace reçue pendant le calcul : lue par la boucle ; affichée seulement si `show` (lecture démarrée).
   const receive = useCallback((live, show) => {
@@ -125,6 +174,8 @@ export default function useMatchPlayback() {
     setGoalBanner(null);
     setKickoffBanner(start === 0);
     setReplaying(false);
+    fadeRef.current = null;
+    setFade(0);
     setPlaying(play);
   }, []);
 
@@ -147,6 +198,7 @@ export default function useMatchPlayback() {
     halfBanner,
     goalBanner,
     kickoffBanner,
+    fade,
     receive,
     begin,
     skipReplay,

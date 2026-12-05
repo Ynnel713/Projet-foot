@@ -9,9 +9,10 @@ import MomentumTimeline from "./MomentumTimeline";
 import V2Pitch from "./V2Pitch";
 import { teamColors, teamColorVars } from "../../utils/teamColors";
 import { goalsByPlayer, lineupDensity } from "../../utils/lineupCards";
-import { L, clock, halfStart, interpolatedTick, rotated, runningClock } from "./trace";
+import { L, W, clock, halfStart, interpolatedTick, rotated, runningClock, spansOf } from "./trace";
 import { goalBannerText, matchBadge, revealedScore, revealedScorers } from "../../utils/matchHud";
 import { netWave } from "../../utils/v2NetWave";
+import { goalImpacts } from "../../utils/v2DeadBall";
 import { ballMotion, ballSpeed, trailLength } from "../../utils/v2BallLook";
 
 // Écran de lecture de la V2 (ticket v2-ecran-match/01 : déplacé depuis routes/V2Match.jsx). Le score n'est révélé
@@ -101,7 +102,7 @@ const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia
 
 export default function MatchScreen({ playback, lineups, selected, onSelect, onBack }) {
   const [reduceMotion] = useState(reducedMotion);
-  const { trace, seconds, seen, speed, halfBanner, goalBanner, kickoffBanner, replaying } = playback;
+  const { trace, seconds, seen, speed, halfBanner, goalBanner, kickoffBanner, replaying, fade } = playback;
   const [endClosed, setEndClosed] = useState(false); // carte de fin refermée (ticket v2-ecran-match/13)
   const [statsOpen, setStatsOpen] = useState(false); // panneau de statistiques (ticket v2-ecran-match/14b)
   const closeStats = useCallback(() => setStatsOpen(false), []);
@@ -133,7 +134,11 @@ export default function MatchScreen({ playback, lineups, selected, onSelect, onB
   // filet qui ondule sur un but (ticket v2-ecran-match/21b) : temps de match lu, filet de la vue. Période décidée comme
   // la rotation de la scène (`clock`) : début de 2e période donné par le moteur, sans repli sur 45 (en direct, le champ
   // reste vide jusqu'au coup d'envoi de la 2e période ; réserve A1 de l'expert, 18/11/2026)
-  const wave = reduceMotion ? null : netWave(trace.goals, tick.minute, trace.second_half_start_minute ?? Infinity, L);
+  // Ticket v2-correctifs-ecran/05 : au contact du ballon avec le fond du filet et au point touché, lus dans la piste
+  // (sans piste : minute du but, milieu du filet)
+  const spans = spansOf(trace);
+  const impacts = useMemo(() => goalImpacts(spans, trace.goals), [spans, trace.goals]);
+  const wave = reduceMotion ? null : netWave(impacts, tick.minute, trace.second_half_start_minute ?? Infinity, L, W);
   // score : jusqu'à l'instant le plus avancé déjà vu, pour qu'il ne recule pas pendant un ralenti
   const shownS = Math.max(seen, seconds);
   const score = revealedScore(trace.goals, shownS);
@@ -193,6 +198,8 @@ export default function MatchScreen({ playback, lineups, selected, onSelect, onB
             wave={wave}
             className="absolute left-2 top-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)]"
           />
+          {/* fondu d'un temps mort sauté (ticket v2-correctifs-ecran/05), sous les bandeaux */}
+          {fade > 0 && <div aria-hidden className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: fade }} />}
           {/* états du match (ticket v2-ecran-match/13) : bandeaux sans pointeur, carte de fin refermable */}
           {kickoffBanner && !halfBanner && <TopBanner kind="coup-envoi">COUP D'ENVOI</TopBanner>}
           {goalBanner != null && trace.goals[goalBanner] && (

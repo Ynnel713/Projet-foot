@@ -1,11 +1,23 @@
 import dims from "../../utils/pitchGeometry.json";
 import { clock, halfStart, runningClock } from "../../utils/matchClock";
 import { goalBall } from "../../utils/v2GoalBall";
+import { deadBallAt, deadSpans } from "../../utils/v2DeadBall";
 import { ballFromTrack, displayBall, playersBetween } from "../../utils/v2Spline";
 
 // Lecture d'une trace V2 à un instant donné (ticket v2-ecran-match/01 : déplacé depuis routes/V2Match.jsx).
 export const L = dims.pitch_length_m;
 export const W = dims.pitch_width_m;
+// Géométrie lue par `utils/v2DeadBall.js` (ticket v2-correctifs-ecran/05) ; `margin` : bord de pelouse dessiné autour
+// des lignes (`MARGIN` de `V2Pitch.jsx`), au-delà duquel le ballon sortirait de l'image.
+export const DEAD_BALL_GEOM = {
+  length: L,
+  width: W,
+  goalWidth: dims.goal_width_m,
+  netDepth: dims.goal_net_depth_m,
+  margin: 3,
+};
+// Arrêts de jeu de la trace (mémorisés par piste) : ballon au filet, sorties, temps morts sautés (ticket 05).
+export const spansOf = (trace) => deadSpans(trace.ball_track, trace.goals, DEAD_BALL_GEOM);
 // Début de la 2e période et minute affichée : `utils/matchClock.js` (déplacés tels quels par le ticket
 // v2-ecran-match/08, pour être testés sous node), ré-exportés ici pour les composants.
 export { clock, halfStart, runningClock };
@@ -35,7 +47,14 @@ export function interpolatedTick(trace, seconds) {
     y: positions[k].y,
     facing: mixAngle(p.facing, b.players[k].facing),
   }));
-  // but entre les deux images : le ballon entre dans le but au lieu de glisser vers le rond central
+  // but ou sortie (ticket v2-correctifs-ecran/05) : l'écran dessine le ballon jusqu'au fond du filet, ou quelques
+  // mètres après la ligne, jusqu'au saut du temps mort ; mort une fois arrêté
+  const own = deadBallAt(spansOf(trace), minute);
+  if (own) {
+    return { minute, players, ball: { x: own.x, y: own.y, z: own.z, holder: null, mode: a.ball.mode, dead: !own.moving } };
+  }
+  // but entre les deux images, trace sans piste du ballon : le ballon entre dans le but au lieu de glisser vers le
+  // rond central
   const scored = goalBall(a, b, minute, trace.goals, dims.pitch_length_m, dims.pitch_width_m);
   // mode (« sol » / « aérien ») et ballon mort : ceux de l'image de départ (ticket v2-hauteur-ballon/01)
   const state = { mode: a.ball.mode, dead: a.ball.dead };
