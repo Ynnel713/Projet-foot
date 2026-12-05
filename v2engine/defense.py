@@ -195,6 +195,11 @@ PRESS_ZONE_MARGIN_S = 1.0
 # Joueurs de champ qui restent derrière le ballon en possession installée (validé le 30/10/2026, ticket v2-collectif/06),
 # et qui ne contre-pressent pas à la perte (ticket v2-collectif/10)
 REST_DEFENDERS = 2
+# Défense préventive (ticket v2-realisme/09g, lot L06 ; proposé par Claude, retenu par délégation du propriétaire le
+# 05/12/2026 ; repère du ticket : 3,7 joueurs derrière le ballon contre 2,0 attaquants restés haut, source non
+# retrouvée) : en possession installée et au dernier tiers, l'équipe garde derrière le ballon un joueur de plus que les
+# attaquants adverses restés haut (`high_attackers`), au moins `REST_DEFENDERS`, au plus `REST_DEFENDERS_MAX`.
+REST_DEFENDERS_MAX = 4
 # zones de la surface (ticket v2-realisme/10f) : (nom, distance à la ligne de but, décalage côté ballon), par priorité
 WIDE_LAST_THIRD_M = 35.0
 BOX_ZONES = (("premier poteau", 4.0, 3.0), ("point de penalty", 11.0, 0.0), ("second poteau", 5.0, -4.0),
@@ -333,6 +338,21 @@ def in_zone(name: str, places: dict[str, Vec2], point: Vec2, goal: Vec2) -> bool
     # un partenaire dont la zone recouvre la sienne en profondeur est plus excentré de ce côté : sa zone n'y va pas
     return not any(n != name and (v.y - place.y) * side > ZONE_WIDTH_M
                    and abs(depths[n] - depths[name]) < 2.0 * ZONE_DEPTH_M for n, v in places.items())
+
+
+def high_attackers(team: str, ball: Vec2, players: list[PlayerState]) -> int:
+    """Attaquants adverses restés haut face à `team` en possession (ticket v2-realisme/09g) : joueurs de champ adverses
+    dans la moitié de `team` et plus près de son but que le ballon."""
+    def depth(x: float) -> float:  # distance au but de `team`
+        return x if team == "home" else PITCH_LENGTH_M - x
+
+    line = min(depth(ball.x), PITCH_LENGTH_M / 2.0)
+    return sum(1 for p in players if p.team != team and p.poste != "GK" and depth(p.position.x) < line)
+
+
+def rest_defense_count(team: str, ball: Vec2, players: list[PlayerState]) -> int:
+    """Joueurs que `team` garde derrière le ballon (ticket 09g) : un de plus que les attaquants restés haut, borné."""
+    return min(max(high_attackers(team, ball, players) + 1, REST_DEFENDERS), REST_DEFENDERS_MAX)
 
 
 @dataclass(frozen=True)

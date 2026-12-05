@@ -2217,3 +2217,26 @@ Première version, filtre seul sans ramener le point de recherche (`L05-09c-apre
 | LB latéral défensif | 54,2 m / − 15,5 m | 47,6 m / − 13,6 m | 11 |
 
 Le latéral défensif (une seule équipe) est plus haut que le piston, avec et sans ballon, à l'inverse de son intention : échantillon d'un club, à relire avec les rôles par formation (`13h`, lot `L07`).
+
+## 98. Défense préventive et appels en arc (lot `v2-realisme/L06`, tickets `09g` et `09i`, 05/12/2026, PC)
+
+**Indicateurs (banc).** En possession installée et au dernier tiers, échantillon de la géométrie (chaque seconde) : `défense préventive, <phase> : joueurs derrière le ballon` (joueurs de champ de l'équipe en possession plus près de leur but que le ballon), `: attaquants adverses restés haut` (`defense.high_attackers` : joueurs de champ adverses dans notre moitié et plus près de notre but que le ballon ; l'ancienne définition, « adversaires derrière le ballon », comptait tout le bloc adverse au dernier tiers, 6,8 en moyenne), `: un de plus que les attaquants restés haut (part)`, et la même part ballon dans la moitié adverse. Compteurs : `appels en arc par match` (entrées dans l'arc) et `appels en arc : plongées (part des appels en arc)` (arc suivi d'une plongée).
+
+**Défense préventive (`09g`).** En possession installée et au dernier tiers, les joueurs les plus reculés (porteur exclu) gardés derrière le ballon sont au nombre de `defense.rest_defense_count` : attaquants restés haut plus un, au moins `REST_DEFENDERS` = 2, au plus `REST_DEFENDERS_MAX` = 4 (avant : 2, en possession installée seule). Teamwork garde son rôle (`stays_behind`, ticket 07).
+
+**Appels en arc (`09i`).** Le coureur d'un appel dans le dos (16) qui règle sa course (un tirage par appel sur `attaque_surface.timing_probability(Off the Ball)`, courbe du 31d) longe la ligne `off_ball.ARC_BACK_M` = 3 m en retrait de son point d'appel, à l'allure d'un appel, tant que le porteur n'est pas prêt (`off_ball.holder_ready` : il a le ballon, hors réception et hors demi-tour, son cap à `READY_ANGLE_DEG` = 90 degrés au plus de la direction de l'appel), puis plonge au sprint.
+
+Séries (100 matchs, graines 0 à 99 ; `09g` : `.scratch/v2-realisme/mesures/L06-09g-avant-100.json` sur le moteur du `L05` contre `L06-09g-apres-100.json` ; `09i` : `L06-09g-apres-100.json` contre `L06-09i-apres-100.json`) ; ± : demi-largeur de l'intervalle à 95 % de l'écart apparié :
+
+| Mesure | Référence | Après `09g` | Après `09i` | Écart `09g` | Écart `09i` |
+|---|---|---|---|---|---|
+| Possession installée : « un de plus » tenu | 88,8 % | 88,7 % | 88,5 % | − 0,1 pt ± 0,4 | − 0,2 pt ± 0,5 |
+| idem, ballon dans la moitié adverse | — | — | 98,6 % | — | — |
+| Dernier tiers : « un de plus » tenu | 100 % | 100 % | 100 % | 0 | 0 |
+| Possession installée : derrière le ballon / restés haut | 4,54 / 1,47 | 4,54 / 1,46 | 4,53 / 1,47 | — | — |
+| Buts par match | 5,36 | 5,39 | 5,16 | + 0,03 ± 0,59 | − 0,23 ± 0,65 |
+| Hors-jeu par match | 4,08 | 3,55 | 3,67 | − 0,53 ± 0,46 (significatif) | + 0,12 ± 0,49 |
+| Appels dans le dos par match | 139,3 | 140,5 | 129,2 | + 1,3 ± 2,9 | − 11,3 ± 3,2 (significatif) |
+| Appels en arc par match / plongées | — | — | 459 / 14,6 % | — | — |
+
+**Lecture.** Les instants sans « un de plus » viennent de la relance (ballon à moins de 35 m de son but : 40,5 % des instants ; au-delà de 52,5 m : 1,4 % puis 0 %) : les « restés haut » y sont les adversaires qui pressent, et il n'y a pas de joueur à retenir. La part moyenne ne bouge donc pas ; l'effet visible du `09g` est la baisse des hors-jeu. Les arcs sont brefs (médiane environ 0,9 s) et finissent le plus souvent par une passe déjà partie ; le coureur qui attend ne relance pas d'appel, d'où la baisse des appels dans le dos. Le hors-jeu par appel selon le profil Off the Ball n'est pas mesuré (le banc n'enregistre pas les hors-jeu par équipe).

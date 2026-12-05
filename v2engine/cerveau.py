@@ -14,22 +14,23 @@ from functools import partial
 
 from v2engine.jeu_aerien import BALLON_AERIEN
 from v2engine.anticipation import loose_ball_target, reaction_delay_s, receiving_point
-from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, zone_spot
+from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, timing_probability, zone_spot
 from v2engine.ball_state import BallState
 from v2engine.bloc import RETURN_BEHIND_M, Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
-from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, REST_DEFENDERS, ZONE_SURFACE,
+from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE_SURFACE,
                               DefensiveRoles, own_goal, replacement_intensity, follow_intensity,
-                              leave_probability, retreat_intensity)
-from v2engine.flux import DEFENSE
+                              leave_probability, rest_defense_count, retreat_intensity)
+from v2engine.condition import effective_rating
+from v2engine.flux import DECISION, DEFENSE
 from v2engine.gardien import FACE_A_FACE, GARDIEN, INTERVENTION, PLACEMENT, RELANCE, SORTIE
 from v2engine import gardien
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState
 from v2engine.couloirs import half_space, into_lane
 from v2engine.off_ball import (COUNTER_RUN_DEPTH_M, RUN_INTERVAL_S, SPACE_HOLD_MAX_S, SPACE_REACHED_M,
-                               HALF_SPACE_ROLES, choose_space, depth_run, full_lanes, player_call_delay_s,
-                               run_intensity)
+                               HALF_SPACE_ROLES, arc_point, choose_space, depth_run, full_lanes, holder_ready,
+                               player_call_delay_s, run_intensity)
 from v2engine.offside import HESITATION_INTENSITY, clamp_to_onside, offside_line, respects_the_line
 from v2engine.possession import RECEPTION_SPEED_FACTOR, pressure
 from v2engine.restart import KICKOFF, REPLACING_INTENSITY, place
@@ -273,10 +274,11 @@ def stays_behind(player: PlayerState) -> bool:
     return DEFENSE.random() >= leave_probability(player)
 
 
-def _rest_defenders(team: list[PlayerState], holder: PlayerState, forward: float) -> list[PlayerState]:
-    """Les `REST_DEFENDERS` joueurs de champ les plus reculés de l'équipe, porteur exclu (ticket v2-collectif/06)."""
+def _rest_defenders(team: list[PlayerState], holder: PlayerState, forward: float, count: int) -> list[PlayerState]:
+    """Les `count` joueurs de champ les plus reculés de l'équipe, porteur exclu (ticket v2-collectif/06 ; `count` :
+    `defense.rest_defense_count`, ticket v2-realisme/09g)."""
     field_players = [p for p in team if p is not holder and p.poste != "GK"]
-    return sorted(field_players, key=lambda p: forward * p.position.x)[:REST_DEFENDERS]
+    return sorted(field_players, key=lambda p: forward * p.position.x)[:count]
 
 
 def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, players: list[PlayerState],
@@ -304,7 +306,8 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         return make(role, "conduire", OPPONENT_GOAL[player.team], speed, reason="conduite vers le but")
     if role == APPEL:
         now_s = minute * 60.0
-        target, next_s, *held = runs.get(player.name, (None, 0.0))  # 3e terme : porteur d'un appel dans le dos (16)
+        # 3e terme : porteur d'un appel dans le dos (16) ; 4e : il règle sa course, appel en arc (09i)
+        target, next_s, *held = runs.get(player.name, (None, 0.0))
         forward = 1.0 if player.team == "home" else -1.0
         # Contre-attaque (ticket v2-collectif/11) : dès qu'il a perçu la récupération (Anticipation, délai de réaction),
         # le coéquipier devant le ballon lance un nouvel appel, dans la profondeur.
@@ -347,22 +350,35 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                 hold = half_space(player.team, player.home_target.y, ball.position.y)  # demi-espace (ticket 09c)
                 anchor = into_lane(player.team, anchor or player.home_target, hold)  # cherché depuis son demi-espace
             target = deep or choose_space(player, opponents, forward, anchor, passer, spots, hold, full)
-            # Équilibre (ticket v2-collectif/06) : en possession installée, les deux joueurs de champ les plus reculés
-            # restent derrière le ballon, sauf l'indiscipliné qui monte quand même (Teamwork, courbe du ticket 07).
-            if situation == POSSESSION_INSTALLEE and forward * (target.x - ball.position.x) > 0.0 \
-                    and player in _rest_defenders(mates + [player], seen.holder, forward) \
+            # Équilibre (ticket v2-collectif/06) : en possession installée et au dernier tiers (ticket v2-realisme/09g),
+            # les joueurs de champ les plus reculés, un de plus que les attaquants adverses restés haut (au moins deux,
+            # au plus quatre), restent derrière le ballon, sauf l'indiscipliné qui monte quand même (Teamwork, ticket 07).
+            if situation in (POSSESSION_INSTALLEE, DERNIER_TIERS) and forward * (target.x - ball.position.x) > 0.0 \
+                    and player in _rest_defenders(mates + [player], seen.holder, forward,
+                                                  rest_defense_count(player.team, ball.position, players)) \
                     and stays_behind(player):
                 target, deep = Vec2(ball.position.x, target.y), False  # appel annulé : il n'est pas tenu
             # Hors-jeu (ticket 23) : l'attaquant règle son appel sur la ligne, d'autant plus qu'il a de l'Off the
             # Ball. Un joueur à faible Off the Ball part au-delà et se fait prendre. Un seul tirage par appel.
             if line is not None and respects_the_line(player):
                 target = clamp_to_onside(player.team, target, line)
+            if deep:  # appel en arc (ticket 09i) : un tirage d'Off the Ball par appel, gardé tant qu'il le tient
+                timed = held[1] if held_for is not None and len(held) > 1 \
+                    else DECISION.random() < timing_probability(effective_rating(player, "Off the Ball"))
             runs[player.name] = (target, now_s + SPACE_HOLD_MAX_S) if not deep \
-                else (target, now_s + SPACE_HOLD_MAX_S, passer.name if passer is not None else held_for)
+                else (target, now_s + SPACE_HOLD_MAX_S, passer.name if passer is not None else held_for, timed)
         mate = seen.holder.name if seen.holder is not None else ball.receiver  # passe en l'air : le receveur
-        deep_or_counter = counter or len(runs.get(player.name, ())) == 3  # appel dans le dos tenu (3e terme)
+        run = runs.get(player.name, ())
+        deep_or_counter = counter or len(run) >= 3  # appel dans le dos tenu (3e terme)
+        why = "appel vers un espace libre"
+        if not counter and len(run) == 4 and run[3] and seen.holder is not None:  # appel en arc (ticket 09i)
+            if holder_ready(seen.holder, ball, target):
+                why = "appel en arc : il plonge, le porteur peut jouer"
+            else:  # il longe la ligne en retrait, à allure d'appel, en attendant que le porteur soit prêt
+                target, deep_or_counter = arc_point(target, forward), False
+                why = "appel en arc : il longe la ligne, le porteur n'est pas prêt"
         return make(role, "se démarquer", target, run_intensity(player, deep_or_counter), mate=mate,
-                    reason="appel vers un espace libre")  # intensité selon le rôle (ticket v2-realisme/12d)
+                    reason=why)  # intensité selon le rôle (ticket v2-realisme/12d)
     if role == ATTAQUE_SURFACE:
         # Ticket v2-realisme/31b1 : vers sa zone de la surface (ticket 31c : premier poteau, second poteau, point de
         # penalty, retrait, côté du centreur), recalculée à chaque pas car la ligne recule devant lui ; ramenée à la ligne

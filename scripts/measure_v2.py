@@ -702,6 +702,8 @@ def report(c: Collector, detail: bool = False) -> dict:
         "face-à-face : tirs par match": k["face-à-face : tirs"] / n,
         "appels par match": k["appels"] / n,
         "appels dans le dos par match": k["appels dans le dos"] / n,  # ticket v2-collectif/16
+        "appels en arc par match": k["appels en arc"] / n,  # ticket v2-realisme/09i
+        "appels en arc : plongées (part des appels en arc)": k["appels en arc, plongées"] / max(1, k["appels en arc"]),
         "passes reçues en zone 14 par match": k["passes reçues en zone 14"] / n,  # ticket v2-realisme/10d
         "passes reçues en zone 14 (part des passes reçues)": k["passes reçues en zone 14"] / max(1, k["passes reçues"]),
         # passes reçues par couloir (ticket v2-realisme/09c)

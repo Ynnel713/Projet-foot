@@ -220,12 +220,13 @@ def test_rest_defenders_stay_behind_the_ball_in_settled_possession() -> None:
     assert 0.2 * free < loose < 0.5 * free
 
 
-def test_rest_defenders_are_the_two_deepest_outfield_players_except_the_holder() -> None:
+def test_rest_defenders_are_the_deepest_outfield_players_except_the_holder() -> None:
     holder = _p("H", x=10.0, poste="DC")
     keeper = _p("GK", x=2.0, poste="GK")
     team = [holder, keeper, _p("A", x=20.0), _p("B", x=30.0), _p("C", x=40.0)]
-    assert [p.name for p in cerveau._rest_defenders(team, holder, 1.0)] == ["A", "B"]
-    assert [p.name for p in cerveau._rest_defenders(team, holder, -1.0)] == ["C", "B"]
+    assert [p.name for p in cerveau._rest_defenders(team, holder, 1.0, 2)] == ["A", "B"]
+    assert [p.name for p in cerveau._rest_defenders(team, holder, -1.0, 2)] == ["C", "B"]
+    assert [p.name for p in cerveau._rest_defenders(team, holder, 1.0, 3)] == ["A", "B", "C"]  # 09g : un de plus
 
 
 def test_runner_keeps_his_space_until_he_reaches_it_or_three_seconds() -> None:

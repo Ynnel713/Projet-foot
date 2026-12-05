@@ -25,7 +25,7 @@ from v2engine.condition import effective_rating
 from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, after_contact_delay_s, after_contact_speed_loss,
                            tackle_approach_angle_deg)
 from v2engine.decision import DECISION_INTERVAL_S, dribble_loss_probability
-from v2engine.defense import PRESSEUR, arrival_time_s
+from v2engine.defense import PRESSEUR, arrival_time_s, high_attackers
 from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE, FACE_RANGE_M, FACE_STOPPED_MPS, PLACEMENT,
                               RELANCE, SORTIE, bisector_direction, bisector_point, face_depth, face_to_face, own_goal, race)
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
@@ -36,8 +36,8 @@ from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_pro
 from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
 from v2engine.shooting import (base_chance, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
                                shooting_note)
-from v2engine.situation import (POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE, TRANSITION_WINDOW_S,
-                                SituationTracker)
+from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
+                                TRANSITION_WINDOW_S, SituationTracker)
 from v2engine.match import RELANCE_LONGUE
 from v2engine.trace import BUT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
@@ -245,6 +245,11 @@ TRIANGLE_ANGLES_DEG = (20.0, 160.0)
 def forward(team: str) -> float:
     """+1 si l'équipe attaque vers x croissant (domicile), -1 sinon."""
     return 1.0 if team == "home" else -1.0
+
+
+# Raisons de l'appel en arc (ticket v2-realisme/09i, `cerveau.decide`) : il longe la ligne, puis il plonge.
+ARC_WAIT = "appel en arc : il longe la ligne"
+ARC_DIVE = "appel en arc : il plonge"
 
 
 def progress(team: str, x: float) -> float:
@@ -2141,6 +2146,11 @@ class Collector:
         """Cible, action et raison du joueur à ce tick (Intention.target, .action, .reason), lues par le diagnostic
         d'engagement (ticket v2-realisme/28a)."""
         self.targets[name] = target
+        previous = self.actions.get(name, ("", ""))[1]
+        if reason.startswith(ARC_WAIT) and not previous.startswith(ARC_WAIT):  # appel en arc (ticket 09i)
+            self.count["appels en arc"] += 1
+        if reason.startswith(ARC_DIVE) and previous.startswith(ARC_WAIT):
+            self.count["appels en arc, plongées"] += 1
         self.actions[name] = (action, reason)
 
     def _engagement(self, players, ball) -> None:
@@ -2249,6 +2259,16 @@ class Collector:
         self.stats["défense préventive : joueurs derrière le ballon"].add(behind, **keys)
         self.stats["défense préventive : adversaires dans cette zone"].add(threats, **keys)
         level = self.levels.get(attackers[0].name) if attackers else None
+        if self.situations.current[att] in (POSSESSION_INSTALLEE, DERNIER_TIERS):  # défense préventive (ticket 09g)
+            # attaquants restés haut : dans sa moitié, plus près de son but que le ballon (`defense.high_attackers`)
+            phase, high = self.situations.current[att], high_attackers(att, ball.position, players)
+            self.stats[f"défense préventive, {phase} : joueurs derrière le ballon"].add(behind)
+            self.stats[f"défense préventive, {phase} : attaquants adverses restés haut"].add(high)
+            self.stats[f"défense préventive, {phase} : un de plus que les attaquants restés haut (part)"].add(
+                1.0 if behind >= high + 1 else 0.0)
+            if progress(att, ball.position.x) >= PITCH_LENGTH_M / 2.0:  # moitié adverse : la défense préventive (09g)
+                self.stats[f"défense préventive, {phase}, ballon dans la moitié adverse : un de plus que les attaquants "
+                           "restés haut (part)"].add(1.0 if behind >= high + 1 else 0.0)
         if self.situations.current[att] == POSSESSION_INSTALLEE:  # équilibre derrière le ballon (ticket 06)
             self.stats["possession installée : au moins 1 joueur derrière le ballon (part)"].add(1.0 if behind >= 1 else 0.0, **keys)
             if level:

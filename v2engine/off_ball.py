@@ -8,6 +8,7 @@ collé à un coéquipier."""
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from dataclasses import replace
 
@@ -36,6 +37,30 @@ LANE_LIMIT = 4
 # propriétaire le 04/12/2026 ; chiffre réel non trouvé) : en possession installée et au dernier tiers, ces rôles cherchent
 # leur espace d'abord dans leur demi-espace (`couloirs.half_space`) ; le joueur qui tient la largeur (09b) garde son couloir.
 HALF_SPACE_ROLES = frozenset({"milieu relayeur", "mezzala", "meneur", "ailier intérieur"})
+# Appel en arc (ticket v2-realisme/09i, lot L06 ; proposé par Claude, retenu par délégation du propriétaire le
+# 05/12/2026 ; chiffre réel non trouvé) : le coureur d'un appel dans le dos qui règle sa course (Off the Ball, courbe
+# `attaque_surface.timing_probability` du 31d) longe la ligne `ARC_BACK_M` en retrait de son point d'appel tant que le
+# porteur n'est pas prêt, puis plonge au sprint. Porteur prêt : il a le ballon, hors réception et hors demi-tour (07e),
+# et son cap fait au plus `READY_ANGLE_DEG` avec la direction du point d'appel (il n'a pas le dos au coureur).
+ARC_BACK_M = 3.0
+READY_ANGLE_DEG = 90.0
+
+
+def holder_ready(holder: PlayerState, ball, target: Vec2) -> bool:
+    """Le porteur `holder` peut-il servir l'appel vers `target` (ticket v2-realisme/09i) ?"""
+    if ball.holder != holder.name or ball.receiving or (ball.pending is not None and ball.pending[0] == holder.name):
+        return False
+    to = target - holder.position
+    size = to.length() * holder.facing.length()
+    if size == 0.0:
+        return True
+    cos = (holder.facing.x * to.x + holder.facing.y * to.y) / size
+    return cos >= math.cos(math.radians(READY_ANGLE_DEG)) - 1e-9
+
+
+def arc_point(target: Vec2, forward: float) -> Vec2:
+    """Point d'attente de l'appel en arc : `ARC_BACK_M` en retrait de `target`, vers son propre but (ticket 09i)."""
+    return Vec2(target.x - forward * ARC_BACK_M, target.y)
 
 
 def full_lanes(team: str, mate_ys: Sequence[float]) -> frozenset[int]:
