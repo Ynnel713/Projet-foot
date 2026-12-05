@@ -53,7 +53,7 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
-from v2engine.roles import role_of
+from v2engine.roles import team_roles
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine import freinage, hauteur, portee
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
@@ -136,6 +136,8 @@ ADVANTAGE_S = 3.0
 
 def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> list[PlayerState]:
     center = Vec2(PITCH_LENGTH_M / 2.0, PITCH_WIDTH_M / 2.0)
+    # rôle selon la catégorie, puis selon la formation (ticket v2-realisme/13h, lot L07)
+    roles = team_roles(lineup.formation, [(p.name, p.poste, p.categorie) for p in lineup.players])
     states = []
     for player in lineup.players:
         pos = positions.get(player.name, center)
@@ -152,7 +154,7 @@ def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> lis
                 home_target=pos,
                 radius_m=PLAYER_RADIUS_M,
                 attributes=player.attributes,
-                role=role_of(player.poste, player.categorie),
+                role=roles[player.name],
                 facing=_facing_at_kickoff(pos, team),
                 height_m=player.taille_fm / 100.0 if player.taille_fm is not None else None,  # 03a
             )

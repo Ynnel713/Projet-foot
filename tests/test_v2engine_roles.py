@@ -1,5 +1,6 @@
 """Rôle de chaque joueur (ticket v2-realisme/02c) : un rôle par défaut par poste, un rôle dédié selon la colonne
-« Catégorie » de la base, rôle écrit dans la trace, aucun effet sur le jeu."""
+« Catégorie » de la base, rôle écrit dans la trace, aucun effet sur le jeu. Rôles selon la formation et règle de
+cohérence des latéraux (ticket v2-realisme/13h, lot L07)."""
 
 from __future__ import annotations
 
@@ -11,7 +12,8 @@ from ligue1sim.clubs import load_clubs, list_championnats
 from ligue1sim.lineup import pick_best_formation
 from ligue1sim.season import CLUBS_PATH
 from v2engine.match import simulate_match
-from v2engine.roles import _CATEGORY_ROLE, DEFAULT_ROLE, ROLES, _normalize, role_of
+from v2engine.roles import (_CATEGORY_ROLE, DEFAULT_ROLE, FULLBACK_POSTES, ROLES, _normalize, defenders_in, role_of,
+                            team_roles)
 
 _POSTES = ("GK", "DC", "LB", "RB", "MDC", "MC", "MOC", "AG", "AD", "SA", "BU", "ATT")
 
@@ -79,10 +81,120 @@ def test_underscores_count_as_spaces() -> None:
 def test_the_role_is_written_in_every_snapshot_of_the_trace() -> None:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     home, away = clubs[4], clubs[5]
-    expected = {p.name: role_of(p.poste, p.categorie)
-                for lineup in (pick_best_formation(home), pick_best_formation(away)) for p in lineup.players}
+    expected = {name: role for lineup in (pick_best_formation(home), pick_best_formation(away))
+                for name, role in team_roles(lineup.formation,
+                                             [(p.name, p.poste, p.categorie) for p in lineup.players]).items()}
     random.seed(20260927)
     trace = simulate_match(home, away, duration_minutes=1.0, record_every=10)
     assert trace.ticks
     for tick in trace.ticks:
         assert {p.name: p.role for p in tick.players} == expected
+
+
+# --- 13h : rôles selon la formation ---------------------------------------------------------------------------------
+
+_COVER = {"latéral", "latéral défensif"}
+
+
+def _players(*postes: str, categories: dict[int, str] | None = None) -> list[tuple[str, str, str | None]]:
+    categories = categories or {}
+    return [(f"j{i}", poste, categories.get(i)) for i, poste in enumerate(postes)]
+
+
+def _covered_on_both_sides(formation: str, players: list[tuple[str, str, str | None]], roles: dict[str, str]) -> bool:
+    """Au moins un rôle de couverture par côté : trois centraux (les excentrés couvrent) en défense à trois ; en défense
+    à quatre, au plus un latéral piston et trois défenseurs qui restent (l'autre latéral ou un central dépanné sur le
+    côté couvre, la ligne passe à trois avec ballon)."""
+    postes = [p for _, p, _ in players]
+    fullbacks = [roles[n] for n, p, _ in players if p in FULLBACK_POSTES]
+    staying = postes.count("DC") + sum(r in _COVER for r in fullbacks)
+    if defenders_in(formation, postes) in (3, 5):
+        return staying >= 3
+    return sum(r == "piston" for r in fullbacks) <= 1 and staying >= 3
+
+
+def test_a_back_three_turns_its_fullbacks_into_wing_backs() -> None:
+    players = _players("GK", "DC", "DC", "DC", "LB", "RB", "MC", "MDC", "AD", "AG", "BU")
+    roles = team_roles("3-4-3", players)
+    assert roles["j4"] == roles["j5"] == "piston"
+    # ailiers : rôle par défaut du poste (l'ailier intérieur par défaut est au ticket L07b)
+    assert roles["j8"] == roles["j9"] == "ailier de couloir"
+    assert [roles[f"j{i}"] for i in (1, 2, 3, 6, 7, 10)] == [
+        "défenseur central", "défenseur central", "défenseur central", "milieu relayeur", "sentinelle", "avant-centre"]
+    # la catégorie de la base prime toujours
+    prudent = team_roles("3-4-3", _players("GK", "DC", "DC", "DC", "LB", "RB", "AG",
+                                           categories={4: "lateral defensif", 6: "meneur"}))
+    assert prudent["j4"] == "latéral défensif" and prudent["j5"] == "piston" and prudent["j6"] == "meneur excentré"
+
+
+def test_a_back_four_keeps_the_default_roles_of_the_postes() -> None:
+    players = _players("GK", "LB", "DC", "DC", "RB", "MC", "MDC", "AD", "AG", "MOC", "BU")
+    roles = team_roles("4-2-3-1", players)
+    assert roles == {n: role_of(p, c) for n, p, c in players}
+    assert roles["j1"] == roles["j4"] == "latéral" and roles["j7"] == roles["j8"] == "ailier de couloir"
+
+
+def test_a_back_four_keeps_only_one_wing_back_on_the_side_whose_lane_is_free() -> None:
+    # ailier intérieur à gauche (couloir libre), ailier de couloir à droite : le latéral gauche reste piston
+    players = _players("GK", "LB", "DC", "DC", "RB", "MC", "MDC", "AD", "AG", "BU", "BU",
+                       categories={1: "piston", 4: "piston", 8: "ailier inverse"})
+    roles = team_roles("4-3-3 Attacking", players)
+    assert roles["j1"] == "piston" and roles["j4"] == "latéral"
+    # couloirs tenus des deux côtés : le premier de la composition garde le piston
+    even = _players("GK", "RB", "DC", "DC", "LB", "AD", "AG", categories={1: "piston", 4: "piston"})
+    roles = team_roles("4-4-2", even)
+    assert roles["j1"] == "piston" and roles["j4"] == "latéral"
+    # un seul piston : rien ne change
+    single = _players("GK", "LB", "DC", "DC", "RB", categories={1: "piston"})
+    assert team_roles("4-4-2", single)["j1"] == "piston"
+
+
+def test_a_back_three_without_three_centre_backs_keeps_its_fullbacks() -> None:
+    # composition par quotas (3-1-4-2 hors de l'onglet) : LB-DC-RB forment la ligne de trois
+    players = _players("GK", "RB", "DC", "LB", "MDC", "MC", "MC", "MC", "MC", "BU", "AD")
+    roles = team_roles("3-1-4-2", players)
+    assert roles["j1"] == roles["j3"] == "latéral" and roles["j10"] == "ailier de couloir"
+
+
+def test_the_formation_is_read_from_its_dashed_prefix_or_from_the_composition() -> None:
+    assert defenders_in("3-4-2-1", []) == 3 and defenders_in("4-3-3 Attacking", []) == 4
+    assert defenders_in("inconnue", ["GK", "DC", "DC", "DC", "MC"]) == 3
+    assert defenders_in("", ["GK", "LB", "DC", "DC", "RB"]) == 4
+
+
+def test_every_formation_of_the_base_gets_coherent_roles() -> None:
+    from ligue1sim.coaches import preferred_formations
+    from ligue1sim.lineup import FORMATIONS, formation_slots, parse_formation
+    from ligue1sim.players import DEFENDER
+    formations: dict[str, list[str]] = {f: [slot[0] for slot in slots] for f, slots in formation_slots().items()}
+    for formation in set(preferred_formations().values()) | set(FORMATIONS):
+        if formation not in formations:
+            try:
+                defenders = parse_formation(formation)[DEFENDER]
+            except ValueError:
+                continue
+            centre_backs = 3 if defenders in (3, 5) else defenders - 2  # à trois, les latéraux sont les pistons
+            formations[formation] = ["GK"] + ["DC"] * centre_backs + ["LB", "RB", "MC", "AG", "AD", "BU"]
+    assert len(formations) >= 6
+    for formation, postes in formations.items():
+        for categories in ({}, {i: "piston" for i, p in enumerate(postes) if p in FULLBACK_POSTES}):
+            players = _players(*postes, categories=categories)
+            roles = team_roles(formation, players)
+            assert all(role in ROLES for role in roles.values()), formation
+            assert _covered_on_both_sides(formation, players, roles), (formation, roles)
+            if defenders_in(formation, postes) in (3, 5) and postes.count("DC") >= 3:
+                assert all(roles[n] == "piston" for n, p, _ in players if p in FULLBACK_POSTES), formation
+
+
+def test_every_ligue_1_composition_gets_coherent_roles() -> None:
+    back_three = 0
+    for club in load_clubs(CLUBS_PATH, "Ligue 1"):
+        lineup = pick_best_formation(club)
+        players = [(p.name, p.poste, p.categorie) for p in lineup.players]
+        roles = team_roles(lineup.formation, players)
+        assert _covered_on_both_sides(lineup.formation, players, roles), (club.name, lineup.formation)
+        postes = [p for _, p, _ in players]
+        if defenders_in(lineup.formation, postes) == 3 and postes.count("DC") >= 3:
+            back_three += 1
+            assert not any(roles[n] == "latéral" for n, p, _ in players if p in FULLBACK_POSTES), club.name
+    assert back_three >= 1

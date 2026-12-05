@@ -2259,3 +2259,20 @@ Séries (100 matchs, graines 0 à 99 ; ± : demi-largeur de l'intervalle à 95 %
 Allers-retours (20 matchs, graines 0 à 19 ; script `l06b_allers_retours.py`, un appel suivi de son lancement à sa fin, type au tirage initial) : appels réglés avec au moins un aller-retour 28,9 % → 0,55 % ; demi-tours par appel réglé 1,00 → 0,83 fois ceux des appels non réglés ; tous les appels dans le dos, demi-tours − 12 %.
 
 Profils Off the Ball (50 matchs, une équipe à 99, l'autre à 11) : hors-jeu pour 100 appels dans le dos, profil haut 2,41 contre profil bas 4,52 (− 2,11 ± 1,21, significatif), déjà − 2,11 ± 1,03 sur le moteur du `L06`.
+## 100. Consignes par phase et rôles selon la formation (lot `v2-realisme/L07`, tickets `13j` et `13h`, 05/12/2026, PC)
+
+**Moteur.** `13j` : les consignes d'équipe sont réparties en quatre phases (possession, transition offensive, défense placée, transition défensive), avec budget (moyenne des styles actifs par levier, bornée à ± 0,15) et arbitrage des couples contradictoires (moitié de l'écart, couple compté pour ses deux styles) ; sans effet sur le jeu (table des écarts vide jusqu'aux tickets des styles). `13h` : en défense à trois avec trois centraux, latéraux sans catégorie en pistons ; en défense à quatre, au plus un latéral piston. L'ailier intérieur par défaut en défense à trois, essayé puis retiré après la revue de l'expert, est au ticket `L07b`.
+
+Série (100 matchs, graines 0 à 99 ; ± : demi-largeur de l'intervalle à 95 % de l'écart apparié ; fichiers `.scratch/v2-realisme/mesures/L07-13h-*`, état livré `-apres2-100.json`) :
+
+| Mesure | `L06b` | Après le lot | Écart |
+|---|---|---|---|
+| Buts par match | 5,07 | 5,27 | + 0,20 ± 0,40 |
+| Tirs par équipe | 15,0 | 14,9 | − 0,18 ± 0,44 |
+| xG neutre par match | — | — | + 0,01 ± 0,22 |
+| Hors-jeu par match | 3,75 | 3,83 | + 0,08 ± 0,44 |
+| Durée d'une possession (s) | 23,8 | 23,4 | − 0,39 ± 0,32 |
+
+Matchs sans équipe touchée (44) identiques au bit près. Placement (30 demi-matchs) : latéraux des équipes touchées 46,1 → 42,7 m de leur but sans ballon (ligne de cinq), 53,7 → 53,7 m avec ballon (hauteur bornée par la ligne du bloc).
+
+**Essai retiré (ailiers intérieurs par défaut en défense à trois)** : buts + 0,52 ± 0,36, équipes touchées + 0,95 ± 0,57 but marqué pour − 0,02 encaissé, xG neutre + 0,10 ± 0,23 (bruit) mais xG après frappe + 0,50 ± 0,39 : le gain venait de l'exécution des frappes, pas du lieu de tir (fichiers `-apres-100.json`, `-scores-*.json`).
