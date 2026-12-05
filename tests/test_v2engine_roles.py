@@ -12,8 +12,9 @@ from ligue1sim.clubs import load_clubs, list_championnats
 from ligue1sim.lineup import pick_best_formation
 from ligue1sim.season import CLUBS_PATH
 from v2engine.match import simulate_match
-from v2engine.roles import (_CATEGORY_ROLE, DEFAULT_ROLE, FULLBACK_POSTES, ROLES, _normalize, defenders_in, role_of,
-                            team_roles)
+from v2engine.roles import (_CATEGORY_ROLE, DEFAULT_ROLE, FULLBACK_POSTES, ROLES, STYLE_ROLE, _normalize,
+                            defenders_in, role_of, team_roles, team_roles_from_styles)
+from v2engine.style_joueur import player_style
 
 _POSTES = ("GK", "DC", "LB", "RB", "MDC", "MC", "MOC", "AG", "AD", "SA", "BU", "ATT")
 
@@ -81,9 +82,9 @@ def test_underscores_count_as_spaces() -> None:
 def test_the_role_is_written_in_every_snapshot_of_the_trace() -> None:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     home, away = clubs[4], clubs[5]
-    expected = {name: role for lineup in (pick_best_formation(home), pick_best_formation(away))
-                for name, role in team_roles(lineup.formation,
-                                             [(p.name, p.poste, p.categorie) for p in lineup.players]).items()}
+    expected = {name: role for lineup in (pick_best_formation(home), pick_best_formation(away))  # ticket styles/02
+                for name, role in team_roles_from_styles(
+                    lineup.formation, [(p.name, p.poste, player_style(p).style) for p in lineup.players]).items()}
     random.seed(20260927)
     trace = simulate_match(home, away, duration_minutes=1.0, record_every=10)
     assert trace.ticks
@@ -193,8 +194,60 @@ def test_every_ligue_1_composition_gets_coherent_roles() -> None:
         players = [(p.name, p.poste, p.categorie) for p in lineup.players]
         roles = team_roles(lineup.formation, players)
         assert _covered_on_both_sides(lineup.formation, players, roles), (club.name, lineup.formation)
+        from_styles = team_roles_from_styles(lineup.formation, [(p.name, p.poste, player_style(p).style)
+                                                                for p in lineup.players])  # ticket styles/02
+        assert _covered_on_both_sides(lineup.formation, players, from_styles), (club.name, lineup.formation)
         postes = [p for _, p, _ in players]
         if defenders_in(lineup.formation, postes) == 3 and postes.count("DC") >= 3:
             back_three += 1
             assert not any(roles[n] == "latéral" for n, p, _ in players if p in FULLBACK_POSTES), club.name
     assert back_three >= 1
+
+
+# --- chantier v2-styles-joueurs, ticket 02 : rôle depuis le style calculé ---------------------------------------------
+
+def test_a_style_gives_its_engine_role_and_a_default_like_style_lets_the_formation_choose() -> None:
+    players = [("g", "GK", "gardien"), ("a", "LB", "latéral inversé"), ("b", "DC", "stoppeur"),
+               ("c", "DC", "libéro relanceur"), ("d", "DC", "défenseur de zone"), ("e", "RB", "latéral défensif"),
+               ("f", "MDC", "sentinelle"), ("h", "MC", "mezzala"), ("i", "MOC", "meneur de jeu"),
+               ("j", "AG", "ailier inversé"), ("k", "BU", "renard des surfaces")]
+    three = team_roles_from_styles("3-4-3", players)
+    assert three["a"] == "piston" and three["e"] == "latéral défensif"  # défense à trois : le latéral « standard » monte
+    four = team_roles_from_styles("4-3-3", [p for p in players if p[0] != "d"] + [("l", "RB", "piston")])
+    assert four["a"] == "latéral" and four["b"] == four["c"] == "défenseur central"
+    assert (four["f"], four["h"], four["i"], four["j"], four["k"]) == (
+        "sentinelle", "mezzala", "meneur", "ailier intérieur", "buteur axial")
+
+
+def test_at_most_one_wing_back_from_styles_in_a_back_four() -> None:
+    players = [("g", "GK", "gardien"), ("a", "LB", "piston"), ("b", "DC", "stoppeur"), ("c", "DC", "stoppeur"),
+               ("d", "RB", "piston"), ("e", "AD", "ailier classique")]
+    roles = team_roles_from_styles("4-4-2", players)
+    assert sorted(roles[n] for n in ("a", "d")) == ["latéral", "piston"] and roles["a"] == "piston"
+
+
+def test_every_style_role_is_documented() -> None:
+    assert set(STYLE_ROLE.values()) <= set(ROLES)
+
+
+def test_a_back_three_made_of_fullbacks_keeps_no_wing_back_even_by_style() -> None:
+    """Le Mans en 3-1-4-2 (LB-DC-RB) : les latéraux y sont les défenseurs excentrés, jamais pistons."""
+    players = [("g", "GK", "gardien"), ("a", "RB", "latéral défensif"), ("b", "DC", "stoppeur"), ("c", "LB", "piston")]
+    roles = team_roles_from_styles("3-1-4-2", players)
+    assert roles["c"] == "latéral" and roles["a"] == "latéral défensif"
+
+
+def test_every_style_role_has_a_place_in_the_role_tables() -> None:
+    """Réserve A4 de l'expert (ticket 02) : chaque rôle tiré d'un style a sa place avec et sans ballon."""
+    from v2engine.bloc import ROLE_PLACE_WITH_BALL, ROLE_PLACE_WITHOUT_BALL
+    for role in set(STYLE_ROLE.values()):
+        assert role in ROLE_PLACE_WITH_BALL and role in ROLE_PLACE_WITHOUT_BALL, role
+
+
+def test_only_a_style_that_plays_its_own_role_expresses_its_intensity() -> None:
+    from v2engine.roles import style_plays_its_role
+    assert style_plays_its_role("piston", "piston", "LB")
+    assert not style_plays_its_role("latéral inversé", "latéral", "LB")  # rôle emprunté, par défaut du poste
+    assert not style_plays_its_role("latéral inversé", "piston", "LB")  # piston par la formation (défense à trois)
+    assert not style_plays_its_role("piston", "latéral", "RB")  # second piston d'une défense à quatre
+    assert not style_plays_its_role("défenseur de zone", "défenseur central", "DC")

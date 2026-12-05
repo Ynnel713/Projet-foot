@@ -120,20 +120,67 @@ def defenders_in(formation: str, postes: list[str]) -> int:
     return sum(1 for p in postes if p in ("DC",) + FULLBACK_POSTES)
 
 
+# Style calculé (chantier v2-styles-joueurs, ticket 02 ; catalogue du propriétaire du 05/12/2026) -> rôle du moteur.
+# Un style sans comportement propre emprunte le rôle existant le plus proche jusqu'à son ticket (05 à 10). Un style
+# qui tombe sur le rôle par défaut de son poste (latéral inversé, défenseur de zone, attaquant de profondeur...)
+# laisse la formation choisir comme pour un joueur sans catégorie (défense à trois : latéraux pistons, 13h).
+# Parenté proposée par Claude et retenue par délégation du propriétaire (03/12/2026).
+STYLE_ROLE: dict[str, str] = {
+    "gardien": "gardien",
+    "latéral défensif": "latéral défensif", "piston": "piston", "latéral inversé": "latéral",
+    "stoppeur": "défenseur central", "libéro relanceur": "défenseur central", "défenseur de zone": "défenseur central",
+    "sentinelle": "sentinelle", "regista": "regista", "box to box": "box to box", "mezzala": "mezzala",
+    "meneur de jeu": "meneur",
+    "ailier classique": "ailier de couloir", "ailier inversé": "ailier intérieur", "meneur excentré": "meneur excentré",
+    "pivot": "pivot", "faux neuf": "second attaquant", "attaquant de profondeur": "avant-centre",
+    "renard des surfaces": "buteur axial",
+}
+
+
 def team_roles(formation: str, players: list[tuple[str, str, str | None]]) -> dict[str, str]:
     """{nom: rôle} des titulaires `players` (nom, poste, catégorie), dans l'ordre de la composition, selon la
     formation : rôle de la catégorie s'il existe, sinon rôle par défaut de la formation, puis règle de cohérence des
-    latéraux en défense à quatre. Ne dépend jamais du nom du joueur, seulement du poste, de la catégorie et de l'ordre."""
+    latéraux en défense à quatre. Ne dépend jamais du nom du joueur, seulement du poste, de la catégorie et de l'ordre.
+    Depuis le ticket v2-styles-joueurs/02, le moteur passe par `team_roles_from_styles` ; la catégorie reste le jeu de
+    contrôle du banc des styles."""
+    return _team_roles(formation, [(n, p, _CATEGORY_ROLE.get((p, _normalize(c)))) for n, p, c in players])
+
+
+def team_roles_from_styles(formation: str, players: list[tuple[str, str, str]]) -> dict[str, str]:
+    """{nom: rôle} des titulaires `players` (nom, poste, style calculé), comme `team_roles` : rôle du style
+    (`STYLE_ROLE`) s'il est dédié à ce poste, sinon rôle par défaut de la formation, puis règle des latéraux."""
+    dedicated = []
+    for name, poste, style in players:
+        role = STYLE_ROLE.get(style)
+        dedicated.append((name, poste, role if role and role != DEFAULT_ROLE.get(poste) else None))
+    return _team_roles(formation, dedicated)
+
+
+def style_plays_its_role(style: str, role: str, poste: str) -> bool:
+    """Le joueur joue-t-il le rôle propre de son style (rôle dédié, différent du rôle par défaut du poste) ? Sinon,
+    l'intensité de son style ne module pas les décalages de place de son rôle (ticket v2-styles-joueurs/02)."""
+    own = STYLE_ROLE.get(style)
+    return bool(own) and own == role and own != DEFAULT_ROLE.get(poste)
+
+
+def _team_roles(formation: str, players: list[tuple[str, str, str | None]]) -> dict[str, str]:
+    """Règles de formation communes (13h) ; `players` : (nom, poste, rôle dédié ou None)."""
     postes = [poste for _, poste, _ in players]
     # les pistons supposent trois centraux derrière eux : une défense à trois faite de LB-DC-RB (composition par
     # quotas, dispositif absent de l'onglet) garde ses latéraux, qui y sont les défenseurs excentrés
     back_three = defenders_in(formation, postes) in BACK_THREE_SIZES and postes.count("DC") >= BACK_THREE_CENTRE_BACKS
     defaults = BACK_THREE_DEFAULT_ROLE if back_three else {}
     roles: dict[str, str] = {}
-    for name, poste, categorie in players:
-        roles[name] = (_CATEGORY_ROLE.get((poste, _normalize(categorie))) or defaults.get(poste)
-                       or DEFAULT_ROLE.get(poste, ""))
+    for name, poste, dedicated in players:
+        roles[name] = dedicated or defaults.get(poste) or DEFAULT_ROLE.get(poste, "")
     if back_three:
+        return roles
+    if defenders_in(formation, postes) in BACK_THREE_SIZES:
+        # défense à trois faite de latéraux (moins de trois centraux) : les latéraux y sont les défenseurs excentrés,
+        # jamais pistons, même de style (chantier v2-styles-joueurs, ticket 02 : Le Mans en 3-1-4-2, LB-DC-RB)
+        for name, poste, _ in players:
+            if poste in FULLBACK_POSTES and roles[name] == "piston":
+                roles[name] = DEFAULT_ROLE[poste]
         return roles
     pistons = [(i, name, poste) for i, (name, poste, _) in enumerate(players)
                if poste in FULLBACK_POSTES and roles[name] == "piston"]

@@ -318,8 +318,24 @@ def without_ball_place(player: PlayerState, deepest: float) -> Vec2:
     return Vec2(max(place.x, deepest) if player.team == "home" else min(place.x, deepest), place.y)
 
 
+# Expression du style (chantier v2-styles-joueurs, ticket 02 ; proposée par Claude et retenue par délégation du
+# propriétaire, 03/12/2026) : les décalages de place du rôle sont multipliés par STYLE_EXPRESSION_BASE + (1 -
+# STYLE_EXPRESSION_BASE) x intensité du style, soit 1 pour un joueur médian (tables inchangées), 0,625 au minimum
+# d'intensité (0,25), 1,5 au maximum (2) : « si pas de point fort l'effet du style sera juste amoindri. Inversement si
+# les points forts sont très marqués cela devra aussi se ressentir » (propriétaire, 05/12/2026). Atténué plutôt que
+# l'intensité brute : un piston au maximum monte de 18 m au lieu de 12, pas de 24.
+STYLE_EXPRESSION_BASE = 0.5
+
+
+def style_expression(player: PlayerState) -> float:
+    """Facteur appliqué aux décalages de place du rôle de `player` selon l'intensité de son style."""
+    return STYLE_EXPRESSION_BASE + (1.0 - STYLE_EXPRESSION_BASE) * player.style_intensity
+
+
 def _role_place(player: PlayerState, table: dict[str, tuple[float, float]]) -> Vec2:
     ahead, wide = table.get(player.role, (0.0, 0.0))
+    k = style_expression(player)
+    ahead, wide = ahead * k, wide * k
     start = player.home_target
     forward = 1.0 if player.team == "home" else -1.0
     side = start.y - _CENTER.y
@@ -377,6 +393,8 @@ def _build_up_place(player: PlayerState, x: float, y: float, spread: float) -> t
     touche de son côté (réduit par `spread`, jamais à moins de BUILD_UP_TOUCHLINE_M de la touche). Un joueur dans l'axe
     (à moins de 1 m) ne s'écarte pas."""
     ahead, wide = ROLE_PLACE_BUILD_UP.get(player.role, (0.0, 0.0))
+    k = style_expression(player)
+    ahead, wide = ahead * k, wide * k
     x += ahead * (1.0 if player.team == "home" else -1.0)
     side = y - _CENTER.y
     if abs(side) > _ON_AXIS_M and wide:

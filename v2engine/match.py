@@ -53,7 +53,7 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
-from v2engine.roles import team_roles
+from v2engine.roles import style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine import freinage, hauteur, portee
@@ -137,8 +137,16 @@ ADVANTAGE_S = 3.0
 
 def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> list[PlayerState]:
     center = Vec2(PITCH_LENGTH_M / 2.0, PITCH_WIDTH_M / 2.0)
-    # rôle selon la catégorie, puis selon la formation (ticket v2-realisme/13h, lot L07)
-    roles = team_roles(lineup.formation, [(p.name, p.poste, p.categorie) for p in lineup.players])
+    # rôle selon le style calculé (chantier v2-styles-joueurs, ticket 02 ; la catégorie n'est plus lue), puis selon la
+    # formation (ticket v2-realisme/13h, lot L07). Poste : celui de la fiche, qui est aussi le poste tenu dans la
+    # composition (`Lineup` n'en porte pas d'autre)
+    styles = {p.name: player_style(p, p.poste) for p in lineup.players}
+    roles = team_roles_from_styles(lineup.formation, [(p.name, p.poste, styles[p.name].style) for p in lineup.players])
+    # intensité : seulement si le joueur joue le rôle propre de son style ; un style qui emprunte le rôle par défaut
+    # du poste (latéral inversé -> latéral) ou que la formation remplace (piston de la défense à trois) garde
+    # l'expression neutre, pour ne pas amplifier des décalages contraires à son profil (réserve A2 de l'expert)
+    intensity = {n: (s.intensite if style_plays_its_role(s.style, roles[n], poste) else 1.0)
+                 for (n, s), poste in zip(styles.items(), (p.poste for p in lineup.players))}
     states = []
     for player in lineup.players:
         pos = positions.get(player.name, center)
@@ -156,6 +164,7 @@ def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> lis
                 radius_m=PLAYER_RADIUS_M,
                 attributes=player.attributes,
                 role=roles[player.name],
+                style_intensity=intensity[player.name],
                 facing=_facing_at_kickoff(pos, team),
                 height_m=player.taille_fm / 100.0 if player.taille_fm is not None else None,  # 03a
             )
@@ -1710,7 +1719,7 @@ def simulate_match(
     trace = MatchTrace(home=home_club.name, away=away_club.name, tick_seconds=tick_seconds * record_every)
     # consignes d'équipe (ticket v2-realisme/13a) : lues et tracées, sans effet sur le jeu
     trace.instructions = {"home": team_instructions(home_club.name), "away": team_instructions(away_club.name)}
-    # style calculé de chaque titulaire à son poste (chantier v2-styles-joueurs, ticket 01) : tracé, sans effet sur le jeu
+    # style calculé de chaque titulaire à son poste (chantier v2-styles-joueurs, ticket 01), qui donne son rôle (02)
     trace.player_styles = {p.name: player_style(p, p.poste).style for p in home_lineup.players + away_lineup.players}
     ball.log = EventLog(trace.events)  # journal des événements (ticket v2-realisme/19b)
 

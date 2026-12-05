@@ -262,6 +262,9 @@ class PlayerState:
     # des champs dédiés (chemin chaud, lu à chaque tick par `step`) ; ailleurs, ils passent aussi par la façade.
     attributes: dict[str, int] | None = None
     role: str = ""  # rôle du joueur (voir `roles.py`), ticket v2-realisme/02c ; sans effet sur le jeu avant 02d/02e/09
+    # intensité de son style calculé (`style_joueur.StyleResult.intensite`, 1 = médiane de sa famille de postes) : règle
+    # l'ampleur des décalages de place de son rôle (`bloc.style_expression`, chantier v2-styles-joueurs, ticket 02)
+    style_intensity: float = 1.0
     condition: PlayerCondition = PlayerCondition()  # état qui module l'expression des notes (19a ; réserve, 12e)
     facing: Vec2 = Vec2(1.0, 0.0)  # cap du corps, vecteur unitaire (ticket v2-realisme/07a) ; borne la vitesse (07b)
     facing_run: bool = False  # corps tourné vers sa course plutôt que vers le ballon (07b, hystérésis du choix)
@@ -373,6 +376,7 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         radius_m=state.radius_m,
         attributes=state.attributes,
         role=state.role,
+        style_intensity=state.style_intensity,  # intensité du style (v2-styles-joueurs/02, A1 de l'expert)
         condition=PlayerCondition(energy=spend_energy(state.condition.energy, state.stamina,
                                                       0.5 * (speed + new_speed), dt),
                                   sprint_energy=spend_sprint_energy(state.condition.sprint_energy, state.stamina,

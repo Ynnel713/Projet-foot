@@ -19,7 +19,7 @@ from pathlib import Path
 
 from scripts.reference_styles import BASE, all_players
 from v2engine.roles import DEFAULT_ROLE, role_of
-from v2engine.style_joueur import CATALOGUE, FAMILLE, INTENSITE_MAX, player_style
+from v2engine.style_joueur import CATALOGUE, FAMILLE, INTENSITE_MAX, INTENSITE_MIN, player_style
 
 # (famille, rôle du moteur tiré de la catégorie) -> style équivalent ; absent : même nom ; None : hors accord
 EQUIVALENCES: dict[tuple[str, str], str | None] = {
@@ -81,7 +81,10 @@ def run(players: list, top: int = 10) -> dict:
                    "par_style": {s: f"{a}/{n}" for s, (a, n) in sorted(accord.items())}},
         "confusion": dict(confusion.most_common()),
         "score_quartiles": {f: _quartiles(v) for f, v in scores.items()},
-        "score_median": {f: _quartiles(v)[2] for f, v in scores.items() if f != "gardiens"},
+        "score_reperes": {f: [round(sorted(v)[int(q * (len(v) - 1))], 3) for q in (0.1, 0.5, 0.9)]
+                          for f, v in scores.items() if f != "gardiens"},
+        "a_la_borne_basse": {f: round(sum(i <= INTENSITE_MIN for i in v) / len(v), 3) for f, v in intensites.items()
+                             if f != "gardiens"},
         "a_la_borne_haute": {f: round(sum(i >= INTENSITE_MAX for i in v) / len(v), 3) for f, v in intensites.items()
                              if f != "gardiens"},
         "intensite_quartiles": {f: _quartiles(v) for f, v in intensites.items()},

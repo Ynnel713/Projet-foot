@@ -213,8 +213,10 @@ PLANS = {
     # v2-hauteur-ballon/03a) ou sur la chance de contre évaluée : rare en 60 s (aucune divergence sur 3 graines),
     # première divergence de l'un et de l'autre à la graine 2 en 120 s, pas 881 (27/11/2026). Jumping Reach : depuis le
     # report de l'arrêt du gardien (fusion-sur-main/02a, tirs et arrêts changés), première divergence à la graine 33 en
-    # 120 s ; scène de la relance du gardien (ballons aériens disputés), graine 10 au pas 130 (29/11/2026)
-    "Jumping Reach": Plan(relance_du_gardien, 30.0, 20),
+    # 120 s ; scène de la relance du gardien (ballons aériens disputés), graine 10 au pas 130 (29/11/2026). Depuis les rôles
+    # tirés du style calculé (v2-styles-joueurs/02, 05/12/2026), plus de divergence sur 20 graines de 30 s dans cette
+    # scène (graine 58 sur 60, graine 16 en 60 s) ; mini-match de 120 s : graine 1, pas 963 (PC)
+    "Jumping Reach": Plan(mini_match, 120.0, 10),
     "Taille": Plan(mini_match, 120.0, 10),
     "Crossing": Plan(centre, 4.0, 100),  # centre : précision tirée au départ (ticket v2-attributs-restants/01)
 }

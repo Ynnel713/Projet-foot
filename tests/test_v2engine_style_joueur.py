@@ -13,8 +13,8 @@ from ligue1sim.lineup import pick_best_formation
 from ligue1sim.season import CLUBS_PATH
 from scripts.reference_styles import reference, render
 from v2engine.match import simulate_match
-from v2engine.roles import team_roles
-from v2engine.style_joueur import (CATALOGUE, FAMILLE, INTENSITE_MAX, INTENSITE_MIN, PART_FAIBLESSE, SCORE_NOMINAL,
+from v2engine.roles import STYLE_ROLE, ROLES, team_roles_from_styles
+from v2engine.style_joueur import (CATALOGUE, FAMILLE, INTENSITE_MAX, INTENSITE_MIN, PART_FAIBLESSE, SCORE_REPERES,
                                    TAILLE, StyleResult, _pese, attributs_de_famille, intensite_of, player_style,
                                    style_of)
 from v2engine.style_reference import REFERENCE
@@ -70,10 +70,15 @@ def test_goalkeepers_have_a_single_neutral_style() -> None:
 def test_intensity_follows_how_marked_the_strengths_are() -> None:
     """« si pas de point fort l'effet du style sera juste amoindri. Inversement si les points forts sont très marqués
     cela devra aussi se ressentir » (propriétaire, 05/12/2026)."""
-    assert set(SCORE_NOMINAL) == set(CATALOGUE) - {"gardiens"}
-    for famille, nominal in SCORE_NOMINAL.items():
-        assert intensite_of(famille, nominal) == pytest.approx(1.0)
+    assert set(SCORE_REPERES) == set(CATALOGUE) - {"gardiens"}
+    for famille, (bas, median, haut) in SCORE_REPERES.items():  # réserve A1 : mêmes repères dans chaque famille
+        assert bas < median < haut
+        assert intensite_of(famille, median) == pytest.approx(1.0)
+        assert intensite_of(famille, bas) == pytest.approx(INTENSITE_MIN)
+        assert intensite_of(famille, haut) == pytest.approx(INTENSITE_MAX)
         assert intensite_of(famille, -1.0) == INTENSITE_MIN and intensite_of(famille, 10.0) == INTENSITE_MAX
+        scores = [bas - 0.1 + 0.01 * i for i in range(100)]
+        assert [intensite_of(famille, s) for s in scores] == sorted(intensite_of(famille, s) for s in scores)
     leger = style_of("BU", _moyen("attaquants", Pace=0.5, Acceleration=0.5))
     net = style_of("BU", _moyen("attaquants", Pace=2.0, Acceleration=2.0, Off_the_Ball=1.5))
     assert leger.style == net.style == "attaquant de profondeur"
@@ -211,15 +216,90 @@ def test_reference_table_is_a_mean_and_population_deviation_per_family() -> None
     assert "REFERENCE" in render(table, len(players))
 
 
-def test_style_is_traced_without_changing_the_played_role() -> None:
+def test_every_style_has_an_engine_role() -> None:
+    """Ticket 02 : chaque style du catalogue donne un rôle documenté du moteur."""
+    assert set(STYLE_ROLE) == set().union(*STYLES_PAR_FAMILLE.values())
+    assert set(STYLE_ROLE.values()) <= set(ROLES)
+
+
+def test_the_played_role_and_intensity_come_from_the_computed_style() -> None:
+    """Ticket 02 : le rôle joué vient du style calculé (puis de la formation), l'intensité est portée par le joueur."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     home, away = clubs[4], clubs[5]
     lineups = (pick_best_formation(home), pick_best_formation(away))
-    roles = {n: r for lu in lineups for n, r in team_roles(lu.formation,
-                                                          [(p.name, p.poste, p.categorie) for p in lu.players]).items()}
+    styles = {p.name: player_style(p, p.poste) for lu in lineups for p in lu.players}
+    roles = {n: r for lu in lineups for n, r in team_roles_from_styles(
+        lu.formation, [(p.name, p.poste, styles[p.name].style) for p in lu.players]).items()}
     random.seed(20260927)
     trace = simulate_match(home, away, duration_minutes=1.0, record_every=10)
-    assert trace.player_styles == {p.name: player_style(p, p.poste).style for lu in lineups for p in lu.players}
+    assert trace.player_styles == {n: r.style for n, r in styles.items()}
     assert len(trace.player_styles) == 22 and all(trace.player_styles.values())
-    for tick in trace.ticks:  # ticket 01 : le rôle joué reste celui de la catégorie et de la formation
+    for tick in trace.ticks:
         assert {p.name: p.role for p in tick.players} == roles
+
+
+def test_style_intensity_scales_the_role_place_offsets() -> None:
+    """Ticket 02 : facteur 0,625 au minimum d'intensité, 1 à la médiane, 1,5 au maximum ; un joueur médian garde la
+    place de son rôle d'avant le ticket."""
+    from v2engine.bloc import ROLE_PLACE_WITH_BALL, style_expression, with_ball_place
+    from v2engine.geometry import Vec2
+    from v2engine.movement import PlayerState
+
+    def piston(intensite: float) -> PlayerState:
+        start = Vec2(40.0, 10.0)
+        return PlayerState("p", "home", "LB", start, Vec2(0.0, 0.0), 70, 70, 70, start, role="piston",
+                           style_intensity=intensite)
+
+    assert [style_expression(piston(i)) for i in (INTENSITE_MIN, 1.0, INTENSITE_MAX)] == [0.625, 1.0, 1.5]
+    ahead = ROLE_PLACE_WITH_BALL["piston"][0]
+    assert with_ball_place(piston(1.0)).x == pytest.approx(40.0 + ahead)
+    assert with_ball_place(piston(INTENSITE_MAX)).x == pytest.approx(40.0 + 1.5 * ahead)
+    assert with_ball_place(piston(INTENSITE_MIN)).x == pytest.approx(40.0 + 0.625 * ahead)
+
+
+def test_step_keeps_the_style_intensity() -> None:
+    """Réserve A1 de l'expert (ticket 02) : `movement.step` recopie l'intensité du style d'un pas à l'autre."""
+    from v2engine.geometry import Vec2
+    from v2engine.movement import PlayerState, step
+    start = Vec2(40.0, 10.0)
+    state = PlayerState("p", "home", "LB", start, Vec2(0.0, 0.0), 70, 70, 70, start, role="piston",
+                        style_intensity=1.7)
+    for _ in range(5):
+        state = step(state, 0.1, Vec2(60.0, 10.0), 0.0)
+    assert state.style_intensity == 1.7 and state.role == "piston"
+
+
+def test_the_style_intensity_lasts_the_whole_match() -> None:
+    """Réserve A1 de l'expert (ticket 02) : les joueurs gardent l'intensité de leur style après la mi-temps."""
+    from v2engine import match as match_module
+    from v2engine.roles import style_plays_its_role
+    clubs = load_clubs(CLUBS_PATH, "Ligue 1")
+    home, away = clubs[4], clubs[5]
+    lineups = (pick_best_formation(home), pick_best_formation(away))
+    seen: list[dict[str, float]] = []
+    original = match_module._step_player
+
+    def spy(*args, **kwargs):
+        out = original(*args, **kwargs)
+        seen.append({p.name: p.style_intensity for p in (out if isinstance(out, list) else [out])
+                     if hasattr(p, "style_intensity")})
+        return out
+
+    match_module._step_player = spy
+    try:
+        random.seed(20260927)
+        simulate_match(home, away, duration_minutes=2.0, record_every=10)
+    finally:
+        match_module._step_player = original
+    expected = {}
+    for lu in lineups:
+        styles = {p.name: player_style(p, p.poste) for p in lu.players}
+        roles = team_roles_from_styles(lu.formation, [(p.name, p.poste, styles[p.name].style) for p in lu.players])
+        for p in lu.players:
+            s = styles[p.name]
+            expected[p.name] = s.intensite if style_plays_its_role(s.style, roles[p.name], p.poste) else 1.0
+    assert any(v != 1.0 for v in expected.values())
+    last = {}
+    for d in seen:
+        last.update(d)
+    assert last and all(last[n] == pytest.approx(expected[n]) for n in last)

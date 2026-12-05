@@ -140,7 +140,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | Ticket | Titre | Estimation | Attend |
 |---|---|---|---|
 | [`01`](../.scratch/v2-styles-joueurs/issues/01-calcul-du-style-sans-effet.md) | Calcul du style, table de référence, tracé sans effet | 5 h 15 (révisée) | — (implémenté le 05/12/2026, en attente de validation : catalogue du propriétaire (19 styles), toujours un style avec une intensité, profil relatif, points forts d'abord, taille entière et pivot dès 1,80 m, styles inversés selon le pied ; accord avec la « Catégorie » 53,4 % ; aucun effet sur le jeu, empreintes identiques) |
-| [`02`](../.scratch/v2-styles-joueurs/issues/02-bascule-du-role-vers-le-style-calcule.md) | Bascule : le rôle du joueur vient du style calculé | 2 h 30 | `01` |
+| [`02`](../.scratch/v2-styles-joueurs/issues/02-bascule-du-role-vers-le-style-calcule.md) | Bascule : le rôle du joueur vient du style calculé | 3 h 15 | `01` (implémenté le 05/12/2026, en attente de validation : rôle tiré du style, décalages de place modulés par l'intensité, intensité recalée par famille ; 100 matchs : buts + 0,58 non significatif, tirs + 0,87 par équipe) |
 | [`03`](../.scratch/v2-styles-joueurs/issues/03-style-affiche-api-et-interface.md) | Style affiché dans l'API et l'interface | 2 h | `01` |
 | [`04`](../.scratch/v2-styles-joueurs/issues/04-gardiens-libero-et-dominateur.md) | ~~Gardiens : libéro et dominateur~~ abandonné le 05/12/2026 (style unique « gardien ») | — | — |
 | [`05`](../.scratch/v2-styles-joueurs/issues/05-defenseurs-centraux-stoppeur-couvreur-relanceur.md) | Défenseurs centraux : stoppeur, libéro relanceur, défenseur de zone | 3 h 45 | `02` |

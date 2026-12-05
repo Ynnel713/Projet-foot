@@ -1,0 +1,581 @@
+{
+ "joueurs": 7473,
+ "repartition": {
+  "attaquants": {
+   "pivot": 0.346,
+   "attaquant de profondeur": 0.251,
+   "faux neuf": 0.24,
+   "renard des surfaces": 0.164
+  },
+  "milieux offensifs": {
+   "box to box": 0.429,
+   "meneur de jeu": 0.381,
+   "mezzala": 0.19
+  },
+  "milieux centraux": {
+   "box to box": 0.273,
+   "mezzala": 0.272,
+   "sentinelle": 0.186,
+   "regista": 0.149,
+   "meneur de jeu": 0.12
+  },
+  "latéraux": {
+   "piston": 0.432,
+   "latéral défensif": 0.371,
+   "latéral inversé": 0.197
+  },
+  "milieux défensifs": {
+   "box to box": 0.407,
+   "regista": 0.357,
+   "sentinelle": 0.236
+  },
+  "gardiens": {
+   "gardien": 1.0
+  },
+  "défenseurs centraux": {
+   "libéro relanceur": 0.383,
+   "stoppeur": 0.378,
+   "défenseur de zone": 0.239
+  },
+  "ailiers": {
+   "ailier inversé": 0.394,
+   "ailier classique": 0.339,
+   "meneur excentré": 0.267
+  }
+ },
+ "accord": {
+  "exact": 409,
+  "total": 764,
+  "part": 0.535,
+  "par_style": {
+   "ailier classique": "2/2",
+   "ailier inversé": "82/124",
+   "box to box": "58/109",
+   "faux neuf": "13/43",
+   "latéral défensif": "29/43",
+   "meneur de jeu": "47/96",
+   "meneur excentré": "5/9",
+   "mezzala": "26/93",
+   "piston": "63/83",
+   "pivot": "19/34",
+   "regista": "38/50",
+   "renard des surfaces": "27/78"
+  }
+ },
+ "confusion": {
+  "ailier inversé -> ailier inversé": 82,
+  "piston -> piston": 63,
+  "box to box -> box to box": 58,
+  "meneur de jeu -> meneur de jeu": 47,
+  "regista -> regista": 38,
+  "renard des surfaces -> attaquant de profondeur": 34,
+  "meneur de jeu -> mezzala": 30,
+  "latéral défensif -> latéral défensif": 29,
+  "renard des surfaces -> renard des surfaces": 27,
+  "mezzala -> mezzala": 26,
+  "ailier inversé -> ailier classique": 24,
+  "faux neuf -> attaquant de profondeur": 24,
+  "mezzala -> meneur de jeu": 22,
+  "box to box -> regista": 21,
+  "pivot -> pivot": 19,
+  "mezzala -> regista": 19,
+  "ailier inversé -> meneur excentré": 18,
+  "mezzala -> box to box": 18,
+  "piston -> latéral défensif": 17,
+  "meneur de jeu -> box to box": 15,
+  "latéral défensif -> piston": 14,
+  "box to box -> sentinelle": 13,
+  "faux neuf -> faux neuf": 13,
+  "box to box -> mezzala": 12,
+  "renard des surfaces -> pivot": 10,
+  "pivot -> renard des surfaces": 8,
+  "mezzala -> sentinelle": 8,
+  "renard des surfaces -> faux neuf": 7,
+  "regista -> meneur de jeu": 6,
+  "faux neuf -> renard des surfaces": 5,
+  "box to box -> meneur de jeu": 5,
+  "regista -> sentinelle": 5,
+  "meneur excentré -> meneur excentré": 5,
+  "pivot -> faux neuf": 4,
+  "meneur de jeu -> regista": 4,
+  "meneur excentré -> ailier inversé": 4,
+  "pivot -> attaquant de profondeur": 3,
+  "piston -> latéral inversé": 3,
+  "ailier classique -> ailier classique": 2,
+  "regista -> mezzala": 1,
+  "faux neuf -> pivot": 1
+ },
+ "score_quartiles": {
+  "attaquants": [
+   -0.04,
+   0.27,
+   0.42,
+   0.62,
+   1.89
+  ],
+  "milieux offensifs": [
+   -0.05,
+   0.2,
+   0.35,
+   0.53,
+   1.54
+  ],
+  "milieux centraux": [
+   0.0,
+   0.29,
+   0.44,
+   0.61,
+   1.42
+  ],
+  "latéraux": [
+   -0.06,
+   0.19,
+   0.31,
+   0.46,
+   2.13
+  ],
+  "milieux défensifs": [
+   -0.23,
+   0.13,
+   0.3,
+   0.48,
+   1.43
+  ],
+  "gardiens": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "défenseurs centraux": [
+   0.0,
+   0.23,
+   0.37,
+   0.54,
+   1.62
+  ],
+  "ailiers": [
+   -0.32,
+   0.2,
+   0.36,
+   0.56,
+   1.57
+  ]
+ },
+ "score_reperes": {
+  "attaquants": [
+   0.147,
+   0.422,
+   0.846
+  ],
+  "milieux offensifs": [
+   0.084,
+   0.349,
+   0.688
+  ],
+  "milieux centraux": [
+   0.192,
+   0.438,
+   0.788
+  ],
+  "latéraux": [
+   0.098,
+   0.313,
+   0.623
+  ],
+  "milieux défensifs": [
+   0.013,
+   0.295,
+   0.66
+  ],
+  "défenseurs centraux": [
+   0.141,
+   0.369,
+   0.702
+  ],
+  "ailiers": [
+   0.076,
+   0.362,
+   0.756
+  ]
+ },
+ "a_la_borne_basse": {
+  "attaquants": 0.098,
+  "milieux offensifs": 0.101,
+  "milieux centraux": 0.101,
+  "latéraux": 0.101,
+  "milieux défensifs": 0.1,
+  "défenseurs centraux": 0.1,
+  "ailiers": 0.099
+ },
+ "a_la_borne_haute": {
+  "attaquants": 0.101,
+  "milieux offensifs": 0.103,
+  "milieux centraux": 0.102,
+  "latéraux": 0.102,
+  "milieux défensifs": 0.102,
+  "défenseurs centraux": 0.1,
+  "ailiers": 0.1
+ },
+ "intensite_quartiles": {
+  "attaquants": [
+   0.25,
+   0.59,
+   1.0,
+   1.47,
+   2.0
+  ],
+  "milieux offensifs": [
+   0.25,
+   0.57,
+   1.0,
+   1.52,
+   2.0
+  ],
+  "milieux centraux": [
+   0.25,
+   0.55,
+   1.0,
+   1.49,
+   2.0
+  ],
+  "latéraux": [
+   0.25,
+   0.58,
+   1.0,
+   1.47,
+   2.0
+  ],
+  "milieux défensifs": [
+   0.25,
+   0.57,
+   1.0,
+   1.5,
+   2.0
+  ],
+  "gardiens": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "défenseurs centraux": [
+   0.25,
+   0.55,
+   1.0,
+   1.51,
+   2.0
+  ],
+  "ailiers": [
+   0.25,
+   0.58,
+   1.0,
+   1.5,
+   2.0
+  ]
+ },
+ "plus_typés": {
+  "ailiers / ailier classique": [
+   "Raoul Bellanova (Atalanta BC) 1.10",
+   "Alfie Doughty (Millwall FC) 1.02",
+   "Fábio Baldé (RC Strasbourg Alsace) 0.95",
+   "Daniel James (Leeds United) 0.92",
+   "William Kokolo (CD Nacional) 0.86",
+   "Nathan Ngoumou (OGC Nice) 0.85",
+   "Nicolò Cambiaghi (Bologna FC 1909) 0.84",
+   "Noam Emeran (FC Groningen) 0.81",
+   "Noah Saviolo (Trabzonspor) 0.81",
+   "Franck Honorat (Borussia Mönchengladbach) 0.80"
+  ],
+  "ailiers / ailier inversé": [
+   "Ilyas Azizi (FC Toulouse) 1.50",
+   "Abdallah Sima (RC Lens) 1.34",
+   "Heung-min Son (Los Angeles FC) 1.26",
+   "Trezeguet (Al-Riyadh SC) 1.20",
+   "Carlos Martín (Atlético de Madrid) 1.19",
+   "Nicola Grandu (Cagliari Calcio) 1.17",
+   "Pablo García (Racing Santander) 1.13",
+   "Noah Nsoki (GNK Dinamo Zagreb) 1.11",
+   "Osame Sahraoui (LOSC Lille) 1.10",
+   "Jaden Philogene (Ipswich Town) 1.09"
+  ],
+  "ailiers / meneur excentré": [
+   "Iñigo Vicente (Racing Santander) 1.57",
+   "Álex Baena (Atlético de Madrid) 1.22",
+   "Andrija Zivkovic (PAOK Thessaloniki) 1.15",
+   "İrfan Can Kahveci (Fenerbahce) 1.13",
+   "Ludovic Blas (Stade Rennais FC) 1.04",
+   "Ryan Roberto (Shakhtar Donetsk) 1.01",
+   "Riyad Mahrez (Sans club) 0.94",
+   "Adem Yeşilyurt (Fenerbahce) 0.92",
+   "Hjalte Lærke (US Lecce) 0.91",
+   "Emiliano Buendía (Aston Villa) 0.89"
+  ],
+  "attaquants / attaquant de profondeur": [
+   "Sota Nakamura (Le Havre AC) 1.48",
+   "Rafa Silva (SL Benfica) 1.28",
+   "Tani Oluwaseyi (Villarreal CF) 1.15",
+   "Mohammed Fuseini (Union Saint-Gilloise) 1.14",
+   "Emmanuel Emegha (Chelsea FC) 1.11",
+   "Umar Sadiq (Valencia CF) 1.06",
+   "Benedict Hollerbach (1.FSV Mainz 05) 1.04",
+   "Adam Armstrong (Wolverhampton Wanderers) 1.02",
+   "Mama Baldé (Stade Brestois 29) 1.01",
+   "Cameron Archer (AJ Auxerre) 1.01"
+  ],
+  "attaquants / faux neuf": [
+   "Paulo Dybala (AS Roma) 1.89",
+   "Albert Gudmundsson (SS Lazio) 1.45",
+   "Isi Palazón (Rayo Vallecano) 1.37",
+   "João Félix (Al-Nassr FC) 1.30",
+   "Karim Benzema (Al-Hilal SFC) 1.27",
+   "Joshua Zirkzee (Manchester United) 1.26",
+   "Dani Raba (Valencia CF) 1.25",
+   "Stevan Jovetić (AEL Limassol) 1.23",
+   "Joaquín Correa (Estudiantes de La Plata) 1.23",
+   "Peque Fernández (Sevilla FC) 1.15"
+  ],
+  "attaquants / pivot": [
+   "Paul Onuachu (Trabzonspor) 1.55",
+   "Thomas Verheydt (Willem II) 1.52",
+   "Tolu Arokodare (Ajax Amsterdam) 1.43",
+   "Lorenzo Lucca (SSC Napoli) 1.38",
+   "Anosike Ementa (Zulte Waregem) 1.36",
+   "Gustaf Nilsson (Club Brugge KV) 1.20",
+   "Jacobo Ortega (RC Strasbourg Alsace) 1.19",
+   "Vedat Muriqi (Fenerbahce) 1.17",
+   "Ralf Seuntjens (Lommel SK) 1.15",
+   "Sasa Kalajdzic (Wolverhampton Wanderers) 1.15"
+  ],
+  "attaquants / renard des surfaces": [
+   "Cristiano Ronaldo (Al-Nassr FC) 1.46",
+   "Robert Lewandowski (Chicago Fire FC) 0.99",
+   "Ayoub El Kaabi (Olympiacos Piraeus) 0.99",
+   "Erling Haaland (Manchester City) 0.96",
+   "Pierre-Emerick Aubameyang (Deportivo A Coruña) 0.93",
+   "Simon Banza (Al-Jazira Club) 0.91",
+   "Fran Navarro (SC Braga) 0.85",
+   "Rodrigo Muniz (Fulham FC) 0.85",
+   "Kodjo Laba (Sharjah FC) 0.80",
+   "Tom Cannon (Sheffield United) 0.78"
+  ],
+  "défenseurs centraux / défenseur de zone": [
+   "Telli Siwe (AJ Auxerre) 1.19",
+   "Brian Fatari (Dewa United Banten FC) 1.13",
+   "Tijme Wessels (Feyenoord Rotterdam) 1.13",
+   "Andreas Christensen (FC Barcelona) 1.07",
+   "Tommaso Macchioni (US Sassuolo) 0.99",
+   "Victor Nelsson (FC Nordsjaelland) 0.95",
+   "Mohammed Barnawi (Al-Ittihad Club) 0.94",
+   "Dominik Drobnic (Parma Calcio 1913) 0.94",
+   "Aden McCarthy (Sabah FK) 0.92",
+   "Mats Heitmann (SV Werder Bremen) 0.89"
+  ],
+  "défenseurs centraux / libéro relanceur": [
+   "Clinton Nsiala (Rangers FC) 1.62",
+   "MT (CD Santa Clara) 1.48",
+   "Andreas Verstraeten (Royal Antwerp) 1.34",
+   "Ferro (GD Estoril Praia) 1.30",
+   "Zeno Debast (Sporting CP) 1.28",
+   "Guus Offerhaus (FC Utrecht) 1.27",
+   "Ronnie Edwards (Queens Park Rangers) 1.23",
+   "Mbekezeli Mbokazi (Chicago Fire FC) 1.22",
+   "James Ndjeungoue (KV Kortrijk) 1.20",
+   "Eli Dasa (Sans club) 1.16"
+  ],
+  "défenseurs centraux / stoppeur": [
+   "Merih Demiral (Al-Ahli SFC) 1.13",
+   "Jayden Oosterwolde (Fenerbahce) 1.07",
+   "Bobby Thomas (Coventry City) 1.06",
+   "Rodrigo Becão (Fenerbahce) 1.02",
+   "Zaid Tahseen (Pakhtakor Tashkent) 1.02",
+   "Andreas Hanche-Olsen (1.FSV Mainz 05) 1.02",
+   "Isaak Touré (FC Lorient) 0.98",
+   "Samet Akaydin (Trabzonspor) 0.96",
+   "Dan Scarr (Wrexham AFC) 0.94",
+   "Almugera Kabar (NEC Nijmegen) 0.92"
+  ],
+  "gardiens / gardien": [
+   "Aaron Ramsdale (Southampton FC) 0.00",
+   "Abdallah Al-Fakhouri (Al-Faisaly SC) 0.00",
+   "Abdelmouhib Chamakh (Club Africain) 0.00",
+   "Abdullah Abdo (Al-Ahli SFC) 0.00",
+   "Abdulrahman Al-Sanbi (Al-Ahli SFC) 0.00",
+   "Abdulrahman Dagriri (NEOM SC) 0.00",
+   "Abduvokhid Nematov (Nasaf Qarshi) 0.00",
+   "Abraham Madriz (Deportivo Saprissa) 0.00",
+   "Adam Davies (Sheffield United) 0.00",
+   "Adam Ingi Benediktsson (Akademisk Boldklub) 0.00"
+  ],
+  "latéraux / latéral défensif": [
+   "Aaron James (Wrexham AFC) 1.47",
+   "Joël Veltman (West Ham United) 1.21",
+   "Emmanuel Mbemba (Paris FC) 1.13",
+   "Ivan Smolcic (Como 1907) 1.03",
+   "Gabriele Bracaglia (Frosinone Calcio) 1.01",
+   "Bruno Goda (GNK Dinamo Zagreb) 0.99",
+   "Josh Edwards (Charlton Athletic) 0.96",
+   "Santiago Mouriño (Villarreal CF) 0.94",
+   "Gonzalo Montiel (CA River Plate) 0.91",
+   "Lucas Hernández (Paris Saint-Germain) 0.89"
+  ],
+  "latéraux / latéral inversé": [
+   "Guust Lamerand (KV Kortrijk) 2.13",
+   "Rafa Soares (CF Estrela Amadora) 1.08",
+   "Pedro Amaral (Rio Ave FC) 0.98",
+   "Andrea Cambiaso (Juventus FC) 0.92",
+   "Éric Davis (CD Plaza Amador) 0.91",
+   "Peter Kovacik (Zeleziarne Podbrezova) 0.89",
+   "Jason van Duiven (Lommel SK) 0.87",
+   "Kauã Moraes (Cruzeiro EC) 0.83",
+   "Calvin Ramsay (Liverpool FC) 0.82",
+   "Marcos Rocha (Grêmio FBPA) 0.82"
+  ],
+  "latéraux / piston": [
+   "Jeremie Frimpong (Liverpool FC) 0.91",
+   "David Raum (RB Leipzig) 0.85",
+   "Denso Kasius (AZ Alkmaar) 0.84",
+   "Sidny Lopes Cabral (Trabzonspor) 0.82",
+   "Chinedu Agu (Portsmouth FC) 0.81",
+   "Eric Meza (Estudiantes de La Plata) 0.79",
+   "Salvador Blopa (Sporting CP) 0.77",
+   "José Silva (Gil Vicente FC) 0.74",
+   "Elijah Dijkstra (AZ Alkmaar) 0.72",
+   "Ridle Baku (RB Leipzig) 0.72"
+  ],
+  "milieux centraux / box to box": [
+   "Andrian Kraev (Hapoel Tel Aviv) 1.04",
+   "Ebou Adams (Portsmouth FC) 1.00",
+   "Jens Stage (SV Werder Bremen) 0.92",
+   "Lucas Tousart (Stade Brestois 29) 0.87",
+   "Gonçalo Franco (Swansea City) 0.83",
+   "Jason Knight (Bristol City) 0.79",
+   "Fabrizio Peralta (Cruzeiro EC) 0.78",
+   "Weston McKennie (Juventus FC) 0.75",
+   "Leandro Barreiro (SL Benfica) 0.73",
+   "David Watson (Bolton Wanderers) 0.72"
+  ],
+  "milieux centraux / meneur de jeu": [
+   "Guélor Kanga (Esenler Erokspor) 1.30",
+   "Sebastian Murru (Oud-Heverlee Leuven) 1.23",
+   "Sipho Mbule (Zakho SC) 1.17",
+   "Lovro Majer (AEK Athens) 1.15",
+   "László Bénes (KAA Gent) 1.13",
+   "Carles Aleñá (Deportivo Alavés) 1.12",
+   "Álvaro Fidalgo (Real Betis Balompié) 1.11",
+   "Piotr Zielinski (Inter Milan) 1.08",
+   "Dani Ceballos (Real Betis Balompié) 1.04",
+   "Jairo Concha (Universitario de Deportes) 1.03"
+  ],
+  "milieux centraux / mezzala": [
+   "Mathis Mout (AC Monza) 1.42",
+   "Lachlan Bayliss (Auckland FC) 1.31",
+   "Aboubacar Bassinga (UD Las Palmas) 1.28",
+   "Alejandro Reyes (CD Motagua Tegucigalpa) 1.26",
+   "Youssef Hamdaoui (Royal Antwerp) 1.23",
+   "Tika de Jonge (FC Groningen) 1.10",
+   "Sascha Horvath (LASK) 1.09",
+   "Brandon Aguilera (Rio Ave FC) 1.04",
+   "Cristian Ferreira (Académico de Viseu) 0.94",
+   "Hamed Al-Ghamdi (Al-Ittihad Club) 0.94"
+  ],
+  "milieux centraux / regista": [
+   "Orkun Kökçü (Besiktas JK) 1.38",
+   "Luka Modrić (AC Milan) 1.27",
+   "Youri Tielemans (Manchester United) 1.13",
+   "Aleix García (Bayer 04 Leverkusen) 1.11",
+   "Daniel Bragança (Torino FC) 1.09",
+   "Koke (Atlético de Madrid) 1.02",
+   "İlkay Gündoğan (Galatasaray) 1.00",
+   "Marcos Antônio (São Paulo FC) 0.94",
+   "Marcelino Núñez (Ipswich Town) 0.91",
+   "Frenkie de Jong (FC Barcelona) 0.91"
+  ],
+  "milieux centraux / sentinelle": [
+   "Bruno Galassi (SS Lazio) 1.26",
+   "Íñigo Sainz-Maza (Racing Santander) 1.19",
+   "Matty James (Wrexham AFC) 1.17",
+   "Santi Verdi (Vitória Guimarães SC) 1.16",
+   "Óscar Valentín (Rayo Vallecano) 1.00",
+   "Yassine Khalifi (Royal Charleroi SC) 0.99",
+   "Cammy Devlin (Rangers FC) 0.97",
+   "Haydeer Abdulkareem (Al-Nassr FC) 0.95",
+   "Mohammad Anez (Diyala SC) 0.94",
+   "Pablo Arriaza (Málaga CF) 0.91"
+  ],
+  "milieux défensifs / box to box": [
+   "Tomáš Souček (West Ham United) 1.09",
+   "Santiago Hezze (Olympiacos Piraeus) 0.99",
+   "Lennard Maloney (1.FSV Mainz 05) 0.95",
+   "Aram Khamoyan (FC Noah Yerevan) 0.73",
+   "Danylo Ignatenko (Slovan Bratislava) 0.72",
+   "Tomás Belmonte (CA Boca Juniors) 0.71",
+   "Ethan Apkakou (SC Cambuur) 0.70",
+   "Nicolai Remberg (Hamburger SV) 0.67",
+   "Kristijan Jakic (FC Augsburg) 0.66",
+   "Laurent Abergel (OGC Nice) 0.64"
+  ],
+  "milieux défensifs / regista": [
+   "Francisco Silva (CS Marítimo) 1.43",
+   "Rúben Neves (Al-Hilal SFC) 1.32",
+   "Bartuğ Elmaz (Fenerbahce) 1.29",
+   "Hakan Çalhanoğlu (Inter Milan) 1.23",
+   "Abdullah Otayf (Al-Ahli SFC) 1.19",
+   "Granit Xhaka (Sunderland AFC) 1.16",
+   "Angelo Stiller (VfB Stuttgart) 1.15",
+   "Joshua Kimmich (Bayern Munich) 0.97",
+   "Julian Weigl (Al-Qadsiah FC) 0.95",
+   "Leandro Paredes (CA Boca Juniors) 0.91"
+  ],
+  "milieux défensifs / sentinelle": [
+   "Florentino (Ipswich Town) 1.41",
+   "Wilmar Barrios (Zenit St. Petersburg) 1.05",
+   "João Palhinha (SL Benfica) 1.03",
+   "Melih Kabasakal (Trabzonspor) 1.00",
+   "Lucas Torró (CA Osasuna) 0.98",
+   "Patrick Berg (FK Bodø/Glimt) 0.90",
+   "Ousmane Diabate (Genclerbirligi Ankara) 0.89",
+   "Dani García (Olympiacos Piraeus) 0.89",
+   "Rani Khedira (1.FC Union Berlin) 0.88",
+   "Nemanja Matić (US Sassuolo) 0.84"
+  ],
+  "milieux offensifs / box to box": [
+   "Dani de Wit (FC Utrecht) 1.35",
+   "Alan Mwamba (Charlton Athletic) 1.07",
+   "Giovanni Fabbian (Parma Calcio 1913) 1.03",
+   "Harry Ashfield (Wrexham AFC) 0.97",
+   "Unai Gómez (Udinese Calcio) 0.95",
+   "Guillaume De Schryver (SK Beveren) 0.95",
+   "Harvey Knibbs (Charlton Athletic) 0.91",
+   "Ola Visted (Viking Stavanger) 0.87",
+   "Brenden Aaronson (Leeds United) 0.85",
+   "Evan Rottier (ADO Den Haag) 0.84"
+  ],
+  "milieux offensifs / meneur de jeu": [
+   "Neymar (Santos FC) 1.54",
+   "Juan Fernando Quintero (Independiente Medellín) 1.38",
+   "James Rodríguez (Sans club) 1.37",
+   "Mohamed Ihattaren (Fortuna Sittard) 1.28",
+   "Rayan Cherki (Manchester City) 1.10",
+   "Yusuf Yazıcı (Olympiacos Piraeus) 1.09",
+   "Isco (Real Betis Balompié) 1.00",
+   "Julian Brandt (Ajax Amsterdam) 0.98",
+   "Konstantinos Fortounis (Olympiacos Piraeus) 0.96",
+   "Christian Eriksen (VfL Wolfsburg) 0.92"
+  ],
+  "milieux offensifs / mezzala": [
+   "Talisca (Fenerbahce) 1.00",
+   "Facundo Farías (Estudiantes de La Plata) 0.79",
+   "Toni Fruk (HNK Rijeka) 0.76",
+   "Gilberto Mora (Club Tijuana) 0.67",
+   "Tommaso Baldanzi (Genoa CFC) 0.65",
+   "Jorge Carrascal (CR Flamengo) 0.64",
+   "Justin Kluivert (AFC Bournemouth) 0.61",
+   "Timéo Kerckhofs (RAAL La Louvière) 0.58",
+   "Emile Smith Rowe (Fulham FC) 0.58",
+   "Rayane Bounida (Ajax Amsterdam) 0.57"
+  ]
+ }
+}

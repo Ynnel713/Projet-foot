@@ -13,8 +13,9 @@ reçoit TOUJOURS le style de meilleur score parmi ceux de son poste ; son intens
 (« si pas de point fort l'effet du style sera juste amoindri. Inversement si les points forts sont très marqués cela
 devra aussi se ressentir », propriétaire, 05/12/2026). Aucun hasard : même fiche, même style.
 
-Ticket 01 : le style est calculé et tracé (`MatchTrace.player_styles`), SANS effet sur le jeu ; le rôle joué reste
-celui de `roles.team_roles`. La bascule est le ticket 02. Note manquante ou taille inconnue : écart nul ; pied
+Ticket 01 : le style est calculé et tracé (`MatchTrace.player_styles`). Ticket 02 : il donne le rôle joué
+(`roles.STYLE_ROLE`, `roles.team_roles_from_styles`) et son intensité règle l'ampleur des décalages de place du rôle
+(`bloc.style_expression`). Note manquante ou taille inconnue : écart nul ; pied
 inconnu : profil seul. Constantes (poids, bonus, intensité) proposées par Claude le 05/12/2026 et retenues par
 délégation du propriétaire (« Considéré que je valide toujours tes recommandations », 03/12/2026) ; chiffres réels
 non trouvés, choix tactiques."""
@@ -42,16 +43,19 @@ BONUS_GESTE = 0.2
 BONUS_PIED = 0.4  # style inversé : pied fort opposé à son côté
 CENTRAGE = True  # profil relatif : l'écart moyen du joueur sur les attributs de sa famille est retiré
 PART_FAIBLESSE = 0.5  # points forts d'abord (remarque du propriétaire du 05/12/2026) : une faiblesse compte à moitié
-# Intensité du style = score / SCORE_NOMINAL[famille], bornée : 1 pour un joueur au score médian de sa famille (calcul
-# du 05/12/2026 sur les 7 473 joueurs, `scripts.banc_styles`, `score_median`), moins pour un profil plat, plus pour des
-# points forts nets. Médiane par famille : le meilleur de cinq styles (MC) est en moyenne plus haut que le meilleur de
-# trois (réserve A3 de l'expert, 05/12/2026). À recalculer si les poids ou la table de référence changent.
-SCORE_NOMINAL: dict[str, float] = {
-    "latéraux": 0.31, "défenseurs centraux": 0.37, "milieux défensifs": 0.30, "milieux centraux": 0.44,
-    "milieux offensifs": 0.35, "ailiers": 0.36, "attaquants": 0.42,
+# Intensité du style, linéaire par morceaux entre trois repères de score de la famille (10e centile, médiane, 90e
+# centile ; calcul du 05/12/2026 sur les 7 473 joueurs, `scripts.banc_styles`, `score_reperes`) : INTENSITE_MIN au 10e
+# centile et en dessous, 1 à la médiane, INTENSITE_MAX au 90e centile et au-dessus. Ainsi, dans chaque famille, un
+# joueur sur dix exprime son style au minimum et un sur dix au maximum (réserve A1 de l'expert, acceptée par le
+# propriétaire le 05/12/2026, corrigée au ticket 02). Repères par famille : le meilleur de cinq styles (MC) est en
+# moyenne plus haut que le meilleur de trois. À recalculer si les poids ou la table de référence changent.
+SCORE_REPERES: dict[str, tuple[float, float, float]] = {
+    "latéraux": (0.098, 0.313, 0.623), "défenseurs centraux": (0.141, 0.369, 0.702),
+    "milieux défensifs": (0.013, 0.295, 0.660), "milieux centraux": (0.192, 0.438, 0.788),
+    "milieux offensifs": (0.084, 0.349, 0.688), "ailiers": (0.076, 0.362, 0.756), "attaquants": (0.147, 0.422, 0.846),
 }
 INTENSITE_MIN = 0.25  # même sans point fort, le style s'exprime un peu
-INTENSITE_MAX = 2.0  # environ un joueur sur dix à la borne par famille (6 à 12 %)
+INTENSITE_MAX = 2.0
 
 
 @dataclass(frozen=True)
@@ -198,9 +202,12 @@ def _score(style: Style, ecarts: Mapping[str, float], poste: str, pied: str | No
 
 
 def intensite_of(famille: str, score: float) -> float:
-    """Intensité d'expression d'un style de score `score` dans `famille` : `score / SCORE_NOMINAL[famille]`, bornée
-    à [`INTENSITE_MIN`, `INTENSITE_MAX`]."""
-    return min(INTENSITE_MAX, max(INTENSITE_MIN, score / SCORE_NOMINAL[famille]))
+    """Intensité d'expression d'un style de score `score` dans `famille`, entre `INTENSITE_MIN` (10e centile de la
+    famille) et `INTENSITE_MAX` (90e centile), 1 à la médiane (`SCORE_REPERES`)."""
+    bas, median, haut = SCORE_REPERES[famille]
+    if score <= median:
+        return max(INTENSITE_MIN, INTENSITE_MIN + (1.0 - INTENSITE_MIN) * (score - bas) / (median - bas))
+    return min(INTENSITE_MAX, 1.0 + (INTENSITE_MAX - 1.0) * (score - median) / (haut - median))
 
 
 def style_of(poste: str, notes: Mapping[str, float], pied: str | None = None, gestes: str | None = None) -> StyleResult:
