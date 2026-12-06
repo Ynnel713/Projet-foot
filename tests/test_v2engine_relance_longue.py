@@ -50,12 +50,13 @@ def _long_share(pressed: bool, draws: int = 1000) -> float:
 
 
 def test_lofted_accuracy_matches_validated_points() -> None:
-    # constante validée le 17/11/2026 : 0,8 par mètre au-delà de 10 m ; à 50 m, 47 / 69 / 87 % (Passing 40 / 55 / 70)
+    # 15a (17/11/2026) : à 50 m, 47 / 69 / 87 % (Passing 40 / 55 / 70) ; loi d'écart commune depuis le lot
+    # v2-realisme/L38a, sans facteur propre : 47 / 64 / 80 % ; au sol, la même précision (la coupe physique fait le reste)
     target = _player("Cible", position=Vec2(60.0, 34.0))
-    for passing, expected in ((40, 0.47), (55, 0.69), (70, 0.87)):
+    for passing, expected in ((40, 0.47), (55, 0.64), (70, 0.80)):
         passer = _player("Passeur", position=Vec2(10.0, 34.0), attributes={"Passing": passing})
         assert pass_accuracy_probability(passer, target, [], lofted=True) == pytest.approx(expected, abs=0.01)
-        assert pass_accuracy_probability(passer, target, []) < expected - 0.3  # au sol, bien plus dure
+        assert pass_accuracy_probability(passer, target, []) == pytest.approx(expected, abs=0.01)
 
 
 def test_lofted_pass_is_not_cut_in_flight() -> None:
@@ -139,14 +140,17 @@ def _defender_passes(pressed: bool, draws: int = 1000) -> tuple[float, float]:
 
 def test_defender_plays_long_more_often_under_high_pressing() -> None:
     # mesuré le 17/11/2026 : parmi ses passes, 0,9 % de relances longues sans pressing, 45,5 % sous pressing ; parmi toutes
-    # ses décisions, 0,6 % et 10,1 % (sous pressing, il conduit surtout : risque de conduite du ticket v2-realisme/04a)
+    # ses décisions, 0,6 % et 10,1 % (sous pressing, il conduit surtout : risque de conduite du ticket v2-realisme/04a).
+    # Lot v2-realisme/L38a (06/12/2026) : 0,4 % et 31,4 % parmi ses passes ; le receveur marqué n'élargit plus l'écart
+    # (réserve A2 du 23a), ses solutions courtes sous pressing paraissent un peu meilleures : seuil 0,35 -> 0,25
     free_passes, free_all = _defender_passes(False)
     pressed_passes, pressed_all = _defender_passes(True)
-    assert free_passes <= 0.05 and pressed_passes >= 0.35
+    assert free_passes <= 0.05 and pressed_passes >= 0.25
     assert pressed_all >= free_all + 0.05
 
 
-def test_lofted_pass_flies_like_a_long_restart_and_is_traced() -> None:
+def test_lofted_pass_flies_like_a_long_restart_and_is_traced(monkeypatch) -> None:
+    monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, sigma: 0.0)  # sans écart : point tiré = cible (L38a)
     keeper, players = _scene(True)
     random.seed(20260923)
     action = choose_action(keeper, players, GOAL, None, build_up=True)

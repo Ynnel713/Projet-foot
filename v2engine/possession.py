@@ -23,14 +23,10 @@ PRESSURE_RADIUS_M = 5.0  # gêne maximale au contact, nulle à 5 m (validé, tic
 BALL_STOPPED_MPS = 0.5  # en dessous, une passe est considérée morte (ballon quasi arrêté)
 
 # --- Constantes validées par le propriétaire (25/10/2026, ticket v2-socle/04) ---------------------------------
-_BASE_DIFFICULTY = 10.0  # passe ou contrôle le plus facile
-_EASY_DISTANCE_M = 10.0
-_DIFFICULTY_PER_M = 1.8  # au-delà de 10 m : 25 m -> 37, 35 m -> 55, 45 m -> 73
-# Passe longue en l'air (ticket v2-collectif/15a, validé par le propriétaire le 17/11/2026) : visée sur un point de
-# chute, sa difficulté croît de `LONG_BALL_DIFFICULTY_PER_M` par mètre au-delà de 10 m (contre 1,8 au sol) : à 50 m,
-# 47 % de passes précises à Passing 40, 69 % à 55, 87 % à 70. Au-delà de `LONG_PASS_M`, une passe peut partir en l'air
-# (même seuil que les remises jouées long, `restart.LONG_RESTART_M`).
-LONG_BALL_DIFFICULTY_PER_M = 0.8
+_BASE_DIFFICULTY = 10.0  # contrôle le plus facile
+# Passe longue en l'air (ticket v2-collectif/15a) : au-delà de `LONG_PASS_M`, une passe peut partir en l'air (même seuil
+# que les remises jouées long, `restart.LONG_RESTART_M`) ; sa précision suit la loi d'écart commune (lot v2-realisme/L38a,
+# qui remplace la difficulté au mètre `LONG_BALL_DIFFICULTY_PER_M` du 15a).
 LONG_PASS_M = 25.0
 # Relance au pied du gardien (ticket v2-attributs-restants/03c1 ; chiffres réels non trouvés pour la relation note-distance,
 # ordres de grandeur : dégagement et sortie de but d'un gardien de haut niveau, 50 à 65 m ; constantes proposées par Claude
@@ -56,17 +52,35 @@ THROW_RANGE_M = 30.0
 THROW_RANGE_PER_POINT_M = 0.3
 THROW_RANGE_BOUNDS_M = (20.0, 40.0)
 _PRESSURE_DIFFICULTY = 15.0  # adversaire au contact du joueur, nulle à `PRESSURE_RADIUS_M`
-_MARKED_DIFFICULTY = 10.0  # receveur avec un adversaire à moins de `_MARKED_RADIUS_M`
-_MARKED_RADIUS_M = 2.0
 _CONTROL_DIFFICULTY_PER_MPS = 1.0  # contrôle : +1 par m/s d'écart à la vitesse d'arrivée idéale
 # Réussite = note contre difficulté (courbe partagée) : à égalité 50 %, 40 points d'avance ou plus ~97 %.
 _SUCCESS = dict(baseline=0.5, amplitude=0.47, min_prob=0.05, max_prob=0.98)
-# passe ratée : déviation de 25 à 50 % de la longueur de la passe (ticket v2-realisme/18h, validé le 12/11/2026 ; 10 à 25 %
-# auparavant : la passe ratée restait chez son équipe presque 2 fois sur 3 et Passing pesait peu sur l'issue réelle)
-_MISS_SHARE = (0.25, 0.50)
 IDEAL_ARRIVAL_MPS = 6.0  # dosage : vitesse du ballon en arrivant au receveur
 MAX_PASS_MPS = 30.0
-_DOSAGE_ERROR = (0.30, 0.05)  # erreur de vitesse : +/- 30 % à Passing 11, +/- 5 % à 99
+# Loi d'écart de la passe (lot v2-realisme/L38a, ticket 23a ; constantes proposées le 06/12/2026, retenues par délégation
+# du propriétaire du 03/12/2026 ; chiffres réels non trouvés, calées sur le moteur : sonde de 49 541 passes de 38 matchs,
+# `.scratch/v2-realisme/mesures/L38a-analyse-1.txt`). Fin du tout ou
+# rien (passe précise, ou ratée de 25 à 50 % de sa longueur dans une direction au hasard, `_MISS_SHARE` du 18h, et erreur
+# de vitesse uniforme `_DOSAGE_ERROR`) : le point visé idéal (lecture du jeu, `dosage_quality`) est tourné d'un angle
+# gaussien d'écart-type `PASS_DIRECTION_SIGMA_DEG` et sa distance multipliée par 1 + un écart gaussien
+# `PASS_LENGTH_SIGMA`, bornés à `PASS_ERROR_BOUND_SIGMAS` écarts-types ; la vitesse découle de la distance du point tiré.
+# Écarts selon la note de l'exécution (`execution_note`, linéaires par 11 / 55 / 99), plus larges sous pression
+# (`PASS_ERROR_PRESSURE_GAIN`, pression atténuée par Composure, comme le tir) et pour une talonnade
+# (`BACKHEEL_ERROR_FACTOR`, équivalent des + 20 de difficulté d'avant) ; de première, divisés par `one_touch_precision`.
+# Ni la distance (un angle fixe fait déjà croître l'écart latéral) ni le receveur marqué (il agit par la coupe physique,
+# réserve A2) ne les élargissent ; la passe en l'air suit la même loi (à 50 m : 47 / 64 / 80 % de passes précises à
+# Passing 40 / 55 / 70, contre 47 / 69 / 87 % validés au 15a, sans facteur propre). La passe est précise quand le ballon
+# arrive dans la zone du receveur (`receiver_zone_m`) : sa portée (`RECEIVER_ZONE_REACH_M`, celle de
+# `match.RECEIVER_REACH_M`) plus ce qu'il rattrape en venant au ballon, `RECEIVER_CATCH_MPS` par seconde de trajet (ajusté
+# sur la sonde : part gardée 0,87 dans la zone, 0,82 hors zone). Niveau : précision moyenne des passes jouées gardée
+# (0,90 au sol avec l'ancien modèle), d'où 0,75 fois les valeurs indicatives du 23a (8 / 4 / 2° et 0,17 / 0,10 / 0,03).
+PASS_DIRECTION_SIGMA_DEG = ((11.0, 6.0), (55.0, 3.0), (99.0, 1.5))
+PASS_LENGTH_SIGMA = ((11.0, 0.13), (55.0, 0.075), (99.0, 0.0225))
+PASS_ERROR_PRESSURE_GAIN = 1.0
+BACKHEEL_ERROR_FACTOR = 1.8
+PASS_ERROR_BOUND_SIGMAS = 3.0
+RECEIVER_ZONE_REACH_M = 1.0
+RECEIVER_CATCH_MPS = 0.8
 # Contrôle raté (ticket v2-collectif/25, validé le 29/10/2026 ; données réelles : non trouvé) : le ballon s'échappe
 # dans sa direction, dévié de +/- 20° (contrôle facile) à +/- 60° (le plus difficile), à la moitié de sa vitesse, et
 # le même joueur ne peut retenter qu'après `MISS_RETRY_S`.
@@ -99,17 +113,17 @@ _CUT_ON_PATH = ((1.0, 0.43), (2.0, 0.25), (3.0, 0.12), (4.0, 0.07), (5.0, 0.03),
 # 12/11/2026 : mesurée 0,007 à 0,009 sur 50 matchs ; l'ancien terme comptait surtout le ballon passé à côté du receveur ;
 # 0,014 au 18j, gardée)
 UNFORESEEN_CUT = 0.01
-# passe imprécise (25 à 50 % de sa longueur) non perdue, hors coupe de la table, selon la longueur de la passe (ticket
+# passe imprécise (hors de la zone du receveur) non perdue, hors coupe de la table, selon la longueur de la passe ;
+# mesurée sur l'ancien modèle (passe ratée de 25 à 50 % de sa longueur), provisoire jusqu'au lot v2-realisme/L38b (ticket
 # v2-realisme/18h : 50 matchs, sortie ou coup de sifflet pour l'adversaire compté perdu ; remesurée au 18i avec la portée
 # du receveur, 0,78 / 0,64 -> 0,85 / 0,68, validé le 12/11/2026 ; au 18j avec la portée du lecteur, 0,85 / 0,69)
 _MISS_NOT_LOST = ((10.0, 0.85), (math.inf, 0.69))  # (longueur max en m, part non perdue)
 # Talonnade (ticket v2-realisme/07e, constantes recommandées et validées par délégation du propriétaire, 13/11/2026) :
 # passe courte vers un coéquipier dans le dos, sans se retourner. Geste difficile : Technique remplace Passing dans la
-# loi de précision (docs/CARTE_ATTRIBUTS_V2.md : Technique = gestes difficiles), la difficulté du geste s'ajoute à
-# celle de la passe. Portée : au plus `BACKHEEL_MAX_M` (StatsBomb, 80 matchs des cinq grands championnats 2015-16 :
+# loi de précision (docs/CARTE_ATTRIBUTS_V2.md : Technique = gestes difficiles), son écart est élargi de
+# `BACKHEEL_ERROR_FACTOR` (lot v2-realisme/L38a ; + 20 de difficulté auparavant). Portée : au plus `BACKHEEL_MAX_M` (StatsBomb, 80 matchs des cinq grands championnats 2015-16 :
 # passes « Other », ni pied ni tête, borne haute des talonnades, longueur médiane 7,8 m, réussite 83 %).
 BACKHEEL_MAX_M = 10.0
-BACKHEEL_DIFFICULTY = 20.0
 # Passe de première (ticket v2-collectif/31a, valeurs proposées et validées par le propriétaire le 13/11/2026) : sans
 # contrôle, la chance que la passe parte juste est multipliée par une précision du geste selon Technique (0,85 à 11,
 # 0,93 à 55, 0,98 à 99 ; chiffre réel non trouvé). La pression gêne déjà toute passe (`pass_difficulty`) : rien de plus
@@ -156,21 +170,6 @@ def _cut_chance(start: Vec2, end: Vec2, opponent: PlayerState) -> float:
     gap = math.hypot(ox - (sx + dx * along), oy - (sy + dy * along))
     table = _CUT_NEAR_PASSER if along <= _NEAR_PASSER_M else _CUT_ON_PATH
     return next((chance for limit, chance in table if gap < limit), 0.0)
-
-
-def pass_difficulty(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
-                    backheel: bool = False, lofted: bool = False) -> float:
-    """Difficulté de l'EXÉCUTION de la passe (distance, pression sur le passeur, receveur marqué ; talonnade,
-    `BACKHEEL_DIFFICULTY`, ticket v2-realisme/07e). La coupe en vol par les adversaires n'en fait plus partie (ticket
-    v2-realisme/18g) : elle se joue physiquement et compte dans `pass_success_probability`. `lofted` : passe longue en
-    l'air (ticket v2-collectif/15a), `LONG_BALL_DIFFICULTY_PER_M` par mètre."""
-    distance = passer.position.distance_to(receiver.position)
-    per_m = LONG_BALL_DIFFICULTY_PER_M if lofted else _DIFFICULTY_PER_M
-    difficulty = _BASE_DIFFICULTY + per_m * max(0.0, distance - _EASY_DISTANCE_M)
-    difficulty += _PRESSURE_DIFFICULTY * pressure(passer, opponents) * composure_factor(passer)
-    if any(receiver.position.distance_to(o.position) < _MARKED_RADIUS_M for o in opponents):
-        difficulty += _MARKED_DIFFICULTY
-    return difficulty + (BACKHEEL_DIFFICULTY if backheel else 0.0)
 
 
 def one_touch_precision(passer: PlayerState) -> float:
@@ -231,18 +230,55 @@ def launch_speed_mps(distance_m: float) -> float:
     return _launch_speed(distance_m, MAX_PASS_MPS)
 
 
+def execution_note(passer: PlayerState, receiver: PlayerState, backheel: bool = False, lofted: bool = False,
+                   cross: bool = False) -> float:
+    """Note qui règle la précision de CETTE passe : Technique pour une talonnade (ticket v2-realisme/07e), Kicking pour un
+    long ballon du gardien en l'air (03c1), Throwing pour sa relance à la main (03c2), Crossing pour un centre
+    (v2-attributs-restants/01), Passing sinon."""
+    return effective_rating(passer, "Technique") if backheel else kicking(passer) if keeper_kick(passer, lofted) \
+        else throwing(passer) if keeper_throw(passer, receiver, lofted) \
+        else effective_rating(passer, "Crossing") if cross else effective_rating(passer, "Passing")
+
+
+def pass_error_sigmas(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
+                      backheel: bool = False, one_touch: bool = False, lofted: bool = False,
+                      cross: bool = False) -> tuple[float, float]:
+    """Écarts-types de la passe (lot v2-realisme/L38a) : direction (rad) et longueur (part de la distance). Note de
+    l'exécution, pression sur le passeur (atténuée par Composure) et geste (talonnade, première) ; ni la distance ni le
+    marquage du receveur."""
+    note = execution_note(passer, receiver, backheel, lofted, cross)
+    factor = 1.0 + PASS_ERROR_PRESSURE_GAIN * pressure(passer, opponents) * composure_factor(passer)
+    if backheel:
+        factor *= BACKHEEL_ERROR_FACTOR
+    if one_touch:
+        factor /= one_touch_precision(passer)
+    return math.radians(_linear(note, PASS_DIRECTION_SIGMA_DEG)) * factor, _linear(note, PASS_LENGTH_SIGMA) * factor
+
+
+def pass_travel_s(distance_m: float, cap_mps: float = MAX_PASS_MPS) -> float:
+    """Durée (s) du trajet d'une passe de `distance_m` lancée pour arriver à `IDEAL_ARRIVAL_MPS` (`pass_aim`)."""
+    speed = _launch_speed(distance_m, cap_mps)
+    arrival = max(BALL_STOPPED_MPS, freinage.arrival_speed(speed, distance_m))  # < 6 m/s si plafonnée (passe > ~66 m)
+    return freinage.time_to_slow(speed, arrival)
+
+
+def receiver_zone_m(distance_m: float, cap_mps: float = MAX_PASS_MPS) -> float:
+    """Demi-largeur (m) de la zone où le receveur prend une passe de `distance_m` : sa portée, plus ce qu'il rattrape en
+    venant au ballon pendant le trajet."""
+    return RECEIVER_ZONE_REACH_M + RECEIVER_CATCH_MPS * pass_travel_s(distance_m, cap_mps)
+
+
 def pass_accuracy_probability(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
                               backheel: bool = False, one_touch: bool = False, lofted: bool = False,
                               cross: bool = False) -> float:
-    """Chance que la passe parte où le passeur la destine (sinon déviée, `pass_aim`) : Passing contre la difficulté de
-    CETTE passe ; Technique pour une talonnade (ticket v2-realisme/07e) ; Kicking pour un long ballon du gardien en l'air
-    (ticket v2-attributs-restants/03c1), Throwing pour sa relance à la main (03c2) ; jouée de première, précision du geste en plus (`one_touch_precision`, ticket
-    v2-collectif/31a). Centre (`cross`, ticket v2-attributs-restants/01) : Crossing à la place de Passing, passe en l'air."""
-    skill = effective_rating(passer, "Technique") if backheel else kicking(passer) if keeper_kick(passer, lofted) \
-        else throwing(passer) if keeper_throw(passer, receiver, lofted) \
-        else effective_rating(passer, "Crossing") if cross else effective_rating(passer, "Passing")
-    accurate = duel_probability(skill, pass_difficulty(passer, receiver, opponents, backheel, lofted), **_SUCCESS)
-    return accurate * one_touch_precision(passer) if one_touch else accurate
+    """Chance que la passe arrive dans la zone du receveur (`receiver_zone_m`), avec la loi d'écart que tire `pass_aim`
+    (`pass_error_sigmas`, lot v2-realisme/L38a) : part d'un écart gaussien en travers et en longueur qui reste dans la
+    zone, comme `shooting._inside`."""
+    distance = max(1e-6, passer.position.distance_to(receiver.position))
+    direction, length = pass_error_sigmas(passer, receiver, opponents, backheel, one_touch, lofted, cross)
+    zone = receiver_zone_m(distance, _speed_cap_mps(passer, lofted)) / distance
+    root2 = math.sqrt(2.0)
+    return math.erf(zone / (root2 * direction)) * math.erf(zone / (root2 * length))
 
 
 def pass_success_probability(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
@@ -323,24 +359,24 @@ def keeper_kick_reach_m(keeper: PlayerState) -> float:
 
 def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[PlayerState] = (),
              backheel: bool = False, one_touch: bool = False, lofted: bool = False, cross: bool = False) -> Vec2:
-    """Point visé par une passe de `passer` vers `target`. Réussie (Passing contre difficulté) : là où le receveur
-    VA être, d'autant plus précisément que le dosage est bon. Ratée : déviée de 25 à 50 % de sa longueur (18h)."""
+    """Point visé par une passe de `passer` vers `target` : là où le receveur VA être, d'autant plus précisément que le
+    dosage est bon (lecture du jeu), puis l'écart d'exécution (lot v2-realisme/L38a) : angle et longueur gaussiens
+    (`pass_error_sigmas`), bornés à `PASS_ERROR_BOUND_SIGMAS`, tirés sur le flux `PASSE`."""
     distance = passer.position.distance_to(target.position)
-    speed = _launch_speed(distance, _speed_cap_mps(passer, lofted))
-    arrival = max(BALL_STOPPED_MPS, freinage.arrival_speed(speed, distance))  # < 6 m/s si plafonnée (passe > ~66 m)
-    travel_s = freinage.time_to_slow(speed, arrival)
-    aim = target.position + target.velocity * (travel_s * dosage_quality(passer, cross))  # dans la course, selon le dosage
-    if PASSE.random() >= pass_accuracy_probability(passer, target, opponents, backheel, one_touch, lofted, cross):
-        angle = PASSE.uniform(0.0, 2.0 * math.pi)
-        miss = PASSE.uniform(*_MISS_SHARE) * distance
-        aim = aim + Vec2(miss * math.cos(angle), miss * math.sin(angle))
-    return aim
+    travel_s = pass_travel_s(distance, _speed_cap_mps(passer, lofted))
+    ideal = target.position + target.velocity * (travel_s * dosage_quality(passer, cross))  # dans la course, selon le dosage
+    direction, length = pass_error_sigmas(passer, target, opponents, backheel, one_touch, lofted, cross)
+    bound = PASS_ERROR_BOUND_SIGMAS
+    angle = min(bound * direction, max(-bound * direction, PASSE.gauss(0.0, direction)))
+    stretch = 1.0 + min(bound * length, max(-bound * length, PASSE.gauss(0.0, length)))
+    offset = ideal - passer.position
+    cos_a, sin_a = math.cos(angle), math.sin(angle)
+    return passer.position + Vec2(offset.x * cos_a - offset.y * sin_a, offset.x * sin_a + offset.y * cos_a) * stretch
 
 
 def pass_velocity(passer: PlayerState, target: PlayerState, opponents: Sequence[PlayerState] = (),
                   backheel: bool = False, one_touch: bool = False, lofted: bool = False) -> Vec2:
-    """Vitesse du ballon au départ d'une passe vers `pass_aim` : de quoi y arriver à ~6 m/s (plafond 30 m/s),
-    avec une erreur de vitesse selon le dosage (+/- 30 % à Passing 11, +/- 5 % à 99)."""
+    """Vitesse du ballon au départ d'une passe vers `pass_aim` : de quoi y arriver à ~6 m/s (plafond 30 m/s)."""
     return pass_launch(passer, target, opponents, backheel, one_touch, lofted)[0]
 
 
@@ -348,13 +384,11 @@ def pass_launch(passer: PlayerState, target: PlayerState, opponents: Sequence[Pl
                 backheel: bool = False, one_touch: bool = False, lofted: bool = False,
                 cross: bool = False) -> tuple[Vec2, Vec2]:
     """`pass_velocity` et le point visé (`pass_aim`) : une passe en l'air retombe sur ce point (ticket
-    v2-hauteur-ballon/02a1). Mêmes tirages, dans le même ordre. `cross` : centre (ticket v2-attributs-restants/01),
-    passe en l'air dont Crossing règle la précision et le dosage."""
+    v2-hauteur-ballon/02a1). `cross` : centre (ticket v2-attributs-restants/01), passe en l'air dont Crossing règle la
+    précision et le dosage. La vitesse découle de la distance du point tiré (lot v2-realisme/L38a)."""
     aim = pass_aim(passer, target, opponents, backheel, one_touch, lofted or cross, cross)
-    quality = dosage_quality(passer, cross)
-    error = _DOSAGE_ERROR[0] + (_DOSAGE_ERROR[1] - _DOSAGE_ERROR[0]) * quality
     cap = _speed_cap_mps(passer, lofted)  # long ballon du gardien : plafond selon Kicking (ticket 03c1)
-    speed = min(cap, _launch_speed(passer.position.distance_to(aim), cap) * (1.0 + PASSE.uniform(-error, error)))
+    speed = _launch_speed(passer.position.distance_to(aim), cap)
     return (aim - passer.position).normalized() * speed, aim
 
 

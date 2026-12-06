@@ -13,7 +13,7 @@
 
 **Bloque :** `L39`, `L40`, `L70`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé en `L38a` (loi d'écart continue, exécution et chance évaluée) et `L38b` (remesure des tables et calibration), 06/12/2026 ; statut précédent : à faire
 
 ## Estimation
 
@@ -34,3 +34,4 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+- 06/12/2026, lancement : plan de l'architecte (`simulafoot-architect`) : lot estimé 5 à 6 h (le `05e` a pris 220 min à lui seul ; tables de coupe à remesurer sur le nouveau modèle ; neuf lecteurs, centres, relances du gardien, talonnades, remises en jeu). Découpage recommandé en `L38a` et `L38b`, retenu par délégation du propriétaire (03/12/2026). Choix pris par délégation : difficulté propre au long ballon gardée par un facteur d'écart « en l'air » ; tranche « près du receveur » examinée au `L38b` ; σ à Passing 55 calé sur la part actuelle de passes précises en match.

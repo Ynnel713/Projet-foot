@@ -1,5 +1,6 @@
 """Tests du moteur V2, ticket v2-socle/04 (difficulté et dosage des passes, contrôle). Voir
-.scratch/v2-socle/issues/04-fonction-de-difficulte.md et docs/REVUE_ATTRIBUTS_V2.md."""
+.scratch/v2-socle/issues/04-fonction-de-difficulte.md et docs/REVUE_ATTRIBUTS_V2.md. Passe : loi d'écart continue depuis
+le lot v2-realisme/L38a (la difficulté au mètre, le receveur marqué et la passe ratée de 25 à 50 % ont disparu)."""
 
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from v2engine.possession import (
     control_difficulty,
     dosage_quality,
     pass_accuracy_probability,
-    pass_difficulty,
+    pass_error_sigmas,
     pass_aim,
     pass_success_probability,
     pass_velocity,
@@ -31,26 +32,30 @@ def _player(name: str = "P", team: str = "home", position: Vec2 = Vec2(30.0, 34.
     )
 
 
-def test_difficulty_follows_validated_distance_scale() -> None:
-    passer = _player()
-    for distance, expected in [(8.0, 10.0), (25.0, 37.0), (35.0, 55.0), (45.0, 73.0)]:
-        receiver = _player("R", position=Vec2(30.0 + distance, 34.0))
-        assert math.isclose(pass_difficulty(passer, receiver, []), expected)
+def test_pass_error_follows_the_note_and_not_the_distance() -> None:
+    """Lot v2-realisme/L38a : écarts-types 6 / 3 / 1,5° et 0,13 / 0,075 / 0,0225 à Passing 11 / 55 / 99, sans pression ;
+    les mêmes à 8 m et à 45 m (un angle fixe fait déjà croître l'écart latéral avec la distance)."""
+    for note, direction, length in ((11, 6.0, 0.13), (55, 3.0, 0.075), (99, 1.5, 0.0225)):
+        passer = _player(attributes={"Passing": note})
+        for distance in (8.0, 45.0):
+            receiver = _player("R", position=Vec2(30.0 + distance, 34.0))
+            sigma_dir, sigma_len = pass_error_sigmas(passer, receiver, [])
+            assert math.isclose(math.degrees(sigma_dir), direction) and math.isclose(sigma_len, length)
 
 
-def test_lane_opponent_cuts_instead_of_adding_difficulty_and_marking_adds_validated_points() -> None:
-    """Ticket v2-realisme/18g : l'adversaire du couloir n'ajoute plus de difficulté d'exécution ; il compte dans la chance
-    évaluée par sa chance de couper la passe (table mesurée : sur le trajet, de 1 à 2 m de la trajectoire, 0,25 depuis le
-    ticket 18j)."""
+def test_lane_opponent_and_marker_cut_without_widening_the_error() -> None:
+    """Ticket v2-realisme/18g : l'adversaire du couloir n'élargit pas l'écart ; il compte dans la chance évaluée par sa
+    chance de couper la passe (table mesurée : sur le trajet, de 1 à 2 m de la trajectoire, 0,25 depuis le ticket 18j).
+    Lot L38a (réserve A2 du 23a) : le marqueur du receveur non plus, il agit par la physique."""
     passer = _player()
-    receiver = _player("R", position=Vec2(45.0, 34.0))  # 15 m : difficulté 19
+    receiver = _player("R", position=Vec2(45.0, 34.0))
     in_lane = _player("A", team="away", position=Vec2(37.0, 35.5))  # sur le trajet, à 1,5 m de la ligne, sans pression
-    assert math.isclose(pass_difficulty(passer, receiver, [in_lane]), 19.0)
+    assert pass_error_sigmas(passer, receiver, [in_lane]) == pass_error_sigmas(passer, receiver, [])
     assert math.isclose(pass_success_probability(passer, receiver, [in_lane]),
                         pass_success_probability(passer, receiver, []) * (1.0 - 0.25))
     receiver = _player("R", position=Vec2(38.0, 34.0))
     marker = _player("M", team="away", position=Vec2(39.0, 34.5))  # marque le receveur, hors couloir
-    assert math.isclose(pass_difficulty(passer, receiver, [marker]), 10.0 + 10.0)
+    assert pass_error_sigmas(passer, receiver, [marker]) == pass_error_sigmas(passer, receiver, [])
 
 
 def test_presser_cuts_the_pass_only_when_he_stands_on_its_line() -> None:
@@ -58,13 +63,13 @@ def test_presser_cuts_the_pass_only_when_he_stands_on_its_line() -> None:
     soit ; il ne coupe la passe que s'il est sur sa ligne (0,72 à moins de 0,5 m, 0,23 de 0,5 à 1 m, 0,07 de 1 à 1,5 m ;
     valeurs du ticket v2-realisme/47)."""
     passer = _player()
-    receiver = _player("R", position=Vec2(45.0, 34.0))  # 15 m : difficulté 19
+    receiver = _player("R", position=Vec2(45.0, 34.0))  # 15 m
     beside = _player("B", team="away", position=Vec2(30.75, 35.3))  # à 1,5 m du passeur, à 1,3 m de la ligne
     in_front = _player("F", team="away", position=Vec2(31.3, 34.75))  # à 1,5 m du passeur, à 0,75 m de la ligne
     on_line = _player("L", team="away", position=Vec2(31.5, 34.2))  # à 1,5 m du passeur, à 0,2 m de la ligne
-    for presser in (beside, in_front, on_line):  # même pression : même difficulté d'exécution
-        assert math.isclose(pass_difficulty(passer, receiver, [presser]), pass_difficulty(passer, receiver, [on_line]),
-                            abs_tol=0.5)
+    for presser in (beside, in_front, on_line):  # même pression : même écart d'exécution
+        assert math.isclose(pass_error_sigmas(passer, receiver, [presser])[0],
+                            pass_error_sigmas(passer, receiver, [on_line])[0], rel_tol=0.05)
     chances = {name: pass_success_probability(passer, receiver, [p]) for name, p in
                (("beside", beside), ("in_front", in_front), ("on_line", on_line))}
     assert chances["beside"] > chances["in_front"] > chances["on_line"]
@@ -81,13 +86,12 @@ def test_composure_halves_pressure_at_99_and_keeps_it_at_11() -> None:
 
 def test_easy_pass_succeeds_for_everyone_and_hard_pass_separates_notes() -> None:
     receiver_near = _player("R", position=Vec2(38.0, 34.0))
-    receiver_far = _player("R", position=Vec2(65.0, 34.0))  # 35 m : difficulté 55
-    # Avec les constantes validées, « au moins 90 % » vaut à partir de 50 en Passing (40 points d'avance sur la
-    # difficulté 10) ; en dessous, un joueur faible rate aussi des passes faciles (guide : « ballons ratés à 10 m »).
-    # Précision de l'exécution (ticket v2-realisme/18g : la chance évaluée y ajoute coupe, contrôle et passe rattrapée).
-    for note in (50, 55, 90, 99):
+    receiver_far = _player("R", position=Vec2(65.0, 34.0))  # 35 m
+    # passe facile (8 m, sans pression) : au moins 90 % de précision dès Passing 11 (lot L38a : la zone du receveur
+    # couvre 3 écarts-types à 50) ; passe longue : la note sépare (Passing 55 : 0,78 ; 30 : 0,51 ; 90 : 1,00)
+    for note in (11, 50, 55, 90, 99):
         assert pass_accuracy_probability(_player(attributes={"Passing": note}), receiver_near, []) >= 0.90
-    assert math.isclose(pass_accuracy_probability(_player(attributes={"Passing": 55}), receiver_far, []), 0.5)
+    assert 0.7 < pass_accuracy_probability(_player(attributes={"Passing": 55}), receiver_far, []) < 0.85
     gap = (pass_accuracy_probability(_player(attributes={"Passing": 90}), receiver_far, [])
            - pass_accuracy_probability(_player(attributes={"Passing": 30}), receiver_far, []))
     assert gap >= 0.25
@@ -107,8 +111,7 @@ def _arrival_speed(launch: float, distance: float) -> float:
 
 
 def test_well_dosed_pass_arrives_at_ideal_speed_and_in_the_run(monkeypatch) -> None:
-    monkeypatch.setattr("v2engine.flux.PASSE.random", lambda: 0.0)  # passe réussie
-    monkeypatch.setattr("v2engine.flux.PASSE.uniform", lambda a, b: 0.0)  # pas d'erreur de dosage
+    monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, sigma: 0.0)  # sans écart d'exécution (L38a)
     passer = _player(attributes={"Passing": 99})
     runner = _player("R", position=Vec2(55.0, 34.0), velocity=Vec2(0.0, 5.0))
     aim = pass_aim(passer, runner)
@@ -118,35 +121,39 @@ def test_well_dosed_pass_arrives_at_ideal_speed_and_in_the_run(monkeypatch) -> N
 
 
 def test_pass_speed_is_capped_at_30_mps(monkeypatch) -> None:
-    monkeypatch.setattr("v2engine.flux.PASSE.random", lambda: 0.0)
+    monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, sigma: 3.0 * sigma)  # passe la plus longue (L38a)
     passer = _player(attributes={"Passing": 99})
     far = _player("R", position=Vec2(95.0, 34.0))  # 65 m
     assert pass_velocity(passer, far).length() <= MAX_PASS_MPS + 1e-9
 
 
-def test_poor_dosage_spreads_the_arrival_speed(monkeypatch) -> None:
-    monkeypatch.setattr("v2engine.flux.PASSE.random", lambda: 0.0)
+def test_poor_execution_spreads_the_length(monkeypatch) -> None:
+    """Lot L38a : écart de longueur gaussien, borné à 3 écarts-types ; la vitesse découle du point tiré."""
     receiver = _player("R", position=Vec2(50.0, 34.0))
-    for note, error in ((11, 0.30), (99, 0.05)):
-        monkeypatch.setattr("v2engine.flux.PASSE.uniform", lambda a, b: b)  # erreur maximale
-        launch = pass_velocity(_player(attributes={"Passing": note}), receiver).length()
-        ideal = freinage.launch_speed(20.0, IDEAL_ARRIVAL_MPS)
-        assert math.isclose(launch, ideal * (1.0 + error))
+    for note, sigma in ((11, 0.13), (99, 0.0225)):
+        monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, s: 10.0 * s)  # au-delà de la borne (angle et longueur)
+        passer = _player(attributes={"Passing": note})
+        aim = pass_aim(passer, receiver)
+        assert math.isclose(passer.position.distance_to(aim), 20.0 * (1.0 + 3.0 * sigma))
+        launch = pass_velocity(passer, receiver).length()
+        assert math.isclose(launch, freinage.launch_speed(20.0 * (1.0 + 3.0 * sigma), IDEAL_ARRIVAL_MPS))
 
 
-def test_missed_pass_deviates_by_25_to_50_percent_of_its_length(monkeypatch) -> None:
-    # ticket v2-realisme/18h : 25 à 50 % (10 à 25 % auparavant)
-    monkeypatch.setattr("v2engine.flux.PASSE.random", lambda: 0.999)  # passe ratée
-    passer = _player(attributes={"Passing": 60})
-    receiver = _player("R", position=Vec2(70.0, 34.0))  # 40 m
-    random.seed(3)
-    deviations = []
-    real_uniform = random.Random(5).uniform
-    monkeypatch.setattr("v2engine.flux.PASSE.uniform", real_uniform)
-    for _ in range(300):
-        deviations.append(pass_aim(passer, receiver).distance_to(receiver.position) / 40.0)
-    assert min(deviations) >= 0.25 - 1e-9 and max(deviations) <= 0.50 + 1e-9
-    assert max(deviations) - min(deviations) > 0.15  # la déviation varie bien dans la fourchette
+def test_error_grows_when_the_note_drops_and_under_pressure() -> None:
+    """Lot L38a (ticket 23a) : écart moyen au point idéal, 5 000 tirages, passes de 10 et 35 m, Passing 11 / 55 / 99, avec
+    et sans pression : croissant quand la note baisse, quand la pression monte et avec la distance."""
+    def mean_gap(note: int, distance: float, pressed: bool) -> float:
+        passer = _player(attributes={"Passing": note, "Composure": 62})
+        receiver = _player("R", position=Vec2(30.0 + distance, 34.0))
+        opponents = [_player("O", team="away", position=Vec2(29.0, 34.0))] if pressed else []
+        from v2engine import flux
+        flux.seed_streams(7)
+        return sum(pass_aim(passer, receiver, opponents).distance_to(receiver.position) for _ in range(5000)) / 5000
+    for distance in (10.0, 35.0):
+        gaps = [mean_gap(note, distance, False) for note in (11, 55, 99)]
+        assert gaps[0] > gaps[1] > gaps[2] > 0.0
+        assert mean_gap(55, distance, True) > gaps[1]
+    assert mean_gap(55, 35.0, False) > mean_gap(55, 10.0, False)
 
 
 def test_easy_ball_is_easy_to_control_and_fast_ball_is_harder() -> None:
@@ -174,14 +181,22 @@ def test_evaluated_chance_combines_the_measured_cut_table_and_the_missed_pass() 
     assert math.isclose(both, (1 - 0.72) * (1 - 0.25) * (accurate_both * 0.99 + (1.0 - accurate_both) * 0.69))
 
 
-def test_the_missed_pass_draw_follows_the_accuracy_chance_lane_or_not() -> None:
-    """Ticket v2-realisme/18g : la résolution tire la passe imprécise avec la chance de précision (même fonction qu'à
-    l'évaluation) ; l'adversaire du couloir ne la rend plus imprécise, il la coupe physiquement."""
+def test_the_drawn_error_matches_the_evaluated_accuracy_lane_or_not() -> None:
+    """Lots v2-realisme/18g et L38a : la résolution tire l'écart avec la loi de l'évaluation ; part des passes tirées dans
+    la zone du receveur égale à la chance de précision à 2 points près ; l'adversaire du couloir ne change pas l'écart
+    (mêmes tirages, mêmes points visés), il coupe physiquement."""
+    from v2engine import flux
+    from v2engine.possession import receiver_zone_m
     passer = _player(attributes={"Passing": 40})
     receiver = _player("R", position=Vec2(60.0, 34.0))  # 30 m
     in_lane = [_player("A", team="away", position=Vec2(45.0, 35.0))]
-    for opponents in ([], in_lane):
-        random.seed(20260923)
-        accurate = pass_accuracy_probability(passer, receiver, opponents)
-        misses = sum(pass_aim(passer, receiver, opponents).distance_to(receiver.position) > 1e-9 for _ in range(4000))
-        assert abs(misses / 4000 - (1.0 - accurate)) < 0.025
+    zone = receiver_zone_m(30.0)
+    aims = {}
+    for name, opponents in (("seul", []), ("couloir", in_lane)):
+        flux.seed_streams(11)
+        aims[name] = [pass_aim(passer, receiver, opponents) for _ in range(5000)]
+    assert aims["seul"] == aims["couloir"]
+    inside = sum(abs(a.y - 34.0) < zone and abs(a.x - 60.0) < zone for a in aims["seul"]) / 5000
+    assert abs(inside - pass_accuracy_probability(passer, receiver, [])) < 0.02
+
+
