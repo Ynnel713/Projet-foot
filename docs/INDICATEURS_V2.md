@@ -2312,3 +2312,17 @@ Séries de 100 matchs appariées (PC, `--processus 19`), relevés `.scratch/v2-r
 | Buts par match | 5,83 | 5,72 | 5,87 |
 
 Sortie engagée contre `main` (apparié) : demi-tours − 27,5 points, sorties disputées gagnées + 9,1 points (IC [3,4 ; 14,7]), sorties réussies + 10,5 points (significatifs) ; ballon à l'adversaire − 3,1 points, buts − 0,11, tirs + 0,17 par équipe (bruit). La course vers le point de contact, mesurée ensuite, va dans le mauvais sens sur tous les indicateurs des sorties (bruit) : retirée.
+
+## 103. Gardien : justesse du placement selon Positioning (ticket `v2-realisme/L35c`, 06/12/2026, PC)
+
+Aucun indicateur nouveau : « gardien au tir, Positioning [tranche] : écart à la bissectrice » (section 101) sert ici. Séries de 100 matchs appariées (avant : `L35b-c1-apres-100.json` ; après : `L35c-apres-100.json`).
+
+| Mesure | Écart apparié |
+|---|---|
+| Tirs par équipe (16,43 → 16,95) | + 0,51 (bruit) |
+| Sorties de but par match | + 0,27 (bruit) |
+| Écart à la bissectrice au tir | + 0,07 m (significatif) |
+| Gardien posé au tir | − 1,1 point (bruit) |
+| Buts par match | + 0,35 (bruit) |
+
+Essai A/B (Positioning des seuls gardiens forcé, `L35c-ab-100.json`) : écart à la bissectrice au tir 0,73 m à 25, 0,58 m à 80 (intervalles disjoints). Le changement 3 du `L35` (tireur lisant la place exacte) donnait + 1,9 tir par équipe et + 2,5 sorties de but ; un tireur qui décide sans voir l'erreur les ramène dans le bruit.

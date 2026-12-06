@@ -1,0 +1,7 @@
+﻿0 e8aa41cee9b40de5 0
+1 4eadb3ac6b5c2479 3
+2 3d3065e6ec0aad5b 0
+0 e8aa41cee9b40de5 0
+1 4eadb3ac6b5c2479 3
+2 3d3065e6ec0aad5b 0
+déterministe

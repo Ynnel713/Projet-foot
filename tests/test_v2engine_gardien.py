@@ -483,3 +483,71 @@ def test_a_shooter_arms_when_in_range_and_not_moving_away_from_goal() -> None:
     assert gardien.shooter_arms(keeper, shooter)
     assert not gardien.shooter_arms(keeper, replace(shooter, velocity=Vec2(3.0, 0.0)))
     assert not gardien.shooter_arms(keeper, replace(shooter, team="home"))
+
+
+# --- Justesse du placement selon Positioning (ticket v2-realisme/L35c) -----------------------------------------------
+def test_the_mean_placement_error_follows_positioning_and_is_none_without_ratings() -> None:
+    curve = {note: gardien.positioning_error_m(player("G", "home", 5.0, 34.0, "GK", Positioning=note))
+             for note in (11, 55, 60, 99)}
+    assert curve == pytest.approx({11: 0.95, 55: 0.55, 60: 0.5, 99: 0.15})
+    assert gardien.positioning_error_m(_keeper()) == 0.0  # sans notes : aucune erreur
+    assert gardien.positioning_error_m(player("G", "home", 5.0, 34.0, "GK", Decisions=70)) == 0.0  # sans la colonne
+
+
+def _misplacement(note: int, draws: int = 200) -> float:
+    """Écart moyen (m) de la place visée en état `placement` à la place sans erreur, sur `draws` scènes (ballon loin)."""
+    seed_scene(20261206)
+    keeper = player("G", "home", 5.0, 34.0, "GK", Positioning=note)
+    gaps = []
+    for _ in range(draws):
+        ball = BallState(position=Vec2(60.0, 34.0), velocity=Vec2(0.0, 0.0))
+        out = cerveau.think(keeper, ball, [keeper, player("A", "away", 95.0, 34.0, "BU")], 1.0, {})
+        assert out.reason.startswith("placement")
+        gaps.append(out.target.distance_to(gardien.placement(keeper, ball.position)))
+    return sum(gaps) / len(gaps)
+
+
+def test_ab_a_keeper_rated_99_strays_less_from_his_place_than_one_rated_11() -> None:
+    high, middle, low = _misplacement(99), _misplacement(60), _misplacement(11)
+    assert high < middle < low
+    assert high == pytest.approx(0.15, abs=0.05) and low == pytest.approx(0.95, abs=0.15)  # moyenne de l'uniforme 0-2x
+
+
+def test_the_error_is_redrawn_after_three_seconds_but_kept_while_the_shooter_arms() -> None:
+    seed_scene(7)
+    keeper = player("G", "home", 4.0, 34.0, "GK", Positioning=11)
+    store: dict = {}
+    first = gardien.placement_error(keeper, None, 0.0, store)
+    assert gardien.placement_error(keeper, None, gardien.KEEPER_ERROR_REDRAW_S - 0.1, store) == first
+    shooter = player("A", "away", 18.0, 30.0, "BU")
+    assert gardien.placement_error(keeper, shooter, gardien.KEEPER_ERROR_REDRAW_S + 5.0, store) == first  # il arme
+    assert gardien.placement_error(keeper, None, gardien.KEEPER_ERROR_REDRAW_S + 5.0, store) != first
+
+
+def test_the_misplaced_place_stays_in_the_penalty_area() -> None:
+    for team, goal in (("home", GOAL_HOME), ("away", GOAL_AWAY)):
+        for raw in (goal + Vec2(0.0, 30.0), goal + Vec2(0.0, -30.0), Vec2(goal.x - 3.0, 34.0), Vec2(goal.x + 3.0, 34.0),
+                    Vec2(50.0, 34.0)):
+            kept = gardien.in_area(team, raw)
+            assert abs(kept.y - goal.y) <= PENALTY_AREA_WIDTH_M / 2.0 + 1e-9
+            assert 0.0 <= abs(kept.x - goal.x) <= PENALTY_AREA_DEPTH_M + 1e-9
+
+
+def test_the_shooter_reads_the_keeper_at_his_place_without_the_error_and_the_misplacement_is_recorded() -> None:
+    seed_scene(11)
+    keeper = player("G", "home", 5.0, 34.0, "GK", Positioning=11)
+    ball = BallState(position=Vec2(60.0, 34.0), velocity=Vec2(0.0, 0.0))
+    out = cerveau.think(keeper, ball, [keeper, player("A", "away", 95.0, 34.0, "BU")], 1.0, {})
+    error = ball.keeper_misplaced["G"]
+    ideal = gardien.placement(keeper, ball.position)
+    assert (out.target - error).distance_to(ideal) < 1e-9
+    standing = replace(keeper, position=out.target)  # arrivé à sa place erronée
+    read = gardien.as_read_by_shooter(standing, ball.keeper_misplaced)
+    assert read.position.distance_to(ideal) < 1e-9 and standing.position.distance_to(ideal) > 0.0
+    assert gardien.as_read_by_shooter(standing, {}) is standing and gardien.as_read_by_shooter(None, {}) is None
+    # hors placement (face-à-face), l'erreur n'est plus lue
+    attacker = player("A", "away", 16.0, 34.0, "BU")
+    ball = BallState(position=attacker.position, velocity=Vec2(0.0, 0.0), holder="A")
+    ball.keeper_misplaced["G"] = Vec2(0.5, 0.0)  # erreur lue au tick précédent, en placement
+    out = cerveau.think(keeper, ball, [keeper, attacker], 1.0, {})
+    assert out.reason.startswith("face-à-face") and "G" not in ball.keeper_misplaced

@@ -11,7 +11,7 @@ une sortie qu'il ne devrait pas disputer ; les notes de l'arrêt sont lues dans 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 
@@ -21,6 +21,7 @@ from v2engine.ball_state import BallState
 from v2engine.condition import effective_rating
 from v2engine.defense import arrival_time_s
 from v2engine.flux import CAPRICE
+from v2engine.flux import PLACEMENT as FLUX_PLACEMENT
 from v2engine.geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2
 from v2engine.movement import PlayerState
 from v2engine.shooting import ONE_ON_ONE_RANGE_M, one_on_one
@@ -129,6 +130,19 @@ APPROACH_SHARE = 0.7
 SET_RANGE_M = 25.0
 SET_RADIUS_M = 1.5
 SET_INTENSITY = FACE_CREEP_INTENSITY
+
+# Justesse du placement selon Positioning (ticket v2-realisme/L35c, reprise du changement 3 du lot L35 ; constantes du
+# L35, médiane des 50 gardiens notés de la base, validées par délégation du propriétaire du 03/12/2026) : erreur moyenne
+# `KEEPER_ERROR_AT_REFERENCE_M` à la note `KEEPER_ERROR_REFERENCE_NOTE`, − `KEEPER_ERROR_SLOPE_M` par point, bornée
+# (11 / 55 / 99 : 0,95 / 0,55 / 0,15 m) ; distance uniforme de 0 au double, direction au hasard, gardée
+# `KEEPER_ERROR_REDRAW_S` et tant que le porteur adverse arme (`shooter_arms`), place toujours dans la surface. Sans
+# notes : aucune erreur. Le tireur décide sans la voir (`as_read_by_shooter`) : il lit la place du gardien, pas un
+# écart de moins d'un mètre ; la frappe, elle, se joue sur sa vraie place.
+KEEPER_ERROR_REFERENCE_NOTE = 60.0
+KEEPER_ERROR_AT_REFERENCE_M = 0.5
+KEEPER_ERROR_SLOPE_M = 0.01
+KEEPER_ERROR_BOUNDS_M = (0.15, 0.95)
+KEEPER_ERROR_REDRAW_S = 3.0
 
 GARDIEN = "gardien"
 
@@ -410,3 +424,46 @@ def sets_for_the_shot(player: PlayerState, holder: PlayerState | None, target: V
     """Se poser (ticket 03n) : vrai si un porteur adverse arme (`shooter_arms`) et que le gardien est à `SET_RADIUS_M` ou
     moins de sa place `target` : il n'y va plus qu'à petits pas."""
     return shooter_arms(player, holder) and player.position.distance_to(target) <= SET_RADIUS_M
+
+
+def positioning_error_m(keeper: PlayerState) -> float:
+    """Erreur moyenne de placement du gardien (ticket L35c, Positioning) : 0,5 m à 60, − 0,01 m par point, bornée
+    0,15-0,95 m ; 0 sans notes ou sans cette colonne (effectif synthétique, scènes), comme `rushing_out`."""
+    if not keeper.attributes or "Positioning" not in keeper.attributes:
+        return 0.0
+    note = float(effective_rating(keeper, "Positioning"))
+    return _clamp(KEEPER_ERROR_AT_REFERENCE_M - KEEPER_ERROR_SLOPE_M * (note - KEEPER_ERROR_REFERENCE_NOTE),
+                  KEEPER_ERROR_BOUNDS_M)
+
+
+def placement_error(keeper: PlayerState, holder: PlayerState | None, now_s: float,
+                    store: dict[str, tuple[Vec2, float]]) -> Vec2:
+    """Erreur de placement du moment (ticket L35c) : tirée toutes les `KEEPER_ERROR_REDRAW_S`, gardée tant que le porteur
+    adverse arme (`shooter_arms`) ; `store` : gardien -> (erreur, prochain tirage), état du match (`BallState`)."""
+    error, next_s = store.get(keeper.name, (None, 0.0))
+    if error is None or (now_s >= next_s and not shooter_arms(keeper, holder)):
+        mean = positioning_error_m(keeper)
+        angle = FLUX_PLACEMENT.uniform(0.0, 2.0 * math.pi) if mean > 0.0 else 0.0
+        distance = FLUX_PLACEMENT.uniform(0.0, 2.0 * mean) if mean > 0.0 else 0.0
+        error = Vec2(math.cos(angle) * distance, math.sin(angle) * distance)
+        store[keeper.name] = (error, now_s + KEEPER_ERROR_REDRAW_S)
+    return error
+
+
+def in_area(team: str, point: Vec2) -> Vec2:
+    """`point` ramené dans la surface de réparation du gardien de `team` (ticket L35c : erreur de placement bornée)."""
+    goal = own_goal(team)
+    inward = 1.0 if goal.x < PITCH_LENGTH_M / 2.0 else -1.0
+    depth = min(max((point.x - goal.x) * inward, 0.0), PENALTY_AREA_DEPTH_M)
+    side = min(max(point.y - goal.y, -PENALTY_AREA_WIDTH_M / 2.0), PENALTY_AREA_WIDTH_M / 2.0)
+    return Vec2(goal.x + inward * depth, goal.y + side)
+
+
+def as_read_by_shooter(keeper: PlayerState | None, misplaced: dict[str, Vec2]) -> PlayerState | None:
+    """Le gardien tel que le porteur le lit pour décider (ticket L35c) : à sa place sans son erreur de placement
+    (`misplaced`, erreur appliquée au tick en état `placement`) ; il ne voit pas un écart de moins d'un mètre. Hors
+    placement, ou sans erreur : le vrai gardien. La résolution de la frappe garde sa vraie place."""
+    if keeper is None or keeper.name not in misplaced:
+        return keeper
+    error = misplaced[keeper.name]
+    return replace(keeper, position=keeper.position - error)

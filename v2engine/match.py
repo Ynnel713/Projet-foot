@@ -56,7 +56,7 @@ from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minu
 from v2engine.roles import style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
-from v2engine import freinage, hauteur, portee
+from v2engine import freinage, gardien, hauteur, portee
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
@@ -808,6 +808,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         opponent_team = "away" if holder.team == "home" else "home"
         goal = _OPPONENT_GOAL[holder.team]
         keeper = _goalkeeper(opponent_team, players)
+        # ticket L35c : il décide en lisant le gardien à sa place, sans son erreur de placement ; la frappe se joue sur la vraie
+        read_keeper = gardien.as_read_by_shooter(keeper, ball.keeper_misplaced)
         rivals = [p for p in players if p.team != holder.team]
         pending, ball.pending = ball.pending, None
         if pending is not None and pending[0] == holder.name and now_s <= pending[2] + DECISION_INTERVAL_S:
@@ -833,7 +835,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                 if memory is not None else None
             if ball.felt is None or ball.felt[0] != holder.name:
                 ball.felt = (holder.name, {})
-            action = choose_action(holder, players, goal, keeper, (modes or {}).get(holder.team), planned,
+            action = choose_action(holder, players, goal, read_keeper, (modes or {}).get(holder.team), planned,
                                    ball.felt[1], False, seen, one_touch=True)
             if action.kind == "pass" and getattr(action, "one_touch", False):
                 ball.plan = None
@@ -860,7 +862,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         # coureurs de surface qui arrivent (ticket v2-realisme/43g) : transmis seulement s'il y en a (sans eux, même appel
         # qu'avant, que les scènes de test remplacent par des fonctions sans ce mot-clé)
         runners = reception_spots(holder.team, ball, players)
-        action = choose_action(holder, players, goal, keeper, (modes or {}).get(holder.team), planned,  # ticket 11
+        action = choose_action(holder, players, goal, read_keeper, (modes or {}).get(holder.team), planned,  # ticket 11
                                ball.felt[1], set_piece, seen_opponents, False,
                                builds_up(holder),  # zone de construction : relance longue envisagée (15a)
                                build_up_pressed(holder, players),  # sous pressing : troisième homme (15b1)
@@ -1227,7 +1229,8 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         # 01/12/2026) : plus d'amorti de la tête ; seul sous le ballon, l'amorti devient « laisser descendre » (il ne le
         # touche pas, il le contrôlera plus bas, à la poitrine) ; disputé, gestes de la tête seulement
         headed = airborne and band == portee.TETE and player.poste != "GK"
-        gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=not challenged) \
+        gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=not challenged,
+                                 misplaced=ball.keeper_misplaced) \
             if headed else None
         if headed and gesture is None:
             ball.let_drop.add(player.name)
@@ -1315,7 +1318,8 @@ _HEADER_GESTURE = {"pass": TETE_REMISE, "shot": TETE_TIR, "clearance": TETE_DEGA
 
 
 def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float, modes: dict[str, str] | None,
-                   memory: PerceptionMemory | None, ball_velocity: Vec2, cushion: bool = True):
+                   memory: PerceptionMemory | None, ball_velocity: Vec2, cushion: bool = True,
+                   misplaced: dict[str, Vec2] | None = None):
     """Geste choisi au contact de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : options jugées en une
     touche par son double aux notes du geste neutres (`decision.header_twin`, provisoire), sur les adversaires qu'il
     perçoit (08d) ; rend l'action si elle se joue de la tête (tir, passe de première, dégagement), `None` pour
@@ -1327,7 +1331,8 @@ def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float
     rivals = [p for p in players if p.team != player.team]
     seen = memory.perceived_opponents(player, rivals, now_s, keeper.name if keeper else None) \
         if memory is not None else None
-    action = choose_action(twin, players, _OPPONENT_GOAL[player.team], keeper, (modes or {}).get(player.team), None,
+    read_keeper = gardien.as_read_by_shooter(keeper, misplaced or {})  # ticket L35c, comme le porteur
+    action = choose_action(twin, players, _OPPONENT_GOAL[player.team], read_keeper, (modes or {}).get(player.team), None,
                            {}, False, seen, one_touch=True, header=True, ball_velocity=ball_velocity,
                            **({} if cushion else {"cushion": False}))  # sans amorti : seulement si disputé (43i)
     return action if header_gesture(action) else None

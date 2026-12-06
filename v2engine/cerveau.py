@@ -550,6 +550,7 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
     générale correspondante (porteur, receveur visé, passe lue, ballon libre). Il ne presse plus et ne vient plus en soutien."""
     # ticket 03d : la passe de son équipe en vol n'est pas un ballon libre pour lui (son receveur va la prendre)
     own_pass = ball.receiver is not None and ball.last_pass_team == player.team
+    ball.keeper_misplaced.pop(player.name, None)  # ticket L35c : erreur de placement lue seulement en état `placement`
     # ticket 03k : un tir en vol (qui entre ou à côté) ne peut pas être pris, le gardien garde sa place pour l'arrêt
     reach = ball.holder is None and not own_pass and not ball.shot_in_flight \
         and (seen.ball_distance < CHASE_RADIUS_M or nearest_of_team(player, ball, players))
@@ -600,6 +601,12 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
         if anchor is not None and course is None:
             why = "passe vers un receveur en position de tir : il prend déjà la bissectrice du point de réception"
         place = gardien.placement(player, ball.position if anchor is None else anchor, line)
+        # ticket L35c : justesse selon Positioning, erreur gardée tant que le porteur arme, place dans la surface
+        error = gardien.placement_error(player, seen.holder, minute * 60.0, ball.keeper_errors)
+        if error.length() > 0.0:
+            misplaced = gardien.in_area(player.team, place + error)
+            ball.keeper_misplaced[player.name] = misplaced - place
+            place = misplaced
         intensity = 1.0
         if gardien.sets_for_the_shot(player, seen.holder, place):
             intensity = gardien.SET_INTENSITY

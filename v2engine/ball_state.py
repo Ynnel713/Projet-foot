@@ -95,6 +95,10 @@ class BallState:
     # Sortie engagée (ticket v2-realisme/L35b) : gardiens sortis sur le ballon libre en cours (course accordée) ; retirés
     # quand ils y renoncent ou que le ballon n'est plus libre à leur portée.
     keeper_rushes: set[str] = field(default_factory=set)
+    # Justesse du placement (ticket v2-realisme/L35c, Positioning) : gardien -> (erreur, prochain tirage) ; et l'erreur
+    # appliquée à sa place visée en état `placement` au tick courant, que le porteur ne lit pas (`gardien.as_read_by_shooter`).
+    keeper_errors: dict[str, tuple[Vec2, float]] = field(default_factory=dict)
+    keeper_misplaced: dict[str, Vec2] = field(default_factory=dict)
     # Tir qui finira au fond (tirage déjà fait au départ) : équipe du tireur tant que le ballon est en route vers le but.
     # Le but ne compte qu'à l'arrivée du ballon sur la ligne, jamais au départ du tir.
     shot_for: str | None = None
