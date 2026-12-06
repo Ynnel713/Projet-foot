@@ -115,6 +115,9 @@ LATERAL_SIDE = {"LB": -1.0, "AG": -1.0, "RB": 1.0, "AD": 1.0}
 # visé au plus 2,0 s après le gardien.
 KEEPER_ZONES_M = (BALL_DISTANCE_M[0], FACE_RANGE_M, BALL_DISTANCE_M[1])
 DISPUTED_WINDOW_S = 2.0
+KEEPER_POSITIONING_BANDS = ((50.0, "[0 ; 50["), (65.0, "[50 ; 65["), (math.inf, "[65 ; +["))  # lot L35 (03n), mesure
+ANGLED_SHOT_M = 8.0  # lot L35 (03n) : tir « excentré » à 8 m ou plus de l'axe du but (seuil de mesure, pas une constante produit)
+WRONG_FOOT_MPS = 1.0  # lot L35 (03n) : gardien « à contre-pied » si son élan l'éloigne du ballon à plus de 1 m/s (seuil de mesure)
 TIGHT_WINDOW_S = 1.0  # sortie « très disputée » : l'adversaire arrive au plus 1,0 s après lui (la fenêtre de 2,0 s en couvre 95 %)
 LEAD_CAP_S = 10.0  # avance du gardien sur l'adversaire, plafonnée (aucun adversaire de champ : infinie)
 # Saut de cible (ticket v2-realisme/03h, seuils proposés, acceptés d'office) : changement de point visé de plus de 1,0 m entre
@@ -789,11 +792,20 @@ class Collector:
         offset = keeper.position - shooter.position
         off_line = abs(offset.x * direction.y - offset.y * direction.x)  # distance du gardien à la droite bissectrice
         self.stats["gardien au tir : écart à la bissectrice (m)"].add(off_line)
+        if keeper.attributes and "Positioning" in keeper.attributes:  # lot L35 (03n) : justesse selon sa note
+            note = effective_rating(keeper, "Positioning")
+            band = next(label for limit, label in KEEPER_POSITIONING_BANDS if note < limit)
+            self.stats[f"gardien au tir, Positioning {band} : écart à la bissectrice (m)"].add(off_line)
         self.stats["gardien au tir : écart à la bissectrice sous le seuil (part)"].add(
             1.0 if off_line <= BISECTOR_TOLERANCE_M else 0.0)
         self.stats["gardien au tir : écart au point visé (m)"].add(
             keeper.position.distance_to(bisector_point(keeper, shooter.position)))
-        if face_to_face(keeper, shooter, opponents):  # ticket v2-realisme/03e : tir en face-à-face, gardien à cet instant
+        one_on_one = face_to_face(keeper, shooter, opponents)
+        if aim is not None and not one_on_one:  # lot L35 (03n) : appuis du gardien en placement au départ du tir
+            moving = keeper.velocity.length()
+            self.stats["gardien au tir, en placement : vitesse (m/s)"].add(moving)
+            self.stats["gardien au tir, en placement : posé (part)"].add(1.0 if moving < FACE_STOPPED_MPS else 0.0)
+        if one_on_one:  # ticket v2-realisme/03e : tir en face-à-face, gardien à cet instant
             speed = keeper.velocity.length()
             self.count["face-à-face : tirs"] += 1
             self.stats["face-à-face : chance du tir"].add(shot_probability(shooter, goal, keeper, opponents))
@@ -1555,6 +1567,12 @@ class Collector:
             speed = getattr(event, "keeper_speed_mps", None)  # tracée depuis le 05c (réserve A4 du 05h)
             if speed is None:
                 speed = freinage.speed_after(SHOT_SPEED_MPS, keeper_s)
+            # lot L35 (03n) : tirs depuis un côté (angle fermé) contre tirs dans l'axe, et contre-pieds (élan du gardien)
+            side = "excentré" if abs(event.y - PITCH_WIDTH_M / 2.0) >= ANGLED_SHOT_M else "axe"
+            self.stats[f"tirs cadrés jugés, {side} : buts (part)"].add(1.0 if event.outcome == "but" else 0.0)
+            toward = getattr(event, "keeper_toward_mps", None)
+            if toward is not None:
+                self.stats["tirs cadrés jugés : gardien à contre-pied (part)"].add(1.0 if toward < -WRONG_FOOT_MPS else 0.0)
             for kind, value, bands in (("distance", distance, SAVE_DISTANCE_BANDS), ("vitesse", speed, SAVE_SPEED_BANDS)):
                 band = next(label for limit, label in bands if value < limit)
                 self.count[f"tirs cadrés jugés, {kind} {band}"] += 1

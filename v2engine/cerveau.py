@@ -584,10 +584,21 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
         if course is not None:  # ballon libre à sa portée, mais il ne sort pas : trop loin de son but, ou l'adversaire arrive avant
             if course.point.distance_to(gardien.own_goal(player.team)) > gardien.rush_max_from_goal_m(gardien.rushing_out(player)):
                 why = "le ballon est trop loin de son but, il garde sa place"
+            elif course.cut is not None:  # ticket v2-realisme/03m : un adversaire coupe la trajectoire avant lui
+                why = (f"l'adversaire coupe la trajectoire avant lui ({course.cut.rival_s:.1f} s contre "
+                       f"{course.cut.keeper_s:.1f} s), il garde sa place")
             else:
                 why = f"l'adversaire arrive avant lui ({course.rival_s:.1f} s contre {course.keeper_s:.1f} s), il garde sa place"
-        return Intention(GARDIEN, "se replacer", gardien.placement(player, ball.position, line),
-                         reason=f"{PLACEMENT} : {why}", situation=situation)
+        # ticket v2-realisme/03n (lot L35) : passe d'approche lue, puis appuis posés quand le porteur arme
+        anchor = None if ball.shot_in_flight else gardien.approach_anchor(player, ball, players)
+        if anchor is not None and course is None:
+            why = "passe vers un receveur en position de tir : il prend déjà la bissectrice du point de réception"
+        place = gardien.placement(player, ball.position if anchor is None else anchor, line)
+        intensity = 1.0
+        if gardien.sets_for_the_shot(player, seen.holder, place):
+            intensity = gardien.SET_INTENSITY
+            why += ", sur ses appuis : le porteur arme"
+        return Intention(GARDIEN, "se replacer", place, intensity, reason=f"{PLACEMENT} : {why}", situation=situation)
     moved = decide(player, inner, ball, seen, players, minute, runs, situation, bloc, defense, transition)
     if state == SORTIE:  # la décision est fondée sur les temps d'arrivée, tracée
         moved = replace(moved, reason=f"{moved.reason} (il arrive en {course.keeper_s:.1f} s, l'adversaire en "

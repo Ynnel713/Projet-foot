@@ -46,7 +46,9 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L32`](../.scratch/v2-collectif/issues/L32-puissance-de-frappe-et-course-du-tireur.md) | Puissance de frappe et course du tireur | `C/35a`, `C/34c` | 3 h 40 | `L30` |
 | [`L33`](../.scratch/v2-collectif/issues/L33-hauteur-visee-poteaux-et-barre.md) | Hauteur visée, poteaux et barre | `C/35d`, `C/35c` | 3 h 40 | — |
 | [`L34`](../.scratch/v2-realisme/issues/L34-tir-au-dessus-et-ballon-devie.md) | Tir au-dessus et ballon dévié | `R/05f`, `R/05i` | 3 h 40 | — |
-| [`L35`](../.scratch/v2-realisme/issues/L35-gardien-ballon-libre-et-placement-fin.md) | Gardien : ballon libre et placement fin | `R/03m`, `R/03n` | 3 h 35 | — |
+| [`L35`](../.scratch/v2-realisme/issues/L35-gardien-ballon-libre-et-placement-fin.md) | Gardien : ballon libre et placement fin | `R/03m`, `R/03n` | 3 h 35 | — (livré (06/12/2026), validé expert + QC (réserves A1, A2 acceptées) : `03m` course jugée au point de contact et fenêtre des sorties inattendues au contact ; `03n` angle fermé, passe d'approche, appuis posés ; justesse selon Positioning et marge au contact mesurées puis retirées, reportées aux `L35c` et `L35b` ; section 101 de `INDICATEURS_V2.md`) |
+| [`L35b`](../.scratch/v2-realisme/issues/L35b-gardien-sortie-engagee-et-point-de-contact.md) | Gardien : sortie engagée et course vers le point de contact | suite du `L35` | 2 h | `L35` |
+| [`L35c`](../.scratch/v2-realisme/issues/L35c-gardien-justesse-du-placement-selon-positioning.md) | Gardien : justesse du placement selon Positioning, réglée avec la lecture du tireur | suite du `L35` | 2 h 20 | `L35` |
 | [`L36`](../.scratch/v2-realisme/issues/L36-gardien-contre-pied-et-tir-masque.md) | Gardien : contre-pied et tir masqué | `R/03l`, `R/05k` | 3 h 55 | `L25`, `L29`, `L34` |
 | [`L37`](../.scratch/v2-attributs-restants/issues/L37-gardien-portee-du-plongeon-et-garde-fous.md) | Gardien : portée du plongeon et garde-fous | `AR/03d`, `R/32` | 3 h 20 | — |
 | [`L38`](../.scratch/v2-realisme/issues/L38-erreur-d-execution-continue-de-la-passe.md) | Erreur d'exécution continue de la passe | `R/23a` | 3 h 30 | — |

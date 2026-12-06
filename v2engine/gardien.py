@@ -15,7 +15,8 @@ from dataclasses import dataclass
 
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 
-from v2engine.anticipation import loose_ball_target
+from v2engine import freinage
+from v2engine.anticipation import loose_ball_target, receiving_point
 from v2engine.ball_state import BallState
 from v2engine.condition import effective_rating
 from v2engine.defense import arrival_time_s
@@ -101,6 +102,26 @@ FACE_SET_DISTANCE_M = 16.0
 FACE_CREEP_INTENSITY = 0.12
 FACE_STOPPED_MPS = 1.5
 
+# Placement fin avant la frappe (ticket v2-realisme/03n, lot L35 ; chiffres réels non trouvés : seul repère, la consigne
+# d'entraîneur « ne jamais se faire battre au premier poteau », sans mesure publique de suivi ; ordres de grandeur proposés
+# par Claude et validés par délégation du propriétaire du 03/12/2026, lancement du 06/12/2026).
+# - Angle fermé : ballon à `NEAR_POST_RANGE_M` ou moins de son but, hors de l'axe des poteaux, le gardien se décale vers
+#   le premier poteau, de 0 (ballon dans l'axe d'un poteau) à `NEAR_POST_SHIFT_M` (ballon à `NEAR_POST_FULL_M` ou plus de
+#   l'axe du but), sans quitter sa surface : un demi-mètre ferme le premier poteau sans ouvrir grand le second.
+# - Passe d'approche : passe adverse en cours vers un receveur dont le point de réception est à `APPROACH_RANGE_M` ou
+#   moins de son but : il prend déjà la bissectrice du point situé à `APPROACH_SHARE` du chemin ballon-réception.
+# - Se poser : porteur adverse de champ à `SET_RANGE_M` ou moins de son but, qui ne s'en éloigne pas (il arme) ; le
+#   gardien à `SET_RADIUS_M` ou moins de sa place ne fait plus que de petits pas (`SET_INTENSITY`, celle du face-à-face),
+#   sur ses appuis au départ du tir ; loin de sa place, il y court et garde son élan (03f, contre-pied possible).
+NEAR_POST_RANGE_M = 30.0  # = `shooting.SHOOTING_RANGE_M`
+NEAR_POST_SHIFT_M = 0.5
+NEAR_POST_FULL_M = 16.0
+APPROACH_RANGE_M = 25.0  # = `ONE_ON_ONE_RANGE_M` (portée de tir du face-à-face)
+APPROACH_SHARE = 0.7
+SET_RANGE_M = 25.0
+SET_RADIUS_M = 1.5
+SET_INTENSITY = FACE_CREEP_INTENSITY
+
 GARDIEN = "gardien"
 
 
@@ -146,11 +167,13 @@ def whim_probability(note: float = ECCENTRICITY_REFERENCE_NOTE) -> float:
 
 def whim_window(player: PlayerState, course: "Race") -> bool:
     """Vrai si le ballon libre que la course `course` refuse au gardien `player` reste jouable pour un coup de tête : il
-    n'arrive pas plus de `WHIM_LATE_S` après l'adversaire, à moins de `WHIM_EXTRA_M` au-delà de sa distance maximale."""
+    n'arrive pas plus de `WHIM_LATE_S` après l'adversaire, à moins de `WHIM_EXTRA_M` au-delà de sa distance maximale.
+    Ticket 03m (lot L35) : jugé aussi au point de contact de chacun (`Race.contact_lead_s`), un 50/50 sur la trajectoire."""
     if course.rush:
         return False
     reach_m = rush_max_from_goal_m(rushing_out(player)) + WHIM_EXTRA_M
-    return course.keeper_s <= course.rival_s + WHIM_LATE_S and course.point.distance_to(own_goal(player.team)) <= reach_m
+    return (course.keeper_s <= course.rival_s + WHIM_LATE_S and course.contact_lead_s >= -WHIM_LATE_S
+            and course.point.distance_to(own_goal(player.team)) <= reach_m)
 
 
 def whim(player: PlayerState, course: "Race", ball: BallState) -> bool:
@@ -205,23 +228,71 @@ def state(player: PlayerState, ball: BallState, is_receiver: bool, has_read: boo
 @dataclass(frozen=True)
 class Race:
     """Course au ballon libre : `rush` vaut vrai si le gardien sort ; temps d'arrivée du gardien et de l'adversaire de champ
-    le plus rapide (`inf` s'il n'y en a pas) au point visé `point`."""
+    le plus rapide (`inf` s'il n'y en a pas) au point visé `point` (lecture du ticket 03d, gardée pour la trace et le banc).
+    `cut` (ticket v2-realisme/03m, lot L35) : l'adversaire qui toucherait le ballon avant le gardien (ou sans lui laisser
+    sa marge), chacun jugé à son propre point de contact (`contact`) ; `None` sinon. `contact_lead_s` : avance du gardien
+    au contact sur le premier adversaire de champ (s, négative s'il touche le ballon après lui ; `inf` si personne ou si
+    le ballon n'est ni gagnable ni dans la fenêtre d'une sortie inattendue), lue par `whim_window`."""
     rush: bool
     keeper_s: float
     rival_s: float
     point: Vec2
+    cut: "Cut | None" = None
+    contact_lead_s: float = math.inf
+
+
+@dataclass(frozen=True)
+class Cut:
+    """Interception de l'adversaire sur la trajectoire (ticket 03m) : son point de contact `point`, l'instant où il y touche
+    le ballon `rival_s`, et l'instant où le gardien toucherait le ballon à son propre point de contact `keeper_s`."""
+    point: Vec2
+    rival_s: float
+    keeper_s: float
+
+
+_CONTACT_STEP_S = 0.1  # pas d'échantillonnage de la trajectoire, celui de `anticipation.meeting_point` (pas une constante produit)
+
+
+def contact(player: PlayerState, ball: BallState) -> tuple[Vec2, float]:
+    """Point où `player` toucherait le premier le ballon libre `ball` (ticket 03m) : le premier point de sa trajectoire réelle
+    (freinée) qu'il atteint à temps (`defense.arrival_time_s`, montée en vitesse comprise), et l'instant où le ballon y
+    passe ; s'il n'en atteint aucun en route, le point d'arrêt et son temps d'arrivée."""
+    horizon = freinage.time_to_slow(ball.velocity.length(), 0.0)
+    t = 0.0
+    while t < horizon:
+        point = freinage.position_after(ball.position, ball.velocity, t)
+        if arrival_time_s(player, point) <= t:
+            return point, t
+        t += _CONTACT_STEP_S
+    stop = freinage.stop_position(ball.position, ball.velocity)
+    return stop, arrival_time_s(player, stop)
 
 
 def race(player: PlayerState, ball: BallState, players: list[PlayerState]) -> Race:
     """Course du gardien `player` sur le ballon libre `ball` contre les adversaires de champ de `players` ; marge et
-    distance maximale selon son Rushing Out (ticket 03b3a)."""
+    distance maximale selon son Rushing Out (ticket 03b3a). Ticket 03m : la course de 03d (temps au point visé par le
+    gardien) ne suffit plus ; chacun est aussi jugé là où il toucherait le ballon (`contact`) : un ballon en mouvement est
+    souvent pris plus tôt, sur sa trajectoire, par l'attaquant qui vient à sa rencontre. Le gardien ne sort que s'il le
+    touche avant tout adversaire de champ, avec sa marge. Cette règle retire des sorties, n'en ajoute aucune."""
     point = loose_ball_target(player, ball.position, ball.velocity)
     keeper_s = arrival_time_s(player, point)
-    rival_s = min((arrival_time_s(p, point) for p in players if p.team != player.team and p.poste != "GK"),
-                  default=math.inf)
+    rivals = [p for p in players if p.team != player.team and p.poste != "GK"]
+    rival_s = min((arrival_time_s(p, point) for p in rivals), default=math.inf)
     note = rushing_out(player)  # ticket 03b3a : le libéro sort avec moins d'avance, et plus loin
+    margin = rush_margin_s(note)
     close_enough = point.distance_to(own_goal(player.team)) <= rush_max_from_goal_m(note)
-    return Race(close_enough and keeper_s + rush_margin_s(note) <= rival_s, keeper_s, rival_s, point)
+    rush = close_enough and keeper_s + margin <= rival_s
+    cut, lead = None, math.inf
+    playable = point.distance_to(own_goal(player.team)) <= rush_max_from_goal_m(note) + WHIM_EXTRA_M
+    if keeper_s <= rival_s + WHIM_LATE_S and playable:  # course accordée par 03d, ou sortie inattendue possible
+        mine = contact(player, ball)[1]  # ticket 03m : un adversaire touche-t-il le ballon avant lui, sur la trajectoire ?
+        for rival in rivals:
+            where, when = contact(rival, ball)
+            lead = min(lead, when - mine)
+            if rush and mine + margin > when and (cut is None or when < cut.rival_s):
+                cut = Cut(where, when, mine)
+        rush = rush and cut is None
+    return Race(rush, keeper_s, rival_s, point, cut, lead)
 
 
 def own_goal(team: str) -> Vec2:
@@ -276,7 +347,53 @@ def bisector_point(player: PlayerState, ball: Vec2, line_m: float | None = None,
     return Vec2(goal.x + inward * depth_now, goal.y + side)
 
 
+def near_post_shift_m(ball: Vec2, goal: Vec2) -> float:
+    """Décalage latéral (m, signé : vers le côté du ballon, donc vers le premier poteau) du gardien sur un angle fermé
+    (ticket 03n) : nul au-delà de `NEAR_POST_RANGE_M` ou ballon dans l'axe d'un poteau, `NEAR_POST_SHIFT_M` à
+    `NEAR_POST_FULL_M` ou plus de l'axe du but, linéaire entre les deux."""
+    lateral = ball.y - goal.y
+    if ball.distance_to(goal) > NEAR_POST_RANGE_M:
+        return 0.0
+    half = GOAL_WIDTH_M / 2.0
+    share = _clamp((abs(lateral) - half) / (NEAR_POST_FULL_M - half), (0.0, 1.0))
+    return math.copysign(NEAR_POST_SHIFT_M * share, lateral)
+
+
 def placement(player: PlayerState, ball: Vec2, line_m: float | None = None) -> Vec2:
     """Place visée en état `placement` (tickets v2-realisme/03b et 03c) : le point de la bissectrice ballon-poteaux, à la
-    profondeur que demandent la distance du ballon et la hauteur de la ligne défensive `line_m` (sans elle : 03b)."""
-    return bisector_point(player, ball, line_m)
+    profondeur que demandent la distance du ballon et la hauteur de la ligne défensive `line_m` (sans elle : 03b) ;
+    décalé vers le premier poteau sur un angle fermé (ticket 03n, `near_post_shift_m`), dans sa surface."""
+    point = bisector_point(player, ball, line_m)
+    goal = own_goal(player.team)
+    side = point.y - goal.y + near_post_shift_m(ball, goal)
+    return Vec2(point.x, goal.y + min(max(side, -PENALTY_AREA_WIDTH_M / 2.0), PENALTY_AREA_WIDTH_M / 2.0))
+
+
+def approach_anchor(player: PlayerState, ball: BallState, players: list[PlayerState]) -> Vec2 | None:
+    """Passe d'approche (ticket 03n) : sur une passe adverse en cours vers un receveur dont le point de réception
+    (`anticipation.receiving_point`) est à `APPROACH_RANGE_M` ou moins du but du gardien, le point du chemin
+    ballon-réception (à `APPROACH_SHARE`) dont il prend déjà la bissectrice ; `None` sinon (il suit le ballon)."""
+    if ball.holder is not None or ball.receiver is None or ball.last_pass_team in (None, player.team):
+        return None
+    receiver = next((p for p in players if p.name == ball.receiver), None)
+    if receiver is None or receiver.team == player.team:
+        return None
+    reception = receiving_point(receiver, ball)
+    if reception.distance_to(own_goal(player.team)) > APPROACH_RANGE_M:
+        return None
+    return ball.position + (reception - ball.position) * APPROACH_SHARE
+
+
+def shooter_arms(player: PlayerState, holder: PlayerState | None) -> bool:
+    """Vrai si `holder` est un porteur adverse de champ qui arme face au gardien `player` (ticket 03n) : à `SET_RANGE_M`
+    ou moins de son but, sans s'en éloigner."""
+    if holder is None or holder.team == player.team or holder.poste == "GK":
+        return False
+    to_goal = own_goal(player.team) - holder.position
+    return to_goal.length() <= SET_RANGE_M and holder.velocity.x * to_goal.x + holder.velocity.y * to_goal.y >= 0.0
+
+
+def sets_for_the_shot(player: PlayerState, holder: PlayerState | None, target: Vec2) -> bool:
+    """Se poser (ticket 03n) : vrai si un porteur adverse arme (`shooter_arms`) et que le gardien est à `SET_RADIUS_M` ou
+    moins de sa place `target` : il n'y va plus qu'à petits pas."""
+    return shooter_arms(player, holder) and player.position.distance_to(target) <= SET_RADIUS_M

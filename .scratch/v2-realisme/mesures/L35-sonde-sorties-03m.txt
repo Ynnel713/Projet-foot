@@ -1,0 +1,8 @@
+﻿160 sorties
+accordées 135 Counter({'adversaire': 60, 'gardien': 30, 'mort': 29, 'partenaire': 15, 'rien': 1}) buts 15 s : 16
+inattendues 25 Counter({'adversaire': 15, 'mort': 5, 'partenaire': 3, 'gardien': 2}) buts 15 s : 3
+avance au contact [0.0 ; 0.5[ 28 Counter({'adversaire': 21, 'mort': 4, 'partenaire': 3})
+avance au contact [0.5 ; 1.0[ 54 Counter({'adversaire': 24, 'mort': 18, 'partenaire': 6, 'gardien': 5, 'rien': 1})
+avance au contact [1.0 ; 2.0[ 41 Counter({'gardien': 18, 'adversaire': 12, 'mort': 7, 'partenaire': 4})
+avance au contact [2.0 ; inf[ 12 Counter({'gardien': 7, 'adversaire': 3, 'partenaire': 2})
+ballon en l'air au départ (z > 0,5 m) 27 Counter({'adversaire': 9, 'partenaire': 6, 'gardien': 6, 'mort': 5, 'rien': 1})

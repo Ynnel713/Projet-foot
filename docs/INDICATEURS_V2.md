@@ -2276,3 +2276,21 @@ Série (100 matchs, graines 0 à 99 ; ± : demi-largeur de l'intervalle à 95 % 
 Matchs sans équipe touchée (44) identiques au bit près. Placement (30 demi-matchs) : latéraux des équipes touchées 46,1 → 42,7 m de leur but sans ballon (ligne de cinq), 53,7 → 53,7 m avec ballon (hauteur bornée par la ligne du bloc).
 
 **Essai retiré (ailiers intérieurs par défaut en défense à trois)** : buts + 0,52 ± 0,36, équipes touchées + 0,95 ± 0,57 but marqué pour − 0,02 encaissé, xG neutre + 0,10 ± 0,23 (bruit) mais xG après frappe + 0,50 ± 0,39 : le gain venait de l'exécution des frappes, pas du lieu de tir (fichiers `-apres-100.json`, `-scores-*.json`).
+
+## 101. Gardien : course au contact et placement fin (lot `v2-realisme/L35`, tickets `03m` et `03n`, 06/12/2026, PC)
+
+Indicateurs ajoutés au banc (`scripts/v2_indicators.py`, lecture seule) : « gardien au tir, en placement : vitesse (m/s) » et « posé (part) » (sous 1,5 m/s, hors face-à-face) ; « tirs cadrés jugés, excentré / axe : buts (part) » (tir à 8 m ou plus de l'axe du but : seuil de mesure) ; « tirs cadrés jugés : gardien à contre-pied (part) » (élan qui l'éloigne du ballon à plus de 1 m/s) ; « gardien au tir, Positioning [tranche] : écart à la bissectrice (m) » (pour le `L35c`).
+
+Séries de 100 matchs appariées (PC, `--processus 19`), relevés `.scratch/v2-realisme/mesures/L35-*-100.json` :
+
+| Mesure | `main` | `03m` | `03n` | Lot livré |
+|---|---|---|---|---|
+| Sorties du gardien par match | 4,66 | 4,14 | 4,08 | 3,99 |
+| Sorties disputées gagnées (part) | 11,5 % | 13,0 % | 17,2 % | 16,8 % |
+| Ballon à 3 s à l'adversaire après une sortie (part) | 16,8 % | 19,0 % | 18,5 % | 17,6 % |
+| Tir adverse dans les 5 s après une sortie (part) | 18,4 % | 18,3 % | 15,2 % | 16,4 % |
+| Gardien posé au tir, en placement (part) | — | 73,9 % | 82,2 % | 83,1 % |
+| Tirs par équipe | 16,0 | 16,0 | 16,1 | 16,4 |
+| Buts par match | 5,75 | 5,72 | 5,45 | 5,83 |
+
+Lot livré contre `main` (apparié) : sorties − 0,67 par match (significatif), sorties disputées gagnées + 3,9 points (bruit), buts + 0,08, tirs + 0,4 par équipe, passes − 5, sorties de but + 0,45 (bruit). Essais mesurés et retirés : marge de 0,5 s au point de contact (sorties disputées gagnées 14 % → 7 %, demi-tours probables), justesse selon Positioning (tirs + 1,9 par équipe, sorties de but + 2,5 : le tireur lit la place exacte du gardien), reportés aux `L35b` et `L35c`. Sonde des sorties : `.scratch/v2-realisme/mesures/L35-sonde-sorties.py`.

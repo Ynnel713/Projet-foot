@@ -166,6 +166,46 @@ def test_the_rival_goalkeeper_does_not_count_as_a_rival_and_the_race_is_mirrored
     assert gardien.race(away, mirror_ball, [away, player("A", "home", PITCH_LENGTH_M - 35.0, 34.0, "BU")]).rush is False
 
 
+# --- Course jugée sur le point de contact de chacun (ticket v2-realisme/03m, lot L35) ---------------------------------
+def _rolling(rival_x: float):
+    """Ballon qui roule à 6 m/s depuis (10, 34) vers un attaquant arrêté en (`rival_x`, 34) ; gardien en (4, 34)."""
+    keeper = _keeper(x=4.0)
+    return keeper, BallState(position=Vec2(10.0, 34.0), velocity=Vec2(6.0, 0.0)), [keeper, player("A", "away", rival_x, 34.0, "BU")]
+
+
+def test_an_attacker_who_meets_the_rolling_ball_first_keeps_the_keeper_home_although_he_is_nearer_its_aimed_point() -> None:
+    keeper, ball, players = _rolling(38.0)
+    course = gardien.race(keeper, ball, players)
+    assert course.keeper_s + gardien.rush_margin_s() <= course.rival_s  # la course de 03d au point visé la lui donnait
+    assert not course.rush and course.cut is not None
+    assert course.cut.point.x < course.point.x + 10.0 and course.cut.rival_s < course.cut.keeper_s + gardien.rush_margin_s()
+    stays = cerveau.think(keeper, ball, players, 1.0, {})
+    assert stays.reason.startswith("placement") and "coupe la trajectoire avant lui" in stays.reason
+
+
+def test_a_still_ball_gives_the_same_race_as_before_and_no_cut() -> None:
+    keeper, ball, players = _loose_ball(Vec2(25.0, 34.0), rival_x=55.0)
+    course = gardien.race(keeper, ball, players)
+    assert course.rush and course.cut is None
+    assert gardien.contact(keeper, ball) == (ball.position, course.keeper_s)
+
+
+def test_a_ball_rolling_to_the_keeper_with_the_attacker_behind_it_is_still_his() -> None:
+    keeper = _keeper(x=5.0)
+    ball = BallState(position=Vec2(25.0, 34.0), velocity=Vec2(-5.0, 0.0))
+    players = [keeper, player("A", "away", 45.0, 34.0, "BU")]
+    course = gardien.race(keeper, ball, players)
+    assert course.rush and course.cut is None
+
+
+def test_the_contact_point_is_on_the_ball_path_and_reached_in_time() -> None:
+    keeper, ball, players = _rolling(38.0)
+    where, when = gardien.contact(players[1], ball)
+    assert abs(where.y - 34.0) < 1e-9 and 10.0 < where.x < 38.0
+    from v2engine.defense import arrival_time_s
+    assert arrival_time_s(players[1], where) <= when
+
+
 def test_the_keeper_does_not_chase_a_pass_of_his_own_team_but_chases_the_same_ball_when_it_is_loose() -> None:
     keeper, ball, players = _loose_ball(Vec2(20.0, 34.0), rival_x=None, keeper_x=8.0)
     mate = player("D", "home", 30.0, 34.0, "DC")
@@ -356,3 +396,90 @@ def test_the_shot_in_flight_rule_is_mirrored_for_the_away_team() -> None:
     assert cerveau.think(away, ball, [away], 1.0, {}).reason.startswith("sortie")
     ball.shot_wide = True
     assert cerveau.think(away, ball, [away], 1.0, {}).reason.startswith("placement")
+
+
+# --- Placement fin avant la frappe (ticket v2-realisme/03n, lot L35) -------------------------------------------------
+def test_on_a_closed_angle_the_keeper_shifts_toward_the_near_post_without_leaving_the_far_one_wide() -> None:
+    keeper = _keeper()
+    central, wide = Vec2(18.0, 34.0), Vec2(10.0, 34.0 - 20.0)  # dans l'axe ; sur le côté (y < 34 : premier poteau en bas)
+    assert gardien.placement(keeper, central) == gardien.bisector_point(keeper, central)
+    shifted, bisector = gardien.placement(keeper, wide), gardien.bisector_point(keeper, wide)
+    assert shifted.x == bisector.x and bisector.y - shifted.y == pytest.approx(gardien.NEAR_POST_SHIFT_M)
+    mirror = gardien.placement(keeper, Vec2(10.0, 34.0 + 20.0))
+    assert mirror.y - gardien.bisector_point(keeper, Vec2(10.0, 54.0)).y == pytest.approx(gardien.NEAR_POST_SHIFT_M)
+    away = player("G", "away", PITCH_LENGTH_M - 5.0, 34.0, "GK")
+    far_ball = Vec2(PITCH_LENGTH_M - 10.0, 14.0)
+    assert gardien.bisector_point(away, far_ball).y - gardien.placement(away, far_ball).y == pytest.approx(gardien.NEAR_POST_SHIFT_M)
+
+
+def test_the_near_post_shift_grows_with_the_angle_and_vanishes_out_of_shooting_range() -> None:
+    goal = GOAL_HOME
+    shifts = [abs(gardien.near_post_shift_m(Vec2(15.0, 34.0 - lateral), goal)) for lateral in (2.0, 6.0, 10.0, 14.0, 20.0)]
+    assert shifts[0] == 0.0 and shifts == sorted(shifts) and shifts[-1] == gardien.NEAR_POST_SHIFT_M
+    assert gardien.near_post_shift_m(Vec2(gardien.NEAR_POST_RANGE_M + 5.0, 14.0), goal) == 0.0
+
+
+def _approach(reception_x: float):
+    keeper = _keeper()
+    receiver = player("A", "away", reception_x, 40.0, "BU")
+    passer = player("P", "away", 40.0, 20.0, "MC")
+    direction = (receiver.position - passer.position).normalized()
+    ball = BallState(position=Vec2(38.0, 21.0), velocity=direction * 14.0)
+    ball.receiver, ball.last_pass_team = "A", "away"
+    mate = player("D", "home", 37.0, 24.0, "DC")  # plus près du ballon que lui : ce n'est pas son ballon libre
+    return keeper, ball, [keeper, receiver, passer, mate]
+
+
+def test_a_pass_to_a_receiver_in_shooting_position_moves_the_keeper_to_the_reception_bisector_beforehand() -> None:
+    keeper, ball, players = _approach(14.0)
+    anchor = gardien.approach_anchor(keeper, ball, players)
+    assert anchor is not None
+    out = cerveau.think(keeper, ball, players, 1.0, {})
+    assert out.reason.startswith("placement") and "point de réception" in out.reason
+    assert out.target == gardien.placement(keeper, anchor) != gardien.placement(keeper, ball.position)
+    assert out.target.y > gardien.placement(keeper, ball.position).y  # il glisse déjà vers le côté du receveur
+
+
+def test_a_pass_far_from_goal_or_of_his_own_team_is_not_anticipated() -> None:
+    keeper, ball, players = _approach(45.0)  # réception à plus de 25 m du but
+    assert gardien.approach_anchor(keeper, ball, players) is None
+    keeper, ball, players = _approach(14.0)
+    ball.last_pass_team = "home"
+    assert gardien.approach_anchor(keeper, ball, players) is None
+
+
+def test_the_keeper_sets_his_feet_when_a_shooter_arms_near_his_place_and_runs_when_far_from_it() -> None:
+    shooter = player("A", "away", 18.0, 30.0, "BU")
+    near = player("G", "home", 4.0, 33.0, "GK")
+    ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="A")
+    place = gardien.placement(near, ball.position)
+    set_keeper = replace(near, position=place + Vec2(0.5, 0.5))
+    screen = player("D", "home", 11.0, 31.5, "DC")  # un défenseur sur la ligne de tir : pas de face-à-face
+    out = cerveau.think(set_keeper, ball, [set_keeper, shooter, screen], 1.0, {})
+    assert out.intensity == gardien.SET_INTENSITY and "sur ses appuis" in out.reason
+    far_keeper = replace(near, position=Vec2(1.0, 40.0))
+    assert cerveau.think(far_keeper, ball, [far_keeper, shooter, screen], 1.0, {}).intensity == 1.0
+    leaving = replace(shooter, velocity=Vec2(4.0, 0.0))  # il s'éloigne du but : il n'arme pas
+    assert not gardien.sets_for_the_shot(set_keeper, leaving, place)
+    remote = replace(shooter, position=Vec2(gardien.SET_RANGE_M + 5.0, 34.0))
+    assert not gardien.sets_for_the_shot(set_keeper, remote, place)
+
+
+def test_an_unexpected_rush_is_no_gamble_when_the_attacker_meets_the_rolling_ball_well_before_him() -> None:
+    keeper = _keeper(x=4.0)
+    ball = BallState(position=Vec2(10.0, 34.0), velocity=Vec2(7.0, 0.0))
+    players = [keeper, player("A", "away", 30.0, 34.0, "BU")]
+    course = gardien.race(keeper, ball, players)
+    assert not course.rush and course.keeper_s <= course.rival_s + gardien.WHIM_LATE_S  # un 50/50 au point visé (03b3b)
+    assert course.contact_lead_s < -gardien.WHIM_LATE_S and not gardien.whim_window(keeper, course)  # perdu au contact
+    keeper, still, players = _loose_ball(Vec2(25.0, 34.0), rival_x=45.0)  # ballon arrêté : la fenêtre de 03b3b est inchangée
+    course = gardien.race(keeper, still, players)
+    assert course.contact_lead_s == pytest.approx(course.rival_s - course.keeper_s)
+
+
+def test_a_shooter_arms_when_in_range_and_not_moving_away_from_goal() -> None:
+    keeper = player("G", "home", 5.0, 34.0, "GK")
+    shooter = player("A", "away", 18.0, 30.0, "BU")
+    assert gardien.shooter_arms(keeper, shooter)
+    assert not gardien.shooter_arms(keeper, replace(shooter, velocity=Vec2(3.0, 0.0)))
+    assert not gardien.shooter_arms(keeper, replace(shooter, team="home"))
