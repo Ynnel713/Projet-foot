@@ -73,12 +73,12 @@ def test_a_long_goal_kick_flies_and_its_accuracy_follows_kicking(monkeypatch) ->
     from v2engine.ball_state import BallState
     from v2engine.restart import Restart
     seen = []
-    original = match.pass_velocity
+    original = match.pass_launch  # remises par `pass_launch` depuis le lot v2-realisme/L38a (point tiré)
 
-    def spy(passer, target, opponents=(), backheel=False, one_touch=False, lofted=False):
+    def spy(passer, target, opponents=(), backheel=False, one_touch=False, lofted=False, cross=False):
         seen.append(lofted)
-        return original(passer, target, opponents, backheel, one_touch, lofted)
-    monkeypatch.setattr(match, "pass_velocity", spy)
+        return original(passer, target, opponents, backheel, one_touch, lofted, cross=cross)
+    monkeypatch.setattr(match, "pass_launch", spy)
     keeper, mate = _keeper(80), player("A", "home", 55.0, 34.0, "BU")
     ball = BallState(position=keeper.position, velocity=Vec2(0.0, 0.0))
     ball.restart = Restart(GOAL_KICK, "home", keeper.position, keeper.name, 0.0, 0.0)

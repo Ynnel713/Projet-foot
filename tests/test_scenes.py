@@ -21,7 +21,10 @@ def _scene(players: list) -> Scene:
 
 
 def test_identical_profiles_replay_the_same_sequence() -> None:
-    a, b = ab(_players(), _scene, 10.0, 7, lambda s: s.log, "Decisions", 70)
+    # Profils vraiment identiques : Decisions 70 posé sur tous avant le A/B (sans cela, les cinq joueurs sans la note
+    # valent 60 en A et 70 en B ; l'écart apparaît dès qu'une de leurs décisions compte, lot v2-realisme/L38a).
+    players = with_attribute(_players(), "Decisions", 70)
+    a, b = ab(players, _scene, 10.0, 7, lambda s: s.log, "Decisions", 70)
     assert len(a) == 100
     assert a == b
 

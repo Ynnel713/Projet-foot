@@ -1,0 +1,57 @@
+49129 passes résolues ; gardées 0.852 ; précision ancien modèle 0.898 ; nouvelle (analytique, code) 0.840
+  au sol : 48640 passes, gardées 0.857, ancien 0.899, nouveau 0.844
+  en l'air : 489 passes, gardées 0.405, ancien 0.825, nouveau 0.446
+
+1. zone du receveur (sol, hors talonnade) : c, part dans la zone, gardées dans / hors zone, erreur
+  c = 0.0 : dans 0.336, gardées 0.886 / 0.842, erreur 5916.4
+  c = 0.2 : dans 0.465, gardées 0.880 / 0.836, erreur 5914.6
+  c = 0.4 : dans 0.585, gardées 0.875 / 0.832, erreur 5916.0
+  c = 0.6 : dans 0.688, gardées 0.872 / 0.824, erreur 5914.3
+  c = 0.8 : dans 0.769, gardées 0.869 / 0.816, erreur 5913.2
+  c = 1.0 : dans 0.836, gardées 0.866 / 0.810, erreur 5916.7
+  c = 1.2 : dans 0.882, gardées 0.863 / 0.808, erreur 5922.1
+  c = 1.4 : dans 0.917, gardées 0.862 / 0.803, erreur 5924.7
+  c = 1.6 : dans 0.943, gardées 0.861 / 0.795, erreur 5926.2
+  c = 1.8 : dans 0.961, gardées 0.860 / 0.788, erreur 5928.2
+  c = 2.0 : dans 0.974, gardées 0.859 / 0.774, erreur 5928.5
+  c = 2.2 : dans 0.983, gardées 0.858 / 0.764, erreur 5930.1
+  c = 2.4 : dans 0.989, gardées 0.858 / 0.780, erreur 5934.2
+  c = 2.6 : dans 0.992, gardées 0.858 / 0.764, erreur 5934.2
+  c = 2.8 : dans 0.995, gardées 0.857 / 0.739, erreur 5934.0
+  c = 3.0 : dans 0.997, gardées 0.857 / 0.722, erreur 5934.4
+  c = 3.2 : dans 0.998, gardées 0.857 / 0.717, erreur 5935.4
+  c = 3.4 : dans 0.998, gardées 0.857 / 0.685, erreur 5935.3
+  c = 3.6 : dans 0.999, gardées 0.857 / 0.739, erreur 5936.8
+  c = 3.8 : dans 0.999, gardées 0.857 / 0.704, erreur 5936.9
+  c = 4.0 : dans 1.000, gardées 0.857 / 0.786, erreur 5937.4
+  c retenu : 0.8
+  part gardée selon l'écart (max travers / longueur, en m) et le trajet :
+  écart [0;0.5[ m : trajet [0;0.6[ : 0.94 (n=1415) | trajet [0.6;1.2[ : 0.90 (n=2453) | trajet [1.2;99[ : 0.87 (n=2743)
+  écart [0.5;1[ m : trajet [0;0.6[ : 0.92 (n=365) | trajet [0.6;1.2[ : 0.89 (n=2992) | trajet [1.2;99[ : 0.87 (n=6313)
+  écart [1;1.5[ m : trajet [0;0.6[ : 0.86 (n=49) | trajet [0.6;1.2[ : 0.87 (n=1591) | trajet [1.2;99[ : 0.86 (n=6957)
+  écart [1.5;2[ m : trajet [0;0.6[ : 1.00 (n=5) | trajet [0.6;1.2[ : 0.84 (n=620) | trajet [1.2;99[ : 0.85 (n=5978)
+  écart [2;3[ m : trajet [0;0.6[ : 1.00 (n=1) | trajet [0.6;1.2[ : 0.83 (n=356) | trajet [1.2;99[ : 0.84 (n=8222)
+  écart [3;4[ m : trajet [0;0.6[ : 0.00 (n=0) | trajet [0.6;1.2[ : 0.82 (n=61) | trajet [1.2;99[ : 0.82 (n=4204)
+  écart [4;6[ m : trajet [0;0.6[ : 0.00 (n=0) | trajet [0.6;1.2[ : 1.00 (n=5) | trajet [1.2;99[ : 0.81 (n=3094)
+  écart [6;99[ m : trajet [0;0.6[ : 0.00 (n=0) | trajet [0.6;1.2[ : 0.00 (n=0) | trajet [1.2;99[ : 0.77 (n=963)
+
+2. niveau des écarts (k multiplie les deux écarts-types)
+  tout : précision ancienne 0.898, k = 0.74
+  au sol : précision ancienne 0.899, k = 0.75
+  en l'air : précision ancienne 0.825, k = 0.44
+
+  par tranche de note (sol, k = 0.75) : ancien / nouveau / gardées
+  note [0;40[ : 0.619 / 0.719 / 0.808 (n=323)
+  note [40;55[ : 0.792 / 0.817 / 0.817 (n=3227)
+  note [55;65[ : 0.882 / 0.865 / 0.837 (n=13680)
+  note [65;75[ : 0.907 / 0.901 / 0.866 (n=17874)
+  note [75;100[ : 0.938 / 0.955 / 0.874 (n=13536)
+  par distance (sol) : ancien / nouveau / gardées
+  distance [0;10[ m : 0.946 / 0.982 / 0.884 (n=12469)
+  distance [10;20[ m : 0.922 / 0.902 / 0.861 (n=22397)
+  distance [20;30[ m : 0.846 / 0.828 / 0.834 (n=11570)
+  distance [30;45[ m : 0.689 / 0.770 / 0.778 (n=2161)
+  distance [45;200[ m : 0.336 / 0.716 / 0.767 (n=43)
+  receveur marqué (sol) : ancien / nouveau / gardées
+  marqué False : 0.900 / 0.898 / 0.860 (n=47112)
+  marqué True : 0.863 / 0.938 / 0.761 (n=1528)

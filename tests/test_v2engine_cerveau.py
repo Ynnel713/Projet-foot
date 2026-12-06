@@ -166,10 +166,9 @@ def test_perception_alone_decides_whether_the_best_option_is_taken(monkeypatch) 
 
 def test_execution_alone_decides_the_quality_of_the_pass(monkeypatch) -> None:
     passer, target = _p("P", x=40, attributes={"Passing": 60}), _p("T", x=60)
-    monkeypatch.setattr("v2engine.flux.PASSE.random", lambda: 0.0)  # passe précise
-    monkeypatch.setattr("v2engine.flux.PASSE.uniform", lambda a, b: a)
+    monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, sigma: -sigma)  # écart d'exécution : courte (L38a)
     slow = pass_velocity(passer, target, [])
-    monkeypatch.setattr("v2engine.flux.PASSE.uniform", lambda a, b: b)
+    monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, sigma: sigma)  # longue
     fast = pass_velocity(passer, target, [])
     assert fast.length() > slow.length()  # même intention, même choix : seul le dosage (exécution) change
 

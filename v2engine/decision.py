@@ -93,7 +93,7 @@ SHOT_FREE_CONE_DEG = 60.0
 # conversion hors surface 7,6 % (réel 4,2 %). Règle gardée (constante réglable).
 LONG_SHOT_MARGIN = 0.0
 # Talonnade (même ticket) : vers un coéquipier dans le dos (hors du cône de la passe) à `BACKHEEL_MAX_M` au plus, la
-# passe part sans rotation, plus difficile (`possession.BACKHEEL_DIFFICULTY`, Technique). Flair règle la chance qu'il
+# passe part sans rotation, moins précise (`possession.BACKHEEL_ERROR_FACTOR`, Technique). Flair règle la chance qu'il
 # y pense à cette décision (docs/CARTE_ATTRIBUTS_V2.md : tendance à tenter l'inattendu) ; la valeur de l'option tranche
 # ensuite. Courbe commune : baseline, amplitude, min, max (99 -> 0,12, 55 -> 0,06, 11 -> 0,005). Fréquence visée : 1 à 4
 # talonnades par match (ordre de grandeur, borne haute StatsBomb : 5,2 passes « Other » par match) ; premier essai à
@@ -103,7 +103,7 @@ _BACKHEEL_IDEA = (0.06, 0.06, 0.005, 0.2)
 # réception d'une passe au sol qui lui est destinée, le receveur pense à jouer de première selon la moyenne de First
 # Touch et Technique (linéaire ; proposé à 11 -> 8 %, 55 -> 22 %, 99 -> 40 %, niveau calé ensuite comme validé, x 1,75 :
 # 5,2 % puis 9,1 % des passes décidées sur 6 matchs), et plus souvent sous pression (x 1,5 au contact :
-# faute de temps pour contrôler ; la précision baisse, elle, par `possession.pass_difficulty`). Il décide alors tout de
+# faute de temps pour contrôler ; la précision baisse, elle, par `possession.pass_error_sigmas`). Il décide alors tout de
 # suite (Decisions, `choose_action`) ; si son choix est une passe sans rotation (07e), elle part de première, sinon il
 # contrôle comme avant. Réel : 7,4 à 9,3 % des passes au pied du jeu courant partent au moment de la réception (calcul
 # du 13/11/2026 sur les données ouvertes StatsBomb, 45 matchs : Ligue 1 et Premier League 2015-16, Bundesliga 2023-24 ;
@@ -173,8 +173,8 @@ LAUNCH_BLOCK_PROBABILITY = 0.9
 # `CROSS_ZONE_DEPTH_M` derniers mètres, hors de la largeur de la surface (plus de `PENALTY_AREA_WIDTH_M` / 2 de l'axe),
 # envisage un centre vers chaque coéquipier de champ dans la surface adverse (hors-jeu évident exclu) : passe en l'air
 # (vol du ticket v2-hauteur-ballon/02a1), que personne ne coupe en vol, dont Crossing règle la précision et le dosage à la
-# place de Passing (`possession.pass_accuracy_probability`, `dosage_quality`), avec la difficulté au mètre des passes en
-# l'air (`possession.LONG_BALL_DIFFICULTY_PER_M`) ; la retombée se joue au premier qui l'atteint (atteinte en hauteur,
+# place de Passing (`possession.pass_accuracy_probability`, `dosage_quality`), avec la loi d'écart commune des passes
+# (`possession.pass_error_sigmas`, lot v2-realisme/L38a) ; la retombée se joue au premier qui l'atteint (atteinte en hauteur,
 # ticket v2-hauteur-ballon/03a) ; le porteur l'estime gagnée avec `LONG_BALL_WON`, comme une relance longue, jusqu'au duel
 # aérien (`v2-realisme/15b`). Repères réels (cités de mémoire, à confirmer) : 20 à 25 % de centres réussis, 15 à 20
 # centres par équipe et par match. Centres variés (tendu, en retrait) : ticket 11.

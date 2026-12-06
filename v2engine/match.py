@@ -667,7 +667,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
         return
     aerial = is_aerial(r.kind, taker, target)
     # sortie de but ou coup franc du gardien joué long : un long ballon en l'air, Kicking (ticket v2-attributs-restants/03c1)
-    ball.velocity = pass_velocity(taker, target, opponents, lofted=aerial and taker.poste == "GK")
+    ball.velocity, aim = pass_launch(taker, target, opponents, lofted=aerial and taker.poste == "GK")
     ball.pass_from, ball.rebound, ball.shot_wide = taker.position, False, False
     ball.last_toucher = ball.released_by = taker.name
     ball.hands_release = None
@@ -677,7 +677,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
     _clear_offside(ball)
     if aerial:  # ballon en l'air : touchable sous le plafond de chaque joueur (03a)
         ball.readers = {}
-        _launch_aerial(ball, taker.position.distance_to(target.position))
+        _launch_aerial(ball, taker.position.distance_to(aim))  # retombe sur le point tiré (lot v2-realisme/L38a)
         ball.set_piece_cross = r.kind == CORNER and in_penalty_area(taker.team, target.position)  # 15a1
         _select_aerial(ball, players, taker, target.name, r.kind)  # qui attaque le ballon (ticket v2-realisme/15a2)
     else:
@@ -1061,9 +1061,9 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         opponents = [p for p in players if p.team != holder.team]
         if lofted:  # vol aérien (ticket v2-collectif/29) : touchable seulement sous le seuil « aérien » (02a1)
             ball.readers = {}
-            # centre (ticket v2-attributs-restants/01) : il retombe sur le point visé, où Crossing l'a placé ; relance
-            # longue : vers son receveur, comme avant (report fusion-sur-main/03)
-            _launch_aerial(ball, holder.position.distance_to(aim if cross else action.target.position))
+            # centre (ticket v2-attributs-restants/01) et relance longue : il retombe sur le point tiré, où l'écart
+            # d'exécution l'a placé (lot v2-realisme/L38a ; la relance longue visait son receveur auparavant)
+            _launch_aerial(ball, holder.position.distance_to(aim))
             # centre dans la surface : coup franc lobé (15a1) ou centre du jeu (réserve A1 du fusion-sur-main/03, décision du
             # propriétaire « Corriger au ticket 04 ») : le receveur visé garde sa tête
             ball.set_piece_cross = (set_piece or cross) and in_penalty_area(holder.team, aimed.position)

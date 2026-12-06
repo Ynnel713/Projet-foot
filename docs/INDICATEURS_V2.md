@@ -2354,3 +2354,18 @@ Indicateurs nouveaux (`scripts/v2_indicators.py`, lignes « garde-fous » du rap
 | Buts par tir cadré ; arrêts relâchés ; buts sur second ballon par match | 44,7 % ; 2,0 % ; 0,08 |
 
 Détente (Agility, vitesse du plongeon) : effet global nul sur 100 matchs appariés (buts − 0,02, bruit ; `L37-comparaison.txt`), les gardiens de Ligue 1 étant proches de la référence (65) ; chance de but estimée d'un tireur seul dans la surface 24,7 % face à Agility 25, 21,3 % face à 85 (`L37-grille-agility.txt`).
+
+## 106. Passe : loi d'écart continue (lot `v2-realisme/L38a`, ticket `23a`, 06/12/2026, PC)
+
+Le tirage tout ou rien de la passe (précise ou ratée, avec une erreur uniforme de dosage) devient un écart continu au point visé : angle et longueur tirés selon la note de l'exécution et la pression ; la chance évaluée lit la même loi (part dans la zone du receveur). Série appariée de 100 matchs, avant `L37-garde-fous-100.json` (même moteur que `main`), après `L38a-apres-100.json`, comparaison `L38a-comparaison.txt` :
+
+| Indicateur | Avant | Après |
+|---|---|---|
+| Passes réussies (part) | 84,1 % | 84,9 % |
+| Passes longues réussies (part) | 58,7 % | 66,0 % |
+| Passes par match ; de première | 1 293 ; 176 | 1 346 ; 198 |
+| Chance évaluée / non perdue (toutes les passes) | 86,1 / 86,3 % | 86,0 / 87,2 % |
+| Longs ballons du gardien gardés, en jeu | 44,1 % | 36,4 % |
+| Buts par match | 5,44 | 5,41 |
+
+Critère du lot tenu (passes réussies à ± 3 points : + 0,8). Passes longues mieux réussies (+ 7,3 points) : la distance n'ajoute plus de difficulté au-delà de l'écart angulaire ; la chance évaluée sous-estime désormais la passe non perdue d'environ 1,2 point (tables de coupe et passe ratée non perdue provisoires) : les deux sont repris au `L38b` (remesure des tables, calibration par tranche). Longs ballons moins nombreux et moins gardés (réserve A3 de l'expert) : relances longues − 1,3 par match, longs ballons du gardien gardés en jeu 44,1 → 36,4 % (bruit à 100 matchs, ± 10 points), part des longs ballons du défenseur sous pressing 45,5 → 31,4 % ; ils retombent désormais sur le point tiré et non sur le receveur, et la précision en l'air baisse (k = 0,44 aurait gardé l'ancien niveau en l'air, 0,75 retenu) ; valeurs plausibles (35 à 45 % de longs ballons du gardien gardés), réexaminées au `L38b`. Jeu de première + 21 passes par match (réserve A2 : la pénalité divise l'écart et pèse peu à courte distance), à suivre au `L38b` ou au `36a`.

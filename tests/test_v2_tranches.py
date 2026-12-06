@@ -169,9 +169,11 @@ def _distance(minute: float, stamina: int, energy: float = 1.0) -> tuple[float, 
     scene = _scene(minute, stamina, energy)
     seed_scene(19)
     start = scene.get("A").position
-    # 2 s balle au pied (ticket v2-realisme/12d) : après sa passe, il court à l'intensité de son nouveau rôle, que la
-    # scène ne compare pas ; la mesure ne porte que sur la conduite.
-    run(scene, 2.0)
+    # 1,5 s balle au pied (ticket v2-realisme/12d) : après sa passe, il court à l'intensité de son nouveau rôle, que la
+    # scène ne compare pas ; la mesure ne porte que sur la conduite. 2 s jusqu'au lot v2-realisme/L38a : la passe à B
+    # (30 m, libre) n'est plus pénalisée par la distance et A la joue à 1,6 s ; B ne peut pas s'écarter davantage (ligne
+    # de touche), la mesure est donc raccourcie (4,48 m frais contre 3,14 m fatigué, PC).
+    run(scene, 1.5)
     assert scene.ball.holder == "A"
     fresh = _scene(minute, stamina, energy)  # passe lue sur la scène de départ : seule la minute diffère entre A et B
     chance = pass_success_probability(fresh.get("A"), fresh.get("B"), [fresh.get("G")])

@@ -183,9 +183,11 @@ def test_known_gap_the_block_reads_no_defender_rating() -> None:
     assert len(blocks) == 1
 
 
-def test_known_gap_pass_dosage_and_miss_size_are_all_or_nothing() -> None:
-    # Dosage de 0 (dans les pieds) à 1 (dans la course) ; ampleur d'une passe ratée indépendante de la note
-    # (`possession._MISS_SHARE`). Renvoyé à `v2-realisme/23a` (erreur d'exécution continue).
-    assert possession.dosage_quality(_p("A", "home", 50, 34, 11)) == 0.0
-    assert possession.dosage_quality(_p("A", "home", 50, 34, 99)) == 1.0
-    assert possession._MISS_SHARE == (0.25, 0.50)  # ticket v2-realisme/18h (10 à 25 % auparavant)
+def test_pass_error_size_follows_the_note() -> None:
+    # Écart connu levé par le lot v2-realisme/L38a (ticket 23a) : la passe ratée de 25 à 50 % de sa longueur, quelle que
+    # soit la note (`_MISS_SHARE`), a laissé place à une loi d'écart continue, plus large quand la note baisse. Le dosage
+    # (0 dans les pieds, 1 dans la course) reste la lecture du jeu, pas une erreur d'exécution.
+    receiver = _p("R", "home", 70, 34)
+    sigmas = [possession.pass_error_sigmas(_p("A", "home", 50, 34, note), receiver, []) for note in (11, 55, 99)]
+    assert sigmas[0][0] > sigmas[1][0] > sigmas[2][0] > 0.0 and sigmas[0][1] > sigmas[1][1] > sigmas[2][1] > 0.0
+    assert not hasattr(possession, "_MISS_SHARE")
