@@ -322,6 +322,11 @@ class ShotEvent:
     # ne l'a pas franchie (arrêté, contré, dévissé, penalty).
     line_z_m: float | None = None
     fumbled: bool = False  # arrêt « repoussé » qui était une prise relâchée par le gardien (ticket v2-attributs-restants/03b2)
+    # Lot v2-realisme/L36 : retard (s) avec lequel le gardien a vu le ballon, tir masqué (05k ; 0 sans écran) ; sa
+    # réaction (`KEEPER_REACTIONS` : plongeon, pas, figé, contre-pied ; 03l), pour l'écran. `None` : tir non jugé.
+    screen_delay_s: float | None = None
+    keeper_reaction: str | None = None
+    keeper_read: str | None = None  # parti tôt (03l) : « bon côté » ou « contre-pied » ; None : il a attendu le ballon
 
 
 @dataclass(frozen=True)

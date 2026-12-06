@@ -2326,3 +2326,17 @@ Aucun indicateur nouveau : « gardien au tir, Positioning [tranche] : écart à 
 | Buts par match | + 0,35 (bruit) |
 
 Essai A/B (Positioning des seuls gardiens forcé, `L35c-ab-100.json`) : écart à la bissectrice au tir 0,73 m à 25, 0,58 m à 80 (intervalles disjoints). Le changement 3 du `L35` (tireur lisant la place exacte) donnait + 1,9 tir par équipe et + 2,5 sorties de but ; un tireur qui décide sans voir l'erreur les ramène dans le bruit.
+
+## 104. Gardien : tir masqué et départ anticipé (lot `v2-realisme/L36`, tickets `05k` et `03l`, 06/12/2026, PC)
+
+Indicateurs nouveaux (`scripts/v2_indicators.py`, tirs cadrés jugés par le gardien) : « masqués (part) », « masqués : buts (part) », « non masqués : buts (part) », « masqués : retard du gardien (s) » ; « gardien plongeon / pas / figé / contre-pied (part) » (réaction tracée, `ShotEvent.keeper_reaction`) ; « départ anticipé du gardien (part) » et conversion selon le côté lu (« bon côté », « contre-pied ») ; « buts sur tir cadré jugé : sans plongeon (part) ».
+
+| Mesure | Avant | Après `05k` | Après `03l` |
+|---|---|---|---|
+| Buts par match | 6,07 | 5,30 | 5,46 |
+| Tirs cadrés (part) | 38,4 % | 35,3 % | 35,0 % |
+| Cadrés jugés masqués (part) | 6,8 % | 8,3 % | 9,2 % |
+| Conversion masqués / non masqués | 48,9 / 45,6 % | 60,4 / 40,8 % | 55,1 / 44,1 % |
+| Départ anticipé / contre-pied (part des cadrés jugés) | — | — | 10,7 / 4,0 % |
+
+Séries de 100 matchs appariées (`L36-05k-avant-100.json`, `L36-05k-apres-100.json`, `L36-03l-apres-100.json`). Le tir masqué baisse les buts (− 0,77, significatif) : le tireur tire davantage dans des situations encombrées (part cadrée − 3,3 points, contres + 1,5 point) ; à surveiller.

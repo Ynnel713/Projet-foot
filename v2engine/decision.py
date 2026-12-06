@@ -448,13 +448,13 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     if holder_to_goal <= SHOOTING_RANGE_M:
         # qualité de l'occasion (ticket 28a) : chance de but, contres compris (même loi qu'à la résolution) ; depuis le
         # ticket v2-realisme/18k, un tir non marqué rend le ballon à l'adversaire (`shot_value`)
-        goal_chance, blocked = shot_outcome_shares(holder, goal, keeper, opponents)
+        goal_chance, blocked = shot_outcome_shares(holder, goal, keeper, opponents, mates)  # écrans (ticket 05k)
         turn = rotation_delay_s(holder, goal - holder.position, SHOT_FREE_CONE_DEG)  # ticket 07e
         keep_turn = rotation_keep_probability(holder, gene, turn)
         value = with_rotation(shot_value(holder, mode, goal_chance, blocked, goal), holder, mode, keep_turn)
         seen_value = None
         if seen_opponents is not None:  # même tir, adversaires perçus (08d)
-            seen_chance, seen_blocked = shot_outcome_shares(holder, goal, keeper, seen_opponents)
+            seen_chance, seen_blocked = shot_outcome_shares(holder, goal, keeper, seen_opponents, mates)
             seen_value = with_rotation(shot_value(holder, mode, seen_chance, seen_blocked, goal), holder, mode, keep_turn)
         options.append(Action("shot", value, rotation_s=turn, seen_value=seen_value))
     # suite du receveur (ticket 13) : meilleure passe suivante vers un coéquipier que le porteur voit lui-même ; le

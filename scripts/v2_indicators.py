@@ -34,7 +34,7 @@ from v2engine.offside import offside_line
 from v2engine import couloirs, freinage
 from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_probability, pressure
 from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
-from v2engine.shooting import (base_chance, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
+from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
@@ -1575,6 +1575,25 @@ class Collector:
             toward = getattr(event, "keeper_toward_mps", None)
             if toward is not None:
                 self.stats["tirs cadrés jugés : gardien à contre-pied (part)"].add(1.0 if toward < -WRONG_FOOT_MPS else 0.0)
+            # lot L36 : tirs masqués (05k) et réaction du gardien (03l)
+            delay = getattr(event, "screen_delay_s", None)
+            if delay is not None:
+                goal = 1.0 if event.outcome == "but" else 0.0
+                self.stats["tirs cadrés jugés : masqués (part)"].add(1.0 if delay > 0.0 else 0.0)
+                self.stats["tirs cadrés jugés " + ("masqués" if delay > 0.0 else "non masqués") + " : buts (part)"].add(goal)
+                if delay > 0.0:
+                    self.stats["tirs cadrés jugés masqués : retard du gardien (s)"].add(delay)
+            reaction = getattr(event, "keeper_reaction", None)
+            if reaction is not None:
+                for label in KEEPER_REACTIONS:
+                    self.stats[f"tirs cadrés jugés : gardien {label} (part)"].add(1.0 if reaction == label else 0.0)
+                if event.outcome == "but":
+                    self.stats["buts sur tir cadré jugé : sans plongeon (part)"].add(0.0 if reaction == KEEPER_DIVE else 1.0)
+                read = getattr(event, "keeper_read", None)
+                self.stats["tirs cadrés jugés : départ anticipé du gardien (part)"].add(0.0 if read is None else 1.0)
+                if read is not None:
+                    self.stats[f"tirs cadrés jugés, départ anticipé {read} : buts (part)"].add(
+                        1.0 if event.outcome == "but" else 0.0)
             for kind, value, bands in (("distance", distance, SAVE_DISTANCE_BANDS), ("vitesse", speed, SAVE_SPEED_BANDS)):
                 band = next(label for limit, label in bands if value < limit)
                 self.count[f"tirs cadrés jugés, {kind} {band}"] += 1

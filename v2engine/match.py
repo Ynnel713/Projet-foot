@@ -32,7 +32,7 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
                            after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
                            best_placed_tackler)
-from v2engine.flux import ARBITRAGE, DUEL, PERCEPTION, TIR, seed_streams
+from v2engine.flux import ARBITRAGE, DUEL, LECTURE, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
 from v2engine.attaque_surface import BoxAttacker, reception_spots, select_box_attackers, select_box_guard
@@ -65,9 +65,12 @@ from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M
                               award, exit_point, foul_restart, is_aerial, kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
                                WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
-                               keeper_handling, keeper_profile, keeper_reach_m, keeper_toward_mps, line_height_m, neutral_xg,
-                               occasion_quality, one_on_one, parry_velocity, post_shot_xg, save_outcome, shank_velocity,
-                               shot_error_sigma, shot_probability)
+                               KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
+                               keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_toward_mps,
+                               lean_side_y,
+                               line_height_m, neutral_xg, occasion_quality, one_on_one, parry_velocity, post_shot_xg,
+                               save_outcome, screen_delay_s, screens_between, shank_velocity, shot_error_sigma,
+                               shot_probability)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (AerialChallengeRecord, AerialDuelRecord, AerialRecord, BoxAttackRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
@@ -498,13 +501,22 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     # peut pas toucher, même règle que sans gardien)
     above = hauteur.step_height(ball.z, ball.vz, share * dt).z > portee.player_ceiling_m(keeper)
     rank = flight.rank if shots is not None else -1
+    reaction, standing = flight.keeper_profile or keeper_profile(None, False)
+    # tir masqué (ticket v2-realisme/05k) : il voit le ballon en retard, selon l'angle du tir avec sa ligne au tireur
+    sight, path = at - flight.origin, point - flight.origin  # angle signé du tir avec sa ligne au tireur
+    theta = math.atan2(sight.x * path.y - sight.y * path.x, sight.x * path.x + sight.y * path.y)
+    delay = screen_delay_s(flight.origin, at, flight.screens, theta)
     if rank >= 0:
         shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap,
                               keeper_speed_mps=ball.velocity.length(),  # vitesse au début du pas (réserve A4, 05h)
                               keeper_toward_mps=toward,
-                              post_shot_xg=1.0 if above else post_shot_xg(gap, elapsed, toward))  # ticket 06a
-    profile = flight.keeper_profile or keeper_profile(None, False)
-    if above or gap > keeper_reach_m(elapsed, toward, *profile):
+                              post_shot_xg=1.0 if above else post_shot_xg(gap, elapsed, toward),  # ticket 06a
+                              screen_delay_s=delay,
+                              keeper_read=None if flight.keeper_read is None else
+                              (KEEPER_READ_RIGHT if flight.keeper_read else KEEPER_WRONG_FOOTED),
+                              keeper_reaction=keeper_reaction(elapsed, gap, reaction + delay, standing,
+                                                              flight.keeper_read is False))
+    if above or gap > keeper_reach_m(elapsed, toward, reaction + delay, standing):
         return False
     goal = _OPPONENT_GOAL[flight.team]
     handling = keeper_handling(keeper)
@@ -952,14 +964,15 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         _settle_advantage(ball, fouls)  # un tir réalise l'avantage (loi 12 ; réserve A1 de l'expert, ticket 30)
         _clear_offside(ball)  # la passe signalée est morte : le ballon est tiré
         opponents = [p for p in players if p.team != holder.team]
+        mates = [p for p in players if p.team == holder.team and p.name != holder.name]  # écrans possibles (05k)
         shot_at = holder.position
 
         def record(outcome: str) -> None:  # tir tracé avec son issue (ticket v2-collectif/28b)
             if shots is not None:
                 shots.append(ShotEvent(now_s / 60.0, holder.team, holder.name, shot_at.x, shot_at.y,
-                                       occasion_quality(holder, goal, keeper, opponents), outcome,
+                                       occasion_quality(holder, goal, keeper, opponents, mates), outcome,
                                        _shot_origin(ball, holder, set_piece),
-                                       xg=neutral_xg(holder, goal, keeper, opponents),
+                                       xg=neutral_xg(holder, goal, keeper, opponents, mates),
                                        post_shot_xg=0.0 if outcome == SHANKED else None))
             _log(ball, now_s, TIR_EVENT, holder.team, holder.name, outcome)
         error = draw_shot_error(holder, goal, opponents, keeper)  # côté visé au sort, sans lire le gardien (ticket 05l)
@@ -990,6 +1003,16 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             flight.keeper_from, flight.keeper_velocity = keeper.position, keeper.velocity  # appuis à la frappe (03f)
             # ses notes sur l'arrêt (ticket v2-attributs-restants/03b1) : Reflexes, One on Ones en face-à-face
             flight.keeper_profile = keeper_profile(keeper, one_on_one(holder, goal, opponents))
+            # joueurs qui lui masquent le tir à la frappe (ticket v2-realisme/05k)
+            flight.screens = screens_between(shot_at, keeper.position, [p for p in players
+                                                                        if p.name not in (holder.name, keeper.name)])
+            # départ anticipé (ticket v2-realisme/03l) : sur sa lecture du tireur, il part tôt du côté où il voit partir
+            # le ballon, ou à contre-pied ; élan le long de sa ligne pendant sa réaction (flux `lecture`)
+            go, right = keeper_lean_odds(keeper, shot_at, flight.screens)
+            if go > 0.0 and LECTURE.random() < go:
+                flight.keeper_read = right_side = LECTURE.random() < right
+                side = lean_side_y(shot_at, keeper.position, heading) * (1.0 if right_side else -1.0)
+                flight.keeper_velocity = keeper.velocity + Vec2(0.0, KEEPER_LEAN_MPS * side)
         if shots is not None and (not flight.on_target or keeper is None):  # xG après frappe (06a) : hors cadre 0
             shots[-1] = replace(shots[-1], post_shot_xg=1.0 if flight.on_target else 0.0)
         if flight.on_target and keeper is not None:

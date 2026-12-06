@@ -116,7 +116,8 @@ def situation_danger(team: str, ball: BallState, players: list[PlayerState]) -> 
         if r <= best or point is None:
             continue  # la qualité ne dépasse jamais 1 : il ne peut pas faire mieux
         at = p if point == p.position else replace(p, position=point)  # là où il toucherait le ballon
-        value = r * occasion_quality(at, goal, keeper, opponents)
+        mates = [p for p in players if p.team == team and p.name != at.name]  # écrans possibles (ticket 05k)
+        value = r * occasion_quality(at, goal, keeper, opponents, mates)
         if value > best:
             best, who = value, at
     return best, who

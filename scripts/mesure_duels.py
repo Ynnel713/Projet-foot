@@ -108,9 +108,9 @@ class DuelProbe:
                 self.lost_alone += 1
             return taker, velocity
 
-        def occasion_quality(holder, goal, keeper, opponents):
+        def occasion_quality(holder, goal, keeper, opponents, mates=()):  # coéquipiers : écrans (lot L36, 05k)
             self.in_shot = True  # appelée une fois par tir tracé, juste avant `_shot_origin` (`match._execute`)
-            return saved["occasion_quality"](holder, goal, keeper, opponents)
+            return saved["occasion_quality"](holder, goal, keeper, opponents, mates)
 
         def shot_origin(ball, shooter, set_piece):
             origin = saved["_shot_origin"](ball, shooter, set_piece)

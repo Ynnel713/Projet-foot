@@ -13,7 +13,8 @@ passe (contrôle, précision et dosage) ; tir (déclenchement, contre, arrêt, d
 (erreur de Positioning, appel en profondeur) ; défense (rôles défensifs, suivi, compensation, défenseur d'équilibre) ;
 arbitrage (gravité d'une faute, tirage au sort du coup d'envoi) ; regard (déclenchement des scans, ticket v2-realisme/08c) ;
 caprice (sortie inattendue du gardien, Eccentricity, ticket v2-attributs-restants/03b3b : un flux à part pour qu'un tirage
-sans effet ne décale aucun autre flux, et qu'un match sans sortie inattendue reste identique). Plus aucun tirage du moteur dans le module `random`
+sans effet ne décale aucun autre flux, et qu'un match sans sortie inattendue reste identique) ; lecture (départ anticipé
+du gardien sur un tir, lot v2-realisme/L36, ticket 03l : flux à part pour la même raison). Plus aucun tirage du moteur dans le module `random`
 hors la base du match (test de garde : `tests/test_v2engine_flux.py`).
 
 Les objets ne sont jamais remplacés (`seed_streams` les ressème) : `from v2engine.flux import PERCEPTION` reste
@@ -35,8 +36,10 @@ DEFENSE = random.Random()
 ARBITRAGE = random.Random()
 REGARD = random.Random()
 CAPRICE = random.Random()
+LECTURE = random.Random()
 STREAMS = {"perception": PERCEPTION, "decision": DECISION, "duel": DUEL, "passe": PASSE, "tir": TIR,
-           "placement": PLACEMENT, "defense": DEFENSE, "arbitrage": ARBITRAGE, "regard": REGARD, "caprice": CAPRICE}
+           "placement": PLACEMENT, "defense": DEFENSE, "arbitrage": ARBITRAGE, "regard": REGARD, "caprice": CAPRICE,
+           "lecture": LECTURE}
 
 
 def stream_seed(base: int, name: str) -> int:
