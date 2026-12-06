@@ -1,5 +1,6 @@
 import { memo } from "react";
 import ClubBadge from "../team/ClubBadge";
+import { styleTooltip } from "../../utils/playerStyle";
 import { BENCH_TEXT_OPACITY, DENSITIES, EDGE_PX, HEADER_GAP_PX, POSTE_PX, lineupSubtitle } from "../../utils/lineupCards";
 
 // Composition d'une équipe en cartes (ticket v2-ecran-match/10a) : en-tête (écusson, club, formation · entraîneur),
@@ -9,6 +10,8 @@ import { BENCH_TEXT_OPACITY, DENSITIES, EDGE_PX, HEADER_GAP_PX, POSTE_PX, lineup
 // colonne (ticket v2-ecran-match/10b : complet, compact, serré ; hauteurs lues dans `DENSITIES`).
 // Icône de but (ticket v2-ecran-match/10c) : ballon de 12 px après le nom, « ×n » au-delà d'un but ; but contre son camp
 // en rouge. Info-bulle et texte pour les lecteurs d'écran.
+// Style calculé (chantier v2-styles-joueurs, ticket 03) : au survol du nom et pour les lecteurs d'écran, sans toucher
+// au gabarit des cartes (constantes validées le 19/11/2026).
 function BallIcon({ color }) {
   return (
     <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
@@ -41,6 +44,7 @@ function GoalMarks({ stats }) {
 function PlayerCard({ player, side, bench, d, stats }) {
   const mirror = side === "away";
   const pastille = bench ? d.benchNumber : d.number;
+  const style = styleTooltip(player.style, player.style_raisons);
   return (
     <li
       data-card={bench ? "remplacant" : "titulaire"}
@@ -68,10 +72,11 @@ function PlayerCard({ player, side, bench, d, stats }) {
       </span>
       <span
         data-name
-        title={player.name}
+        title={style ? `${player.name} · ${style}` : player.name}
         className={`min-w-0 flex-1 truncate text-data leading-none text-gray-100 ${mirror ? "text-right" : ""}`}
       >
         {player.name}
+        {style && <span className="sr-only">, {style}</span>}
       </span>
       <GoalMarks stats={stats} />
     </li>

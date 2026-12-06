@@ -6,6 +6,7 @@ import { attributeLabel, attributesByCategory, radarCategories } from "../../uti
 import { nationalityFlagUrl } from "../../utils/nationalityFlags";
 import { posteCoordinates } from "../../utils/posteCoordinates";
 import { posteLabel } from "../../utils/posteLabels";
+import { styleLabel, styleReasons, styleTooltip } from "../../utils/playerStyle";
 import RadarChart from "./RadarChart";
 import StarRating from "./StarRating";
 import SectionPanel from "./SectionPanel";
@@ -182,6 +183,28 @@ function FlatCategory({ icon: Icon, title, children }) {
   );
 }
 
+// Style calculé par le moteur V2 (chantier v2-styles-joueurs, ticket 03) : étiquette, attributs qui le portent
+// (« Pourquoi », aussi en infobulle), deuxième style ; l'ancienne catégorie reste écrite en petit pour la comparaison.
+function PlayerStyle({ player }) {
+  const label = styleLabel(player.style);
+  const reasons = styleReasons(player.style_raisons);
+  const second = styleLabel(player.style_secondaire);
+  return (
+    <div className="flex flex-col gap-1">
+      {label && (
+        <div data-style title={styleTooltip(player.style, player.style_raisons)} className="text-data font-semibold text-gray-100">
+          {label}
+        </div>
+      )}
+      {reasons.length > 0 && <div className="text-caption text-gray-400">Pourquoi : {reasons.join(", ")}</div>}
+      {second && <div className="text-caption text-gray-500">2e style : {second}</div>}
+      {player.categorie && (
+        <div className="text-caption text-gray-600">Catégorie : {player.categorie.replaceAll("_", " ")}</div>
+      )}
+    </div>
+  );
+}
+
 function AttributeRows({ rows, highlight }) {
   return (
     <div className="flex flex-col gap-[3px]">
@@ -234,9 +257,9 @@ function PlayerAttributesBody({ player }) {
     <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 items-start">
         <div className="flex flex-col gap-6">
-          {player.categorie && (
+          {(player.style || player.categorie) && (
             <FlatCategory icon={Sparkles} title="Style de jeu">
-              <div className="text-data text-gray-200">{player.categorie.replaceAll("_", " ")}</div>
+              <PlayerStyle player={player} />
             </FlatCategory>
           )}
           {colA.filter(Boolean).map(({ category, rows }) => (

@@ -352,3 +352,20 @@ def test_tick_out_rounds_positions_to_the_centimetre() -> None:
                 ball=BallSnapshot(Vec2(10.987654, 20.0)))
     out = _tick_out(tick)
     assert (out.players[0].x, out.players[0].y, out.ball.x, out.ball.y) == (1.23, 2.35, 10.99, 20.0)
+
+
+def test_lineup_route_gives_each_player_the_style_the_engine_plays() -> None:
+    # Chantier v2-styles-joueurs, ticket 03 : même fonction et même poste que `match._build_players`.
+    from api.routers.v2 import _find_club, club_lineup
+    from ligue1sim.lineup import bench, pick_best_formation
+    from v2engine.style_joueur import player_style
+
+    lineup = club_lineup("Paris Saint-Germain")
+    club = _find_club("Paris Saint-Germain")
+    xi = pick_best_formation(club)
+    by_name = {p.name: p for p in xi.players + bench(club, xi)}
+    for out in lineup.starters + lineup.bench:
+        attendu = player_style(by_name[out.name], out.poste)
+        assert out.style == attendu.style and out.style
+        assert out.style_raisons == list(attendu.raisons)
+    assert lineup.starters[0].style == "gardien" and lineup.starters[0].style_raisons == []

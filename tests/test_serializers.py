@@ -94,3 +94,31 @@ def test_roster_out_empty_club_does_not_crash():
     assert out.valeur_totale is None
     assert out.championnat == ""
     assert out.players == []
+
+
+def test_player_out_exposes_the_style_the_v2_engine_plays(tmp_path, monkeypatch):
+    # Chantier v2-styles-joueurs, ticket 03 : style, deuxième style et raisons lus dans `v2engine.style_joueur`, au
+    # poste principal (celui que joue le moteur) ; la catégorie reste exposée pour la comparaison.
+    from v2engine.style_joueur import player_style
+
+    monkeypatch.setattr(faces, "FACES_DIR", tmp_path)
+    attributes = {a: 60 for a in ("Acceleration", "Pace", "Finishing", "Off the Ball", "Dribbling", "Technique",
+                                  "Composure", "Anticipation", "Passing", "Vision", "Work Rate", "Stamina")}
+    attributes.update({"Strength": 85, "Heading": 85, "Jumping Reach": 80})
+    player = _player(id=1, poste="BU", attributes=attributes, taille_fm=194, categorie="buteur_axial")
+
+    out = player_out(player)
+    attendu = player_style(player, "BU")
+
+    assert out.style == attendu.style and out.style
+    assert out.style_secondaire == (attendu.second or None)
+    assert out.style_raisons == list(attendu.raisons) and 1 <= len(out.style_raisons) <= 3
+    assert out.categorie == "buteur_axial"
+
+
+def test_player_out_style_is_none_for_an_unknown_poste(tmp_path, monkeypatch):
+    monkeypatch.setattr(faces, "FACES_DIR", tmp_path)
+
+    out = player_out(_player(id=1, poste="??"))
+
+    assert (out.style, out.style_secondaire, out.style_raisons) == (None, None, [])

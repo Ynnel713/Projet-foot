@@ -255,6 +255,9 @@ class PlayerOut(BaseModel):
     weak_foot: float | None = None
     preferred_moves: str | None = None
     categorie: str | None = None
+    style: str | None = None  # style calculé (`v2engine.style_joueur`) au poste principal ; None : poste inconnu
+    style_secondaire: str | None = None
+    style_raisons: list[str] = []  # au plus trois attributs (noms FM, « Taille » pour la taille) qui portent le style
     valeur_marchande: float | None = None
     attributes: dict[str, int] | None = None
     photo_url: str | None = None

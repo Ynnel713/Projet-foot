@@ -26,6 +26,7 @@ from ligue1sim.players import ATTACKER, DEFENDER, GOALKEEPER, MIDFIELDER, positi
 from ligue1sim.season import CLUBS_PATH
 
 from v2engine.match import TICK_SECONDS, simulate_match
+from v2engine.style_joueur import player_style
 from v2engine.trace import MatchTrace
 
 router = APIRouter(prefix="/v2", tags=["v2"])
@@ -231,6 +232,9 @@ class LineupPlayerOut(BaseModel):
     name: str
     poste: str
     number: int
+    # style calculé au poste tenu, celui que joue le moteur (chantier v2-styles-joueurs, ticket 03)
+    style: str | None = None
+    style_raisons: list[str] = []
 
 
 class LineupOut(BaseModel):
@@ -250,6 +254,12 @@ class LineupOut(BaseModel):
     away_secondary: str | None = None
 
 
+def _lineup_player_out(player, number: int) -> LineupPlayerOut:
+    style = player_style(player, player.poste)
+    return LineupPlayerOut(name=player.name, poste=player.poste, number=number, style=style.style or None,
+                           style_raisons=list(style.raisons))
+
+
 def numbered_lineup(club) -> LineupOut:
     """Numéros de maillot attribués à l'affichage : gardien 1, puis de la défense à l'attaque (2 à 11), remplaçants
     à partir de 12 -- les données n'ont pas de numéros réels."""
@@ -264,8 +274,8 @@ def numbered_lineup(club) -> LineupOut:
         club=club.name, formation=lineup.formation, coach=coach_name(club.name),
         color=kit.primary, secondary=kit.secondary, known_kit=club.name in CLUB_KIT,
         away_color=kit.away_primary, away_secondary=kit.away_secondary,
-        starters=[LineupPlayerOut(name=p.name, poste=p.poste, number=i) for i, p in enumerate(starters, start=1)],
-        bench=[LineupPlayerOut(name=p.name, poste=p.poste, number=i) for i, p in enumerate(subs, start=12)],
+        starters=[_lineup_player_out(p, i) for i, p in enumerate(starters, start=1)],
+        bench=[_lineup_player_out(p, i) for i, p in enumerate(subs, start=12)],
     )
 
 

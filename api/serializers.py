@@ -19,6 +19,8 @@ from ligue1sim.schedule import Match
 
 import logging
 
+from v2engine.style_joueur import player_style
+
 from api.live_commentary import build_live_feed
 from api.nlg_live import generate_nlg_feed
 from api.schemas import (
@@ -291,6 +293,9 @@ def leaderboards_out(competition: CustomCompetition) -> LeaderboardsOut:
 
 
 def player_out(player: Player) -> PlayerOut:
+    # style calculé au poste principal, celui que joue le moteur V2 (`v2engine.match._build_players`, chantier
+    # v2-styles-joueurs, ticket 03) ; la catégorie reste exposée pour la comparaison
+    style = player_style(player, player.poste)
     return PlayerOut(
         id=player.id,
         name=player.name,
@@ -305,6 +310,9 @@ def player_out(player: Player) -> PlayerOut:
         weak_foot=player.weak_foot,
         preferred_moves=player.preferred_moves,
         categorie=player.categorie,
+        style=style.style or None,
+        style_secondaire=style.second or None,
+        style_raisons=list(style.raisons),
         valeur_marchande=player.valeur_marchande,
         attributes=player.attributes,
         photo_url=f"/media/faces/{player.id}.png" if face_path(player.id) is not None else None,
