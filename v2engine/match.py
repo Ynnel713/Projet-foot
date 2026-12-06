@@ -501,7 +501,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     # peut pas toucher, même règle que sans gardien)
     above = hauteur.step_height(ball.z, ball.vz, share * dt).z > portee.player_ceiling_m(keeper)
     rank = flight.rank if shots is not None else -1
-    reaction, standing = flight.keeper_profile or keeper_profile(None, False)
+    reaction, standing, dive = flight.keeper_profile or keeper_profile(None, False)
     # tir masqué (ticket v2-realisme/05k) : il voit le ballon en retard, selon l'angle du tir avec sa ligne au tireur
     sight, path = at - flight.origin, point - flight.origin  # angle signé du tir avec sa ligne au tireur
     theta = math.atan2(sight.x * path.y - sight.y * path.x, sight.x * path.x + sight.y * path.y)
@@ -516,7 +516,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
                               (KEEPER_READ_RIGHT if flight.keeper_read else KEEPER_WRONG_FOOTED),
                               keeper_reaction=keeper_reaction(elapsed, gap, reaction + delay, standing,
                                                               flight.keeper_read is False))
-    if above or gap > keeper_reach_m(elapsed, toward, reaction + delay, standing):
+    if above or gap > keeper_reach_m(elapsed, toward, reaction + delay, standing, dive):
         return False
     goal = _OPPONENT_GOAL[flight.team]
     handling = keeper_handling(keeper)

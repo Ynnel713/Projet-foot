@@ -1,0 +1,91 @@
+﻿.venv\Scripts\python.exe : C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: 
+SyntaxWarning: invalid escape sequence '\S'
+Au caractère Ligne:1 : 325
++ ... HASHSEED=0; .venv\Scripts\python.exe .scratch\v2-attributs-restants\m ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\simulafoot\....e sequence '\S':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+C:\simulafoot\.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py:5: SyntaxWarning: invalid escape sequence 
+'\S'
+  Utilisation (PowerShell, à la racine) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe 
+.scratch\v2-attributs-restants\mesures\L37-bande-plongeon.py`."""
+tirs cadrés jugés : 447 (38 matchs)
+bande 2,72-2,95 m, plongeon fini (vol >= 0.60 s) : 0 (0.0%), buts 0
+bande 2,72-2,95 m, tout temps de vol : 3 (0.7%)
+pendant le plongeon (écart > portée debout, après la réaction) : 127 (28.4%), buts 79
+dont à moins de 0,3 m du bord de la portée (sensibles à sa vitesse) : 46 (10.3%)

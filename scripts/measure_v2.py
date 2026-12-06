@@ -256,6 +256,7 @@ def _new_shots(collector: Collector, live: dict, now_s: float, players) -> None:
         opponents = [p for p in players if p.team != shooter.team]
         keeper = next((p for p in opponents if p.poste == "GK"), None)
         collector.on_shot_notes(event.minute, shooter, keeper, opponents)  # ticket v2-realisme/06b, contrés compris
+        collector.on_shot_guard(event, shooter, players, keeper)  # garde-fous, lot L37 (ticket v2-realisme/32)
         if event.outcome == "contré":
             continue
         collector.on_shot(shooter, now_s)
@@ -652,6 +653,24 @@ def report(c: Collector, detail: bool = False) -> dict:
         "gardien : demi-tours en sortie par match": k["gardien : demi-tours en sortie"] / n,
         "gardien : demi-tours en sortie (part des sorties)": k["gardien : demi-tours en sortie"] / max(1, k["gardien : sorties"]),
         "gardien : face-à-face par match": k["gardien : face-à-face"] / n,  # ticket v2-realisme/03e
+        # garde-fous de la frappe et du gardien (lot v2-attributs-restants/L37, ticket v2-realisme/32)
+        "garde-fous : tirs au-delà de 25 m par match": k["garde-fous : tirs au-delà de 25 m"] / n,
+        "garde-fous : tirs au-delà de 30 m par match": k["garde-fous : tirs au-delà de 30 m"] / n,
+        "garde-fous : tir-passe par match": k["garde-fous : tirs lointains au lieu d'une passe nette (tir-passe)"] / n,
+        "garde-fous : tir-passe (part des tirs au-delà de 25 m)":
+            k["garde-fous : tirs lointains au lieu d'une passe nette (tir-passe)"] / max(1, k["garde-fous : tirs au-delà de 25 m"]),
+        "garde-fous : tir-passe au-delà de 30 m par match": k["garde-fous : tir-passe au-delà de 30 m"] / n,
+        "garde-fous : suites de tirs lointains (moins de 20 s) par match":
+            k["garde-fous : tirs lointains suivis d'un autre en moins de 20 s"] / n,
+        "garde-fous : occasions franches par match": k["garde-fous : occasions franches"] / n,
+        "garde-fous : occasions franches refusées (part)":
+            1.0 - k["garde-fous : occasions franches tirées"] / max(1, k["garde-fous : occasions franches"]),
+        "garde-fous : occasions franches refusées pour une passe, par match":
+            k["garde-fous : occasions franches refusées, passe"] / n,
+        "garde-fous : occasions franches refusées puis ballon perdu, par match":
+            k["garde-fous : occasions franches refusées, perte"] / n,
+        "garde-fous : buts sur second ballon par match":
+            k["garde-fous : buts sur second ballon (10 s après un arrêt repoussé)"] / n,
         # ticket v2-realisme/04a : un tirage de perte par intervalle de conduite, selon la gêne du porteur
         "conduite : intervalles par match": k["conduite : intervalles"] / n,
         "conduite : pertes par match": k["conduite : pertes"] / n,

@@ -14,8 +14,8 @@ from v2engine.ball_state import BallState
 from v2engine.decision import Action
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.match import GOAL_CENTER_Y, _step_ball
-from v2engine.shooting import (HELD, KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, NEUTRAL_ATTRIBUTES, PARRIED, TIPPED,
-                               keeper_profile, neutral_xg, physical_shot_chance)
+from v2engine.shooting import (HELD, KEEPER_DIVE_MPS, KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, NEUTRAL_ATTRIBUTES,
+                               PARRIED, TIPPED, keeper_profile, neutral_xg, physical_shot_chance)
 
 SAVES = (HELD, PARRIED, TIPPED)
 GOAL = Vec2(PITCH_LENGTH_M, GOAL_CENTER_Y)
@@ -30,7 +30,7 @@ def _shooter(distance_m: float):
 
 
 def test_the_average_keeper_is_the_engine_keeper_and_a_keeper_without_ratings_is_average() -> None:
-    reference = (KEEPER_REACTION_S, KEEPER_STANDING_REACH_M)
+    reference = (KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, KEEPER_DIVE_MPS)
     assert keeper_profile(_keeper(), True) == pytest.approx(reference)
     assert keeper_profile(None, True) == reference
     assert keeper_profile(player("G", "away", 104, 34, "GK"), True) == reference  # sans notes : effectif synthétique

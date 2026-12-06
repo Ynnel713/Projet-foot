@@ -30,11 +30,12 @@ from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE
                               RELANCE, SORTIE, bisector_direction, bisector_point, face_depth, face_to_face, own_goal, race)
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.movement import PlayerState
-from v2engine.offside import offside_line
+from v2engine.offside import offside_at_pass, offside_line
+from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 from v2engine import couloirs, freinage
 from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_probability, pressure
 from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
-from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
+from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block_probability, occasion_quality, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
@@ -118,6 +119,18 @@ DISPUTED_WINDOW_S = 2.0
 KEEPER_POSITIONING_BANDS = ((50.0, "[0 ; 50["), (65.0, "[50 ; 65["), (math.inf, "[65 ; +["))  # lot L35 (03n), mesure
 ANGLED_SHOT_M = 8.0  # lot L35 (03n) : tir « excentré » à 8 m ou plus de l'axe du but (seuil de mesure, pas une constante produit)
 WRONG_FOOT_MPS = 1.0  # lot L35 (03n) : gardien « à contre-pied » si son élan l'éloigne du ballon à plus de 1 m/s (seuil de mesure)
+# Garde-fous de la frappe et du gardien (lot v2-attributs-restants/L37, ticket v2-realisme/32 ; seuils de mesure, proposés
+# le 06/12/2026, retenus par délégation du propriétaire du 03/12/2026) : tir lointain au-delà de 25 m (et de 30 m) ;
+# « tir-passe » : un partenaire non hors-jeu avait une occasion au moins double de celle du tireur et plus haute d'au
+# moins 0,10, avec une passe sûre à 0,8 ou plus ; suite de tirs lointains : deux tirs lointains de la même équipe à moins
+# de 20 s ; occasion franche : porteur à 10 m ou moins du but, qui voit le but sous 25° ou plus, sans adversaire de champ
+# à 2 m ni sur sa ligne de tir ; second ballon : but dans les 10 s d'un arrêt repoussé ; zones de la cohérence chance
+# estimée / buts : surface, hors surface à 25 m ou moins, au-delà.
+LONG_SHOT_M = (25.0, 30.0)
+SHOT_PASS_RATIO, SHOT_PASS_MARGIN, SHOT_PASS_SAFE = 2.0, 0.10, 0.8
+LONG_SHOT_SEQUENCE_S = 20.0
+OPEN_CHANCE_M, OPEN_CHANCE_ANGLE_DEG, OPEN_CHANCE_CONTACT_M = 10.0, 25.0, 2.0
+SECOND_BALL_S = 10.0
 TIGHT_WINDOW_S = 1.0  # sortie « très disputée » : l'adversaire arrive au plus 1,0 s après lui (la fenêtre de 2,0 s en couvre 95 %)
 LEAD_CAP_S = 10.0  # avance du gardien sur l'adversaire, plafonnée (aucun adversaire de champ : infinie)
 # Saut de cible (ticket v2-realisme/03h, seuils proposés, acceptés d'office) : changement de point visé de plus de 1,0 m entre
@@ -1546,6 +1559,7 @@ class Collector:
         """Tir tracé avec son issue et son origine (ticket v2-collectif/28b) ; `event` : `v2engine.trace.ShotEvent`."""
         self.count["tirs tracés"] += 1
         self.minutes.on_shot(event.minute, event.outcome, actor=getattr(event, "player", None))  # ticket v2-realisme/19d
+        self._guard_shot_event(event)  # lot L37 (ticket v2-realisme/32)
         self.shot_log.append((event.minute * 60.0, event.team, event.outcome))  # ticket v2-realisme/03j
         self.count["tirs : " + event.outcome] += 1
         self.count["tirs, origine : " + event.origin] += 1
@@ -1686,9 +1700,109 @@ class Collector:
             self.count[f"profil {level} : fautes"] += 1
 
     # --- tick ---
+    def _guard_shot_event(self, event) -> None:
+        """Garde-fous sur le tir tracé (lot L37, ticket v2-realisme/32) : cohérence entre la chance estimée au tir
+        (`ShotEvent.quality`, même loi que la résolution) et les buts, par zone ; buts par tir cadré ; prises relâchées ;
+        buts sur second ballon (dans les 10 s d'un arrêt repoussé) ; buts sur occasion franche tirée."""
+        if event.origin == "penalty":
+            return
+        at_s = event.minute * 60.0
+        parried = getattr(self, "_guard_parried", {})
+        if at_s < getattr(self, "_guard_event_s", 0.0):
+            parried = {}  # nouveau match
+        self._guard_event_s = at_s
+        goal = 1.0 if event.outcome == "but" else 0.0
+        target = OPPONENT_GOAL[event.team]
+        distance = Vec2(event.x, event.y).distance_to(target)
+        zone = "surface" if in_penalty_area(event.team, Vec2(event.x, event.y)) else \
+            "hors surface, 25 m ou moins" if distance <= LONG_SHOT_M[0] else "au-delà de 25 m"
+        self.stats[f"garde-fous, cohérence {zone} : chance estimée au tir"].add(event.quality)
+        self.stats[f"garde-fous, cohérence {zone} : but (part)"].add(goal)
+        if event.outcome in ("but", "capté", "repoussé", "claqué"):
+            self.stats["garde-fous : buts par tir cadré (part)"].add(goal)
+        if event.outcome in ("capté", "repoussé", "claqué"):
+            self.stats["garde-fous : arrêts relâchés (part des arrêts)"].add(1.0 if getattr(event, "fumbled", False) else 0.0)
+        if event.outcome == "repoussé":
+            parried[event.team] = at_s
+        elif event.outcome == "but" and event.team in parried and at_s - parried[event.team] <= SECOND_BALL_S:
+            self.count["garde-fous : buts sur second ballon (10 s après un arrêt repoussé)"] += 1
+        self._guard_parried = parried
+        if (getattr(event, "player", None), round(at_s, 1)) in getattr(self, "_guard_open_shots", set()):
+            self.stats["garde-fous : occasions franches tirées : but (part)"].add(goal)
+
+    def on_shot_guard(self, event, shooter: PlayerState, players: list[PlayerState], keeper: PlayerState | None) -> None:
+        """Garde-fous au tir (lot L37, ticket v2-realisme/32), contrés compris : tir lointain, « tir-passe » (un partenaire
+        bien mieux placé et une passe sûre), suite de tirs lointains ; retient le tir pour l'occasion franche en cours."""
+        goal = OPPONENT_GOAL[shooter.team]
+        if event.minute * 60.0 < getattr(self, "_guard_last_s", 0.0):
+            self._guard_long, self._guard_shot = {}, {}  # nouveau match
+        self._guard_last_s = event.minute * 60.0
+        self._guard_shot = getattr(self, "_guard_shot", {})
+        self._guard_shot[shooter.name] = event.minute * 60.0
+        distance = shooter.position.distance_to(goal)
+        if distance <= LONG_SHOT_M[0]:
+            return
+        self.count["garde-fous : tirs au-delà de 25 m"] += 1
+        self.count["garde-fous : tirs au-delà de 30 m"] += distance > LONG_SHOT_M[1]
+        long_shots = getattr(self, "_guard_long", {})
+        last = long_shots.get(shooter.team)
+        self.count["garde-fous : tirs lointains suivis d'un autre en moins de 20 s"] += (
+            last is not None and event.minute * 60.0 - last <= LONG_SHOT_SEQUENCE_S)
+        long_shots[shooter.team] = event.minute * 60.0
+        self._guard_long = long_shots
+        opponents = [p for p in players if p.team != shooter.team]
+        mates = [p for p in players if p.team == shooter.team and p.name != shooter.name and p.poste != "GK"]
+        offside = offside_at_pass(shooter.team, shooter.position, mates, opponents)
+        own = event.quality
+        for mate in mates:
+            if mate.name in offside:
+                continue
+            others = [p for p in players if p.team == shooter.team and p.name != mate.name]
+            better = occasion_quality(mate, goal, keeper, opponents, others)
+            if better >= max(SHOT_PASS_RATIO * own, own + SHOT_PASS_MARGIN)                     and pass_success_probability(shooter, mate, opponents) >= SHOT_PASS_SAFE:
+                self.count["garde-fous : tirs lointains au lieu d'une passe nette (tir-passe)"] += 1
+                self.count["garde-fous : tir-passe au-delà de 30 m"] += distance > LONG_SHOT_M[1]
+                break
+
+    def _guard_open_chance(self, now_s: float, players: list[PlayerState], ball) -> None:
+        """Occasion franche (lot L37, ticket v2-realisme/32) : porteur près du but, angle ouvert, personne au contact ni
+        sur sa ligne de tir ; à la fin de l'épisode, tirée ou refusée, et ce qu'il a fait. L'épisode se ferme quand il
+        a tiré, quand un autre joueur a le ballon (partenaire : passe ; adversaire : perte) ou au coup de sifflet ; un
+        ballon en l'air ou libre (passe en vol, touche de conduite) ne le ferme pas."""
+        episode = getattr(self, "_guard_open", None)
+        if episode is not None and now_s < episode[1]:
+            episode = None  # nouveau match
+        holder = next((p for p in players if p.name == ball.holder), None) if ball.holder is not None else None
+        shot = episode is not None and getattr(self, "_guard_shot", {}).get(episode[0], -math.inf) >= episode[1] - 1e-6
+        if episode is not None and (shot or getattr(ball, "restart", None) is not None
+                                    or (holder is not None and holder.name != episode[0])):
+            name, start, team = episode
+            self.count["garde-fous : occasions franches"] += 1
+            if shot:
+                self.count["garde-fous : occasions franches tirées"] += 1
+                self._guard_open_shots = getattr(self, "_guard_open_shots", set()) | {(name, round(self._guard_shot[name], 1))}
+            else:
+                after = "passe" if holder is not None and holder.team == team else \
+                    "perte" if holder is not None else "ballon libre ou arrêt de jeu"
+                self.count["garde-fous : occasions franches refusées, " + after] += 1
+            episode = None
+        if episode is None and holder is not None and holder.poste != "GK":
+            goal = OPPONENT_GOAL[holder.team]
+            rivals = [p for p in players if p.team != holder.team and p.poste != "GK"]
+            to_goal = holder.position.distance_to(goal)
+            half = GOAL_WIDTH_M / 2.0
+            angle = math.degrees(abs(math.atan2(goal.y + half - holder.position.y, abs(goal.x - holder.position.x))
+                                     - math.atan2(goal.y - half - holder.position.y, abs(goal.x - holder.position.x))))
+            if (to_goal <= OPEN_CHANCE_M and angle >= OPEN_CHANCE_ANGLE_DEG
+                    and all(p.position.distance_to(holder.position) > OPEN_CHANCE_CONTACT_M for p in rivals)
+                    and block_probability(holder, goal, rivals) == 0.0):
+                episode = (holder.name, now_s, holder.team)
+        self._guard_open = episode
+
     def on_tick(self, now_s: float, players: list[PlayerState], ball, scoring_team: str | None, dt: float = 0.1) -> None:
         minute = now_s / 60.0
         self.now = now_s
+        self._guard_open_chance(now_s, players, ball)  # lot L37 (ticket v2-realisme/32)
         by_name = {p.name: p for p in players}
         self.players = players
         self.team_of = {p.name: p.team for p in players}

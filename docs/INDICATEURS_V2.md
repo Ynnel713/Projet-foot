@@ -2340,3 +2340,17 @@ Indicateurs nouveaux (`scripts/v2_indicators.py`, tirs cadrés jugés par le gar
 | Départ anticipé / contre-pied (part des cadrés jugés) | — | — | 10,7 / 4,0 % |
 
 Séries de 100 matchs appariées (`L36-05k-avant-100.json`, `L36-05k-apres-100.json`, `L36-03l-apres-100.json`). Le tir masqué baisse les buts (− 0,77, significatif) : le tireur tire davantage dans des situations encombrées (part cadrée − 3,3 points, contres + 1,5 point) ; à surveiller.
+
+## 105. Gardien : détente et garde-fous de la frappe (lot `v2-attributs-restants/L37`, tickets `03d` et `v2-realisme/32`, 06/12/2026, PC)
+
+Indicateurs nouveaux (`scripts/v2_indicators.py`, lignes « garde-fous » du rapport de `measure_v2`), à rapporter avant et après par chaque ticket du chantier de la frappe : tirs au-delà de 25 et 30 m ; « tir-passe » (tir au-delà de 25 m alors qu'un partenaire non hors-jeu avait une occasion au moins double et 0,10 de plus, passe sûre à 0,8) ; suites de tirs lointains en moins de 20 s ; occasions franches (10 m ou moins, angle de 25° ou plus, personne au contact ni sur la ligne de tir), tirées ou refusées et leur suite (passe, perte) ; cohérence chance estimée au tir / buts par zone (surface, hors surface à 25 m ou moins, au-delà) ; buts par tir cadré ; arrêts relâchés ; buts sur second ballon (10 s après un arrêt repoussé).
+
+| Garde-fou (100 matchs, `L37-garde-fous-100.json`) | Valeur |
+|---|---|
+| Tirs au-delà de 25 m / 30 m, par match | 1,93 / 0 |
+| Tir-passe, par match (part des tirs au-delà de 25 m) | 0,25 (13 %) |
+| Occasions franches par match ; refusées (part) | 1,35 ; 18,5 % |
+| Cohérence chance estimée / buts : surface, hors surface (25 m ou moins), au-delà | 19,7 / 19,9 % ; 8,3 / 7,2 % ; 5,1 / 4,1 % |
+| Buts par tir cadré ; arrêts relâchés ; buts sur second ballon par match | 44,7 % ; 2,0 % ; 0,08 |
+
+Détente (Agility, vitesse du plongeon) : effet global nul sur 100 matchs appariés (buts − 0,02, bruit ; `L37-comparaison.txt`), les gardiens de Ligue 1 étant proches de la référence (65) ; chance de but estimée d'un tireur seul dans la surface 24,7 % face à Agility 25, 21,3 % face à 85 (`L37-grille-agility.txt`).

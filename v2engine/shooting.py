@@ -336,11 +336,12 @@ KEEPER_DIVE_MPS = 6.0
 
 
 def keeper_reach_m(elapsed_s: float, toward_mps: float = 0.0, reaction_s: float = KEEPER_REACTION_S,
-                   standing_m: float = KEEPER_STANDING_REACH_M) -> float:
+                   standing_m: float = KEEPER_STANDING_REACH_M, dive_mps: float = KEEPER_DIVE_MPS) -> float:
     """Portée latérale du gardien (m) `elapsed_s` après la frappe ; `toward_mps` : sa vitesse à la frappe vers le point
-    de passage du ballon (négative à contre-pied, ticket v2-realisme/03f) ; `reaction_s` et `standing_m` : son temps de
-    réaction et sa portée debout (`keeper_profile`, ticket v2-attributs-restants/03b1), gardien moyen par défaut."""
-    dive = KEEPER_DIVE_MPS * max(0.0, elapsed_s - reaction_s)
+    de passage du ballon (négative à contre-pied, ticket v2-realisme/03f) ; `reaction_s`, `standing_m` et `dive_mps` : son
+    temps de réaction, sa portée debout et la vitesse de son plongeon (`keeper_profile`, tickets
+    v2-attributs-restants/03b1 et 03d), gardien moyen par défaut."""
+    dive = dive_mps * max(0.0, elapsed_s - reaction_s)
     carry = toward_mps * min(max(0.0, elapsed_s), reaction_s)
     return max(0.0, min(KEEPER_DIVE_REACH_M, standing_m + dive) + carry)
 
@@ -360,6 +361,16 @@ KEEPER_REFLEX_S_PER_POINT = 0.004
 KEEPER_REACTION_BOUNDS_S = (0.18, 0.45)
 KEEPER_ONE_ON_ONE_M_PER_POINT = 0.0085
 KEEPER_STANDING_BOUNDS_M = (0.6, 1.25)
+# Détente du gardien (lot v2-attributs-restants/L37, ticket 03d ; proposé le 06/12/2026, retenu par délégation du
+# propriétaire du 03/12/2026 ; chiffres réels non trouvés, ordres de grandeur) : Agility règle la vitesse du plongeon,
+# `KEEPER_DIVE_MPS` à `KEEPER_AGILITY_REFERENCE_NOTE`, plus `KEEPER_DIVE_MPS_PER_POINT` par point, bornée par
+# `KEEPER_DIVE_BOUNDS_MPS` (25 : 4,4 m/s ; 85 : 6,8 m/s). Elle joue sur les tirs qui passent pendant le plongeon, entre
+# la fin de la réaction (Reflexes) et la portée maximale (`KEEPER_DIVE_REACH_M`, la même pour tous : la taille ne la règle
+# pas, son effet est reporté au ticket de la hauteur du tir, mesure du lot L37). Gardien sans note d'Agility : la
+# référence.
+KEEPER_AGILITY_REFERENCE_NOTE = 65.0
+KEEPER_DIVE_MPS_PER_POINT = 0.04
+KEEPER_DIVE_BOUNDS_MPS = (4.0, 7.0)
 # Face-à-face (ticket v2-realisme/03e, déplacé ici au 03b1 pour servir aussi à l'arrêt) : un adversaire de champ à
 # `ONE_ON_ONE_RANGE_M` ou moins du but, sans défenseur de champ sur sa ligne de tir.
 ONE_ON_ONE_RANGE_M = 25.0
@@ -371,19 +382,25 @@ def one_on_one(shooter: PlayerState, goal: Vec2, defenders: list[PlayerState]) -
     return shooter.position.distance_to(goal) <= ONE_ON_ONE_RANGE_M and block_probability(shooter, goal, defenders) == 0.0
 
 
-def keeper_profile(keeper: PlayerState | None, face_to_face: bool) -> tuple[float, float]:
-    """(temps de réaction en s, portée debout en m) du gardien sur un tir (ticket 03b1) ; gardien moyen s'il n'a pas de
-    notes (`None`, effectif synthétique) ou s'il est la copie neutre de l'xG (`NEUTRAL_ATTRIBUTES`)."""
+def keeper_profile(keeper: PlayerState | None, face_to_face: bool) -> tuple[float, float, float]:
+    """(temps de réaction en s, portée debout en m, vitesse du plongeon en m/s) du gardien sur un tir (tickets 03b1 et
+    03d) ; gardien moyen s'il n'a pas de notes (`None`, effectif synthétique) ou s'il est la copie neutre de l'xG
+    (`NEUTRAL_ATTRIBUTES`)."""
     if keeper is None or keeper.attributes is None or keeper.attributes is NEUTRAL_ATTRIBUTES:
-        return KEEPER_REACTION_S, KEEPER_STANDING_REACH_M
+        return KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, KEEPER_DIVE_MPS
     low, high = KEEPER_REACTION_BOUNDS_S
     reflexes = effective_rating(keeper, "Reflexes") - KEEPER_REFERENCE_NOTE
     reaction = min(high, max(low, KEEPER_REACTION_S - KEEPER_REFLEX_S_PER_POINT * reflexes))
+    dive = KEEPER_DIVE_MPS
+    if "Agility" in keeper.attributes:  # détente (ticket 03d) ; sans la note, le gardien moyen
+        low, high = KEEPER_DIVE_BOUNDS_MPS
+        agility = effective_rating(keeper, "Agility") - KEEPER_AGILITY_REFERENCE_NOTE
+        dive = min(high, max(low, KEEPER_DIVE_MPS + KEEPER_DIVE_MPS_PER_POINT * agility))
     if not face_to_face:
-        return reaction, KEEPER_STANDING_REACH_M
+        return reaction, KEEPER_STANDING_REACH_M, dive
     low, high = KEEPER_STANDING_BOUNDS_M
     duel = effective_rating(keeper, "One on Ones") - KEEPER_REFERENCE_NOTE
-    return reaction, min(high, max(low, KEEPER_STANDING_REACH_M + KEEPER_ONE_ON_ONE_M_PER_POINT * duel))
+    return reaction, min(high, max(low, KEEPER_STANDING_REACH_M + KEEPER_ONE_ON_ONE_M_PER_POINT * duel)), dive
 
 
 def keeper_toward_mps(keeper_velocity: Vec2, keeper_at: Vec2, point: Vec2) -> float:
@@ -555,7 +572,7 @@ def _flight_distance_m(elapsed_s: float) -> float:
 
 
 def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_velocity: Vec2 = Vec2(0.0, 0.0),
-                  profile: tuple[float, float] = (KEEPER_REACTION_S, KEEPER_STANDING_REACH_M),
+                  profile: tuple[float, float, float] = (KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, KEEPER_DIVE_MPS),
                   screens: tuple[Vec2, ...] = ()) -> tuple[float, float] | tuple[()] | None:
     """Angles (relatifs à `axis`) des tirs que le gardien atteint : ceux qui traversent sa portée avant la ligne de but,
     soit le disque de portée coupé par la ligne, vu du tireur (`match._keeper_reaches` mesure l'écart au plus près du
@@ -563,13 +580,13 @@ def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_
     de passage (tangence ou ligne de but). `()` : aucun ; `None` : tous (tireur dans sa portée). Ticket 03f : chaque
     bord a aussi l'élan du gardien vers lui (`keeper_velocity`, sa vitesse à la frappe), pris en travers de l'axe du tir
     pour la tangence et le long de la ligne pour le bord sur la ligne. Ticket 03b1 : `profile`, temps de réaction et
-    portée debout du gardien (`keeper_profile`). Ticket 05k : `screens`, joueurs qui lui masquent le tir
+    portée debout du gardien (`keeper_profile`), et vitesse de son plongeon (ticket 03d). Ticket 05k : `screens`, joueurs qui lui masquent le tir
     (`screens_between`) ; chaque bord a le retard de son angle (`screen_delay_s`)."""
-    reaction, standing = profile
+    reaction, standing, dive = profile
 
     def reach_at(elapsed: float, toward: float, theta: float = 0.0) -> float:
         delay = screen_delay_s(origin, keeper_at, screens, theta) if screens else 0.0
-        return keeper_reach_m(elapsed, toward, reaction + delay, standing)
+        return keeper_reach_m(elapsed, toward, reaction + delay, standing, dive)
 
     offset = keeper_at - origin
     distance, along = offset.length(), offset.x * axis.x + offset.y * axis.y

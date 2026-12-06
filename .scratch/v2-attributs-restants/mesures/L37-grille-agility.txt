@@ -1,0 +1,2 @@
+surface (6-16 m) Agility 25 : 0.2466 | Agility 45 : 0.2334 | Agility 65 : 0.2223 | Agility 85 : 0.2127
+hors surface (18-30 m) Agility 25 : 0.0569 | Agility 45 : 0.0532 | Agility 65 : 0.0519 | Agility 85 : 0.0519
