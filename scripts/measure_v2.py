@@ -648,6 +648,9 @@ def report(c: Collector, detail: bool = False) -> dict:
         "gardien : sorties réussies (part)": k["gardien : sorties réussies"] / max(1, k["gardien : sorties"]),
         "gardien : sorties hors de sa surface (part)": k["gardien : sorties hors de sa surface"] / max(1, k["gardien : sorties"]),
         "gardien : ballons libres à sa portée laissés par match": k["gardien : ballons libres laissés"] / n,
+        # ticket v2-realisme/L35b : sortie abandonnée alors que le ballon est encore libre à sa portée
+        "gardien : demi-tours en sortie par match": k["gardien : demi-tours en sortie"] / n,
+        "gardien : demi-tours en sortie (part des sorties)": k["gardien : demi-tours en sortie"] / max(1, k["gardien : sorties"]),
         "gardien : face-à-face par match": k["gardien : face-à-face"] / n,  # ticket v2-realisme/03e
         # ticket v2-realisme/04a : un tirage de perte par intervalle de conduite, selon la gêne du porteur
         "conduite : intervalles par match": k["conduite : intervalles"] / n,

@@ -2294,3 +2294,21 @@ Séries de 100 matchs appariées (PC, `--processus 19`), relevés `.scratch/v2-r
 | Buts par match | 5,75 | 5,72 | 5,45 | 5,83 |
 
 Lot livré contre `main` (apparié) : sorties − 0,67 par match (significatif), sorties disputées gagnées + 3,9 points (bruit), buts + 0,08, tirs + 0,4 par équipe, passes − 5, sorties de but + 0,45 (bruit). Essais mesurés et retirés : marge de 0,5 s au point de contact (sorties disputées gagnées 14 % → 7 %, demi-tours probables), justesse selon Positioning (tirs + 1,9 par équipe, sorties de but + 2,5 : le tireur lit la place exacte du gardien), reportés aux `L35b` et `L35c`. Sonde des sorties : `.scratch/v2-realisme/mesures/L35-sonde-sorties.py`.
+
+## 102. Gardien : sortie engagée (ticket `v2-realisme/L35b`, 06/12/2026, PC)
+
+Indicateur ajouté au banc (`scripts/v2_indicators.py`, lecture seule) : « gardien : demi-tours en sortie » (passage de `sortie` à « placement, ballon libre laissé » : le ballon est encore libre à sa portée, il y renonce), par match et en part des sorties.
+
+Séries de 100 matchs appariées (PC, `--processus 19`), relevés `.scratch/v2-realisme/mesures/L35b-*-100.json` :
+
+| Mesure | `main` | Sortie engagée (livré) | + course au point de contact (retiré) |
+|---|---|---|---|
+| Demi-tours en sortie (part des sorties) | 29,1 % | 3,7 % | 2,3 % |
+| Sorties du gardien par match | 3,99 | 4,10 | 3,91 |
+| Sorties disputées gagnées (part) | 16,8 % | 26,2 % | 20,9 % |
+| Sorties réussies (part) | 17,5 % | 27,6 % | 22,5 % |
+| Ballon à 3 s à l'adversaire après une sortie (part) | 17,7 % | 13,9 % | — (+ 3,1 points apparié) |
+| Tir adverse dans les 5 s après une sortie (part) | 16,4 % | 15,7 % | — (+ 1,7 point apparié) |
+| Buts par match | 5,83 | 5,72 | 5,87 |
+
+Sortie engagée contre `main` (apparié) : demi-tours − 27,5 points, sorties disputées gagnées + 9,1 points (IC [3,4 ; 14,7]), sorties réussies + 10,5 points (significatifs) ; ballon à l'adversaire − 3,1 points, buts − 0,11, tirs + 0,17 par équipe (bruit). La course vers le point de contact, mesurée ensuite, va dans le mauvais sens sur tous les indicateurs des sorties (bruit) : retirée.

@@ -51,6 +51,14 @@ DEPTH_LINE_MAX_M = 16.0
 RUSH_MARGIN_S = 0.5
 RUSH_MAX_FROM_GOAL_M = 35.0
 
+# Sortie engagée (ticket v2-realisme/L35b ; chiffres réels non trouvés, ordre de grandeur d'un temps de réaction, constante
+# proposée par Claude et validée par délégation du propriétaire du 03/12/2026) : une fois sorti, le gardien ne recalcule
+# plus sa course contre la marge de sortie (sans quoi il fait demi-tour à chaque fluctuation de son avance) ; il n'y
+# renonce que si un adversaire de champ touchera le ballon plus de `ABANDON_LEAD_S` avant lui à son point de contact, ou
+# si ce point sort de sa portée (distance maximale de sortie plus `WHIM_EXTRA_M`). Hystérésis : pour sortir, il lui faut
+# sa marge (`rush_margin_s`) ; pour renoncer, être clairement battu.
+ABANDON_LEAD_S = 0.3
+
 # Style du gardien : Rushing Out (ticket v2-attributs-restants/03b3a ; chiffres réels non trouvés, ordres de grandeur,
 # constantes proposées par Claude et validées par délégation du propriétaire le 22/11/2026). Tendance : elle change le
 # style, jamais le niveau. Référence `RUSHING_OUT_REFERENCE_NOTE` : médiane des 50 gardiens notés de Ligue 1 de la base
@@ -268,12 +276,14 @@ def contact(player: PlayerState, ball: BallState) -> tuple[Vec2, float]:
     return stop, arrival_time_s(player, stop)
 
 
-def race(player: PlayerState, ball: BallState, players: list[PlayerState]) -> Race:
+def race(player: PlayerState, ball: BallState, players: list[PlayerState], engaged: bool = False) -> Race:
     """Course du gardien `player` sur le ballon libre `ball` contre les adversaires de champ de `players` ; marge et
     distance maximale selon son Rushing Out (ticket 03b3a). Ticket 03m : la course de 03d (temps au point visé par le
     gardien) ne suffit plus ; chacun est aussi jugé là où il toucherait le ballon (`contact`) : un ballon en mouvement est
     souvent pris plus tôt, sur sa trajectoire, par l'attaquant qui vient à sa rencontre. Le gardien ne sort que s'il le
-    touche avant tout adversaire de champ, avec sa marge. Cette règle retire des sorties, n'en ajoute aucune."""
+    touche avant tout adversaire de champ, avec sa marge. Cette règle retire des sorties, n'en ajoute aucune.
+    `engaged` (ticket L35b) : il est déjà sorti sur ce ballon ; il poursuit tant qu'aucun adversaire ne touche le ballon
+    plus de `ABANDON_LEAD_S` avant lui et que le point reste jouable, sans plus exiger sa marge."""
     point = loose_ball_target(player, ball.position, ball.velocity)
     keeper_s = arrival_time_s(player, point)
     rivals = [p for p in players if p.team != player.team and p.poste != "GK"]
@@ -284,14 +294,17 @@ def race(player: PlayerState, ball: BallState, players: list[PlayerState]) -> Ra
     rush = close_enough and keeper_s + margin <= rival_s
     cut, lead = None, math.inf
     playable = point.distance_to(own_goal(player.team)) <= rush_max_from_goal_m(note) + WHIM_EXTRA_M
-    if keeper_s <= rival_s + WHIM_LATE_S and playable:  # course accordée par 03d, ou sortie inattendue possible
+    if playable and (engaged or keeper_s <= rival_s + WHIM_LATE_S):  # course accordée, engagée, ou sortie inattendue possible
         mine = contact(player, ball)[1]  # ticket 03m : un adversaire touche-t-il le ballon avant lui, sur la trajectoire ?
         for rival in rivals:
             where, when = contact(rival, ball)
             lead = min(lead, when - mine)
-            if rush and mine + margin > when and (cut is None or when < cut.rival_s):
+            beaten = when < mine - ABANDON_LEAD_S if engaged else rush and mine + margin > when  # L35b : hystérésis
+            if beaten and (cut is None or when < cut.rival_s):
                 cut = Cut(where, when, mine)
-        rush = rush and cut is None
+        rush = (engaged or rush) and cut is None
+    elif engaged:  # le point est sorti de sa portée : il renonce
+        rush = False
     return Race(rush, keeper_s, rival_s, point, cut, lead)
 
 

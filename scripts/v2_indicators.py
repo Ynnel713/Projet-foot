@@ -863,6 +863,8 @@ class Collector:
             self.count["gardien : placements sur tir en vol"] += 1
         elif state == "placement, ballon libre laissé" and previous != state:
             self.count["gardien : ballons libres laissés"] += 1
+            # ticket v2-realisme/L35b : demi-tour en sortie (le ballon est encore libre à sa portée, il y renonce)
+            self.count["gardien : demi-tours en sortie"] += previous == SORTIE
         if ball is not None and state == SORTIE:  # ticket v2-realisme/03i : la première sortie de ce ballon libre
             free = self._free_ball(ball)
             if free is not None and free["exit"] is None:

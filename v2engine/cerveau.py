@@ -553,7 +553,9 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
     # ticket 03k : un tir en vol (qui entre ou à côté) ne peut pas être pris, le gardien garde sa place pour l'arrêt
     reach = ball.holder is None and not own_pass and not ball.shot_in_flight \
         and (seen.ball_distance < CHASE_RADIUS_M or nearest_of_team(player, ball, players))
-    course = gardien.race(player, ball, players) if reach else None  # ticket v2-realisme/03d : sort-il avant l'attaquant ?
+    # ticket v2-realisme/03d : sort-il avant l'attaquant ? Ticket L35b : déjà sorti, il ne renonce que s'il est clairement battu
+    engaged = player.name in ball.keeper_rushes
+    course = gardien.race(player, ball, players, engaged) if reach else None
     # ticket v2-attributs-restants/03b3b : sur un ballon que la course lui refuse, l'excentrique tente parfois sa chance
     whim = course is not None and not course.rush and gardien.whim(player, course, ball)
     if course is None:
@@ -561,6 +563,10 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
     one_on_one = gardien.face_to_face(player, seen.holder, players)  # ticket v2-realisme/03e : un attaquant seul face à lui
     state = gardien.state(player, ball, seen.is_receiver, seen.read_point is not None,
                           course is not None and (course.rush or whim), one_on_one)
+    if state == SORTIE and course.rush:  # ticket L35b : sortie engagée, gardée jusqu'à la fin de l'action ou au renoncement
+        ball.keeper_rushes.add(player.name)
+    else:
+        ball.keeper_rushes.discard(player.name)
     inner = {RELANCE: PORTEUR, INTERVENTION: RECEVEUR if seen.is_receiver else LECTURE, SORTIE: BALLON_LIBRE}.get(state)
     line = bloc.lines.get(player.team) if bloc else None  # ligne du bloc à l'instant même, sans retard (ticket 03c)
     flight = ball.shot_flight

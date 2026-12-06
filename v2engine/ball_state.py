@@ -92,6 +92,9 @@ class BallState:
     # Sortie inattendue (ticket v2-attributs-restants/03b3b, Eccentricity) : gardien -> réponse du tirage sur le ballon
     # libre en cours ; un tirage par action, retiré quand le ballon n'est plus libre à sa portée.
     keeper_whims: dict[str, bool] = field(default_factory=dict)
+    # Sortie engagée (ticket v2-realisme/L35b) : gardiens sortis sur le ballon libre en cours (course accordée) ; retirés
+    # quand ils y renoncent ou que le ballon n'est plus libre à leur portée.
+    keeper_rushes: set[str] = field(default_factory=set)
     # Tir qui finira au fond (tirage déjà fait au départ) : équipe du tireur tant que le ballon est en route vers le but.
     # Le but ne compte qu'à l'arrivée du ballon sur la ligne, jamais au départ du tir.
     shot_for: str | None = None

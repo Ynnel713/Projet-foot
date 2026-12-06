@@ -742,6 +742,17 @@ def test_keeper_rush_episodes_successes_distance_and_loose_balls_left() -> None:
     assert c.count["gardien : sorties"] == 2 and c.count["gardien : sorties réussies"] == 1
     assert c.count["gardien : sorties hors de sa surface"] == 1 and c.count["gardien : ballons libres laissés"] == 1
     assert c.stats["gardien : sortie, point visé à son but (m)"].values == [28.0, 10.0]
+    assert c.count["gardien : demi-tours en sortie"] == 1  # ticket L35b : la sortie ratée est un demi-tour
+
+
+def test_a_loose_ball_left_without_a_rush_is_not_a_turn_back() -> None:
+    from v2engine.cerveau import Intention
+    c = ind.Collector(geometry_every_s=1e9)
+    keeper = _p("K", "home", 5.0, 34.0, poste="GK")
+    for reason in ("placement : il se place sur la bissectrice ballon-poteaux",
+                   "placement : l'adversaire arrive avant lui (1.0 s contre 2.0 s), il garde sa place"):
+        c.on_keeper(keeper, Intention("gardien", "se replacer", Vec2(3.0, 34.0), reason=reason))
+    assert c.count["gardien : ballons libres laissés"] == 1 and c.count["gardien : demi-tours en sortie"] == 0
 
 
 def test_face_to_face_shots_and_episodes_are_counted_with_the_keeper_speed() -> None:
