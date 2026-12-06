@@ -1,0 +1,106 @@
+diff --git a/v2engine/defense.py b/C:/Users/olivi/AppData/Local/Temp/claude/s/826435004551/scratchpad/sauvegarde-05/defense.py
+index e016b5b..5a976e4 100644
+--- a/v2engine/defense.py
++++ b/C:/Users/olivi/AppData/Local/Temp/claude/s/826435004551/scratchpad/sauvegarde-05/defense.py
+@@ -122,11 +122,19 @@ aux poteaux faisait tomber la ligne de hors-jeu à 4 m ; restent le penalty et l
+ tant que le ballon ne dépasse pas ses seuils de plus de `ZONE_HOLD_MARGIN_M` = 2 m (sinon un porteur qui longe un seuil
+ allumait et éteignait les zones d'un pas à l'autre).
+ 
+-Défenseur de zone (chantier v2-styles-joueurs, ticket 05, sans constante nouvelle) : un central au style de défenseur de
+-zone ne prend pas un marquage ni un suivi du pressing d'équipe qui le sortirait de sa ligne (`line_exit`), même
+-couvert : il laisse l'attaquant qui décroche au milieu, le rôle passe au suivant. Exception (réserve A5 de l'expert,
+-06/12/2026) : un attaquant dangereux (`DANGER_M` ou moins) que personne d'autre ne peut marquer, il le marque, couvert
+-comme tout central (10b). Il presse et couvre comme avant. Il comble en premier
++Stoppeur (chantier v2-styles-joueurs, ticket 05 ; constante proposée par Claude le 06/12/2026, validée par délégation du
++propriétaire, « Considéré que je valide toujours tes recommandations », 03/12/2026 ; chiffre réel non trouvé, ordre de
++grandeur tactique) : un central au style de stoppeur encore libre après les marquages suit l'attaquant de son couloir
++(à `ZONE_WIDTH_M` ou moins de sa place dans la largeur) qui décroche au-delà de `DANGER_M`, jusqu'à `STOPPER_FOLLOW_M`
++= 10 m fois l'intensité de son style au-delà de sa place dans la ligne (de `DANGER_M`, si sa place est plus près de
++son but) ; le plus proche de son but d'abord, s'il n'est pas déjà marqué. Premier essai, portée comptée depuis le
++but (35 m à l'intensité médiane) : la ligne se tenant souvent entre 25 et 35 m, il marquait surtout à sa hauteur,
++plus souvent mais pas plus loin (série du 06/12/2026). Il ne sort que couvert, comme tout central (10b) : la compensation
++comble sa place. Marking règle toujours la distance de marquage, Pace sa course (règle anti double comptage).
++
++Défenseur de zone (même ticket, sans constante nouvelle) : un central au style de défenseur de zone ne prend jamais un
++marquage ni un suivi du pressing d'équipe qui le sortirait de sa ligne (`line_exit`), même couvert : il laisse
++l'attaquant qui décroche au milieu, le rôle passe au suivant. Il presse et couvre comme avant. Il comble en premier
+ parmi les centraux la place d'un partenaire sorti (`_rank`), et couvre la profondeur en priorité (`bloc`, 10c)."""
+ 
+ from __future__ import annotations
+@@ -145,7 +153,7 @@ from v2engine.flux import DEFENSE
+ from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+ from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps
+ from v2engine.possession import MISS_RETRY_S
+-from v2engine.roles import DEFENSEUR_DE_ZONE
++from v2engine.roles import DEFENSEUR_DE_ZONE, STOPPEUR
+ from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+ 
+ if TYPE_CHECKING:
+@@ -156,6 +164,7 @@ ZONE_SURFACE = "zone de surface"  # ticket v2-realisme/10f
+ 
+ COVER_DEPTH_M = 6.0
+ DANGER_M = 25.0
++STOPPER_FOLLOW_M = 10.0  # stoppeur : suivi au-delà de sa place, fois l'intensité du style (v2-styles-joueurs/05)
+ _MARKING_M = (2.5, 1.5, 1.0, 4.0)  # baseline, amplitude, min, max (inversés : bonne note = marquage serré)
+ _STAYS = (0.85, 0.2, 0.65, 1.0)  # Teamwork : probabilité de tenir le bloc (99 -> 100 %, 55 -> 85 %, 11 -> 65 %)
+ LEAVE_REDRAW_S = POSITIONING_REDRAW_S  # même rythme de tirage que l'erreur de placement
+@@ -603,12 +612,10 @@ class DefensiveRoles:
+             if not free:
+                 break
+             # le central qui sortirait sans couverture garde sa ligne (ticket v2-realisme/10b) : le suivant marque
+-            eligible = [p for p in free if p.name not in self.reserved and not self._leaves_uncovered(
++            candidates = [p for p in free if p.name not in self.reserved and not self._holds_his_line(
++                p, _goal_side(attacker.position, goal, marking_distance_m(p)), places, goal) and not self._leaves_uncovered(
+                 p, _goal_side(attacker.position, goal, marking_distance_m(p)), attacker.name, players, free, places,
+                 goal, ball, now_s)]
+-            # le défenseur de zone garde sa ligne (v2-styles-joueurs/05), sauf si personne d'autre ne peut marquer (A5)
+-            candidates = [p for p in eligible if not self._holds_his_line(
+-                p, _goal_side(attacker.position, goal, marking_distance_m(p)), places, goal)] or eligible
+             if not candidates:
+                 continue
+             marker = self._closest_to(candidates, attacker, memory, now_s)
+@@ -618,6 +625,7 @@ class DefensiveRoles:
+                                                        reference=places.get(marker.name))
+             free.remove(marker)
+             self._reserve_coverer(marker, spot, attacker.name, places, goal)
++        self._stoppers_follow(players, ball, holder, goal, free, places, memory, now_s)
+         if bloc is not None:  # niveaux de cascade gardés tant qu'aucun tick ne les recalcule (ballon libre)
+             levels, self.levels = self.levels, {}
+             self._compensate(players, ball, holder, team, goal, free, bloc, previous, levels, now_s)
+@@ -674,9 +682,35 @@ class DefensiveRoles:
+     @staticmethod
+     def _holds_his_line(player: PlayerState, target: Vec2, places: dict[str, Vec2], goal: Vec2) -> bool:
+         """Défenseur de zone (v2-styles-joueurs/05) : `target` le sortirait-il de sa ligne ? Il ne marque ni ne suit
+-        alors personne, même couvert, sauf un attaquant dangereux que personne d'autre ne peut marquer (A5)."""
++        alors personne, même couvert."""
+         return player.role == DEFENSEUR_DE_ZONE and player.name in places and line_exit(target, places[player.name], goal)
+ 
++    def _stoppers_follow(self, players: list[PlayerState], ball: BallState, holder: PlayerState, goal: Vec2,
++                         free: list[PlayerState], places: dict[str, Vec2], memory: PerceptionMemory | None,
++                         now_s: float) -> None:
++        """Stoppeurs libres (v2-styles-joueurs/05) : chacun suit l'attaquant non marqué de son couloir qui décroche
++        au-delà de `DANGER_M`, jusqu'à `STOPPER_FOLLOW_M` fois l'intensité de son style au-delà de sa place (de
++        `DANGER_M` si sa place est plus près de son but) ; sortie couverte seulement (10b)."""
++        marked = {a.mate for a in self.assignments.values() if a.role == MARQUAGE}
++        for stopper in [p for p in free if p.role == STOPPEUR and p.name in places and p.name not in self.reserved]:
++            depth = max(DANGER_M, abs(places[stopper.name].x - goal.x))
++            reach = depth + STOPPER_FOLLOW_M * stopper.style_intensity
++            lane = places[stopper.name].y
++            dropping = [p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"
++                        and p.name not in marked and DANGER_M < p.position.distance_to(goal) <= reach
++                        and abs(p.position.y - lane) <= ZONE_WIDTH_M and ball.offside_out_until.get(p.name, 0.0) <= now_s]
++            for attacker in sorted(dropping, key=lambda p: p.position.distance_to(goal)):
++                where, moving = self._seen_at(stopper, attacker, memory, now_s)
++                spot = _goal_side(where, goal, marking_distance_m(stopper))
++                if self._leaves_uncovered(stopper, spot, attacker.name, players, free, places, goal, ball, now_s):
++                    continue
++                self.assignments[stopper.name] = Assignment(MARQUAGE, spot, attacker.name, moving,
++                                                            reference=places.get(stopper.name))
++                free.remove(stopper)
++                marked.add(attacker.name)
++                self._reserve_coverer(stopper, spot, attacker.name, places, goal)
++                break
++
+     def _remember_exits(self, players: list[PlayerState], goal: Vec2) -> None:
+         """Centraux sortis de leur ligne à ce tick, avec le partenaire visé (ticket v2-realisme/10b) : ils gardent leur
+         rôle pour lui sans nouvelle vérification."""

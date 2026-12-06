@@ -20,6 +20,9 @@ import unicodedata
 ROLES: dict[str, str] = {
     "gardien": "protège le but, relance derrière la défense",
     "défenseur central": "garde l'axe de la défense, couvre et intercepte",
+    "stoppeur": "sort sur l'attaquant qui décroche et le suit, gagne les duels",
+    "défenseur de zone": "tient sa zone et la ligne, couvre la profondeur, lit le jeu",
+    "libéro relanceur": "conduit balle au pied vers l'avant, cherche la passe verticale",
     "latéral": "tient son couloir, monte en soutien quand le jeu le permet",
     "latéral défensif": "reste derrière le ballon, ne monte que si la défense est couverte",
     "piston": "occupe tout le couloir, monte très haut, centre",
@@ -39,6 +42,11 @@ ROLES: dict[str, str] = {
     "buteur axial": "reste dans la surface et sur la ligne du hors-jeu, cherche la finition",
     "pivot": "se fait remiser le ballon dos au but, fait jouer les autres",
 }
+
+# Rôles des défenseurs centraux (chantier v2-styles-joueurs, ticket 05) : le rôle par défaut et ceux des trois styles
+# du poste. Leur écartement de construction est collectif, non modulé par l'intensité du style (`bloc`).
+STOPPEUR, DEFENSEUR_DE_ZONE, LIBERO_RELANCEUR = "stoppeur", "défenseur de zone", "libéro relanceur"
+CENTRE_BACK_ROLES = frozenset({"défenseur central", STOPPEUR, DEFENSEUR_DE_ZONE, LIBERO_RELANCEUR})
 
 # poste -> rôle par défaut (le rôle standard de ceux qui n'ont pas de catégorie)
 DEFAULT_ROLE: dict[str, str] = {
@@ -128,7 +136,7 @@ def defenders_in(formation: str, postes: list[str]) -> int:
 STYLE_ROLE: dict[str, str] = {
     "gardien": "gardien",
     "latéral défensif": "latéral défensif", "piston": "piston", "latéral inversé": "latéral",
-    "stoppeur": "défenseur central", "libéro relanceur": "défenseur central", "défenseur de zone": "défenseur central",
+    "stoppeur": "stoppeur", "libéro relanceur": "libéro relanceur", "défenseur de zone": "défenseur de zone",
     "sentinelle": "sentinelle", "regista": "regista", "box to box": "box to box", "mezzala": "mezzala",
     "meneur de jeu": "meneur",
     "ailier classique": "ailier de couloir", "ailier inversé": "ailier intérieur", "meneur excentré": "meneur excentré",

@@ -1,0 +1,59 @@
+{
+ "matchs": 38,
+ "buts_par_match": 5.052631578947368,
+ "tirs_par_match": 32.73684210526316,
+ "styles": {
+  "stoppeur": {
+   "joueurs_90": 82.89240740740736,
+   "sorties_marquage_90": 74.02366744932637,
+   "distance_max_moyenne_m": 38.12071090927482,
+   "distance_max_p90_m": 53.67527194685665,
+   "avance_max_moyenne_m": 7.325179439203302,
+   "avance_max_p90_m": 16.185689128225764,
+   "minutes_avance_10_90": 0.32853833282322725,
+   "minutes_avance_15_90": 0.14376065359155896,
+   "conduites_90": 14.078490859413929,
+   "passes_verticales_90": 5.308085671072947,
+   "decisions_moitie_90": 44.70855794771895
+  },
+  "tous": {
+   "joueurs_90": 194.3614814814814,
+   "sorties_marquage_90": 51.39392807597911,
+   "distance_max_moyenne_m": 37.89177067158752,
+   "distance_max_p90_m": 53.88144649787031,
+   "avance_max_moyenne_m": 7.978308032095089,
+   "avance_max_p90_m": 16.722232119930112,
+   "minutes_avance_10_90": 0.2547658429501352,
+   "minutes_avance_15_90": 0.11070437672454542,
+   "conduites_90": 12.332690519383515,
+   "passes_verticales_90": 6.565086817994729,
+   "decisions_moitie_90": 44.43267222586401
+  },
+  "défenseur de zone": {
+   "joueurs_90": 60.0822222222222,
+   "sorties_marquage_90": 35.284979842438155,
+   "distance_max_moyenne_m": 37.605503089022974,
+   "distance_max_p90_m": 54.91514079348776,
+   "avance_max_moyenne_m": 9.125709249986294,
+   "avance_max_p90_m": 17.139412546812007,
+   "minutes_avance_10_90": 0.21637015941117738,
+   "minutes_avance_15_90": 0.09154122128934425,
+   "conduites_90": 13.048784998335618,
+   "passes_verticales_90": 7.506380145726229,
+   "decisions_moitie_90": 46.66937899914933
+  },
+  "libéro relanceur": {
+   "joueurs_90": 51.38685185185183,
+   "sorties_marquage_90": 33.724580073444365,
+   "distance_max_moyenne_m": 37.43957473193844,
+   "distance_max_p90_m": 53.84427356681356,
+   "avance_max_moyenne_m": 8.859988446821893,
+   "avance_max_p90_m": 17.365110401960028,
+   "minutes_avance_10_90": 0.18065580977984713,
+   "minutes_avance_15_90": 0.07978694650959138,
+   "conduites_90": 8.679262961775065,
+   "passes_verticales_90": 7.492188879559192,
+   "decisions_moitie_90": 41.37245079985154
+  }
+ }
+}

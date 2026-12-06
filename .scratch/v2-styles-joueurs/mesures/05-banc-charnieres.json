@@ -1,0 +1,25 @@
+{
+ "club": "Angers SCO",
+ "centraux": [
+  "Ousmane Camara",
+  "Jordan Lefort"
+ ],
+ "matchs": 40,
+ "moyennes": {
+  "stoppeur+zone": {
+   "dans_le_dos": 0.85,
+   "tirs": 17.6,
+   "buts": 3.475
+  },
+  "stoppeur+stoppeur": {
+   "dans_le_dos": 0.8,
+   "tirs": 18.3,
+   "buts": 3.275
+  }
+ },
+ "ecart_dans_le_dos_zone_moins_stoppeur": 0.05,
+ "ic95": [
+  -0.3528436102993001,
+  0.4528436102993001
+ ]
+}

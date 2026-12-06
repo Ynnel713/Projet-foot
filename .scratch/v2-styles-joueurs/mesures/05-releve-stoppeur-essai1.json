@@ -1,0 +1,47 @@
+{
+ "matchs": 38,
+ "buts_par_match": 5.815789473684211,
+ "tirs_par_match": 33.578947368421055,
+ "styles": {
+  "stoppeur": {
+   "joueurs_90": 83.6459259259259,
+   "sorties_marquage_90": 52.136430456421266,
+   "distance_max_moyenne_m": 34.93007792152925,
+   "distance_max_p90_m": 51.53304173620693,
+   "avance_max_moyenne_m": 7.882994426201505,
+   "conduites_90": 15.768849294203084,
+   "passes_verticales_90": 5.738474345123184,
+   "decisions_moitie_90": 47.18699633375252
+  },
+  "tous": {
+   "joueurs_90": 195.6566666666666,
+   "sorties_marquage_90": 42.273029285994184,
+   "distance_max_moyenne_m": 36.01801002675665,
+   "distance_max_p90_m": 52.75014012056619,
+   "avance_max_moyenne_m": 8.22800527326629,
+   "conduites_90": 12.833705300100519,
+   "passes_verticales_90": 6.557404978107911,
+   "decisions_moitie_90": 44.88474709099273
+  },
+  "défenseur de zone": {
+   "joueurs_90": 60.32296296296294,
+   "sorties_marquage_90": 34.14951618448845,
+   "distance_max_moyenne_m": 37.03687498756624,
+   "distance_max_p90_m": 54.33365587971848,
+   "avance_max_moyenne_m": 8.770408136794298,
+   "conduites_90": 11.604204528709666,
+   "passes_verticales_90": 6.74701606169262,
+   "decisions_moitie_90": 43.61523159290733
+  },
+  "libéro relanceur": {
+   "joueurs_90": 51.687777777777754,
+   "sorties_marquage_90": 35.791826995421246,
+   "distance_max_moyenne_m": 37.50666966340831,
+   "distance_max_p90_m": 54.04645917250901,
+   "avance_max_moyenne_m": 8.464627605631861,
+   "conduites_90": 9.518691287430947,
+   "passes_verticales_90": 7.66138567037125,
+   "decisions_moitie_90": 42.64064145832888
+  }
+ }
+}

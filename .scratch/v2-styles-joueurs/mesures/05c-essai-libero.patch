@@ -1,0 +1,76 @@
+diff --git a/v2engine/decision.py b/C:/Users/olivi/AppData/Local/Temp/claude/s/826435004551/scratchpad/sauvegarde-05/decision.py
+index deb50c8..eef09c1 100644
+--- a/v2engine/decision.py
++++ b/C:/Users/olivi/AppData/Local/Temp/claude/s/826435004551/scratchpad/sauvegarde-05/decision.py
+@@ -24,6 +24,7 @@ from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_ar
+ from v2engine.movement import PlayerState, max_speed_mps, reach_in_m, turn_rate_rad_s
+ from v2engine.off_ball import OPEN_LANE_PROBABILITY
+ from v2engine.offside import is_clearly_offside, pass_margin_m, perceived_defence_line
++from v2engine.roles import LIBERO_RELANCEUR
+ from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, LONG_PASS_M, control_probability,
+                                   keeper_kick_reach_m, max_pass_reach_m,
+                                   pass_success_probability,
+@@ -215,6 +216,41 @@ COUNTER_MAX_EXCESS = 2
+ # en conservation, l'inverse. (gain, perte) ; le tir n'en dépend pas.
+ _TRANSITION_WEIGHTS = {None: (1.0, 1.0), CONTRE_ATTAQUE: (1.3, 0.7), CONSERVATION: (0.7, 1.3)}
+ 
++# Libéro relanceur (chantier v2-styles-joueurs, ticket 05 ; constantes proposées par Claude le 06/12/2026, validées par
++# délégation du propriétaire, « Considéré que je valide toujours tes recommandations », 03/12/2026 ; chiffres réels non
++# trouvés, ordres de grandeur tactiques). Dans sa moitié, un central au style de libéro relanceur préfère conduire
++# vers l'avant quand le terrain devant lui est libre et jouer vertical : la valeur PERÇUE d'une conduite d'au moins
++# `LIBERO_CARRY_FREE_M` = 5 m vers l'avant (dans un cône de `LIBERO_CONE_DEG` = 30°) et d'une passe qui fait gagner au
++# moins `LIBERO_VERTICAL_PASS_M` = 10 m vers le but adverse (même cône) reçoit `LIBERO_PREFERENCE` = 15 % de la
++# meilleure valeur réelle, fois l'intensité de son style. Une intention, pas une capacité (règle R1) : la réussite de la
++# conduite reste à Dribbling, celle de la passe à Passing et Vision, la valeur réelle et le meilleur choix factuel ne
++# changent pas.
++LIBERO_PREFERENCE = 0.15
++LIBERO_CARRY_FREE_M = 5.0
++LIBERO_VERTICAL_PASS_M = 10.0
++LIBERO_CONE_DEG = 30.0
++
++
++def libero_preference(holder: PlayerState, option: Action, point: Vec2 | None, scale: float) -> float:
++    """Préférence du libéro relanceur pour `option` (conduite vers `point`, ou passe), en valeur perçue ; 0 pour tout
++    autre joueur, hors de sa moitié, ou pour une option ni verticale ni vers l'avant."""
++    if holder.role != LIBERO_RELANCEUR or not in_own_half(holder):
++        return 0.0
++    if option.kind == "dribble":
++        aim, reach = point, LIBERO_CARRY_FREE_M
++    elif option.kind == "pass" and option.target is not None:
++        aim, reach = option.spot or option.target.position, LIBERO_VERTICAL_PASS_M
++    else:
++        return 0.0
++    if aim is None:
++        return 0.0
++    gain = (aim.x - holder.position.x) * (1.0 if holder.team == "home" else -1.0)
++    side = abs(aim.y - holder.position.y)
++    if gain < reach or math.degrees(math.atan2(side, gain)) > LIBERO_CONE_DEG:
++        return 0.0
++    return LIBERO_PREFERENCE * holder.style_intensity * scale
++
++
+ # Perception (ticket 33). Decisions : écart-type de l'erreur sur chaque valeur perçue, en part de la meilleure valeur
+ # réelle, linéaire entre les repères de `_ERROR_POINTS`, réglé le 04/11/2026 pour que le taux de meilleur choix suivi,
+ # en moyenne sur un match, suive la courbe validée (`best_choice_probability` : 95 / 70 / 45 %), mesuré par
+@@ -800,8 +836,11 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
+         if index not in felt:
+             felt[index] = PERCEPTION.gauss(0.0, 1.0)
+     # 1) direction qu'il retient : la meilleure à ses yeux, avec son erreur gardée sur chaque direction
++    # (libéro relanceur : la conduite vers l'avant est préférée, v2-styles-joueurs/05)
++    scale = max(abs(choice_value(best)), 1e-3)
+     drive = max((o for o in options if o.kind == "dribble"), default=None,
+-                key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma)
++                key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma
++                + libero_preference(holder, o, seen_as.get(o.point, o).point, scale))
+     # 2) cette conduite contre chaque passe et le tir, une erreur fraîche par option
+     perceived = []
+     for option in ([drive] if drive is not None else []) + [o for o in options if o.kind != "dribble"]:
+@@ -809,6 +848,8 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
+         seen_value = seen.value if seen.seen_value is None else seen.seen_value  # tir et passe : valeur perçue (08d)
+         if option.kind == "shot":
+             seen_value -= margin  # frappe de loin : nettement meilleure ou rien (ticket v2-realisme/18m)
++        # libéro relanceur : conduite vers l'avant et passe verticale préférées (v2-styles-joueurs/05)
++        seen_value += libero_preference(holder, option, seen.point, scale)
+         perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point))
+     _, chosen, point = max(perceived, key=lambda t: t[0])
+     # valeur perdue, en part de la meilleure ; une option presque équivalente compte comme le meilleur choix

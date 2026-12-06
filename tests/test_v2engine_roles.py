@@ -22,7 +22,8 @@ _POSTES = ("GK", "DC", "LB", "RB", "MDC", "MC", "MOC", "AG", "AD", "SA", "BU", "
 def test_every_poste_has_a_default_role_and_every_role_is_documented() -> None:
     assert all(DEFAULT_ROLE[p] in ROLES for p in _POSTES)
     assert set(_CATEGORY_ROLE.values()) <= set(ROLES)
-    assert set(ROLES) == set(DEFAULT_ROLE.values()) | set(_CATEGORY_ROLE.values())  # aucun rôle orphelin
+    # aucun rôle orphelin ; les rôles des trois styles de central ne viennent que du style (v2-styles-joueurs/05)
+    assert set(ROLES) == set(DEFAULT_ROLE.values()) | set(_CATEGORY_ROLE.values()) | set(STYLE_ROLE.values())
     assert all(ROLES.values())
 
 
@@ -214,7 +215,9 @@ def test_a_style_gives_its_engine_role_and_a_default_like_style_lets_the_formati
     three = team_roles_from_styles("3-4-3", players)
     assert three["a"] == "piston" and three["e"] == "latéral défensif"  # défense à trois : le latéral « standard » monte
     four = team_roles_from_styles("4-3-3", [p for p in players if p[0] != "d"] + [("l", "RB", "piston")])
-    assert four["a"] == "latéral" and four["b"] == four["c"] == "défenseur central"
+    # chaque style de central a son rôle (ticket v2-styles-joueurs/05)
+    assert four["a"] == "latéral" and (four["b"], four["c"]) == ("stoppeur", "libéro relanceur")
+    assert three["d"] == "défenseur de zone"
     assert (four["f"], four["h"], four["i"], four["j"], four["k"]) == (
         "sentinelle", "mezzala", "meneur", "ailier intérieur", "buteur axial")
 

@@ -120,7 +120,14 @@ Réserves A1 et A2 de l'expert, corrigées avec des constantes validées par le 
 les ») : les poteaux ne sont tenus que ballon à `POST_ZONES_MAX_M` = 20 m ou moins de la ligne (plus loin, descendre
 aux poteaux faisait tomber la ligne de hors-jeu à 4 m ; restent le penalty et le retrait) ; une zone active le reste
 tant que le ballon ne dépasse pas ses seuils de plus de `ZONE_HOLD_MARGIN_M` = 2 m (sinon un porteur qui longe un seuil
-allumait et éteignait les zones d'un pas à l'autre)."""
+allumait et éteignait les zones d'un pas à l'autre).
+
+Défenseur de zone (chantier v2-styles-joueurs, ticket 05, sans constante nouvelle) : un central au style de défenseur de
+zone ne prend pas un marquage ni un suivi du pressing d'équipe qui le sortirait de sa ligne (`line_exit`), même
+couvert : il laisse l'attaquant qui décroche au milieu, le rôle passe au suivant. Exception (réserve A5 de l'expert,
+06/12/2026) : un attaquant dangereux (`DANGER_M` ou moins) que personne d'autre ne peut marquer, il le marque, couvert
+comme tout central (10b). Il presse et couvre comme avant. Il comble en premier
+parmi les centraux la place d'un partenaire sorti (`_rank`), et couvre la profondeur en priorité (`bloc`, 10c)."""
 
 from __future__ import annotations
 
@@ -138,6 +145,7 @@ from v2engine.flux import DEFENSE
 from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps
 from v2engine.possession import MISS_RETRY_S
+from v2engine.roles import DEFENSEUR_DE_ZONE
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
 
 if TYPE_CHECKING:
@@ -595,9 +603,12 @@ class DefensiveRoles:
             if not free:
                 break
             # le central qui sortirait sans couverture garde sa ligne (ticket v2-realisme/10b) : le suivant marque
-            candidates = [p for p in free if p.name not in self.reserved and not self._leaves_uncovered(
+            eligible = [p for p in free if p.name not in self.reserved and not self._leaves_uncovered(
                 p, _goal_side(attacker.position, goal, marking_distance_m(p)), attacker.name, players, free, places,
                 goal, ball, now_s)]
+            # le défenseur de zone garde sa ligne (v2-styles-joueurs/05), sauf si personne d'autre ne peut marquer (A5)
+            candidates = [p for p in eligible if not self._holds_his_line(
+                p, _goal_side(attacker.position, goal, marking_distance_m(p)), places, goal)] or eligible
             if not candidates:
                 continue
             marker = self._closest_to(candidates, attacker, memory, now_s)
@@ -640,7 +651,9 @@ class DefensiveRoles:
                 if not followers:
                     break
                 # le central qui sortirait sans couverture ne suit pas (ticket v2-realisme/10b)
-                followers = [p for p in followers if p.name not in self.reserved and not self._leaves_uncovered(
+                followers = [p for p in followers if p.name not in self.reserved and not self._holds_his_line(
+                    p, _goal_side(receiver.position, holder.position, marking_distance_m(p)), places, goal)
+                    and not self._leaves_uncovered(
                     p, _goal_side(receiver.position, holder.position, marking_distance_m(p)), receiver.name, players,
                     free, places, goal, ball, now_s)]
                 if not followers:
@@ -657,6 +670,12 @@ class DefensiveRoles:
                 free.remove(marker)
                 self._reserve_coverer(marker, spot, receiver.name, places, goal)
         self._remember_exits(players, goal)
+
+    @staticmethod
+    def _holds_his_line(player: PlayerState, target: Vec2, places: dict[str, Vec2], goal: Vec2) -> bool:
+        """Défenseur de zone (v2-styles-joueurs/05) : `target` le sortirait-il de sa ligne ? Il ne marque ni ne suit
+        alors personne, même couvert, sauf un attaquant dangereux que personne d'autre ne peut marquer (A5)."""
+        return player.role == DEFENSEUR_DE_ZONE and player.name in places and line_exit(target, places[player.name], goal)
 
     def _remember_exits(self, players: list[PlayerState], goal: Vec2) -> None:
         """Centraux sortis de leur ligne à ce tick, avec le partenaire visé (ticket v2-realisme/10b) : ils gardent leur
@@ -841,11 +860,12 @@ def line_exit(point: Vec2, place: Vec2, goal: Vec2) -> bool:
 
 
 def _rank(candidate: PlayerState, owner: PlayerState) -> int | None:
-    """Ordre des compensateurs (ticket 09) : milieu défensif, central, latéral opposé (l'un ou l'autre pour un central)."""
+    """Ordre des compensateurs (ticket 09) : milieu défensif, central, latéral opposé (l'un ou l'autre pour un central) ;
+    parmi les centraux, le défenseur de zone d'abord (v2-styles-joueurs/05)."""
     if candidate.poste == "MDC":
         return 0
     if candidate.poste == "DC":
-        return 1
+        return 1 if candidate.role == DEFENSEUR_DE_ZONE else 2
     if candidate.poste in ("LB", "RB") and candidate.poste != owner.poste:
-        return 2
+        return 3
     return None

@@ -79,7 +79,8 @@ est possible -- porteur adverse non pressé (aucun défenseur à `PRESSED_M` ou 
 `DEPTH_SPACE_M` = 25 m au moins de son but --, le défenseur de la dernière ligne de la forme de départ le plus éloigné
 du ballon dans la largeur se place `DEPTH_DROP_M` = 3 m plus bas que la ligne, vers son but. Pas si un attaquant est
 déjà au-delà de la ligne : le décalage ne remet jamais en jeu, à cet instant, un attaquant hors jeu (piège du ticket
-23). Le défenseur retenu est lu dans `Bloc.depth_cover` (tracé, `MatchTrace.depth_covers`).
+23). Le défenseur retenu est lu dans `Bloc.depth_cover` (tracé, `MatchTrace.depth_covers`). Un défenseur de zone de la
+dernière ligne passe avant les autres (chantier v2-styles-joueurs, ticket 05), le plus éloigné du ballon s'ils sont deux.
 
 Attaquant de pointe qui reste haut (ticket v2-realisme/09f, lot L01 ; constantes proposées par Claude et validées par
 délégation du propriétaire le 04/12/2026 ; chiffres réels non trouvés, ordre de grandeur tactique) : sans ballon, un
@@ -103,6 +104,7 @@ from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitc
 from v2engine.ball_state import BallState
 from v2engine.couloirs import EXTERIEURS, lateral
 from v2engine.flux import PLACEMENT
+from v2engine.roles import CENTRE_BACK_ROLES, DEFENSEUR_DE_ZONE
 from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.offside import TRAP_DEPTH_M
 from v2engine.restart import GOAL_KICK
@@ -149,10 +151,11 @@ DEPTH_SPACE_M = 25.0  # couverture de la profondeur (ticket v2-realisme/10c) : e
 DEPTH_DROP_M = 3.0  # recul du défenseur couvreur sous la ligne
 _DEPTH_MARGIN_M = 5.0  # le bloc garde sa dernière ligne à 5 m de son but (marge de `formation`), pas une constante produit
 _CENTER = Vec2(PITCH_LENGTH_M / 2.0, PITCH_WIDTH_M / 2.0)
-# rôle -> (avance, écart à l'axe) en mètres sur la forme de départ, avec ballon. Les 20 rôles de `roles.ROLES` y
+# rôle -> (avance, écart à l'axe) en mètres sur la forme de départ, avec ballon. Les 23 rôles de `roles.ROLES` y
 # figurent (un test le vérifie) : 0 = reste à sa place de départ.
 ROLE_PLACE_WITH_BALL: dict[str, tuple[float, float]] = {
     "gardien": (0.0, 0.0), "défenseur central": (0.0, 0.0),
+    "stoppeur": (0.0, 0.0), "défenseur de zone": (0.0, 0.0), "libéro relanceur": (0.0, 0.0),
     "latéral": (5.0, 1.0), "latéral défensif": (-3.0, -2.0), "piston": (12.0, 4.0),
     "sentinelle": (-4.0, 0.0), "récupérateur": (-6.0, 0.0), "regista": (-4.0, 0.0),
     "milieu relayeur": (0.0, 0.0), "box to box": (4.0, 0.0), "mezzala": (2.0, 3.0),
@@ -166,6 +169,7 @@ ROLE_PLACE_WITH_BALL: dict[str, tuple[float, float]] = {
 # intérieur et le meneur excentré restent plus hauts qu'eux ; les attaquants restent hauts, prêts à ressortir.
 ROLE_PLACE_WITHOUT_BALL: dict[str, tuple[float, float]] = {
     "gardien": (0.0, 0.0), "défenseur central": (0.0, 0.0),
+    "stoppeur": (0.0, 0.0), "défenseur de zone": (0.0, 0.0), "libéro relanceur": (0.0, 0.0),
     "latéral": (0.0, -2.0), "latéral défensif": (0.0, -3.0), "piston": (-10.0, -3.0),
     "sentinelle": (-3.0, 0.0), "récupérateur": (-5.0, 0.0), "regista": (-2.0, 0.0),
     "milieu relayeur": (0.0, 0.0), "box to box": (-2.0, 0.0), "mezzala": (-2.0, -2.0),
@@ -176,7 +180,8 @@ ROLE_PLACE_WITHOUT_BALL: dict[str, tuple[float, float]] = {
 # Placement de construction (ticket v2-realisme/25b, validées le 17/11/2026) : rôle -> (avance, écart vers la touche) en
 # mètres sur le terrain, ajoutés à la place avec ballon. Un rôle absent ne bouge pas.
 ROLE_PLACE_BUILD_UP: dict[str, tuple[float, float]] = {
-    "défenseur central": (0.0, 8.0), "sentinelle": (-6.0, 0.0), "regista": (-8.0, 0.0), "récupérateur": (-3.0, 0.0),
+    "défenseur central": (0.0, 8.0), "stoppeur": (0.0, 8.0), "défenseur de zone": (0.0, 8.0),
+    "libéro relanceur": (0.0, 8.0), "sentinelle": (-6.0, 0.0), "regista": (-8.0, 0.0), "récupérateur": (-3.0, 0.0),
     "latéral": (6.0, 10.0), "latéral défensif": (3.0, 8.0), "piston": (0.0, 6.0),
     "milieu relayeur": (0.0, 4.0), "mezzala": (0.0, 4.0), "box to box": (0.0, 4.0),
 }
@@ -393,7 +398,8 @@ def _build_up_place(player: PlayerState, x: float, y: float, spread: float) -> t
     touche de son côté (réduit par `spread`, jamais à moins de BUILD_UP_TOUCHLINE_M de la touche). Un joueur dans l'axe
     (à moins de 1 m) ne s'écarte pas."""
     ahead, wide = ROLE_PLACE_BUILD_UP.get(player.role, (0.0, 0.0))
-    k = style_expression(player)
+    # écartement des centraux : forme collective, pas une expression du style (v2-styles-joueurs/05)
+    k = 1.0 if player.role in CENTRE_BACK_ROLES else style_expression(player)
     ahead, wide = ahead * k, wide * k
     x += ahead * (1.0 if player.team == "home" else -1.0)
     side = y - _CENTER.y
@@ -515,7 +521,9 @@ class Bloc:
             if holder is not None and holder.team != team and gap > PRESSED_M \
                     and self.lines[team] >= DEPTH_SPACE_M and _progress(team, deepest_x) >= self.lines[team]:
                 last = [p for p in own if _progress(team, p.home_target.x) <= back + 1.0]
-                far = max(last, key=lambda p: abs(p.position.y - ball.position.y))
+                # le défenseur de zone de la dernière ligne d'abord (v2-styles-joueurs/05)
+                zone = [p for p in last if p.role == DEFENSEUR_DE_ZONE]
+                far = max(zone or last, key=lambda p: abs(p.position.y - ball.position.y))
                 self.depth_cover[team] = far.name
 
     def _track_losses(self, ball: BallState, holder: PlayerState | None, now_s: float) -> None:
