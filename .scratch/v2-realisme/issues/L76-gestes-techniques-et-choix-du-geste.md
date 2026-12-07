@@ -37,3 +37,5 @@ Confiance : faible. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à e
 
 ## Comments
 
+
+**Note du 07/12/2026 (analyse du L18, suggestion du propriétaire) :** grand pont (« Knocks Ball Past Opponent ») pénalisé près de la ligne de touche (espace pour récupérer le ballon) ; profils distincts : ailier agile, attaquant puissant, défenseur rapide.

@@ -13,7 +13,7 @@ from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
 from v2engine.contextes import CHOIX_DEFENSIF, contextual_rating
 from v2engine.flux import ARBITRAGE, DUEL
-from v2engine.geometry import in_penalty_area
+from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 
 # Taux de BASE (tentatives par seconde de contact) auquel un adversaire à portée tente un tacle
@@ -372,3 +372,68 @@ def resolve_shoulder_duel(a: PlayerState, b: PlayerState) -> ShoulderResult:
     issue = "plus fort" if gap > 0 else "plus faible" if gap < 0 else "égalité"
     in_own_box = in_penalty_area(loser.team, loser.position)  # surface que défend le chargeur
     return ShoulderResult(winner, loser, DUEL.random() < shoulder_foul_probability(winner, in_own_box), issue)
+
+
+# Contournement (ticket v2-realisme/04g, lot L18 ; constantes proposées le 07/12/2026 et validées par délégation du
+# propriétaire, « Considère que je valide toujours tes recommandations », 03/12/2026). Face à un adversaire de champ à
+# moins de `TAKE_ON_RANGE_M`, devant lui (à au plus `TAKE_ON_FRONT_DEG` de son sens d'attaque), le porteur peut tenter
+# de le passer d'un côté en accélérant : il vise un point `TAKE_ON_BEYOND_M` derrière le défenseur dans l'axe et
+# `TAKE_ON_SIDE_M` sur le côté. Réussite : Dribbling contre Tackling sur la courbe de duel partagée, centrée sur
+# `TAKE_ON_BASELINE` à notes égales, multipliée par la vitesse relative dans l'axe porteur -> défenseur : + 6 % par m/s
+# au-dessus de 2 m/s, - 6 % en dessous (0,7 à 1,3) : porteur lancé sur un défenseur arrêté ou qui vient vers lui, plus ;
+# défenseur qui recule à l'allure du porteur, moins. Aucun autre attribut (R1) : Pace et Acceleration agissent par la
+# vitesse réelle, Strength par la collision au passage (11b), Agility par le retour du battu (12a, 12b, 07f). Réussi : le
+# défenseur est déséquilibré `TAKE_ON_BEATEN_S` (ni tacle ni contact du ballon ; état généralisé au 04r) ; raté : ballon
+# perdu selon le 04b. Repère réel : environ 18 dribbles tentés par équipe et par match en Premier League, réussite
+# environ 37 % depuis 2022-23 (Opta, The Analyst), 51 à 56 % avant (définition changée).
+TAKE_ON_RANGE_M = 2.0
+TAKE_ON_FRONT_DEG = 60.0
+TAKE_ON_BEYOND_M = 2.0
+TAKE_ON_SIDE_M = 1.5
+TAKE_ON_BASELINE = 0.45
+TAKE_ON_SPEED_REF_MPS = 2.0
+TAKE_ON_SPEED_PER_MPS = 0.06
+TAKE_ON_SPEED_BOUNDS = (0.7, 1.3)
+TAKE_ON_BEATEN_S = 0.5
+
+
+def take_on_defender(holder: PlayerState, opponents: list[PlayerState]) -> PlayerState | None:
+    """Adversaire de champ que le porteur peut contourner : le plus proche à moins de `TAKE_ON_RANGE_M`, devant lui
+    (à au plus `TAKE_ON_FRONT_DEG` de son sens d'attaque) ; `None` sinon."""
+    forward = Vec2(1.0 if holder.team == "home" else -1.0, 0.0)
+    near = [o for o in opponents if o.team != holder.team and o.poste != "GK"
+            and holder.position.distance_to(o.position) < TAKE_ON_RANGE_M
+            and _angle_deg(forward, o.position - holder.position) <= TAKE_ON_FRONT_DEG]
+    return min(near, key=lambda o: holder.position.distance_to(o.position), default=None)
+
+
+def take_on_point(holder: PlayerState, defender: PlayerState, side: int) -> Vec2:
+    """Point visé du contournement du côté `side` (1 : à gauche de l'axe porteur -> défenseur, -1 : à droite)."""
+    axis = defender.position - holder.position
+    d = axis.normalized() if axis.length() > 1e-9 else Vec2(1.0 if holder.team == "home" else -1.0, 0.0)
+    return defender.position + d * TAKE_ON_BEYOND_M + Vec2(-d.y, d.x) * (side * TAKE_ON_SIDE_M)
+
+
+def take_on_axis_speed_mps(holder: PlayerState, defender: PlayerState) -> float:
+    """Vitesse relative du porteur vers le défenseur, dans leur axe (négative si le défenseur s'éloigne plus vite)."""
+    axis = defender.position - holder.position
+    if axis.length() < 1e-9:
+        return 0.0
+    u = axis.normalized()
+    relative = holder.velocity - defender.velocity
+    return relative.x * u.x + relative.y * u.y
+
+
+def take_on_probability(holder: PlayerState, defender: PlayerState) -> float:
+    """Chance que le contournement réussisse (voir `TAKE_ON_RANGE_M`) : même fonction à la décision et à la résolution."""
+    base = duel_probability(effective_rating(holder, "Dribbling"), effective_rating(defender, "Tackling"),
+                            baseline=TAKE_ON_BASELINE)
+    low, high = TAKE_ON_SPEED_BOUNDS
+    speed = min(high, max(low, 1.0 + TAKE_ON_SPEED_PER_MPS * (take_on_axis_speed_mps(holder, defender)
+                                                               - TAKE_ON_SPEED_REF_MPS)))
+    return min(0.95, base * speed)
+
+
+def take_on_succeeds(holder: PlayerState, defender: PlayerState) -> bool:
+    """Tirage du contournement (flux DUEL)."""
+    return DUEL.random() < take_on_probability(holder, defender)

@@ -40,7 +40,7 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
 from v2engine.match import RELANCE_LONGUE
-from v2engine.trace import BUT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
+from v2engine.trace import BUT, CONTOURNEMENT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
 from scripts.v2_chain import ERREUR, RECUPERATION, goal_origin, goals as goal_events
 from scripts.v2_tranches import MinuteProfile
@@ -1485,6 +1485,11 @@ class Collector:
                 issue, _, foul = (event.detail or "").partition(", ")
                 self.count[f"duels d'épaule gagnés : {issue}"] += 1
                 self.count["duels d'épaule : fautes de charge"] += foul == "faute"
+            if event.kind == CONTOURNEMENT:  # contournement (ticket v2-realisme/04g)
+                issue, _, where = (event.detail or "").partition(", ")
+                self.count["contournements"] += 1
+                self.count["contournements réussis"] += issue == "réussi"
+                self.count["contournements dans sa surface"] += where == "dans sa surface"
             if event.kind == PERTE and event.detail == "rotation":  # ticket v2-realisme/07e
                 self.count["rotation : ballons perdus en se retournant"] += 1
             if event.kind == PERTE and event.seen is not None:  # perte au contact : voyait-il l'adversaire ? (08f)

@@ -40,3 +40,5 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+
+**Note du 07/12/2026 (analyse du L18, suggestion du propriétaire) :** faute du défenseur battu après un contournement (volet b) plus probable quand il ne peut plus rattraper le porteur (vitesse) ; à lire sur l état « battu » posé au `L18`.
