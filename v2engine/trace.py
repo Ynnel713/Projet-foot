@@ -380,6 +380,9 @@ TETE_REMISE, TETE_TIR, TETE_DEGAGEMENT, TETE_AMORTI = "remise", "tir", "dégagem
 TIR, CONTRE, ARRET, BUT = "tir", "contre", "arrêt", "but"
 REMISE, FAUTE, HORS_JEU = "remise", "faute", "hors-jeu"
 DUEL_EPAULE = "duel d'épaule"  # ticket v2-realisme/11c : `player` le gagnant, `other` le perdant
+# contournement (ticket v2-realisme/04g) : `player` le porteur, `other` le défenseur ; `detail` « réussi » ou « raté »,
+# suivi de « , dans sa surface » quand le porteur le tente dans la surface qu'il défend
+CONTOURNEMENT = "contournement"
 
 
 @dataclass(frozen=True)

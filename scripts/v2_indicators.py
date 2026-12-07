@@ -40,7 +40,7 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
 from v2engine.match import RELANCE_LONGUE
-from v2engine.trace import BUT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
+from v2engine.trace import BUT, CONTOURNEMENT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
 from scripts.v2_chain import ERREUR, RECUPERATION, goal_origin, goals as goal_events
 from scripts.v2_tranches import MinuteProfile
@@ -607,6 +607,20 @@ def long_ball_settler(events, start) -> tuple[bool | None, object | None]:
         if event.kind in _HELD_BY:
             return event.team == start.team, event
     return None, None
+
+
+TAKE_ON_FOLLOW_UP_S = 1.5
+
+
+def take_on_follow_up(events, take_on) -> str:
+    """Suite d'un contournement réussi (lot v2-realisme/L18, réserve A2) : première perte de l'équipe du porteur dans les
+    `TAKE_ON_FOLLOW_UP_S` qui suivent ; « repris par le même défenseur », « perdu autrement », sinon « gardé »."""
+    for later in events[take_on.id + 1:]:
+        if (later.minute - take_on.minute) * 60.0 > TAKE_ON_FOLLOW_UP_S:
+            break
+        if later.kind in (PERTE, TOUCHE_LONGUE) and later.team == take_on.team:
+            return "repris par le même défenseur" if later.other == take_on.other else "perdu autrement"
+    return "gardé"
 
 
 class Collector:
@@ -1485,6 +1499,13 @@ class Collector:
                 issue, _, foul = (event.detail or "").partition(", ")
                 self.count[f"duels d'épaule gagnés : {issue}"] += 1
                 self.count["duels d'épaule : fautes de charge"] += foul == "faute"
+            if event.kind == CONTOURNEMENT:  # contournement (ticket v2-realisme/04g)
+                issue, _, where = (event.detail or "").partition(", ")
+                self.count["contournements"] += 1
+                self.count["contournements réussis"] += issue == "réussi"
+                self.count["contournements dans sa surface"] += where == "dans sa surface"
+                if issue == "réussi":  # suite dans les 1,5 s (réserve A2 de l'expert, lot L18)
+                    self.count[f"contournements réussis : {take_on_follow_up(events, event)}"] += 1
             if event.kind == PERTE and event.detail == "rotation":  # ticket v2-realisme/07e
                 self.count["rotation : ballons perdus en se retournant"] += 1
             if event.kind == PERTE and event.seen is not None:  # perte au contact : voyait-il l'adversaire ? (08f)

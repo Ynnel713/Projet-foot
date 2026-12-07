@@ -37,3 +37,7 @@ Confiance : faible. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à e
 
 ## Comments
 
+
+**Note du 07/12/2026 (analyse du L18, suggestion du propriétaire) :** grand pont (« Knocks Ball Past Opponent ») pénalisé près de la ligne de touche (espace pour récupérer le ballon) ; profils distincts : ailier agile, attaquant puissant, défenseur rapide.
+
+**Note du 07/12/2026 (réserve A1 de l'expert au `L18b`, acceptée par le propriétaire) :** réussite des contournements 73 % (repère 37 à 56 %) avec 8,3 tentatives par équipe et par match ; le gain du geste ne compte que le point visé, pas l'espace derrière le défenseur. Critère chiffré à tenir : réussite entre 37 et 56 % et au moins 10 tentatives par équipe et par match (100 matchs).

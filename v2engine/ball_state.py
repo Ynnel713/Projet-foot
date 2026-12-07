@@ -64,6 +64,11 @@ class BallState:
     # Contact perdu (ticket v2-realisme/12c) : instant jusqu'auquel un joueur sans ballon déséquilibré ne peut ni
     # contrôler ni tacler. Champ propre : `control_ban_until_s` est lu par la défense comme un contrôle raté (pressing).
     unsettled_until_s: dict[str, float] = field(default_factory=dict)
+    # Défenseur battu sur un geste du duel (ticket v2-realisme/04r, lot L18b) : fin du déséquilibre initial (il garde sa
+    # course dans la direction donnée, sans nouvelle cible), direction, et fin du passage du porteur (jusque-là ni
+    # tacle, ni contact du ballon, ni nouveau contournement ; aussi dans `unsettled_until_s`). Un seul état pour tous
+    # les gestes du duel.
+    beaten: dict[str, tuple[float, Vec2, float]] = field(default_factory=dict)
     # Duel d'épaule (ticket v2-realisme/11c) : instant jusqu'auquel une paire (noms triés) ne peut pas en rejouer un.
     shoulder_until_s: dict[tuple[str, str], float] = field(default_factory=dict)
     # Décalage restant du perdant d'un duel d'épaule : vecteur par pas et nombre de pas restants (réserve A2 du 11c).

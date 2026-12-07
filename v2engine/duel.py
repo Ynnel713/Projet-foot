@@ -11,9 +11,9 @@ from dataclasses import dataclass
 
 from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
-from v2engine.contextes import CHOIX_DEFENSIF, contextual_rating
+from v2engine.contextes import CHOIX_DEFENSIF, LIRE_LE_GESTE, contextual_rating
 from v2engine.flux import ARBITRAGE, DUEL
-from v2engine.geometry import in_penalty_area
+from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 
 # Taux de BASE (tentatives par seconde de contact) auquel un adversaire à portée tente un tacle
@@ -372,3 +372,140 @@ def resolve_shoulder_duel(a: PlayerState, b: PlayerState) -> ShoulderResult:
     issue = "plus fort" if gap > 0 else "plus faible" if gap < 0 else "égalité"
     in_own_box = in_penalty_area(loser.team, loser.position)  # surface que défend le chargeur
     return ShoulderResult(winner, loser, DUEL.random() < shoulder_foul_probability(winner, in_own_box), issue)
+
+
+# Contournement (ticket v2-realisme/04g, lot L18 ; constantes proposées le 07/12/2026 et validées par délégation du
+# propriétaire, « Considère que je valide toujours tes recommandations », 03/12/2026). Face à un adversaire de champ à
+# moins de `TAKE_ON_RANGE_M`, devant lui (à au plus `TAKE_ON_FRONT_DEG` de son sens d'attaque), le porteur peut tenter
+# de le passer d'un côté en accélérant : il vise un point `TAKE_ON_BEYOND_M` derrière le défenseur dans l'axe et
+# `TAKE_ON_SIDE_M` sur le côté. Réussite : Dribbling contre Tackling sur la courbe de duel partagée, centrée sur
+# `TAKE_ON_BASELINE` à notes égales, multipliée par la vitesse relative dans l'axe porteur -> défenseur : + 6 % par m/s
+# au-dessus de 2 m/s, - 6 % en dessous (0,7 à 1,3) : porteur lancé sur un défenseur arrêté ou qui vient vers lui, plus ;
+# défenseur qui recule à l'allure du porteur, moins. Aucun autre attribut (R1) : Pace et Acceleration agissent par la
+# vitesse réelle, Strength par la collision au passage (11b), Agility par le retour du battu (12a, 12b, 07f). Réussi : le
+# défenseur est déséquilibré `TAKE_ON_BEATEN_S` (ni tacle ni contact du ballon ; état généralisé au 04r) ; raté : ballon
+# perdu selon le 04b. Repère réel : environ 18 dribbles tentés par équipe et par match en Premier League, réussite
+# environ 37 % depuis 2022-23 (Opta, The Analyst), 51 à 56 % avant (définition changée).
+TAKE_ON_RANGE_M = 2.0
+TAKE_ON_FRONT_DEG = 60.0
+TAKE_ON_BEYOND_M = 2.0
+TAKE_ON_SIDE_M = 1.5
+# Essai au lot L18b (réserve A1 de l'expert au L18a) : 0,30 au lieu de 0,45 (100 matchs) : réussite 73 -> 59 %, mais
+# volume 8,3 -> 2,6 par équipe et par match : le porteur ne tente plus que les cas presque sûrs. La réussite haute vient
+# du gain sous-évalué du geste (seul le point visé, 3,5 m devant, compte, pas l'espace derrière le défenseur : `04n`,
+# lot L76) : 0,45 gardé, recalage au L76 et au L80.
+TAKE_ON_BASELINE = 0.45
+TAKE_ON_SPEED_REF_MPS = 2.0
+TAKE_ON_SPEED_PER_MPS = 0.06
+TAKE_ON_SPEED_BOUNDS = (0.7, 1.3)
+TAKE_ON_BEATEN_S = 0.5
+# Le défenseur face au dribble (ticket v2-realisme/04r, lot L18b ; constantes proposées le 07/12/2026 et validées par
+# délégation du propriétaire, même citation). Sa vulnérabilité au moment du geste multiplie la chance de chaque geste
+# (`take_on_vulnerability`, bornée 0,6 à 1,4), lue sur son état réel :
+# - distance au porteur : trop près il se fait passer, à bonne distance il voit venir (0,5 m -> 1,15 ; 1,2 m -> 1,0 ;
+#   2 m -> 0,9 ; interpolé), neutre à la distance d'arrêt médiane du presseur (1,2 m à Aggression 55 : 0,8 m à 99 ->
+#   1,06, 1,6 m à 11 -> 0,95) ; premier essai centré sur 1,5 m (100 matchs) : réussite 64 -> 77 %, volume 6,1 -> 10,6
+#   par équipe, presque tous les presseurs comptés « trop près » ; Aggression règle déjà cette distance, sans autre effet ;
+# - appuis : sa vitesse latérale vers le côté du geste le couvre (- 6 % par m/s), vers l'autre côté il est pris à
+#   contre-pied (+ 6 % par m/s), borné 0,8 à 1,2 ; son élan dans l'axe reste à la vitesse relative du 04g (pas de double
+#   compte) ;
+# - orientation du corps (07a) : face au porteur 1,0, de côté 1,1, dos tourné 1,25 (interpolé) ;
+# - lecture du geste : contexte « lire le geste du porteur » (Anticipation 0,6, Decisions 0,4 ; Concentration quand elle
+#   sera livrée), 11 -> 1,15, 55 -> 1,0, 99 -> 0,85, un seul contexte partagé par tous les gestes du duel (R1).
+# Défenseur battu : un seul état « déséquilibré » (`ball_state.BallState.beaten`), direction et fin : pendant
+# `TAKE_ON_BEATEN_S`, il garde sa course dans cette direction (son élan, ou le côté opposé au geste s'il était arrêté :
+# il a mordu), sans nouvelle cible ; il ne peut ni tacler ni toucher le ballon ni être recontourné tant que le porteur
+# n'a pas atteint son point visé (temps de passage, `match._take_on_passage_s`). La suite vient de la physique (freinage,
+# virage, rotation selon Agility), pas d'un délai lu sur une note. Chiffres réels : non trouvés (ordres de grandeur).
+TAKE_ON_DISTANCE_POINTS = ((0.5, 1.15), (1.2, 1.0), (2.0, 0.9))
+TAKE_ON_LATERAL_PER_MPS = 0.06
+TAKE_ON_LATERAL_BOUNDS = (0.8, 1.2)
+TAKE_ON_FACING_POINTS = ((0.0, 1.0), (90.0, 1.1), (180.0, 1.25))
+TAKE_ON_READING_POINTS = ((11.0, 1.15), (55.0, 1.0), (99.0, 0.85))
+TAKE_ON_VULNERABILITY_BOUNDS = (0.6, 1.4)
+TAKE_ON_MAX = 0.95  # plafond de la chance, celui des duels (`duel_probability`)
+_MOVING_MPS = 1.0  # en deçà, son élan ne donne plus de direction : constante de calcul
+
+
+def take_on_defender(holder: PlayerState, opponents: list[PlayerState],
+                     beaten: frozenset[str] = frozenset()) -> PlayerState | None:
+    """Adversaire de champ que le porteur peut contourner : le plus proche à moins de `TAKE_ON_RANGE_M`, devant lui
+    (à au plus `TAKE_ON_FRONT_DEG` de son sens d'attaque), hors défenseurs déjà battus (`beaten`, ticket 04r) ; `None`
+    sinon."""
+    forward = Vec2(1.0 if holder.team == "home" else -1.0, 0.0)
+    near = [o for o in opponents if o.team != holder.team and o.poste != "GK" and o.name not in beaten
+            and holder.position.distance_to(o.position) < TAKE_ON_RANGE_M
+            and _angle_deg(forward, o.position - holder.position) <= TAKE_ON_FRONT_DEG]
+    return min(near, key=lambda o: holder.position.distance_to(o.position), default=None)
+
+
+def _axis(holder: PlayerState, defender: PlayerState) -> Vec2:
+    axis = defender.position - holder.position
+    return axis.normalized() if axis.length() > 1e-9 else Vec2(1.0 if holder.team == "home" else -1.0, 0.0)
+
+
+def take_on_point(holder: PlayerState, defender: PlayerState, side: int) -> Vec2:
+    """Point visé du contournement du côté `side` (1 : à gauche de l'axe porteur -> défenseur, -1 : à droite)."""
+    d = _axis(holder, defender)
+    return defender.position + d * TAKE_ON_BEYOND_M + Vec2(-d.y, d.x) * (side * TAKE_ON_SIDE_M)
+
+
+def take_on_side(holder: PlayerState, defender: PlayerState, point: Vec2) -> int:
+    """Côté (1 ou -1) du point visé `point` par rapport à l'axe porteur -> défenseur."""
+    d, to_point = _axis(holder, defender), point - holder.position
+    return 1 if d.x * to_point.y - d.y * to_point.x >= 0.0 else -1
+
+
+def _lerp(x: float, points: tuple[tuple[float, float], ...]) -> float:
+    return _interpolate(x, tuple(p[0] for p in points), tuple(p[1] for p in points))
+
+
+def take_on_vulnerability(holder: PlayerState, defender: PlayerState, side: int) -> float:
+    """Vulnérabilité du défenseur au geste vers le côté `side` (ticket 04r, voir `TAKE_ON_DISTANCE_POINTS`) : distance,
+    appuis latéraux, orientation du corps, lecture du geste ; produit borné."""
+    d = _axis(holder, defender)
+    n = Vec2(-d.y, d.x) * side
+    distance = _lerp(holder.position.distance_to(defender.position), TAKE_ON_DISTANCE_POINTS)
+    covering = defender.velocity.x * n.x + defender.velocity.y * n.y
+    low, high = TAKE_ON_LATERAL_BOUNDS
+    lateral = min(high, max(low, 1.0 - TAKE_ON_LATERAL_PER_MPS * covering))
+    facing = _lerp(_angle_deg(defender.facing, holder.position - defender.position), TAKE_ON_FACING_POINTS)
+    reading = _lerp(contextual_rating(defender, LIRE_LE_GESTE), TAKE_ON_READING_POINTS)
+    low, high = TAKE_ON_VULNERABILITY_BOUNDS
+    return min(high, max(low, distance * lateral * facing * reading))
+
+
+def beaten_direction(holder: PlayerState, defender: PlayerState, side: int) -> Vec2:
+    """Direction du déséquilibre du battu (ticket 04r) : son élan s'il court, sinon le côté opposé au geste (il a
+    mordu)."""
+    speed = defender.velocity.length()
+    if speed >= _MOVING_MPS:
+        return defender.velocity * (1.0 / speed)
+    d = _axis(holder, defender)
+    return Vec2(d.y, -d.x) * side
+
+
+def take_on_axis_speed_mps(holder: PlayerState, defender: PlayerState) -> float:
+    """Vitesse relative du porteur vers le défenseur, dans leur axe (négative si le défenseur s'éloigne plus vite)."""
+    axis = defender.position - holder.position
+    if axis.length() < 1e-9:
+        return 0.0
+    u = axis.normalized()
+    relative = holder.velocity - defender.velocity
+    return relative.x * u.x + relative.y * u.y
+
+
+def take_on_probability(holder: PlayerState, defender: PlayerState, side: int) -> float:
+    """Chance que le contournement vers le côté `side` réussisse (voir `TAKE_ON_RANGE_M`), vulnérabilité du défenseur
+    comprise (ticket 04r) : même fonction à la décision et à la résolution."""
+    base = duel_probability(effective_rating(holder, "Dribbling"), effective_rating(defender, "Tackling"),
+                            baseline=TAKE_ON_BASELINE)
+    low, high = TAKE_ON_SPEED_BOUNDS
+    speed = min(high, max(low, 1.0 + TAKE_ON_SPEED_PER_MPS * (take_on_axis_speed_mps(holder, defender)
+                                                               - TAKE_ON_SPEED_REF_MPS)))
+    return min(TAKE_ON_MAX, base * speed * take_on_vulnerability(holder, defender, side))
+
+
+def take_on_succeeds(holder: PlayerState, defender: PlayerState, side: int) -> bool:
+    """Tirage du contournement (flux DUEL)."""
+    return DUEL.random() < take_on_probability(holder, defender, side)

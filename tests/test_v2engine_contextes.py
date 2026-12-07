@@ -35,7 +35,7 @@ def test_the_registry_is_read_only() -> None:
 
 def test_the_registry_holds_its_contexts_with_their_weights() -> None:
     assert set(CONTEXTES) == {"porteur tête haute", "idée de jouer de première", "lecture du pressing",
-                              "repli après la perte", "choix défensif"}
+                              "repli après la perte", "choix défensif", "lire le geste du porteur"}
     assert PORTEUR_TETE_HAUTE.poids == (("Dribbling", 0.6), ("Technique", 0.4))
     assert PORTEUR_TETE_HAUTE.temps == contextes.PERCEPTION
     assert IDEE_DE_PREMIERE.poids == (("First Touch", 0.5), ("Technique", 0.5))
@@ -48,6 +48,9 @@ def test_the_registry_holds_its_contexts_with_their_weights() -> None:
     assert contextes.REPLI_APRES_LA_PERTE.temps == contextes.DECISION
     assert contextes.CHOIX_DEFENSIF.poids == (("Decisions", 0.7), ("Anticipation", 0.3))
     assert contextes.CHOIX_DEFENSIF.temps == contextes.DECISION
+    # ticket v2-realisme/04r (lot L18b), poids validés par délégation du propriétaire le 07/12/2026
+    assert contextes.LIRE_LE_GESTE.poids == (("Anticipation", 0.6), ("Decisions", 0.4))
+    assert contextes.LIRE_LE_GESTE.temps == contextes.PERCEPTION
 
 
 @pytest.mark.parametrize("poids, temps", [
