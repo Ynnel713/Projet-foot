@@ -148,6 +148,12 @@ def tir() -> tuple[list[PlayerState], str]:
             player("Def", "away", 93.2, 35, "DC")], "Tireur"
 
 
+def face_a_face() -> tuple[list[PlayerState], str]:
+    """Tireur seul face au gardien dans la surface : One on Ones (le face-à-face exige qu'aucun défenseur ne soit sur la
+    ligne de tir ; depuis le lot v2-realisme/L18b, le défenseur battu de la scène `tir` reste souvent sur cette ligne)."""
+    return [player("Tireur", "home", 92, 34, "BU"), player("Gardien", "away", 104, 34, "GK")], "Tireur"
+
+
 def tir_de_loin() -> tuple[list[PlayerState], str]:
     """Tireur à 27 m du but, hors de la surface, un défenseur au contact : Long Shots."""
     return [player("Tireur", "home", 78, 34, "MOC"), player("Gardien", "away", 104, 34, "GK"),
@@ -197,7 +203,7 @@ class Plan:
 # nombreuses ; Finishing ne joue que sur un tir dans la surface, rare en 60 s de mini-match.
 PLANS = {
     "Strength": Plan(duel, 3.0, 300), "Balance": Plan(duel, 3.0, 300), "Tackling": Plan(duel, 3.0, 300),
-    "Reflexes": Plan(tir, 3.0, 300), "One on Ones": Plan(tir, 3.0, 300), "Handling": Plan(tir, 3.0, 300),
+    "Reflexes": Plan(tir, 3.0, 300), "One on Ones": Plan(face_a_face, 3.0, 300), "Handling": Plan(tir, 3.0, 300),
     "Finishing": Plan(tir, 3.0, 300),  # dans la surface seulement
     "Eccentricity": Plan(ballon_dispute, 1.0, 300, Vec2(25.0, 34.0)),  # sortie inattendue, un tirage sur 0,3
     "Kicking": Plan(relance_longue, 6.0, 100),  # long ballon du gardien : précision tirée au départ

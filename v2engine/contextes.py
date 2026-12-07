@@ -80,9 +80,16 @@ REPLI_APRES_LA_PERTE = Contexte("repli après la perte", DECISION, (("Work Rate"
 CHOIX_DEFENSIF = Contexte("choix défensif", DECISION, (("Decisions", 0.7), ("Anticipation", 0.3)),
                           "v2-attributs-contextes/04a", "duel.tackle_attempt_factor")
 
+# Lire le geste du porteur (ticket v2-realisme/04r, lot L18b) : face au dribble, le défenseur voit venir le geste
+# (Anticipation) et ne mord pas (Decisions) ; un seul contexte pour tous les gestes du duel, partagé avec la feinte
+# (`04k`) ; Concentration s'y ajoutera quand elle sera livrée (`duel.take_on_vulnerability`). Poids proposés le
+# 07/12/2026, validés par délégation du propriétaire ; source : non trouvé.
+LIRE_LE_GESTE = Contexte("lire le geste du porteur", PERCEPTION, (("Anticipation", 0.6), ("Decisions", 0.4)),
+                         "v2-realisme/04r", "duel.take_on_vulnerability")
+
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
-                                                  REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF)})
+                                                  REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF, LIRE_LE_GESTE)})
 
 
 def contextual_rating(player, contexte: Contexte | str) -> float:

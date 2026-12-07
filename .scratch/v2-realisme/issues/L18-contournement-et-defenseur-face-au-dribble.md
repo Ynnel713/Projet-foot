@@ -15,10 +15,10 @@
 
 **Bloque :** `L19`, `L20`, `L24`, `L25`, `L66`, `L68`, `L76`, `L77`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** découpé en `L18a` (contournement, ticket `04g`) et `L18b` (défenseur face au dribble, ticket `04r`), 07/12/2026 ; statut précédent : à faire
+**Status:** livré (07/12/2026) : `L18a` et `L18b` livrés, validés expert + QC ; découpé en `L18a` (contournement, ticket `04g`) et `L18b` (défenseur face au dribble, ticket `04r`), 07/12/2026 ; statut précédent : à faire
 
 - **[`L18a`](L18a-contournement.md)** (ticket `04g`) : 2 h 05, confiance moyenne.
-- **`L18b`** (ticket `04r`) : à créer à son lancement, après le `L18a` figé.
+- **[`L18b`](L18b-defenseur-face-au-dribble.md)** (ticket `04r`) : 2 h, confiance moyenne.
 
 ## Estimation
 

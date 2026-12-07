@@ -31,18 +31,19 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
                            after_contact_delay_s,
                            after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
-                           best_placed_tackler, take_on_succeeds, TAKE_ON_BEATEN_S)
+                           best_placed_tackler, beaten_direction, take_on_side, take_on_succeeds, TAKE_ON_BEATEN_S)
 from v2engine.flux import ARBITRAGE, DUEL, LECTURE, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
 from v2engine.attaque_surface import BoxAttacker, reception_spots, select_box_attackers, select_box_guard
-from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, step
+from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, max_speed_mps, step
 from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, nearest_field_player,
                               think)
 from v2engine.perception_memory import MemoryReading, PerceptionMemory
 from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
-from v2engine.decision import (DECISION_INTERVAL_S, choose_action, dribble_lost, header_gesture, header_twin,
+from v2engine.decision import (DECISION_INTERVAL_S, choose_action, dribble_lost, dribble_speed_factor, header_gesture,
+                               header_twin,
                                lane_closed_during_turn, lost_carry_outcome, thinks_one_touch)
 from v2engine.defense import (COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR, DefensiveRoles, line_exit,
                               own_goal)
@@ -121,6 +122,12 @@ HANDS_RELEASE_PROTECTED_M = 2.0
 # tant qu'il reste à moins de CONFRONTATION_END_M du même porteur ; un tacle raté l'élimine
 # FAILED_TACKLE_RECOVERY_S (temps pour se relever et se replacer). Durée réelle non trouvée : ordre de grandeur.
 CONFRONTATION_END_M = 3.0
+# Défenseur battu (ticket v2-realisme/04r, constante proposée le 07/12/2026, validée par délégation du propriétaire) :
+# pendant le déséquilibre initial, il court vers un point lointain dans la direction du déséquilibre (`BEATEN_RUN_M`,
+# constante de calcul) à l'allure qu'il avait, au moins `BEATEN_LEAN_INTENSITY` de sa vitesse max : arrêté, il se
+# décale quand même du côté où il a mordu, jamais gelé. Chiffre réel : non trouvé.
+BEATEN_RUN_M = 20.0
+BEATEN_LEAN_INTENSITY = 0.3
 FAILED_TACKLE_RECOVERY_S = 1.5
 # Pas de calcul du produit (validé le 29/10/2026, ticket v2-collectif/25) : le même pour l'écran (`api/routers/v2.py`)
 # et pour le banc (`scripts/measure_v2.py`), pour que les chiffres mesurés décrivent le match regardé.
@@ -1081,11 +1088,14 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         # coureurs de surface qui arrivent (ticket v2-realisme/43g) : transmis seulement s'il y en a (sans eux, même appel
         # qu'avant, que les scènes de test remplacent par des fonctions sans ce mot-clé)
         runners = reception_spots(holder.team, ball, players)
+        # défenseurs battus encore dépassés (ticket v2-realisme/04r) : transmis seulement s'il y en a (même raison)
+        beaten = frozenset(name for name, (_, _, passed) in ball.beaten.items() if passed > now_s)
         action = choose_action(holder, players, goal, read_keeper, (modes or {}).get(holder.team), planned,  # ticket 11
                                ball.felt[1], set_piece, seen_opponents, False,
                                builds_up(holder),  # zone de construction : relance longue envisagée (15a)
                                build_up_pressed(holder, players),  # sous pressing : troisième homme (15b1)
-                               **({"box_runners": runners} if runners else {}))
+                               **({"box_runners": runners} if runners else {}),
+                               **({"beaten": beaten} if beaten else {}))
         if set_piece:
             r, ball.set_piece = ball.set_piece, None
             if restarts is not None:
@@ -1111,26 +1121,37 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             return None
         lost = action.kind == "dribble" and dribble_lost(holder, rivals, carried_s)
         if action.kind == "take_on":  # contournement (ticket v2-realisme/04g) : raté, le ballon est perdu (04b)
-            lost = not _take_on(ball, holder, action.target.name, players, now_s)
+            lost = not _take_on(ball, holder, action.target.name, action.point, players, now_s)
         return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, set_piece, fouls, shots,
                         lost=lost, memory=memory)
     return _step_loose_ball(ball, dt, players, now_s, decisions, offsides, modes, restarts, fouls, shots, receptions,
                             memory, aerial_duels, aerial_challenges, headers)
 
 
-def _take_on(ball: BallState, holder: PlayerState, defender_name: str, players: list[PlayerState],
+def _take_on_passage_s(holder: PlayerState, point: Vec2) -> float:
+    """Temps de passage du porteur jusqu'à son point visé derrière le défenseur (ticket v2-realisme/04r), à sa vitesse
+    balle au pied au contact (`decision.dribble_speed_factor`, gêne 1) : aucune constante."""
+    speed = max_speed_mps(effective_rating(holder, "Pace")) * dribble_speed_factor(holder, 1.0)
+    return holder.position.distance_to(point) / speed
+
+
+def _take_on(ball: BallState, holder: PlayerState, defender_name: str, point: Vec2, players: list[PlayerState],
              now_s: float) -> bool:
     """Résout le contournement décidé (ticket v2-realisme/04g) sur l'état réel du défenseur, même fonction qu'à la
-    décision (`duel.take_on_probability`), et le trace. Réussi : le défenseur est déséquilibré `TAKE_ON_BEATEN_S` (ni
-    tacle ni contact du ballon, `unsettled_until_s`) ; il garde son élan, la physique fait le reste."""
+    décision (`duel.take_on_probability`, vulnérabilité du 04r comprise), et le trace. Réussi : le défenseur est battu
+    (ticket 04r, `BallState.beaten`) : pendant `TAKE_ON_BEATEN_S` il garde sa course dans la direction du déséquilibre
+    (`duel.beaten_direction`), et jusqu'à la fin du passage du porteur (`_take_on_passage_s`) il ne peut ni tacler ni
+    toucher le ballon (`unsettled_until_s`) ni être recontourné ; la physique fait le reste."""
     defender = next(p for p in players if p.name == defender_name)
-    won = take_on_succeeds(holder, defender)
+    side = take_on_side(holder, defender, point)
+    won = take_on_succeeds(holder, defender, side)
     own_box = in_penalty_area("away" if holder.team == "home" else "home", holder.position)
     _log(ball, now_s, CONTOURNEMENT, holder.team, holder.name,
          ("réussi" if won else "raté") + (", dans sa surface" if own_box else ""), defender.name)
     if won:
-        ball.unsettled_until_s[defender.name] = max(ball.unsettled_until_s.get(defender.name, 0.0),
-                                                    now_s + TAKE_ON_BEATEN_S)
+        passed = now_s + max(TAKE_ON_BEATEN_S, _take_on_passage_s(holder, point))
+        ball.unsettled_until_s[defender.name] = max(ball.unsettled_until_s.get(defender.name, 0.0), passed)
+        ball.beaten[defender.name] = (now_s + TAKE_ON_BEATEN_S, beaten_direction(holder, defender, side), passed)
     return won
 
 
@@ -1852,6 +1873,12 @@ def _step_player(
     perceived = situations.perceived(player, minute * 60.0) if situations is not None else None
     previous = intentions.get(player.name) if intentions is not None else None  # réaction à la perte (ticket 10)
     intention = think(player, ball, players or [], minute, runs, perceived, bloc, defense, transition, previous, scanning)
+    beaten = ball.beaten.get(player.name)
+    if beaten is not None and minute * 60.0 < beaten[0]:  # battu (ticket 04r) : il garde sa course, sans nouvelle cible
+        speed = player.velocity.length()
+        intention = replace(intention, target=player.position + beaten[1] * BEATEN_RUN_M,
+                            intensity=max(BEATEN_LEAN_INTENSITY, speed / max_speed_mps(effective_rating(player, "Pace"))),
+                            target_velocity=Vec2(0.0, 0.0))
     if intentions is not None:
         intentions[player.name] = intention
     # Temps de jeu (`played_minute`) transmis à `step`, qui ne le lit plus depuis la réserve d'énergie (ticket

@@ -867,6 +867,9 @@ def report(c: Collector, detail: bool = False) -> dict:
     out["contournements par équipe et par match"] = k["contournements"] / (2 * n)  # ticket v2-realisme/04g
     out["contournements réussis (part)"] = k["contournements réussis"] / max(1, k["contournements"])
     out["contournements dans sa surface par match"] = k["contournements dans sa surface"] / n
+    for follow in ("repris par le même défenseur", "perdu autrement", "gardé"):  # réserve A2 (lot L18), dans les 1,5 s
+        out[f"contournements réussis : {follow} (part)"] = (
+            k[f"contournements réussis : {follow}"] / max(1, k["contournements réussis"]))
     unequal = k["duels d'épaule gagnés : plus fort"] + k["duels d'épaule gagnés : plus faible"]
     out["duels d'épaule gagnés par le plus fort (part, notes différentes)"] = (
         k["duels d'épaule gagnés : plus fort"] / max(1, unequal))

@@ -409,7 +409,8 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
                      mode: str | None = None, planned: str | None = None,
                      seen_opponents: list[PlayerState] | None = None, one_touch: bool = False,
                      build_up: bool = False, pressed: bool = False,
-                     box_runners: dict[str, Vec2] | None = None) -> list[Action]:
+                     box_runners: dict[str, Vec2] | None = None,
+                     beaten: frozenset[str] = frozenset()) -> list[Action]:
     """Les options du porteur avec leur valeur FACTUELLE (ticket v2-collectif/33 : danger attendu, vraies capacités),
     de la meilleure à la moins bonne : un tir à portée (`SHOOTING_RANGE_M`), une passe par coéquipier envisagé (Vision),
     une conduite par direction (`DRIBBLE_DIRECTIONS_DEG`). `mode` : choix de
@@ -423,7 +424,8 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     dans sa zone de construction, relances longues en l'air envisagées en plus (ticket v2-collectif/15a). `pressed` :
     construction sous pressing, le porteur peut y lire un troisième homme (ticket v2-collectif/15b1). `box_runners` :
     attaquants de surface désignés de son équipe et leur point de réception (ticket v2-realisme/43g), cibles de centre
-    possibles même hors de la surface."""
+    possibles même hors de la surface. `beaten` : défenseurs battus encore déséquilibrés, qu'il ne recontourne pas
+    (ticket v2-realisme/04r)."""
     opponents = [p for p in players if p.team != holder.team]
     mates = [p for p in players if p.team == holder.team and p.name != holder.name]
     # Hors-jeu (ticket v2-collectif/23, deuxième passe du 28/10/2026) : le porteur ne sert pas un coéquipier qu'il
@@ -449,7 +451,7 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     team = holder.team
     options = dribble_options(holder, opponents, gene, mode, projection=1.0)
     if not one_touch:  # contournement d'un défenseur à portée (ticket v2-realisme/04g, lot L18)
-        options += take_on_options(holder, opponents, gene, mode, seen_opponents)
+        options += take_on_options(holder, opponents, gene, mode, seen_opponents, beaten)
     if holder_to_goal <= SHOOTING_RANGE_M:
         # qualité de l'occasion (ticket 28a) : chance de but, contres compris (même loi qu'à la résolution) ; depuis le
         # ticket v2-realisme/18k, un tir non marqué rend le ballon à l'adversaire (`shot_value`)
@@ -724,20 +726,22 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
     return options
 
 
-def _take_on_value(holder: PlayerState, mode: str | None, defender: PlayerState, point: Vec2) -> float:
+def _take_on_value(holder: PlayerState, mode: str | None, defender: PlayerState, side: int, point: Vec2) -> float:
     """Valeur du contournement (ticket 04g) dans la monnaie commune : réussi, le danger du point visé derrière le
-    défenseur ; raté, le ballon perdu là où il est."""
-    return option_value(holder, mode, take_on_probability(holder, defender), danger(point, holder.team),
+    défenseur ; raté, le ballon perdu là où il est. Chance avec la vulnérabilité du défenseur vers ce côté (04r)."""
+    return option_value(holder, mode, take_on_probability(holder, defender, side), danger(point, holder.team),
                         holder.position)
 
 
 def take_on_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
-                    seen_opponents: list[PlayerState] | None = None) -> list[Action]:
+                    seen_opponents: list[PlayerState] | None = None,
+                    beaten: frozenset[str] = frozenset()) -> list[Action]:
     """Contournements possibles (ticket v2-realisme/04g, lot L18) : face au défenseur à portée (`duel.take_on_defender`),
     un par côté, seulement si le point visé est dans le terrain et libre des autres adversaires (même règle que
     `free_point` : il y arrive, balle au pied, `DRIBBLE_MARGIN_S` avant eux). Le côté choisi est celui qui vaut le plus à
-    ses yeux. `seen_opponents` : valeur perçue (08d), sur le défenseur tel qu'il le perçoit."""
-    defender = take_on_defender(holder, opponents)
+    ses yeux. `seen_opponents` : valeur perçue (08d), sur le défenseur tel qu'il le perçoit (élan et cap compris).
+    `beaten` : défenseurs battus encore déséquilibrés (ticket 04r), qu'il ne recontourne pas."""
+    defender = take_on_defender(holder, opponents, beaten)
     if defender is None:
         return []
     others = [o for o in opponents if o.name != defender.name]
@@ -752,8 +756,8 @@ def take_on_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
         run_s = holder.position.distance_to(point) / speed
         if any(arrival_s(o, point) < run_s + DRIBBLE_MARGIN_S for o in others):
             continue
-        seen_value = None if seen_defender is None else _take_on_value(holder, mode, seen_defender, point)
-        options.append(Action("take_on", _take_on_value(holder, mode, defender, point), target=defender, point=point,
+        seen_value = None if seen_defender is None else _take_on_value(holder, mode, seen_defender, side, point)
+        options.append(Action("take_on", _take_on_value(holder, mode, defender, side, point), target=defender, point=point,
                               seen_value=seen_value))
     return options
 
@@ -787,7 +791,7 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
                   seen_opponents: list[PlayerState] | None = None, one_touch: bool = False,
                   build_up: bool = False, pressed: bool = False, header: bool = False,
                   ball_velocity: Vec2 | None = None, box_runners: dict[str, Vec2] | None = None,
-                  cushion: bool = True) -> Action:
+                  cushion: bool = True, beaten: frozenset[str] = frozenset()) -> Action:
     """Prend l'option qu'il CROIT la meilleure (ticket 33) : valeur réelle brouillée par sa perception (Decisions,
     Composure sous pression), conduites jugées avec son Anticipation. Deux options proches font hésiter même un très
     bon joueur ; un joueur faible se trompe surtout entre options voisines. `planned` : ticket v2-collectif/14.
@@ -802,9 +806,10 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     `holder` est alors son double aux notes du geste neutres (`header_twin`) et `one_touch` vrai ; `ball_velocity` :
     vitesse du ballon qui arrive, pour la chance de l'amortir. `box_runners` : coureurs de surface et leur point de
     réception (ticket v2-realisme/43g, `evaluate_options`). `cushion` faux (contact de la tête disputé, ticket
-    v2-realisme/43i) : pas d'amorti, gestes de la tête seulement (`header_options`)."""
+    v2-realisme/43i) : pas d'amorti, gestes de la tête seulement (`header_options`). `beaten` : ticket 04r
+    (`evaluate_options`)."""
     options = evaluate_options(holder, players, goal, keeper, mode, planned, seen_opponents, one_touch, build_up,
-                               pressed, box_runners)
+                               pressed, box_runners, beaten)
     incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     if header:
         options = header_options(holder, options, goal, mode, players, incoming, cushion)
