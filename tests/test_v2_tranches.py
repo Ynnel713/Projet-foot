@@ -7,6 +7,8 @@ import math
 from dataclasses import replace
 from types import SimpleNamespace
 
+import pytest
+
 from scripts import v2_indicators as ind
 from scripts import v2_tranches as tr
 from tests.scenes import Scene, player, run, seed_scene
@@ -187,7 +189,9 @@ def test_same_player_fresh_and_tired_runs_less_but_passes_the_same() -> None:
     run_fresh, pass_fresh = _distance(15.0, 20)
     run_tired, pass_tired = _distance(85.0, 20, energy=0.2)
     assert run_tired < run_fresh and pass_tired == pass_fresh
-    assert _distance(85.0, 20)[0] == run_fresh  # réserve pleine à la 85e : aucune perte
+    # réserve pleine à la 85e : aucune perte (à l'arrondi près : la touche du ballon au pied se calcule sur des instants
+    # de match, lot v2-realisme/L17b, et 15e ou 85e minute ne s'arrondissent pas pareil, écart de l'ordre de 1e-13 m)
+    assert _distance(85.0, 20)[0] == pytest.approx(run_fresh, rel=1e-9, abs=1e-9)
 
 
 def test_played_time_moves_the_end_of_the_first_half_and_the_last_regular_minutes() -> None:

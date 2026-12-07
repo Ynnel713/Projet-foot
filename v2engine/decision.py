@@ -654,13 +654,17 @@ def dribble_lost(holder: PlayerState, opponents: list[PlayerState], duration_s: 
 
 
 def lost_carry_outcome(holder: PlayerState, opponents: list[PlayerState],
-                       heading: Vec2) -> tuple[PlayerState | None, Vec2 | None]:
+                       heading: Vec2, long_touch: bool = True) -> tuple[PlayerState | None, Vec2 | None]:
     """Où va le ballon perdu en conduite (ticket v2-realisme/04b) : `(adversaire, None)` s'il est dépossédé, sinon
     `(None, vitesse du ballon)` pour une touche trop longue dans la direction `heading` (vitesse de départ pour que le
-    ballon, freiné, s'arrête à la distance tirée). Aucun attribut lu : le tirage est celui de la perte (flux DUEL)."""
+    ballon, freiné, s'arrête à la distance tirée). Aucun attribut lu : le tirage est celui de la perte (flux DUEL).
+    `long_touch=False` (conduite, lot v2-realisme/L17b, ticket 04f) : pas de touche longue tirée, `(None, None)` ; elle
+    se joue sur le terrain (`match._touch_intercepted`). La perte pendant la rotation (07e) la garde."""
     near = [o for o in opponents if holder.position.distance_to(o.position) < DISPOSSESSION_RADIUS_M]
     if near and DUEL.random() < pressure(holder, opponents):
         return min(near, key=lambda o: holder.position.distance_to(o.position)), None
+    if not long_touch:
+        return None, None
     distance = DUEL.uniform(*LONG_TOUCH_M)
     angle = math.radians(DUEL.uniform(-LONG_TOUCH_DEG, LONG_TOUCH_DEG))
     d = heading.normalized()

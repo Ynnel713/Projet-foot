@@ -686,23 +686,55 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
 
 
 def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> None:
-    """Ballon tenu (lot v2-realisme/L17, ticket 04e) : dans les mains du gardien, ou au point du tireur d'un coup franc,
-    à sa position, comme avant ; sinon devant lui, dans le sens de sa course (`conduite.heading`) : au pied (contact)
-    quand il contrôle, se retourne ou va trop lentement pour pousser le ballon, à la distance de la touche en cours quand
-    il conduit. Une touche part vers le point de sa conduite quand il a rejoint le ballon de la précédente."""
+    """Ballon tenu (lot v2-realisme/L17) : dans les mains du gardien, ou au point du tireur d'un coup franc, à sa
+    position, comme avant ; au pied (contact, dans le sens de sa course) quand il contrôle ou se retourne ; en conduite,
+    sur la trajectoire de la touche en cours (`conduite.ball_at`, en coordonnées terrain depuis le `L17b`). Une touche
+    part, du ballon vers le point de sa conduite, quand il l'a rejoint : au contact, ou à portée de pied
+    (`RECEIVER_REACH_M`) passé son temps ou arrivé à sa hauteur (il court plus vite que la touche : il le rejoue plus
+    tôt) ; sinon le ballon roule jusqu'à ce qu'il le rejoigne."""
     if holder.in_hands or (ball.set_piece is not None and ball.set_piece.taker == holder.name):
         ball.position, ball.touch = holder.position, None
         return
-    touch = ball.touch if ball.touch is not None and ball.touch.carrier == holder.name else None
+    foot = clamp_to_pitch(holder.position + conduite.heading(holder) * CONTROL_RADIUS_M)
     if ball.receiving or (ball.pending is not None and ball.pending[0] == holder.name):
-        touch = None  # il contrôle ou se retourne : ballon au pied
-    elif touch is None or conduite.touch_over(touch, now_s):
-        toward = ball.dribble[1] if ball.dribble is not None and ball.dribble[0] == holder.name \
-            else _OPPONENT_GOAL[holder.team]
-        touch = conduite.new_touch(holder, now_s, toward, CONTROL_RADIUS_M)
-    ball.touch = touch
-    gap = CONTROL_RADIUS_M if touch is None else conduite.gap_m(touch, now_s, CONTROL_RADIUS_M)
-    ball.position = clamp_to_pitch(holder.position + conduite.heading(holder) * gap)
+        ball.position, ball.touch = foot, None  # il contrôle ou se retourne : ballon au pied
+        return
+    touch = ball.touch if ball.touch is not None and ball.touch.carrier == holder.name else None
+    start = foot
+    if touch is not None:
+        at = clamp_to_pitch(conduite.ball_at(touch, now_s))
+        gap = holder.position.distance_to(at)
+        later = now_s > touch.start_s + 1e-9  # pas la touche de ce pas-ci
+        caught = later and ((gap <= RECEIVER_REACH_M and (conduite.touch_due(touch, now_s) or not conduite.behind_ball(
+            touch, holder.position, at))) or gap <= CONTROL_RADIUS_M)
+        if not caught:
+            ball.position = at
+            return
+        start = at
+    toward = ball.dribble[1] if ball.dribble is not None and ball.dribble[0] == holder.name \
+        else _OPPONENT_GOAL[holder.team]
+    ball.touch = conduite.new_touch(holder, now_s, start, toward, CONTROL_RADIUS_M)
+    ball.position = start
+
+
+def _touch_intercepted(ball: BallState, holder: PlayerState, players: list[PlayerState], start: Vec2, dt: float,
+                       now_s: float) -> PlayerState | None:
+    """Ballon poussé devant le porteur, entre deux touches (ticket v2-realisme/04f, lot L17b) : l'adversaire qu'il frôle
+    pendant le pas (de `start` à sa position), avant le porteur, l'atteint le premier ; même détection de contact que les
+    passes (`_contacts`, `CONTROL_RADIUS_M`). Écartés, comme au contrôle du ballon libre : le joueur au contrôle raté, au
+    tacle raté, déséquilibré ou hors-jeu écarté. `None` : personne, le porteur d'abord, ou ballon à portée de sa jambe
+    (`RECEIVER_REACH_M`) : il le joue encore, l'adversaire au contact ne le prend que par la dépossession (04b)."""
+    if (ball.touch is None or ball.touch.carrier != holder.name
+            or holder.position.distance_to(ball.position) <= RECEIVER_REACH_M):
+        return None
+    able = [p for p in players if p.name == holder.name or (
+        p.team != holder.team and ball.control_ban_until_s.get(p.name, 0.0) <= now_s
+        and ball.tackle_ban_until_s.get(p.name, 0.0) <= now_s and ball.unsettled_until_s.get(p.name, 0.0) <= now_s
+        and ball.offside_out_until.get(p.name, 0.0) <= now_s)]
+    hits = _contacts(start, ball.position, dt, able)
+    if not hits or hits[0][2].name == holder.name:
+        return None
+    return hits[0][2]
 
 
 def _ground(ball: BallState) -> None:
@@ -805,8 +837,16 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         if holder is None:
             ball.holder = None  # détenteur introuvable (ne devrait pas arriver hors test) -- ballon relâché
             return None
-        _place_at_foot(ball, holder, now_s)  # devant lui, à la distance de la touche en cours (lot L17, ticket 04e)
+        before = ball.position
+        _place_at_foot(ball, holder, now_s)  # devant lui, sur la trajectoire de la touche en cours (lot L17)
         _ground(ball)  # ballon tenu : au sol (ticket v2-hauteur-ballon/02a1)
+        taker = _touch_intercepted(ball, holder, players, before, dt, now_s)
+        if taker is not None:  # touche trop longue : l'adversaire atteint le ballon avant lui (ticket 04f, lot L17b)
+            _log(ball, now_s, TOUCHE_LONGUE, holder.team, holder.name, None, taker.name)
+            ball.velocity = conduite.ball_velocity(ball.touch, now_s)
+            ball.holder, ball.touch, ball.dribble, ball.pending = None, None, None, None
+            ball.last_toucher, ball.released_by, ball.receiver, ball.readers = holder.name, None, None, {}
+            return None  # ballon libre : l'adversaire le contrôle ou le manque au pas suivant (First Touch)
         ball.last_toucher = holder.name
         ball.released_by = None  # ballon tenu : plus de passe en cours (sa passe, s'il en fait une, le redéfinit)
         ball.hands_release = None
@@ -978,6 +1018,10 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
     rotation qui précède la passe ou le tir (ticket v2-realisme/07e), même issue (04b)."""
     point = getattr(action, "point", None)
     ball.dribble = (holder.name, point) if action.kind == "dribble" and point is not None else None
+    if ball.dribble is not None and not set_piece and not holder.in_hands:
+        # il décide le ballon à portée (lot L17) : il le rejoue aussitôt vers son nouveau point (lot L17b, ticket 04f),
+        # le ballon ne file plus vers l'ancien pendant qu'il part ailleurs
+        ball.touch = conduite.new_touch(holder, now_s, ball.position, point, CONTROL_RADIUS_M)
     if action.kind != "dribble":
         # passe ou tir : frappé à son pied, ballon à portée (lot L17, ticket 04e) ; il part de sa position, comme avant le
         # L17, où sont calées la passe (L38b) et la frappe
@@ -985,11 +1029,15 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
     if lost:
         # Ballon perdu en conduite (ticket v2-realisme/04a), même risque que celui de l'évaluation. Où il va (ticket
         # 04b) : à l'adversaire au contact, comme un tacle gagné, ou libre devant le porteur (touche trop longue).
-        ball.dribble = None
+        # En conduite (lot L17b, ticket 04f), seulement la dépossession : la touche trop longue se joue sur le terrain
+        # (`_touch_intercepted`) ; sans adversaire qui l'emporte, il garde le ballon et conduit.
         heading = (point - holder.position) if point is not None else holder.velocity
         if heading.length() < 1e-9:
             heading = goal - holder.position
-        taker, ball.velocity = lost_carry_outcome(holder, rivals, heading)
+        taker, velocity = lost_carry_outcome(holder, rivals, heading, long_touch=action.kind != "dribble")
+        if taker is None and velocity is None:
+            return None
+        ball.dribble, ball.velocity = None, velocity if velocity is not None else Vec2(0.0, 0.0)
         if taker is not None:
             _log(ball, now_s, PERTE, holder.team, holder.name, "conduite" if action.kind == "dribble" else "rotation",
                  taker.name, seen=_seen_by(memory, holder, taker, now_s))

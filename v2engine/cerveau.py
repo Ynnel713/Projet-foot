@@ -24,7 +24,7 @@ from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE
 from v2engine.condition import effective_rating
 from v2engine.flux import DECISION, DEFENSE
 from v2engine.gardien import FACE_A_FACE, GARDIEN, INTERVENTION, PLACEMENT, RELANCE, SORTIE
-from v2engine import gardien
+from v2engine import conduite, gardien
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState
 from v2engine.couloirs import half_space, into_lane
@@ -301,9 +301,28 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         # vitesse balle au pied : la même fonction et la même gêne qu'à l'évaluation de la conduite (ticket v2-realisme/04d)
         speed = dribble_speed_factor(player, pressure(player, [p for p in players if p.team != player.team]))
         # direction choisie à sa dernière décision (ticket v2-collectif/33), sinon droit au but
-        if ball.dribble is not None and ball.dribble[0] == player.name:
-            return make(role, "conduire", ball.dribble[1], speed, reason="conduite vers l'espace libre")
-        return make(role, "conduire", OPPONENT_GOAL[player.team], speed, reason="conduite vers le but")
+        free = ball.dribble is not None and ball.dribble[0] == player.name
+        aim = ball.dribble[1] if free else OPPONENT_GOAL[player.team]
+        touch = ball.touch
+        if touch is not None and touch.carrier == player.name:
+            # ballon poussé devant lui (lot v2-realisme/L17b, ticket 04f) ; hors de portée de sa jambe, touche finie sans
+            # l'avoir rejoint (il a freiné, tourné) ou ballon dépassé : droit sur le ballon qui roule
+            now_s = minute * 60.0
+            if player.position.distance_to(ball.position) > conduite.FOOT_REACH_M and (
+                    conduite.touch_due(touch, now_s) or not conduite.behind_ball(touch, player.position, ball.position)):
+                reason = "conduite vers l'espace libre" if free else "conduite vers le but"
+                return make(role, "conduire", ball.position, speed, reason=reason,
+                            target_velocity=conduite.ball_velocity(touch, now_s))
+            if conduite.rolling(touch) and not conduite.touch_due(touch, now_s):
+                # ballon qui roule : il court au rendez-vous de sa touche (son pied derrière le ballon en fin de touche), à
+                # la vitesse de la touche, sans freiner pour y arriver ; dans un virage, il tourne avec son ballon. Ballon
+                # arrêté (départ) : il conduit vers son point, comme avant, et rejoue le ballon en l'atteignant
+                reason = "conduite vers l'espace libre" if free else "conduite vers le but"
+                return make(role, "conduire", conduite.meeting_point(touch), speed, reason=reason,
+                            target_velocity=touch.direction * touch.speed_mps)
+        if free:
+            return make(role, "conduire", aim, speed, reason="conduite vers l'espace libre")
+        return make(role, "conduire", aim, speed, reason="conduite vers le but")
     if role == APPEL:
         now_s = minute * 60.0
         # 3e terme : porteur d'un appel dans le dos (16) ; 4e : il règle sa course, appel en arc (09i) ; 5e : côté de son

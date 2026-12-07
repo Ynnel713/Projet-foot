@@ -109,7 +109,7 @@ def test_ball_lost_while_turning_goes_like_a_lost_carry(monkeypatch) -> None:
     players = [holder, behind, rival]
     monkeypatch.setattr(match, "dribble_lost", lambda *args, **kwargs: True)
     monkeypatch.setattr(match, "should_attempt_tackle", lambda *args, **kwargs: False)
-    monkeypatch.setattr(match, "lost_carry_outcome", lambda h, rivals, heading: (rivals[0], None))
+    monkeypatch.setattr(match, "lost_carry_outcome", lambda h, rivals, heading, **kw: (rivals[0], None))
     ball = _ball_with(monkeypatch, Action("pass", 1.0, behind, rotation_s=0.25), holder, players)
     _step_ball(ball, 0.1, players, 0.0)
     _step_ball(ball, 0.1, players, 0.3)

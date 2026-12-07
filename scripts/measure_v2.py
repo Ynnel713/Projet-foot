@@ -62,7 +62,7 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     `defence_perception` faux : la ligne et le marquage lisent les vraies positions, comme avant le ticket 08e (mesure
     A/B du ticket v2-realisme/08f, seul interrupteur du banc qui change le jeu)."""
     real = {name: getattr(match, name) for name in ("pass_velocity", "pass_launch", "resolve_tackle", "choose_action", "dribble_lost",
-                                                     "lost_carry_outcome", "attempt_control", "_play_restart",
+                                                     "lost_carry_outcome", "_touch_intercepted", "attempt_control", "_play_restart",
                                                      "lane_closed_during_turn", "contact_share", "_unsettle",
                                                      "resolve_shoulder_duel", "tackle_attempt_factor",
                                                      "should_attempt_tackle")}
@@ -150,8 +150,14 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
 
     def lost_carry_outcome(*args, **kwargs):  # ticket v2-realisme/04b : où va le ballon perdu en conduite
         outcome = real["lost_carry_outcome"](*args, **kwargs)
-        collector.on_lost_carry(outcome[0] is not None)
+        collector.on_lost_carry(outcome[0] is not None, kept=outcome[0] is None and outcome[1] is None)
         return outcome
+
+    def touch_intercepted(ball, holder, *args, **kwargs):  # lot v2-realisme/L17b : ballon pris entre deux touches
+        taker = real["_touch_intercepted"](ball, holder, *args, **kwargs)
+        if taker is not None:
+            collector.on_touch_lost(holder)
+        return taker
 
     def choose_action(*args, **kwargs):
         action = real["choose_action"](*args, **kwargs)
@@ -228,7 +234,7 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     defense.DefensiveRoles._closest_to = classmethod(closest_to)
     match.pass_velocity, match.pass_launch = pass_velocity, pass_launch
     match.resolve_tackle, match.choose_action, match.dribble_lost = resolve_tackle, choose_action, dribble_lost
-    match.lost_carry_outcome = lost_carry_outcome
+    match.lost_carry_outcome, match._touch_intercepted = lost_carry_outcome, touch_intercepted
     match.attempt_control, match._play_restart = attempt_control, play_restart
     match.lane_closed_during_turn = lane_closed_during_turn  # ticket v2-realisme/07e
     match.contact_share, match._unsettle = contact_share, unsettle  # ticket v2-realisme/11e
@@ -683,6 +689,8 @@ def report(c: Collector, detail: bool = False) -> dict:
         # ticket v2-realisme/04b : issue du ballon perdu en conduite (dépossession au contact, ou touche trop longue)
         "conduite : pertes par dépossession par match": k["conduite : dépossessions"] / n,
         "conduite : pertes par touche trop longue par match": k["conduite : touches trop longues"] / n,
+        "conduite : pertes entre deux touches par match": k["conduite : pertes entre deux touches"] / n,  # L17b
+        "conduite : pertes tirées gardées par match": k["conduite : pertes tirées gardées"] / n,  # L17b
         "conduite : part des pertes par dépossession": k["conduite : dépossessions"] / max(1, k["conduite : pertes"]),
         # ticket v2-realisme/03k : tirs en vol retirés de la sortie du gardien ; joueurs de champ qui courent encore derrière
         "gardien : placements sur tir en vol par match (deux gardiens)": k["gardien : placements sur tir en vol"] / n,
@@ -763,6 +771,12 @@ def report(c: Collector, detail: bool = False) -> dict:
         out[f"{base}écart évalué / tirée (points)"] = 100.0 * (drawn - evaluated)
         out[f"{base}perte avec tacle gagné (part)"] = total
         out[f"{base}écart évalué / avec tacle (points)"] = 100.0 * (total - evaluated)
+        # lot v2-realisme/L17b (ticket 04f) : perte réelle = dépossession tirée, tacle gagné, ballon pris entre deux touches
+        real_loss = (k[base + "pertes effectives au tirage"] + k[base + "pertes par tacle"]
+                     + k[base + "pertes entre deux touches"]) / n_int
+        out[f"{base}perte entre deux touches (part)"] = k[base + "pertes entre deux touches"] / n_int
+        out[f"{base}perte réelle (part)"] = real_loss
+        out[f"{base}écart évalué / réelle (points)"] = 100.0 * (real_loss - evaluated)
     # calibration de la passe (ticket v2-realisme/18g) : chance évaluée contre passe non perdue, par tranche
     for group in sorted({key[len(PASS_PREFIX):].rsplit(" : ", 1)[0] for key in k if key.startswith(PASS_PREFIX)}):
         base, n_pass = f"{PASS_PREFIX}{group} : ", k[f"{PASS_PREFIX}{group} : passes"]
