@@ -134,7 +134,9 @@ def test_a_keeper_outside_his_area_never_holds_the_ball_with_his_hands(monkeypat
         ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")
         monkeypatch.setattr("v2engine.match.should_attempt_tackle", lambda aggression, dt: False)
         monkeypatch.setattr("v2engine.match.choose_action", lambda *args: Action("shot", 1.0))
-        monkeypatch.setattr("v2engine.match.draw_shot_error", lambda *args: (0.0, 0.0))  # tir en vol, droit sur lui
+        # tir en vol, droit sur lui, à hauteur de mains (écart vertical vers le bas : depuis le lot v2-collectif/L33, un
+        # écart nul à 30 m arrive plus haut, au-dessus du gardien avancé)
+        monkeypatch.setattr("v2engine.match.draw_shot_error", lambda *args: (0.0, -0.1))
         monkeypatch.setattr("v2engine.match.save_outcome", lambda *args: HELD)
         shots = []
         for i in range(20):

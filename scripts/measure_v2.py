@@ -625,6 +625,14 @@ def report(c: Collector, detail: bool = False) -> dict:
         "tirs à côté (part)": k["tirs : à côté"] / max(1, k["tirs tracés"]),
         "tirs au-dessus (part)": k["tirs : au-dessus"] / max(1, k["tirs tracés"]),  # ticket v2-collectif/35b
         "tirs dévissés (part)": k["tirs : dévissé"] / max(1, k["tirs tracés"]),
+        # poteaux et barre (lot v2-collectif/L33, ticket 35c) : réel, environ 2 % des tirs (Premier League 2023-24)
+        "tirs sur les montants (part)": k["tirs sur les montants"] / max(1, k["tirs tracés"]),
+        "tirs sur la barre (part des montants)": k["tirs sur les montants : barre"] / max(1, k["tirs sur les montants"]),
+        "tirs sur les montants rentrés (part des montants)":
+            k["tirs sur les montants, rentrés"] / max(1, k["tirs sur les montants"]),
+        **{f"tirs sur les montants, suite : {suite} (part des montants)":
+           k["tirs sur les montants, suite : " + suite] / max(1, k["tirs sur les montants"])
+           for suite in ("sortie de but", "en jeu au sol", "en jeu en l'air")},
         "conversion des tirs (part)": k["tirs : but"] / max(1, k["tirs tracés"]),
         "buts dans la surface (part)": k["buts dans la surface"] / max(1, k["tirs : but"]),
         "qualité moyenne de l'occasion": k["qualité des occasions (somme)"] / max(1, k["tirs tracés"]),
