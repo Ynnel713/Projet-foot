@@ -69,6 +69,9 @@ class BallState:
     # tacle, ni contact du ballon, ni nouveau contournement ; aussi dans `unsettled_until_s`). Un seul état pour tous
     # les gestes du duel.
     beaten: dict[str, tuple[float, Vec2, float]] = field(default_factory=dict)
+    # Au sol après un tacle glissé raté (ticket v2-realisme/04j, lot L19) : instant jusqu'auquel il freine sur sa lancée,
+    # sans nouvelle course (ni tacle ni contact du ballon : aussi dans `unsettled_until_s` et `tackle_ban_until_s`).
+    down_until_s: dict[str, float] = field(default_factory=dict)
     # Duel d'épaule (ticket v2-realisme/11c) : instant jusqu'auquel une paire (noms triés) ne peut pas en rejouer un.
     shoulder_until_s: dict[tuple[str, str], float] = field(default_factory=dict)
     # Décalage restant du perdant d'un duel d'épaule : vecteur par pas et nombre de pas restants (réserve A2 du 11c).

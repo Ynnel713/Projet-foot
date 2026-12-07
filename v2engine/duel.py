@@ -14,7 +14,7 @@ from v2engine.condition import effective_rating
 from v2engine.contextes import CHOIX_DEFENSIF, LIRE_LE_GESTE, contextual_rating
 from v2engine.flux import ARBITRAGE, DUEL
 from v2engine.geometry import Vec2, in_penalty_area
-from v2engine.movement import PlayerState
+from v2engine.movement import PlayerState, turn_rate_rad_s
 
 # Taux de BASE (tentatives par seconde de contact) auquel un adversaire à portée tente un tacle
 # plutôt que d'éviter le contact (guide, Aggression : "NOTE HAUTE : tacles plus tôt... NOTE BASSE :
@@ -277,20 +277,61 @@ def tackle_approach_factors(tackler: PlayerState, holder: PlayerState) -> tuple[
     return success, foul
 
 
-def tackle_probabilities(tackler: PlayerState, holder: PlayerState) -> tuple[float, float]:
+# Le tacle glissé (ticket v2-realisme/04j, lot L19 ; constantes proposées et validées par le propriétaire le 07/12/2026).
+# Dernier recours sur un porteur qui s'échappe : au-delà de la portée du tacle debout (`match.TACKLE_RADIUS_M`, 1,5 m)
+# et jusqu'à `SLIDE_RADIUS_M`, seulement si la distance augmente (vitesse de séparation positive). Fréquence : le taux du
+# tacle debout (Aggression), avec les mêmes facteurs (angle, urgence, prudence de surface, plongé), multiplié par
+# `SLIDE_ATTEMPT_FACTOR`. Réussite : celle du tacle debout (Tackling contre Strength, approche) multipliée par la
+# distance, x 1,0 à 1,5 m, x 0,6 à 2,5 m (interpolé). Faute : celle du tacle debout x `SLIDE_FOUL_FACTOR`, plafonnée
+# à `TACKLE_FOUL_MAX` ; gravité aux parts communes (`foul_severity`, pas de part propre : R1). Raté : au sol
+# `SLIDE_DOWN_S` (`match`), sans tacle ni contact du ballon, il freine sur sa lancée sans nouvelle course. Gagné : il
+# prend le ballon comme au tacle debout. Chiffres réels : environ 33 tacles par match en Premier League ; part des
+# glissés non trouvée.
+SLIDE_RADIUS_M = 2.5
+SLIDE_ATTEMPT_FACTOR = 0.5
+SLIDE_DISTANCE_POINTS = ((1.5, 1.0), (2.5, 0.6))
+SLIDE_FOUL_FACTOR = 1.5
+SLIDE_DOWN_S = 2.0
+
+
+def separation_speed_mps(tackler: PlayerState, holder: PlayerState) -> float:
+    """Vitesse à laquelle le porteur s'éloigne du défenseur (positive : la distance augmente)."""
+    axis = holder.position - tackler.position
+    if axis.length() < 1e-9:
+        return 0.0
+    u, relative = axis.normalized(), holder.velocity - tackler.velocity
+    return relative.x * u.x + relative.y * u.y
+
+
+def slide_candidates(holder: PlayerState, players: list[PlayerState], stand_radius_m: float) -> list[PlayerState]:
+    """Adversaires qui peuvent tenter un glissé (voir `SLIDE_RADIUS_M`) : entre `stand_radius_m` et `SLIDE_RADIUS_M`
+    du porteur, porteur qui s'échappe."""
+    return [p for p in players if p.team != holder.team
+            and stand_radius_m <= holder.position.distance_to(p.position) < SLIDE_RADIUS_M
+            and separation_speed_mps(p, holder) > 0.0]
+
+
+def tackle_probabilities(tackler: PlayerState, holder: PlayerState, sliding: bool = False) -> tuple[float, float]:
     """(réussite, faute) d'un tacle tenté : attributs (`tackle_success_probability`, `foul_probability`) modulés par
-    l'approche (`tackle_approach_factors`, ticket 11d) ; faute plafonnée à `TACKLE_FOUL_MAX`."""
+    l'approche (`tackle_approach_factors`, ticket 11d) ; faute plafonnée à `TACKLE_FOUL_MAX`. `sliding` : tacle glissé
+    (ticket 04j, voir `SLIDE_RADIUS_M`)."""
     success_factor, foul_factor = tackle_approach_factors(tackler, holder)
+    if sliding:
+        success_factor *= _interpolate(holder.position.distance_to(tackler.position),
+                                       tuple(p[0] for p in SLIDE_DISTANCE_POINTS),
+                                       tuple(p[1] for p in SLIDE_DISTANCE_POINTS))
+        foul_factor *= SLIDE_FOUL_FACTOR
     success = tackle_success_probability(tackler, holder) * success_factor
     foul = min(TACKLE_FOUL_MAX, foul_probability(effective_rating(tackler, "Aggression")) * foul_factor)
     return success, foul
 
 
-def resolve_tackle(tackler: PlayerState, holder: PlayerState) -> TackleResult:
+def resolve_tackle(tackler: PlayerState, holder: PlayerState, sliding: bool = False) -> TackleResult:
     """Résout un tacle déjà tenté (voir `should_attempt_tackle`) : jamais une issue garantie,
     même à écart d'attributs extrême (règle "jamais binaire" du guide, voir `duel_probability`). Une faute annule le
-    gain du ballon. Réussite et faute dépendent aussi de l'angle d'approche et de la vitesse (ticket 11d)."""
-    success, foul_p = tackle_probabilities(tackler, holder)
+    gain du ballon. Réussite et faute dépendent aussi de l'angle d'approche et de la vitesse (ticket 11d). `sliding` :
+    tacle glissé (ticket 04j)."""
+    success, foul_p = tackle_probabilities(tackler, holder, sliding)
     won = DUEL.random() < success
     foul = DUEL.random() < foul_p
     return TackleResult(won=won and not foul, foul=foul)
@@ -509,3 +550,66 @@ def take_on_probability(holder: PlayerState, defender: PlayerState, side: int) -
 def take_on_succeeds(holder: PlayerState, defender: PlayerState, side: int) -> bool:
     """Tirage du contournement (flux DUEL)."""
     return DUEL.random() < take_on_probability(holder, defender, side)
+
+
+# Le crochet (ticket v2-realisme/04h, lot L19 ; constantes proposées et validées par le propriétaire le 07/12/2026, avec
+# le facteur de rotation : « la même qualité physique (Agility) qui s'exprime d'abord en réaction, puis en
+# récupération »). Face au même défenseur que le contournement (`take_on_defender`), le porteur coupe sa course de
+# `HOOK_ANGLE_DEG` d'un côté de l'axe porteur -> défenseur (intérieur ou extérieur) vers un point à `HOOK_DISTANCE_M` :
+# il ne passe pas le défenseur, il gagne l'espace de côté. Réussite : Dribbling contre Tackling sur la courbe de duel,
+# centrée sur `HOOK_BASELINE` à notes égales (au-dessus du contournement : gain plus petit), multipliée par :
+# - l'élan du défenseur vers le porteur : + 8 % par m/s au-dessus de 2 m/s, - 8 % en dessous, borné 0,8 à 1,3 (lancé,
+#   il passe dans le vide ; s'il recule en temporisant, il suit) ;
+# - son temps de rotation vers la nouvelle course (angle entre son cap et la direction du crochet, à la vitesse angulaire
+#   d'Agility, 07f) : neutre à 0,25 s (90° à Agility 55), + 8 % par 0,1 s de plus, borné 0,85 à 1,2 ; Agility joue
+#   ensuite dans son retour, par la physique (même qualité, en réaction puis en récupération : pas de double compte) ;
+# - la vulnérabilité du 04r vers ce côté (distance, appuis, orientation, lecture du geste).
+# Réussi : le défenseur est battu, même état que le contournement (04r) ; raté : ballon perdu selon le 04b. Chiffres
+# réels : non trouvés (crochets non distingués des dribbles dans les données publiques).
+HOOK_ANGLE_DEG = 90.0
+HOOK_DISTANCE_M = 3.0
+HOOK_BASELINE = 0.50
+HOOK_MOMENTUM_REF_MPS = 2.0
+HOOK_MOMENTUM_PER_MPS = 0.08
+HOOK_MOMENTUM_BOUNDS = (0.8, 1.3)
+HOOK_TURN_REF_S = 0.25
+HOOK_TURN_PER_S = 0.8  # + 8 % par 0,1 s
+HOOK_TURN_BOUNDS = (0.85, 1.2)
+
+
+def hook_direction(holder: PlayerState, defender: PlayerState, side: int) -> Vec2:
+    """Direction du crochet du côté `side` (1 : à gauche de l'axe porteur -> défenseur, -1 : à droite) : l'axe tourné de
+    `HOOK_ANGLE_DEG`."""
+    d, a = _axis(holder, defender), math.radians(HOOK_ANGLE_DEG) * side
+    return Vec2(d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a))
+
+
+def hook_point(holder: PlayerState, defender: PlayerState, side: int) -> Vec2:
+    """Point visé du crochet du côté `side`."""
+    return holder.position + hook_direction(holder, defender, side) * HOOK_DISTANCE_M
+
+
+def hook_turn_s(holder: PlayerState, defender: PlayerState, side: int) -> float:
+    """Temps qu'il faut au défenseur pour tourner son corps vers la nouvelle course du porteur (07a, 07f)."""
+    angle = math.radians(_angle_deg(defender.facing, hook_direction(holder, defender, side)))
+    return angle / turn_rate_rad_s(effective_rating(defender, "Agility"))
+
+
+def hook_probability(holder: PlayerState, defender: PlayerState, side: int) -> float:
+    """Chance que le crochet vers le côté `side` réussisse (voir `HOOK_ANGLE_DEG`) : même fonction à la décision et à la
+    résolution."""
+    base = duel_probability(effective_rating(holder, "Dribbling"), effective_rating(defender, "Tackling"),
+                            baseline=HOOK_BASELINE)
+    toward = holder.position - defender.position
+    closing = 0.0 if toward.length() < 1e-9 else (defender.velocity.x * toward.x + defender.velocity.y * toward.y) \
+        / toward.length()
+    low, high = HOOK_MOMENTUM_BOUNDS
+    momentum = min(high, max(low, 1.0 + HOOK_MOMENTUM_PER_MPS * (closing - HOOK_MOMENTUM_REF_MPS)))
+    low, high = HOOK_TURN_BOUNDS
+    turn = min(high, max(low, 1.0 + HOOK_TURN_PER_S * (hook_turn_s(holder, defender, side) - HOOK_TURN_REF_S)))
+    return min(TAKE_ON_MAX, base * momentum * turn * take_on_vulnerability(holder, defender, side))
+
+
+def hook_succeeds(holder: PlayerState, defender: PlayerState, side: int) -> bool:
+    """Tirage du crochet (flux DUEL)."""
+    return DUEL.random() < hook_probability(holder, defender, side)

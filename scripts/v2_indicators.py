@@ -40,7 +40,7 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
 from v2engine.match import RELANCE_LONGUE
-from v2engine.trace import BUT, CONTOURNEMENT, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
+from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
 from scripts.v2_chain import ERREUR, RECUPERATION, goal_origin, goals as goal_events
 from scripts.v2_tranches import MinuteProfile
@@ -1506,6 +1506,16 @@ class Collector:
                 self.count["contournements dans sa surface"] += where == "dans sa surface"
                 if issue == "réussi":  # suite dans les 1,5 s (réserve A2 de l'expert, lot L18)
                     self.count[f"contournements réussis : {take_on_follow_up(events, event)}"] += 1
+            if event.kind == CROCHET:  # crochet (ticket v2-realisme/04h, lot L19)
+                issue, _, where = (event.detail or "").partition(", ")
+                self.count["crochets"] += 1
+                self.count["crochets réussis"] += issue == "réussi"
+                self.count["crochets dans sa surface"] += where == "dans sa surface"
+                if issue == "réussi":
+                    self.count[f"crochets réussis : {take_on_follow_up(events, event)}"] += 1
+            if event.kind == TACLE_GLISSE:  # tacle glissé (ticket v2-realisme/04j, lot L19)
+                self.count["tacles glissés"] += 1
+                self.count[f"tacles glissés : {event.detail}"] += 1
             if event.kind == PERTE and event.detail == "rotation":  # ticket v2-realisme/07e
                 self.count["rotation : ballons perdus en se retournant"] += 1
             if event.kind == PERTE and event.seen is not None:  # perte au contact : voyait-il l'adversaire ? (08f)

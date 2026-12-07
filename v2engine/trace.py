@@ -383,6 +383,10 @@ DUEL_EPAULE = "duel d'épaule"  # ticket v2-realisme/11c : `player` le gagnant, 
 # contournement (ticket v2-realisme/04g) : `player` le porteur, `other` le défenseur ; `detail` « réussi » ou « raté »,
 # suivi de « , dans sa surface » quand le porteur le tente dans la surface qu'il défend
 CONTOURNEMENT = "contournement"
+CROCHET = "crochet"  # crochet (ticket v2-realisme/04h, lot L19) : mêmes champs et même `detail` que le contournement
+# tacle glissé (ticket v2-realisme/04j, lot L19) : `player` le porteur, `other` le tacleur ; `detail` « gagné », « raté »
+# ou « faute »
+TACLE_GLISSE = "tacle glissé"
 
 
 @dataclass(frozen=True)

@@ -105,8 +105,8 @@ class DefenceProbe(SurfaceProbe):
                 self.decisions.append((now_s, holder.name, holder.team, action.kind, holder.position.x,
                                        holder.position.y, barring(holder.team, holder.position, field)))
 
-        def resolve_tackle(challenger, holder):
-            result = inner_tackle(challenger, holder)
+        def resolve_tackle(challenger, holder, **kwargs):  # `sliding` : tacle glissé (v2-realisme/04j)
+            result = inner_tackle(challenger, holder, **kwargs)
             self.tackles.append((zone(holder.team, holder.position), bool(result.won)))
             return result
 
