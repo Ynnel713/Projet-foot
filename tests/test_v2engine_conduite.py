@@ -96,12 +96,12 @@ def _carry(monkeypatch, lost: bool) -> tuple[BallState, PlayerState]:
     return ball, holder
 
 
-def test_a_lost_carry_frees_the_ball_and_bans_the_carrier_for_a_moment(monkeypatch) -> None:
+def test_a_lost_carry_with_nobody_at_contact_keeps_the_ball(monkeypatch) -> None:
+    # depuis le lot v2-realisme/L17b (ticket 04f), la touche trop longue n'est plus tirée en conduite : elle se joue sur
+    # le terrain (ballon pris entre deux touches) ; sans adversaire au contact, la perte tirée ne lui coûte rien
     ball, holder = _carry(monkeypatch, lost=True)
-    assert ball.holder is None and ball.dribble is None
-    assert ball.velocity.length() >= 1.0  # jamais collé au pied
-    assert ball.position.distance_to(holder.position) < 1.0
-    assert ball.control_ban_until_s["Porteur"] > 1.0 and ball.last_toucher == "Porteur"
+    assert ball.holder == "Porteur" and ball.dribble == ("Porteur", Vec2(58.0, 34.0))
+    assert "Porteur" not in ball.control_ban_until_s
 
 
 def test_a_kept_carry_goes_on_as_before(monkeypatch) -> None:
@@ -179,13 +179,16 @@ def _lost_carry_with_rival_at(gap: float, monkeypatch) -> tuple[BallState, Playe
 
 
 def test_a_dispossession_hands_the_ball_to_the_opponent_like_a_won_tackle(monkeypatch) -> None:
-    monkeypatch.setattr("v2engine.match.lost_carry_outcome", lambda holder, rivals, heading: (rivals[0], None))
+    monkeypatch.setattr("v2engine.match.lost_carry_outcome", lambda holder, rivals, heading, **kw: (rivals[0], None))
     ball, _, _ = _lost_carry_with_rival_at(0.3, monkeypatch)
     assert ball.holder == "Adv" and ball.receiving and ball.dribble is None
     assert ball.velocity == Vec2(0.0, 0.0) and ball.next_decision_s > 1.0
 
 
-def test_a_long_touch_leaves_the_ball_free_ahead_of_the_carrier(monkeypatch) -> None:
+def test_a_carry_loss_without_dispossession_is_no_long_touch_any_more(monkeypatch) -> None:
+    # lot v2-realisme/L17b (ticket 04f) : adversaire à 6 m, pas de dépossession ; la touche longue tirée est réservée à
+    # la perte pendant la rotation (07e), `lost_carry_outcome(..., long_touch=True)`
     ball, holder, _ = _lost_carry_with_rival_at(6.0, monkeypatch)
-    assert ball.holder is None and ball.control_ban_until_s["Porteur"] > 1.0
-    assert ball.velocity.x > 0.0 and ball.position.x > holder.position.x  # devant lui, vers l'avant
+    assert ball.holder == "Porteur" and "Porteur" not in ball.control_ban_until_s
+    taker, velocity = lost_carry_outcome(holder, [_player("Adv", "away", holder.position + Vec2(6.0, 0.0))], HEADING)
+    assert taker is None and velocity.x > 0.0  # rotation : libre devant lui, vers l'avant

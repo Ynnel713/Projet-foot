@@ -29,7 +29,7 @@ from v2engine.defense import PRESSEUR, arrival_time_s, high_attackers
 from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE, FACE_RANGE_M, FACE_STOPPED_MPS, PLACEMENT,
                               RELANCE, SORTIE, bisector_direction, bisector_point, face_depth, face_to_face, own_goal, race)
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
-from v2engine.movement import PlayerState
+from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.offside import offside_at_pass, offside_line
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 from v2engine import couloirs, freinage
@@ -722,6 +722,7 @@ class Collector:
         self.carrier_windows: list[tuple[str, str, float, str]] = []
         self.carrier_log: list[tuple[str, float, str]] = []
         self.carry_open: dict[str, tuple[float, tuple[str, ...]]] = {}  # porteur -> (instant du tirage, tranches), ticket 04c
+        self.carry_drawn: tuple[str, tuple[str, ...]] | None = None  # perte tirée en attente de son issue (L17b)
         # passe en vol mesurée (18g) : équipe, cible, tranche, chance, talonnade (07e)
         self.pass_open: tuple[str, str, str, float, bool, bool] | None = None
         self.planned: str | None = None  # suite prévue par la dernière décision (plan de passe, ticket 14)
@@ -889,16 +890,17 @@ class Collector:
         if ball is not None and players is not None:
             self._masked_race(keeper, ball, players, state)
 
-    def on_dribble(self, holder: PlayerState, opponents, lost: bool) -> None:
+    def on_dribble(self, holder: PlayerState, opponents, lost: bool, duration_s: float = DECISION_INTERVAL_S) -> None:
         """Ticket v2-realisme/04a : un tirage de perte de conduite (un par intervalle de décision), selon la gêne du porteur
-        (0 : aucun adversaire à 5 m ; 1 : au contact)."""
+        (0 : aucun adversaire à 5 m ; 1 : au contact). `duration_s` : durée tirée (lot v2-realisme/L17 : l'intervalle
+        s'allonge quand il attend de rejoindre le ballon poussé devant lui)."""
         gene = pressure(holder, opponents)
         classes = ["conduite"] + (["conduite libre"] if gene < 0.1 else []) + (["conduite serrée"] if gene >= 0.5 else [])
         for name in classes:
             self.count[name + " : intervalles"] += 1
             self.count[name + " : pertes"] += bool(lost)
         # ticket v2-realisme/04c : risque évalué (la fonction que lit l'évaluation de l'option) contre perte tirée, par tranche
-        expected = dribble_loss_probability(holder, gene, DECISION_INTERVAL_S)
+        expected = dribble_loss_probability(holder, gene, duration_s)
         tranches = (carry_tranche("gêne", gene, CARRY_PRESSURE_BINS),
                     carry_tranche("Dribbling", player_attribute(holder, "Dribbling"), CARRY_DRIBBLING_BINS))
         for tranche in tranches:
@@ -907,6 +909,7 @@ class Collector:
             self.count[f"{CARRY_PREFIX}{tranche} : pertes"] += bool(lost)
         if lost:
             self.carry_open.pop(holder.name, None)
+            self.carry_drawn = (holder.name, tranches)  # issue au `on_lost_carry` qui suit (lot v2-realisme/L17b)
         else:
             self.carry_open[holder.name] = (self.now, tranches)  # intervalle ouvert : un tacle gagné avant le suivant le ferme
 
@@ -946,9 +949,48 @@ class Collector:
             for tranche in opened[1]:
                 self.count[f"{CARRY_PREFIX}{tranche} : pertes par tacle"] += 1
 
-    def on_lost_carry(self, dispossessed: bool) -> None:
-        """Ticket v2-realisme/04b : issue d'un ballon perdu en conduite, dépossession par l'adversaire ou touche trop longue."""
+    def _carry_profile(self, ball, by_name: dict[str, PlayerState]) -> None:
+        """Lot v2-realisme/L17 (reprise A2 du 04d) : à chaque pas de conduite (porteur qui ne contrôle pas, ne se
+        retourne pas, sans ballon en main ni coup franc), par tranche de Dribbling : part de sa vitesse max (à Pace
+        égal, la vitesse balle au pied) et distance du ballon à son centre (ballon au pied, ticket 04e). Mesure seule."""
+        # champs lus par getattr : les scènes des tests du banc passent des ballons et des joueurs réduits
+        holder = by_name.get(getattr(ball, "holder", None))
+        pending = getattr(ball, "pending", None)
+        set_piece = getattr(ball, "set_piece", None)
+        if holder is None or getattr(ball, "receiving", False) or getattr(holder, "in_hands", False) \
+                or getattr(holder, "pace", None) is None or getattr(ball, "position", None) is None \
+                or (pending is not None and pending[0] == holder.name) \
+                or (set_piece is not None and set_piece.taker == holder.name):
+            return
+        tranche = carry_tranche("Dribbling", player_attribute(holder, "Dribbling"), CARRY_DRIBBLING_BINS)
+        top = max_speed_mps(holder.pace)
+        for group in ("toutes", tranche):
+            self.stats[f"conduite au pied, {group} : part de la vitesse max"].add(holder.velocity.length() / top)
+            self.stats[f"conduite au pied, {group} : vitesse (m/s)"].add(holder.velocity.length())
+            self.stats[f"conduite au pied, {group} : distance du ballon (m)"].add(holder.position.distance_to(ball.position))
+
+    def on_lost_carry(self, dispossessed: bool, kept: bool = False) -> None:
+        """Ticket v2-realisme/04b : issue d'un ballon perdu en conduite, dépossession par l'adversaire ou touche trop longue.
+        `kept` (lot v2-realisme/L17b, ticket 04f) : perte tirée en conduite sans adversaire qui l'emporte, il garde le
+        ballon ; l'intervalle reste ouvert (tacle, ballon pris entre deux touches). Sinon la perte est effective, comptée
+        par tranche (`pertes effectives au tirage`) pour la calibration du risque contre la perte réelle."""
+        drawn, self.carry_drawn = self.carry_drawn, None
+        if kept:
+            self.count["conduite : pertes tirées gardées"] += 1
+            if drawn is not None:
+                self.carry_open[drawn[0]] = (self.now, drawn[1])
+            return
         self.count["conduite : dépossessions" if dispossessed else "conduite : touches trop longues"] += 1
+        for tranche in drawn[1] if drawn is not None else ():
+            self.count[f"{CARRY_PREFIX}{tranche} : pertes effectives au tirage"] += 1
+
+    def on_touch_lost(self, holder: PlayerState) -> None:
+        """Lot v2-realisme/L17b (ticket 04f) : ballon pris par un adversaire entre deux touches du porteur ; compté dans
+        les tranches de son dernier tirage de conduite (intervalle ouvert, quelle que soit son attente du ballon)."""
+        self.count["conduite : pertes entre deux touches"] += 1
+        opened = self.carry_open.pop(holder.name, None)
+        for tranche in opened[1] if opened is not None else ():
+            self.count[f"{CARRY_PREFIX}{tranche} : pertes entre deux touches"] += 1
 
     # --- ballon libre : chasseur désigné et récupération (ticket v2-realisme/11k, réserve A1 du 11g) ---
     def on_free_ball_role(self, player: PlayerState, intention) -> None:
@@ -1806,6 +1848,7 @@ class Collector:
         by_name = {p.name: p for p in players}
         self.players = players
         self.team_of = {p.name: p.team for p in players}
+        self._carry_profile(ball, by_name)  # lot v2-realisme/L17 (reprise A2 du 04d)
         z = getattr(ball, "z", 0.0)  # hauteur du ballon (v2-hauteur-ballon/02a1)
         self.count["hauteur : ticks"] += 1
         self.count["hauteur : ticks z négatif"] += z < 0.0

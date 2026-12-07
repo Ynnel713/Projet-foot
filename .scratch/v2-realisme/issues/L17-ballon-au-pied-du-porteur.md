@@ -15,7 +15,7 @@
 
 **Bloque :** `L21`, `L27`, `L28`, `L76`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé en `L17a` (ballon devant le porteur, ticket `04e`) et `L17b` (ballon jouable entre deux touches, ticket `04f`), 07/12/2026 ; statut précédent : à faire
 
 ## Estimation
 
@@ -34,6 +34,13 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 - [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
 - [ ] Suite complète passée, compte comparé à l'attendu
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
+
+## Découpage au lancement (07/12/2026)
+
+L'analyse du code montre deux changements de comportement et plus de 4 h de travail : le lot est coupé en deux tickets clôturés à part, chacun avec sa série avant/après (même règle qu'au `L38a` / `L38b`) :
+
+- **[`L17a`](L17a-ballon-devant-le-porteur.md)** (ticket `04e`) : ballon devant le porteur, longueur de touche suivie. Estimation : analyse 45 min, développement 1 h 30, tests 45 min, intégration et mesures 45 min, **total 3 h 45**, confiance moyenne. Temps machine, hors total : deux séries de 100 matchs (environ 10 min chacune), suite complète (environ 4 min).
+- **[`L17b`](L17b-ballon-jouable-entre-deux-touches.md)** (ticket `04f`) : ballon jouable par un adversaire entre deux touches ; le tirage du `04a` ramené à la dépossession au contact. Estimation à annoncer à son lancement.
 
 ## Comments
 

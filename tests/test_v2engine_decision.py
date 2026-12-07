@@ -16,7 +16,7 @@ from v2engine.decision import (
     evaluate_options,
 )
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
-from v2engine.match import GOAL_CENTER_Y, _step_ball, _step_player
+from v2engine.match import GOAL_CENTER_Y, _place_at_foot, _step_ball, _step_player
 from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.possession import reception_delay_s
 
@@ -111,8 +111,11 @@ def test_lone_holder_dribbles_toward_goal_at_reduced_speed(monkeypatch) -> None:
     _step_ball(ball, 0.1, [holder], now_s=0.0)
     assert ball.holder == "Seul"
 
-    for _ in range(60):  # 6 s : vitesse de croisière atteinte
-        holder = _step_player(holder, ball, 0.1, 0.0)
+    # 6 s : vitesse de croisière atteinte ; le ballon avance avec lui (ballon au pied, lot v2-realisme/L17b : il suit
+    # sa touche, le ballon est placé après lui à chaque pas, comme en match)
+    for k in range(60):
+        holder = _step_player(holder, ball, 0.1, 0.1 * k / 60.0)
+        _place_at_foot(ball, holder, 0.1 * k)
     assert holder.position.x > 30.0
     assert holder.velocity.length() <= 0.85 * max_speed_mps(60) + 1e-9
 

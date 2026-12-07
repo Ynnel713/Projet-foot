@@ -12,6 +12,7 @@ from v2engine.geometry import Vec2
 
 if TYPE_CHECKING:
     from v2engine.attaque_surface import BoxAttacker, BoxGuard, BoxTrigger
+    from v2engine.conduite import Touch
     from v2engine.restart import Restart
     from v2engine.trace import EventLog, FoulEvent
 
@@ -121,6 +122,8 @@ class BallState:
     mode: str = "sol"
     # Conduite en cours (ticket v2-collectif/33) : (porteur, point visé), tenue jusqu'à sa décision suivante.
     dribble: tuple[str, Vec2] | None = None
+    # Touche en cours du porteur (lot v2-realisme/L17, ticket 04e, `conduite.Touch`) : None, ballon au pied ou libre.
+    touch: Touch | None = None
     felt: tuple[str, dict[int, float]] | None = None  # erreur du porteur par direction de conduite (ticket 33)
     # Hauteur du bas du ballon (m) et vitesse verticale (m/s), ticket v2-hauteur-ballon/02a1 (`v2engine/hauteur.py`).
     z: float = 0.0

@@ -100,11 +100,11 @@ class DuelProbe:
                 self._close(tackler.name, TACKLED if result.won else FOUL if result.foul else MISSED)
             return result
 
-        def lost_carry_outcome(holder, rivals, heading):
-            taker, velocity = saved["lost_carry_outcome"](holder, rivals, heading)
+        def lost_carry_outcome(holder, rivals, heading, **kwargs):  # `long_touch` : lot v2-realisme/L17b
+            taker, velocity = saved["lost_carry_outcome"](holder, rivals, heading, **kwargs)
             if taker is not None and taker.name in self.open:
                 self._close(taker.name, LOST)
-            else:
+            elif taker is not None or velocity is not None:  # (None, None) : perte tirée sans suite (L17b)
                 self.lost_alone += 1
             return taker, velocity
 
