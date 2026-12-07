@@ -42,9 +42,10 @@ def _best(holder, players, keeper) -> dict[str, float]:
 
 
 def _ring(mate: bool) -> tuple[PlayerState, list[PlayerState], PlayerState]:
-    """Porteur dans l'axe à 20 m, entouré à 3 m (dans son dos, sur les côtés, en biais devant) : la conduite ne mène à
-    rien, la ligne de tir reste libre ; avec ou sans un coéquipier démarqué loin (passe qui vaut moins que la frappe)."""
-    holder = _player("Porteur", position=Vec2(PITCH_LENGTH_M - 20.0, GOAL_CENTER_Y))
+    """Porteur dans l'axe à 19 m (20 m avant le lot v2-collectif/L33 : la frappe y vaut un peu moins depuis les poteaux),
+    entouré à 3 m (dans son dos, sur les côtés, en biais devant) : la conduite ne mène à rien, la ligne de tir reste
+    libre ; avec ou sans un coéquipier démarqué loin (passe qui vaut moins que la frappe)."""
+    holder = _player("Porteur", position=Vec2(PITCH_LENGTH_M - 19.0, GOAL_CENTER_Y))
     keeper = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 1.0, GOAL_CENTER_Y))
     ring = [_player(f"R{i}", "away", position=holder.position + Vec2(dx, dy))
             for i, (dx, dy) in enumerate(((-3.0, 0.0), (0.0, 3.0), (0.0, -3.0), (2.1, 2.1), (2.1, -2.1)))]

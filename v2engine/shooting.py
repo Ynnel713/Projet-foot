@@ -95,11 +95,11 @@ def _relative(origin: Vec2, axis: Vec2, point: Vec2) -> float:
     return math.atan2(axis.x * offset.y - axis.y * offset.x, axis.x * offset.x + axis.y * offset.y)
 
 
-def _goal_angle(origin: Vec2, goal: Vec2) -> tuple[float, float, Vec2]:
-    """Bornes de l'angle sous lequel `origin` voit le but entre les poteaux, relatives à l'axe vers le centre du but,
-    et cet axe."""
+def _goal_angle(origin: Vec2, goal: Vec2, half_width_m: float = GOAL_WIDTH_M / 2.0) -> tuple[float, float, Vec2]:
+    """Bornes de l'angle sous lequel `origin` voit le but entre les poteaux (ou, avec `half_width_m`, entre deux points de
+    la ligne à cette distance du centre), relatives à l'axe vers le centre du but, et cet axe."""
     axis = (goal - origin).normalized()
-    posts = (Vec2(goal.x, goal.y - GOAL_WIDTH_M / 2.0), Vec2(goal.x, goal.y + GOAL_WIDTH_M / 2.0))
+    posts = (Vec2(goal.x, goal.y - half_width_m), Vec2(goal.x, goal.y + half_width_m))
     low, high = sorted(_relative(origin, axis, post) for post in posts)
     return low, high, axis
 
@@ -790,7 +790,9 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
     tir ne passe au-dessus (ballon encore au ras du sol). Ticket 05k : adversaires et coéquipiers `mates` qui masquent le
     tir au gardien (`screens_between`). Ticket 03l : `read`, gardien parti tôt du bon côté (1) ou à contre-pied (-1),
     élan de `KEEPER_LEAN_MPS` le long de sa ligne vers le côté où va le ballon, ou à l'opposé."""
-    low, high, axis = _goal_angle(shooter.position, goal)
+    # poteaux (lot v2-collectif/L33, ticket 35c, `match._woodwork`) : marque sans toucher un poteau le ballon qui passe
+    # entier à l'intérieur ; le ballon qui touche le poteau et rentre quand même (environ 14 % des montants) est ignoré
+    low, high, axis = _goal_angle(shooter.position, goal, GOAL_WIDTH_M / 2.0 - portee.BALL_RADIUS_M)
     keeper_at = keeper.position if keeper is not None else goal + (shooter.position - goal).normalized() * KEEPER_REFERENCE_M
     velocity = keeper.velocity if keeper is not None else Vec2(0.0, 0.0)  # élan à la frappe (ticket 03f)
     profile = keeper_profile(keeper, one_on_one(shooter, goal, list(opponents)))  # notes du gardien (ticket 03b1)
@@ -948,12 +950,12 @@ def line_height_m(slope: float, sigma: float, distance_m: float, ball_diameter_m
     déjà tiré au départ (`draw_shot_error`, pente `slope`, écart-type `sigma`), sans nouveau tirage ni constante.
     La hauteur de la loi du 35b (`SHOT_AIM_HEIGHT_M` + distance × pente) se lit comme celle du bas du ballon :
     - au-dessus de la barre (`GOAL_HEIGHT_M`) : telle quelle, le tir passe au-dessus, bas du ballon au-dessus de la barre ;
-    - sous la barre : la même loi conditionnée à « haut du ballon sous la barre », par transport de quantile (le quantile
-      de l'écart dans « sous la barre » devient le même quantile dans « sous la barre moins un diamètre »). L'issue (but
-      ou au-dessus) et la suite des tirages restent celles du 35b ; aucun ballon ne touche la barre (règle absente).
-    Valeur négative : la droite visée touche le sol avant la ligne (`ground_strike_m`) ; le moteur fait retomber le ballon
-    à ce point, puis le rebond du 02a1 l'amène à la ligne (sa hauteur réelle à la ligne est alors celle du rebond, ou 0
-    s'il roule). Distance nulle : 0 (tir depuis la ligne)."""
+    - sous la barre : la même loi conditionnée à « bas du ballon au-dessus du sol, centre sous la barre », par transport
+      de quantile (le quantile de l'écart dans « sous la barre » devient le même quantile dans « entre le sol et la barre
+      moins un rayon » ; lot L33, tickets 35d et 35c, sans constante). La part des tirs sous la barre et au-dessus reste
+      celle du 35b ; un tir dont le haut dépasse 2,44 m touche le dessous de la barre (`match._woodwork`).
+    Jamais négative depuis le 35d (`ground_strike_m` rend alors la distance de la ligne). Distance nulle : 0 (tir depuis
+    la ligne)."""
     height = SHOT_AIM_HEIGHT_M + distance_m * slope
     if distance_m <= 0.0:
         return 0.0
@@ -961,12 +963,17 @@ def line_height_m(slope: float, sigma: float, distance_m: float, ball_diameter_m
         return height
     error = math.atan(slope)
     under_bar = _STANDARD_NORMAL.cdf(math.atan2(GOAL_HEIGHT_M - SHOT_AIM_HEIGHT_M, distance_m) / sigma)
-    under_top = _STANDARD_NORMAL.cdf(math.atan2(GOAL_HEIGHT_M - ball_diameter_m - SHOT_AIM_HEIGHT_M, distance_m) / sigma)
-    quantile = _STANDARD_NORMAL.cdf(error / sigma) * under_top / under_bar
-    if quantile <= 0.0:
-        return height  # écart extrême vers le sol : il touche le sol tout près du tireur
-    mapped = sigma * _STANDARD_NORMAL.inv_cdf(min(quantile, under_top))
-    return min(SHOT_AIM_HEIGHT_M + distance_m * math.tan(mapped), GOAL_HEIGHT_M - ball_diameter_m)
+    # fenêtre du lot v2-collectif/L33 : du sol (bas du ballon à 0 à la ligne ; troncature basse, ticket 35d, avant : 36 % des
+    # tirs en vol visés sous le sol, 27 % roulaient à la ligne) au centre du ballon sous le bord bas de la barre (ticket
+    # 35c : le dessous de la barre se touche, barre rentrante ou renvoyée vers le bas)
+    top = GOAL_HEIGHT_M - ball_diameter_m / 2.0
+    under_top = _STANDARD_NORMAL.cdf(math.atan2(top - SHOT_AIM_HEIGHT_M, distance_m) / sigma)
+    ground = _STANDARD_NORMAL.cdf(math.atan2(-SHOT_AIM_HEIGHT_M, distance_m) / sigma)
+    quantile = ground + _STANDARD_NORMAL.cdf(error / sigma) / under_bar * (under_top - ground)
+    if not ground < quantile < under_top:
+        return 0.0 if quantile <= ground else top
+    mapped = sigma * _STANDARD_NORMAL.inv_cdf(quantile)
+    return min(max(0.0, SHOT_AIM_HEIGHT_M + distance_m * math.tan(mapped)), top)
 
 
 def ground_strike_m(line_height: float, distance_m: float) -> float:

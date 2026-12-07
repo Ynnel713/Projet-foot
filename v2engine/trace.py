@@ -329,6 +329,11 @@ class ShotEvent:
     screen_delay_s: float | None = None
     keeper_reaction: str | None = None
     keeper_read: str | None = None  # parti tôt (03l) : « bon côté » ou « contre-pied » ; None : il a attendu le ballon
+    # Lot v2-collectif/L33 (ticket 35c) : montant touché par le tir en vol, « poteau » ou « barre », et sa suite :
+    # « rentré », « sortie de but » (directe, ballon parti au-dessus ou sur le côté), « en jeu au sol » ou « en jeu en
+    # l'air » (renvoyé dans le terrain) ; None : aucun.
+    woodwork: str | None = None
+    woodwork_exit: str | None = None
 
 
 @dataclass(frozen=True)

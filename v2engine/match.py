@@ -576,6 +576,131 @@ def _blocked(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: fl
     return False
 
 
+def _ball_out(ball: BallState, line: str, point: Vec2, players: list[PlayerState], now_s: float,
+              fouls: list[FoulEvent] | None) -> None:
+    """Ballon sorti (ticket v2-collectif/29) par `line` au point `point` : mort, remise en jeu pour l'adversaire du dernier
+    toucheur ; sortie perdue pendant l'avantage : on revient à la faute."""
+    toucher = next((p for p in players if p.name == ball.last_toucher), None)
+    if ball.advantage is not None and toucher is not None and toucher.team != ball.advantage[0].team:
+        _whistle(ball, ball.advantage[0], players, now_s, fouls)  # sortie perdue pendant l'avantage : on y revient
+        return
+    _settle_advantage(ball, fouls)
+    ball.restart = award(line, point, toucher, players, now_s)
+    ball.position, ball.velocity = point, Vec2(0.0, 0.0)
+    ball.receiver, ball.readers, ball.released_by, ball.plan = None, {}, None, None
+    _ground(ball)
+    ball.pass_from, ball.rebound, ball.shot_wide = None, False, False
+    _clear_offside(ball)
+
+
+# Poteaux et barre (lot v2-collectif/L33, ticket 35c ; constantes proposées le 07/12/2026, validées par délégation du
+# propriétaire). Montants ronds de `POST_RADIUS_M` de rayon (Loi 1 : poteaux et barre de 12 cm au plus, même largeur que
+# la ligne), axe des poteaux sur la ligne de but à `GOAL_WIDTH_M` / 2 + rayon du centre, axe de la barre à
+# `GOAL_HEIGHT_M` + rayon (2,44 m : bord bas de la barre). Le ballon (sphère) touche un montant quand son centre passe à
+# moins de son rayon plus celui du montant ; il rebondit, composante normale renvoyée à `WOODWORK_RESTITUTION` (ballon
+# sur montant métallique à vitesse de tir : non trouvé, ordre de grandeur, sous le 0,70 du rebond au sol), composante
+# tangentielle gardée (ponytail : ni frottement ni effet au contact). Suite : rentrant (but), sortant (sortie de but) ou
+# renvoyé dans le terrain (ballon libre, second ballon) selon la vitesse renvoyée. Réel : environ 2 % des tirs touchent
+# les montants (Premier League 2023-24 : 222, The Analyst, pour environ 10 000 tirs, total estimé). Seul un tir en vol
+# touche un montant (ponytail : passes, ballons libres et ballons repoussés le traversent).
+POST_RADIUS_M = 0.06
+WOODWORK_RESTITUTION = 0.6
+POTEAU, BARRE = "poteau", "barre"
+RENTRE, SORTIE_DE_BUT, EN_JEU_SOL, EN_JEU_AIR = "rentré", "sortie de but", "en jeu au sol", "en jeu en l'air"
+_WOODWORK_SAMPLES = 40  # contact cherché sur 40 points du pas (7,5 cm à 30 m/s), puis affiné par dichotomie
+_WOODWORK_BISECTION = 12
+
+
+def _woodwork_gap(goal: Vec2, centre: Vec2, centre_z: float) -> tuple[float, str, tuple[float, float, float]]:
+    """Distance du centre du ballon au montant le plus proche (poteaux : segments verticaux du sol à l'axe de la barre ;
+    barre : segment horizontal entre les axes des poteaux), le montant et la normale unitaire (x, y, z) qui en sort."""
+    half, bar_z = GOAL_WIDTH_M / 2.0 + POST_RADIUS_M, GOAL_HEIGHT_M + POST_RADIUS_M
+    dx, offset = centre.x - goal.x, centre.y - goal.y
+    near = goal.y + math.copysign(half, offset)  # poteau du côté du ballon
+    candidates = [(POTEAU, (dx, centre.y - near, max(0.0, centre_z - bar_z))),
+                  (BARRE, (dx, math.copysign(max(0.0, abs(offset) - half), offset), centre_z - bar_z))]
+    kind, (nx, ny, nz) = min(candidates, key=lambda c: math.hypot(*c[1]))
+    gap = math.hypot(nx, ny, nz)
+    return gap, kind, ((nx / gap, ny / gap, nz / gap) if gap > 1e-12 else (-1.0, 0.0, 0.0))
+
+
+def _woodwork(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: float, players: list[PlayerState],
+              now_s: float, shots: list[ShotEvent] | None, fouls: list[FoulEvent] | None) -> str | None | bool:
+    """Tir en vol qui touche un poteau ou la barre pendant le pas (lot v2-collectif/L33, ticket 35c) : premier instant où
+    le centre du ballon passe à `BALL_RADIUS_M` + `POST_RADIUS_M` d'un montant (hauteur sur la trajectoire du pas,
+    `hauteur.step_height`), en s'en approchant. Rebond (`WOODWORK_RESTITUTION`), puis suite selon la vitesse renvoyée,
+    prolongée en ligne droite jusqu'à la ligne : but (rend l'équipe), sortie de but (comme tout ballon sorti) ou ballon
+    renvoyé dans le terrain, libre (second ballon). Le tir garde l'issue que le montant lui donne (but ; sinon « à côté »
+    ou « au-dessus », comme un tir sur le montant est compté hors cadre) et le montant touché (`ShotEvent.woodwork`).
+    Rend False sans contact, None ou l'équipe qui marque sinon."""
+    goal = _OPPONENT_GOAL[flight.team]
+    reach = BALL_RADIUS_M + POST_RADIUS_M
+    seg = end - start
+
+    def gap_at(t: float):
+        return _woodwork_gap(goal, start + seg * t, hauteur.step_height(ball.z, ball.vz, t * dt).z + BALL_RADIUS_M)
+
+    if gap_at(0.0)[0] <= reach:
+        return False  # déjà au contact au début du pas (il vient de rebondir) : pas de second contact
+    low, found = 0.0, None
+    for k in range(1, _WOODWORK_SAMPLES + 1):
+        t = k / _WOODWORK_SAMPLES
+        if gap_at(t)[0] <= reach:
+            found = t
+            break
+        low = t
+    if found is None:
+        return False
+    high = found
+    for _ in range(_WOODWORK_BISECTION):
+        mid = 0.5 * (low + high)
+        if gap_at(mid)[0] <= reach:
+            high = mid
+        else:
+            low = mid
+    _, kind, (nx, ny, nz) = gap_at(high)
+    height = hauteur.step_height(ball.z, ball.vz, high * dt)
+    vx, vy, vz = ball.velocity.x, ball.velocity.y, height.vz
+    toward = vx * nx + vy * ny + vz * nz
+    if toward >= 0.0:
+        return False  # il s'en éloigne déjà
+    push = (1.0 + WOODWORK_RESTITUTION) * toward
+    vx, vy, vz = vx - push * nx, vy - push * ny, vz - push * nz
+    point = start + seg * high
+    ball.shot_flight, ball.shot_wide = None, False
+    ball.position, ball.velocity = point, Vec2(vx, vy)
+    ball.z, ball.vz = max(0.0, height.z), vz
+    into_goal = (goal.x - point.x) * vx > 0.0 or (goal.x - point.x) * (goal.x - PITCH_LENGTH_M / 2.0) < 0.0
+    if into_goal and abs(vx) > 1e-9:
+        # prolongé jusqu'à la ligne (déjà derrière : à ce point) : but si le centre passe entre les bords intérieurs des
+        # poteaux et sous le bord bas de la barre (le contact est réglé : le ballon ne traverse pas le montant)
+        lag = max(0.0, (goal.x - point.x) / vx)
+        cross = Vec2(goal.x, point.y + vy * lag)
+        cross_z = hauteur.step_height(ball.z, ball.vz, lag).z
+        scored = abs(cross.y - goal.y) < GOAL_WIDTH_M / 2.0 and cross_z + BALL_RADIUS_M < GOAL_HEIGHT_M
+        outcome = "but" if scored else WIDE if abs(cross.y - goal.y) >= GOAL_WIDTH_M / 2.0 else OVER
+        if shots is not None and flight.rank >= 0:
+            shots[flight.rank] = replace(shots[flight.rank], outcome=outcome, line_z_m=cross_z, woodwork=kind,
+                                         woodwork_exit=RENTRE if scored else SORTIE_DE_BUT)
+        if scored:
+            _log(ball, now_s, BUT, flight.team, ball.last_toucher)
+            _settle_advantage(ball, fouls)
+            ball.position, ball.velocity = cross, Vec2(0.0, 0.0)
+            _ground(ball)
+            ball.restart = kickoff("away" if flight.team == "home" else "home", players, now_s)
+            return flight.team
+        _ball_out(ball, "but", Vec2(cross.x, min(max(cross.y, 0.0), PITCH_WIDTH_M)), players, now_s, fouls)
+        return None
+    # renvoyé dans le terrain : ballon libre, second ballon (le montant ne compte pas comme une touche)
+    if shots is not None and flight.rank >= 0:
+        apex = ball.z + (ball.vz * ball.vz / (2.0 * hauteur.GRAVITY_M_S2) if ball.vz > 0.0 else 0.0)
+        shots[flight.rank] = replace(shots[flight.rank], outcome=WIDE if kind == POTEAU else OVER, woodwork=kind,
+                                     woodwork_exit=EN_JEU_AIR if apex > hauteur.AERIAL_THRESHOLD_M else EN_JEU_SOL)
+    ball.rebound = True
+    ball.released_by, ball.receiver, ball.readers, ball.last_pass_team = None, None, {}, flight.team
+    return None
+
+
 def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec2, goal: Vec2, shooter_team: str,
                  players: list[PlayerState], now_s: float, at: Vec2) -> None:
     """Suite d'un arrêt (ticket v2-collectif/28b) au point de contact `at` (réserve A2 du 05b) : capté, le gardien a le
@@ -1215,6 +1340,10 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
     if flight is not None and flight.keeper_at_m is not None and _keeper_reaches(ball, flight, start, end, dt, players,
                                                                                      now_s, shots):
         return None
+    if flight is not None:  # poteaux et barre (lot v2-collectif/L33, ticket 35c), après le gardien
+        hit = _woodwork(ball, flight, start, end, dt, players, now_s, shots, fouls)
+        if hit is not False:
+            return hit
     if flight is not None and out is not None:
         # Tir en vol sur la ligne (ticket v2-realisme/05a) : but s'il passe entre les poteaux et sous la barre ; sinon il
         # sort comme tout ballon (sortie de but).
@@ -1238,18 +1367,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             ball.restart = kickoff("away" if team == "home" else "home", players, now_s)
             return team
     if out is not None:  # ballon sorti (ticket v2-collectif/29) : mort, remise en jeu pour l'adversaire du dernier toucheur
-        line, point = out
-        toucher = next((p for p in players if p.name == ball.last_toucher), None)
-        if ball.advantage is not None and toucher is not None and toucher.team != ball.advantage[0].team:
-            _whistle(ball, ball.advantage[0], players, now_s, fouls)  # sortie perdue pendant l'avantage : on y revient
-            return None
-        _settle_advantage(ball, fouls)
-        ball.restart = award(line, point, toucher, players, now_s)
-        ball.position, ball.velocity = point, Vec2(0.0, 0.0)
-        ball.receiver, ball.readers, ball.released_by, ball.plan = None, {}, None, None
-        _ground(ball)
-        ball.pass_from, ball.rebound, ball.shot_wide = None, False, False
-        _clear_offside(ball)
+        _ball_out(ball, *out, players, now_s, fouls)
         return None
     ball.position = end
     z0, vz0 = ball.z, ball.vz

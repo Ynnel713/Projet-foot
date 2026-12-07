@@ -1604,6 +1604,12 @@ class Collector:
         self._guard_shot_event(event)  # lot L37 (ticket v2-realisme/32)
         self.shot_log.append((event.minute * 60.0, event.team, event.outcome))  # ticket v2-realisme/03j
         self.count["tirs : " + event.outcome] += 1
+        woodwork = getattr(event, "woodwork", None)  # lot v2-collectif/L33 (ticket 35c)
+        if woodwork is not None:
+            self.count["tirs sur les montants"] += 1
+            self.count["tirs sur les montants : " + woodwork] += 1
+            self.count["tirs sur les montants, rentrés"] += event.outcome == "but"
+            self.count["tirs sur les montants, suite : " + str(getattr(event, "woodwork_exit", None))] += 1
         self.count["tirs, origine : " + event.origin] += 1
         self.count["qualité des occasions (somme)"] += event.quality
         if event.outcome == "but" and in_penalty_area(event.team, Vec2(event.x, event.y)):

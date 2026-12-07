@@ -42,48 +42,51 @@ def test_a_shot_over_the_bar_keeps_its_drawn_height_as_the_bottom_of_the_ball(he
 
 
 @pytest.mark.parametrize("distance", [6.0, 11.0, 20.0, 30.0])
-def test_a_shot_under_the_bar_passes_with_the_top_of_the_ball_under_the_bar(distance) -> None:
+def test_a_shot_under_the_bar_passes_with_the_centre_of_the_ball_under_the_bar(distance) -> None:
     for height in (GOAL_HEIGHT_M - 1e-6, 2.3, 2.2, 1.5, 1.0, 0.3):
         z = line_height_m(_slope(distance, height), SIGMA, distance, DIAMETER_M)
-        assert z + DIAMETER_M <= GOAL_HEIGHT_M + 1e-12
-        assert (z < 0.0) == (height < 0.0) or height >= 0.0  # négatif seulement si la droite visée passe sous le sol
+        assert z + DIAMETER_M / 2.0 <= GOAL_HEIGHT_M + 1e-12  # centre sous le bord bas de la barre (lot L33, 35c)
+        assert z >= 0.0  # jamais sous le sol à la ligne (troncature basse, lot L33, ticket 35d)
 
 
-def test_the_mapping_keeps_the_order_of_heights_and_never_reaches_the_band_on_the_bar() -> None:
+def test_the_mapping_keeps_the_order_of_heights_and_never_reaches_the_band_over_the_bar_edge() -> None:
     heights = [GOAL_HEIGHT_M * k / 200.0 for k in range(200)]
     mapped = [line_height_m(_slope(16.0, h), SIGMA, 16.0, DIAMETER_M) for h in heights]
     assert mapped == sorted(mapped)
-    assert not any(GOAL_HEIGHT_M - DIAMETER_M < z <= GOAL_HEIGHT_M for z in mapped)
+    assert not any(GOAL_HEIGHT_M - DIAMETER_M / 2.0 < z <= GOAL_HEIGHT_M for z in mapped)
 
 
-def test_the_height_under_the_bar_follows_the_same_law_conditioned_on_the_top_under_the_bar() -> None:
-    # écart gaussien tiré comme en match ; sous la barre, la hauteur ramenée suit la loi conditionnée à « haut du ballon
-    # sous la barre » : sa fonction de répartition est celle de la loi tronquée (Kolmogorov, écart < 0,02 sur 20 000)
+def test_the_height_under_the_bar_follows_the_same_law_conditioned_between_the_ground_and_the_bar() -> None:
+    # écart gaussien tiré comme en match ; sous la barre, la hauteur ramenée suit la loi conditionnée à « bas du ballon
+    # au-dessus du sol, haut sous la barre » (lot L33, ticket 35d) : fonction de répartition de la loi tronquée des deux
+    # côtés (Kolmogorov, écart < 0,02 sur 20 000)
     rng, distance, normal = random.Random(7), 16.0, NormalDist()
-    top = math.atan2(GOAL_HEIGHT_M - DIAMETER_M - SHOT_AIM_HEIGHT_M, distance)
+    top = normal.cdf(math.atan2(GOAL_HEIGHT_M - DIAMETER_M / 2.0 - SHOT_AIM_HEIGHT_M, distance) / SIGMA)
+    ground = normal.cdf(math.atan2(-SHOT_AIM_HEIGHT_M, distance) / SIGMA)
     samples = []
     while len(samples) < 20000:
         slope = math.tan(rng.gauss(0.0, SIGMA))
         if SHOT_AIM_HEIGHT_M + distance * slope < GOAL_HEIGHT_M:
             samples.append(line_height_m(slope, SIGMA, distance, DIAMETER_M))
-    samples.sort()
+    assert min(samples) >= 0.0 and max(samples) <= GOAL_HEIGHT_M - DIAMETER_M / 2.0
     worst = 0.0
-    for z in (0.0, 0.5, 1.0, 1.5, 2.0, 2.2):
-        expected = (normal.cdf(math.atan2(z - SHOT_AIM_HEIGHT_M, distance) / SIGMA) / normal.cdf(top / SIGMA)
-                    if z < GOAL_HEIGHT_M - DIAMETER_M else 1.0)
+    for z in (0.1, 0.5, 1.0, 1.5, 2.0, 2.2, 2.3):
+        expected = ((normal.cdf(math.atan2(z - SHOT_AIM_HEIGHT_M, distance) / SIGMA) - ground) / (top - ground)
+                    if z < GOAL_HEIGHT_M - DIAMETER_M / 2.0 else 1.0)
         seen = sum(1 for s in samples if s <= z) / len(samples)
         worst = max(worst, abs(seen - expected))
     assert worst < 0.02
 
 
-def test_a_shot_aimed_into_the_ground_strikes_it_where_the_aimed_line_meets_it() -> None:
-    z = line_height_m(_slope(16.0, -0.5), SIGMA, 16.0, DIAMETER_M)
-    assert z < 0.0
-    strike = ground_strike_m(z, 16.0)
-    assert 0.0 < strike < 16.0 and SHOT_AIM_HEIGHT_M + strike * (z - SHOT_AIM_HEIGHT_M) / 16.0 == pytest.approx(0.0)
+def test_no_shot_is_aimed_into_the_ground_any_more() -> None:
+    # troncature basse (lot L33, ticket 35d) : écarts extrêmes vers le sol ramenés au ras du sol, jamais dessous ; la droite
+    # visée ne touche donc plus le sol avant la ligne
+    mapped = [line_height_m(slope, SIGMA, 16.0, DIAMETER_M)
+              for slope in (math.tan(-1.5), _slope(16.0, -3.0), _slope(16.0, -0.5), _slope(16.0, 0.0))]
+    assert mapped == sorted(mapped) and mapped[0] == pytest.approx(0.0, abs=1e-6)
+    assert all(0.0 <= z < GOAL_HEIGHT_M - DIAMETER_M / 2.0 and ground_strike_m(z, 16.0) == 16.0 for z in mapped)
     assert ground_strike_m(1.2, 16.0) == 16.0 and ground_strike_m(0.0, 16.0) == 16.0
-    extreme = line_height_m(math.tan(-1.5), SIGMA, 16.0, DIAMETER_M)  # écart extrême : quantile nul, pas d'erreur
-    assert extreme < 0.0 and 0.0 < ground_strike_m(extreme, 16.0) < 1.0
+    assert 0.0 < ground_strike_m(-0.5, 16.0) < 16.0  # fonction gardée pour une hauteur négative (aucune en match)
     assert line_height_m(0.3, SIGMA, 0.0, DIAMETER_M) == 0.0  # tir depuis la ligne
 
 
@@ -172,7 +175,7 @@ def test_the_line_height_of_the_engine_is_the_drawn_one(monkeypatch) -> None:
     drawn = []
     real = match.line_height_m
     monkeypatch.setattr(match, "line_height_m", lambda *a: drawn.append(real(*a)) or drawn[-1])
-    for height in (0.4, 1.0, 1.9, 2.4):  # au-dessus du sol après ramenée (sinon : rebond, test plus bas)
+    for height in (0.4, 1.0, 1.9):  # sous la barre sans la toucher (le haut de la fenêtre touche la barre : 35c)
         shots, _, _, _ = _shoot(monkeypatch, height, distance=14.0)
         assert shots[0].line_z_m == pytest.approx(drawn[-1], abs=1e-9)
 
@@ -236,15 +239,15 @@ def test_a_parried_shot_restarts_from_the_ground(monkeypatch) -> None:
 
 
 @pytest.mark.parametrize("height,distance", [(-0.5, 20.0), (-3.0, 25.0), (-1.0, 8.0)])
-def test_a_shot_aimed_into_the_ground_bounces_or_rolls_before_the_line_under_the_engine(monkeypatch, height,
-                                                                                        distance) -> None:
-    # pas de hauteur imposée à la ligne : il retombe où la droite visée touche le sol, puis le pas du 02a1 décide (rebond à
-    # 0,70, vitesse horizontale × 0,85, il roule sous 0,15 m de sommet) ; il entre quand même (sous la barre)
+def test_a_shot_drawn_under_the_ground_flies_to_the_line_without_bouncing_first(monkeypatch, height, distance) -> None:
+    # troncature basse (lot L33, ticket 35d) : un écart tiré sous le sol est ramené, par son rang, entre le sol et la
+    # barre ; le ballon va à la ligne en vol, sans retomber avant (avant le 35d : il retombait où la droite visée touchait
+    # le sol, puis roulait)
     trace = []
     real = hauteur.step_height
     monkeypatch.setattr(hauteur, "step_height", lambda *args: trace.append(real(*args)) or trace[-1])
     shots, _, heights, scored = _shoot(monkeypatch, height, distance=distance)
     assert scored == "home" and shots[0].outcome == "but"
-    assert any(step.first_contact_s is not None for step in trace)  # il a touché le sol avant la ligne
-    assert 0.0 <= shots[0].line_z_m < 0.5  # au ras du sol à la ligne : rebond bas ou roulé
+    assert all(step.first_contact_s is None for step in trace[:-1])  # aucun contact avec le sol avant la ligne
+    assert 0.0 <= shots[0].line_z_m < GOAL_HEIGHT_M - DIAMETER_M / 2.0 + 1e-9
     assert all(z >= 0.0 for z, _, _ in heights)
