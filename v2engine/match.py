@@ -56,7 +56,7 @@ from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minu
 from v2engine.roles import style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
-from v2engine import freinage, gardien, hauteur, portee
+from v2engine import effet, freinage, gardien, hauteur, portee
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
@@ -678,6 +678,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
     if aerial:  # ballon en l'air : touchable sous le plafond de chaque joueur (03a)
         ball.readers = {}
         _launch_aerial(ball, taker.position.distance_to(aim))  # retombe sur le point tiré (lot v2-realisme/L38a)
+        ball.top_spin, ball.spin_by = effet.AERIAL_BACKSPIN_RAD_S, taker.name  # frappe sous le ballon : rétro (L29)
         ball.set_piece_cross = r.kind == CORNER and in_penalty_area(taker.team, target.position)  # 15a1
         _select_aerial(ball, players, taker, target.name, r.kind)  # qui attaque le ballon (ticket v2-realisme/15a2)
     else:
@@ -688,7 +689,24 @@ def _ground(ball: BallState) -> None:
     """Ballon posé au sol (ticket v2-hauteur-ballon/02a1) : hauteur et vitesse verticale nulles, mode « sol »."""
     ball.mode, ball.z, ball.vz, ball.landed = SOL, 0.0, 0.0, False
     ball.set_piece_cross = False
+    _clear_spin(ball)
     _clear_aerial(ball)
+
+
+def _clear_spin(ball: BallState) -> None:
+    """Ballon sans effet (lot v2-realisme/L29)."""
+    ball.side_spin, ball.top_spin, ball.spin_by = 0.0, 0.0, None
+
+
+def _spin_live(ball: BallState) -> bool:
+    """Effet encore actif (lot v2-realisme/L29) : premier vol, et le joueur qui l'a donné est le dernier à avoir touché
+    le ballon ; sinon il est effacé."""
+    if ball.spin_by is None:
+        return False
+    if ball.landed or ball.spin_by != ball.last_toucher:
+        _clear_spin(ball)
+        return False
+    return True
 
 
 def _clear_aerial(ball: BallState) -> None:
@@ -1064,6 +1082,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             # centre (ticket v2-attributs-restants/01) et relance longue : il retombe sur le point tiré, où l'écart
             # d'exécution l'a placé (lot v2-realisme/L38a ; la relance longue visait son receveur auparavant)
             _launch_aerial(ball, holder.position.distance_to(aim))
+            ball.top_spin, ball.spin_by = effet.AERIAL_BACKSPIN_RAD_S, holder.name  # frappe sous le ballon : rétro (L29)
             # centre dans la surface : coup franc lobé (15a1) ou centre du jeu (réserve A1 du fusion-sur-main/03, décision du
             # propriétaire « Corriger au ticket 04 ») : le receveur visé garde sa tête
             ball.set_piece_cross = (set_piece or cross) and in_penalty_area(holder.team, aimed.position)
@@ -1160,14 +1179,21 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
     z0, vz0 = ball.z, ball.vz
     # en vol au début du pas (en l'air ou qui monte) : traînée seule, pas de roulement (ticket v2-realisme/14a2b)
     ball.velocity = freinage.step_velocity(ball.velocity, dt, z0 > 0.0 or vz0 > 0.0)
+    first_keep = hauteur.GROUND_HORIZONTAL_KEEP
+    if _spin_live(ball):  # effet (lot v2-realisme/L29) : enroulé en vol, rotation avant ou arrière au premier rebond
+        if z0 > 0.0 or vz0 > 0.0:
+            ball.velocity = effet.curl_velocity(ball.velocity, ball.side_spin, dt)
+        first_keep = effet.bounce_keep(ball.velocity.length(), ball.top_spin)
+        ball.side_spin, ball.top_spin = effet.spin_after(ball.side_spin, dt), effet.spin_after(ball.top_spin, dt)
     if flight is not None:
         flight.elapsed_s += dt
     # Hauteur (ticket v2-hauteur-ballon/02a1) : chute exacte sur le pas, rebonds (vitesse horizontale × 0,85 chacun)
     airborne = z0 > 0.0 or vz0 != 0.0  # ballon en vol ou qui rebondit : plafond de chaque joueur ci-dessous (03a)
     in_first_flight = airborne and not ball.landed  # pas encore touché le sol depuis son lancement (02c)
-    height = hauteur.step_height(z0, vz0, dt)
+    height = hauteur.step_height(z0, vz0, dt, first_keep)
     if height.first_contact_s is not None:
         ball.landed = True  # premier contact au sol pendant ce pas (02c)
+        _clear_spin(ball)  # effet perdu au premier contact avec le sol (lot v2-realisme/L29)
         _clear_aerial(ball)  # premier contact : fin de la sélection sur ballon aérien (ticket v2-realisme/15a2)
     ball.z, ball.vz = height.z, height.vz
     ball.velocity = ball.velocity * height.horizontal_keep

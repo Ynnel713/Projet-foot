@@ -129,6 +129,12 @@ class BallState:
     # ballon posé (`_launch_aerial`, `_ground`), vrai au premier contact au sol. Un ballon qui redescend sans avoir encore
     # touché le sol est reçu « en l'air » (centre) ; en montée ou après un rebond, comme une passe ordinaire.
     landed: bool = False
+    # Effet du ballon (lot v2-realisme/L29, `v2engine/effet.py`), rad/s : rotation latérale (> 0 : il tourne vers la
+    # gauche de sa course) et rotation avant (> 0 : lift ; < 0 : rétro), données par `spin_by`. Elles ne vivent que
+    # pendant le premier vol et tant que `spin_by` est le dernier à avoir touché le ballon ; remises à zéro au ballon posé.
+    side_spin: float = 0.0
+    top_spin: float = 0.0
+    spin_by: str | None = None
     # Centre de coup de pied arrêté dans la surface (corner, coup franc lobé vers la surface), ticket v2-realisme/15a1 :
     # le receveur visé attaque le ballon de la tête, sans le laisser descendre à sa poitrine. Posé au lancement, remis à
     # faux au ballon posé (`_ground`).

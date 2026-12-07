@@ -40,7 +40,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L26`](../.scratch/v2-realisme/issues/L26-ballon-echappe-et-validation-des-duels.md) | Ballon échappé et validation des duels | `R/11n`, `R/04q` | 3 h 25 | `L20`, `L21`, `L22`, `L23`, `L24` |
 | [`L27`](../.scratch/v2-realisme/issues/L27-controle-imparfait-et-controle-oriente.md) | Contrôle imparfait et contrôle orienté | `R/26a`, `R/36` | 3 h 40 | `L17` |
 | [`L28`](../.scratch/v2-realisme/issues/L28-controle-aerien-et-prise-de-balle-en-course.md) | Contrôle aérien et prise de balle en course | `R/37`, `R/38` | 3 h 35 | `L17`, `L27` |
-| [`L29`](../.scratch/v2-realisme/issues/L29-physique-du-ballon-effet-rotation-validation.md) | Physique du ballon : effet, rotation, validation | `R/14b`, `R/14c`, `R/14d` | 4 h 20 | — |
+| [`L29`](../.scratch/v2-realisme/issues/L29-physique-du-ballon-effet-rotation-validation.md) | Physique du ballon : effet, rotation, validation | `R/14b`, `R/14c`, `R/14d` | 4 h 20 | — (implémenté le 07/12/2026, en attente de validation : enroulé (Magnus) prêt, sans geste qui le choisit avant `L39` ; rétro des frappes aériennes du pied au premier rebond ; buts − 0,24 par match, bruit ; relevé du ballon, §107) |
 | [`L30`](../.scratch/v2-collectif/issues/L30-tir-de-premiere-intention-et-arrivee-du-ballon.md) | Tir de première intention et arrivée du ballon | `C/34a`, `C/34b` | 3 h 40 | — |
 | [`L31`](../.scratch/v2-collectif/issues/L31-volee-et-difficulte-de-passe-selon-l-arrivee.md) | Volée et difficulté de passe selon l'arrivée | `C/34d`, `C/36a` | 3 h 40 | `L27`, `L30` |
 | [`L32`](../.scratch/v2-collectif/issues/L32-puissance-de-frappe-et-course-du-tireur.md) | Puissance de frappe et course du tireur | `C/35a`, `C/34c` | 3 h 40 | `L30` |

@@ -242,7 +242,7 @@ def test_a_shot_aimed_into_the_ground_bounces_or_rolls_before_the_line_under_the
     # 0,70, vitesse horizontale × 0,85, il roule sous 0,15 m de sommet) ; il entre quand même (sous la barre)
     trace = []
     real = hauteur.step_height
-    monkeypatch.setattr(hauteur, "step_height", lambda z, vz, dt: trace.append(real(z, vz, dt)) or trace[-1])
+    monkeypatch.setattr(hauteur, "step_height", lambda *args: trace.append(real(*args)) or trace[-1])
     shots, _, heights, scored = _shoot(monkeypatch, height, distance=distance)
     assert scored == "home" and shots[0].outcome == "but"
     assert any(step.first_contact_s is not None for step in trace)  # il a touché le sol avant la ligne
