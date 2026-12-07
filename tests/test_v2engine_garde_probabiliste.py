@@ -124,6 +124,9 @@ EXCEPTIONS = {
     ("conduite", 99, False): 0.004,
     # frappe de 35 m, angle fermé, sous pression, par un 11 : 0,56 % ; chiffre réel non trouvé
     ("but", 11, True): 0.005,
+    # passe de 10 m sans adversaire par un 99 : 0,85 % de perte, la coupe imprévue mesurée au lot v2-realisme/L38b
+    # (0,0085, adversaires qui croisent la trajectoire sans y être au départ ; 0,01 avant)
+    ("passe", 99, False): 0.008,
 }
 
 CASES = [(name, note, hard) for name in RESOLUTIONS for note in NOTES for hard in (False, True)]

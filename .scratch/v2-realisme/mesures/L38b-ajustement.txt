@@ -1,0 +1,74 @@
+130661 passes résolues (1312 en l'air) ; non perdues 0.8713 ; chance du code 0.8647
+  chance du code (avant)
+    [0.00 ; 0.50[  n   3132  évaluée 0.352  non perdue 0.379 [0.362 ; 0.396]  écart -2.7  HORS
+    [0.50 ; 0.70[  n  11854  évaluée 0.626  non perdue 0.654 [0.645 ; 0.662]  écart -2.8  HORS
+    [0.70 ; 0.80[  n  16012  évaluée 0.745  non perdue 0.736 [0.729 ; 0.743]  écart +0.9  HORS
+    [0.80 ; 0.85[  n  10313  évaluée 0.828  non perdue 0.844 [0.837 ; 0.851]  écart -1.6  HORS
+    [0.85 ; 0.90[  n  18573  évaluée 0.876  non perdue 0.884 [0.879 ; 0.889]  écart -0.8  HORS
+    [0.90 ; 0.95[  n  26495  évaluée 0.925  non perdue 0.932 [0.929 ; 0.935]  écart -0.7  HORS
+    [0.95 ; 1.00[  n  44282  évaluée 0.976  non perdue 0.978 [0.977 ; 0.979]  écart -0.2  HORS
+    toutes  n 130661  évaluée 0.865  non perdue 0.871  écart -0.66 ; tranches hors IC : 7
+  prévision hors ligne, constantes actuelles (contrôle de la sonde)
+    [0.00 ; 0.50[  n   3132  évaluée 0.352  non perdue 0.379 [0.362 ; 0.396]  écart -2.7  HORS
+    [0.50 ; 0.70[  n  11854  évaluée 0.626  non perdue 0.654 [0.645 ; 0.662]  écart -2.8  HORS
+    [0.70 ; 0.80[  n  16012  évaluée 0.745  non perdue 0.736 [0.729 ; 0.743]  écart +0.9  HORS
+    [0.80 ; 0.85[  n  10313  évaluée 0.828  non perdue 0.844 [0.837 ; 0.851]  écart -1.6  HORS
+    [0.85 ; 0.90[  n  18573  évaluée 0.876  non perdue 0.884 [0.879 ; 0.889]  écart -0.8  HORS
+    [0.90 ; 0.95[  n  26495  évaluée 0.925  non perdue 0.932 [0.929 ; 0.935]  écart -0.7  HORS
+    [0.95 ; 1.00[  n  44282  évaluée 0.976  non perdue 0.978 [0.977 ; 0.979]  écart -0.2  HORS
+    toutes  n 130661  évaluée 0.865  non perdue 0.871  écart -0.66 ; tranches hors IC : 7
+
+Part non perdue des passes hors zone (c = 0,8), selon l'écart tiré au-delà de la zone et la longueur :
+  au-delà [0;0.5[ m : non perdue / sans coupe de table : [0;10[ m 0.831 / 0.897 (n=590) | [10;25[ m 0.854 / 0.888 (n=4596) | [25;200[ m 0.825 / 0.857 (n=1080)
+  au-delà [0.5;1[ m : non perdue / sans coupe de table : [0;10[ m 0.837 / 0.897 (n=184) | [10;25[ m 0.836 / 0.882 (n=2558) | [25;200[ m 0.796 / 0.838 (n=778)
+  au-delà [1;2[ m : non perdue / sans coupe de table : [0;10[ m 0.840 / 0.881 (n=50) | [10;25[ m 0.827 / 0.877 (n=2128) | [25;200[ m 0.806 / 0.845 (n=894)
+  au-delà [2;4[ m : non perdue / sans coupe de table : [0;10[ m 0.750 / 0.916 (n=4) | [10;25[ m 0.801 / 0.859 (n=810) | [25;200[ m 0.798 / 0.830 (n=584)
+  au-delà [4;99[ m : non perdue / sans coupe de table : [0;10[ m 0.000 / 0.000 (n=0) | [10;25[ m 0.774 / 0.791 (n=53) | [25;200[ m 0.684 / 0.785 (n=95)
+
+Ajustement : c, clé de la part hors zone, tranche près du receveur -> erreur quadratique (Brier)
+  c 0.4  longueur       receveur non  Brier 0.09134
+  c 0.4  longueur       receveur oui  Brier 0.09133
+  c 0.4  écart attendu  receveur non  Brier 0.09136
+  c 0.4  écart attendu  receveur oui  Brier 0.09135
+  c 0.6  longueur       receveur non  Brier 0.09135
+  c 0.6  longueur       receveur oui  Brier 0.09134
+  c 0.6  écart attendu  receveur non  Brier 0.09136
+  c 0.6  écart attendu  receveur oui  Brier 0.09135
+  c 0.8  longueur       receveur non  Brier 0.09136
+  c 0.8  longueur       receveur oui  Brier 0.09135
+  c 0.8  écart attendu  receveur non  Brier 0.09137
+  c 0.8  écart attendu  receveur oui  Brier 0.09136
+  c 1.0  longueur       receveur non  Brier 0.09137
+  c 1.0  longueur       receveur oui  Brier 0.09136
+  c 1.0  écart attendu  receveur non  Brier 0.09137
+  c 1.0  écart attendu  receveur oui  Brier 0.09136
+  c 1.2  longueur       receveur non  Brier 0.09138
+  c 1.2  longueur       receveur oui  Brier 0.09136
+  c 1.2  écart attendu  receveur non  Brier 0.09138
+  c 1.2  écart attendu  receveur oui  Brier 0.09136
+
+Retenu (Brier minimal) : c 0.4, clé longueur, receveur True
+  près du passeur : {0.5: '0.755 (n 682)', 1.0: '0.238 (n 9415)', 1.5: '0.073 (n 10970)', 2.0: '0.028 (n 7546)', 6.0: '0.002 (n 29712)'}
+  sur le trajet   : {1.0: '0.395 (n 2275)', 2.0: '0.258 (n 6541)', 3.0: '0.144 (n 10478)', 4.0: '0.077 (n 12391)', 5.0: '0.049 (n 13541)', 6.0: '0.030 (n 12960)'}
+  près du receveur : {1.0: '0.047 (n 602)', 2.0: '0.021 (n 1607)'}
+  coupe imprévue 0.0183 ; hors zone non perdue {'10': 0.9390253747173629, 'inf': 0.9738588437967716}
+  prévision ajustée (ajustement)
+    [0.00 ; 0.50[  n   2481  évaluée 0.324  non perdue 0.343 [0.325 ; 0.362]  écart -1.9  HORS
+    [0.50 ; 0.70[  n  10617  évaluée 0.622  non perdue 0.620 [0.610 ; 0.629]  écart +0.2  ok
+    [0.70 ; 0.80[  n  17298  évaluée 0.741  non perdue 0.741 [0.734 ; 0.747]  écart +0.1  ok
+    [0.80 ; 0.85[  n  10051  évaluée 0.832  non perdue 0.820 [0.813 ; 0.828]  écart +1.2  HORS
+    [0.85 ; 0.90[  n   7410  évaluée 0.875  non perdue 0.867 [0.859 ; 0.875]  écart +0.7  ok
+    [0.90 ; 0.95[  n  28509  évaluée 0.920  non perdue 0.917 [0.913 ; 0.920]  écart +0.4  HORS
+    [0.95 ; 1.00[  n  54295  évaluée 0.976  non perdue 0.972 [0.971 ; 0.974]  écart +0.3  HORS
+    toutes  n 130661  évaluée 0.875  non perdue 0.871  écart +0.34 ; tranches hors IC : 4
+    au sol                           n 129349  non perdue 0.873  reçue 0.819  code 0.864  ajustée 0.874
+    en l'air (gardien, centres)      n   1312  non perdue 0.659  reçue 0.076  code 0.887  ajustée 0.984
+    longs ballons du gardien         n    213  non perdue 0.878  reçue 0.122  code 0.839  ajustée 0.980
+    centres                          n    932  non perdue 0.576  reçue 0.056  code 0.905  ajustée 0.985
+    longues au sol (> 25 m)          n  16554  non perdue 0.826  reçue 0.749  code 0.801  ajustée 0.830
+    toutes longues (> 25 m)          n  17636  non perdue 0.816  reçue 0.708  code 0.806  ajustée 0.839
+    de première                      n  20526  non perdue 0.884  reçue 0.832  code 0.893  ajustée 0.891
+    talonnades                       n    745  non perdue 0.859  reçue 0.809  code 0.877  ajustée 0.871
+    receveur marqué (< 2 m)          n   4334  non perdue 0.776  reçue 0.702  code 0.786  ajustée 0.779
+    courtes (< 10 m)                 n  32134  non perdue 0.900  reçue 0.859  code 0.917  ajustée 0.905
+    10 à 25 m                        n  80891  non perdue 0.872  reçue 0.816  code 0.857  ajustée 0.871

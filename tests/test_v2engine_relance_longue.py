@@ -142,10 +142,13 @@ def test_defender_plays_long_more_often_under_high_pressing() -> None:
     # mesuré le 17/11/2026 : parmi ses passes, 0,9 % de relances longues sans pressing, 45,5 % sous pressing ; parmi toutes
     # ses décisions, 0,6 % et 10,1 % (sous pressing, il conduit surtout : risque de conduite du ticket v2-realisme/04a).
     # Lot v2-realisme/L38a (06/12/2026) : 0,4 % et 31,4 % parmi ses passes ; le receveur marqué n'élargit plus l'écart
-    # (réserve A2 du 23a), ses solutions courtes sous pressing paraissent un peu meilleures : seuil 0,35 -> 0,25
+    # (réserve A2 du 23a), ses solutions courtes sous pressing paraissent un peu meilleures : seuil 0,35 -> 0,25.
+    # Lot L38b (07/12/2026) : 0,5 % et 12,8 % parmi ses passes ; part non perdue d'une passe longue ratée remesurée
+    # (0,69 -> 0,92) : sa passe longue AU SOL vers l'avant-centre vaut mieux que le ballon en l'air (`LONG_BALL_WON`,
+    # non remesuré ici), et l'ombre des presseurs relève ses solutions courtes ; seuil 0,25 -> 0,10
     free_passes, free_all = _defender_passes(False)
     pressed_passes, pressed_all = _defender_passes(True)
-    assert free_passes <= 0.05 and pressed_passes >= 0.25
+    assert free_passes <= 0.05 and pressed_passes >= 0.10
     assert pressed_all >= free_all + 0.05
 
 
@@ -171,6 +174,31 @@ def test_lofted_pass_flies_like_a_long_restart_and_is_traced(monkeypatch) -> Non
     record = decisions[0]
     short, long = action.short_long
     assert record.lofted and record.best_long_value == long and record.best_short_value == short and long > short
+
+
+def test_lofted_pass_lands_on_the_drawn_point_not_on_the_target(monkeypatch) -> None:
+    """Lot v2-realisme/L38b (facultatif de l'expert au L38a) : au niveau de `match`, une relance longue tirée à un écart
+    type d'angle et de longueur retombe sur le point tiré, loin de la cible."""
+    from v2engine import match
+    from v2engine.possession import pass_aim
+    monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, sigma: sigma)  # un écart-type, en angle et en longueur
+    keeper, players = _scene(True)
+    random.seed(20260923)
+    action = choose_action(keeper, players, GOAL, None, build_up=True)
+    assert action.lofted
+    rivals = [p for p in players if p.team != keeper.team]
+    aim = pass_aim(keeper, action.target, rivals, lofted=True)
+    assert aim.distance_to(action.target.position) > 3.0
+    ball = BallState(position=keeper.position, velocity=Vec2(0.0, 0.0), holder=keeper.name)
+    ball.log = EventLog([])
+    _execute(ball, keeper, action, players, rivals, GOAL, None, 0.0, False, None, None, lost=False)
+    for tick in range(400):  # seul sur le terrain : rien ne touche le ballon en vol
+        match._step_ball(ball, TICK_SECONDS, [], tick * TICK_SECONDS)
+        if ball.landed:  # premier contact au sol (02c)
+            break
+    assert ball.landed
+    assert ball.position.distance_to(aim) < 1.5
+
 
 
 def test_short_choice_is_traced_with_its_reason_and_ground_passes_untouched() -> None:

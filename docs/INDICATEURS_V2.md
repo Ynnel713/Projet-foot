@@ -2382,3 +2382,19 @@ Enroulé (Magnus, `v2engine/effet.py`) livré sans geste qui le choisit (premier
 | Autre (dévié, raté, renvoi) | 67,9 | 7,2 / 17,9 | 1,76 | 5,9 / 2,8 | 2,45 m |
 
 Premier rebond des passes aériennes : vitesse gardée 0,807 en moyenne (165 rebonds ; 0,85 avant le lot). Passes au sol nombreuses (réel : environ 900 par match pour les deux équipes), à suivre au `L38b`.
+
+## 108. Passe : remesure des tables et calibration de la chance évaluée (lot `v2-realisme/L38b`, ticket `23a`, 07/12/2026, PC)
+
+Tables de coupe, coupe imprévue et passe ratée non perdue remesurées sur la loi d'écart continue du `L38a` (sonde de 100 matchs, 129 349 passes au sol), par maximum de vraisemblance sur l'issue de la passe ; ombre de 0,8 entre adversaires (un seul touche le premier) ; tranche près du receveur (adversaire dans son dos, 4,8 % sous 1 m). Calibration sur 7 tranches de chance évaluée, contrôle sur 100 autres matchs (indices 200 à 299), passes au sol :
+
+| Chance évaluée | Passes | Évaluée | Non perdue [IC 95 %] |
+|---|---|---|---|
+| [0 ; 0,5[ | 2 545 | 0,350 | 0,387 [0,369 ; 0,407] (hors) |
+| [0,5 ; 0,7[ | 12 046 | 0,624 | 0,630 [0,621 ; 0,639] |
+| [0,7 ; 0,8[ | 15 904 | 0,740 | 0,747 [0,740 ; 0,753] |
+| [0,8 ; 0,85[ | 10 000 | 0,826 | 0,828 [0,820 ; 0,835] |
+| [0,85 ; 0,9[ | 13 121 | 0,881 | 0,878 [0,872 ; 0,883] |
+| [0,9 ; 0,95[ | 22 912 | 0,922 | 0,924 [0,920 ; 0,927] |
+| [0,95 ; 1] | 53 786 | 0,980 | 0,979 [0,978 ; 0,980] |
+
+Avant le lot : les 7 tranches hors de l'intervalle (chance trop basse). Série appariée de 100 matchs (avant `L29-apres-100.json`, après `L38b-apres-100.json`, `L38b-comparaison.txt`) : passes réussies 84,88 → 84,99 % ; écart évaluée / non perdue de l'indicateur − 1,21 → − 0,39 point ; passes longues réussies 66,3 → 66,2 % (repère réel 50 à 60 % : l'exécution les réussit, la chance les décrit juste) ; passes de première 195 → 189 par match ; longs ballons du gardien en jeu 2,1 → 3,6 par match, gardés 39,0 → 43,1 % ; buts 5,17 → 5,52 (bruit, ± 0,62). Ballons en l'air hors de la calibration : évalués sans la retombée disputée (`decision.LONG_BALL_WON`), centres évalués 0,975 et gardés 0,574.

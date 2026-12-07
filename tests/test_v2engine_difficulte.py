@@ -45,14 +45,14 @@ def test_pass_error_follows_the_note_and_not_the_distance() -> None:
 
 def test_lane_opponent_and_marker_cut_without_widening_the_error() -> None:
     """Ticket v2-realisme/18g : l'adversaire du couloir n'élargit pas l'écart ; il compte dans la chance évaluée par sa
-    chance de couper la passe (table mesurée : sur le trajet, de 1 à 2 m de la trajectoire, 0,25 depuis le ticket 18j).
+    chance de couper la passe (table mesurée : sur le trajet, de 1 à 2 m de la trajectoire, 0,28 depuis le lot L38b).
     Lot L38a (réserve A2 du 23a) : le marqueur du receveur non plus, il agit par la physique."""
     passer = _player()
     receiver = _player("R", position=Vec2(45.0, 34.0))
     in_lane = _player("A", team="away", position=Vec2(37.0, 35.5))  # sur le trajet, à 1,5 m de la ligne, sans pression
     assert pass_error_sigmas(passer, receiver, [in_lane]) == pass_error_sigmas(passer, receiver, [])
     assert math.isclose(pass_success_probability(passer, receiver, [in_lane]),
-                        pass_success_probability(passer, receiver, []) * (1.0 - 0.25))
+                        pass_success_probability(passer, receiver, []) * (1.0 - 0.28))
     receiver = _player("R", position=Vec2(38.0, 34.0))
     marker = _player("M", team="away", position=Vec2(39.0, 34.5))  # marque le receveur, hors couloir
     assert pass_error_sigmas(passer, receiver, [marker]) == pass_error_sigmas(passer, receiver, [])
@@ -60,8 +60,8 @@ def test_lane_opponent_and_marker_cut_without_widening_the_error() -> None:
 
 def test_presser_cuts_the_pass_only_when_he_stands_on_its_line() -> None:
     """Ticket v2-realisme/18g (table mesurée, près du passeur) : le presseur gêne l'exécution par la pression, où qu'il
-    soit ; il ne coupe la passe que s'il est sur sa ligne (0,72 à moins de 0,5 m, 0,23 de 0,5 à 1 m, 0,07 de 1 à 1,5 m ;
-    valeurs du ticket v2-realisme/47)."""
+    soit ; il ne coupe la passe que s'il est sur sa ligne (0,77 à moins de 0,5 m, 0,24 de 0,5 à 1 m, 0,077 de 1 à 1,5 m ;
+    valeurs du lot v2-realisme/L38b)."""
     passer = _player()
     receiver = _player("R", position=Vec2(45.0, 34.0))  # 15 m
     beside = _player("B", team="away", position=Vec2(30.75, 35.3))  # à 1,5 m du passeur, à 1,3 m de la ligne
@@ -73,8 +73,8 @@ def test_presser_cuts_the_pass_only_when_he_stands_on_its_line() -> None:
     chances = {name: pass_success_probability(passer, receiver, [p]) for name, p in
                (("beside", beside), ("in_front", in_front), ("on_line", on_line))}
     assert chances["beside"] > chances["in_front"] > chances["on_line"]
-    # même pression, même exécution : le rapport des chances est celui des coupes (0,2 m : 0,72 ; 1,3 m : 0,07)
-    assert math.isclose(chances["on_line"] / chances["beside"], (1 - 0.72) / (1 - 0.07), rel_tol=0.05)
+    # même pression, même exécution : le rapport des chances est celui des coupes (0,2 m : 0,77 ; 1,3 m : 0,077)
+    assert math.isclose(chances["on_line"] / chances["beside"], (1 - 0.77) / (1 - 0.077), rel_tol=0.05)
 
 
 def test_composure_halves_pressure_at_99_and_keeps_it_at_11() -> None:
@@ -163,22 +163,26 @@ def test_easy_ball_is_easy_to_control_and_fast_ball_is_harder() -> None:
 
 
 def test_evaluated_chance_combines_the_measured_cut_table_and_the_missed_pass() -> None:
-    """Ticket v2-realisme/18g : chance que la passe ne soit pas perdue = produit des (1 - coupe) de chaque adversaire x
-    [précise x (1 - 0,01) + imprécise x part non perdue selon la longueur (0,69 au-delà de 10 m)] (valeurs des tickets 18j et 47). Ne coupent pas : un
-    adversaire derrière le passeur, au-delà du receveur, ou à 6 m ou plus de la ligne."""
+    """Tickets v2-realisme/18g et 47, lot L38b : chance que la passe ne soit pas perdue = produit des (1 - coupe) de chaque
+    adversaire, le deuxième (par coupe décroissante) à la puissance 0,8 (ombre) x [précise x (1 - 0,0085) + imprécise x
+    part non perdue selon la longueur (0,92 au-delà de 10 m)]. Ne coupent pas : un adversaire derrière le passeur, au-delà
+    du receveur à 2 m ou plus de lui, ou à 6 m ou plus de la ligne ; au-delà du receveur à moins de 1 m : 0,048."""
     passer = _player()
     receiver = _player("R", position=Vec2(45.0, 34.0))  # 15 m
     accurate = pass_accuracy_probability(passer, receiver, [])
     alone = pass_success_probability(passer, receiver, [])
-    assert math.isclose(alone, accurate * 0.99 + (1.0 - accurate) * 0.69)
-    near = _player("N", team="away", position=Vec2(31.5, 34.2))  # près du passeur, à 0,2 m de la ligne : 0,72 (47)
-    path = _player("W", team="away", position=Vec2(38.0, 35.5))  # sur le trajet, à 1,5 m : 0,25
-    for silent in (Vec2(24.0, 34.0), Vec2(48.0, 34.0), Vec2(38.0, 40.5)):  # derrière, au-delà, à 6,5 m (hors pression)
+    assert math.isclose(alone, accurate * (1.0 - 0.0085) + (1.0 - accurate) * 0.92)
+    near = _player("N", team="away", position=Vec2(31.5, 34.2))  # près du passeur, à 0,2 m de la ligne : 0,77
+    path = _player("W", team="away", position=Vec2(38.0, 35.5))  # sur le trajet, à 1,5 m : 0,28
+    for silent in (Vec2(24.0, 34.0), Vec2(48.0, 34.0), Vec2(38.0, 40.5)):  # derrière, au-delà à 3 m, à 6,5 m
         assert math.isclose(pass_success_probability(passer, receiver, [_player("S", team="away", position=silent)]),
                             alone)
-    both = pass_success_probability(passer, receiver, [near, path])
+    behind = [_player("B", team="away", position=Vec2(45.5, 34.0))]  # dans le dos du receveur, à 0,5 m (L38b)
+    assert math.isclose(pass_success_probability(passer, receiver, behind), (1 - 0.048) * alone)
+    both = pass_success_probability(passer, receiver, [path, near])
     accurate_both = pass_accuracy_probability(passer, receiver, [near, path])  # la pression de N gêne l'exécution
-    assert math.isclose(both, (1 - 0.72) * (1 - 0.25) * (accurate_both * 0.99 + (1.0 - accurate_both) * 0.69))
+    assert math.isclose(both, (1 - 0.77) * (1 - 0.28) ** 0.8 * (accurate_both * (1 - 0.0085)
+                                                                 + (1.0 - accurate_both) * 0.92))
 
 
 def test_the_drawn_error_matches_the_evaluated_accuracy_lane_or_not() -> None:
