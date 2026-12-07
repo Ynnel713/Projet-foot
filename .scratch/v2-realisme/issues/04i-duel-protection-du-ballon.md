@@ -10,7 +10,7 @@
 
 **Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur les duels et le jeu de corps, point 2 « protection de balle »).** La protection garde le ballon du côté opposé à l'adversaire, à une distance du pied ni collée ni trop longue (`04e`), et le porteur pivote par petits pas pour garder l'adversaire derrière lui plutôt que de rester figé (déplacement court, cible qui tourne autour du ballon). Ancrage à l'impact : Strength tient le contact ; Balance joue après un contact perdu (`12c`), sans double comptage. Limite : avec un deuxième adversaire ou une protection qui dure sans solution, le risque croît (`04p`) ; le retournement au contact et le choix entre remise, retournement, conservation et jeu vers un côté sont au `04s`.
 
-**Attributs :** Strength (tenue du contact)
+**Attributs :** contexte proposé « tenir le contact » (exécution) : Strength 0,6 ; Balance 0,4 (rester sur ses appuis) ; le choix de protéger plutôt que tenter un geste lit le contexte « goût du risque » (Flair, `L14`), sans effet nouveau (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Strength (tenue du contact) ».
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/07a` : protection.
 

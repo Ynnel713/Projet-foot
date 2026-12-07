@@ -8,7 +8,7 @@
 
 **Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur l'intelligence de jeu, point 3) : orientation du corps avant la réception.** Le soutien se présente de profil, corps ouvert vers le jeu (et non dos au but, bloqué), avant même que la passe parte, pour pouvoir enchaîner en une ou deux touches ; aujourd'hui, un joueur ne s'ouvre qu'une fois la passe en vol (`reception.open_facing`, ticket `07c`). Il garde ses distances avec les coéquipiers (`off_ball.SPACING_MIN_M`) : il ne marche pas sur la zone d'un autre. **La règle d'orientation vaut pour tout receveur probable** (tout coéquipier vers qui le porteur a une ligne ouverte : soutien, appelant, latéral, joueur entre les lignes), le soutien étant le premier cas (réserve A1 de l'expert, 24/11/2026) ; test : un appelant, pas un soutien, avec une ligne ouverte, a le corps ouvert avant le départ de la passe. Périmètre élargi : découpage possible au lancement (soutien / orientation des receveurs probables).
 
-**Attributs :** Off the Ball (rayon existant : justesse et délai), Decisions (bon moment pour se proposer, cumul justifié selon la règle R2 révisée ou rien si le rayon est déjà pris : à trancher avec la carte).
+**Attributs :** contexte proposé « se proposer » (décision) : Off the Ball 0,5 ; Work Rate 0,3 (volume des courses de soutien) ; Decisions 0,2 (moment) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Off the Ball (rayon existant : justesse et délai), Decisions (bon moment pour se proposer, cumul justifié selon la règle R2 révisée ou rien si le rayon est déjà pris : à trancher avec la carte). ».
 
 **Blocked by:** 25a.
 

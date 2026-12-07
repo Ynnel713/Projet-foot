@@ -424,6 +424,15 @@ def test_profile_tally_splits_target_indicators_by_level_and_gaps_have_a_confide
     assert t["bas"]["contrôles ratés"] == 1 and t["bas"]["pertes en conduite"] == 1 and t["bas"]["fautes"] == 1
     assert t["haut"]["buts sur tir"] == 1 and abs(t["haut"]["buts moins qualité des tirs"] - 0.7) < 1e-12
     assert t["haut"]["écart au meilleur choix (moyenne)"] == 0.2
+    assert t["haut"]["gestes du duel"] == 0 and t["haut"]["tirs hors surface"] == 0  # tirs sans lieu : non comptés
+    # lot v2-attributs-contextes/L14 : gestes du duel tentés et tirs hors de la surface (domicile attaque vers x = 105)
+    from v2engine.trace import CONTOURNEMENT, CROCHET
+    duel = SimpleNamespace(events=events + [ev(CONTOURNEMENT, "home", "réussi"), ev(CROCHET, "home", "raté")],
+                           shots=[SimpleNamespace(team="home", outcome="à côté", quality=0.1, x=70.0, y=34.0),
+                                  SimpleNamespace(team="home", outcome="à côté", quality=0.1, x=95.0, y=34.0)],
+                           fouls=[], decisions=decisions)
+    d = profile_tally(duel, "home")
+    assert d["haut"]["gestes du duel"] == 2 and d["haut"]["tirs hors surface"] == 1 and d["bas"]["gestes du duel"] == 0
     flipped = profile_tally(trace, "away")  # rôles inversés : mêmes chiffres, niveaux échangés
     assert flipped["haut"] == t["bas"] and flipped["bas"] == t["haut"]
     gaps = profile_gaps([t, t, flipped])

@@ -6,7 +6,7 @@
 
 **What to build:** Série appariée : chaque style contre le même adversaire neutre, 200 matchs par style (01e) ; indicateurs de style et différence de buts avec intervalle de confiance. Adaptation au score : tickets `v2-collectif/21` et `v2-coach-et-gestion-de-match/02`, non dupliqués ici.
 
-**Attributs :** aucun
+**Attributs :** aucun : mesure et validation, sans effet sur le jeu (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « aucun ».
 
 **Blocked by:** 13b (Style Pressing); 13c (Style Défensif); 13d (Style Offensif); 13e (Style Contre-attaque); 13f (Style Possession et tempo); 13g (Consigne de largeur); 13h (Rôles cohérents avec la formation); 13j (Arbitrage des styles par phase); 13k (Note du coach); 13l (Le plan bute sur l'effectif); 01e (Banc : séries de 500 à 2 000 matchs, parallélisées, avec intervalles de confiance). → lots : `L08`, `L09`, `L10`, `L12`, `L07`
 

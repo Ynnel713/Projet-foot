@@ -6,7 +6,7 @@
 
 **What to build:** Un défenseur qui gagne un duel aérien dans sa surface dégage vers l'extérieur et loin, selon Heading (précision) et sa décision (Decisions : dégager ou remettre à un partenaire).
 
-**Attributs :** Heading (exécution), Decisions (choix)
+**Attributs :** contexte proposé « dégagement de la tête » (exécution) : Heading 0,7 ; Strength 0,3 (distance) ; choix : Decisions (contexte existant) ; moment du saut : contexte proposé « s'engager dans le duel aérien » (décision) : Anticipation 0,6 ; Bravery 0,4, commun à tout le jeu aérien (duel, tête offensive, dégagement, contre) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Heading (exécution), Decisions (choix) ».
 
 **Blocked by:** 15c (Qualité de la tête : Heading) ; depuis la découpe du 24/11/2026 : `15c1` (le dégagement devient une option du choix, provisoire) et `15c2` (physique de la tête). → lots : `L55`
 

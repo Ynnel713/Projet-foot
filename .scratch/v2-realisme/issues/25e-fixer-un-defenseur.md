@@ -6,7 +6,7 @@
 
 **What to build:** un appel peut viser à attirer un défenseur perçu (son marqueur, ou le défenseur qui couvre la zone d'un coéquipier) : sa valeur est le gain de solution ou d'espace pour le coéquipier libéré, estimé sur la réaction probable du défenseur (il suit son homme ou tient sa zone, selon ce que le coureur perçoit de son rôle). Le coureur ne demande pas le ballon ; s'il est libre quand même, il reste une solution. Aucun script : le défenseur décide avec ses propres règles (`defense.py`), le leurre peut échouer.
 
-**Attributs :** Off the Ball (voir l'occasion, rayon existant), Teamwork (accepter de courir pour un autre). Cumul à justifier dans la carte (règle R2 révisée).
+**Attributs :** contexte proposé « fixer un défenseur » (décision) : Off the Ball 0,5 ; Teamwork 0,3 (courir pour un autre) ; Work Rate 0,2 (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Off the Ball (voir l'occasion, rayon existant), Teamwork (accepter de courir pour un autre). Cumul à justifier dans la carte (règle R2 révisée). ».
 
 **Blocked by:** 25a, `v2-collectif/16` (livré). → lots : `L45`
 

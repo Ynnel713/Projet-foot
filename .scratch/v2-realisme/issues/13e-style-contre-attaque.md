@@ -6,7 +6,7 @@
 
 **What to build:** La consigne de contre-attaque biaise le choix de transition vers la contre-attaque, garde un attaquant haut (09f) et un bloc médian.
 
-**Attributs :** aucun
+**Attributs :** contexte proposé « adhésion au plan » (décision ; un seul contexte pour tous les styles, une fonction qui règle l'écart du joueur à la consigne) : Teamwork 0,6 ; Work Rate 0,4 (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « aucun ».
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-coach-et-gestion-de-match/01` : Contre attaque.
 

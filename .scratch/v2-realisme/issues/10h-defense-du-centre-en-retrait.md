@@ -6,7 +6,7 @@
 
 **What to build:** Quand le porteur adverse atteint la ligne de but dans la surface ou près d'elle, un milieu revenu ou le défenseur de la zone de retrait (10f) ferme le point de penalty et l'arc ; il ne recule pas sur la ligne avec les autres.
 
-**Attributs :** aucun
+**Attributs :** contexte proposé « défendre le retrait » (décision) : Marking 0,5 ; Anticipation 0,3 ; Positioning 0,2 (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « aucun ».
 
 **Blocked by:** 10f (Défense de la surface : premier poteau, second poteau, point de penalty, retrait).
 

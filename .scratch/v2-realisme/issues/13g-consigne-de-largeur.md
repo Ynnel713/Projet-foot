@@ -6,7 +6,7 @@
 
 **What to build:** La consigne de largeur modifie la largeur de la forme avec ballon et la règle d'occupation des couloirs (09b), dans des bornes validées.
 
-**Attributs :** aucun
+**Attributs :** contexte proposé « adhésion au plan » (décision ; un seul contexte pour tous les styles, une fonction qui règle l'écart du joueur à la consigne) : Teamwork 0,6 ; Work Rate 0,4 (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « aucun ».
 
 **Blocked by:** 13a (Consignes d'équipe : lecture des styles et structure neutre); 09b (Occuper la largeur en possession). → lots : `L01`, `L04`
 

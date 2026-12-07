@@ -6,7 +6,7 @@
 
 **What to build:** le tir de la tête passe par la résolution physique du tir (`05a`) avec la physique du `15c2` : frappe plus lente qu'au pied, visée vers le bas, gardien ; têtes cadrées et buts de la tête mesurés (profils Heading 99 contre 11).
 
-**Attributs :** contexte « tête au but » (Heading, Finishing ; poids à proposer) ; Composure reste dans le tir existant (pas de double comptage).
+**Attributs :** contexte « tête au but » (exécution) : Heading 0,7 ; Finishing 0,3 ; Composure reste dans le tir existant (pas de double comptage) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « contexte « tête au but » (Heading, Finishing ; poids à proposer) ; Composure reste dans le tir existant (pas de double comptage). ».
 
 **Blocked by:** `15c2`. **Bloque :** `15f`. → lots : `L55`, `L58`
 
