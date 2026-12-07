@@ -1,0 +1,32 @@
+Physique du ballon, 50 matchs
+
+passe au sol : 62556 trajets (1251.1 par match)
+  distance (m)               moyenne  11.46  p50  10.87  p90  19.50  max  57.62
+  durée (s)                  moyenne   1.15  p50   1.10  p90   1.60  max   6.90
+  vitesse de départ (m/s)    moyenne  11.91  p50  11.57  p90  15.94  max  27.25
+  vitesse d'arrivée (m/s)    moyenne   7.80  p50   7.59  p90   9.44  max  24.16
+  écart latéral (m)          moyenne   0.00  p50   0.00  p90   0.00  max   0.00
+
+passe aérienne : 1434 trajets (28.7 par match)
+  distance (m)               moyenne  33.37  p50  30.88  p90  49.18  max  94.78
+  durée (s)                  moyenne   2.67  p50   2.30  p90   4.80  max   8.80
+  vitesse de départ (m/s)    moyenne  17.96  p50  16.86  p90  22.09  max  30.00
+  vitesse d'arrivée (m/s)    moyenne   9.01  p50   9.50  p90  10.44  max  21.97
+  écart latéral (m)          moyenne   0.00  p50   0.00  p90   0.00  max   0.00
+  premier rebond : 165 ; vitesse gardée moyenne 0.807 (min 0.725, max 0.832)
+
+tir : 1423 trajets (28.5 par match)
+  distance (m)               moyenne  12.64  p50  11.33  p90  21.15  max  55.44
+  durée (s)                  moyenne   0.47  p50   0.40  p90   0.80  max   2.70
+  vitesse de départ (m/s)    moyenne  30.00  p50  30.00  p90  30.00  max  30.00
+  vitesse d'arrivée (m/s)    moyenne  25.37  p50  25.69  p90  28.83  max  30.00
+  écart latéral (m)          moyenne   0.00  p50   0.00  p90   0.00  max   0.00
+
+autre : 3394 trajets (67.9 par match)
+  distance (m)               moyenne   7.15  p50   4.42  p90  17.93  max  51.36
+  durée (s)                  moyenne   1.76  p50   1.80  p90   2.70  max   5.70
+  vitesse de départ (m/s)    moyenne   5.93  p50   3.73  p90  13.13  max  30.00
+  vitesse d'arrivée (m/s)    moyenne   2.75  p50   1.39  p90   5.62  max  28.71
+  écart latéral (m)          moyenne   0.01  p50   0.00  p90   0.00  max   2.45
+
+325 s

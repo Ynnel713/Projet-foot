@@ -2369,3 +2369,16 @@ Le tirage tout ou rien de la passe (précise ou ratée, avec une erreur uniforme
 | Buts par match | 5,44 | 5,41 |
 
 Critère du lot tenu (passes réussies à ± 3 points : + 0,8). Passes longues mieux réussies (+ 7,3 points) : la distance n'ajoute plus de difficulté au-delà de l'écart angulaire ; la chance évaluée sous-estime désormais la passe non perdue d'environ 1,2 point (tables de coupe et passe ratée non perdue provisoires) : les deux sont repris au `L38b` (remesure des tables, calibration par tranche). Longs ballons moins nombreux et moins gardés (réserve A3 de l'expert) : relances longues − 1,3 par match, longs ballons du gardien gardés en jeu 44,1 → 36,4 % (bruit à 100 matchs, ± 10 points), part des longs ballons du défenseur sous pressing 45,5 → 31,4 % ; ils retombent désormais sur le point tiré et non sur le receveur, et la précision en l'air baisse (k = 0,44 aurait gardé l'ancien niveau en l'air, 0,75 retenu) ; valeurs plausibles (35 à 45 % de longs ballons du gardien gardés), réexaminées au `L38b`. Jeu de première + 21 passes par match (réserve A2 : la pénalité divise l'écart et pèse peu à courte distance), à suivre au `L38b` ou au `36a`.
+
+## 107. Physique du ballon : effet, rotation, relevé (lot `v2-realisme/L29`, tickets `14b`, `14c`, `14d`, 07/12/2026, PC)
+
+Enroulé (Magnus, `v2engine/effet.py`) livré sans geste qui le choisit (premier usage au `L39`) ; rétro de 6 tr/s sur les frappes aériennes du pied, qui réduit la vitesse gardée au premier rebond. Série appariée de 100 matchs (`L29-avant-100.json`, `L29-apres-100.json`, `L29-comparaison.txt`) : buts 5,41 → 5,17 (bruit), passes réussies 84,87 → 84,88 %. Relevé de 50 matchs (`scripts/mesure_ballon.py`, `L29-ballon-50.json`) :
+
+| Type | Par match | Distance moy. / p90 (m) | Durée moy. (s) | Vitesse départ / arrivée (m/s) | Écart latéral max |
+|---|---|---|---|---|---|
+| Passe au sol | 1 251 | 11,5 / 19,5 | 1,15 | 11,9 / 7,8 | 0 |
+| Passe aérienne | 28,7 | 33,4 / 49,2 | 2,67 | 18,0 / 9,0 | 0 |
+| Tir | 28,5 | 12,6 / 21,2 | 0,47 | 30,0 / 25,4 | 0 |
+| Autre (dévié, raté, renvoi) | 67,9 | 7,2 / 17,9 | 1,76 | 5,9 / 2,8 | 2,45 m |
+
+Premier rebond des passes aériennes : vitesse gardée 0,807 en moyenne (165 rebonds ; 0,85 avant le lot). Passes au sol nombreuses (réel : environ 900 par match pour les deux équipes), à suivre au `L38b`.

@@ -94,10 +94,11 @@ def launch_vz(flight_s: float | None, horizontal_mps: float) -> float:
     return min(cap, 0.5 * GRAVITY_M_S2 * max(0.0, flight_s))
 
 
-def step_height(z: float, vz: float, dt: float) -> HeightStep:
+def step_height(z: float, vz: float, dt: float, first_keep: float = GROUND_HORIZONTAL_KEEP) -> HeightStep:
     """Avance la hauteur du ballon de `dt` secondes : chute libre exacte, impact coupé à l'instant exact, rebond
     (`vz ← −0,70·vz`, vitesse horizontale × 0,85), arrêt des rebonds sous `REBOUND_MIN_APEX_M` de sommet (le ballon roule :
-    `z = 0`, `vz = 0`). Plusieurs rebonds dans un même pas sont traités dans l'ordre."""
+    `z = 0`, `vz = 0`). Plusieurs rebonds dans un même pas sont traités dans l'ordre. `first_keep` : vitesse horizontale
+    gardée au premier rebond du pas, selon la rotation du ballon (lot v2-realisme/L29, `effet.bounce_keep`)."""
     keep, bounces, first = 1.0, 0, None
     elapsed = 0.0
     while elapsed < dt:
@@ -117,7 +118,7 @@ def step_height(z: float, vz: float, dt: float) -> HeightStep:
             vz = 0.0  # rebond trop bas : supprimé, le ballon roule (pas de « rebond » ni de freinage horizontal)
             continue
         vz = rebound_vz
-        keep *= GROUND_HORIZONTAL_KEEP
+        keep *= first_keep if bounces == 0 else GROUND_HORIZONTAL_KEEP
         bounces += 1
     return HeightStep(z, vz, keep, bounces, first)
 
