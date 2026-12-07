@@ -144,7 +144,8 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
 
     def dribble_lost(holder, opponents, *args, **kwargs):  # ticket v2-realisme/04a : un tirage de perte par intervalle de conduite
         lost = real["dribble_lost"](holder, opponents, *args, **kwargs)
-        collector.on_dribble(holder, opponents, lost)
+        # durée du tirage (lot v2-realisme/L17 : temps de conduite depuis la décision précédente, attente du ballon comprise)
+        collector.on_dribble(holder, opponents, lost, *args[:1], **kwargs)
         return lost
 
     def lost_carry_outcome(*args, **kwargs):  # ticket v2-realisme/04b : où va le ballon perdu en conduite

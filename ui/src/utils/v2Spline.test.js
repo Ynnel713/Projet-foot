@@ -86,6 +86,17 @@ test("ballon tenu : il est dessiné sur son porteur affiché", () => {
   assert.deepEqual(old, { x: 5.4, y: 5.1, z: 0, holder: "A" });
 });
 
+test("ballon tenu en conduite : dessiné devant son porteur affiché, à l'écart de la piste (lot v2-realisme/L17)", () => {
+  const track = [pt(0, 5, 5, { holder: "A", lx: 0.4, ly: 0 }), pt(1, 6, 5, { holder: "A", lx: 1.2, ly: 0.2 })];
+  const players = [{ name: "A", x: 5.4, y: 5.1 }];
+  const ball = displayBall(track, track[0].minute + 0.5 * STEP_MIN, HALF, players, { x: 0, y: 0 }, null);
+  assert.ok(close(ball.x, 5.4 + 0.8) && close(ball.y, 5.1 + 0.1) && ball.z === 0 && ball.holder === "A");
+  // changement de porteur entre deux points : l'écart du premier, sans glisser vers celui de l'autre porteur
+  const swap = [pt(0, 5, 5, { holder: "A", lx: 0.4, ly: 0 }), pt(1, 6, 5, { holder: "B", lx: -1, ly: 0 })];
+  const first = displayBall(swap, swap[0].minute + 0.5 * STEP_MIN, HALF, players, { x: 0, y: 0 }, null);
+  assert.ok(close(first.x, 5.8) && close(first.y, 5.1));
+});
+
 test("joueurs : courbe par les images, coupure nette à la mi-temps et sur une remise en jeu", () => {
   const tick = (minute, x, dead = false) => ({ minute, ball: { dead }, players: [{ x, y: x * x }] });
   const ticks = [tick(10, 0), tick(10.01, 1), tick(10.02, 2), tick(10.03, 3)];

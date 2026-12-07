@@ -73,6 +73,9 @@ class BallPointOut(BaseModel):
     holder: str | None = None
     dead: bool = False  # ballon mort : l'écran ne lisse pas la piste à travers une remise en jeu (ticket v2-correctifs-ecran/04b)
     z: float = 0.0  # hauteur du bas du ballon (m, au centimètre ; ticket v2-hauteur-ballon/02b1)
+    # ballon tenu : écart à son porteur (m, au centimètre ; lot v2-realisme/L17), dessiné devant le joueur affiché
+    lx: float = 0.0
+    ly: float = 0.0
 
 
 class TickOut(BaseModel):
@@ -394,7 +397,9 @@ def _tick_out(tick) -> TickOut:
 
 def _ball_track_out(points) -> list[BallPointOut]:
     return [BallPointOut(minute=round(b.minute, 5), x=round(b.position.x, 2), y=round(b.position.y, 2), mode=b.mode,
-                         holder=b.holder, dead=b.dead, z=round(b.z, 2)) for b in points]
+                         holder=b.holder, dead=b.dead, z=round(b.z, 2),
+                         lx=round(b.lead.x, 2) if b.lead is not None else 0.0,
+                         ly=round(b.lead.y, 2) if b.lead is not None else 0.0) for b in points]
 
 
 def _events_out(trace: MatchTrace, first: int = 0) -> list[TraceEventOut]:

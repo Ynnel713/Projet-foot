@@ -331,9 +331,12 @@ def test_ball_track_out_rounds_for_a_lighter_response() -> None:
     from v2engine.trace import BallPoint
 
     out = _ball_track_out([BallPoint(minute=1 / 600, position=Vec2(52.123456, 3.987654), mode="aérien", holder="A",
-                                     dead=True, z=1.23456)])
+                                     dead=True, z=1.23456, lead=Vec2(0.876543, -0.123456))])
+    # hauteur au centimètre (ticket v2-hauteur-ballon/02b1) ; écart au porteur au centimètre (lot v2-realisme/L17)
     assert out[0].model_dump() == {"minute": 0.00167, "x": 52.12, "y": 3.99, "mode": "aérien", "holder": "A", "dead": True,
-                                   "z": 1.23}  # hauteur au centimètre (ticket v2-hauteur-ballon/02b1)
+                                   "z": 1.23, "lx": 0.88, "ly": -0.12}
+    free = _ball_track_out([BallPoint(minute=0.0, position=Vec2(1.0, 2.0))])[0]
+    assert (free.lx, free.ly) == (0.0, 0.0)  # ballon libre : aucun écart
 
 
 def test_api_records_two_images_per_second() -> None:

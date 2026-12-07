@@ -76,30 +76,42 @@ export function ballFromTrack(track, minute, half) {
   const p1 = track[i];
   const p2 = track[Math.min(track.length - 1, i + 1)];
   const z1 = heightOf(p1);
-  if (p2 === p1 || p2.minute <= p1.minute) return { point: p1, x: p1.x, y: p1.y, z: z1 };
+  if (p2 === p1 || p2.minute <= p1.minute) return { point: p1, x: p1.x, y: p1.y, z: z1, lead: leadOf(p1) };
   const f = Math.min(1, Math.max(0, (minute - p1.minute) / (p2.minute - p1.minute)));
+  // écart du ballon tenu à son porteur (lot v2-realisme/L17) : linéaire entre deux points du même porteur
+  const l1 = leadOf(p1);
+  const l2 = p2.holder === p1.holder ? leadOf(p2) : l1;
+  const lead = { x: l1.x + (l2.x - l1.x) * f, y: l1.y + (l2.y - l1.y) * f };
   const z = Math.max(0, z1 + (heightOf(p2) - z1) * f);
   if (ballCut(p1, p2, half)) {
     // saut net pour un ballon mort ou la mi-temps ; changement de porteur : ligne droite sur un pas (0,1 s)
-    if (p1.dead || p2.dead || crossesHalf(p1.minute, p2.minute, half)) return { point: p1, x: p1.x, y: p1.y, z: z1 };
-    return { point: p1, x: p1.x + (p2.x - p1.x) * f, y: p1.y + (p2.y - p1.y) * f, z };
+    if (p1.dead || p2.dead || crossesHalf(p1.minute, p2.minute, half)) return { point: p1, x: p1.x, y: p1.y, z: z1, lead: l1 };
+    return { point: p1, x: p1.x + (p2.x - p1.x) * f, y: p1.y + (p2.y - p1.y) * f, z, lead };
   }
   const p0 = i > 0 && !ballCut(track[i - 1], p1, half) ? track[i - 1] : null;
   const p3 = i + 2 < track.length && !ballCut(p2, track[i + 2], half) ? track[i + 2] : null;
   const c = catmullRom(p0, p1, p2, p3, f);
-  return { point: p1, x: c.x, y: c.y, z };
+  return { point: p1, x: c.x, y: c.y, z, lead };
 }
 
+// Écart du ballon tenu à son porteur (lot v2-realisme/L17) : nul pour une trace qui n'en porte pas.
+const leadOf = (p) => ({ x: p?.lx ?? 0, y: p?.ly ?? 0 });
+
 // Ballon affiché à `minute` (hors but entre deux images, réglé par `v2GoalBall.js`) : tenu, il suit la position
-// affichée de son porteur (pas de décalage entre le joueur et son ballon) ; libre, la piste fine ; sans piste qui couvre
+// affichée de son porteur, décalé de son écart au porteur dans la piste (devant lui en conduite, lot v2-realisme/L17 ;
+// jamais de décalage dû au lissage entre le joueur et son ballon) ; libre, la piste fine ; sans piste qui couvre
 // l'instant, `fallback` (interpolation des images, comme avant le 04b) et le porteur `fallbackHolder`. Hauteur `z` :
 // nulle pour un ballon tenu, sinon celle de la piste ou de `fallback` (ticket v2-hauteur-ballon/02b1).
 export function displayBall(track, minute, half, players, fallback, fallbackHolder) {
   const fine = ballFromTrack(track, minute, half);
   const holder = fine ? fine.point.holder : fallbackHolder;
   const carrier = holder ? players.find((p) => p.name === holder) : null;
-  const at = carrier ?? fine ?? fallback;
-  return { x: at.x, y: at.y, z: carrier ? 0 : heightOf(at), holder: holder ?? null };
+  if (carrier) {
+    const lead = fine ? fine.lead : { x: 0, y: 0 };
+    return { x: carrier.x + lead.x, y: carrier.y + lead.y, z: 0, holder };
+  }
+  const at = fine ?? fallback;
+  return { x: at.x, y: at.y, z: heightOf(at), holder: holder ?? null };
 }
 
 // Positions des joueurs entre les images `a` (index i) et `b`, lissées avec les images voisines. `f` : fraction de

@@ -45,6 +45,8 @@ class BallPoint:
     holder: str | None = None
     dead: bool = False  # ballon mort : l'écran ne lisse pas la piste, le moteur le pose au point de remise (ticket 04b)
     z: float = 0.0  # hauteur du bas du ballon, m (ticket v2-hauteur-ballon/02a1)
+    # ballon tenu : écart à son porteur, m (lot v2-realisme/L17, ballon devant le porteur) ; None, ballon libre
+    lead: Vec2 | None = None
 
 
 @dataclass(frozen=True)
@@ -474,8 +476,9 @@ class MatchTrace:
         self.ticks.append(Tick(minute=minute, players=tuple(players), ball=ball))
 
     def record_ball(self, minute: float, position: Vec2, mode: str, holder: str | None, dead: bool = False,
-                    z: float = 0.0) -> None:
-        self.ball_track.append(BallPoint(minute=minute, position=position, mode=mode, holder=holder, dead=dead, z=z))
+                    z: float = 0.0, lead: Vec2 | None = None) -> None:
+        self.ball_track.append(BallPoint(minute=minute, position=position, mode=mode, holder=holder, dead=dead, z=z,
+                                         lead=lead))
 
     def record_goal(self, team: str, minute: float, scorer: str | None = None, own_goal: bool = False) -> None:
         if team == "home":

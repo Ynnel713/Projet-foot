@@ -56,7 +56,7 @@ from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minu
 from v2engine.roles import style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
-from v2engine import effet, freinage, gardien, hauteur, portee
+from v2engine import conduite, effet, freinage, gardien, hauteur, portee
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
@@ -685,6 +685,26 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
         ball.readers = pass_readers(taker.position, ball.velocity, target.position, opponents)
 
 
+def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> None:
+    """Ballon tenu (lot v2-realisme/L17, ticket 04e) : dans les mains du gardien, ou au point du tireur d'un coup franc,
+    à sa position, comme avant ; sinon devant lui, dans le sens de sa course (`conduite.heading`) : au pied (contact)
+    quand il contrôle, se retourne ou va trop lentement pour pousser le ballon, à la distance de la touche en cours quand
+    il conduit. Une touche part vers le point de sa conduite quand il a rejoint le ballon de la précédente."""
+    if holder.in_hands or (ball.set_piece is not None and ball.set_piece.taker == holder.name):
+        ball.position, ball.touch = holder.position, None
+        return
+    touch = ball.touch if ball.touch is not None and ball.touch.carrier == holder.name else None
+    if ball.receiving or (ball.pending is not None and ball.pending[0] == holder.name):
+        touch = None  # il contrôle ou se retourne : ballon au pied
+    elif touch is None or conduite.touch_over(touch, now_s):
+        toward = ball.dribble[1] if ball.dribble is not None and ball.dribble[0] == holder.name \
+            else _OPPONENT_GOAL[holder.team]
+        touch = conduite.new_touch(holder, now_s, toward, CONTROL_RADIUS_M)
+    ball.touch = touch
+    gap = CONTROL_RADIUS_M if touch is None else conduite.gap_m(touch, now_s, CONTROL_RADIUS_M)
+    ball.position = clamp_to_pitch(holder.position + conduite.heading(holder) * gap)
+
+
 def _ground(ball: BallState) -> None:
     """Ballon posé au sol (ticket v2-hauteur-ballon/02a1) : hauteur et vitesse verticale nulles, mode « sol »."""
     ball.mode, ball.z, ball.vz, ball.landed = SOL, 0.0, 0.0, False
@@ -785,7 +805,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         if holder is None:
             ball.holder = None  # détenteur introuvable (ne devrait pas arriver hors test) -- ballon relâché
             return None
-        ball.position = holder.position
+        _place_at_foot(ball, holder, now_s)  # devant lui, à la distance de la touche en cours (lot L17, ticket 04e)
         _ground(ball)  # ballon tenu : au sol (ticket v2-hauteur-ballon/02a1)
         ball.last_toucher = holder.name
         ball.released_by = None  # ballon tenu : plus de passe en cours (sa passe, s'il en fait une, le redéfinit)
@@ -832,6 +852,10 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
 
         if now_s < ball.next_decision_s:
             return None  # conduite ou rotation en cours : le porteur garde le ballon jusqu'à sa prochaine réévaluation
+        if holder.position.distance_to(ball.position) > RECEIVER_REACH_M:
+            return None  # ballon poussé devant lui, hors de portée de pied : il décide en le rejoignant (lot L17, 04e)
+        # temps de conduite depuis sa décision précédente, attente du ballon comprise : celui du tirage de perte (04a)
+        carried_s = DECISION_INTERVAL_S + max(0.0, now_s - ball.next_decision_s)
         ball.next_decision_s = now_s + DECISION_INTERVAL_S
         ball.receiving = False
 
@@ -921,7 +945,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             ball.next_decision_s = now_s + turn
             return None
         return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, set_piece, fouls, shots,
-                        lost=action.kind == "dribble" and dribble_lost(holder, rivals), memory=memory)
+                        lost=action.kind == "dribble" and dribble_lost(holder, rivals, carried_s), memory=memory)
     return _step_loose_ball(ball, dt, players, now_s, decisions, offsides, modes, restarts, fouls, shots, receptions,
                             memory, aerial_duels, aerial_challenges, headers)
 
@@ -954,6 +978,10 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
     rotation qui précède la passe ou le tir (ticket v2-realisme/07e), même issue (04b)."""
     point = getattr(action, "point", None)
     ball.dribble = (holder.name, point) if action.kind == "dribble" and point is not None else None
+    if action.kind != "dribble":
+        # passe ou tir : frappé à son pied, ballon à portée (lot L17, ticket 04e) ; il part de sa position, comme avant le
+        # L17, où sont calées la passe (L38b) et la frappe
+        ball.position, ball.touch = holder.position, None
     if lost:
         # Ballon perdu en conduite (ticket v2-realisme/04a), même risque que celui de l'évaluation. Où il va (ticket
         # 04b) : à l'adversaire au contact, comme un tacle gagné, ou libre devant le porteur (touche trop longue).
@@ -1103,7 +1131,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
                 if PERCEPTION.random() < sees_the_flag_probability(effective_rating(opponent, "Anticipation")):
                     ball.hesitation[opponent.name] = now_s + HESITATION_S
     else:
-        ball.velocity = Vec2(0.0, 0.0)  # conduite : le ballon suit le porteur (voir `simulate_match`)
+        ball.velocity = Vec2(0.0, 0.0)  # conduite : le ballon est placé devant le porteur (`_place_at_foot`, lot L17)
     return None
 
 
@@ -1886,8 +1914,11 @@ def simulate_match(
         if observer is not None:
             observer(i * tick_seconds, players, ball, scoring_team)
 
+        # écart du ballon tenu à son porteur (lot v2-realisme/L17) : l'écran le dessine devant le joueur affiché
+        carrier = next((p for p in players if p.name == ball.holder), None) if ball.holder is not None else None
         trace.record_ball(minute, ball.position, ball.mode, ball.holder,  # piste fine du ballon (v2-correctifs-ecran/04a)
-                          dead=ball.restart is not None, z=ball.z)  # ballon mort, pour les coupures de l'écran (04b)
+                          dead=ball.restart is not None, z=ball.z,  # ballon mort, pour les coupures de l'écran (04b)
+                          lead=ball.position - carrier.position if carrier is not None else None)
         if i % record_every == 0:
             trace.record(
                 minute,

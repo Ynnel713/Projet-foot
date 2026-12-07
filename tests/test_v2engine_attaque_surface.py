@@ -328,7 +328,8 @@ def test_in_a_full_scene_three_attackers_reach_three_distinct_zones_onside(monke
                 best.update({n: min(g, best.get(n, g)) for n, g in gaps.items()})
             return False
 
-        run(scene, 3.0, follow)
+        # 4 s : en pleine course, le centreur joue à la touche qui suit sa décision, le ballon à portée de pied (lot L17)
+        run(scene, 4.0, follow)
         progress = {n: seen["start"][n] - g for n, g in seen["best"].items()}
         return seen["zones"], progress, offside, scene.log, respecting, scene.ball.holder
 
