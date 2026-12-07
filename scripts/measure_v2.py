@@ -870,6 +870,19 @@ def report(c: Collector, detail: bool = False) -> dict:
     for follow in ("repris par le même défenseur", "perdu autrement", "gardé"):  # réserve A2 (lot L18), dans les 1,5 s
         out[f"contournements réussis : {follow} (part)"] = (
             k[f"contournements réussis : {follow}"] / max(1, k["contournements réussis"]))
+    # tacle glissé (ticket v2-realisme/04j, lot L19) : volume, part des tacles, issues ; faute du tacle debout en regard
+    slides, bands = k["tacles glissés"], ("de face", "de côté", "par derrière")
+    tackles, tackle_fouls = sum(k[f"tacles {b}"] for b in bands), sum(k[f"tacles {b} : fautes"] for b in bands)
+    out["tacles glissés par match"] = slides / n
+    out["tacles glissés (part des tacles)"] = slides / max(1, tackles)
+    out["tacles glissés gagnés (part)"] = k["tacles glissés : gagné"] / max(1, slides)
+    out["tacles glissés en faute (part)"] = k["tacles glissés : faute"] / max(1, slides)
+    out["tacles debout en faute (part)"] = (tackle_fouls - k["tacles glissés : faute"]) / max(1, tackles - slides)
+    out["crochets par équipe et par match"] = k["crochets"] / (2 * n)  # ticket v2-realisme/04h, lot L19
+    out["crochets réussis (part)"] = k["crochets réussis"] / max(1, k["crochets"])
+    out["crochets dans sa surface par match"] = k["crochets dans sa surface"] / n
+    for follow in ("repris par le même défenseur", "perdu autrement", "gardé"):
+        out[f"crochets réussis : {follow} (part)"] = k[f"crochets réussis : {follow}"] / max(1, k["crochets réussis"])
     unequal = k["duels d'épaule gagnés : plus fort"] + k["duels d'épaule gagnés : plus faible"]
     out["duels d'épaule gagnés par le plus fort (part, notes différentes)"] = (
         k["duels d'épaule gagnés : plus fort"] / max(1, unequal))

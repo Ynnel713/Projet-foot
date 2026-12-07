@@ -17,7 +17,7 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.contextes import IDEE_DE_PREMIERE, LECTURE_DU_PRESSING, contextual_rating
 from v2engine.danger import danger, loss_cost
-from v2engine.duel import take_on_defender, take_on_point, take_on_probability
+from v2engine.duel import hook_point, hook_probability, take_on_defender, take_on_point, take_on_probability
 from v2engine import freinage
 from v2engine.flux import DECISION, DUEL, PERCEPTION
 from ligue1sim.pitch_geometry import PENALTY_AREA_WIDTH_M
@@ -256,7 +256,8 @@ _ANTICIPATION_SHARE = (0.65, 0.35)
 @dataclass(frozen=True)
 class Action:
     # "shot" | "pass" | "dribble" | "clearance" (dégagement de la tête, ticket v2-realisme/15c1) | "take_on"
-    # (contournement, ticket v2-realisme/04g : `target` le défenseur, `point` le point visé derrière lui)
+    # (contournement, ticket v2-realisme/04g : `target` le défenseur, `point` le point visé derrière lui) | "hook"
+    # (crochet, ticket v2-realisme/04h, lot L19 : `target` le défenseur, `point` le point visé de côté)
     kind: str
     value: float
     target: PlayerState | None = None  # coéquipier visé, pour une passe
@@ -452,6 +453,7 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     options = dribble_options(holder, opponents, gene, mode, projection=1.0)
     if not one_touch:  # contournement d'un défenseur à portée (ticket v2-realisme/04g, lot L18)
         options += take_on_options(holder, opponents, gene, mode, seen_opponents, beaten)
+        options += hook_options(holder, opponents, gene, mode, seen_opponents, beaten)  # crochet (04h, lot L19)
     if holder_to_goal <= SHOOTING_RANGE_M:
         # qualité de l'occasion (ticket 28a) : chance de but, contres compris (même loi qu'à la résolution) ; depuis le
         # ticket v2-realisme/18k, un tir non marqué rend le ballon à l'adversaire (`shot_value`)
@@ -726,11 +728,10 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
     return options
 
 
-def _take_on_value(holder: PlayerState, mode: str | None, defender: PlayerState, side: int, point: Vec2) -> float:
-    """Valeur du contournement (ticket 04g) dans la monnaie commune : réussi, le danger du point visé derrière le
-    défenseur ; raté, le ballon perdu là où il est. Chance avec la vulnérabilité du défenseur vers ce côté (04r)."""
-    return option_value(holder, mode, take_on_probability(holder, defender, side), danger(point, holder.team),
-                        holder.position)
+def _duel_gesture_value(holder: PlayerState, mode: str | None, chance: float, point: Vec2) -> float:
+    """Valeur d'un geste du duel (contournement 04g, crochet 04h) dans la monnaie commune : réussi, le danger du point
+    visé ; raté, le ballon perdu là où il est. Chance avec la vulnérabilité du défenseur vers ce côté (04r)."""
+    return option_value(holder, mode, chance, danger(point, holder.team), holder.position)
 
 
 def take_on_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
@@ -741,6 +742,24 @@ def take_on_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
     `free_point` : il y arrive, balle au pied, `DRIBBLE_MARGIN_S` avant eux). Le côté choisi est celui qui vaut le plus à
     ses yeux. `seen_opponents` : valeur perçue (08d), sur le défenseur tel qu'il le perçoit (élan et cap compris).
     `beaten` : défenseurs battus encore déséquilibrés (ticket 04r), qu'il ne recontourne pas."""
+    return _duel_gesture_options("take_on", take_on_point, take_on_probability, holder, opponents, gene, mode,
+                                 seen_opponents, beaten)
+
+
+def hook_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
+                 seen_opponents: list[PlayerState] | None = None,
+                 beaten: frozenset[str] = frozenset()) -> list[Action]:
+    """Crochets possibles (ticket v2-realisme/04h, lot L19) : face au même défenseur que le contournement, un par côté
+    (`duel.hook_point`, chance `duel.hook_probability`), mêmes règles de terrain, d'espace libre et de perception que
+    `take_on_options`."""
+    return _duel_gesture_options("hook", hook_point, hook_probability, holder, opponents, gene, mode, seen_opponents,
+                                 beaten)
+
+
+def _duel_gesture_options(kind: str, point_of, chance_of, holder: PlayerState, opponents: list[PlayerState],
+                          gene: float, mode: str | None, seen_opponents: list[PlayerState] | None,
+                          beaten: frozenset[str]) -> list[Action]:
+    """Options d'un geste du duel (`kind`), un par côté : voir `take_on_options`."""
     defender = take_on_defender(holder, opponents, beaten)
     if defender is None:
         return []
@@ -750,15 +769,16 @@ def take_on_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
         (o for o in seen_opponents if o.name == defender.name), None)
     options = []
     for side in (1, -1):
-        point = take_on_point(holder, defender, side)
+        point = point_of(holder, defender, side)
         if not (0.0 <= point.x <= PITCH_LENGTH_M and 0.0 <= point.y <= PITCH_WIDTH_M):
             continue
         run_s = holder.position.distance_to(point) / speed
         if any(arrival_s(o, point) < run_s + DRIBBLE_MARGIN_S for o in others):
             continue
-        seen_value = None if seen_defender is None else _take_on_value(holder, mode, seen_defender, side, point)
-        options.append(Action("take_on", _take_on_value(holder, mode, defender, side, point), target=defender, point=point,
-                              seen_value=seen_value))
+        seen_value = None if seen_defender is None else _duel_gesture_value(
+            holder, mode, chance_of(holder, seen_defender, side), point)
+        options.append(Action(kind, _duel_gesture_value(holder, mode, chance_of(holder, defender, side), point),
+                              target=defender, point=point, seen_value=seen_value))
     return options
 
 
@@ -814,7 +834,7 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     if header:
         options = header_options(holder, options, goal, mode, players, incoming, cushion)
     if set_piece:
-        options = [o for o in options if o.kind not in ("dribble", "take_on")] or options
+        options = [o for o in options if o.kind not in ("dribble", "take_on", "hook")] or options
     # frappe de loin (ticket v2-realisme/18m) : la marge fait partie de la règle de choix, perçue comme réelle ; le
     # meilleur choix factuel (`best`, `gap`, courbe de Decisions) se juge avec la même règle
     margin = 0.0 if set_piece or in_penalty_area(holder.team, holder.position) else LONG_SHOT_MARGIN
@@ -906,7 +926,7 @@ def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode:
             continue
         if o.kind == "pass" and o.one_touch and holder.position.distance_to(o.target.position) > HEADER_PASS_RANGE_M:
             continue
-        if o.kind == "take_on":  # pas de contournement sur un ballon de la tête (ticket 04g) : il amortit d'abord
+        if o.kind in ("take_on", "hook"):  # ni contournement ni crochet de la tête (04g, 04h) : il amortit d'abord
             continue
         if o.backheel:  # pas de talonnade de la tête (réserve A3 de l'expert) ; déviation vers l'arrière : 15c2
             continue

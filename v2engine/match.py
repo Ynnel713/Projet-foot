@@ -18,7 +18,7 @@ from ligue1sim.lineup import Lineup, pick_best_formation
 from ligue1sim.pitch_geometry import GOAL_HEIGHT_M, GOAL_WIDTH_M
 
 from v2engine.condition import effective_rating, intrinsic_rating
-from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CONTRE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, FAUTE, HORS_JEU, PASSE, PERTE,
+from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTRE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, FAUTE, HORS_JEU, PASSE, PERTE,
                             REMISE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE, EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
 from v2engine.anticipation import pass_readers, reaction_delay_s
@@ -31,7 +31,9 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
                            after_contact_delay_s,
                            after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
-                           best_placed_tackler, beaten_direction, take_on_side, take_on_succeeds, TAKE_ON_BEATEN_S)
+                           best_placed_tackler, beaten_direction, hook_succeeds, slide_candidates, SLIDE_ATTEMPT_FACTOR,
+                           SLIDE_DOWN_S, SLIDE_RADIUS_M, take_on_side, take_on_succeeds,
+                           TAKE_ON_BEATEN_S)
 from v2engine.flux import ARBITRAGE, DUEL, LECTURE, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
@@ -999,12 +1001,30 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         attempt_factor = 1.0 if challenger is None else tackle_attempt_factor(
             challenger, holder, defensive_urgency(holder, _OPPONENT_GOAL[holder.team], players, challenger),
             in_penalty_area(holder.team, holder.position))  # surface que défend le tacleur : penalty en cas de faute
+        tackler, sliding = None, False
         if challenger is not None and should_attempt_tackle(effective_rating(challenger, "Aggression"),
                                                             dt * attempt_factor):
+            tackler = challenger
+        else:  # tacle glissé sur un porteur qui s'échappe, au-delà du tacle debout (ticket v2-realisme/04j, lot L19)
+            slider = best_placed_tackler(holder, slide_candidates(holder, candidates, TACKLE_RADIUS_M), SLIDE_RADIUS_M)
+            if slider is not None and should_attempt_tackle(effective_rating(slider, "Aggression"), dt * SLIDE_ATTEMPT_FACTOR
+                                                            * tackle_attempt_factor(
+                    slider, holder, defensive_urgency(holder, _OPPONENT_GOAL[holder.team], players, slider),
+                    in_penalty_area(holder.team, holder.position))):
+                tackler, sliding = slider, True
+        if tackler is not None:
+            challenger = tackler
             ball.engaged.add(challenger.name)
-            result = resolve_tackle(challenger, holder)
+            result = resolve_tackle(challenger, holder, sliding=True) if sliding else resolve_tackle(challenger, holder)
             if not result.won:
-                ball.tackle_ban_until_s[challenger.name] = now_s + FAILED_TACKLE_RECOVERY_S
+                ball.tackle_ban_until_s[challenger.name] = now_s + (SLIDE_DOWN_S if sliding else FAILED_TACKLE_RECOVERY_S)
+            if sliding:  # tracé ; raté (faute comprise) : au sol (`BallState.down_until_s`), ni tacle ni contact du ballon
+                _log(ball, now_s, TACLE_GLISSE, holder.team, holder.name,
+                     "gagné" if result.won else "faute" if result.foul else "raté", challenger.name)
+                if not result.won:
+                    ball.down_until_s[challenger.name] = now_s + SLIDE_DOWN_S
+                    ball.unsettled_until_s[challenger.name] = max(ball.unsettled_until_s.get(challenger.name, 0.0),
+                                                                  now_s + SLIDE_DOWN_S)
             if result.won:
                 _log(ball, now_s, PERTE, holder.team, holder.name, "tacle", challenger.name,
                      seen=_seen_by(memory, holder, challenger, now_s))
@@ -1120,8 +1140,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             ball.next_decision_s = now_s + turn
             return None
         lost = action.kind == "dribble" and dribble_lost(holder, rivals, carried_s)
-        if action.kind == "take_on":  # contournement (ticket v2-realisme/04g) : raté, le ballon est perdu (04b)
-            lost = not _take_on(ball, holder, action.target.name, action.point, players, now_s)
+        if action.kind in ("take_on", "hook"):  # contournement (04g) ou crochet (04h) : raté, ballon perdu (04b)
+            lost = not _take_on(ball, holder, action.target.name, action.point, players, now_s, action.kind)
         return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, set_piece, fouls, shots,
                         lost=lost, memory=memory)
     return _step_loose_ball(ball, dt, players, now_s, decisions, offsides, modes, restarts, fouls, shots, receptions,
@@ -1136,17 +1156,19 @@ def _take_on_passage_s(holder: PlayerState, point: Vec2) -> float:
 
 
 def _take_on(ball: BallState, holder: PlayerState, defender_name: str, point: Vec2, players: list[PlayerState],
-             now_s: float) -> bool:
+             now_s: float, kind: str = "take_on") -> bool:
     """Résout le contournement décidé (ticket v2-realisme/04g) sur l'état réel du défenseur, même fonction qu'à la
     décision (`duel.take_on_probability`, vulnérabilité du 04r comprise), et le trace. Réussi : le défenseur est battu
     (ticket 04r, `BallState.beaten`) : pendant `TAKE_ON_BEATEN_S` il garde sa course dans la direction du déséquilibre
     (`duel.beaten_direction`), et jusqu'à la fin du passage du porteur (`_take_on_passage_s`) il ne peut ni tacler ni
-    toucher le ballon (`unsettled_until_s`) ni être recontourné ; la physique fait le reste."""
+    toucher le ballon (`unsettled_until_s`) ni être recontourné ; la physique fait le reste. `kind` « hook » : le crochet
+    (ticket v2-realisme/04h, lot L19), même résolution avec sa propre chance (`duel.hook_probability`), même état du
+    battu, tracé `CROCHET`."""
     defender = next(p for p in players if p.name == defender_name)
     side = take_on_side(holder, defender, point)
-    won = take_on_succeeds(holder, defender, side)
+    won = (hook_succeeds if kind == "hook" else take_on_succeeds)(holder, defender, side)
     own_box = in_penalty_area("away" if holder.team == "home" else "home", holder.position)
-    _log(ball, now_s, CONTOURNEMENT, holder.team, holder.name,
+    _log(ball, now_s, CROCHET if kind == "hook" else CONTOURNEMENT, holder.team, holder.name,
          ("réussi" if won else "raté") + (", dans sa surface" if own_box else ""), defender.name)
     if won:
         passed = now_s + max(TAKE_ON_BEATEN_S, _take_on_passage_s(holder, point))
@@ -1182,7 +1204,8 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
     """Exécute l'action du porteur : conduite, tir ou passe ; `lost` : ballon perdu en conduite (04a) ou pendant la
     rotation qui précède la passe ou le tir (ticket v2-realisme/07e), même issue (04b)."""
     point = getattr(action, "point", None)
-    carry = action.kind in ("dribble", "take_on")  # contournement : il conduit vers son point derrière le défenseur
+    # contournement ou crochet : il conduit vers son point (derrière le défenseur, ou de côté)
+    carry = action.kind in ("dribble", "take_on", "hook")
     ball.dribble = (holder.name, point) if carry and point is not None else None
     if ball.dribble is not None and not set_piece and not holder.in_hands:
         # il décide le ballon à portée (lot L17) : il le rejoue aussitôt vers son nouveau point (lot L17b, ticket 04f),
@@ -1205,7 +1228,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             return None
         ball.dribble, ball.velocity = None, velocity if velocity is not None else Vec2(0.0, 0.0)
         if taker is not None:
-            _log(ball, now_s, PERTE, holder.team, holder.name, {"dribble": "conduite", "take_on": "contournement"}.get(
+            _log(ball, now_s, PERTE, holder.team, holder.name, {"dribble": "conduite", "take_on": "contournement", "hook": "crochet"}.get(
                 action.kind, "rotation"),
                  taker.name, seen=_seen_by(memory, holder, taker, now_s))
             ball.holder = taker.name
@@ -1879,6 +1902,8 @@ def _step_player(
         intention = replace(intention, target=player.position + beaten[1] * BEATEN_RUN_M,
                             intensity=max(BEATEN_LEAN_INTENSITY, speed / max_speed_mps(effective_rating(player, "Pace"))),
                             target_velocity=Vec2(0.0, 0.0))
+    if minute * 60.0 < ball.down_until_s.get(player.name, 0.0):  # au sol après un glissé raté (04j) : il freine
+        intention = replace(intention, target=player.position, intensity=1.0, target_velocity=Vec2(0.0, 0.0))
     if intentions is not None:
         intentions[player.name] = intention
     # Temps de jeu (`played_minute`) transmis à `step`, qui ne le lit plus depuis la réserve d'énergie (ticket
