@@ -6,7 +6,7 @@
 
 **What to build:** vitesse et direction du ballon après une tête : énergie du ballon entrant (restitution) plus poussée du cou ; dispersion d'angle et de dosage selon l'état au contact (au sol ou en l'air, élan, contact perdu ou bousculé, `12c` et `15b1`), l'angle de déviation demandé par rapport au ballon entrant et à l'orientation du corps, la hauteur d'impact et la vitesse du ballon entrant ; départ du ballon à la hauteur de la tête. Heading règle la précision du geste. Fatigue : via les notes (tickets 20).
 
-**Attributs :** Heading (précision et puissance du geste, rôle nouveau).
+**Attributs :** contexte proposé « frappe de la tête » (exécution) : Heading 0,8 ; Strength 0,2 (puissance) ; Jumping Reach reste la hauteur atteinte (capacité, R5) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Heading (précision et puissance du geste, rôle nouveau). ».
 
 **Blocked by:** `15c1`. **Bloque :** `15c3`, `15c4`, `15d`. → lots : `L56`, `L57`
 

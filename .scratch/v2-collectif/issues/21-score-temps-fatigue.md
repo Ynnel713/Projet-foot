@@ -2,7 +2,7 @@
 
 **What to build:** Une équipe qui mène à la 85e ne prend plus les mêmes risques qu'à 0-0 ; une équipe menée avance son bloc et envoie plus de joueurs dans la surface. La fatigue modifie aussi les choix et la capacité à répéter les efforts. Reprend Determination (garder l'intensité quand le score est défavorable), reportée du ticket socle 02.
 
-**Attributs :** Determination, Leadership (indirect), Stamina, Concentration.
+**Attributs :** contexte proposé « réaction au score » (décision) : Determination 0,7 ; Leadership 0,3 ; Stamina par la fatigue existante (capacité, R5) ; Concentration par le modulateur commun du `v2-realisme/20b` (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Determination, Leadership (indirect), Stamina, Concentration. ».
 
 **Blocked by:** 04, 12 ; `v2-realisme/20b` (ajouté le 10/11/2026, audit de la roadmap). → lots : `L70`
 

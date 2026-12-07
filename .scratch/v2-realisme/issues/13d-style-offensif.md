@@ -6,7 +6,7 @@
 
 **What to build:** La consigne offensive augmente le nombre maximal d'appels simultanés (02g) et la projection des latéraux (02d), réduit la défense préventive au minimum validé ; contrepartie : exposition en transition.
 
-**Attributs :** aucun
+**Attributs :** contexte proposé « adhésion au plan » (décision ; un seul contexte pour tous les styles, une fonction qui règle l'écart du joueur à la consigne) : Teamwork 0,6 ; Work Rate 0,4 ; dézoner : contexte proposé « dézonage » (décision) : Flair 0,6 ; Off the Ball 0,4, second contexte de Flair (avec `v2-realisme/25f`) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « aucun ».
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-coach-et-gestion-de-match/01` : Offensif.
 

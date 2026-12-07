@@ -11,7 +11,7 @@
 2. Si le saut est confirmé : lisser la place de référence utilisée pour les décisions défensives (proposition au propriétaire avant le code, sans constante nouvelle si possible).
 3. Relancer `verif10b2.py` : les allers-retours de la couverture ne dépassent pas 13,8 par match (repère du 10b2) et baissent si le lissage est retenu.
 
-**Attributs :** aucun
+**Attributs :** contexte proposé « tenir sa ligne » (perception) : Positioning 0,6 ; Anticipation 0,4 ; Concentration y entrera quand elle sera lue (modulateur commun R3, `20b`) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « aucun ».
 
 **Lien avec l'existant :** prolonge le 10b2 ; la règle de couverture et son hystérésis ne changent pas.
 

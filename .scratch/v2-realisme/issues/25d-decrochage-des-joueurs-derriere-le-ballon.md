@@ -8,7 +8,7 @@
 
 **Ajout du 24/11/2026 (demande du propriétaire du 24/11/2026, éléments sur les duels et le jeu de corps, point 1 « préparation avant la réception »).** Le pivot qui décroche choisit son intervalle (entre les lignes, dans le dos d'un milieu, ou au contact d'un défenseur central pour le fixer) et adapte sa course pour que la ligne de passe ne soit pas coupée (lignes qui se ferment, `33`). La réception elle-même et ses issues sont aux `10l` et `04s`.
 
-**Attributs :** Off the Ball (moment, rayon existant), Teamwork (accepter de quitter sa place ; rayon existant de tolérance). Pas de nouvel effet attendu.
+**Attributs :** contexte proposé « décrocher » (décision) : Off the Ball 0,5 ; Teamwork 0,3 (accepter de quitter sa place) ; Decisions 0,2 (moment) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Off the Ball (moment, rayon existant), Teamwork (accepter de quitter sa place ; rayon existant de tolérance). Pas de nouvel effet attendu. ».
 
 **Blocked by:** 25a, 25b, 25c. → lots : `L45`
 

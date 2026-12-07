@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
-from v2engine.contextes import IDEE_DE_PREMIERE, LECTURE_DU_PRESSING, contextual_rating
+from v2engine.contextes import GOUT_DU_RISQUE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING, contextual_rating
 from v2engine.danger import danger, loss_cost
 from v2engine.duel import hook_point, hook_probability, take_on_defender, take_on_point, take_on_probability
 from v2engine import freinage
@@ -205,6 +205,18 @@ _VISION_RANGE_M = (30.0, 20.0, 10.0, 50.0)  # baseline, amplitude, min, max
 _KEY_PASS_GAIN_M = 15.0
 _KEY_PASS_SPOT = (0.5, 0.4)  # baseline, amplitude
 
+# Goût du risque (ticket v2-attributs-contextes/05, lot L14 ; constantes proposées le 07/12/2026, validées par
+# délégation du propriétaire ; chiffres réels non trouvés). Options risquées à fort gain : contournement et crochet, tir
+# hors de la surface (jeu courant et tir direct sur coup franc ; pas de la tête), passe qui fait gagner `_KEY_PASS_GAIN_M` vers le but (même seuil que
+# la passe clé de la Vision ; centres exclus). Le porteur en perçoit la valeur majorée d'une part de la meilleure valeur
+# réelle (la même échelle que son erreur de perception) : note du contexte « goût du risque » 99 -> + 0,15, 55 -> 0,
+# 11 -> - 0,15, linéaire et bornée. Le joueur sans goût du risque joue simple ; la valeur réelle et le meilleur choix
+# factuel ne changent pas.
+RISK_APPETITE_SPAN = 0.15
+RISK_APPETITE_NEUTRAL = 55.0
+RISK_APPETITE_HALF_RANGE = 44.0
+RISKY_GESTURES = frozenset({"take_on", "hook"})
+
 # Transition défense-attaque (ticket v2-collectif/11, constantes validées par le propriétaire le 01/11/2026 ; part réelle
 # des contre-attaques non trouvée). À la récupération, le porteur choisit entre contre-attaque et conservation. La
 # contre-attaque est le bon choix si les adversaires de champ derrière le ballon ne dépassent pas de plus de
@@ -326,6 +338,26 @@ def backheel_idea_probability(holder: PlayerState) -> float:
     baseline, amplitude, low, high = _BACKHEEL_IDEA
     return success_probability(effective_rating(holder, "Flair"), baseline=baseline, amplitude=amplitude,
                                min_prob=low, max_prob=high)
+
+
+def risk_appetite(holder: PlayerState) -> float:
+    """Majoration perçue des options risquées, en part de la meilleure valeur réelle (contexte « goût du risque »,
+    ticket v2-attributs-contextes/05) : négative sous la note neutre, jamais au-delà de `RISK_APPETITE_SPAN`."""
+    t = (contextual_rating(holder, GOUT_DU_RISQUE) - RISK_APPETITE_NEUTRAL) / RISK_APPETITE_HALF_RANGE
+    return RISK_APPETITE_SPAN * min(1.0, max(-1.0, t))
+
+
+def is_risky_option(holder: PlayerState, option: Action, goal: Vec2) -> bool:
+    """Option risquée à fort gain (ticket v2-attributs-contextes/05) : geste du duel, frappe hors de la surface, passe
+    (hors centre) qui fait gagner au moins `_KEY_PASS_GAIN_M` vers le but."""
+    if option.kind in RISKY_GESTURES:
+        return True
+    if option.kind == "shot":
+        return not in_penalty_area(holder.team, holder.position)
+    if option.kind == "pass" and option.target is not None and not option.cross:
+        gained = holder.position.distance_to(goal) - option.target.position.distance_to(goal)
+        return gained >= _KEY_PASS_GAIN_M
+    return False
 
 
 def one_touch_idea_probability(receiver: PlayerState, opponents: list[PlayerState]) -> float:
@@ -871,10 +903,14 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     drive = max((o for o in options if o.kind == "dribble"), default=None,
                 key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma)
     # 2) cette conduite contre chaque passe et le tir, une erreur fraîche par option
+    # goût du risque (ticket v2-attributs-contextes/05) : options risquées majorées à ses yeux, pas de la tête
+    appetite = 0.0 if header else risk_appetite(holder) * max(abs(choice_value(best)), 1e-3)
     perceived = []
     for option in ([drive] if drive is not None else []) + [o for o in options if o.kind != "dribble"]:
         seen = seen_as.get(option.point, option) if option.kind == "dribble" else option
         seen_value = seen.value if seen.seen_value is None else seen.seen_value  # tir et passe : valeur perçue (08d)
+        if appetite and is_risky_option(holder, option, goal):
+            seen_value += appetite
         if option.kind == "shot":
             seen_value -= margin  # frappe de loin : nettement meilleure ou rien (ticket v2-realisme/18m)
         perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point))

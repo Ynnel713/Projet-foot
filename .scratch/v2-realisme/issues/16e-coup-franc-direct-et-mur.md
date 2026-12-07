@@ -6,7 +6,7 @@
 
 **What to build:** Sur un coup franc à portée, un mur de N joueurs (selon la distance) à 9,15 m, le gardien sur le côté opposé ; le tireur (meilleur Free Kick Taking) frappe par-dessus ou à côté du mur, avec effet ; résolution physique du tir (05a, 05b).
 
-**Attributs :** Free Kick Taking
+**Attributs :** Free Kick Taking (spécialité, exécution) ; Composure dans le tir existant ; tirer ou centrer : contexte « cible du coup de pied arrêté » (Vision 0,6 ; Decisions 0,4, `16d`) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Free Kick Taking ».
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/02b` : coup franc direct.
 

@@ -74,7 +74,8 @@ TRANSITION = {
     # Vision : premier contexte « lecture du pressing » au ticket v2-collectif/15b1 ; Decisions et Anticipation en
     # sont sortis au ticket v2-attributs-contextes/04a (second contexte : « choix défensif »)
     "Positioning": ("17/11/2026", "v2-attributs-contextes/04b"),
-    "Flair": ("17/11/2026", "v2-attributs-contextes/05"),
+    # Flair : premier contexte « goût du risque » au ticket v2-attributs-contextes/05 (lot L14) ; le second au ticket 08
+    "Flair": ("17/11/2026", _REST),
     "Balance": ("17/11/2026", "v2-attributs-contextes/06"),
     "Vision": ("17/11/2026", _REST),
     # gardien : Reflexes (réaction) et One on Ones (portée en face-à-face) lus seuls sur l'arrêt depuis le ticket

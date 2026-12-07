@@ -6,7 +6,7 @@
 
 **What to build:** Près de la surface adverse, un joueur à Long Throws élevé peut lancer long dans la surface ; distance et précision selon Long Throws ; ballon aérien disputé (15a).
 
-**Attributs :** Long Throws
+**Attributs :** Long Throws (spécialité, exécution) ; Strength lue seule pour la distance (capacité physique, R5) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Long Throws ».
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/02b` : touches longues.
 

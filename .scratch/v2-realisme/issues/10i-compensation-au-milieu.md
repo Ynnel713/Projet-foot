@@ -6,7 +6,7 @@
 
 **What to build:** Étendre la détection de trou à la place du milieu récupérateur (10d) : un trou au milieu est comblé par un relayeur ou, à défaut, un défenseur central si un autre central couvre ; même mécanique que le ticket 09 (temps d'arrivée, Teamwork, un tirage par trou).
 
-**Attributs :** Teamwork (rayon existant : accepter de quitter sa place)
+**Attributs :** contexte proposé « compenser » (décision) : Teamwork 0,6 ; Positioning 0,4 (accepter de quitter sa place, puis savoir où aller) (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Teamwork (rayon existant : accepter de quitter sa place) ».
 
 **Lien avec l'existant :** complète `v2-collectif/09` (livré, non modifié).
 

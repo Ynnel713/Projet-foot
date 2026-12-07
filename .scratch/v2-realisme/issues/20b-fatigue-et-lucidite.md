@@ -6,7 +6,7 @@
 
 **What to build:** Quand la réserve baisse, le délai de réaction s'allonge et l'erreur de perception du meilleur choix grandit, selon une pente continue, sans seuil. Concentration amortit cet effet (règle R3 de la carte : un modulateur n'agit que dans sa condition, ici la fatigue). Effet sur l'erreur et le délai, jamais sur l'option envisagée.
 
-**Attributs :** Concentration (vigilance dans la durée).
+**Attributs :** Concentration : modulateur commun (R3) de la lucidité, appliqué une fois par la façade au contrôle, au marquage et à la ligne du hors-jeu ; pas un contexte du registre (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Concentration (vigilance dans la durée). ».
 
 **Lien avec l'existant :** `v2-collectif/21` garde le score, la minute et les trous de vigilance après un but ; la partie « la fatigue modifie les choix » de 21 est reprise ici.
 

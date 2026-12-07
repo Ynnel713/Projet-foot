@@ -6,7 +6,7 @@
 
 **What to build:** passe de la tête vers un coéquipier : dosage et direction avec la physique du `15c2` (remise en retrait, déviation dans la course, prolongation) ; réussite mesurée.
 
-**Attributs :** contexte « remise de la tête » (Heading, Passing ; poids à proposer).
+**Attributs :** contexte « remise de la tête » (exécution) : Heading 0,6 ; Passing 0,4 (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « contexte « remise de la tête » (Heading, Passing ; poids à proposer). ».
 
 **Blocked by:** `15c2`. **Bloque :** `15f`. → lots : `L58`
 

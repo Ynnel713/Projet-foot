@@ -87,9 +87,18 @@ CHOIX_DEFENSIF = Contexte("choix défensif", DECISION, (("Decisions", 0.7), ("An
 LIRE_LE_GESTE = Contexte("lire le geste du porteur", PERCEPTION, (("Anticipation", 0.6), ("Decisions", 0.4)),
                          "v2-realisme/04r", "duel.take_on_vulnerability")
 
+# Goût du risque (ticket v2-attributs-contextes/05, lot L14) : le porteur surestime les options risquées à fort gain
+# (contournement, crochet, frappe de loin, passe qui fait gagner 15 m vers le but) s'il aime tenter l'inattendu (Flair),
+# un peu plus s'il a le pied pour l'oser (Technique) ; temps de la décision, distinct de l'erreur de perception
+# (Decisions) et de la réussite du geste (`decision.risk_appetite`). Poids proposés le 07/12/2026, validés par délégation
+# du propriétaire ; source : non trouvé.
+GOUT_DU_RISQUE = Contexte("goût du risque", DECISION, (("Flair", 0.8), ("Technique", 0.2)),
+                          "v2-attributs-contextes/05", "decision.risk_appetite")
+
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
-                                                  REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF, LIRE_LE_GESTE)})
+                                                  REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF, LIRE_LE_GESTE,
+                                                  GOUT_DU_RISQUE)})
 
 
 def contextual_rating(player, contexte: Contexte | str) -> float:

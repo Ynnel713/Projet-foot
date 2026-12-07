@@ -6,7 +6,7 @@
 
 **What to build:** Le tireur (meilleur Corners de l'équipe) choisit la zone visée et le type de ballon (rentrant, sortant, court) ; Corners règle la précision ; trajectoire avec hauteur (`v2-hauteur-ballon/02a`) et effet (14b).
 
-**Attributs :** Corners
+**Attributs :** Corners (spécialité, exécution) ; choix de la cible : contexte proposé « cible du coup de pied arrêté » (décision) : Vision 0,6 ; Decisions 0,4, partagé avec le `16e` (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « Corners ».
 
 **Lien avec l'existant :** découpe (validée le 05/11/2026) de `v2-attributs-restants/02b` : exécution.
 

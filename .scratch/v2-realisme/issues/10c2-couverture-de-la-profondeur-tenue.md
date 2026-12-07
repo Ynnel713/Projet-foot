@@ -14,7 +14,7 @@
 2. Mesurer `MatchTrace.depth_covers` : nombre de changements par match et durée médiane d'un épisode. Sous environ 1 s, ajouter une hystérésis (maintien minimal, ou changement de couvreur seulement au-delà d'un écart de largeur), à proposer au propriétaire.
 3. Recalibrer `DEPTH_DROP_M` face à la tolérance du Teamwork, ou assouplir la condition « personne au-delà de la ligne » : reculer seulement jusqu'au niveau de l'attaquant le plus avancé. Valeurs à proposer au propriétaire, mesure du hors-jeu obligatoire.
 
-**Attributs :** aucun
+**Attributs :** contexte proposé « lire la profondeur » (perception) : Anticipation 0,5 ; Positioning 0,5 (proposé au lot `v2-attributs-contextes/L14`, 07/12/2026 ; poids à valider à l'ouverture du ticket, règle anti double comptage de `docs/CARTE_ATTRIBUTS_V2.md`). Ligne précédente : « aucun ».
 
 **Blocked by:** 10c (Couverture de la profondeur derrière la ligne).
 

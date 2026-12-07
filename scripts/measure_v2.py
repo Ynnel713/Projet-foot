@@ -37,7 +37,9 @@ from v2engine.duel import CARELESS, EXCESSIVE, RECKLESS, attempt_tackle_probabil
 from v2engine.duel_aerien import BASCULE, BEHIND, SIDE
 from v2engine.flux import DUEL
 from v2engine.shooting import NEUTRAL_ATTRIBUTES
-from v2engine.trace import CONTROLE_RATE, PASSE, PERTE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR
+from v2engine.trace import (CONTOURNEMENT, CONTROLE_RATE, CROCHET, PASSE, PERTE, TETE_AMORTI, TETE_DEGAGEMENT,
+                            TETE_REMISE, TETE_TIR)
+from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.cerveau import HORS_JEU
 from ligue1sim.lineup import pick_best_formation
 
@@ -306,10 +308,14 @@ def profile_tally(trace, high_team: str) -> dict[str, dict[str, float]]:
                 theirs["tacles gagnés"] += 1
             elif e.detail == "conduite":
                 mine["pertes en conduite"] += 1
+        elif e.kind in (CONTOURNEMENT, CROCHET):  # gestes du duel tentés (lot v2-attributs-contextes/L14, Flair)
+            mine["gestes du duel"] += 1
     for shot in trace.shots:
         if shot.team in level:
             row = out[level[shot.team]]
             row["tirs"] += 1
+            x, y = getattr(shot, "x", None), getattr(shot, "y", None)  # frappes de loin (lot L14)
+            row["tirs hors surface"] += x is not None and not in_penalty_area(shot.team, Vec2(x, y))
             row["buts (tirs)"] += shot.outcome == "but"
             row["qualité des tirs (somme)"] += shot.quality
     for foul in trace.fouls:
@@ -330,6 +336,8 @@ def profile_tally(trace, high_team: str) -> dict[str, dict[str, float]]:
             "pertes en conduite": c["pertes en conduite"],
             "interceptions": c["interceptions"],
             "tirs": c["tirs"],
+            "tirs hors surface": c["tirs hors surface"],
+            "gestes du duel": c["gestes du duel"],
             "buts sur tir": c["buts (tirs)"],
             "buts moins qualité des tirs": c["buts (tirs)"] - c["qualité des tirs (somme)"],
             "fautes": c["fautes"],
