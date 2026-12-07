@@ -33,7 +33,9 @@ def _scene(note: int = 55, pressers: bool = True, b_x: float = 16.0) -> tuple[Pl
     holder = _player("DC", x=12.0, y=34.0, attributes=reading)
     mates = [_player("B", poste="LB", x=b_x, y=20.0), _player("C", poste="MC", x=26.0, y=22.0),
              _player("DCd", x=14.0, y=54.0)]
-    front = [_player("A0", "away", "BU", 18.0, 28.0), _player("A1", "away", "BU", 18.0, 42.0),
+    # A0 à 5,6 m de la ligne vers B (19, 30 ; 18, 28 jusqu'au lot v2-realisme/L38b : à 4,1 m, sa coupe remesurée passe
+    # de 0,03 à 0,06 et la passe vers B tombait sous la conduite, la scène ne mesurait plus la lecture du troisième homme)
+    front = [_player("A0", "away", "BU", 19.0, 30.0), _player("A1", "away", "BU", 18.0, 42.0),
              _player("A2", "away", "MOC", 21.0, 34.0)] if pressers else \
         [_player("A0", "away", "BU", 40.0, 28.0), _player("A1", "away", "BU", 40.0, 42.0),
          _player("A2", "away", "MOC", 42.0, 34.0)]

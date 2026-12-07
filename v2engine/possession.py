@@ -107,17 +107,28 @@ _NEAR_PASSER_M = 3.0
 # 03/12/2026) : remesurée sur 100 matchs (120 706 passes au sol, part des adversaires premiers au contact par tranche,
 # `.scratch/v2-realisme/mesures/47-avant-releve.txt`) ; la tranche unique de 1 à 6 m (0,02) sous-estimait l'adversaire
 # à 1-1,5 m de la ligne (0,07 mesuré) et surestimait celui à 2 m et plus (0,004).
-_CUT_NEAR_PASSER = ((0.5, 0.72), (1.0, 0.23), (1.5, 0.07), (2.0, 0.03), (6.0, 0.005))  # (écart max en m, chance de coupe)
-_CUT_ON_PATH = ((1.0, 0.43), (2.0, 0.25), (3.0, 0.12), (4.0, 0.07), (5.0, 0.03), (6.0, 0.02))
-# passe précise : adversaires qui croisent la trajectoire sans y être au départ (0,05 au 18g, 0,01 au 18i, validé le
-# 12/11/2026 : mesurée 0,007 à 0,009 sur 50 matchs ; l'ancien terme comptait surtout le ballon passé à côté du receveur ;
-# 0,014 au 18j, gardée)
-UNFORESEEN_CUT = 0.01
-# passe imprécise (hors de la zone du receveur) non perdue, hors coupe de la table, selon la longueur de la passe ;
-# mesurée sur l'ancien modèle (passe ratée de 25 à 50 % de sa longueur), provisoire jusqu'au lot v2-realisme/L38b (ticket
-# v2-realisme/18h : 50 matchs, sortie ou coup de sifflet pour l'adversaire compté perdu ; remesurée au 18i avec la portée
-# du receveur, 0,78 / 0,64 -> 0,85 / 0,68, validé le 12/11/2026 ; au 18j avec la portée du lecteur, 0,85 / 0,69)
-_MISS_NOT_LOST = ((10.0, 0.85), (math.inf, 0.69))  # (longueur max en m, part non perdue)
+# Remesure du lot v2-realisme/L38b (07/12/2026, PC, constantes retenues par délégation du propriétaire du 03/12/2026) sur
+# la loi d'écart continue du L38a : sonde de 100 matchs (129 349 passes au sol, `.scratch/v2-realisme/mesures/L38b-*`),
+# ajustement par maximum de vraisemblance sur l'issue de la passe (la méthode du 18j, part des cas où l'adversaire de la
+# tranche touche le premier, supposait les adversaires indépendants : chance évaluée trop basse avec trois adversaires ou
+# plus, trop haute avec un seul ; avec elle, 4 tranches de chance sur 7 hors de l'intervalle de confiance, 0 ainsi).
+_CUT_NEAR_PASSER = ((0.5, 0.77), (1.0, 0.24), (1.5, 0.077), (2.0, 0.028), (6.0, 0.004))  # (écart max en m, chance de coupe)
+_CUT_ON_PATH = ((1.0, 0.42), (2.0, 0.28), (3.0, 0.16), (4.0, 0.088), (5.0, 0.060), (6.0, 0.038))
+# Près du receveur (L38b) : adversaire au-delà du receveur (dans son dos, sur l'axe de la passe prolongé), à moins de 1 m
+# ou de 2 m de lui ; compté nul jusque-là (le marquage, retiré de l'écart au L38a, agit par la coupe physique).
+_CUT_NEAR_RECEIVER = ((1.0, 0.048), (2.0, 0.031))  # (distance max au receveur en m, chance de coupe)
+# Ombre (L38b) : un seul adversaire touche le ballon le premier ; le k-ième (par chance de coupe décroissante, k = 0 pour
+# le premier) pèse `CUT_SHADOW ** k` dans le produit des (1 - coupe). Essayé 1,0 / 0,9 / 0,8 / 0,7 : 0,8 ajuste le mieux.
+CUT_SHADOW = 0.8
+# passe précise : adversaires qui croisent la trajectoire sans y être au départ (0,05 au 18g, 0,01 du 18i au L38a ;
+# 0,0085 ajustée au L38b)
+UNFORESEEN_CUT = 0.0085
+# passe imprécise (hors de la zone du receveur) non perdue, hors coupe de la table, selon la longueur de la passe
+# (tickets 18h, 18i, 18j : 0,85 / 0,69 sur l'ancien modèle) ; L38b : 0,69 / 0,92 sur la loi continue (une passe courte
+# ratée est plus souvent perdue : l'adversaire est près). Indexée sur l'écart hors zone attendu (écart-type en travers
+# rapporté à la zone) : moins bon ajustement, la longueur est gardée ; selon l'écart tiré au-delà de la zone, la part
+# non perdue baisse peu (0,85 sous 0,5 m, 0,77 au-delà de 4 m, de 10 à 25 m).
+_MISS_NOT_LOST = ((10.0, 0.69), (math.inf, 0.92))  # (longueur max en m, part non perdue)
 # Talonnade (ticket v2-realisme/07e, constantes recommandées et validées par délégation du propriétaire, 13/11/2026) :
 # passe courte vers un coéquipier dans le dos, sans se retourner. Geste difficile : Technique remplace Passing dans la
 # loi de précision (docs/CARTE_ATTRIBUTS_V2.md : Technique = gestes difficiles), son écart est élargi de
@@ -126,8 +137,8 @@ _MISS_NOT_LOST = ((10.0, 0.85), (math.inf, 0.69))  # (longueur max en m, part no
 BACKHEEL_MAX_M = 10.0
 # Passe de première (ticket v2-collectif/31a, valeurs proposées et validées par le propriétaire le 13/11/2026) : sans
 # contrôle, la chance que la passe parte juste est multipliée par une précision du geste selon Technique (0,85 à 11,
-# 0,93 à 55, 0,98 à 99 ; chiffre réel non trouvé). La pression gêne déjà toute passe (`pass_difficulty`) : rien de plus
-# ici. La difficulté selon l'arrivée du ballon (fort, de côté, de dos) est au ticket 36a.
+# 0,93 à 55, 0,98 à 99 ; chiffre réel non trouvé). La pression élargit déjà l'écart de toute passe
+# (`pass_error_sigmas`) : rien de plus ici. La difficulté selon l'arrivée du ballon (fort, de côté, de dos) est au ticket 36a.
 _ONE_TOUCH_PRECISION_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.85), (55.0, 0.93), (99.0, 0.98))
 
 
@@ -153,7 +164,8 @@ def dosage_quality(passer: PlayerState, cross: bool = False) -> float:
 
 
 def _cut_chance(start: Vec2, end: Vec2, opponent: PlayerState) -> float:
-    """Chance (table du 18g) que `opponent` touche le premier une passe de `start` vers `end`."""
+    """Chance (table du 18g, remesurée au L38b) que `opponent` touche le premier une passe de `start` vers `end` : près du
+    passeur, sur le trajet, ou au-delà du receveur, près de lui (L38b)."""
     # en flottants, sans `Vec2` intermédiaires (ticket acceleration-v2/01b : 570 000 appels par quart d'heure) : mêmes
     # opérations, dans le même ordre, que `end - start`, `path * (1 / length)`, `start + direction * along`
     sx, sy = start.x, start.y
@@ -165,7 +177,10 @@ def _cut_chance(start: Vec2, end: Vec2, opponent: PlayerState) -> float:
     dx, dy = px * inverse, py * inverse
     ox, oy = opponent.position.x, opponent.position.y
     along = (ox - sx) * dx + (oy - sy) * dy
-    if not 0.0 < along < length:
+    if along >= length:  # au-delà du receveur : près de lui seulement (lot L38b)
+        behind = math.hypot(ox - end.x, oy - end.y)
+        return next((chance for limit, chance in _CUT_NEAR_RECEIVER if behind < limit), 0.0)
+    if along <= 0.0:
         return 0.0
     gap = math.hypot(ox - (sx + dx * along), oy - (sy + dy * along))
     table = _CUT_NEAR_PASSER if along <= _NEAR_PASSER_M else _CUT_ON_PATH
@@ -287,7 +302,8 @@ def pass_success_probability(passer: PlayerState, receiver: PlayerState, opponen
     """Chance que la passe ne soit pas perdue (tickets v2-realisme/18g et 18h) : aucun adversaire ne touche le ballon le
     premier, et le ballon ne sort pas (ni n'est sifflé) avec remise pour l'adversaire ; même risque que celui que la passe
     court en jeu. C'est le sens que lui donne la décision (`decision.option_value` :
-    garder, sinon perdre le ballon), comme le risque de perte de la conduite (04a). Coupe par adversaire : table du 18g ;
+    garder, sinon perdre le ballon), comme le risque de perte de la conduite (04a). Coupe par adversaire : table du 18g
+    (remesurée au L38b), les adversaires après le premier atténués par `CUT_SHADOW` ;
     précise, `UNFORESEEN_CUT` en plus ; imprécise, `_MISS_NOT_LOST` selon la longueur. Le contrôle du receveur n'y entre
     pas : raté, le ballon reste libre près de lui, ce n'est pas une perte. `lofted` : passe longue en l'air (ticket
     v2-collectif/15a), que personne ne touche en vol : ni coupe ni coupe imprévue, seule la précision compte ; la
@@ -298,8 +314,13 @@ def pass_success_probability(passer: PlayerState, receiver: PlayerState, opponen
         accurate = pass_accuracy_probability(passer, receiver, opponents, lofted=True, cross=cross)
         return accurate + (1.0 - accurate) * not_lost
     keep = 1.0
-    for opponent in opponents:
-        keep *= 1.0 - _cut_chance(passer.position, receiver.position, opponent)
+    cuts = [c for c in (_cut_chance(passer.position, receiver.position, o) for o in opponents) if c > 0.0]
+    if cuts:
+        cuts.sort(reverse=True)
+        weight = 1.0
+        for cut in cuts:  # ombre (lot L38b) : un seul adversaire touche le premier
+            keep *= (1.0 - cut) ** weight
+            weight *= CUT_SHADOW
     accurate = pass_accuracy_probability(passer, receiver, opponents, backheel, one_touch)
     return keep * (accurate * (1.0 - UNFORESEEN_CUT) + (1.0 - accurate) * not_lost)
 

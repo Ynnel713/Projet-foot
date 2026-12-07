@@ -108,7 +108,10 @@ def _reference_cut_chance(start: Vec2, end: Vec2, opponent) -> float:
     direction = path * (1.0 / length)
     rel = opponent.position - start
     along = rel.x * direction.x + rel.y * direction.y
-    if not 0.0 < along < length:
+    if along >= length:  # au-delà du receveur, près de lui (lot v2-realisme/L38b)
+        behind = opponent.position.distance_to(end)
+        return next((chance for limit, chance in possession._CUT_NEAR_RECEIVER if behind < limit), 0.0)
+    if along <= 0.0:
         return 0.0
     gap = opponent.position.distance_to(start + direction * along)
     table = possession._CUT_NEAR_PASSER if along <= possession._NEAR_PASSER_M else possession._CUT_ON_PATH
