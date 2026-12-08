@@ -60,3 +60,41 @@ def test_keeper_coming_out_leaves_a_single_field_chaser() -> None:
                                         scene.transition) for p in scene.players}
     assert intentions["G"].action == "aller au ballon"
     assert [n for n in ("D1", "D2") if intentions[n].role == cerveau.BALLON_LIBRE] == ["D1"]
+
+
+# --- chasseur désigné stable (ticket v2-realisme/11l, lot L22) ---
+
+def test_chaser_is_the_first_to_arrive_not_the_nearest() -> None:
+    """Le plus rapide, un peu plus loin, arrive avant : c'est lui le chasseur (temps d'arrivée, pas distance)."""
+    from v2engine.defense import arrival_time_s
+
+    ball = _loose(Vec2(50.0, 34.0))
+    slow = player("L", "home", 53.0, 34.0, pace=20, acceleration=20)
+    fast = player("V", "home", 54.0, 34.0, pace=95, acceleration=95)
+    assert arrival_time_s(fast, ball.position) < arrival_time_s(slow, ball.position)
+    assert cerveau.designate_chasers(ball, [slow, fast]) == {"home": "V"}
+    assert cerveau.nearest_field_player(fast, ball, [slow, fast])  # hors du match (sans désignation) : même choix
+
+
+def test_incumbent_chaser_is_kept_within_the_margin_and_replaced_beyond() -> None:
+    from v2engine.defense import arrival_time_s
+
+    ball = _loose(Vec2(50.0, 34.0))
+    ball.chasers = {"home": "A"}
+    a = player("A", "home", 54.0, 34.0)
+    near = player("B", "home", 53.5, 34.0)  # un peu plus près : moins de 0,3 s d'avance
+    assert 0.0 < arrival_time_s(a, ball.position) - arrival_time_s(near, ball.position) < cerveau.CHASER_HOLD_MARGIN_S
+    assert cerveau.designate_chasers(ball, [a, near]) == {"home": "A"}
+    ball.chasers = {"home": "A"}
+    assert cerveau.nearest_field_player(a, ball, [a, near]) and not cerveau.nearest_field_player(near, ball, [a, near])
+    clear = player("B", "home", 51.0, 34.0)  # nettement avant lui : il prend la place
+    assert arrival_time_s(a, ball.position) - arrival_time_s(clear, ball.position) > cerveau.CHASER_HOLD_MARGIN_S
+    assert cerveau.designate_chasers(ball, [a, clear]) == {"home": "B"}
+
+
+def test_designation_excludes_the_keeper_and_is_empty_when_the_ball_is_held() -> None:
+    ball = _loose(Vec2(10.0, 34.0))
+    keeper, defender = player("G", "home", 9.0, 34.0, "GK"), player("D", "home", 20.0, 34.0, "DC")
+    assert cerveau.designate_chasers(ball, [keeper, defender]) == {"home": "D"}
+    ball.holder = "D"
+    assert cerveau.designate_chasers(ball, [keeper, defender]) == {}

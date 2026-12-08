@@ -33,7 +33,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L19`](../.scratch/v2-realisme/issues/L19-crochet-et-tacle-glisse.md) | Crochet et tacle glissé | `R/04h`, `R/04j` | 3 h 40 | `L18` (livré (07/12/2026), validé expert + QC (réserves A1, A2 acceptées) : crochet, 10,3 par équipe et par match, 69 % réussis ; glissé, 3,6 par match, 7,9 % des tacles, 67 % en faute ; critères chiffrés non tenus, gardés tels quels par le propriétaire, recalage au `L76` et au `L80`) |
 | [`L20`](../.scratch/v2-realisme/issues/L20-marquage-dos-au-but-et-cadrage-en-un-contre-un.md) | Marquage dos au but et cadrage en un contre un | `R/10l`, `R/10o` | 3 h 45 | `L18` |
 | [`L21`](../.scratch/v2-realisme/issues/L21-protection-du-ballon-et-pression-cumulee.md) | Protection du ballon et pression cumulée | `R/04i`, `R/04p` | 3 h 35 | `L17`, `L20` |
-| [`L22`](../.scratch/v2-realisme/issues/L22-chasseur-de-ballon-libre-et-tacle-gagne.md) | Chasseur de ballon libre et tacle gagné | `R/11l`, `R/11u` | 3 h | `L19` |
+| [`L22`](../.scratch/v2-realisme/issues/L22-chasseur-de-ballon-libre-et-tacle-gagne.md) | Chasseur de ballon libre et tacle gagné (livré le 08/12/2026, validé expert + QC) | `R/11l`, `R/11u` | 3 h | `L19` |
 | [`L23`](../.scratch/v2-realisme/issues/L23-ballon-dispute-au-sol-et-plafond-d-engagement.md) | Ballon disputé au sol et plafond d'engagement | `R/11t`, `R/28b` | 4 h 05 | `L22` |
 | [`L24`](../.scratch/v2-realisme/issues/L24-se-retourner-au-contact-et-jeu-dos-au-but.md) | Se retourner au contact et jeu dos au but | `R/04o`, `R/04s` | 4 h | `L18`, `L20`, `L21`, `L22` |
 | [`L25`](../.scratch/v2-realisme/issues/L25-feinte-et-changement-de-rythme.md) | Feinte et changement de rythme | `R/04k`, `R/04l` | 4 h | `L18`, `L19` |

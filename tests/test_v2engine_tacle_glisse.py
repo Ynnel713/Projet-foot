@@ -12,7 +12,7 @@ from v2engine.duel import (SLIDE_DOWN_S, SLIDE_FOUL_FACTOR, SLIDE_RADIUS_M, TACK
 from v2engine.flux import seed_streams
 from v2engine.geometry import Vec2
 from v2engine.match import TACKLE_RADIUS_M, _step_ball, _step_player
-from v2engine.trace import TACLE_GLISSE, EventLog
+from v2engine.trace import TACLE_CONTRE, TACLE_GLISSE, EventLog
 
 
 def _chase(gap: float, holder_v: float = 6.0, defender_v: float = 5.0, tackling: int = 60, aggression: int = 60):
@@ -72,8 +72,11 @@ def test_slide_is_attempted_traced_and_a_missed_one_leaves_him_down() -> None:
     assert details <= {"gagné", "raté", "faute"} and "raté" in details
     for event, ball in events:
         assert event.other == "Défenseur" and event.player == "Porteur"
-        if event.detail == "gagné":
+        if event.detail == "gagné" and ball.holder is not None:  # possession propre
             assert ball.holder == "Défenseur"
+        elif event.detail == "gagné":  # ballon contré (ticket v2-realisme/11u) : libre, le glisseur au sol
+            assert any(e.kind == TACLE_CONTRE for e in ball.log.events)
+            assert ball.down_until_s["Défenseur"] == 10.0 + SLIDE_DOWN_S
         else:
             assert ball.down_until_s["Défenseur"] == 10.0 + SLIDE_DOWN_S
             assert ball.unsettled_until_s["Défenseur"] >= 10.0 + SLIDE_DOWN_S

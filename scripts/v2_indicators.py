@@ -40,7 +40,7 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
 from v2engine.match import PASSE_EN_PROFONDEUR, PASSE_EN_RETRAIT, RELANCE_LONGUE
-from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, HORS_JEU, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
+from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_CONTRE, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, HORS_JEU, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
 from scripts.v2_chain import ERREUR, RECUPERATION, goal_origin, goals as goal_events
 from scripts.v2_tranches import MinuteProfile
@@ -647,6 +647,44 @@ def take_on_follow_up(events, take_on) -> str:
     return "gardé"
 
 
+TACKLE_FOLLOW_UP_S = 3.0  # possession relevée 3 s après un tacle gagné (ticket v2-realisme/11u, lot L22)
+
+
+def team_holding_after(events, start, horizon_s: float = TACKLE_FOLLOW_UP_S,
+                       holders: list[tuple[float, str | None]] | None = None) -> str | None:
+    """Équipe en possession `horizon_s` après l'événement `start` (ticket 11u). Avec `holders` (changements de porteur
+    relevés à chaque pas : (instant en s, équipe du porteur ou None), réserve A3 de l'expert) : l'équipe du porteur à
+    cet instant ; ballon libre à cet instant : la dernière équipe qui l'a tenu depuis l'événement ; `None` sinon. Sans
+    `holders` : celle que dit le dernier événement qui tranche avant (perte : l'adversaire de celui qui perd ; passe,
+    tir, remise... : son équipe) ; `None` si aucun ne tranche ou qu'une autre chaîne s'ouvre avant."""
+    if holders is not None:
+        start_s, end_s = start.minute * 60.0, start.minute * 60.0 + horizon_s
+        since = [team for at, team in holders if start_s <= at <= end_s]
+        at_end = next((team for at, team in reversed(holders) if at <= end_s), None)
+        return at_end if at_end is not None else next((t for t in reversed(since) if t is not None), None)
+    holding = {"home": "away", "away": "home"}[start.team] if start.kind == PERTE else None
+    for later in events[start.id + 1:]:
+        if (later.minute - start.minute) * 60.0 > horizon_s or later.cause is None:
+            break
+        if later.kind == PERTE:
+            holding = {"home": "away", "away": "home"}[later.team]
+        elif later.kind in _HELD_BY:
+            holding = later.team
+    return holding
+
+
+def deflected_tackle_next(events, start) -> str:
+    """Suite immédiate d'un tacle contré (ticket 11u) : « sortie (<remise>) » si le ballon sort, sinon « repris »."""
+    for later in events[start.id + 1:]:
+        if later.cause is None:
+            return "fin de chaîne"
+        if later.kind == REMISE:
+            return f"sortie ({later.detail})"
+        if later.kind == PERTE or later.kind in _HELD_BY:
+            return "repris"
+    return "fin de chaîne"
+
+
 class Collector:
     """Accumule les indicateurs d'un ou plusieurs matchs. Brancher `on_tick` sur `simulate_match(observer=...)`
     et les `on_*` sur les fonctions du moteur (voir `scripts/measure_v2.py`). Appeler `end_match()` après
@@ -664,6 +702,7 @@ class Collector:
 
     def _reset_match(self) -> None:
         self.goals: Counter = Counter()
+        self.holders: list[tuple[float, str | None]] = []  # changements de porteur (instant, équipe) (ticket 11u, A3)
         # tacle en dernier recours (ticket v2-realisme/11h) : contexte du dernier tirage, renoncements par équipe du porteur
         self.tackle_ctx: tuple[PlayerState, PlayerState, bool, bool, float] | None = None
         self.renounced_pair: dict[tuple[str, str], float] = {}  # (tacleur, porteur) -> dernier renoncement (s)
@@ -1552,6 +1591,16 @@ class Collector:
                     if issue is not None:
                         self.count[f"{key} : tranchées"] += 1
                         self.count[f"{key} : {issue}"] += 1
+            if (event.kind == PERTE and event.detail == "tacle") or event.kind == TACLE_CONTRE:  # ticket 11u, lot L22
+                issue = "propre" if event.kind == PERTE else "contré"
+                tackler_team = {"home": "away", "away": "home"}[event.team]
+                held = team_holding_after(events, event, holders=self.holders)
+                for key in ("tacles gagnés", f"tacles gagnés : {issue}"):
+                    self.count[key] += 1
+                    self.count[f"{key} : équipe du tacleur en possession à 3 s"] += held == tackler_team
+                if event.kind == TACLE_CONTRE:
+                    self.count[f"tacles contrés : {event.detail}"] += 1
+                    self.count[f"tacles contrés, suite : {deflected_tackle_next(events, event)}"] += 1
             if event.kind == PERTE and event.detail == "rotation":  # ticket v2-realisme/07e
                 self.count["rotation : ballons perdus en se retournant"] += 1
             if event.kind == PERTE and event.seen is not None:  # perte au contact : voyait-il l'adversaire ? (08f)
@@ -1928,6 +1977,9 @@ class Collector:
         self.players = players
         self.team_of = {p.name: p.team for p in players}
         self._carry_profile(ball, by_name)  # lot v2-realisme/L17 (reprise A2 du 04d)
+        holding = self.team_of.get(ball.holder) if ball.holder is not None else None
+        if not self.holders or self.holders[-1][1] != holding:  # possession à 3 s d'un tacle gagné (11u, réserve A3)
+            self.holders.append((now_s, holding))
         z = getattr(ball, "z", 0.0)  # hauteur du ballon (v2-hauteur-ballon/02a1)
         self.count["hauteur : ticks"] += 1
         self.count["hauteur : ticks z négatif"] += z < 0.0

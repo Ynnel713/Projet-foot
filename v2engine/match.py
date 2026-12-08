@@ -19,7 +19,8 @@ from ligue1sim.pitch_geometry import GOAL_HEIGHT_M, GOAL_WIDTH_M
 
 from v2engine.condition import effective_rating, intrinsic_rating
 from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTRE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, FAUTE, HORS_JEU, PASSE, PERTE,
-                            REMISE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE, EventLog)
+                            REMISE, TACLE_CONTRE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE,
+                            EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
 from v2engine.anticipation import pass_readers, reaction_delay_s
 from v2engine.ball_state import BallState, ShotFlight
@@ -34,14 +35,14 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
                            best_placed_tackler, beaten_direction, hook_succeeds, slide_candidates, SLIDE_ATTEMPT_FACTOR,
                            SLIDE_DOWN_S, SLIDE_RADIUS_M, take_on_side, take_on_succeeds,
-                           TAKE_ON_BEATEN_S)
+                           TAKE_ON_BEATEN_S, tackle_deflection)
 from v2engine.flux import ARBITRAGE, DUEL, LECTURE, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
 from v2engine.attaque_surface import BoxAttacker, reception_spots, select_box_attackers, select_box_guard
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, max_speed_mps, step
-from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, nearest_field_player,
-                              think)
+from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, designate_chasers,
+                              nearest_field_player, think)
 from v2engine.perception_memory import MemoryReading, PerceptionMemory
 from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
@@ -1040,6 +1041,24 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                     ball.down_until_s[challenger.name] = now_s + SLIDE_DOWN_S
                     ball.unsettled_until_s[challenger.name] = max(ball.unsettled_until_s.get(challenger.name, 0.0),
                                                                   now_s + SLIDE_DOWN_S)
+            if result.won and not getattr(result, "clean", True):  # ballon contré, libre (ticket v2-realisme/11u, lot L22)
+                _log(ball, now_s, TACLE_CONTRE, holder.team, holder.name, "glissé" if sliding else "debout",
+                     challenger.name)
+                # ballon en conduite : la vitesse de sa touche en cours, sinon celle du porteur (`ball.velocity` d'un
+                # ballon tenu est nulle ; réserve A2 de l'expert)
+                carried = conduite.ball_velocity(ball.touch, now_s) if ball.touch is not None else holder.velocity
+                ball.velocity = tackle_deflection(challenger, ball.position, carried, DUEL)
+                ball.holder, ball.touch, ball.dribble, ball.pending = None, None, None, None
+                ball.last_toucher, ball.released_by, ball.receiver, ball.readers = challenger.name, None, None, {}
+                ball.receiving = False
+                ball.control_ban_until_s[challenger.name] = now_s + MISS_RETRY_S  # il l'a touché, pas maîtrisé
+                if sliding:  # au sol après son glissé, comme après un glissé raté (04j)
+                    ball.down_until_s[challenger.name] = now_s + SLIDE_DOWN_S
+                    ball.unsettled_until_s[challenger.name] = max(ball.unsettled_until_s.get(challenger.name, 0.0),
+                                                                  now_s + SLIDE_DOWN_S)
+                _clear_offside(ball)  # joué par un défenseur : la passe signalée est terminée
+                _unsettle(holder, ball, now_s)  # tacle subi (12c) : il dispute le ballon libre après son délai
+                return None
             if result.won:
                 _log(ball, now_s, PERTE, holder.team, holder.name, "tacle", challenger.name,
                      seen=_seen_by(memory, holder, challenger, now_s))
@@ -2168,6 +2187,7 @@ def simulate_match(
         ball.box_attack = select_box_attackers(ball, players, i * tick_seconds)
         _record_box_attack(ball.box_attack, minute, last_box, trace.box_attacks)
         ball.box_guard = select_box_guard(ball, players, i * tick_seconds)  # garde derrière le ballon (ticket 31e)
+        ball.chasers = designate_chasers(ball, players)  # chasseur du ballon libre, stable (ticket v2-realisme/11l)
         played = played_minute(minute, trace.second_half_start_minute, half_tick * tick_seconds / 60.0)
         players = [_step_player(p, ball, tick_seconds, minute, players, runs, intentions, situations, bloc, defense,
                                 transition, played_minute=played, scanning=p.name in scanning) for p in players]
