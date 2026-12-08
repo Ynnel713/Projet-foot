@@ -86,6 +86,8 @@ class DecisionRecord:
     lofted: bool = False
     best_short_value: float | None = None
     best_long_value: float | None = None
+    # diagnostic du joueur libre (lot v2-realisme/L42a) : `joueur_libre.FreePlayerAudit`, mesure seule
+    free_player: object | None = None
 
 
 @dataclass(frozen=True)

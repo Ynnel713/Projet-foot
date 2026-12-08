@@ -30,7 +30,7 @@ from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 
 from scripts.graines_validation import check_series
-from scripts.measure_v2 import TICK_S, report, run
+from scripts.measure_v2 import HIGH, LOW, TICK_S, report, run
 from scripts.v2_indicators import Collector
 
 Z_95 = 1.96
@@ -128,11 +128,13 @@ def neutralised(names: Sequence[str]) -> Iterator[None]:
             restore()
 
 
-def _one_match(args: tuple[int, str | None, float, float, bool, bool, tuple[str, ...]]) -> dict:
-    """Un match (indice `i`, donc sa graine) dans un processus : ses compteurs bruts et ses indicateurs."""
-    i, profile, duration, tick_s, plans, validation, neutral = args
+def _one_match(args: tuple) -> dict:
+    """Un match (indice `i`, donc sa graine) dans un processus : ses compteurs bruts et ses indicateurs. `levels` :
+    notes haute et basse du profil testé (`measure_v2 --niveaux`, lot v2-realisme/L42a)."""
+    i, profile, duration, tick_s, plans, validation, neutral, levels = args
     with neutralised(neutral):
-        c = run(1, profile, duration_minutes=duration, tick_s=tick_s, plans=plans, start=i, validation=validation)
+        c = run(1, profile, duration_minutes=duration, tick_s=tick_s, plans=plans, start=i, validation=validation,
+                levels=levels)
     return {
         "match": i,
         "count": dict(c.count),
@@ -184,10 +186,11 @@ def _merge_into(merged: Collector, r: dict) -> None:
 
 def run_series(n_matches: int, processes: int = 1, profile: str | None = None, duration: float = 90.0,
                tick_s: float = TICK_S, plans: bool = True, start: int = 0, validation: bool = False,
-               neutral: Sequence[str] = ()) -> dict:
+               neutral: Sequence[str] = (), levels: tuple[int, int] = (HIGH, LOW)) -> dict:
     check_series(start, n_matches, bool(profile), validation)  # avant tout lancement (ticket v2-realisme/18b)
     neutral = parse_neutralised(",".join(neutral))  # ticket inconnu refusé avant tout lancement (11q)
-    jobs = [(i, profile, duration, tick_s, plans, validation, neutral) for i in range(start, start + n_matches)]
+    jobs = [(i, profile, duration, tick_s, plans, validation, neutral, tuple(levels))
+            for i in range(start, start + n_matches)]
     merged, results = Collector(), []
     merged.minutes_per_match = duration
     # fusion au fil de l'eau, dans l'ordre des matchs : les valeurs brutes d'un match ne sont gardées qu'une fois, dans
@@ -204,6 +207,8 @@ def run_series(n_matches: int, processes: int = 1, profile: str | None = None, d
     per_match = _per_match(results)
     per_match.pop("temps de calcul par match (s)", None)
     parameters = {"durée (min)": duration, "profil": profile, "pas (s)": tick_s, "plans": plans}
+    if profile and tuple(levels) != (HIGH, LOW):
+        parameters["niveaux"] = list(levels)  # lot v2-realisme/L42a
     if neutral:
         parameters["neutralisés"] = list(neutral)  # ticket v2-realisme/11q
     return {
@@ -261,6 +266,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("matches", nargs="?", type=int, default=500)
     parser.add_argument("--processus", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     parser.add_argument("--profil", default=None)
+    parser.add_argument("--niveaux", nargs=2, type=int, default=[HIGH, LOW], metavar=("HAUT", "BAS"),
+                        help="notes haute et basse du profil (lot v2-realisme/L42a)")
     parser.add_argument("--pas", type=float, default=TICK_S)
     parser.add_argument("--sans-plan", action="store_true")
     parser.add_argument("--debut", type=int, default=0)
@@ -288,7 +295,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"tickets neutralisés : {', '.join(neutral)}", flush=True)
     started = time.perf_counter()
     series = run_series(args.matches, args.processus, args.profil, tick_s=args.pas, plans=not args.sans_plan,
-                        start=args.debut, validation=args.validation, neutral=neutral)
+                        start=args.debut, validation=args.validation, neutral=neutral, levels=tuple(args.niveaux))
     ci = confidence(series)
     for key, value in _numeric(series["agrégé"]).items():
         if key not in ci:

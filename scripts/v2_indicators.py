@@ -11,6 +11,7 @@ Lecture seule : rien ici ne modifie le jeu."""
 
 from __future__ import annotations
 
+import bisect
 import math
 import statistics
 from collections import Counter, defaultdict
@@ -29,6 +30,7 @@ from v2engine.defense import PRESSEUR, arrival_time_s, high_attackers
 from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE, FACE_RANGE_M, FACE_STOPPED_MPS, PLACEMENT,
                               RELANCE, SORTIE, bisector_direction, bisector_point, face_depth, face_to_face, own_goal, race)
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
+from v2engine.joueur_libre import CROWD_RADII_M, LONG_PASS_MEASURE_M, PROGRESSIVE_M
 from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.offside import offside_at_pass, offside_line
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M
@@ -683,6 +685,21 @@ def deflected_tackle_next(events, start) -> str:
         if later.kind == PERTE or later.kind in _HELD_BY:
             return "repris"
     return "fin de chaîne"
+
+
+
+# Joueur libre (lot v2-realisme/L42a) : fenêtre de la perte après une décision, tranches de Vision (notes sur 99 ;
+# 15/20 vaut environ 75, 8/20 environ 40)
+FREE_PLAYER_LOSS_S = 5.0
+VISION_BANDS = ((45.0, "45 et moins"), (64.0, "46 à 64"))
+
+
+def vision_band(note: float) -> str:
+    """Tranche d'une note (Vision ou Flair) : 45 et moins, 46 à 64, 65 et plus."""
+    for top, name in VISION_BANDS:
+        if note <= top:
+            return name
+    return "65 et plus"
 
 
 class Collector:
@@ -1379,6 +1396,60 @@ class Collector:
                 if d.rotation_s > 0.0:
                     self.count[f"rotation : {kind} décidés avec rotation"] += 1
                     self.count[f"rotation : {kind}, durée (somme, s)"] += d.rotation_s
+
+    def on_free_player(self, decisions, events) -> None:
+        """Joueur libre (lot v2-realisme/L42a, ticket 30a) : options offensives évidentes, causes de celles qui sont
+        ignorées, ce qui est joué à la place et perdu dans les 5 s, saturation perçue du point visé, signature de Vision
+        (par tranche de Vision, ou par niveau du profil testé). Perte dans les 5 s : une perte de l'équipe du porteur
+        (`PERTE`) dans les 5 s qui suivent sa décision."""
+        losses: dict[str, list[float]] = defaultdict(list)
+        for e in events:
+            if e.kind == PERTE:
+                losses[e.team].append(e.minute * 60.0)
+        for team_losses in losses.values():
+            team_losses.sort()
+        p = "joueur libre"
+        for d in decisions:
+            f = getattr(d, "free_player", None)
+            if f is None:
+                continue
+            at = d.minute * 60.0
+            times = losses.get(d.team, [])
+            i = bisect.bisect_left(times, at)
+            lost = i < len(times) and times[i] <= at + FREE_PLAYER_LOSS_S
+            ignored = bool(f.ignored) and not f.obvious_played
+            band = self.levels.get(d.player) or f"Vision {vision_band(f.vision)}"
+            c = self.count
+            c[f"{p} : décisions"] += 1
+            c[f"{p} : options évidentes"] += f.obvious
+            c[f"{p} : décisions avec une option évidente"] += f.obvious > 0
+            c[f"{p} : décisions avec une option évidente jouée"] += f.obvious_played
+            c[f"{p} : options évidentes ignorées"] += len(f.ignored)
+            c[f"{p} : décisions perdues dans les 5 s"] += lost
+            for cause, gap in f.ignored:
+                c[f"{p}, cause : {cause}"] += 1
+                c[f"{p}, cause : {cause} : écart (somme)"] += gap
+            state = "option évidente ignorée" if ignored else "option évidente jouée" if f.obvious_played                 else "sans option évidente"
+            c[f"{p}, {state} : décisions"] += 1
+            c[f"{p}, {state} : perdues dans les 5 s"] += lost
+            if ignored:
+                c[f"{p}, joué à la place : {f.played}"] += 1
+                c[f"{p}, joué à la place : {f.played} : perdues dans les 5 s"] += lost
+            if f.crowd is not None:
+                tag = "perdues dans les 5 s" if lost else "autres"
+                c[f"{p}, saturation, {tag} : actions"] += 1
+                for radius, crowd in zip(CROWD_RADII_M, f.crowd):
+                    c[f"{p}, saturation à {radius:g} m, {tag} : adversaires (somme)"] += crowd
+                    c[f"{p}, saturation à {radius:g} m, {tag} : 3 adversaires ou plus"] += crowd >= 3
+            for scope in (band, f"{band}, {f.zone}", f"{band}, {f.group}", f"{band}, Flair {vision_band(f.flair)}"):
+                c[f"{p}, {scope} : décisions"] += 1
+                c[f"{p}, {scope} : options évidentes ignorées"] += len(f.ignored)
+                if f.pass_length_m is not None:
+                    c[f"{p}, {scope} : passes décidées"] += 1
+                    c[f"{p}, {scope} : passes de plus de 30 m"] += f.pass_length_m > LONG_PASS_MEASURE_M
+                    c[f"{p}, {scope} : passes progressives"] += f.pass_gain_m >= PROGRESSIVE_M
+                    c[f"{p}, {scope} : changements de côté"] += f.switch
+                    c[f"{p}, {scope} : passes entre les lignes"] += f.between_lines
 
     def on_aerial(self, records) -> None:
         """Joueurs retenus sur chaque ballon aérien lancé (ticket v2-realisme/15a2, report fusion-sur-main/04a2) : une ligne

@@ -15,7 +15,7 @@
 
 **Bloque :** `L43`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (08/12/2026, accord du propriétaire : « Oui, lance L42a ») en `L42a` (diagnostic, `L42a-diagnostic-du-joueur-libre.md`) et `L42b` (correction, `L42b-voir-et-valoriser-le-joueur-libre.md`) ; statut précédent : à faire
 
 ## Estimation
 
@@ -35,5 +35,12 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 - [ ] Suite complète passée, compte comparé à l'attendu
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
+## Découpage (08/12/2026)
+
+Lot estimé à 4 h 25 (au-delà de 4 h) : découpé au lancement, accord du propriétaire (« Oui, lance L42a », 08/12/2026).
+- **`L42a`** : diagnostic (ticket `30a`), sans effet sur le jeu : `L42a-diagnostic-du-joueur-libre.md`.
+- **`L42b`** : correction (ticket `30b`, `L42b-voir-et-valoriser-le-joueur-libre.md`), change le jeu, une série avant/après par changement. Ses constantes (portée et repérage, poids de l'espace devant le receveur, saturation) sont chiffrées par le `L42a` et proposées avant le code.
+
 ## Comments
 
+Rapport du `L42a` : `L42a-diagnostic-du-joueur-libre.md`.

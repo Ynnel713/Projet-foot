@@ -2398,3 +2398,23 @@ Tables de coupe, coupe imprévue et passe ratée non perdue remesurées sur la l
 | [0,95 ; 1] | 53 786 | 0,980 | 0,979 [0,978 ; 0,980] |
 
 Avant le lot : les 7 tranches hors de l'intervalle (chance trop basse). Série appariée de 100 matchs (avant `L29-apres-100.json`, après `L38b-apres-100.json`, `L38b-comparaison.txt`) : passes réussies 84,88 → 84,99 % ; écart évaluée / non perdue de l'indicateur − 1,21 → − 0,39 point ; passes longues réussies 66,3 → 66,2 % (repère réel 50 à 60 % : l'exécution les réussit, la chance les décrit juste) ; passes de première 195 → 189 par match ; longs ballons du gardien en jeu 2,1 → 3,6 par match, gardés 39,0 → 43,1 % ; buts 5,17 → 5,52 (bruit, ± 0,62). Ballons en l'air hors de la calibration : évalués sans la retombée disputée (`decision.LONG_BALL_WON`), centres évalués 0,975 et gardés 0,574.
+
+## 109. Joueur libre : options offensives évidentes ignorées (lot `v2-realisme/L42a`, ticket `30a`, 08/12/2026, PC)
+
+Mesure seule (`v2engine/joueur_libre.py`, `Collector.on_free_player`, `measure_v2.free_player_report`) ; jeu inchangé (50 matchs : les 3 722 indicateurs existants identiques à `main`, match par match). Option évidente : coéquipier de champ libre (`bloc.FREE_M`, 9 m), plus près du but ou dans un couloir extérieur, passe au sol réussie à `OPEN_LANE_PROBABILITY` au moins, pas hors-jeu ; lue sur le monde réel à chaque décision (deux par seconde balle au pied : une même option est comptée à chaque décision où elle reste évidente). 50 matchs (`L42a-apres-50.json`) :
+
+| Indicateur | Valeur [IC 95 %] |
+|---|---|
+| Décisions avec une option évidente | 50,5 % [49,2 ; 51,9] |
+| Option évidente jouée, quand il y en a une | 20,4 % [19,8 ; 21,1] |
+| Cause : envisagée, moins bien notée (écart moyen 0,36) | 41,8 % des ignorées |
+| Cause : hors portée de Vision | 34,9 % |
+| Cause : mieux notée, perdue à l'erreur de perception (Decisions) | 18,2 % |
+| Cause : perception des adversaires (08) ; relance longue seulement ; passe clé non repérée ; contre-attaque ; hors-jeu perçu | 2,6 ; 1,2 ; 1,0 ; 0,2 ; 0 % |
+| Joué à la place : conduite ; passe en retrait ; latérale ; vers l'avant | 35,5 ; 22,4 ; 18,6 ; 18,6 % |
+| Perdues dans les 5 s : option ignorée ; option jouée ; sans option | 25,8 ; 16,7 ; 26,5 % |
+| 3 adversaires ou plus à 9 m du point visé : perdues dans les 5 s ; autres | 35,8 ; 27,9 % |
+| Passes de plus de 30 m, Vision 46 à 64 ; 65 et plus | 0,8 ; 10,4 % |
+| Changements de côté, Vision 46 à 64 ; 65 et plus | 1,2 ; 8,1 % |
+
+Banc de profils Vision 75 / 40 (50 matchs, `L42a-profil-vision-75-40-50.json`), écart haut − bas par match : passes de plus de 30 m + 12,9 points [12,1 ; 13,6] (13,5 contre 0,7 %), changements de côté + 9,2 [8,7 ; 9,8], passes progressives + 10,1 [9,3 ; 10,8], passes entre les lignes − 9,4 [− 11,5 ; − 7,3], options évidentes ignorées par décision + 0,05 [− 0,02 ; 0,11] (aucune différence). Vision × Flair : à Vision 75, Flair ne change ni les passes longues ni les changements de côté (13,9 à 15,3 % ; 9,1 à 10,0 %).

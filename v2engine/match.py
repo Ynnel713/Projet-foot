@@ -61,6 +61,7 @@ from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minu
 from v2engine.roles import style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
+from v2engine.joueur_libre import audit_decision  # diagnostic du joueur libre (lot v2-realisme/L42a)
 from v2engine import conduite, effet, freinage, gardien, hauteur, portee
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
@@ -1121,6 +1122,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                 ball.plan = None
                 ball.pass_from, ball.rebound, ball.shot_wide = None, False, False
                 _record_decision(decisions, memory, holder, rivals, action, now_s, False)
+                _audit_free_player(decisions, holder, players, goal, action, seen)  # lot v2-realisme/L42a
                 return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, False, fouls, shots,
                                 lost=False, memory=memory)
             _orient(holder, first[3], first[2])  # il contrôle finalement : orienté ou non, tiré à la réception (31b)
@@ -1164,6 +1166,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                                              target.name if target is not None else None, action.kind == "shot"))
             _log(ball, now_s, REMISE, r.team, holder.name, r.kind, getattr(getattr(action, "target", None), "name", None))
         _record_decision(decisions, memory, holder, rivals, action, now_s, set_piece)
+        _audit_free_player(decisions, holder, players, goal, action, seen_opponents)  # lot v2-realisme/L42a
         # il se retourne d'abord (ticket v2-realisme/07e) ; le tireur d'un coup franc s'est placé face à son geste
         turn = 0.0 if set_piece else getattr(action, "rotation_s", 0.0)
         if turn > 0.0:
@@ -1234,6 +1237,15 @@ def _record_decision(decisions: list[DecisionRecord] | None, memory: PerceptionM
                                                          for near in rivals),
                                     getattr(action, "one_touch", False), getattr(action, "lofted", False),
                                     *(getattr(action, "short_long", None) or (None, None))))
+
+
+def _audit_free_player(decisions: list[DecisionRecord] | None, holder: PlayerState, players: list[PlayerState],
+                       goal: Vec2, action, seen_opponents: list[PlayerState] | None) -> None:
+    """Ajoute à la décision que le porteur vient d'écrire au journal le diagnostic du joueur libre (lot
+    v2-realisme/L42a, `joueur_libre.audit_decision`, sans tirage). À part de `_record_decision`, que des sondes de mesure
+    enveloppent avec sa signature."""
+    if decisions and decisions[-1].player == holder.name and decisions[-1].free_player is None:
+        decisions[-1] = replace(decisions[-1], free_player=audit_decision(holder, players, goal, action, seen_opponents))
 
 
 def _aimed(action) -> PlayerState:
