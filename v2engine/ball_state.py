@@ -103,6 +103,9 @@ class BallState:
     # au délai avant l'appel (Off the Ball) et à la stabilité du choix : un appelant garde sa place tant qu'il reste
     # éligible, sans nouveau délai (`cerveau.CALLER_MEMORY_S`).
     callers: dict[str, tuple[float, float]] = field(default_factory=dict)
+    # Chasseur désigné de chaque équipe sur le ballon libre en cours (ticket v2-realisme/11l, lot L22) : équipe -> nom,
+    # posé une fois par pas par `cerveau.designate_chasers` ; vide quand le ballon est tenu ou mort.
+    chasers: dict[str, str] = field(default_factory=dict)
     # Sortie inattendue (ticket v2-attributs-restants/03b3b, Eccentricity) : gardien -> réponse du tirage sur le ballon
     # libre en cours ; un tirage par action, retiré quand le ballon n'est plus libre à sa portée.
     keeper_whims: dict[str, bool] = field(default_factory=dict)

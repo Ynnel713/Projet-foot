@@ -16,6 +16,7 @@ from v2engine.contextes import (CHOIX_DEFENSIF, GARDER_LE_BALLON, GESTE_EN_DESEQ
 from v2engine.flux import ARBITRAGE, DUEL
 from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.movement import PlayerState, turn_rate_rad_s
+from v2engine.possession import deflect
 
 # Taux de BASE (tentatives par seconde de contact) auquel un adversaire à portée tente un tacle
 # plutôt que d'éviter le contact (guide, Aggression : "NOTE HAUTE : tacles plus tôt... NOTE BASSE :
@@ -224,6 +225,7 @@ def tackle_attempt_factor(tackler: PlayerState, holder: PlayerState, urgent: boo
 class TackleResult:
     won: bool  # le tacleur gagne le ballon
     foul: bool  # faute commise (ticket v2-collectif/30) : le ballon reste à l'équipe du porteur
+    clean: bool = True  # tacle gagné : le tacleur maîtrise le ballon ; sinon ballon contré, libre (ticket v2-realisme/11u)
 
 
 # Angle d'approche et vitesse de rapprochement du tacle (ticket v2-realisme/11d, constantes validées par le propriétaire
@@ -358,11 +360,44 @@ def resolve_tackle(tackler: PlayerState, holder: PlayerState, sliding: bool = Fa
     """Résout un tacle déjà tenté (voir `should_attempt_tackle`) : jamais une issue garantie,
     même à écart d'attributs extrême (règle "jamais binaire" du guide, voir `duel_probability`). Une faute annule le
     gain du ballon. Réussite et faute dépendent aussi de l'angle d'approche et de la vitesse (ticket 11d). `sliding` :
-    tacle glissé (ticket 04j)."""
+    tacle glissé (ticket 04j). Tacle gagné : possession propre ou ballon contré (`clean_tackle_share`, ticket 11u), lu
+    sur le même tirage que la réussite (gagné de loin : propre), sans tirage ajouté : même graine, même gagnant."""
     success, foul_p = tackle_probabilities(tackler, holder, sliding)
-    won = DUEL.random() < success
+    draw = DUEL.random()
+    won = draw < success
     foul = DUEL.random() < foul_p
-    return TackleResult(won=won and not foul, foul=foul)
+    return TackleResult(won=won and not foul, foul=foul,
+                        clean=draw < success * clean_tackle_share(success, sliding))
+
+
+# Tacle gagné : possession propre ou ballon contré (ticket v2-realisme/11u, lot L22 ; valeurs proposées le 08/12/2026
+# et validées par délégation du propriétaire). Part des tacles gagnés où le tacleur maîtrise le ballon : sa chance de
+# réussite elle-même (`tackle_probabilities` : Tackling contre Strength, approche ; « net pour un écart large, contré pour
+# un écart serré », 11w), sans nouvel effet d'attribut (R1) : Tackling 55 contre Strength 55, de face, 0,50 ; Tackling
+# 90, 0,87 ; Tackling 11, 0,10 ; jamais 1 (plafond de la courbe de duel, 0,90). Tacle glissé : x `SLIDE_CLEAN_FACTOR`
+# (au sol, il touche le ballon plus qu'il ne le garde). Contré : le ballon part selon la déviation au contact
+# (`possession.deflect`, 05d) contre la jambe du tacleur, qui va à la vitesse du tacleur plus `TACKLE_LEG_SPEED_MPS` vers
+# le ballon (jambe qui se tend) ; direction et vitesse viennent de l'angle d'approche (11d) et de la course du tacleur
+# (glissé : plus vite). Chiffres réels : non trouvés (part des tacles réussis où l'équipe du tacleur garde le ballon ;
+# vitesse du pied au tacle, ordre de grandeur).
+SLIDE_CLEAN_FACTOR = 0.5
+TACKLE_LEG_SPEED_MPS = 3.0
+TACKLE_LEG_RADIUS_M = 0.5  # portée minimale de la jambe pour la géométrie du contact (ballon à ses pieds)
+
+
+def clean_tackle_share(success: float, sliding: bool = False) -> float:
+    """Part des tacles gagnés où le tacleur maîtrise le ballon, pour une chance de réussite `success` (voir plus haut)."""
+    return success * (SLIDE_CLEAN_FACTOR if sliding else 1.0)
+
+
+def tackle_deflection(tackler: PlayerState, ball_position: Vec2, ball_velocity: Vec2, rng) -> Vec2:
+    """Vitesse du ballon contré par un tacle gagné (ticket 11u) : déviation au contact (05d) dans le repère de la jambe
+    du tacleur, puis vitesse de la jambe ajoutée (choc contre un corps en mouvement)."""
+    toward = ball_position - tackler.position
+    reach = max(toward.length(), TACKLE_LEG_RADIUS_M)
+    leg = tackler.velocity + (toward.normalized() * TACKLE_LEG_SPEED_MPS if toward.length() > 1e-9 else Vec2(0.0, 0.0))
+    relative = ball_velocity - leg
+    return leg + deflect(relative, ball_position, tackler.position, reach, rng)
 
 
 # Duel d'épaule à la course (ticket v2-realisme/11c, constantes validées par le propriétaire le 15/11/2026) : deux

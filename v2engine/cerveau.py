@@ -19,7 +19,7 @@ from v2engine.ball_state import BallState
 from v2engine.bloc import RETURN_BEHIND_M, Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
 from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE_SURFACE,
-                              DefensiveRoles, own_goal, replacement_intensity, follow_intensity,
+                              DefensiveRoles, arrival_time_s, own_goal, replacement_intensity, follow_intensity,
                               leave_probability, rest_defense_count, retreat_intensity)
 from v2engine.condition import effective_rating
 from v2engine.flux import DECISION, DEFENSE
@@ -48,6 +48,11 @@ CHASE_RADIUS_M = 15.0
 # du porteur sur l'axe porteur -> son propre but, au lieu de viser le porteur (ticket v2-realisme/11g, valeur validée par
 # le propriétaire le 15/11/2026 ; chiffre réel : non trouvé).
 COVER_BEHIND_PRESSER_M = 3.0
+# Chasseur désigné stable sur ballon libre (ticket v2-realisme/11l, lot L22 ; plan accepté par le propriétaire le
+# 15/11/2026, valeur proposée le 08/12/2026 et validée par délégation du propriétaire) : le chasseur en place le reste
+# tant qu'un coéquipier n'arrive pas au ballon plus de 0,3 s avant lui (même marge que le maintien du presseur,
+# `defense.HOLD_MARGIN_S`). Chiffre réel : non trouvé.
+CHASER_HOLD_MARGIN_S = 0.3
 
 # Rôles (GLOSSARY.md) et actions.
 # Rôles défensifs (presseur, couverture, marquage) : `defense.py` (ticket v2-collectif/07).
@@ -139,14 +144,43 @@ def nearest_of_team(player: PlayerState, ball: BallState, players: list[PlayerSt
         (p for p in players or [player] if p.team == player.team), key=lambda p: p.position.distance_to(ball.position))
 
 
+def _first_to_ball(field: list[PlayerState], ball: BallState) -> tuple[str, dict[str, float]]:
+    """Joueur de `field` qui arrive le premier au point du ballon (`defense.arrival_time_s` : distance, Pace,
+    Acceleration ; à égalité, le nom) et le temps d'arrivée de chacun."""
+    times = {p.name: arrival_time_s(p, ball.position) for p in field}
+    return min(times, key=lambda name: (times[name], name)), times
+
+
+def designate_chasers(ball: BallState, players: list[PlayerState]) -> dict[str, str]:
+    """Chasseur désigné de chaque équipe sur un ballon libre (ticket v2-realisme/11l, lot L22), une fois par pas : le
+    joueur de champ qui arrive le premier au point du ballon ; celui en place (`ball.chasers`) le reste tant qu'aucun
+    coéquipier n'arrive plus de `CHASER_HOLD_MARGIN_S` avant lui. Ballon tenu ou mort : aucun."""
+    if ball.holder is not None or ball.restart is not None:
+        return {}
+    chasers: dict[str, str] = {}
+    for team in ("home", "away"):
+        field = [p for p in players if p.team == team and p.poste != "GK"]
+        if not field:
+            continue
+        best, times = _first_to_ball(field, ball)
+        incumbent = ball.chasers.get(team)
+        held = incumbent in times and times[incumbent] <= times[best] + CHASER_HOLD_MARGIN_S
+        chasers[team] = incumbent if held else best
+    return chasers
+
+
 def nearest_field_player(player: PlayerState, ball: BallState, players: list[PlayerState]) -> bool:
-    """Sur un ballon libre, le joueur de champ le plus proche de son équipe : le chasseur désigné (ticket 11g). Le
-    gardien n'en fait pas partie : il ne sort que s'il arrive avant l'attaquant (`gardien.race`) ; s'il comptait, un
-    gardien proche qui ne sort pas laisserait le ballon sans défenseur (rejet A1 de l'expert)."""
-    if player.poste == "GK":
+    """Sur un ballon libre, le chasseur désigné de son équipe (ticket 11g) : celui de `designate_chasers` (11l), lu dans
+    `ball.chasers` ; hors de la boucle du match (scènes), le premier arrivé au ballon, sans maintien. Le gardien n'en
+    fait pas partie : il ne sort que s'il arrive avant l'attaquant (`gardien.race`) ; s'il comptait, un gardien proche
+    qui ne sort pas laisserait le ballon sans défenseur (rejet A1 de l'expert)."""
+    if player.poste == "GK" or ball.holder is not None:
         return False
-    field = [p for p in players or [player] if p.team == player.team and p.poste != "GK"]
-    return ball.holder is None and player is min(field, key=lambda p: p.position.distance_to(ball.position))
+    chaser = ball.chasers.get(player.team)
+    if chaser is None:
+        field = [p for p in players or [player] if p.team == player.team and p.poste != "GK"]
+        chaser = _first_to_ball(field, ball)[0]
+    return player.name == chaser
 
 
 def _call_rank(p: PlayerState, ball: BallState, runs: dict, now_s: float, forward: float) -> tuple | None:

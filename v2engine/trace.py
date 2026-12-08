@@ -387,6 +387,9 @@ CROCHET = "crochet"  # crochet (ticket v2-realisme/04h, lot L19) : mêmes champs
 # tacle glissé (ticket v2-realisme/04j, lot L19) : `player` le porteur, `other` le tacleur ; `detail` « gagné », « raté »
 # ou « faute »
 TACLE_GLISSE = "tacle glissé"
+# tacle gagné, ballon contré, libre (ticket v2-realisme/11u, lot L22) : `player` le porteur, `other` le tacleur ;
+# `detail` « debout » ou « glissé ». Le ballon n'a pas encore changé d'équipe : l'événement suivant le dit.
+TACLE_CONTRE = "tacle contré"
 
 
 @dataclass(frozen=True)

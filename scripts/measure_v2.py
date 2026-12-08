@@ -896,6 +896,17 @@ def report(c: Collector, detail: bool = False) -> dict:
     out["tacles glissés gagnés (part)"] = k["tacles glissés : gagné"] / max(1, slides)
     out["tacles glissés en faute (part)"] = k["tacles glissés : faute"] / max(1, slides)
     out["tacles debout en faute (part)"] = (tackle_fouls - k["tacles glissés : faute"]) / max(1, tackles - slides)
+    # tacle gagné : possession propre ou ballon contré (ticket v2-realisme/11u, lot L22) ; possession à 3 s ; suite du contré
+    won = k["tacles gagnés"]
+    out["tacles gagnés par match"] = won / n
+    out["tacles gagnés : contrés (part)"] = k["tacles gagnés : contré"] / max(1, won)
+    for issue in ("", " : propre", " : contré"):
+        out[f"tacles gagnés{issue} : équipe du tacleur en possession à 3 s (part)"] = (
+            k[f"tacles gagnés{issue} : équipe du tacleur en possession à 3 s"] / max(1, k[f"tacles gagnés{issue}"]))
+    out["tacles contrés glissés (part des contrés)"] = k["tacles contrés : glissé"] / max(1, k["tacles gagnés : contré"])
+    for follow in ("repris", "sortie (touche)", "sortie (corner)", "sortie (sortie de but)"):
+        out[f"tacles contrés, suite : {follow} (part)"] = (
+            k[f"tacles contrés, suite : {follow}"] / max(1, k["tacles gagnés : contré"]))
     out["crochets par équipe et par match"] = k["crochets"] / (2 * n)  # ticket v2-realisme/04h, lot L19
     out["crochets réussis (part)"] = k["crochets réussis"] / max(1, k["crochets"])
     out["crochets dans sa surface par match"] = k["crochets dans sa surface"] / n
