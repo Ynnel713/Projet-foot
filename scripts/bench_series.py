@@ -37,7 +37,7 @@ Z_95 = 1.96
 # Parts tirées des compteurs (`measure_v2.report`) : absentes d'un match quand le compteur y est nul, elles y valent 0
 # (point A2 de l'expert, ticket 01e). Les autres indicateurs absents d'un match (poste absent de la formation) sont
 # écartés de ses valeurs.
-ZERO_WHEN_ABSENT = ("choix ", "tirs, origine : ", "réceptions contrôlées, origine : ", "réceptions contrôlées, tranche : ", "réceptions contrôlées du gardien, tranche : ", "tirs par tranche d'xG : ", "part du temps en ", "récupération ", "appels du banc, rôle au départ : ")
+ZERO_WHEN_ABSENT = ("choix ", "tirs, origine : ", "réceptions contrôlées, origine : ", "réceptions contrôlées, tranche : ", "réceptions contrôlées du gardien, tranche : ", "tirs par tranche d'xG : ", "part du temps en ", "récupération ", "appels du banc, rôle au départ : ", "tirs, rôle du tireur : ")
 SECONDS_PER_MATCH = 75.0  # un match de 90 min, un processus (référence du ticket v2-realisme/01d : 74,9 s)
 # Accélération en parallèle, mesurée au ticket 01e : 100 matchs sur 7 processus en 48,5 min, soit 2,6 fois plus vite
 # qu'un seul processus, sur 8 fils logiques (4 cœurs physiques supposés). Modèle : 0,65 par cœur physique occupé.
@@ -87,10 +87,25 @@ def _neutral_21c1() -> Callable[[], None]:
     return restore
 
 
+def _neutral_inside_winger() -> Callable[[], None]:
+    """Lot v2-realisme/L07b : rôle « ailier intérieur » remplacé par « ailier de couloir » (rôle par défaut des ailiers),
+    pour mesurer ce que le rôle apporte aux équipes qui l'alignent."""
+    from v2engine import match
+    real = match.team_roles_from_styles
+
+    def without(formation, players):
+        return {n: ("ailier de couloir" if r == "ailier intérieur" else r) for n, r in real(formation, players).items()}
+    match.team_roles_from_styles = without
+
+    def restore() -> None:
+        match.team_roles_from_styles = real
+    return restore
+
+
 # Neutralisations pour les essais A/B (ticket v2-realisme/11q) : ticket -> remplacement d'une fonction du moteur, appliqué
 # dans le processus du match avant l'instrumentation du banc, puis retiré. Chaque entrée renvoie sa restauration.
 NEUTRALISATIONS: dict[str, Callable[[], Callable[[], None]]] = {"11h": _neutral_11h, "11p": _neutral_11p,
-                                                                 "21c1": _neutral_21c1}
+                                                                 "21c1": _neutral_21c1, "L07b": _neutral_inside_winger}
 
 
 def parse_neutralised(text: str | None) -> tuple[str, ...]:
