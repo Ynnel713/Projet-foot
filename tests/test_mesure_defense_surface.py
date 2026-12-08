@@ -55,9 +55,10 @@ def test_shooter_rows() -> None:
 
 def test_engine_unchanged_and_analyse() -> None:
     # 12 min : depuis la largeur tenue (v2-realisme/09b, lot L04), 8 et 10 min des matchs 0 et 1 n'ont plus d'épisode de
-    # l'une des familles dont `analyse` fait la moyenne (même cause que `test_mesure_centres`)
-    probed, plain = play(0, 12.0, probe=True), play(0, 12.0, probe=False)
+    # l'une des familles dont `analyse` fait la moyenne (même cause que `test_mesure_centres`) ; 15 min depuis la passe
+    # d'anticipation (lot v2-collectif/L40b) : à 12 min, le match 1 n'a plus d'épisode de l'une d'elles
+    probed, plain = play(0, 15.0, probe=True), play(0, 15.0, probe=False)
     assert probed["empreinte"] == plain["empreinte"]  # enveloppe du tacle comprise
     assert probed["épisodes"] and probed["barrés"]
-    out = analyse([probed, play(1, 12.0)])
+    out = analyse([probed, play(1, 15.0)])
     assert out["matchs"] == 2 and "tirs" in out

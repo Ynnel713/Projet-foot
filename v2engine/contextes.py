@@ -131,11 +131,20 @@ TIMING_DE_LA_PROFONDEUR = Contexte("timing de la passe en profondeur", PERCEPTIO
                                    (("Vision", 0.4), ("Passing", 0.3), ("Decisions", 0.3)), "v2-collectif/L40a",
                                    "decision.through_read_lag_s")
 
+# Lire l'intention du passeur (lot v2-collectif/L40b) : le receveur sent la passe d'anticipation partir (Anticipation),
+# sait qu'elle est pour lui parce qu'il cherche l'espace (Off the Ball) et connaît le jeu de son équipe (Teamwork). Note
+# du receveur dans la note d'entente du duo (`entente.understanding_note`). Poids proposés par Claude, validés par le
+# propriétaire le 08/12/2026 ; source : non trouvé.
+LIRE_L_INTENTION = Contexte("lire l'intention du passeur", PERCEPTION,
+                            (("Anticipation", 0.4), ("Off the Ball", 0.4), ("Teamwork", 0.2)), "v2-collectif/L40b",
+                            "entente.intention_note")
+
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
                                                   REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF, LIRE_LE_GESTE,
                                                   GOUT_DU_RISQUE, COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE,
-                                                  GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, TIMING_DE_LA_PROFONDEUR)})
+                                                  GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, TIMING_DE_LA_PROFONDEUR,
+                                                  LIRE_L_INTENTION)})
 
 
 def contextual_rating(player, contexte: Contexte | str) -> float:

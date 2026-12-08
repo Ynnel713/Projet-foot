@@ -81,6 +81,7 @@ Abréviations des chantiers : `R` v2-realisme, `C` v2-collectif, `AR` v2-attribu
 | L38 | Erreur d'exécution continue de la passe | `R/23a` | erreur continue au lieu du tout ou rien (3 h 30) | 1 | 3 h 30 | moyenne | — |
 | L39 | Centres : erreur continue et variété | `R/23b`, `AR/11` | erreur continue du centre ; centres variés | 2 | 3 h 25 | moyenne | L38 |
 | L40 | Passes en retrait, en profondeur et lobées | `C/32a`, `C/32b` | passes en retrait et en profondeur ; passe lobée | 2 | 3 h 40 | faible | L38 |
+| L40d | Réception et volume de la passe d'anticipation | — (créé le 08/12/2026, report du `L40b`) | course du receveur qui lit la passe, dosage, valeur perçue | 1 | 2 h 45 | faible | L40b |
 | L41 | Lignes de passe anticipées et validation du QI foot | `R/33`, `R/35` | lignes qui vont se fermer ou s'ouvrir ; style reconnaissable (mesure) | 1 | 3 h 30 | moyenne | L11, L40 |
 | L42 | Joueur libre : diagnostic et correction | `R/30a`, `R/30b` | options évidentes ignorées (diagnostic) ; voir et valoriser le joueur libre | 1 | 4 h 25 ⚠ | moyenne | — |
 | L43 | Renversement et jeu long des défenseurs | `C/15d`, `C/15c` | renverser quand un côté est saturé ; jeu long après une récupération | 2 | 4 h 45 ⚠ | moyenne | L04, L40, L42 |

@@ -18,6 +18,7 @@ from v2engine.condition import effective_rating
 from v2engine.contextes import (GOUT_DU_RISQUE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING, TIMING_DE_LA_PROFONDEUR,
                                 contextual_rating)
 from v2engine.danger import danger, loss_cost
+from v2engine.entente import read_probability, understanding_note
 from v2engine.duel import hook_point, hook_probability, take_on_defender, take_on_point, take_on_probability
 from v2engine import freinage
 from v2engine.flux import DECISION, DUEL, PERCEPTION
@@ -225,6 +226,13 @@ THROUGH_SPACE_M = 8.0
 THROUGH_RACE_MARGIN_S = 0.3
 THROUGH_SEARCH_M = 40.0  # constante de calcul : longueur de course explorée, au-delà le ballon ne le rattrape pas
 THROUGH_READ_LAG_S = ((11.0, 0.5), (55.0, 0.25), (99.0, 0.05))
+# Passe d'anticipation (lot v2-collectif/L40b ; constante proposée par Claude, validée par délégation du propriétaire le
+# 08/12/2026 ; chiffre réel non trouvé) : seulement vers un coéquipier « près de la ligne », à `ANTICIPATION_LINE_M` ou
+# moins de la ligne du hors-jeu qu'il perçoit. Premier essai sans cette limite (4 matchs de 30 min, PC) : 75 % des passes
+# en profondeur étaient des anticipations, contre moins de la moitié visée. Seulement vers un joueur offensif
+# (`LONG_BALL_POSTES` : attaquants, ailiers, meneur), qui joue sur la ligne (série de 100 matchs sans cette limite :
+# 58 % d'anticipations, 21 passes en profondeur par match contre 9 avant le lot).
+ANTICIPATION_LINE_M = 5.0
 
 
 def in_cross_zone(position: Vec2, goal: Vec2) -> bool:
@@ -338,6 +346,10 @@ class Action:
     spot: Vec2 | None = None
     through: bool = False  # passe en profondeur vers un appel dans le dos, visée à `spot` (lot v2-collectif/L40a)
     arrival_mps: float = IDEAL_ARRIVAL_MPS  # vitesse d'arrivée visée : celle du coureur pour une passe en profondeur
+    # passe d'anticipation (lot v2-collectif/L40b) : en profondeur vers un coéquipier qui n'a pas encore lancé son appel
+    anticipation: bool = False
+    # passe au sol dans les pieds d'un coéquipier lancé dans un appel dans le dos (lot L40b, mésentente tracée)
+    feet_of_run: bool = False
     # ce que la décision a calculé, pour le diagnostic du joueur libre (lot v2-realisme/L42a, `joueur_libre`), sans
     # effet sur le jeu : coéquipiers vus (Vision), puis non jugés hors-jeu, puis candidats ; options évaluées ; valeur
     # perçue sans erreur de l'option choisie
@@ -617,6 +629,41 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
                                                                  third_man=third_man, arrival_mps=arrival,
                                                                  through=True).value)
             options.append(replace(option, target=mate, spot=spot, through=True, arrival_mps=arrival))
+    if not one_touch:  # passe d'anticipation (lot v2-collectif/L40b)
+        # dans l'espace derrière la ligne vers un coéquipier vu, devant lui, près de la ligne (`ANTICIPATION_LINE_M`), qui
+        # n'a pas lancé d'appel ; le passeur doit voir l'espace (Vision, courbe de la passe clé, un tirage par coéquipier,
+        # comme l'appel du L40a) ; il parie que le coéquipier va partir de l'arrêt, droit vers le but (`through_spot` sur son double immobile), et pèse la chance qu'il
+        # lise l'intention (entente du duo, qu'il connaît) ; mêmes conditions d'espace et de course que le L40a
+        believed = opponents if seen_opponents is None else seen_opponents
+        side = [p for p in players if p.team == team]
+        ahead_of = _from_own_goal(team, holder.position.x)
+        for mate in teammates:
+            if mate.poste not in LONG_BALL_POSTES or mate.name in deep_runners \
+                    or _from_own_goal(team, mate.position.x) <= ahead_of \
+                    or seen_line is None or progress(team, mate.position.x) < seen_line - ANTICIPATION_LINE_M:
+                continue
+            if DECISION.random() >= key_pass_spot_probability(vision):  # il voit l'espace derrière la ligne, ou non
+                continue
+            found = through_spot(holder, replace(mate, velocity=Vec2(0.0, 0.0)), believed, goal, keeper, seen_line,
+                                 from_rest=True)
+            if found is None:
+                continue
+            spot, arrival = found
+            read = read_probability(understanding_note(holder, mate, side))
+            aimed = replace(mate, position=spot, velocity=Vec2(0.0, 0.0))
+            turn = rotation_delay_s(holder, spot - holder.position, PASS_FREE_CONE_DEG)
+            option = _pass_option(holder, aimed, opponents, seen_full, team, mode, share, held, margin, seen_line, gene,
+                                  turn, False, third_man=third_man, arrival_mps=arrival, through=True, read=read)
+            if seen_opponents is not None:
+                option = replace(option, seen_value=_pass_option(holder, aimed, seen_opponents, seen_full, team, mode,
+                                                                 share, held, margin, seen_line, gene, turn, False,
+                                                                 third_man=third_man, arrival_mps=arrival,
+                                                                 through=True, read=read).value)
+            options.append(replace(option, target=mate, spot=spot, through=True, arrival_mps=arrival,
+                                   anticipation=True))
+    if deep_runners:  # appel servi dans les pieds : mésentente tracée (lot L40b), sans effet sur la valeur
+        options = [replace(o, feet_of_run=True) if o.kind == "pass" and not o.through and not o.lofted
+                   and o.target is not None and o.target.name in deep_runners else o for o in options]
     if build_up and not one_touch:  # relance longue en l'air (ticket v2-collectif/15a)
         reach = keeper_kick_reach_m(holder) if holder.poste == "GK" else max_pass_reach_m()  # Kicking (ticket 03c1)
         for mate in mates:
@@ -671,7 +718,7 @@ def through_read_lag_s(holder: PlayerState) -> float:
 
 
 def through_spot(holder: PlayerState, runner: PlayerState, opponents: list[PlayerState], goal: Vec2,
-                 keeper: PlayerState | None, line: float | None) -> tuple[Vec2, float] | None:
+                 keeper: PlayerState | None, line: float | None, from_rest: bool = False) -> tuple[Vec2, float] | None:
     """Point visé par une passe en profondeur vers `runner` (lot v2-collectif/L40a), tel que le passeur le voit
     (`runner` : sa position lue avec retard ; `opponents` : ceux qu'il perçoit ; `line` : la ligne du hors-jeu qu'il
     croit), et vitesse d'arrivée visée. Dans sa course, le ballon arrive à sa vitesse plus `IDEAL_ARRIVAL_MPS` : la même
@@ -679,7 +726,9 @@ def through_spot(holder: PlayerState, runner: PlayerState, opponents: list[Playe
     de sa course, mètre par mètre, où
     le ballon arrive avec lui ou avant lui. `None` si le ballon ne le rattrape pas avant `THROUGH_SEARCH_M`, ou si ce
     point n'est pas derrière la ligne, laisse moins de `THROUGH_SPACE_M` avant la ligne de but ou le gardien, sort du
-    terrain, ou si un adversaire y arrive moins de `THROUGH_RACE_MARGIN_S` après le coureur."""
+    terrain, ou si un adversaire y arrive moins de `THROUGH_RACE_MARGIN_S` après le coureur. `from_rest` : passe
+    d'anticipation (lot v2-collectif/L40b), le coureur part de l'arrêt au départ du ballon ; le ballon est dosé pour
+    arriver à la vitesse qu'il aura atteinte en ce point plus `IDEAL_ARRIVAL_MPS` (même règle que pour un coureur lancé)."""
     if line is None:
         return None
     forward = 1.0 if holder.team == "home" else -1.0
@@ -694,8 +743,11 @@ def through_spot(holder: PlayerState, runner: PlayerState, opponents: list[Playe
     spot = travel = None
     for step in range(1, int(THROUGH_SEARCH_M) + 1):
         point = runner.position + heading * float(step)
+        run_s = _time_to_cover_s(v0, vmax, tau, float(step))
+        if from_rest:  # sa vitesse en ce point, montée en vitesse du moteur (`movement.step`)
+            arrival = IDEAL_ARRIVAL_MPS + vmax - (vmax - v0) * math.exp(-run_s / tau)
         ball_s = pass_travel_s(holder.position.distance_to(point), arrival_mps=arrival)
-        if ball_s <= _time_to_cover_s(v0, vmax, tau, float(step)):
+        if ball_s <= run_s:
             spot, travel = point, ball_s
             break
     if spot is None or progress(holder.team, spot.x) <= line or not 0.0 < spot.y < PITCH_WIDTH_M:
@@ -779,15 +831,16 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
                  seen_full: list[PlayerState], team: str, mode: str | None, share: float, held: str | None,
                  margin: float, seen_line: float, gene: float, turn: float, backheel: bool,
                  one_touch: bool = False, lofted: bool = False, third_man: bool = False, cross: bool = False,
-                 arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False) -> Action:
+                 arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False, read: float = 1.0) -> Action:
     """Valeur d'une passe vers `mate` (tickets 13, 14, 33), après `turn` secondes de rotation (07e), en talonnade
     ou non, jouée de première ou non (31a), au sol ou en relance longue en l'air (15a). `third_man` : le porteur lit
     le pressing (ticket 15b1) ; la suite vers un coéquipier derrière la première ligne, quand `mate` est devant elle
-    ou sur elle, est majorée de `THIRD_MAN_BONUS`."""
+    ou sur elle, est majorée de `THIRD_MAN_BONUS`. `read` : chance que le receveur lise une passe d'anticipation
+    (lot v2-collectif/L40b, `entente.read_probability`) ; non lue, elle est comptée perdue."""
     # le ballon arrive (v2-socle/04) ; en l'air, rien ne la coupe en vol et la retombée se dispute (ticket 15a)
     success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * LONG_BALL_WON if lofted \
         else pass_success_probability(holder, mate, opponents, backheel, one_touch, arrival_mps=arrival_mps,
-                                      through=through)
+                                      through=through) * read
     if lofted and not cross and launch_blocked(holder, mate.position, opponents):  # ticket v2-collectif/15e2b, R2
         success *= 1.0 - LAUNCH_BLOCK_PROBABILITY
     # temps disponible : il garde le ballon assez longtemps pour jouer (A9 reclassé au ticket 13)
@@ -1064,8 +1117,8 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     if header:
         options = header_options(holder, options, goal, mode, players, incoming, cushion)
-    if set_piece:
-        options = [o for o in options if o.kind not in ("dribble", "take_on", "hook")] or options
+    if set_piece:  # ni conduite, ni passe d'anticipation (lot L40b) : la remise se joue arrêtée
+        options = [o for o in options if o.kind not in ("dribble", "take_on", "hook") and not o.anticipation] or options
     # frappe de loin (ticket v2-realisme/18m) : la marge fait partie de la règle de choix, perçue comme réelle ; le
     # meilleur choix factuel (`best`, `gap`, courbe de Decisions) se juge avec la même règle
     margin = 0.0 if set_piece or in_penalty_area(holder.team, holder.position) else LONG_SHOT_MARGIN

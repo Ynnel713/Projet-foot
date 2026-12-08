@@ -188,6 +188,9 @@ class BallState:
     # Passe en cours jouée en profondeur, dans la course d'un appel dans le dos (lot v2-collectif/L40a) : posé à chaque
     # passe, lu par le receveur visé (raison de son intention, à l'écran).
     through_pass: bool = False
+    # Passe d'anticipation non lue (lot v2-collectif/L40b) : (receveur, instant où il réagit enfin) ; posé à chaque passe,
+    # lu par le receveur visé, qui attend le ballon dans les pieds jusque-là (raison de son intention, à l'écran).
+    misread: tuple[str, float] | None = None
     rebound: bool = False
     came_from: tuple[str, str, Vec2] | None = None
     # Attaque de la surface (ticket v2-realisme/31b1) : désignés de chaque équipe, par nom, posés à chaque pas par
