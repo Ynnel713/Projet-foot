@@ -26,7 +26,7 @@ from v2engine.flux import DECISION, DEFENSE
 from v2engine.gardien import FACE_A_FACE, GARDIEN, INTERVENTION, PLACEMENT, RELANCE, SORTIE
 from v2engine import conduite, gardien
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
-from v2engine.movement import PlayerState
+from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.couloirs import half_space, into_lane
 from v2engine.off_ball import (COUNTER_RUN_DEPTH_M, RUN_INTERVAL_S, SPACE_HOLD_MAX_S, SPACE_REACHED_M,
                                HALF_SPACE_ROLES, arc_point, arc_side, choose_space, depth_run, full_lanes, holder_ready,
@@ -315,11 +315,14 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                             target_velocity=conduite.ball_velocity(touch, now_s))
             if conduite.rolling(touch) and not conduite.touch_due(touch, now_s):
                 # ballon qui roule : il court au rendez-vous de sa touche (son pied derrière le ballon en fin de touche), à
-                # la vitesse de la touche, sans freiner pour y arriver ; dans un virage, il tourne avec son ballon. Ballon
-                # arrêté (départ) : il conduit vers son point, comme avant, et rejoue le ballon en l'atteignant
+                # la vitesse qu'il veut balle au pied (`speed`, ticket v2-realisme/04d2 ; avant : celle de la touche, qui
+                # l'empêchait d'accélérer pendant la touche), sans freiner pour y arriver ; plus rapide que la touche, il
+                # rejoint le ballon plus tôt et le rejoue (`match._place_at_foot`) ; dans un virage, il tourne avec son
+                # ballon. Ballon arrêté (départ) : il conduit vers son point, comme avant, et rejoue le ballon en l'atteignant
                 reason = "conduite vers l'espace libre" if free else "conduite vers le but"
+                wanted_mps = max_speed_mps(effective_rating(player, "Pace")) * speed
                 return make(role, "conduire", conduite.meeting_point(touch), speed, reason=reason,
-                            target_velocity=touch.direction * touch.speed_mps)
+                            target_velocity=touch.direction * wanted_mps)
         if free:
             return make(role, "conduire", aim, speed, reason="conduite vers l'espace libre")
         return make(role, "conduire", aim, speed, reason="conduite vers le but")
