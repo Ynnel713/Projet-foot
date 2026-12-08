@@ -121,9 +121,10 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L91`](../.scratch/v2-coach-et-gestion-de-match/issues/L91-jouer-a-dix.md) | Jouer à dix | `CG/08` | 2 h 05 | `L01`, `L07`, `L78`, `L82`, `L86`, `L87` |
 | [`L92`](../.scratch/v2-realisme/issues/L92-validation-independante.md) | Validation indépendante | `R/18c` | 1 h 20 | `L82` |
 | [`L93`](../.scratch/v2-realisme/issues/L93-interception-deviee-et-degagement-du-pied.md) | Interception déviée et dégagement du pied | — (créé le 08/12/2026, diagnostic du `L40a`) | 4 h 15 | `L22` |
-| [`L94`](../.scratch/v2-realisme/issues/L94-gardien-et-defenseurs-centraux-prudents-balle-au-pied.md) | Gardien et défenseurs centraux prudents balle au pied | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 10 | — |
+| [`L94`](../.scratch/v2-realisme/issues/L94-gardien-et-defenseurs-centraux-prudents-balle-au-pied.md) | Gardien et défenseurs centraux prudents balle au pied | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 10 | livré (09/12/2026), validé expert + QC (réserves A1 à A3 acceptées) : gardien hors de sa surface = but vide (perte comptée devant son but), ni contournement ni crochet hors de sa surface, délai de réception de joueur de champ hors de sa surface, n'avance pas au-delà de sa surface pendant sa réception ; central dernier défenseur en conservation balle au pied ; 100 matchs (PC) : conduites du gardien hors de sa surface 9,8 → 0,7 par match, buts après une perte du gardien 24 → 4, relances longues + 2,3 par match, buts et possession dans le bruit ; centraux presque inchangés, suite au `L97` |
 | [`L95`](../.scratch/v2-realisme/issues/L95-passes-en-retrait-a-contre-sens.md) | Passes en retrait à contre-sens | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 40 | — |
 | [`L96`](../.scratch/v2-realisme/issues/L96-cote-faible-en-defense-l-ailier-oppose-n-est-plus-seul.md) | Côté faible en défense : l'ailier opposé n'est plus seul | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 10 | — |
+| [`L97`](../.scratch/v2-realisme/issues/L97-defenseurs-centraux-qui-portent-trop-le-ballon.md) | Défenseurs centraux qui portent trop le ballon dans l'espace libre | — (créé le 08/12/2026, suite du `L94`, choix du propriétaire) | 3 h 25 | — |
 
 **Écran et mise en scène, en parallèle**
 

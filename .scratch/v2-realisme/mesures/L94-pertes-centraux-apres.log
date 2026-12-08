@@ -1,0 +1,9 @@
+﻿('milieu', 'dribble') 789 buts 5
+('milieu', 'hook') 44 buts 0
+('milieu', 'take_on') 48 buts 2
+('tiers déf', 'dribble') 151 buts 7
+('tiers déf', 'hook') 3 buts 0
+('tiers déf', 'take_on') 7 buts 0
+('tiers off', 'dribble') 22 buts 0
+('tiers off', 'hook') 1 buts 0
+buts: [{'x': 20.5, 'type': 'dribble', 'adv': 1.367996782355188, 'but': True, 'match': 9}, {'x': 29.0, 'type': 'dribble', 'adv': 0.8672167956406939, 'but': True, 'match': 13}, {'x': 21.0, 'type': 'dribble', 'adv': 0.9351963193912843, 'but': True, 'match': 20}, {'x': 25.4, 'type': 'dribble', 'adv': 1.047290877495995, 'but': True, 'match': 36}, {'x': 27.0, 'type': 'dribble', 'adv': 1.7785295899585458, 'but': True, 'match': 36}, {'x': 51.7, 'type': 'dribble', 'adv': 0.6702908752644939, 'but': True, 'match': 41}, {'x': 17.2, 'type': 'dribble', 'adv': 1.3503007785160823, 'but': True, 'match': 42}, {'x': 35.0, 'type': 'take_on', 'adv': 1.3210163115817666, 'but': True, 'match': 43}, {'x': 51.3, 'type': 'take_on', 'adv': 0.6939409214699436, 'but': True, 'match': 59}, {'x': 57.5, 'type': 'dribble', 'adv': 1.0333717859960692, 'but': True, 'match': 63}, {'x': 45.4, 'type': 'dribble', 'adv': 0.6643036907240361, 'but': True, 'match': 66}, {'x': 45.8, 'type': 'dribble', 'adv': 0.5999999999999989, 'but': True, 'match': 66}, {'x': 46.1, 'type': 'dribble', 'adv': 0.7293758029327492, 'but': True, 'match': 66}, {'x': 10.4, 'type': 'dribble', 'adv': 2.9271703230039328, 'but': True, 'match': 79}]

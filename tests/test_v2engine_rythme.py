@@ -37,7 +37,14 @@ def test_pressure_halves_reception_time_at_contact() -> None:
 
 
 def test_keeper_never_plays_before_three_and_a_half_seconds_without_pressure() -> None:
-    assert math.isclose(reception_delay_s(_player(poste="GK", attributes={"First Touch": 99})), 3.5)
+    in_box = _player(poste="GK", position=Vec2(8.0, 34.0), attributes={"First Touch": 99})
+    assert math.isclose(reception_delay_s(in_box), 3.5)
+    # hors de sa surface, ballon au pied : délai d'un joueur de champ (lot v2-realisme/L94) ; ballon en main : 3,5 s
+    outside = _player(poste="GK", position=Vec2(25.0, 34.0), attributes={"First Touch": 99})
+    field = _player(position=Vec2(25.0, 34.0), attributes={"First Touch": 99})
+    assert math.isclose(reception_delay_s(outside), reception_delay_s(field)) and reception_delay_s(outside) < 3.5
+    outside.in_hands = True
+    assert math.isclose(reception_delay_s(outside), 3.5)
 
 
 def test_receiver_does_not_decide_during_his_reception_time(monkeypatch) -> None:
