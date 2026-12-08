@@ -43,3 +43,12 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 - **Saturation de la zone visée** (point 3 du `30b`) : 3 adversaires perçus ou plus à 9 m du point visé (`bloc.FREE_M`) ; diagnostic du `L42a` : 35,8 % des actions perdues dans les 5 s contre 27,9 % des autres.
 - **Cibles non atteintes par le `L42b`** : option évidente jouée de 21,5 % (après le `L42b`, 20,5 % avant) vers au moins 30 % ; passes de plus de 30 m de la tranche Vision 46 à 64 de 3,1 % vers au moins 4 % ; options évidentes ignorées par décision au moins 0,15 plus bas à Vision 75 qu'à 40 (aujourd'hui + 0,07, Vision 75 en ignore un peu plus : il en voit davantage). Cause restante : l'option vue est moins bien notée que le choix fait (47 % des ignorées).
 - **Définition de l'option évidente à corriger d'abord** (remarque A3 de l'expert sur le `L42a`) : un coéquipier libre d'un couloir extérieur derrière le porteur compte comme évident, ce qui fausse la cible de 30 %.
+
+### Remarque du propriétaire au visionnage (08/12/2026), lot jugé urgent
+
+« Favoriser davantage les renversements de jeu ou passes verticales cassant une ligne lorsque la zone directe est saturée, plutôt que d'insister dans l'entonnoir. » Ce lot est classé parmi les plus urgents. Périmètre précisé :
+
+- **Passe verticale qui casse une ligne**, à côté du renversement : quand la zone du ballon est saturée (définition du `L42b` : 3 adversaires perçus ou plus à 9 m du point visé), la passe au sol qui franchit une ligne adverse (receveur derrière la première ligne de pressing ou entre milieux et défenseurs) prend la valeur de l'espace qu'elle ouvre. Le bonus du troisième homme (`THIRD_MAN_BONUS`, ticket 15b1) ne vaut aujourd'hui que pour la suite, sous pressing en construction : à étendre, ou à remplacer, sans double comptage.
+- **Mesure ajoutée** : passes qui cassent une ligne par match, part jouée quand la zone du ballon est saturée, et pertes dans les 5 s après une action dans une zone saturée (35,8 % au `L42a`).
+- **Découpage proposé au lancement** (lot de 4 h 45) : `L43a` renversement et passe verticale quand l'axe est saturé (urgent) ; `L43b` jeu long des défenseurs (`15c`), à coordonner avec le `L94` (gardien et défenseurs centraux prudents).
+- **À lire avec** le `L95` (passes en retrait à contre-sens) et le `L96` (côté faible en défense) : le renversement n'est réaliste que si l'attaque garde un joueur large et si la défense peut répondre.

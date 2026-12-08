@@ -121,6 +121,9 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L91`](../.scratch/v2-coach-et-gestion-de-match/issues/L91-jouer-a-dix.md) | Jouer à dix | `CG/08` | 2 h 05 | `L01`, `L07`, `L78`, `L82`, `L86`, `L87` |
 | [`L92`](../.scratch/v2-realisme/issues/L92-validation-independante.md) | Validation indépendante | `R/18c` | 1 h 20 | `L82` |
 | [`L93`](../.scratch/v2-realisme/issues/L93-interception-deviee-et-degagement-du-pied.md) | Interception déviée et dégagement du pied | — (créé le 08/12/2026, diagnostic du `L40a`) | 4 h 15 | `L22` |
+| [`L94`](../.scratch/v2-realisme/issues/L94-gardien-et-defenseurs-centraux-prudents-balle-au-pied.md) | Gardien et défenseurs centraux prudents balle au pied | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 10 | — |
+| [`L95`](../.scratch/v2-realisme/issues/L95-passes-en-retrait-a-contre-sens.md) | Passes en retrait à contre-sens | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 40 | — |
+| [`L96`](../.scratch/v2-realisme/issues/L96-cote-faible-en-defense-l-ailier-oppose-n-est-plus-seul.md) | Côté faible en défense : l'ailier opposé n'est plus seul | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 10 | — |
 
 **Écran et mise en scène, en parallèle**
 
