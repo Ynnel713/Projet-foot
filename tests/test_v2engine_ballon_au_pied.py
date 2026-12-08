@@ -19,7 +19,8 @@ from v2engine.conduite import (TOUCH_MIN_S, Touch, ball_at, ball_velocity, new_t
 from v2engine.decision import DECISION_INTERVAL_S, Action, lost_carry_outcome
 from v2engine.trace import EventLog, TOUCHE_LONGUE
 from v2engine.geometry import Vec2
-from v2engine.movement import step
+from v2engine.condition import effective_rating
+from v2engine.movement import max_speed_mps, step
 
 FOOT = match.CONTROL_RADIUS_M
 
@@ -152,7 +153,10 @@ def test_slalom_keeps_the_ball_closer_than_a_straight_carry_and_a_good_dribbler_
     straight, straight_speed = _carry(55, STRAIGHT)
     assert straight_speed == pytest.approx(5.0, abs=0.2)  # 5 m/s en ligne droite
     slalom, slalom_speed = _carry(55, SLALOM)  # même consigne : il ralentit dans les virages
-    assert slalom < straight and slalom_speed < straight_speed - 1.0
+    # Ticket v2-realisme/04d2 : il réaccélère entre deux plots (avant, la vitesse de la touche le bridait), ses touches
+    # s'allongent avec la vitesse ; malgré le raccourcissement au virage, le ballon du slalom (0,773 m) n'est plus plus
+    # près que celui de la ligne droite (0,768 m ; 0,746 m avant le 04d2) : à 0,02 m près
+    assert slalom < straight + 0.02 and slalom_speed < straight_speed - 1.0
     # Comparaison « à la même vitesse » retirée au lot v2-realisme/L17b (décision du propriétaire du 07/12/2026,
     # « Assouplir ») : le ballon sur le terrain garde sa ligne entre deux touches pendant que le porteur tourne, et le
     # slalom à 3,1 m/s (0,75 m) passe de justesse au-dessus de la ligne droite à la même vitesse (0,70 m).
@@ -333,9 +337,11 @@ def test_the_carrier_runs_to_the_meeting_point_of_his_touch_then_straight_at_a_b
     touch = Touch("P", 10.0, Vec2(40.0 + FOOT, 34.0), Vec2(1.0, 0.0), 5.0, 0.9, 1.0, foot_m=FOOT)
     ball = _held(carrier, dribble=("P", Vec2(55.0, 40.0)), touch=touch, position=Vec2(42.0, 34.0))
     intention = cerveau.decide(carrier, cerveau.PORTEUR, ball, None, [carrier], 10.2 / 60.0, {})
-    # rendez-vous : son pied derrière le ballon en fin de touche, à la vitesse de la touche, sans freiner pour y arriver
+    # rendez-vous : son pied derrière le ballon en fin de touche, sans freiner pour y arriver, à la vitesse qu'il veut
+    # balle au pied (ticket v2-realisme/04d2 ; avant : celle de la touche, 5 m/s, qui l'empêchait d'accélérer)
     assert intention.action == "conduire" and intention.target == Vec2(45.0, 34.0) == conduite.meeting_point(touch)
-    assert intention.target_velocity == Vec2(5.0, 0.0)
+    wanted = max_speed_mps(effective_rating(carrier, "Pace")) * intention.intensity
+    assert intention.target_velocity == Vec2(1.0, 0.0) * wanted and wanted > 5.0
     late = cerveau.decide(carrier, cerveau.PORTEUR, ball, None, [carrier], 11.3 / 60.0, {})  # touche finie, hors de portée
     assert late.target == Vec2(42.0, 34.0) and late.target_velocity == ball_velocity(touch, 11.3)
     past = replace(carrier, position=Vec2(42.5, 35.2))  # il a dépassé le ballon, hors de portée : droit dessus

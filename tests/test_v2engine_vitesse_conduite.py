@@ -64,3 +64,43 @@ def test_high_dribbling_covers_more_ground_than_low_at_the_same_pace() -> None:
     assert high.pace == low.pace
     assert _distance_after(high, 5.0, dribble_speed_factor(high, 0.0)) > _distance_after(low, 5.0, dribble_speed_factor(low, 0.0))
     assert dribble_speed_factor(high, 0.0) * max_speed_mps(high.pace) <= max_speed_mps(high.pace)  # Pace reste le plafond
+
+
+# Ticket v2-realisme/04d2 : pendant une touche, le porteur court au rendez-vous de son ballon à la vitesse qu'il veut
+# balle au pied, plus à celle de la touche (qui l'empêchait d'accélérer : un bon dribbleur, aux touches plus courtes,
+# démarrait plus lentement qu'un mauvais).
+def _carry_from_rest(dribbling: int, seconds: float = 6.0) -> list[float]:
+    """Porteur seul, départ arrêté, qui conduit droit devant (point à 10 m, redécidé toutes les 0,5 s comme le moteur) :
+    part de sa vitesse max à chaque pas de 0,1 s."""
+    from v2engine import conduite, match
+    from v2engine.decision import DECISION_INTERVAL_S
+    holder = _p("H", x=30.0, dribbling=dribbling)
+    ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
+    top, parts = max_speed_mps(holder.pace), []
+    every = round(DECISION_INTERVAL_S / 0.1)
+    for k in range(round(seconds / 0.1)):
+        now = k * 0.1
+        if k % every == 0:
+            ball.dribble = ("H", holder.position + Vec2(10.0, 0.0))
+            ball.touch = conduite.new_touch(holder, now, ball.position, ball.dribble[1], match.CONTROL_RADIUS_M)
+        holder = match._step_player(holder, ball, 0.1, now / 60.0, players=[holder])
+        match._place_at_foot(ball, holder, now + 0.1)
+        parts.append(holder.velocity.length() / top)
+    return parts
+
+
+def test_carry_speed_from_rest_grows_with_dribbling() -> None:
+    low, mid, high = (_carry_from_rest(d) for d in (11, 55, 99))
+    for start in (0, 20, 40):  # 0-2 s, 2-4 s, 4-6 s
+        means = [sum(s[start:start + 20]) / 20 for s in (low, mid, high)]
+        assert means[0] < means[1] < means[2]
+
+
+def test_the_carrier_accelerates_during_a_touch_and_reaches_his_dribbling_speed() -> None:
+    holder = _p("H", dribbling=99)
+    wanted = dribble_speed_factor(holder, 0.0)
+    parts = _carry_from_rest(99)
+    # montée en vitesse : plus de la moitié de la vitesse voulue après 1,5 s (avant le 04d2 : 0,37 sur 0,90)
+    assert parts[14] > 0.5 * wanted
+    assert abs(parts[-1] - wanted) < 0.02  # puis il la tient, sans la dépasser (Pace reste le plafond)
+    assert max(parts) <= wanted + 1e-9
