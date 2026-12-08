@@ -39,8 +39,8 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
-from v2engine.match import RELANCE_LONGUE
-from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
+from v2engine.match import PASSE_EN_PROFONDEUR, PASSE_EN_RETRAIT, RELANCE_LONGUE
+from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, HORS_JEU, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
 from scripts.v2_chain import ERREUR, RECUPERATION, goal_origin, goals as goal_events
 from scripts.v2_tranches import MinuteProfile
@@ -609,6 +609,28 @@ def long_ball_settler(events, start) -> tuple[bool | None, object | None]:
         if event.kind in _HELD_BY:
             return event.team == start.team, event
     return None, None
+
+
+def through_ball_outcome(events, start) -> str | None:
+    """Issue d'une passe en profondeur (lot v2-collectif/L40a) : « hors-jeu » si l'arbitre siffle avant que la passe soit
+    tranchée, sinon « gardée » ou « perdue » (`long_ball_settler`) ; `None` si le match finit ou qu'une autre chaîne
+    s'ouvre avant."""
+    for event in events[start.id + 1:]:
+        if event.cause is None:
+            return None
+        if event.kind == HORS_JEU:
+            return "hors-jeu"
+        if event.kind == PERTE or event.kind in _HELD_BY:
+            break
+    kept, _ = long_ball_settler(events, start)
+    return None if kept is None else "gardée" if kept else "perdue"
+
+
+def passing_tranche(note: float | None) -> str:
+    """Tranche de Passing du passeur (lot L40a) : moins de 50, 50 à 70, plus de 70."""
+    if note is None:
+        return "sans note"
+    return "Passing < 50" if note < 50 else "Passing 50-70" if note <= 70 else "Passing > 70"
 
 
 TAKE_ON_FOLLOW_UP_S = 1.5
@@ -1518,6 +1540,18 @@ class Collector:
             if event.kind == TACLE_GLISSE:  # tacle glissé (ticket v2-realisme/04j, lot L19)
                 self.count["tacles glissés"] += 1
                 self.count[f"tacles glissés : {event.detail}"] += 1
+            if event.kind == PASSE and event.detail == PASSE_EN_RETRAIT:  # lot v2-collectif/L40a
+                self.count["passes en retrait (journal)"] += 1
+            if event.kind == PASSE and event.detail == PASSE_EN_PROFONDEUR:  # lot v2-collectif/L40a, par tranche
+                issue = through_ball_outcome(events, event)
+                passer = next((p for p in self.players if p.name == event.player), None)
+                note = (passer.attributes or {}).get("Passing") if passer is not None else None
+                tranche = passing_tranche(note)
+                for key in ("passes en profondeur jouées", f"passes en profondeur jouées : {tranche}"):
+                    self.count[key] += 1
+                    if issue is not None:
+                        self.count[f"{key} : tranchées"] += 1
+                        self.count[f"{key} : {issue}"] += 1
             if event.kind == PERTE and event.detail == "rotation":  # ticket v2-realisme/07e
                 self.count["rotation : ballons perdus en se retournant"] += 1
             if event.kind == PERTE and event.seen is not None:  # perte au contact : voyait-il l'adversaire ? (08f)

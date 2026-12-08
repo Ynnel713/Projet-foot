@@ -56,7 +56,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L38a`](../.scratch/v2-realisme/issues/L38a-loi-d-ecart-continue-de-la-passe.md) | Loi d'écart continue de la passe (exécution et chance évaluée) | `R/23a` | 3 h 40 | — (livré le 06/12/2026, validé expert + QC ; passes réussies 84,1 → 84,9 %, §106) |
 | [`L38b`](../.scratch/v2-realisme/issues/L38b-remesure-des-tables-de-la-passe.md) | Remesure des tables de la passe et calibration | `R/23a` | 2 h 20 | — (livré (07/12/2026), validé expert + QC (réserves A1, A2 acceptées, reportées au `L39` ou au `15b`) : tables de coupe remesurées par vraisemblance, ombre 0,8 entre adversaires, tranche près du receveur ; contrôle sur 100 autres matchs, 1 tranche de chance sur 7 hors de l'intervalle ; écart évaluée / non perdue − 1,21 → − 0,39 point ; §108) |
 | [`L39`](../.scratch/v2-realisme/issues/L39-centres-erreur-continue-et-variete.md) | Centres : erreur continue et variété | `R/23b`, `AR/11` | 3 h 25 | `L38` |
-| [`L40`](../.scratch/v2-collectif/issues/L40-passes-en-retrait-en-profondeur-et-lobees.md) | Passes en retrait, en profondeur et lobées | `C/32a`, `C/32b` | 3 h 40 | `L38` |
+| [`L40`](../.scratch/v2-collectif/issues/L40-passes-en-retrait-en-profondeur-et-lobees.md) | Passes en retrait, en profondeur et lobées | `C/32a`, `C/32b` | 3 h 40 | — (découpé le 08/12/2026 en `L40a`, `L40b`, `L40c` ; `L40a` livré (08/12/2026), validé expert + QC (réserve A1 acceptée : écart de Passing, suivi `L93`) : passe en profondeur vers un appel dans le dos, timing selon Vision, Passing, Decisions, passe dans la course 1,5 fois moins précise, passe en retrait tracée ; 100 matchs (PC) : passes en profondeur 1,24 → 2,07 %, hors-jeu + 0,70 par match, buts dans le bruit ; écart de Passing sur l'issue non tenu (61 / 57 % gardées à 99 / 11), suivi au `L93` ; diagnostic des ballons qui sortent : 7,5 touches par match, suivi `L22` et `L93`) |
 | [`L41`](../.scratch/v2-realisme/issues/L41-lignes-de-passe-anticipees-et-validation-du-qi-foot.md) | Lignes de passe anticipées et validation du QI foot | `R/33`, `R/35` | 3 h 30 | `L11`, `L40` |
 | [`L42`](../.scratch/v2-realisme/issues/L42-joueur-libre-diagnostic-et-correction.md) | Joueur libre : diagnostic et correction | `R/30a`, `R/30b` | 4 h 25 | — |
 | [`L43`](../.scratch/v2-collectif/issues/L43-renversement-et-jeu-long-des-defenseurs.md) | Renversement et jeu long des défenseurs | `C/15d`, `C/15c` | 4 h 45 | `L04`, `L40`, `L42` |
@@ -119,6 +119,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L90`](../.scratch/v2-coach-et-gestion-de-match/issues/L90-decision-de-remplacer-et-validation.md) | Décision de remplacer et validation | `CG/05c`, `CG/05d` | 3 h 30 | `L70`, `L78`, `L82`, `L86`, `L87`, `L88` |
 | [`L91`](../.scratch/v2-coach-et-gestion-de-match/issues/L91-jouer-a-dix.md) | Jouer à dix | `CG/08` | 2 h 05 | `L01`, `L07`, `L78`, `L82`, `L86`, `L87` |
 | [`L92`](../.scratch/v2-realisme/issues/L92-validation-independante.md) | Validation indépendante | `R/18c` | 1 h 20 | `L82` |
+| [`L93`](../.scratch/v2-realisme/issues/L93-interception-deviee-et-degagement-du-pied.md) | Interception déviée et dégagement du pied | — (créé le 08/12/2026, diagnostic du `L40a`) | 4 h 15 | `L22` |
 
 **Écran et mise en scène, en parallèle**
 

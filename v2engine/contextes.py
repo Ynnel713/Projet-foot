@@ -123,11 +123,19 @@ GARDER_LE_BALLON = Contexte("garder le ballon après un contact", EXECUTION, (("
 GESTE_EN_DESEQUILIBRE = Contexte("geste en déséquilibre", EXECUTION, (("Balance", 0.6), ("Technique", 0.4)),
                                  "v2-attributs-contextes/06", "duel.off_balance_penalty")
 
+# Timing de la passe en profondeur (lot v2-collectif/L40a) : le passeur lit le départ de l'appel dans le dos (Vision),
+# sait quand frapper (Passing) et choisit l'instant (Decisions) ; il juge la course et la ligne du hors-jeu avec un
+# retard de lecture (`decision.through_read_lag_s`). Poids proposés par Claude, validés par le propriétaire le
+# 08/12/2026 (« les excellents passeurs font la différence sur le timing ») ; source : non trouvé.
+TIMING_DE_LA_PROFONDEUR = Contexte("timing de la passe en profondeur", PERCEPTION,
+                                   (("Vision", 0.4), ("Passing", 0.3), ("Decisions", 0.3)), "v2-collectif/L40a",
+                                   "decision.through_read_lag_s")
+
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
                                                   REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF, LIRE_LE_GESTE,
                                                   GOUT_DU_RISQUE, COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE,
-                                                  GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE)})
+                                                  GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, TIMING_DE_LA_PROFONDEUR)})
 
 
 def contextual_rating(player, contexte: Contexte | str) -> float:

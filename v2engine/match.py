@@ -48,8 +48,8 @@ from v2engine.vision import unseen
 from v2engine.decision import (DECISION_INTERVAL_S, choose_action, dribble_lost, dribble_speed_factor, header_gesture,
                                header_twin,
                                lane_closed_during_turn, lost_carry_outcome, thinks_one_touch)
-from v2engine.defense import (COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR, DefensiveRoles, line_exit,
-                              own_goal)
+from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR,
+                              DefensiveRoles, line_exit, own_goal)
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
 from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
@@ -138,6 +138,11 @@ TICK_SECONDS = 0.1
 TALONNADE = "talonnade"  # précision d'une passe en talonnade dans le journal (ticket v2-realisme/07e)
 RELANCE_LONGUE = "relance longue"  # précision d'une relance longue en l'air (ticket v2-collectif/15a)
 CENTRE = "centre"  # précision d'un centre dans le journal (ticket v2-attributs-restants/01)
+# précisions d'une passe au sol dans le journal (lot v2-collectif/L40a) : passe en profondeur vers un appel dans le dos,
+# visée dans sa course (`Action.through`) ; passe en retrait, vers un coéquipier au moins `BACKWARD_PASS_M` plus près de
+# son propre but que le passeur (le seuil du déclencheur de pressing, `defense.py`)
+PASSE_EN_PROFONDEUR = "passe en profondeur"
+PASSE_EN_RETRAIT = "passe en retrait"
 COUP_FRANC_LOBE = "coup franc lobé"  # origine d'un ballon aérien (trace, ticket v2-realisme/15a2)
 DEGAGEMENT_TETE = "dégagement de la tête"  # origine d'un ballon aérien (trace, ticket fusion-sur-main/04c)
 # Avantage (ticket v2-collectif/30, validé le 04/11/2026) : l'arbitre laisse jouer si l'équipe fautée garde le ballon
@@ -953,7 +958,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                memory: PerceptionMemory | None = None,
                aerial_duels: list[AerialDuelRecord] | None = None,
                aerial_challenges: list[AerialChallengeRecord] | None = None,
-               headers: list[HeaderRecord] | None = None) -> str | None:
+               headers: list[HeaderRecord] | None = None,
+               runs: dict | None = None) -> str | None:
     """Avance le ballon d'un tick (mutation en place) : si un joueur le contrôle déjà, un
     adversaire à portée directe peut d'abord tenter un tacle (Phase 3, Tackling/Strength/
     Balance/Aggression ; au plus un par confrontation, v2-socle/03) ; sinon, après son temps de réception (`possession.reception_delay_s`, v2-socle/06)
@@ -1077,7 +1083,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             # ligne fermée pendant la rotation (réserve A1 de l'expert) : il renonce et redécide, déjà tourné
             # relance longue en l'air (ticket v2-collectif/15a) : pas de ligne à fermer, elle part
             if lost or action.kind != "pass" or getattr(action, "lofted", False) or not lane_closed_during_turn(
-                    holder, action.target, rivals, getattr(action, "backheel", False), pending[3]):
+                    holder, _aimed(action), rivals, getattr(action, "backheel", False), pending[3]):
                 return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, False, fouls, shots, lost=lost,
                                 memory=memory)
         # plan de passe (ticket v2-collectif/14) : lu par son receveur à sa première décision, effacé à toute décision
@@ -1119,12 +1125,16 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         runners = reception_spots(holder.team, ball, players)
         # défenseurs battus encore dépassés (ticket v2-realisme/04r) : transmis seulement s'il y en a (même raison)
         beaten = frozenset(name for name, (_, _, passed) in ball.beaten.items() if passed > now_s)
+        # appels dans le dos lancés (lot v2-collectif/L40a) : transmis seulement s'il y en a (même raison) ; pas sur coup
+        # franc (`set_piece`), où la remise se joue arrêtée
+        deep = frozenset() if set_piece else _deep_runners(runs, now_s)
         action = choose_action(holder, players, goal, read_keeper, (modes or {}).get(holder.team), planned,  # ticket 11
                                ball.felt[1], set_piece, seen_opponents, False,
                                builds_up(holder),  # zone de construction : relance longue envisagée (15a)
                                build_up_pressed(holder, players),  # sous pressing : troisième homme (15b1)
                                **({"box_runners": runners} if runners else {}),
-                               **({"beaten": beaten} if beaten else {}))
+                               **({"beaten": beaten} if beaten else {}),
+                               **({"deep_runners": deep} if deep else {}))
         if set_piece:
             r, ball.set_piece = ball.set_piece, None
             if restarts is not None:
@@ -1143,7 +1153,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             # chance qu'il croyait à la décision, sur les adversaires qu'il percevait (ticket v2-realisme/46, R1) : un
             # adversaire qu'il ne voyait pas et qu'il découvre dans sa ligne en se retournant la ferme (`lane_closed_during_turn`)
             believed = rivals if seen_opponents is None else seen_opponents
-            chance = pass_success_probability(holder, target, believed, getattr(action, "backheel", False),
+            chance = pass_success_probability(holder, _aimed(action), believed, getattr(action, "backheel", False),
                                               lofted=getattr(action, "lofted", False)) if action.kind == "pass" else 1.0
             ball.pending = (holder.name, action, now_s + turn, chance)
             ball.next_decision_s = now_s + turn
@@ -1205,6 +1215,20 @@ def _record_decision(decisions: list[DecisionRecord] | None, memory: PerceptionM
                                                          for near in rivals),
                                     getattr(action, "one_touch", False), getattr(action, "lofted", False),
                                     *(getattr(action, "short_long", None) or (None, None))))
+
+
+def _aimed(action) -> PlayerState:
+    """Receveur d'une passe tel que la passe le vise : à son point de réception (`Action.spot` : centre vers un coureur
+    qui arrive, ticket v2-realisme/43g ; passe en profondeur, lot v2-collectif/L40a), immobile, sinon où il est."""
+    spot = getattr(action, "spot", None)
+    return action.target if spot is None else replace(action.target, position=spot, velocity=Vec2(0.0, 0.0))
+
+
+def _deep_runners(runs: dict | None, now_s: float) -> frozenset[str]:
+    """Joueurs lancés dans un appel dans le dos (ticket v2-collectif/16) encore tenu, et qui ont plongé (appel en arc,
+    ticket 09i : plus en attente le long de la ligne), cibles possibles d'une passe en profondeur (lot L40a)."""
+    return frozenset(name for name, run in (runs or {}).items()
+                     if len(run) >= 3 and run[1] > now_s and not (len(run) >= 4 and run[3]))
 
 
 def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerState], rivals: list[PlayerState],
@@ -1335,14 +1359,18 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         backheel = getattr(action, "backheel", False)
         lofted = getattr(action, "lofted", False)  # relance longue en l'air (ticket v2-collectif/15a)
         cross = getattr(action, "cross", False)  # centre, en l'air aussi (ticket v2-attributs-restants/01)
+        through = getattr(action, "through", False)  # passe en profondeur vers un appel dans le dos (lot L40a)
+        forward = 1.0 if holder.team == "home" else -1.0
+        backward = forward * (action.target.position.x - holder.position.x) <= -BACKWARD_PASS_M  # en retrait (L40a)
         _log(ball, now_s, PASSE, holder.team, holder.name,
-             TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted else None, action.target.name)
-        # centre vers un coureur qui arrive (ticket v2-realisme/43g) : visé à son point de réception, pas où il est
-        spot = getattr(action, "spot", None)
-        aimed = action.target if spot is None else replace(action.target, position=spot, velocity=Vec2(0.0, 0.0))
+             TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted else PASSE_EN_PROFONDEUR if through
+             else PASSE_EN_RETRAIT if backward else None, action.target.name)
+        # centre vers un coureur qui arrive (ticket v2-realisme/43g) et passe en profondeur (lot L40a) : visés à leur
+        # point de réception, pas où est le receveur
+        aimed = _aimed(action)
         ball.velocity, aim = pass_launch(holder, aimed, [p for p in players if p.team != holder.team], backheel,
                                          getattr(action, "one_touch", False), lofted,  # de première (ticket 31a)
-                                         cross=cross)
+                                         cross=cross, **({"arrival_mps": action.arrival_mps, "through": True} if through else {}))
         ball.pass_from = holder.position
         ball.holder = None
         ball.released_by = holder.name
@@ -1350,6 +1378,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.hands_release = (holder.team, holder.position) if holder.in_hands and holder.poste == "GK" else None
         ball.last_pass_team = holder.team
         ball.receiver = action.target.name
+        ball.through_pass = through
         follow = getattr(action, "follow", None)
         ball.plan = (action.target.name, follow, now_s) if follow is not None else None
         opponents = [p for p in players if p.team != holder.team]
@@ -1365,7 +1394,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             _select_aerial(ball, players, holder, action.target.name,  # qui attaque le ballon (ticket v2-realisme/15a2)
                            CENTRE if cross else COUP_FRANC_LOBE if set_piece else RELANCE_LONGUE)
         else:
-            ball.readers = pass_readers(holder.position, ball.velocity, action.target.position, opponents)
+            ball.readers = pass_readers(holder.position, ball.velocity, aimed.position, opponents)
         # Hors-jeu (ticket v2-collectif/23) : jugement AU DÉPART, sur les positions réelles. Le signalement ne
         # vaut coup franc que si l'un de ces joueurs touche ensuite le ballon.
         mates = [p for p in players if p.team == holder.team and p.name != holder.name]
@@ -2150,7 +2179,7 @@ def simulate_match(
         scoring_team = _step_ball(ball, tick_seconds, players, i * tick_seconds, trace.decisions, trace.offsides,
                                   transition.mode, trace.restarts, trace.fouls,
                                   trace.shots, trace.receptions, memory, trace.aerial_duels,
-                                  trace.aerial_challenges, trace.headers)
+                                  trace.aerial_challenges, trace.headers, runs=runs)
         _record_aerial(ball, i * tick_seconds / 60.0, last_aerial, trace.aerial)  # ticket v2-realisme/15a2
         for p in players:  # il n'a plus le ballon : plus en main (ticket v2-attributs-restants/03c2)
             if p.in_hands and ball.holder != p.name:

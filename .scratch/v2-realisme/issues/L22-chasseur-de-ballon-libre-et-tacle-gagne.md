@@ -37,3 +37,4 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+**08/12/2026, constat du `v2-collectif/L40a`.** Le ballon sort trop peu (100 matchs, PC : 7,5 touches, 4,5 corners par match, contre environ 40 à 45 et 10 en réalité). Le tacle gagné toujours en possession propre, ballon arrêté, en est une cause (`11u`). Mesurer touches et corners avant et après ce lot ; l'interception déviée et le dégagement du pied suivent au `L93`.
