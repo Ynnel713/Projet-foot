@@ -53,7 +53,9 @@ STYLE_READER = ("style_joueur", "player_notes")
 # attributs -> fonctions qui les lisent ensemble. Un mélange de ces attributs est toléré dans ces fonctions seulement.
 CUMULS_HORS_REGISTRE = {
     # R5 : temps d'arrivée, course à vitesse de pointe + montée en régime, deux capacités en secondes
-    frozenset({"Pace", "Acceleration"}): {"defense.arrival_time_s"},
+    # (course à une passe en profondeur, lot v2-collectif/L40a : même règle, montée en vitesse intégrée, coureur et
+    # adversaires)
+    frozenset({"Pace", "Acceleration"}): {"defense.arrival_time_s", "decision.race_arrival_s", "decision.through_spot"},
     # A17 : ballon dur à orienter, part First Touch x (1 - dureté x (1 - part Technique)), un produit par fonctions
     # séparées (invisible au détecteur de mélange, déclaré ici pour la traçabilité)
     frozenset({"First Touch", "Technique"}): {"possession.oriented_control_probability",
@@ -77,8 +79,8 @@ TRANSITION = {
     # Balance : ticket 06 (lot L15 : « garder le ballon après un contact », « geste en déséquilibre ») ; Dribbling en
     # sort aussi (second contexte : « garder le ballon après un contact », avec « porteur tête haute »)
     # Flair : premier contexte « goût du risque » au ticket v2-attributs-contextes/05 (lot L14) ; le second au ticket 08
+    # Vision : second contexte « timing de la passe en profondeur » au lot v2-collectif/L40a (08/12/2026)
     "Flair": ("17/11/2026", _REST),
-    "Vision": ("17/11/2026", _REST),
     # gardien : Reflexes (réaction) et One on Ones (portée en face-à-face) lus seuls sur l'arrêt depuis le ticket
     # v2-attributs-restants/03b1 (dérogation A8 levée), Handling seul sur la prise de balle depuis le ticket 03b2,
     # Rushing Out (tendance) seul sur la hauteur et les sorties depuis le ticket 03b3a, Eccentricity (tendance) seule

@@ -874,6 +874,14 @@ def report(c: Collector, detail: bool = False) -> dict:
     out["rotation : ballons perdus en se retournant par match"] = k["rotation : ballons perdus en se retournant"] / n
     # duel d'épaule à la course (ticket v2-realisme/11c) : nombre, part gagnée par le plus fort (Strength), fautes de charge
     out["duels d'épaule par match"] = k["duels d'épaule"] / n
+    # passe en profondeur dans la course et passe en retrait (lot v2-collectif/L40a) : volume, issues par tranche de Passing
+    out["passes en retrait (journal, part des passes)"] = k["passes en retrait (journal)"] / max(1, k["passes"])
+    out["passes en profondeur jouées par match"] = k["passes en profondeur jouées"] / n
+    for tranche in ("", " : Passing < 50", " : Passing 50-70", " : Passing > 70"):
+        key = "passes en profondeur jouées" + tranche
+        out[f"{key} : nombre"] = k[key]
+        for issue in ("gardée", "perdue", "hors-jeu"):
+            out[f"{key} : {issue} (part)"] = k[f"{key} : {issue}"] / max(1, k[f"{key} : tranchées"])
     out["contournements par équipe et par match"] = k["contournements"] / (2 * n)  # ticket v2-realisme/04g
     out["contournements réussis (part)"] = k["contournements réussis"] / max(1, k["contournements"])
     out["contournements dans sa surface par match"] = k["contournements dans sa surface"] / n

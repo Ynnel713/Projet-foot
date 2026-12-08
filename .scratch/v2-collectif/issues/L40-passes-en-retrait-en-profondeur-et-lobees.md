@@ -15,7 +15,7 @@
 
 **Bloque :** `L41`, `L43`, `L63`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (08/12/2026, décision du propriétaire du 08/12/2026) en `L40a` (passe en profondeur, timing selon Vision, Passing et Decisions, hors-jeu d'une passe trop tardive, retrait reconnu), `L40b` (passe d'anticipation, entente passeur-receveur, mésententes ; demande du propriétaire) et `L40c` (passe lobée) ; statut précédent : à faire
 
 ## Estimation
 
