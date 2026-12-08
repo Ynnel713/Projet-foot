@@ -81,6 +81,20 @@ du ballon dans la largeur se place `DEPTH_DROP_M` = 3 m plus bas que la ligne, v
 déjà au-delà de la ligne : le décalage ne remet jamais en jeu, à cet instant, un attaquant hors jeu (piège du ticket
 23). Le défenseur retenu est lu dans `Bloc.depth_cover` (tracé, `MatchTrace.depth_covers`).
 
+Positioning en défense (ticket v2-attributs-contextes/04b, lot L15 ; constantes proposées par Claude le 07/12/2026 et
+validées par délégation du propriétaire ; chiffres réels non trouvés, ordres de grandeur) :
+- couverture de la profondeur lue (contexte « couverture de la profondeur », Positioning 0,6 et Anticipation 0,4) : le
+  défenseur désigné ci-dessus ne recule que s'il lit la menace, chance 11 -> 40 %, 62 -> 65 %, 99 -> 90 %, un tirage par
+  couvreur et par porteur, gardé quand le couvreur change de côté et revient (`depth_read_probability`) ; sinon il reste
+  sur la ligne et `depth_cover` est vide ;
+- placement sur une ligne de passe (contexte « placement sur une ligne de passe », mêmes poids) : en défense placée
+  (pas en transition défensive : il revient d'abord dans le bloc), un joueur de champ sans rôle (tenue du bloc) dont la position est à `LANE_REACH_M` = 3 m ou moins de la ligne
+  entre le porteur adverse et un receveur à `LANE_RANGE_M` = 8 à 30 m de lui, entre 20 et 80 % de cette ligne, peut aller
+  s'y placer si ce point est à `LANE_FROM_PLACE_M` = 5 m ou moins de sa place dans le bloc (il ne quitte pas sa zone) :
+  chance 11 -> 15 %, 62 -> 40 %, 99 -> 65 %, un tirage par défenseur, porteur et receveur (`lanes` ; tiré pour tout
+  joueur de champ sans ballon, appliqué par la tenue du bloc seule) ; il y va sans attendre l'écart toléré du Teamwork et la tient à `ARRIVAL_M` près (`replacement`). La lecture de la passe en vol (`anticipation.
+  pass_readers`) reste distincte : ici, la passe n'est pas encore partie.
+
 Attaquant de pointe qui reste haut (ticket v2-realisme/09f, lot L01 ; constantes proposées par Claude et validées par
 délégation du propriétaire le 04/12/2026 ; chiffres réels non trouvés, ordre de grandeur tactique) : sans ballon, un
 seul joueur par équipe, l'attaquant de pointe (`Bloc.outlets`), ne descend pas sous `STAY_HIGH_MIN_M` = 45 m de son but.
@@ -99,6 +113,7 @@ from typing import TYPE_CHECKING
 
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
+from v2engine.contextes import COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE, contextual_rating
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.ball_state import BallState
 from v2engine.couloirs import EXTERIEURS, lateral
@@ -147,6 +162,14 @@ _SLIDE_AXIS_M = 1.0  # un joueur du côté opposé ne rentre pas à moins de 1 m
 RETURN_BEHIND_M = 3.0
 DEPTH_SPACE_M = 25.0  # couverture de la profondeur (ticket v2-realisme/10c) : espace minimal derrière la ligne
 DEPTH_DROP_M = 3.0  # recul du défenseur couvreur sous la ligne
+# Positioning en défense (ticket v2-attributs-contextes/04b, lot L15) : courbes des deux contextes (baseline, amplitude,
+# min, max : 11 -> min, 62 -> baseline, 99 -> max), portée et longueurs de la ligne de passe
+_DEPTH_READ = (0.65, 0.25, 0.40, 0.90)
+_LANE_READ = (0.40, 0.25, 0.15, 0.65)
+LANE_REACH_M = 3.0
+LANE_RANGE_M = (8.0, 30.0)
+LANE_SPAN = (0.2, 0.8)  # part de la ligne porteur-receveur où le défenseur se place
+LANE_FROM_PLACE_M = 5.0  # écart maximal du point de ligne à sa place dans le bloc (réserve C2 de la relecture)
 _DEPTH_MARGIN_M = 5.0  # le bloc garde sa dernière ligne à 5 m de son but (marge de `formation`), pas une constante produit
 _CENTER = Vec2(PITCH_LENGTH_M / 2.0, PITCH_WIDTH_M / 2.0)
 # rôle -> (avance, écart à l'axe) en mètres sur la forme de départ, avec ballon. Les 20 rôles de `roles.ROLES` y
@@ -270,6 +293,42 @@ def _inverse(note: float, params: tuple[float, float, float, float]) -> float:
 
 def positioning_error_m(player: PlayerState) -> float:
     return _inverse(effective_rating(player, "Positioning"), _POSITIONING_ERROR_M)
+
+
+def depth_read_probability(player: PlayerState) -> float:
+    """Chance que le couvreur désigné lise la profondeur et recule (contexte « couverture de la profondeur », 04b)."""
+    baseline, amplitude, low, high = _DEPTH_READ
+    return success_probability(contextual_rating(player, COUVERTURE_DE_LA_PROFONDEUR), baseline=baseline,
+                               amplitude=amplitude, min_prob=low, max_prob=high)
+
+
+def lane_read_probability(player: PlayerState) -> float:
+    """Chance qu'un défenseur près d'une ligne de passe aille s'y placer (contexte « placement sur une ligne de passe »,
+    04b)."""
+    baseline, amplitude, low, high = _LANE_READ
+    return success_probability(contextual_rating(player, LIGNE_DE_PASSE), baseline=baseline, amplitude=amplitude,
+                               min_prob=low, max_prob=high)
+
+
+def lane_point(defender: Vec2, holder: Vec2, receivers: list[PlayerState]) -> tuple[str, Vec2] | None:
+    """Ligne de passe la plus proche de `defender` (receveur, point de la ligne), parmi celles qu'il peut fermer : receveur
+    à `LANE_RANGE_M` du porteur, point entre `LANE_SPAN` de la ligne, au plus `LANE_REACH_M` de lui (déjà dessus compris :
+    il la tient) ; `None` sinon."""
+    best: tuple[float, str, Vec2] | None = None
+    for receiver in receivers:
+        path = receiver.position - holder
+        length = path.length()
+        if not LANE_RANGE_M[0] <= length <= LANE_RANGE_M[1]:
+            continue
+        rel = defender - holder
+        share = (rel.x * path.x + rel.y * path.y) / (length * length)
+        if not LANE_SPAN[0] <= share <= LANE_SPAN[1]:
+            continue
+        point = holder + path * share
+        gap = defender.distance_to(point)
+        if gap <= LANE_REACH_M and (best is None or (gap, receiver.name) < best[:2]):
+            best = (gap, receiver.name, point)
+    return None if best is None else (best[1], best[2])
 
 
 def teamwork_tolerance_m(player: PlayerState) -> float:
@@ -436,6 +495,11 @@ class Bloc:
     # retour derrière le ballon (ticket 10m3) : équipe -> instant de sa dernière perte dans son camp, en cours ; équipe
     # du dernier porteur
     own_half_losses: dict[str, float] = field(default_factory=dict)
+    # Positioning en défense (ticket v2-attributs-contextes/04b) : (équipe, couvreur, porteur) -> lu ; joueur -> point
+    # de la ligne de passe qu'il ferme ; (défenseur, porteur, receveur) -> lu ; oubliés quand le porteur change
+    depth_reads: dict[tuple[str, str, str], bool] = field(default_factory=dict)
+    lanes: dict[str, Vec2] = field(default_factory=dict)
+    lane_reads: dict[tuple[str, str, str], bool] = field(default_factory=dict)
     _owner: str | None = None
 
     @classmethod
@@ -516,7 +580,37 @@ class Bloc:
                     and self.lines[team] >= DEPTH_SPACE_M and _progress(team, deepest_x) >= self.lines[team]:
                 last = [p for p in own if _progress(team, p.home_target.x) <= back + 1.0]
                 far = max(last, key=lambda p: abs(p.position.y - ball.position.y))
-                self.depth_cover[team] = far.name
+                key = (team, far.name, holder.name)
+                if key not in self.depth_reads:  # un tirage par couvreur et porteur (04b)
+                    self.depth_reads = {k: v for k, v in self.depth_reads.items() if k[2] == holder.name}
+                    self.depth_reads[key] = PLACEMENT.random() < depth_read_probability(far)
+                if self.depth_reads[key]:
+                    self.depth_cover[team] = far.name
+        self._update_lanes(players, holder)
+
+    def _update_lanes(self, players: list[PlayerState], holder: PlayerState | None) -> None:
+        """Lignes de passe fermées par les joueurs de champ de l'équipe sans ballon (ticket v2-attributs-contextes/04b) :
+        la plus proche de chacun (`lane_point`), s'il l'a lue (un tirage par défenseur, porteur et receveur). Ballon en vol,
+        libre ou à un gardien : aucune."""
+        self.lanes.clear()
+        if holder is None or holder.poste == "GK":
+            self.lane_reads.clear()
+            return
+        if any(key[1] != holder.name for key in self.lane_reads):
+            self.lane_reads = {key: read for key, read in self.lane_reads.items() if key[1] == holder.name}
+        receivers = [p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"]
+        for defender in players:
+            if defender.team == holder.team or defender.poste == "GK" \
+                    or self.depth_cover.get(defender.team) == defender.name:
+                continue
+            lane = lane_point(defender.position, holder.position, receivers)
+            if lane is None:
+                continue
+            key = (defender.name, holder.name, lane[0])
+            if key not in self.lane_reads:
+                self.lane_reads[key] = PLACEMENT.random() < lane_read_probability(defender)
+            if self.lane_reads[key]:
+                self.lanes[defender.name] = lane[1]
 
     def _track_losses(self, ball: BallState, holder: PlayerState | None, now_s: float) -> None:
         """Pertes dans son camp en cours (ticket 10m3) : une perte dans le jeu (le porteur change d'équipe, hors
@@ -676,6 +770,10 @@ class Bloc:
         place = self.target(player, ball, situation, now_s)
         if player.poste == "GK":
             return place
+        lane = self.lanes.get(player.name) if situation == DEFENSE_PLACEE else None
+        if lane is not None and lane.distance_to(place) <= LANE_FROM_PLACE_M:  # ligne de passe lue (04b) : il la ferme
+            self.returning.discard(player.name)
+            return lane if player.position.distance_to(lane) > ARRIVAL_M else None
         distance = player.position.distance_to(place)
         if player.name in self.returning:
             if distance > ARRIVAL_M:

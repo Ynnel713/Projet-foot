@@ -72,11 +72,12 @@ TRANSITION = {
     # sans effet sur les buts, au ticket 08 (décision du propriétaire du 17/11/2026, ticket 03m)
     "Work Rate": ("17/11/2026", _REST),
     # Vision : premier contexte « lecture du pressing » au ticket v2-collectif/15b1 ; Decisions et Anticipation en
-    # sont sortis au ticket v2-attributs-contextes/04a (second contexte : « choix défensif »)
-    "Positioning": ("17/11/2026", "v2-attributs-contextes/04b"),
+    # sont sortis au ticket v2-attributs-contextes/04a (second contexte : « choix défensif ») ; Positioning au ticket 04b
+    # (lot L15 : « couverture de la profondeur », « placement sur une ligne de passe »)
+    # Balance : ticket 06 (lot L15 : « garder le ballon après un contact », « geste en déséquilibre ») ; Dribbling en
+    # sort aussi (second contexte : « garder le ballon après un contact », avec « porteur tête haute »)
     # Flair : premier contexte « goût du risque » au ticket v2-attributs-contextes/05 (lot L14) ; le second au ticket 08
     "Flair": ("17/11/2026", _REST),
-    "Balance": ("17/11/2026", "v2-attributs-contextes/06"),
     "Vision": ("17/11/2026", _REST),
     # gardien : Reflexes (réaction) et One on Ones (portée en face-à-face) lus seuls sur l'arrêt depuis le ticket
     # v2-attributs-restants/03b1 (dérogation A8 levée), Handling seul sur la prise de balle depuis le ticket 03b2,
@@ -95,7 +96,7 @@ TRANSITION = {
     "Crossing": ("23/11/2026", "v2-attributs-restants/11"),
     **{attribute: ("17/11/2026", _REST) for attribute in (
         "Pace", "Acceleration", "Stamina", "Agility", "Strength", "Aggression", "Tackling", "Marking", "Teamwork",
-        "Off the Ball", "Composure", "Passing", "Dribbling", "First Touch")},
+        "Off the Ball", "Composure", "Passing", "First Touch")},
 }
 TICKET = re.compile(r"(v2-[a-z-]+/\d+[a-z]?\d?|D-V\d+)")
 DATE = re.compile(r"^\d{2}/\d{2}/\d{4}$")

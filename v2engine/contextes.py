@@ -95,10 +95,39 @@ LIRE_LE_GESTE = Contexte("lire le geste du porteur", PERCEPTION, (("Anticipation
 GOUT_DU_RISQUE = Contexte("goût du risque", DECISION, (("Flair", 0.8), ("Technique", 0.2)),
                           "v2-attributs-contextes/05", "decision.risk_appetite")
 
+# Couverture de la profondeur (ticket v2-attributs-contextes/04b, lot L15) : le défenseur désigné pour couvrir la
+# profondeur (ticket v2-realisme/10c) lit la menace dans son dos et recule sous sa ligne s'il sait où se placer
+# (Positioning) et voit venir la passe (Anticipation) (`bloc.depth_read_probability`). Poids proposés le 07/12/2026,
+# validés par délégation du propriétaire ; source : non trouvé.
+COUVERTURE_DE_LA_PROFONDEUR = Contexte("couverture de la profondeur", PERCEPTION,
+                                       (("Positioning", 0.6), ("Anticipation", 0.4)), "v2-attributs-contextes/04b",
+                                       "bloc.depth_read_probability")
+# Placement sur une ligne de passe (ticket v2-attributs-contextes/04b, lot L15) : un défenseur sans rôle, près de la
+# ligne entre le porteur et un receveur, va s'y placer avant la passe ; même partage que la couverture de la profondeur,
+# lecture de la passe en vol (`anticipation.pass_readers`, Anticipation seule) distincte (`bloc.lane_read_probability`).
+# Poids proposés le 07/12/2026, validés par délégation du propriétaire ; source : non trouvé.
+LIGNE_DE_PASSE = Contexte("placement sur une ligne de passe", PERCEPTION,
+                          (("Positioning", 0.6), ("Anticipation", 0.4)), "v2-attributs-contextes/04b",
+                          "bloc.lane_read_probability")
+
+# Garder le ballon après un contact (ticket v2-attributs-contextes/06, lot L15) : le porteur qui vient de perdre un
+# contact (ticket v2-realisme/12c) reste sur ses appuis (Balance) et garde le ballon près du pied (Dribbling), sinon sa
+# touche suivante lui échappe (`duel.loose_touch_probability`). Poids proposés le 07/12/2026, validés par délégation du
+# propriétaire ; source : non trouvé.
+GARDER_LE_BALLON = Contexte("garder le ballon après un contact", EXECUTION, (("Balance", 0.6), ("Dribbling", 0.4)),
+                            "v2-attributs-contextes/06", "duel.loose_touch_probability")
+# Geste en déséquilibre (ticket v2-attributs-contextes/06, lot L15) : juste après un contact perdu, contrôle et frappe
+# se font sur des appuis instables : le joueur reste stable (Balance) et a le pied pour le geste difficile (Technique)
+# (`duel.off_balance_penalty`). Poids proposés le 07/12/2026, validés par délégation du propriétaire ; source : non
+# trouvé.
+GESTE_EN_DESEQUILIBRE = Contexte("geste en déséquilibre", EXECUTION, (("Balance", 0.6), ("Technique", 0.4)),
+                                 "v2-attributs-contextes/06", "duel.off_balance_penalty")
+
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
                                                   REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF, LIRE_LE_GESTE,
-                                                  GOUT_DU_RISQUE)})
+                                                  GOUT_DU_RISQUE, COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE,
+                                                  GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE)})
 
 
 def contextual_rating(player, contexte: Contexte | str) -> float:

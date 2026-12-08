@@ -11,7 +11,8 @@ from dataclasses import dataclass
 
 from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
-from v2engine.contextes import CHOIX_DEFENSIF, LIRE_LE_GESTE, contextual_rating
+from v2engine.contextes import (CHOIX_DEFENSIF, GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, LIRE_LE_GESTE,
+                                contextual_rating)
 from v2engine.flux import ARBITRAGE, DUEL
 from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.movement import PlayerState, turn_rate_rad_s
@@ -118,6 +119,33 @@ def after_contact_speed_loss(player: PlayerState) -> float:
 def after_contact_delay_s(player: PlayerState) -> float:
     """Délai (s) avant que `player` puisse agir après un contact perdu (0,1 à 0,6 s), Balance seule."""
     return _balance_curve(player, _DELAY_POINTS_S)
+
+
+# Balance après contact (ticket v2-attributs-contextes/06, lot L15 ; constantes proposées par Claude le 07/12/2026 et
+# validées par délégation du propriétaire ; chiffres réels non trouvés, ordres de grandeur). Au contact perdu (12c) :
+# - porteur : touche suivante lâchée (longueur x `conduite.LOOSE_TOUCH_STRETCH`), chance 11 -> 27 %, 62 -> 15 %,
+#   99 -> 3 % (contexte « garder le ballon après un contact », Balance 0,6, Dribbling 0,4), un tirage par contact ;
+# - tout joueur, pendant `OFF_BALANCE_S` = 1 s : chance de contrôle x (1 - pénalité), écart de la frappe x (1 +
+#   pénalité), pénalité 11 -> 0,30, 62 -> 0,15, 99 -> 0 (contexte « geste en déséquilibre », Balance 0,6, Technique 0,4).
+# La perte de vitesse et le délai avant d'agir (Balance seule, ci-dessus) restent l'effet sur le déplacement.
+_LOOSE_TOUCH = (0.15, 0.12, 0.03, 0.27)  # baseline, amplitude, min, max (inversés : bonne note = petite valeur)
+_OFF_BALANCE = (0.15, 0.15, 0.0, 0.30)
+OFF_BALANCE_S = 1.0
+
+
+def _inverse_curve(note: float, params: tuple[float, float, float, float]) -> float:
+    baseline, amplitude, low, high = params
+    return low + high - success_probability(note, baseline=baseline, amplitude=amplitude, min_prob=low, max_prob=high)
+
+
+def loose_touch_probability(player: PlayerState) -> float:
+    """Chance que le porteur qui vient de perdre un contact lâche sa touche suivante (0,03 à 0,27)."""
+    return _inverse_curve(contextual_rating(player, GARDER_LE_BALLON), _LOOSE_TOUCH)
+
+
+def off_balance_penalty(player: PlayerState) -> float:
+    """Pénalité du geste en déséquilibre (0 à 0,30) : part de chance de contrôle perdue, part d'écart de frappe en plus."""
+    return _inverse_curve(contextual_rating(player, GESTE_EN_DESEQUILIBRE), _OFF_BALANCE)
 
 
 def should_attempt_tackle(aggression: float, dt: float) -> bool:
