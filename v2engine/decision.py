@@ -11,7 +11,7 @@ Seul le CHOIX est décidé ici : la réussite du tir, de la passe ou du duel res
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
@@ -317,6 +317,10 @@ class Action:
     spot: Vec2 | None = None
     through: bool = False  # passe en profondeur vers un appel dans le dos, visée à `spot` (lot v2-collectif/L40a)
     arrival_mps: float = IDEAL_ARRIVAL_MPS  # vitesse d'arrivée visée : celle du coureur pour une passe en profondeur
+    # ce que la décision a calculé, pour le diagnostic du joueur libre (lot v2-realisme/L42a, `joueur_libre`), sans
+    # effet sur le jeu : coéquipiers vus (Vision), puis non jugés hors-jeu, puis candidats ; options évaluées ; valeur
+    # perçue sans erreur de l'option choisie
+    audit: tuple = field(default=(), compare=False, repr=False)
 
 
 def turn_angle_deg(facing: Vec2, direction: Vec2) -> float:
@@ -469,7 +473,7 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
                      build_up: bool = False, pressed: bool = False,
                      box_runners: dict[str, Vec2] | None = None,
                      beaten: frozenset[str] = frozenset(),
-                     deep_runners: frozenset[str] = frozenset()) -> list[Action]:
+                     deep_runners: frozenset[str] = frozenset(), audit: dict | None = None) -> list[Action]:
     """Les options du porteur avec leur valeur FACTUELLE (ticket v2-collectif/33 : danger attendu, vraies capacités),
     de la meilleure à la moins bonne : un tir à portée (`SHOOTING_RANGE_M`), une passe par coéquipier envisagé (Vision),
     une conduite par direction (`DRIBBLE_DIRECTIONS_DEG`). `mode` : choix de
@@ -485,7 +489,8 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     attaquants de surface désignés de son équipe et leur point de réception (ticket v2-realisme/43g), cibles de centre
     possibles même hors de la surface. `beaten` : défenseurs battus encore déséquilibrés, qu'il ne recontourne pas
     (ticket v2-realisme/04r). `deep_runners` : coéquipiers lancés dans un appel dans le dos, visés aussi par une passe en
-    profondeur (lot v2-collectif/L40a, `through_spot`)."""
+    profondeur (lot v2-collectif/L40a, `through_spot`). `audit` : rempli, s'il est donné, des coéquipiers vus, non jugés
+    hors-jeu et candidats (diagnostic du joueur libre, lot v2-realisme/L42a), sans tirage de plus."""
     opponents = [p for p in players if p.team != holder.team]
     mates = [p for p in players if p.team == holder.team and p.name != holder.name]
     # Hors-jeu (ticket v2-collectif/23, deuxième passe du 28/10/2026) : le porteur ne sert pas un coéquipier qu'il
@@ -496,13 +501,17 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     vision = effective_rating(holder, "Vision")
     margin = pass_margin_m(vision)
     seen_line = perceived_defence_line(holder.team, opponents, vision)
-    teammates = [p for p in visible_teammates(holder, mates, goal)
+    visible = visible_teammates(holder, mates, goal)
+    teammates = [p for p in visible
                  if not is_clearly_offside(holder.team, p.position, holder.position, opponents, margin, seen_line)]
     gene = pressure(holder, opponents)
     holder_to_goal = holder.position.distance_to(goal)
     seen_full = teammates  # suites possibles du receveur (ticket 13)
     if mode == CONTRE_ATTAQUE and gene == 0.0:  # seule une passe qui fait avancer compte (ticket v2-collectif/11)
         teammates = [p for p in teammates if p.position.distance_to(goal) < holder_to_goal]
+    if audit is not None:  # diagnostic du joueur libre (lot L42a)
+        audit.update(seen=frozenset(p.name for p in visible), onside=frozenset(p.name for p in seen_full),
+                     candidates=frozenset(p.name for p in teammates))
 
     # Plan reçu (ticket 14) : adopté selon Teamwork (un tirage), jamais en contre-attaque.
     held = planned if planned is not None and mode != CONTRE_ATTAQUE \
@@ -993,8 +1002,14 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     réception (ticket v2-realisme/43g, `evaluate_options`). `cushion` faux (contact de la tête disputé, ticket
     v2-realisme/43i) : pas d'amorti, gestes de la tête seulement (`header_options`). `beaten` : ticket 04r ;
     `deep_runners` : lot L40a (`evaluate_options`)."""
+    found: dict = {}  # diagnostic du joueur libre (lot v2-realisme/L42a), sans tirage
     options = evaluate_options(holder, players, goal, keeper, mode, planned, seen_opponents, one_touch, build_up,
-                               pressed, box_runners, beaten, deep_runners)
+                               pressed, box_runners, beaten, deep_runners, audit=found)
+    evaluated = tuple(options)
+
+    def audited(seen_chosen: float) -> tuple:
+        return (found.get("seen", frozenset()), found.get("onside", frozenset()), found.get("candidates", frozenset()),
+                evaluated, seen_chosen)
     incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     if header:
         options = header_options(holder, options, goal, mode, players, incoming, cushion)
@@ -1012,7 +1027,7 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     tagged = dict(considered=len(options), best_kind=best.kind,
                   short_long=(max(shorts) if shorts else None, max(longs)) if longs else None)
     if len(options) == 1:
-        return replace(best, best=True, **tagged)
+        return replace(best, best=True, audit=audited(best.value), **tagged)
     opponents = [p for p in players if p.team != holder.team]
     gene = pressure(holder, opponents)
     # conduites telles qu'il les voit : même direction, espace jugé avec son Anticipation (dans l'ordre des directions)
@@ -1046,11 +1061,13 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
             seen_value += appetite
         if option.kind == "shot":
             seen_value -= margin  # frappe de loin : nettement meilleure ou rien (ticket v2-realisme/18m)
-        perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point))
-    _, chosen, point = max(perceived, key=lambda t: t[0])
+        base = seen_value - (appetite if appetite and is_risky_option(holder, option, goal) else 0.0) \
+            + (margin if option.kind == "shot" else 0.0)  # valeur perçue sans goût du risque ni marge (L42a)
+        perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point, base))
+    _, chosen, point, seen_chosen = max(perceived, key=lambda t: t[0])
     # valeur perdue, en part de la meilleure ; une option presque équivalente compte comme le meilleur choix
     gap = (choice_value(best) - choice_value(chosen)) / max(abs(choice_value(best)), 1e-9)
-    return replace(chosen, point=point, best=gap < BEST_CHOICE_TOLERANCE, gap=gap, **tagged)
+    return replace(chosen, point=point, best=gap < BEST_CHOICE_TOLERANCE, gap=gap, audit=audited(seen_chosen), **tagged)
 
 
 def header_twin(player: PlayerState) -> PlayerState:

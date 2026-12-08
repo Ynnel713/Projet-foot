@@ -33,6 +33,7 @@ import v2engine.cerveau as cerveau
 import v2engine.defense as defense
 import v2engine.match as match
 from v2engine.couloirs import LANES
+from v2engine.joueur_libre import CAUSES, CROWD_RADII_M
 from v2engine.duel import CARELESS, EXCESSIVE, RECKLESS, attempt_tackle_probability
 from v2engine.duel_aerien import BASCULE, BEHIND, SIDE
 from v2engine.flux import DUEL, PLACEMENT
@@ -436,6 +437,7 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                     collector.on_chance(event)
                 collector.on_events(trace.events)  # contrôles ratés par tranche (ticket v2-realisme/19d)
                 collector.on_decisions(trace.decisions)  # rotation avant la passe ou le tir (ticket v2-realisme/07e)
+                collector.on_free_player(trace.decisions, trace.events)  # joueur libre (lot v2-realisme/L42a)
                 collector.on_aerial(trace.aerial)  # retenus sur ballon aérien (ticket v2-realisme/15a2)
                 collector.on_aerial_duels(trace.aerial_duels)  # duels aériens (ticket v2-realisme/15b1)
                 collector.on_aerial_challenges(trace.aerial_challenges)  # fautes aériennes (ticket v2-realisme/15b2)
@@ -451,6 +453,64 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
         restore()
     collector.seconds_per_match = (time.perf_counter() - started) / max(1, n_matches)
     return collector
+
+
+FREE_PLAYER_PASS_SHARES = ("passes de plus de 30 m", "passes progressives", "changements de côté",
+                           "passes entre les lignes")
+
+
+def free_player_report(k, n: int, out: dict) -> None:
+    """Joueur libre (lot v2-realisme/L42a, ticket 30a) : voir `Collector.on_free_player`."""
+    p = "joueur libre"
+    decisions = k[f"{p} : décisions"]
+    if not decisions:
+        return
+    with_obvious, ignored = k[f"{p} : décisions avec une option évidente"], k[f"{p} : options évidentes ignorées"]
+    out[f"{p} : décisions, par match"] = decisions / n
+    out[f"{p} : options évidentes, par match"] = k[f"{p} : options évidentes"] / n
+    out[f"{p} : options évidentes ignorées, par match"] = ignored / n
+    out[f"{p} : décisions avec une option évidente (part)"] = with_obvious / decisions
+    out[f"{p} : option évidente jouée (part des décisions qui en ont une)"] = (
+        k[f"{p} : décisions avec une option évidente jouée"] / max(1, with_obvious))
+    for cause in CAUSES:
+        count = k[f"{p}, cause : {cause}"]
+        out[f"{p}, cause : {cause} (part des ignorées)"] = count / max(1, ignored)
+        if count:
+            out[f"{p}, cause : {cause} : écart de valeur (moyenne)"] = k[f"{p}, cause : {cause} : écart (somme)"] / count
+    for state in ("option évidente ignorée", "option évidente jouée", "sans option évidente"):
+        count = k[f"{p}, {state} : décisions"]
+        out[f"{p}, {state} : décisions, par match"] = count / n
+        if count:
+            out[f"{p}, {state} : perdues dans les 5 s (part)"] = k[f"{p}, {state} : perdues dans les 5 s"] / count
+    instead = k[f"{p}, option évidente ignorée : décisions"]
+    head = f"{p}, joué à la place : "
+    for key in sorted(key for key in k if key.startswith(head) and not key.endswith("perdues dans les 5 s")):
+        out[f"{key} (part)"] = k[key] / max(1, instead)
+        out[f"{key} : perdues dans les 5 s (part)"] = k[f"{key} : perdues dans les 5 s"] / max(1, k[key])
+    for tag in ("perdues dans les 5 s", "autres"):
+        actions = k[f"{p}, saturation, {tag} : actions"]
+        for radius in CROWD_RADII_M:
+            if actions:
+                out[f"{p}, saturation à {radius:g} m, {tag} : adversaires (moyenne)"] = (
+                    k[f"{p}, saturation à {radius:g} m, {tag} : adversaires (somme)"] / actions)
+                out[f"{p}, saturation à {radius:g} m, {tag} : 3 adversaires ou plus (part)"] = (
+                    k[f"{p}, saturation à {radius:g} m, {tag} : 3 adversaires ou plus"] / actions)
+    scopes = sorted({key[len(p) + 2:-len(" : décisions")] for key in k
+                     if key.startswith((f"{p}, Vision ", f"{p}, haut", f"{p}, bas")) and key.endswith(" : décisions")})
+    shares: dict[str, dict[str, float]] = {}
+    for scope in scopes:
+        passes = k[f"{p}, {scope} : passes décidées"]
+        row = {"options évidentes ignorées par décision":
+               k[f"{p}, {scope} : options évidentes ignorées"] / max(1, k[f"{p}, {scope} : décisions"])}
+        if passes:
+            row.update({f"{name} (part des passes)": k[f"{p}, {scope} : {name}"] / passes
+                        for name in FREE_PLAYER_PASS_SHARES})
+        for name, value in row.items():
+            out[f"{p}, {scope} : {name}"] = value
+        shares[scope] = row
+    if "haut" in shares and "bas" in shares:  # profil testé : écart haut - bas (un match : une valeur, IC au banc)
+        for name in shares["haut"].keys() & shares["bas"].keys():
+            out[f"{p}, profil, écart haut - bas : {name}"] = shares["haut"][name] - shares["bas"][name]
 
 
 def _exit_states(k, n: int) -> dict[str, float]:
@@ -1159,6 +1219,7 @@ def report(c: Collector, detail: bool = False) -> dict:
     out["rendement par tranche de 15 min"] = {
         key: (round(v, 4) if isinstance(v, float) else v) for key, v in minute_report(c.minutes, postes).items()}
     out["rendement par joueur (tranches de 15 min)"] = player_report(c.minutes)  # dictionnaire imbriqué : hors « par match"
+    free_player_report(c.count, n, out)  # joueur libre (lot v2-realisme/L42a)
     if getattr(c, "profile_tallies", None):  # profils : écart haut - bas par indicateur cible (ticket v2-realisme/24)
         out["profil : écart haut - bas par match (IC 95 %)"] = {
             key: {name: (round(v, 4) if isinstance(v, float) else v) for name, v in gap.items()}
