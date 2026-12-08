@@ -261,7 +261,7 @@ def test_better_vision_never_means_more_offside_errors(monkeypatch) -> None:
     chez les meilleurs (l'erreur de lecture de la ligne)."""
     defence = _defence()
     goal = Vec2(105.0, 34.0)
-    monkeypatch.setattr("v2engine.decision.visible_teammates", lambda holder, mates, goal: mates)
+    monkeypatch.setattr("v2engine.decision.visible_teammates", lambda holder, mates, goal, *_: mates)  # adversaires (lot L42b) ignorés
     random.seed(20260923)
     offside_d = [0.31 + 0.05 * i for i in range(18)]
     onside_d = [-0.30 + 0.05 * i for i in range(13)]
@@ -313,7 +313,7 @@ def test_the_offside_filter_uses_the_passer_own_margin(monkeypatch) -> None:
         seen.append(vision)
         return 1.0  # bon passeur : il ose
 
-    monkeypatch.setattr("v2engine.decision.visible_teammates", lambda holder, mates, goal: mates)
+    monkeypatch.setattr("v2engine.decision.visible_teammates", lambda holder, mates, goal, *_: mates)  # adversaires (lot L42b) ignorés
     monkeypatch.setattr("v2engine.decision.pass_margin_m", margin)
     # La VRAIE ligne (82 m) refuserait ce coéquipier, même avec 1 m de marge : seule une ligne crue plus haute
     # l'autorise -- c'est donc bien `perceived_defence_line` qui est lu, et non la ligne exacte.

@@ -58,7 +58,7 @@ def test_without_a_better_next_pass_the_value_is_the_one_before_the_ticket(monke
         assert abs(_pass([holder, mate], mode).value - expected) < 1e-12
     # une vraie suite fait monter la valeur : T aux abords de la surface, vu (Vision neutralisée ici)
     holder, mate = _p("H", 60, 34), _p("M", 60, 22)
-    monkeypatch.setattr("v2engine.decision.visible_teammates", lambda h, mates, goal: mates)
+    monkeypatch.setattr("v2engine.decision.visible_teammates", lambda h, mates, goal, *_: mates)
     assert _pass([holder, mate, _p("T", 85, 26)]).value > _pass([holder, mate]).value
 
 
@@ -78,6 +78,9 @@ def test_the_next_pass_is_judged_on_the_receiver_passing() -> None:
 
 
 def test_no_follow_up_in_a_counter_attack(monkeypatch) -> None:
+    # espace devant le receveur (lot v2-realisme/L42b) neutralisé : le marqueur de T réduirait aussi l'espace de F, qui
+    # n'est pas ce que ce test isole (la suite du receveur en contre-attaque)
+    monkeypatch.setattr("v2engine.decision.SPACE_SHARE", 0.0)
     monkeypatch.setattr("v2engine.flux.PERCEPTION.random", lambda: 0.0)  # passe clé repérée
     monkeypatch.setattr("v2engine.flux.DECISION.random", lambda: 0.0)  # plan adopté
     base = [_p("H", 40, 34), _p("F", 50, 24)]
