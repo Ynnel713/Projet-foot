@@ -93,8 +93,8 @@ class DuelProbe:
                 self.open[name] = {"zone": zone(holder.team, holder.position), "attempt": False}
             return saved["best_placed_tackler"](holder, candidates, radius_m, *args, **kwargs)
 
-        def resolve_tackle(tackler, holder):
-            result = saved["resolve_tackle"](tackler, holder)
+        def resolve_tackle(tackler, holder, **kwargs):  # `sliding` : tacle glissé (v2-realisme/04j)
+            result = saved["resolve_tackle"](tackler, holder, **kwargs)
             if tackler.name in self.open:
                 self.open[tackler.name]["attempt"] = True
                 self._close(tackler.name, TACKLED if result.won else FOUL if result.foul else MISSED)

@@ -339,9 +339,11 @@ def attempt_control(player: PlayerState, ball_velocity: Vec2 = Vec2(0.0, 0.0),
 
 def control_probability(player: PlayerState, ball_velocity: Vec2 = Vec2(0.0, 0.0),
                         opponents: Sequence[PlayerState] = ()) -> float:
-    """Chance que `attempt_control` réussisse (même loi) ; lue aussi par le choix du geste de la tête (15c1)."""
+    """Chance que `attempt_control` réussisse (même loi) ; lue aussi par le choix du geste de la tête (15c1). Juste
+    après un contact perdu, réduite de la pénalité du geste en déséquilibre (`PlayerState.off_balance`, ticket
+    v2-attributs-contextes/06)."""
     difficulty = control_difficulty(player, ball_velocity, opponents)
-    return duel_probability(effective_rating(player, "First Touch"), difficulty, **_SUCCESS)
+    return duel_probability(effective_rating(player, "First Touch"), difficulty, **_SUCCESS) * (1.0 - player.off_balance)
 
 
 def missed_control_velocity(player: PlayerState, ball_velocity: Vec2, opponents: Sequence[PlayerState] = ()) -> Vec2:

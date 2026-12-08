@@ -32,6 +32,9 @@ TOUCH_BASE_M = 0.3
 TOUCH_PER_MPS_S = 0.2
 _TOUCH_DRIBBLING: tuple[tuple[float, float], ...] = ((11.0, 1.25), (55.0, 1.0), (99.0, 0.75))
 TURN_SHORTEN = 0.5
+# Touche lâchée après un contact perdu (ticket v2-attributs-contextes/06, lot L15, chance `duel.loose_touch_probability`) :
+# longueur de touche multipliée d'autant ; proposée le 07/12/2026, validée par délégation du propriétaire.
+LOOSE_TOUCH_STRETCH = 2.0
 # Rythme des touches : juste après la touche, le ballon s'éloigne du pied à `TOUCH_PUSH_MPS` au plus (jamais plus vite
 # que le porteur ne court : le ballon ne revient pas vers lui), puis le porteur le rejoint ; une touche toutes les
 # `TOUCH_MIN_S` au plus (environ une foulée). Durée d'une touche : 0,65 s à 3 m/s, 1,0 s à 5 m/s, 1,5 s à 7 m/s (Dribbling 55).
@@ -94,19 +97,21 @@ def turn_angle_deg(carrier: PlayerState, toward: Vec2) -> float:
     return math.degrees(math.acos(max(-1.0, min(1.0, cos))))
 
 
-def new_touch(carrier: PlayerState, now_s: float, ball: Vec2, toward: Vec2, foot_m: float) -> Touch:
+def new_touch(carrier: PlayerState, now_s: float, ball: Vec2, toward: Vec2, foot_m: float,
+              stretch: float = 1.0) -> Touch:
     """Touche du porteur à `now_s` : le ballon, en `ball`, part vers `toward` (ou dans le sens de sa course si `toward`
     est sur le ballon) et s'écarte de lui jusqu'à la longueur de touche, comptée depuis son centre le long de la touche :
     l'avance est ce qui manque au ballon pour y être. Trop lent ou ballon déjà assez loin : avance nulle, le ballon roule
     à sa vitesse. Vitesse de la touche : celle de sa course dans la direction de la touche. La touche finit toujours
     le ballon au pied (`foot_m` devant son centre) d'un porteur qui garde sa vitesse : touché à sa hauteur, elle le
     ramène devant lui ; touché trop loin, elle l'amortit (`shift_m`). Le ballon s'écarte du pied ou s'en rapproche à
-    `TOUCH_PUSH_MPS` au plus : il ne revient jamais vers le porteur."""
+    `TOUCH_PUSH_MPS` au plus : il ne revient jamais vers le porteur. `stretch` : longueur de touche multipliée (touche
+    lâchée après un contact perdu, `LOOSE_TOUCH_STRETCH`)."""
     aim = toward - ball
     direction = aim * (1.0 / aim.length()) if aim.length() > 1e-9 else heading(carrier)
     speed = max(0.0, carrier.velocity.x * direction.x + carrier.velocity.y * direction.y)
     run = carrier.velocity.length()
-    length = touch_length_m(run, effective_rating(carrier, "Dribbling"), turn_angle_deg(carrier, toward))
+    length = touch_length_m(run, effective_rating(carrier, "Dribbling"), turn_angle_deg(carrier, toward)) * stretch
     ahead = (ball.x - carrier.position.x) * direction.x + (ball.y - carrier.position.y) * direction.y
     push = min(TOUCH_PUSH_MPS, speed)
     if push <= 0.0:

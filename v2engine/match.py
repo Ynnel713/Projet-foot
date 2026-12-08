@@ -29,7 +29,8 @@ from v2engine.danger import danger
 from v2engine.evitement import avoid_teammates
 from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDER_PUSH_M, SHOULDER_PUSH_STEPS,
                            after_contact_delay_s,
-                           after_contact_speed_loss, contact_share, foul_severity, resolve_shoulder_duel, resolve_tackle,
+                           after_contact_speed_loss, contact_share, loose_touch_probability, off_balance_penalty,
+                           OFF_BALANCE_S, foul_severity, resolve_shoulder_duel, resolve_tackle,
                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
                            best_placed_tackler, beaten_direction, hook_succeeds, slide_candidates, SLIDE_ATTEMPT_FACTOR,
                            SLIDE_DOWN_S, SLIDE_RADIUS_M, take_on_side, take_on_succeeds,
@@ -241,8 +242,12 @@ def _unsettle(player: PlayerState, ball: BallState, now_s: float) -> None:
     ballon : il ne peut ni tacler ni contrôler pendant le délai. Délais non cumulés (le plus long l'emporte)."""
     player.velocity = player.velocity * (1.0 - after_contact_speed_loss(player))
     until = now_s + after_contact_delay_s(player)
+    # Balance après contact (ticket v2-attributs-contextes/06) : geste en déséquilibre pendant `OFF_BALANCE_S`
+    player.off_balance, player.off_balance_until_s = off_balance_penalty(player), now_s + OFF_BALANCE_S
     if ball.holder == player.name:
         ball.next_decision_s = max(ball.next_decision_s, until)
+        if DUEL.random() < loose_touch_probability(player):  # sa touche suivante lui échappe (06)
+            ball.loose_touch[player.name] = now_s + OFF_BALANCE_S
     else:  # champ propre, pas `control_ban_until_s` que la défense lit comme un contrôle raté (expert, passage 1)
         ball.unsettled_until_s[player.name] = max(ball.unsettled_until_s.get(player.name, 0.0), until)
 
@@ -826,6 +831,8 @@ def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> None:
     part, du ballon vers le point de sa conduite, quand il l'a rejoint : au contact, ou à portée de pied
     (`RECEIVER_REACH_M`) passé son temps ou arrivé à sa hauteur (il court plus vite que la touche : il le rejoue plus
     tôt) ; sinon le ballon roule jusqu'à ce qu'il le rejoigne."""
+    if any(name != holder.name for name in ball.loose_touch):  # touche lâchée d'un autre porteur : oubliée (06)
+        ball.loose_touch = {name: until for name, until in ball.loose_touch.items() if name == holder.name}
     if holder.in_hands or (ball.set_piece is not None and ball.set_piece.taker == holder.name):
         ball.position, ball.touch = holder.position, None
         return
@@ -847,7 +854,9 @@ def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> None:
         start = at
     toward = ball.dribble[1] if ball.dribble is not None and ball.dribble[0] == holder.name \
         else _OPPONENT_GOAL[holder.team]
-    ball.touch = conduite.new_touch(holder, now_s, start, toward, CONTROL_RADIUS_M)
+    loose = ball.loose_touch.pop(holder.name, 0.0) > now_s  # touche lâchée après un contact perdu (06)
+    ball.touch = conduite.new_touch(holder, now_s, start, toward, CONTROL_RADIUS_M,
+                                    conduite.LOOSE_TOUCH_STRETCH if loose else 1.0)
     ball.position = start
 
 
@@ -2146,6 +2155,8 @@ def simulate_match(
         for p in players:  # il n'a plus le ballon : plus en main (ticket v2-attributs-restants/03c2)
             if p.in_hands and ball.holder != p.name:
                 p.in_hands = False
+            if p.off_balance and i * tick_seconds >= p.off_balance_until_s:  # stable à nouveau (06)
+                p.off_balance = 0.0
         if scoring_team is not None:
             scorer = next((p for p in players if p.name == ball.last_toucher), None)  # l'engagement n'y touche pas
             trace.record_goal(scoring_team, minute, scorer.name if scorer is not None else None,

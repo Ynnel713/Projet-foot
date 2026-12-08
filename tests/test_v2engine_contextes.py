@@ -35,7 +35,9 @@ def test_the_registry_is_read_only() -> None:
 
 def test_the_registry_holds_its_contexts_with_their_weights() -> None:
     assert set(CONTEXTES) == {"porteur tête haute", "idée de jouer de première", "lecture du pressing",
-                              "repli après la perte", "choix défensif", "lire le geste du porteur", "goût du risque"}
+                              "repli après la perte", "choix défensif", "lire le geste du porteur", "goût du risque",
+                              "couverture de la profondeur", "placement sur une ligne de passe",
+                              "garder le ballon après un contact", "geste en déséquilibre"}
     assert PORTEUR_TETE_HAUTE.poids == (("Dribbling", 0.6), ("Technique", 0.4))
     assert PORTEUR_TETE_HAUTE.temps == contextes.PERCEPTION
     assert IDEE_DE_PREMIERE.poids == (("First Touch", 0.5), ("Technique", 0.5))

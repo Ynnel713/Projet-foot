@@ -34,6 +34,8 @@ Confiance : faible. Estimation à reprendre au lancement (analyse, développemen
 
 ## Comments
 
+**Note du 08/12/2026 (réserves A1 et A2 de l'expert au `L15`, acceptées par le propriétaire) :** l'effet de Balance après contact (touche lâchée x 2 dans la seconde, contrôle et frappe en déséquilibre pendant 1 s) est invisible sur les indicateurs de fin de match (profils Balance 99 / 11 : pertes en conduite 12,8 / 11,8, contrôles ratés égaux). Recalage à faire : allongement `conduite.LOOSE_TOUCH_STRETCH`, fenêtre `duel.OFF_BALANCE_S`, éventuellement une déviation de direction de la touche lâchée ; indicateur ciblé à ajouter au banc : pertes dans la seconde qui suit un contact perdu, par équipe. Critère chiffré à tenir : à profils Balance 11 / 99, cet indicateur plus élevé à 11, IC 95 % excluant 0 (100 matchs appariés). Buts par match en variable de contrôle.
+
 **Note du 07/12/2026 (réserve A1 de l'expert au `L18b`, acceptée par le propriétaire) :** réussite des contournements 73 % (repère 37 à 56 %) avec 8,3 tentatives par équipe et par match ; le gain du geste ne compte que le point visé, pas l'espace derrière le défenseur. Critère chiffré à tenir : réussite entre 37 et 56 % et au moins 10 tentatives par équipe et par match (100 matchs).
 
 **Note du 07/12/2026 (lot `v2-realisme/L19`, écarts gardés par le propriétaire) :** crochet 10,3 par équipe et par match, 69 % réussis (dribbles au total 18,1 par équipe, repère environ 18 ; réussite à ramener avec celle des contournements, 37 à 56 %) ; tacle glissé 7,9 % des tacles tentés, 67 % en faute ; tacles tentés 46,2 par match (42,6 avant le lot, repère environ 33) ; fautes 24,8 par match (repère 21 à 26).

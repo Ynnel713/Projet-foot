@@ -35,7 +35,7 @@ import v2engine.match as match
 from v2engine.couloirs import LANES
 from v2engine.duel import CARELESS, EXCESSIVE, RECKLESS, attempt_tackle_probability
 from v2engine.duel_aerien import BASCULE, BEHIND, SIDE
-from v2engine.flux import DUEL
+from v2engine.flux import DUEL, PLACEMENT
 from v2engine.shooting import NEUTRAL_ATTRIBUTES
 from v2engine.trace import (CONTOURNEMENT, CONTROLE_RATE, CROCHET, PASSE, PERTE, TETE_AMORTI, TETE_DEGAGEMENT,
                             TETE_REMISE, TETE_TIR)
@@ -208,7 +208,9 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
         shadow = getattr(self, "_shadow", None)
         if shadow is None:
             shadow = self._shadow = bloc_module.Bloc(self.shapes)
+        placement = PLACEMENT.getstate()  # l'ombre ne consomme aucun tirage du match (lectures du 04b, lot L15)
         real_bloc_update(shadow, players, ball, now_s, None)
+        PLACEMENT.setstate(placement)
         holder_team = next((p.team for p in players if p.name == ball.holder), None) if ball.holder else None
         for team, line in self.lines.items():  # la ligne ne sert qu'à l'équipe dont l'adversaire a le ballon
             if holder_team is not None and holder_team != team and team in shadow.lines:

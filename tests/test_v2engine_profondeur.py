@@ -7,11 +7,22 @@ from __future__ import annotations
 import math
 import random
 
+import pytest
+
+import v2engine.bloc as bloc_module
 from v2engine.ball_state import BallState
 from v2engine.bloc import DEPTH_DROP_M, DEPTH_SPACE_M, Bloc
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
 from v2engine.situation import DEFENSE_PLACEE, POSSESSION_INSTALLEE
+
+
+@pytest.fixture(autouse=True)
+def _sure_read(monkeypatch) -> None:
+    """Lecture sûre de la profondeur : depuis le ticket v2-attributs-contextes/04b (lot L15), le couvreur ne recule que
+    s'il lit la menace (`depth_read_probability`, testée dans `test_v2engine_positioning_defense`) ; ici, le choix du
+    couvreur et son recul (10c)."""
+    monkeypatch.setattr(bloc_module, "depth_read_probability", lambda player: 1.0)
 
 
 def _p(name: str, x: float, y: float, poste: str = "MC", team: str = "home") -> PlayerState:

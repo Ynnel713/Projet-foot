@@ -278,6 +278,10 @@ class PlayerState:
     # gardien qui a le ballon en main (ticket v2-attributs-restants/03c2) : il l'a capté, ou pris dans sa surface sur un
     # ballon qui ne vient pas de son équipe ; retombe à faux dès qu'il ne l'a plus (`match.simulate_match`)
     in_hands: bool = False
+    # geste en déséquilibre (ticket v2-attributs-contextes/06, lot L15) : pénalité du moment (0 : stable) et sa fin (s) ;
+    # posées au contact perdu (`match._unsettle`), lues par le contrôle et la frappe, effacées par `match.simulate_match`
+    off_balance: float = 0.0
+    off_balance_until_s: float = 0.0
 
 
 def turn_toward(facing: Vec2, desired: Vec2, max_angle_rad: float) -> Vec2:
@@ -386,4 +390,6 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         facing_run=facing_run,
         height_m=state.height_m,  # taille de la fiche (ticket v2-hauteur-ballon/03a)
         in_hands=state.in_hands,  # ballon en main, tenu d'un pas à l'autre (ticket v2-attributs-restants/03c2)
+        off_balance=state.off_balance,  # geste en déséquilibre, tenu d'un pas à l'autre (v2-attributs-contextes/06)
+        off_balance_until_s=state.off_balance_until_s,
     )

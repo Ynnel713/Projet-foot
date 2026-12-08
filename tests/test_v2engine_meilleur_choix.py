@@ -145,7 +145,7 @@ def test_best_choice_and_gap_reach_the_trace_and_the_api() -> None:
     random.seed(20260923)
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     trace = simulate_match(clubs[0], clubs[1], duration_minutes=1.0)
-    assert trace.decisions and all(d.best_kind in ("shot", "pass", "dribble") and d.gap >= 0.0 for d in trace.decisions)
+    assert trace.decisions and all(d.best_kind in ("shot", "pass", "dribble", "take_on", "hook") and d.gap >= 0.0 for d in trace.decisions)
     assert all(d.best == (d.gap < BEST_CHOICE_TOLERANCE) for d in trace.decisions)
     out = _decisions_out(trace)
     assert [(o.best_kind, o.gap) for o in out] == [(d.best_kind, d.gap) for d in trace.decisions]

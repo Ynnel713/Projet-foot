@@ -268,10 +268,11 @@ SHANK_ANGLE_DEG = (40.0, 90.0)
 
 
 def shot_error_sigma(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]) -> float:
-    """Écart-type (rad) de l'écart du ballon à la visée : plus petit pour une bonne note, plus grand sous pression."""
+    """Écart-type (rad) de l'écart du ballon à la visée : plus petit pour une bonne note, plus grand sous pression, et
+    juste après un contact perdu (geste en déséquilibre, `PlayerState.off_balance`, ticket v2-attributs-contextes/06)."""
     skill = (duel_probability(shooting_note(shooter), _NEUTRAL_KEEPER_RATING) / 0.5) ** SHOOTER_SKILL_EXPONENT
     pressure = shot_pressure(shooter, goal, opponents) * shot_composure_factor(shooter)
-    return SHOT_ERROR_SIGMA_RAD * (1.0 + SHOT_ERROR_PRESSURE_GAIN * pressure) / skill
+    return SHOT_ERROR_SIGMA_RAD * (1.0 + SHOT_ERROR_PRESSURE_GAIN * pressure) * (1.0 + shooter.off_balance) / skill
 
 
 def _inside(half_angle: float, sigma: float) -> float:
