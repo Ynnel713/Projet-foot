@@ -164,6 +164,8 @@ PASS_PREFIX = "calibration passe, "
 # Dribbling au 04c ; étalements de l'xG après frappe essayés pour sa calibration (réserve A1 du 06a), en m.
 SHOT_NOTE_BINS = CARRY_DRIBBLING_BINS
 SHOT_PREFIX = "décomposition du tir, "
+SHOT_ROLE_NOTE = "rôle du tireur : "  # tranche de la décomposition par rôle (lot v2-realisme/L07b)
+SHOT_ROLE_PREFIX = "tirs, rôle du tireur : "  # tirs par rôle, contrés compris, penaltys exclus (lot v2-realisme/L07b)
 PSXG_SPREADS_M = (0.05, 0.1, 0.15, 0.2, 0.3)
 SAVE_OUTCOMES = ("but", "capté", "repoussé", "claqué")  # tir cadré jugé par le gardien
 # Calibration de l'xG neutre (ticket v2-realisme/06c, tranches posées le 09/11/2026, mesure seule) : bornes basses des
@@ -1698,6 +1700,12 @@ class Collector:
         surface = in_penalty_area(shooter.team, shooter.position)
         kind = "Finishing (surface)" if surface else "Long Shots (hors surface)"
         notes = ["tous", carry_tranche(kind, shooting_note(shooter), SHOT_NOTE_BINS)]
+        # lot v2-realisme/L07b : occasion, exécution et gardien par rôle du tireur, et par poste et rôle ; note de tir
+        # moyenne par rôle (mesure seule)
+        role = shooter.role or "sans rôle"
+        notes += [f"{SHOT_ROLE_NOTE}{role}", f"{SHOT_ROLE_NOTE.removesuffix(' : ')}, poste : {shooter.poste} {role}"]
+        self.stats[f"tirs, note de tir moyenne, rôle du tireur : {role}"].add(shooting_note(shooter))
+        self.count[f"{SHOT_ROLE_PREFIX}{role}"] += 1
         if shot_pressure(shooter, OPPONENT_GOAL[shooter.team], opponents) > 0.0:
             notes.append(carry_tranche("Composure sous pression", player_attribute(shooter, "Composure"), SHOT_NOTE_BINS))
         if keeper is not None:

@@ -44,7 +44,7 @@ from v2engine.cerveau import HORS_JEU
 from ligue1sim.lineup import pick_best_formation
 
 from scripts.v2_indicators import (BACKPEDAL_POSTES, CARRY_PREFIX, FLICKER_S, EXIT_STATES, LINE_GAP_LIMITS_M, LINE_JUMP_M, MARKING_GAP_M, PASS_PREFIX,
-                                   APPROACH_BANDS, BALANCE_BANDS, ENGAGEMENT_RADIUS_M, STRENGTH_GAP_BANDS, Collector,
+                                   APPROACH_BANDS, BALANCE_BANDS, ENGAGEMENT_RADIUS_M, SHOT_ROLE_PREFIX, STRENGTH_GAP_BANDS, Collector,
                                    quartiles, shot_decomposition, xg_calibration)
 from scripts.v2_chain import ERREUR, FAMILIES as ORIGIN_FAMILIES, RECUPERATION
 from scripts.v2_tranches import minute_report, player_report
@@ -1049,6 +1049,9 @@ def report(c: Collector, detail: bool = False) -> dict:
     for key, v in sorted(k.items()):  # direction de sortie des tirs contrés (ticket v2-realisme/05d)
         if key.startswith("tirs contrés, sortie "):
             out[key + " (part)"] = v / max(1, k["tirs : contré"])
+    for key, v in sorted(k.items()):  # tirs par rôle du tireur, par match (lot v2-realisme/L07b)
+        if key.startswith(SHOT_ROLE_PREFIX):
+            out[f"{key} par match"] = v / n
     for key, v in sorted(k.items()):  # origine des tirs (ticket v2-collectif/28b)
         if key.startswith("tirs, origine : "):
             out[f"{key} (part)"] = v / max(1, k["tirs tracés"])
