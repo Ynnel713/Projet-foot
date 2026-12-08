@@ -15,7 +15,7 @@
 
 **Bloque :** `L43`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** découpé (08/12/2026, accord du propriétaire : « Oui, lance L42a ») en `L42a` (diagnostic, `L42a-diagnostic-du-joueur-libre.md`) et `L42b` (correction, `L42b-voir-et-valoriser-le-joueur-libre.md`) ; statut précédent : à faire
+**Status:** livré (08/12/2026 : `L42a` et `L42b` livrés, validés expert + QC ; cibles restantes reportées au `L43`) ; découpé (08/12/2026, accord du propriétaire : « Oui, lance L42a ») en `L42a` (diagnostic, `L42a-diagnostic-du-joueur-libre.md`) et `L42b` (correction, `L42b-voir-et-valoriser-le-joueur-libre.md`) ; statut précédent : à faire
 
 ## Estimation
 

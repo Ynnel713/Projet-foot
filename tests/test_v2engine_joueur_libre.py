@@ -125,3 +125,70 @@ def test_report_counts_ignored_options_causes_and_losses_within_5_s() -> None:
     assert out["joueur libre, Vision 65 et plus : passes de plus de 30 m (part des passes)"] == 1.0
     assert out["joueur libre, Vision 45 et moins : passes progressives (part des passes)"] == 0.0
     assert out["joueur libre, saturation à 12 m, perdues dans les 5 s : 3 adversaires ou plus (part)"] == 1.0
+
+
+# --- L42b : voir et valoriser le joueur libre ---------------------------------------------------------------------------
+
+
+def test_lone_winger_pass_is_worth_more_than_the_same_winger_marked() -> None:
+    from v2engine.decision import receiver_space_danger
+    from v2engine.danger import danger
+    holder, players = _scene(99)
+    winger = players[2]
+    rivals = [p for p in players if p.team == "away"]
+    marker = player("M", "away", x=winger.position.x + 1.5, y=winger.position.y)
+    free_value = receiver_space_danger(winger, rivals)
+    marked_value = receiver_space_danger(winger, rivals + [marker])
+    assert free_value > danger(winger.position, "home")  # l'espace devant lui compte
+    assert marked_value == pytest.approx(danger(winger.position, "home"))  # marqué : sa case seulement
+    flux.seed_streams(1)
+    free_pass = max(o.value for o in evaluate_options(holder, players, GOAL, None)
+                    if o.kind == "pass" and o.target.name == "AG")
+    flux.seed_streams(1)
+    marked_pass = max(o.value for o in evaluate_options(holder, players + [marker], GOAL, None)
+                      if o.kind == "pass" and o.target.name == "AG")
+    assert free_pass > marked_pass
+
+
+def _spotted_share(vision: int, marked: bool = False, draws: int = 400) -> float:
+    """Part des décisions où l'ailier, seul à 47,7 m (au-delà de la portée à Vision 40 et 75), est envisagé."""
+    from v2engine.decision import visible_teammates
+    holder, players = _scene(vision, wing=(80.0, 8.0))
+    rivals = [p for p in players if p.team == "away"]
+    if marked:
+        rivals.append(player("M", "away", x=80.0, y=11.0))
+    mates = [p for p in players if p.team == "home" and p.name != "H"]
+    flux.seed_streams(3)
+    return sum(any(m.name == "AG" for m in visible_teammates(holder, mates, GOAL, rivals)) for _ in range(draws)) / draws
+
+
+def test_a_free_player_beyond_vision_range_is_spotted_more_often_with_better_vision() -> None:
+    from v2engine.decision import free_spot_probability, visible_teammates
+    holder, players = _scene(75, wing=(80.0, 8.0))
+    assert holder.position.distance_to(players[2].position) > vision_range_m(75)
+    mates = [p for p in players if p.team == "home" and p.name != "H"]
+    assert all(m.name != "AG" for m in visible_teammates(holder, mates, GOAL))  # sans adversaires : comme avant
+    low, high = _spotted_share(40), _spotted_share(75)
+    assert low == pytest.approx(free_spot_probability(40), abs=0.04)  # environ 7 %
+    assert high == pytest.approx(free_spot_probability(75), abs=0.06)  # environ 41 %
+    assert high > low + 0.25
+    assert _spotted_share(75, marked=True) == 0.0  # marqué à moins de 9 m : jamais repéré hors de portée
+
+
+def test_the_receiver_space_shrinks_with_the_ball_flight_and_is_ignored_for_a_through_ball(monkeypatch) -> None:
+    from v2engine.decision import _pass_option, receiver_space_danger
+    from v2engine.danger import danger
+    winger = player("AG", x=65.0, y=10.0, poste="AG")
+    cover = player("D", "away", x=78.0, y=10.0, poste="DC")  # à 13 m devant lui : il n'est pas marqué
+    instant = receiver_space_danger(winger, [cover])
+    late = receiver_space_danger(winger, [cover], flight_s=1.5)  # ballon en route 1,5 s : le défenseur a pris de l'avance
+    assert danger(winger.position, "home") <= late < instant
+    # passe en profondeur : le point visé est déjà dans l'espace, pas de second compte (remarque A4 de l'expert)
+    holder = replace(player("H", x=45.0, y=30.0, Vision=99), facing=Vec2(1.0, 0.0))
+    far = player("D2", "away", x=95.0, y=40.0, poste="DC")  # loin : de l'espace devant l'ailier, même après le trajet
+    args = (holder, winger, [far], [winger], "home", None, 0.0, None, 0.0, 105.0, 0.0, 0.0, False)
+    with_space = (_pass_option(*args).value, _pass_option(*args, through=True).value)
+    monkeypatch.setattr("v2engine.decision.SPACE_SHARE", 0.0)
+    without_space = (_pass_option(*args).value, _pass_option(*args, through=True).value)
+    assert with_space[0] > without_space[0]  # passe au sol : l'espace devant lui compte
+    assert with_space[1] == without_space[1]  # en profondeur : rien de plus

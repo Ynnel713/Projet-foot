@@ -37,3 +37,9 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 
 ## Comments
 
+
+### Reporté du `v2-realisme/L42b` (08/12/2026, décision du propriétaire : « Oui, livre-le »)
+
+- **Saturation de la zone visée** (point 3 du `30b`) : 3 adversaires perçus ou plus à 9 m du point visé (`bloc.FREE_M`) ; diagnostic du `L42a` : 35,8 % des actions perdues dans les 5 s contre 27,9 % des autres.
+- **Cibles non atteintes par le `L42b`** : option évidente jouée de 21,5 % (après le `L42b`, 20,5 % avant) vers au moins 30 % ; passes de plus de 30 m de la tranche Vision 46 à 64 de 3,1 % vers au moins 4 % ; options évidentes ignorées par décision au moins 0,15 plus bas à Vision 75 qu'à 40 (aujourd'hui + 0,07, Vision 75 en ignore un peu plus : il en voit davantage). Cause restante : l'option vue est moins bien notée que le choix fait (47 % des ignorées).
+- **Définition de l'option évidente à corriger d'abord** (remarque A3 de l'expert sur le `L42a`) : un coéquipier libre d'un couloir extérieur derrière le porteur compte comme évident, ce qui fausse la cible de 30 %.

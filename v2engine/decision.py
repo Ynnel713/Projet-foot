@@ -132,6 +132,20 @@ LONG_TOUCH_DEG = 30.0
 # receveur. La suite vaut au moins la position atteinte (il garde le ballon) : sans
 # meilleure suite, la passe garde sa valeur d'avant. Pas de suite en contre-attaque (décisions du 01/11/2026).
 _FOLLOW_UP_SHARE = 0.4
+# Espace devant le receveur (lot v2-realisme/L42b, ticket 30b ; constante proposée par Claude, validée par délégation du
+# propriétaire le 08/12/2026 ; chiffre réel non trouvé). Diagnostic du L42a : une option évidente (coéquipier libre, mieux
+# placé) est ignorée dans 42 % des cas parce que sa passe vaut moins que le choix fait, la valeur ne voyant que la case du
+# receveur. Le danger atteint par une passe au sol compte aussi `SPACE_SHARE` du gain jusqu'au dernier point libre devant
+# lui, vers le but (`free_point`, même règle que la conduite du porteur, 10 m au plus), dont les adversaires partent avec
+# l'avance du trajet du ballon (`possession.pass_travel_s`) : il doit d'abord contrôler (d'où la moitié). Un receveur
+# marqué n'a pas d'espace : rien ne change. Pas pour une passe en profondeur : son point visé est déjà dans l'espace.
+# Seulement pour un receveur devant le porteur (plus avancé vers le but adverse) : l'espace devant un partenaire resté
+# derrière faisait revenir la passe en retrait d'un milieu qui a le champ libre devant lui (constat du propriétaire du
+# 04/11/2026, `test_midfielder_with_open_field_ahead_drives_rather_than_plays_back` : 0,7 -> 10,8 % à Decisions 95).
+# Sans le trajet du ballon (première version), le receveur partait en même temps que les défenseurs : passes réussies
+# - 0,7 point, pertes + 8 par match, sans gain significatif (expert, A3). Essai à 1,0 (avant la restriction « devant ») :
+# pertes dans les 5 s + 1,4 point, passes réussies - 0,9 point : 0,5 gardé. Mesure finale : `docs/INDICATEURS_V2.md` § 110.
+SPACE_SHARE = 0.5
 # Plan de passe (ticket v2-collectif/14, validé par le propriétaire le 02/11/2026) : la suite prévue par le passeur est
 # transmise au receveur. À sa première décision, il l'adopte selon son Teamwork (même courbe que tenir le bloc,
 # `defense._STAYS` : 99 -> 100 %, 55 -> 85 %, 11 -> 65 %), puis la tient si la passe reste jouable (réussite au moins
@@ -226,6 +240,13 @@ def in_cross_zone(position: Vec2, goal: Vec2) -> bool:
 _VISION_RANGE_M = (30.0, 20.0, 10.0, 50.0)  # baseline, amplitude, min, max
 _KEY_PASS_GAIN_M = 15.0
 _KEY_PASS_SPOT = (0.5, 0.4)  # baseline, amplitude
+# Joueur libre repéré au-delà de la portée (lot v2-realisme/L42b, ticket 30b ; constante proposée par Claude, validée par
+# délégation du propriétaire le 08/12/2026 ; chiffre réel non trouvé). Diagnostic du L42a : 35 % des options évidentes
+# ignorées le sont hors de portée de Vision, et la tranche Vision 46 à 64 ne joue que 0,8 % de passes de plus de 30 m. Un
+# coéquipier de champ libre (aucun adversaire à moins de `bloc.FREE_M`) au-delà de la portée, à portée de passe
+# (`possession.max_pass_reach_m`), est repéré à cette décision avec la chance : 11 -> 5 %, 40 -> 7 %, 55 -> 18 %,
+# 62 -> 25 %, 75 -> 41 %, 99 -> 50 % (courbe commune) ; repéré ainsi, il n'a pas de second tirage de passe clé.
+_FREE_SPOT = (0.25, 0.25, 0.05, 0.5)  # baseline, amplitude, min, max
 
 # Goût du risque (ticket v2-attributs-contextes/05, lot L14 ; constantes proposées le 07/12/2026, validées par
 # délégation du propriétaire ; chiffres réels non trouvés). Options risquées à fort gain : contournement et crochet, tir
@@ -445,12 +466,21 @@ def key_pass_spot_probability(vision: float) -> float:
     return success_probability(vision, baseline=baseline, amplitude=amplitude)
 
 
-def visible_teammates(holder: PlayerState, teammates: list[PlayerState], goal: Vec2) -> list[PlayerState]:
+def free_spot_probability(vision: float) -> float:
+    """Chance de repérer un coéquipier libre au-delà de la portée de Vision (lot v2-realisme/L42b, `_FREE_SPOT`)."""
+    baseline, amplitude, low, high = _FREE_SPOT
+    return success_probability(vision, baseline=baseline, amplitude=amplitude, min_prob=low, max_prob=high)
+
+
+def visible_teammates(holder: PlayerState, teammates: list[PlayerState], goal: Vec2,
+                      opponents: list[PlayerState] | None = None) -> list[PlayerState]:
     """Coéquipiers que le porteur envisage pour une passe (Vision, voir `_VISION_RANGE_M`) : à portée, et pour une
     passe qui fait gagner beaucoup de terrain, seulement s'il la repère à cette décision-ci. Le plus proche est
-    toujours vu, même à Vision très basse."""
+    toujours vu, même à Vision très basse. Avec `opponents` : un coéquipier de champ libre au-delà de la portée, à portée
+    de passe, peut être repéré (`free_spot_probability`, un tirage par coéquipier, lot v2-realisme/L42b)."""
     if not teammates:
         return []
+    from v2engine.bloc import FREE_M  # import local : bloc importe restart, qui importe ce module
     vision = effective_rating(holder, "Vision")
     reach = vision_range_m(vision)
     spot = key_pass_spot_probability(vision)
@@ -459,7 +489,12 @@ def visible_teammates(holder: PlayerState, teammates: list[PlayerState], goal: V
     seen = []
     for mate in teammates:
         if mate is not nearest:
-            if holder.position.distance_to(mate.position) > reach:
+            length = holder.position.distance_to(mate.position)
+            if length > reach:
+                if opponents is not None and mate.poste != "GK" and length <= max_pass_reach_m() \
+                        and all(o.position.distance_to(mate.position) >= FREE_M for o in opponents) \
+                        and PERCEPTION.random() < free_spot_probability(vision):
+                    seen.append(mate)  # joueur libre repéré au-delà de la portée (L42b)
                 continue
             if holder_to_goal - mate.position.distance_to(goal) >= _KEY_PASS_GAIN_M and PERCEPTION.random() >= spot:
                 continue
@@ -501,7 +536,7 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     vision = effective_rating(holder, "Vision")
     margin = pass_margin_m(vision)
     seen_line = perceived_defence_line(holder.team, opponents, vision)
-    visible = visible_teammates(holder, mates, goal)
+    visible = visible_teammates(holder, mates, goal, opponents)  # joueur libre hors de portée (lot L42b)
     teammates = [p for p in visible
                  if not is_clearly_offside(holder.team, p.position, holder.position, opponents, margin, seen_line)]
     gene = pressure(holder, opponents)
@@ -757,7 +792,12 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
         success *= 1.0 - LAUNCH_BLOCK_PROBABILITY
     # temps disponible : il garde le ballon assez longtemps pour jouer (A9 reclassé au ticket 13)
     keep = success * (1.0 - PRESSURE_KEEP_SHARE * pressure(mate, opponents))
-    now = danger(mate.position, team)
+    ahead = _from_own_goal(team, mate.position.x) > _from_own_goal(team, holder.position.x)
+    if ahead and not lofted and not through:  # L42b ; en profondeur, le point visé est déjà dans l'espace (`aimed`)
+        now = receiver_space_danger(mate, opponents, pass_travel_s(holder.position.distance_to(mate.position),
+                                                                   arrival_mps=arrival_mps))
+    else:
+        now = danger(mate.position, team)
     future, follow = now, None
     if share:
         line = first_pressing_line(team, opponents) if third_man else None
@@ -784,6 +824,17 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
                           rotation_keep_probability(holder, gene, turn))
     return Action("pass", value, mate, follow=follow, rotation_s=turn, backheel=backheel, one_touch=one_touch,
                   lofted=lofted, cross=cross)
+
+
+def receiver_space_danger(mate: PlayerState, opponents: list[PlayerState], flight_s: float = 0.0) -> float:
+    """Danger atteint par une passe au sol vers `mate` (lot v2-realisme/L42b) : celui de sa case, plus `SPACE_SHARE` du
+    gain jusqu'au dernier point libre devant lui, droit vers le but adverse (`free_point`, adversaires réels ou perçus
+    selon l'appel). Il ne part qu'à l'arrivée du ballon : les adversaires ont `flight_s` secondes d'avance (trajet de la
+    passe, `possession.pass_travel_s` ; remarque A3 de l'expert). Sans espace libre devant lui : le danger de sa case."""
+    here = danger(mate.position, mate.team)
+    forward = Vec2(1.0 if mate.team == "home" else -1.0, 0.0)
+    space = free_point(mate, opponents, forward, 1.0, delay_s=flight_s)
+    return here if space is None else here + SPACE_SHARE * max(0.0, danger(space, mate.team) - here)
 
 
 def option_value(holder: PlayerState, mode: str | None, keep: float, reached: float, lost_at: Vec2) -> float:
@@ -863,12 +914,12 @@ def arrival_s(opponent: PlayerState, point: Vec2, projection: float = 1.0) -> fl
 
 
 def free_point(holder: PlayerState, opponents: list[PlayerState], heading: Vec2, projection: float,
-               speed_factor: float | None = None) -> Vec2 | None:
+               speed_factor: float | None = None, delay_s: float = 0.0) -> Vec2 | None:
     """Dernier point libre dans la direction `heading` (tous les `DRIBBLE_STEP_M` jusqu'à `DRIBBLE_REACH_M`) : le
     porteur, balle au pied, y arrive `DRIBBLE_MARGIN_S` avant tout adversaire, dont il prolonge le déplacement pour
     la part `projection` (1 : le vrai ; moins : ce que son Anticipation lui fait voir, `arrival_s`). `speed_factor` :
-    part de sa vitesse max balle au pied (`dribble_speed_factor`, ticket 04d) ; sans lui, celle sans adversaire. `None` :
-    rien de libre."""
+    part de sa vitesse max balle au pied (`dribble_speed_factor`, ticket 04d) ; sans lui, celle sans adversaire.
+    `delay_s` : il ne part qu'après ce délai (receveur qui attend le ballon, lot v2-realisme/L42b). `None` : rien de libre."""
     if speed_factor is None:
         speed_factor = dribble_speed_factor(holder, 0.0)
     speed = max_speed_mps(effective_rating(holder, "Pace")) * speed_factor
@@ -877,7 +928,7 @@ def free_point(holder: PlayerState, opponents: list[PlayerState], heading: Vec2,
         point = holder.position + heading * (step * DRIBBLE_STEP_M)
         if not (0.0 <= point.x <= PITCH_LENGTH_M and 0.0 <= point.y <= PITCH_WIDTH_M):
             break
-        run_s = step * DRIBBLE_STEP_M / speed
+        run_s = delay_s + step * DRIBBLE_STEP_M / speed
         if any(arrival_s(o, point, projection) < run_s + DRIBBLE_MARGIN_S for o in opponents):
             break
         reached = point

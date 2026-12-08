@@ -2418,3 +2418,24 @@ Mesure seule (`v2engine/joueur_libre.py`, `Collector.on_free_player`, `measure_v
 | Changements de côté, Vision 46 à 64 ; 65 et plus | 1,2 ; 8,1 % |
 
 Banc de profils Vision 75 / 40 (50 matchs, `L42a-profil-vision-75-40-50.json`), écart haut − bas par match : passes de plus de 30 m + 12,9 points [12,1 ; 13,6] (13,5 contre 0,7 %), changements de côté + 9,2 [8,7 ; 9,8], passes progressives + 10,1 [9,3 ; 10,8], passes entre les lignes − 9,4 [− 11,5 ; − 7,3], options évidentes ignorées par décision + 0,05 [− 0,02 ; 0,11] (aucune différence). Vision × Flair : à Vision 75, Flair ne change ni les passes longues ni les changements de côté (13,9 à 15,3 % ; 9,1 à 10,0 %).
+
+## 110. Joueur libre : espace devant le receveur et repérage hors portée (lot `v2-realisme/L42b`, ticket `30b`, 08/12/2026, PC)
+
+Deux changements : 1) une passe au sol (pas en profondeur) vers un receveur plus avancé que le porteur compte la moitié du gain jusqu'au dernier point libre devant lui (`decision.SPACE_SHARE`), les adversaires ayant l'avance du trajet du ballon (`possession.pass_travel_s`) ; 2) un coéquipier de champ libre au-delà de la portée de Vision, à portée de passe, est repéré avec une chance croissante avec Vision (`decision._FREE_SPOT` : 40 → 7 %, 55 → 18 %, 75 → 41 %). 100 matchs appariés : `L42b-avant-100`, `L42b-1c-apres-100` (changement 1, première version, sans le trajet du ballon), `L42b-2c-apres-100` (les deux, première version, rejetée au passage 1 de l'expert), `L42b-3-apres-100` (version finale). Parts agrégées.
+
+| Indicateur | Avant | Première version | Finale |
+|---|---|---|---|
+| Option évidente jouée, quand il y en a une | 20,5 % | 22,0 % | 21,5 % |
+| Cause : envisagée, moins bien notée ; hors portée de Vision (part des ignorées) | 42,3 ; 34,4 % | 46,7 ; 28,6 % | 46,6 ; 28,4 % |
+| Perdues dans les 5 s : option jouée ; ignorée | 16,8 ; 25,4 % | 17,6 ; 26,0 % | 17,3 ; 25,2 % |
+| Passes de plus de 30 m, Vision 46 à 64 ; 65 et plus | 0,8 ; 10,2 % | 3,3 ; 10,9 % | 3,1 ; 10,5 % |
+| Changements de côté, Vision 46 à 64 | 1,2 % | 3,2 % | 3,1 % |
+| Passes en retrait (part des passes) | 41,4 % | 39,6 % | 41,7 % |
+| Passes longues (part des passes) | 5,1 % | 6,2 % | 6,0 % |
+| Passes réussies | 84,8 % | 84,1 % | 84,6 % |
+| Pertes de balle par match | 240 | 249 | 242 |
+| Buts ; grosses occasions par match | 6,1 ; 170 | 6,3 ; 173 | 5,9 ; 175 |
+
+Version finale contre l'avant : option évidente jouée + 1,0 point [0,6 ; 1,4] ; passes réussies, pertes de balle, perdues dans les 5 s, buts : intervalles contenant 0. Le repérage porte l'essentiel du gain ; l'espace devant le receveur, une fois le trajet du ballon compté, ne coûte plus rien et rapporte peu.
+
+Banc de profils Vision 75 / 40, version finale (50 matchs, `L42b-3-profil-vision-75-40-50.json`), écart haut − bas par match : passes de plus de 30 m + 12,3 points [11,6 ; 13,0], changements de côté + 8,5 [8,0 ; 9,0], passes progressives + 10,0 [9,3 ; 10,7], entre les lignes − 9,3 [− 10,8 ; − 7,8], options évidentes ignorées par décision + 0,07 [0,01 ; 0,13] (Vision 75 en voit davantage, et en ignore un peu plus). Cibles du `L42a` non atteintes (30 % d'options jouées, 4 % de passes longues à Vision 46 à 64, écart de 0,15) : reportées au `L43` (décision du propriétaire du 08/12/2026).
