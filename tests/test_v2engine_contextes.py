@@ -38,7 +38,10 @@ def test_the_registry_holds_its_contexts_with_their_weights() -> None:
                               "repli après la perte", "choix défensif", "lire le geste du porteur", "goût du risque",
                               "couverture de la profondeur", "placement sur une ligne de passe",
                               "garder le ballon après un contact", "geste en déséquilibre",
-                              "timing de la passe en profondeur"}
+                              "timing de la passe en profondeur", "lire l'intention du passeur"}
+    # lot v2-collectif/L40b, poids validés par le propriétaire le 08/12/2026
+    assert contextes.LIRE_L_INTENTION.poids == (("Anticipation", 0.4), ("Off the Ball", 0.4), ("Teamwork", 0.2))
+    assert contextes.LIRE_L_INTENTION.temps == contextes.PERCEPTION
     assert PORTEUR_TETE_HAUTE.poids == (("Dribbling", 0.6), ("Technique", 0.4))
     assert PORTEUR_TETE_HAUTE.temps == contextes.PERCEPTION
     assert IDEE_DE_PREMIERE.poids == (("First Touch", 0.5), ("Technique", 0.5))

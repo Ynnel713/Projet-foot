@@ -23,6 +23,7 @@ from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CO
                             EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
 from v2engine.anticipation import pass_readers, reaction_delay_s
+from v2engine.entente import MISREAD_TURN_S, read_probability, understanding_note
 from v2engine.ball_state import BallState, ShotFlight
 from v2engine.bloc import Bloc, build_up_pressed, builds_up
 from v2engine.consignes import team_instructions
@@ -145,6 +146,11 @@ CENTRE = "centre"  # précision d'un centre dans le journal (ticket v2-attributs
 # son propre but que le passeur (le seuil du déclencheur de pressing, `defense.py`)
 PASSE_EN_PROFONDEUR = "passe en profondeur"
 PASSE_EN_RETRAIT = "passe en retrait"
+# précisions du lot v2-collectif/L40b : passe d'anticipation (en profondeur, avant l'appel) lue ou non lue par le receveur
+# (mésentente) ; appel dans le dos servi dans les pieds (mésentente du timing, L40a)
+PASSE_D_ANTICIPATION = "passe d'anticipation"
+ANTICIPATION_NON_LUE = "passe d'anticipation non lue"
+APPEL_DANS_LES_PIEDS = "appel servi dans les pieds"
 COUP_FRANC_LOBE = "coup franc lobé"  # origine d'un ballon aérien (trace, ticket v2-realisme/15a2)
 DEGAGEMENT_TETE = "dégagement de la tête"  # origine d'un ballon aérien (trace, ticket fusion-sur-main/04c)
 # Avantage (ticket v2-collectif/30, validé le 04/11/2026) : l'arbitre laisse jouer si l'équipe fautée garde le ballon
@@ -1393,9 +1399,17 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         through = getattr(action, "through", False)  # passe en profondeur vers un appel dans le dos (lot L40a)
         forward = 1.0 if holder.team == "home" else -1.0
         backward = forward * (action.target.position.x - holder.position.x) <= -BACKWARD_PASS_M  # en retrait (L40a)
+        # passe d'anticipation (lot v2-collectif/L40b) : le receveur lit l'intention ou non, un tirage au départ du ballon
+        anticipation = getattr(action, "anticipation", False)
+        misread = anticipation and PERCEPTION.random() >= read_probability(
+            understanding_note(holder, action.target, [p for p in players if p.team == holder.team]))
+        ball.misread = (action.target.name, now_s + reaction_delay_s(action.target) + MISREAD_TURN_S) if misread \
+            else None
         _log(ball, now_s, PASSE, holder.team, holder.name,
-             TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted else PASSE_EN_PROFONDEUR if through
-             else PASSE_EN_RETRAIT if backward else None, action.target.name)
+             TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted
+             else (ANTICIPATION_NON_LUE if misread else PASSE_D_ANTICIPATION) if anticipation
+             else PASSE_EN_PROFONDEUR if through else PASSE_EN_RETRAIT if backward
+             else APPEL_DANS_LES_PIEDS if getattr(action, "feet_of_run", False) else None, action.target.name)
         # centre vers un coureur qui arrive (ticket v2-realisme/43g) et passe en profondeur (lot L40a) : visés à leur
         # point de réception, pas où est le receveur
         aimed = _aimed(action)

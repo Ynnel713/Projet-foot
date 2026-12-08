@@ -942,6 +942,24 @@ def report(c: Collector, detail: bool = False) -> dict:
         out[f"{key} : nombre"] = k[key]
         for issue in ("gardée", "perdue", "hors-jeu"):
             out[f"{key} : {issue} (part)"] = k[f"{key} : {issue}"] / max(1, k[f"{key} : tranchées"])
+    # passe d'anticipation et mésententes (lot v2-collectif/L40b), en tout et par tiers d'entente des équipes
+    out["passes d'anticipation par match"] = k["passes d'anticipation"] / n
+    out["passes d'anticipation (part des passes en profondeur)"] = (
+        k["passes d'anticipation"] / max(1, k["passes en profondeur jouées"]))
+    out["mésententes par match"] = k["mésententes"] / n
+    for kind in ("passe d'anticipation non lue", "appel servi dans les pieds"):
+        out[f"mésententes : {kind} par match"] = k[f"mésententes : {kind}"] / n
+    for tier in ("entente basse", "entente moyenne", "entente haute"):
+        teams = max(1, k[f"équipes-matchs : {tier}"])
+        out[f"{tier} : équipes-matchs"] = k[f"équipes-matchs : {tier}"]
+        out[f"{tier} : passes d'anticipation non lues par équipe et par match"] = k[f"mésententes : {tier}"] / teams
+        out[f"{tier} : passes d'anticipation par équipe et par match"] = k[f"passes d'anticipation : {tier}"] / teams
+        out[f"{tier} : passes d'anticipation non lues (part)"] = (
+            k[f"mésententes : {tier}"] / max(1, k[f"passes d'anticipation : {tier}"]))
+        for key in (f"passes en profondeur jouées : {tier}", f"passes d'anticipation : {tier}"):
+            out[f"{key} : par équipe et par match"] = k[key] / teams
+            for issue in ("gardée", "perdue", "hors-jeu"):
+                out[f"{key} : {issue} (part)"] = k[f"{key} : {issue}"] / max(1, k[f"{key} : tranchées"])
     out["contournements par équipe et par match"] = k["contournements"] / (2 * n)  # ticket v2-realisme/04g
     out["contournements réussis (part)"] = k["contournements réussis"] / max(1, k["contournements"])
     out["contournements dans sa surface par match"] = k["contournements dans sa surface"] / n

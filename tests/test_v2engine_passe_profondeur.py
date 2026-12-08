@@ -89,7 +89,9 @@ def test_a_run_in_behind_is_served_in_his_stride(reads_the_run) -> None:
 def test_no_through_ball_without_a_run(reads_the_run) -> None:
     seed_streams(1)
     meneur, _, keeper, players = _scene()
-    assert not _through(evaluate_options(meneur, players, GOAL, keeper))  # pas d'appel dans le dos lancé
+    # pas d'appel dans le dos lancé : pas de passe en profondeur du L40a (la passe d'anticipation du L40b, avant l'appel,
+    # est testée dans `test_v2engine_entente.py`)
+    assert not [o for o in _through(evaluate_options(meneur, players, GOAL, keeper)) if not o.anticipation]
 
 
 def test_no_through_ball_without_space_behind(reads_the_run) -> None:

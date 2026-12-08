@@ -81,6 +81,7 @@ TRANSITION = {
     # Flair : premier contexte « goût du risque » au ticket v2-attributs-contextes/05 (lot L14) ; le second au ticket 08
     # Vision : second contexte « timing de la passe en profondeur » au lot v2-collectif/L40a (08/12/2026)
     "Flair": ("17/11/2026", _REST),
+    # Teamwork : second contexte « lire l'intention du passeur » au lot v2-collectif/L40b (08/12/2026), il sort de la liste
     # gardien : Reflexes (réaction) et One on Ones (portée en face-à-face) lus seuls sur l'arrêt depuis le ticket
     # v2-attributs-restants/03b1 (dérogation A8 levée), Handling seul sur la prise de balle depuis le ticket 03b2,
     # Rushing Out (tendance) seul sur la hauteur et les sorties depuis le ticket 03b3a, Eccentricity (tendance) seule
@@ -97,7 +98,7 @@ TRANSITION = {
     # Crossing : précision et dosage du centre (ticket v2-attributs-restants/01) ; second contexte, centres variés (11)
     "Crossing": ("23/11/2026", "v2-attributs-restants/11"),
     **{attribute: ("17/11/2026", _REST) for attribute in (
-        "Pace", "Acceleration", "Stamina", "Agility", "Strength", "Aggression", "Tackling", "Marking", "Teamwork",
+        "Pace", "Acceleration", "Stamina", "Agility", "Strength", "Aggression", "Tackling", "Marking",
         "Off the Ball", "Composure", "Passing", "First Touch")},
 }
 TICKET = re.compile(r"(v2-[a-z-]+/\d+[a-z]?\d?|D-V\d+)")

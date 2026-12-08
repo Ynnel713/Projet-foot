@@ -41,7 +41,9 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
-from v2engine.match import PASSE_EN_PROFONDEUR, PASSE_EN_RETRAIT, RELANCE_LONGUE
+from v2engine.match import (ANTICIPATION_NON_LUE, APPEL_DANS_LES_PIEDS, PASSE_D_ANTICIPATION, PASSE_EN_PROFONDEUR,
+                            PASSE_EN_RETRAIT, RELANCE_LONGUE)
+from v2engine.entente import team_automatisms
 from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_CONTRE, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, HORS_JEU, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
 
 from scripts.v2_chain import ERREUR, RECUPERATION, goal_origin, goals as goal_events
@@ -626,6 +628,19 @@ def through_ball_outcome(events, start) -> str | None:
             break
     kept, _ = long_ball_settler(events, start)
     return None if kept is None else "gardée" if kept else "perdue"
+
+
+# Entente (lot v2-collectif/L40b), mesure seule : tiers des équipes par automatismes (`entente.team_automatisms`, moyenne
+# du contexte « lire l'intention du passeur » sur les joueurs de champ). Bornes posées sur les 18 clubs de Ligue 1 du
+# banc (PC, 08/12/2026 : de 53,9 à 76,3) pour six clubs par tiers.
+ENTENTE_TIERS = (63.0, 69.5)
+THROUGH_DETAILS = frozenset({PASSE_EN_PROFONDEUR, PASSE_D_ANTICIPATION, ANTICIPATION_NON_LUE})
+
+
+def entente_tier(note: float) -> str:
+    """Tiers d'entente d'une équipe (lot L40b) : « entente basse », « moyenne » ou « haute »."""
+    low, high = ENTENTE_TIERS
+    return "entente basse" if note < low else "entente haute" if note >= high else "entente moyenne"
 
 
 def passing_tranche(note: float | None) -> str:
@@ -1627,6 +1642,11 @@ class Collector:
             self.count["buts, origine : " + origin.family] += 1
             if origin.family in (RECUPERATION, ERREUR) and origin.delay_s is not None:
                 self.stats["buts après un ballon gagné : délai origine-but (s)"].add(origin.delay_s)
+        # tiers d'entente des deux équipes (lot L40b) ; matchs d'équipe par tiers, pour ramener au match
+        tiers = {team: entente_tier(team_automatisms([p for p in self.players if p.team == team]))
+                 for team in ("home", "away") if any(p.team == team for p in self.players)}
+        for tier in tiers.values():
+            self.count[f"équipes-matchs : {tier}"] += 1
         for event in events:
             if event.kind == DUEL_EPAULE:  # duel d'épaule à la course (ticket v2-realisme/11c)
                 self.count["duels d'épaule"] += 1
@@ -1652,16 +1672,26 @@ class Collector:
                 self.count[f"tacles glissés : {event.detail}"] += 1
             if event.kind == PASSE and event.detail == PASSE_EN_RETRAIT:  # lot v2-collectif/L40a
                 self.count["passes en retrait (journal)"] += 1
-            if event.kind == PASSE and event.detail == PASSE_EN_PROFONDEUR:  # lot v2-collectif/L40a, par tranche
+            if event.kind == PASSE and event.detail in THROUGH_DETAILS:  # lot v2-collectif/L40a, par tranche
                 issue = through_ball_outcome(events, event)
                 passer = next((p for p in self.players if p.name == event.player), None)
                 note = (passer.attributes or {}).get("Passing") if passer is not None else None
                 tranche = passing_tranche(note)
-                for key in ("passes en profondeur jouées", f"passes en profondeur jouées : {tranche}"):
+                tier = tiers.get(event.team, "entente moyenne")
+                keys = ["passes en profondeur jouées", f"passes en profondeur jouées : {tranche}",
+                        f"passes en profondeur jouées : {tier}"]
+                if event.detail != PASSE_EN_PROFONDEUR:  # passe d'anticipation (lot L40b)
+                    keys += ["passes d'anticipation", f"passes d'anticipation : {tier}"]
+                for key in keys:
                     self.count[key] += 1
                     if issue is not None:
                         self.count[f"{key} : tranchées"] += 1
                         self.count[f"{key} : {issue}"] += 1
+            if event.kind == PASSE and event.detail in (ANTICIPATION_NON_LUE, APPEL_DANS_LES_PIEDS):  # mésententes (L40b)
+                self.count["mésententes"] += 1
+                self.count[f"mésententes : {event.detail}"] += 1
+                if event.detail == ANTICIPATION_NON_LUE:  # seule celle-ci dépend de l'entente du duo : par tiers
+                    self.count[f"mésententes : {tiers.get(event.team, 'entente moyenne')}"] += 1
             if (event.kind == PERTE and event.detail == "tacle") or event.kind == TACLE_CONTRE:  # ticket 11u, lot L22
                 issue = "propre" if event.kind == PERTE else "contré"
                 tackler_team = {"home": "away", "away": "home"}[event.team]
