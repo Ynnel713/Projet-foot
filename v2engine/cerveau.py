@@ -20,7 +20,8 @@ from v2engine.bloc import RETURN_BEHIND_M, Bloc
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
 from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE_SURFACE,
                               DefensiveRoles, arrival_time_s, own_goal, replacement_intensity, follow_intensity,
-                              leave_probability, rest_defense_count, retreat_intensity)
+                              end_threat_episode, leave_probability, rest_defense_count, retreat_intensity,
+                              retreat_urgent)
 from v2engine.condition import effective_rating
 from v2engine.flux import DECISION, DEFENSE
 from v2engine.gardien import FACE_A_FACE, GARDIEN, INTERVENTION, PLACEMENT, RELANCE, SORTIE
@@ -563,7 +564,11 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
             return make(REPLI, "repasser derrière le ballon", place, retreat_intensity(player),
                         reason="ballon perdu dans son camp, il repasse derrière le ballon",
                         distance_m=player.position.distance_to(place))
-        return make(REPLI, "se replier", place, retreat_intensity(player), reason="ballon perdu, il revient dans le bloc",
+        # urgence décidée par lui, course contre la menace (ticket v2-realisme/L108b)
+        urgent = retreat_urgent(player, ball, players, place, retreat_intensity(player, False), minute * 60.0)
+        return make(REPLI, "se replier", place, retreat_intensity(player, urgent),
+                    reason="ballon perdu, la menace va plus vite que son retour : il sprinte vers le bloc" if urgent
+                    else "ballon perdu, il a le temps : il revient dans le bloc sans sprinter",
                     distance_m=player.position.distance_to(place))
     if role == REPLACEMENT:
         if bloc is None or situation is None:  # sans bloc (tests unitaires) : sa place de départ
@@ -577,7 +582,9 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         if behind_m and situation == TRANSITION_DEFENSIVE:  # 10m3, réserve A1 de l'expert : revenu derrière le ballon,
             # il ne remonte pas au-delà de 3 m derrière lui tant que le retour dure (sans quoi il piétine à la limite)
             place = clamp_to_pitch(Vec2(forward * min(forward * place.x, forward * ball.position.x - behind_m), place.y))
-        return make(role, "se replacer", place, replacement_intensity(player, False),
+        urgent = retreat_urgent(player, ball, players, place, replacement_intensity(player, False, False),
+                                minute * 60.0)  # course contre la menace (ticket v2-realisme/L108b)
+        return make(role, "se replacer", place, replacement_intensity(player, False, urgent),
                     reason=f"loin du ballon, il rejoint sa place dans le bloc{phase}",
                     distance_m=player.position.distance_to(place))
     if role == BALLON_LIBRE:
@@ -714,6 +721,7 @@ def think(player: PlayerState, ball: BallState, players: list[PlayerState], minu
     précédent (ticket 10). `scanning` : il tourne la tête (scan, ticket v2-realisme/08c) ; en défense d'un ballon tenu, il
     ne suit plus le ballon le temps du scan et garde son intention précédente (ticket v2-realisme/08e), sauf le gardien."""
     now_s = minute * 60.0
+    end_threat_episode(player, ball, players)  # son équipe a le ballon : lecture de la menace oubliée (ticket L108b)
     if ball.restart is not None:
         # Ballon mort (ticket v2-collectif/29) : le preneur va au point de remise, les autres se replacent en trottinant
         # (place dans le bloc ; à l'engagement, place de départ dans leur camp), à distance réglementaire.

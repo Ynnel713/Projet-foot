@@ -51,6 +51,9 @@ class BallState:
     # Adversaires qui ont lu la passe en cours et le point où ils courent la couper (Anticipation,
     # `anticipation.pass_readers`) ; vidé dès que quelqu'un contrôle le ballon.
     readers: dict[str, Vec2] = field(default_factory=dict)
+    # Lecture de la menace par chaque défenseur sans ballon (ticket v2-realisme/L108b, `defense.ThreatRead`) : son
+    # erreur de jugement tirée une fois par épisode sans ballon, la passe qu'il a vue partir, s'il est parti au sprint
+    threat_reads: dict[str, object] = field(default_factory=dict)
     last_pass_team: str | None = None  # équipe de la dernière passe, pour repérer une interception
     receiver: str | None = None  # coéquipier visé par la passe en cours, qui vient au-devant du ballon (v2-socle/01)
     receiving: bool = False  # porteur encore dans son temps de réception, avant sa première décision (v2-socle/06)

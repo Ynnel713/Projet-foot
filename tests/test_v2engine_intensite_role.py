@@ -48,6 +48,20 @@ def test_in_possession_the_trot_is_slower_than_the_run_and_work_rate_modulates()
     assert _top_speed_kmh(_p("M"), trot) < TROT_MAX_KMH  # trot : sous 14,4 km/h pour un joueur moyen (Pace 60)
 
 
+def test_without_the_ball_far_from_danger_the_replacement_is_a_fast_trot() -> None:
+    """Ticket v2-realisme/L108b : sans ballon, ballon dans la moitié adverse, trot rapide sous 14,4 km/h pour un
+    joueur moyen ; ballon dans sa moitié, la course d'avant. Work Rate module les deux ; le plancher du marquage ne
+    change pas."""
+    from v2engine.defense import follow_intensity
+    lazy, keen, average = _p("L", attributes={"Work Rate": 20}), _p("K", attributes={"Work Rate": 95}), _p("M")
+    for p in (lazy, keen, average):
+        assert replacement_intensity(p, False, urgent=False) < replacement_intensity(p, False)
+    assert replacement_intensity(lazy, False, urgent=False) < replacement_intensity(keen, False, urgent=False)
+    kmh = replacement_intensity(average, False, urgent=False) * max_speed_mps(average.pace) * 3.6
+    assert kmh < TROT_MAX_KMH + 0.5  # ≈ 0,45 de la vitesse max (Pace 60 : 14,1 km/h)
+    assert follow_intensity(average, Vec2(0.0, 0.0)) >= replacement_intensity(average, False)
+
+
 def test_support_runs_are_runs_and_urgent_runs_are_sprints() -> None:
     """Ticket v2-realisme/L108a : allure selon l'urgence, soutien < attente d'un appel dans le dos < sprint."""
     assert run_intensity(False) < run_intensity(False, waiting=True) < run_intensity(True) == DEEP_RUN_INTENSITY

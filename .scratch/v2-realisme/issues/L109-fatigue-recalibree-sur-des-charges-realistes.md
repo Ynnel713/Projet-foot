@@ -24,3 +24,5 @@
 - [ ] Déterminisme, suite complète, durée réelle relevée
 
 ## Comments
+
+**09/12/2026, suivi repris du `L108b` (réserve A2 acceptée par le propriétaire) :** buts par match et buts en transition à mesurer contre `main` et contre l'état `L108a` + `L108b` : cumul `L108a` + `L108b` contre `main`, buts 5,80 → 6,80 (+ 17 %), buts en transition + 0,60, attribués en partie aux attaquants plus frais en fin de match (énergie des ailiers 0,52 → 0,72) ; la fatigue recalibrée devrait en reprendre une partie.

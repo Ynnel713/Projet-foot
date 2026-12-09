@@ -204,7 +204,9 @@ class ChoiceProbe:
 
     def record(self, holder, players, action, call) -> None:
         options = self.last_options
-        if options is None or call["header"]:
+        # dégagement au pied (ticket v2-collectif/L43b) : ajouté après les options que la sonde recalcule, il n'y est pas ;
+        # écarté comme le geste de la tête (vu au ticket v2-realisme/L108b, le déroulé du match 0 en produit un)
+        if options is None or call["header"] or action.kind == "clearance":
             return
         if call["set_piece"]:
             options = [o for o in options if o.kind != "dribble"] or options

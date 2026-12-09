@@ -47,3 +47,5 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 Le soutien doit aussi offrir le **décalage** quand l'axe est fermé (lien `L99`) : un soutien qui ne propose qu'une réception dans l'axe ne règle pas les passes jouées à travers le bloc.
 
 - [ ] Scène : axe fermé par trois adversaires, le soutien le plus proche se place sur une ligne de passe latérale libre
+
+**09/12/2026, critère repris du `L108b` (réserve A1 acceptée par le propriétaire) :** charge de course des attaquants (AD, AG, BU, MOC) au-dessus de 14,4 km/h, sonde de 12 matchs `mesures/L08a-sonde-charge.py` : au plus 1,6 fois le repère de Bradley 2009 (attaquants 2 341 m, excentrés 3 138 m, milieux centraux 2 825 m pour le MOC), contre 1,9 à 2,6 fois au `L108b` ; distance totale vers 10 à 12 km (14,4 à 15 km au `L108b`).
