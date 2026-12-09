@@ -1199,6 +1199,8 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     if header:
         options = header_options(holder, options, goal, mode, players, incoming, cushion)
+    elif not (set_piece or one_touch):  # dégagement au pied, pressé dans sa zone de construction (lot L43b)
+        options = options + foot_clearance_options(holder, players, mode)
     if set_piece:  # ni conduite, ni passe d'anticipation (lot L40b) : la remise se joue arrêtée
         options = [o for o in options if o.kind not in ("dribble", "take_on", "hook") and not o.anticipation] or options
     # frappe de loin (ticket v2-realisme/18m) : la marge fait partie de la règle de choix, perçue comme réelle ; le
@@ -1271,6 +1273,21 @@ def clearance_point(holder: PlayerState) -> Vec2:
     forward = 1.0 if holder.team == "home" else -1.0
     x = min(max(holder.position.x + forward * CLEARANCE_DISTANCE_M, 0.0), PITCH_LENGTH_M)
     return Vec2(x, holder.position.y)
+
+
+def foot_clearance_options(holder: PlayerState, players: list[PlayerState], mode: str | None) -> list[Action]:
+    """Dégagement au pied (lot v2-collectif/L43b, volet du 24/11/2026 du ticket fusionné `15c`) : un joueur de champ
+    pressé (un adversaire à `possession.PRESSURE_RADIUS_M` ou moins) dans sa zone de construction (ses
+    `bloc.BUILD_UP_ZONE_M`) peut envoyer le ballon loin devant, sans receveur. Même point et même valeur que le
+    dégagement de la tête (`clearance_point`, `CLEARANCE_KEEP_SHARE`) : aucune constante nouvelle. La monnaie commune
+    décide : il l'emporte quand garder le ballon près de son but coûte trop (perte devant sa surface, `loss_cost`)."""
+    from v2engine.bloc import BUILD_UP_ZONE_M  # import local : bloc importe restart, qui importe ce module
+    if holder.poste == "GK" or _from_own_goal(holder.team, holder.position.x) >= BUILD_UP_ZONE_M \
+            or pressure(holder, [p for p in players if p.team != holder.team]) == 0.0:
+        return []
+    point = clearance_point(holder)
+    value = option_value(holder, mode, CLEARANCE_KEEP_SHARE, danger(point, holder.team), point)
+    return [Action("clearance", value, point=point)]
 
 
 def in_own_half(player: PlayerState) -> bool:
