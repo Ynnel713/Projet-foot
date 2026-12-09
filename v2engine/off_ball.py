@@ -93,11 +93,16 @@ DEPTH_REACH_M = 20.0  # place dans le bloc à 20 m ou moins de la ligne du hors-
 DEPTH_LANE_M = 15.0  # pas d'appel dans le dos à moins de 15 m (en largeur) d'un coéquipier posté ou parti sur la ligne
 
 # Constantes produit validées par le propriétaire (24/10/2026).
-# Intensité de l'appel (ticket v2-realisme/12d, recommandée et retenue par délégation du propriétaire, 11/11/2026) :
-# appel dans la profondeur ou de contre-attaque au sprint ; appel vers un espace libre en course rapide (0,75 de la
-# vitesse max, 22,5 km/h pour un joueur moyen ; 19,8-25 km/h au réel), plus vite quand Off the Ball est haut.
+# Intensité de l'appel selon l'urgence (ticket v2-realisme/L108a, constantes écrites au ticket avant le code,
+# direction validée par le propriétaire le 09/12/2026 ; remplace la courbe Off the Ball du 12d) : Off the Ball décide de
+# l'appel (volonté, moment, espace, ligne du hors-jeu), jamais de sa vitesse. Appel urgent (contre-attaque, appel dans
+# le dos quand le porteur peut jouer, attaque de la surface lancée) au sprint ; appel dans le dos tenu tant que le
+# porteur n'est pas prêt à `DEEP_WAIT_INTENSITY` (cible de calibration 0,70-0,90) ; appel de soutien (espace libre,
+# arc qui longe la ligne, surface en attente) à `SUPPORT_RUN_INTENSITY` (cible de calibration 0,50-0,70). Repère réel :
+# attaquants 2 341 m de course à haute intensité par match (Bradley 2009, résumé), le moteur en faisait ≈ 2,9 fois plus.
 DEEP_RUN_INTENSITY = 1.0
-_RUN_INTENSITY = (0.75, 0.10, 0.65, 0.85)  # Off the Ball
+DEEP_WAIT_INTENSITY = 0.75
+SUPPORT_RUN_INTENSITY = 0.55
 RUN_INTERVAL_S = 1.0  # délai minimal avant de chercher un autre espace (ticket 06 : garde jusqu'à l'atteindre)
 _SEARCH_RADIUS_M = (8.0, 7.0, 2.0, 15.0)  # baseline, amplitude, min, max : 99 -> 15 m, 55 -> 8 m, 11 -> 2 m
 _CALL_DELAY_S = (0.65, 0.35, 0.3, 1.0)  # baseline, amplitude, min, max (ticket v2-realisme/02g)
@@ -111,12 +116,13 @@ _FORWARD_STEPS = (-1.0 / 3.0, 0.0, 1.0 / 3.0, _FORWARD_SHARE)
 _LATERAL_STEPS = (-0.5, 0.0, 0.5)
 
 
-def run_intensity(player: PlayerState, deep: bool) -> float:
-    """Part de sa vitesse max pendant l'appel (ticket v2-realisme/12d)."""
-    if deep:
+def run_intensity(urgent: bool, waiting: bool = False) -> float:
+    """Part de sa vitesse atteignable pendant l'appel (ticket v2-realisme/L108a) : sprint s'il est `urgent`, allure
+    d'attente d'un appel dans le dos (`waiting`), sinon allure de soutien. Aucun attribut : Pace et Acceleration règlent
+    la vitesse atteinte, Off the Ball la décision."""
+    if urgent:
         return DEEP_RUN_INTENSITY
-    return success_probability(effective_rating(player, "Off the Ball"), baseline=_RUN_INTENSITY[0],
-                               amplitude=_RUN_INTENSITY[1], min_prob=_RUN_INTENSITY[2], max_prob=_RUN_INTENSITY[3])
+    return DEEP_WAIT_INTENSITY if waiting else SUPPORT_RUN_INTENSITY
 
 
 def search_radius_m(off_the_ball: float) -> float:

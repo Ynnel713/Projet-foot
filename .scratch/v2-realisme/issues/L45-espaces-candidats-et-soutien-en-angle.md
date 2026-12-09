@@ -11,7 +11,7 @@
 
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L04` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L04` (dépendances des tickets fusionnés, ramenées aux lots) ; `L108a`, `L108b` (décision du propriétaire du 09/12/2026 : la vitesse d'exécution des appels passe avant la décision de les faire).
 
 **Bloque :** `L46`, `L47`, `L48`, `L49`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 

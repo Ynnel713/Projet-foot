@@ -11,7 +11,7 @@ from v2engine.attaque_surface import (STAGING_M, repeat_probability, select_box_
 from v2engine.ball_state import BallState
 from v2engine.flux import seed_streams
 from v2engine.geometry import Vec2
-from v2engine.off_ball import DEEP_RUN_INTENSITY, run_intensity
+from v2engine.off_ball import DEEP_RUN_INTENSITY, SUPPORT_RUN_INTENSITY, run_intensity
 from v2engine.situation import DERNIER_TIERS
 
 from tests.scenes import Scene, player, run, seed_scene
@@ -81,7 +81,7 @@ def test_a_timed_run_waits_back_then_attacks_the_zone_launched(monkeypatch) -> N
 
     waiting = decide()
     assert waiting.target == staging_spot("home", spot) and waiting.target.x == spot.x - STAGING_M
-    assert waiting.intensity == run_intensity(bu, False) and "il règle sa course" in waiting.reason
+    assert waiting.intensity == SUPPORT_RUN_INTENSITY and "il règle sa course" in waiting.reason
     ad = next(p for p in players if p.name == "AD")
     ad.position = ball.position = Vec2(88.0, 6.0)  # le centreur entre dans la zone : le centre arrive
     ball.receiving = True  # même pendant sa réception
@@ -93,7 +93,7 @@ def test_a_timed_run_waits_back_then_attacks_the_zone_launched(monkeypatch) -> N
     ad.position = ball.position = Vec2(63.0, 6.0)
     ball.box_attack = select_box_attackers(ball, players, 5.0)
     direct = decide()
-    assert direct.target == spot and direct.intensity == run_intensity(bu, False)
+    assert direct.target == spot and direct.intensity == SUPPORT_RUN_INTENSITY
 
 
 def test_off_the_ball_picks_the_free_zone_rather_than_the_default_one(monkeypatch) -> None:
@@ -145,9 +145,10 @@ def test_work_rate_99_runs_again_more_often_and_the_number_is_kept() -> None:
     assert set(chosen) == {("AG", "BU"), ("AG", "MOC")}
 
 
-def test_work_rate_does_not_touch_the_run_intensity() -> None:
-    lazy, keen = player("L", Work_Rate=11, Off_the_Ball=55), player("K", Work_Rate=99, Off_the_Ball=55)
-    assert run_intensity(lazy, False) == run_intensity(keen, False)
+def test_no_attribute_touches_the_run_intensity() -> None:
+    """Ticket v2-realisme/L108a : l'allure de l'appel suit l'urgence ; ni Work Rate ni Off the Ball (qui décide de
+    l'appel) ne la règlent."""
+    assert run_intensity(False) == SUPPORT_RUN_INTENSITY and run_intensity(True) == DEEP_RUN_INTENSITY
 
 
 def _speed_when_the_cross_can_go(timed: bool, monkeypatch) -> tuple[float, float, list[str]]:

@@ -15,7 +15,7 @@
 
 **Bloque :** `L12`, `L13`, `L80`, `L81` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (09/12/2026, décision du propriétaire « Oui, lance le L08a ») en `L08a` (énergie : vitesse atteignable dans le temps d'arrivée et la ligne, ex-`20e`), `L08b` (style Pressing sur les comparaisons existantes, test anti-buff), `L08c` (sortie du contre-pressing par condition), `L08d` (suiveurs par décision individuelle). Cadrage du propriétaire : le style pèse sur les décisions des joueurs, jamais sur des valeurs cibles ; chaque attribut dans sa dimension. Diagnostic : le temps d'arrivée du presseur ignorait l'énergie (`defense.arrival_time_s`), d'où le `L08a` en premier ; il n'existe pas de fonction d'utilité du pressing à repondérer, d'où le découpage (≈ 8 h 30 au total).
 
 ## Estimation
 

@@ -235,7 +235,9 @@ def test_in_a_full_scene_the_two_designated_players_attack_the_box_deterministic
     first, second = play(), play()
     assert first[2] == second[2]  # mêmes empreintes à graine fixée
     assert first[0] == {"BU", "AG"}  # dans le pipeline réel : les deux désignés, et eux seuls
-    assert first[1] > 3.0  # l'ailier opposé court vers la surface
+    # l'ailier opposé court vers la surface ; à l'allure de soutien tant que le centre n'est pas lancé (ticket
+    # v2-realisme/L108a : 0,55 de sa vitesse max au lieu de la courbe Off the Ball, ≈ 2,5 m en 1,5 s depuis l'arrêt)
+    assert first[1] > 2.0
 
 
 # --- Cibles de course dans la surface (ticket v2-realisme/31c) ------------------------------------------------------

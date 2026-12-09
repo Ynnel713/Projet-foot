@@ -129,8 +129,6 @@ MECHANISMS: list[tuple[str, str, str, Callable[[float], float]]] = [
     ("Off the Ball", "rayon de recherche d'espace (m)", "courbe", off_ball.search_radius_m),
     ("Off the Ball", "délai d'appel (s)", "courbe", off_ball.call_delay_s),
     ("Off the Ball", "trouve le meilleur espace", "courbe", off_ball.best_space_probability),
-    ("Off the Ball", "intensité de l'appel (hors profondeur)", "courbe",
-     _with("Off the Ball", lambda p: off_ball.run_intensity(p, False))),
     ("Off the Ball", "règle sa course dans la surface (arrive lancé)", "courbe", attaque_surface.timing_probability),
     ("Off the Ball", "lit la zone libre de la surface", "courbe", attaque_surface.zone_read_probability),
     ("Flair", "idée de talonnade", "courbe", _with("Flair", decision.backheel_idea_probability)),

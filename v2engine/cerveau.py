@@ -439,7 +439,13 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                 else (target, now_s + SPACE_HOLD_MAX_S, passer.name if passer is not None else held_for, timed, side)
         mate = seen.holder.name if seen.holder is not None else ball.receiver  # passe en l'air : le receveur
         run = runs.get(player.name, ())
-        deep_or_counter = counter or len(run) >= 3  # appel dans le dos tenu (3e terme)
+        deep = len(run) >= 3  # appel dans le dos tenu (3e terme)
+        # vitesse selon l'urgence (ticket v2-realisme/L108a) : sprint en contre-attaque ou quand le porteur peut servir
+        # l'appel dans le dos, ou que la passe en l'air est pour lui ; tenu sans porteur prêt, allure d'attente ; sinon
+        # allure de soutien
+        urgent = counter or (deep and (ball.receiver == player.name or (
+            seen.holder is not None and holder_ready(seen.holder, ball, target))))
+        waiting = deep and not urgent
         why = "appel vers un espace libre"
         # Passe en l'air vers un autre coéquipier (lot L06b, réserve A4 du L06) : il garde son point d'arc au lieu de
         # sprinter vers son point d'appel pour revenir en arrière à la réception. Une fois plongé, il ne revient plus en
@@ -451,11 +457,11 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                 runs[player.name] = (*run[:3], False, *run[4:])
             else:  # il longe la ligne en retrait, à allure d'appel, en attendant que le porteur soit prêt
                 side = run[4] if len(run) > 4 else arc_side(target, ball.position.y)  # côté fixé au lancement
-                target, deep_or_counter = arc_point(target, forward, side, player.position.x), False
+                target, urgent, waiting = arc_point(target, forward, side, player.position.x), False, False
                 why = "appel en arc : il longe la ligne, le porteur n'est pas prêt" if seen.holder is not None \
                     else "appel en arc : il longe la ligne, la passe va à un autre"
-        return make(role, "se démarquer", target, run_intensity(player, deep_or_counter), mate=mate,
-                    reason=why)  # intensité selon le rôle (ticket v2-realisme/12d)
+        return make(role, "se démarquer", target, run_intensity(urgent, waiting), mate=mate,
+                    reason=why)  # intensité selon l'urgence (ticket v2-realisme/L108a)
     if role == ATTAQUE_SURFACE:
         # Ticket v2-realisme/31b1 : vers sa zone de la surface (ticket 31c : premier poteau, second poteau, point de
         # penalty, retrait, côté du centreur), recalculée à chaque pas car la ligne recule devant lui ; ramenée à la ligne
@@ -486,7 +492,7 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         why = f"il règle sa course, il attend que le centre arrive ({box.zone})" if waiting else \
             f"le centre arrive, il attaque sa zone lancé ({box.zone})" if launched else \
             f"centre possible, il attaque la surface ({box.zone})"
-        return make(role, "attaquer la surface", target, run_intensity(player, counter or launched), mate=mate,
+        return make(role, "attaquer la surface", target, run_intensity(counter or launched), mate=mate,
                     reason=why, distance_m=player.position.distance_to(target))
     if role == GARDE:  # ticket v2-realisme/31e : sa place dans le bloc, derrière le ballon, côté but des attaquants restés haut
         now_s = minute * 60.0
