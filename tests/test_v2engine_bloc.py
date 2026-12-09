@@ -186,6 +186,49 @@ def test_once_he_goes_back_he_goes_all_the_way_to_his_place() -> None:
     assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.4) is None  # écart toléré
 
 
+def test_holding_his_place_he_slides_with_the_block() -> None:  # ticket v2-realisme/L98, choix A
+    random.seed(4)
+    for teamwork, gap in ((11, 6.0), (60, 2.5)):  # tolérance de 9 m et d'environ 4 m : chacun garde son écart
+        bloc = Bloc.from_players(TEAM)
+        player = _p("M0", 32, 16, Positioning=99, Teamwork=teamwork)  # erreur de Positioning de 1 m au plus
+        ball = CENTER_BALL
+        player.position = bloc.reference(player, ball, DEFENSE_PLACEE) + Vec2(0.0, gap)  # dans sa tolérance
+        offset = player.position - bloc.reference(player, ball, DEFENSE_PLACEE)
+        assert bloc.replacement(player, ball, DEFENSE_PLACEE, 0.0) is None  # il tient sa place
+        moved = 0
+        for step in range(1, 31):  # le ballon change de côté : 30 m en largeur, 1 m par pas
+            ball = CENTER_BALL + Vec2(0.0, float(step))
+            point = bloc.replacement(player, ball, DEFENSE_PLACEE, 0.1 * step)
+            if point is not None:
+                moved += 1
+                player.position = point  # il rejoint le point tenu
+        assert moved > 0
+        now = player.position - bloc.reference(player, ball, DEFENSE_PLACEE)
+        assert now.distance_to(offset) <= 1.0 + 1e-9  # même écart à sa place qu'au départ, à ARRIVAL_M près
+
+
+def test_a_still_place_keeps_him_where_he_is() -> None:  # ticket v2-realisme/L98 : sans glissement, rien ne change
+    random.seed(5)
+    bloc = Bloc.from_players(TEAM)
+    player = _p("M0", 32, 16, Positioning=99, Teamwork=11)
+    place = bloc.reference(player, CENTER_BALL, DEFENSE_PLACEE)
+    player.position = place + Vec2(0.0, 4.0)
+    assert all(bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.1 * k) is None for k in range(20))
+    player.position = place + Vec2(3.0, 4.0)  # poussé, toujours dans sa tolérance : il reste où il est
+    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 2.1) is None
+
+
+def test_a_forgotten_hold_starts_again_where_he_stands() -> None:  # ticket v2-realisme/L98
+    random.seed(6)
+    bloc = Bloc.from_players(TEAM)
+    player = _p("M0", 32, 16, Positioning=99, Teamwork=11)
+    player.position = bloc.reference(player, CENTER_BALL, DEFENSE_PLACEE) + Vec2(0.0, 3.0)
+    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.0) is None
+    ball = CENTER_BALL + Vec2(0.0, 6.0)  # sa place a glissé pendant qu'il tenait un autre rôle (plus de 0,5 s)
+    player.position = bloc.reference(player, ball, DEFENSE_PLACEE) + Vec2(0.0, -3.0)
+    assert bloc.replacement(player, ball, DEFENSE_PLACEE, 2.0) is None  # il repart de l'endroit où il est
+
+
 def test_the_last_line_stays_five_metres_from_goal_whatever_the_shape() -> None:
     lopsided = [_p(f"D{i}", 18, y, poste="DC") for i, y in enumerate((20, 34, 48))] + [
         _p(f"M{i}", 32, y) for i, y in enumerate((16, 28, 40, 52))] + [_p(f"A{i}", 45, y, poste="BU") for i, y in enumerate((20, 34, 48))]
