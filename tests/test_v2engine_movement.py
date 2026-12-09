@@ -13,7 +13,8 @@ from v2engine.attributes import player_attribute
 from v2engine.ball_state import BallState
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2
 from v2engine.match import CONTROL_RADIUS_M, PLAYER_RADIUS_M, _resolve_player_collisions, _step_ball, simulate_match
-from v2engine.movement import (SPRINT_SPEED_MPS, PlayerState, accel_tau_s, energy_factor, max_speed_mps, spend_energy,
+from v2engine.movement import (ACCELERATION_COST_M, AEROBIC_SPEED_MPS, FAST_RUN_COST, KMH_TO_MS, SPRINT_SPEED_MPS,
+                               WALK_SPEED_MPS, PlayerState, accel_tau_s, energy_factor, max_speed_mps, spend_energy,
                                step)
 
 
@@ -52,11 +53,12 @@ def _sprint_then_walk(stamina: float, sprint_s: float = 60.0, walk_s: float = 60
     return after_sprint, speed, state.condition.energy
 
 
-def test_a_sixty_second_sprint_empties_the_reserve_and_walking_refills_it_partly(monkeypatch) -> None:
-    """Scène du ticket 12e : 60 s au sprint, vitesse max réduite ; 60 s de marche, remontée partielle. Réserve rapide
-    (ticket 12f) neutralisée : la scène isole la réserve lente du 12e (l'interaction est testée à part)."""
+def test_a_long_sprint_empties_the_reserve_and_walking_refills_it_partly(monkeypatch) -> None:
+    """Scène du ticket 12e, durée revue au L109 (coût au carré de l'excès : 60 s ne suffisent plus) : 5 min à fond,
+    vitesse max réduite ; 60 s de marche, remontée partielle. Réserve rapide (ticket 12f) neutralisée : la scène isole la
+    réserve lente du 12e (l'interaction est testée à part)."""
     monkeypatch.setattr("v2engine.movement.SPRINT_RESERVE_M", float("inf"))
-    after_sprint, speed, after_walk = _sprint_then_walk(55)
+    after_sprint, speed, after_walk = _sprint_then_walk(55, sprint_s=300.0)
     assert after_sprint < 0.8 and speed < max_speed_mps(60) * 0.98  # réserve sous le genou : vitesse max réduite
     assert after_sprint < after_walk < 1.0  # remontée partielle
 
@@ -65,7 +67,7 @@ def test_high_stamina_tires_later_and_recovers_faster(monkeypatch) -> None:
     """Stamina 99 contre 11 : baisse plus tardive, recharge plus rapide ; le début du match ne dépend plus de la
     minute (la réserve est pleine). Réserve rapide (ticket 12f) neutralisée : la scène isole la réserve lente du 12e."""
     monkeypatch.setattr("v2engine.movement.SPRINT_RESERVE_M", float("inf"))
-    low, high = _sprint_then_walk(11, 40.0), _sprint_then_walk(99, 40.0)
+    low, high = _sprint_then_walk(11, 200.0), _sprint_then_walk(99, 200.0)  # L109 : 40 s ne fatiguent plus
     assert high[0] > low[0] and high[1] > low[1]
     assert high[2] - high[0] > low[2] - low[0]
     assert energy_factor(1.0) == 1.0 and energy_factor(0.0) < energy_factor(0.4) < 1.0
@@ -82,17 +84,18 @@ def test_a_long_sprint_is_held_at_the_sprint_threshold_and_spares_the_slow_reser
 
 
 def test_a_busy_player_has_less_reserve_than_a_thrifty_one_with_the_same_stamina() -> None:
-    """Complément de l'audit (12e) : même Stamina, 70 minutes ; l'un fait un sprint de 6 s par minute, l'autre trotte."""
+    """Complément de l'audit (12e) : même Stamina, 70 minutes ; l'un fait un sprint de 6 s par minute, l'autre trotte
+    (L109 : le trot est neutre, il ne recharge pas le sprinteur entre deux efforts)."""
     busy, thrifty = 1.0, 1.0
     for _ in range(70):
         for _ in range(60):
             busy = spend_energy(busy, 60, 8.0, 0.1)  # 6 s au sprint
         for _ in range(540):
-            busy = spend_energy(busy, 60, 2.0, 0.1)
+            busy = spend_energy(busy, 60, 3.0, 0.1)
             thrifty = spend_energy(thrifty, 60, 3.0, 0.1)
         for _ in range(60):
             thrifty = spend_energy(thrifty, 60, 3.0, 0.1)
-    assert busy < 0.5 < thrifty == 1.0
+    assert busy < 0.7 < thrifty == 1.0
 
 
 def test_missing_attributes_fall_back_to_neutral_default() -> None:
@@ -154,3 +157,32 @@ def test_full_short_match_runs_without_crashing() -> None:
     # réserve d'énergie tracée par joueur (ticket v2-realisme/12e) : bornée, et entamée par quelqu'un en 2 minutes
     energies = [s.energy for s in trace.ticks[-1].players]
     assert all(0.0 <= e <= 1.0 for e in energies) and min(energies) < 1.0
+
+
+def _cost(speed_mps: float, dt: float = 1.0, gain: float = 0.0, stamina: float = 55.0) -> float:
+    """Réserve dépensée (m) en `dt` secondes à `speed_mps` (négatif : recharge)."""
+    from v2engine.movement import _RESERVE_POINTS, _lerp
+    return (1.0 - spend_energy(1.0 - 0.5, stamina, speed_mps, dt, gain) - 0.5) * _lerp(stamina, _RESERVE_POINTS)
+
+
+def test_a_sprint_costs_far_more_than_a_fast_run() -> None:
+    """Ticket v2-realisme/L109 : coût au carré de l'excès au-dessus de 14,4 km/h ; un sprint à 30 km/h coûte environ
+    11 fois plus par seconde qu'une course à 19 km/h (3,3 fois avec le coût linéaire du 12e)."""
+    sprint, run = _cost(30.0 * KMH_TO_MS), _cost(19.0 * KMH_TO_MS)
+    assert sprint == pytest.approx(FAST_RUN_COST * (30.0 * KMH_TO_MS - AEROBIC_SPEED_MPS) ** 2)
+    assert 11.0 < sprint / run < 12.0
+
+
+def test_the_trot_is_neutral_and_only_walking_recovers() -> None:
+    """L109 : de 7,2 à 14,4 km/h, ni coût ni recharge ; sous 7,2 km/h sans accélérer, recharge (moitié du 12e)."""
+    assert _cost(3.0) == pytest.approx(0.0) and _cost(AEROBIC_SPEED_MPS) == pytest.approx(0.0)
+    assert _cost(WALK_SPEED_MPS) == pytest.approx(0.0)
+    assert _cost(1.0) == pytest.approx(-0.075)  # Stamina 55 : 0,075 m/s
+    assert _cost(1.0, gain=0.2) == pytest.approx(ACCELERATION_COST_M * 0.2)  # accélérer en marchant ne recharge pas
+
+
+def test_each_acceleration_costs_its_speed_gain() -> None:
+    """L109 : chaque m/s gagné coûte 0,1 m de réserve, quelle que soit l'allure ; freiner ne coûte rien."""
+    assert _cost(3.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M)
+    assert _cost(6.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M + FAST_RUN_COST * 4.0 * 0.1)
+    assert _cost(3.0, dt=0.1, gain=-1.0) == pytest.approx(0.0)
