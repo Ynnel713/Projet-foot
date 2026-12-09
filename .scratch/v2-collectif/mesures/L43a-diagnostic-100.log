@@ -1,0 +1,29 @@
+﻿100 matchs, 19 processus : environ 10 min
+matchs : 100
+décisions par match (joueurs de champ) : 1957.4
+passes par match (hors centres) : 1200.5
+renversements par match (40 yards, deux équipes) : 9.16
+passes qui cassent une ligne par match : 165.0
+passes en retrait (part des passes) : 39.3% (n = 120046)
+porteur en zone saturée (part des décisions) : 61.8%
+perdu dans les 5 s : zone saturée / non saturée : 28.9% (n = 120877) / 23.2% (n = 74861)
+choix, zone saturée :
+    pass : 56.7%
+    dribble : 39.5%
+    take_on : 0.7%
+    hook : 1.1%
+    shot : 1.9%
+choix, zone non saturée :
+    pass : 70.1%
+    dribble : 26.7%
+    take_on : 0.8%
+    hook : 0.8%
+    shot : 1.5%
+passes depuis une zone saturée : vers une zone saturée : 16.3% des passes, perdu 5 s 34.0% (n = 11095)
+passes depuis une zone saturée : renversement : 0.6% des passes, perdu 5 s 36.0% (n = 425)
+passes depuis une zone saturée : casse une ligne : 11.4% des passes, perdu 5 s 30.8% (n = 7805)
+passes depuis une zone saturée : retrait : 44.1% des passes, perdu 5 s 25.5% (n = 30095)
+renversements : perdu dans les 5 s : 32.5% (n = 916)
+passes qui cassent une ligne : perdu dans les 5 s : 29.3% (n = 16500)
+renversements par match, IC 95 % : 9.16 ± 0.63
+durée (min) : 13.2

@@ -15,7 +15,7 @@
 
 **Bloque :** `L80`, `L81` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (09/12/2026) en `L43a` (renversement et passe verticale quand la zone est saturée) et `L43b` (jeu long des défenseurs)
 
 ## Estimation
 

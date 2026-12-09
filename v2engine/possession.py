@@ -16,7 +16,7 @@ from v2engine.condition import effective_rating
 from v2engine import freinage
 from v2engine.flux import PASSE
 from v2engine.reception import DE_FACE, DE_PROFIL, DOS_AU_JEU
-from v2engine.geometry import Vec2
+from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.movement import PlayerState
 
 PRESSURE_RADIUS_M = 5.0  # gêne maximale au contact, nulle à 5 m (validé, ticket v2-cerveau-joueurs/01)
@@ -496,7 +496,8 @@ def reception_delay_s(player: PlayerState, opponents: Sequence[PlayerState] = ()
     """Temps entre la prise du ballon et la première décision (v2-socle/06) : orienté ou non (ticket v2-collectif/31b) ;
     `None` (ballon gagné au tacle, remise en jeu, gardien...) : sa moyenne attendue, sans tirage. Non orienté, selon le
     type de réception au contact `kind` (ticket v2-realisme/07d). La pression le réduit jusqu'à moitié au contact ; un
-    gardien sans pression ne joue jamais avant 3,5 s."""
+    gardien sans pression ne joue jamais avant 3,5 s, ballon en main ou dans sa surface : hors de sa surface, ballon au
+    pied, il décide comme un joueur de champ (lot v2-realisme/L94, validé par le propriétaire le 08/12/2026)."""
     if oriented is None:
         share = oriented_control_probability(player)
         factor = share * ORIENTED_FACTOR + (1.0 - share) * UNORIENTED_FACTOR
@@ -505,7 +506,8 @@ def reception_delay_s(player: PlayerState, opponents: Sequence[PlayerState] = ()
     else:
         factor = UNORIENTED_FACTOR * (RECEPTION_KIND_FACTORS[kind] if kind is not None else 1.0)
     calm = RECEPTION_CALM_S * factor
-    if player.poste == "GK":
+    own_box = in_penalty_area("away" if player.team == "home" else "home", player.position)
+    if player.poste == "GK" and (player.in_hands or own_box):
         calm = max(calm, _KEEPER_MIN_RECEPTION_S)
     return calm * (1.0 - 0.5 * pressure(player, opponents))
 

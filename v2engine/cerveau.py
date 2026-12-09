@@ -25,7 +25,8 @@ from v2engine.condition import effective_rating
 from v2engine.flux import DECISION, DEFENSE
 from v2engine.gardien import FACE_A_FACE, GARDIEN, INTERVENTION, PLACEMENT, RELANCE, SORTIE
 from v2engine import conduite, gardien
-from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+from v2engine.geometry import (PENALTY_AREA_DEPTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch,
+                               in_penalty_area)
 from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.couloirs import half_space, into_lane
 from v2engine.off_ball import (COUNTER_RUN_DEPTH_M, RUN_INTERVAL_S, SPACE_HOLD_MAX_S, SPACE_REACHED_M,
@@ -315,6 +316,16 @@ def _rest_defenders(team: list[PlayerState], holder: PlayerState, forward: float
     return sorted(field_players, key=lambda p: forward * p.position.x)[:count]
 
 
+def keeper_reception_target(keeper: PlayerState) -> Vec2:
+    """Où avance le gardien pendant sa réception (lot v2-realisme/L94, validé par le propriétaire le 08/12/2026) : droit
+    devant lui, jusqu'au bord de sa surface, pas au-delà ; déjà hors de sa surface, il n'avance plus. Borne : la
+    surface, aucune constante nouvelle."""
+    if not in_penalty_area("away" if keeper.team == "home" else "home", keeper.position):
+        return keeper.position
+    edge = PENALTY_AREA_DEPTH_M if keeper.team == "home" else PITCH_LENGTH_M - PENALTY_AREA_DEPTH_M
+    return Vec2(edge, keeper.position.y)
+
+
 def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, players: list[PlayerState],
            minute: float, runs: dict[str, tuple[Vec2, float] | tuple[Vec2, float, str]] | None, situation: str | None = None,
            bloc: Bloc | None = None, defense: DefensiveRoles | None = None,
@@ -327,7 +338,8 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         return _keeper(player, ball, seen, players, minute, runs, situation, bloc, defense, transition)
     if role == PORTEUR:
         if ball.receiving:  # pendant sa réception, il avance au pas de contrôle (v2-socle/06)
-            return make(role, "contrôler", OPPONENT_GOAL[player.team], RECEPTION_SPEED_FACTOR,
+            aim = keeper_reception_target(player) if player.poste == "GK" else OPPONENT_GOAL[player.team]
+            return make(role, "contrôler", aim, RECEPTION_SPEED_FACTOR,
                              reason="temps de réception, il lève la tête")
         if ball.pending is not None and ball.pending[0] == player.name:  # ticket v2-realisme/07e
             return make(role, "se retourner", player.position, RECEPTION_SPEED_FACTOR,

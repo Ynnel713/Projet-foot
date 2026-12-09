@@ -153,6 +153,7 @@ ANTICIPATION_NON_LUE = "passe d'anticipation non lue"
 APPEL_DANS_LES_PIEDS = "appel servi dans les pieds"
 COUP_FRANC_LOBE = "coup franc lobé"  # origine d'un ballon aérien (trace, ticket v2-realisme/15a2)
 DEGAGEMENT_TETE = "dégagement de la tête"  # origine d'un ballon aérien (trace, ticket fusion-sur-main/04c)
+DEGAGEMENT_PIED = "dégagement au pied"  # origine d'un ballon aérien (lot v2-collectif/L43b)
 # Avantage (ticket v2-collectif/30, validé le 04/11/2026) : l'arbitre laisse jouer si l'équipe fautée garde le ballon
 # là où il vaut au moins ADVANTAGE_DANGER_MIN sur la carte du danger (`danger.danger`, environ 60 m de son propre but
 # et au-delà) ; il revient à la faute si elle le perd dans les ADVANTAGE_S secondes (« quelques secondes », loi 12 ;
@@ -1315,6 +1316,10 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.control_ban_until_s[holder.name] = now_s + MISS_RETRY_S
         ball.last_toucher, ball.released_by, ball.receiver, ball.readers = holder.name, None, None, {}
         return None
+    if action.kind == "clearance":  # dégagement au pied (lot v2-collectif/L43b)
+        ball.holder, ball.dribble = None, None
+        _launch_clearance(ball, holder, action.point, players, now_s, fouls, "pied", DEGAGEMENT_PIED)
+        return None
     if action.kind == "shot":
         _settle_advantage(ball, fouls)  # un tir réalise l'avantage (loi 12 ; réserve A1 de l'expert, ticket 30)
         _clear_offside(ball)  # la passe signalée est morte : le ballon est tiré
@@ -1745,27 +1750,35 @@ def _head(ball: BallState, player: PlayerState, action, players: list[PlayerStat
     _ground(ball)
     ball.holder = None
     if action.kind == "clearance":
-        _settle_advantage(ball, fouls)
-        _log(ball, now_s, DEGAGEMENT, player.team, player.name, "tête")
-        distance = player.position.distance_to(action.point)
-        ball.velocity = (action.point - player.position).normalized() * launch_speed_mps(distance)
-        ball.readers = {}
-        _launch_aerial(ball, distance)
-        ball.last_toucher = ball.released_by = player.name
-        ball.hands_release = None
-        ball.receiver, ball.last_pass_team = None, player.team
-        _select_aerial(ball, players, player, None, DEGAGEMENT_TETE)
-        # hors-jeu au départ, comme une passe (ticket v2-collectif/23) : sifflé si l'un d'eux touche ensuite le ballon
-        flagged = offside_at_pass(player.team, ball.position,
-                                  [p for p in players if p.team == player.team and p.name != player.name],
-                                  [p for p in players if p.team != player.team])
-        if flagged:
-            ball.offside_watch = set(flagged)
+        _launch_clearance(ball, player, action.point, players, now_s, fouls, "tête", DEGAGEMENT_TETE)
         return
     rivals = [p for p in players if p.team != player.team]
     opponent_team = "away" if player.team == "home" else "home"
     _execute(ball, twin, action, players, rivals, _OPPONENT_GOAL[player.team], _goalkeeper(opponent_team, players),
              now_s, False, fouls, shots, lost=False, memory=memory)
+
+
+def _launch_clearance(ball: BallState, player: PlayerState, point: Vec2, players: list[PlayerState], now_s: float,
+                      fouls: list[FoulEvent] | None, detail: str, origin: str) -> None:
+    """Dégagement (de la tête, ticket v2-realisme/15c1 ; au pied, lot v2-collectif/L43b) : en l'air vers `point` à la
+    vitesse d'une passe de cette longueur, sans receveur visé, joueurs qui l'attaquent retenus au départ comme pour tout
+    ballon aérien ; hors-jeu jugé au départ, comme une passe."""
+    _settle_advantage(ball, fouls)
+    _log(ball, now_s, DEGAGEMENT, player.team, player.name, detail)
+    distance = player.position.distance_to(point)
+    ball.velocity = (point - player.position).normalized() * launch_speed_mps(distance)
+    ball.readers = {}
+    _launch_aerial(ball, distance)
+    ball.last_toucher = ball.released_by = player.name
+    ball.hands_release = None
+    ball.receiver, ball.last_pass_team = None, player.team
+    _select_aerial(ball, players, player, None, origin)
+    # hors-jeu au départ, comme une passe (ticket v2-collectif/23) : sifflé si l'un d'eux touche ensuite le ballon
+    flagged = offside_at_pass(player.team, ball.position,
+                              [p for p in players if p.team == player.team and p.name != player.name],
+                              [p for p in players if p.team != player.team])
+    if flagged:
+        ball.offside_watch = set(flagged)
 
 
 def _aerial_foul(ball: BallState, contact: AerialChallenge, players: list[PlayerState], now_s: float,
