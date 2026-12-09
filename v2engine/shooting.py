@@ -386,12 +386,14 @@ def one_on_one(shooter: PlayerState, goal: Vec2, defenders: list[PlayerState]) -
 def keeper_profile(keeper: PlayerState | None, face_to_face: bool) -> tuple[float, float, float]:
     """(temps de réaction en s, portée debout en m, vitesse du plongeon en m/s) du gardien sur un tir (tickets 03b1 et
     03d) ; gardien moyen s'il n'a pas de notes (`None`, effectif synthétique) ou s'il est la copie neutre de l'xG
-    (`NEUTRAL_ATTRIBUTES`)."""
+    (`NEUTRAL_ATTRIBUTES`). Gardien encore au sol après un plongeon (`PlayerState.down_s`, ticket
+    v2-attributs-restants/L37b) : ce temps s'ajoute à sa réaction, hors bornes, au jugement du tireur comme à l'arrêt."""
+    down = keeper.down_s if keeper is not None else 0.0
     if keeper is None or keeper.attributes is None or keeper.attributes is NEUTRAL_ATTRIBUTES:
-        return KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, KEEPER_DIVE_MPS
+        return KEEPER_REACTION_S + down, KEEPER_STANDING_REACH_M, KEEPER_DIVE_MPS
     low, high = KEEPER_REACTION_BOUNDS_S
     reflexes = effective_rating(keeper, "Reflexes") - KEEPER_REFERENCE_NOTE
-    reaction = min(high, max(low, KEEPER_REACTION_S - KEEPER_REFLEX_S_PER_POINT * reflexes))
+    reaction = min(high, max(low, KEEPER_REACTION_S - KEEPER_REFLEX_S_PER_POINT * reflexes)) + down
     dive = KEEPER_DIVE_MPS
     if "Agility" in keeper.attributes:  # détente (ticket 03d) ; sans la note, le gardien moyen
         low, high = KEEPER_DIVE_BOUNDS_MPS

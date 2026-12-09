@@ -144,7 +144,38 @@ KEEPER_ERROR_SLOPE_M = 0.01
 KEEPER_ERROR_BOUNDS_M = (0.15, 0.95)
 KEEPER_ERROR_REDRAW_S = 3.0
 
+# Temps au sol après un plongeon (ticket v2-attributs-restants/L37b, constantes verrouillées par le propriétaire le
+# 09/12/2026 : « Oui, verrouille » ; chiffre réel non trouvé, ordres de grandeur). `GROUND_TIME_AT_REFERENCE_S` à
+# Agility `GROUND_TIME_REFERENCE_NOTE`, − `GROUND_TIME_PER_POINT_S` par point, borné (25 / 45 / 85 / 99 : 1,28 / 1,04 /
+# 0,56 / 0,5 s) ; temps pour se relever compris, il repart ensuite de l'arrêt. Après un plongeon sur un tir (plongeon ou
+# contre-pied), sauf ballon capté ; même loi pour le plongeon dans les pieds (`L100a1`). Pendant ce temps il ne se
+# déplace pas et ne joue pas le ballon (`match`) ; sur un second tir, le temps restant s'ajoute à sa réaction
+# (`shooting.keeper_profile`), pour le tireur comme pour l'arrêt. Agility : second rôle, après la vitesse du plongeon.
+GROUND_TIME_REFERENCE_NOTE = 65.0
+GROUND_TIME_AT_REFERENCE_S = 0.8
+GROUND_TIME_PER_POINT_S = 0.012
+GROUND_TIME_BOUNDS_S = (0.5, 1.3)
+
 GARDIEN = "gardien"
+
+
+def ground_time_s(keeper: PlayerState) -> float:
+    """Temps au sol du gardien après un plongeon (ticket L37b) ; la référence sans note d'Agility (effectif
+    synthétique, scènes)."""
+    if not keeper.attributes or "Agility" not in keeper.attributes:
+        return GROUND_TIME_AT_REFERENCE_S
+    note = float(effective_rating(keeper, "Agility"))
+    return _clamp(GROUND_TIME_AT_REFERENCE_S - GROUND_TIME_PER_POINT_S * (note - GROUND_TIME_REFERENCE_NOTE),
+                  GROUND_TIME_BOUNDS_S)
+
+
+def on_the_ground(keeper: PlayerState | None, down_until_s: dict[str, float], now_s: float) -> PlayerState | None:
+    """Le gardien tel que le jugent le tireur et la frappe (ticket L37b) : copie qui porte son temps au sol restant
+    (`PlayerState.down_s`) ; le vrai gardien s'il est debout."""
+    if keeper is None:
+        return None
+    remaining = down_until_s.get(keeper.name, 0.0) - now_s
+    return replace(keeper, down_s=remaining) if remaining > 0.0 else keeper
 
 
 def _clamp(value: float, bounds: tuple[float, float]) -> float:
