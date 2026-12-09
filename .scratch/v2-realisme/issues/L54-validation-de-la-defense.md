@@ -13,7 +13,7 @@
 
 **Changements de comportement du moteur :** 0. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L02`, `L20`, `L23`, `L51`, `L52`, `L53` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L02`, `L20`, `L23`, `L51`, `L52`, `L53`, `L96`, `L98` (dépendances des tickets fusionnés, ramenées aux lots).
 
 **Bloque :** `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
@@ -40,3 +40,6 @@ Confiance : élevée. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à
 
 ## Comments
 
+### Visionnage du propriétaire (09/12/2026)
+
+Volet géométrie collective ajouté (proposition « L106 » du document d'analyse) : la validation reprend les mesures du `L98` (distance à sa place du bloc, joueurs figés, délai et dispersion de la bascule, suivi latéral du bloc), en plus des comportements défensifs individuels.

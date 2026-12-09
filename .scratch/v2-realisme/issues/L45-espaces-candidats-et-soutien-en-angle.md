@@ -41,3 +41,9 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 ### Remarque du propriétaire au visionnage (08/12/2026), lot jugé urgent
 
 « Donner aux joueurs hors du ballon des appels tranchants (profondeur, démarquage dans le dos du bloc, soutien en retrait) plutôt que de rester statiques ou de converger vers le ballon. » Couvert par ce lot (soutien en angle, espaces entre les lignes et dans le dos du marqueur), puis `L46` (décrochage), `L47` (fixer un défenseur, contre-appel), `L48` (dédoublement, une-deux) ; l'appel en profondeur existe déjà (`L40a`, `L40b`). Ordre proposé : ce lot en tête de la file du jeu sans ballon. Mesure ajoutée au lancement : part du temps où les joueurs de champ hors du ballon sont quasi immobiles (moins de 1 m/s) en phase d'attaque, et distance moyenne au porteur des joueurs de la ligne du ballon (convergence), avant et après.
+
+### Visionnage du propriétaire (09/12/2026)
+
+Le soutien doit aussi offrir le **décalage** quand l'axe est fermé (lien `L99`) : un soutien qui ne propose qu'une réception dans l'axe ne règle pas les passes jouées à travers le bloc.
+
+- [ ] Scène : axe fermé par trois adversaires, le soutien le plus proche se place sur une ligne de passe latérale libre
