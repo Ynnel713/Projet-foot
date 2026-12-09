@@ -118,7 +118,7 @@ from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitc
 from v2engine.ball_state import BallState
 from v2engine.couloirs import EXTERIEURS, lateral
 from v2engine.flux import PLACEMENT
-from v2engine.movement import PlayerState, max_speed_mps
+from v2engine.movement import PlayerState, reachable_speed_mps
 from v2engine.offside import TRAP_DEPTH_M
 from v2engine.restart import GOAL_KICK
 from v2engine.situation import (DEFENSE_PLACEE, DERNIER_TIERS, FINAL_THIRD_M, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE,
@@ -566,10 +566,11 @@ class Bloc:
                 deepest_x = where[deepest.name]
             back = min(_progress(team, p.home_target.x) for p in own)
             # ligne la plus basse de la forme de départ (bandes espacées d'au moins 10 m : 1 m de tolérance suffit)
-            slowest = min(max_speed_mps(effective_rating(p, "Pace")) for p in own if _progress(team, p.home_target.x) <= back + 1.0)
-            gain = max(0.0, 1.0 - slowest / max_speed_mps(effective_rating(deepest, "Pace"))) * CUSHION_RUN_M
+            slowest = min(reachable_speed_mps(p) for p in own if _progress(team, p.home_target.x) <= back + 1.0)
+            gain = max(0.0, 1.0 - slowest / reachable_speed_mps(deepest)) * CUSHION_RUN_M
             # ticket 23 : la ligne peut se tenir jusqu'à TRAP_DEPTH_M au-dessus de l'attaquant le plus avancé ;
             # si elle est plus lente que lui, le gain de vitesse la fait redescendre (critère Pace du ticket 05).
+            # Vitesses atteignables à cet instant (ticket v2-realisme/L08a) : une dernière ligne fatiguée recule.
             height = min(height, _progress(team, deepest_x) + TRAP_DEPTH_M - gain)
             self.lines[team] = max(height, _DEPTH_MARGIN_M)
             _remember(self.line_history.setdefault(team, []), now_s, self.lines[team])

@@ -238,6 +238,14 @@ def sprint_cap_mps(max_speed: float, sprint_energy: float) -> float:
     return SPRINT_SPEED_MPS + (max_speed - SPRINT_SPEED_MPS) * min(1.0, math.sqrt(max(0.0, sprint_energy) / SPRINT_KNEE))
 
 
+def reachable_speed_mps(state: PlayerState) -> float:
+    """Vitesse max que `state` peut atteindre à cet instant (ticket v2-realisme/L08a) : sa vitesse de pointe (Pace)
+    réduite par sa réserve d'énergie (12e), plafonnée par sa réserve rapide (12f). Même valeur que le plafond de `step`
+    avant la part d'intensité ; lue par les calculs de temps d'arrivée et de hauteur de ligne."""
+    return sprint_cap_mps(max_speed_mps(state.pace) * energy_factor(state.condition.energy),
+                          state.condition.sprint_energy)
+
+
 def spend_sprint_energy(sprint_energy: float, stamina: float, speed_mps: float, dt: float) -> float:
     """Part de réserve rapide après `dt` secondes à `speed_mps` (ticket 12f) : l'excès au-dessus du seuil de sprint la
     vide ; sous ce seuil, elle revient vers le plein avec une constante de temps selon Stamina ; bornée à [0, 1]."""
@@ -342,8 +350,7 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
     vers une cible lointaine (`faces_run`)."""
     # fatigue : réserve d'énergie (ticket 12e) ; `minute` n'est plus lue ici (gardée pour les appelants)
     # réserve rapide (12f) : plafond de sprint, appliqué avant la part d'intensité `speed_factor`
-    effective_max_speed = sprint_cap_mps(max_speed_mps(state.pace) * energy_factor(state.condition.energy),
-                                         state.condition.sprint_energy) * speed_factor
+    effective_max_speed = reachable_speed_mps(state) * speed_factor
     agility = effective_rating(state, "Agility")  # freinage (12a), virage (12b) et rotation du corps (07f)
     decel = decel_max_mps2(agility)
     to_target = target - state.position

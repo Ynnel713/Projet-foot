@@ -49,3 +49,5 @@ Le soutien doit aussi offrir le **décalage** quand l'axe est fermé (lien `L99`
 - [ ] Scène : axe fermé par trois adversaires, le soutien le plus proche se place sur une ligne de passe latérale libre
 
 **09/12/2026, critère repris du `L108b` (réserve A1 acceptée par le propriétaire) :** charge de course des attaquants (AD, AG, BU, MOC) au-dessus de 14,4 km/h, sonde de 12 matchs `mesures/L08a-sonde-charge.py` : au plus 1,6 fois le repère de Bradley 2009 (attaquants 2 341 m, excentrés 3 138 m, milieux centraux 2 825 m pour le MOC), contre 1,9 à 2,6 fois au `L108b` ; distance totale vers 10 à 12 km (14,4 à 15 km au `L108b`).
+
+**09/12/2026, suivi repris du `L08a` (réserve A1 acceptée par le propriétaire) :** remesurer la hauteur du bloc sans ballon par tranche (sonde `mesures/L08a-sonde-ligne.py`) après `L45`-`L47` : la ligne monte aujourd'hui de 0,73 m en 75-90 parce que les attaquants (vitesse atteignable 0,893) se fatiguent plus que les défenseurs (0,978) ; attendu après correction de la charge : écart nul ou négatif.

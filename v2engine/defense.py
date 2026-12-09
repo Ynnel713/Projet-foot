@@ -136,7 +136,7 @@ from v2engine.ball_state import BallState
 from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc
 from v2engine.flux import DEFENSE
 from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
-from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps
+from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps, reachable_speed_mps
 from v2engine.possession import MISS_RETRY_S
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
 
@@ -254,8 +254,9 @@ def box_zone_spots(ball: Vec2, goal: Vec2, held: frozenset[str] = frozenset()) -
 
 
 def arrival_time_s(player: PlayerState, point: Vec2) -> float:
-    """Temps pour rejoindre `point` : distance à vitesse de pointe, plus le temps de montée en vitesse (capacité)."""
-    return player.position.distance_to(point) / max_speed_mps(effective_rating(player, "Pace")) + accel_tau_s(effective_rating(player, "Acceleration"))
+    """Temps pour rejoindre `point` : distance à la vitesse qu'il peut atteindre à cet instant (Pace réduite par sa
+    réserve d'énergie et plafonnée par sa réserve rapide, ticket v2-realisme/L08a), plus le temps de montée en vitesse."""
+    return player.position.distance_to(point) / reachable_speed_mps(player) + accel_tau_s(effective_rating(player, "Acceleration"))
 
 
 def marking_distance_m(player: PlayerState) -> float:
