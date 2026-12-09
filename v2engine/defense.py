@@ -133,10 +133,10 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.contextes import REPLI_APRES_LA_PERTE, contextual_rating
 from v2engine.ball_state import BallState
-from v2engine.bloc import POSITIONING_REDRAW_S, Bloc
+from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc
 from v2engine.flux import DEFENSE
 from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
-from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps
+from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps, reachable_speed_mps
 from v2engine.possession import MISS_RETRY_S
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
 
@@ -158,9 +158,32 @@ _PRESS_REST_S = (10.0, -10.0, 5.0, 20.0)  # Work Rate (amplitude négative : bon
 # Intensité selon le rôle (ticket v2-realisme/12d, constantes recommandées et retenues par délégation du propriétaire,
 # 11/11/2026) : part de la vitesse max pour rejoindre sa place, Work Rate (efforts sans ballon) la module. Vitesse max
 # d'un joueur moyen 30 km/h : sans ballon, course (0,55 : 16,5 km/h ; 14,4-19,8 km/h au réel, Bradley 2009) ; en
-# possession, trot (0,40 : 12 km/h ; 7-14,4 km/h). Le repli et le pressing gardent `_PRESS_INTENSITY` (sprint).
+# possession, trot (0,40 : 12 km/h ; 7-14,4 km/h). Le pressing garde `_PRESS_INTENSITY` (sprint) ; le repli aussi,
+# quand il y a urgence (ticket v2-realisme/L108b, ci-dessous).
 _REPLACE_INTENSITY = (0.55, 0.10, 0.45, 0.65)  # Work Rate, sans ballon
 _HOLD_INTENSITY = (0.40, 0.08, 0.32, 0.48)  # Work Rate, en possession
+# Selon l'urgence (ticket v2-realisme/L108b, constantes écrites au ticket avant le code, direction validée par le
+# propriétaire le 09/12/2026) : urgence décidée par chaque joueur, course contre la menace (`retreat_urgent`, ci-dessous).
+# Hors urgence, le repli devient une course de retour (même contexte « repli après la perte », 0,55 à 0,70 ;
+# 0,625 à la note moyenne) et le replacement sans ballon un trot rapide (Work Rate, 0,37 à 0,53 ; 0,45 à la note
+# moyenne, ≈ 13,8 km/h pour un joueur moyen, sous les 14,4 km/h de la haute intensité de Bradley 2009). Repère réel :
+# course à haute intensité 1 834 à 3 138 m par match selon le poste (Bradley 2009, résumé), le moteur en faisait 1,2 à
+# 2,9 fois plus. Le plancher du marquage et de la couverture reste `_REPLACE_INTENSITY`.
+_RETURN_INTENSITY = (0.625, 0.075, 0.55, 0.70)  # contexte « repli après la perte », ballon dans la moitié adverse
+_REPLACE_CALM_INTENSITY = (0.45, 0.08, 0.37, 0.53)  # Work Rate, sans ballon, hors urgence
+# Course contre la menace (ticket v2-realisme/L108b, réserve A2 refusée puis modèle et constantes validés par le
+# propriétaire le 09/12/2026 ; la ligne médiane ne déclenche plus rien). Chaque défenseur sans ballon compare le temps de
+# la menace (l'adversaire qui porte le ballon, ou celui que vise une passe adverse une fois lue, jusqu'à la zone de
+# danger à `DANGER_ZONE_M` de son but, à sa vitesse vers ce but, au moins `THREAT_MIN_SPEED_MPS`) à son temps de retour
+# à sa place dans le bloc à son allure hors urgence. Il sprinte si son retour dépasse la menace moins sa marge. Il lit la
+# menace avec son délai de réaction (Anticipation, courbe existante) et l'erreur de jugement de Decisions (courbe
+# existante, tirée une fois par épisode sans ballon : le mauvais décideur part en retard ou ne part pas) ; la marge suit
+# Work Rate (il part plus tôt et « sur-défend » ; à 11, il ne part que s'il est battu). Parti au sprint, il le reste
+# jusqu'à être revenu derrière le ballon ou arrivé à sa place (`bloc.ARRIVAL_M`). L'épisode finit dès que son équipe a
+# le ballon (`end_threat_episode`, à chaque pas de son cerveau, quel que soit son rôle) : lecture et erreur oubliées. Repères : 35 m ≈ entrée du dernier tiers ; 4 m/s ≈ conduite de balle.
+DANGER_ZONE_M = 35.0
+THREAT_MIN_SPEED_MPS = 4.0
+_URGENCY_MARGIN_S = (0.5, 0.5, 0.0, 1.0)  # Work Rate : 99 -> 1,0 s, 55 -> 0,5 s, 11 -> 0 s
 # Marquage et couverture à l'allure suivie (ticket v2-realisme/18d, PROVISOIRE, recommandée et retenue par délégation
 # du propriétaire, 11/11/2026 ; mesure : `docs/INDICATEURS_V2.md` section 28) : le défenseur suit l'allure de l'adversaire
 # qu'il marque ou couvre, plus `FOLLOW_CATCH_UP` de sa vitesse max pour reprendre l'écart (3 km/h pour un joueur
@@ -231,8 +254,9 @@ def box_zone_spots(ball: Vec2, goal: Vec2, held: frozenset[str] = frozenset()) -
 
 
 def arrival_time_s(player: PlayerState, point: Vec2) -> float:
-    """Temps pour rejoindre `point` : distance à vitesse de pointe, plus le temps de montée en vitesse (capacité)."""
-    return player.position.distance_to(point) / max_speed_mps(effective_rating(player, "Pace")) + accel_tau_s(effective_rating(player, "Acceleration"))
+    """Temps pour rejoindre `point` : distance à la vitesse qu'il peut atteindre à cet instant (Pace réduite par sa
+    réserve d'énergie et plafonnée par sa réserve rapide, ticket v2-realisme/L08a), plus le temps de montée en vitesse."""
+    return player.position.distance_to(point) / reachable_speed_mps(player) + accel_tau_s(effective_rating(player, "Acceleration"))
 
 
 def marking_distance_m(player: PlayerState) -> float:
@@ -256,17 +280,92 @@ def press_intensity(player: PlayerState) -> float:
     return _curve(effective_rating(player, "Work Rate"), _PRESS_INTENSITY)
 
 
-def retreat_intensity(player: PlayerState) -> float:
+def retreat_intensity(player: PlayerState, urgent: bool = True) -> float:
     """Part de sa vitesse max pour se replier après la perte (ticket v2-collectif/10) : courbe du presseur, appliquée
     depuis le ticket v2-attributs-contextes/03 au contexte « repli après la perte » (Work Rate 0,7, Teamwork 0,3)
-    au lieu de Work Rate seul."""
-    return _curve(contextual_rating(player, REPLI_APRES_LA_PERTE), _PRESS_INTENSITY)
+    au lieu de Work Rate seul. Hors urgence (`urgent` faux : il a le temps, course contre la menace `retreat_urgent`, ticket v2-realisme/L108b),
+    course de retour sur le même contexte."""
+    return _curve(contextual_rating(player, REPLI_APRES_LA_PERTE), _PRESS_INTENSITY if urgent else _RETURN_INTENSITY)
 
 
-def replacement_intensity(player: PlayerState, in_possession: bool) -> float:
+def replacement_intensity(player: PlayerState, in_possession: bool, urgent: bool = True) -> float:
     """Part de sa vitesse max pour rejoindre sa place dans le bloc (ticket v2-realisme/12d) : trot en possession,
-    course sans ballon, plus vite quand Work Rate est haut."""
-    return _curve(effective_rating(player, "Work Rate"), _HOLD_INTENSITY if in_possession else _REPLACE_INTENSITY)
+    course sans ballon, plus vite quand Work Rate est haut. Sans ballon hors urgence (`urgent` faux : il a le
+    temps, course contre la menace `retreat_urgent`, ticket v2-realisme/L108b), trot rapide."""
+    if in_possession:
+        return _curve(effective_rating(player, "Work Rate"), _HOLD_INTENSITY)
+    return _curve(effective_rating(player, "Work Rate"), _REPLACE_INTENSITY if urgent else _REPLACE_CALM_INTENSITY)
+
+
+@dataclass
+class ThreatRead:
+    """Lecture de la menace par un défenseur sans ballon (ticket v2-realisme/L108b), gardée dans `ball.threat_reads`."""
+    error: float  # erreur de jugement sur le temps de la menace (Decisions), en part de ce temps
+    pass_to: str | None = None  # receveur de la passe adverse en cours qu'il a vue partir
+    pass_seen_s: float = 0.0  # instant où il l'a vue partir
+    sprinting: bool = False  # parti au sprint : il le reste jusqu'à être revenu derrière le ballon ou à sa place
+
+
+def _team_has_ball(player: PlayerState, ball: BallState, players: list[PlayerState]) -> bool:
+    if ball.holder is None:
+        return ball.last_pass_team == player.team  # passe de son équipe en vol
+    holder = next((p for p in players if p.name == ball.holder), None)
+    return holder is not None and holder.team == player.team
+
+
+def end_threat_episode(player: PlayerState, ball: BallState, players: list[PlayerState]) -> None:
+    """Son équipe a le ballon : l'épisode sans ballon est fini, sa lecture de la menace est oubliée (ticket
+    v2-realisme/L108b, réserve A1 de l'expert, passage 2). Appelé à chaque pas de son cerveau, quel que soit son rôle."""
+    if player.name in ball.threat_reads and _team_has_ball(player, ball, players):
+        del ball.threat_reads[player.name]
+
+
+def threat_time_s(team: str, position: Vec2, velocity: Vec2) -> float:
+    """Temps pour qu'un adversaire en `position`, à `velocity`, atteigne la zone de danger devant le but de `team`."""
+    goal_x, toward = (0.0, -1.0) if team == "home" else (PITCH_LENGTH_M, 1.0)
+    distance = abs(position.x - goal_x) - DANGER_ZONE_M
+    if distance <= 0.0:
+        return 0.0
+    return distance / max(THREAT_MIN_SPEED_MPS, toward * velocity.x)
+
+
+def urgency_margin_s(player: PlayerState) -> float:
+    return _curve(effective_rating(player, "Work Rate"), _URGENCY_MARGIN_S)
+
+
+def retreat_urgent(player: PlayerState, ball: BallState, players: list[PlayerState], place: Vec2, calm_intensity: float,
+                   now_s: float) -> bool:
+    """Course contre la menace (ticket v2-realisme/L108b) : doit-il sprinter pour rejoindre `place`, sa place dans le
+    bloc, ou peut-il y revenir à `calm_intensity` ? Décision propre à chaque joueur (voir `DANGER_ZONE_M`)."""
+    from v2engine.decision import perception_error  # import local : decision dépend de modules qu'importe defense
+    reads = ball.threat_reads
+    if _team_has_ball(player, ball, players):
+        reads.pop(player.name, None)  # son équipe a le ballon : pas de menace, l'épisode sans ballon est fini
+        return False
+    holder = next((p for p in players if p.name == ball.holder), None) if ball.holder is not None else None
+    read = reads.get(player.name)
+    if read is None:
+        read = reads[player.name] = ThreatRead(DEFENSE.gauss(0.0, perception_error(player, 0.0)))
+    forward = 1.0 if player.team == "home" else -1.0
+    if read.sprinting:
+        if forward * (player.position.x - ball.position.x) > 0.0 and player.position.distance_to(place) > ARRIVAL_M:
+            return True
+        read.sprinting = False  # revenu derrière le ballon ou à sa place : il juge de nouveau
+    agent_position, agent_velocity = ball.position, ball.velocity  # ballon libre, ou passe pas encore lue
+    if holder is not None:
+        agent_position, agent_velocity = holder.position, holder.velocity
+        read.pass_to = None
+    elif ball.receiver is not None:
+        if read.pass_to != ball.receiver:
+            read.pass_to, read.pass_seen_s = ball.receiver, now_s
+        receiver = next((p for p in players if p.name == ball.receiver), None)
+        if receiver is not None and now_s - read.pass_seen_s >= reaction_delay_s(player):  # passe lue (Anticipation)
+            agent_position, agent_velocity = receiver.position, receiver.velocity
+    threat_s = threat_time_s(player.team, agent_position, agent_velocity) * max(0.0, 1.0 + read.error) \
+        + reaction_delay_s(player)
+    back_s = player.position.distance_to(place) / (calm_intensity * max_speed_mps(effective_rating(player, "Pace")))
+    read.sprinting = back_s > threat_s - urgency_margin_s(player)
+    return read.sprinting
 
 
 def follow_intensity(player: PlayerState, target_velocity: Vec2) -> float:

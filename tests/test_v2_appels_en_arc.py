@@ -73,7 +73,7 @@ def _scene(holder_facing: Vec2, timed: bool) -> tuple:
 def test_a_timed_runner_skirts_the_line_until_the_holder_is_ready_then_dives_at_full_speed() -> None:
     waiting, runner, run_point = _scene(Vec2(-1.0, 0.0), timed=True)  # porteur dos au jeu
     assert waiting.target == arc_point(run_point, 1.0, arc_side(run_point, 34.0), 70.0)
-    assert waiting.intensity == pytest.approx(run_intensity(runner, False))  # allure d'appel, pas le sprint
+    assert waiting.intensity == pytest.approx(run_intensity(False))  # allure de soutien, pas le sprint (L108a)
     assert waiting.reason.startswith(ind.ARC_WAIT)
     diving, _, _ = _scene(Vec2(1.0, 0.0), timed=True)  # porteur tourné vers le jeu : il plonge
     assert diving.target == run_point
@@ -84,7 +84,10 @@ def test_a_timed_runner_skirts_the_line_until_the_holder_is_ready_then_dives_at_
 def test_a_runner_who_does_not_time_his_run_goes_straight_as_before() -> None:
     straight, _, run_point = _scene(Vec2(-1.0, 0.0), timed=False)
     assert straight.target == run_point
-    assert straight.intensity == pytest.approx(DEEP_RUN_INTENSITY)
+    # porteur dos au jeu : appel dans le dos tenu à l'allure d'attente, sprint quand il peut servir (L108a)
+    assert straight.intensity == pytest.approx(run_intensity(False, waiting=True))
+    ready, _, _ = _scene(Vec2(1.0, 0.0), timed=False)
+    assert ready.intensity == pytest.approx(DEEP_RUN_INTENSITY)
     assert straight.reason == "appel vers un espace libre"
 
 
@@ -92,7 +95,8 @@ def test_once_he_has_dived_he_does_not_go_back_to_the_arc_for_this_run() -> None
     """Lot L06b : après la plongée, le porteur qui se retourne ne le renvoie plus en arc (pas d'aller-retour)."""
     runner, run_point = _p("R", x=70.0, y=20.0, poste="BU"), Vec2(80.0, 20.0)
     runs = {"R": (run_point, 10.0 * 60.0 + 2.0, "H", True)}
-    for facing, expected in ((Vec2(1.0, 0.0), ind.ARC_DIVE), (Vec2(-1.0, 0.0), "appel vers un espace libre")):
+    for facing, expected, pace in ((Vec2(1.0, 0.0), ind.ARC_DIVE, DEEP_RUN_INTENSITY),
+                                   (Vec2(-1.0, 0.0), "appel vers un espace libre", run_intensity(False, waiting=True))):
         holder = _p("H", x=50.0, facing=facing)
         players = [holder, runner, _p("GKA", "away", 104.0, poste="GK"), _p("D1", "away", 80.5, 25.0, poste="DC"),
                    _p("D2", "away", 80.5, 45.0, poste="DC")]
@@ -100,7 +104,7 @@ def test_once_he_has_dived_he_does_not_go_back_to_the_arc_for_this_run() -> None
         intent = decide(runner, APPEL, ball, perceive(runner, ball, players), players, 10.0, runs)
         assert intent.reason.startswith(expected)
         assert intent.target == run_point
-        assert intent.intensity == pytest.approx(DEEP_RUN_INTENSITY)
+        assert intent.intensity == pytest.approx(pace)  # porteur retourné : allure d'attente (L108a)
     assert runs["R"][3] is False
 
 

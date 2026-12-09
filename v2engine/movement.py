@@ -55,9 +55,20 @@ ARRIVAL_DEADZONE_M = 0.1  # en deçà, le joueur est arrivé : il ne vise plus a
 # jusqu'à la 85e, mauvaise Stamina "s'éteint dès la 60e-65e").
 AEROBIC_SPEED_MPS = 4.0
 _RESERVE_POINTS: tuple[tuple[float, float], ...] = ((5.0, 500.0), (55.0, 1000.0), (99.0, 1500.0))  # m d'excès
-_RECOVERY_POINTS: tuple[tuple[float, float], ...] = ((5.0, 0.06), (55.0, 0.15), (99.0, 0.30))  # m/s au repos ;
-# rapportée à la réserve, la recharge croît aussi avec Stamina (5 : 0,012 % par seconde ; 99 : 0,020 %)
-FATIGUE_KNEE = 0.8  # au-dessus de 80 % de sa réserve, aucune perte de vitesse ; en dessous, perte progressive
+# Coût de l'effort (ticket v2-realisme/L109, modèle et constantes validés par le propriétaire le 09/12/2026) : famille de
+# la puissance métabolique (di Prampero 2005, Osgnach 2010), où l'accélération coûte cher et le coût croît plus vite
+# que la vitesse. Au-dessus de `AEROBIC_SPEED_MPS`, la réserve se vide de `FAST_RUN_COST` × (excès en m/s)² par
+# seconde (un sprint à 30 km/h coûte 11 fois plus par seconde qu'une course à 19 km/h) ; chaque m/s gagné coûte
+# `ACCELERATION_COST_M`. Elle ne se recharge qu'en marchant (sous `WALK_SPEED_MPS`, 7,2 km/h) sans accélérer ; le trot
+# entre les deux est neutre. `FAST_RUN_COST` calé hors match sur 12 matchs (attaquants vers 0,62 en fin de match,
+# cible 0,60-0,65 du propriétaire) ; débit de recharge : moitié de celui du 12e.
+FAST_RUN_COST = 0.06  # m de réserve par seconde et par (m/s)² d'excès
+ACCELERATION_COST_M = 0.1  # m de réserve par m/s gagné
+WALK_SPEED_MPS = 7.2 * KMH_TO_MS
+_RECOVERY_POINTS: tuple[tuple[float, float], ...] = ((5.0, 0.03), (55.0, 0.075), (99.0, 0.15))  # m/s en marchant ;
+# rapportée à la réserve, la recharge croît aussi avec Stamina (5 : 0,006 % par seconde ; 99 : 0,010 %)
+FATIGUE_KNEE = 0.9  # au-dessus de 90 % de sa réserve, aucune perte de vitesse ; en dessous, perte progressive
+# (0,8 au 12e ; 0,9 au ticket v2-realisme/L109, choisi par le propriétaire le 09/12/2026 sur sonde de 12 matchs)
 FATIGUE_FLOOR = 0.6  # réserve vide : 60 % de sa vitesse max
 # Sprints répétés (ticket v2-realisme/12f, valeurs recommandées et validées par délégation du propriétaire, 14/11/2026) :
 # une réserve rapide (anaérobie, famille W' de Skiba) se vide de l'excès de vitesse au-dessus de `SPRINT_SPEED_MPS`
@@ -227,6 +238,14 @@ def sprint_cap_mps(max_speed: float, sprint_energy: float) -> float:
     return SPRINT_SPEED_MPS + (max_speed - SPRINT_SPEED_MPS) * min(1.0, math.sqrt(max(0.0, sprint_energy) / SPRINT_KNEE))
 
 
+def reachable_speed_mps(state: PlayerState) -> float:
+    """Vitesse max que `state` peut atteindre à cet instant (ticket v2-realisme/L08a) : sa vitesse de pointe (Pace)
+    réduite par sa réserve d'énergie (12e), plafonnée par sa réserve rapide (12f). Même valeur que le plafond de `step`
+    avant la part d'intensité ; lue par les calculs de temps d'arrivée et de hauteur de ligne."""
+    return sprint_cap_mps(max_speed_mps(state.pace) * energy_factor(state.condition.energy),
+                          state.condition.sprint_energy)
+
+
 def spend_sprint_energy(sprint_energy: float, stamina: float, speed_mps: float, dt: float) -> float:
     """Part de réserve rapide après `dt` secondes à `speed_mps` (ticket 12f) : l'excès au-dessus du seuil de sprint la
     vide ; sous ce seuil, elle revient vers le plein avec une constante de temps selon Stamina ; bornée à [0, 1]."""
@@ -236,12 +255,17 @@ def spend_sprint_energy(sprint_energy: float, stamina: float, speed_mps: float, 
     return min(1.0, 1.0 - (1.0 - sprint_energy) * math.exp(-dt / _lerp(stamina, _SPRINT_RECOVERY_TAU_POINTS)))
 
 
-def spend_energy(energy: float, stamina: float, speed_mps: float, dt: float) -> float:
-    """Part de réserve après `dt` secondes à `speed_mps` (ticket 12e) : l'excès au-dessus de 14,4 km/h la vide,
-    la course plus lente la recharge, bornée à [0, 1]."""
+def spend_energy(energy: float, stamina: float, speed_mps: float, dt: float, speed_gain_mps: float = 0.0) -> float:
+    """Part de réserve après `dt` secondes à `speed_mps` avec un gain de vitesse `speed_gain_mps` sur le pas (tickets
+    12e et v2-realisme/L109) : la course au-dessus de 14,4 km/h la vide comme le carré de l'excès, l'accélération
+    selon le gain ; elle se recharge en marchant sans accélérer ; le trot est neutre. Bornée à [0, 1]."""
     reserve = _lerp(stamina, _RESERVE_POINTS)
-    excess = speed_mps - AEROBIC_SPEED_MPS
-    delta = -excess * dt if excess > 0.0 else _lerp(stamina, _RECOVERY_POINTS) * dt
+    gain = max(0.0, speed_gain_mps)
+    if speed_mps < WALK_SPEED_MPS and gain == 0.0:
+        delta = _lerp(stamina, _RECOVERY_POINTS) * dt
+    else:
+        excess = max(0.0, speed_mps - AEROBIC_SPEED_MPS)
+        delta = -(FAST_RUN_COST * excess * excess * dt + ACCELERATION_COST_M * gain)
     return min(1.0, max(0.0, energy + delta / reserve))
 
 
@@ -326,8 +350,7 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
     vers une cible lointaine (`faces_run`)."""
     # fatigue : réserve d'énergie (ticket 12e) ; `minute` n'est plus lue ici (gardée pour les appelants)
     # réserve rapide (12f) : plafond de sprint, appliqué avant la part d'intensité `speed_factor`
-    effective_max_speed = sprint_cap_mps(max_speed_mps(state.pace) * energy_factor(state.condition.energy),
-                                         state.condition.sprint_energy) * speed_factor
+    effective_max_speed = reachable_speed_mps(state) * speed_factor
     agility = effective_rating(state, "Agility")  # freinage (12a), virage (12b) et rotation du corps (07f)
     decel = decel_max_mps2(agility)
     to_target = target - state.position
@@ -385,7 +408,7 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         role=state.role,
         style_intensity=state.style_intensity,  # intensité du style (v2-styles-joueurs/02, A1 de l'expert)
         condition=PlayerCondition(energy=spend_energy(state.condition.energy, state.stamina,
-                                                      0.5 * (speed + new_speed), dt),
+                                                      0.5 * (speed + new_speed), dt, new_speed - speed),
                                   sprint_energy=spend_sprint_energy(state.condition.sprint_energy, state.stamina,
                                                                     0.5 * (speed + new_speed), dt)),
         facing=turn_toward(state.facing, desired_facing(new_position, run_direction, look_at, turning, facing_run),

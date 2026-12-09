@@ -10,7 +10,8 @@ from v2engine import cerveau
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
 from v2engine.cerveau import APPEL, REPLI, Intention, think
-from v2engine.defense import FOLLOW_M, DefensiveRoles, retreat_intensity
+from v2engine.defense import (DANGER_ZONE_M, FOLLOW_M, THREAT_MIN_SPEED_MPS, DefensiveRoles, ThreatRead,
+                              retreat_intensity, retreat_urgent, threat_time_s, urgency_margin_s)
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
 from v2engine.situation import POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE
@@ -71,13 +72,132 @@ def test_player_ahead_of_the_ball_retreats_at_his_work_rate_intensity() -> None:
     intensities = {}
     for note in (99, 11):
         ahead, ball, players, bloc = _bloc_scene(note)
+        ball.threat_reads["Devant"] = ThreatRead(0.0)  # sans erreur de jugement (Decisions) : test déterministe
         intention = think(ahead, ball, players, 1.0, {}, TRANSITION_DEFENSIVE, bloc, DefensiveRoles())
         assert intention.role == REPLI and intention.action == "se replier"
         assert intention.target.x < ahead.position.x  # il revient vers son but
         intensities[note] = intention.intensity
-        # contexte « repli après la perte » depuis le ticket v2-attributs-contextes/03 (Work Rate 0,7, Teamwork 0,3)
-        assert intention.intensity == retreat_intensity(ahead)
+        # contexte « repli après la perte » depuis le ticket v2-attributs-contextes/03 (Work Rate 0,7, Teamwork 0,3) ;
+        # porteur arrêté à 60 m de son but : il a le temps, course de retour sans sprint (ticket v2-realisme/L108b)
+        assert intention.intensity == retreat_intensity(ahead, urgent=False)
     assert intensities[99] > intensities[11]
+
+
+def _race(holder_x: float, holder_vx: float, player_x: float = 75.0, **attributes: int):
+    """Course contre la menace (ticket v2-realisme/L108b) : domicile défend x = 0, sa place dans le bloc à x = 40 ;
+    l'adversaire porte le ballon en `holder_x` à `holder_vx` m/s (négatif : vers le but de domicile)."""
+    player = _p("Devant", x=player_x, y=34, **attributes)
+    holder = _p("Porteur", team="away", x=holder_x, y=34)
+    holder.velocity = Vec2(holder_vx, 0.0)
+    ball = BallState(position=holder.position, velocity=holder.velocity, holder="Porteur")
+    return player, ball, [player, holder]
+
+
+def test_the_threat_time_runs_to_the_danger_zone_at_the_rival_speed() -> None:
+    assert (DANGER_ZONE_M, THREAT_MIN_SPEED_MPS) == (35.0, 4.0)
+    assert threat_time_s("home", Vec2(58.0, 34.0), Vec2(-7.0, 0.0)) == (58.0 - 35.0) / 7.0  # contre lancé
+    assert threat_time_s("home", Vec2(60.0, 34.0), Vec2(2.0, 0.0)) == 25.0 / 4.0  # il temporise : au moins 4 m/s
+    assert threat_time_s("home", Vec2(30.0, 34.0), Vec2(0.0, 0.0)) == 0.0  # déjà dans la zone de danger
+    assert threat_time_s("away", Vec2(47.0, 34.0), Vec2(7.0, 0.0)) == (105.0 - 47.0 - 35.0) / 7.0
+
+
+def test_each_player_races_the_threat_instead_of_a_halfway_switch() -> None:
+    """Ticket v2-realisme/L108b, réserve A2 refusée : plus d'interrupteur à la ligne médiane. Contre lancé à 58 m de son
+    but (7 m/s) : il sprinte, ballon encore dans la moitié adverse ; porteur arrêté à 45 m, dans sa moitié, joueur
+    proche de sa place : il revient sans sprinter."""
+    player, ball, players = _race(58.0, -7.0)
+    ball.threat_reads["Devant"] = ThreatRead(0.0)
+    calm = retreat_intensity(player, urgent=False)
+    assert retreat_urgent(player, ball, players, Vec2(40.0, 34.0), calm, 0.0)
+    player, ball, players = _race(45.0, 0.0, player_x=44.0)
+    ball.threat_reads["Devant"] = ThreatRead(0.0)
+    assert not retreat_urgent(player, ball, players, Vec2(40.0, 34.0), calm, 0.0)
+
+
+def test_anticipation_and_work_rate_make_players_leave_at_different_moments() -> None:
+    """Même scène, à la limite : le bon lecteur (Anticipation, délai de réaction) part, l'autre pas encore ; le gros
+    travailleur (Work Rate, marge 99 -> 1 s, 11 -> 0 s) part avant d'être battu, le paresseux seulement battu."""
+    def leaves(holder_x: float, **attributes: int) -> bool:
+        player, ball, players = _race(holder_x, -6.0, **attributes)
+        ball.threat_reads["Devant"] = ThreatRead(0.0)
+        return retreat_urgent(player, ball, players, Vec2(40.0, 34.0), 0.625, 0.0)
+    probe = _p("P", Work_Rate=99)
+    assert urgency_margin_s(probe) == 1.0 and urgency_margin_s(_p("P", Work_Rate=11)) == 0.0
+    edges = {}
+    for key, attributes in (("lecteur", {"Anticipation": 99}), ("lent", {"Anticipation": 11}),
+                            ("travailleur", {"Work_Rate": 99}), ("paresseux", {"Work_Rate": 11})):
+        edges[key] = max(x / 2.0 for x in range(100, 200) if leaves(x / 2.0, **attributes))  # porteur le plus loin
+    assert edges["lecteur"] > edges["lent"] + 1.0  # le bon lecteur part quand la menace est encore loin
+    assert edges["travailleur"] > edges["paresseux"] + 1.0
+
+
+def test_decisions_misjudges_the_threat_once_per_episode_and_a_sprint_lasts_until_behind_the_ball() -> None:
+    random_errors = []
+    for seed in range(40):
+        seed_scene(seed)
+        player, ball, players = _race(70.0, -5.0, Decisions=11)
+        retreat_urgent(player, ball, players, Vec2(40.0, 34.0), 0.625, 0.0)
+        read = ball.threat_reads["Devant"]
+        retreat_urgent(player, ball, players, Vec2(40.0, 34.0), 0.625, 0.1)
+        assert ball.threat_reads["Devant"] is read  # un seul tirage par épisode sans ballon
+        random_errors.append(read.error)
+    assert min(random_errors) < -0.5 and max(random_errors) > 0.5  # Decisions 11 : erreur large (écart-type 1,1)
+    player, ball, players = _race(58.0, -7.0)
+    ball.threat_reads["Devant"] = ThreatRead(0.0)
+    assert retreat_urgent(player, ball, players, Vec2(40.0, 34.0), 0.625, 0.0)
+    players[1].velocity = Vec2(0.0, 0.0)  # le porteur s'arrête : parti au sprint, il le reste tant qu'il est devant
+    assert retreat_urgent(player, ball, players, Vec2(40.0, 34.0), 0.625, 0.1)
+    player.position = Vec2(55.0, 34.0)  # revenu derrière le ballon : il juge de nouveau
+    assert not retreat_urgent(player, ball, players, Vec2(54.0, 34.0), 0.625, 0.2)
+    ball.holder = "Devant"  # son équipe a le ballon : l'épisode est fini
+    assert not retreat_urgent(player, ball, players, Vec2(54.0, 34.0), 0.625, 0.3) and "Devant" not in ball.threat_reads
+
+
+def test_the_threat_read_is_forgotten_when_his_team_wins_the_ball_through_the_real_brain() -> None:
+    """Réserve A1 de l'expert (passage 2) : l'épisode finit quand son équipe a le ballon, quel que soit son rôle (le
+    match appelle `think` à chaque pas pour chaque joueur ; avec le ballon, il n'est ni en repli ni en replacement).
+    À la perte suivante : nouveau tirage de Decisions, verrou de sprint levé."""
+    seed_scene(3)
+    ahead, ball, players, bloc = _bloc_scene(55)
+    stale = ball.threat_reads["Devant"] = ThreatRead(-5.0, sprinting=True)  # lecture d'un épisode précédent
+    mate = _p("Coéquipier", x=50, y=20)
+    players = players + [mate]
+    won = BallState(position=mate.position, velocity=Vec2(0.0, 0.0), holder="Coéquipier")
+    won.threat_reads = ball.threat_reads
+    think(ahead, won, players, 1.0, {}, POSSESSION_INSTALLEE, bloc, DefensiveRoles())
+    assert "Devant" not in won.threat_reads
+    lost = BallState(position=Vec2(60.0, 34.0), velocity=Vec2(0.0, 0.0), holder="Porteur")
+    lost.threat_reads = won.threat_reads
+    intention = think(ahead, lost, players, 1.1, {}, TRANSITION_DEFENSIVE, bloc, DefensiveRoles())
+    fresh = lost.threat_reads["Devant"]
+    assert fresh is not stale and fresh.error != -5.0
+    assert intention.role == REPLI and (intention.intensity == retreat_intensity(ahead, urgent=False)) != fresh.sprinting
+
+
+def test_a_sprint_ends_once_he_reaches_his_place_even_ahead_of_the_ball() -> None:
+    """Réserve A2 de l'expert (passage 2) : l'attaquant qui reste haut rejoint sa place devant le ballon ; arrivé
+    (`bloc.ARRIVAL_M`), il juge de nouveau au lieu de garder le sprint."""
+    player, ball, players = _race(58.0, -7.0)
+    ball.threat_reads["Devant"] = ThreatRead(0.0, sprinting=True)
+    players[1].velocity = Vec2(0.0, 0.0)  # porteur arrêté : plus de menace pressante
+    far = Vec2(60.0, 34.0)  # sa place, devant le ballon, à 15 m : le verrou tient
+    assert retreat_urgent(player, ball, players, far, 0.625, 0.0)
+    place = Vec2(75.5, 34.0)  # arrivé à 0,5 m de sa place, toujours devant le ballon : le verrou se lève
+    assert not retreat_urgent(player, ball, players, place, 0.625, 0.1)
+    assert not ball.threat_reads["Devant"].sprinting
+
+
+def test_a_pass_to_a_runner_sets_the_threat_once_read() -> None:
+    """Passe adverse en profondeur vers un coureur lancé : la menace vient du coureur, une fois la passe lue (délai de
+    réaction d'Anticipation) ; avant, du ballon."""
+    player = _p("Devant", x=75, y=34)
+    runner = _p("Coureur", team="away", x=45, y=20)
+    runner.velocity = Vec2(-8.0, 0.0)
+    ball = BallState(position=Vec2(70.0, 34.0), velocity=Vec2(5.0, -2.0), receiver="Coureur", last_pass_team="away")
+    ball.threat_reads["Devant"] = ThreatRead(0.0)
+    players = [player, runner]
+    assert not retreat_urgent(player, ball, players, Vec2(40.0, 34.0), 0.625, 0.0)  # pas encore lue : le ballon, loin
+    assert retreat_urgent(player, ball, players, Vec2(40.0, 34.0), 0.625, 1.0)  # lue : le coureur, à 10 m de la zone
 
 
 def test_retreat_ignores_the_teamwork_tolerance_but_only_in_defensive_transition() -> None:

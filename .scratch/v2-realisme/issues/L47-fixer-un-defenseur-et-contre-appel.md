@@ -11,7 +11,7 @@
 
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L06`, `L45` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L06`, `L45` (dépendances des tickets fusionnés, ramenées aux lots) ; `L108a`, `L108b` (décision du propriétaire du 09/12/2026 : la vitesse d'exécution des appels passe avant la décision de les faire).
 
 **Bloque :** `L49`, `L72`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
@@ -37,3 +37,4 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+**09/12/2026, critère repris du `L108b` (réserve A1 acceptée par le propriétaire) :** charge de course des attaquants (AD, AG, BU, MOC) au-dessus de 14,4 km/h, sonde de 12 matchs `mesures/L08a-sonde-charge.py` : au plus 1,6 fois le repère de Bradley 2009 (attaquants 2 341 m, excentrés 3 138 m, milieux centraux 2 825 m pour le MOC), contre 1,9 à 2,6 fois au `L108b` ; distance totale vers 10 à 12 km (14,4 à 15 km au `L108b`).

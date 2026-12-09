@@ -9,7 +9,7 @@ from v2engine.ball_state import BallState
 from v2engine.defense import press_intensity, replacement_intensity
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState, max_speed_mps, step
-from v2engine.off_ball import DEEP_RUN_INTENSITY, run_intensity
+from v2engine.off_ball import DEEP_RUN_INTENSITY, DEEP_WAIT_INTENSITY, SUPPORT_RUN_INTENSITY, run_intensity
 
 TROT_MAX_KMH, HIGH_SPEED_KMH = 14.4, 19.8  # classes de vitesse (Bradley 2009)
 
@@ -48,19 +48,34 @@ def test_in_possession_the_trot_is_slower_than_the_run_and_work_rate_modulates()
     assert _top_speed_kmh(_p("M"), trot) < TROT_MAX_KMH  # trot : sous 14,4 km/h pour un joueur moyen (Pace 60)
 
 
-def test_space_runs_are_fast_and_deep_runs_are_sprints() -> None:
-    low, high = _p("L", attributes={"Off the Ball": 20}), _p("H", attributes={"Off the Ball": 95})
-    assert run_intensity(low, False) < run_intensity(high, False) < DEEP_RUN_INTENSITY == run_intensity(low, True)
+def test_without_the_ball_far_from_danger_the_replacement_is_a_fast_trot() -> None:
+    """Ticket v2-realisme/L108b : sans ballon, ballon dans la moitié adverse, trot rapide sous 14,4 km/h pour un
+    joueur moyen ; ballon dans sa moitié, la course d'avant. Work Rate module les deux ; le plancher du marquage ne
+    change pas."""
+    from v2engine.defense import follow_intensity
+    lazy, keen, average = _p("L", attributes={"Work Rate": 20}), _p("K", attributes={"Work Rate": 95}), _p("M")
+    for p in (lazy, keen, average):
+        assert replacement_intensity(p, False, urgent=False) < replacement_intensity(p, False)
+    assert replacement_intensity(lazy, False, urgent=False) < replacement_intensity(keen, False, urgent=False)
+    kmh = replacement_intensity(average, False, urgent=False) * max_speed_mps(average.pace) * 3.6
+    assert kmh < TROT_MAX_KMH + 0.5  # ≈ 0,45 de la vitesse max (Pace 60 : 14,1 km/h)
+    assert follow_intensity(average, Vec2(0.0, 0.0)) >= replacement_intensity(average, False)
+
+
+def test_support_runs_are_runs_and_urgent_runs_are_sprints() -> None:
+    """Ticket v2-realisme/L108a : allure selon l'urgence, soutien < attente d'un appel dans le dos < sprint."""
+    assert run_intensity(False) < run_intensity(False, waiting=True) < run_intensity(True) == DEEP_RUN_INTENSITY
     average = _p("M")
-    kmh = run_intensity(average, False) * max_speed_mps(average.pace) * 3.6
-    assert HIGH_SPEED_KMH < kmh < 25.1  # course rapide, pas un sprint
+    kmh = run_intensity(False) * max_speed_mps(average.pace) * 3.6
+    assert TROT_MAX_KMH < kmh < HIGH_SPEED_KMH  # appel de soutien : une course, pas une course rapide (Pace 60)
 
 
 def test_a_space_run_from_decide_carries_its_intensity() -> None:
     holder, mate, rival = _p("H"), _p("M", x=60.0), _p("R", team="away", x=70.0)
     intention = cerveau.think(mate, BallState(position=Vec2(50.0, 34.0), velocity=Vec2(0.0, 0.0), holder="H"),
                               [holder, mate, rival], 1.0, {})
-    assert intention.role == cerveau.APPEL and intention.intensity in (run_intensity(mate, False), DEEP_RUN_INTENSITY)
+    assert intention.role == cerveau.APPEL and intention.intensity in (SUPPORT_RUN_INTENSITY, DEEP_WAIT_INTENSITY,
+                                                                       DEEP_RUN_INTENSITY)
 
 
 def test_a_marker_follows_the_pace_of_his_man_not_a_sprint() -> None:
