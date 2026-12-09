@@ -11,7 +11,7 @@
 
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L29`, `L39`, `L59`, `L60` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L29`, `L39`, `L59`, `L60`, `L103` (dépendances des tickets fusionnés, ramenées aux lots).
 
 **Bloque :** `L64`, `L75`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
@@ -37,3 +37,6 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+### Visionnage du propriétaire (09/12/2026)
+
+Le `L103` pose un garde-fou (plus de retrait long vers le rond central, cibles limitées à la surface et au corner court) ; ce lot le remplace par le choix complet de la cible.

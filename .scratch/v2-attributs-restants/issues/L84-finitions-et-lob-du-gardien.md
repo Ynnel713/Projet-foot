@@ -11,7 +11,7 @@
 
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L35`, `L36`, `L65`, `L72`, `L82`, `L83` (dépendances des tickets fusionnés, ramenées aux lots ; `L82` : la phase « Après la calibration » attend la fin de la calibration).
+**Blocked by :** `L35`, `L36`, `L65`, `L72`, `L82`, `L83`, `L100` (dépendances des tickets fusionnés, ramenées aux lots ; `L82` : la phase « Après la calibration » attend la fin de la calibration).
 
 **Bloque :** aucun lot.
 
@@ -37,3 +37,6 @@ Confiance : faible. Estimation à reprendre au lancement (analyse, développemen
 
 ## Comments
 
+### Visionnage du propriétaire (09/12/2026)
+
+L'intervention du gardien dans les pieds du porteur et le dribble du gardien (points 1 à 3 du complément du `10b`) sont avancés au `L100` (avant la calibration, jugés rédhibitoires). Restent ici : le lob, le piqué et les finitions placée, puissante, enroulée.

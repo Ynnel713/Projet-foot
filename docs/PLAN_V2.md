@@ -73,14 +73,14 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L51`](../.scratch/v2-realisme/issues/L51-defense-centrale-sauts-de-place-et-profondeur-tenue.md) | Défense centrale : sauts de place et profondeur tenue | `R/10b3`, `R/10c2` | 3 h 20 | — |
 | [`L52`](../.scratch/v2-realisme/issues/L52-centre-en-retrait-et-trou-au-milieu.md) | Centre en retrait et trou au milieu | `R/10h`, `R/10i` | 3 h 10 | — |
 | [`L53`](../.scratch/v2-realisme/issues/L53-posture-du-defenseur-et-piege-du-hors-jeu.md) | Posture du défenseur et piège du hors-jeu | `R/08g`, `R/09k` | 3 h 30 | — |
-| [`L54`](../.scratch/v2-realisme/issues/L54-validation-de-la-defense.md) | Validation de la défense | `R/10j`, `R/40`, `R/41` | 4 h 45 | `L02`, `L20`, `L23`, `L51`, `L52`, `L53` |
+| [`L54`](../.scratch/v2-realisme/issues/L54-validation-de-la-defense.md) | Validation de la défense | `R/10j`, `R/40`, `R/41` | 4 h 45 | `L02`, `L20`, `L23`, `L51`, `L52`, `L53`, `L96`, `L98` (ajoutés le 09/12/2026, volet géométrie collective) |
 | [`L55`](../.scratch/v2-realisme/issues/L55-physique-de-la-tete-et-remise-de-la-tete.md) | Physique de la tête et remise de la tête | `R/15c2`, `R/15c4` | 3 h 40 | — |
 | [`L56`](../.scratch/v2-realisme/issues/L56-tete-au-but-et-tete-du-gardien.md) | Tête au but et tête du gardien | `R/15c3`, `R/15c1b` | 2 h 25 | `L55` |
 | [`L57`](../.scratch/v2-realisme/issues/L57-degagement-de-la-tete-et-seconds-ballons.md) | Dégagement de la tête et seconds ballons | `R/15d`, `R/15e` | 2 h 55 | `L22`, `L23`, `L55` |
 | [`L58`](../.scratch/v2-attributs-restants/issues/L58-gardien-dans-les-airs-et-validation-du-jeu-aerien.md) | Gardien dans les airs et validation du jeu aérien | `AR/03a`, `R/15f` | 2 h 55 | `L37`, `L39`, `L55`, `L56`, `L57` |
 | [`L59`](../.scratch/v2-realisme/issues/L59-tireurs-designes-et-touche-ordinaire.md) | Tireurs désignés et touche ordinaire | `R/16j`, `R/16k` | 2 h 55 | — |
 | [`L60`](../.scratch/v2-realisme/issues/L60-corner-placement-offensif-et-defense.md) | Corner : placement offensif et défense | `R/16a`, `R/16b` | 3 h 25 | `L01` |
-| [`L61`](../.scratch/v2-realisme/issues/L61-corner-appels-ecrans-et-execution.md) | Corner : appels, écrans et exécution | `R/16c`, `R/16d` | 3 h 30 | `L29`, `L39`, `L59`, `L60` |
+| [`L61`](../.scratch/v2-realisme/issues/L61-corner-appels-ecrans-et-execution.md) | Corner : appels, écrans et exécution | `R/16c`, `R/16d` | 3 h 30 | `L29`, `L39`, `L59`, `L60`, `L103` (garde-fou du corner, 09/12/2026) |
 | [`L62`](../.scratch/v2-realisme/issues/L62-coup-franc-direct-et-touche-longue.md) | Coup franc direct et touche longue | `R/16e`, `R/16f` | 3 h 20 | `L29`, `L32`, `L59` |
 | [`L63`](../.scratch/v2-realisme/issues/L63-coup-franc-indirect-et-passe-en-retrait-au-gardien.md) | Coup franc indirect et passe en retrait au gardien | `R/16h`, `R/21e` | 3 h 20 | `L40` |
 | [`L64`](../.scratch/v2-realisme/issues/L64-coup-franc-centre-penalty-et-validation-des-coups-de-pied-ar.md) | Coup franc centré, penalty et validation des coups de pied arrêtés | `R/16i`, `AR/02a`, `R/16g` | 4 h 35 | `L59`, `L60`, `L61`, `L62`, `L63` |
@@ -113,7 +113,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | Lot | Titre | Tickets fusionnés | Estimation | Attend |
 |---|---|---|---|---|
 | [`L83`](../.scratch/v2-attributs-restants/issues/L83-pied-fort-et-postes-naturels.md) | Pied fort et postes naturels | `AR/04a`, `AR/04b` | 3 h 40 | `L72`, `L82` |
-| [`L84`](../.scratch/v2-attributs-restants/issues/L84-finitions-et-lob-du-gardien.md) | Finitions et lob du gardien | `AR/10a`, `AR/10b` | 3 h 40 | `L35`, `L36`, `L65`, `L72`, `L82`, `L83` |
+| [`L84`](../.scratch/v2-attributs-restants/issues/L84-finitions-et-lob-du-gardien.md) | Finitions et lob du gardien | `AR/10a`, `AR/10b` | 3 h 40 | `L35`, `L36`, `L65`, `L72`, `L82`, `L83`, `L100` (dribble et intervention du gardien avancés au `L100`, 09/12/2026) |
 | [`L85`](../.scratch/v2-attributs-restants/issues/L85-gestes-preferes-apres-calibration-et-sorties-de-but.md) | Gestes préférés après calibration et sorties de but | `AR/05b`, `C/15e2c` | 3 h 20 | `L75`, `L82`, `L83` |
 | [`L86`](../.scratch/v2-attributs-restants/issues/L86-cartons-prudence-et-simulation.md) | Cartons, prudence et simulation | `AR/09a`, `R/11o`, `R/21f` | 4 h 55 | `L64`, `L65`, `L79`, `L82` |
 | [`L87`](../.scratch/v2-coach-et-gestion-de-match/issues/L87-mecanique-du-remplacement-et-blessures.md) | Mécanique du remplacement et blessures | `CG/05a`, `AR/09b` | 3 h 40 | `L64`, `L71`, `L79`, `L82`, `L83`, `L86` |
@@ -127,6 +127,12 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L95`](../.scratch/v2-realisme/issues/L95-passes-en-retrait-a-contre-sens.md) | Passes en retrait à contre-sens | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 40 | — |
 | [`L96`](../.scratch/v2-realisme/issues/L96-cote-faible-en-defense-l-ailier-oppose-n-est-plus-seul.md) | Côté faible en défense : l'ailier opposé n'est plus seul | — (créé le 08/12/2026, visionnage du propriétaire, urgent) | 3 h 10 | — |
 | [`L97`](../.scratch/v2-realisme/issues/L97-defenseurs-centraux-qui-portent-trop-le-ballon.md) | Défenseurs centraux qui portent trop le ballon dans l'espace libre | — (créé le 08/12/2026, suite du `L94`, choix du propriétaire) | 3 h 25 | — |
+| [`L98`](../.scratch/v2-realisme/issues/L98-bloc-joueurs-decroches-et-bascule-a-la-perte.md) | Bloc : joueurs décrochés de leur place et bascule à la perte | — (créé le 09/12/2026, visionnage du propriétaire, urgent) | 3 h 45 | — |
+| [`L99`](../.scratch/v2-realisme/issues/L99-passes-qui-traversent-le-bloc.md) | Passes qui traversent le bloc : risque réel des passes entre deux ou trois adversaires | — (créé le 09/12/2026, visionnage du propriétaire, urgent) | 3 h 25 | — |
+| [`L100`](../.scratch/v2-realisme/issues/L100-face-a-face-le-gardien-n-est-plus-elimine-en-courant-droit.md) | Face-à-face : le gardien n'est plus éliminé en courant tout droit | — (créé le 09/12/2026, visionnage du propriétaire, urgent) | 3 h 35 | — |
+| [`L101`](../.scratch/v2-realisme/issues/L101-gardien-sur-balle-en-profondeur-sortir-plutot-que-reculer.md) | Gardien sur balle en profondeur : sortir plutôt que reculer | — (créé le 09/12/2026, visionnage du propriétaire, urgent) | 3 h 00 | — |
+| [`L102`](../.scratch/v2-realisme/issues/L102-gardien-hors-de-sa-surface-degager-a-temps.md) | Gardien hors de sa surface avec le ballon : dégager à temps | — (créé le 09/12/2026, visionnage du propriétaire, urgent) | 2 h 40 | — |
+| [`L103`](../.scratch/v2-realisme/issues/L103-corner-ballon-dans-la-surface-plus-de-retrait-vers-le-rond-central.md) | Corner : ballon dans la surface, plus de retrait long vers le rond central | — (créé le 09/12/2026, visionnage du propriétaire, urgent) | 2 h 00 | — |
 
 **Écran et mise en scène, en parallèle**
 

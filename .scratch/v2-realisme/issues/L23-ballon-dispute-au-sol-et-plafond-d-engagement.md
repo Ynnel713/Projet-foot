@@ -37,3 +37,10 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 
 ## Comments
 
+### Visionnage du propriétaire (09/12/2026)
+
+Constat : dans les mêlées de la surface, les joueurs se tassent autour du ballon et on ne voit plus qui l'a. Le plafond d'engagement de ce lot (`28b`) répond à la cause (trop de joueurs convergent). Ajouts au périmètre (proposition « L104 » du document d'analyse, fondue ici) :
+
+- [ ] Mêlée (trois joueurs ou plus à moins de 2 m du ballon) : une issue dans un délai borné (passe, dégagement, ballon perdu ou gagné), mesurée sur 100 matchs (durée des mêlées par match, seuil posé au diagnostic)
+- [ ] Les joueurs non engagés s'écartent ou couvrent au lieu de s'agglutiner
+- [ ] À vérifier à l'écran : le porteur reste identifiable dans la mêlée (si le rendu cache le ballon, ticket d'écran à créer)
