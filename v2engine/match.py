@@ -72,7 +72,7 @@ from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M
                               award, exit_point, foul_restart, is_aerial, kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
                                WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
-                               KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
+                               KEEPER_DIVE, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
                                keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_toward_mps,
                                lean_side_y,
                                line_height_m, neutral_xg, occasion_quality, one_on_one, parry_velocity, post_shot_xg,
@@ -544,7 +544,12 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
                               (KEEPER_READ_RIGHT if flight.keeper_read else KEEPER_WRONG_FOOTED),
                               keeper_reaction=keeper_reaction(elapsed, gap, reaction + delay, standing,
                                                               flight.keeper_read is False))
+    # ticket L37b : plongeon (ou contre-pied) : au sol `gardien.ground_time_s`, sauf ballon capté (posé plus bas)
+    diving = not above and keeper_reaction(elapsed, gap, reaction + delay, standing,
+                                           flight.keeper_read is False) in (KEEPER_DIVE, KEEPER_WRONG_FOOTED)
     if above or gap > keeper_reach_m(elapsed, toward, reaction + delay, standing, dive):
+        if diving:
+            _keeper_down(ball, keeper, now_s)
         return False
     goal = _OPPONENT_GOAL[flight.team]
     handling = keeper_handling(keeper)
@@ -557,9 +562,20 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     if rank >= 0:
         shots[rank] = replace(shots[rank], outcome=outcome, fumbled=fumbled)
     ball.shot_flight = None
+    if diving and outcome != HELD:  # capté : il a le ballon en main, pas de temps au sol (ticket L37b)
+        _keeper_down(ball, keeper, now_s)
     _log(ball, now_s, ARRET, keeper.team, keeper.name, outcome)
     _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point)
     return True
+
+
+def _keeper_down(ball: BallState, keeper: PlayerState, now_s: float) -> None:
+    """Gardien au sol après un plongeon (ticket v2-attributs-restants/L37b) : pendant `gardien.ground_time_s` il ne se
+    déplace pas (`BallState.down_until_s`, comme le glissé raté du 04j) et ne touche pas le ballon
+    (`unsettled_until_s`)."""
+    until = now_s + gardien.ground_time_s(keeper)
+    ball.down_until_s[keeper.name] = max(ball.down_until_s.get(keeper.name, 0.0), until)
+    ball.unsettled_until_s[keeper.name] = max(ball.unsettled_until_s.get(keeper.name, 0.0), until)
 
 
 def _blocked(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: float, players: list[PlayerState],
@@ -1098,6 +1114,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         keeper = _goalkeeper(opponent_team, players)
         # ticket L35c : il décide en lisant le gardien à sa place, sans son erreur de placement ; la frappe se joue sur la vraie
         read_keeper = gardien.as_read_by_shooter(keeper, ball.keeper_misplaced)
+        # ticket L37b : il voit le gardien encore au sol après un plongeon (même loi qu'à la frappe)
+        read_keeper = gardien.on_the_ground(read_keeper, ball.down_until_s, now_s)
         rivals = [p for p in players if p.team != holder.team]
         pending, ball.pending = ball.pending, None
         if pending is not None and pending[0] == holder.name and now_s <= pending[2] + DECISION_INTERVAL_S:
@@ -1349,8 +1367,9 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         heading = Vec2(axis.x * c - axis.y * s, axis.x * s + axis.y * c)
         ball.holder = None
         ball.velocity = heading * SHOT_SPEED_MPS
+        grounded = gardien.on_the_ground(keeper, ball.down_until_s, now_s)  # encore au sol (ticket L37b)
         flight = ShotFlight(holder.team, shot_at, math.tan(error[1]), len(shots) - 1 if shots is not None else -1,
-                            shot_probability(holder, goal, keeper, opponents))
+                            shot_probability(holder, goal, grounded, opponents))
         # Point d'arrivée sur la ligne et passage au plus près du gardien (ticket v2-realisme/05b) : il ne va que sur
         # un tir qui finira dans le cadre.
         to_line = (goal.x - shot_at.x) / heading.x if abs(heading.x) > 1e-9 else -1.0
@@ -1362,7 +1381,8 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         if keeper is not None:
             flight.keeper_from, flight.keeper_velocity = keeper.position, keeper.velocity  # appuis à la frappe (03f)
             # ses notes sur l'arrêt (ticket v2-attributs-restants/03b1) : Reflexes, One on Ones en face-à-face
-            flight.keeper_profile = keeper_profile(keeper, one_on_one(holder, goal, opponents))
+            # ticket L37b : encore au sol après un plongeon, le temps restant s'ajoute à sa réaction
+            flight.keeper_profile = keeper_profile(grounded, one_on_one(holder, goal, opponents))
             # joueurs qui lui masquent le tir à la frappe (ticket v2-realisme/05k)
             flight.screens = screens_between(shot_at, keeper.position, [p for p in players
                                                                         if p.name not in (holder.name, keeper.name)])
