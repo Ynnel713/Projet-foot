@@ -167,6 +167,23 @@ _READS_THIRD_MAN = ((11.0, 0.15), (55.0, 0.45), (99.0, 0.80))  # (note du contex
 FIRST_LINE_RANK = 3
 THIRD_MAN_BONUS = 0.5
 
+# Zone saturée (lot v2-collectif/L43a, constantes proposées par Claude, validées par délégation du propriétaire le
+# 09/12/2026 : « Considère que je valide automatiquement toutes tes recommandations et les avis d'expert. Cherche un
+# réalisme optimal »). Une option qui finit en zone saturée (`SATURATED_OPPONENTS` adversaires de champ ou plus à
+# `bloc.FREE_M` du point atteint, définition du `L42b`) y fait reperdre le ballon plus souvent que ne le suppose la
+# grille de danger, qui ne voit pas la foule. Diagnostic et vérifications de l'expert (100 matchs, PC, code 54ce4cc ;
+# ballon perdu par l'équipe dans les 5 s, actions suivies d'un tir de l'équipe écartées) :
+# - conduite ou geste : 32,6 % (point atteint en zone saturée) contre 27,9 %, + 4,7 ± 0,7 points ; la chance de garder
+#   ne voit pas la foule au point atteint : `SATURATED_EXTRA_LOSS_CARRY` ;
+# - passe au sol reçue : + 6,0 points en tout, mais la gêne du receveur, déjà dans la valeur (`PRESSURE_KEEP_SHARE`),
+#   en explique davantage (+ 7,9) ; receveur sans adversaire à 5 m, où elle ne compte rien : + 3,1 ± 1,1 points
+#   (14,6 contre 11,5 %) : `SATURATED_EXTRA_LOSS_PASS`, seulement pour ce receveur.
+# Le surcroît est une perte en ce point, pondérée comme toute perte (`zone_penalty`). Passes en l'air, centres et tirs
+# exclus (mesure sur les passes au sol ; leur valeur a sa loi). Chiffre réel : non trouvé (mesure du moteur).
+SATURATED_OPPONENTS = 3
+SATURATED_EXTRA_LOSS_CARRY = 0.05
+SATURATED_EXTRA_LOSS_PASS = 0.03
+
 # Relance longue (ticket v2-collectif/15a, validé par le propriétaire le 17/11/2026). Dans sa zone de construction
 # (`bloc.builds_up` : gardien ou défenseur dans ses 35 m), le porteur envisage en plus une passe longue EN L'AIR vers
 # chaque coéquipier haut (`LONG_BALL_POSTES`) situé à plus de `possession.LONG_PASS_M` et à portée de frappe
@@ -888,7 +905,10 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
     # perdue : à mi-chemin au sol, là où elle retombe en l'air
     lost_at = mate.position if lofted else Vec2((holder.position.x + mate.position.x) / 2.0,
                                                 (holder.position.y + mate.position.y) / 2.0)
-    value = with_rotation(option_value(holder, mode, keep, reached, lost_at), holder, mode,
+    # zone visée saturée, receveur sans adversaire à 5 m (lot v2-collectif/L43a) ; passes au sol seulement
+    crowd = SATURATED_EXTRA_LOSS_PASS if not (lofted or cross) and pressure(mate, opponents) == 0.0 else 0.0
+    value = with_rotation(option_value(holder, mode, keep, reached, lost_at)
+                          - zone_penalty(holder, mode, keep, reached, mate.position, opponents, crowd), holder, mode,
                           rotation_keep_probability(holder, gene, turn))
     return Action("pass", value, mate, follow=follow, rotation_s=turn, backheel=backheel, one_touch=one_touch,
                   lofted=lofted, cross=cross)
@@ -1016,8 +1036,10 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
         heading = Vec2(forward * math.cos(rad), math.sin(rad))
         reached = free_point(holder, opponents, heading, projection, speed_factor)
         point = reached or holder.position + heading * DRIBBLE_STEP_M
-        value = option_value(holder, mode, keep, danger(reached or holder.position, holder.team),
-                             carry_loss_point(holder, point))
+        end = reached or holder.position
+        gained = danger(end, holder.team)
+        value = (option_value(holder, mode, keep, gained, carry_loss_point(holder, point))
+                 - zone_penalty(holder, mode, keep, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
         options.append(Action("dribble", value, point=point))
     return options
 
@@ -1036,10 +1058,35 @@ def carry_loss_point(holder: PlayerState, point: Vec2) -> Vec2:
     return holder.position
 
 
-def _duel_gesture_value(holder: PlayerState, mode: str | None, chance: float, point: Vec2) -> float:
+def saturated(point: Vec2, team: str, opponents: list[PlayerState]) -> bool:
+    """Zone saturée autour de `point` pour l'équipe `team` (lot v2-collectif/L43a, définition du `L42b`) :
+    `SATURATED_OPPONENTS` adversaires de champ ou plus à moins de `bloc.FREE_M`."""
+    from v2engine.bloc import FREE_M  # import local : bloc importe restart, qui importe ce module
+    return sum(o.team != team and o.poste != "GK" and o.position.distance_to(point) < FREE_M
+               for o in opponents) >= SATURATED_OPPONENTS
+
+
+def zone_penalty(holder: PlayerState, mode: str | None, keep: float, reached: float, point: Vec2,
+                 opponents: list[PlayerState], extra: float) -> float:
+    """Ce que coûte à une option de finir en zone saturée (lot v2-collectif/L43a) : sur la part `keep` où il garde le
+    ballon, la part `extra` le reperd en `point` ; elle perd la valeur gardée (danger d'ici plus le gain pondéré) et
+    paie la perte (pondérée par la transition, comme dans `option_value`). Zéro hors zone saturée."""
+    if extra <= 0.0 or not saturated(point, holder.team, opponents):
+        return 0.0
+    here = danger(holder.position, holder.team)
+    gain_weight, loss_weight = _TRANSITION_WEIGHTS[mode]
+    kept = here + gain_weight * (reached - here)
+    return keep * extra * (kept + loss_weight * loss_cost(point, holder.team))
+
+
+def _duel_gesture_value(holder: PlayerState, mode: str | None, chance: float, point: Vec2,
+                        opponents: list[PlayerState]) -> float:
     """Valeur d'un geste du duel (contournement 04g, crochet 04h) dans la monnaie commune : réussi, le danger du point
-    visé ; raté, le ballon perdu là où il est. Chance avec la vulnérabilité du défenseur vers ce côté (04r)."""
-    return option_value(holder, mode, chance, danger(point, holder.team), holder.position)
+    visé (moins ce que coûte une zone saturée, L43a) ; raté, le ballon perdu là où il est. Chance avec la vulnérabilité
+    du défenseur vers ce côté (04r)."""
+    reached = danger(point, holder.team)
+    return (option_value(holder, mode, chance, reached, holder.position)
+            - zone_penalty(holder, mode, chance, reached, point, opponents, SATURATED_EXTRA_LOSS_CARRY))
 
 
 def take_on_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
@@ -1087,8 +1134,9 @@ def _duel_gesture_options(kind: str, point_of, chance_of, holder: PlayerState, o
         if any(arrival_s(o, point) < run_s + DRIBBLE_MARGIN_S for o in others):
             continue
         seen_value = None if seen_defender is None else _duel_gesture_value(
-            holder, mode, chance_of(holder, seen_defender, side), point)
-        options.append(Action(kind, _duel_gesture_value(holder, mode, chance_of(holder, defender, side), point),
+            holder, mode, chance_of(holder, seen_defender, side), point, seen_opponents)
+        options.append(Action(kind, _duel_gesture_value(holder, mode, chance_of(holder, defender, side), point,
+                                                        opponents),
                               target=defender, point=point, seen_value=seen_value))
     return options
 
