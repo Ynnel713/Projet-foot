@@ -1,6 +1,6 @@
 # L84: Finitions et lob du gardien
 
-**Lot** de la révision de la feuille de route (décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)). **Périmètre :** placée, puissante, enroulée ; lob et dribble du gardien.
+**Lot** de la révision de la feuille de route (décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)). **Périmètre :** placée, puissante, enroulée ; piqué. Depuis le 09/12/2026 : le lob par-dessus le gardien est porté par le `L100d`, le dribble du gardien et l'intervention dans les pieds par le `L100a1` (voir Comments).
 
 **Tickets fusionnés** (fichiers d'origine conservés, statut « fusionné dans `L84` ») :
 
@@ -40,3 +40,7 @@ Confiance : faible. Estimation à reprendre au lancement (analyse, développemen
 ### Visionnage du propriétaire (09/12/2026)
 
 L'intervention du gardien dans les pieds du porteur et le dribble du gardien (points 1 à 3 du complément du `10b`) sont avancés au `L100` (avant la calibration, jugés rédhibitoires). Restent ici : le lob, le piqué et les finitions placée, puissante, enroulée.
+
+### Découpage du `L100` (09/12/2026)
+
+Réserve A1 de l'expert à la clôture `projet/decoupage-L100` (lob prévu à la fois ici et au `L100d`), acceptée par le propriétaire : « Oui, et retirer le lob du L84 ». **Le lob par-dessus le gardien quitte ce lot pour le `L100d`** (avec le penchant « Likes To Lob Keeper ») ; le dribble du gardien et l'intervention dans les pieds sont au `L100a1` (avec « Likes To Round Keeper »). **Restent ici : le piqué et les finitions placée, puissante, enroulée.** Le point 10 du `10b` ci-dessus (lob, dribble du gardien) est donc entièrement reporté ailleurs.

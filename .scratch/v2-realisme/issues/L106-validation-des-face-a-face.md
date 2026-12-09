@@ -1,0 +1,47 @@
+# L106: Validation des face-à-face
+
+**Lot créé le 09/12/2026.** Identifiant tranché par le propriétaire le 09/12/2026 (revue du découpage du `L100`, option A) : `L106` = validation des face-à-face ; la validation géométrique du bloc et de la bascule devient le `L107`.
+
+**What to build :** mesure seule, jeu inchangé, par `scripts/diagnostic_face_a_face.py` (créé au `L100`), complété : 100 matchs avant/après (PC). Cas extrêmes listés avec minute et joueurs, vérifiables à l'écran.
+
+**Les 8 métriques :**
+
+1. Face-à-face par match (cible 1 à 3).
+2. **Distribution des issues sur les 8 catégories** du `L100a1` (capté ; repoussé, axe ou latéral ; dévié en corner ; faute → penalty ; raté → gardien au sol ; but ; tir à côté ou arrêté ; passe ou feinte ratée) : variée, pas binaire.
+3. Conversion, par situation : **45 à 50 %** gardien avancé au contact ; **30 à 40 %** gardien sur sa ligne, angle fermé (repère indirect : conversion des « grosses occasions » d'Opta, pas une mesure de face-à-face ; définition documentée dans le rapport).
+4. Penalties sur face-à-face (cible 5 à 10 %).
+5. Passes (retrait, latérale, en avant), chacune non nulle.
+6. Feintes tentées et réussies.
+7. **Corrélation attributs** : One on Ones et Positioning hauts → plus d'arrêts ; Finishing et Composure hauts → plus de buts.
+8. Géométrie : angle de but laissé au tireur à la frappe ou au geste, écart du gardien à la bissectrice et à la profondeur visée, distance d'engagement, gardien dépassé de près sans geste (doit être nul).
+
+**Lob (option A, tranchée par le propriétaire le 09/12/2026)** : le `L100d` vient après la calibration. Le `L106` mesure donc **sans lob** : les métriques 2 (distribution des issues) et 3 (conversion) sont **incomplètes** et notées comme telles dans le rapport ; elles sont **remesurées après le `L100d`**, par la mesure propre du `L100d` (même script, mêmes 8 métriques).
+
+**Constantes** : celles du `L100a1`, `L100a2`, `L100b` et `L100c` sont figées dans leurs tickets **avant le `L106`** (pas seulement avant le code de chaque lot), pour que le `L106` sache ce qu'il mesure.
+
+**Critère de refus :** distribution {80 % arrêt, 20 % but} ou {100 % but} : le lot mesuré est refusé.
+
+**Blocked by :** `L100a1`, `L100a2`, `L100b`, `L100c`, `L101`, `L33` (livré), `L37b`, `L65`. Pas le `L68` ni le `L100d` (après la calibration, remesure à part).
+
+**Status:** à faire
+
+## Estimation
+
+| Poste | Durée |
+|---|---|
+| Analyse | 20 min |
+| Développement | 1 h 00 |
+| Tests | 20 min |
+| Intégration et vérifications | 20 min |
+| **Total** | **2 h 00** |
+
+Confiance : moyenne. Temps machine à part : séries de 100 matchs avant/après.
+
+## Acceptance criteria
+
+- [ ] Les 8 métriques rapportées (100 matchs, PC, avant/après), repères sourcés et définition de la conversion documentée
+- [ ] Critère de refus appliqué
+- [ ] Cas extrêmes listés avec minute et joueurs
+
+## Comments
+

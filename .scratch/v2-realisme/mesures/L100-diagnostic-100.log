@@ -1,0 +1,81 @@
+﻿matchs : 100
+face-à-face par match : 51.47
+issue : tir : but (part) : 0.0719
+issue : tir : sans but (part) : 0.3402
+issue : ballon pris par le gardien (part) : 0.0017
+issue : ballon pris par un défenseur (part) : 0.0738
+issue : passe (part) : 0.4881
+issue : faute du gardien (part) : 0.0006
+issue : faute d'un défenseur (part) : 0.0223
+issue : autre (part) : 0.0014
+tirs en face-à-face par match : 21.21
+buts en face-à-face par match : 3.7
+réussite des face-à-face (buts / épisodes) : 0.0719
+réussite des tirs en face-à-face (buts / tirs) : 0.1744
+gardien dépassé (part des épisodes) : 0.0696
+gardien dépassé par match : 3.58
+gardien dépassé de près, moins de 3 m (part des dépassements) : 0.7263
+gardien dépassé sans geste contre lui (part des dépassements) : 1.0
+gardien dépassé de près sans geste, par match : 2.6
+gardien dépassé : issue : tir : but (part) : 0.1983
+gardien dépassé : issue : tir : sans but (part) : 0.3352
+gardien dépassé : issue : ballon pris par le gardien (part) : 0.0056
+gardien dépassé : issue : ballon pris par un défenseur (part) : 0.0615
+gardien dépassé : issue : passe (part) : 0.3687
+gardien dépassé : issue : faute du gardien (part) : 0.0084
+gardien dépassé : issue : faute d'un défenseur (part) : 0.0223
+gardien dépassé : issue : autre (part) : 0.0
+porteur passé à portée de tacle du gardien (part des épisodes) : 0.0752
+porteur à portée du gardien : issue : tir : but (part) : 0.2093
+porteur à portée du gardien : issue : tir : sans but (part) : 0.4212
+porteur à portée du gardien : issue : ballon pris par le gardien (part) : 0.0233
+porteur à portée du gardien : issue : ballon pris par un défenseur (part) : 0.062
+porteur à portée du gardien : issue : passe (part) : 0.261
+porteur à portée du gardien : issue : faute du gardien (part) : 0.0078
+porteur à portée du gardien : issue : faute d'un défenseur (part) : 0.0155
+porteur à portée du gardien : issue : autre (part) : 0.0
+gardien à portée de tacle d'un porteur : tirages par match : 54.76
+gardien : tacles tentés par match : 0.04
+gardien : tacles gagné par match : 0.0
+gardien : tacles raté par match : 0.01
+gardien : tacles faute par match : 0.03
+tacles du gardien sur un porteur en face-à-face, par match : 0.04
+gestes du porteur pendant les face-à-face, par match : 3.17
+gestes du porteur contre le gardien, par match : 0.0
+départ : distance au but (m), moyenne : 21.1894
+départ : distance au but (m), médiane : 23.5419
+départ : distance au gardien (m), moyenne : 15.1905
+départ : distance au gardien (m), médiane : 17.0168
+gardien dépassé : écart au gardien (m), moyenne : 2.6431
+gardien dépassé : écart au gardien (m), médiane : 1.5657
+plus petite distance au gardien (m), moyenne : 11.5814
+plus petite distance au gardien (m), médiane : 12.5307
+tir : distance au but (m), moyenne : 14.3508
+tir : distance au but (m), médiane : 15.1786
+tir : distance au gardien (m), moyenne : 9.7337
+tir : distance au gardien (m), médiane : 10.464
+départ, distance au but : moins de 6 m (part) : 0.02
+tirs à moins de 6 m (part des tirs) : 0.1
+tirs à moins de 6 m : réussite : 0.3302
+départ, distance au but : 6 à 11 m (part) : 0.0326
+tirs à 6 à 11 m (part des tirs) : 0.1254
+tirs à 6 à 11 m : réussite : 0.2368
+départ, distance au but : 11 à 16,5 m (part) : 0.1094
+tirs à 11 à 16,5 m (part des tirs) : 0.3918
+tirs à 11 à 16,5 m : réussite : 0.1901
+départ, distance au but : 16,5 m et plus (part) : 0.838
+tirs à 16,5 m et plus (part des tirs) : 0.3828
+tirs à 16,5 m et plus : réussite : 0.0973
+faute, détail : avantage (par match) : 1.18
+tir, issue détaillée : arrêt (par match) : 4.71
+tir, issue détaillée : but (par match) : 3.7
+tir, issue détaillée : contre (par match) : 3.87
+tir, issue détaillée : contrôle raté (par match) : 0.03
+tir, issue détaillée : crochet (par match) : 0.01
+tir, issue détaillée : duel d'épaule (par match) : 0.13
+tir, issue détaillée : en vol (par match) : 0.06
+tir, issue détaillée : passe (par match) : 0.54
+tir, issue détaillée : perte (par match) : 0.01
+tir, issue détaillée : remise (par match) : 8.14
+tir, issue détaillée : touche longue (par match) : 0.01
+durée machine : 16.5 min
