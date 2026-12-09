@@ -55,3 +55,4 @@ Confiance : faible (la cause n'est pas connue avant le diagnostic ; si plusieurs
 
 ## Comments
 
+**09/12/2026, chiffres du diagnostic `L110` (100 matchs, PC) :** après une récupération adverse dans le jeu, joueurs de champ derrière le ballon 6,14 à la récupération, 5,87 à + 5 s, 6,03 à + 10 s (sur `main` avant le `L108a` : 6,22, 5,98, 6,10 ; baisse à + 5 s significative mais faible). Dans les contres qui finissent en but, la moitié des défenseurs derrière le ballon au tir sont à plus de 15 m de leur place de formation. Voir le `L105` pour la bascule.

@@ -44,3 +44,4 @@ Confiance : moyenne. Temps machine à part : série avant/après de 100 matchs, 
 
 ## Comments
 
+**09/12/2026, chiffres du diagnostic `L110` (100 matchs, PC, état `ebb79b9`) :** dans les contres (récupération à 40 m ou plus du but, 0,62 but par match), 5,3 défenseurs de champ sont derrière le ballon à la récupération, 2,3 à + 5 s, 0,9 au tir. Au tir, les défenseurs devant le ballon tiennent surtout le rôle `replacement` (60 %) plutôt que `repli` (15 %) ; à + 1 s, ils se replacent (24 %) plus qu'ils ne repassent derrière le ballon (18 %), à une allure de 0,69. Ce sont eux que la bascule à la perte doit faire repasser derrière le ballon. Relevés : `mesures/L110-actuel-100.json`, `mesures/L110-comparaison.log`.
