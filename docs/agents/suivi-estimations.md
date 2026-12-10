@@ -55,6 +55,25 @@ Cas courts : `L118` sans correction 3 h 25 (devenu `L118a`, roadmap « portes »
 - **Coupe proposée** : `L118b` après la porte A (− 4 h 55 sur la chaîne : 35 h 35 conditionnels compris) ; il serait mesuré contre la porte A à sa propre clôture.
 - Repère : le `L116` a pris 1 h 40 pour 3 h 40 (− 55 %) ; un seul point, la règle n'est pas révisée.
 
+**Arbitrages du propriétaire (10/12/2026, après la revue de la roadmap)** : porte C (`L123`) retirée et fondue dans la porte D ; porte B avec `L26` et `L77` ; **clôture allégée à 40 min** pour les tickets de mesure seule (`L118a`, `L119b`, porte A du `L121`, `L122`, `L124`), jamais avec code moteur ; `L118b` après la porte A.
+
+| Ticket | Travail | Clôtures | Estimation |
+|---|---|---|---|
+| `L117` | 2 h 55 | 1 complète | 4 h 15 |
+| `L118a` | 2 h 05 | 1 allégée | 2 h 45 |
+| `L119` | 4 h 10 | 2 complètes | 6 h 50 |
+| `L120` (conditionnel) | 1 h 50 (45 min) | 1 complète | 3 h 10 (2 h 05) |
+| `L119b` | 30 min (50 avec le script d'appariement) | 1 allégée | 1 h 10 (1 h 30) |
+| `L105` | 2 h 20 | 1 complète | 3 h 40 |
+| `L121` (outillage + porte A) | 3 h 55 | 1 complète + 1 allégée | 5 h 55 |
+| **Jusqu'à la porte A** | | | **27 h 45** |
+| `L118b` (conditionnel, après la porte A) | 3 h 35 | 1 complète | 4 h 55 |
+| `L122` | 30 min | 1 allégée | 1 h 10 |
+| `L124` | 60 min | 1 allégée | 1 h 40 |
+| **Total `L117` à `L124`** | **22 h 50** | **12 (7 complètes, 5 allégées)** | **35 h 30** |
+
+Tous conditionnels déclenchés : **35 h 30** (accepté par le propriétaire à 35 h 35) ; sans eux : 29 h 30 ; pire cas (seconde version aux `L117` et `L105`) : 38 h 30 ; + 20 min si le script d'appariement du `L119b` manque. Table : 399 h 50 → **394 h 50**.
+
 ## Format d'une ligne
 
 - Durées en minutes de **travail effectif** ; le temps machine (suite complète, séries de matchs) n'y entre pas.

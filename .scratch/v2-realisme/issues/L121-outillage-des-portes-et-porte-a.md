@@ -12,13 +12,13 @@
 
 **Règle :** une métrique est rouge si l'écart est significatif **et** hors de sa bande ; une alerte seule est rejouée sur les graines 100 à 199, puis le propriétaire tranche. Aucun lot du thème suivant ne démarre sans porte verte.
 
-**Blocked by :** `L105`, `L115a`. **Bloque :** lots du thème B (duels et technique), `L122` (porte B), qui réutilise cet outillage.
+**Blocked by :** `L105`, `L115a`. **Bloque :** lots du thème B (duels et technique), `L122` (porte B), qui réutilise cet outillage ; `L118b`, s'il est créé (décision du propriétaire du 10/12/2026 : la porte A mesure les changements de rôle, `L118b` se mesure contre elle).
 
 **Status:** à faire
 
 ## Estimation
 
-**Roadmap « portes » (10/12/2026)** : **6 h 35** = 6 h 15 ci-dessous + 20 min de travail pour les mesures reprises du `L107` (dimensions du bloc, corrélation latérale, dispersion de la bascule), dans l'outillage.
+**Roadmap « portes » (10/12/2026)** : **5 h 55** = outillage 4 h 00 (3 h 40 de la réestimation ci-dessous, plus 20 min de travail pour les mesures reprises du `L107`, dans l'outillage) + porte A 1 h 55 (travail 1 h 15 + **clôture allégée 40 min**, mesure seule, décision du propriétaire du 10/12/2026 ; l'outillage garde sa clôture complète).
 
 **Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **6 h 15**, en deux tickets (`L121a` outillage, `L121b` porte A), chacun avec sa clôture : outillage **3 h 40** = travail 2 h 20 (`docs/agents/portes.md` 30 min, script du tableau de porte 50, tests 30, lecture conjointe des critères déclarés 20, mise à jour de `CLAUDE.md` 10 ; l'intégration est dans la clôture) + clôture 80 ; porte A **2 h 35** = travail 1 h 15 (lecture 30 min, rejeu éventuel sur les graines 100 à 199 30, rapport 15) + clôture 80. Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
 

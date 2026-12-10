@@ -11,7 +11,9 @@
 
 **Déclenchement de `L118b`** : le va-et-vient fait **au moins 25 %** des changements de rôle de la sous-cause dominante. Sinon : `L118b` n'est pas créé, ce ticket clôt S1.
 
-**Blocked by :** `L117`. **Bloque :** `L119` (et `L118b`, s'il est créé).
+**Blocked by :** `L117`. **Bloque :** `L119` ; `L118b`, s'il est créé.
+
+**Place de `L118b` (décision du propriétaire du 10/12/2026)** : **après la porte A** (`L121`), aux deux conditions remplies par la chaîne : `L118a` livré avant, et la porte A mesure les changements de rôle (tronc commun du `L121`). Si l'une des deux tombe, `L118b` reste avant la porte A. Après elle, il se mesure contre la porte A à sa propre clôture.
 
 **Recalage après le `L116` (point 0 de la roadmap, 10/12/2026)** : le `L116` n'absorbe **rien** des changements de rôle (15 614 → 15 554 par match, − 0,4 % ; causes « ballon : tenu » 4,47 → 4,45 et « ballon : passe » 3,76 → 3,72 par minute, sonde 100 matchs, PC). Hypothèse inchangée ; base de mesure = `.scratch/v2-realisme/mesures/L116-apres-sonde-analyse.log` (15,29 changements de rôle par joueur et par minute).
 
@@ -19,7 +21,7 @@
 
 ## Estimation
 
-**Roadmap « portes » (10/12/2026)** : `L118a` seul = **3 h 25** (travail 2 h 05 : sonde 30 min, lecture de code et découpage des trois sous-causes 45, rapport chiffré et coût de `L118b` 50 ; + clôture 80). `L118b`, s'il est déclenché : **4 h 55** (détail ci-dessous), ticket à créer.
+**Roadmap « portes » (10/12/2026)** : `L118a` seul = **2 h 45** (travail 2 h 05 : sonde 30 min, lecture de code et découpage des trois sous-causes 45, rapport chiffré et coût de `L118b` 50 ; + **clôture allégée 40 min**, ticket de mesure seule, décision du propriétaire du 10/12/2026 ; 3 h 25 avec une clôture complète). `L118b`, s'il est déclenché : **4 h 55** (détail ci-dessous), ticket à créer.
 
 **Réestimation avant la chaîne (10/12/2026, décision du propriétaire)**, pour mémoire : **8 h 20**, en deux tickets à la création de la correction (`L118a`, `L118b`), chacun avec sa clôture : diagnostic **3 h 25** = travail 2 h 05 (sonde 30 min, lecture de code 45, rapport 50) + clôture 80 ; correction **4 h 55** = travail 3 h 35 (modèle 30 min, développement 60, tests 35, mesures et lecture 50, seconde version probable comme au `L113` 40) + clôture 80. Sans correction : 3 h 25. Correction au-delà de 4 h, examinée pour découpage : non, un seul mécanisme (engagement des rôles au changement de porteur), seconde version comprise ; à revoir si elle dépasse 300 lignes de code moteur. Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
 

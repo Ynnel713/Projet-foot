@@ -6,7 +6,7 @@
 
 **Blocked by :** `L122` (porte B verte) ; lots du thème C : `L49`, `L50`. **Bloque :** `L124` (porte D).
 
-**Status:** à faire
+**Status:** retiré (10/12/2026, décision du propriétaire, avis de l'expert) : fondu dans la porte D (`L124`), qui reprend les métriques du thème C ; la clôture du `L50` lit en plus le tronc commun contre l'instantané de la porte A. Raison : une porte placée juste après le `L50` referait sa mesure de clôture (`12g`, `27c`).
 
 ## Estimation
 

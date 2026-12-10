@@ -20,13 +20,13 @@
 
 **Règle d'arrêt :** une métrique rouge : **arrêt**, le `L105` ne démarre pas ; retour au propriétaire avec le ticket P qui en est la cause probable. Vert : le `L105` démarre.
 
-**Blocked by :** `L119` (et `L120`, `L118b` s'ils sont déclenchés). **Bloque :** `L105`.
+**Blocked by :** `L119` (et `L120` s'il est déclenché ; `L118b` passe après la porte A, décision du propriétaire du 10/12/2026). **Bloque :** `L105`.
 
 **Status:** à faire
 
 ## Estimation
 
-**30 min de travail** (critères déclarés et base lus 10 min, lecture des deux sorties 15, rapport 5 ; + 20 min si le script d'appariement de la sonde n'existe pas encore, soit 2 h 10 ; la série elle-même est du temps machine, environ 40 min pour sonde et banc) + **1 clôture 80 min** = **1 h 50**. Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min). Alternative proposée au propriétaire : clore ce smoke test avec la clôture de l'étape correction du `L119` (même série « après »), possible seulement si le `L120` n'est pas déclenché : 30 min, sans clôture propre. Confiance : élevée.
+**30 min de travail** (critères déclarés et base lus 10 min, lecture des deux sorties 15, rapport 5 ; + 20 min si le script d'appariement de la sonde n'existe pas encore, soit 1 h 30 ; la série elle-même est du temps machine, environ 40 min pour sonde et banc) + **1 clôture allégée 40 min** (ticket de mesure seule, décision du propriétaire du 10/12/2026) = **1 h 10** (1 h 30 avec le script d'appariement). Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min). Alternative proposée au propriétaire : clore ce smoke test avec la clôture de l'étape correction du `L119` (même série « après »), possible seulement si le `L120` n'est pas déclenché : 30 min, sans clôture propre. Confiance : élevée.
 
 ## Acceptance criteria
 

@@ -35,6 +35,7 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 - [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
 - [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
 - [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
+- [ ] **Tronc commun relu contre la porte A** (décision du propriétaire du 10/12/2026, contrepartie du retrait de la porte C, `L123`) : à la clôture, les métriques du tronc commun du `L121` sont lues contre l'instantané de la porte A, en plus de la série « avant » du lot ; une métrique rouge : retour au propriétaire
 - [ ] Suite complète passée, compte comparé à l'attendu
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 

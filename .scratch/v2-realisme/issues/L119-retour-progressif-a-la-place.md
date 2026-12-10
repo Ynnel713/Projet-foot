@@ -8,7 +8,7 @@
 
 **Ressemblance :** `L98c`, version 2 (le point tenu converti seul en glissement continu : changements de sens latéral + 5,8 %, au-delà de la borne) ; ici la conversion se fait avec la réécriture de la tolérance.
 
-**Blocked by :** `L118a` (et `L118b`, s'il est créé). **Bloque :** `L120`, `L119b` (smoke test des P-fixes), puis `L105`.
+**Blocked by :** `L118a` (`L118b`, s'il est créé, passe après la porte A, décision du propriétaire du 10/12/2026). **Bloque :** `L120`, `L119b` (smoke test des P-fixes), puis `L105`.
 
 **Recalage après le `L116` (point 0 de la roadmap, 10/12/2026, sonde 100 matchs, PC)** : le `L116` absorbe la part « tirage de l'erreur de Positioning » des sauts de place (5,07 → 0,50 par minute ; sauts de cible de plus de 1 m en défense, toutes causes, environ 29,8 → 25,8 par minute, − 13 %) et une partie des arrêts (défense, replacement : 9,88 → **8,57** par minute, − 13 % ; possession, tenir sa place : 10,88 → **10,86**, inchangé). **Base recalée** : défense replacement 8,57, possession tenir 10,86 ; l'objectif « − 30 % » se lit sur cette base (au plus 6,0 et 7,6). **Nouveau** : « tenir sa place → se replacer » 3,66 → **3,94** par minute (+ 8 %) et arrêts « arrivé à sa cible » 2,83 → 1,90 (A2 de l'expert du `L116`) : une place qui glisse sort plus souvent de la tolérance de Teamwork ; c'est le mécanisme de ce ticket (loi de retour selon l'écart au lieu du seuil), à suivre dans ses critères. La hauteur de ligne devient la première cause de saut de place (6,87 par minute, 26,6 % des sauts au lieu de 23,1 %), ce qui concerne le `L120`.
 
