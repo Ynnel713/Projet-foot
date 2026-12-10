@@ -6,6 +6,8 @@
 
 **What to build :** même amplitude, même attribut, même temps de corrélation (les 5 s existantes) ; l'erreur passe en continu d'un tirage au suivant (interpolation entre tirages successifs, ou dérive bornée), sans constante nouvelle. Modèle proposé au propriétaire avant le code.
 
+**Effet attendu chiffré (honnête, correctif local) :** le saut de cible dû au retirage de l'erreur disparaît (5,1 → moins de 1 par minute) et les sprints de replacement qu'il provoque baissent. Les **changements de rôle ne baissent pas nécessairement** : leur cause dominante est le rangement des rôles par porteur (S1, `L118`), que ce ticket ne touche pas. Une baisse éventuelle sera rapportée, pas visée ; une hausse au-delà de la bande de garde déclenche le critère d'arrêt.
+
 **Attributs :** Positioning (seul). `LEAVE_REDRAW_S` : garder son rythme de 5 s, découplé de l'erreur (à confirmer au modèle).
 
 **Blocked by :** `L115a` (comparateur). **Bloque :** `L117`.
@@ -23,6 +25,8 @@
 | Intégration | 20 min |
 | **Total** | **2 h 30** |
 
+**Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **3 h 40** = travail 2 h 20 (analyse et modèle 30 min, développement 30, tests 30, mesures et lecture 50) + 1 clôture 80 min. Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
+
 Confiance : moyenne. Temps machine à part : sonde `L112b` et banc avant/après (environ 30 min par état, PC), suite complète.
 
 ## Acceptance criteria
@@ -32,6 +36,7 @@ Confiance : moyenne. Temps machine à part : sonde `L112b` et banc avant/après 
 - [ ] Sauts de cible dus au tirage : 5,1 → moins de 1 par minute (sonde `L112b`, 100 matchs, PC)
 - [ ] Défense, replacement, cible ≥ 10 m/s : en baisse (36,0 par minute avant) ; écart moyen cible-place inchangé à ± 0,2 m ; écart cible-place selon Positioning rapporté (lectures de ligne et de profondeur, `L115` § 1.4)
 - [ ] Couverture et compensation : précision du placement dans le bruit
+- [ ] Changements de rôle : rapportés (sonde `L112b`), sans cible ; pas de hausse au-delà de la bande de garde (± 5 %)
 - [ ] Aucune constante nouvelle ; tests de scène ; déterminisme ; suite complète
 
 ## Comments

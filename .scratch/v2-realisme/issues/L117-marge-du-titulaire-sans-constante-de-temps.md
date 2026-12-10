@@ -24,6 +24,8 @@ Hors périmètre : le changement de porteur (`L118`).
 | Intégration | 20 min |
 | **Total** | **2 h 45** |
 
+**Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **4 h 15** = travail 2 h 55 (analyse des 7 lectures et choix A/B soumis au propriétaire 45 min, développement 45, tests 35, mesures et lecture 50) + 1 clôture 80 min. Au-delà de 4 h, examiné pour découpage : non, un seul mécanisme (une règle pour les 7 lectures). Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
+
 Confiance : moyenne. Temps machine à part : sonde et banc avant/après (environ 30 min par état, PC), suite complète.
 
 ## Acceptance criteria

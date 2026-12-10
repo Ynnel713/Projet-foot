@@ -14,7 +14,9 @@
 
 ## Estimation
 
-Modèle 1 h ; correction 3 h 30. Confiance : faible. Temps machine à part : sonde et banc avant/après, profil Teamwork et Work Rate, suite complète.
+**Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **6 h 50**, en deux tickets (`L119a` modèle, `L119b` correction), chacun avec sa clôture : modèle **1 h 55** = travail 35 min (posé avec celui du `L105`, point à surveiller de l'expert du `L115` ; le modèle du départ est rédigé une fois pour les deux tickets, sa part `L105` est comptée au `L105`) + clôture 80 ; correction **4 h 55** = travail 3 h 35 (développement 60 min, tests 35, mesures et lecture 50, profil Teamwork et Work Rate 30, seconde version probable 40, la version 2 du `L98c` ayant fait monter les oscillations) + clôture 80. Correction au-delà de 4 h, examinée pour découpage : non, un seul mécanisme (retour à la place et point tenu, même référence mobile), seconde version comprise. Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
+
+Estimation initiale : modèle 1 h ; correction 3 h 30. Confiance : faible. Temps machine à part : sonde et banc avant/après, profil Teamwork et Work Rate, suite complète.
 
 ## Acceptance criteria
 
