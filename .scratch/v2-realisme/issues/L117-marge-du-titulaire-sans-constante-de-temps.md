@@ -1,0 +1,37 @@
+# L117: Marge du titulaire sans constante de temps (0,3 s remplacé)
+
+**Origine :** `L115`, condition (b) du GO du propriétaire (10/12/2026) : « la marge 0,3 s lue à 7 endroits (6 défense + 1 chasseur) : remplacer par le principe L113 (marge = glissement pendant le vol) ou par une valeur dérivée d'attribut. Pas de nouvelle constante. Ticket court dédié. »
+
+**Constat :** `HOLD_MARGIN_S` = 0,3 s (`defense.py:154`), lue pour le presseur, la couverture et la zone (`_keep`, `:593`), le central qui couvre (`:687`), la bande du central (`:838`) et la compensation (`:928`) ; `CHASER_HOLD_MARGIN_S` = 0,3 s (`cerveau.py:57`, chasseur de ballon libre, copie). Ajoutées chacune après une revue qui voyait un rôle « changer de main puis revenir » ; ni attribut, ni repère. Le propriétaire a refusé 0,3 s au `L113` (« pas une constante acceptable »).
+
+**What to build :** une seule règle pour les 7 lectures, sans constante nouvelle, choisie sur mesure parmi :
+- **A (recommandée), principe du `L113`** : le titulaire est comparé aux autres sur le point où le rôle lui a été donné (point d'ancrage) tant que ce point glisse ; la marge est le glissement du point lui-même ;
+- **B** : marge = délai de réaction du titulaire (`reaction_delay_s`, Anticipation, 0,4 à 1,0 s).
+Hors périmètre : le changement de porteur (`L118`).
+
+**Blocked by :** `L116`. **Bloque :** `L118`.
+
+**Status:** à faire
+
+## Estimation
+
+| Poste | Durée |
+|---|---|
+| Analyse (7 lectures) et choix A/B | 30 min |
+| Développement | 40 min |
+| Tests de scène | 30 min |
+| Mesures et lecture | 45 min |
+| Intégration | 20 min |
+| **Total** | **2 h 45** |
+
+Confiance : moyenne. Temps machine à part : sonde et banc avant/après (environ 30 min par état, PC), suite complète.
+
+## Acceptance criteria
+
+- **Classification** : systémique dans sa cause (attributions sans mémoire), local dans son code (une règle commune remplace 7 lectures) ; la cause de fond au changement de porteur reste au `L118`.
+- **Critère d'arrêt** : **charge par poste** (course au-dessus de 19,8 km/h, km ; critères déclarés du comparateur) hors de la bande de garde, ou pressing et couverture dégradés : arrêt (la première version du `L113`, à marge plus large, a fait monter la charge de 3 à 4 %).
+- [ ] `HOLD_MARGIN_S` et `CHASER_HOLD_MARGIN_S` retirées ; aucune constante nouvelle
+- [ ] Allers-retours de presseur, couverture et chasseur dans les 2 s : pas en hausse (sonde `L112b`)
+- [ ] Charge, pressing, couverture, ballons libres dans le bruit ; tests de scène ; déterminisme ; suite complète
+
+## Comments

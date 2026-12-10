@@ -15,11 +15,11 @@
 
 **Constantes :** à figer dans ce ticket avant le code, après le diagnostic du `L98` (délai et dispersion mesurés).
 
-**Blocked by :** `L98` (ordre impératif), `L70` (fatigue).
+**Blocked by :** `L98` (ordre impératif) ; `L119` (modèle de retour posé avec celui-ci) et `L120`, ordre du `L115` ; `L120` est conditionnel : s'il n'est pas lancé (sauts de ligne invisibles après `L119`), cette dépendance tombe. **`L70` (fatigue) n'est plus prérequis** (décision du propriétaire du 10/12/2026, « L105 AVANT la Porte A », dépendance résolue au `L115`) : le délai de bascule passe seulement par `anticipation.reaction_delay_s`, sans terme de fatigue propre ; `L70` y ajoutera la fatigue en un seul point, et la porte C+D relira la bascule.
 
 **Lien :** `L02`, `L03` (livrés), `L107` (validation).
 
-**Bloque :** `L107`.
+**Bloque :** `L107`, `L121` (porte A, qui ferme le cœur collectif, bascule comprise).
 
 **Status:** à faire
 
@@ -37,6 +37,10 @@ Confiance : moyenne. Temps machine à part : série avant/après de 100 matchs, 
 
 ## Acceptance criteria
 
+- **Classification** : systémique (signal de bascule commun à toute l'équipe) ; modèle posé avec celui du `L119`.
+- **Critère d'arrêt** : à écrire au lancement, avant le code ; sans lui, le ticket ne démarre pas (contrat du `L115`).
+- [ ] Vérifier l'absence de double lecture de Work Rate avec `L113` (décision du propriétaire du 10/12/2026) : le suiveur gardé par le `L113` court à `follow_intensity`, plancher `_REPLACE_INTENSITY` (Work Rate, allure) ; et avec `L108b` (`_URGENCY_MARGIN_S`, Work Rate, moment du départ) : un seul calcul du moment du départ
+- [ ] Délai de bascule calculé seulement par `anticipation.reaction_delay_s` (plus la répartition de Work Rate fixée au `L119`), sans terme de fatigue propre (condition de la levée de `L70`, `L115`)
 - [ ] Constantes figées dans le ticket avant le code
 - [ ] Scène : perte au milieu : tous les joueurs de champ changent de cible dans la fenêtre de leur délai, sans joueur resté dans son rôle offensif
 - [ ] En match (100 matchs, PC, avant/après) : dispersion du délai de bascule en baisse (seuil posé après le `L98`) ; dimensions du bloc inchangées ; buts dans le bruit ou écart expliqué

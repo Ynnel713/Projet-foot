@@ -31,6 +31,12 @@ Poste de développement : le PC Windows du propriétaire (voir « Poste de déve
 - Imports entre modules par leur API publique uniquement (ticket 19).
 - Fins de ligne : garder celles du fichier modifié.
 
+## Méthode (décision du 10/12/2026, ticket `v2-realisme/L115`)
+- **Diagnostic avant tout correctif systémique.** Est systémique un défaut dont le symptôme vient de plusieurs couches ou réapparaît ailleurs après une correction. Son ticket commence par un diagnostic sans code moteur ; un correctif local qui le masque (rustine : marge, exception, constante sans attribut ni repère) demande une décision du propriétaire.
+- **Règle d'or : avant `L80`, on mesure des comportements, pas des volumes.** Buts, tirs, centres, corners et distances parcourues ne sont la cible d'aucun ticket avant `L80` à `L82` ; une garde de non-dégradation sur eux reste permise. Elle se lit en bande (par exemple ± 5 %), pas en seuil dur.
+- **Contrat d'acceptation** : tout ticket qui change le moteur porte, dans ses critères, deux lignes : classification (local / systémique) et critère d'arrêt. Tout ticket retiré ou correctif annulé ajoute une ligne aux leçons de `docs/agents/revision-feuille-de-route.md` (section 9).
+- **Portes** : `docs/agents/portes.md` (métriques et seuils figés, graines 0 à 99 ; une alerte est rejouée sur les graines 100 à 199, puis le propriétaire tranche). Aucun lot du thème suivant ne démarre sans porte verte ; chaque ticket du thème lit au moins les métriques de sa porte. Comparaisons : `bench_series --comparer` avec `--criteres` (indicateurs déclarés avant la série, testés seuls ; les autres passent le contrôle des fausses découvertes, `L115a`).
+
 ## Poste de développement (décision du 01/12/2026)
 - **Développement en local, sur le PC Windows du propriétaire** (`C:\simulafoot`, 20 processeurs logiques), et plus en session cloud. Détails du poste : `docs/agents/poste-pc.md`. L'environnement cloud `projet-foot` (Linux, PowerShell 7) reste décrit pour mémoire.
 - **Empreintes et références établies sous Linux** : à graine égale, un match n'est pas identique au bit près entre Linux et Windows (les moyennes concordent, vérification du 30/11/2026). Les empreintes de déterminisme et les valeurs exactes citées avant le 01/12/2026 (tickets, tests, comptes) viennent du cloud : ne pas les comparer à celles du PC. Désormais : déterminisme = deux exécutions sur le PC, mêmes empreintes ; toute nouvelle référence est mesurée sur le PC et citée avec la machine (« PC » ou « cloud »). Comparaison avant/après : les deux séries sur la même machine.

@@ -228,6 +228,19 @@ L'expert a rejeté le premier passage (anomalie A1) : les liens des lots venaien
 - **Ordre** : un seul lien vers un lot de numéro plus grand, `L06` (validation de l'occupation, `09h`) qui attend `L23` (plafond d'engagement, `28b`). Le document des tickets restants le place dans la bonne vague.
 - **Lots lourds** (réserve A2) : marque ⚠ au-delà de 4 h, le seuil de `CLAUDE.md`, au lieu de 4 h 30 (19 lots).
 
+## 9. Leçons des échecs (journal, ticket `v2-realisme/L115`)
+
+Une ligne par ticket retiré ou correctif annulé, ajoutée au moment de l'échec (règle de `CLAUDE.md`, section « Méthode »).
+
+| Échec | Leçon |
+|---|---|
+| `52b` | le symptôme (buts) venait d'une autre couche (pertes dans son propre tiers) : diagnostic avant recalage |
+| `10m1` | recul de ligne à la perte, dégradé quatre fois sur quatre : une exception de bascule ne remplace pas la bascule (`L105`) |
+| `L108c` | réduire l'allure ne réduit pas un mouvement incessant : la cause était la décision de bouger (`L112`) |
+| `L111` | corriger le prix d'une seule option déplace le risque vers l'option voisine, plus mal payée (relances longues) |
+| `L98c` | effet noyé : le défaut venait de l'empilement des couches ; inventaire avant correctif |
+| `L113` (1re version) | marge trop large : charge en hausse ; une constante de temps sans attribut ni repère est refusée |
+
 ## Annexe : inventaire des tickets ouverts
 
 214 tickets. Priorité et estimation telles qu'écrites dans le ticket (vide : non renseignée). Mécanismes : fichiers ou fonctions du moteur cités dans le ticket (extraction automatique, indicative). Dépendances : texte des lignes « Blocked by » et « Bloque », abrégé.

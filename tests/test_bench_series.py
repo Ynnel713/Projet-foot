@@ -70,3 +70,48 @@ def test_every_indicator_of_any_match_gets_per_match_values() -> None:
     assert per_match["km par joueur de champ, par poste : MOC"] == [11.0, None, None]
     ci = bs.confidence({"par match": per_match})
     assert ci["tirs, origine : centre (part)"]["n"] == 3 and ci["km par joueur de champ, par poste : MOC"]["n"] == 1
+
+
+def _series(values: dict[str, list]) -> dict:
+    return {"matchs": list(range(len(next(iter(values.values()))))), "par match": values}
+
+
+def test_screen_does_not_test_small_samples_and_counts_exact_duplicates_once() -> None:
+    before = _series({"a": [1.0] * 20, "b": [1.0] * 20, "rare": [1.0] + [None] * 19})
+    after = _series({"a": [2.0] * 20, "b": [2.0] * 20, "rare": [5.0] + [None] * 19})
+    status = bs.screen(bs.compare(before, after), before, after)
+    assert status["rare"]["statut"] == bs.NON_TESTE  # n = 1, écart-type nul : plus « significatif »
+    assert status["a"]["statut"] == bs.SIGNIFICATIF  # + 1 à chaque match
+    assert status["b"] == {"statut": bs.DOUBLON, "doublon de": "a", "p": None}
+
+
+def test_screen_keeps_only_differences_that_survive_the_false_discovery_control() -> None:
+    noise = [((i * 37) % 11 - 5) / 5.0 for i in range(100)]  # écarts centrés, déterministes
+    before = {f"bruit {k:02d}": [0.0] * 100 for k in range(40)}
+    after = {f"bruit {k:02d}": [noise[(i + 3 * k) % 100] + (0.14 if k == 0 else 0.0) for i in range(100)]
+             for k in range(40)}
+    before["effet"], after["effet"] = [0.0] * 100, [1.0 + v for v in noise]
+    status = bs.screen(bs.compare(_series(before), _series(after)), _series(before), _series(after))
+    assert status["effet"]["statut"] == bs.SIGNIFICATIF
+    assert status["bruit 00"]["statut"] == bs.BRUT  # hors de 0 à 95 %, mais pas après Benjamini-Hochberg sur 41 tests
+    assert all(status[f"bruit {k:02d}"]["statut"] == bs.NON_SIGNIFICATIF for k in range(1, 40))
+
+
+def test_p_value_matches_the_95_percent_interval() -> None:
+    s = bs.summary([1.96 / 10.0 * v for v in [1.0, -1.0] * 50])  # moyenne nulle
+    assert bs.p_value(s) == 1.0
+    edge = {"n": 100, "moyenne": 1.96, "écart-type": 10.0}  # z = 1,96 : p = 5 %
+    assert math.isclose(bs.p_value(edge), 0.05, rel_tol=1e-3)
+    assert bs.p_value({"n": 50, "moyenne": 0.3, "écart-type": 0.0}) == 0.0
+
+def test_declared_criteria_are_tested_alone_outside_the_false_discovery_control() -> None:
+    noise = [((i * 37) % 11 - 5) / 5.0 for i in range(100)]
+    before = {f"bruit {k:02d}": [0.0] * 100 for k in range(40)}
+    after = {f"bruit {k:02d}": [noise[(i + 3 * k) % 100] for i in range(100)] for k in range(40)}
+    before["charge : AD"], after["charge : AD"] = [0.0] * 100, [0.14 + v for v in noise]  # comme « bruit 00 » ci-dessus
+    b, a = _series(before), _series(after)
+    diffs = bs.compare(b, a)
+    assert bs.screen(diffs, b, a)["charge : AD"]["statut"] == bs.BRUT  # noyé parmi 41 tests
+    declared = bs.screen(diffs, b, a, declared=["charge"])
+    assert declared["charge : AD"] == {"statut": bs.SIGNIFICATIF, "p": declared["charge : AD"]["p"], "déclaré": True}
+    assert all(declared[f"bruit {k:02d}"]["statut"] == bs.NON_SIGNIFICATIF for k in range(40))
