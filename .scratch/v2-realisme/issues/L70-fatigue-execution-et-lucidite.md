@@ -31,6 +31,7 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 - [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
 - [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
+- [ ] Bascule du `L105` relue (`L70` n'en est plus prérequis, décision du 10/12/2026, `L115`) : dispersion du délai de bascule par tranche de 15 min, avant/après `20b` ; la fatigue n'entre que par `anticipation.reaction_delay_s`
 - [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
 - [ ] Suite complète passée, compte comparé à l'attendu
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
