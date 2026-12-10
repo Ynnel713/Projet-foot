@@ -6,7 +6,9 @@
 
 **What to build :** d'abord une mesure après `L119` (sauts de ligne de plus de 0,5 m en un pas, et leur effet visible : retournements des défenseurs). Si le défaut reste visible : terme de pression gardé pendant la passe (porteur précédent, comme `pass_anchor` du `L113`) ; plafond qui suit la perception avec le retard de ligne déjà dérivé de Teamwork (`L114`). Sans constante nouvelle. Sinon : clos sans code.
 
-**Blocked by :** `L119`. **Bloque :** `L105`.
+**Blocked by :** `L119`. **Bloque :** `L119b` (smoke test, s'il est déclenché ; plus de dépendance dure sur `L105` : roadmap « portes » du 10/12/2026, s'il est déclenché il passe avant le `L105`).
+
+**Recalage après le `L116` (point 0 de la roadmap, 10/12/2026)** : sauts de place dus à la hauteur de ligne inchangés en valeur (se replacer 6,88 → 6,87 ; se replier 1,07 → 1,07 par minute), mais leur part monte (23,1 → 26,6 % et 3,6 → 4,2 %) puisque les sauts dus au tirage ont presque disparu : la hauteur de ligne est désormais la première cause de saut de place. La mesure après `L119` reste le déclencheur.
 
 **Status:** à faire
 

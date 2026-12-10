@@ -9,17 +9,17 @@
 1. À la perte ou à la récupération, **tous les joueurs basculent au même moment**, avec un délai de réaction propre : base + f(Work Rate, Anticipation, Decisions).
 2. **Les cibles de repli et de pressing sont celles du bloc** (`bloc.py`, vérifiées par le `L98`) : ce lot ne change que le poids et la priorité des cibles au moment de la bascule ; il ne duplique ni le coulissement ni la compacité.
 
-**Garde-fou (remarque A5 de l'expert, 09/12/2026)** : le signal de bascule est commun, mais le délai de chaque joueur reste réellement dispersé (attributs) ; pas de bascule synchronisée artificielle. Le `L107` mesure cette dispersion.
+**Garde-fou (remarque A5 de l'expert, 09/12/2026)** : le signal de bascule est commun, mais le délai de chaque joueur reste réellement dispersé (attributs) ; pas de bascule synchronisée artificielle. La porte A (`L121`, ex-`L107`) mesure cette dispersion.
 
 **Attributs :** Work Rate, Anticipation, Decisions. Anticipation règle déjà la perception (délai de lecture) : vérifier le double comptage, `docs/CARTE_ATTRIBUTS_V2.md`.
 
 **Constantes :** à figer dans ce ticket avant le code, après le diagnostic du `L98` (délai et dispersion mesurés).
 
-**Blocked by :** `L98` (ordre impératif) ; `L119` (modèle de retour posé avec celui-ci) et `L120`, ordre du `L115` ; `L120` est conditionnel : s'il n'est pas lancé (sauts de ligne invisibles après `L119`), cette dépendance tombe. **`L70` (fatigue) n'est plus prérequis** (décision du propriétaire du 10/12/2026, « L105 AVANT la Porte A », dépendance résolue au `L115`) : le délai de bascule passe seulement par `anticipation.reaction_delay_s`, sans terme de fatigue propre ; `L70` y ajoutera la fatigue en un seul point, et la porte C+D relira la bascule.
+**Blocked by :** `L98` (ordre impératif) ; `L119` (modèle de retour posé avec celui-ci) et `L119b` (smoke test des P-fixes : arrêt si rouge), roadmap « portes » du 10/12/2026. **Note** : si `L120` est déclenché, il passe avant le `L105` (ordre, pas de dépendance dure). **`L70` (fatigue) n'est plus prérequis** (décision du propriétaire du 10/12/2026, « L105 AVANT la Porte A », dépendance résolue au `L115`) : le délai de bascule passe seulement par `anticipation.reaction_delay_s`, sans terme de fatigue propre ; `L70` y ajoutera la fatigue en un seul point, et la porte C+D relira la bascule.
 
-**Lien :** `L02`, `L03` (livrés), `L107` (validation).
+**Lien :** `L02`, `L03` (livrés), `L121` (validation géométrique, ex-`L107`).
 
-**Bloque :** `L107`, `L121` (porte A, qui ferme le cœur collectif, bascule comprise).
+**Bloque :** `L121` (porte A, qui ferme le cœur collectif, bascule comprise ; elle reprend les mesures du `L107`, absorbé le 10/12/2026).
 
 **Status:** à faire
 

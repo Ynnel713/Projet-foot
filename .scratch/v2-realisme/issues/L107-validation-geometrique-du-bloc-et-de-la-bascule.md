@@ -15,7 +15,7 @@ Croisé avec le `L54` : le `L107` mesure la géométrie collective, le `L54` les
 
 **Lien :** `L54`.
 
-**Status:** à faire
+**Status:** absorbé par `L121` (10/12/2026, roadmap « portes », décision du propriétaire) : ticket redondant avec la porte A ; ses quatre mesures (compacité longueur, largeur et écart entre lignes en défense et en possession ; corrélation entre déplacement latéral du ballon et du bloc ; temps de bascule et sa dispersion ; joueurs figés) passent dans le tronc commun et le thème A du `L121`. Non livré, retiré de la table ; 2 h récupérées.
 
 ## Estimation
 
