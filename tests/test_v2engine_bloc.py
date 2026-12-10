@@ -7,11 +7,13 @@ from __future__ import annotations
 import dataclasses
 import math
 import random
+import statistics
 
 from v2engine.ball_state import BallState
 from v2engine.bloc import (
     BLOCK_SHIFT, LINE_HEIGHT_M, LINE_LAG_MAX_S, LINE_MAX_WITH_BALL_M, LINE_MIN_WITH_BALL_M, PRESSURE_STEP_M,
-    GAP_DEF_MID_M, GAP_MID_ATT_M, SHAPE_WITH_BALL, SHAPE_WITHOUT_BALL, Bloc, line_lag_s, positioning_error_m,
+    GAP_DEF_MID_M, GAP_MID_ATT_M, POSITIONING_REDRAW_S, SHAPE_WITH_BALL, SHAPE_WITHOUT_BALL, Bloc, line_lag_s,
+    positioning_error_m,
     teamwork_tolerance_m, with_ball_line,
 )
 from v2engine.cerveau import REPLACEMENT, think
@@ -123,15 +125,40 @@ def test_positioning_and_teamwork_follow_validated_points() -> None:
         assert math.isclose(positioning_error_m(player), error) and math.isclose(teamwork_tolerance_m(player), tolerance)
 
 
-def test_positioning_error_is_redrawn_every_five_seconds_and_bounded() -> None:
+def test_positioning_error_glides_from_one_draw_to_the_next_without_jumping_and_stays_bounded() -> None:
+    # ticket v2-realisme/L116 : tirée toutes les 5 s comme avant, mais elle glisse d'un tirage au suivant au lieu de
+    # sauter ; en un pas de 0,1 s, la cible bouge de π/10 x 0,1 x √(8² + 8²) ≈ 0,36 m au plus (note 11), sous le seuil
+    # de 1 m d'un « saut de cible » ; même borne qu'avant (deux fois l'erreur moyenne, 8 m à la note 11)
     random.seed(1)
     bloc = Bloc.from_players(TEAM)
     player = _p("M0", 32, 16, Positioning=11)
     ref = bloc.reference(player, CENTER_BALL, DEFENSE_PLACEE)
-    first = bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.0)
-    assert bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 4.9) == first
-    assert bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 5.0) != first
-    assert all(bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 5.0 * k).distance_to(ref) <= 8.0 + 1e-9 for k in range(50))
+    errors = [bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.0) - ref]
+    previous, following, drawn_s = bloc.errors["M0"]  # les deux premiers tirages
+    errors += [bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.1 * k) - ref for k in range(1, 51)]
+    assert drawn_s == 0.0 and errors[0].distance_to(previous) < 1e-9  # au tirage, l'erreur est le tirage lui-même
+    assert errors[50].distance_to(following) < 1e-9  # 5 s plus tard, elle a rejoint le tirage suivant
+    assert max(a.distance_to(b) for a, b in zip(errors, errors[1:])) <= math.pi / 10.0 * 0.1 * 8.0 * math.sqrt(2.0) + 1e-9
+    later = [bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.1 * k) - ref for k in range(51, 1000)]
+    assert all(e.length() <= 8.0 + 1e-9 for e in errors + later)
+    assert bloc.errors["M0"][2] == 95.0  # un tirage toutes les 5 s, sans dériver
+    assert POSITIONING_REDRAW_S == 5.0
+
+
+def test_the_glide_keeps_the_size_of_the_error_and_positioning_still_ranks_players() -> None:
+    # le carré moyen de l'erreur reste celui des tirages (4/3 de l'erreur moyenne au carré), à la borne près
+    # (environ 1 % de moins) : le glissement n'affaiblit pas Positioning (ticket v2-realisme/L116)
+    random.seed(3)
+    rms = {}
+    for note in (99, 62, 11):
+        bloc = Bloc.from_players(TEAM)
+        values = [bloc.placement_error(player, t).length() ** 2
+                  for player in (_p(f"X{i}", 30, 30, Positioning=note) for i in range(1000))
+                  for t in (0.0, 1.7, 3.4, 5.1, 6.8)]
+        rms[note] = math.sqrt(statistics.fmean(values))
+        expected = math.sqrt(4.0 / 3.0) * positioning_error_m(_p("X", 30, 30, Positioning=note))
+        assert abs(rms[note] / expected - 1.0) < 0.03
+    assert rms[99] < rms[62] < rms[11]
 
 
 def test_teamwork_decides_whether_he_holds_or_goes_back() -> None:

@@ -11,6 +11,29 @@ Analyse : `.venv\Scripts\python.exe -m scripts.analyse_estimations` sur le PC Wi
 - **Tickets ballon et tirs** (décision du propriétaire du 26/11/2026, après `v2-hauteur-ballon/02a1` + 70 % et `02a2` + 89 %) : + 50 % par défaut sur l'estimation initiale pour les vérifications découvertes en cours de route (re-mesures, histogrammes, points ajoutés en revue), à commencer par `v2-realisme/14a` et `14b`.
 - Limites : 48 durées réelles sur 55 sont estimées après coup, non chronométrées ; à réviser en relançant le script quand le registre aura grossi.
 
+## Réestimations avant lancement
+
+**Chaîne `L116` à `L121` (10/12/2026, avant le `L116`, décision du propriétaire après le + 42 % du `L115`).** Les estimations initiales n'incluaient ni le contrat d'acceptation (critère d'arrêt, modèle soumis au propriétaire, critères déclarés avant la série) ni le coût réel de l'intégration et des clôtures. **Règle unique : travail + 80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel : `L113` 100 min, `L114` 65 min). Un ticket au-delà de 4 h est découpé en deux, chacun avec sa clôture (`L118`, `L119`, `L121`) : 9 clôtures pour la chaîne. Le détail par poste est dans chaque ticket (section « Estimation »). Historique : première version à 55 min par clôture (réserve A1 de l'expert, `projet/L115-suites`, passage 1) ; deuxième version sans décomposition des tickets découpés (refus du contrôle qualité, passage 2) ; troisième version avec la base du `L105` à 2 h 05 au lieu de 2 h 25 et l'intégration du `L121` comptée deux fois (réserve A1 et facultatif A2 de l'expert, passage 3). Travail effectif, temps machine à part (environ 1 h par ticket : sonde et banc avant/après, suite complète) :
+
+| Ticket | Initiale | Travail | Clôtures | Réestimée | Écart |
+|---|---|---|---|---|---|
+| `L116` | 2 h 30 | 2 h 20 | 1 | 3 h 40 | + 47 % |
+| `L117` | 2 h 45 | 2 h 55 | 1 | 4 h 15 | + 55 % |
+| `L118` (diagnostic + correction) | 6 h | 5 h 40 | 2 | 8 h 20 | + 39 % |
+| `L119` (modèle + correction) | 4 h 30 | 4 h 10 | 2 | 6 h 50 | + 52 % |
+| `L120` (conditionnel) | 2 h | 1 h 50 | 1 | 3 h 10 | + 58 % |
+| `L121` (outillage + porte A) | 3 h 15 | 3 h 35 | 2 | 6 h 15 | + 92 % |
+| **Total `L116` à `L121`** | **21 h** | **20 h 30** | **9** | **32 h 30** | **+ 55 %** |
+
+Cas courts : `L118` sans correction 3 h 25 ; `L120` sans correction 2 h 05 (mesure 45 min + clôture).
+
+**Cumul de la chaîne, `L105` compris** (2 h 45 initiales ; même règle : travail 2 h 20, soit les 2 h 05 initiales hors « Intégration et vérifications » (analyse 25 min, développement 60, tests 40) plus 15 min pour le critère d'arrêt à écrire et le modèle du départ posé avec le `L119`, + 1 clôture 80 min = **3 h 40**) :
+
+- **nominal : environ 36 h 10** (32 h 30 + 3 h 40). `L118` et `L119` y comptent déjà une seconde version probable ; `L120` y compte sa correction.
+- **pire cas : environ 40 h 40** : seconde version aux `L116`, `L117` et `L105` (non comptée dans leur réestimation), 1 h 30 chacune (développement 30 min, nouvelle série et lecture 20, nouveau passage de revue 40), soit + 4 h 30.
+
+**Signal (seuil de 40 h)** : nominal **non** (36 h 10) ; pire cas **oui**, de peu (environ 40 h 40). À surveiller : chaque ticket rapporte son réel contre la réestimation ; si le `L116` dépasse encore, le cumul est révisé tout de suite contre les 40 h. Les lignes du tableau ci-dessous gardent l'estimation annoncée au lancement.
+
 ## Format d'une ligne
 
 - Durées en minutes de **travail effectif** ; le temps machine (suite complète, séries de matchs) n'y entre pas.
@@ -334,3 +357,4 @@ Analyse : `.venv\Scripts\python.exe -m scripts.analyse_estimations` sur le PC Wi
 | 10/12/2026 | v2-realisme/L114 | correction moteur (Teamwork : une lecture, retard de ligne dérivé de l'écart toléré) | 165 | 185 | + 12 % | 30/30/30/45/30 (analyse et modèle proposé, développement, tests, mesures et lecture, intégration) | 25/20/25/50/65 (analyse et deux modèles proposés, développement, tests et assertion des bornes, lecture de trois séries, intégration et deux revues) | moyenne | Dans l'estimation ; seconde passe de l'expert et du QC après l'assertion des bornes demandée par le propriétaire ; seconde série à graines différentes (A2) à part |
 | 10/12/2026 | v2-realisme/L115a | outillage (comparateur du banc assaini, ticket zéro du `L115` ; moteur inchangé) | 85 | 100 | + 18 % | 10/30/20/25 (analyse, développement, tests, mesure et intégration) | 10/35/20/35 (analyse, développement et option `--criteres`, tests, trois relectures de séries et intégration) | moyenne | Critère d'arrêt déclenché par le contrôle positif sur le `L113` : critères déclarés ajoutés ; estimation révisée à 105 en cours de ticket |
 | 10/12/2026 | v2-realisme/L115 | méthode (audit des rustines, plan P1 à P4, garde-fous, `CLAUDE.md` ; aucun code moteur) | 180 | 255 | + 42 % | 75/75/30 (analyse, rédaction, arbitrage) | 75/75/30/75 (analyse, rédaction, arbitrage et corrections de l'expert, intégration du GO) | moyenne | Conditions du GO hors périmètre estimé : dépendance `L70` tranchée, point tenu relu dans le code, six tickets rédigés |
+| 10/12/2026 | v2-realisme/L116 | moteur, correctif local (erreur de Positioning qui glisse d'un tirage au suivant, P3 ; métrique de placement effectif dans la sonde) | 220 | 100 | − 55 % | 60/45/35/80 (analyse et modèle, développement, tests et mesures, clôture) | 30/40/15/15 (modèle et clarification, métrique et code, lecture des mesures et rapport, clôture) | moyenne | Test de la chaîne `L116` à `L121` (seuil 3 h 40) tenu ; temps machine à part (sondes 2 × 21 min, banc 20 min, suite 4 min 35) ; un seul passage de revue ; modèle vérifié avant le code |

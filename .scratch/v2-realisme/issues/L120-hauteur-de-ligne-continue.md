@@ -12,7 +12,9 @@
 
 ## Estimation
 
-Mesure 30 min ; correction 1 h 30 si elle a lieu. Confiance : moyenne.
+**Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **3 h 10** au plus, une seule clôture dans les deux cas : mesure 45 min (sonde et lecture) + correction 1 h 05 (développement 30 min, tests 15, mesures et lecture 20) + clôture 80 ; **2 h 05** si le défaut n'est plus visible après le `L119` (mesure 45 + clôture 80, ticket clos sans correction). Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
+
+Estimation initiale : mesure 30 min ; correction 1 h 30 si elle a lieu. Confiance : moyenne.
 
 ## Acceptance criteria
 

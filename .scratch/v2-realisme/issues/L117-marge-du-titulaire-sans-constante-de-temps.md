@@ -24,11 +24,13 @@ Hors périmètre : le changement de porteur (`L118`).
 | Intégration | 20 min |
 | **Total** | **2 h 45** |
 
+**Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **4 h 15** = travail 2 h 55 (analyse des 7 lectures et choix A/B soumis au propriétaire 45 min, développement 45, tests 35, mesures et lecture 50) + 1 clôture 80 min. Au-delà de 4 h, examiné pour découpage : non, un seul mécanisme (une règle pour les 7 lectures). Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
+
 Confiance : moyenne. Temps machine à part : sonde et banc avant/après (environ 30 min par état, PC), suite complète.
 
 ## Acceptance criteria
 
-- **Classification** : systémique dans sa cause (attributions sans mémoire), local dans son code (une règle commune remplace 7 lectures) ; la cause de fond au changement de porteur reste au `L118`.
+- **Classification** : **systémique** (décision du propriétaire du 10/12/2026) : cause systémique (attributions défensives sans mémoire, cause de fond au `L118`), donc attend la porte A, quel que soit le nombre de fichiers touchés (une règle commune remplace 7 lectures).
 - **Critère d'arrêt** : **charge par poste** (course au-dessus de 19,8 km/h, km ; critères déclarés du comparateur) hors de la bande de garde, ou pressing et couverture dégradés : arrêt (la première version du `L113`, à marge plus large, a fait monter la charge de 3 à 4 %).
 - [ ] `HOLD_MARGIN_S` et `CHASER_HOLD_MARGIN_S` retirées ; aucune constante nouvelle
 - [ ] Allers-retours de presseur, couverture et chasseur dans les 2 s : pas en hausse (sonde `L112b`)

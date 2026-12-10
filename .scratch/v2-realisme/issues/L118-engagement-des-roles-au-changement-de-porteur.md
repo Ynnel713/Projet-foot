@@ -12,7 +12,9 @@
 
 ## Estimation
 
-Diagnostic 2 h 30 ; correction 3 h 30 si elle a lieu (découpage si plus de 300 lignes de code moteur). Confiance : faible. Temps machine à part : sonde de 100 matchs (environ 20 min), puis sonde et banc avant/après.
+**Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **8 h 20**, en deux tickets à la création de la correction (`L118a`, `L118b`), chacun avec sa clôture : diagnostic **3 h 25** = travail 2 h 05 (sonde 30 min, lecture de code 45, rapport 50) + clôture 80 ; correction **4 h 55** = travail 3 h 35 (modèle 30 min, développement 60, tests 35, mesures et lecture 50, seconde version probable comme au `L113` 40) + clôture 80. Sans correction : 3 h 25. Correction au-delà de 4 h, examinée pour découpage : non, un seul mécanisme (engagement des rôles au changement de porteur), seconde version comprise ; à revoir si elle dépasse 300 lignes de code moteur. Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
+
+Estimation initiale : diagnostic 2 h 30 ; correction 3 h 30 si elle a lieu (découpage si plus de 300 lignes de code moteur). Confiance : faible. Temps machine à part : sonde de 100 matchs (environ 20 min), puis sonde et banc avant/après.
 
 ## Acceptance criteria
 

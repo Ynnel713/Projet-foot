@@ -240,6 +240,8 @@ Une ligne par ticket retiré ou correctif annulé, ajoutée au moment de l'éche
 | `L111` | corriger le prix d'une seule option déplace le risque vers l'option voisine, plus mal payée (relances longues) |
 | `L98c` | effet noyé : le défaut venait de l'empilement des couches ; inventaire avant correctif |
 | `L113` (1re version) | marge trop large : charge en hausse ; une constante de temps sans attribut ni repère est refusée |
+| `L98` (rustine résiduelle, vue au `L115`) | un point fixe déguisé en référence mobile reste une rustine : le point tenu avance par sauts de 1 m (`bloc.py:801-825`) et `L98` a été validé sans que ce défaut soit vu ; un ticket validé peut contenir une rustine résiduelle, l'audit n'est pas un exercice unique |
+| `L115` (+ 42 %) | une condition de GO qui exige une lecture de code ou une rédaction de tickets s'estime avant d'être acceptée : le prochain GO porte une ligne « surcoût estimé : X » |
 
 ## Annexe : inventaire des tickets ouverts
 

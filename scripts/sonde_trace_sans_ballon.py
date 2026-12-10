@@ -16,7 +16,10 @@ précédé dans le même pas :
 - arrêt (vitesse sous 0,5 m/s, puis départ au-dessus de 1 m/s) : rôle et action, et ce qui le précède : arrivé à sa
   cible (à 1 m), « tenir sa place », changement de rôle ou saut de cible dans la dernière demi-seconde, sinon autre ;
 - écart cible-place (rôle replacement, « se replacer ») : distance cible-place, part due à l'erreur de Positioning
-  (sa norme) et au point tenu.
+  (sa norme) et au point tenu ;
+- placement effectif (ticket v2-realisme/L116) : à chaque pas, pour chaque joueur de champ au rôle replacement (se
+  replacer ou tenir sa place) en situation sans ballon, distance entre sa position réelle et sa référence de bloc
+  sans erreur (`Bloc.reference`), moyenne par tranche de Positioning effectif (moins de 50, 50 à 69, 70 et plus).
 Une trace détaillée (chaque pas) est gardée pour quelques joueurs sur quelques minutes, pour lecture : rôle, action,
 situation, cible, allure, position, vitesse, place de référence, norme de l'erreur de Positioning, point tenu, cible
 après évitement, vitesse de cible, discontinuité de la cible.
@@ -77,6 +80,7 @@ NO_FREE, ALL_RESERVED = "plus aucun joueur libre", "libres tous réservés à un
 CENTRAL_REFUSED = "écartés par la règle du central : couvreur qui refuse (tirage de Teamwork)"
 CENTRAL_LATE = "écartés par la règle du central : aucun couvreur à temps"
 REVERSAL_S = 2.0
+POSITIONING_BANDS = ("moins de 50", "50 à 69", "70 et plus")  # tranches de lecture du placement effectif (L116)
 JUMP_M = 1.0
 ARRIVED_M = 1.0
 STOP_MPS, START_MPS = 0.5, 1.0
@@ -117,6 +121,7 @@ class Probe(BlocProbe):
         self.stop_roles: Counter = Counter()
         self.gaps: list[tuple[float, float, int]] = []  # (cible-place, erreur de Positioning, point tenu)
         self.player_s = 0.0
+        self.placement: dict[str, list[float]] = {}  # tranche de Positioning -> [pas, somme des distances] (L116)
         self.prev_phase: str | None = None
         self.phase_changed = False
         self.last_t: float | None = None
@@ -421,7 +426,7 @@ class Probe(BlocProbe):
         hold = self.bloc.holds.get(p.name)
         speed = p.velocity.length()
         state = {"role": intention.role, "action": intention.action, "situation": intention.situation,
-                 "target": intention.target, "error": errors[1] if errors else None,
+                 "target": intention.target, "error": errors[2] if errors else None,  # instant du tirage (L116)
                  "hold": hold[1] if hold else None, "moving": None, "role_t": now_s, "jump_t": -1e9}
         before = self.last.get(p.name)
         if before is None:
@@ -516,7 +521,7 @@ class Probe(BlocProbe):
             state["moving"] = True
         self.inv_last[p.name] = state
         if p.name in self.traced and TRACE_FROM_S <= now_s <= TRACE_TO_S:
-            errors = self.bloc.errors.get(p.name) if self.bloc is not None else None
+            error_now = self.bloc.error_at(p, now_s) if self.bloc is not None else None
             hold = self.bloc.holds.get(p.name) if self.bloc is not None else None
             place = self.bloc.reference(p, self.prev_ball[0], intention.situation, now_s) \
                 if self.bloc is not None and self.prev_ball is not None else None
@@ -526,7 +531,7 @@ class Probe(BlocProbe):
                                round(intention.intensity, 2), round(p.position.x, 1), round(p.position.y, 1),
                                round(speed, 2),
                                round(place.x, 1) if place else "", round(place.y, 1) if place else "",
-                               round(errors[0].length(), 1) if errors else "",
+                               round(error_now.length(), 1) if error_now else "",
                                "tenu" if hold else "",
                                round(avoided.x, 1) if avoided else "", round(avoided.y, 1) if avoided else "",
                                round(intention.target_velocity.length(), 2),
@@ -597,13 +602,18 @@ class Probe(BlocProbe):
     def _gaps(self, field, ball, now_s) -> None:
         for p in field:
             intention = self.intentions.get(p.name)
-            if intention is None or intention.role != "replacement" or intention.action != "se replacer" \
-                    or intention.situation not in WITHOUT_BALL:
+            if intention is None or intention.role != "replacement" or intention.situation not in WITHOUT_BALL:
                 continue
             place = self.bloc.reference(p, ball.position, intention.situation, now_s)
-            error = self.bloc.errors.get(p.name)
+            rating = effective_rating(p, "Positioning")
+            band = self.placement.setdefault(_positioning_band(rating), [0, 0.0])
+            band[0] += 1
+            band[1] += p.position.distance_to(place)
+            if intention.action != "se replacer":
+                continue
+            error = self.bloc.error_at(p, now_s)
             self.gaps.append((round(intention.target.distance_to(place), 2),
-                              round(error[0].length(), 2) if error else 0.0, int(p.name in self.bloc.holds)))
+                              round(error.length(), 2) if error else 0.0, int(p.name in self.bloc.holds)))
 
     def result(self) -> dict:
         return {"secondes": round(self.player_s, 1),
@@ -613,7 +623,7 @@ class Probe(BlocProbe):
                 "sauts de cible par cause": dict(self.jump_causes),
                 "arrêts par cause": dict(self.stop_causes),
                 "arrêts par rôle": {"|".join(k): v for k, v in self.stop_roles.items()},
-                "écarts": self.gaps, "trace": self.trace,
+                "écarts": self.gaps, "trace": self.trace, "placement effectif": self.placement,
                 "A1 pas-attaquant dangereux": self.dangerous_steps,
                 "A1 sans marqueur": dict(self.unmarked),
                 "A1 sans marqueur par poste": {"|".join(k): v for k, v in self.unmarked_poste.items()},
@@ -693,6 +703,17 @@ def analyse(results: list[dict]) -> dict:
         k: v for k, v in pairs.most_common(15)}
     out.update(_analyse_a1(results))
     out.update(_analyse_invariants(results))
+    bands: dict[str, list[float]] = {}
+    for m in results:
+        for band, (steps, total) in m.get("placement effectif", {}).items():
+            acc = bands.setdefault(band, [0, 0.0])
+            acc[0] += steps
+            acc[1] += total
+    if bands:
+        steps = sum(b[0] for b in bands.values())
+        out["placement effectif : distance joueur - référence du bloc, rôle replacement (m)"] = {
+            "relevés": steps, "moyenne": round(sum(b[1] for b in bands.values()) / steps, 3),
+            **{f"Positioning {k}": round(bands[k][1] / bands[k][0], 3) for k in POSITIONING_BANDS if k in bands}}
     gaps = [g for m in results for g in m["écarts"]]
     if gaps:
         out["écart cible-place en replacement (m)"] = {
@@ -702,6 +723,10 @@ def analyse(results: list[dict]) -> dict:
             "moyenne sans point tenu": round(statistics.fmean([g[0] for g in gaps if not g[2]] or [0.0]), 2),
             "moyenne avec point tenu": round(statistics.fmean([g[0] for g in gaps if g[2]] or [0.0]), 2)}
     return out
+
+
+def _positioning_band(rating: float) -> str:
+    return POSITIONING_BANDS[0] if rating < 50.0 else POSITIONING_BANDS[1] if rating < 70.0 else POSITIONING_BANDS[2]
 
 
 def _sum(results: list[dict], key: str) -> Counter:
