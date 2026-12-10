@@ -2,7 +2,9 @@
 match (celle de `scripts/measure_v2.run`), agrégés dans l'ordre des matchs : le résultat ne dépend pas du nombre de
 processus. Pour chaque indicateur : valeur agrégée (celle de `measure_v2`), puis moyenne par match, écart-type et
 intervalle de confiance à 95 % de cette moyenne. Comparaison appariée de deux séries (mêmes matchs, deux versions ou
-deux profils) : écart moyen par match et son intervalle de confiance.
+deux profils) : écart moyen par match et son intervalle de confiance ; lecture assainie (ticket v2-realisme/L115a) :
+doublons comptés une fois, écarts sur moins de `MIN_PAIRS` matchs non testés, « écart significatif » réservé aux écarts
+qui résistent au contrôle des fausses découvertes (Benjamini-Hochberg), bilan en fin de sortie.
 
 Usage :
   uv run python -m scripts.bench_series 500 --processus 6 --json serie.json [--profil "Work Rate"] [--pas 0.1]
@@ -245,6 +247,67 @@ def compare(before: dict, after: dict) -> dict[str, dict]:
     return out
 
 
+MIN_PAIRS = 10  # constante d'outil (ticket v2-realisme/L115a) : en deçà, un écart n'est pas testé
+FALSE_DISCOVERY_RATE = 0.05  # Benjamini-Hochberg (ticket v2-realisme/L115a)
+SIGNIFICATIF, BRUT, NON_SIGNIFICATIF, NON_TESTE, DOUBLON = (
+    "significatif", "significatif brut", "non significatif", "non testé", "doublon")
+
+
+def p_value(s: dict) -> float:
+    """Probabilité bilatérale d'un écart moyen nul, approximation normale (la même que l'intervalle de `summary`)."""
+    if s["écart-type"] == 0.0:
+        return 1.0 if s["moyenne"] == 0.0 else 0.0
+    z = s["moyenne"] / (s["écart-type"] / math.sqrt(s["n"]))
+    return math.erfc(abs(z) / math.sqrt(2.0))
+
+
+def screen(diffs: dict[str, dict], before: dict, after: dict, min_pairs: int = MIN_PAIRS,
+           rate: float = FALSE_DISCOVERY_RATE, declared: Sequence[str] = ()) -> dict[str, dict]:
+    """Lecture des écarts de `compare` (ticket v2-realisme/L115a) : statut de chaque indicateur.
+    - doublon : mêmes valeurs par match, avant et après, qu'un indicateur précédent (ordre alphabétique), compté une fois ;
+    - non testé : moins de `min_pairs` matchs appariés ;
+    - déclaré (nom commençant par l'un des préfixes `declared` : critères écrits avant la série, tronc commun d'une
+      porte) : testé seul, à 95 %, hors du contrôle des fausses découvertes (sinon une hausse réelle, comme la charge
+      du `L113`, première version, serait noyée parmi 3 600 indicateurs) ;
+    - autres : significatif s'il résiste au contrôle des fausses découvertes (Benjamini-Hochberg au taux `rate`) ;
+      significatif brut si l'intervalle à 95 % exclut 0 sans y résister ; sinon non significatif."""
+    out: dict[str, dict] = {}
+    seen: dict[tuple, str] = {}
+    tested: list[tuple[float, str]] = []
+    for key in sorted(diffs):
+        signature = (tuple(before["par match"][key]), tuple(after["par match"][key]))
+        is_declared = key.startswith(tuple(declared)) if declared else False
+        if signature in seen and not is_declared:
+            out[key] = {"statut": DOUBLON, "doublon de": seen[signature], "p": None}
+            continue
+        seen.setdefault(signature, key)
+        if diffs[key]["n"] < min_pairs:
+            out[key] = {"statut": NON_TESTE, "p": None, "déclaré": is_declared}
+            continue
+        p = p_value(diffs[key])
+        out[key] = {"statut": NON_SIGNIFICATIF, "p": p, "déclaré": is_declared}
+        if is_declared:
+            low, high = diffs[key]["ic95"]
+            if not low <= 0.0 <= high:
+                out[key]["statut"] = SIGNIFICATIF
+            continue
+        tested.append((p, key))
+    tested.sort()
+    m = len(tested)
+    cutoff = max((rank for rank, (p, _) in enumerate(tested, start=1) if p <= rank / m * rate), default=0)
+    for rank, (p, key) in enumerate(tested, start=1):
+        low, high = diffs[key]["ic95"]
+        if rank <= cutoff:
+            out[key]["statut"] = SIGNIFICATIF
+        elif not low <= 0.0 <= high:
+            out[key]["statut"] = BRUT
+    return out
+
+
+_FLAGS = {SIGNIFICATIF: "  <- écart significatif", BRUT: "  (significatif brut, pas après contrôle des fausses découvertes)",
+          NON_SIGNIFICATIF: "", NON_TESTE: f"  (non testé : moins de {MIN_PAIRS} matchs)"}
+
+
 def speedup(processes: int) -> float:
     """Accélération attendue avec `processes` processus (1 pour un seul) : cœurs physiques supposés = fils / 2."""
     if processes <= 1:
@@ -274,6 +337,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--validation", action="store_true", help="graines réservées (ticket v2-realisme/18b)")
     parser.add_argument("--json", default=None)
     parser.add_argument("--comparer", nargs=2, metavar=("AVANT", "APRES"))
+    parser.add_argument("--criteres", default=None, metavar="PREFIXES",
+                        help="avec --comparer : préfixes d'indicateurs déclarés avant la série, séparés par « ; » "
+                             "(testés seuls, à 95 %%, hors contrôle des fausses découvertes ; ticket v2-realisme/L115a)")
     parser.add_argument("--neutraliser", default=None, metavar="TICKETS",
                         help=f"essai A/B (ticket v2-realisme/11q) : tickets séparés par des virgules, parmi "
                              f"{', '.join(sorted(NEUTRALISATIONS))}")
@@ -284,10 +350,25 @@ def main(argv: list[str] | None = None) -> None:
         parser.error(str(error))
     if args.comparer:
         before, after = (json.load(open(p, encoding="utf-8")) for p in args.comparer)
-        for key, s in sorted(compare(before, after).items()):
-            low, high = s["ic95"]
-            flag = "" if low <= 0.0 <= high else "  <- écart significatif"
+        diffs = compare(before, after)
+        declared = [p.strip() for p in (args.criteres or "").split(";") if p.strip()]
+        status = screen(diffs, before, after, declared=declared)
+        for key, s in sorted(diffs.items()):
+            st = status[key]
+            flag = f"  (doublon de « {st['doublon de']} »)" if st["statut"] == DOUBLON else _FLAGS[st["statut"]]
+            if st.get("déclaré"):
+                flag += "  [critère déclaré]"
             print(f"{key} : écart {_fmt(s)}{flag}")
+        counts = {name: sum(1 for st in status.values() if st["statut"] == name)
+                  for name in (DOUBLON, NON_TESTE, SIGNIFICATIF, BRUT)}
+        n_declared = sum(1 for st in status.values() if st.get("déclaré") and st["statut"] != NON_TESTE)
+        declared_hits = sum(1 for st in status.values() if st.get("déclaré") and st["statut"] == SIGNIFICATIF)
+        n_tested = len(status) - counts[DOUBLON] - counts[NON_TESTE]
+        print(f"bilan : {len(status)} indicateurs, {counts[DOUBLON]} doublons, {counts[NON_TESTE]} non testés "
+              f"(moins de {MIN_PAIRS} matchs), {n_tested} testés dont {n_declared} critères déclarés "
+              f"(testés seuls, à 95 % : {declared_hits} significatifs) ; autres : significatifs bruts "
+              f"{counts[SIGNIFICATIF] - declared_hits + counts[BRUT]}, après contrôle des fausses découvertes "
+              f"(Benjamini-Hochberg, {FALSE_DISCOVERY_RATE:.0%}) {counts[SIGNIFICATIF] - declared_hits}")
         return
     eta = estimate_seconds(args.matches, args.processus)
     print(f"{args.matches} matchs sur {args.processus} processus : durée machine estimée {eta / 60:.0f} min", flush=True)
