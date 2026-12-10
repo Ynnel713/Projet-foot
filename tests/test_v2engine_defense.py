@@ -178,3 +178,80 @@ def test_roles_stay_with_their_holder_unless_another_arrives_clearly_sooner() ->
     a_beaten = _p("A", x=30)  # A éliminé, B nettement plus près : la relève passe
     defense.update([holder, a_beaten, b_closer], ball, None, 0.2)
     assert defense.assignments["B"].role == PRESSEUR
+
+
+def _follow_tick(defense: DefensiveRoles, monkeypatch, receiver_y: float, center: Vec2, now_s: float,
+                 in_flight: bool = True) -> str | None:
+    """Pressing d'équipe en cours, loin du but (pas de marquage des 25 m) : la passe va à H (point de réception
+    `center`, imposé), ou H tient le ballon en `center` ; un presseur P, un suiveur F, un attaquant R en (70,
+    `receiver_y`). Rend l'attaquant que F suit à ce tick, ou None."""
+    from v2engine import defense as defense_module
+    monkeypatch.setattr(defense_module, "receiving_point", lambda player, ball: center)
+    players = [_p("H", team="away", x=center.x, y=center.y, poste="MC"), _p("P", x=center.x - 1, y=center.y, poste="MC"),
+               _p("F", x=70, y=36, poste="MC"), _p("R", team="away", x=70, y=receiver_y, poste="MC")]
+    if in_flight:
+        ball = BallState(position=Vec2(40.0, 20.0), velocity=Vec2(10.0, 0.0), receiver="H", last_pass_team="away")
+    else:
+        ball = BallState(position=center, velocity=Vec2(0.0, 0.0), holder="H")
+    defense.update(players, ball, None, now_s)
+    assigned = defense.assignments.get("F")
+    return assigned.mate if assigned is not None and assigned.role == MARQUAGE else None
+
+
+def _pressing() -> DefensiveRoles:
+    defense = DefensiveRoles()
+    defense.trigger_until["home"] = 1e9
+    defense.follows.update({"F": True, "P": False})
+    return defense
+
+
+def test_the_follower_keeps_his_receiver_while_the_reception_point_glides(monkeypatch) -> None:
+    """Ticket v2-realisme/L113, variante étroite : pendant une passe, le suiveur en place garde son attaquant tant
+    qu'il est à `FOLLOW_M` du point de réception du premier tick de la passe, même si ce point a glissé ; sans temps
+    ni constante. Ballon contrôlé : `FOLLOW_M` strict."""
+    from v2engine.defense import FOLLOW_M
+
+    start, glided = Vec2(70.0, 20.0), Vec2(70.0, 17.0)  # le point de réception glisse de 3 m
+    defense = _pressing()
+    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, start, 0.0) == "R"
+    # 17 m du point courant, 14 m du point de départ : gardé pendant la passe
+    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, glided, 0.1) == "R"
+    # ballon contrôlé au point glissé : FOLLOW_M strict, lâché
+    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, glided, 0.2, in_flight=False) is None
+
+
+def test_no_margin_for_a_receiver_who_runs_away_or_a_new_one(monkeypatch) -> None:
+    """Le glissement du centre est la seule marge : l'attaquant qui s'éloigne au-delà de `FOLLOW_M` du point de départ
+    est lâché ; un attaquant que personne ne suivait n'est pris qu'à `FOLLOW_M` du point courant."""
+    from v2engine.defense import FOLLOW_M
+
+    start, glided = Vec2(70.0, 20.0), Vec2(70.0, 17.0)
+    defense = _pressing()
+    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, start, 0.0) == "R"
+    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M + 0.5, glided, 0.1) is None  # parti de lui-même
+    fresh = _pressing()
+    assert _follow_tick(fresh, monkeypatch, 20.0 + FOLLOW_M - 1.0, start, 0.0) == "R"
+    other = _pressing()
+    assert _follow_tick(other, monkeypatch, 20.0 + FOLLOW_M - 1.0, glided, 0.0) is None  # nouveau : point courant
+
+
+
+def test_a_receiver_beyond_the_radius_does_not_stop_the_others_being_followed(monkeypatch) -> None:
+    """Ticket v2-realisme/L113 (réserve A1 de l'expert) : quand le suiveur en place d'un receveur gardé au-delà de
+    `FOLLOW_M` n'est plus disponible pour le suivre, les autres receveurs dans le rayon restent suivis."""
+    from v2engine import defense as defense_module
+    from v2engine.defense import FOLLOW_M
+
+    start, glided = Vec2(70.0, 20.0), Vec2(70.0, 17.0)
+    defense = _pressing()
+    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, start, 0.0) == "R"
+    # tick suivant : le point de réception a glissé, R est gardé au-delà de FOLLOW_M mais F ne suit plus
+    defense.follows.update({"F": False, "G": True})
+    monkeypatch.setattr(defense_module, "receiving_point", lambda player, ball: glided)
+    players = [_p("H", team="away", x=glided.x, y=glided.y, poste="MC"), _p("P", x=glided.x - 1, y=glided.y, poste="MC"),
+               _p("F", x=70, y=36, poste="MC"), _p("R", team="away", x=70, y=20.0 + FOLLOW_M - 1.0, poste="MC"),
+               _p("G", x=60, y=10, poste="MC"), _p("R2", team="away", x=60, y=12, poste="MC")]
+    ball = BallState(position=Vec2(40.0, 20.0), velocity=Vec2(10.0, 0.0), receiver="H", last_pass_team="away")
+    defense.update(players, ball, None, 0.1)
+    assigned = defense.assignments.get("G")
+    assert assigned is not None and assigned.role == MARQUAGE and assigned.mate == "R2"
