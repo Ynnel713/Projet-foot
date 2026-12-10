@@ -11,6 +11,7 @@ Constantes validées par le propriétaire le 27/10/2026 (valeurs de départ, aju
 - forme sans ballon 32 x 40 m, avec ballon 42 x 46 m (longueur x largeur, joueurs de champ ; réel 31-46 x 35-48 m,
   bloc médian de la Coupe du monde 2022 à 27,2 x 40,1 m) ;
 - Positioning, erreur de placement tirée toutes les 5 s : 99 -> 0,5 m, 55 -> 2 m, 11 -> 4 m (ordre de grandeur) ;
+  depuis le ticket v2-realisme/L116, elle glisse d'un tirage au suivant au lieu de sauter (`glided_error`) ;
 - Teamwork, écart toléré : 99 -> 2 m, 55 -> 5 m, 11 -> 9 m (ordre de grandeur) ;
 - avec ballon, le bloc montait de 8 m vers le but adverse (`POSSESSION_ADVANCE_M`, 27/10/2026), sans règle sur la
   hauteur de sa dernière ligne : les centraux restaient près de leur gardien. Remplacé par le calage sur la ligne
@@ -297,6 +298,19 @@ def positioning_error_m(player: PlayerState) -> float:
     return _inverse(effective_rating(player, "Positioning"), _POSITIONING_ERROR_M)
 
 
+def glided_error(state: tuple[Vec2, Vec2, float], now_s: float, bound_m: float) -> Vec2:
+    """Erreur de Positioning qui glisse du tirage précédent `a` au suivant `b` en `POSITIONING_REDRAW_S` (ticket
+    v2-realisme/L116) : `cos(u·π/2)·a + sin(u·π/2)·b`, `u` allant de 0 à 1. Deux tirages indépendants et isotropes : le
+    carré moyen de l'erreur est le même qu'avant à chaque instant, et la cible ne saute plus. Bornée à la borne des
+    tirages (deux fois l'erreur moyenne, la même qu'avant) : sans elle, deux tirages proches de leur maximum et de même
+    direction la porteraient jusqu'à √2 fois plus loin."""
+    previous, following, drawn_s = state
+    u = min(max((now_s - drawn_s) / POSITIONING_REDRAW_S, 0.0), 1.0)
+    error = previous * math.cos(u * math.pi / 2.0) + following * math.sin(u * math.pi / 2.0)
+    length = error.length()
+    return error * (bound_m / length) if length > bound_m else error
+
+
 def depth_read_probability(player: PlayerState) -> float:
     """Chance que le couvreur désigné lise la profondeur et recule (contexte « couverture de la profondeur », 04b)."""
     baseline, amplitude, low, high = _DEPTH_READ
@@ -480,7 +494,8 @@ class Bloc:
     # forme de départ décalée par les rôles (ticket 02d) : sert au bloc avec ballon ; égale à `shapes` sans rôle
     shapes_ball: dict[str, _Shape] = field(default_factory=dict)
     shapes_low: dict[str, _Shape] = field(default_factory=dict)  # idem sans ballon (ticket 02e)
-    errors: dict[str, tuple[Vec2, float]] = field(default_factory=dict)  # joueur -> (erreur, prochain tirage)
+    # joueur -> (tirage précédent, tirage suivant, instant du tirage précédent) : l'erreur glisse de l'un à l'autre (L116)
+    errors: dict[str, tuple[Vec2, Vec2, float]] = field(default_factory=dict)
     returning: set[str] = field(default_factory=set)  # joueurs repartis vers leur place, jusqu'à l'atteindre
     # joueur qui tient sa place -> (situation, point tenu, place de référence à ce moment, instant) : il garde son
     # écart à sa place et glisse avec le bloc (ticket v2-realisme/L98, choix A du propriétaire le 09/12/2026)
@@ -756,21 +771,36 @@ class Bloc:
     def target(self, player: PlayerState, ball: Vec2, situation: str, now_s: float) -> Vec2:
         """Place visée : la référence, décalée sans ballon de l'erreur de Positioning du moment (placement défensif de
         zone, règle R3 ; tirée toutes les 5 s, direction quelconque, distance uniforme entre 0 et deux fois l'erreur
-        moyenne). Le gardien n'est pas concerné."""
+        moyenne, et qui glisse d'un tirage au suivant, ticket v2-realisme/L116). Le gardien n'est pas concerné."""
         if situation not in _WITHOUT_BALL or player.poste == "GK":
             return self.reference(player, ball, situation, now_s)
         return clamp_to_pitch(self.reference(player, ball, situation, now_s) + self.placement_error(player, now_s))
 
     def placement_error(self, player: PlayerState, now_s: float) -> Vec2:
-        """Erreur de placement du moment (Positioning), tirée toutes les 5 s : sert à sa place dans le bloc comme à
-        la couverture (ticket v2-collectif/07), une seule erreur par joueur."""
-        error, next_s = self.errors.get(player.name, (None, 0.0))
-        if error is None or now_s >= next_s:
-            angle = PLACEMENT.uniform(0.0, 2.0 * math.pi)
-            distance = PLACEMENT.uniform(0.0, 2.0 * positioning_error_m(player))
-            error = Vec2(math.cos(angle) * distance, math.sin(angle) * distance)
-            self.errors[player.name] = (error, now_s + POSITIONING_REDRAW_S)
-        return error
+        """Erreur de placement du moment (Positioning) : sert à sa place dans le bloc comme à la couverture (ticket
+        v2-collectif/07), une seule erreur par joueur. Tirée toutes les 5 s comme avant le ticket v2-realisme/L116, mais
+        elle glisse du tirage précédent au suivant au lieu de sauter (`glided_error`). Un joueur qu'on n'a pas interrogé
+        depuis plus de deux tirages repart du dernier tirage connu."""
+        state = self.errors.get(player.name)
+        if state is None:
+            state = (self._draw_error(player), self._draw_error(player), now_s)
+        elif now_s >= state[2] + POSITIONING_REDRAW_S:
+            drawn_s = state[2] + POSITIONING_REDRAW_S if now_s < state[2] + 2.0 * POSITIONING_REDRAW_S else now_s
+            state = (state[1], self._draw_error(player), drawn_s)
+        self.errors[player.name] = state
+        return glided_error(state, now_s, 2.0 * positioning_error_m(player))
+
+    def error_at(self, player: PlayerState, now_s: float) -> Vec2 | None:
+        """Erreur en cours d'un joueur, la même que celle du jeu, sans nouveau tirage (lecture seule, pour les
+        sondes) ; None s'il n'en a pas encore."""
+        state = self.errors.get(player.name)
+        return None if state is None else glided_error(state, now_s, 2.0 * positioning_error_m(player))
+
+    @staticmethod
+    def _draw_error(player: PlayerState) -> Vec2:
+        angle = PLACEMENT.uniform(0.0, 2.0 * math.pi)
+        distance = PLACEMENT.uniform(0.0, 2.0 * positioning_error_m(player))
+        return Vec2(math.cos(angle) * distance, math.sin(angle) * distance)
 
     def replacement(self, player: PlayerState, ball: Vec2, situation: str, now_s: float) -> Vec2 | None:
         """Place à rejoindre, ou None s'il la tient (Teamwork). Il ne repart que s'il s'en écarte de plus que sa

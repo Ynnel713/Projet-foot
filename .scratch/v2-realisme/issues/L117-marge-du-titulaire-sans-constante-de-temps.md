@@ -30,7 +30,7 @@ Confiance : moyenne. Temps machine à part : sonde et banc avant/après (environ
 
 ## Acceptance criteria
 
-- **Classification** : systémique dans sa cause (attributions sans mémoire), local dans son code (une règle commune remplace 7 lectures) ; la cause de fond au changement de porteur reste au `L118`.
+- **Classification** : **systémique** (décision du propriétaire du 10/12/2026) : cause systémique (attributions défensives sans mémoire, cause de fond au `L118`), donc attend la porte A, quel que soit le nombre de fichiers touchés (une règle commune remplace 7 lectures).
 - **Critère d'arrêt** : **charge par poste** (course au-dessus de 19,8 km/h, km ; critères déclarés du comparateur) hors de la bande de garde, ou pressing et couverture dégradés : arrêt (la première version du `L113`, à marge plus large, a fait monter la charge de 3 à 4 %).
 - [ ] `HOLD_MARGIN_S` et `CHASER_HOLD_MARGIN_S` retirées ; aucune constante nouvelle
 - [ ] Allers-retours de presseur, couverture et chasseur dans les 2 s : pas en hausse (sonde `L112b`)

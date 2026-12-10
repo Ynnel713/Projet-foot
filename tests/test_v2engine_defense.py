@@ -70,7 +70,8 @@ def test_cover_spot_carries_the_positioning_error() -> None:
     error = bloc.errors["C"][0]
     spot = Vec2(40.0 - COVER_DEPTH_M, 34.0)
     assert error.length() > 0.0 and defense.assignments["C"].target.distance_to(spot + error) < 1e-9
-    assert bloc.placement_error(players[2], 1.0) == error  # une seule erreur par joueur, partagée avec le bloc
+    assert bloc.placement_error(players[2], 0.0) == error  # une seule erreur par joueur, partagée avec le bloc
+    assert bloc.placement_error(players[2], 1.0) != error  # elle glisse vers le tirage suivant (ticket v2-realisme/L116)
 
 
 def test_no_cover_for_a_holder_on_the_goal_and_no_marker_for_an_offside_attacker() -> None:
