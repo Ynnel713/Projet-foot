@@ -43,7 +43,7 @@ de 5 m de son but :
   interdisait le piège par construction. Le hors-jeu le remplace : la ligne peut monter au-dessus de l'attaquant,
   au risque d'être prise dans le dos (mesuré, ticket 23) ;
 - la ligne monte en bloc, mais chaque défenseur la suit avec un retard d'autant plus grand que son Teamwork est
-  faible (`line_lag_s` : 99 -> 0 s, 55 -> 0,75 s, 11 -> 1,5 s). Le Positioning n'est pas relu ici : il agit déjà
+  faible (`line_lag_s`, dérivé de l'écart toléré : 99 -> 0 s, 55 -> 0,88 s, 11 -> 1,5 s). Le Positioning n'est pas relu ici : il agit déjà
   par l'erreur de placement du ticket 04, qui décale le défenseur de la ligne de la même façon. C'est la faille
   collective : un seul défenseur en retard remet tout le monde en jeu, puisque le hors-jeu se juge sur les
   positions réelles.
@@ -147,7 +147,8 @@ PRESSED_M, FREE_M = 3.0, 9.0  # distance du défenseur le plus proche au porteur
 CUSHION_RUN_M = 30.0  # rabaissement de la ligne quand elle est plus lente que l'attaquant le plus avancé
 # Réaction de la ligne (ticket v2-collectif/23, directive « piège collectif » du 28/10/2026) : la ligne monte en
 # bloc, mais un défenseur au Teamwork faible suit avec un retard -- c'est la faille qui laisse
-# l'attaquant en jeu (le classique appel dans le dos d'une ligne qui monte). 99 -> 0 s, 55 -> 0,75 s, 11 -> 1,5 s.
+# l'attaquant en jeu (le classique appel dans le dos d'une ligne qui monte). Retard maximal, à l'écart toléré maximal ; le
+# retard dérive de l'écart toléré (ticket v2-realisme/L114) : 99 -> 0 s, 55 -> 0,88 s, 11 -> 1,5 s.
 LINE_LAG_MAX_S = 1.5
 # Coulissement sans ballon (ticket v2-realisme/10e, lot L02, validées par le propriétaire le 04/12/2026 : « oui », puis 50 %
 # au lieu de 25 % côté opposé, « ok avec ta recommandation », pour que le bloc se resserre au lieu de seulement glisser) :
@@ -337,12 +338,14 @@ def teamwork_tolerance_m(player: PlayerState) -> float:
 
 
 def line_lag_s(player: PlayerState) -> float:
-    """Retard avec lequel `player` suit la montée de sa ligne (99 -> 0 s, 55 -> 0,75 s, 11 -> 1,5 s). C'est la
-    discipline collective qui est en jeu, donc Teamwork seul : l'écart de placement dû au Positioning est déjà
-    tiré par `target` (ticket 04), et un défenseur décalé joue lui aussi l'attaquant en jeu -- deux effets
-    distincts, un attribut chacun (règles R1 et R2 de la carte)."""
-    return (1.0 - success_probability(effective_rating(player, "Teamwork"), baseline=0.5, amplitude=0.5,
-                                      min_prob=0.0, max_prob=1.0)) * LINE_LAG_MAX_S
+    """Retard avec lequel `player` suit la montée de sa ligne : il dérive de l'écart qu'il tolère à sa place, seule
+    lecture de Teamwork pour l'écart du joueur à la ligne (ticket v2-realisme/L114, décision du propriétaire) ; 0 s
+    pour l'écart minimal, `LINE_LAG_MAX_S` pour l'écart maximal, proportionnel entre les deux (99 -> 0 s, 62 -> 0,64 s,
+    55 -> 0,88 s, 11 -> 1,5 s). L'écart de placement dû au Positioning est déjà tiré par `target` (ticket 04), et un
+    défenseur décalé joue lui aussi l'attaquant en jeu -- deux effets distincts, un attribut chacun (règles R1 et R2
+    de la carte)."""
+    low, high = _TEAMWORK_TOLERANCE_M[2], _TEAMWORK_TOLERANCE_M[3]
+    return (teamwork_tolerance_m(player) - low) / (high - low) * LINE_LAG_MAX_S
 
 
 @dataclass

@@ -354,9 +354,10 @@ def test_the_margin_uses_the_slowest_defender_of_the_last_line_only() -> None:
 def test_a_slow_line_follows_the_rise_with_a_delay() -> None:
     """Ticket 23, directive « piège collectif » : la ligne monte en bloc, mais un défenseur au Teamwork faible la
     suit avec du retard -- la faille qui laisse l'attaquant en jeu."""
-    # note médiane (62) -> valeur de base, 55 avant le ticket v2-realisme/24 ; extrêmes inchangés
-    for note, lag in ((99, 0.0), (62, 0.75), (11, 1.5)):
+    # extrêmes inchangés ; entre les deux, le retard dérive de l'écart toléré (ticket v2-realisme/L114)
+    for note, lag in ((99, 0.0), (11, 1.5)):
         assert math.isclose(line_lag_s(_p("D", 18, 20, Positioning=note, Teamwork=note)), lag, abs_tol=1e-9)
+    assert 0.6 < line_lag_s(_p("D", 18, 20, Teamwork=62)) < 0.7
     assert math.isclose(line_lag_s(_p("D", 18, 20, Positioning=99, Teamwork=11)), LINE_LAG_MAX_S)  # le maillon faible
     bloc, team = _line_case(None)
     slow = next(p for p in team if p.name == "D0")
@@ -756,3 +757,17 @@ def test_the_build_up_phase_is_written_in_the_traced_reason() -> None:
         BUILD_TEAM[1], _SPOT, POSSESSION_INSTALLEE, 0.0)
     plain = Bloc.from_players(BUILD_TEAM)
     assert "construction" not in think(BUILD_TEAM[1], ball, players, 0.0, {}, POSSESSION_INSTALLEE, plain).reason
+
+
+def test_the_line_lag_derives_from_the_tolerated_gap() -> None:
+    """Ticket v2-realisme/L114 (décision du propriétaire) : Teamwork n'est lu qu'une fois, pour l'écart toléré ; le
+    retard à suivre la ligne lui est proportionnel, de 0 s à l'écart minimal à `LINE_LAG_MAX_S` à l'écart maximal."""
+    tolerances = [teamwork_tolerance_m(_p("D", 18, 20, Teamwork=note)) for note in range(1, 100)]
+    low, high = min(tolerances), max(tolerances)
+    # bornes de l'écart toléré atteintes sur la plage des notes : 2 m (Teamwork haut) et 9 m (Teamwork bas)
+    assert math.isclose(low, 2.0, abs_tol=1e-9) and math.isclose(high, 9.0, abs_tol=1e-9)
+    for note in range(1, 100):
+        player = _p("D", 18, 20, Teamwork=note)
+        expected = (teamwork_tolerance_m(player) - low) / (high - low) * LINE_LAG_MAX_S
+        assert math.isclose(line_lag_s(player), expected, abs_tol=1e-9)
+
