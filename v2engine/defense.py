@@ -483,6 +483,9 @@ class DefensiveRoles:
     trigger_until: dict[str, float] = field(default_factory=dict)  # équipe -> fin du pressing d'équipe
     follows: dict[str, bool] = field(default_factory=dict)  # partenaire -> suit le pressing d'équipe en cours
     followed: dict[str, str] = field(default_factory=dict)  # partenaire qui suit -> receveur qu'il ferme
+    following: set[str] = field(default_factory=set)  # partenaires qui suivent un receveur à ce tick (L113)
+    # passe en vol (ticket L113) : (receveur visé, point de réception au premier tick de la passe), None sinon
+    pass_anchor: tuple[str, Vec2] | None = None
     last_holder: tuple[str, str, float] | None = None  # (nom, équipe, progression) du porteur précédent
     seen_misses: set[tuple[str, float]] = field(default_factory=set)
     # compensations (ticket 09)
@@ -599,6 +602,7 @@ class DefensiveRoles:
         il le perçoit, pas là où il est ; le ballon et son porteur restent connus de tous, et le plan de l'équipe (qui
         est dangereux, qui est le receveur proche) reste sur les vraies positions. Sans mémoire : les vraies positions."""
         self.assignments = {}
+        following_before, self.following = self.following, set()  # suiveurs du tick précédent (ticket L113)
         self.exits_before, self.exits = self.exits, {}  # aucun rôle à ce tick (ballon libre) : aucune sortie gardée
         self.cover_found, self.reserved = {}, set()
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
@@ -609,14 +613,18 @@ class DefensiveRoles:
             receiver = next((p for p in players if p.name == ball.receiver), None) if ball.receiver else None
             if receiver is None or ball.last_pass_team != receiver.team:
                 self.zones_held = {}  # ballon libre : plus de zone active à garder (10f, réserve A2)
+                self.pass_anchor = None
                 return
             point = clamp_to_pitch(receiving_point(receiver, ball))  # même point que le receveur (ticket v2-realisme/15a1)
+            if self.pass_anchor is None or self.pass_anchor[0] != receiver.name:  # premier tick de cette passe
+                self.pass_anchor = (receiver.name, point)
             holder = replace(receiver, position=point, velocity=Vec2(0.0, 0.0))
             # titulaires du passeur gardés : il peut récupérer le ballon (passe coupée, rendue) ; ceux des
             # compensations sont réécrits à chaque tick par `_compensate`, qui lit `previous`
             self.holders = {k: v for k, v in previous.items() if k[1] != holder.name and k[0] != COMPENSATION}
         else:
             self.holders = {}
+            self.pass_anchor = None  # ballon contrôlé : plus de passe en vol (ticket L113)
             # effort et ligne lue valent pour la détention en cours : oubliés quand le porteur change (A1 et A2 de
             # l'expert, passage 2 ; sans cela, un presseur retrouvant plus tard ce porteur était mis au repos après un
             # effort quasi nul)
@@ -728,14 +736,29 @@ class DefensiveRoles:
         if self.trigger_until.get(team, 0.0) > now_s:  # pressing d'équipe : les partenaires proches suivent (Teamwork)
             marked = {a.mate for a in self.assignments.values()}
             defenders = [p for p in players if p.team == team]
+            # Passe en vol (ticket v2-realisme/L113, variante étroite décidée par le propriétaire) : le centre du rayon
+            # est le point de réception, qui glisse avec le ballon ; le suiveur en place garde son receveur s'il reste
+            # à FOLLOW_M du point de réception du premier tick de la passe. La marge est ce glissement, sans temps ni
+            # constante ; ballon contrôlé ou libre : FOLLOW_M strict. Sans elle, il le lâchait quand le centre glissait
+            # de quelques décimètres, puis le reprenait (L112b, L113 : 80 % des lâchers au rayon)
+            anchor = self.pass_anchor[1] if self.pass_anchor is not None and ball.holder is None else None
+            kept = {receiver: follower for follower, receiver in self.followed.items()
+                    if follower in following_before} if anchor is not None else {}
+            beyond = {p.name for p in players if p.name in kept and p.position.distance_to(holder.position) > FOLLOW_M
+                      and p.position.distance_to(anchor) <= FOLLOW_M}
             # le plus libre d'abord : le plus loin de tout défenseur
             near = sorted((p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"
-                           and p.name not in marked and p.position.distance_to(holder.position) <= FOLLOW_M),
+                           and p.name not in marked
+                           and (p.position.distance_to(holder.position) <= FOLLOW_M or p.name in beyond)),
                           key=lambda p: -min(d.position.distance_to(p.position) for d in defenders))
             # chacun garde son receveur jusqu'à la fin du pressing d'équipe (sans quoi il change de cible en courant)
             near.sort(key=lambda p: p.name not in self.followed.values())
             for receiver in near:
                 followers = [p for p in free if self.follows.get(p.name)]
+                if receiver.name in beyond:  # au-delà de FOLLOW_M : seul son suiveur en place le garde
+                    followers = [p for p in followers if p.name == kept[receiver.name]]
+                    if not followers:  # son suiveur a pris un autre rôle : les autres receveurs restent à suivre
+                        continue
                 if not followers:
                     break
                 # le central qui sortirait sans couverture ne suit pas (ticket v2-realisme/10b)
@@ -748,6 +771,7 @@ class DefensiveRoles:
                     [p for p in followers if self.followed.get(p.name) not in {r.name for r in near}] or followers,
                     receiver, memory, now_s)
                 self.followed[marker.name] = receiver.name
+                self.following.add(marker.name)
                 # côté ballon, sur la ligne de passe : il ferme la solution plutôt que de couvrir son but
                 where, moving = self._seen_at(marker, receiver, memory, now_s)
                 spot = _goal_side(where, holder.position, marking_distance_m(marker))

@@ -59,6 +59,10 @@ from scripts.sonde_bloc import Probe as BlocProbe
 from v2engine import bloc as bloc_module
 from v2engine import defense as defense_module
 from v2engine import match
+from v2engine.anticipation import receiving_point
+from v2engine.condition import effective_rating
+from v2engine.geometry import clamp_to_pitch
+from v2engine.movement import max_speed_mps
 from v2engine.situation import (DEFENSE_PLACEE, DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE,
                                 TRANSITION_OFFENSIVE)
 
@@ -134,6 +138,11 @@ class Probe(BlocProbe):
         self.followed: set[str] = set()
         self.prev_followed: set[str] = set()
         self.follow_flips: Counter = Counter()
+        self.center = None
+        self.prev_center_seen = None
+        self.players_by_name: dict = {}
+        self.radius_causes: Counter = Counter()
+        self.radius_excess: Counter = Counter()
         self.follow_phase: Counter = Counter()  # (phase du ballon, raison du lâcher) : pendant une passe, le moteur
         # mesure `FOLLOW_M` depuis le point de réception, la sonde depuis la vraie position (réserve A2 au L112b)
         self.follow_old_role: Counter = Counter()
@@ -184,6 +193,7 @@ class Probe(BlocProbe):
         def wrapped(self, players, ball, *args, **kwargs):
             now_s = args[1] if len(args) > 1 else kwargs.get("now_s", 0.0)
             probe.collecting, probe.marking_done, probe.calls, probe.free_after = True, False, {}, set()
+            probe.players_by_name = {p.name: p for p in players}
             probe.follow_calls = {}
             try:
                 out = real(self, players, ball, *args, **kwargs)
@@ -206,7 +216,13 @@ class Probe(BlocProbe):
                                    and p.poste != "GK" and p.position.distance_to(goal) <= defense_module.DANGER_M
                                    and ball.offside_out_until.get(p.name, 0.0) <= now_s}
             probe._marking(players)
-            probe._following(self, players, owner, now_s)
+            center = None  # centre du rayon de suivi, comme le moteur : porteur, ou point de réception de la passe
+            if owner is not None:
+                if ball.holder is not None:
+                    center = owner.position
+                elif ball.last_pass_team == owner.team:
+                    center = clamp_to_pitch(receiving_point(owner, ball))
+            probe._following(self, players, owner, now_s, center)
             return out
         return wrapped
 
@@ -255,10 +271,31 @@ class Probe(BlocProbe):
             return out
         return wrapped
 
-    def _following(self, roles, players, owner, now_s) -> None:
+    def _radius(self, name, position, center, roles) -> None:
+        """Ticket v2-realisme/L113, diagnostic : lâcher au rayon de suivi, mesuré depuis le centre du moteur (porteur, ou
+        point de réception pendant une passe). Le centre a-t-il sauté (le receveur était encore à `FOLLOW_M` du centre
+        précédent) ou le receveur est-il sorti ? De combien dépasse-t-il le rayon, comparé à la marge du titulaire
+        (distance que son ancien suiveur parcourt en `HOLD_MARGIN_S`) ?"""
+        prev_center = self.prev_center_seen
+        moved = prev_center is not None and position.distance_to(prev_center) <= defense_module.FOLLOW_M
+        cause = "centre du rayon déplacé (passe, nouveau porteur)" if moved else "receveur sorti du rayon"
+        excess = position.distance_to(center) - defense_module.FOLLOW_M
+        old = next((k for k, v in self.prev_assigned.items() if v == (defense_module.MARQUAGE, name)), None)
+        follower = self.players_by_name.get(old) if old else None
+        margin = (defense_module.HOLD_MARGIN_S * max_speed_mps(effective_rating(follower, "Pace"))
+            if follower is not None else None)
+        within = "?" if margin is None else "dans la marge du titulaire" if excess <= margin else "au-delà de la marge"
+        bucket = ("≤ 1 m" if excess <= 1.0 else "1 à 2,5 m" if excess <= 2.5 else "2,5 à 5 m" if excess <= 5.0
+                  else "plus de 5 m")
+        self.radius_causes[(cause, within)] += 1
+        self.radius_excess[(cause, bucket)] += 1
+
+    def _following(self, roles, players, owner, now_s, center=None) -> None:
         """A1 : suivi du pressing d'équipe (marquage attribué à un receveur hors des 25 m) : pourquoi un receveur suivi
         au pas précédent ne l'est plus, et rôle pris par son ancien suiveur."""
         self.prev_followed, self.followed = self.followed, self.marked - self.dangerous
+        prev_center, self.center = self.center, center
+        self.prev_center_seen = prev_center
         self.follow_steps += len(self.followed)
         positions = {p.name: p.position for p in players}
         for name in self.prev_followed - self.followed:
@@ -272,8 +309,10 @@ class Probe(BlocProbe):
                 team = "away" if owner.team == "home" else "home"
                 if roles.trigger_until.get(team, 0.0) <= now_s:
                     reason = "pressing d'équipe terminé"
-                elif name in positions and positions[name].distance_to(owner.position) > defense_module.FOLLOW_M:
+                elif (name in positions and center is not None
+                      and positions[name].distance_to(center) > defense_module.FOLLOW_M):
                     reason = "receveur sorti du rayon de suivi (FOLLOW_M)"
+                    self._radius(name, positions[name], center, roles)
                 elif self.follow_calls.get(name) and all(self.follow_calls[name]):
                     reason = "suiveurs écartés par la règle du central"
                 else:
@@ -587,6 +626,8 @@ class Probe(BlocProbe):
                 "A1 suivi rôle de l'ancien suiveur": {"|".join(k): v for k, v in self.follow_old_role.items()},
                 "A1 suivi reprise après": dict(self.follow_lengths),
                 "A1 suivi lâché par phase": {"|".join(k): v for k, v in self.follow_phase.items()},
+                "L113 rayon, cause et marge": {"|".join(k): v for k, v in self.radius_causes.items()},
+                "L113 rayon, cause et dépassement": {"|".join(k): v for k, v in self.radius_excess.items()},
                 "inv temps": {"|".join(k): v for k, v in self.inv_time.items()},
                 "inv changements": {"|".join(k): v for k, v in self.inv_changes.items()},
                 "inv allers-retours": {"|".join(k): v for k, v in self.inv_reversals.items()},
@@ -689,7 +730,10 @@ def _analyse_a1(results: list[dict]) -> dict:
                        ("A1 suivi rôle de l'ancien suiveur",
                         "A1 : suivi lâché, raison | rôle pris par l'ancien suiveur"),
                        ("A1 suivi reprise après", "A1 : suivi repris après un lâcher, durée du lâcher"),
-                       ("A1 suivi lâché par phase", "A1 : suivi lâché, phase du ballon | raison")):
+                       ("A1 suivi lâché par phase", "A1 : suivi lâché, phase du ballon | raison"),
+                       ("L113 rayon, cause et marge",
+                        "L113 : lâcher au rayon (centre du moteur), cause | dépassement comparé à la marge du titulaire"),
+                       ("L113 rayon, cause et dépassement", "L113 : lâcher au rayon, cause | dépassement du rayon")):
         total = _sum(results, key)
         n = sum(total.values()) or 1
         out[label] = {k: f"{v / n:.1%} ({v})" for k, v in total.most_common(16)}
