@@ -79,3 +79,12 @@ Deux propositions faites au propriétaire : A, retard proportionnel à l'écart 
 - **A2, à trancher avant la fusion sur `main`** (consigne du propriétaire) : seconde série de 100 matchs, graines 100 à 199, avant (`b8225fb`) et après, mêmes invariants (`L112b`, `L113`, `L114`) : course rapide par poste et totale, charge, pressing, couverture, seconds ballons, hauteur et compacité, hors-jeu, buts et xG en transition, écart Teamwork 99 / 11, variance par rôle. « Si A2 disparaît → bruit, GO fusion. S’il persiste sur ailier gauche/meneur → ticket séparé, pas de rustine. »
 - **Passage 2** (empreinte `85aefb37…`, assertion des bornes 2 m et 9 m ajoutée dans `test_the_line_lag_derives_from_the_tolerated_gap`) : expert `APPROVED_WITH_RESERVATIONS` (mêmes réserves A1 et A2, acceptées ci-dessus) ; QC `VALIDÉ` (remarques non bloquantes : suite complète lancée avant l'assertion, qui ne touche que le test ; déterminisme non repris dans le dossier, fonction pure). Décision de clôture : VALIDÉ.
 - **Durée** : estimée 2 h 45, réelle environ 3 h 05 (+ 12 %), dans l'estimation ; temps machine à part (trois séries de 100 matchs, suite complète).
+
+### Seconde série, réserve A2 (10/12/2026)
+
+100 matchs, graines 100 à 199, avant (`b8225fb`, copie de série supprimée) et après (`1f9051d`), PC ; `L114b-comparaison.log`, sondes `L114b-trace-avant-100` et `L114b-trace-apres-100`, profil Teamwork `L114b-profil-teamwork-apres-100` (graines 100 à 149).
+- Course au-dessus de 19,8 km/h par joueur : ailier gauche + 23 ± 36 m, meneur + 40 ± 42 m, **non significatifs** (série 1 : + 45 ± 40 et + 60 ± 39, significatifs) ; part totale − 0,0001 ± 0,0009. Même signe sur les deux séries ; cumul sur 200 matchs encore significatif mais petit (environ + 1,8 % et + 3,3 %).
+- Dans le bruit : hors-jeu − 0,14 ± 0,55 ; buts en transition + 0,13 ± 0,46 ; buts dans les 15 s d'une perte + 0,13 ± 0,44 ; xG neutre − 0,06 ± 0,35 ; hauteur du bloc sans ballon − 0,03 ± 0,21 m ; compacité − 0,03 ± 0,08 m ; pressings d'équipe + 9,5 ± 12 ; couverture du presseur + 0,003 ± 0,004 ; buts sur second ballon − 0,04 ± 0,06 ; 223 écarts significatifs sur 3 929 (5,7 %).
+- Sonde du `L112b` : aucune hausse, tous les rôles à 2 % près.
+- Écart Teamwork 99 / 11 : sens conservé (hors-jeu par équipe 2,68 contre 2,29 ; écart-type défense-milieu 4,49 contre 4,32 m).
+- **Décision du propriétaire** (règle posée avant la série : « Si A2 disparaît → bruit, GO fusion ») : « GO, fusionne ». Course rapide de l'ailier gauche et du meneur à reprendre au prochain banc.
