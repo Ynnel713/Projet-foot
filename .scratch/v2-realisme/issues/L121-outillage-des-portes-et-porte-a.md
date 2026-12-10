@@ -6,13 +6,19 @@
 1. **Outillage** : `docs/agents/portes.md` (métriques et seuils de chaque porte, écrits avant la série, bande de garde, graines 0 à 99 ; rejeu 100 à 199) ; un script qui lit le banc et la sonde `L112b` et rend le tableau de la porte (vert, alerte, rouge), en s'appuyant sur le comparateur assaini (`L115a`, critères déclarés = métriques de la porte). Si possible, banc et sonde en une seule série.
 2. **Porte A** : tronc commun (changements de rôle, allers-retours en 2 s, arrêts, cibles ≥ 10 m/s, joueurs figés, coulissement sur 5 s, compacité autour du ballon, distances entre lignes, pressings suivis d'une récupération en 5 s, couverture du presseur) et thème A (buts et xG en transition, buts sur second ballon, ballons libres disputés, hors-jeu, charge par poste). Rapport de porte = tableau de bord (une table ajoutée à `docs/INDICATEURS_V2.md`).
 
+3. **Mesures reprises du `L107`** (absorbé le 10/12/2026, roadmap « portes ») : dimensions du bloc (longueur, largeur, écart entre lignes) en défense et en possession, contre le repère réel 31-46 x 35-48 m ; corrélation entre le déplacement latéral du ballon et celui du bloc (s'ajoute au coulissement sur 5 s) ; **temps de bascule à la transition et sa dispersion dans l'équipe** (garde-fou A5 du `L105` : signal commun, délais dispersés) ; joueurs figés (déjà au tronc commun). Repères réels sourcés ou « non trouvé ».
+4. **Base mesurée** (note du propriétaire du 10/12/2026, à appliquer en y arrivant) : la porte A mesure la **base réelle de `main`** (après fusion des tickets du thème A), pas une pointe de branche. **Trace conservée** (A4 de l'expert, roadmap « portes ») : révision de `main`, sorties brutes du banc et de la sonde et tableau de la porte A gardés et cités dans `portes.md`, comme ceux des portes suivantes : la porte D (`L124`) vérifie qu'aucune métrique n'a glissé depuis sa porte.
+5. **Outillage réutilisable** : le script et `portes.md` servent tels quels aux portes B, C et D (`L122`, `L123`, `L124`) ; chaque porte n'ajoute que sa liste de métriques de thème.
+
 **Règle :** une métrique est rouge si l'écart est significatif **et** hors de sa bande ; une alerte seule est rejouée sur les graines 100 à 199, puis le propriétaire tranche. Aucun lot du thème suivant ne démarre sans porte verte.
 
-**Blocked by :** `L105`, `L115a`. **Bloque :** lots du thème B (duels et technique).
+**Blocked by :** `L105`, `L115a`. **Bloque :** lots du thème B (duels et technique), `L122` (porte B), qui réutilise cet outillage ; `L118b`, s'il est créé (décision du propriétaire du 10/12/2026 : la porte A mesure les changements de rôle, `L118b` se mesure contre elle).
 
 **Status:** à faire
 
 ## Estimation
+
+**Roadmap « portes » (10/12/2026)** : **5 h 55** = outillage 4 h 00 (3 h 40 de la réestimation ci-dessous, plus 20 min de travail pour les mesures reprises du `L107`, dans l'outillage) + porte A 1 h 55 (travail 1 h 15 + **clôture allégée 40 min**, mesure seule, décision du propriétaire du 10/12/2026 ; l'outillage garde sa clôture complète).
 
 **Réestimation avant la chaîne (10/12/2026, décision du propriétaire)** : **6 h 15**, en deux tickets (`L121a` outillage, `L121b` porte A), chacun avec sa clôture : outillage **3 h 40** = travail 2 h 20 (`docs/agents/portes.md` 30 min, script du tableau de porte 50, tests 30, lecture conjointe des critères déclarés 20, mise à jour de `CLAUDE.md` 10 ; l'intégration est dans la clôture) + clôture 80 ; porte A **2 h 35** = travail 1 h 15 (lecture 30 min, rejeu éventuel sur les graines 100 à 199 30, rapport 15) + clôture 80. Règle : travail + **80 min par clôture** (intégration × 1,5 du registre, environ 30 min, plus la clôture expert + QC, environ 50 min ; réel des `L113` et `L114` : 100 et 65 min). Contrat compris : classification et critère d'arrêt relus, modèle soumis au propriétaire, critères déclarés au comparateur (`--criteres`) avant la série.
 
@@ -26,6 +32,7 @@ Estimation initiale : outillage 2 h 30 ; porte A 45 min de lecture et de rapport
 - [ ] Script du tableau de porte testé
 - [ ] Lecture conjointe des critères déclarés de la porte (cohérence de signe entre postes ou Holm dans la famille) avant toute alerte : testés un par un à 95 %, ils donnent environ un faux positif par comparaison (A1 de l'expert, `L115a`)
 - [ ] `CLAUDE.md`, puce « Portes » : le renvoi à `docs/agents/portes.md` mis à jour une fois le fichier créé (A1 de l'expert, `L115`)
-- [ ] Porte A jouée (100 matchs, PC), tableau rendu, verdict au propriétaire
+- [ ] Mesures reprises du `L107` dans le tableau de la porte A (dimensions du bloc contre le repère réel, corrélation latérale, dispersion de la bascule, joueurs figés)
+- [ ] Porte A jouée sur la base réelle de `main` (100 matchs, PC), tableau rendu, verdict au propriétaire
 
 ## Comments

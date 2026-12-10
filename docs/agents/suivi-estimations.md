@@ -25,7 +25,7 @@ Analyse : `.venv\Scripts\python.exe -m scripts.analyse_estimations` sur le PC Wi
 | `L121` (outillage + porte A) | 3 h 15 | 3 h 35 | 2 | 6 h 15 | + 92 % |
 | **Total `L116` à `L121`** | **21 h** | **20 h 30** | **9** | **32 h 30** | **+ 55 %** |
 
-Cas courts : `L118` sans correction 3 h 25 ; `L120` sans correction 2 h 05 (mesure 45 min + clôture).
+Cas courts : `L118` sans correction 3 h 25 (devenu `L118a`, roadmap « portes ») ; `L120` sans correction 2 h 05 (mesure 45 min + clôture).
 
 **Cumul de la chaîne, `L105` compris** (2 h 45 initiales ; même règle : travail 2 h 20, soit les 2 h 05 initiales hors « Intégration et vérifications » (analyse 25 min, développement 60, tests 40) plus 15 min pour le critère d'arrêt à écrire et le modèle du départ posé avec le `L119`, + 1 clôture 80 min = **3 h 40**) :
 
@@ -33,6 +33,46 @@ Cas courts : `L118` sans correction 3 h 25 ; `L120` sans correction 2 h 05 (mesu
 - **pire cas : environ 40 h 40** : seconde version aux `L116`, `L117` et `L105` (non comptée dans leur réestimation), 1 h 30 chacune (développement 30 min, nouvelle série et lecture 20, nouveau passage de revue 40), soit + 4 h 30.
 
 **Signal (seuil de 40 h)** : nominal **non** (36 h 10) ; pire cas **oui**, de peu (environ 40 h 40). À surveiller : chaque ticket rapporte son réel contre la réestimation ; si le `L116` dépasse encore, le cumul est révisé tout de suite contre les 40 h. Les lignes du tableau ci-dessous gardent l'estimation annoncée au lancement.
+
+**Chaîne `L117` à `L124` (10/12/2026, roadmap « portes », décision du propriétaire ; après le `L116`, livré en 1 h 40 pour 3 h 40).** Même règle (travail + 80 min par clôture). `L118` coupé en `L118a` (diagnostic) et `L118b` (correction, créé seulement si le diagnostic le déclenche) ; `L119b` (smoke test des P-fixes) et les portes B, C, D (`L122` à `L124`) ajoutés ; `L107` absorbé par `L121` (+ 20 min de travail au `L121` pour ses mesures) ; `L105` à 3 h 40 (règle, déjà comptée dans le cumul précédent).
+
+| Ticket | Travail | Clôtures | Estimation | Statut |
+|---|---|---|---|---|
+| `L117` | 2 h 55 | 1 | 4 h 15 | inchangé |
+| `L118a` | 2 h 05 | 1 | 3 h 25 | diagnostic seul |
+| `L118b` | 3 h 35 | 1 | 4 h 55 | conditionnel (va-et-vient ≥ 25 %) ; environ 6 h dans la demande du propriétaire, 4 h 55 selon la règle (réestimation du 10/12, seconde version comprise) |
+| `L119` (étapes modèle et correction) | 4 h 10 | 2 | 6 h 50 | inchangé |
+| `L120` | 1 h 50 (45 min sans correction) | 1 | 3 h 10 (2 h 05) | conditionnel |
+| `L119b` | 30 min | 1 | 1 h 50 | nouveau (30 min si clos avec le `L119`) |
+| `L105` | 2 h 20 | 1 | 3 h 40 | inchangé |
+| `L121` (outillage + porte A) | 3 h 55 | 2 | 6 h 35 | + 20 min (`L107`) |
+| `L122`, `L123` | 30 min chacun | 1 chacun | 1 h 50 chacun | nouveaux |
+| `L124` | 50 min | 1 | 2 h 10 | nouveau |
+| **Total** | **23 h 10** | **13** | **40 h 30** | |
+
+- **Tous les conditionnels déclenchés : 40 h 30**, au-delà du seuil de 40 h (de peu) ; **sans eux** (`L118b` non créé, `L120` sans correction) : **34 h 30** ; **pire cas** (seconde version aux `L117` et `L105`, 1 h 30 chacune) : **43 h 30**.
+- Les clôtures font 17 h 20 sur 40 h 30 (43 %) ; pour les quatre tickets de mesure (`L119b`, `L122` à `L124`), 5 h 20 sur 7 h 40 (70 %) : les portes sont quasi gratuites en travail (30 min), pas en clôture.
+- **Coupe proposée** : `L118b` après la porte A (− 4 h 55 sur la chaîne : 35 h 35 conditionnels compris) ; il serait mesuré contre la porte A à sa propre clôture.
+- Repère : le `L116` a pris 1 h 40 pour 3 h 40 (− 55 %) ; un seul point, la règle n'est pas révisée.
+
+**Arbitrages du propriétaire (10/12/2026, après la revue de la roadmap)** : porte C (`L123`) retirée et fondue dans la porte D ; porte B avec `L26` et `L77` ; **clôture allégée à 40 min** pour les tickets de mesure seule (`L118a`, `L119b`, porte A du `L121`, `L122`, `L124`), jamais avec code moteur ; `L118b` après la porte A.
+
+| Ticket | Travail | Clôtures | Estimation |
+|---|---|---|---|
+| `L117` | 2 h 55 | 1 complète | 4 h 15 |
+| `L118a` | 2 h 05 | 1 allégée | 2 h 45 |
+| `L119` | 4 h 10 | 2 complètes | 6 h 50 |
+| `L120` (conditionnel) | 1 h 50 (45 min) | 1 complète | 3 h 10 (2 h 05) |
+| `L119b` | 30 min (50 avec le script d'appariement) | 1 allégée | 1 h 10 (1 h 30) |
+| `L105` | 2 h 20 | 1 complète | 3 h 40 |
+| `L121` (outillage + porte A) | 3 h 55 | 1 complète + 1 allégée | 5 h 55 |
+| **Jusqu'à la porte A** | | | **27 h 45** |
+| `L118b` (conditionnel, après la porte A) | 3 h 35 | 1 complète | 4 h 55 |
+| `L122` | 30 min | 1 allégée | 1 h 10 |
+| `L124` | 60 min | 1 allégée | 1 h 40 |
+| **Total `L117` à `L124`** | **22 h 50** | **12 (7 complètes, 5 allégées)** | **35 h 30** |
+
+Tous conditionnels déclenchés : **35 h 30** (accepté par le propriétaire à 35 h 35) ; sans eux : 29 h 30 ; pire cas (seconde version aux `L117` et `L105`) : 38 h 30 ; + 20 min si le script d'appariement du `L119b` manque. Table : 399 h 50 → **394 h 50**.
 
 ## Format d'une ligne
 

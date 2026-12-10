@@ -7,9 +7,11 @@
 **What to build :** une seule règle pour les 7 lectures, sans constante nouvelle, choisie sur mesure parmi :
 - **A (recommandée), principe du `L113`** : le titulaire est comparé aux autres sur le point où le rôle lui a été donné (point d'ancrage) tant que ce point glisse ; la marge est le glissement du point lui-même ;
 - **B** : marge = délai de réaction du titulaire (`reaction_delay_s`, Anticipation, 0,4 à 1,0 s).
-Hors périmètre : le changement de porteur (`L118`).
+Hors périmètre : le changement de porteur (`L118a`, diagnostic ; `L118b` s'il est créé).
 
-**Blocked by :** `L116`. **Bloque :** `L118`.
+**Blocked by :** `L116` (livré le 10/12/2026). **Bloque :** `L118a`.
+
+**Recalage après le `L116` (point 0 de la roadmap, 10/12/2026)** : le `L116` ne touche pas les attributions (changements de rôle − 0,4 %, rôle quitté en défense 8,38 → 8,32 par minute, presseur et couverture inchangés) : hypothèse et critères inchangés. Base de mesure = sonde après `L116` (`.scratch/v2-realisme/mesures/L116-apres-sonde-analyse.log`). La hausse « tenir sa place → se replacer » (3,66 → 3,94 par minute, + 8 %, A2 de l'expert du `L116`) vient de la tolérance de Teamwork face à une place qui glisse : elle relève du `L119`, pas de la marge du titulaire ; ici, lecture de garde seulement.
 
 **Status:** à faire
 
