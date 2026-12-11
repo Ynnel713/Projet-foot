@@ -136,7 +136,8 @@ def test_pressers_are_traced_and_deterministic() -> None:
 
 def test_the_incumbent_keeps_a_holder_who_crosses_into_the_next_zone() -> None:
     # le milieu presse le porteur dans sa zone ; le porteur passe dans la zone du DC, le milieu est encore le plus près :
-    # il le garde (`HOLD_MARGIN_S`) au lieu de le céder puis de le reprendre (va-et-vient au bord des zones)
+    # il le garde (`_keep`, délai de réaction de celui qui le déloge, L117) au lieu de le céder puis de le reprendre
+    # (va-et-vient au bord des zones)
     defense = DefensiveRoles()
     dc = _p("DC", 27.5)
     for x_holder, x_mc in ((36.0, 37.0), (31.0, 32.0)):

@@ -280,14 +280,14 @@ class Probe(BlocProbe):
         """Ticket v2-realisme/L113, diagnostic : lâcher au rayon de suivi, mesuré depuis le centre du moteur (porteur, ou
         point de réception pendant une passe). Le centre a-t-il sauté (le receveur était encore à `FOLLOW_M` du centre
         précédent) ou le receveur est-il sorti ? De combien dépasse-t-il le rayon, comparé à la marge du titulaire
-        (distance que son ancien suiveur parcourt en `HOLD_MARGIN_S`) ?"""
+        (distance que son ancien suiveur parcourt pendant son délai de réaction, règle du L117) ?"""
         prev_center = self.prev_center_seen
         moved = prev_center is not None and position.distance_to(prev_center) <= defense_module.FOLLOW_M
         cause = "centre du rayon déplacé (passe, nouveau porteur)" if moved else "receveur sorti du rayon"
         excess = position.distance_to(center) - defense_module.FOLLOW_M
         old = next((k for k, v in self.prev_assigned.items() if v == (defense_module.MARQUAGE, name)), None)
         follower = self.players_by_name.get(old) if old else None
-        margin = (defense_module.HOLD_MARGIN_S * max_speed_mps(effective_rating(follower, "Pace"))
+        margin = (defense_module.reaction_delay_s(follower) * max_speed_mps(effective_rating(follower, "Pace"))
             if follower is not None else None)
         within = "?" if margin is None else "dans la marge du titulaire" if excess <= margin else "au-delà de la marge"
         bucket = ("≤ 1 m" if excess <= 1.0 else "1 à 2,5 m" if excess <= 2.5 else "2,5 à 5 m" if excess <= 5.0

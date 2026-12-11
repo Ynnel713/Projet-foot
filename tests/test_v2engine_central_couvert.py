@@ -294,17 +294,22 @@ def _delay_for(monkeypatch: pytest.MonkeyPatch, late_s: float) -> None:
                         lambda p, *a, **k: gap + late_s if p.name == "MDC" else real(p, *a, **k))
 
 
-@pytest.mark.parametrize(("late_s", "keeps"), [(0.1, True), (0.5, False)])
-def test_the_covering_centre_back_keeps_the_holder_margin(monkeypatch: pytest.MonkeyPatch, late_s: float,
+@pytest.mark.parametrize(("mdc_x", "keeps"), [(25.0, True), (30.0, False)])
+def test_the_covering_centre_back_keeps_the_holder_margin(monkeypatch: pytest.MonkeyPatch, mdc_x: float,
                                                           keeps: bool) -> None:
-    # réserve A1 de l'expert au 10b2 : le central qui couvre déjà garde le rôle tant que son couvreur arrive au plus
-    # `HOLD_MARGIN_S` (0,3 s) après l'attaquant, comme le titulaire d'une compensation ; au-delà, il le perd
+    # réserve A1 de l'expert au 10b2, règle du L117 : le central qui couvre déjà en est titulaire, son couvreur ne paie
+    # pas son délai de réaction (le trou existe déjà) : il garde le rôle tant que ce couvreur arrive avant l'attaquant
+    # (x = 25 : 0,31 s avant BU2, même avec un délai de 1 s qu'un non-titulaire paierait) ; après lui (x = 30 : 0,23 s
+    # après), il le perd
     _draws(monkeypatch, [0.0] * 10)
     mdc = _p("MDC", 30.0, y=40.0, poste="MDC", place=Vec2(30.0, 40.0))
     _delay_for(monkeypatch, -0.1)  # tick 1 : le milieu arrive à temps, le central couvre
     defense = _update(_cover_scene() + [mdc], "H", _Bloc())
     assert _role(defense, "DC") == ("couverture", "H")
-    _delay_for(monkeypatch, late_s)
+    real = defense_module.reaction_delay_s
+    monkeypatch.setattr(defense_module, "reaction_delay_s",
+                        lambda p, *a, **k: 1.0 if p.name == "MDC" else real(p, *a, **k))
+    mdc = _p("MDC", mdc_x, y=40.0, poste="MDC", place=Vec2(30.0, 40.0))
     defense = _update(_cover_scene() + [mdc], "H", _Bloc(), defense)
     assert (_role(defense, "DC") == ("couverture", "H")) is keeps
 
@@ -329,29 +334,31 @@ def _cover_at(x_holder: float) -> list[PlayerState]:
 
 @pytest.mark.parametrize(("spot_m", "keeps"), [(9.9, True), (11.0, False)])
 def test_the_covering_centre_back_loses_the_cover_at_the_exit_threshold(spot_m: float, keeps: bool) -> None:
-    # réserve A1 de l'expert au 10b2 : le central qui couvre (point à 7 m de sa place) garde le rôle jusqu'à
-    # `HOLE_AWAY_M` ; au-delà, place non tenue et menacée, personne d'autre de libre : personne ne couvre
-    defense = _update(_cover_at(PLACE.x + 7.0 + 6.0), "H", _Bloc())
+    # réserve A1 de l'expert au 10b2 : le central qui couvre (point à 3 m de sa place, dans sa bande du L117) garde le
+    # rôle jusqu'à `HOLE_AWAY_M` ; au-delà, place non tenue et menacée, personne d'autre de libre : personne ne couvre
+    defense = _update(_cover_at(PLACE.x + 3.0 + 6.0), "H", _Bloc())
     assert _role(defense, "DC") == ("couverture", "H")
     defense = _update(_cover_at(PLACE.x + spot_m + 6.0), "H", _Bloc(), defense)
     assert (_role(defense, "DC") == ("couverture", "H")) is keeps
 
 
-@pytest.mark.parametrize(("spot_m", "takes"), [(7.0, True), (9.0, False)])
+@pytest.mark.parametrize(("spot_m", "takes"), [(3.0, True), (5.0, False)])
 def test_a_new_centre_back_takes_the_cover_only_inside_the_band(spot_m: float, takes: bool) -> None:
     # hystérésis : un central qui ne couvrait pas ne prend sans couverture qu'un point à moins de `HOLE_AWAY_M` moins
-    # la distance qu'il parcourt en `HOLD_MARGIN_S` (2,6 m à Pace 60, soit 7,4 m) ; entre 7,4 et 10 m, il ne le prend
-    # pas, le titulaire le garde (test précédent) : le rôle ne va et vient plus au seuil
-    band = defense_module.HOLD_MARGIN_S * max_speed_mps(60)
-    assert 7.0 < HOLE_AWAY_M - band < 9.0
+    # la distance qu'il parcourt pendant son délai de réaction (L117 : 0,72 s à Anticipation par défaut, 6,3 m à Pace
+    # 60, soit 3,7 m) ; entre 3,7 et 10 m, il ne le prend pas, le titulaire le garde (test précédent) : le rôle ne va et
+    # vient plus au seuil
+    band = defense_module.reaction_delay_s(_p("DC", 22.0, place=PLACE)) * max_speed_mps(60)
+    assert 3.0 < HOLE_AWAY_M - band < 5.0
     defense = _update(_cover_at(PLACE.x + spot_m + 6.0), "H", _Bloc())
     assert (_role(defense, "DC") == ("couverture", "H")) is takes
 
 
 def test_a_centre_back_who_lost_the_cover_is_no_longer_its_holder() -> None:
     # réserve A1 de l'expert au 10b2 : le central perd la couverture à 11 m, personne ne couvre ; le point revient à
-    # 9 m (au-delà de 7,4 m) : il ne la reprend pas sans couverture (hystérésis : il n'en est plus titulaire)
-    defense = _update(_cover_at(PLACE.x + 7.0 + 6.0), "H", _Bloc())
+    # 9 m (au-delà de 3,7 m, bande du L117) : il ne la reprend pas sans couverture (hystérésis : il n'en est plus
+    # titulaire)
+    defense = _update(_cover_at(PLACE.x + 3.0 + 6.0), "H", _Bloc())
     assert _role(defense, "DC") == ("couverture", "H")
     defense = _update(_cover_at(PLACE.x + 11.0 + 6.0), "H", _Bloc(), defense)
     assert _role(defense, "DC") is None
@@ -359,11 +366,11 @@ def test_a_centre_back_who_lost_the_cover_is_no_longer_its_holder() -> None:
     assert _role(defense, "DC") is None
 
 
-@pytest.mark.parametrize(("behind_m", "leaves"), [(1.0, True), (4.0, False)])
+@pytest.mark.parametrize(("behind_m", "leaves"), [(1.0, True), (8.0, False)])
 def test_the_band_also_applies_behind_the_place(behind_m: float, leaves: bool) -> None:
     # hystérésis du 10b2 sur le second seuil de `line_exit` : un point à 12 m de la place, à 1 m en deçà vers le but
-    # (pas une sortie pour `line_exit`), reste une sortie pour un central qui ne couvrait pas (bande de 2,6 m à Pace
-    # 60) ; à 4 m en deçà, non. Place menacée par BU2, personne pour la combler
+    # (pas une sortie pour `line_exit`), reste une sortie pour un central qui ne couvrait pas (bande de 6,3 m à Pace
+    # 60, son délai de réaction, L117) ; à 8 m en deçà, non. Place menacée par BU2, personne pour la combler
     target = Vec2(PLACE.x - behind_m, PLACE.y + (12.0 ** 2 - behind_m ** 2) ** 0.5)
     assert not line_exit(target, PLACE, GOAL)
     dc, bu2 = _p("DC", 22.0, place=PLACE), _p("BU2", 20.0, y=50.0, team="away", poste="BU")

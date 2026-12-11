@@ -243,6 +243,7 @@ Une ligne par ticket retiré ou correctif annulé, ajoutée au moment de l'éche
 | `L98` (rustine résiduelle, vue au `L115`) | un point fixe déguisé en référence mobile reste une rustine : le point tenu avance par sauts de 1 m (`bloc.py:801-825`) et `L98` a été validé sans que ce défaut soit vu ; un ticket validé peut contenir une rustine résiduelle, l'audit n'est pas un exercice unique |
 | `L115` (+ 42 %) | une condition de GO qui exige une lecture de code ou une rédaction de tickets s'estime avant d'être acceptée : le prochain GO porte une ligne « surcoût estimé : X » |
 | `L123` (porte C, retirée avant le lancement) | une porte placée juste après le lot de validation de son thème refait sa mesure de clôture et ne couvre aucun risque de plus : lire le tronc commun contre la porte précédente à la clôture de ce lot suffit (`L50`), la porte suivante (`L124`) reprend les métriques du thème |
+| `L117` (variante temporelle, écartée le 11/12/2026) | un délai de réaction appliqué comme durée de relais ne borne pas l'avance : un compte à rebours qui repart à chaque changement du premier arrivé laisse le titulaire jusqu'à 4,6 s, et un relais au centième près fait osciller le chasseur ; la règle d'avance d'arrivée (délai de celui qui déloge) a été gardée, rejouée sur les graines 100 à 199 avant décision |
 
 ## Annexe : inventaire des tickets ouverts
 

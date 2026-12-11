@@ -6,6 +6,8 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 
+import pytest
+
 from v2engine import cerveau
 from v2engine.anticipation import reaction_delay_s
 from v2engine.ball_state import BallState
@@ -140,6 +142,28 @@ def test_anticipation_reaction_delay_decides_who_is_in_time() -> None:
     assert reaction_delay_s(replace(mdc, attributes={"Anticipation": 99})) < 0.55 < reaction_delay_s(
         replace(mdc, attributes={"Anticipation": 11}))
     assert compensates(99) and not compensates(11)
+
+
+@pytest.mark.parametrize(("spare_s", "keeps"), [(0.5, True), (-0.2, False)])
+def test_the_incumbent_compensator_on_his_way_pays_no_reaction_delay(spare_s: float, keeps: bool) -> None:
+    """Ticket v2-realisme/L117 : en route (à plus de 5 m de la place), le compensateur titulaire garde la place tant
+    qu'il arrive avant l'ailier, sans payer le délai de réaction que paie un nouveau candidat (Anticipation 11 : 1,0 s ;
+    0,5 s d'avance ne suffirait pas à un nouveau) ; arrivé après l'ailier (0,2 s), il la perd (avant le L117 : marge
+    fixe de 0,3 s, il la gardait)."""
+    players, bloc, place, winger = _scene(with_dcs=False)
+    mdc = next(p for p in players if p.name == "MDC")
+
+    def offset(spare: float) -> Vec2:  # arrivée du milieu `spare` secondes avant l'ailier
+        return Vec2((arrival_time_s(winger, place) - accel_tau_s(mdc.acceleration) - spare) * max_speed_mps(mdc.pace),
+                    0.0)
+    random.seed(1)
+    scene, bloc, _, _ = _scene(mdc_offset=offset(1.2), with_dcs=False, Anticipation=11, Teamwork=99)
+    defense = _update(scene, bloc)
+    assert _compensator(defense) == "MDC"
+    assert reaction_delay_s(next(p for p in scene if p.name == "MDC")) > spare_s
+    later = [replace(p, position=place + offset(spare_s)) if p.name == "MDC" else p for p in scene]
+    assert next(p for p in later if p.name == "MDC").position.distance_to(place) > 5.0  # en route
+    assert (_compensator(_update(later, bloc, defense=defense, now_s=0.1)) == "MDC") is keeps
 
 
 def test_positioning_sets_how_close_to_the_place_he_stands() -> None:

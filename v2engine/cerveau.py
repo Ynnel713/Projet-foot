@@ -50,11 +50,6 @@ CHASE_RADIUS_M = 15.0
 # du porteur sur l'axe porteur -> son propre but, au lieu de viser le porteur (ticket v2-realisme/11g, valeur validée par
 # le propriétaire le 15/11/2026 ; chiffre réel : non trouvé).
 COVER_BEHIND_PRESSER_M = 3.0
-# Chasseur désigné stable sur ballon libre (ticket v2-realisme/11l, lot L22 ; plan accepté par le propriétaire le
-# 15/11/2026, valeur proposée le 08/12/2026 et validée par délégation du propriétaire) : le chasseur en place le reste
-# tant qu'un coéquipier n'arrive pas au ballon plus de 0,3 s avant lui (même marge que le maintien du presseur,
-# `defense.HOLD_MARGIN_S`). Chiffre réel : non trouvé.
-CHASER_HOLD_MARGIN_S = 0.3
 
 # Rôles (GLOSSARY.md) et actions.
 # Rôles défensifs (presseur, couverture, marquage) : `defense.py` (ticket v2-collectif/07).
@@ -156,7 +151,9 @@ def _first_to_ball(field: list[PlayerState], ball: BallState) -> tuple[str, dict
 def designate_chasers(ball: BallState, players: list[PlayerState]) -> dict[str, str]:
     """Chasseur désigné de chaque équipe sur un ballon libre (ticket v2-realisme/11l, lot L22), une fois par pas : le
     joueur de champ qui arrive le premier au point du ballon ; celui en place (`ball.chasers`) le reste tant qu'aucun
-    coéquipier n'arrive plus de `CHASER_HOLD_MARGIN_S` avant lui. Ballon tenu ou mort : aucun."""
+    coéquipier n'arrive avant lui, son propre délai de réaction compris (ticket v2-realisme/L117, Anticipation, à la
+    place d'une marge fixe de 0,3 s : le chasseur en place est engagé, celui qui le déloge doit d'abord s'en rendre
+    compte). Ballon tenu ou mort : aucun."""
     if ball.holder is not None or ball.restart is not None:
         return {}
     chasers: dict[str, str] = {}
@@ -166,7 +163,8 @@ def designate_chasers(ball: BallState, players: list[PlayerState]) -> dict[str, 
             continue
         best, times = _first_to_ball(field, ball)
         incumbent = ball.chasers.get(team)
-        held = incumbent in times and times[incumbent] <= times[best] + CHASER_HOLD_MARGIN_S
+        challenger = next(p for p in field if p.name == best)
+        held = incumbent in times and times[incumbent] <= times[best] + reaction_delay_s(challenger)
         chasers[team] = incumbent if held else best
     return chasers
 
