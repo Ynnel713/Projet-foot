@@ -20,6 +20,8 @@ def test_trace_probe_leaves_the_engine_unchanged() -> None:
     assert "arrêts, par ce qui les précède" in out
     assert "A1 : suivi du pressing d'équipe, receveur lâché ou repris, par raison" in out
     assert "invariants par rôle (équipe | rôle), discontinuité hors mouvement légitime" in out
+    assert result["L118a événements"] and result["L118a changements"]
+    assert any(k.startswith("L118a : changements de rôle de cause « ballon », par sous-cause") for k in out)
 
 
 def test_legitimate_motion_follows_what_the_target_tracks() -> None:
@@ -41,3 +43,17 @@ def test_legitimate_motion_follows_what_the_target_tracks() -> None:
     legit = probe._legit(Player(), holding, 1.0)
     assert legit is not None and (holding.target - still - legit).length() / 0.1 < 1e-9
     assert probe._legit(Player(), Intention("appel", "se démarquer", Vec2(60.0, 30.0)), 1.0) is None
+
+
+def test_ball_events_split_pass_start_reception_and_change_of_holder() -> None:
+    """L118a : début de passe, fin de passe (réception par l'équipe du passeur) et changement de porteur."""
+    event, group = sonde_trace_sans_ballon._ball_event, sonde_trace_sans_ballon._event_group
+    assert event(("tenu", "A", "home"), ("tenu", "A", "home")) is None
+    assert event(("tenu", "A", "home"), ("passe", None, "home")) == "début de passe"
+    assert event(("passe", None, "home"), ("tenu", "B", "home")) == "fin de passe (réception)"
+    assert event(("passe", None, "home"), ("tenu", "X", "away")) == "interception"
+    assert event(("tenu", "A", "home"), ("tenu", "X", "away")) == "tacle ou duel"
+    assert event(("libre", None, "home"), ("tenu", "B", "home")) == "ballon libre repris par l'équipe"
+    assert event(("tenu", "A", "home"), ("arrêté", None, "home")) == "arrêt de jeu"
+    assert group("fin de passe (réception)") == "fin de passe" and group("début de passe") == "début de passe"
+    assert group("interception") == group("ballon libre repris par l'équipe") == "changement de porteur"
