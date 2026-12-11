@@ -1,0 +1,58 @@
+Famille de 25 tests appariés par graine, Holm à 0.05 ; bande de la ligne (5 % par défaut) ou seuil absolu ; une ligne « info » est rapportée sans verdict.
+
+1. Changements de rôle par match
+  référence 1.555e+04 ; candidat 1.497e+04 ; écart -582.7 ± 1.5e+02 (-3.7%) ; p = 3.84e-14 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+2. Allers-retours en 2 s, défense replacement, par minute
+  référence 2.514 ; candidat 2.433 ; écart -0.08131 ± 0.041 (-3.2%) ; p = 9.64e-05 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3a. Arrêts, défense replacement, par minute
+  référence 8.592 ; candidat 6.011 ; écart -2.581 ± 0.067 (-30.0%) ; p = 0 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3b. Arrêts, possession tenir sa place, par minute
+  référence 10.84 ; candidat 5.048 ; écart -5.791 ± 0.086 (-53.4%) ; p = 0 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  référence 28.94 ; candidat 23.63 ; écart -5.316 ± 0.21 (-18.4%) ; p = 0 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+5. Joueurs figés par match (référence : L119d)
+  référence 14.11 ; candidat 14.63 ; écart +0.52 ± 1.1 (+3.7%) ; p = 0.34 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+6. Coulissement sur 5 s (part suivie par le joueur)
+  référence 0.2498 ; candidat 0.2487 ; écart -0.001102 ± 0.002 (-0.4%) ; p = 0.285 ; non significatif après Holm ; n = 100 ; rouge si baisse, bande 5% ; vert
+7. Compacité autour du ballon (m)
+  référence 11.95 ; candidat 11.91 ; écart -0.04059 ± 0.083 (-0.3%) ; p = 0.337 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+8a. Distance défense-milieu sans ballon (m)
+  référence 13.83 ; candidat 13.78 ; écart -0.04423 ± 0.036 (-0.3%) ; p = 0.0168 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+8b. Distance milieu-attaque sans ballon (m)
+  référence 14.55 ; candidat 14.57 ; écart +0.01346 ± 0.055 (+0.1%) ; p = 0.629 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+9. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.2082 ; candidat 0.2059 ; écart -0.002312 ± 0.0032 (-1.1%) ; p = 0.156 ; non significatif après Holm ; n = 100 ; rouge si baisse, bande 5% ; vert
+10. Couverture du presseur (part)
+  référence 0.6055 ; candidat 0.612 ; écart +0.006548 ± 0.004 (+1.1%) ; p = 0.00145 ; significatif après Holm ; n = 100 ; rouge si baisse, bande 5% ; vert
+11. Buts en transition par match
+  référence 1.99 ; candidat 1.89 ; écart -0.1 ± 0.38 (-5.0%) ; p = 0.605 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+12. Buts sur second ballon par match (seuil absolu 0,05)
+  référence 0.08 ; candidat 0.13 ; écart +0.05 ± 0.081 (+62.5%) ; p = 0.224 ; non significatif après Holm ; n = 100 ; rouge si hausse, seuil absolu 0.05 ; vert
+13. Ballons libres disputés par match
+  référence 478.3 ; candidat 464 ; écart -14.31 ± 6.1 (-3.0%) ; p = 3.79e-06 ; significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+14. Hors-jeu par match
+  référence 4.86 ; candidat 4.5 ; écart -0.36 ± 0.58 (-7.4%) ; p = 0.228 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, AD (m par joueur)
+  référence 1667 ; candidat 1706 ; écart +38.74 ± 39 (+2.3%) ; p = 0.0511 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, AG (m par joueur)
+  référence 1846 ; candidat 1863 ; écart +16.89 ± 40 (+0.9%) ; p = 0.403 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, BU (m par joueur)
+  référence 1861 ; candidat 1886 ; écart +25.06 ± 31 (+1.3%) ; p = 0.118 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, DC (m par joueur)
+  référence 387.5 ; candidat 410 ; écart +22.52 ± 11 (+5.8%) ; p = 0.000107 ; significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; ROUGE
+15. Course au-dessus de 19,8 km/h, LB (m par joueur)
+  référence 703.3 ; candidat 707.6 ; écart +4.312 ± 23 (+0.6%) ; p = 0.709 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, MC (m par joueur) (référence : L117)
+  référence 966.7 ; candidat 981.5 ; écart +14.72 ± 22 (+1.5%) ; p = 0.183 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, MDC (m par joueur) (référence : L117)
+  référence 792.8 ; candidat 774.4 ; écart -18.34 ± 25 (-2.3%) ; p = 0.143 ; non significatif après Holm ; n = 78 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, MOC (m par joueur)
+  référence 1522 ; candidat 1595 ; écart +73.68 ± 41 (+4.8%) ; p = 0.000391 ; significatif après Holm ; n = 78 ; rouge si deux sens, bande 5% ; vert
+15. Course au-dessus de 19,8 km/h, RB (m par joueur)
+  référence 824.2 ; candidat 833.4 ; écart +9.211 ± 20 (+1.1%) ; p = 0.369 ; non significatif après Holm ; n = 100 ; rouge si deux sens, bande 5% ; vert
+15 (info, dette du L117). Course au-dessus de 19,8 km/h, MC, contre la référence par défaut
+  référence 916.3 ; candidat 981.5 ; écart +65.12 ± 20 (+7.1%) ; p = 1.21e-10 ; n = 100 ; rouge si deux sens, bande 5% ; info
+15 (info, dette du L117). Course au-dessus de 19,8 km/h, MDC, contre la référence par défaut
+  référence 735.2 ; candidat 774.4 ; écart +39.19 ± 28 (+5.3%) ; p = 0.00524 ; n = 78 ; rouge si deux sens, bande 5% ; info
+
+Rouges : 1 ; alertes : 0 (rejouées sur les graines 100 à 199 avant le verdict)

@@ -54,5 +54,28 @@ Famille : 25 tests (15 métriques, dont 2 pour les arrêts, 2 pour les distances
 **Relevés** (graines 0 à 99, PC) :
 - Référence `50b077c` : `mesures/L119b-base-trace-100.json`, `L119b-base-suivi-100.json` (sondes inchangées depuis, vérifié le 11/12/2026 : `git diff ee414ba eeded09` vide sur `sonde_trace_sans_ballon.py` et `sonde_suivi_place.py`) ; banc `L116-apres-100.json` (banc inchangé depuis `bafb323`).
 - Exceptions : figés `L119d-bloc-100.json` ; charge MDC et MC `L117-apres-100.json`.
-- Candidat `eeded09` : banc `L105-apres-100.json`, bloc `L105-apres-bloc-100.json` (code du commit, figé pendant la série) ; traces et suivi : `L121b-*` (à jouer).
-- Tableau de la porte : `mesures/L121b-porte-a.log` (à jouer).
+- Candidat `eeded09` : banc `L105-apres-100.json`, bloc `L105-apres-bloc-100.json` (code du commit, figé pendant la série) 
+- Candidat, traces et suivi : `L121b-cand-trace-100.json`, `L121b-cand-suivi-100.json` (révision `eeded09`, worktree) ; sauts de ligne `L121b-cand-ligne-100.log`.
+- Tableau de la porte : `mesures/L121b-porte-a.log` (24 verts, 1 rouge : course rapide des DC + 5,8 %).
+- Rejeu (graines 100 à 199) : banc `L121b-50b077c-banc-g100-199.json`, `L121b-16bdc2d-banc-g100-199.json`, `L121b-cand-banc-g100-199.json` ; sonde du bloc `L121b-16bdc2d-bloc-g100-199.json`, `L121b-cand-bloc-g100-199.json` ; script `mesures/L121b-rejeu.py`, sortie `L121b-rejeu-g100-199.log` (DC + 2,1 %, non confirmé ; écarts du `L105` non confirmés).
+- Verdict du propriétaire : voir `L121b`.
+
+## Tableau des dettes (permanent ; décision du propriétaire du 12/12/2026)
+
+Une ligne par dette, jamais regroupées (les lignes 4 et 5 sont deux postes et deux causes) ; chaque ligne a un ticket de suivi ouvert ou la porte qui la relit (une ligne sans ticket ouvert ni porte de relecture bloque la fusion). Mis à jour à chaque porte et à chaque ticket qui touche une dette. Valeurs PC, 100 matchs, graines 0 à 99 sauf mention.
+
+| # | Dette | Valeur actuelle | Référence | Seuil | Ticket de suivi | Relecture |
+|---|---|---|---|---|---|---|
+| 1 | Joueurs figés, DC d'abord (loi du `L119`) | 3,81 DC par match (14,1 tous postes) ; porte A 14,6 | après le `L119` (`L119d`) | non amplifiés | réserve du `L119` (`L119d`) ; suivi `L124` | porte A faite (verte) ; porte D |
+| 2 | Coulissement latéral (retard des joueurs sur leur place) | joueurs 0,25 contre place 0,39 | `L116` | 0,30 ou plus | `L125` (diagnostic) | porte D |
+| 3 | Sauts de la ligne sans ballon | 14,6 par minute (`L120`) ; porte A 14,5 | `L116` | − 30 % | `L120` (clos sans correctif) ; suivi `L124` | porte A faite (dette, non-régression) ; porte D |
+| 4 | Course rapide MDC et MC | + 5,5 % / + 5,1 % (200 matchs, `L117`) ; porte A, contre `main` : + 5,3 % / + 7,1 % | avant le `L117` | ± 5 % | réserve du `L117` ; suivi `L124` | porte D |
+| 5 | Course rapide DC | + 3,9 % [+ 1,9 ; + 6,0] (200 matchs, porte A) | avant le `L117` (`main` `50b077c`) ; base de surveillance `eeded09` | ± 5 % | réserve A1 de l'expert du `L121b` (chaîne `L117` à `L119`) ; suivi `L124` | porte D |
+| 6 | Teamwork dans la distance parcourue (double comptage avec Work Rate ?) | + 1,2 km par joueur entre Teamwork 99 et 11 | avant le `L119` | double comptage confirmé ou non | `L126` (diagnostic) | porte D |
+| 7 | Compensation (rôle) | 3,09 -> 3,43 par minute (+ 11 %) | avant le `L117` | stable | réserve A2 du `L117` ; suivi `L124` | porte D |
+| 8 | Cinq écarts du `L105`, face-à-face du gardien d'abord | 0 à 99 : face-à-face + 9 % ; 100 à 199 : aucun confirmé (+ 2,6 %, p = 0,20) | avant le `L105` (`16bdc2d`) | dans le bruit | réserve A1 de l'expert du `L105` ; suivi `L124` | porte A faite (verts) ; porte D |
+| 9 | Test de scène du `L105` : départ arrêté (accélération ignorée) | sous-estimation de 12 à 46 % | — | documentée et bornée | `L127` | à la clôture du `L127` |
+
+## Trace du contrat pour le contrôle qualité (leçon du `L121b`, 12/12/2026)
+
+Le QC n'a ni `git` ni horodatages : le dossier de clôture d'une porte joint **le commit qui porte le contrat** (`git log -1 --format="%h %ci" -- docs/agents/portes.md` au lancement des séries) et **l'heure de chaque relevé** (`ls -l --time-style=full-iso` des sorties), pour qu'il vérifie que le contrat précède les séries.
