@@ -1,0 +1,13 @@
+﻿commande : (dans le dossier du moteur) C:\simulafoot\.venv\Scripts\python.exe C:\simulafoot\.scratch\v2-realisme\mesures\L119c-exposition.py 20 19
+moteur lu dans C:\simulafoot, 20 matchs (graines 0 à 19)
+fenêtre (immobile depuis 3 s ou plus), par match : 322.0 min-joueur
+vitesse médiane dans la fenêtre : 0.00 m/s ; part sous 0,2 m/s : 81%
+sauts de place (3 m ou plus en 0,5 s), par match : 10258.5
+dont dans la fenêtre : 118.9 (1.2%)
+figés de la sonde du bloc, par match : 79.2
+moteur lu dans C:\simulafoot-series\L119c-base, 20 matchs (graines 0 à 19)
+fenêtre (immobile depuis 3 s ou plus), par match : 313.3 min-joueur
+vitesse médiane dans la fenêtre : 0.00 m/s ; part sous 0,2 m/s : 84%
+sauts de place (3 m ou plus en 0,5 s), par match : 10211.5
+dont dans la fenêtre : 78.3 (0.8%)
+figés de la sonde du bloc, par match : 44.5

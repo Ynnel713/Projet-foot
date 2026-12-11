@@ -15,7 +15,7 @@
 
 **Constantes :** à figer dans ce ticket avant le code, après le diagnostic du `L98` (délai et dispersion mesurés).
 
-**Blocked by :** `L98` (ordre impératif) ; `L119` (modèle de retour posé avec celui-ci) et `L119b` (smoke test des P-fixes : arrêt si rouge ; rouge le 11/12/2026, joueurs figés + 63 %, cause `L119`), puis `L119c` (diagnostic des figés), roadmap « portes » du 10/12/2026. **Note** : si `L120` est déclenché, il passe avant le `L105` (ordre, pas de dépendance dure). **`L70` (fatigue) n'est plus prérequis** (décision du propriétaire du 10/12/2026, « L105 AVANT la Porte A », dépendance résolue au `L115`) : le délai de bascule passe seulement par `anticipation.reaction_delay_s`, sans terme de fatigue propre ; `L70` y ajoutera la fatigue en un seul point, et la porte C+D relira la bascule.
+**Blocked by :** `L98` (ordre impératif) ; `L119` (modèle de retour posé avec celui-ci) et `L119b` (smoke test des P-fixes : arrêt si rouge ; rouge le 11/12/2026, joueurs figés + 63 %, cause `L119`), puis `L119c` (diagnostic des figés, livré le 11/12/2026 : décisions du propriétaire attendues sur la métrique et sur le rouge, options B ou C), roadmap « portes » du 10/12/2026. **Note** : si `L120` est déclenché, il passe avant le `L105` (ordre, pas de dépendance dure). **`L70` (fatigue) n'est plus prérequis** (décision du propriétaire du 10/12/2026, « L105 AVANT la Porte A », dépendance résolue au `L115`) : le délai de bascule passe seulement par `anticipation.reaction_delay_s`, sans terme de fatigue propre ; `L70` y ajoutera la fatigue en un seul point, et la porte C+D relira la bascule.
 
 **Lien :** `L02`, `L03` (livrés), `L121` (validation géométrique, ex-`L107`).
 
