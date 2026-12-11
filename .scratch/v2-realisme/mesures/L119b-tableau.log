@@ -1,0 +1,25 @@
+﻿Famille de 10 tests appariés (100 matchs), Holm à 0.05, bande 5% de la base.
+
+Sauts de place (cible de plus de 1 m en un pas, même rôle), par joueur et par minute sans ballon
+  base 25.84 ; état actuel 21.67 ; écart -4.167 ± 0.17 (-16.1%) ; p = 0 ; rang de Holm 1, seuil 0.0050, significatif après Holm ; rouge si hausse ; vert
+Arrêts, défense replacement, par minute
+  base 8.592 ; état actuel 5.99 ; écart -2.603 ± 0.08 (-30.3%) ; p = 0 ; rang de Holm 2, seuil 0.0056, significatif après Holm ; rouge si hausse ; vert
+Arrêts, possession tenir sa place, par minute
+  base 10.84 ; état actuel 5.023 ; écart -5.817 ± 0.09 (-53.7%) ; p = 0 ; rang de Holm 3, seuil 0.0063, significatif après Holm ; rouge si hausse ; vert
+Allers-retours en 2 s, défense replacement, par minute
+  base 2.514 ; état actuel 2.432 ; écart -0.08225 ± 0.047 (-3.3%) ; p = 0.000592 ; rang de Holm 6, seuil 0.0100, significatif après Holm ; rouge si hausse ; vert
+Changements de rôle par match
+  base 1.555e+04 ; état actuel 1.506e+04 ; écart -497.4 ± 1.7e+02 (-3.2%) ; p = 4.28e-09 ; rang de Holm 5, seuil 0.0083, significatif après Holm ; rouge si hausse ; vert
+Joueurs figés par match
+  base 46.33 ; état actuel 75.72 ; écart +29.39 ± 5.3 (+63.4%) ; p = 7.81e-28 ; rang de Holm 4, seuil 0.0071, significatif après Holm ; rouge si hausse ; ROUGE
+Coulissement sur 5 s (toutes fenêtres, part suivie par le joueur)
+  base 0.2498 ; état actuel 0.2494 ; écart -0.0004386 ± 0.0021 (-0.2%) ; p = 0.686 ; rang de Holm 10, seuil 0.0500, non significatif après Holm ; rouge si baisse ; vert
+Compacité autour du ballon (m)
+  base 11.95 ; état actuel 11.81 ; écart -0.1405 ± 0.091 (-1.2%) ; p = 0.00235 ; rang de Holm 7, seuil 0.0125, significatif après Holm ; rouge si deux sens ; vert
+Course au-dessus de 19,8 km/h, AG (m par joueur)
+  base 1846 ; état actuel 1868 ; écart +21.21 ± 40 (+1.1%) ; p = 0.301 ; rang de Holm 9, seuil 0.0250, non significatif après Holm ; rouge si deux sens ; vert
+Course au-dessus de 19,8 km/h, MOC (m par joueur)
+  base 1522 ; état actuel 1565 ; écart +43.3 ± 40 (+2.8%) ; p = 0.0331 ; rang de Holm 8, seuil 0.0167, non significatif après Holm ; rouge si deux sens ; vert
+Dont tirage de l'erreur de Positioning, par minute (seuil absolu 1) : base 0.503 ; état actuel 0.409 ; vert
+
+Rouges : 1
