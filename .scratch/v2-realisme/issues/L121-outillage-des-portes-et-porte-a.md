@@ -34,5 +34,7 @@ Estimation initiale : outillage 2 h 30 ; porte A 45 min de lecture et de rapport
 - [ ] `CLAUDE.md`, puce « Portes » : le renvoi à `docs/agents/portes.md` mis à jour une fois le fichier créé (A1 de l'expert, `L115`)
 - [ ] Mesures reprises du `L107` dans le tableau de la porte A (dimensions du bloc contre le repère réel, corrélation latérale, dispersion de la bascule, joueurs figés)
 - [ ] Porte A jouée sur la base réelle de `main` (100 matchs, PC), tableau rendu, verdict au propriétaire
+- [ ] **Teamwork, double comptage avec Work Rate (réserves du `L119` acceptées le 11/12/2026)** : relire ensemble l'effet de Teamwork sur la distance (+ 1,2 km par joueur entre 99 et 11, contre + 1,5 km pour Work Rate) et sur l'allure de fermeture d'une ligne de passe lue (A2 de l'expert du `L119`). Si un double comptage est confirmé : diagnostic ciblé, **pas d'ajustement d'allure**
+- [ ] Points du `L119` à surveiller : arrêts défense replacement 5,98 pour un plafond de 6,0 (à rejouer sur les graines 100 à 199 si la porte le signale) ; part au-dessus de 19,8 et 25 km/h en légère hausse ; chevauchements corrigés + 2,7 %
 
 ## Comments

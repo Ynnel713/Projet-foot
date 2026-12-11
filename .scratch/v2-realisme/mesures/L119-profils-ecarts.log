@@ -1,0 +1,47 @@
+Profil Teamwork, écart haut - bas (99 - 11), avant | après (100 matchs, PC)
+appels dans le dos par joueur                                          | avant +0.734 | après +1.178
+appels par joueur                                                      | avant -0.7 | après -0.32
+course intense par joueur (m)                                          | avant -8 | après -19
+distance presseur-porteur (m)                                          | avant +0.021 | après +0.02
+espace des coéquipiers du porteur (m)                                  | avant +0.272 | après +0.218
+fautes par match                                                       | avant -1.24 | après -2.14
+hauteur du bloc sans ballon (m)                                        | avant +0.11 | après +0.05
+hors-jeu par équipe                                                    | avant +0.12 | après +0.19
+hors-jeu pour 100 appels dans le dos                                   | avant -0.813 | après -0.968
+km par joueur                                                          | avant +0.07 | après +1.2
+longueur (m)                                                           | avant -0.06 | après +0.14
+possession installée, 2 joueurs ou plus derrière le ballon (part)      | avant +0.0017 | après -0.0025
+scans dans les 10 s avant la réception (moyenne)                       | avant +0.001 | après -0.029
+scans par minute et par joueur                                         | avant +0.03 | après -0.16
+solutions de passe ouvertes (nombre)                                   | avant +0.025 | après +0.062
+solutions faciles laissées au porteur adverse (nombre)                 | avant -0.051 | après -0.077
+solutions laissées au porteur adverse (nombre)                         | avant -0.025 | après -0.062
+stretch index (m)                                                      | avant +0.26 | après +0.27
+temps de pressing par match (s)                                        | avant -20.5 | après -31.9
+vitesse de repli à 1,5 s (m/s)                                         | avant +0 | après -0.018
+écart-type distance défense-milieu (m)                                 | avant +0.169 | après +0.206
+équilibre : appels devant le ballon maintenus (part)                   | avant -0.3411 | après -0.3673
+
+Profil Work Rate, écart haut - bas (99 - 11), avant | après (100 matchs, PC)
+appels dans le dos par joueur                                          | avant +0.593 | après +0.734
+appels par joueur                                                      | avant +7.26 | après +7.16
+course intense par joueur (m)                                          | avant +625.7 | après +621.8
+distance presseur-porteur (m)                                          | avant -0.086 | après -0.081
+espace des coéquipiers du porteur (m)                                  | avant -0.549 | après -0.505
+fautes par match                                                       | avant +1.4 | après +0.6
+hauteur du bloc sans ballon (m)                                        | avant +1.07 | après +1.36
+hors-jeu par équipe                                                    | avant +0.56 | après +0.14
+hors-jeu pour 100 appels dans le dos                                   | avant +0.371 | après -0.891
+km par joueur                                                          | avant +1.54 | après +1.48
+longueur (m)                                                           | avant -0.82 | après -0.8
+possession installée, 2 joueurs ou plus derrière le ballon (part)      | avant +0.0281 | après +0.0283
+scans dans les 10 s avant la réception (moyenne)                       | avant -0.057 | après -0.038
+scans par minute et par joueur                                         | avant -0.21 | après -0.19
+solutions de passe ouvertes (nombre)                                   | avant +0.149 | après +0.145
+solutions faciles laissées au porteur adverse (nombre)                 | avant -0.141 | après -0.145
+solutions laissées au porteur adverse (nombre)                         | avant -0.149 | après -0.145
+stretch index (m)                                                      | avant -0.36 | après -0.34
+temps de pressing par match (s)                                        | avant +119.9 | après +120.8
+vitesse de repli à 1,5 s (m/s)                                         | avant +0.535 | après +0.519
+écart-type distance défense-milieu (m)                                 | avant -0.507 | après -0.487
+équilibre : appels devant le ballon maintenus (part)                   | avant +0.0147 | après +0.01507

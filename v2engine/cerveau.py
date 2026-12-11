@@ -16,7 +16,7 @@ from v2engine.jeu_aerien import BALLON_AERIEN
 from v2engine.anticipation import loose_ball_target, reaction_delay_s, receiving_point
 from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, timing_probability, zone_spot
 from v2engine.ball_state import BallState
-from v2engine.bloc import RETURN_BEHIND_M, Bloc
+from v2engine.bloc import RETURN_BEHIND_M, Bloc, holds_place, return_share
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
 from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE_SURFACE,
                               DefensiveRoles, arrival_time_s, own_goal, replacement_intensity, follow_intensity,
@@ -504,11 +504,9 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                         reason="attaque de la surface, il couvre l'attaquant resté haut",
                         distance_m=player.position.distance_to(target), target_velocity=rival.velocity)
         if target == base and bloc is not None and situation is not None:  # rien à corriger : il tient sa place (02f)
-            place = bloc.replacement(player, ball.position, situation, now_s)
-            if place is None:
-                return make(role, "tenir sa place", player.position,
-                            reason="attaque de la surface, il garde sa place derrière le ballon")
-            return make(role, "se replacer", place, replacement_intensity(player, True),
+            place = bloc.replacement(player, ball.position, situation, now_s)  # loi de retour (ticket L119)
+            return make(role, "tenir sa place" if holds_place(player, place) else "se replacer", place,
+                        replacement_intensity(player, True) * return_share(player, place),
                         reason="attaque de la surface, il garde sa place derrière le ballon",
                         distance_m=player.position.distance_to(place))
         # place ramenée derrière le ballon ou côté but de l'adversaire le plus avancé : il y court (course sans ballon)
@@ -519,13 +517,13 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         if bloc is None or situation is None:  # sans bloc (tests unitaires) : sa place de départ
             return make(role, "se replacer", player.home_target, replacement_intensity(player, True),
                         reason="en possession, il rejoint sa place")
+        # loi de retour à la place (ticket v2-realisme/L119) : allure selon l'écart, même loi que sans ballon
         place = bloc.replacement(player, ball.position, situation, minute * 60.0)
         phase = _build_up_note(bloc, player)  # phase de construction tracée (ticket v2-realisme/25b)
-        if place is None:
-            return make(role, "tenir sa place", player.position,
-                        reason=f"en possession, il tient sa place dans le bloc{phase}")
-        return make(role, "se replacer", place, replacement_intensity(player, True),
-                    reason=f"en possession, il rejoint sa place dans le bloc{phase}",
+        holding = holds_place(player, place)
+        return make(role, "tenir sa place" if holding else "se replacer", place,
+                    replacement_intensity(player, True) * return_share(player, place),
+                    reason=f"en possession, il {'tient' if holding else 'rejoint'} sa place dans le bloc{phase}",
                     distance_m=player.position.distance_to(place))
     if role == RECEVEUR:
         point = receiving_point(player, ball)  # point d'attaque aérien sur le premier vol (ticket v2-realisme/15a1)
@@ -572,18 +570,18 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         if bloc is None or situation is None:  # sans bloc (tests unitaires) : sa place de départ
             return make(role, "se replacer", player.home_target, replacement_intensity(player, False),
                         reason="loin du ballon, il rejoint sa place")
+        # loi de retour à la place (ticket v2-realisme/L119) : allure selon l'écart, sans seuil ni point tenu
         place = bloc.replacement(player, ball.position, situation, minute * 60.0)  # ticket v2-collectif/04
         phase = _build_up_note(bloc, player)  # ticket v2-realisme/25b
-        if place is None:
-            return make(role, "tenir sa place", player.position,
-                        reason=f"loin du ballon, il tient sa place dans le bloc{phase}")
         if behind_m and situation == TRANSITION_DEFENSIVE:  # 10m3, réserve A1 de l'expert : revenu derrière le ballon,
             # il ne remonte pas au-delà de 3 m derrière lui tant que le retour dure (sans quoi il piétine à la limite)
             place = clamp_to_pitch(Vec2(forward * min(forward * place.x, forward * ball.position.x - behind_m), place.y))
         urgent = retreat_urgent(player, ball, players, place, replacement_intensity(player, False, False),
                                 minute * 60.0)  # course contre la menace (ticket v2-realisme/L108b)
-        return make(role, "se replacer", place, replacement_intensity(player, False, urgent),
-                    reason=f"loin du ballon, il rejoint sa place dans le bloc{phase}",
+        holding = holds_place(player, place)
+        return make(role, "tenir sa place" if holding else "se replacer", place,
+                    replacement_intensity(player, False, urgent) * return_share(player, place),
+                    reason=f"loin du ballon, il {'tient' if holding else 'rejoint'} sa place dans le bloc{phase}",
                     distance_m=player.position.distance_to(place))
     if role == BALLON_LIBRE:
         point = loose_ball_target(player, ball.position, ball.velocity)

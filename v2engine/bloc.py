@@ -93,7 +93,7 @@ validées par délégation du propriétaire ; chiffres réels non trouvés, ordr
   entre le porteur adverse et un receveur à `LANE_RANGE_M` = 8 à 30 m de lui, entre 20 et 80 % de cette ligne, peut aller
   s'y placer si ce point est à `LANE_FROM_PLACE_M` = 5 m ou moins de sa place dans le bloc (il ne quitte pas sa zone) :
   chance 11 -> 15 %, 62 -> 40 %, 99 -> 65 %, un tirage par défenseur, porteur et receveur (`lanes` ; tiré pour tout
-  joueur de champ sans ballon, appliqué par la tenue du bloc seule) ; il y va sans attendre l'écart toléré du Teamwork et la tient à `ARRIVAL_M` près (`replacement`). La lecture de la passe en vol (`anticipation.
+  joueur de champ sans ballon, appliqué par la tenue du bloc seule) ; il y va comme à sa place, à l'allure que lui donne son écart (`replacement`, `return_share`, ticket v2-realisme/L119). La lecture de la passe en vol (`anticipation.
   pass_readers`) reste distincte : ici, la passe n'est pas encore partie.
 
 Attaquant de pointe qui reste haut (ticket v2-realisme/09f, lot L01 ; constantes proposées par Claude et validées par
@@ -135,7 +135,6 @@ POSITIONING_REDRAW_S = 5.0
 # baseline, amplitude, min, max (inversés : bonne note = petite valeur, voir `_inverse`)
 _POSITIONING_ERROR_M = (2.5, 2.0, 0.5, 4.0)
 _TEAMWORK_TOLERANCE_M = (6.0, 4.0, 2.0, 9.0)
-HOLD_MEMORY_S = 0.5  # point tenu oublié au-delà (ticket v2-realisme/L98 ; pas une constante produit : 5 pas de jeu)
 ARRIVAL_M = 1.0  # place atteinte à 1 m près (pas une constante produit : l'erreur de Positioning va de 0,5 à 4 m)
 LINE_HEIGHT_M = 35.0  # dernière ligne, depuis son but, ballon au centre et porteur ni pressé ni libre
 # Avec ballon (ticket v2-realisme/09j, validées le 16/11/2026) : dernière ligne ballon au centre, suivi du ballon, plancher,
@@ -348,7 +347,24 @@ def lane_point(defender: Vec2, holder: Vec2, receivers: list[PlayerState]) -> tu
 
 
 def teamwork_tolerance_m(player: PlayerState) -> float:
+    """Écart à sa place à partir duquel il y revient à pleine allure (ticket v2-realisme/L119 ; avant : seuil sous
+    lequel il restait immobile) : 99 -> 2 m, 55 -> 4 m, 11 -> 9 m."""
     return _inverse(effective_rating(player, "Teamwork"), _TEAMWORK_TOLERANCE_M)
+
+
+def return_share(player: PlayerState, point: Vec2) -> float:
+    """Loi de retour à la place (ticket v2-realisme/L119, modèle validé par le propriétaire le 11/12/2026) : part de son
+    allure de retour (Work Rate, `defense.replacement_intensity`) selon son écart à sa place, min(1, écart / tolérance
+    de Teamwork). Plus de bande morte ni de point tenu : il suit sa place en continu, vite s'il est discipliné, plus
+    lentement sinon ; son retard quand la place glisse (vitesse de la place × tolérance / allure) remplace le point
+    tenu du ticket L98. Seule lecture de Teamwork pour le retour (le retard de ligne en dérive, L114)."""
+    return min(1.0, player.position.distance_to(point) / teamwork_tolerance_m(player))
+
+
+def holds_place(player: PlayerState, point: Vec2) -> bool:
+    """Étiquette seulement (sondes, écran ; ticket v2-realisme/L119) : « tenir sa place » tant que son écart reste sous
+    sa tolérance, « se replacer » au-delà ; ni la cible ni l'allure ne sautent au passage."""
+    return player.position.distance_to(point) <= teamwork_tolerance_m(player)
 
 
 def line_lag_s(player: PlayerState) -> float:
@@ -496,10 +512,6 @@ class Bloc:
     shapes_low: dict[str, _Shape] = field(default_factory=dict)  # idem sans ballon (ticket 02e)
     # joueur -> (tirage précédent, tirage suivant, instant du tirage précédent) : l'erreur glisse de l'un à l'autre (L116)
     errors: dict[str, tuple[Vec2, Vec2, float]] = field(default_factory=dict)
-    returning: set[str] = field(default_factory=set)  # joueurs repartis vers leur place, jusqu'à l'atteindre
-    # joueur qui tient sa place -> (situation, point tenu, place de référence à ce moment, instant) : il garde son
-    # écart à sa place et glisse avec le bloc (ticket v2-realisme/L98, choix A du propriétaire le 09/12/2026)
-    holds: dict[str, tuple[str, Vec2, Vec2, float]] = field(default_factory=dict)
     lines: dict[str, float] = field(default_factory=dict)  # équipe -> hauteur de sa dernière ligne sans ballon (`update`)
     # équipe -> (instant, hauteur) : courte mémoire de la ligne, pour que chaque défenseur la suive avec son
     # propre retard (`line_lag_s`, ticket v2-collectif/23)
@@ -802,54 +814,14 @@ class Bloc:
         distance = PLACEMENT.uniform(0.0, 2.0 * positioning_error_m(player))
         return Vec2(math.cos(angle) * distance, math.sin(angle) * distance)
 
-    def replacement(self, player: PlayerState, ball: Vec2, situation: str, now_s: float) -> Vec2 | None:
-        """Place à rejoindre, ou None s'il la tient (Teamwork). Il ne repart que s'il s'en écarte de plus que sa
-        tolérance ; reparti, il va jusqu'à sa place (à ARRIVAL_M près). Le gardien rejoint toujours la sienne.
-        Tenir sa place, c'est la tenir dans le bloc (ticket v2-realisme/L98) : quand sa place glisse de plus de
-        ARRIVAL_M avec le ballon, il glisse d'autant en gardant son écart ; seul le rattrapage de l'écart attend la
-        tolérance de Teamwork."""
+    def replacement(self, player: PlayerState, ball: Vec2, situation: str, now_s: float) -> Vec2:
+        """Place à rejoindre, toujours (ticket v2-realisme/L119) : il la suit en continu, à l'allure que lui donne son
+        écart (`return_share`) ; plus de seuil de départ, de retour à 1 m près ni de point tenu (L98). Ligne de passe
+        lue (04b) : il la ferme, même loi. Le gardien rejoint la sienne."""
         place = self.target(player, ball, situation, now_s)
         if player.poste == "GK":
             return place
         lane = self.lanes.get(player.name) if situation == DEFENSE_PLACEE else None
         if lane is not None and lane.distance_to(place) <= LANE_FROM_PLACE_M:  # ligne de passe lue (04b) : il la ferme
-            self.returning.discard(player.name)
-            self.holds.pop(player.name, None)
-            return lane if player.position.distance_to(lane) > ARRIVAL_M else None
-        distance = player.position.distance_to(place)
-        if player.name in self.returning:
-            if distance > ARRIVAL_M:
-                return place
-            self.returning.discard(player.name)
-            return self._hold(player, ball, situation, now_s, reset=True)
-        if distance > teamwork_tolerance_m(player):
-            self.returning.add(player.name)
-            self.holds.pop(player.name, None)
-            return place
-        return self._hold(player, ball, situation, now_s)
-
-    def _hold(self, player: PlayerState, ball: Vec2, situation: str, now_s: float, reset: bool = False) -> Vec2 | None:
-        """Point tenu dans le bloc (ticket v2-realisme/L98) : le point où il s'est arrêté, déplacé du glissement de
-        sa place de référence depuis (sans l'erreur de Positioning, qui ne se suit pas). Tant que sa place a glissé de
-        moins de ARRIVAL_M, il tient l'endroit où il est (None) ; au-delà, il rejoint le point glissé, puis s'y
-        arrête. Changement de situation (forme avec ou sans ballon), ou point oublié depuis plus de HOLD_MEMORY_S (il a
-        tenu un autre rôle entre-temps) : il repart de l'endroit où il est."""
-        ref = self.reference(player, ball, situation, now_s)
-        held = self.holds.get(player.name)
-        if reset or held is None or held[0] != situation or now_s - held[3] > HOLD_MEMORY_S:
-            self.holds[player.name] = (situation, player.position, ref, now_s)
-            return None
-        _, anchor, ref_then, _ = held
-        glide = ref - ref_then
-        if glide.length() <= ARRIVAL_M:  # place presque immobile : il tient son point ; déplacé de plus de ARRIVAL_M
-            # (poussé, retour d'un duel), il tient l'endroit où il est, le petit glissement déjà fait restant dû
-            if player.position.distance_to(anchor) > ARRIVAL_M:
-                anchor = player.position - glide
-            self.holds[player.name] = (situation, anchor, ref_then, now_s)
-            return None
-        point = clamp_to_pitch(anchor + glide)
-        if player.position.distance_to(point) > ARRIVAL_M:
-            self.holds[player.name] = (situation, anchor, ref_then, now_s)
-            return point
-        self.holds[player.name] = (situation, point, ref, now_s)  # point atteint à ARRIVAL_M près : le point glissé
-        return None  # devient le point tenu (pas sa position, sans quoi l'écart dériverait d'un pas à l'autre)
+            return lane
+        return place

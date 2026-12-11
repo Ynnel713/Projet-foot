@@ -480,7 +480,7 @@ class Probe(BlocProbe):
 
     def _player(self, p, intention, now_s, ball) -> None:
         errors = self.bloc.errors.get(p.name)
-        hold = self.bloc.holds.get(p.name)
+        hold = getattr(self.bloc, "holds", {}).get(p.name)  # point tenu retiré au L119
         speed = p.velocity.length()
         state = {"role": intention.role, "action": intention.action, "situation": intention.situation,
                  "target": intention.target, "error": errors[2] if errors else None,  # instant du tirage (L116)
@@ -604,7 +604,7 @@ class Probe(BlocProbe):
         self.inv_last[p.name] = state
         if p.name in self.traced and TRACE_FROM_S <= now_s <= TRACE_TO_S:
             error_now = self.bloc.error_at(p, now_s) if self.bloc is not None else None
-            hold = self.bloc.holds.get(p.name) if self.bloc is not None else None
+            hold = getattr(self.bloc, "holds", {}).get(p.name) if self.bloc is not None else None
             place = self.bloc.reference(p, self.prev_ball[0], intention.situation, now_s) \
                 if self.bloc is not None and self.prev_ball is not None else None
             avoided = self.avoided.get(p.name)
@@ -695,7 +695,7 @@ class Probe(BlocProbe):
                 continue
             error = self.bloc.error_at(p, now_s)
             self.gaps.append((round(intention.target.distance_to(place), 2),
-                              round(error.length(), 2) if error else 0.0, int(p.name in self.bloc.holds)))
+                              round(error.length(), 2) if error else 0.0, int(p.name in getattr(self.bloc, "holds", {}))))
 
     def result(self) -> dict:
         return {"secondes": round(self.player_s, 1),
