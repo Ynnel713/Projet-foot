@@ -1,0 +1,197 @@
+r"""Tableau d'une porte du chantier v2-realisme (ticket v2-realisme/L121a ; contrat et seuils : docs/agents/portes.md).
+
+Lit les relevés JSON du banc (`bench_series --json`) et des sondes (`sonde_trace_sans_ballon`, `sonde_suivi_place`,
+`sonde_bloc`), apparie chaque ligne par graine (écart candidat - référence, approximation normale :
+`bench_series.summary` et `p_value`), applique la correction de Holm à 0,05 dans la famille des lignes testées, puis la
+bande (5 % de la référence par défaut) ou le seuil absolu de la ligne. Hors moteur : lecture des relevés seulement.
+
+Verdicts : rouge = significatif après Holm et hors de la bande dans le mauvais sens ; alerte = significatif à 95 %
+sans correction et hors de la bande, mais pas après Holm ; vert sinon. Une ligne « info » est rapportée sans verdict ni
+place dans la famille (dette acceptée lue contre la référence par défaut). Généralise `L119b-appariement.py`.
+
+Usage (racine du dépôt) :
+  .venv\Scripts\python.exe -m scripts.porte A banc-ref=REF.json banc-cand=CAND.json trace-ref=... trace-cand=...
+      suivi-ref=... suivi-cand=... bloc-ref=... bloc-cand=... banc-l117=...
+"""
+
+from __future__ import annotations
+
+import json
+import statistics
+import sys
+from dataclasses import dataclass
+from typing import Callable
+
+from scripts.bench_series import p_value, summary
+
+ALPHA, BAND = 0.05, 0.05
+HAUSSE, BAISSE, DEUX = "hausse", "baisse", "deux sens"
+
+
+@dataclass(frozen=True)
+class Ligne:
+    """Une ligne de porte : `extract` lit la valeur d'un match (relevé de sonde) ou une clé de `par match` (banc)."""
+    nom: str
+    ref: str  # rôle du relevé de référence (argument « rôle=chemin »)
+    cand: str  # rôle du relevé candidat
+    extract: str | Callable[[dict], float | None]
+    sens: str  # HAUSSE, BAISSE ou DEUX : le mauvais sens
+    bande: float = BAND  # part de la référence
+    absolu: float | None = None  # seuil absolu dans le mauvais sens, à la place de la bande
+    info: bool = False  # rapportée sans verdict, hors de la famille
+
+
+def _rate(counter: dict, key: str, time_s: dict) -> float | None:
+    seconds = time_s.get(key, 0.0)
+    return counter.get(key, 0) / (seconds / 60.0) if seconds else None
+
+
+def _discontinuities(m: dict, level: str) -> float:
+    """Camp défense seulement : `secondes` ne compte que le temps sans ballon (A1 de l'expert, L121a)."""
+    return sum(v for k, v in m["inv discontinuités"].items()
+               if k.startswith("défense|") and k.endswith(f"|{level}")) / (m["secondes"] / 60.0)
+
+
+def _sliding(m: dict) -> float | None:
+    rows = m["coulissement"]["5"]
+    return statistics.fmean(r[1] for r in rows) if rows else None
+
+
+CHARGE = "distance au-dessus de 19,8 km/h par joueur (m) : "
+POSTES = ("AD", "AG", "BU", "DC", "LB", "MC", "MDC", "MOC", "RB")
+L117_EXCEPTION = ("MC", "MDC")  # réserve du L117 acceptée : lues contre la base d'après le L117 (portes.md)
+
+PORTE_A: tuple[Ligne, ...] = (
+    Ligne("1. Changements de rôle par match", "trace-ref", "trace-cand",
+          lambda m: sum(m["rôles par cause"].values()), HAUSSE),
+    Ligne("2. Allers-retours en 2 s, défense replacement, par minute", "trace-ref", "trace-cand",
+          lambda m: _rate(m["inv allers-retours"], "défense|replacement", m["inv temps"]), HAUSSE),
+    Ligne("3a. Arrêts, défense replacement, par minute", "trace-ref", "trace-cand",
+          lambda m: _rate(m["inv arrêts"], "défense|replacement", m["inv temps"]), HAUSSE),
+    Ligne("3b. Arrêts, possession tenir sa place, par minute", "trace-ref", "trace-cand",
+          lambda m: _rate(m["inv arrêts"], "possession|tenir sa place", m["inv temps"]), HAUSSE),
+    Ligne("4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon", "trace-ref", "trace-cand",
+          lambda m: _discontinuities(m, "10"), HAUSSE),
+    Ligne("5. Joueurs figés par match (référence : L119d)", "bloc-ref", "bloc-cand",
+          lambda m: sum(m["figés"].values()), HAUSSE),
+    Ligne("6. Coulissement sur 5 s (part suivie par le joueur)", "suivi-ref", "suivi-cand", _sliding, BAISSE),
+    Ligne("7. Compacité autour du ballon (m)", "banc-ref", "banc-cand", "compacité autour du ballon (m)", DEUX),
+    Ligne("8a. Distance défense-milieu sans ballon (m)", "banc-ref", "banc-cand",
+          "distance défense-milieu sans ballon (m)", DEUX),
+    Ligne("8b. Distance milieu-attaque sans ballon (m)", "banc-ref", "banc-cand",
+          "distance milieu-attaque sans ballon (m)", DEUX),
+    Ligne("9. Pressings suivis d'une récupération en 5 s (part)", "banc-ref", "banc-cand",
+          "pressings suivis d'une récupération en 5 s (part)", BAISSE),
+    Ligne("10. Couverture du presseur (part)", "banc-ref", "banc-cand", "couverture du presseur (part)", BAISSE),
+    Ligne("11. Buts en transition par match", "banc-ref", "banc-cand",
+          "buts en transition (15 s ou moins après la récupération), par match", HAUSSE),
+    Ligne("12. Buts sur second ballon par match (seuil absolu 0,05)", "banc-ref", "banc-cand",
+          "garde-fous : buts sur second ballon par match", HAUSSE, absolu=0.05),
+    Ligne("13. Ballons libres disputés par match", "banc-ref", "banc-cand",
+          "ballon libre : épisodes disputés par match", DEUX),
+    Ligne("14. Hors-jeu par match", "banc-ref", "banc-cand", "hors-jeu par match", DEUX),
+    *(Ligne(f"15. Course au-dessus de 19,8 km/h, {p} (m par joueur)"
+            + (" (référence : L117)" if p in L117_EXCEPTION else ""),
+            "banc-l117" if p in L117_EXCEPTION else "banc-ref", "banc-cand", CHARGE + p, DEUX) for p in POSTES),
+    *(Ligne(f"15 (info, dette du L117). Course au-dessus de 19,8 km/h, {p}, contre la référence par défaut",
+            "banc-ref", "banc-cand", CHARGE + p, DEUX, info=True) for p in L117_EXCEPTION),
+)
+PORTES = {"A": PORTE_A}
+
+
+def _load(path: str) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def values(doc: dict, extract: str | Callable[[dict], float | None]) -> dict[int, float]:
+    """Valeur par graine : clé du banc (`par match`, alignée sur `matchs`) ou fonction d'un match de sonde."""
+    if isinstance(extract, str):
+        return {g: v for g, v in zip(doc["matchs"], doc["par match"][extract]) if v is not None}
+    out = {}
+    for m in doc["matchs"]:
+        v = extract(m)
+        if v is not None:
+            out[m["match"]] = v
+    return out
+
+
+def paired(ref: dict[int, float], cand: dict[int, float]) -> tuple[float, float, dict]:
+    seeds = sorted(set(ref) & set(cand))
+    if len(seeds) < 10:
+        raise ValueError(f"moins de 10 graines appariées ({len(seeds)})")
+    s = summary([cand[g] - ref[g] for g in seeds])
+    return statistics.fmean(ref[g] for g in seeds), statistics.fmean(cand[g] for g in seeds), s
+
+
+def holm(pvalues: list[float], alpha: float = ALPHA) -> list[bool]:
+    """Rejet de Holm (pas à pas descendant) : la i-ème plus petite p est comparée à alpha / (n - i)."""
+    order = sorted(range(len(pvalues)), key=lambda i: pvalues[i])
+    rejected, stop = [False] * len(pvalues), False
+    for rank, i in enumerate(order):
+        if not stop and pvalues[i] <= alpha / (len(pvalues) - rank):
+            rejected[i] = True
+        else:
+            stop = True
+    return rejected
+
+
+def wrong_side(ligne: Ligne, ref_mean: float, diff: float) -> bool:
+    """Hors de la bande (ou du seuil absolu) dans le mauvais sens."""
+    if ligne.absolu is not None:  # seuil atteint compte (« hausse d'au moins 0,05 »)
+        size, limit = diff, ligne.absolu
+        return {HAUSSE: size >= limit, BAISSE: size <= -limit, DEUX: abs(size) >= limit}[ligne.sens]
+    if not ref_mean:
+        return diff != 0.0 and (ligne.sens == DEUX or (diff > 0) == (ligne.sens == HAUSSE))
+    size, limit = diff / abs(ref_mean), ligne.bande
+    return {HAUSSE: size > limit, BAISSE: size < -limit, DEUX: abs(size) > limit}[ligne.sens]
+
+
+def table(lignes: tuple[Ligne, ...], docs: dict[str, dict]) -> list[dict]:
+    rows = []
+    for ligne in lignes:
+        ref_v, cand_v, s = paired(values(docs[ligne.ref], ligne.extract), values(docs[ligne.cand], ligne.extract))
+        rows.append({"ligne": ligne, "référence": ref_v, "candidat": cand_v, "écart": s["moyenne"],
+                     "demi-ic": (s["ic95"][1] - s["ic95"][0]) / 2, "p": p_value(s), "n": s["n"]})
+    tested = [r for r in rows if not r["ligne"].info]
+    for r, rejected in zip(tested, holm([r["p"] for r in tested])):
+        wrong = wrong_side(r["ligne"], r["référence"], r["écart"])
+        r["holm"] = rejected
+        r["verdict"] = "ROUGE" if rejected and wrong else ("alerte" if r["p"] < ALPHA and wrong else "vert")
+    for r in rows:
+        r.setdefault("verdict", "info")
+    return rows
+
+
+def render(rows: list[dict]) -> str:
+    tested = sum(not r["ligne"].info for r in rows)
+    out = [f"Famille de {tested} tests appariés par graine, Holm à {ALPHA:g} ; bande de la ligne (5 % par défaut) "
+           f"ou seuil absolu ; une ligne « info » est rapportée sans verdict.", ""]
+    for r in rows:
+        ligne = r["ligne"]
+        rel = r["écart"] / r["référence"] if r["référence"] else float("nan")
+        rule = (f"seuil absolu {ligne.absolu:g}" if ligne.absolu is not None else f"bande {ligne.bande:.0%}")
+        holm_txt = "" if ligne.info else (" ; significatif après Holm" if r["holm"] else " ; non significatif après Holm")
+        out.append(f"{ligne.nom}\n  référence {r['référence']:.4g} ; candidat {r['candidat']:.4g} ; écart "
+                   f"{r['écart']:+.4g} ± {r['demi-ic']:.2g} ({rel:+.1%}) ; p = {r['p']:.3g}{holm_txt} ; n = {r['n']} ; "
+                   f"rouge si {ligne.sens}, {rule} ; {r['verdict']}")
+    reds = sum(r["verdict"] == "ROUGE" for r in rows)
+    alerts = sum(r["verdict"] == "alerte" for r in rows)
+    out += ["", f"Rouges : {reds} ; alertes : {alerts} (rejouées sur les graines 100 à 199 avant le verdict)"]
+    return "\n".join(out)
+
+
+def main(argv: list[str]) -> None:
+    porte, *pairs = argv
+    paths = dict(p.split("=", 1) for p in pairs)
+    lignes = PORTES[porte]
+    needed = {r for ligne in lignes for r in (ligne.ref, ligne.cand)}
+    missing = needed - set(paths)
+    if missing:
+        raise SystemExit(f"relevés manquants : {', '.join(sorted(missing))}")
+    docs = {role: _load(paths[role]) for role in needed}
+    print(render(table(lignes, docs)))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

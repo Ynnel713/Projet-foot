@@ -24,7 +24,7 @@ S'ajoute la **part des replacements jugés urgents** avant / après (sonde du bl
 
 **Blocked by :** `L105`, `L115a`. **Bloque :** lots du thème B (duels et technique), `L122` (porte B), qui réutilise cet outillage ; `L118b`, s'il est créé (décision du propriétaire du 10/12/2026 : la porte A mesure les changements de rôle, `L118b` se mesure contre elle).
 
-**Status:** à faire
+**Status:** découpé (11/12/2026) en `L121a` (outillage) et `L121b` (porte A jouée) ; contrat de la porte A dans `docs/agents/portes.md` (validé par le propriétaire le 11/12/2026, avec deux corrections bloquantes : charge MDC et MC contre la base d'après le `L117`, seuil absolu de 0,05 par match pour les buts sur second ballon)
 
 ## Estimation
 

@@ -19,7 +19,8 @@ Relevés (joueurs de champ) :
   qui ne doivent pas revenir, faisaient l'essentiel de la dispersion de l'autre mesure) : dispersion de la prise de ce
   rôle dans l'équipe (perception) ; et, pour ceux dont la cible visée (erreur de Positioning comprise) est au-delà de
   leur tolérance de Teamwork quand ils le prennent (la loi du L119 leur demande la pleine allure), premier pas de plus
-  de 2 m/s vers elle et sa dispersion ;
+  de 2 m/s vers elle et sa dispersion ; part du temps de décision en replacement, sans ballon, jugé urgent (course
+  contre la menace, `ThreatRead.sprinting` ; un pas de décision par pas de cerveau), par poste (ticket v2-realisme/L121a, A3 de l'expert du L105) ;
 - coulissement : déplacement en largeur du ballon et du centre de l'équipe qui défend, sur 2 s.
 
 Usage (PC) :
@@ -48,6 +49,8 @@ from v2engine.bloc import teamwork_tolerance_m
 from v2engine import match
 from v2engine.cerveau import _OFFENSIVE_ROLES, REPLACEMENT, REPLI
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+
+WITHOUT_BALL = (DEFENSE_PLACEE, TRANSITION_DEFENSIVE)  # comme la sonde des traces (A2 de l'expert, L121a)
 
 SAMPLE_S = 0.5
 FAR_M, VERY_FAR_M = 8.0, 15.0
@@ -84,6 +87,7 @@ class Probe:
         self.open_losses: list[dict] = []
         self.shift: list[tuple[float, float]] = []  # (déplacement du ballon en largeur, du centre de l'équipe) sur 2 s
         self.shift_prev: tuple | None = None
+        self.urgent: Counter = Counter()  # poste -> [décisions de replacement, dont jugées urgentes] (ticket L121a)
 
     # --- enveloppes --------------------------------------------------------------------------------------------------
     def bloc_update(self, real):
@@ -100,6 +104,11 @@ class Probe:
             self.intent[player.name] = (intention.role, intention.action, round(intention.intensity, 2),
                                         intention.situation)
             self.target[player.name] = intention.target
+            if intention.role == REPLACEMENT and args and intention.situation in WITHOUT_BALL:  # part jugée urgente
+                # (L121a, A3 de l'expert du L105) ; sans ballon seulement : en possession, jamais urgente (A2, L121a)
+                read = args[0].threat_reads.get(player.name)  # args[0] : le ballon
+                self.urgent[f"{player.poste}|décisions"] += 1
+                self.urgent[f"{player.poste}|urgentes"] += bool(read is not None and read.sprinting)
             return intention
         return wrapped
 
@@ -230,7 +239,7 @@ class Probe:
                             "pas vers sa cible": x["pas vers sa cible"],
                             "marques": x["marques"], "reprise": x.get("reprise"), "durée": x.get("durée")}
                            for x in self.losses],
-                "coulissement": self.shift}
+                "coulissement": self.shift, "replacements urgents": dict(self.urgent)}
 
 
 def play(i: int, duration_minutes: float = 90.0) -> dict:
@@ -298,6 +307,15 @@ def analyse(results: list[dict]) -> dict:
             frozen[k] += v
     out["joueurs figés par match"] = round(sum(frozen.values()) / n, 1)
     out["figés : poste | rôle"] = {k: round(v / n, 2) for k, v in frozen.most_common(8)}
+    urgent = Counter()
+    for m in results:
+        urgent.update(m.get("replacements urgents", {}))
+    if urgent:  # ticket L121a (A3 de l'expert du L105) : part du temps de décision en replacement, sans ballon, jugé urgent
+        postes = sorted({k.split("|")[0] for k in urgent})
+        total = sum(urgent[f"{q}|décisions"] for q in postes)
+        out["replacements sans ballon jugés urgents (part du temps de décision)"] = (
+            f"{_ratio(sum(urgent[f'{q}|urgentes'] for q in postes), total):.1%} ; " + ", ".join(
+                f"{q} {_ratio(urgent[f'{q}|urgentes'], urgent[f'{q}|décisions']):.1%}" for q in postes))
     losses = [x for m in results for x in m["pertes"]]
     out["pertes dans le jeu par match"] = round(len(losses) / n, 1)
     role_delays = [d for x in losses for d in x["rôle défensif"].values()]

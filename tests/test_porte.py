@@ -1,0 +1,119 @@
+"""Script du tableau de porte (ticket v2-realisme/L121a ; contrat : docs/agents/portes.md)."""
+
+from __future__ import annotations
+
+import json
+import random
+
+import pytest
+
+from scripts import porte
+from scripts.porte import BAISSE, DEUX, HAUSSE, Ligne
+
+
+def _bench(values: dict[str, list[float]], seeds: list[int] | None = None) -> dict:
+    n = len(next(iter(values.values())))
+    return {"matchs": seeds or list(range(n)), "par match": values}
+
+
+def _noisy(mean: float, sd: float, n: int = 100, seed: int = 1) -> list[float]:
+    rng = random.Random(seed)
+    return [rng.gauss(mean, sd) for _ in range(n)]
+
+
+def _centred(sd: float, n: int) -> list[float]:
+    """Bruit de moyenne nulle et d'écart-type exactement `sd` (p de l'écart apparié connue d'avance)."""
+    raw = _noisy(0.0, 1.0, n, 9)
+    mean = sum(raw) / n
+    scale = (sum((v - mean) ** 2 for v in raw) / (n - 1)) ** 0.5
+    return [(v - mean) / scale * sd for v in raw]
+
+
+def test_holm_steps_down_and_stops_at_the_first_failure() -> None:
+    # 4 tests : seuils 0,0125, 0,0167, 0,025, 0,05 ; la deuxième (0,02 > 0,0167) arrête la descente
+    assert porte.holm([0.001, 0.02, 0.03, 0.04]) == [True, False, False, False]
+    assert porte.holm([0.04, 0.001, 0.012, 0.024]) == [True, True, True, True]
+    assert porte.holm([0.5]) == [False]
+
+
+def test_band_and_absolute_threshold_read_the_wrong_side_only() -> None:
+    up = Ligne("x", "r", "c", "k", HAUSSE)
+    assert porte.wrong_side(up, 100.0, 6.0) and not porte.wrong_side(up, 100.0, 4.0)
+    assert not porte.wrong_side(up, 100.0, -20.0)  # baisse : bon sens
+    down = Ligne("x", "r", "c", "k", BAISSE)
+    assert porte.wrong_side(down, 100.0, -6.0) and not porte.wrong_side(down, 100.0, 6.0)
+    both = Ligne("x", "r", "c", "k", DEUX)
+    assert porte.wrong_side(both, 100.0, -6.0) and porte.wrong_side(both, 100.0, 6.0)
+    absolute = Ligne("x", "r", "c", "k", HAUSSE, absolu=0.05)  # buts sur second ballon : 0,13 par match
+    assert porte.wrong_side(absolute, 0.13, 0.05) and not porte.wrong_side(absolute, 0.13, 0.049)
+    assert porte.wrong_side(Ligne("x", "r", "c", "k", HAUSSE, bande=0.05), 0.13, 0.01)  # la bande, elle, serait 0,0065
+
+
+def test_pairing_is_by_seed_not_by_position() -> None:
+    ref = porte.values(_bench({"k": [1.0, 2.0, 3.0] * 4}, seeds=list(range(12))), "k")
+    cand = porte.values(_bench({"k": list(reversed([1.5, 2.5, 3.5] * 4))}, seeds=list(reversed(range(12)))), "k")
+    ref_mean, cand_mean, s = porte.paired(ref, cand)
+    assert s["moyenne"] == pytest.approx(0.5) and s["écart-type"] == pytest.approx(0.0)
+    with pytest.raises(ValueError):
+        porte.paired({0: 1.0}, {0: 2.0})  # moins de 10 graines appariées
+
+
+def test_table_gives_red_alert_green_and_info(tmp_path) -> None:
+    n = 100
+    docs = {
+        "ref": _bench({"stable": _noisy(10, 1, n, 1), "monte": _noisy(10, 1, n, 2), "peu": _noisy(10, 1, n, 3),
+                       "bruit": _noisy(10, 3, n, 4)}),
+        "cand": _bench({"stable": _noisy(10, 1, n, 1), "monte": [v + 2.0 for v in _noisy(10, 1, n, 2)],
+                        "peu": [v + 0.2 for v in _noisy(10, 1, n, 3)], "bruit": [v + 0.7 + e for v, e in zip(_noisy(10, 3, n, 4), _centred(3.04, n))]}),
+        "autre": _bench({"monte": [v + 2.0 for v in _noisy(10, 1, n, 2)]}),
+    }
+    lignes = (Ligne("stable", "ref", "cand", "stable", DEUX), Ligne("monte", "ref", "cand", "monte", HAUSSE),
+              Ligne("peu", "ref", "cand", "peu", HAUSSE), Ligne("bruit", "ref", "cand", "bruit", HAUSSE),
+              Ligne("monte, autre référence", "autre", "cand", "monte", HAUSSE),  # exception : même valeur -> vert
+              Ligne("monte (info)", "ref", "cand", "monte", HAUSSE, info=True))
+    rows = {r["ligne"].nom: r for r in porte.table(lignes, docs)}
+    assert rows["stable"]["verdict"] == "vert"
+    assert rows["monte"]["verdict"] == "ROUGE"  # + 20 %, significatif après Holm
+    assert rows["peu"]["verdict"] == "vert"  # + 2 % : significatif peut-être, mais dans la bande
+    assert 0.0167 < rows["bruit"]["p"] < 0.05  # + 7 % : significatif à 95 %, pas après Holm (rang 3 sur 5)
+    assert rows["bruit"]["verdict"] == "alerte"
+    assert rows["monte, autre référence"]["verdict"] == "vert"
+    assert rows["monte (info)"]["verdict"] == "info" and "holm" not in rows["monte (info)"]
+    text = porte.render(list(rows.values()))
+    assert "Famille de 5 tests" in text and "Rouges : 1 ; alertes : 1" in text
+
+
+def test_gate_a_contract_matches_portes_md() -> None:
+    lignes = porte.PORTES["A"]
+    tested = [ligne for ligne in lignes if not ligne.info]
+    assert len(tested) == 25  # 15 métriques : arrêts x 2, distances x 2, charge x 9 postes
+    second = next(ligne for ligne in tested if ligne.nom.startswith("12."))
+    assert second.absolu == 0.05
+    assert next(ligne for ligne in tested if ligne.nom.startswith("5.")).ref == "bloc-ref"
+    for p in ("MC", "MDC"):  # réserve du L117 : base d'après le L117, et l'écart à main en info
+        assert next(ligne for ligne in tested if ligne.nom.startswith(f"15. Course au-dessus de 19,8 km/h, {p} ")).ref \
+            == "banc-l117"
+        assert any(ligne.info and f", {p}," in ligne.nom for ligne in lignes)
+    assert all(ligne.ref == "banc-ref" for ligne in tested if ", AG " in ligne.nom or ", DC " in ligne.nom)
+
+
+def test_main_runs_on_files_and_reports_missing_records(tmp_path, capsys) -> None:
+    lignes = (Ligne("a", "banc-ref", "banc-cand", "k", DEUX),)
+    porte.PORTES["test"] = lignes
+    try:
+        for role, shift in (("banc-ref", 0.0), ("banc-cand", 0.0)):
+            (tmp_path / f"{role}.json").write_text(json.dumps(_bench({"k": [v + shift for v in _noisy(5, 1, 20)]})),
+                                                   encoding="utf-8")
+        porte.main(["test", f"banc-ref={tmp_path / 'banc-ref.json'}", f"banc-cand={tmp_path / 'banc-cand.json'}"])
+        assert "Rouges : 0" in capsys.readouterr().out
+        with pytest.raises(SystemExit):
+            porte.main(["test", f"banc-ref={tmp_path / 'banc-ref.json'}"])
+    finally:
+        del porte.PORTES["test"]
+
+
+def test_line_4_reads_the_defending_side_only() -> None:  # A1 de l'expert (L121a) : même camp en haut et en bas
+    match = {"secondes": 120.0, "inv discontinuités": {"défense|replacement|10": 6, "défense|presseur|10": 2,
+                                                       "défense|replacement|5": 50, "possession|replacement|10": 40}}
+    line = next(ligne for ligne in porte.PORTES["A"] if ligne.nom.startswith("4."))
+    assert line.extract(match) == 8 / 2.0  # 8 discontinuités du camp défense en 2 minutes du camp défense
