@@ -577,7 +577,7 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
             # il ne remonte pas au-delà de 3 m derrière lui tant que le retour dure (sans quoi il piétine à la limite)
             place = clamp_to_pitch(Vec2(forward * min(forward * place.x, forward * ball.position.x - behind_m), place.y))
         urgent = retreat_urgent(player, ball, players, place, replacement_intensity(player, False, False),
-                                minute * 60.0)  # course contre la menace (ticket v2-realisme/L108b)
+                                minute * 60.0, proportional=True)  # course contre la menace (ticket v2-realisme/L108b)
         holding = holds_place(player, place)
         return make(role, "tenir sa place" if holding else "se replacer", place,
                     replacement_intensity(player, False, urgent) * return_share(player, place),

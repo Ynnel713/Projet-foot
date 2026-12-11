@@ -13,7 +13,7 @@ from v2engine.ball_state import BallState
 from v2engine.bloc import (
     BLOCK_SHIFT, LINE_HEIGHT_M, LINE_LAG_MAX_S, LINE_MAX_WITH_BALL_M, LINE_MIN_WITH_BALL_M, PRESSURE_STEP_M,
     GAP_DEF_MID_M, GAP_MID_ATT_M, POSITIONING_REDRAW_S, SHAPE_WITH_BALL, SHAPE_WITHOUT_BALL, Bloc, line_lag_s,
-    holds_place, positioning_error_m, return_share,
+    holds_place, positioning_error_m, return_share, return_time_s, ARRIVAL_M,
     teamwork_tolerance_m, with_ball_line,
 )
 from v2engine.cerveau import REPLACEMENT, think
@@ -801,3 +801,32 @@ def test_the_line_lag_derives_from_the_tolerated_gap() -> None:
         expected = (teamwork_tolerance_m(player) - low) / (high - low) * LINE_LAG_MAX_S
         assert math.isclose(line_lag_s(player), expected, abs_tol=1e-9)
 
+
+def test_his_return_time_follows_the_pace_he_really_runs() -> None:  # ticket v2-realisme/L105 (A1 de l'expert, L119)
+    player = _p("M0", 30, 20, Teamwork=11)
+    tolerance = teamwork_tolerance_m(player)
+    assert return_time_s(player, ARRIVAL_M, 4.0) == 0.0
+    # en deçà de sa tolérance : décroissance exponentielle de l'écart, constante de temps tolérance / vitesse
+    assert math.isclose(return_time_s(player, 5.0, 4.0), tolerance / 4.0 * math.log(5.0 / ARRIVAL_M))
+    # au-delà : pleine allure jusqu'à sa tolérance, puis la même décroissance
+    assert math.isclose(return_time_s(player, tolerance + 6.0, 4.0),
+                        (6.0 + tolerance * math.log(tolerance / ARRIVAL_M)) / 4.0)
+    assert return_time_s(player, 5.0, 4.0) > 5.0 / 4.0  # plus long que l'ancien calcul (écart / allure)
+
+
+def test_the_urgency_estimate_matches_his_simulated_return() -> None:  # L105 : critère d'arrêt (a), à 10 % près
+    from v2engine.condition import effective_rating
+    from v2engine.defense import replacement_intensity
+    from v2engine.movement import max_speed_mps, step
+    player = _p("M0", 30, 20, Teamwork=11)
+    place = Vec2(30.0, 25.0)  # à 5 m de sa place, dans sa tolérance de 9 m
+    calm = replacement_intensity(player, False, False)
+    speed = calm * max_speed_mps(effective_rating(player, "Pace"))
+    estimate = return_time_s(player, 5.0, speed)
+    player.velocity, player.facing = Vec2(0.0, speed * return_share(player, place)), Vec2(0.0, 1.0)  # déjà en route
+    elapsed, dt = 0.0, 0.1
+    while player.position.distance_to(place) > ARRIVAL_M and elapsed < 30.0:
+        player = step(player, dt, place, 0.0, calm * return_share(player, place), look_at=place)
+        elapsed += dt
+    assert abs(estimate / elapsed - 1.0) <= 0.10
+    assert 5.0 / speed < 0.5 * elapsed  # l'ancien calcul le croyait arrivé en moins de la moitié du temps

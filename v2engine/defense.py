@@ -136,7 +136,7 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.contextes import REPLI_APRES_LA_PERTE, contextual_rating
 from v2engine.ball_state import BallState
-from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc
+from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
 from v2engine.flux import DEFENSE
 from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps, reachable_speed_mps
@@ -336,9 +336,12 @@ def urgency_margin_s(player: PlayerState) -> float:
 
 
 def retreat_urgent(player: PlayerState, ball: BallState, players: list[PlayerState], place: Vec2, calm_intensity: float,
-                   now_s: float) -> bool:
+                   now_s: float, proportional: bool = False) -> bool:
     """Course contre la menace (ticket v2-realisme/L108b) : doit-il sprinter pour rejoindre `place`, sa place dans le
-    bloc, ou peut-il y revenir à `calm_intensity` ? Décision propre à chaque joueur (voir `DANGER_ZONE_M`)."""
+    bloc, ou peut-il y revenir à `calm_intensity` ? Décision propre à chaque joueur (voir `DANGER_ZONE_M`).
+    `proportional` : son allure de retour suit la loi du L119 (`bloc.return_share`, replacement) ; son temps de retour
+    est alors celui de l'allure réellement exécutée (`bloc.return_time_s`, ticket v2-realisme/L105) ; sinon (repli),
+    l'écart divisé par l'allure."""
     from v2engine.decision import perception_error  # import local : decision dépend de modules qu'importe defense
     reads = ball.threat_reads
     if _team_has_ball(player, ball, players):
@@ -365,7 +368,9 @@ def retreat_urgent(player: PlayerState, ball: BallState, players: list[PlayerSta
             agent_position, agent_velocity = receiver.position, receiver.velocity
     threat_s = threat_time_s(player.team, agent_position, agent_velocity) * max(0.0, 1.0 + read.error) \
         + reaction_delay_s(player)
-    back_s = player.position.distance_to(place) / (calm_intensity * max_speed_mps(effective_rating(player, "Pace")))
+    speed = calm_intensity * max_speed_mps(effective_rating(player, "Pace"))
+    distance = player.position.distance_to(place)
+    back_s = return_time_s(player, distance, speed) if proportional else distance / speed
     read.sprinting = back_s > threat_s - urgency_margin_s(player)
     return read.sprinting
 

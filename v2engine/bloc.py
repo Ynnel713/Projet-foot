@@ -361,6 +361,19 @@ def return_share(player: PlayerState, point: Vec2) -> float:
     return min(1.0, player.position.distance_to(point) / teamwork_tolerance_m(player))
 
 
+def return_time_s(player: PlayerState, distance_m: float, speed_mps: float) -> float:
+    """Temps pour revenir à `ARRIVAL_M` de sa place depuis `distance_m`, à l'allure réellement exécutée par la loi de
+    retour (`return_share`) quand sa pleine allure de retour vaut `speed_mps` (ticket v2-realisme/L105, réserve A1 de
+    l'expert au L119) : pleine allure jusqu'à sa tolérance de Teamwork, puis allure proportionnelle à l'écart, donc
+    décroissance exponentielle de l'écart (constante de temps tolérance / vitesse) jusqu'à `ARRIVAL_M`. Sans constante
+    nouvelle ; l'accélération et le freinage sont ignorés, comme avant."""
+    if distance_m <= ARRIVAL_M:
+        return 0.0
+    tolerance = max(teamwork_tolerance_m(player), ARRIVAL_M)
+    near = min(distance_m, tolerance)
+    return (max(0.0, distance_m - tolerance) + tolerance * math.log(near / ARRIVAL_M)) / speed_mps
+
+
 def holds_place(player: PlayerState, point: Vec2) -> bool:
     """Étiquette seulement (sondes, écran ; ticket v2-realisme/L119) : « tenir sa place » tant que son écart reste sous
     sa tolérance, « se replacer » au-delà ; ni la cible ni l'allure ne sautent au passage."""
