@@ -33,6 +33,10 @@ Conséquence : un commit sans ticket clôturé est désormais refusé (avant, un
 | `.claude/skills/valider-ticket-simulafoot/cloture.py` | projet | Empreinte du changement + table de décision déterministe (`--selftest`) |
 | `controle-qualite`, `/valider-etape`, `.claude/qc/*` | global + projet, **inchangés** | Contrôle qualité existant, journal, verrou de commit |
 
+## Fred : conseil, hors de la clôture (depuis le 12/12/2026)
+
+L'agent `fred` (`.claude/agents/fred.md`, chantier `.scratch/agent-fred/`) arbitre des questions de conception **pendant** un ticket. Il n'entre ni dans la table de clôture, ni dans le journal, ni dans le verrou : un avis de Fred ne vaut jamais verdict. Ses décisions de niveau 1 et 2 sont listées dans le fichier ticket (section « Décisions de Fred », avec leur numéro `DEC-NNN` de `docs/DECISION_LOG.md`) ; l'expert, qui lit le ticket, les examine comme toute décision d'implémentation. Le dossier de revue du skill ne change pas : on n'y ajoute ni l'avis de Fred ni sa recommandation comme argument.
+
 ## Commandes
 
 ```bash
