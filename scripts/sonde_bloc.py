@@ -7,7 +7,10 @@ et `match.think` (rôle, action, allure et situation perçue décidés par chaqu
 Relevés (joueurs de champ) :
 - échantillon toutes les 0,5 s : distance à sa place par poste et par situation, part à plus de 8 m et de 15 m, rôle tenu
   quand il est à plus de 15 m ;
-- joueur figé : moins de 1 m/s pendant 3 s ou plus alors que sa place s'éloigne de plus de 5 m ;
+- joueur figé : moins de 1 m/s pendant 3 s ou plus alors que sa place s'éloigne de plus de 5 m, et encore immobile plus
+  de 1 s après le départ de sa place (écartée de 2 m depuis le début de son immobilité) : celui qui démarre dans la
+  seconde réagit, il n'est pas figé (ticket v2-realisme/L119d, après le diagnostic L119c : l'ancienne définition
+  comptait 80 % de démarrages normaux) ;
 - à chaque perte dans le jeu (le porteur change d'équipe, hors remise en jeu), pour l'équipe qui perd : délai jusqu'au
   premier rôle défensif (rôle hors des rôles offensifs du cerveau) et jusqu'au premier pas vers sa place (vitesse vers
   elle de plus de 2 m/s), pour les joueurs à plus de 5 m de leur place sans ballon ; dispersion de ces délais dans
@@ -43,6 +46,7 @@ from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
 SAMPLE_S = 0.5
 FAR_M, VERY_FAR_M = 8.0, 15.0
 FROZEN_SPEED_MPS, FROZEN_S, FROZEN_DRIFT_M = 1.0, 3.0, 5.0
+FROZEN_LEAVE_M, FROZEN_REACT_S = 2.0, 1.0  # départ de la place, puis délai de réaction toléré (ticket L119d)
 LOSS_WINDOW_S = 6.0
 LOSS_MARKS_S = (0.0, 1.0, 2.0, 3.0, 5.0)
 MOVE_TOWARD_MPS = 2.0
@@ -68,7 +72,7 @@ class Probe:
         self.place = defaultdict(lambda: [0, 0.0, 0, 0])  # (poste, situation) -> [n, somme distance, > 8 m, > 15 m]
         self.far_roles: Counter = Counter()  # (situation, rôle, action) à plus de 8 m
         self.frozen: Counter = Counter()  # (poste, rôle) des épisodes figés
-        self.still: dict[str, list] = {}  # joueur -> [début, distance à la place au début, compté]
+        self.still: dict[str, list] = {}  # joueur -> [début, distance à la place au début, compté, départ de la place]
         self.losses: list[dict] = []
         self.open_losses: list[dict] = []
         self.shift: list[tuple[float, float]] = []  # (déplacement du ballon en largeur, du centre de l'équipe) sur 2 s
@@ -136,10 +140,14 @@ class Probe:
             state = self.still.get(p.name)
             if speed < FROZEN_SPEED_MPS:
                 if state is None:
-                    self.still[p.name] = [now_s, d, False]
-                elif not state[2] and now_s - state[0] >= FROZEN_S - 1e-9 and d - state[1] > FROZEN_DRIFT_M:
-                    state[2] = True
-                    self.frozen[(p.poste, role)] += 1
+                    self.still[p.name] = [now_s, d, False, None]
+                else:
+                    if state[3] is None and d - state[1] > FROZEN_LEAVE_M:
+                        state[3] = now_s  # sa place est partie : le délai de réaction court
+                    if not state[2] and now_s - state[0] >= FROZEN_S - 1e-9 and d - state[1] > FROZEN_DRIFT_M \
+                            and state[3] is not None and now_s - state[3] >= FROZEN_REACT_S - 1e-9:
+                        state[2] = True
+                        self.frozen[(p.poste, role)] += 1
             else:
                 self.still.pop(p.name, None)
         # coulissement de l'équipe qui défend

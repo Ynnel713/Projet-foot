@@ -1,0 +1,5 @@
+commande : .venv\Scripts\python.exe .scratch\v2-realisme\mesures\L119d-rejeu.py .scratch\v2-realisme\mesures\L119c-apres-100.json .scratch\v2-realisme\mesures\L119c-base-100.json
+figés (définition L119d) par match : base 8.01, après 14.04, écart +6.03 ± 1.41 (+75%), p = 5.9e-17 (n = 100)
+contrôle, vrais figés du L119c (hors démarrage) : base 8.40, après 14.93
+par poste, base (par match) : DC 2.70, MC 1.11, LB 0.97, BU 0.74, RB 0.73, MDC 0.68, AD 0.42, AG 0.39, MOC 0.27
+par poste, après (par match) : DC 3.81, LB 1.99, MC 1.71, AD 1.53, MDC 1.29, BU 1.24, AG 1.17, RB 0.88, MOC 0.42

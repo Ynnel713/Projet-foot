@@ -44,7 +44,8 @@ from ligue1sim.season import CLUBS_PATH
 from scripts.graines_validation import check_series
 from scripts.mesure_conduite_surface import _print
 from scripts.mesure_valeur_conduites import AUDIT_SEED, fingerprint
-from scripts.sonde_bloc import FROZEN_DRIFT_M, FROZEN_S, FROZEN_SPEED_MPS, SAMPLE_S, SHIFT_S, Probe
+from scripts.sonde_bloc import (FROZEN_DRIFT_M, FROZEN_LEAVE_M, FROZEN_REACT_S, FROZEN_S, FROZEN_SPEED_MPS, SAMPLE_S,
+                                SHIFT_S, Probe)
 from v2engine import bloc as bloc_module
 from v2engine import match
 from v2engine.bloc import teamwork_tolerance_m
@@ -69,6 +70,22 @@ def waiting(ep: dict) -> tuple[float, list]:
     leave = next(r for r in series if r[1] - d0 > LEAVE_M)
     end = series[-1][0] + (SAMPLE_S if ep["terminé"] else 0.0)
     return round(end - leave[0], 2), [r for r in series if r[0] >= leave[0]]
+
+
+def counted_now(ep: dict) -> bool:
+    """L'épisode (ancienne définition, toujours suivie ici) est-il compté par la définition de la sonde du bloc depuis
+    le ticket v2-realisme/L119d (encore immobile `FROZEN_REACT_S` après le départ de sa place) ? Rejoue la règle en
+    ligne de `sonde_bloc` sur la série de l'épisode."""
+    series = ep["série"]
+    t0, d0 = series[0][0], series[0][1]
+    leave = None
+    for t, d, *_ in series:
+        if leave is None and d - d0 > FROZEN_LEAVE_M:
+            leave = t
+        if t - t0 >= FROZEN_S - 1e-9 and d - d0 > FROZEN_DRIFT_M and leave is not None \
+                and t - leave >= FROZEN_REACT_S - 1e-9:
+            return True
+    return False
 
 
 def mechanism(ep: dict) -> tuple[str, str]:
@@ -274,7 +291,9 @@ def analyse(results: list[dict]) -> dict:
     total = len(eps)
     counted = sum(sum(m["figés"].values()) for m in results)
     out: dict = {"matchs": n, "épisodes par match": round(total / max(n, 1), 1),
-                 "contrôle : figés de la sonde du bloc par match": round(counted / max(n, 1), 1)}
+                 "figés de la sonde du bloc par match (définition du L119d)": round(counted / max(n, 1), 1),
+                 "épisodes comptés par la définition du L119d, rejouée sur les séries, par match":
+                     round(sum(counted_now(e) for e in eps) / max(n, 1), 1)}
     mech, sub, by_post, by_role, jump = Counter(), Counter(), Counter(), Counter(), Counter()
     for e in eps:
         m, s = mechanism(e)
@@ -326,6 +345,7 @@ def per_match(results: list[dict]) -> dict[int, Counter]:
     for m in results:
         c = Counter(mechanism(e)[0] for e in m["épisodes"])
         c["total"] = len(m["épisodes"])
+        c["définition L119d"] = sum(counted_now(e) for e in m["épisodes"])
         out[m["match"]] = c
     return out
 

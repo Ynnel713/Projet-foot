@@ -12,6 +12,8 @@
 
 **Règle :** une métrique est rouge si l'écart est significatif **et** hors de sa bande ; une alerte seule est rejouée sur les graines 100 à 199, puis le propriétaire tranche. Aucun lot du thème suivant ne démarre sans porte verte.
 
+**Joueurs figés (contrat de la porte A, décision du propriétaire du 11/12/2026, ticket `L119d`)** : métrique de la sonde du bloc dans sa définition du `L119d` (immobile plus de 1 s après le départ de sa place ; l'ancienne comptait 80 % de démarrages normaux). **Base = état après le `L119`** : 14,1 figés par match (100 matchs, graines 0 à 99, PC, `mesures/L119d-bloc-100.log` ; DC 3,81), régression de + 75 % sur le moteur d'avant le `L119` documentée et acceptée comme réserve du `L119` (« + 78 % de figés réels sur DC, causés par la loi proportionnelle L119, acceptés comme prix des gains validés »). La porte A mesure si le bloc est en état d'avancer, pas le coût du `L119` : elle ne se lit pas contre le moteur d'avant le `L119` sur ce critère. Dégradation visible à la porte A (couverture, placement des DC) -> diagnostic ciblé de la loi du `L119`, pas de rustine. `portes.md` reprendra cette ligne.
+
 **Blocked by :** `L105`, `L115a`. **Bloque :** lots du thème B (duels et technique), `L122` (porte B), qui réutilise cet outillage ; `L118b`, s'il est créé (décision du propriétaire du 10/12/2026 : la porte A mesure les changements de rôle, `L118b` se mesure contre elle).
 
 **Status:** à faire
