@@ -13,7 +13,7 @@ from v2engine.ball_state import BallState
 from v2engine.bloc import (
     BLOCK_SHIFT, LINE_HEIGHT_M, LINE_LAG_MAX_S, LINE_MAX_WITH_BALL_M, LINE_MIN_WITH_BALL_M, PRESSURE_STEP_M,
     GAP_DEF_MID_M, GAP_MID_ATT_M, POSITIONING_REDRAW_S, SHAPE_WITH_BALL, SHAPE_WITHOUT_BALL, Bloc, line_lag_s,
-    positioning_error_m,
+    holds_place, positioning_error_m, return_share, return_time_s, ARRIVAL_M,
     teamwork_tolerance_m, with_ball_line,
 )
 from v2engine.cerveau import REPLACEMENT, think
@@ -165,14 +165,17 @@ def test_teamwork_decides_whether_he_holds_or_goes_back() -> None:
     random.seed(2)
     bloc = Bloc.from_players(TEAM)
     ball = BallState(position=Vec2(95.0, 34.0), velocity=Vec2(0.0, 0.0), holder=None)
+    intensity = {}
     for teamwork, expected in ((99, "se replacer"), (11, "tenir sa place")):
         player = _p("M0", 32, 16, Positioning=99, Teamwork=teamwork)
-        bloc.returning.clear()  # même joueur aux deux notes : il n'est pas déjà en train de revenir
         ref = bloc.reference(player, ball.position, DEFENSE_PLACEE)
         player.position = ref + Vec2(0.0, 5.0)  # 5 m de sa place : au-delà de 2 m, en deçà de 9 m
         others = [_p("Y", 90.0, 34.0, team="home"), _p("Z", 20.0, 34.0, team="away")]  # plus proches du ballon
         intention = think(player, ball, [player, *others], 1.0, None, DEFENSE_PLACEE, bloc)
         assert intention.role == REPLACEMENT and intention.action == expected
+        assert intention.target.distance_to(ref) <= 2.0  # il vise sa place dans les deux cas (L119), erreur comprise
+        intensity[teamwork] = intention.intensity
+    assert intensity[99] > intensity[11] > 0.0  # le peu discipliné revient aussi, mais plus lentement (L119)
 
 
 def test_positioning_only_acts_without_the_ball() -> None:  # placement défensif de zone (règle R3)
@@ -198,62 +201,62 @@ def test_the_keeper_always_goes_back_to_his_place() -> None:
     assert bloc.replacement(keeper, CENTER_BALL, DEFENSE_PLACEE, 0.0) == keeper.home_target
 
 
-def test_once_he_goes_back_he_goes_all_the_way_to_his_place() -> None:
+def test_his_return_pace_grows_with_his_gap_to_his_place() -> None:  # ticket v2-realisme/L119
     random.seed(3)
     bloc = Bloc.from_players(TEAM)
-    player = _p("M0", 32, 16, Positioning=99, Teamwork=55)  # tolérance 5 m
+    player = _p("M0", 32, 16, Positioning=99, Teamwork=55)
+    tolerance = teamwork_tolerance_m(player)
     place = bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.0)
-    player.position = place + Vec2(0.0, 7.0)
-    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.1) is not None  # au-delà de 5 m : il repart
-    player.position = place + Vec2(0.0, 3.0)
-    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.2) is not None  # en route : il continue
-    player.position = place + Vec2(0.0, 0.5)
-    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.3) is None  # arrivé : il tient sa place
-    player.position = place + Vec2(0.0, 3.0)
-    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.4) is None  # écart toléré
+    shares = []
+    for gap in (0.0, 0.5, 0.5 * tolerance, tolerance, tolerance + 3.0):
+        player.position = place + Vec2(0.0, gap)
+        assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.0) == place  # toujours sa place, sans seuil
+        shares.append(return_share(player, place))
+        assert holds_place(player, place) == (gap <= tolerance)  # étiquette seulement
+    assert shares[0] == 0.0 and abs(shares[2] - 0.5) < 1e-9 and abs(shares[3] - 1.0) < 1e-9 and shares[4] == 1.0
+    assert shares[0] < shares[1] < shares[2] < shares[3]
 
 
-def test_holding_his_place_he_slides_with_the_block() -> None:  # ticket v2-realisme/L98, choix A
+def test_he_follows_his_sliding_place_without_holding_a_point() -> None:  # L119 : plus de point tenu (L98)
     random.seed(4)
-    for teamwork, gap in ((11, 6.0), (60, 2.5)):  # tolérance de 9 m et d'environ 4 m : chacun garde son écart
+    lags = {}
+    for teamwork in (99, 11):
         bloc = Bloc.from_players(TEAM)
-        player = _p("M0", 32, 16, Positioning=99, Teamwork=teamwork)  # erreur de Positioning de 1 m au plus
-        ball = CENTER_BALL
-        player.position = bloc.reference(player, ball, DEFENSE_PLACEE) + Vec2(0.0, gap)  # dans sa tolérance
-        offset = player.position - bloc.reference(player, ball, DEFENSE_PLACEE)
-        assert bloc.replacement(player, ball, DEFENSE_PLACEE, 0.0) is None  # il tient sa place
-        moved = 0
-        for step in range(1, 31):  # le ballon change de côté : 30 m en largeur, 1 m par pas
-            ball = CENTER_BALL + Vec2(0.0, float(step))
-            point = bloc.replacement(player, ball, DEFENSE_PLACEE, 0.1 * step)
-            if point is not None:
-                moved += 1
-                player.position = point  # il rejoint le point tenu
-        assert moved > 0
-        now = player.position - bloc.reference(player, ball, DEFENSE_PLACEE)
-        assert now.distance_to(offset) <= 1.0 + 1e-9  # même écart à sa place qu'au départ, à ARRIVAL_M près
+        player = _p("M0", 32, 16, Positioning=99, Teamwork=teamwork)
+        player.position = bloc.reference(player, CENTER_BALL, DEFENSE_PLACEE)
+        allure_mps, dt = 4.0, 0.1
+        for step in range(1, 61):  # sa place glisse en largeur, le ballon change de côté à 3 m/s
+            ball = CENTER_BALL + Vec2(0.0, 0.3 * step)
+            place = bloc.replacement(player, ball, DEFENSE_PLACEE, dt * step)
+            to_place = place - player.position
+            run = min(to_place.length(), allure_mps * return_share(player, place) * dt)
+            assert run > 0.0  # il suit sa place à chaque pas : ni arrêt ni saut
+            player.position = player.position + to_place.normalized() * run
+        lags[teamwork] = player.position.distance_to(place)
+    assert lags[99] < lags[11] <= teamwork_tolerance_m(_p("M", 0, 0, Teamwork=11)) + 1.0
+    assert lags[99] < 2.5  # discipliné : il colle à sa place
 
 
-def test_a_still_place_keeps_him_where_he_is() -> None:  # ticket v2-realisme/L98 : sans glissement, rien ne change
+def test_a_still_place_brings_him_back_slowly_without_a_hold() -> None:  # ticket v2-realisme/L119
     random.seed(5)
     bloc = Bloc.from_players(TEAM)
     player = _p("M0", 32, 16, Positioning=99, Teamwork=11)
-    place = bloc.reference(player, CENTER_BALL, DEFENSE_PLACEE)
-    player.position = place + Vec2(0.0, 4.0)
-    assert all(bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.1 * k) is None for k in range(20))
-    player.position = place + Vec2(3.0, 4.0)  # poussé, toujours dans sa tolérance : il reste où il est
-    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 2.1) is None
+    place = bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.0)
+    player.position = place + Vec2(0.0, 4.0)  # dans sa tolérance de 9 m : il revient quand même, lentement
+    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.0) == place
+    assert 0.0 < return_share(player, place) < 0.5
 
 
-def test_a_forgotten_hold_starts_again_where_he_stands() -> None:  # ticket v2-realisme/L98
+def test_his_return_has_no_memory_of_what_he_did_before() -> None:  # L119 : plus de point tenu oublié ni repris
     random.seed(6)
     bloc = Bloc.from_players(TEAM)
     player = _p("M0", 32, 16, Positioning=99, Teamwork=11)
     player.position = bloc.reference(player, CENTER_BALL, DEFENSE_PLACEE) + Vec2(0.0, 3.0)
-    assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.0) is None
-    ball = CENTER_BALL + Vec2(0.0, 6.0)  # sa place a glissé pendant qu'il tenait un autre rôle (plus de 0,5 s)
+    first = bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.0)
+    ball = CENTER_BALL + Vec2(0.0, 6.0)  # sa place a glissé pendant qu'il tenait un autre rôle
     player.position = bloc.reference(player, ball, DEFENSE_PLACEE) + Vec2(0.0, -3.0)
-    assert bloc.replacement(player, ball, DEFENSE_PLACEE, 2.0) is None  # il repart de l'endroit où il est
+    after = bloc.replacement(player, ball, DEFENSE_PLACEE, 2.0)
+    assert after == bloc.target(player, ball, DEFENSE_PLACEE, 2.0) and after != first  # sa place du moment
 
 
 def test_the_last_line_stays_five_metres_from_goal_whatever_the_shape() -> None:
@@ -798,3 +801,32 @@ def test_the_line_lag_derives_from_the_tolerated_gap() -> None:
         expected = (teamwork_tolerance_m(player) - low) / (high - low) * LINE_LAG_MAX_S
         assert math.isclose(line_lag_s(player), expected, abs_tol=1e-9)
 
+
+def test_his_return_time_follows_the_pace_he_really_runs() -> None:  # ticket v2-realisme/L105 (A1 de l'expert, L119)
+    player = _p("M0", 30, 20, Teamwork=11)
+    tolerance = teamwork_tolerance_m(player)
+    assert return_time_s(player, ARRIVAL_M, 4.0) == 0.0
+    # en deçà de sa tolérance : décroissance exponentielle de l'écart, constante de temps tolérance / vitesse
+    assert math.isclose(return_time_s(player, 5.0, 4.0), tolerance / 4.0 * math.log(5.0 / ARRIVAL_M))
+    # au-delà : pleine allure jusqu'à sa tolérance, puis la même décroissance
+    assert math.isclose(return_time_s(player, tolerance + 6.0, 4.0),
+                        (6.0 + tolerance * math.log(tolerance / ARRIVAL_M)) / 4.0)
+    assert return_time_s(player, 5.0, 4.0) > 5.0 / 4.0  # plus long que l'ancien calcul (écart / allure)
+
+
+def test_the_urgency_estimate_matches_his_simulated_return() -> None:  # L105 : critère d'arrêt (a), à 10 % près
+    from v2engine.condition import effective_rating
+    from v2engine.defense import replacement_intensity
+    from v2engine.movement import max_speed_mps, step
+    player = _p("M0", 30, 20, Teamwork=11)
+    place = Vec2(30.0, 25.0)  # à 5 m de sa place, dans sa tolérance de 9 m
+    calm = replacement_intensity(player, False, False)
+    speed = calm * max_speed_mps(effective_rating(player, "Pace"))
+    estimate = return_time_s(player, 5.0, speed)
+    player.velocity, player.facing = Vec2(0.0, speed * return_share(player, place)), Vec2(0.0, 1.0)  # déjà en route
+    elapsed, dt = 0.0, 0.1
+    while player.position.distance_to(place) > ARRIVAL_M and elapsed < 30.0:
+        player = step(player, dt, place, 0.0, calm * return_share(player, place), look_at=place)
+        elapsed += dt
+    assert abs(estimate / elapsed - 1.0) <= 0.10
+    assert 5.0 / speed < 0.5 * elapsed  # l'ancien calcul le croyait arrivé en moins de la moitié du temps

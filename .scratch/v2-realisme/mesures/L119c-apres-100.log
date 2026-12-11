@@ -1,0 +1,86 @@
+﻿100 matchs, 19 processus : environ 13 min
+matchs : 100
+épisodes par match : 75.7
+contrôle : figés de la sonde du bloc par match : 75.7
+mécanisme :
+    démarrage après départ de la place : 80.3% (6079)
+    rôle sans retour : 6.9% (525)
+    cible distincte de la place : 6.5% (494)
+    inertie : 4.1% (312)
+    loi proportionnelle : 2.1% (162)
+mécanisme | sous-type :
+    démarrage après départ de la place | saut de place : 71.6% (5418)
+    démarrage après départ de la place | glissement : 8.7% (661)
+    cible distincte de la place | erreur de Positioning : 5.8% (439)
+    inertie | vitesse visée non atteinte : 4.1% (312)
+    rôle sans retour | lecture de passe : 2.9% (216)
+    loi proportionnelle | vitesse visée trop basse : 2.1% (162)
+    rôle sans retour | receveur visé : 0.8% (64)
+    rôle sans retour | appel : 0.8% (62)
+    rôle sans retour | remise en jeu : 0.8% (60)
+    rôle sans retour | repli : 0.6% (42)
+    rôle sans retour | marquage : 0.6% (42)
+    cible distincte de la place | autre décalage : 0.5% (40)
+poste | mécanisme :
+    DC | démarrage après départ de la place : 22.7% (1717)
+    MC | démarrage après départ de la place : 11.3% (859)
+    LB | démarrage après départ de la place : 11.3% (855)
+    RB | démarrage après départ de la place : 8.8% (670)
+    AD | démarrage après départ de la place : 7.3% (555)
+    MDC | démarrage après départ de la place : 6.7% (511)
+    AG | démarrage après départ de la place : 6.0% (458)
+    BU | démarrage après départ de la place : 3.1% (233)
+    MOC | démarrage après départ de la place : 2.9% (221)
+    DC | rôle sans retour : 2.3% (171)
+    DC | cible distincte de la place : 2.1% (162)
+    MC | rôle sans retour : 1.0% (74)
+    LB | cible distincte de la place : 0.9% (71)
+    MC | cible distincte de la place : 0.9% (65)
+    BU | rôle sans retour : 0.8% (62)
+rôle | action | mécanisme :
+    replacement | se replacer | démarrage après départ de la place : 29.8% (2255)
+    tenir sa place | se replacer | démarrage après départ de la place : 25.4% (1920)
+    tenir sa place | tenir sa place | démarrage après départ de la place : 10.9% (822)
+    replacement | tenir sa place | démarrage après départ de la place : 4.4% (336)
+    repli | se replier | démarrage après départ de la place : 3.8% (287)
+    replacement | tenir sa place | cible distincte de la place : 3.0% (225)
+    lecture de passe | couper la passe | rôle sans retour : 2.9% (216)
+    tenir sa place | tenir sa place | inertie : 2.3% (173)
+    replacement | se replacer | cible distincte de la place : 2.2% (169)
+    repli | repasser derrière le ballon | démarrage après départ de la place : 2.2% (168)
+    appel | se démarquer | démarrage après départ de la place : 1.2% (92)
+    tenir sa place | se replacer | cible distincte de la place : 1.0% (74)
+    marquage | marquer | démarrage après départ de la place : 0.9% (69)
+    tenir sa place | tenir sa place | loi proportionnelle : 0.9% (69)
+    receveur visé | venir au ballon | rôle sans retour : 0.8% (64)
+saut de place (3 m ou plus en 0,5 s), par mécanisme :
+    démarrage après départ de la place : 89%
+    rôle sans retour : 45%
+    cible distincte de la place : 61%
+    inertie : 36%
+    loi proportionnelle : 47%
+médianes (début, compté, fin) :
+    début : d 0.41 m, g 0.12 m, cible-place 0.01 m, erreur 1.56 m, part 0.04, allure 0.5, vitesse visée 4.08 m/s, réelle 0.5, après évitement 4.08 m/s (cible à 0.16 m), rendue par le pas 0.5 m/s, ballon vivant 51%
+    compté : d 7.91 m, g 6.69 m, cible-place 0.76 m, erreur 1.69 m, part 1.0, allure 0.44, vitesse visée 3.89 m/s, réelle 0.72, après évitement 3.9 m/s (cible à 6.75 m), rendue par le pas 0.72 m/s, ballon vivant 90%
+    fin : d 7.98 m, g 6.93 m, cible-place 0.66 m, erreur 1.69 m, part 1.0, allure 0.44, vitesse visée 3.88 m/s, réelle 0.75, après évitement 3.87 m/s (cible à 6.99 m), rendue par le pas 0.75 m/s, ballon vivant 90%
+durée de l'immobilité (médiane) : 6.0 s
+attente après le départ de la place, par mécanisme (médiane ; vitesse visée, g) :
+    démarrage après départ de la place : 0.5 s ; 3.86 m/s, 7.12 m (n = 6079)
+    rôle sans retour : 3.0 s ; 8.38 m/s, 0.08 m (n = 525)
+    cible distincte de la place : 3.0 s ; 1.1 m/s, 1.19 m (n = 494)
+    inertie : 1.5 s ; 1.83 m/s, 3.62 m (n = 312)
+    loi proportionnelle : 2.5 s ; 1.28 m/s, 2.5 m (n = 162)
+situation à l'instant compté :
+    possession installée : 36.2% (2738)
+    transition défensive : 28.6% (2167)
+    défense placée : 19.4% (1467)
+    transition offensive : 8.0% (608)
+    dernier tiers : 7.8% (592)
+coulissement (ballon 5 m ou plus en largeur sur 2 s) : joueur / ballon, place / ballon :
+    autre action : 0.165, 0.374 (n = 1535856)
+    se replacer, part < 1 : 0.076, 0.365 (n = 117789)
+    se replacer, part = 1 : 0.133, 0.398 (n = 809398)
+    tenir sa place, part < 1 : 0.112, 0.399 (n = 785774)
+    tenir sa place, part = 1 : 0.106, 0.381 (n = 813)
+    tous : 0.141, 0.385 (n = 3249630)
+durée (min) : 19.7

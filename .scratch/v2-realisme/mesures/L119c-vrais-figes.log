@@ -1,0 +1,3 @@
+commande : .venv\Scripts\python.exe .scratch\v2-realisme\mesures\L119c-vrais-figes.py .scratch\v2-realisme\mesures\L119c-apres-100.json .scratch\v2-realisme\mesures\L119c-base-100.json
+vrais figés (hors démarrage) par match : base 8.40, après 14.93, écart +6.53 ± 1.47 (n = 100)
+p (apparié, approximation normale) : 3.6e-18

@@ -19,9 +19,11 @@ Constantes validées par le propriétaire le 30/10/2026 (ordres de grandeur, aju
 - attaquant dangereux à 25 m ou moins du but ;
 - distance de marquage : Marking 99 -> 1 m, 55 -> 2,5 m, 11 -> 4 m ;
 - quitter le bloc pour aller au ballon : Teamwork 99 -> 0 %, 55 -> 15 %, 11 -> 35 %, tiré toutes les 5 s ;
-- presseur et couverture restent à leur titulaire, pour le même porteur, tant qu'un autre ne peut pas arriver au moins
-  0,3 s avant lui (`HOLD_MARGIN_S`, réserve A1 de l'expert : sans mémoire, le presseur changeait de main puis revenait
-  en moins de 1 s dans 14 % des changements ; avec, 0 %). Le marqueur n'a pas de mémoire : avec elle, le marqueur
+- presseur et couverture restent à leur titulaire, pour le même porteur, tant qu'un autre ne peut pas arriver avant
+  lui, son propre délai de réaction compris (Anticipation : le titulaire est engagé, celui qui le déloge doit d'abord
+  s'en rendre compte ; ticket v2-realisme/L117, qui remplace la marge fixe de 0,3 s de la réserve A1 de l'expert : sans
+  mémoire, le presseur changeait de main puis revenait en moins de 1 s dans 14 % des changements ; avec, 0 %). Le
+  marqueur n'a pas de mémoire : avec elle, le marqueur
   attitré décrochait de son attaquant et l'effet de Marking disparaissait (5,50 contre 5,32 m), sans elle le
   ping-pong du marqueur est déjà à 3,7 % (mesures du 30/10/2026, 4 matchs).
 
@@ -56,7 +58,7 @@ moins. Le comble
 le premier, dans l'ordre milieu défensif, central voisin, latéral opposé, qui arrive avant cet attaquant (temps
 d'arrivée, plus son délai de réaction d'Anticipation) et qui accepte de quitter sa place (Teamwork, courbe du
 ticket 08, un tirage par trou, gardé jusqu'au retour de l'absent) ; Positioning règle la précision de son placement, comme pour la couverture. Le
-titulaire en route garde la place tant qu'il arrive au plus `HOLD_MARGIN_S` après l'attaquant ; arrivé, il la tient
+titulaire en route garde la place tant qu'il arrive avant l'attaquant, sans payer de délai de réaction (L117) ; arrivé, il la tient
 jusqu'à ce que le joueur absent revienne à moins de 5 m. Deux niveaux de cascade au plus. Decisions et Concentration n'y sont pas (règles R1 et
 R3) ; le repli du joueur qui a quitté sa place relève du ticket 10.
 
@@ -74,7 +76,7 @@ défenseurs d'une ligne à quatre : les zones voisines se recouvrent). Bords ouv
 s'étend jusqu'à son but, celle de la ligne la plus avancée vers l'avant, celle du joueur le plus excentré jusqu'à sa
 touche (personne n'a de zone au-delà). Le presseur est choisi parmi ceux dont la zone contient le porteur et qui
 arrivent au plus `PRESS_ZONE_MARGIN_S` = 1 s après le plus rapide de tous, le premier arrivé d'entre eux ; s'il n'y en
-a aucun, le plus rapide de tous, comme avant. La mémoire du titulaire (`HOLD_MARGIN_S`) s'applique contre ce choix,
+a aucun, le plus rapide de tous, comme avant. La mémoire du titulaire (`_keep`) s'applique contre ce choix,
 même si le porteur a quitté la zone du titulaire : sans elle, le porteur qui longe le bord d'une zone faisait changer
 le presseur puis revenir dans la seconde (21,6 % des relais contre 1,9 % avant, 30 minutes mesurées le 18/11/2026).
 L'effort et le relais du ticket 08 s'appliquent aux mêmes candidats. Sans bloc (scènes de test) : le premier arrivé, comme avant.
@@ -100,9 +102,10 @@ est réservé pour le reste du tick (réserve A2 de l'expert au 10b) : ni couver
 libre pour la compensation qui comblera la place. Le central qui couvre est revérifié à chaque tick, sans l'exemption
 « sorti couvert » du pressing et du marquage (décision du propriétaire du 18/11/2026) : si son couvreur n'arrive plus à
 temps, la couverture revient à un autre ; le tirage du couvreur reste gardé. Le central déjà titulaire de la
-couverture garde la marge `HOLD_MARGIN_S` sur l'arrivée de son couvreur, comme le titulaire d'une compensation ; un
-autre central ne prend sans couverture un point de couverture qu'à moins de `HOLE_AWAY_M` moins la distance qu'il
-parcourt à pleine vitesse en `HOLD_MARGIN_S`, ou à plus de cette distance en deçà de sa place vers son but
+couverture garde son couvreur sans que celui-ci paie son délai de réaction (le trou existe déjà, L117), comme le
+titulaire d'une compensation ; un autre central ne prend sans couverture un point de couverture qu'à moins de
+`HOLE_AWAY_M` moins la distance qu'il parcourt à pleine vitesse pendant son propre délai de réaction (L117), ou à plus
+de cette distance en deçà de sa place vers son but
 (hystérésis : le titulaire, lui, perd le rôle aux seuils de `line_exit`) (réserve
 A1 de l'expert au 10b2 : sans elle, le rôle allait et venait au seuil). Le couvreur d'une sortie en cours est réservé
 dès avant le choix de la couverture (réserve A2 du 10b2).
@@ -115,7 +118,7 @@ compensations (boucher le couloir d'un latéral monté passe avant la surface, d
 tiennent, dans cet ordre, le premier poteau (4 m de la ligne, 3 m côté ballon), le point de penalty
 (11 m, dans l'axe), le second poteau (5 m, 4 m côté opposé) et la zone de retrait (13 m, 6 m côté ballon) :
 `BOX_ZONES`. Chaque zone revient au premier arrivé parmi les libres de son propre camp, avec la mémoire du titulaire
-(`HOLD_MARGIN_S`) ; Positioning règle la précision du placement, comme pour la couverture. Aucun attribut nouveau.
+(`_keep`) ; Positioning règle la précision du placement, comme pour la couverture. Aucun attribut nouveau.
 Réserves A1 et A2 de l'expert, corrigées avec des constantes validées par le propriétaire le 21/11/2026 (« Ok corrige
 les ») : les poteaux ne sont tenus que ballon à `POST_ZONES_MAX_M` = 20 m ou moins de la ligne (plus loin, descendre
 aux poteaux faisait tomber la ligne de hors-jeu à 4 m ; restent le penalty et le retrait) ; une zone active le reste
@@ -133,7 +136,7 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.contextes import REPLI_APRES_LA_PERTE, contextual_rating
 from v2engine.ball_state import BallState
-from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc
+from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
 from v2engine.flux import DEFENSE
 from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps, reachable_speed_mps
@@ -151,7 +154,6 @@ DANGER_M = 25.0
 _MARKING_M = (2.5, 1.5, 1.0, 4.0)  # baseline, amplitude, min, max (inversés : bonne note = marquage serré)
 _STAYS = (0.85, 0.2, 0.65, 1.0)  # Teamwork : probabilité de tenir le bloc (99 -> 100 %, 55 -> 85 %, 11 -> 65 %)
 LEAVE_REDRAW_S = POSITIONING_REDRAW_S  # même rythme de tirage que l'erreur de placement
-HOLD_MARGIN_S = 0.3
 # Pressing coordonné (ticket 08) : (baseline, amplitude, min, max) sur la courbe partagée
 _PRESS_INTENSITY = (0.8, 0.25, 0.55, 1.0)  # Work Rate
 _PRESS_REST_S = (10.0, -10.0, 5.0, 20.0)  # Work Rate (amplitude négative : bonne note = repos court)
@@ -334,9 +336,12 @@ def urgency_margin_s(player: PlayerState) -> float:
 
 
 def retreat_urgent(player: PlayerState, ball: BallState, players: list[PlayerState], place: Vec2, calm_intensity: float,
-                   now_s: float) -> bool:
+                   now_s: float, proportional: bool = False) -> bool:
     """Course contre la menace (ticket v2-realisme/L108b) : doit-il sprinter pour rejoindre `place`, sa place dans le
-    bloc, ou peut-il y revenir à `calm_intensity` ? Décision propre à chaque joueur (voir `DANGER_ZONE_M`)."""
+    bloc, ou peut-il y revenir à `calm_intensity` ? Décision propre à chaque joueur (voir `DANGER_ZONE_M`).
+    `proportional` : son allure de retour suit la loi du L119 (`bloc.return_share`, replacement) ; son temps de retour
+    est alors celui de l'allure réellement exécutée (`bloc.return_time_s`, ticket v2-realisme/L105) ; sinon (repli),
+    l'écart divisé par l'allure."""
     from v2engine.decision import perception_error  # import local : decision dépend de modules qu'importe defense
     reads = ball.threat_reads
     if _team_has_ball(player, ball, players):
@@ -363,7 +368,9 @@ def retreat_urgent(player: PlayerState, ball: BallState, players: list[PlayerSta
             agent_position, agent_velocity = receiver.position, receiver.velocity
     threat_s = threat_time_s(player.team, agent_position, agent_velocity) * max(0.0, 1.0 + read.error) \
         + reaction_delay_s(player)
-    back_s = player.position.distance_to(place) / (calm_intensity * max_speed_mps(effective_rating(player, "Pace")))
+    speed = calm_intensity * max_speed_mps(effective_rating(player, "Pace"))
+    distance = player.position.distance_to(place)
+    back_s = return_time_s(player, distance, speed) if proportional else distance / speed
     read.sprinting = back_s > threat_s - urgency_margin_s(player)
     return read.sprinting
 
@@ -472,7 +479,7 @@ class DefensiveRoles:
     """Rôles de l'équipe sans ballon (`update`, une fois par tick) et indiscipline de chaque joueur (`leaves_the_bloc`)."""
     assignments: dict[str, Assignment] = field(default_factory=dict)
     leaving: dict[str, tuple[bool, float]] = field(default_factory=dict)  # joueur -> (quitte le bloc, prochain tirage)
-    # titulaires du tick précédent : (rôle, porteur) -> défenseur (`HOLD_MARGIN_S`) ; (COMPENSATION, absent) -> compensateur
+    # titulaires du tick précédent : (rôle, porteur) -> défenseur (`_keep`) ; (COMPENSATION, absent) -> compensateur
     holders: dict[tuple[str, str], str] = field(default_factory=dict)
     # pressing coordonné (ticket 08)
     # presseur -> (porteur, début de l'effort) ; gardé s'il revient sur le même porteur (réserve A4 de l'expert)
@@ -588,9 +595,12 @@ class DefensiveRoles:
 
     def _keep(self, previous: dict[tuple[str, str], str], role: str, mate: str, free: list[PlayerState], point: Vec2,
               best: PlayerState) -> PlayerState:
-        """`best`, sauf si le titulaire du rôle pour `mate` est encore libre et n'arrive pas 0,3 s plus tard que lui."""
+        """`best`, sauf si le titulaire du rôle pour `mate` est encore libre et que `best` n'arrive pas avant lui, son
+        propre délai de réaction compris (ticket v2-realisme/L117 : le titulaire est engagé, celui qui le déloge doit
+        d'abord s'en rendre compte ; Anticipation, à la place d'une marge fixe de 0,3 s)."""
         incumbent = next((p for p in free if p.name == previous.get((role, mate))), None)
-        if incumbent is not None and arrival_time_s(incumbent, point) <= arrival_time_s(best, point) + HOLD_MARGIN_S:
+        if incumbent is not None and \
+                arrival_time_s(incumbent, point) <= arrival_time_s(best, point) + reaction_delay_s(best):
             best = incumbent
         self.holders[(role, mate)] = best.name
         return best
@@ -648,7 +658,7 @@ class DefensiveRoles:
                      if self._leaves_uncovered(p, holder.position, holder.name, players, free, places, goal, ball, now_s)}
         pool = self._press_pool([p for p in fresh if p.name not in uncovered] or fresh, holder, places, goal)
         best = min(pool, key=lambda p: arrival_time_s(p, holder.position))
-        # le titulaire reste candidat hors de sa zone (`HOLD_MARGIN_S`) : sans cela, le porteur qui longe le bord
+        # le titulaire reste candidat hors de sa zone (`_keep`) : sans cela, le porteur qui longe le bord
         # d'une zone faisait changer le presseur puis revenir dans la seconde (21,6 % des relais, 1,9 % avant 10a)
         incumbent = [p for p in fresh if p.name == previous.get((PRESSEUR, holder.name)) and p not in pool
                      and p.name not in uncovered]
@@ -681,10 +691,11 @@ class DefensiveRoles:
             self.reserved |= {coverer for name, (coverer, mate) in self.exit_cover.items()
                               if self.exits_before.get(name) == mate}
             # le central qui sortirait sans couverture ne couvre pas (10b2) ; personne d'autre : personne ne couvre ; le
-            # central qui couvrait déjà ce porteur garde la marge du titulaire (`HOLD_MARGIN_S`, comme la compensation)
+            # central qui couvrait déjà ce porteur est titulaire : son couvreur ne paie pas son délai (L117, comme la
+            # compensation)
             covers = [p for p in free if p.name not in self.reserved and not self._leaves_uncovered(
                 p, spot, holder.name, players, free, places, goal, ball, now_s, recheck=True,
-                margin_s=HOLD_MARGIN_S if previous.get((COUVERTURE, holder.name)) == p.name else 0.0)]
+                incumbent=previous.get((COUVERTURE, holder.name)) == p.name)]
             if covers:
                 cover = self._keep(previous, COUVERTURE, holder.name, covers, spot,
                                    min(covers, key=lambda p: arrival_time_s(p, spot)))
@@ -817,26 +828,26 @@ class DefensiveRoles:
 
     def _leaves_uncovered(self, player: PlayerState, target: Vec2, mate: str, players: list[PlayerState],
                           free: list[PlayerState], places: dict[str, Vec2], goal: Vec2, ball: BallState,
-                          now_s: float, recheck: bool = False, margin_s: float = 0.0) -> bool:
+                          now_s: float, recheck: bool = False, incumbent: bool = False) -> bool:
         """Le central `player`, en visant `target` pour `mate`, quitterait-il sa ligne sans couverture (ticket
         v2-realisme/10b) ? Non s'il n'est pas central, s'il est déjà sorti couvert pour ce partenaire, si `target` n'est
         pas une sortie, si un partenaire tient sa place, si aucun attaquant ne la menace ou si un compensateur libre y
         arrive avant l'attaquant et l'accepte (Teamwork). `recheck` (couverture, 10b2) : pas d'exemption « sorti
-        couvert », la vérification est refaite à chaque tick ; `margin_s` : délai accordé au couvreur quand le central
-        est déjà titulaire du rôle (`HOLD_MARGIN_S`, sinon le rôle va et vient au seuil). Hystérésis du seuil de sortie
-        à la revérification : le titulaire perd le rôle aux seuils de `line_exit` ; un autre central ne le prend sans
-        couverture qu'en deçà de `HOLE_AWAY_M` moins la distance qu'il parcourt en `HOLD_MARGIN_S`, ou à plus de cette
-        distance en deçà de sa place vers son but."""
+        couvert », la vérification est refaite à chaque tick ; `incumbent` : le central est déjà titulaire du rôle, son
+        couvreur ne paie pas son délai de réaction (le trou existe déjà ; ticket L117, sinon le rôle va et vient au
+        seuil). Hystérésis du seuil de sortie à la revérification : le titulaire perd le rôle aux seuils de `line_exit` ;
+        un autre central ne le prend sans couverture qu'en deçà de `HOLE_AWAY_M` moins la distance qu'il parcourt
+        pendant son propre délai de réaction (L117), ou à plus de cette distance en deçà de sa place vers son but."""
         if player.poste != "DC" or player.name not in places or (
                 not recheck and self.exits_before.get(player.name) == mate):
             return False
         place = places[player.name]
         if not line_exit(target, place, goal):
             # revérification, central non titulaire : la sortie commence plus tôt, à `HOLE_AWAY_M` moins la distance qu'il
-            # parcourt en `HOLD_MARGIN_S`, et jusqu'à cette distance en deçà de sa place vers son but (réserve A1 au
-            # 10b2 : hystérésis ; le titulaire perd le rôle aux seuils de `line_exit`)
-            band = HOLD_MARGIN_S * max_speed_mps(effective_rating(player, "Pace"))
-            if not recheck or margin_s > 0.0 or target.distance_to(place) <= HOLE_AWAY_M - band \
+            # parcourt pendant son délai de réaction (L117), et jusqu'à cette distance en deçà de sa place vers son but
+            # (réserve A1 au 10b2 : hystérésis ; le titulaire perd le rôle aux seuils de `line_exit`)
+            band = reaction_delay_s(player) * max_speed_mps(effective_rating(player, "Pace"))
+            if not recheck or incumbent or target.distance_to(place) <= HOLE_AWAY_M - band \
                     or abs(target.x - goal.x) < abs(place.x - goal.x) - band:
                 return False
         if any(m.team == player.team and m.poste != "GK" and m.name != player.name
@@ -851,7 +862,8 @@ class DefensiveRoles:
         ranked = sorted((p for p in free if p.name != player.name and _rank(p, player) is not None),
                         key=lambda p: (_rank(p, player), p.position.distance_to(place)))
         for p in ranked:
-            if arrival_time_s(p, place) + reaction_delay_s(p) <= deadline + margin_s and self._covers(player, p, mate):
+            delay = 0.0 if incumbent else reaction_delay_s(p)  # titulaire : le couvreur ne paie pas son délai (L117)
+            if arrival_time_s(p, place) + delay <= deadline and self._covers(player, p, mate):
                 self.cover_found[(player.name, mate)] = p.name
                 return False
         return True
@@ -922,10 +934,11 @@ class DefensiveRoles:
                 continue
             deadline = arrival_time_s(attacker, place)
             # arrivé (à 5 m de la place ou du point qu'il vise), il la tient jusqu'au retour de l'absent ; en route, il
-            # la garde s'il n'arrive pas plus de `HOLD_MARGIN_S` après l'attaquant
+            # la garde s'il arrive avant l'attaquant : engagé, il ne paie pas le délai de réaction que paient les autres
+            # candidats (ticket L117, à la place d'une marge fixe de 0,3 s)
             chosen = next((p for p in free if p.name == incumbent_name and (
                 min(p.position.distance_to(place), p.position.distance_to(place + bloc.placement_error(p, now_s)))
-                <= HOLE_FILLED_M or arrival_time_s(p, place) <= deadline + HOLD_MARGIN_S)), None)
+                <= HOLE_FILLED_M or arrival_time_s(p, place) <= deadline)), None)
             if chosen is None:
                 ranked = sorted((p for p in free if p is not owner and _rank(p, owner) is not None),
                                 key=lambda p: (_rank(p, owner), p.position.distance_to(place)))

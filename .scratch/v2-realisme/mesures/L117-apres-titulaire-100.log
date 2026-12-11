@@ -1,0 +1,21 @@
+﻿{
+  "presseur": {
+    "appels (pas où le rôle est attribué)": 4361415,
+    "gardé alors qu'un autre arrive avant (part des appels)": 0.0767,
+    "gardé à plus de 0,3 s du meilleur (part des appels)": 0.0183,
+    "gardé à plus de 0,5 s du meilleur (part des appels)": 0.0044,
+    "écart moyen quand gardé plus lent (s)": 0.195,
+    "écart 95e centile (s)": 0.5164,
+    "écart max (s)": 0.9584
+  },
+  "couverture": {
+    "appels (pas où le rôle est attribué)": 2446994,
+    "gardé alors qu'un autre arrive avant (part des appels)": 0.1326,
+    "gardé à plus de 0,3 s du meilleur (part des appels)": 0.0274,
+    "gardé à plus de 0,5 s du meilleur (part des appels)": 0.0046,
+    "écart moyen quand gardé plus lent (s)": 0.182,
+    "écart 95e centile (s)": 0.4649,
+    "écart max (s)": 0.96
+  }
+}
+empreintes : ['b92881ed', '113ac0e8', '5469b8ae', 'f9b68018', 'a87c0901']

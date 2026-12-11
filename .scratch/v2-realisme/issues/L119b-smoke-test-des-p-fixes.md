@@ -22,7 +22,9 @@
 
 **Blocked by :** `L119` (et `L120` s'il est déclenché ; `L118b` passe après la porte A, décision du propriétaire du 10/12/2026). **Bloque :** `L105`.
 
-**Status:** à faire
+**Status:** livré (11/12/2026), validé expert + QC (verdict de la mesure : **rouge**, joueurs figés, cause `L119` ; `L105` arrêté ; décision du propriétaire du 11/12/2026 : « GO pour le diagnostic des figés, puis clôture du L119b », diagnostic `L119c` créé)
+
+**Base recalée au lancement (11/12/2026, décision du propriétaire : « GO pour L119b avec cette base (moteur L116 rejoué avec les sondes et le banc d'aujourd'hui, graines 0–99, comparé à l'état actuel) »)** : la base est le **moteur du `L116`** (`50b077c`, fusion dans `main` ; `v2engine` identique à `449b311`), rejoué avec les outils d'aujourd'hui (sonde des traces du `L118a`, sonde du bloc, sonde de suivi, banc), graines 0 à 99, PC ; les valeurs de base du tableau ci-dessus (mesurées avec la sonde d'avant le `L118a`) ne servent plus, les seuils se lisent sur cette série. État comparé : moteur actuel (`L119`, `9256208` ; le `L120` n'a rien changé au moteur). Réutilisés, même moteur et mêmes outils : banc de base `L116-apres-100.json`, banc actuel `L119-apres-100.json`, suivi actuel `L119-apres-suivi-100.json`. Familles : 10 tests appariés (les arrêts comptent deux tests) plus le tirage en seuil absolu ; script `mesures/L119b-appariement.py` (hors moteur). **Coulissement** : même définition qu'au `L119` (`sonde_suivi_place`, fenêtres de 5 s, toutes) ; un vert dira « pas de dégradation depuis le `L116` », pas « les joueurs suivent leur place » (place 0,39, joueur 0,25 au `L119`) : le sujet reste ouvert dans les deux cas ; rouge : diagnostic ciblé sur le retard des joueurs derrière leur place, sans retouche de la place.
 
 ## Estimation
 
@@ -32,8 +34,36 @@
 
 - **Classification** : local (mesure seule, aucun code moteur).
 - **Critère d'arrêt** : une métrique du tableau rouge : arrêt de la chaîne avant le `L105`.
-- [ ] Critères déclarés au comparateur avant la série ; base citée avec sa machine
-- [ ] 100 matchs, graines 0 à 99, PC ; tableau rempli (valeur, écart, intervalle, vert ou rouge)
-- [ ] Verdict au propriétaire ; `v2engine/` hors diff
+- [x] Critères déclarés avant la série (tableau du ticket, script d'appariement écrit et essayé à vide avant les séries) ; base citée avec sa machine (moteur `L116`, PC)
+- [x] 100 matchs, graines 0 à 99, PC ; tableau rempli (valeur, écart, intervalle, vert ou rouge) : `mesures/L119b-tableau.log`
+- [x] Verdict au propriétaire (rouge, 11/12/2026) ; `v2engine/` hors diff
 
 ## Comments
+
+### Résultat (11/12/2026, PC, graines 0 à 99)
+
+Tableau complet : `mesures/L119b-tableau.log` (script `mesures/L119b-appariement.py` ; relevés `L119b-base-*`, `L119b-apres-*`). 10 tests appariés, Holm à 0,05, bande de 5 %.
+
+| Métrique | Base (moteur `L116`) | État actuel (`L119`) | Écart | p | Verdict |
+|---|---|---|---|---|---|
+| Sauts de place, par minute | 25,84 | 21,67 | − 16,1 % | < 1e-15 | vert (baisse) |
+| dont tirage de l'erreur de Positioning (seuil absolu 1) | 0,503 | 0,409 | | | vert |
+| Arrêts, défense replacement | 8,59 | 5,99 | − 30,3 % | < 1e-15 | vert (baisse voulue, `L119`) |
+| Arrêts, possession tenir sa place | 10,84 | 5,02 | − 53,7 % | < 1e-15 | vert (baisse voulue) |
+| Allers-retours en 2 s, défense replacement | 2,51 | 2,43 | − 3,3 % | 0,0006 | vert |
+| Changements de rôle par match | 15 550 | 15 060 | − 3,2 % | 4e-9 | vert |
+| **Joueurs figés par match** | **46,3** | **75,7** | **+ 63,4 %** | **8e-28** | **ROUGE** (significatif après Holm, au-delà de + 5 %) |
+| Coulissement sur 5 s (joueur) | 0,250 | 0,249 | − 0,2 % | 0,69 | vert |
+| Compacité autour du ballon (m) | 11,95 | 11,81 | − 1,2 % | 0,002 | vert (dans ± 5 %) |
+| Course rapide AG (m) | 1 846 | 1 868 | + 1,1 % | 0,30 | vert |
+| Course rapide MOC (m) | 1 522 | 1 565 | + 2,8 % | 0,033 | vert |
+
+**Attribution du rouge** (série de plus, moteur `3c6913c`, après `L117` et `L118a`, avant `L119`, `mesures/L119b-l118a-bloc-100.log`) : figés 46,3 (`L116`) -> 43,3 (`L117`, − 3,0, p = 0,035) -> 75,7 (`L119`, + 32,4, p = 5e-39). **Cause : `L119`** (retour progressif à la place). Hausse sur tous les postes et les deux rôles (DC tenir sa place 6,29 -> 9,82 ; DC replacement 5,88 -> 9,09 ; LB replacement 3,75 -> 6,24). Définition de la sonde du bloc : moins de 1 m/s pendant 3 s alors que la distance à sa place grandit de plus de 5 m. Mécanisme non diagnostiqué (aucun code moteur dans ce ticket).
+
+**Relevés et reproductibilité** (réserve A1 de l'expert, passage 1) : relevés JSON par match dans `.scratch/v2-realisme/mesures/`, **non commités** (taille : 28 à 431 Mo) : `L119b-base-trace-100.json`, `L119b-apres-trace-100.json`, `L119b-base-bloc-100.json`, `L119b-apres-bloc-100.json`, `L119b-l118a-bloc-100.json`, `L119b-base-suivi-100.json` ; plus les séries reprises `L119-apres-suivi-100.json`, `L116-apres-100.json`, `L119-apres-100.json`. Tableau : `.venv\Scripts\python.exe .scratch\v2-realisme\mesures\L119b-appariement.py` avec, dans l'ordre, base et après de la trace, du bloc, du suivi (base `L119b-base-suivi-100.json`, après `L119-apres-suivi-100.json`), du banc (`L116-apres-100.json`, `L119-apres-100.json`). Attribution (p = 0,035 et 5,3e-39) : `mesures/L119b-attribution.log`, avec sa commande. Le `L119c` reprend ces relevés comme base (même machine).
+
+**Règle d'arrêt appliquée** : un rouge, le `L105` ne démarre pas ; retour au propriétaire. **Coulissement** : vert (0,250 -> 0,249), ce qui veut dire « pas de dégradation depuis le `L116` », pas « les joueurs suivent leur place » (place 0,39, joueur 0,25 au `L119`) : le sujet reste ouvert.
+
+**Passage 1 (11/12/2026)** : expert APPROVED_WITH_RESERVATIONS (A1 réserve : relevés JSON par match non retrouvés et p de l'attribution sans log ; A2 facultatif : chronologie du script non vérifiable) ; A1 corrigée sans attendre (relevés versés dans `mesures/`, non commités, `L119b-attribution.log` avec sa commande, paragraphe « Relevés et reproductibilité »).
+
+**Passage 2 (11/12/2026)** : expert APPROVED (A1 levée ; à surveiller : garder les relevés jusqu'à la clôture du `L119c`, hypothèse prioritaire « écart sous la tolérance de Teamwork -> vitesse réduite pendant que la place dérive », tout correctif garde les gains du `L119` dans la même famille de tests) ; QC VALIDÉ (remarques non bloquantes : tirage en seuil absolu sans p, mécanisme renvoyé au `L119c`, coulissement vert limité à « pas de dégradation ») ; clôture VALIDÉ. Durée réelle 1 h 55 pour 1 h 30 estimées (+ 28 %).

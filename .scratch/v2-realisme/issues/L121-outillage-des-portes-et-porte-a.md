@@ -12,9 +12,19 @@
 
 **Règle :** une métrique est rouge si l'écart est significatif **et** hors de sa bande ; une alerte seule est rejouée sur les graines 100 à 199, puis le propriétaire tranche. Aucun lot du thème suivant ne démarre sans porte verte.
 
+**Joueurs figés (contrat de la porte A, décision du propriétaire du 11/12/2026, ticket `L119d`)** : métrique de la sonde du bloc dans sa définition du `L119d` (immobile plus de 1 s après le départ de sa place ; l'ancienne comptait 80 % de démarrages normaux). **Base = état après le `L119`** : 14,1 figés par match (100 matchs, graines 0 à 99, PC, `mesures/L119d-bloc-100.log` ; DC 3,81), régression de + 75 % sur le moteur d'avant le `L119` documentée et acceptée comme réserve du `L119` (« + 78 % de figés réels sur DC, causés par la loi proportionnelle L119, acceptés comme prix des gains validés »). La porte A mesure si le bloc est en état d'avancer, pas le coût du `L119` : elle ne se lit pas contre le moteur d'avant le `L119` sur ce critère. Dégradation visible à la porte A (couverture, placement des DC) -> diagnostic ciblé de la loi du `L119`, pas de rustine. `portes.md` reprendra cette ligne.
+
+**Écarts du `L105` (contrat de la porte A, décision du propriétaire du 11/12/2026, réserve A1 de l'expert du `L105`, acceptée comme réserve et non comme « dans le bruit »)** : cinq indicateurs du banc significatifs après contrôle des fausses découvertes au `L105` (graines 0 à 99, PC, `mesures/L105-comparaison.log`), lus **un par un**, en paire avant / après (`16bdc2d` contre `L105`) sur les graines 100 à 199. Sens attendu pour les cinq : **aucun effet** (le `L105` ne change que le moment où un joueur qui se replace juge son retour urgent). Seuil : vert si l'écart rejoué n'est pas significatif à 95 % **ou** est de sens opposé ; rouge si le même sens se confirme à 95 %.
+1. **Face-à-face du gardien par match** (`gardien : face-à-face par match`) : 56,5 -> 61,5 (+ 5,05 ± 2,4, + 9 %). **Priorité** : un changement de la décision de retour des joueurs de champ ne devrait pas toucher le gardien. Rouge -> **diagnostic ciblé, pas de patch** (hypothèse de l'expert : part des replacements passés « urgents », sprint gardé jusqu'à `ARRIVAL_M` qui retarde le passage au marquage ou à la couverture ; vérifier aussi s'il s'agit d'entrées répétées dans l'état plutôt que de vraies occasions : tirs en face-à-face + 0,19 ± 1).
+2. **Rôle « repli » après une attaque de la surface** (`attaque de la surface, rôle qui suit : repli (part)`) : − 1,15 point (± 0,53).
+3. **Hauteur du bloc sans ballon après la 90e** (`rendement par tranche de 15 min : 90 et plus : hauteur du bloc sans ballon (m)`) : − 1,46 ± 0,72 m (sur le match : − 0,16 ± 0,21, dans le bruit).
+4. **Passes de plus de 30 m du gardien libre, Vision 65 et plus** (`joueur libre, Vision 65 et plus, gardien : passes de plus de 30 m (part des passes)`) : + 14,4 points (± 5,3), sous-groupe de 11 matchs.
+5. **Contrôles ratés, Stamina 0-40, minutes 0-15** (`rendement par tranche de 15 min : Stamina 0-40 : 0-15 : contrôles ratés pour 100 passes visées`) : + 8,7 (± 4,0), sous-groupe de 11 matchs.
+S'ajoute la **part des replacements jugés urgents** avant / après (sonde du bloc, à ajouter avant la porte A, A3 de l'expert du `L105`), lecture directe de l'effet du changement.
+
 **Blocked by :** `L105`, `L115a`. **Bloque :** lots du thème B (duels et technique), `L122` (porte B), qui réutilise cet outillage ; `L118b`, s'il est créé (décision du propriétaire du 10/12/2026 : la porte A mesure les changements de rôle, `L118b` se mesure contre elle).
 
-**Status:** à faire
+**Status:** découpé (11/12/2026) en `L121a` (outillage) et `L121b` (porte A jouée) ; contrat de la porte A dans `docs/agents/portes.md` (validé par le propriétaire le 11/12/2026, avec deux corrections bloquantes : charge MDC et MC contre la base d'après le `L117`, seuil absolu de 0,05 par match pour les buts sur second ballon)
 
 ## Estimation
 
@@ -34,5 +44,8 @@ Estimation initiale : outillage 2 h 30 ; porte A 45 min de lecture et de rapport
 - [ ] `CLAUDE.md`, puce « Portes » : le renvoi à `docs/agents/portes.md` mis à jour une fois le fichier créé (A1 de l'expert, `L115`)
 - [ ] Mesures reprises du `L107` dans le tableau de la porte A (dimensions du bloc contre le repère réel, corrélation latérale, dispersion de la bascule, joueurs figés)
 - [ ] Porte A jouée sur la base réelle de `main` (100 matchs, PC), tableau rendu, verdict au propriétaire
+- [ ] **Teamwork, double comptage avec Work Rate (réserves du `L119` acceptées le 11/12/2026)** : relire ensemble l'effet de Teamwork sur la distance (+ 1,2 km par joueur entre 99 et 11, contre + 1,5 km pour Work Rate) et sur l'allure de fermeture d'une ligne de passe lue (A2 de l'expert du `L119`). Si un double comptage est confirmé : diagnostic ciblé, **pas d'ajustement d'allure**
+- [ ] Points du `L119` à surveiller : arrêts défense replacement 5,98 pour un plafond de 6,0 (à rejouer sur les graines 100 à 199 si la porte le signale) ; part au-dessus de 19,8 et 25 km/h en légère hausse ; chevauchements corrigés + 2,7 %
+- [ ] **Hauteur de ligne (`L120`, clos sans correction le 11/12/2026)** : sauts francs de la ligne sans ballon (`scripts/sonde_hauteur_ligne.py`, 14,6 par minute, dont 9,48 à la passe : terme de pression qui retombe à 0) et retournements en profondeur de la dernière ligne (6,35 par joueur et par minute) lus dans le tableau de la porte ; deux corrections essayées au `L120` (receveur pendant la passe) ont échoué : chaque réaction de la ligne à une passe coûte des retournements, et l'avancer au départ de la passe fait monter grosses occasions et face-à-face (+ 6,5 et + 7,7 %)
 
 ## Comments

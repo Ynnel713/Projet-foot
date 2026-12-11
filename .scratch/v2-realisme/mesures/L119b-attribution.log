@@ -1,0 +1,16 @@
+Commande (racine du dépôt) : script ci-dessous, lancé par .venv\Scripts\python.exe ; relevés .scratch/v2-realisme/mesures/L119b-{base,l118a,apres}-bloc-100.json
+
+import json,sys; sys.path.insert(0,'.')
+from scripts.bench_series import summary,p_value
+M='.scratch/v2-realisme/mesures/'
+L=lambda f:[(m['match'],sum(m['figés'].values())) for m in json.load(open(M+f,encoding='utf-8'))['matchs']]
+b,m,a=L('L119b-base-bloc-100.json'),L('L119b-l118a-bloc-100.json'),L('L119b-apres-bloc-100.json')
+assert [x for x,_ in b]==[x for x,_ in m]==[x for x,_ in a]
+print('Attribution des joueurs figés par match (sonde du bloc, graines 0 à 99, PC), test apparié par match (bench_series.summary, p_value)')
+for n,x,y in (('L116 (50b077c) -> L117+L118a (3c6913c)',b,m),('L117+L118a (3c6913c) -> L119 (9256208)',m,a)):
+    s=summary([j-i for (_,i),(_,j) in zip(x,y)]); h=(s['ic95'][1]-s['ic95'][0])/2
+    print(f"{n} : {sum(v for _,v in x)/100:.1f} -> {sum(v for _,v in y)/100:.1f} ; écart {s['moyenne']:+.2f} ± {h:.2f} ; p = {p_value(s):.2g}")
+Sortie :
+Attribution des joueurs figés par match (sonde du bloc, graines 0 à 99, PC), test apparié par match (bench_series.summary, p_value)
+L116 (50b077c) -> L117+L118a (3c6913c) : 46.3 -> 43.3 ; écart -3.04 ± 2.83 ; p = 0.035
+L117+L118a (3c6913c) -> L119 (9256208) : 43.3 -> 75.7 ; écart +32.43 ± 4.87 ; p = 5.3e-39

@@ -166,15 +166,17 @@ def test_only_a_real_back_pass_triggers_the_team_press() -> None:
 
 
 def test_presser_back_on_the_same_holder_keeps_his_effort() -> None:
-    # réserve A4 de l'expert : relayé un instant puis revenu, son effort de 5 s n'est pas remis à zéro
+    # réserve A4 de l'expert : relayé un instant puis revenu, son effort de 5 s n'est pas remis à zéro ; écarts
+    # d'arrivée au-delà du délai de réaction de celui qui prend le relais (0,72 s à Anticipation par défaut, L117)
     holder = _p("H", team="away", x=40)
-    first, second = _p("Premier", x=45), _p("Second", x=50)
+    first, second = _p("Premier", x=47), _p("Second", x=50)
     ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
     defense = DefensiveRoles()
     defense.update([holder, first, second], ball, None, 0.0)
-    near = _p("Second", x=40.2)  # Second passe devant un instant
+    near = _p("Second", x=40.2)  # Second passe nettement devant un instant
     defense.update([holder, first, near], ball, None, 2.0)
     assert defense.assignments["Second"].role == PRESSEUR
+    second = _p("Second", x=60)  # puis repart loin : Premier reprend
     defense.update([holder, first, second], ball, None, 2.1)
     assert defense.assignments["Premier"].role == PRESSEUR and defense.burst["Premier"] == ("H", 0.0)
     defense.update([holder, first, second], ball, None, PRESS_BURST_S)

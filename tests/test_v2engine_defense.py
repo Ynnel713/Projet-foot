@@ -173,12 +173,33 @@ def test_roles_stay_with_their_holder_unless_another_arrives_clearly_sooner() ->
     ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
     defense.update([holder, a, b], ball, None, 0.0)
     assert defense.assignments["A"].role == PRESSEUR
-    b_closer = _p("B", x=44.6)  # B passe devant, mais de bien moins de 0,3 s : A garde le rôle
+    b_closer = _p("B", x=44.6)  # B passe devant, mais de moins que son délai de réaction (L117) : A garde le rôle
     defense.update([holder, a, b_closer], ball, None, 0.1)
     assert defense.assignments["A"].role == PRESSEUR
-    a_beaten = _p("A", x=30)  # A éliminé, B nettement plus près : la relève passe
+    a_beaten = _p("A", x=25)  # A éliminé, B plus près de plus que son délai de réaction : la relève passe
     defense.update([holder, a_beaten, b_closer], ball, None, 0.2)
     assert defense.assignments["B"].role == PRESSEUR
+
+
+@pytest.mark.parametrize(("anticipation", "takes"), [(99, True), (11, False)])
+def test_who_takes_over_the_press_pays_his_own_reaction_delay(anticipation: int, takes: bool) -> None:
+    """Ticket v2-realisme/L117 : le titulaire garde le presseur tant que celui qui le déloge n'arrive pas avant lui, son
+    propre délai de réaction compris (Anticipation 99 : 0,4 s ; 11 : 1,0 s). B arrive 0,7 s avant A : celui qui lit
+    bien le jeu prend le relais, l'autre le laisse au titulaire."""
+    from v2engine.anticipation import reaction_delay_s
+    from v2engine.defense import arrival_time_s
+
+    holder = _p("H", team="away", x=40)
+    a = _p("A", x=30)
+    defense = DefensiveRoles()
+    ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
+    defense.update([holder, a, _p("B", x=60, Anticipation=anticipation)], ball, None, 0.0)
+    assert defense.assignments["A"].role == PRESSEUR
+    b = _p("B", x=43.9, Anticipation=anticipation)
+    gap = arrival_time_s(a, holder.position) - arrival_time_s(b, holder.position)
+    assert 0.4 < gap < 1.0 and (reaction_delay_s(b) < gap) is takes
+    defense.update([holder, a, b], ball, None, 0.1)
+    assert (defense.assignments["B"].role == PRESSEUR) is takes
 
 
 def _follow_tick(defense: DefensiveRoles, monkeypatch, receiver_y: float, center: Vec2, now_s: float,

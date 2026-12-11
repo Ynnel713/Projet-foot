@@ -1,0 +1,14 @@
+﻿commande : .venv\Scripts\python.exe .scratch\v2-realisme\mesures\L105-decomposition.py 100 19 .scratch\v2-realisme\mesures\L105-decomposition-100.json
+moteur lu dans C:\simulafoot, 100 matchs (graines 0 à 99)
+joueurs à plus de 5 m de leur place à la perte, rôle défensif pris : 172572
+  autre : 52% ; rôle -> premier pas médian 0.40 s (quartiles 0.00 / 0.80) ; jamais en 6 s 5% ; vitesse vers la place 0.72 m/s, visée vers elle 4.56 m/s ; actions : se replacer 47%, se replier 20%, repasser derrière le ballon 11%
+  cible ailleurs : 31% ; rôle -> premier pas médian 1.60 s (quartiles 0.90 / 2.80) ; jamais en 6 s 14% ; vitesse vers la place -0.37 m/s, visée vers elle 0.00 m/s ; actions : marquer 35%, tenir sa place 23%, presser 14%
+  élan : 14% ; rôle -> premier pas médian 1.00 s (quartiles 0.80 / 1.30) ; jamais en 6 s 6% ; vitesse vers la place -2.06 m/s, visée vers elle 5.12 m/s ; actions : se replacer 34%, se replier 28%, repasser derrière le ballon 16%
+  allure basse : 3% ; rôle -> premier pas médian 1.30 s (quartiles 1.00 / 2.30) ; jamais en 6 s 13% ; vitesse vers la place 0.63 m/s, visée vers elle 1.18 m/s ; actions : tenir sa place 99%, se replacer 1%, reculer 0%
+prise de rôle défensif après la perte : médiane 0.70 s
+dispersion dans l'équipe (dernier moins premier pas) : médiane 3.10 s (n = 20323)
+  sans « cible ailleurs » : médiane 1.80 s (n = 18449)
+  sans « autre » : médiane 2.30 s (n = 17254)
+  sans « élan » : médiane 3.00 s (n = 20078)
+  sans « allure basse » : médiane 3.10 s (n = 20302)
+classe du dernier à faire son premier pas : cible ailleurs 56%, autre 25%, élan 15%, allure basse 4%

@@ -6,6 +6,8 @@
 
 **Blocked by :** `L122` (porte B verte), `L49`, `L50` (thème C) et tous les lots ouverts du moteur avant la calibration. **Bloque :** `L80`.
 
+**Dettes à relire (tableau des dettes de `docs/agents/portes.md`, décision du propriétaire du 12/12/2026)** : lignes 1 à 8, chacune contre sa référence et son seuil (figés DC ; coulissement 0,30 ou plus ; sauts de ligne ; course rapide MDC/MC et DC séparément, base de surveillance `eeded09` ; Teamwork, d'après le `L126` ; compensation ; écarts du `L105`). Arrêts défense replacement au plafond (6,01 pour 6,0) à surveiller. Si le `L126` confirme un double comptage non encore corrigé : réserve écrite dans le contrat de la porte D.
+
 **Status:** à faire
 
 ## Estimation

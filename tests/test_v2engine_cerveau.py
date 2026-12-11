@@ -445,7 +445,6 @@ def test_teamwork_decides_whether_a_holder_s_mate_returns_to_his_place_in_posses
     bloc = Bloc.from_players(team)
     for teamwork, expected in ((99, "se replacer"), (11, "tenir sa place")):
         player = _p("T", x=30.0, y=48.0, attributes={"Positioning": 99, "Teamwork": teamwork})
-        bloc.returning.clear()
         place = bloc.reference(player, ball.position, POSSESSION_INSTALLEE)
         player.position = place + Vec2(0.0, 5.0)  # 5 m de sa place : au-delà de 2 m, en deçà de 9 m
         intention = cerveau.think(player, ball, [*team, player], 1.0, {}, POSSESSION_INSTALLEE, bloc)

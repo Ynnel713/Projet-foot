@@ -1,0 +1,22 @@
+Porte A, rejeu sur les graines 100 à 199 (PC), banc ; commande : ce script, relevés L121b-*-g100-199.json
+
+== Ligne rouge sur 0-99 : course au-dessus de 19,8 km/h des DC, main 50b077c -> eeded09
+DC (m par joueur) : référence 392.7 ; candidat 401 ; écart +8.287 ± 12 (+2.1%) ; p = 0.163 ; n = 100
+
+== Écarts du L105, 16bdc2d -> eeded09 (critères déclarés, chacun à 95 %)
+gardien : face-à-face par match : référence 57.55 ; candidat 59.04 ; écart +1.49 ± 2.3 (+2.6%) ; p = 0.203 ; n = 100
+attaque de la surface, rôle qui suit : repli (part) : référence 0.09332 ; candidat 0.09679 ; écart +0.003474 ± 0.0054 (+3.7%) ; p = 0.208 ; n = 100
+rendement par tranche de 15 min : 90 et plus : hauteur du bloc sans ballon (m) : référence 33 ; candidat 33.7 ; écart +0.6998 ± 0.84 (+2.1%) ; p = 0.101 ; n = 100
+joueur libre, Vision 65 et plus, gardien : passes de plus de 30 m (part des passes) : référence 0.3416 ; candidat 0.2897 ; écart -0.05193 ± 0.1 (-15.2%) ; p = 0.313 ; n = 11
+rendement par tranche de 15 min : Stamina 0-40 : 0-15 : contrôles ratés pour 100 passes visées : référence 8.826 ; candidat 11.75 ; écart +2.92 ± 5.8 (+33.1%) ; p = 0.326 ; n = 10
+
+== Contexte, 16bdc2d -> eeded09
+face-à-face : tirs par match : référence 13.42 ; candidat 13.91 ; écart +0.49 ± 1 (+3.7%) ; p = 0.338 ; n = 100
+buts par match : référence 6.54 ; candidat 6.32 ; écart -0.22 ± 0.72 (-3.4%) ; p = 0.549 ; n = 100
+distance au-dessus de 19,8 km/h par joueur (m) : DC : référence 413.5 ; candidat 401 ; écart -12.48 ± 10 (-3.0%) ; p = 0.0172 ; n = 100
+
+== Part du temps de décision en replacement sans ballon jugé urgent (sonde du bloc), 16bdc2d -> eeded09
+tous postes : référence 0.2363 ; candidat 0.2466 ; écart +0.01026 ± 0.0065 (+4.3%) ; p = 0.00193 ; n = 100
+DC : référence 0.1612 ; candidat 0.1664 ; écart +0.005244 ± 0.0058 (+3.3%) ; p = 0.0776 ; n = 100
+figés par match (tous postes) : référence 14.31 ; candidat 14.98 ; écart +0.67 ± 1.2 (+4.7%) ; p = 0.257 ; n = 100
+figés par match (DC) : référence 3.13 ; candidat 3.42 ; écart +0.29 ± 0.51 (+9.3%) ; p = 0.267 ; n = 100

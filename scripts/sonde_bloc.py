@@ -7,11 +7,20 @@ et `match.think` (rôle, action, allure et situation perçue décidés par chaqu
 Relevés (joueurs de champ) :
 - échantillon toutes les 0,5 s : distance à sa place par poste et par situation, part à plus de 8 m et de 15 m, rôle tenu
   quand il est à plus de 15 m ;
-- joueur figé : moins de 1 m/s pendant 3 s ou plus alors que sa place s'éloigne de plus de 5 m ;
+- joueur figé : moins de 1 m/s pendant 3 s ou plus alors que sa place s'éloigne de plus de 5 m, et encore immobile plus
+  de 1 s après le départ de sa place (écartée de 2 m depuis le début de son immobilité) : celui qui démarre dans la
+  seconde réagit, il n'est pas figé (ticket v2-realisme/L119d, après le diagnostic L119c : l'ancienne définition
+  comptait 80 % de démarrages normaux) ;
 - à chaque perte dans le jeu (le porteur change d'équipe, hors remise en jeu), pour l'équipe qui perd : délai jusqu'au
   premier rôle défensif (rôle hors des rôles offensifs du cerveau) et jusqu'au premier pas vers sa place (vitesse vers
   elle de plus de 2 m/s), pour les joueurs à plus de 5 m de leur place sans ballon ; dispersion de ces délais dans
-  l'équipe ; distance moyenne à la place et joueurs derrière le ballon à + 0, 1, 2, 3, 5 s ;
+  l'équipe ; distance moyenne à la place et joueurs derrière le ballon à + 0, 1, 2, 3, 5 s ; bascule des seuls joueurs
+  dont le premier rôle défensif est de revenir (replacement, repli ; ticket v2-realisme/L105 : les marqueurs, presseurs et couvreurs,
+  qui ne doivent pas revenir, faisaient l'essentiel de la dispersion de l'autre mesure) : dispersion de la prise de ce
+  rôle dans l'équipe (perception) ; et, pour ceux dont la cible visée (erreur de Positioning comprise) est au-delà de
+  leur tolérance de Teamwork quand ils le prennent (la loi du L119 leur demande la pleine allure), premier pas de plus
+  de 2 m/s vers elle et sa dispersion ; part du temps de décision en replacement, sans ballon, jugé urgent (course
+  contre la menace, `ThreatRead.sprinting` ; un pas de décision par pas de cerveau), par poste (ticket v2-realisme/L121a, A3 de l'expert du L105) ;
 - coulissement : déplacement en largeur du ballon et du centre de l'équipe qui défend, sur 2 s.
 
 Usage (PC) :
@@ -36,13 +45,17 @@ from scripts.graines_validation import check_series
 from scripts.mesure_conduite_surface import _print
 from scripts.mesure_valeur_conduites import AUDIT_SEED, fingerprint
 from v2engine import bloc as bloc_module
+from v2engine.bloc import teamwork_tolerance_m
 from v2engine import match
-from v2engine.cerveau import _OFFENSIVE_ROLES
+from v2engine.cerveau import _OFFENSIVE_ROLES, REPLACEMENT, REPLI
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+
+WITHOUT_BALL = (DEFENSE_PLACEE, TRANSITION_DEFENSIVE)  # comme la sonde des traces (A2 de l'expert, L121a)
 
 SAMPLE_S = 0.5
 FAR_M, VERY_FAR_M = 8.0, 15.0
 FROZEN_SPEED_MPS, FROZEN_S, FROZEN_DRIFT_M = 1.0, 3.0, 5.0
+FROZEN_LEAVE_M, FROZEN_REACT_S = 2.0, 1.0  # départ de la place, puis délai de réaction toléré (ticket L119d)
 LOSS_WINDOW_S = 6.0
 LOSS_MARKS_S = (0.0, 1.0, 2.0, 3.0, 5.0)
 MOVE_TOWARD_MPS = 2.0
@@ -61,6 +74,7 @@ class Probe:
     def __init__(self) -> None:
         self.bloc = None
         self.intent: dict[str, tuple] = {}  # joueur -> (rôle, action, allure, situation perçue)
+        self.target: dict = {}  # joueur -> cible visée (`Intention.target`, ticket L105)
         self.next_sample = 0.0
         self.holder_team: str | None = None
         self.restart_seen = False
@@ -68,11 +82,12 @@ class Probe:
         self.place = defaultdict(lambda: [0, 0.0, 0, 0])  # (poste, situation) -> [n, somme distance, > 8 m, > 15 m]
         self.far_roles: Counter = Counter()  # (situation, rôle, action) à plus de 8 m
         self.frozen: Counter = Counter()  # (poste, rôle) des épisodes figés
-        self.still: dict[str, list] = {}  # joueur -> [début, distance à la place au début, compté]
+        self.still: dict[str, list] = {}  # joueur -> [début, distance à la place au début, compté, départ de la place]
         self.losses: list[dict] = []
         self.open_losses: list[dict] = []
         self.shift: list[tuple[float, float]] = []  # (déplacement du ballon en largeur, du centre de l'équipe) sur 2 s
         self.shift_prev: tuple | None = None
+        self.urgent: Counter = Counter()  # poste -> [décisions de replacement, dont jugées urgentes] (ticket L121a)
 
     # --- enveloppes --------------------------------------------------------------------------------------------------
     def bloc_update(self, real):
@@ -88,6 +103,12 @@ class Probe:
             intention = real(player, *args, **kwargs)
             self.intent[player.name] = (intention.role, intention.action, round(intention.intensity, 2),
                                         intention.situation)
+            self.target[player.name] = intention.target
+            if intention.role == REPLACEMENT and args and intention.situation in WITHOUT_BALL:  # part jugée urgente
+                # (L121a, A3 de l'expert du L105) ; sans ballon seulement : en possession, jamais urgente (A2, L121a)
+                read = args[0].threat_reads.get(player.name)  # args[0] : le ballon
+                self.urgent[f"{player.poste}|décisions"] += 1
+                self.urgent[f"{player.poste}|urgentes"] += bool(read is not None and read.sprinting)
             return intention
         return wrapped
 
@@ -136,10 +157,14 @@ class Probe:
             state = self.still.get(p.name)
             if speed < FROZEN_SPEED_MPS:
                 if state is None:
-                    self.still[p.name] = [now_s, d, False]
-                elif not state[2] and now_s - state[0] >= FROZEN_S - 1e-9 and d - state[1] > FROZEN_DRIFT_M:
-                    state[2] = True
-                    self.frozen[(p.poste, role)] += 1
+                    self.still[p.name] = [now_s, d, False, None]
+                else:
+                    if state[3] is None and d - state[1] > FROZEN_LEAVE_M:
+                        state[3] = now_s  # sa place est partie : le délai de réaction court
+                    if not state[2] and now_s - state[0] >= FROZEN_S - 1e-9 and d - state[1] > FROZEN_DRIFT_M \
+                            and state[3] is not None and now_s - state[3] >= FROZEN_REACT_S - 1e-9:
+                        state[2] = True
+                        self.frozen[(p.poste, role)] += 1
             else:
                 self.still.pop(p.name, None)
         # coulissement de l'équipe qui défend
@@ -160,6 +185,7 @@ class Probe:
         far = {p.name: p.poste for p in own
                if p.position.distance_to(self._place(p, ball, now_s, TRANSITION_DEFENSIVE)) > OUT_OF_PLACE_M}
         loss = {"t": round(now_s, 1), "équipe": team, "loin": far, "rôle défensif": {}, "pas vers sa place": {},
+                "revient": {}, "loin de sa cible": set(), "pas vers sa cible": {},
                 "rôle à la perte": {p.name: self.intent.get(p.name, ("",))[0] for p in own}, "marques": {}}
         self.open_losses.append(loss)
 
@@ -180,6 +206,15 @@ class Probe:
                 role = self.intent.get(p.name, ("",))[0]
                 if p.name not in loss["rôle défensif"] and role not in _OFFENSIVE_ROLES:
                     loss["rôle défensif"][p.name] = round(dt, 1)
+                    if role in (REPLACEMENT, REPLI):  # son premier rôle défensif est de revenir (L105)
+                        loss["revient"][p.name] = round(dt, 1)
+                        if p.position.distance_to(self.target.get(p.name, p.position)) > teamwork_tolerance_m(p):
+                            loss["loin de sa cible"].add(p.name)  # pleine allure demandée
+                if p.name in loss["loin de sa cible"] and p.name not in loss["pas vers sa cible"]:
+                    to = self.target.get(p.name, p.position) - p.position
+                    n = to.length()
+                    if n > 1e-6 and (p.velocity.x * to.x + p.velocity.y * to.y) / n > MOVE_TOWARD_MPS:
+                        loss["pas vers sa cible"][p.name] = round(dt, 1)
                 if p.name not in loss["pas vers sa place"]:
                     place = self._place(p, ball, now_s, TRANSITION_DEFENSIVE)
                     to = place - p.position
@@ -200,9 +235,11 @@ class Probe:
                 "figés": {f"{k[0]}|{k[1]}": v for k, v in self.frozen.items()},
                 "pertes": [{"t": x["t"], "loin": x["loin"], "rôle défensif": x["rôle défensif"],
                             "pas vers sa place": x["pas vers sa place"], "rôle à la perte": x["rôle à la perte"],
+                            "revient": x["revient"], "loin de sa cible": sorted(x["loin de sa cible"]),
+                            "pas vers sa cible": x["pas vers sa cible"],
                             "marques": x["marques"], "reprise": x.get("reprise"), "durée": x.get("durée")}
                            for x in self.losses],
-                "coulissement": self.shift}
+                "coulissement": self.shift, "replacements urgents": dict(self.urgent)}
 
 
 def play(i: int, duration_minutes: float = 90.0) -> dict:
@@ -270,6 +307,15 @@ def analyse(results: list[dict]) -> dict:
             frozen[k] += v
     out["joueurs figés par match"] = round(sum(frozen.values()) / n, 1)
     out["figés : poste | rôle"] = {k: round(v / n, 2) for k, v in frozen.most_common(8)}
+    urgent = Counter()
+    for m in results:
+        urgent.update(m.get("replacements urgents", {}))
+    if urgent:  # ticket L121a (A3 de l'expert du L105) : part du temps de décision en replacement, sans ballon, jugé urgent
+        postes = sorted({k.split("|")[0] for k in urgent})
+        total = sum(urgent[f"{q}|décisions"] for q in postes)
+        out["replacements sans ballon jugés urgents (part du temps de décision)"] = (
+            f"{_ratio(sum(urgent[f'{q}|urgentes'] for q in postes), total):.1%} ; " + ", ".join(
+                f"{q} {_ratio(urgent[f'{q}|urgentes'], urgent[f'{q}|décisions']):.1%}" for q in postes))
     losses = [x for m in results for x in m["pertes"]]
     out["pertes dans le jeu par match"] = round(len(losses) / n, 1)
     role_delays = [d for x in losses for d in x["rôle défensif"].values()]
@@ -287,6 +333,26 @@ def analyse(results: list[dict]) -> dict:
         if len(ds) >= 3:
             spreads.append(max(ds) - min(ds))
     out["dispersion dans l'équipe (dernier moins premier pas, pertes de 3 s ou plus)"] = _quantiles(spreads)
+    returners = sum(len(x.get("revient", {})) for x in losses)
+    if returners:  # ticket L105 : seuls ceux dont le rôle est de revenir
+        taken = []
+        for x in full:
+            ds = list(x["revient"].values())
+            if len(ds) >= 3:
+                taken.append(max(ds) - min(ds))
+        out["revenants (replacement, repli) : dispersion de la prise de rôle (perception), pertes de 3 s ou plus"] = (
+            _quantiles(taken) + f" ; revenants par perte {_ratio(returners, len(losses)):.1f}")
+        far = sum(len(x["loin de sa cible"]) for x in losses)
+        steps = [v for x in losses for v in x["pas vers sa cible"].values()]
+        out["revenants loin de leur cible (pleine allure) : premier pas vers elle"] = (
+            _quantiles(steps) + f" ; jamais en 6 s : {1 - _ratio(len(steps), far):.0%} (par perte "
+            f"{_ratio(far, len(losses)):.1f})")
+        back = []
+        for x in full:
+            ds = list(x["pas vers sa cible"].values())
+            if len(ds) >= 3:
+                back.append(max(ds) - min(ds))
+        out["revenants loin de leur cible : dispersion du premier pas (pertes de 3 s ou plus)"] = _quantiles(back)
     by_role = defaultdict(list)
     never = Counter()
     for x in losses:

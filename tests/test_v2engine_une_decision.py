@@ -4,6 +4,8 @@ proche), les autres se replacent ; le joueur sorti du bloc couvre derrière le p
 
 from __future__ import annotations
 
+import pytest
+
 from v2engine import cerveau
 from v2engine.ball_state import BallState
 from v2engine.geometry import Vec2
@@ -77,19 +79,37 @@ def test_chaser_is_the_first_to_arrive_not_the_nearest() -> None:
 
 
 def test_incumbent_chaser_is_kept_within_the_margin_and_replaced_beyond() -> None:
+    # ticket v2-realisme/L117 : marge = délai de réaction (Anticipation) de celui qui déloge le chasseur en place
+    from v2engine.anticipation import reaction_delay_s
     from v2engine.defense import arrival_time_s
 
     ball = _loose(Vec2(50.0, 34.0))
     ball.chasers = {"home": "A"}
-    a = player("A", "home", 54.0, 34.0)
-    near = player("B", "home", 53.5, 34.0)  # un peu plus près : moins de 0,3 s d'avance
-    assert 0.0 < arrival_time_s(a, ball.position) - arrival_time_s(near, ball.position) < cerveau.CHASER_HOLD_MARGIN_S
+    a = player("A", "home", 60.0, 34.0)
+    near = player("B", "home", 59.5, 34.0)  # un peu plus près : moins d'avance que son délai de réaction (L117)
+    assert 0.0 < arrival_time_s(a, ball.position) - arrival_time_s(near, ball.position) < reaction_delay_s(near)
     assert cerveau.designate_chasers(ball, [a, near]) == {"home": "A"}
     ball.chasers = {"home": "A"}
     assert cerveau.nearest_field_player(a, ball, [a, near]) and not cerveau.nearest_field_player(near, ball, [a, near])
-    clear = player("B", "home", 51.0, 34.0)  # nettement avant lui : il prend la place
-    assert arrival_time_s(a, ball.position) - arrival_time_s(clear, ball.position) > cerveau.CHASER_HOLD_MARGIN_S
+    clear = player("B", "home", 51.0, 34.0)  # avant lui de plus que son délai de réaction : il prend la place
+    assert arrival_time_s(a, ball.position) - arrival_time_s(clear, ball.position) > reaction_delay_s(clear)
     assert cerveau.designate_chasers(ball, [a, clear]) == {"home": "B"}
+
+
+@pytest.mark.parametrize(("anticipation", "takes"), [(99, True), (11, False)])
+def test_who_takes_over_the_chase_pays_his_own_reaction_delay(anticipation: int, takes: bool) -> None:
+    """Ticket v2-realisme/L117 : même règle pour le chasseur du ballon libre ; B arrive environ 0,7 s avant A."""
+    from v2engine.anticipation import reaction_delay_s
+    from v2engine.defense import arrival_time_s
+
+    ball = _loose(Vec2(50.0, 34.0))
+    ball.chasers = {"home": "A"}
+    a = player("A", "home", 60.0, 34.0)
+    b = player("B", "home", 53.9, 34.0)
+    b.attributes = {"Anticipation": anticipation}
+    gap = arrival_time_s(a, ball.position) - arrival_time_s(b, ball.position)
+    assert 0.4 < gap < 1.0 and (reaction_delay_s(b) < gap) is takes
+    assert cerveau.designate_chasers(ball, [a, b]) == {"home": "B" if takes else "A"}
 
 
 def test_designation_excludes_the_keeper_and_is_empty_when_the_ball_is_held() -> None:

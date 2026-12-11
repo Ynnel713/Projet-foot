@@ -11,7 +11,8 @@ import pytest
 
 import v2engine.flux as flux
 from v2engine.ball_state import BallState
-from v2engine.bloc import (ARRIVAL_M, LANE_FROM_PLACE_M, LANE_REACH_M, Bloc, depth_read_probability, lane_point, lane_read_probability)
+from v2engine.bloc import (ARRIVAL_M, LANE_FROM_PLACE_M, LANE_REACH_M, Bloc, depth_read_probability, holds_place, lane_point,
+                          lane_read_probability, return_share)
 from v2engine.contextes import COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE
 from v2engine.geometry import Vec2
 from v2engine.situation import DEFENSE_PLACEE, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE
@@ -140,8 +141,9 @@ def test_a_read_lane_is_closed_without_ball_only() -> None:
     assert bloc.replacement(me, ball.position, DEFENSE_PLACEE, 0.0) == bloc.lanes["M"]
     assert bloc.replacement(me, ball.position, POSSESSION_INSTALLEE, 0.0) != bloc.lanes["M"]
     assert bloc.replacement(me, ball.position, TRANSITION_DEFENSIVE, 0.0) != bloc.lanes["M"]  # il revient d'abord
-    me.position = Vec2(40.0, 34.5)  # arrivé sur la ligne : il la tient
-    assert bloc.replacement(me, ball.position, DEFENSE_PLACEE, 0.0) is None
+    me.position = Vec2(40.0, 34.5)  # arrivé sur la ligne : il la tient (L119 : il la vise toujours, allure selon l'écart)
+    assert bloc.replacement(me, ball.position, DEFENSE_PLACEE, 0.0) == bloc.lanes["M"]
+    assert holds_place(me, bloc.lanes["M"]) and return_share(me, bloc.lanes["M"]) < 0.5
 
 
 def test_lane_reads_are_kept_for_a_holder_and_forgotten_when_it_changes() -> None:

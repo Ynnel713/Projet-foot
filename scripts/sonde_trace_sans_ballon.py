@@ -80,6 +80,7 @@ NO_FREE, ALL_RESERVED = "plus aucun joueur libre", "libres tous réservés à un
 CENTRAL_REFUSED = "écartés par la règle du central : couvreur qui refuse (tirage de Teamwork)"
 CENTRAL_LATE = "écartés par la règle du central : aucun couvreur à temps"
 REVERSAL_S = 2.0
+TRANSITION_S = 5.0  # L118a : changement de rôle « à la perte » s'il suit de 5 s au plus le changement d'équipe en possession
 POSITIONING_BANDS = ("moins de 50", "50 à 69", "70 et plus")  # tranches de lecture du placement effectif (L116)
 JUMP_M = 1.0
 ARRIVED_M = 1.0
@@ -89,6 +90,38 @@ TRACE_PLAYERS = 4  # joueurs tracés pas à pas (match 0 seulement)
 TRACE_FROM_S, TRACE_TO_S = 600.0, 780.0  # trois minutes de jeu
 SECONDS_PER_MATCH = 145.0  # mesuré au L112b : 100 matchs en 20 min sur 19 processus
 PARALLEL_EFFICIENCY = 0.65
+
+
+# L118a : regroupement des événements du ballon en trois sous-causes (plus l'arrêt de jeu)
+EVENT_GROUPS = {"début de passe": "début de passe", "fin de passe (réception)": "fin de passe",
+                "porteur changé, même équipe": "fin de passe"}
+
+
+def _event_group(event: str) -> str:
+    if event in EVENT_GROUPS:
+        return EVENT_GROUPS[event]
+    if event.startswith("arrêt") or event == "aucun événement":
+        return event
+    return "changement de porteur"
+
+
+def _ball_event(a, b) -> str | None:
+    """L118a : événement du ballon entre deux observations (phase, porteur, équipe en possession)."""
+    (pa, ha, posa), (pb, hb, posb) = a, b
+    if pa == pb and ha == hb:
+        return None
+    if "arrêté" in (pa, pb):
+        return "arrêt de jeu"
+    if pa == "tenu" and pb == "passe":
+        return "début de passe"
+    if pb == "tenu":
+        if posb == posa:
+            return {"passe": "fin de passe (réception)", "libre": "ballon libre repris par l'équipe"}.get(
+                pa, "porteur changé, même équipe")
+        return {"passe": "interception", "libre": "ballon libre repris par l'adversaire"}.get(pa, "tacle ou duel")
+    if pb == "libre":
+        return "ballon devenu libre (passe manquée)" if pa == "passe" else "ballon devenu libre (porteur dépossédé)"
+    return "autre"
 
 
 def _phase(ball) -> str:
@@ -132,6 +165,20 @@ class Probe(BlocProbe):
         self.prev_ball2 = None  # position du ballon deux observations avant (l'intention a lu `prev_ball`)
         self.phases: list[str] = []
         self.changed_from: str | None = None
+        # L118a : événement du ballon vu par l'intention, changements de rôle et va-et-vient par événement
+        self.ball_states: list = []
+        self.poss_team: str | None = None
+        self.switch_t = -1e9
+        self.event = "aucun événement"
+        self.ev_count: Counter = Counter()
+        self.ev_changes: Counter = Counter()
+        self.ev_undone: Counter = Counter()  # départs repris dans le délai de réaction du joueur
+        self.ev_returns: Counter = Counter()  # retours dans ce délai
+        self.ev_undone2: Counter = Counter()  # mêmes lectures à 2 s
+        self.ev_returns2: Counter = Counter()
+        self.ev_delays: Counter = Counter()  # somme des délais de réaction, en centièmes de seconde
+        self.depart: dict = {}
+        self.ev_pairs: Counter = Counter()  # (sous-cause, va-et-vient, rôle quitté, rôle pris)
         self.positions: dict = {}  # joueur -> position à l'observation précédente
         self.positions2: dict = {}  # deux observations avant
         # A1 : attribution du marquage, relevée pendant `DefensiveRoles.update`
@@ -280,14 +327,14 @@ class Probe(BlocProbe):
         """Ticket v2-realisme/L113, diagnostic : lâcher au rayon de suivi, mesuré depuis le centre du moteur (porteur, ou
         point de réception pendant une passe). Le centre a-t-il sauté (le receveur était encore à `FOLLOW_M` du centre
         précédent) ou le receveur est-il sorti ? De combien dépasse-t-il le rayon, comparé à la marge du titulaire
-        (distance que son ancien suiveur parcourt en `HOLD_MARGIN_S`) ?"""
+        (distance que son ancien suiveur parcourt pendant son délai de réaction, règle du L117) ?"""
         prev_center = self.prev_center_seen
         moved = prev_center is not None and position.distance_to(prev_center) <= defense_module.FOLLOW_M
         cause = "centre du rayon déplacé (passe, nouveau porteur)" if moved else "receveur sorti du rayon"
         excess = position.distance_to(center) - defense_module.FOLLOW_M
         old = next((k for k, v in self.prev_assigned.items() if v == (defense_module.MARQUAGE, name)), None)
         follower = self.players_by_name.get(old) if old else None
-        margin = (defense_module.HOLD_MARGIN_S * max_speed_mps(effective_rating(follower, "Pace"))
+        margin = (defense_module.reaction_delay_s(follower) * max_speed_mps(effective_rating(follower, "Pace"))
             if follower is not None else None)
         within = "?" if margin is None else "dans la marge du titulaire" if excess <= margin else "au-delà de la marge"
         bucket = ("≤ 1 m" if excess <= 1.0 else "1 à 2,5 m" if excess <= 2.5 else "2,5 à 5 m" if excess <= 5.0
@@ -395,6 +442,12 @@ class Probe(BlocProbe):
         # observations précédentes diffèrent
         self.phase_changed = len(self.phases) >= 2 and self.phases[-1] != self.phases[-2]
         self.changed_from = self.phases[-2] if self.phase_changed else None
+        event = _ball_event(*self.ball_states) if len(self.ball_states) == 2 else None
+        if event is not None:
+            self.ev_count[event] += 1
+            if self.ball_states[0][2] != self.ball_states[1][2]:
+                self.switch_t = now_s
+        self.event = event or "aucun événement"
         self.prev_phase = phase
         field = [p for p in players if p.poste != "GK"]
         if not self.traced and now_s >= TRACE_FROM_S:
@@ -409,10 +462,14 @@ class Probe(BlocProbe):
                 self.inv_last.pop(p.name, None)
             if camp != "défense":
                 self.last.pop(p.name, None)
+                self.depart.pop(p.name, None)
                 continue
             self.player_s += dt
             self._player(p, intention, now_s, ball)
         self.phases = (self.phases + [phase])[-2:]
+        if ball.holder is not None:
+            self.poss_team = next((q.team for q in players if q.name == ball.holder), self.poss_team)
+        self.ball_states = (self.ball_states + [(phase, ball.holder, self.poss_team)])[-2:]
         self.prev_ball2 = self.prev_ball
         self.prev_ball = (ball.position, now_s)
         self.positions2, self.positions = self.positions, {p.name: p.position for p in players}
@@ -423,7 +480,7 @@ class Probe(BlocProbe):
 
     def _player(self, p, intention, now_s, ball) -> None:
         errors = self.bloc.errors.get(p.name)
-        hold = self.bloc.holds.get(p.name)
+        hold = getattr(self.bloc, "holds", {}).get(p.name)  # point tenu retiré au L119
         speed = p.velocity.length()
         state = {"role": intention.role, "action": intention.action, "situation": intention.situation,
                  "target": intention.target, "error": errors[2] if errors else None,  # instant du tirage (L116)
@@ -443,6 +500,7 @@ class Probe(BlocProbe):
                 self.reversal_causes[cause_role] += 1
             self.left[p.name] = (before["role"], now_s)
             state["role_t"] = now_s
+            self._engagement(p, intention, before, cause_role, now_s)
         else:
             state["role_t"] = before["role_t"]
             jump = intention.target.distance_to(before["target"])
@@ -462,6 +520,30 @@ class Probe(BlocProbe):
         self.last[p.name] = state
         if cause_role and self.trace and self.trace[-1][1] == p.name and self.trace[-1][0] == round(now_s, 1):
             self.trace[-1] = self.trace[-1][:-1] + (cause_role,)
+
+    def _engagement(self, p, intention, before, cause_role, now_s) -> None:
+        """L118a : changement de rôle rangé par événement du ballon vu par l'intention, cause de la sonde (ballon ou
+        autre) et moment (à la perte : 5 s au plus après le changement d'équipe en possession) ; va-et-vient : départ
+        repris dans le délai de réaction du joueur (`reaction_delay_s`, Anticipation), et retour lui-même."""
+        key = (self.event, "ballon" if cause_role.startswith("ballon :") else "autre cause",
+               "à la perte" if now_s - self.switch_t <= TRANSITION_S + 1e-9 else "jeu installé")
+        self.ev_changes[key] += 1
+        dep = self.depart.get(p.name)
+        undone = dep is not None and dep[0] == intention.role and now_s - dep[1] <= dep[3] + 1e-9
+        if cause_role.startswith("ballon :"):
+            self.ev_pairs[(_event_group(self.event), "retour" if undone else "départ", before["role"],
+                           intention.role)] += 1
+        if dep is not None and dep[0] == intention.role:
+            back = now_s - dep[1]
+            if back <= dep[3] + 1e-9:
+                self.ev_undone[dep[2]] += 1
+                self.ev_returns[key] += 1
+            if back <= REVERSAL_S + 1e-9:
+                self.ev_undone2[dep[2]] += 1
+                self.ev_returns2[key] += 1
+        delay = defense_module.reaction_delay_s(p)
+        self.ev_delays[key] += round(delay * 100)
+        self.depart[p.name] = (before["role"], now_s, key, delay)
 
     def _legit(self, p, intention, now_s):
         """Déplacement légitime de la cible sur un pas (A3, corrigé après la réserve A1 de l'expert au L112b), sur les
@@ -522,7 +604,7 @@ class Probe(BlocProbe):
         self.inv_last[p.name] = state
         if p.name in self.traced and TRACE_FROM_S <= now_s <= TRACE_TO_S:
             error_now = self.bloc.error_at(p, now_s) if self.bloc is not None else None
-            hold = self.bloc.holds.get(p.name) if self.bloc is not None else None
+            hold = getattr(self.bloc, "holds", {}).get(p.name) if self.bloc is not None else None
             place = self.bloc.reference(p, self.prev_ball[0], intention.situation, now_s) \
                 if self.bloc is not None and self.prev_ball is not None else None
             avoided = self.avoided.get(p.name)
@@ -613,7 +695,7 @@ class Probe(BlocProbe):
                 continue
             error = self.bloc.error_at(p, now_s)
             self.gaps.append((round(intention.target.distance_to(place), 2),
-                              round(error.length(), 2) if error else 0.0, int(p.name in self.bloc.holds)))
+                              round(error.length(), 2) if error else 0.0, int(p.name in getattr(self.bloc, "holds", {}))))
 
     def result(self) -> dict:
         return {"secondes": round(self.player_s, 1),
@@ -644,7 +726,13 @@ class Probe(BlocProbe):
                 "inv arrêts": {"|".join(k): v for k, v in self.inv_stops.items()},
                 "inv pas": {"|".join(k): v for k, v in self.inv_steps.items()},
                 "inv discontinuités": {f"{k[0]}|{k[1]}|{k[2]:g}": v for k, v in self.inv_disc.items()},
-                "inv paires": {"|".join(k): v for k, v in self.inv_pairs.items()}}
+                "inv paires": {"|".join(k): v for k, v in self.inv_pairs.items()},
+                "L118a événements": dict(self.ev_count),
+                **{f"L118a {name}": {"|".join(k): v for k, v in counter.items()}
+                   for name, counter in (("changements", self.ev_changes), ("départs repris", self.ev_undone),
+                                         ("retours", self.ev_returns), ("départs repris 2 s", self.ev_undone2),
+                                         ("retours 2 s", self.ev_returns2), ("délais", self.ev_delays),
+                                         ("paires", self.ev_pairs))}}
 
 
 def play(i: int, duration_minutes: float = 90.0) -> dict:
@@ -703,6 +791,7 @@ def analyse(results: list[dict]) -> dict:
         k: v for k, v in pairs.most_common(15)}
     out.update(_analyse_a1(results))
     out.update(_analyse_invariants(results))
+    out.update(_analyse_l118a(results, minutes))
     bands: dict[str, list[float]] = {}
     for m in results:
         for band, (steps, total) in m.get("placement effectif", {}).items():
@@ -763,6 +852,57 @@ def _analyse_a1(results: list[dict]) -> dict:
         n = sum(total.values()) or 1
         out[label] = {k: f"{v / n:.1%} ({v})" for k, v in total.most_common(16)}
     return out
+
+
+def _analyse_l118a(results: list[dict], minutes: float) -> dict:
+    """L118a : sous-causes (début de passe, fin de passe, changement de porteur), jeu contre va-et-vient.
+    Va-et-vient d'une sous-cause = (départs repris dans le délai de réaction du joueur + retours dans ce délai) / ses
+    changements de rôle (critère déclaré avant la série ; déclenchement de `L118b` à 25 % pour la sous-cause dominante)."""
+    changes = _sum(results, "L118a changements")
+    if not changes:
+        return {}
+    parts = {name: _sum(results, f"L118a {name}") for name in
+             ("départs repris", "retours", "départs repris 2 s", "retours 2 s", "délais")}
+    matches = len(results)
+    total_all = sum(changes.values())
+
+    def table(select, group_of):
+        rows: dict = {}
+        for key, n in changes.items():
+            event, cause, moment = key.split("|")
+            if not select(cause, moment):
+                continue
+            g = group_of(event, moment)
+            acc = rows.setdefault(g, Counter())
+            acc["n"] += n
+            for name, c in parts.items():
+                acc[name] += c.get(key, 0)
+        total = sum(acc["n"] for acc in rows.values()) or 1
+        out = {}
+        for g, acc in sorted(rows.items(), key=lambda kv: -kv[1]["n"]):
+            n = acc["n"]
+            out[g] = (f"{n / total:.1%} ({n / minutes:.2f}/min ; {n / total_all:.1%} de tous) ; va-et-vient au délai "
+                      f"de réaction {(acc['départs repris'] + acc['retours']) / n:.1%} (départs repris "
+                      f"{acc['départs repris'] / n:.1%}, retours {acc['retours'] / n:.1%}) ; à 2 s "
+                      f"{(acc['départs repris 2 s'] + acc['retours 2 s']) / n:.1%} ; délai moyen "
+                      f"{acc['délais'] / n / 100:.2f} s")
+        return out
+
+    events = _sum(results, "L118a événements")
+    pairs = _sum(results, "L118a paires")
+    return {
+        "L118a : cause « ballon », paires les plus fréquentes (sous-cause | départ ou retour | rôle quitté | rôle pris)":
+            {k: f"{v / minutes:.3f}/min" for k, v in pairs.most_common(30)},
+        "L118a : événements du ballon par match": {k: round(v / matches, 1) for k, v in events.most_common()},
+        "L118a : changements de rôle de cause « ballon », par sous-cause": table(
+            lambda c, m: c == "ballon", lambda e, m: _event_group(e)),
+        "L118a : changements de rôle de cause « ballon », par événement": table(
+            lambda c, m: c == "ballon", lambda e, m: e),
+        "L118a : tous les changements de rôle au pas d'un événement, par sous-cause": table(
+            lambda c, m: True, lambda e, m: _event_group(e)),
+        "L118a : tous les changements de rôle, à la perte (5 s) ou jeu installé, par sous-cause": table(
+            lambda c, m: True, lambda e, m: f"{m} | {_event_group(e)}"),
+    }
 
 
 def _analyse_invariants(results: list[dict]) -> dict:
