@@ -6,7 +6,7 @@
 
 **Blocked by :** `01`. Peut passer avant ou après le `02` ; après, pour ne pas fausser l'évaluation à l'aveugle (les worktrees du `02` sont placés avant les décisions, donc sans incidence ; ordre libre).
 
-**Status:** à faire
+**Status:** livré (12/12/2026), validé expert + QC
 
 ## Estimation
 
@@ -16,7 +16,11 @@
 
 - **Classification** : local (documentation).
 - **Critère d'arrêt** : une décision dont la citation du propriétaire est introuvable dans le ticket : inscrite « à confirmer », jamais « validée ».
-- [ ] 15 à 20 entrées, chacune avec son ticket source et sa citation
-- [ ] Aucune décision contradictoire avec une D-V ou un ADR sans la ligne « remplace » ou « contradiction signalée »
+- [x] 15 à 20 entrées, chacune avec son ticket source et sa citation : 19 entrées (DEC-002 à DEC-020), 18 « validées par le propriétaire » avec citation, 1 « à confirmer » (DEC-015, corrections du contrat de la porte A : le `L121a` les décrit sans les mots du propriétaire ; critère d'arrêt appliqué, statut `à confirmer` ajouté au tableau des statuts). Contrôle mécanique : chaque fragment cité (hors coupures « […] ») se retrouve mot pour mot dans `.scratch/` (0 absent).
+- [x] Aucune décision contradictoire avec une D-V ou un ADR sans la ligne « remplace » ou « contradiction signalée » : aucune des 19 ne touche D-V01 à D-V14 ni les ADR 0001 et 0002 ; entre entrées, DEC-011 (loi du `L119`) passe à « remplacée par DEC-001 » pour la seule distance d0, avec la cause à l'historique.
 
 ## Comments
+
+- 12/12/2026, implémenté : relevé des décisions du 09/12 au 12/12/2026 dans `.scratch/v2-realisme/issues/` (`L109` à `L132a`) et `.scratch/agent-fred/evaluation/rapport.md` ; entrées au format du registre, champs sans objet notés « — », niveau « — » (décisions du propriétaire, hors Fred). Ordre : après DEC-001, par date. Décisions écartées : clôtures et acceptations de réserves sans contenu de conception (comptées dans l'historique de la décision qu'elles touchent).
+- **Durée** : estimée 1 h 40 (travail 1 h + clôture allégée 40 min) ; réelle environ 1 h 25 (relevé 30 min, rédaction et contrôle 30 min, clôture 25 min), − 15 %.
+- 12/12/2026, clôture allégée, passage 1 (empreinte `cbe86e39…`, base `a8f0f34`, fichier revu `docs/DECISION_LOG.md`) : expert `APPROVED` ; QC `VALIDÉ` ; clôture `VALIDÉ`. Facultatifs de l'expert : A1, relevé mécanique étendu aux pièces de l'évaluation (sources secondaires ; aucun cas trouvé ; pour un prochain amorçage, limiter aux `issues/`) ; A2, niveau « — » au lieu de `<1|2|3>` (documenté). Suite : DEC-015 à faire confirmer par le propriétaire ; compte des niveaux 2 soumis (un sur trois) à tenir à jour.
