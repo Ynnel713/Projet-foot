@@ -48,7 +48,7 @@ from scripts.sonde_bloc import (FROZEN_DRIFT_M, FROZEN_LEAVE_M, FROZEN_REACT_S, 
                                 SHIFT_S, Probe)
 from v2engine import bloc as bloc_module
 from v2engine import match
-from v2engine.bloc import teamwork_tolerance_m
+from v2engine.bloc import return_share, teamwork_tolerance_m
 from v2engine.movement import reachable_speed_mps
 
 NEAR_M = 2.0  # à moins de 2 m de sa cible : il y est (la loi lui demande moins de 1 m/s dès ~1,5 m)
@@ -131,7 +131,7 @@ class FrozenProbe(Probe):
         return {"t": round(now_s, 1), "d": round(d, 2), "g": round(g, 2), "gr": round(target.distance_to(place), 2),
                 "err": round(error.length(), 2) if error is not None else 0.0,
                 "ligne": lane is not None and lane.distance_to(target) < 0.01, "tol": round(tol, 2),
-                "part": round(min(1.0, g / tol), 3), "allure": intensity,
+                "part": round(return_share(p, target), 3), "allure": intensity,  # loi du moteur (L128)
                 "vvisée": round(intensity * reachable_speed_mps(p), 2), "v": round(p.velocity.length(), 2),
                 "év_g": round(avoid_g, 2), "év_vvisée": round(avoid_intensity * reachable_speed_mps(p), 2),
                 "v_pas": round(self.stepped.get(p.name, 0.0), 2), "vivant": self.live,
@@ -217,7 +217,7 @@ class FrozenProbe(Probe):
             if situation is None:
                 continue
             target = self.target.get(p.name, p.position)
-            share = min(1.0, p.position.distance_to(target) / teamwork_tolerance_m(p))
+            share = return_share(p, target)  # loi du moteur (L128)
             rows[p.name] = (p.position.y, self._place(p, ball, now_s, situation).y, action, share)
         self.windows.append((now_s, defending, ball.position.y, rows))
         while self.windows and now_s - self.windows[0][0] >= SHIFT_S - 1e-9:

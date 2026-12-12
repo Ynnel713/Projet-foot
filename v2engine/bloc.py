@@ -347,31 +347,32 @@ def lane_point(defender: Vec2, holder: Vec2, receivers: list[PlayerState]) -> tu
 
 
 def teamwork_tolerance_m(player: PlayerState) -> float:
-    """Écart à sa place à partir duquel il y revient à pleine allure (ticket v2-realisme/L119 ; avant : seuil sous
-    lequel il restait immobile) : 99 -> 2 m, 55 -> 4 m, 11 -> 9 m."""
+    """Écart qu'il tolère à sa place (Teamwork) : 99 -> 2 m, 55 -> 4 m, 11 -> 9 m. Lu pour l'étiquette « tenir sa place »
+    (`holds_place`) et le retard de ligne (`line_lag_s`, L114) ; plus pour l'allure de retour depuis le ticket
+    v2-realisme/L128 (`return_share`)."""
     return _inverse(effective_rating(player, "Teamwork"), _TEAMWORK_TOLERANCE_M)
 
 
 def return_share(player: PlayerState, point: Vec2) -> float:
-    """Loi de retour à la place (ticket v2-realisme/L119, modèle validé par le propriétaire le 11/12/2026) : part de son
-    allure de retour (Work Rate, `defense.replacement_intensity`) selon son écart à sa place, min(1, écart / tolérance
-    de Teamwork). Plus de bande morte ni de point tenu : il suit sa place en continu, vite s'il est discipliné, plus
-    lentement sinon ; son retard quand la place glisse (vitesse de la place × tolérance / allure) remplace le point
-    tenu du ticket L98. Seule lecture de Teamwork pour le retour (le retard de ligne en dérive, L114)."""
-    return min(1.0, player.position.distance_to(point) / teamwork_tolerance_m(player))
+    """Loi de retour à la place (ticket v2-realisme/L119 ; distance du ticket v2-realisme/L128, option 3 et décision
+    DEC-001 acceptées par le propriétaire le 12/12/2026) : part de son allure de retour (Work Rate,
+    `defense.replacement_intensity`) selon son écart à sa place, min(1, écart / `ARRIVAL_M`). Plus de bande morte ni de
+    point tenu : il suit sa place en continu, à pleine allure de retour jusqu'à 1 m d'elle, puis en proportion de
+    l'écart. Teamwork n'y est plus lu (double comptage avec Work Rate mesuré au L126) : son décrochage quand la place
+    glisse vient de sa montée en vitesse (Acceleration). Teamwork garde l'étiquette `holds_place` et le retard de ligne
+    (`line_lag_s`, L114)."""
+    return min(1.0, player.position.distance_to(point) / ARRIVAL_M)
 
 
 def return_time_s(player: PlayerState, distance_m: float, speed_mps: float) -> float:
     """Temps pour revenir à `ARRIVAL_M` de sa place depuis `distance_m`, à l'allure réellement exécutée par la loi de
     retour (`return_share`) quand sa pleine allure de retour vaut `speed_mps` (ticket v2-realisme/L105, réserve A1 de
-    l'expert au L119) : pleine allure jusqu'à sa tolérance de Teamwork, puis allure proportionnelle à l'écart, donc
-    décroissance exponentielle de l'écart (constante de temps tolérance / vitesse) jusqu'à `ARRIVAL_M`. Sans constante
-    nouvelle ; l'accélération et le freinage sont ignorés, comme avant."""
+    l'expert au L119) : pleine allure jusqu'à `ARRIVAL_M` (ticket v2-realisme/L128), donc (écart - `ARRIVAL_M`) / allure.
+    Sans constante nouvelle ; l'accélération et le freinage sont ignorés, comme avant. `player` est gardé pour les
+    appelants."""
     if distance_m <= ARRIVAL_M:
         return 0.0
-    tolerance = max(teamwork_tolerance_m(player), ARRIVAL_M)
-    near = min(distance_m, tolerance)
-    return (max(0.0, distance_m - tolerance) + tolerance * math.log(near / ARRIVAL_M)) / speed_mps
+    return (distance_m - ARRIVAL_M) / speed_mps
 
 
 def holds_place(player: PlayerState, point: Vec2) -> bool:

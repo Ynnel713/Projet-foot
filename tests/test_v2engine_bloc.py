@@ -175,7 +175,8 @@ def test_teamwork_decides_whether_he_holds_or_goes_back() -> None:
         assert intention.role == REPLACEMENT and intention.action == expected
         assert intention.target.distance_to(ref) <= 2.0  # il vise sa place dans les deux cas (L119), erreur comprise
         intensity[teamwork] = intention.intensity
-    assert intensity[99] > intensity[11] > 0.0  # le peu discipliné revient aussi, mais plus lentement (L119)
+    # L128 : le peu discipliné revient à la même allure (Work Rate) ; Teamwork décide seulement l'étiquette
+    assert math.isclose(intensity[99], intensity[11]) and intensity[11] > 0.0
 
 
 def test_positioning_only_acts_without_the_ball() -> None:  # placement défensif de zone (règle R3)
@@ -201,20 +202,43 @@ def test_the_keeper_always_goes_back_to_his_place() -> None:
     assert bloc.replacement(keeper, CENTER_BALL, DEFENSE_PLACEE, 0.0) == keeper.home_target
 
 
-def test_his_return_pace_grows_with_his_gap_to_his_place() -> None:  # ticket v2-realisme/L119
+def test_his_return_pace_grows_with_his_gap_to_his_place() -> None:  # tickets v2-realisme/L119 et L128
     random.seed(3)
     bloc = Bloc.from_players(TEAM)
     player = _p("M0", 32, 16, Positioning=99, Teamwork=55)
     tolerance = teamwork_tolerance_m(player)
     place = bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.0)
     shares = []
-    for gap in (0.0, 0.5, 0.5 * tolerance, tolerance, tolerance + 3.0):
+    for gap in (0.0, 0.25, 0.5, ARRIVAL_M, tolerance, tolerance + 3.0):
         player.position = place + Vec2(0.0, gap)
         assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.0) == place  # toujours sa place, sans seuil
         shares.append(return_share(player, place))
-        assert holds_place(player, place) == (gap <= tolerance)  # étiquette seulement
-    assert shares[0] == 0.0 and abs(shares[2] - 0.5) < 1e-9 and abs(shares[3] - 1.0) < 1e-9 and shares[4] == 1.0
+        assert holds_place(player, place) == (gap <= tolerance)  # étiquette seulement (Teamwork)
+    # L128 : proportionnelle sur le dernier mètre (`ARRIVAL_M`), pleine allure de retour au-delà
+    assert shares[0] == 0.0 and abs(shares[2] - 0.5) < 1e-9 and shares[3] == shares[4] == shares[5] == 1.0
     assert shares[0] < shares[1] < shares[2] < shares[3]
+
+
+def test_teamwork_no_longer_sets_his_return_pace() -> None:  # ticket v2-realisme/L128 (double comptage du L126)
+    place = Vec2(30.0, 20.0)
+    for gap in (0.3, 0.8, 1.5, 3.0, 6.0, 12.0):
+        shares = set()
+        for teamwork in (11, 55, 99):
+            player = _p("M0", 30.0, 20.0 + gap, Teamwork=teamwork)
+            shares.add(return_share(player, place))
+        assert len(shares) == 1  # même écart, même part, quelle que soit sa discipline
+
+
+def test_work_rate_still_sets_his_return_pace_at_every_gap() -> None:  # ticket v2-realisme/L128 (sens de Work Rate)
+    from v2engine.defense import replacement_intensity
+    place = Vec2(30.0, 20.0)
+    for gap in (0.3, 0.8, 1.5, 3.0, 6.0, 12.0):
+        paces = []
+        for work_rate in (11, 55, 99):
+            player = _p("M0", 30.0, 20.0 + gap, **{"Work Rate": work_rate})
+            for with_ball in (False, True):
+                paces.append(replacement_intensity(player, with_ball) * return_share(player, place))
+        assert paces[0] < paces[2] < paces[4] and paces[1] < paces[3] < paces[5]
 
 
 def test_he_follows_his_sliding_place_without_holding_a_point() -> None:  # L119 : plus de point tenu (L98)
@@ -233,17 +257,20 @@ def test_he_follows_his_sliding_place_without_holding_a_point() -> None:  # L119
             assert run > 0.0  # il suit sa place à chaque pas : ni arrêt ni saut
             player.position = player.position + to_place.normalized() * run
         lags[teamwork] = player.position.distance_to(place)
-    assert lags[99] < lags[11] <= teamwork_tolerance_m(_p("M", 0, 0, Teamwork=11)) + 1.0
-    assert lags[99] < 2.5  # discipliné : il colle à sa place
+    # L128 : sa discipline ne règle plus son allure (sa place, elle, dépend encore un peu de Teamwork, L114)
+    assert abs(lags[99] - lags[11]) < 0.05
+    assert lags[99] < ARRIVAL_M  # il colle à sa place
 
 
-def test_a_still_place_brings_him_back_slowly_without_a_hold() -> None:  # ticket v2-realisme/L119
+def test_a_still_place_brings_him_back_without_a_hold() -> None:  # tickets v2-realisme/L119 et L128
     random.seed(5)
     bloc = Bloc.from_players(TEAM)
     player = _p("M0", 32, 16, Positioning=99, Teamwork=11)
     place = bloc.target(player, CENTER_BALL, DEFENSE_PLACEE, 0.0)
-    player.position = place + Vec2(0.0, 4.0)  # dans sa tolérance de 9 m : il revient quand même, lentement
+    player.position = place + Vec2(0.0, 4.0)  # dans sa tolérance de 9 m : il revient quand même
     assert bloc.replacement(player, CENTER_BALL, DEFENSE_PLACEE, 0.0) == place
+    assert holds_place(player, place) and return_share(player, place) == 1.0  # L128 : pleine allure au-delà de 1 m
+    player.position = place + Vec2(0.0, 0.4)  # dans le dernier mètre : il ralentit sans s'arrêter
     assert 0.0 < return_share(player, place) < 0.5
 
 
@@ -802,16 +829,13 @@ def test_the_line_lag_derives_from_the_tolerated_gap() -> None:
         assert math.isclose(line_lag_s(player), expected, abs_tol=1e-9)
 
 
-def test_his_return_time_follows_the_pace_he_really_runs() -> None:  # ticket v2-realisme/L105 (A1 de l'expert, L119)
-    player = _p("M0", 30, 20, Teamwork=11)
-    tolerance = teamwork_tolerance_m(player)
-    assert return_time_s(player, ARRIVAL_M, 4.0) == 0.0
-    # en deçà de sa tolérance : décroissance exponentielle de l'écart, constante de temps tolérance / vitesse
-    assert math.isclose(return_time_s(player, 5.0, 4.0), tolerance / 4.0 * math.log(5.0 / ARRIVAL_M))
-    # au-delà : pleine allure jusqu'à sa tolérance, puis la même décroissance
-    assert math.isclose(return_time_s(player, tolerance + 6.0, 4.0),
-                        (6.0 + tolerance * math.log(tolerance / ARRIVAL_M)) / 4.0)
-    assert return_time_s(player, 5.0, 4.0) > 5.0 / 4.0  # plus long que l'ancien calcul (écart / allure)
+def test_his_return_time_follows_the_pace_he_really_runs() -> None:  # tickets v2-realisme/L105 et L128
+    for teamwork in (11, 99):  # L128 : sa discipline ne règle plus son allure de retour
+        player = _p("M0", 30, 20, Teamwork=teamwork)
+        assert return_time_s(player, ARRIVAL_M, 4.0) == 0.0
+        # pleine allure de retour jusqu'à `ARRIVAL_M` de sa place
+        assert math.isclose(return_time_s(player, 5.0, 4.0), (5.0 - ARRIVAL_M) / 4.0)
+        assert math.isclose(return_time_s(player, 15.0, 4.0), (15.0 - ARRIVAL_M) / 4.0)
 
 
 def test_the_urgency_estimate_matches_his_simulated_return() -> None:  # L105 : critère d'arrêt (a), à 10 % près
@@ -829,4 +853,21 @@ def test_the_urgency_estimate_matches_his_simulated_return() -> None:  # L105 : 
         player = step(player, dt, place, 0.0, calm * return_share(player, place), look_at=place)
         elapsed += dt
     assert abs(estimate / elapsed - 1.0) <= 0.10
-    assert 5.0 / speed < 0.5 * elapsed  # l'ancien calcul le croyait arrivé en moins de la moitié du temps
+    assert estimate < 5.0 / speed  # L128 : pleine allure jusqu'à 1 m de sa place, plus de décroissance lente
+
+
+def test_he_follows_a_sliding_place_closely_and_smoothly() -> None:  # ticket v2-realisme/L128 (scène du contrat)
+    from v2engine.defense import replacement_intensity
+    from v2engine.movement import step
+    for teamwork in (11, 99):
+        player = _p("M0", 30, 20, Teamwork=teamwork)
+        player.facing = Vec2(0.0, 1.0)
+        dt, previous, lag = 0.1, 0.0, 0.0
+        for k in range(1, 101):  # sa place glisse en largeur à 1 m/s pendant 10 s
+            place = Vec2(30.0, 20.0 + 0.1 * k)
+            pace = replacement_intensity(player, False) * return_share(player, place)
+            player = step(player, dt, place, 0.0, pace, look_at=place)
+            speed = player.velocity.length()
+            assert abs(speed - previous) < 1.0  # ni arrêt brusque ni départ sec d'un pas à l'autre
+            previous, lag = speed, player.position.distance_to(place)
+        assert lag < 1.5  # il colle à sa place, quelle que soit sa discipline

@@ -1,0 +1,10 @@
+match 0 11a7de1b
+  construction, phase (équipe qui construit) : 252 bascules ; durée médiane d'un état 5.5 s ; états de moins de 1 s 29 (12%) ; aller-retour en moins de 1 s 29
+  construction, phase et écartement : 408 bascules ; durée médiane d'un état 2.5 s ; états de moins de 1 s 103 (25%) ; aller-retour en moins de 1 s 41
+  situation perçue away (au moins un joueur) : 333 bascules ; durée médiane d'un état 5.1 s ; états de moins de 1 s 43 (13%) ; aller-retour en moins de 1 s 30
+  situation perçue home (au moins un joueur) : 285 bascules ; durée médiane d'un état 7.1 s ; états de moins de 1 s 21 (7%) ; aller-retour en moins de 1 s 12
+match 1 e114fdb3
+  construction, phase (équipe qui construit) : 267 bascules ; durée médiane d'un état 6.3 s ; états de moins de 1 s 16 (6%) ; aller-retour en moins de 1 s 16
+  construction, phase et écartement : 364 bascules ; durée médiane d'un état 3.8 s ; états de moins de 1 s 62 (17%) ; aller-retour en moins de 1 s 19
+  situation perçue away (au moins un joueur) : 323 bascules ; durée médiane d'un état 6.4 s ; états de moins de 1 s 39 (12%) ; aller-retour en moins de 1 s 19
+  situation perçue home (au moins un joueur) : 360 bascules ; durée médiane d'un état 6.4 s ; états de moins de 1 s 35 (10%) ; aller-retour en moins de 1 s 23

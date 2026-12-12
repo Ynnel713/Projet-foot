@@ -1,0 +1,28 @@
+Teamwork : 100 matchs ; écart haut / bas - 1, moyenne des matchs [IC95] ; part du temps haut / bas
+- retour sans ballon
+    < 1 m   +0.0% [-0.5% ; +0.6%] ; temps 16% / 15% ; 100 matchs ; ok
+    1-2 m   +1.1% [+0.5% ; +1.7%] ; temps 15% / 14% ; 100 matchs ; ok
+    2-4 m   +0.7% [+0.2% ; +1.2%] ; temps 22% / 22% ; 100 matchs ; ok
+    4-9 m   +0.4% [-0.1% ; +0.9%] ; temps 29% / 28% ; 100 matchs ; ok
+    >= 9 m  +0.5% [-0.2% ; +1.1%] ; temps 19% / 20% ; 100 matchs ; ok
+- retour en possession
+    < 1 m   -1.6% [-2.4% ; -0.8%] ; temps 26% / 25% ; 100 matchs ; ok
+    1-2 m   +0.3% [-0.8% ; +1.4%] ; temps 13% / 16% ; 100 matchs ; ok
+    2-4 m   +0.3% [-0.7% ; +1.4%] ; temps 18% / 19% ; 100 matchs ; ok
+    4-9 m   +0.3% [-0.8% ; +1.4%] ; temps 22% / 20% ; 100 matchs ; ok
+    >= 9 m  +0.3% [-0.8% ; +1.4%] ; temps 21% / 20% ; 100 matchs ; ok
+critère 1 : tenu
+Work Rate : 100 matchs ; écart haut / bas - 1, moyenne des matchs [IC95] ; part du temps haut / bas
+- retour sans ballon
+    < 1 m   +42.6% [+41.5% ; +43.7%] ; temps 17% / 12% ; 100 matchs ; ok
+    1-2 m   +44.5% [+43.8% ; +45.1%] ; temps 15% / 13% ; 100 matchs ; ok
+    2-4 m   +41.6% [+40.9% ; +42.3%] ; temps 21% / 21% ; 100 matchs ; ok
+    4-9 m   +39.6% [+38.8% ; +40.5%] ; temps 27% / 32% ; 100 matchs ; ok
+    >= 9 m  +39.4% [+38.7% ; +40.1%] ; temps 19% / 22% ; 100 matchs ; ok
+- retour en possession
+    < 1 m   +35.1% [+33.9% ; +36.3%] ; temps 28% / 18% ; 100 matchs ; ok
+    1-2 m   +49.9% [+49.9% ; +49.9%] ; temps 14% / 13% ; 100 matchs ; ok
+    2-4 m   +49.9% [+49.9% ; +49.9%] ; temps 18% / 19% ; 100 matchs ; ok
+    4-9 m   +49.8% [+49.8% ; +49.8%] ; temps 20% / 25% ; 100 matchs ; ok
+    >= 9 m  +49.8% [+49.7% ; +49.8%] ; temps 20% / 25% ; 100 matchs ; ok
+critère 1 : tenu
