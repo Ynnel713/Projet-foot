@@ -44,6 +44,10 @@ Poste de développement : le PC Windows du propriétaire (voir « Poste de déve
 - **Empreintes et références établies sous Linux** : à graine égale, un match n'est pas identique au bit près entre Linux et Windows (les moyennes concordent, vérification du 30/11/2026). Les empreintes de déterminisme et les valeurs exactes citées avant le 01/12/2026 (tickets, tests, comptes) viennent du cloud : ne pas les comparer à celles du PC. Désormais : déterminisme = deux exécutions sur le PC, mêmes empreintes ; toute nouvelle référence est mesurée sur le PC et citée avec la machine (« PC » ou « cloud »). Comparaison avant/après : les deux séries sur la même machine.
 - Le verrou de commit et `valider-etape` passent par `powershell` (Windows PowerShell 5.1 du poste).
 
+## Délégations et réserves de l'expert (décision du 12/12/2026, ticket `v2-realisme/L129`)
+- Une délégation du propriétaire (« je valide les avis d'expert », « je valide tes recommandations », « enchaîne ») **ne vaut que pour les tickets qu'elle nomme**. Elle cesse avec eux, ou dès qu'il dit d'arrêter ; elle ne s'étend jamais à un ticket suivant.
+- Hors d'une délégation explicite et datée qui couvre le ticket, chaque réserve de l'expert est soumise au propriétaire **une par une** (texte, position de Claude), comme la règle transitoire des niveaux 2 de Fred ; sa réponse datée est citée dans le ticket. Une réserve dont la prémisse est démentie se signale comme telle : le propriétaire peut la refuser ou la reformuler. Les améliorations facultatives ne demandent pas d'acceptation.
+
 ## Branches et sessions (décision du 01/12/2026)
 - **Une seule branche de référence : `main`.** Toute branche de travail en part, et y revient sur demande du propriétaire (voir « Terminer une tâche » : jamais sur `main` sans demande).
 - **Au début de chaque session**, avant tout ticket : `git fetch origin main`, puis fusionner `main` dans la branche de travail. Il ne faut pas attendre une semaine. Conflit sur du code : s'arrêter et prévenir le propriétaire avant de résoudre.

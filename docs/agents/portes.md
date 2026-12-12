@@ -76,7 +76,16 @@ Une ligne par dette, jamais regroupées (les lignes 4 et 5 sont deux postes et d
 | 8 | Cinq écarts du `L105`, face-à-face du gardien d'abord | 0 à 99 : face-à-face + 9 % ; 100 à 199 : aucun confirmé (+ 2,6 %, p = 0,20) | avant le `L105` (`16bdc2d`) | dans le bruit | réserve A1 de l'expert du `L105` ; suivi `L124` | porte A faite (verts) ; porte D |
 | 9 | Test de scène du `L105` : départ arrêté (accélération ignorée) | sous-estimation de 12 à 46 % | — | documentée et bornée | `L127` | à la clôture du `L127` |
 | 10 | Volume de course après le `L128` (retour à pleine allure jusqu'à 1 m de sa place) | km par joueur de champ 12,89 -> 13,63 (+ 5,8 %, IC95 + 5,0 à + 6,5 %) ; hausse au trot, course au-dessus de 19,8 km/h inchangée par poste ; perte de course intense en fin de match non dégradée | `L105-apres-100` (moteur `d35176f`) | aucune cible avant `L80` ; nouvelle référence de la porte D | calibration (`L80` à `L82`), décision du propriétaire du 12/12/2026 | porte D (contre la référence du `L128`) |
-| 11 | Arrêts en possession, tenir sa place (ligne 3b de la porte A) après le `L128` | 5,05 -> 5,50 par minute (+ 9,0 %, rouge après Holm) | `L121b-cand-trace-100` (moteur `d35176f`) | diagnostic avant fusion : artefact de l'étiquette (`holds_place`, Teamwork) ou vrais arrêts | `L129` (diagnostic, sans code moteur) ; la fusion du `L128` dans `main` l'attend | porte D |
+| 11 | Arrêts en possession, tenir sa place (ligne 3b de la porte A) après le `L128` | 5,05 -> 5,50 par minute (+ 9,0 %, rouge après Holm) | `L121b-cand-trace-100` (moteur `d35176f`) | diagnostic avant fusion ; **pas un artefact d'étiquette** (12/12/2026 : la clé de la 3b est le rôle, pas l'action affichée ; temps dans le rôle + 0,7 %, arrêts + 9,8 % par match) : vrais arrêts. **`L129`** : 98 % de la hausse à moins de 1 m de sa place, cycles arrêt-départ-arrêt en 3 s ou moins + 59 % (58 % de la hausse), arrêts plus courts (1,34 → 0,79 s) ; options au propriétaire | `L129` (diagnostic, sans code moteur) ; la fusion du `L128` dans `main` l'attend | porte D |
+| 12 | Ligne 4 de la porte A (cibles à 10 m/s ou plus) : la sonde lit l'étiquette « tenir sa place » (`_legit`, `sonde_trace_sans_ballon.py:558`), donc la tolérance de Teamwork | + 2,1 % au `L128`, vert, verdict valide aujourd'hui | `L121b-cand-trace-100` (moteur `d35176f`) | métrique corrigée (sans lecture de Teamwork) avant d'être une référence de la porte D | `L130` (outillage, sans code moteur), avant la porte D | porte D (contre la métrique corrigée) |
+
+## Réserve A3 du `L128`, reformulée par le propriétaire (12/12/2026)
+
+Formulation de l'expert refusée (« NO GO sur A3 telle qu'elle est formulée ») : sa prémisse, un effet de seuil dans les figés, est démentie par le code (`sonde_bloc.py:155-167` ne lit ni la tolérance ni la part de retour). Réserve acceptée à la place, mot pour mot :
+
+> « La baisse des figés (−63 %) est un progrès comportemental, pas un effet de seuil : la sonde ne lit pas Teamwork. Cependant, la ligne 4 (cibles >10 m/s) lit l'étiquette via `_legit` et dépend donc de Teamwork. Son verdict vert au L128 est valide aujourd'hui, mais la métrique sera corrigée avant d'être utilisée comme référence de porte D — sinon elle mesurera une chose différente après L128 qu'avant. »
+
+Suivi : dette n° 12, ticket `L130`.
 
 ## Trace du contrat pour le contrôle qualité (leçon du `L121b`, 12/12/2026)
 
