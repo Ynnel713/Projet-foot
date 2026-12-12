@@ -13,7 +13,7 @@ from v2engine.ball_state import BallState
 from v2engine.bloc import (
     BLOCK_SHIFT, LINE_HEIGHT_M, LINE_LAG_MAX_S, LINE_MAX_WITH_BALL_M, LINE_MIN_WITH_BALL_M, PRESSURE_STEP_M,
     GAP_DEF_MID_M, GAP_MID_ATT_M, POSITIONING_REDRAW_S, SHAPE_WITH_BALL, SHAPE_WITHOUT_BALL, Bloc, line_lag_s,
-    holds_place, positioning_error_m, return_share, return_time_s, ARRIVAL_M,
+    holds_place, positioning_error_m, return_share, return_time_s, ARRIVAL_M, BUILD_UP_RAMP_S, _build_up_place,
     teamwork_tolerance_m, with_ball_line,
 )
 from v2engine.cerveau import REPLACEMENT, think
@@ -726,6 +726,7 @@ def _goal_kick(rivals: list[PlayerState] = ()) -> tuple[Bloc, list[PlayerState],
     ball = BallState(position=_SPOT, velocity=Vec2(0.0, 0.0),
                      restart=Restart(GOAL_KICK, "home", _SPOT, "GK", 25.0, 0.0))
     bloc.update(players, ball, 0.0)
+    bloc.update(players, ball, BUILD_UP_RAMP_S)  # forme de relance installée (ticket v2-realisme/L133)
     return bloc, players, ball
 
 
@@ -802,9 +803,98 @@ def test_the_build_up_place_only_applies_with_the_ball_and_is_mirrored_for_the_a
     mirrored = Bloc.from_players(away)
     mirrored.update(away, BallState(position=spot, velocity=Vec2(0.0, 0.0),
                                     restart=Restart(GOAL_KICK, "away", spot, "GK", 25.0, 0.0)), 0.0)
+    mirrored.update(away, BallState(position=spot, velocity=Vec2(0.0, 0.0),
+                                    restart=Restart(GOAL_KICK, "away", spot, "GK", 25.0, 0.0)), BUILD_UP_RAMP_S)
     for name in ("CB1", "CB2", "LB", "DM", "CM2"):
         home_ref, away_ref = _ref(bloc, name), _ref(mirrored, name, spot, away)
         assert math.isclose(away_ref.x, 105.0 - home_ref.x) and math.isclose(away_ref.y, home_ref.y)
+
+
+def _kick_ball() -> BallState:
+    from v2engine.restart import GOAL_KICK, Restart
+    return BallState(position=_SPOT, velocity=Vec2(0.0, 0.0), restart=Restart(GOAL_KICK, "home", _SPOT, "GK", 25.0, 0.0))
+
+
+def _open_ball() -> BallState:  # un milieu de l'équipe contrôle : fin de la phase de construction
+    return BallState(position=BUILD_TEAM[6].position, velocity=Vec2(0.0, 0.0), holder="CM1")
+
+
+def test_the_build_up_place_settles_in_the_ramp_time_without_a_jump() -> None:
+    """Ticket v2-realisme/L133 (DEC-021) : la forme de relance s'installe en `BUILD_UP_RAMP_S` ; d'un pas de 0,1 s à
+    l'autre, la place ne bouge que d'un trentième du décalage complet."""
+    plain = Bloc.from_players(BUILD_TEAM)
+    bloc = Bloc.from_players(BUILD_TEAM)
+    steps = round(BUILD_UP_RAMP_S / 0.1)
+    places = []
+    for i in range(steps + 1):
+        bloc.update(BUILD_TEAM, _kick_ball(), i * 0.1)
+        places.append(_ref(bloc, "LB"))
+    settled, _, _ = _goal_kick()
+    full = _ref(settled, "LB").distance_to(_ref(plain, "LB"))
+    assert full >= 6.0 and places[0] == _ref(plain, "LB") and places[-1].distance_to(_ref(settled, "LB")) < 1e-9
+    assert max(a.distance_to(b) for a, b in zip(places, places[1:])) <= full * 0.1 / BUILD_UP_RAMP_S + 1e-9
+
+
+def test_a_short_flicker_of_the_build_up_phase_moves_the_place_only_a_fraction_of_the_way() -> None:
+    """Ticket v2-realisme/L133 : une phase allumée 0,5 s puis éteinte ne déplace la place que de 0,5 / 3 du décalage,
+    puis elle revient d'elle-même."""
+    plain = Bloc.from_players(BUILD_TEAM)
+    settled, _, _ = _goal_kick()
+    full = _ref(settled, "LB").distance_to(_ref(plain, "LB"))
+    bloc = Bloc.from_players(BUILD_TEAM)
+    for i in range(6):
+        bloc.update(BUILD_TEAM, _kick_ball(), i * 0.1)
+    flicker = _ref(bloc, "LB").distance_to(_ref(plain, "LB"))
+    assert math.isclose(flicker, full * 0.5 / BUILD_UP_RAMP_S, rel_tol=1e-9)
+    bloc.update(BUILD_TEAM, _open_ball(), 0.6)
+    assert not bloc.in_build_up("home") and _ref(bloc, "LB").distance_to(_ref(plain, "LB")) < flicker
+    bloc.update(BUILD_TEAM, _open_ball(), 0.6 + BUILD_UP_RAMP_S)
+    witness = Bloc.from_players(BUILD_TEAM)  # même ballon au même instant, jamais en construction
+    witness.update(BUILD_TEAM, _open_ball(), 0.6 + BUILD_UP_RAMP_S)
+    assert _ref(bloc, "LB") == _ref(witness, "LB") and "home" not in bloc.build_up_share
+
+
+def test_the_build_up_spread_glides_when_the_press_arrives() -> None:
+    """Ticket v2-realisme/L133 (DEC-023) : quand le pressing arrive, l'écartement glisse de 1 à 0,5 à la vitesse de la
+    part, 1 / `BUILD_UP_RAMP_S` par seconde."""
+    bloc, _, ball = _goal_kick()
+    rivals = [_p(f"R{i}", 25.0, y, poste="BU", team="away") for i, y in enumerate((20, 30, 40, 50))]
+    players = BUILD_TEAM + rivals
+    bloc.update(players, ball, BUILD_UP_RAMP_S + 0.25 * BUILD_UP_RAMP_S)
+    assert bloc.build_up == {"home": 0.5} and math.isclose(bloc.build_up_spread["home"], 0.75)
+    bloc.update(players, ball, BUILD_UP_RAMP_S + 0.25 * BUILD_UP_RAMP_S)  # même instant : rien n'avance
+    assert math.isclose(bloc.build_up_spread["home"], 0.75)
+    bloc.update(players, ball, BUILD_UP_RAMP_S + 0.5 * BUILD_UP_RAMP_S)
+    assert math.isclose(bloc.build_up_spread["home"], 0.5)
+
+
+def test_a_quick_recovery_restarts_from_what_is_left_of_the_build_up_shape() -> None:
+    """Ticket v2-realisme/L133 : la phase s'éteint 1 s, puis se rallume ; la forme repart des deux tiers qui restent,
+    sans revenir à zéro (pas de demi-tour à la récupération)."""
+    bloc, _, _ = _goal_kick()
+    bloc.update(BUILD_TEAM, _open_ball(), BUILD_UP_RAMP_S + 1.0)
+    assert math.isclose(bloc.build_up_share["home"], 1.0 - 1.0 / BUILD_UP_RAMP_S)
+    bloc.update(BUILD_TEAM, _kick_ball(), BUILD_UP_RAMP_S + 1.1)
+    assert math.isclose(bloc.build_up_share["home"], 1.0 - 0.9 / BUILD_UP_RAMP_S)
+
+
+def test_a_centre_back_pushed_across_the_axis_still_opens_towards_his_own_touchline() -> None:
+    """Ticket v2-realisme/L133 (DEC-022) : le côté de l'écart est celui de sa place de départ, pas celui de sa place du
+    moment : le central gauche que le bloc a fait passer à droite de l'axe s'écarte quand même vers la gauche."""
+    cb = BUILD_TEAM[1]  # départ à y = 25, à gauche de l'axe
+    _, y = _build_up_place(cb, 18.0, 36.0, 1.0)
+    assert math.isclose(y, 36.0 - 8.0)
+    centred = dataclasses.replace(cb, home_target=Vec2(18.0, 34.5))  # parti dans l'axe : pas d'écart
+    assert _build_up_place(centred, 18.0, 40.0, 1.0)[1] == 40.0
+
+
+def test_the_build_up_place_stays_continuous_when_the_ball_crosses_the_axis() -> None:
+    """Ticket v2-realisme/L133 : ballon en vol d'une touche à l'autre, la place de chaque joueur suit sans saut (plus
+    de changement de côté à l'axe)."""
+    bloc, _, _ = _goal_kick()
+    for name in ("CB1", "CB2", "LB", "RB", "CM1", "CM2"):
+        places = [_ref(bloc, name, Vec2(20.0, y / 2.0)) for y in range(4, 133)]  # ballon tous les 0,5 m
+        assert max(a.distance_to(b) for a, b in zip(places, places[1:])) <= 0.5
 
 
 def test_the_build_up_phase_is_written_in_the_traced_reason() -> None:

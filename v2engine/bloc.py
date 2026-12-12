@@ -210,11 +210,17 @@ BUILD_UP_BUILDERS = frozenset({"GK", "DC", "LB", "RB", "LWB", "RWB"})
 BUILD_UP_PRESS_COUNT = (2, 4)  # adversaires de champ dans la zone : écartement complet jusqu'au 1er, réduit dès le 2nd
 BUILD_UP_PRESS_SPREAD = 0.5  # part de l'écart vers la touche gardée sous pressing haut
 BUILD_UP_TOUCHLINE_M = 2.0  # personne ne s'ouvre plus près de la touche
+# Durée d'une bascule complète du placement de construction (C1, ticket v2-realisme/L133, DEC-021) : la part appliquée
+# à la place de l'équipe glisse de 0 à 1 (et de 1 à 0), l'écartement vers sa cible à la même vitesse (DEC-023), au
+# lieu de sauter. 11,7 m de
+# décalage du latéral médian en 3 s : l'allure de possession la plus haute (environ 4 m/s). Choisie par le
+# propriétaire le 12/12/2026 (« 3 s (Recommandé) »).
+BUILD_UP_RAMP_S = 3.0
 # Bornes des écarts entre lignes avec ballon (ticket v2-realisme/09e) et postes de chaque ligne
 GAP_DEF_MID_M = (10.0, 15.0)
 GAP_MID_ATT_M = (10.0, 20.0)
 _LINE_POSTES = ({"DC"}, {"MDC", "MC", "MOC"}, {"BU"})
-_ON_AXIS_M = 1.0  # à moins de 1 m de l'axe, pas de côté : seule l'avance s'applique
+_ON_AXIS_M = 1.0  # parti à moins de 1 m de l'axe, pas de côté : seule l'avance s'applique
 _WITHOUT_BALL = (DEFENSE_PLACEE, TRANSITION_DEFENSIVE)
 # Attaquant de pointe (ticket v2-realisme/09f) : hauteur minimale sans ballon, depuis son but (en deçà de la ligne
 # médiane : jamais hors jeu), rôles et postes qui restent hauts
@@ -497,16 +503,20 @@ def remap_depth(knots: tuple[tuple[float, float, int], ...], depth: float, poste
 
 def _build_up_place(player: PlayerState, x: float, y: float, spread: float) -> tuple[float, float]:
     """Place avec ballon (x, y) décalée pour la construction (ticket 25b) : avance vers le but adverse, écart vers la
-    touche de son côté (réduit par `spread`, jamais à moins de BUILD_UP_TOUCHLINE_M de la touche). Un joueur dans l'axe
-    (à moins de 1 m) ne s'écarte pas."""
+    touche de son côté (réduit par `spread`, jamais à moins de BUILD_UP_TOUCHLINE_M de la touche, jamais vers l'axe).
+    Le côté est celui de sa place de départ, comme `_role_place` (ticket v2-realisme/L133, DEC-022) : un central que le
+    bloc fait glisser de l'autre côté de l'axe s'écarte toujours vers sa touche. Parti dans l'axe (à moins de 1 m), il
+    ne s'écarte pas."""
     ahead, wide = ROLE_PLACE_BUILD_UP.get(player.role, (0.0, 0.0))
     k = style_expression(player)
     ahead, wide = ahead * k, wide * k
     x += ahead * (1.0 if player.team == "home" else -1.0)
-    side = y - _CENTER.y
-    if abs(side) > _ON_AXIS_M and wide:
-        limit = max(abs(side), _CENTER.y - BUILD_UP_TOUCHLINE_M)
-        y = _CENTER.y + math.copysign(min(abs(side) + wide * spread, limit), side)
+    start = player.home_target.y - _CENTER.y
+    if abs(start) > _ON_AXIS_M and wide:
+        sign = math.copysign(1.0, start)
+        toward = (y - _CENTER.y) * sign  # distance à l'axe, comptée vers sa touche (négative de l'autre côté)
+        limit = max(toward, _CENTER.y - BUILD_UP_TOUCHLINE_M)
+        y = _CENTER.y + sign * min(toward + wide * spread, limit)
     return x, y
 
 
@@ -536,6 +546,11 @@ class Bloc:
     gap_knots: dict[str, tuple[tuple[float, float, int], ...]] = field(default_factory=dict)  # écarts entre lignes (09e)
     # équipe en construction -> part de l'écartement gardée (1 sans pressing, 0,5 sous pressing haut), ticket 25b
     build_up: dict[str, float] = field(default_factory=dict)
+    # placement de construction appliqué (ticket v2-realisme/L133) : équipe -> part (0 à 1) et écartement effectif, qui
+    # glissent vers la phase en `BUILD_UP_RAMP_S` ; instant de la dernière mise à jour
+    build_up_share: dict[str, float] = field(default_factory=dict)
+    build_up_spread: dict[str, float] = field(default_factory=dict)
+    _build_up_clock: float | None = None
     depth_cover: dict[str, str] = field(default_factory=dict)  # équipe -> défenseur qui couvre la profondeur (10c)
     outlets: dict[str, str] = field(default_factory=dict)  # équipe -> attaquant de pointe qui reste haut (09f)
     # équipe -> (joueur qui tient le couloir extérieur gauche, puis droit) en possession installée (ticket 09b)
@@ -590,6 +605,7 @@ class Bloc:
         n'a pas vue ne fait pas redescendre la ligne. Sans mémoire : les vraies positions."""
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
         self._update_build_up(players, ball, holder)
+        self._ramp_build_up(now_s)
         self._track_losses(ball, holder, now_s)
         for team in self.shapes:
             self.lines_ball[team] = with_ball_line(team, ball.position.x)  # ticket v2-realisme/09j
@@ -702,6 +718,34 @@ class Bloc:
         pressed = min(max((rivals - low) / (high - low), 0.0), 1.0)
         self.build_up[building] = 1.0 - pressed * (1.0 - BUILD_UP_PRESS_SPREAD)
 
+    def _ramp_build_up(self, now_s: float) -> None:
+        """Part du placement de construction appliquée à chaque équipe (ticket v2-realisme/L133, DEC-021) : elle avance
+        vers 1 pendant la phase, vers 0 hors phase, d'une bascule complète en `BUILD_UP_RAMP_S` ; l'écartement effectif
+        avance vers celui de la phase à la même vitesse (1 / `BUILD_UP_RAMP_S` par seconde, DEC-023 : la place bouge
+        alors au plus de l'écart du rôle / `BUILD_UP_RAMP_S` m/s, quelle qu'en soit la cause) et reste figé pendant
+        l'extinction. Le premier appel ne fait que poser l'horloge."""
+        dt = 0.0 if self._build_up_clock is None else max(now_s - self._build_up_clock, 0.0)
+        self._build_up_clock = now_s
+        step = dt / BUILD_UP_RAMP_S
+        for team in set(self.build_up) | set(self.build_up_share):
+            share = self.build_up_share.get(team, 0.0)
+            target = self.build_up.get(team)
+            if target is not None:
+                if share <= 0.0:  # forme qui s'installe : son écartement part de celui de la phase
+                    self.build_up_spread[team] = target
+                else:
+                    spread = self.build_up_spread.get(team, target)
+                    gap = step
+                    self.build_up_spread[team] = min(max(target, spread - gap), spread + gap)
+                share = min(share + step, 1.0)
+            else:
+                share = max(share - step, 0.0)
+            if share > 0.0:
+                self.build_up_share[team] = share
+            else:
+                self.build_up_share.pop(team, None)
+                self.build_up_spread.pop(team, None)
+
     def in_build_up(self, team: str) -> bool:
         """L'équipe est-elle en phase de construction (ticket 25b) ?"""
         return team in self.build_up
@@ -773,9 +817,10 @@ class Bloc:
                 keep = min(abs(before), _SLIDE_AXIS_M)
                 if (y - _CENTER.y) * before <= 0.0 or abs(y - _CENTER.y) < keep:
                     y = _CENTER.y + math.copysign(keep, before)
-        spread = self.build_up.get(player.team) if with_ball else None
-        if spread is not None:  # placement de construction (ticket 25b)
-            x, y = _build_up_place(player, x, y, spread)
+        share = self.build_up_share.get(player.team, 0.0) if with_ball else 0.0
+        if share > 0.0:  # placement de construction (ticket 25b), appliqué à sa part (ticket v2-realisme/L133)
+            bx, by = _build_up_place(player, x, y, self.build_up_spread[player.team])
+            x, y = x + share * (bx - x), y + share * (by - y)
         if situation in _HELD_SITUATIONS:  # largeur tenue (ticket v2-realisme/09b), effacée au-delà de 70 m
             y = self._held_width(player, y, _progress(player.team, ball.x))
         return clamp_to_pitch(Vec2(x, y))
