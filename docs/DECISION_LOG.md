@@ -25,6 +25,7 @@ Ce registre **ne remplace pas** les sources existantes : il les référence. Une
 | `conditionnelle en cours` | décision de niveau 2 appliquée, critère d'arrêt pas encore lu | session principale |
 | `conditionnelle tenue` | critère d'arrêt tenu **et** ticket clos expert + QC | session principale, à la clôture |
 | `validée par le propriétaire` | décision du propriétaire, **avec sa citation mot pour mot et sa date** ; sans citation, ce statut est interdit | session principale, à la réponse du propriétaire |
+| `à confirmer` | décision historique inscrite à l'amorçage (`agent-fred/03`) sans citation du propriétaire retrouvée dans son ticket ; à valider par le propriétaire avant d'être citée comme validée | session principale |
 | `rejetée` | refusée par le propriétaire, ou critère d'arrêt échoué (avec la mesure) | session principale |
 | `remplacée par DEC-NNN` | une décision plus récente la remplace ; l'ancienne entrée reste, jamais effacée | session principale |
 
@@ -60,7 +61,7 @@ Ce registre **ne remplace pas** les sources existantes : il les référence. Une
 
 ## Décisions
 
-Amorçage des décisions historiques prévu au ticket `.scratch/agent-fred/issues/03-amorcage-du-registre.md`.
+Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agent-fred/issues/03-amorcage-du-registre.md`, 12/12/2026), décisions du propriétaire du 09/12 au 12/12/2026, inscrites après DEC-001 et donc hors de l'ordre des dates ; citations reprises telles qu'elles figurent dans le ticket source, coupures du ticket (« […] ») comprises. Le détail reste dans le ticket.
 
 ### DEC-001 — Distance de la loi de retour sans Teamwork
 
@@ -96,3 +97,341 @@ Amorçage des décisions historiques prévu au ticket `.scratch/agent-fred/issue
   - 12/12/2026, conditionnelle en cours, accord du propriétaire : « GO pour appliquer le contrat et la décision de Fred (ralentissement à 1 m) ».
   - 12/12/2026, rejetée : critère d'arrêt échoué. Le double comptage est levé (Teamwork dans ± 2 % à distance égale), mais la porte A a un rouge (3b, arrêts en possession + 9,0 %) et les km par joueur montent de + 5,8 % (IC95 + 5,0 à + 6,5 %), hors de la garde de ± 5 %. Retour au propriétaire (`L128`, Comments).
   - 12/12/2026, validée par le propriétaire, option (c) : « GO (c), avec les 5 conditions écrites dans le ticket avant commit » ; « Oui, ces 5 » ; les deux échecs deviennent les dettes n° 10 (volume, renvoyé à `L80`) et n° 11 (arrêts en possession, diagnostic `L129` avant la fusion).
+
+### DEC-002 — Modèle physiologique de la fatigue
+
+- **Ticket** : `v2-realisme/L109`
+- **Date** : 09/12/2026
+- **Question** : quel modèle de coût et de récupération pour la réserve d'énergie, avec des charges réalistes ?
+- **Contexte** : prérequis B du `L08a` ; la fatigue précédente (`12e`, `12f`) ne distinguait pas assez sprint, trot et marche.
+- **Décision** : coût quadratique au-dessus de 14,4 km/h, coût des accélérations, récupération seulement en marchant (sous 7,2 km/h) ; trot neutre. Constantes produit au ticket (`FAST_RUN_COST`, `ACCELERATION_COST_M`, `WALK_SPEED_MPS`).
+- **Justification** : un sprint coûte bien plus qu'une course modérée ; la récupération réelle se fait à la marche.
+- **Alternatives** : récupération au trot, refusée par le propriétaire.
+- **Risques** : énergie finale des défenseurs et milieux au-dessus de 0,65, C1 non tenu pour les MDC et latéraux : écarts acceptés, repoussés à `L45`-`L47` et à la calibration.
+- **Garde-fous** : voir ticket (sonde de 12 matchs, critères C1, T1 à T5).
+- **Tests** : voir ticket.
+- **Systèmes concernés** : fatigue (réserve, vitesse de pointe), charge par poste.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 09/12/2026, validée par le propriétaire : « Je valide le modèle physiologique : coût quadratique du sprint, prise en compte des accélérations, et récupération uniquement en marchant (sous 7,2 km/h). Je refuse la récupération au trot […] Le trot doit être neutre » ;
+  - 09/12/2026, écarts acceptés : « J'accepte que l'énergie finale ne soit pas à 0,60-0,65 pour tout le monde […] J'accepte aussi que le critère C1 […] ne soit pas tenu pour les milieux défensifs et les latéraux ».
+
+### DEC-003 — Genou de la fatigue à 0,9
+
+- **Ticket** : `v2-realisme/L109`
+- **Date** : 09/12/2026
+- **Question** : à quelle part de réserve vidée le joueur commence-t-il à perdre de la vitesse de pointe (`FATIGUE_KNEE`) ?
+- **Contexte** : constante produit soumise après la sonde ; l'estimation hors match supposait à tort un genou à 1,0.
+- **Décision** : `FATIGUE_KNEE` 0,8 → 0,9 (perte de vitesse de pointe dès 10 % de réserve vidée).
+- **Justification** : à 0,9, baisse de course rapide en fin de match de − 27 à − 33 % aux attaquants (ordre de grandeur réel, Mohr 2003).
+- **Alternatives** : 0,8 (− 17 à − 23 % aux attaquants) ; 1,0 (− 23 à − 35 % pour tous).
+- **Risques** : C1 et T4 dépassés pour les attaquants et le MOC (réserve A1 de l'expert, reprise à la calibration).
+- **Garde-fous** : voir ticket.
+- **Tests** : sonde de 12 matchs, variantes du genou (`mesures/L109-sonde-*`).
+- **Systèmes concernés** : fatigue (vitesse de pointe).
+- **Niveau** : — (constante produit, choisie par le propriétaire)
+- **Statut** : validée par le propriétaire
+- **Historique** : 09/12/2026, validée par le propriétaire : « Genou 0,9 ».
+
+### DEC-004 — Correctifs du sans-ballon : diagnostic d'abord, puis un correctif par ticket
+
+- **Ticket** : `v2-realisme/L112` (décision citée au `L113`)
+- **Date** : 10/12/2026
+- **Question** : comment enchaîner les correctifs P1 à P4 issus de l'audit du déplacement sans ballon ?
+- **Contexte** : réserves A1 à A3 de l'expert au `L112`, acceptées comme bloquantes.
+- **Décision** : `L112` clos en diagnostic seul ; P1 bloqué jusqu'à la mesure de la cause du clignotement, l'ouverture du `L112b` et des invariants par rôle ; ensuite P1 à P4 l'un après l'autre, un correctif par ticket, mesure avant/après et effets secondaires.
+- **Justification** : isoler la responsabilité de chaque correctif ; ne pas corriger sans cause mesurée.
+- **Alternatives** : —
+- **Risques** : —
+- **Garde-fous** : « Si P1 dégrade couverture/pressing, stop et retour diagnostic. »
+- **Tests** : voir `L112b` et `L113`.
+- **Systèmes concernés** : marquage, pressing, couverture, replacement (P1 à P4 : `L113`, `L116`, `L117`, `L119`).
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 10/12/2026, validée par le propriétaire : « Décision : accepte A1, A2, A3 comme réserves bloquantes. Clôture L112 en diagnostic seulement et commite la sonde L98c + rapport, sans correctif moteur. P1 est bloqué jusqu’à : (A1) mesure exacte de la cause du clignotement de marquage ; (A2) ouverture de L112b avec équipe en possession, double comptage Teamwork et trace complète ; (A3) invariants en m/s hors mouvement du ballon, par rôle. Ensuite P1→P4 séquentiels, une correction par ticket, mesure avant/après et effets secondaires (pressing, couverture, compacité, fatigue, transitions, attaquant). Si P1 dégrade couverture/pressing, stop et retour diagnostic. »
+
+### DEC-005 — Marge du marquage limitée au glissement pendant la passe, sans 0,3 s
+
+- **Ticket** : `v2-realisme/L113`
+- **Date** : 10/12/2026
+- **Question** : comment empêcher le suiveur de lâcher puis reprendre son receveur sans constante de temps ?
+- **Contexte** : première version refusée par le QC (charge en hausse : + 3 à 4 % de haute intensité pour les ailiers, latéraux et MDC).
+- **Décision** : variante étroite, la marge ne s'applique que pendant une passe, quand le centre du rayon de 15 m glisse ; le 0,3 s est supprimé au profit d'un temps existant ou dérivé.
+- **Justification** : pas de constante sans attribut ni repère ; la marge suit la cause (le glissement pendant le vol).
+- **Alternatives** : correction de première version (marge plus large), refusée.
+- **Risques** : texture des seconds ballons (réserve A1 de l'expert, passage 3).
+- **Garde-fous** : « Critères bloquants : charge dans le bruit et pressing/couverture intacts. Si la charge reste au-dessus, arrête et reviens au diagnostic. »
+- **Tests** : 100 matchs, mêmes graines (clignotement, charge, texture, pressing, couverture, compacité, transitions, saccades).
+- **Systèmes concernés** : marquage (`pass_anchor`), charge par poste.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 10/12/2026, validée par le propriétaire : « Décision : je refuse la correction L113 en l’état. Ne lève pas le refus QC par acceptation. Garde L113 ouvert. Implémente la variante étroite : la marge ne s’applique que lorsque le centre du rayon de 15 m glisse pendant une passe, et seulement pendant cette passe. Supprime le 0,3 s : ce n’est pas une constante acceptable ; utilise un temps déjà existant (durée de passe, latence de perception/décision) ou dérive-le, sans nouvelle constante. […] »
+
+### DEC-006 — Teamwork : une seule lecture pour l'écart toléré, retard de ligne proportionnel
+
+- **Ticket** : `v2-realisme/L114`
+- **Date** : 10/12/2026
+- **Question** : comment Teamwork règle-t-il à la fois l'écart toléré à la place et le retard à suivre la ligne ?
+- **Contexte** : réserve A2 du `L112b` (double comptage de Teamwork).
+- **Décision** : une seule lecture de Teamwork (l'écart toléré) ; le retard de ligne est proportionnel à cet écart, converti par le plafond existant `LINE_LAG_MAX_S` (1,5 s).
+- **Justification** : un attribut, un effet (R1) ; pas de seconde constante indépendante.
+- **Alternatives** : B, seuil en mètres sur la hauteur de ligne, sans temps (écartée).
+- **Risques** : le retard s'annule dès la note 79 (écart minimal de 2 m) : effet assumé du modèle (A1).
+- **Garde-fous** : seconde série sur les graines 100 à 199 avant la fusion.
+- **Tests** : voir ticket (test de proportionnalité, bornes 2 m et 9 m).
+- **Systèmes concernés** : `v2engine/bloc.py` (tolérance de Teamwork, `line_lag_s`).
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 10/12/2026, validée par le propriétaire : « Pour A2 : une seule lecture de Teamwork pour l’écart toléré ; le retard à suivre la ligne dérive de ce paramètre, pas de seconde constante indépendante. Mesure avant/après. » ; puis « A : retard proportionnel ».
+  - 10/12/2026, fusion : « GO, fusionne ».
+
+### DEC-007 — Méthode : diagnostic avant correctif systémique, portes avant la calibration
+
+- **Ticket** : `v2-realisme/L115`
+- **Date** : 10/12/2026
+- **Question** : comment éviter les correctifs locaux posés sur des problèmes systémiques ?
+- **Contexte** : échecs des `L108c`, `L111` et `L98c` ; audit des rustines.
+- **Décision** : plan P1 à P4 révisé ; `L105` avant la porte A ; comparateur assaini avant toute porte (`L115a`, DEC-008) ; marge de 0,3 s remplacée sans nouvelle constante (`L117`, DEC-009) ; garde de non-dégradation lue en bande (± 5 %), pas en seuil dur. Règles écrites dans `CLAUDE.md`, section « Méthode ».
+- **Justification** : coût brut estimé à environ 4 %, compensé par la fin des séries de confirmation dues au bruit.
+- **Alternatives** : —
+- **Risques** : rituel sans effet si l'outillage n'est pas livré avant la première porte (avis de l'expert).
+- **Garde-fous** : portes A, B, D (`docs/agents/portes.md`).
+- **Tests** : —
+- **Systèmes concernés** : méthode de tous les tickets moteur V2.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 10/12/2026, validée par le propriétaire : « 1. L105 AVANT la Porte A. […] résous explicitement la dépendance L105 → L70 dans le plan […]. 2. GO pour le plan P1–P4 révisé et pour le diff CLAUDE.md, sous trois conditions : a) Ticket zéro AVANT clôture de L115 : assainir le comparateur […] b) […] la marge 0,3 s lue à 7 endroits […] : remplacer par le principe L113 (marge = glissement pendant le vol) ou par une valeur dérivée d'attribut. Pas de nouvelle constante. Ticket court dédié. […] c) Règle d'or étendue aux distances : […] une garde de non-dégradation se lit en bande (ex. ±5 %), pas en seuil dur. […] »
+
+### DEC-008 — Comparateur assaini avant toute porte
+
+- **Ticket** : `v2-realisme/L115a`
+- **Date** : 10/12/2026
+- **Question** : comment lire une comparaison de séries sans faux « significatifs » ?
+- **Contexte** : condition (a) du GO du `L115` (DEC-007) ; environ 190 faux « significatifs » sur les séries du `L114`.
+- **Décision** : comparateur avec effectif minimal de 10 matchs, contrôle des doublons, Benjamini-Hochberg à 5 % hors des critères déclarés avant la série (`--criteres`, testés seuls à 95 %).
+- **Justification** : « Aucune porte n'a de sens sans comparator fiable. »
+- **Alternatives** : —
+- **Risques** : un vrai effet dilué dans la correction : contrôle positif sur le `L113` (hausse de charge toujours détectée).
+- **Garde-fous** : critères déclarés avant la série.
+- **Tests** : voir ticket (`L115a-comparateur-assaini.md`).
+- **Systèmes concernés** : `scripts/bench_series.py --comparer`.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 10/12/2026, validée par le propriétaire : « Ticket zéro AVANT clôture de L115 : assainir le comparateur (~45 min). Aucune porte n'a de sens sans comparator fiable. Le ticket zéro passe avant la Porte A. »
+
+### DEC-009 — Marge du titulaire : délai de réaction (Anticipation), règle B unifiée
+
+- **Ticket** : `v2-realisme/L117`
+- **Date** : 10/12/2026 (choix), 11/12/2026 (règle retenue)
+- **Question** : par quoi remplacer `HOLD_MARGIN_S` et `CHASER_HOLD_MARGIN_S` (0,3 s, sept lectures) sans nouvelle constante ?
+- **Contexte** : condition (b) du GO du `L115` (DEC-007).
+- **Décision** : règle B, la marge est le délai de réaction du titulaire (Anticipation, 0,4 à 1,0 s), pour toutes les lectures ; plus de constante de temps.
+- **Justification** : on étend un délai existant au lieu d'une marge fixe ; A (principe du `L113`) est inadapté aux porteurs longs et au seuil du central.
+- **Alternatives** : A, principe du `L113` (écartée) ; variante temporelle « variante B » (charge toujours hors bande, écartée).
+- **Risques** : milieux plus engagés, + 2 % de course rapide au total ; MDC et MC au bord de la bande. À relire à la porte A.
+- **Garde-fous** : sonde « le titulaire garde un pressing qu'un autre ferait mieux ».
+- **Tests** : diagnostic par isolement (trois variantes, 100 matchs chacune).
+- **Systèmes concernés** : `v2engine/defense.py` (presseur, couverture, zone, central, compensation), `v2engine/cerveau.py` (chasseur).
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 10/12/2026, choix de la voie : « GO pour B unifié, pas A. Aligné avec l'émergence : aucune constante nouvelle, on étend un délai de réaction déjà existant (Anticipation) au lieu d'une marge fixe de 0,3 s. A est effectivement inadapté aux porteurs longs et au seuil du central. »
+  - 11/12/2026, règle retenue : « GO option 1, accepte la règle B et lance la clôture ».
+
+### DEC-010 — Pas de correctif du changement de porteur (`L118b` non créé)
+
+- **Ticket** : `v2-realisme/L118a`
+- **Date** : 11/12/2026
+- **Question** : le diagnostic de l'engagement des rôles (S1) justifie-t-il un correctif `L118b` ?
+- **Contexte** : découpage du 10/12/2026 : `L118b` créé seulement si le diagnostic le déclenche.
+- **Décision** : `L118b` n'est pas créé ; le `L118a` clôt S1.
+- **Justification** : gain plafonné d'un correctif estimé entre 13,3 et 11,9 changements par minute, conclusion « au-dessus de 12 » non établie.
+- **Alternatives** : créer `L118b` avec un contrat complet.
+- **Risques** : —
+- **Garde-fous** : —
+- **Tests** : sonde du diagnostic.
+- **Systèmes concernés** : engagement des rôles défensifs.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 11/12/2026, validée par le propriétaire : « J'accepte A1, pas de L118b, lance la clôture ».
+
+### DEC-011 — Retour progressif à sa place
+
+- **Ticket** : `v2-realisme/L119`
+- **Date** : 11/12/2026
+- **Question** : comment un joueur revient-il à sa place sans cycle immobile, retour, immobile ?
+- **Contexte** : P4 du plan du `L115` ; le point tenu du `L98` est un point fixe déguisé (DEC-007, b2).
+- **Décision** : le joueur vise toujours sa place, sans bande morte ni point tenu ; allure de retour × min(1, écart / tolérance de Teamwork) ; moment de départ après un événement = délai de réaction (Anticipation), lu une fois. Aucune constante nouvelle.
+- **Justification** : arrêts sans ballon en baisse (− 30 % et − 54 %), sauts de cible effondrés.
+- **Alternatives** : conserver le point tenu (cycle et sauts de 1 m).
+- **Risques** : coulissement non relevé (reporté au `L120`) ; Teamwork + 1,2 km entre 99 et 11 ; hausse des figés réels (DEC-012).
+- **Garde-fous** : smoke test `L119b`, porte A.
+- **Tests** : voir ticket.
+- **Systèmes concernés** : `v2engine/bloc.py` (`replacement`, `return_share`), `v2engine/defense.py`.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : remplacée par DEC-001
+- **Historique** :
+  - 11/12/2026, validée par le propriétaire : « GO pour le modèle, une seule clôture » ;
+  - 11/12/2026, réserves : « J'accepte les deux réserves, lance la clôture » ;
+  - 12/12/2026, remplacée par DEC-001 pour la seule distance d0 de la loi : d0 = `ARRIVAL_M` au lieu de la tolérance de Teamwork (double comptage Teamwork / Work Rate, `L126`) ; le reste du modèle est inchangé.
+
+### DEC-012 — Métrique des joueurs figés et hausse acceptée comme réserve du `L119`
+
+- **Ticket** : `v2-realisme/L119d`
+- **Date** : 11/12/2026
+- **Question** : comment compter les joueurs figés, et que faire de leur hausse due au `L119` ?
+- **Contexte** : smoke test `L119b` rouge (figés + 63 %) ; le `L119c` montre que 80 % des « figés » sont des démarrages normaux (artefact de définition).
+- **Décision** : un joueur n'est figé que s'il reste sous 1 m/s plus de 1 s après le départ de sa place ; la hausse des figés réels (+ 75 % tous postes, DC + 41 %) est acceptée comme réserve nommée du `L119` ; base de la porte A = état après le `L119`.
+- **Justification** : honnêteté de mesure, pas contournement : la correction retire les faux positifs et laisse le rouge visible.
+- **Alternatives** : option C, allure minimale quand la place s'éloigne vite : refusée (constante sans attribut, retouche avant la porte A).
+- **Risques** : central qui traîne à l'écran quand le bloc glisse.
+- **Garde-fous** : dégradation visible à la porte A (couverture, placement des DC) → diagnostic ciblé de la loi, pas de rustine.
+- **Tests** : sonde du bloc, 100 matchs (`L119d-bloc-100.json`).
+- **Systèmes concernés** : `scripts/sonde_bloc.py` ; porte A, ligne des figés.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 11/12/2026, validée par le propriétaire : « GO pour la métrique (1) et GO pour l'option B (2), avec quatre conditions » ; réserve nommée : « + 78 % de figés réels sur DC, causés par la loi proportionnelle L119, acceptés comme prix des gains validés ».
+
+### DEC-013 — Recadrage du `L105` : pas de nouveau mécanisme de bascule
+
+- **Ticket** : `v2-realisme/L105`
+- **Date** : 11/12/2026
+- **Question** : faut-il un signal commun de bascule à la perte du ballon ?
+- **Contexte** : le ticket supposait qu'il n'existait pas ; le code et la mesure montrent qu'il existe déjà (situation de l'équipe, délai de réaction selon Anticipation).
+- **Décision** : le `L105` devient correction de la décision d'urgence (A1 du `L119`) et de la mesure de la bascule ; aucun nouveau mécanisme. Les cinq écarts significatifs du `L105` sont une réserve de la porte A, lus un par un, pas « dans le bruit ».
+- **Justification** : prémisse fausse ; la dispersion vient de joueurs qui ne doivent pas revenir (marquage, pressing, couverture) et du demi-tour.
+- **Alternatives** : bascule homogène (prémisse fausse).
+- **Risques** : gardien + 9 % de face-à-face, le plus suspect.
+- **Garde-fous** : cinq écarts rejoués sur les graines 100 à 199 à la porte A (`L121`) ; si confirmé, diagnostic ciblé, pas de rustine.
+- **Tests** : test de scène du `L105` ; limite du départ arrêté (`L127`).
+- **Systèmes concernés** : `v2engine/defense.py` (`retreat_urgent`) ; porte A.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 11/12/2026, contrat : « GO sur le contrat, mais avec un constat honnête à acter » ;
+  - 11/12/2026, réserves : « J'accepte A1 et A2, avec trois précisions à écrire dans le ticket. » ; A1 « accepté comme réserve porte A, pas comme « dans le bruit » » ; « Gardien +9 % face-à-face : c'est le plus suspect — un changement de décision de repli ne devrait pas toucher le gardien. À traiter en priorité à la porte A, et si confirmé → diagnostic ciblé, pas patch. »
+
+### DEC-014 — Hauteur de ligne continue : correctif retiré, sujet renvoyé à la porte A
+
+- **Ticket** : `v2-realisme/L120`
+- **Date** : 11/12/2026
+- **Question** : clore le `L120` avec la v1 (lecture continue) ou la v2 (lecture au départ du ballon) ?
+- **Contexte** : modèle validé : pression lue sur le receveur, une fois au départ du ballon (« GO pour le modèle receveur et ces critères »).
+- **Décision** : ni v1 ni v2 ; `L120` clos sans correction (sonde et diagnostic), correctif retiré de `v2engine/bloc.py`.
+- **Justification** : la v1 s'écarte du modèle validé et échoue sur deux critères ; la v2 manque le critère principal (− 16 % au lieu de − 30 % de sauts francs) et fait monter occasions et face-à-face.
+- **Alternatives** : acter les échecs comme réserves, refusé.
+- **Risques** : sauts de ligne restent une dette connue (porte A, non-régression).
+- **Garde-fous** : —
+- **Tests** : voir ticket.
+- **Systèmes concernés** : `v2engine/bloc.py` (hauteur de ligne).
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 11/12/2026, validée par le propriétaire : « NO GO pour clôturer avec la v1. Ce n'est pas une réserve, c'est un écart au modèle validé (lecture continue au lieu d'une lecture au départ) et elle échoue sur deux critères (retournements +4 %, compacité +0,10 m significatif). On ne les acte pas comme réserves. La v2 respecte le modèle mais manque le critère principal (−16 % au lieu de −30 %) et fait monter les occasions (+6,5 %) et les face-à-face (+7,7 %). Inacceptable. » ; puis « GO pour l'option 2 (L120 clos sans correction, sonde + diagnostic). »
+
+### DEC-015 — Contrat de la porte A : deux corrections bloquantes
+
+- **Ticket** : `v2-realisme/L121a`
+- **Date** : 11/12/2026
+- **Question** : contre quelle base lire la charge des MDC et MC, et comment lire les buts sur second ballon ?
+- **Contexte** : contrat de la porte A, validé après deux corrections du propriétaire ; découpage du `L121` accepté (« Découpage L121a / L121b : accepté »).
+- **Décision** : charge MDC et MC lue contre la base d'après le `L117` (`L117-apres-100.json`) ; buts sur second ballon en seuil absolu (hausse d'au moins 0,05 par match et significative après Holm).
+- **Justification** : la hausse des milieux est déjà acceptée au `L117` (DEC-009) ; une bande de 5 % sur 0,13 but par match ferait 0,0065, trop fin.
+- **Alternatives** : —
+- **Risques** : —
+- **Garde-fous** : —
+- **Tests** : `tests/test_porte.py` (bande et seuil absolu).
+- **Systèmes concernés** : `docs/agents/portes.md`, `scripts/porte.py`.
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : à confirmer
+- **Historique** : 12/12/2026, à confirmer : le ticket décrit les deux corrections sans les mots du propriétaire ; seul le découpage est cité.
+
+### DEC-016 — Porte A verte, tickets des défauts restants avant la fusion
+
+- **Ticket** : `v2-realisme/L121b`
+- **Date** : 12/12/2026
+- **Question** : le thème A peut-il fusionner dans `main`, et que faire des défauts restants ?
+- **Contexte** : porte A jouée (100 matchs, graines 0 à 99, PC).
+- **Décision** : porte A verte, thème A fusionné ; avant la fusion, tickets `L125` (coulissement), `L126` (Teamwork contre Work Rate) et `L127` (départ arrêté) créés ; tableau des dettes dans `docs/agents/portes.md` ; charge des DC acceptée comme dette n° 5.
+- **Justification** : un défaut connu a un ticket et une ligne au tableau des dettes (règle 6).
+- **Alternatives** : regrouper les lignes 4 et 5, refusé (« deux postes, deux causes »).
+- **Risques** : dettes ouvertes à relire aux portes suivantes.
+- **Garde-fous** : tableau des dettes.
+- **Tests** : porte A (`scripts/porte.py`).
+- **Systèmes concernés** : thème A (bloc, replacement, défense).
+- **Niveau** : — (décision du propriétaire, avant Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 12/12/2026, validée par le propriétaire : « porte A verte, L121b validé, thème A prêt à fusionner dans main. Avant fusion, créer les tickets des défauts restants et les inscrire au tableau de bord permanent (règle 6). » ; « Je te confirme de créer les tickets L125, L126, L127 avant fusion, puis fusionner le thème A. Pas l'inverse. »
+
+### DEC-017 — Réserve A3 du `L128` reformulée, outillage de la ligne 4 à part
+
+- **Ticket** : `v2-realisme/L129`
+- **Date** : 12/12/2026
+- **Question** : que faire de la réserve A3 du `L128` (ligne 4 de la porte lue sur l'étiquette « tenir sa place ») et de son outillage ?
+- **Contexte** : rouge de la ligne 3b au `L128` (dette n° 11) ; délégation étendue au `L128` sans accord (retour à la soumission une par une).
+- **Décision** : A3 reformulée (dette n° 12 de `docs/agents/portes.md`) ; outillage de la ligne 4 dans un ticket séparé (`L130`) ; `L129` en mesure seule ; règle de délégation inscrite dans `CLAUDE.md`.
+- **Justification** : un ticket, un objet ; ne pas mêler mesure et outillage.
+- **Alternatives** : A3 telle que formulée, refusée.
+- **Risques** : —
+- **Garde-fous** : —
+- **Tests** : trois mesures du `L129` (distance, durée, enchaînements).
+- **Systèmes concernés** : porte A, lignes 3b et 4 ; `CLAUDE.md` (délégations).
+- **Niveau** : — (décision du propriétaire)
+- **Statut** : validée par le propriétaire
+- **Historique** : 12/12/2026, validée par le propriétaire : « NO GO sur A3 telle qu'elle est formulée — mais elle ne disparaît pas, elle est reformulée » ; « Décision outillage ligne 4 : ticket séparé, pas dans L129 » ; « GO pour L129 avec les 3 mesures annoncées (distance <1 m vs au-delà, durée, enchaînements), estimation 1 h 50 + 30 min, mesure seule, pas de code moteur ».
+
+### DEC-018 — Arrêts en possession : viser la vitesse de glissement de la place, mesurée d'abord
+
+- **Ticket** : `v2-realisme/L131` (option issue du `L129`)
+- **Date** : 12/12/2026
+- **Question** : comment supprimer les vrais arrêts près de la place en possession (dette n° 11) ?
+- **Contexte** : le `L129` montre de vrais arrêts près de la place, pas un artefact d'étiquette ; garde de l'expert : la place saute à chaque passe.
+- **Décision** : option (a), viser la vitesse de glissement de la place, comme pour le marquage et la couverture ; avant le code, mesurer la glissade de la place et contrôler à l'écran les à-coups.
+- **Justification** : même principe que le marquage et la couverture (DEC-005).
+- **Alternatives** : (b), dette bornée, acceptable seulement si les à-coups ne se voient pas.
+- **Risques** : à-coups de direction si la vitesse brute de la place est visée (sauts de plusieurs mètres, demi-tours).
+- **Garde-fous** : contrôle visuel ; seuils des demi-tours figés au `L132a` (DEC-019).
+- **Tests** : relevé de 10 matchs (`L131`), contrôle visuel du match 0.
+- **Systèmes concernés** : `v2engine/bloc.py` (place en possession) ; porte A, ligne 3b.
+- **Niveau** : — (décision du propriétaire)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 12/12/2026, validée par le propriétaire : « a) est la bonne direction : viser la vitesse de glissement de la place, comme le moteur le fait déjà pour le marquage et la couverture » ; « Mais la garde de l'expert est réelle et doit passer avant le code : la place saute à chaque passe » ; « 2. Contrôle visuel sur un milieu en possession installée : les à-coups se voient-ils ? Si oui → (a) prioritaire. Si non → (b) redevient acceptable comme dette bornée. »
+  - 12/12/2026, à-coups visibles au contrôle visuel (`L131`) : (a) prioritaire, selon la règle du propriétaire.
+
+### DEC-019 — Étape 0 du `L132` : rattacher les sauts de place, sans code ni lissage
+
+- **Ticket** : `v2-realisme/L132a`
+- **Date** : 12/12/2026
+- **Question** : avant de viser la glissade de la place, d'où viennent ses sauts et quelle référence de demi-tours fixer ?
+- **Contexte** : contrat du `L132` (option (a), DEC-018), non validé ; place qui saute à chaque passe (`L131`).
+- **Décision** : étape 0 seule, aucun code moteur, aucun lissage ; chaque saut de place rattaché à un terme de `Bloc.reference` ; référence des demi-tours sur 100 matchs (graines 0 à 99) ; métriques et seuils commités avant tout code. Résultat : 72 % des sauts viennent du placement de construction ; demi-tours 4,84 par minute.
+- **Justification** : savoir si le saut est un défaut ou une variation légitime avant de choisir un lissage.
+- **Alternatives** : lisser la vitesse visée dès le `L132`, sans mesure.
+- **Risques** : la référence ne vaut que pour le moteur du `L128` (réserve A1).
+- **Garde-fous** : si la construction est corrigée avant (a), série « avant » rejouée et seuils refigés selon la même règle (− 10 % pour l'effet, + 5 % pour la garde).
+- **Tests** : sondes du `L129`, 100 matchs.
+- **Systèmes concernés** : `Bloc.reference` (ligne perçue, placement de construction, largeur tenue, situation perçue).
+- **Niveau** : — (décision du propriétaire)
+- **Statut** : validée par le propriétaire
+- **Historique** : 12/12/2026, validée par le propriétaire : « Exécute uniquement l'étape 0 du L132 : aucun code moteur, aucun lissage. Rattache chaque saut de place en possession à un terme de Bloc.reference (ligne perçue, placement de construction, largeur tenue, situation perçue). Livre : terme → saut observé → défaut ou variation légitime. Mesure la baseline demi-tours joueur sur 100 matchs graines 0–99, mêmes graines que la série avant. Commit métriques et seuil avant tout code. STOP ensuite. » ; réserve : « J'accepte A1 ».
+
+### DEC-020 — Fred : trois premières décisions de niveau 2 soumises avant application
+
+- **Ticket** : `agent-fred/02`
+- **Date** : 12/12/2026
+- **Question** : Fred peut-il appliquer seul ses décisions de niveau 2 dès son entrée en service ?
+- **Contexte** : évaluation à l'aveugle (12 cas, 9 concordants) sans aucun cas de niveau 2 ; réserve A2 de l'expert.
+- **Décision** : les trois premières décisions de niveau 2 de Fred sont soumises au propriétaire avant application, puis la restriction est réévaluée. Écrit dans `CLAUDE.md`.
+- **Justification** : le niveau 2 n'a pas été éprouvé à l'évaluation.
+- **Alternatives** : niveau 2 autonome dès l'entrée en service.
+- **Risques** : tendance de Fred à réfuter un double comptage par la lettre de R1 (vigilance W4, non résolue).
+- **Garde-fous** : décisions de Fred listées au ticket et au rapport de fin de ticket ; l'expert les examine.
+- **Tests** : évaluation `.scratch/agent-fred/evaluation/rapport.md`.
+- **Systèmes concernés** : `.claude/agents/fred.md`, `CLAUDE.md`, ce registre.
+- **Niveau** : — (décision du propriétaire)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 12/12/2026, validée par le propriétaire : « les trois premières décisions de niveau 2 doivent m'être soumises avant application » ;
+  - 12/12/2026, première décision soumise : DEC-001 (`L128`) ; restent deux.
