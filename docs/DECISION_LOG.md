@@ -60,4 +60,39 @@ Ce registre **ne remplace pas** les sources existantes : il les référence. Une
 
 ## Décisions
 
-Aucune entrée pour l'instant. Amorçage prévu au ticket `.scratch/agent-fred/issues/03-amorcage-du-registre.md`.
+Amorçage des décisions historiques prévu au ticket `.scratch/agent-fred/issues/03-amorcage-du-registre.md`.
+
+### DEC-001 — Distance de la loi de retour sans Teamwork
+
+- **Ticket** : `v2-realisme/L128`
+- **Date** : 12/12/2026
+- **Question** : sans Teamwork, quelle grandeur existante fixe la distance d0 de la loi de retour, part = min(1, écart / d0) ?
+- **Contexte** : le `L126` a confirmé un double comptage Teamwork / Work Rate sur l'allure de retour à sa place (à distance égale, Teamwork + 42 à + 363 % sous 9 m, Work Rate + 36 à + 56 %). Option 3 choisie par le propriétaire le 12/12/2026 : « GO pour L128, option 3 — mais contrat écrit avant code ». Elle modifie la loi du `L119` (validée par le propriétaire le 11/12/2026). Le `line_lag_s` (`L114`) reste inchangé.
+- **Décision** : d0 = `ARRIVAL_M` (1 m, `bloc.py`) pour la garde, tenir sa place et le replacement. `return_time_s` devient (d − ARRIVAL_M) / v. L'étiquette `holds_place` reste inchangée, pour la continuité de la ligne 3b de la porte. Les sondes sont alignées sur `bloc.return_share`.
+- **Justification** : les grandeurs existantes sans attribut donnent toutes environ 1 m. Le décrochage passe à la montée en vitesse (Acceleration, environ 1,2 s), plus le double filtre. Près de la place, l'allure ne dépend plus que de Work Rate. La loi n'a pas de seuil, donc pas de cycle arrêt-départ (`L98c`).
+- **Alternatives** :
+  - sans part, la loi d'arrivée seule : Agility règlerait l'approche (R3) ;
+  - distance de freinage : Work Rate inversé près de la place, Agility lue deux fois ;
+  - Positioning ou Anticipation : nouvel effet d'attribut (R1) ;
+  - distance fixe de 4 à 5 m : constante produit, gardée en repli.
+- **Risques** : distance et trot en hausse, estimés à + 4 à + 7 % par joueur (non mesuré), peut-être hors de la garde de ± 5 %. Allers-retours en 2 s en hausse.
+- **Garde-fous** :
+  - décomposition du `L126` rejouée : Teamwork dans ± 5 % dans chaque tranche, Work Rate positif, IC95 par match ;
+  - porte A sans rouge contre `d35176f` ;
+  - km et course intense dans ± 5 %.
+  - Échec d'un garde-fou : arrêt, retour au propriétaire (distance fixe ou option 1).
+- **Tests** :
+  - unitaires : part indépendante de Teamwork, `return_time_s`, sens de Work Rate ;
+  - scène : place qui glisse ;
+  - séries : profils Teamwork et Work Rate (100 matchs chacun) ; série de porte avant/après (100 matchs).
+- **Systèmes concernés** :
+  - `v2engine/bloc.py`, `v2engine/defense.py` (`retreat_urgent`, par `return_time_s`) ;
+  - sondes `sonde_bloc`, `sonde_figes` ;
+  - porte A, lignes 2, 3a, 3b, 5, 6, 7, 8 et charge.
+- **Niveau** : 2 (Fred) ; confiance moyenne (faible sur la garde de distance)
+- **Statut** : validée par le propriétaire (avec réserves : dettes n° 10 et 11 de `docs/agents/portes.md`)
+- **Historique** :
+  - 12/12/2026, proposée au propriétaire avant application (restriction transitoire, première décision de niveau 2) ;
+  - 12/12/2026, conditionnelle en cours, accord du propriétaire : « GO pour appliquer le contrat et la décision de Fred (ralentissement à 1 m) ».
+  - 12/12/2026, rejetée : critère d'arrêt échoué. Le double comptage est levé (Teamwork dans ± 2 % à distance égale), mais la porte A a un rouge (3b, arrêts en possession + 9,0 %) et les km par joueur montent de + 5,8 % (IC95 + 5,0 à + 6,5 %), hors de la garde de ± 5 %. Retour au propriétaire (`L128`, Comments).
+  - 12/12/2026, validée par le propriétaire, option (c) : « GO (c), avec les 5 conditions écrites dans le ticket avant commit » ; « Oui, ces 5 » ; les deux échecs deviennent les dettes n° 10 (volume, renvoyé à `L80`) et n° 11 (arrêts en possession, diagnostic `L129` avant la fusion).

@@ -143,7 +143,7 @@ def test_a_read_lane_is_closed_without_ball_only() -> None:
     assert bloc.replacement(me, ball.position, TRANSITION_DEFENSIVE, 0.0) != bloc.lanes["M"]  # il revient d'abord
     me.position = Vec2(40.0, 34.5)  # arrivé sur la ligne : il la tient (L119 : il la vise toujours, allure selon l'écart)
     assert bloc.replacement(me, ball.position, DEFENSE_PLACEE, 0.0) == bloc.lanes["M"]
-    assert holds_place(me, bloc.lanes["M"]) and return_share(me, bloc.lanes["M"]) < 0.5
+    assert holds_place(me, bloc.lanes["M"]) and return_share(me, bloc.lanes["M"]) <= 0.5  # à 0,5 m (L128 : sur 1 m)
 
 
 def test_lane_reads_are_kept_for_a_holder_and_forgotten_when_it_changes() -> None:

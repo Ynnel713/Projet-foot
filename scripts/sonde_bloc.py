@@ -45,7 +45,7 @@ from scripts.graines_validation import check_series
 from scripts.mesure_conduite_surface import _print
 from scripts.mesure_valeur_conduites import AUDIT_SEED, fingerprint
 from v2engine import bloc as bloc_module
-from v2engine.bloc import teamwork_tolerance_m
+from v2engine.bloc import return_share
 from v2engine import match
 from v2engine.cerveau import _OFFENSIVE_ROLES, REPLACEMENT, REPLI
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
@@ -208,7 +208,7 @@ class Probe:
                     loss["rôle défensif"][p.name] = round(dt, 1)
                     if role in (REPLACEMENT, REPLI):  # son premier rôle défensif est de revenir (L105)
                         loss["revient"][p.name] = round(dt, 1)
-                        if p.position.distance_to(self.target.get(p.name, p.position)) > teamwork_tolerance_m(p):
+                        if return_share(p, self.target.get(p.name, p.position)) >= 1.0:  # loi du moteur (L128)
                             loss["loin de sa cible"].add(p.name)  # pleine allure demandée
                 if p.name in loss["loin de sa cible"] and p.name not in loss["pas vers sa cible"]:
                     to = self.target.get(p.name, p.position) - p.position
