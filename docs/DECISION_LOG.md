@@ -344,8 +344,10 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Tests** : `tests/test_porte.py` (bande et seuil absolu).
 - **Systèmes concernés** : `docs/agents/portes.md`, `scripts/porte.py`.
 - **Niveau** : — (décision du propriétaire, avant Fred)
-- **Statut** : à confirmer
-- **Historique** : 12/12/2026, à confirmer : le ticket décrit les deux corrections sans les mots du propriétaire ; seul le découpage est cité.
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 12/12/2026, à confirmer : le ticket décrit les deux corrections sans les mots du propriétaire ; seul le découpage est cité ;
+  - 12/12/2026, validée par le propriétaire, à la clôture du chantier `agent-fred` : « Je confirme DEC-015 ».
 
 ### DEC-016 — Porte A verte, tickets des défauts restants avant la fusion
 
@@ -435,3 +437,4 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 12/12/2026, validée par le propriétaire : « les trois premières décisions de niveau 2 doivent m'être soumises avant application » ;
   - 12/12/2026, première décision soumise : DEC-001 (`L128`) ; restent deux.
+  - 12/12/2026, clôture du chantier `agent-fred`, choix du propriétaire : « Clore, essai continu ». La restriction reste en vigueur (`CLAUDE.md`) ; le compte des décisions de niveau 2 soumises se tient ici (1 sur 3) ; la réévaluation se fait dans le ticket qui produit la troisième.

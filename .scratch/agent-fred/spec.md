@@ -32,3 +32,10 @@ Priorité : la qualité des décisions, pas le taux d'automatisation (« je pré
 - `03` : amorçage du registre (15 à 20 décisions récentes) (F7).
 
 Fred n'est **opérationnel** qu'après le `02` (seuils d'acceptation du `02` atteints) ; avant, il n'est pas appelé en ticket réel.
+
+## Clôture du chantier (12/12/2026)
+
+Chantier **clos** le 12/12/2026 : tickets `01`, `02` et `03` livrés, validés expert + QC, fusionnés dans `main` (`454b01e` pour le `03`). Choix du propriétaire : « Clore, essai continu ». Ce qui reste n'est plus un ticket du chantier, mais une règle suivie dans les tickets du moteur :
+- restriction transitoire du niveau 2 (`CLAUDE.md`) : une décision soumise sur trois (DEC-001, `L128`) ; le compte se tient dans `docs/DECISION_LOG.md` (DEC-020) et la réévaluation se fait dans le ticket qui produit la troisième ;
+- point de vigilance W4 (double comptage réfuté par la lettre de R1) : consigne de relecture de `CLAUDE.md`, sans ticket ;
+- registre : DEC-001 à DEC-020, plus aucune « à confirmer » (DEC-015 confirmée le 12/12/2026 : « Je confirme DEC-015 ») ; DEC-001 validée avec réserves (dettes n° 10 et 11), DEC-011 remplacée par DEC-001 pour la distance d0, les autres validées par le propriétaire.
