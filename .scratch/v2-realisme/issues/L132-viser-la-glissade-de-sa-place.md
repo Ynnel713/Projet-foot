@@ -1,8 +1,8 @@
 # L132: Viser la glissade de sa place (option (a) du `L129`) : contrat
 
-**Status:** contrat proposé (12/12/2026), en attente de validation du propriétaire. **Aucun code avant son GO.**
+**Status:** contrat validé par le propriétaire (12/12/2026), réserve A1 incluse ; **exécution bloquée** jusqu'à : `L133` (correction du placement de construction) livré → rejeu de la série « avant » sur ce moteur (graines 0 à 99) → seuils refigés selon la règle A1 → code de (a).
 
-**Origine :** `L129` (arrêts de la ligne 3b, à moins de 1 m de sa place) ; `L131` (régime de la glissade mixte ; à l'écran, 6 arrêts avec demi-tour en 20 s). Décision du propriétaire du 12/12/2026 : option (a), garde de l'expert d'abord. **Classification : systémique** (loi de retour, trois rôles). Fusion après la porte de son thème. La fusion du `L128` reste une décision séparée.
+**Origine :** `L129` (arrêts de la ligne 3b, à moins de 1 m de sa place) ; `L131` (régime de la glissade mixte ; à l'écran, 6 arrêts avec demi-tour en 20 s). Décision du propriétaire du 12/12/2026 : option (a), garde de l'expert d'abord. **Classification : systémique** (loi de retour, trois rôles). Fusion après la porte de son thème. Le `L128` est fusionné dans `main` (12/12/2026, `a8f0f34`).
 
 ## 1. Hypothèse causale
 
@@ -74,3 +74,4 @@
 ## Comments
 
 - 12/12/2026, l'étape 0 est exécutée et clôturée à part, au sous-ticket `L132a` (choix du propriétaire : « Sous-ticket L132a »). Les seuils des demi-tours (sections 3 et 7) y sont mesurés et figés. Contrat toujours en attente de validation, aucun code.
+- 12/12/2026, **décision du propriétaire** : « GO validation du contrat (a), A1 incluse. Mais exécution de (a) bloquée jusqu'à : correction construction → rejeu de la série « avant » sur le nouveau moteur (graines 0–99) → refige des seuils selon la règle A1 (−10 % effet, +5 % garde) → puis code de (a). » ; « Ordre : fusion L128 → ticket correction construction → rejeu/refige A1 → (a). » Ticket de la correction : `L133`.

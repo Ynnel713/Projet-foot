@@ -438,3 +438,99 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 12/12/2026, validée par le propriétaire : « les trois premières décisions de niveau 2 doivent m'être soumises avant application » ;
   - 12/12/2026, première décision soumise : DEC-001 (`L128`) ; restent deux.
   - 12/12/2026, clôture du chantier `agent-fred`, choix du propriétaire : « Clore, essai continu ». La restriction reste en vigueur (`CLAUDE.md`) ; le compte des décisions de niveau 2 soumises se tient ici (1 sur 3) ; la réévaluation se fait dans le ticket qui produit la troisième.
+  - 12/12/2026, deuxième décision soumise : DEC-023 (`L133`) ; reste une.
+
+### DEC-021 — Durée de bascule du placement de construction (C1)
+
+- **Ticket** : `v2-realisme/L133`
+- **Date** : 12/12/2026
+- **Question** : en combien de secondes la part du placement de construction appliquée à la place d'une équipe passe-t-elle de 0 à 1, ou de 1 à 0 ?
+- **Contexte** : `L132a` : 72 % des sauts de place en possession viennent de l'application en tout ou rien du placement de construction (ticket 25b). Contrat du `L133` validé le 12/12/2026, constante soumise à part.
+- **Décision** : C1 = 3 s, même vitesse pour la part et pour l'écartement, sans attribut (forme collective).
+- **Justification** : 11,7 m (latéral, style médian) / 4,0 m/s (plafond de l'allure de possession, `_HOLD_INTENSITY`, `defense.py:166`) = 2,9 s ; borne basse du critère de saut (1 m en 0,1 s) : 1,75 s au style maximal (17,5 m).
+- **Alternatives** : 2 s (place plus rapide qu'un trot, sauts résiduels pour les styles marqués) ; 4 s (forme de relance rarement complète, traîne après le départ du ballon ; repli si la porte rejette 3 s).
+- **Risques** : ligne 3b (une place plus lente favorise les arrivées, donc les arrêts) ; bande des indicateurs de relance (ouverture retardée) ; demi-tours de la place sur les clignotements courts.
+- **Garde-fous** : critères d'arrêt de la section 7 du contrat du `L133`.
+- **Tests** : continuité de la place à la bascule ; clignotement de 0,5 s ; écartement qui glisse ; sonde du `L132a`, porte A, `bench_series` (100 matchs).
+- **Systèmes concernés** : `v2engine/bloc.py` (`_update_build_up`, `reference`) ; porte A ; indicateurs de relance.
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 12/12/2026, proposée par Fred (constante produit) ;
+  - 12/12/2026, validée par le propriétaire : « 3 s (Recommandé) ».
+
+### DEC-022 — Côté de l'écart de construction lu sur la place de départ
+
+- **Ticket** : `v2-realisme/L133`
+- **Date** : 12/12/2026
+- **Question** : comment supprimer les sauts du seuil de l'axe (`_ON_AXIS_M`) du placement de construction ?
+- **Contexte** : 4 % des sauts (`L132a`), 81 % ballon en vol ; le côté de l'écart est lu sur la place du moment, qui suit le ballon (`bloc.py:506`, `BLOCK_SHIFT` 0,3 en largeur). Le contrat prévoyait une rampe sur 1 m. Modifie la section 2.2 du contrat du `L133`.
+- **Décision** : côté de l'écart lu sur la place de départ (`home_target`), comme `_role_place` (`bloc.py:448-449`) ; seuil de 1 m conservé sur cette grandeur fixe ; pas de nouvelle constante.
+- **Justification** : à la relance, un joueur s'écarte de son côté, quel que soit le côté du ballon. La rampe laisse le changement de côté et des sauts de 2 à 4 m (la place y bouge jusqu'à 13 fois plus vite que la place du moment) ; C1 n'agit pas ballon en vol.
+- **Alternatives** : rampe sur 1 m (insuffisante) ; statu quo (environ 55 sauts par match, au-delà du critère de 50) ; rampe plus large (nouvelle constante, changement de côté non supprimé).
+- **Risques** : quelques centraux s'écartent autrement quand le bloc a glissé (changement de comportement, plus réaliste, rapporté dans la série).
+- **Garde-fous** : 0 changement de côté d'écartement par joueur et par match ; critères de la section 7 du contrat.
+- **Tests** : central gauche dont la place du moment passe à droite : écart toujours à gauche ; joueur parti sur l'axe : aucun écart ; place continue quand le ballon traverse l'axe en vol.
+- **Systèmes concernés** : `v2engine/bloc.py` (`_build_up_place`).
+- **Niveau** : 3 (Fred) ; confiance élevée sur l'insuffisance de la rampe, moyenne sur l'absence d'effet de bord
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 12/12/2026, proposée par Fred ;
+  - 12/12/2026, validée par le propriétaire : « C : côté de départ (Recommandé) ».
+
+### DEC-023 — Vitesse de l'écartement effectif du placement de construction
+
+- **Ticket** : `v2-realisme/L133`
+- **Date** : 12/12/2026
+- **Question** : à quelle vitesse l'écartement effectif de la construction glisse-t-il vers celui de la phase quand le pressing change ?
+- **Contexte** : DEC-021, « même vitesse pour la part et pour l'écartement » ; la première version du code faisait glisser l'écartement sur sa plage entière en 3 s (0,5/3 par seconde), deux fois moins vite que la part.
+- **Décision** : 1/3 par seconde en valeur brute, comme la part : la place bouge au plus de `wide`/3 m/s, que le changement vienne de la part ou de l'écartement ; pas de nouvelle constante.
+- **Justification** : la part et l'écartement multiplient le même écart vers la touche ; le fondement de C1 est une vitesse de déplacement (11,7 m / 3 s).
+- **Alternatives** : plage entière en 3 s (seconde vitesse, non choisie).
+- **Risques** : ouverture plus rapide sous pressing changeant (bande des indicateurs de relance).
+- **Garde-fous** : critères d'arrêt de la section 7 du contrat du `L133` ; clignotement de 0,5 s ≤ 17 % du décalage.
+- **Tests** : écartement de 1 à 0,75 en 0,75 s puis à 0,5 en 1,5 s ; deux mises à jour au même instant n'avancent rien.
+- **Systèmes concernés** : `v2engine/bloc.py` (`Bloc._ramp_build_up`).
+- **Niveau** : 2 (Fred) ; confiance moyenne
+- **Statut** : conditionnelle tenue
+- **Historique** :
+  - 12/12/2026, proposée par Fred, soumise au propriétaire avant application (restriction transitoire, deuxième décision de niveau 2) ;
+  - 12/12/2026, conditionnelle en cours, accord du propriétaire : « Même vitesse (Recommandé) ».
+  - 12/12/2026, conditionnelle tenue : aucun critère d'arrêt de la section 7 du `L133` déclenché (100 matchs, PC : porte A 25 vertes, 0 alerte ; 29 critères déclarés du banc sans écart significatif) ; ouverture des latéraux inchangée en moyenne (largeur avec ballon + 0,007 m).
+
+### DEC-024 — Sonde de l'étape 0 corrigée pour le placement de construction progressif
+
+- **Ticket** : `v2-realisme/L133`
+- **Date** : 12/12/2026
+- **Question** : comment mesurer honnêtement les sauts dus à la construction quand `reference` lit `build_up_share` et `build_up_spread` au lieu de `build_up` ?
+- **Contexte** : la sonde `L132-etape0.py` ne remettait que `build_up` à sa valeur du pas précédent : part « construction » nulle par construction de la sonde (premier relevé « après » : 0).
+- **Décision** : copie corrigée `mesures/L133-etape0.py` (l'originale reste celle du `L132a`) : les trois états copiés et rétablis ensemble, état absent sauté (ancien moteur) ; seuil de l'axe pour « phase ou part » ; critère principal inchangé ; lectures (a) (sauts qui disparaissent sans le changement de construction) et (b) (somme des parts) déclarées avant le relevé.
+- **Justification** : mesurer ce que le moteur lit.
+- **Alternatives** : redéfinir le critère par la lecture (a) (rejetée : changement de contrat après résultat) ; rejouer d'office la série « avant » (rejetée : égalité vérifiée).
+- **Risques** : construction encore responsable de sauts sous un autre terme (lecture (a)).
+- **Garde-fous** : lecture (a) au-dessus de 50 par match alors que le critère tient : question au propriétaire (posée, DEC-025).
+- **Tests** : ancien moteur (`ca119f0`), graines 0 et 1, PC : mêmes empreintes, mêmes 1 371 et 1 638 sauts, même attribution que le relevé du `L132a`.
+- **Systèmes concernés** : `.scratch/v2-realisme/mesures/L133-etape0.py` (aucun code moteur).
+- **Niveau** : 1 (Fred) ; confiance élevée
+- **Statut** : autorisée (N1)
+- **Historique** :
+  - 12/12/2026, proposée par Fred, appliquée ; correction de la session principale sur l'avis : le facteur de style va jusqu'à 1,5 (`bloc.py:430-439`), pas 1.
+
+### DEC-025 — Lecture du résultat du `L133` : lecture (a), règle de la ligne perçue, demi-tours
+
+- **Ticket** : `v2-realisme/L133`
+- **Date** : 12/12/2026
+- **Question** : accepter le résultat avec la lecture (a) à 56,7 sauts par match (limite déclarée 50), la hausse de la ligne perçue couverte à 142 % (règle déclarée ± 5 %) et des demi-tours de sa place à − 5,4 % au lieu de − 10 % ?
+- **Contexte** : critère principal tenu (0,92 saut de construction par match, avant 997) ; sauts 0,87 par minute de rôle (cible 0,95) ; porte A verte ; banc sans écart significatif. Lecture (a) dominée par la ligne perçue (5 566 sur 5 667), pas médian 1,07 m.
+- **Décision** : accepter tel quel, C1 = 3 s gardé ; la lecture (a) est la glissade choisie (environ 0,4 m par pas) qui fait franchir 1 m à des pas de ligne perçue proches du seuil ; règle des ± 5 % remplacée par la comparaison des sauts de ligne perçue purs (part de la ligne seule de 1 m ou plus) : 20 468 → 19 203 (− 6 %), hausse expliquée par les sauts mixtes ; demi-tours : effet partiel, objectif reporté à l'option (a) du `L132`.
+- **Justification** : la cause des sauts restants est la ligne perçue, cible de l'option (a) ; C1 = 4 s ne corrigerait qu'une partie et retarderait la sortie de la construction.
+- **Alternatives** : C1 = 4 s (rejetée) ; arrêt du ticket (rejeté : aucun critère d'arrêt déclenché).
+- **Risques** : règle corrigée après le résultat (acceptée par le propriétaire).
+- **Garde-fous** : relire la lecture (a) dans la série « après » de l'option (a) du `L132` : si elle reste au-dessus de 50 alors que les sauts de ligne perçue baissent, C1 revient au propriétaire.
+- **Tests** : aucun nouveau.
+- **Systèmes concernés** : `v2engine/bloc.py` (placement de construction).
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 12/12/2026, proposée par Fred ; règle des ± 5 % reconnue mal posée par Fred (erreur de son avis de niveau 1) ; compte des sauts purs avant fait par la session principale ;
+  - 12/12/2026, validée par le propriétaire : « Accepter, garder 3 s (Recommandé) » ; « Accepter la correction (Recommandé) » ; « Accepter, reporter à (a) (Recommandé) ».

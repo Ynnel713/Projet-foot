@@ -1,0 +1,19 @@
+100 matchs ; 474.9 min de joueur par match dans le rôle (possession) ; 411.0 sauts de place (1 m ou plus en 0,1 s) par match, 0.87 par minute de rôle
+
+Terme dominant : sauts (part) ; taille médiane / 90e centile (m) ; état du ballon le plus fréquent
+- ballon : 2514 (6%) ; 1.14 / 1.45 ; en vol 86%, conduite 10%, changement de porteur 3%
+- ligne perçue : 28459 (69%) ; 1.07 / 1.23 ; en vol 90%, conduite 9%, changement de porteur 1%
+- construction : 0
+- construction, seuil de l'axe : 4 (0%) ; 1.02 / 1.02 ; en vol 100%
+- situation perçue : 10084 (25%) ; 3.39 / 6.96 ; conduite 59%, en vol 38%, changement de porteur 3%
+- combiné : 38 (0%) ; 1.05 / 1.08 ; en vol 97%, changement de porteur 3%
+
+Détail par terme
+- ballon : déplacement du ballon sur le pas, médiane 1.47 m, 90e centile 1.91 m ; ballon déplacé de 3 m ou plus (remise en jeu, ballon replacé) : 1%
+- situation perçue : passages transition offensive -> possession installée 7228, transition offensive -> dernier tiers 1991, dernier tiers -> transition offensive 865
+
+Sauts par minute de rôle, match par match : min 0.28, médiane 0.80, max 1.98
+
+Demi-tours (plus de 90° entre deux fenêtres de 0,5 s ; déplacement de 0,25 m ou plus), par minute de rôle :
+- joueur : 4.83 par minute (moyenne des matchs 4.82 ± 0.07, IC95) ; 5% des fenêtres comparées
+- sa place : 11.82 par minute ; 12% des fenêtres comparées
