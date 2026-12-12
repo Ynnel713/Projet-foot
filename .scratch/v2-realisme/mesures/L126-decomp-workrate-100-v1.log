@@ -1,0 +1,88 @@
+100 matchs ; écart haut - bas par joueur et par match, IC95
+distance totale (m) : haut 13307, bas 11777, écart +1530.2 [+1444.3 ; +1616.0]
+  bande marche <7,2        haut    2399  bas    2553  écart -153.9 [-180.2 ; -127.5]
+  bande trot 7,2-14,4      haut    6529  bas    6862  écart -332.6 [-402.7 ; -262.5]
+  bande course 14,4-19,8   haut    3145  bas    1754  écart +1391.2 [+1341.3 ; +1441.1]
+  bande rapide >19,8       haut    1234  bas     609  écart +625.5 [+594.7 ; +656.2]
+par activité : distance (m), temps (s), départs, vitesse réelle (m/s), allure demandée (part)
+- appel
+    distance  haut   1320  bas   1375  écart -54.8 [-88.9 ; -20.8]
+    temps     haut    421  bas    432  écart -10.7 [-22.0 ; +0.5]
+    départs   haut  107.9  bas   94.7  écart +13.2 [+10.4 ; +16.0]
+    vitesse   haut 3.13  bas 3.18 ; allure demandée haut 0.633  bas 0.641
+- attaque de la surface
+    distance  haut    164  bas    131  écart +33.0 [+16.0 ; +50.0]
+    temps     haut     47  bas     36  écart +11.3 [+7.1 ; +15.5]
+    départs   haut   18.1  bas   13.9  écart +4.2 [+2.8 ; +5.5]
+    vitesse   haut 3.49  bas 3.67 ; allure demandée haut 0.701  bas 0.692
+- ballon libre
+    distance  haut    156  bas    151  écart +4.9 [+0.9 ; +8.9]
+    temps     haut     37  bas     36  écart +1.0 [-0.0 ; +2.1]
+    départs   haut   33.1  bas   32.1  écart +1.1 [-0.1 ; +2.2]
+    vitesse   haut 4.18  bas 4.16 ; allure demandée haut 0.936  bas 0.939
+- compensation
+    distance  haut    114  bas    105  écart +9.0 [-5.7 ; +23.7]
+    temps     haut     34  bas     31  écart +3.2 [-1.3 ; +7.6]
+    départs   haut   14.1  bas   12.7  écart +1.4 [-0.2 ; +3.0]
+    vitesse   haut 3.31  bas 3.36 ; allure demandée haut 0.946  bas 0.955
+- couverture
+    distance  haut    363  bas    359  écart +3.7 [-19.4 ; +26.8]
+    temps     haut    112  bas    129  écart -17.7 [-25.2 ; -10.3]
+    départs   haut   48.1  bas   53.7  écart -5.6 [-8.3 ; -3.0]
+    vitesse   haut 3.25  bas 2.78 ; allure demandée haut 0.634  bas 0.463
+- garde derrière le ballon
+    distance  haut    160  bas    118  écart +42.6 [+25.9 ; +59.2]
+    temps     haut     73  bas     61  écart +11.9 [+4.1 ; +19.6]
+    départs   haut   24.0  bas   20.8  écart +3.1 [+0.9 ; +5.4]
+    vitesse   haut 2.18  bas 1.91 ; allure demandée haut 0.510  bas 0.374
+- lecture de passe
+    distance  haut    147  bas    144  écart +3.5 [-2.8 ; +9.9]
+    temps     haut     51  bas     52  écart -0.9 [-3.0 ; +1.1]
+    départs   haut   38.3  bas   41.2  écart -3.0 [-4.7 ; -1.2]
+    vitesse   haut 2.90  bas 2.78 ; allure demandée haut 0.883  bas 0.876
+- marquage
+    distance  haut   1231  bas   1116  écart +115.0 [+65.3 ; +164.7]
+    temps     haut    392  bas    404  écart -12.0 [-27.8 ; +3.8]
+    départs   haut  183.6  bas  194.4  écart -10.8 [-18.6 ; -2.9]
+    vitesse   haut 3.14  bas 2.76 ; allure demandée haut 0.630  bas 0.476
+- porteur
+    distance  haut    367  bas    362  écart +4.9 [-8.9 ; +18.7]
+    temps     haut    136  bas    133  écart +3.0 [-1.5 ; +7.5]
+    départs   haut   64.4  bas   63.1  écart +1.3 [-1.0 ; +3.6]
+    vitesse   haut 2.70  bas 2.73 ; allure demandée haut 0.454  bas 0.453
+- presseur
+    distance  haut    858  bas    708  écart +149.8 [+112.8 ; +186.8]
+    temps     haut    226  bas    225  écart +1.0 [-8.7 ; +10.8]
+    départs   haut   81.7  bas   83.6  écart -1.9 [-6.2 ; +2.3]
+    vitesse   haut 3.80  bas 3.15 ; allure demandée haut 0.946  bas 0.569
+- receveur visé
+    distance  haut    288  bas    293  écart -4.2 [-17.2 ; +8.7]
+    temps     haut     82  bas     83  écart -1.3 [-3.8 ; +1.2]
+    départs   haut   62.2  bas   61.4  écart +0.8 [-1.2 ; +2.8]
+    vitesse   haut 3.52  bas 3.52 ; allure demandée haut 1.000  bas 1.000
+- replacement|se replacer
+    distance  haut   3397  bas   2933  écart +463.5 [+366.5 ; +560.5]
+    temps     haut   2243  bas   2273  écart -29.5 [-61.2 ; +2.3]
+    départs   haut  469.2  bas  458.1  écart +11.1 [-3.9 ; +26.0]
+    vitesse   haut 1.51  bas 1.29 ; allure demandée haut 0.517  bas 0.468
+- replacement|tenir sa place
+    distance  haut    937  bas    621  écart +315.7 [+274.5 ; +356.9]
+    temps     haut    608  bas    488  écart +120.3 [+95.8 ; +144.8]
+    départs   haut  355.1  bas  311.3  écart +43.8 [+32.1 ; +55.5]
+    vitesse   haut 1.54  bas 1.27 ; allure demandée haut 0.273  bas 0.208
+- repli
+    distance  haut    651  bas    645  écart +5.6 [-51.2 ; +62.3]
+    temps     haut    158  bas    193  écart -34.5 [-49.6 ; -19.4]
+    départs   haut   68.5  bas   77.7  écart -9.3 [-14.8 ; -3.7]
+    vitesse   haut 4.12  bas 3.35 ; allure demandée haut 0.831  bas 0.558
+- tenir sa place
+    distance  haut   3037  bas   2572  écart +464.9 [+367.5 ; +562.2]
+    temps     haut   1464  bas   1489  écart -24.7 [-73.7 ; +24.4]
+    départs   haut  246.8  bas  233.9  écart +12.9 [+6.9 ; +18.8]
+    vitesse   haut 2.07  bas 1.73 ; allure demandée haut 0.342  bas 0.257
+- zone de surface
+    distance  haut     79  bas     98  écart -19.0 [-34.4 ; -3.6]
+    temps     haut     16  bas     20  écart -4.5 [-7.6 ; -1.3]
+    départs   haut   10.0  bas   12.9  écart -2.9 [-4.7 ; -1.1]
+    vitesse   haut 4.96  bas 4.80 ; allure demandée haut 0.980  bas 0.975
+durée 1066 s
