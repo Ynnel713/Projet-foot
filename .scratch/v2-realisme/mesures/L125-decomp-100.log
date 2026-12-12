@@ -1,0 +1,77 @@
+
+=== fenêtres de 5 s : 3648460 lignes joueur-fenêtre ===
+suivi : joueur 0.249, place 0.391, cible 0.396 ; écart place - joueur 0.142 = cible -0.005 + poursuite 0.148
+- replacement toute la fenêtre: 25% des lignes, 25% de l'écart ; joueur 0.275, place 0.417, cible 0.409 ; part cible 0.008, part poursuite 0.134
+- replacement en partie: 57% des lignes, 74% de l'écart ; joueur 0.204, place 0.388, cible 0.338 ; part cible 0.050, part poursuite 0.134
+- autre rôle toute la fenêtre: 18% des lignes, 1% de l'écart ; joueur 0.358, place 0.366, cible 0.568 ; part cible -0.202, part poursuite 0.210
+  replacement toute la fenêtre, selon la tolérance de Teamwork au début :
+    sous la tolérance au début (loi d'allure active): 54% ; poursuite 0.129 ; vitesse réelle 1.79 m/s, demandée 3.05 m/s
+    au-delà de la tolérance: 46% ; poursuite 0.141 ; vitesse réelle 2.62 m/s, demandée 3.79 m/s
+  exécution : vitesse réelle / demandée 0.66 ; facteur de direction moyen (1 = de face, 0,65 = à reculons) 0.87
+  poursuite en replacement complet, par classe (part de la poursuite de ce groupe) :
+    exécution (montée en vitesse, course de côté): 91%
+    freinage d'arrivée (place traitée comme fixe): 7%
+    allure demandée insuffisante (loi de retour): 2%
+    distance moyenne à la cible 4.36 m ; part des relevés en freinage 13%
+  rôles dominants hors replacement complet (part des lignes, part de l'écart total) :
+    replacement: 32%, 44%
+    marquage: 17%, 15%
+    presseur: 10%, -2%
+    repli: 6%, 8%
+    couverture: 5%, 4%
+    compensation: 1%, 2%
+    lecture de passe: 1%, 2%
+    zone de surface: 1%, 1%
+  par poste : joueur / place (écart)
+    AD: 0.204 / 0.448 (+0.244, 323351)
+    AG: 0.209 / 0.444 (+0.235, 318720)
+    BU: 0.333 / 0.313 (-0.021, 385707)
+    DC: 0.236 / 0.381 (+0.145, 816963)
+    LB: 0.216 / 0.437 (+0.221, 343935)
+    MC: 0.256 / 0.395 (+0.138, 582765)
+    MDC: 0.274 / 0.347 (+0.073, 290442)
+    MOC: 0.320 / 0.316 (-0.004, 242362)
+    RB: 0.212 / 0.441 (+0.229, 344215)
+  effet, par tiers de retard moyen de l'équipe : compacité (m), couverture du presseur (part)
+    tiers 1 (retard -0.131) : compacité 9.92, couverture 0.680 (58516 fenêtres avec presseur)
+    tiers 2 (retard +0.142) : compacité 11.14, couverture 0.612 (42116 fenêtres avec presseur)
+    tiers 3 (retard +0.416) : compacité 11.12, couverture 0.611 (30773 fenêtres avec presseur)
+
+=== fenêtres de 2 s : 3227700 lignes joueur-fenêtre ===
+suivi : joueur 0.153, place 0.392, cible 0.387 ; écart place - joueur 0.238 = cible 0.004 + poursuite 0.234
+- replacement toute la fenêtre: 34% des lignes, 36% de l'écart ; joueur 0.162, place 0.413, cible 0.409 ; part cible 0.004, part poursuite 0.247
+- replacement en partie: 34% des lignes, 40% de l'écart ; joueur 0.107, place 0.389, cible 0.248 ; part cible 0.141, part poursuite 0.141
+- autre rôle toute la fenêtre: 32% des lignes, 24% de l'écart ; joueur 0.194, place 0.372, cible 0.515 ; part cible -0.143, part poursuite 0.321
+  replacement toute la fenêtre, selon la tolérance de Teamwork au début :
+    sous la tolérance au début (loi d'allure active): 53% ; poursuite 0.255 ; vitesse réelle 1.66 m/s, demandée 3.02 m/s
+    au-delà de la tolérance: 47% ; poursuite 0.237 ; vitesse réelle 2.95 m/s, demandée 4.21 m/s
+  exécution : vitesse réelle / demandée 0.65 ; facteur de direction moyen (1 = de face, 0,65 = à reculons) 0.88
+  poursuite en replacement complet, par classe (part de la poursuite de ce groupe) :
+    exécution (montée en vitesse, course de côté): 76%
+    allure demandée insuffisante (loi de retour): 20%
+    freinage d'arrivée (place traitée comme fixe): 4%
+    distance moyenne à la cible 5.15 m ; part des relevés en freinage 9%
+  rôles dominants hors replacement complet (part des lignes, part de l'écart total) :
+    marquage: 17%, 18%
+    replacement: 17%, 21%
+    presseur: 10%, 3%
+    repli: 7%, 9%
+    couverture: 5%, 4%
+    lecture de passe: 3%, 5%
+    compensation: 1%, 1%
+    ballon libre: 1%, -1%
+  par poste : joueur / place (écart)
+    AD: 0.127 / 0.446 (+0.318, 286887)
+    AG: 0.129 / 0.446 (+0.317, 282917)
+    BU: 0.210 / 0.312 (+0.102, 340927)
+    DC: 0.144 / 0.381 (+0.237, 724837)
+    LB: 0.139 / 0.439 (+0.300, 304393)
+    MC: 0.157 / 0.395 (+0.238, 512493)
+    MDC: 0.166 / 0.348 (+0.183, 256394)
+    MOC: 0.189 / 0.316 (+0.127, 214159)
+    RB: 0.130 / 0.441 (+0.311, 304693)
+  effet, par tiers de retard moyen de l'équipe : compacité (m), couverture du presseur (part)
+    tiers 1 (retard -0.008) : compacité 11.12, couverture 0.520 (32266 fenêtres avec presseur)
+    tiers 2 (retard +0.253) : compacité 11.73, couverture 0.441 (17357 fenêtres avec presseur)
+    tiers 3 (retard +0.471) : compacité 11.07, couverture 0.511 (12887 fenêtres avec presseur)
+durée 2332 s
