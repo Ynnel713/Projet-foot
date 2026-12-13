@@ -172,7 +172,7 @@ Les 214 tickets ouverts sont regroupés en 102 lots thématiques (`docs/agents/r
 | [`L134`](../.scratch/v2-realisme/issues/L134-zone-morte-sur-cible-mobile.md) | à faire : zone morte d'arrivée sur une cible mobile (DEC-027), systémique, attend la porte A ; contrat à écrire |
 | [`L135`](../.scratch/v2-realisme/issues/L135-changements-de-sens-de-la-place.md) | à faire, reporté : changements de sens et arrêts de la place, légitimes ou défaut (diagnostic, mesure seule) |
 | [`L136`](../.scratch/v2-realisme/issues/L136-ordre-unique-des-phases.md) | **livré le 13/12/2026 (validé expert + QC, réserve A1 acceptée)** : ordre unique des phases, garde-fous automatiques (méthode, aucun code moteur) |
-| [`L137`](../.scratch/v2-realisme/issues/L137-une-couche-par-comportement.md) | à faire, phase 0 : une seule couche par comportement, registre et test automatique |
+| [`L137`](../.scratch/v2-realisme/issues/L137-une-couche-par-comportement.md) | **livré le 13/12/2026 (validé expert + QC, réserve A1 corrigée)** : registre `docs/REGISTRE_COUCHES_V2.md` (20 rôles, 3 ajustements transversaux) et test statique `tests/test_registre_couches_v2.py` (aucun code moteur) |
 | [`L138`](../.scratch/v2-realisme/issues/L138-test-attribut-99-contre-11.md) | à faire, phase 0 : test automatique « attribut 99 contre 11 » contre la carte des attributs |
 | [`L139`](../.scratch/v2-realisme/issues/L139-audit-2-porteur-duels-passe-tir-gardien.md) | à faire, phase 0 : audit 2 (porteur, duels, passe, tir, gardien ; R6) |
 | [`L140`](../.scratch/v2-realisme/issues/L140-rustines-restantes-R5-R9-R10.md) | à faire, phase 0 : rustines restantes R5, R9, R10 (à découper au lancement) |
