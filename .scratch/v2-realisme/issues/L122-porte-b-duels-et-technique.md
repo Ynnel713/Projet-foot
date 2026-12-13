@@ -6,7 +6,7 @@
 
 **Blocked by :** `L121` (outillage, porte A verte) ; lots du thème B : `L20`, `L21`, `L23`, `L24`, `L27`, `L28`, `L30`, `L40c`, `L40d`, et leurs lots de validation `L26` (duels) et `L77` (technique), ajoutés le 10/12/2026 (décision du propriétaire, avis de l'expert : la porte ne mesure pas les duels avant leur propre validation). **Bloque :** `L124` (porte D). `L49` et `L50` n'attendent pas cette porte (décision du propriétaire du 10/12/2026).
 
-**Status:** à faire
+**Status:** remplacé (13/12/2026) par les portes de phase 2 (`L54`) et 4 (`L144`) : ordre unique des phases, ticket `L136` (la porte B mêlait défense et attaque). Ne pas jouer.
 
 ## Estimation
 

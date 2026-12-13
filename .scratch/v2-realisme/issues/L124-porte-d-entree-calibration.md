@@ -4,11 +4,11 @@
 
 **What to build :** jouer la porte D avec l'outillage du `L121` : tronc commun + **métriques du thème C** (physique et allure, ex-`L123`, retiré le 10/12/2026 : joueurs plantés, changements d'allure, charge par poste, accélérations et décélérations contre les repères réels), au plus 5, écrites avant la série + rappel des métriques des portes A et B (aucune ne doit avoir glissé depuis sa porte), sur la base réelle de `main`, 100 matchs, graines 0 à 99, PC ; puis **figer un instantané de référence** : révision de `main`, empreinte de déterminisme, sorties brutes du banc et de la sonde, tableau de la porte, versions des données ; rangé à un endroit stable et cité dans `docs/agents/portes.md`. Les lots de calibration (`L80` à `L82`) se comparent à cet instantané. Avant cette porte, la règle d'or tient : buts, tirs, centres, corners et distances ne sont la cible d'aucun ticket.
 
-**Blocked by :** `L122` (porte B verte), `L49`, `L50` (thème C) et tous les lots ouverts du moteur avant la calibration. **Bloque :** `L80`.
+**Blocked by :** `L144` (porte 4 verte ; remplace `L122`, porte B, le 13/12/2026, `L136`), `L49`, `L50` et tous les lots des phases 0 à 5 placés avant lui (`L136`, section 2). **Bloque :** `L80`.
 
 **Dettes à relire (tableau des dettes de `docs/agents/portes.md`, décision du propriétaire du 12/12/2026)** : lignes 1 à 8, chacune contre sa référence et son seuil (figés DC ; coulissement 0,30 ou plus ; sauts de ligne ; course rapide MDC/MC et DC séparément, base de surveillance `eeded09` ; Teamwork, d'après le `L126` ; compensation ; écarts du `L105`). Arrêts défense replacement au plafond (6,01 pour 6,0) à surveiller. Si le `L126` confirme un double comptage non encore corrigé : réserve écrite dans le contrat de la porte D.
 
-**Status:** à faire
+**Status:** à faire ; **porte 5** de l'ordre unique (`L136`, 13/12/2026) : attend la porte 4 (`L144`) au lieu de la porte B (`L122`, remplacée).
 
 ## Estimation
 

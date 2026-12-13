@@ -17,7 +17,7 @@
 
 **Bloque :** `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** à faire ; **porte 2** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série ; buts, tirs et face-à-face en témoins (règle 4 du `L136`) ; s'ils ne baissent pas, diagnostic avant d'ouvrir la phase 3.
 
 ## Estimation
 
