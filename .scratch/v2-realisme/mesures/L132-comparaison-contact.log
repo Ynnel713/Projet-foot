@@ -1,0 +1,74 @@
+100 matchs appariés par graine ; IC95 de l'écart apparié ; avant -> après
+
+Rôles de contact sans ballon (garde de DEC-027 : arrêts à moins de 1 m de la cible, bande de 5 %)
+  presseur   arrêts < 1 m par match       107.790 ->    77.870 ; écart -29.920 ± 2.444 (-27.8%) ; significatif
+             arrêts < 1 m par minute        1.460 ->     1.060 ; écart -0.400 ± 0.031 (-27.4%) ; significatif
+             arrêts, tous, par minute       3.425 ->     3.009 ; écart -0.417 ± 0.048 (-12.2%) ; significatif
+             minutes dans le rôle          73.801 ->    73.415 ; écart -0.386 ± 0.813 (-0.5%) ; non significatif
+  marquage   arrêts < 1 m par match       233.860 ->   191.390 ; écart -42.470 ± 6.359 (-18.2%) ; significatif
+             arrêts < 1 m par minute        1.724 ->     1.397 ; écart -0.326 ± 0.036 (-18.9%) ; significatif
+             arrêts, tous, par minute       4.374 ->     3.994 ; écart -0.380 ± 0.057 (-8.7%) ; significatif
+             minutes dans le rôle         135.846 ->   136.861 ; écart +1.014 ± 2.091 (+0.7%) ; non significatif
+  couverture arrêts < 1 m par match        41.810 ->    32.270 ; écart -9.540 ± 1.612 (-22.8%) ; significatif
+             arrêts < 1 m par minute        1.040 ->     0.803 ; écart -0.237 ± 0.036 (-22.8%) ; significatif
+             arrêts, tous, par minute       3.090 ->     2.938 ; écart -0.152 ± 0.080 (-4.9%) ; significatif
+             minutes dans le rôle          40.123 ->    40.158 ; écart +0.035 ± 0.589 (+0.1%) ; non significatif
+
+100 matchs appariés par graine ; IC95 de l'écart apparié ; avant -> après
+
+Contrôle (ligne 3b) :
+  arrêts par match              2607.750 ->  2825.070 ; écart +217.320 ± 38.677 (+8.3%) ; significatif
+  minutes dans le rôle / match    472.504 ->   468.879 ; écart -3.625 ± 4.973 (-0.8%) ; non significatif
+  arrêts par minute (3b)            5.512 ->     6.020 ; écart +0.508 ± 0.054 (+9.2%) ; significatif
+  somme des tranches = 3b       True
+
+1. Écart à sa place au moment de l'arrêt (arrêts par match ; part du temps ; arrêts par minute dans la tranche)
+  < 0,5 m  arrêts/match    1826.420 ->  1996.300 ; écart +169.880 ± 31.252 (+9.3%) ; significatif
+           part du temps       0.183 ->     0.255 ; écart +0.072 ± 0.002 (+39.3%) ; significatif
+           arrêts/min         21.074 ->    16.666 ; écart -4.409 ± 0.227 (-20.9%) ; significatif
+  0,5-1 m  arrêts/match     219.660 ->   264.690 ; écart +45.030 ± 7.505 (+20.5%) ; significatif
+           part du temps       0.118 ->     0.085 ; écart -0.033 ± 0.001 (-27.6%) ; significatif
+           arrêts/min          3.948 ->     6.604 ; écart +2.655 ± 0.150 (+67.2%) ; significatif
+  1-2 m    arrêts/match     100.720 ->   114.670 ; écart +13.950 ± 3.610 (+13.9%) ; significatif
+           part du temps       0.132 ->     0.122 ; écart -0.010 ± 0.001 (-7.5%) ; significatif
+           arrêts/min          1.615 ->     2.002 ; écart +0.387 ± 0.060 (+24.0%) ; significatif
+  2-4 m    arrêts/match      64.140 ->    66.400 ; écart +2.260 ± 2.764 (+3.5%) ; non significatif
+           part du temps       0.175 ->     0.158 ; écart -0.017 ± 0.001 (-9.7%) ; significatif
+           arrêts/min          0.778 ->     0.898 ; écart +0.119 ± 0.032 (+15.3%) ; significatif
+  >= 4 m   arrêts/match     396.810 ->   383.010 ; écart -13.800 ± 7.014 (-3.5%) ; significatif
+           part du temps       0.392 ->     0.380 ; écart -0.013 ± 0.002 (-3.2%) ; significatif
+           arrêts/min          2.152 ->     2.164 ; écart +0.012 ± 0.035 (+0.6%) ; non significatif
+  < 1 m    arrêts/match    2046.080 ->  2260.990 ; écart +214.910 ± 34.263 (+10.5%) ; significatif
+  >= 1 m   arrêts/match     561.670 ->   564.080 ; écart +2.410 ± 9.958 (+0.4%) ; non significatif
+  part de la hausse sous 1 m : 99% (hausse totale +217.3 par match)
+
+2. Durée des arrêts (par match)
+  < 0,5 s        618.190 ->   825.150 ; écart +206.960 ± 15.759 (+33.5%) ; significatif
+  0,5-1 s        871.770 ->  1009.620 ; écart +137.850 ± 18.073 (+15.8%) ; significatif
+  1-2 s          378.870 ->   310.040 ; écart -68.830 ± 9.348 (-18.2%) ; significatif
+  2-5 s           99.210 ->    92.210 ; écart -7.000 ± 5.183 (-7.1%) ; significatif
+  >= 5 s           3.810 ->     2.440 ; écart -1.370 ± 0.898 (-36.0%) ; significatif
+  interrompu     635.640 ->   585.320 ; écart -50.320 ± 13.263 (-7.9%) ; significatif
+  durée moyenne (s)     0.795 ->     0.725 ; écart -0.070 ± 0.007 (-8.8%) ; significatif
+
+3. Enchaînements : intervalle depuis l'arrêt précédent du même épisode (par match)
+  <= 1 s                    14.630 ->    29.870 ; écart +15.240 ± 1.804 (+104.2%) ; significatif
+  1-2 s                    145.290 ->   200.690 ; écart +55.400 ± 5.106 (+38.1%) ; significatif
+  2-3 s                    203.500 ->   257.100 ; écart +53.600 ± 7.696 (+26.3%) ; significatif
+  3-6 s                    339.490 ->   401.380 ; écart +61.890 ± 8.834 (+18.2%) ; significatif
+  > 6 s                    261.730 ->   259.430 ; écart -2.300 ± 8.142 (-0.9%) ; non significatif
+  premier de l'épisode    1643.110 ->  1676.600 ; écart +33.490 ± 20.544 (+2.0%) ; significatif
+  cycles courts (<= 3 s)   363.420 ->   487.660 ; écart +124.240 ± 12.181 (+34.2%) ; significatif
+  part de la hausse en cycles courts : 57%
+  cycles courts, arrêt à < 0,5 m    326.960 ->   444.840 ; écart +117.880 ± 11.549 (+36.1%) ; significatif
+  cycles courts, arrêt à 0,5-1 m     37.990 ->    45.830 ; écart +7.840 ± 2.293 (+20.6%) ; significatif
+  cycles courts, arrêt à 1-2 m       12.680 ->    15.450 ; écart +2.770 ± 1.186 (+21.8%) ; significatif
+  cycles courts, arrêt à 2-4 m        2.040 ->     2.650 ; écart +0.610 ± 0.411 (+29.9%) ; significatif
+  cycles courts, arrêt à >= 4 m       2.030 ->     1.680 ; écart -0.350 ± 0.421 (-17.2%) ; non significatif
+
+4. Écart à sa place au départ (départs par match)
+  < 0,5 m     97.670 ->   741.330 ; écart +643.660 ± 17.217 (+659.0%) ; significatif
+  0,5-1 m    622.310 ->   381.330 ; écart -240.980 ± 14.583 (-38.7%) ; significatif
+  1-2 m      506.750 ->   464.090 ; écart -42.660 ± 11.815 (-8.4%) ; significatif
+  2-4 m      348.510 ->   284.820 ; écart -63.690 ± 9.212 (-18.3%) ; significatif
+  >= 4 m     396.610 ->   367.890 ; écart -28.720 ± 7.001 (-7.2%) ; significatif

@@ -439,6 +439,8 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 12/12/2026, première décision soumise : DEC-001 (`L128`) ; restent deux.
   - 12/12/2026, clôture du chantier `agent-fred`, choix du propriétaire : « Clore, essai continu ». La restriction reste en vigueur (`CLAUDE.md`) ; le compte des décisions de niveau 2 soumises se tient ici (1 sur 3) ; la réévaluation se fait dans le ticket qui produit la troisième.
   - 12/12/2026, deuxième décision soumise : DEC-023 (`L133`) ; reste une.
+  - 12/12/2026, troisième décision soumise : DEC-026 (`L132`), acceptée (« Accepter (Recommandé) ») ; la réévaluation de la restriction se fait dans le `L132`, à sa clôture.
+  - 13/12/2026, réévaluation au `L132` : DEC-026 a échoué à son critère ; restriction maintenue, choix du propriétaire : « Maintenir (Recommandé) » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
 
 ### DEC-021 — Durée de bascule du placement de construction (C1)
 
@@ -534,3 +536,62 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 12/12/2026, proposée par Fred ; règle des ± 5 % reconnue mal posée par Fred (erreur de son avis de niveau 1) ; compte des sauts purs avant fait par la session principale ;
   - 12/12/2026, validée par le propriétaire : « Accepter, garder 3 s (Recommandé) » ; « Accepter la correction (Recommandé) » ; « Accepter, reporter à (a) (Recommandé) ».
+
+### DEC-026 — Vitesse de la place dans les rôles de retour : estimation et combinaison avec la loi du dernier mètre
+
+- **Ticket** : `v2-realisme/L132`
+- **Date** : 12/12/2026
+- **Question** : comment estimer la vitesse de la place et la combiner avec `return_share` sans buff ni constante ?
+- **Contexte** : arrêts sur une place qui glisse (`L129`, `L131`) ; demi-tours reportés à l'option (a) (DEC-025).
+- **Décision** : différence finie par joueur sur la cible visée (après le recadrage 10m3), remise à zéro si le pas n'est pas consécutif ou si la clé (rôle, avec ou sans ballon, place ou ligne de passe) change ; vitesse nulle sur la ligne de passe (04b) ; `guard_place` différente de la base inchangé ; part de vitesse = min(allure, allure × `return_share` + |v_place| / vitesse atteignable) ; pas de lissage ; C1 du `L132` demandé seulement si un critère du contrat échoue et que la majorité de l'excès de demi-tours suit un saut de place de 1 m ou plus.
+- **Justification** : exacte sur la composée des termes ; loi du `L128` lue dans le repère de la place ; structure de `follow_intensity` ; Work Rate dans son rayon ; l'inertie (Acceleration, Agility) filtre les pics.
+- **Alternatives** : dérivée analytique (fragile) ; `max` (retard permanent) ; vitesse visée seule (sans effet sous 1 m) ; lissage d'emblée (constante sans repère).
+- **Risques** : hausse du volume de course ; pics de vitesse après les sauts de ligne perçue ; arrêts restants sur la ligne de passe.
+- **Garde-fous** : section 7 du contrat, seuils refigés (règle A1) ; garde de volume ± 5 % ; profils Work Rate 99 contre 11 ; lecture (a) de DEC-025.
+- **Tests** : unitaires (suivi à vitesse constante, remises à zéro, ligne de passe, plafond, profils) ; déterminisme sur le PC ; série 100 matchs PC ; porte A.
+- **Systèmes concernés** : `v2engine/bloc.py`, `v2engine/cerveau.py` (trois sites).
+- **Niveau** : 2 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire ; échouée à son critère, code annulé (13/12/2026, DEC-028)
+- **Historique** :
+  - 12/12/2026, proposée par Fred ; soumise avant application (restriction transitoire, DEC-020 : troisième sur trois) ;
+  - 12/12/2026, validée par le propriétaire : « Accepter (Recommandé) » ;
+  - 13/12/2026, critère d'arrêt de la section 7 franchi (3b 5,51 → 6,02 et 5,54 → 6,03 sur les graines 100 à 199, garde 5,79) ; code annulé (DEC-028). Erreur reconnue par Fred : l'inertie borne l'amplitude, elle ne supprime pas les passages par zéro.
+
+### DEC-027 — Zone morte d'arrivée sur une cible mobile
+
+- **Ticket** : `v2-realisme/L132`
+- **Date** : 12/12/2026
+- **Question** : à moins de `ARRIVAL_DEADZONE_M` (0,1 m) d'une cible mobile, le joueur doit-il viser sa vitesse au lieu de zéro ?
+- **Contexte** : `movement.step` vise une vitesse nulle dans la zone morte même avec `target_velocity` ; code commun au presseur, au marquage, à la couverture, au soutien et aux rôles de retour.
+- **Décision** : option A, viser `target_velocity` (plafonnée comme hors de la zone) pour tous les appelants.
+- **Justification** : « arrivé » sur une cible mobile signifie « à sa vitesse » ; sinon micro-boucle d'arrêt et de départ à 0,1 m.
+- **Alternatives** : B, ne rien changer (arrêts résiduels) ; C, exception pour les trois rôles (rustine).
+- **Risques** : changement léger des rôles de contact.
+- **Garde-fous** : porte A, lignes 1 à 15, sans alerte ; arrêts à moins de 1 m de la cible pour presseur, marquage et couverture dans la bande de 5 %.
+- **Tests** : test unitaire « arrivé sur une cible mobile » ; série commune à celle du `L132`.
+- **Systèmes concernés** : `v2engine/movement.py`.
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 12/12/2026, proposée par Fred ;
+  - 12/12/2026, validée par le propriétaire : « A : suivre la cible (Recommandé) » ;
+  - 13/12/2026, code retiré du `L132` avec l'option (a) ; repris dans le ticket séparé `L134` (DEC-028), où la baisse des arrêts des rôles de contact devient l'effet attendu.
+
+### DEC-028 — Suite du `L132` après le franchissement du critère d'arrêt de l'option (a)
+
+- **Ticket** : `v2-realisme/L132`
+- **Date** : 13/12/2026
+- **Question** : après le franchissement confirmé du critère d'arrêt (3b 6,02 et 6,03 pour une garde à 5,79), que faire de l'option (a), de la zone morte (DEC-027) et de la cause ?
+- **Contexte** : le joueur colle à sa place (18 % → 26 % du temps à moins de 0,5 m) et reprend ses arrêts : départs à moins de 0,5 m 98 → 741 par match, arrêts de moins de 0,5 s 618 → 825, cycles courts 363 → 488 ; la place change de sens environ 12 fois par minute (`L131`) ; rôles de contact − 19 à − 29 % d'arrêts près de la cible (garde de ± 5 % hors de sa bande).
+- **Décision** : (1) retrait de (a), code annulé, sans C1 ni seconde version ; (2) zone morte dans un ticket séparé (`L134`), classé systémique, la baisse des arrêts des rôles de contact y devenant l'effet attendu, déclaré avant la série ; (3) diagnostic sans code moteur des changements de sens et des arrêts de la place (`L135`), reporté ; (4) restriction du niveau 2 de Fred maintenue.
+- **Justification** : une vitesse suivie exactement passe par zéro à chaque changement de sens de la référence ; le retard de la loi du dernier mètre filtrait ces allers-retours ; DEC-027 seule est neutre sur la 3b par construction (vitesse visée nulle sans (a)).
+- **Alternatives** : C1 ou un seuil de suivi (seconde version, rustine) ; mesurer les demi-tours d'abord (sans effet sur la décision) ; garder la zone morte dans le `L132` (effet confondu).
+- **Risques** : diagnostic qui conclut à un glissement légitime, donc à un correctif dans la loi de suivi ; zone morte qui change les duels et les fautes.
+- **Garde-fous** : métriques du diagnostic figées avant la série ; zone morte mesurée seule (porte A lignes 1 à 15, volume ± 5 %, duels, tacles et fautes), alerte rejouée sur les graines 100 à 199.
+- **Tests** : suite complète après l'annulation.
+- **Systèmes concernés** : `v2engine/bloc.py`, `v2engine/cerveau.py` (annulation), `v2engine/movement.py` (ticket `L134`).
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, validée par le propriétaire : « Retirer (Recommandé) » ; « Ticket séparé (Recommandé) » ; diagnostic « Plus tard » ; restriction « Maintenir (Recommandé) ».

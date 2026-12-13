@@ -1,0 +1,54 @@
+diff --git a/tests/test_v2engine_tacle_glisse.py b/tests/test_v2engine_tacle_glisse.py
+index da5ad2b..76234fd 100644
+--- a/tests/test_v2engine_tacle_glisse.py
++++ b/tests/test_v2engine_tacle_glisse.py
+@@ -93,6 +93,10 @@ def _run_m(down: bool) -> tuple[float, float]:
+     seed_streams(0)
+     for step in range(15):
+         defender = _step_player(defender, ball, 0.1, (10.0 + 0.1 * step) / 60.0, [holder, defender])
++        # le porteur file vraiment à sa vitesse, ballon au pied (ticket v2-realisme/L132 : arrivé sur une cible qui
++        # bouge, le défenseur va à sa vitesse ; un porteur figé à 6 m/s déclarés le laissait en attente devant lui)
++        holder = replace(holder, position=holder.position + holder.velocity * 0.1)
++        ball.position = ball.position + holder.velocity * 0.1
+     return defender.position.distance_to(start), defender.velocity.length()
+ 
+ 
+diff --git a/v2engine/movement.py b/v2engine/movement.py
+index 2e21fae..d8c7504 100644
+--- a/v2engine/movement.py
++++ b/v2engine/movement.py
+@@ -365,12 +365,15 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
+         room = max(0.0, distance - 0.5 * closing * dt)
+         stopping_speed = math.sqrt(half_step * half_step + 2.0 * decel * room) - half_step
+         desired_velocity = target_velocity + to_target * (stopping_speed / distance)
++    else:
++        # arrivé sur une cible qui bouge, il va à sa vitesse au lieu de s'arrêter (ticket v2-realisme/L132, DEC-027) ;
++        # cible immobile : vitesse nulle, comme avant
++        desired_velocity = target_velocity
++    if desired_velocity.x or desired_velocity.y:
+         # de face, de côté ou à reculons (ticket 07b) : selon le cap du début du pas
+         capped_speed = effective_max_speed * direction_speed_factor(state.facing, desired_velocity)
+         if desired_velocity.length() > capped_speed:
+             desired_velocity = desired_velocity.normalized() * capped_speed
+-    else:
+-        desired_velocity = Vec2(0.0, 0.0)
+ 
+     # Montée en vitesse : forme exacte en pas discret (indépendante de `dt`). Si elle ferait ralentir (baisse
+     # d'intensité, arrivée, changement de direction), le joueur freine à `decel` (Agility, 12a) vers la vitesse visée.
+diff --git a/tests/test_v2engine_movement.py b/tests/test_v2engine_movement.py
+index ff123b8..260094e 100644
+--- a/tests/test_v2engine_movement.py
++++ b/tests/test_v2engine_movement.py
+@@ -186,3 +186,12 @@ def test_each_acceleration_costs_its_speed_gain() -> None:
+     assert _cost(3.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M)
+     assert _cost(6.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M + FAST_RUN_COST * 4.0 * 0.1)
+     assert _cost(3.0, dt=0.1, gain=-1.0) == pytest.approx(0.0)
++
++
++def test_arrived_on_a_moving_target_he_runs_at_its_speed() -> None:  # ticket v2-realisme/L132 (DEC-027)
++    moving = _player_state(position=Vec2(50.0, 30.0))
++    moving.velocity, moving.facing = Vec2(1.5, 0.0), Vec2(1.0, 0.0)
++    after = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0, Vec2(1.5, 0.0))
++    assert abs(after.velocity.x - 1.5) < 1e-9 and abs(after.velocity.y) < 1e-9  # à sa vitesse, sans freiner
++    still = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0)  # cible immobile : il s'arrête, comme avant
++    assert still.velocity.length() < moving.velocity.length()
