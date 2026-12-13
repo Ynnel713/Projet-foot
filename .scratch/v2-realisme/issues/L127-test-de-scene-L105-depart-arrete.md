@@ -6,7 +6,7 @@
 
 **Blocked by :** — **Bloque :** —
 
-**Status:** à faire
+**Status:** livré (13/12/2026), validé expert + QC
 
 ## Estimation
 
@@ -16,8 +16,14 @@
 
 - **Classification** : local (outillage, test seulement).
 - **Critère d'arrêt** : le cas arrêté ne peut pas être borné sans toucher au moteur -> limite documentée seulement, retour au propriétaire.
-- [ ] Test « joueur arrêté » : sous-estimation mesurée et bornée (12 à 46 % au `L105`)
-- [ ] Limite rappelée dans le tableau des dettes
-- [ ] Suite complète passée
+- [x] Test « joueur arrêté » : sous-estimation mesurée et bornée (12 à 46 % au `L105` ; remesurée au `L127` : 45 à 53 % à 5 m, 29 % à 15 m, cas variés par Acceleration, voir Comments)
+- [x] Limite rappelée dans le tableau des dettes
+- [x] Suite complète passée (PC, 13/12/2026, en parallèle, 4 min 56 : 4 466 passés, 5 ignorés NLG ; 4 465 au `L130`, + 1 test)
 
 ## Comments
+
+- 13/12/2026, Claude : **prémisse démentie par la mesure de départ** (PC, `main` `dacd497`). Depuis le `L128`, Teamwork ne règle plus l'allure de retour : les cas Teamwork 11, 55 et 99 à 5 m donnent tous 48,2 % de sous-estimation (hors de la plage 12 à 46 % du `L105`), à 15 m 24,4 %. L'attribut qui règle la montée en vitesse est Acceleration : à 5 m, 52,9 % / 50,6 % / 45,4 % pour Acceleration 11 / 55 / 99 ; à 15 m, 28,9 % (11), 26,0 % (55), 22,8 % (99). Le cas ne se règle pas par un pas plus fin (0,1 s et 0,05 s donnent la même valeur). Critère d'arrêt non atteint : la limite se borne sans toucher au moteur.
+- 13/12/2026, propriétaire : « Oui, Acceleration » (faire varier Acceleration au lieu de Teamwork dans le test). Cas retenus : Acceleration 11, 55, 99 à 5 m et Acceleration 11 à 15 m.
+- 13/12/2026, Claude : test `test_the_urgency_estimate_ignores_acceleration_from_a_standing_start` (`tests/test_v2engine_bloc.py`) : chaque cas borné à 3 points de sa mesure, ordre Acceleration 11 > 55 > 99 > 0 à 5 m, écart plus faible à 15 m qu'à 5 m. Dette n° 9 de `docs/agents/portes.md` mise à jour (limite connue, bornée). Aucun fichier de `v2engine/` modifié ; aucun comportement changé, donc registre des couches inchangé.
+- 13/12/2026, clôture (passage 1, clôture allégée) : expert **APPROVED** ; QC **VALIDÉ** ; décision de clôture **VALIDÉ** (base `dacd497`, empreinte `e09e61ba…`). Aucune anomalie bloquante, aucune réserve. Facultatif A1 (expert) : le temps simulé s'arrête en fin de pas de 0,1 s (jusqu'à environ 5 points à 5 m) ; à reprendre (interpoler le passage sous `ARRIVAL_M`) si l'estimation est corrigée un jour. À surveiller (expert) : le test échouera dès qu'un ticket touchera la montée en vitesse, l'arrivée, le freinage ou `return_time_s` ; le remettre alors à jour avec la nouvelle mesure, dans la dette n° 9. Une correction de l'estimation devrait réutiliser le calcul de `step` (`distance_covered_m`), sans seconde lecture d'Acceleration (R1).
+- 13/12/2026, durée : estimé 1 h 10 (30 min de travail, 40 min de clôture allégée) ; réel environ 50 min (mesure de départ et question au propriétaire 15, test 10, documentation 10, clôture 15) ; écart − 29 %, sous le seuil de 30 %.

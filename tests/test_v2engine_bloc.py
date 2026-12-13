@@ -946,6 +946,43 @@ def test_the_urgency_estimate_matches_his_simulated_return() -> None:  # L105 : 
     assert estimate < 5.0 / speed  # L128 : pleine allure jusqu'à 1 m de sa place, plus de décroissance lente
 
 
+def _standing_return(acceleration: int, distance_m: float) -> tuple[float, float]:
+    """Retour d'un joueur arrêté à `distance_m` de sa place : (estimation `return_time_s`, temps simulé par `step`)."""
+    from v2engine.condition import effective_rating
+    from v2engine.defense import replacement_intensity
+    from v2engine.movement import max_speed_mps, step
+    player = dataclasses.replace(_p("M0", 30, 20), acceleration=acceleration)
+    player.facing = Vec2(0.0, 1.0)  # tourné vers sa place, vitesse nulle : départ arrêté
+    place = Vec2(30.0, 20.0 + distance_m)
+    calm = replacement_intensity(player, False, False)
+    estimate = return_time_s(player, distance_m, calm * max_speed_mps(effective_rating(player, "Pace")))
+    elapsed, dt = 0.0, 0.1
+    while player.position.distance_to(place) > ARRIVAL_M and elapsed < 30.0:
+        player = step(player, dt, place, 0.0, calm * return_share(player, place), look_at=place)
+        elapsed += dt
+    return estimate, elapsed
+
+
+def test_the_urgency_estimate_ignores_acceleration_from_a_standing_start() -> None:
+    """Ticket v2-realisme/L127 (dette n° 9 de `docs/agents/portes.md`) : limite connue du L105 (« A1 corrige la
+    vitesse, pas l'accélération », décision du propriétaire du 11/12/2026). Parti arrêté, il revient plus tard que
+    `return_time_s`, qui ignore sa montée en vitesse. Cas variés par Acceleration, l'attribut qui règle cette montée
+    (décision du propriétaire du 13/12/2026 : Teamwork ne règle plus l'allure de retour depuis le L128). Sous-estimation
+    mesurée au L127 (PC, 13/12/2026) : à 5 m, 52,9 % / 50,6 % / 45,4 % pour Acceleration 11 / 55 / 99 ; à 15 m,
+    28,9 % pour Acceleration 11. Bornée à 3 points de ces valeurs : un changement de l'accélération ou de l'estimation
+    fait échouer ce test, qui se met alors à jour avec la nouvelle mesure."""
+    measured = {(11, 5.0): 0.529, (55, 5.0): 0.506, (99, 5.0): 0.454, (11, 15.0): 0.289}
+    gaps = {}
+    for (acceleration, distance), expected in measured.items():
+        estimate, elapsed = _standing_return(acceleration, distance)
+        gaps[acceleration, distance] = 1.0 - estimate / elapsed
+        assert abs(gaps[acceleration, distance] - expected) <= 0.03, (acceleration, distance, gaps[acceleration, distance])
+    # la limite est bien celle de l'accélération : plus il accélère vite, moins l'estimation se trompe
+    assert gaps[11, 5.0] > gaps[55, 5.0] > gaps[99, 5.0] > 0.0
+    # et elle pèse moins sur un long retour, où la montée en vitesse compte pour une part plus faible du trajet
+    assert gaps[11, 15.0] < gaps[11, 5.0]
+
+
 def test_he_follows_a_sliding_place_closely_and_smoothly() -> None:  # ticket v2-realisme/L128 (scène du contrat)
     from v2engine.defense import replacement_intensity
     from v2engine.movement import step
