@@ -75,6 +75,7 @@ DISCONTINUITY_MPS = (2.0, 5.0, 10.0)  # paliers de discontinuité de la cible (m
 ATTRIBUTED = (defense_module.MARQUAGE, defense_module.COUVERTURE, defense_module.PRESSEUR,
               defense_module.COMPENSATION)
 PLACE_ROLES = ("replacement", "tenir sa place", "repli", "garde derrière le ballon")  # cible sur la place du bloc
+SAME_POINT_M = 1e-6  # cible confondue avec la position lue du joueur (ticket v2-realisme/L130) : il vise sa position
 MARKED, NO_UPDATE = "marqué", "pas d'attribution à ce pas (ballon libre ou passe adverse)"
 NO_FREE, ALL_RESERVED = "plus aucun joueur libre", "libres tous réservés à une couverture"
 CENTRAL_REFUSED = "écartés par la règle du central : couvreur qui refuse (tirage de Teamwork)"
@@ -547,16 +548,20 @@ class Probe(BlocProbe):
 
     def _legit(self, p, intention, now_s):
         """Déplacement légitime de la cible sur un pas (A3, corrigé après la réserve A1 de l'expert au L112b), sur les
-        positions qu'a lues l'intention : « tenir sa place » vise la position du joueur (son propre déplacement) ; un
+        positions qu'a lues l'intention : une cible égale à la position du joueur vise son propre déplacement ; un
         rôle attribué ou une couverture, l'adversaire visé (son déplacement) ; une cible sur la place du bloc
-        (replacement, tenir sa place qui se replace, repli, garde), la part de la place due au ballon (différence de
+        (replacement, tenir sa place, repli, garde), la part de la place due au ballon (différence de
         `Bloc.reference`, qui ne suit qu'une part du ballon). Les autres (appel, attaque de la surface, lecture de passe,
         receveur, ballon libre, ballon aérien) visent un espace ou un point d'interception, décision et non défaut :
-        hors invariants (None)."""
+        hors invariants (None).
+        Ticket v2-realisme/L130 : le choix se fait sur le rôle et la cible réelle, jamais sur l'étiquette « tenir sa
+        place » / « se replacer » (`holds_place`, qui lit la tolérance de Teamwork) ; depuis le L119, la cible des deux
+        étiquettes est la place (`Bloc.replacement`), jamais la position du joueur."""
         if self.prev_ball2 is None:
             return None
-        if intention.action == "tenir sa place":
-            if p.name in self.positions and p.name in self.positions2:
+        read = self.positions.get(p.name)
+        if read is not None and intention.target.distance_to(read) <= SAME_POINT_M:
+            if p.name in self.positions2:
                 return self.positions[p.name] - self.positions2[p.name]
             return None
         mate = intention.mate

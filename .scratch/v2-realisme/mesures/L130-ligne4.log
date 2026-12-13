@@ -1,0 +1,7 @@
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+- ancienne sonde : L128 (d35176f -> a8f0f34), relevés du L128 : 23.6269 -> 24.1160 par joueur et par minute ; écart +0.4891 (IC95 +0.2737 à +0.7046), +2.1%, p = 0.000, n = 100 ; dans la bande
+- sonde corrigée : L128 (d35176f -> a8f0f34) : 22.7854 -> 23.1054 par joueur et par minute ; écart +0.3200 (IC95 +0.1125 à +0.5276), +1.4%, p = 0.003, n = 100 ; dans la bande
+- sonde corrigée : d35176f -> main (1ba1979) : 22.7854 -> 23.1529 par joueur et par minute ; écart +0.3676 (IC95 +0.1598 à +0.5753), +1.6%, p = 0.001, n = 100 ; dans la bande
+- sonde corrigée : a8f0f34 -> main (1ba1979, L133 compris) : 23.1054 -> 23.1529 par joueur et par minute ; écart +0.0475 (IC95 -0.1268 à +0.2219), +0.2%, p = 0.593, n = 100 ; dans la bande
+- même moteur d35176f : ancienne -> corrigée : 23.6269 -> 22.7854 par joueur et par minute ; écart -0.8415 (IC95 -0.8696 à -0.8134), -3.6%, p = 0.000, n = 100 ; dans la bande
+- même moteur a8f0f34 : ancienne -> corrigée : 24.1160 -> 23.1054 par joueur et par minute ; écart -1.0106 (IC95 -1.0479 à -0.9733), -4.2%, p = 0.000, n = 100 ; dans la bande
