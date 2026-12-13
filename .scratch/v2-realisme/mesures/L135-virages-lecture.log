@@ -1,0 +1,32 @@
+﻿10 matchs
+empreintes identiques à la référence : 10/10
+
+-- échelle 0,1 s : 3 virages par joueur de champ et par 90 min de jeu (référence réelle environ 102)
+   défenseur : 2
+   milieu : 5
+   attaquant : 4
+   tenir sa place : 23% du temps, 21% des virages (0.92 fois sa part du temps) ; 0.03 par minute de ce rôle
+   replacement : 32% du temps, 14% des virages (0.45 fois sa part du temps) ; 0.02 par minute de ce rôle
+   autres : 45% du temps, 64% des virages (1.42 fois sa part du temps) ; 0.05 par minute de ce rôle
+
+-- échelle 0,5 s : 539 virages par joueur de champ et par 90 min de jeu (référence réelle environ 102, seuil 1 : 204)
+   défenseur : 558
+   milieu : 526
+   attaquant : 523
+   tenir sa place : 23% du temps, 27% des virages (1.14 fois sa part du temps) ; 6.82 par minute de ce rôle
+   replacement : 32% du temps, 35% des virages (1.10 fois sa part du temps) ; 6.59 par minute de ce rôle
+   autres : 45% du temps, 39% des virages (0.86 fois sa part du temps) ; 5.13 par minute de ce rôle
+   seuil 1 : 539 <= 204 ? FRANCHI
+   seuil 2 : 1.14 <= 1.5 ? tenu
+   virages en « tenir sa place » précédés d'un changement de sens de la place dans la seconde : 42% (13591 sur 32325)
+     tenir sa place, conduite : 5.95 virages par minute de ce temps
+     tenir sa place, changement de porteur : 7.29 virages par minute de ce temps
+     tenir sa place, en vol : 8.24 virages par minute de ce temps
+     tenir sa place, libre : 4.75 virages par minute de ce temps
+     tenir sa place, arrêté : 3.84 virages par minute de ce temps
+
+Sensibilité à la définition (complément non déclaré, ajouté après la série), virages par joueur de champ et par 90 min :
+   consécutives, 0,5 m/s : 340 (défenseur 336 ; milieu 331 ; attaquant 355) ; « tenir sa place » 1.10 fois sa part du temps
+   consécutives, 1 m/s : 122 (défenseur 107 ; milieu 117 ; attaquant 150) ; « tenir sa place » 0.81 fois sa part du temps
+   consécutives, 2 m/s : 1 (défenseur 0 ; milieu 1 ; attaquant 2) ; « tenir sa place » 0.06 fois sa part du temps
+

@@ -1,0 +1,91 @@
+﻿10 matchs
+empreintes identiques à la référence : 10/10
+reconstruction : écart max 7.11e-15 m ; fausses (> 1e-6 m) 0 sur 9660038 ; somme des termes - déplacement, max 7.99e-15 m
+
+=== (P) possession, « tenir sa place », hors porteur : 466 min de joueur par match ; déplacement de la cible 2.27 m/s en moyenne
+  part du chemin de la cible par terme (somme des |contributions| par pas) : ballon 25% ; ligne (hauteur) 49% ; retard de ligne 22% ; largeur tenue 0% ; construction 3% ; situation 0%
+  -- échelle 0,1 s (540 comparaisons par minute de rôle)
+    changement de sens : 25.70 par minute de rôle (4.8% des comparaisons)
+      terme responsable : retard de ligne 47% ; ligne (hauteur) 27% ; ballon 25% ; construction 1% ; situation 0% ; largeur tenue 0%
+      part des pertes d'avancée : ballon 23% ; ligne (hauteur) 26% ; retard de ligne 47% ; largeur tenue 1% ; construction 1% ; situation 2%
+      conduite : 26.31 par minute de ce temps ; légitimes 46%
+      changement de porteur : 12.51 par minute de ce temps ; légitimes 38%
+      en vol : 25.88 par minute de ce temps ; légitimes 61%
+      libre : 5.53 par minute de ce temps ; légitimes 22%
+      arrêté : 8.43 par minute de ce temps ; légitimes 43%
+    arrêt : 3.19 par minute de rôle (0.6% des comparaisons)
+      terme responsable : ligne (hauteur) 48% ; ballon 30% ; retard de ligne 19% ; construction 3% ; largeur tenue 0% ; situation 0%
+      part des pertes d'avancée : ballon 29% ; ligne (hauteur) 45% ; retard de ligne 21% ; largeur tenue 1% ; construction 2% ; situation 2%
+      conduite : 5.03 par minute de ce temps ; légitimes 79%
+      changement de porteur : 0.16 par minute de ce temps ; légitimes 86%
+      en vol : 0.34 par minute de ce temps ; légitimes 54%
+      libre : 0.89 par minute de ce temps ; légitimes 55%
+      arrêté : 27.69 par minute de ce temps ; légitimes 80%
+    lecture (0,1 s, changements de sens et arrêts) : légitimes (ballon + ligne (hauteur)) 54%, retard de ligne 43% -> mixte
+  -- échelle 0,5 s (106 comparaisons par minute de rôle)
+    changement de sens : 11.97 par minute de rôle (11.3% des comparaisons)
+      terme responsable : ligne (hauteur) 39% ; retard de ligne 34% ; ballon 23% ; construction 2% ; situation 1% ; largeur tenue 0%
+      part des pertes d'avancée : ballon 20% ; ligne (hauteur) 41% ; retard de ligne 34% ; largeur tenue 1% ; construction 2% ; situation 2%
+      conduite : 11.92 par minute de ce temps ; légitimes 56%
+      changement de porteur : 8.78 par minute de ce temps ; légitimes 54%
+      en vol : 12.36 par minute de ce temps ; légitimes 73%
+      libre : 6.74 par minute de ce temps ; légitimes 76%
+      arrêté : 5.62 par minute de ce temps ; légitimes 21%
+    arrêt : 2.64 par minute de rôle (2.5% des comparaisons)
+      terme responsable : ligne (hauteur) 38% ; ballon 34% ; retard de ligne 25% ; construction 2% ; situation 1% ; largeur tenue 0%
+      part des pertes d'avancée : ballon 29% ; ligne (hauteur) 39% ; retard de ligne 28% ; largeur tenue 1% ; construction 2% ; situation 2%
+      conduite : 3.96 par minute de ce temps ; légitimes 73%
+      changement de porteur : 0.48 par minute de ce temps ; légitimes 61%
+      en vol : 0.56 par minute de ce temps ; légitimes 59%
+      libre : 9.18 par minute de ce temps ; légitimes 73%
+      arrêté : 1.61 par minute de ce temps ; légitimes 75%
+    lecture (0,5 s, changements de sens et arrêts) : légitimes (ballon + ligne (hauteur)) 64%, retard de ligne 32% -> mixte  [RÈGLE DU TICKET]
+  séries témoins, mêmes règles (par minute de rôle) :
+    place : 0,1 s sens 25.70, arrêts 3.19 ; 0,5 s sens 11.97, arrêts 2.64
+    place sans retard de ligne : 0,1 s sens 26.84, arrêts 3.81 ; 0,5 s sens 12.43, arrêts 2.82
+    ballon : 0,1 s sens 32.15, arrêts 3.83 ; 0,5 s sens 13.49, arrêts 2.13
+  sauts (0,6 m ou plus en un pas) : 20.94 par minute de rôle ; terme principal : ligne (hauteur) 79% ; retard de ligne 12% ; ballon 5% ; largeur tenue 1% ; situation 1% ; construction 1%
+
+=== (D) sans ballon, rôle replacement : 633 min de joueur par match ; déplacement de la cible 2.92 m/s en moyenne
+  part du chemin de la cible par terme (somme des |contributions| par pas) : ballon 14% ; ligne (hauteur) 36% ; retard de ligne 30% ; largeur tenue 0% ; construction 0% ; situation 1% ; erreur de Positioning 7% ; ligne de passe 1% ; couverture et pointe 1% ; cerveau 10%
+  -- échelle 0,1 s (421 comparaisons par minute de rôle)
+    changement de sens : 23.71 par minute de rôle (5.6% des comparaisons)
+      terme responsable : retard de ligne 50% ; ligne (hauteur) 24% ; ballon 13% ; cerveau 9% ; ligne de passe 3% ; couverture et pointe 1% ; erreur de Positioning 1% ; situation 0% ; construction 0%
+      part des pertes d'avancée : ballon 5% ; ligne (hauteur) 26% ; retard de ligne 55% ; ligne de passe 4% ; couverture et pointe 3% ; cerveau 8%
+      conduite : 41.65 par minute de ce temps ; légitimes 15%
+      changement de porteur : 19.56 par minute de ce temps ; légitimes 5%
+      en vol : 35.30 par minute de ce temps ; légitimes 12%
+      libre : 15.47 par minute de ce temps ; légitimes 12%
+      arrêté : 4.96 par minute de ce temps ; légitimes 1%
+    arrêt : 5.68 par minute de rôle (1.3% des comparaisons)
+      terme responsable : ligne (hauteur) 53% ; retard de ligne 18% ; ballon 13% ; erreur de Positioning 9% ; cerveau 4% ; ligne de passe 2% ; couverture et pointe 0%
+      part des pertes d'avancée : ballon 8% ; ligne (hauteur) 34% ; retard de ligne 31% ; erreur de Positioning 6% ; ligne de passe 2% ; couverture et pointe 1% ; cerveau 18%
+      conduite : 15.73 par minute de ce temps ; légitimes 13%
+      changement de porteur : 0.30 par minute de ce temps ; légitimes 9%
+      en vol : 1.67 par minute de ce temps ; légitimes 25%
+      libre : 0.47 par minute de ce temps ; légitimes 20%
+      arrêté : 0.48 par minute de ce temps ; légitimes 0%
+    lecture (0,1 s, changements de sens et arrêts) : légitimes (ballon) 13%, retard de ligne 43% -> défaut dominant
+  -- échelle 0,5 s (99 comparaisons par minute de rôle)
+    changement de sens : 16.46 par minute de rôle (16.7% des comparaisons)
+      terme responsable : ligne (hauteur) 36% ; retard de ligne 35% ; cerveau 16% ; ballon 9% ; ligne de passe 3% ; couverture et pointe 1% ; erreur de Positioning 1% ; situation 0% ; construction 0%
+      part des pertes d'avancée : ballon 6% ; ligne (hauteur) 35% ; retard de ligne 45% ; erreur de Positioning 1% ; ligne de passe 3% ; couverture et pointe 2% ; cerveau 8%
+      conduite : 28.27 par minute de ce temps ; légitimes 10%
+      changement de porteur : 15.43 par minute de ce temps ; légitimes 8%
+      en vol : 19.98 par minute de ce temps ; légitimes 13%
+      libre : 10.48 par minute de ce temps ; légitimes 6%
+      arrêté : 6.10 par minute de ce temps ; légitimes 1%
+    arrêt : 3.14 par minute de rôle (3.2% des comparaisons)
+      terme responsable : cerveau 92% ; ligne (hauteur) 4% ; retard de ligne 2% ; ballon 1% ; ligne de passe 0% ; erreur de Positioning 0% ; situation 0% ; couverture et pointe 0% ; construction 0%
+      part des pertes d'avancée : ballon 2% ; ligne (hauteur) 7% ; retard de ligne 3% ; situation 1% ; erreur de Positioning 1% ; cerveau 86%
+      conduite : 0.58 par minute de ce temps ; légitimes 19%
+      changement de porteur : 0.27 par minute de ce temps ; légitimes 6%
+      en vol : 0.25 par minute de ce temps ; légitimes 7%
+      libre : 0.24 par minute de ce temps ; légitimes 11%
+      arrêté : 6.92 par minute de ce temps ; légitimes 0%
+    lecture (0,5 s, changements de sens et arrêts) : légitimes (ballon) 8%, retard de ligne 30% -> défaut dominant
+  séries témoins, mêmes règles (par minute de rôle) :
+    place : 0,1 s sens 23.71, arrêts 5.68 ; 0,5 s sens 16.46, arrêts 3.14
+    place sans retard de ligne : 0,1 s sens 19.32, arrêts 5.98 ; 0,5 s sens 13.58, arrêts 11.59
+    ballon : 0,1 s sens 16.68, arrêts 6.95 ; 0,5 s sens 7.42, arrêts 12.17
+  sauts (0,6 m ou plus en un pas) : 53.58 par minute de rôle ; terme principal : ligne (hauteur) 39% ; retard de ligne 32% ; ballon 20% ; cerveau 6% ; ligne de passe 1% ; couverture et pointe 1% ; erreur de Positioning 0% ; situation 0%

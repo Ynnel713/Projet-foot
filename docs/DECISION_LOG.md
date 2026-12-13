@@ -636,3 +636,42 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 13/12/2026, proposée par Fred ;
   - 13/12/2026, validée par le propriétaire : lectures « Compléter (Recommandé) » ; paires « Table dans la carte (Recommandé) » ; sang-froid « Vérifier R3 (Recommandé) » ; Teamwork + Positioning « Oui, distinctes (Recommandé) ».
+
+### DEC-031 — Suite du `L135` : place en possession, mesure des virages du joueur, cas sans ballon
+
+- **Ticket** : `v2-realisme/L135`
+- **Date** : 13/12/2026
+- **Question** : après la décomposition de la place, que faire des arrêts et demi-tours en « tenir sa place » (3b), et du cas sans ballon ?
+- **Contexte** : en possession, la place change de sens 11,97 fois par minute contre 13,49 pour le ballon, et 12,43 sans retard de ligne ; règle déclarée : 64 % légitimes, donc « mixte ». Sans ballon : 16,46 pour la place, 13,58 sans retard, 7,42 pour le ballon ; termes en cause : hauteur de ligne sans ballon 36 %, retard 35 %, cerveau 16 %.
+- **Décision** : (1) aucun correctif de la place en possession ; lecture « légitime en substance » ; (2) mesure M1 des virages de 90° ou plus du joueur, comparée à Bloomfield 2007 (environ 102 par match), seuils de lecture figés avant la série (2 fois la référence, 1,5 fois la part du temps) ; ticket « loi de suivi » seulement si M1 dépasse et si les virages suivent la place ; (3) sans ballon : mesure versée au `L51` et à la dette n° 3, pas de ticket nouveau en phase 0.
+- **Justification** : la place copie le ballon et n'y ajoute pas de changement de sens ; la question restante porte sur le joueur ; toute loi de suivi rouvre une bande morte, ajoute un effet d'attribut ou une constante.
+- **Alternatives** : corriger la loi de suivi tout de suite (à l'aveugle) ; mettre le même retard sur les deux axes (aucun gain d'après les témoins) ; ne rien faire sans mesure (doute laissé par le contrôle à l'écran du `L131`) ; ticket sans ballon en phase 0 (doublon du `L51`).
+- **Risques** : référence réelle de définition différente ; arrêts visibles maintenus jusqu'à la porte D.
+- **Garde-fous** : seuils de M1 figés avant la série ; contrôle de la fenêtre du `L131` (match 0, 9:27-9:47) ; dette n° 11 maintenue ; dette n° 3 relue à `L141`.
+- **Tests** : mesure seule, empreintes des graines 0 à 9 identiques à `L130-main-trace-100`.
+- **Systèmes concernés** : aucun fichier de `v2engine/` ; `docs/agents/portes.md` (dettes n° 3 et 11) ; ticket `L51`.
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, validée par le propriétaire : « Oui aux trois ».
+
+### DEC-032 — Suite de M1 (`L135`) : virages lents, tous rôles
+
+- **Ticket** : `v2-realisme/L135`
+- **Date** : 13/12/2026
+- **Question** : seuil 1 de M1 franchi (539 virages par 90 min, seuil 204), seuil 2 tenu (1,14), lien avec la place à 42 % : quelle suite ?
+- **Contexte** : chiffre très sensible à la définition (539 / 340 en fenêtres consécutives / 122 au-dessus de 1 m/s, contre environ 102 dans la référence réelle, Bloomfield et al. 2007) ; 199 virages par 90 min en arrêt puis départ en sens inverse ; 3 par 90 min au pas de 0,1 s ; la scène du `L131` ne se reproduit plus.
+- **Décision** : pas de ticket « loi de suivi » ; dette n° 11 maintenue jusqu'à la porte D ; nouvelle dette n° 13 « virages lents, tous rôles » ; témoin M1 et marquage des causes au relevé « avant » du `L134` (mesure seule ; à 1 m ou moins de sa cible, cible qui bouge, zone morte de 0,1 m, évitement d'un coéquipier, changement de rôle dans les 0,5 s), contrôle à l'écran de 5 virages lents tirés au hasard ; garde au `L134` : virages lents + 5 % au plus (arrêt et retour au propriétaire au-delà) ; relecture à `L141` sur le moteur après le `L134` : diagnostic en fin de phase 0 si une cause porte la moitié des virages lents et que les virages en fenêtres consécutives au-dessus de 0,5 m/s dépassent 204 par 90 min, ou si 3 cas sur 5 montrent un à-coup visible ; sinon, porte D.
+- **Justification** : défaut éventuel général, pas propre à la place ; le `L134` touche la couche candidate (arrivée sur la cible) ; diagnostic avant correctif.
+- **Alternatives** : ticket « loi de suivi » (aucune cause mesurée) ; diagnostic séparé tout de suite (mesure en double de la couche du `L134`) ; rien au `L134` (part de la zone morte inséparable).
+- **Risques** : virages lents liés à la définition, donc dette sans objet ; le témoin alourdit le `L134` (30 à 45 min).
+- **Garde-fous** : définitions et seuils déclarés avant les séries ; aucune cible de volume ; les demi-tours en course presque absents ne sont pas un défaut (limite physique).
+- **Tests** : sonde M1 étendue, empreintes identiques ; série du contrat du `L134`.
+- **Systèmes concernés** : aucun fichier de `v2engine/` ici ; `docs/agents/portes.md` (dettes n° 11 et 13) ; contrat du `L134` ; `L141`.
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, validée par le propriétaire : « Oui, comme Fred » ;
+  - 13/12/2026, réserve A1 de l'expert à la clôture du `L135`, acceptée par le propriétaire (« Accepter A1 ») : la place n'est pas la cause dominante, mais le lien est réel (42 % contre environ 18 % au hasard) ; cause « la place a changé de sens dans les 2 s précédentes » ajoutée au marquage du `L134`.
