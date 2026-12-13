@@ -23,7 +23,7 @@
 
 **Blocked by :** `L100a1`, `L100a2`, `L100b`, `L100c`, `L101`, `L33` (livré), `L37b`, `L65`. Pas le `L68` ni le `L100d` (après la calibration, remesure à part).
 
-**Status:** à faire
+**Status:** à faire ; **porte 3** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série.
 
 ## Estimation
 

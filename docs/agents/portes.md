@@ -2,6 +2,8 @@
 
 Une porte dit si le moteur est en état de passer au thème suivant. Décision du propriétaire du 10/12/2026 (ticket `v2-realisme/L115`) : 3 portes avant la calibration (A cœur collectif, B duels et technique, D entrée en calibration, qui reprend le thème C) ; **aucun lot du thème suivant ne démarre sans porte verte** ; chaque ticket du thème lit au moins les métriques de sa porte. Outillage : ticket `L121a` ; porte A jouée : `L121b`.
 
+**Ordre unique des phases (décision du propriétaire du 13/12/2026, ticket `v2-realisme/L136`)** : une porte par phase, chacune ouvre la phase suivante. Porte A (`L121`) : verte, inchangée. **Porte 0** moteur sain (`L141`) ; **porte 1** structure d'équipe (`L142`) ; **porte 2** défense (`L54`) ; **porte 3** gardien (`L106`) ; **porte 4** attaque (`L144`) ; **porte 5** entrée en calibration (`L124`, ex-porte D). La porte B (`L122`) est **remplacée** par les portes 2 et 4 ; l'exception « `L49` et `L50` n'attendent pas la porte B » est levée. Le contrat de chaque porte (métriques, seuils, références) s'écrit ici avant sa série, selon la règle commune ci-dessous, et se fait valider par le propriétaire. Portes 1 et 2 : buts, tirs et face-à-face en lecture obligatoire (règle 4 du `L136`).
+
 ## Règle commune (toutes les portes)
 
 - **Seuils écrits ici avant la série**, jamais après. 100 matchs, graines 0 à 99, PC ; tests **appariés par graine** (écart candidat − référence, approximation normale, `bench_series.summary` et `p_value`).

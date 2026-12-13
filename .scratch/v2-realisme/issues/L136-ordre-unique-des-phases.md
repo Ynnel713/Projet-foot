@@ -1,0 +1,211 @@
+# L136: Ordre unique des phases et garde-fous automatiques (ticket méthode, aucun code moteur)
+
+**Status:** livré (13/12/2026), validé expert + QC (réserve A1 acceptée par le propriétaire : « Accepter A1 »)
+
+**Origine :** demande du propriétaire du 13/12/2026 : doubles comptages et codes empilés du début du projet à ne plus reproduire ; garde-fous réels, Fred faillible, expert « intraitable » ; trop de buts (« les équipes défendent mal, de manière passive et laxiste ») ; « Une équipe devrait apprendre à bien défendre avant de savoir bien attaquer » ; « Les mouvements collectifs (bloc équipe, placement, pressing coordonné, alignements) devraient à mon sens être prioritaire sur tous les chantiers (tickets) liés à des joueurs précis » ; « Au final il devrait donc y avoir un ordre unique, auquel on ne dérogerait plus car fixé avec des règles. » Proposition de Claude (six phases, quatre règles, garde-fous) acceptée le 13/12/2026 : « oui rédige le et prends en compte ce qui a été fait dans l'autre session » (l'autre session : clôture du `L132` sans correction, création des `L134` et `L135`, fusion dans `main` `fa240d2`).
+
+**Classification :** systémique (méthode de travail) ; aucun code moteur. **Critère d'arrêt :** toute modification de `v2engine/` demandée par ce ticket : arrêt.
+
+**Base lue :** `main` `fa240d2`. Documents : `docs/agents/revision-feuille-de-route.md`, `docs/agents/portes.md`, `docs/PLAN_V2.md`, `L115` (audit des rustines), `L112`, `L112b`, `tickets-restants-2026.xlsx` (onglet « Lots restants »). Code : recherche des rustines du `L115` dans `v2engine/`.
+
+## Estimation
+
+| Poste | Durée |
+|---|---|
+| Analyse (constat, rustines dans le code, buts sur 16 séries, dépendances des lots) | 45 min |
+| Rédaction (ce ticket, 8 tickets créés) | 1 h |
+| Intégration (`CLAUDE.md`, agent `expert`, portes, feuille de route, plan, tickets touchés, tableau) | 45 min |
+| **Total** | **2 h 30** |
+
+**Durée réelle** : environ 3 h 10 (analyse 45 min, rédaction 1 h, intégration 45 min, correction après le REJECTED de l'expert et second passage 40 min) pour 2 h 30 estimées : + 27 %. Cause : contrôle des dépendances fait sur le tableau et non sur les fiches, corrigé après le premier passage de l'expert.
+
+Confiance : moyenne. Temps machine : aucun (pas de série, pas de suite : aucun code ne change). Clôture allégée (mesure seule au sens de `CLAUDE.md` : aucun fichier de `v2engine/`).
+
+## Acceptance criteria
+
+- [x] Constat chiffré : état de l'assainissement (rustines présentes dans le code), buts et tirs contre le réel
+- [x] Six phases, chaque lot moteur ouvert rangé dans une seule phase, dépendances (« Attend ») respectées, exceptions nommées
+- [x] Quatre règles d'ordre écrites dans `CLAUDE.md`
+- [x] Garde-fous : refus automatiques de l'expert (`.claude/agents/expert.md`), relecture des décisions de Fred, format des questions au propriétaire (`CLAUDE.md`)
+- [x] Tickets créés pour tout travail nouveau (`L137` à `L144`) ; portes de phase nommées
+- [x] Portes : `L122` (porte B) remplacée ; exception `L49` / `L50` levée ; `portes.md` à jour
+- [x] `docs/PLAN_V2.md`, `docs/agents/revision-feuille-de-route.md`, tableau des tickets restants à jour
+- [x] Aucun fichier de `v2engine/` modifié
+
+---
+
+## 1. Constat (13/12/2026, PC)
+
+### 1.1 Assainissement : fait pour le joueur sans ballon, pas pour le reste
+
+Rustines de l'audit du `L115` (section 1.2), recherchées dans `v2engine/` le 13/12/2026 :
+
+| # | Rustine | Dans le code ? | Par quel ticket |
+|---|---|---|---|
+| R1 | marge de 0,3 s par rôle (`HOLD_MARGIN_S`, `CHASER_HOLD_MARGIN_S`) | **non** (0 occurrence) | `L117` |
+| R2 | point tenu (`held_point`, `HOLD_MEMORY_S`) | **non** | `L119` |
+| R5 | prix de la conduite du gardien (`carry_loss_point`) | **oui** (2) | — |
+| R9 | marge pendant le vol de la passe (`pass_anchor`) | **oui** (6) | — |
+| R10 | repasser 3 m derrière le ballon après une perte dans son camp (`RETURN_BEHIND_M`) | **oui** (3) | — (le `L105` ne l'a pas réabsorbée) |
+| R6 | tables de coupe des passes (`46` à `48`) | non relue (le `L115` l'a retirée de l'inventaire « tant qu'elle ne l'est pas ») | — |
+
+Calibrations précoces sur des volumes (R3 allure calme du retour, R4 fatigue, R7 forme du bloc réglée sur les tirs, R8 `FOLLOW_CATCH_UP` « PROVISOIRE ») : toujours là, à reprendre à `L80` à `L82`, comme décidé au `L115`.
+
+Doubles comptages : Teamwork / Work Rate corrigé (`L128`) ; placement de construction en tout ou rien corrigé (`L133`). Dettes ouvertes : tableau des dettes de `portes.md` (figés, coulissement, sauts de ligne, course rapide, volume + 5,8 %, arrêts 3b, ligne 4).
+
+**Ce qui n'a jamais été audité** : les audits `L112` et `L112b` ne couvrent que le déplacement sans ballon (équipe qui défend, puis équipe en possession hors porteur). La décision du porteur, les duels, la passe, le tir et le gardien n'ont pas eu d'inventaire des couches.
+
+### 1.2 Buts : stables pendant tout l'assainissement, plus du double du réel
+
+Banc, 100 matchs, graines 0 à 99, PC (`*-apres-100.json`) :
+
+| Série | Buts par match | Tirs par équipe | Face-à-face du gardien par match |
+|---|---|---|---|
+| `L98` | 6,28 | 18,86 | 57,2 |
+| `L116` | 6,48 | 19,60 | 58,6 |
+| `L119` | 6,43 | 19,28 | 56,5 |
+| `L105` | 6,54 | 19,71 | 61,5 |
+| `L128` | 6,30 | 19,45 | 60,2 |
+| `L133` | **6,44** | **19,59** | **61,4** |
+
+Football réel (ordre de grandeur, ligues majeures) : environ 2,7 buts par match, 12 à 13 tirs par équipe, conversion d'environ 10 à 11 % (moteur : 16 %). L'assainissement rend les joueurs plus propres ; il ne fait pas mieux défendre l'équipe. **Les buts ne sont pas une cible** (règle d'or) : ils deviennent un témoin obligatoire (règle 4) ; la correction passe par un diagnostic de leur origine (`L143`), puis par les comportements défensifs.
+
+## 2. Les six phases (ordre unique)
+
+Une phase ne démarre que lorsque la porte de la précédente est verte. Dans une phase, l'ordre suit les dépendances (« Attend »), puis l'importance (colonne « Importance » du tableau) ; plusieurs lots sur une même ligne se font dans l'ordre où ils sont cités. Les lots d'écran, de mise en scène et d'outillage hors moteur restent hors de cet ordre (aucun code de `v2engine/`) ; les lots d'après la calibration suivent `L82`, inchangés.
+
+### Phase 0 — Assainissement (porte 0 : `L141`, « moteur sain »)
+
+| Ordre | Lot | Contenu |
+|---|---|---|
+| 1 | `L137` (créé) | registre « une couche par comportement » et son test automatique |
+| 2 | `L138` (créé) | test automatique « attribut 99 contre 11 » contre la carte des attributs |
+| 3 | `L130` | ligne 4 de la porte A sans étiquette (outillage) |
+| 4 | `L127` | test de scène du `L105`, départ arrêté (outillage) |
+| 5 | `L135` | diagnostic des changements de sens de la place (mesure seule) |
+| 6 | `L134` | zone morte d'arrivée sur une cible mobile (contrat à écrire) |
+| 7 | `L139` (créé) | audit 2 : porteur, duels, passe, tir, gardien ; relecture de R6 |
+| 8 | `L140` (créé) | rustines restantes R5, R9, R10 : diagnostic, puis retrait ou réécriture, une par une |
+| 9 | `L141` (créé) | **porte 0** : zéro rustine active (hors calibrations précoces, renvoyées à `L80`), tests de `L137` et `L138` verts, porte A rejouée, dettes relues |
+
+### Phase 1 — Structure d'équipe et collectif (porte 1 : `L142`)
+
+| Ordre | Lot | Contenu |
+|---|---|---|
+| 1 | `L51` | défense centrale : sauts de place et profondeur tenue |
+| 2 | `L53` | posture du défenseur et piège du hors-jeu (alignement, montée de la ligne) |
+| 3 | `L96` | côté faible en défense |
+| 4 | `L08b`, `L08c`, `L08d` | pressing coordonné par les décisions des joueurs (style Pressing) |
+| 5 | `L44` | pressing et solutions de passe ; contacts entre coéquipiers |
+| 6 | `L142` (créé) | **porte 1** : structure (compacité, alignement, coulissement, pressing suivi) |
+
+### Phase 2 — Défense (porte 2 : `L54`)
+
+| Ordre | Lot | Contenu |
+|---|---|---|
+| 1 | `L143` (créé) | **diagnostic « d'où viennent les buts »** (mesure seule), en premier : il range les lots suivants par poids |
+| 2 | `L20` | marquage dos au but et cadrage en un contre un |
+| 3 | `L23` | ballon disputé au sol et plafond d'engagement |
+| 4 | `L52` | centre en retrait et trou au milieu |
+| 5 | `L99` | passes qui traversent le bloc (diagnostic d'abord) |
+| 6 | `L93` | interception déviée et dégagement du pied |
+| 7 | `L65` | arbitre : ce qu'il voit et gravité de la faute (défendre sans faute ; prérequis de `L106`) |
+| 8 | `L55` | physique de la tête (prérequis de `L57` et `L56`) |
+| 9 | `L57` | dégagement de la tête et seconds ballons |
+| 10 | `L54` | **porte 2** : validation de la défense |
+
+### Phase 3 — Gardien (porte 3 : `L106`)
+
+| Ordre | Lot | Contenu |
+|---|---|---|
+| 1 | `L101` | gardien sur balle en profondeur |
+| 2 | `L100a1` | face-à-face : engagement du gardien |
+| 3 | `L100b` | face-à-face : fermeture d'angle |
+| 4 | `L100c` | face-à-face : options de l'attaquant (le face-à-face est traité d'un bloc) |
+| 5 | `L56` | tête au but et tête du gardien |
+| 6 | `L106` | **porte 3** : validation des face-à-face |
+
+### Phase 4 — Attaque : collectif d'abord, puis technique (porte 4 : `L144`)
+
+| Ordre | Lot | Contenu |
+|---|---|---|
+| 1 | `L45` | espaces candidats et soutien en angle |
+| 2 | `L46` | décrochage et dézonage |
+| 3 | `L47` | fixer un défenseur et contre-appel |
+| 4 | `L48` | dédoublement et passe et va |
+| 5 | `L72` | surcharges et profils individuels |
+| 6 | `L11` | tempo : lecture du pressing et tempo du porteur |
+| 7 | `L40c` | passe lobée |
+| 8 | `L40d` | réception de la passe d'anticipation |
+| 9 | `L41` | lignes de passe anticipées |
+| 10 | `L95` | passes en retrait à contre-sens |
+| 11 | `L97` | défenseurs centraux qui portent trop le ballon |
+| 12 | `L49` | validation du jeu sans ballon et des combinaisons |
+| 13 | `L27` | contrôle imparfait et contrôle orienté |
+| 14 | `L28` | contrôle aérien et prise de balle en course |
+| 15 | `L17c` | risque de conduite sur la perte réelle |
+| 16 | `L21` | protection du ballon et pression cumulée |
+| 17 | `L24` | se retourner au contact et jeu dos au but |
+| 18 | `L26` | ballon échappé et validation des duels |
+| 19 | `L25` | feinte et changement de rythme |
+| 20 | `L30` | tir de première intention |
+| 21 | `L32` | puissance de frappe et course du tireur |
+| 22 | `L77` | passe en course et validation de la technique |
+| 23 | `L39` | centres : erreur continue et variété |
+| 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) |
+| 25 | `L16` | solde de la liste de transition, partie 1 (à découper au lancement) |
+| 26 | `L144` (créé) | **porte 4** : attaque (remplace la porte B, `L122`) |
+
+### Phase 5 — Match complet, puis calibration (porte 5 : `L124`, porte D)
+
+| Ordre | Lot | Contenu |
+|---|---|---|
+| 1 | `L59`, `L60`, `L103`, `L61` | coups de pied arrêtés |
+| 2 | `L75` | gestes préférés (**exception de dépendance** : attend `L61`, corners) |
+| 3 | `L66` | fautes de contact au duel |
+| 4 | `L70`, `L73` | fatigue, limites connues et score |
+| 5 | `L09`, `L10`, `L12`, `L13`, `L78` | styles d'équipe et gestion du score |
+| 6 | `SJ05` à `SJ12` | styles de joueurs |
+| 7 | `L50` | allure continue, validation de la physique |
+| 8 | `L124` | **porte 5** (porte D) : entrée en calibration |
+| 9 | `L80`, `L81`, `L82` | calibration (volumes, tactique, buts) ; reprise de R3, R4, R7, R8 |
+
+### Après la calibration (hors des six phases, décision du propriétaire du 09/12/2026)
+
+Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Synthèse ») : « les lots du moteur d'importance 3 (L06, L100a2, L102, L31, L34, L62, L63, L64, L67, L68, L69, L71, L74, L76, L79) passent après la calibration ; les lots du moteur qui les attendaient ne les attendent plus (L106 mesure les face-à-face sans faute du gardien jusqu'au L100a2, comme sans lob jusqu'au L100d ; L49, L75 et L77 sans volée, coup franc centré ni gestes techniques) ». `L100d` (lob du gardien) est rangé avec eux dans le tableau, comme la citation l'indique. Ces 16 lots, et les lots d'après la calibration existants (`L83` à `L92`), suivent `L82` ; ils ne sont dans aucune phase et ne démarrent pas avant (règle 1).
+
+**Dépendances levées par cette décision**, que les fiches citent encore : `L106` → `L100a2`, `L100d`, `L68` ; `L49` → `L31` ; `L77` → `L31`, `L76` ; `L75` → `L64` ; `L80` → `L79`. La porte 3 (`L106`) mesure les face-à-face sans faute du gardien ni lob ; la porte 4 (`L144`) mesure la technique sans volée ni gestes techniques.
+
+**Lots découpés cités par les fiches à la place de leurs enfants** : `L08` (→ `L08a` livré ; `L08b`, `L08c`, `L08d` en phase 1), `L17` (→ `L17a`, `L17b` livrés ; `L17c` en phase 4), `L38` (→ `L38a`, `L38b` livrés), `L40` (→ `L40a`, `L40b` livrés ; `L40c`, `L40d` en phase 4), `L43` (→ `L43a`, `L43b` livrés).
+
+**Contrôle mécanique** (13/12/2026, script de la revue) : tous les lots ouverts de `L01` à `L135` sont dans une phase, dans la liste d'après la calibration ou découpés ; pour chaque lot placé, chaque lot de son « Blocked by » est livré, placé avant lui, ou dans la liste des dépendances levées ci-dessus.
+
+**Lot déjà commencé hors de sa phase** : `SJ05` (styles des centraux), code sur la branche `claude/v2-styles-joueurs-05` (`ab8f130`), non fusionné. Suspendu : la branche est gardée et le lot reprend en phase 5. Toute reprise plus tôt demande une dérogation (règle 3).
+
+## 3. Les quatre règles d'ordre (écrites dans `CLAUDE.md`)
+
+1. **Un lot appartient à une seule phase** (ou à la liste d'après la calibration). Aucun lot ne démarre tant que la porte de la phase précédente n'est pas verte ; un lot qui n'est rangé nulle part ne démarre pas avant d'avoir été rangé.
+2. **Un ticket créé en cours de route** (sous-ticket, réserve d'expert, diagnostic) entre dans **sa** phase, ajouté à la fin de cette phase, avant sa porte ; jamais en tête, sauf s'il bloque le ticket en cours.
+3. **Dérogation** seulement sur décision écrite et datée du propriétaire, citée dans le ticket, valable pour ce seul ticket.
+4. **Buts, tirs et face-à-face : témoins obligatoires** dans le rapport de chaque ticket des phases 1 et 2 (jamais une cible avant `L80`). S'ils ne baissent pas à la fin de la phase 2 (porte 2), diagnostic avant d'ouvrir la phase 3 ; la baisse attendue ne justifie jamais un réglage de volume (refus automatique 3 de l'expert).
+
+## 4. Garde-fous
+
+- **Une seule couche par comportement** (`L137`) : registre de qui décide de chaque comportement (revenir à sa place, presser, marquer, couvrir…) ; un test automatique échoue si une seconde fonction modifie le même comportement sans être inscrite. Un ticket qui ajoute une seconde couche est refusé.
+- **Anti double comptage automatique** (`L138`) : pour chaque attribut, effet mesuré à 99 contre 11 sur des scènes fixes, comparé aux effets déclarés de `docs/CARTE_ATTRIBUTS_V2.md` ; un effet non déclaré fait échouer le test.
+- **Expert intraitable** (`.claude/agents/expert.md`, section « Refus automatiques ») : `REJECTED` sans discussion si le ticket ajoute une marge, une exception ou une constante sans attribut ni repère réel ; une seconde couche sur un comportement ; un réglage qui vise un volume avant `L80` ; un attribut lu pour un effet déjà calculé ailleurs. Une décision du propriétaire citée et datée lève le refus. Chaque décision de Fred est relue en une phrase : crée-t-elle une couche ou une lecture d'attribut de plus ?
+- **Questions au propriétaire** : toujours avec l'effet concret à l'écran (ce que fera le joueur), l'avis de Fred, et **ce qui se passe si Fred se trompe** ; jamais en termes de code.
+
+## 5. Changements des portes
+
+- Porte A (`L121`) : verte, inchangée.
+- Porte B (`L122`, duels et technique) : **remplacée** par les portes 2 (`L54`) et 4 (`L144`), parce qu'elle mêlait défense (`L20`, `L23`) et attaque (`L27`, `L30`…).
+- Porte D (`L124`) : devient la porte 5 ; elle attend la porte 4 (`L144`) au lieu de `L122`.
+- Exception du 10/12/2026 (« `L49` et `L50` n'attendent pas la porte B ») : **levée**, chaque lot est dans sa phase.
+- Contrat de chaque nouvelle porte (métriques et seuils) : écrit dans son ticket et dans `portes.md` avant sa série, soumis au propriétaire, comme pour la porte A.
+
+## Comments
+
+- 13/12/2026, clôture : expert passage 1 REJECTED (A1 et A2 bloquants : 14 lots d'importance 3 non rangés, dépendances levées le 09/12 non nommées ; A3 réserve, Blocked by du `L124` ; A4 facultatif, règle 4), corrigés (liste d'après la calibration et dépendances levées nommées, lots découpés, contrôle mécanique, règle 1 complétée, `L124` et règle 4) ; expert passage 2 APPROVED_WITH_RESERVATIONS (A1 réserve : `L41` placé avant `L40c` et `L40d` ; A2 facultatif, ligne du `L124` dans `PLAN_V2.md`, corrigée ; A3 facultatif, faux positif du script de contrôle) ; QC VALIDÉ aux deux passages. **Réserve A1 acceptée par le propriétaire le 13/12/2026 : « Accepter A1 »** ; appliquée : `L40c` et `L40d` placés avant `L41` en phase 4.
+- 13/12/2026, commit bloqué par le contrôle d'intégrité (`.claude/agents/expert.md` est un fichier surveillé) ; empreinte de référence mise à jour (`integrite.ps1 -Action MettreAJour`, seule celle de `expert.md` change) avec l'autorisation du propriétaire : « Oui, autorise » ; `.claude/qc/empreintes.json` ajouté aux fichiers revus ; expert passage 3 APPROVED, QC VALIDÉ.
+- 13/12/2026, Claude : rédaction après l'accord du propriétaire ; `L132` (clos sans correction, `b23e135`) et ses suites `L134`, `L135` intégrés en phase 0.

@@ -253,6 +253,10 @@ Une ligne par ticket retiré ou correctif annulé, ajoutée au moment de l'éche
 | porte A (`L121b`, trou de process QC) | le QC n'a pu vérifier que le contrat était commité avant les séries (pas de `git` ni d'horodatage) : le dossier de clôture d'une porte joint le commit du contrat et l'heure des relevés (`portes.md`, « Trace du contrat ») |
 | `L132` (option (a), retirée le 13/12/2026) | faire suivre au joueur la vitesse d'une référence qui s'arrête et change de sens environ 12 fois par minute lui transmet ces arrêts (une vitesse suivie passe par zéro à chaque demi-tour ; 3b + 9 %), alors que le retard de l'ancienne loi les filtrait ; avant de faire suivre une référence, mesurer ses changements de sens à l'échelle du pas (0,1 s, pas seulement sur 0,5 s) et établir s'ils sont légitimes ; même famille que le `L120` |
 
+## 10. Ordre unique des phases (13/12/2026, ticket `L136`)
+
+L'ordre des lots de la section 3 est remplacé par **six phases** fermées chacune par une porte (assainissement, structure d'équipe, défense, gardien, attaque, match complet puis calibration), avec quatre règles d'ordre et des garde-fous automatiques : `.scratch/v2-realisme/issues/L136-ordre-unique-des-phases.md` et `CLAUDE.md`, « Ordre unique des phases ». Les sections 1 à 8 restent comme historique ; les dépendances (« Blocked by » des fiches) ont été contrôlées mécaniquement contre l'ordre des phases après la revue de l'expert (13/12/2026) : exceptions de placement (`L58` en phase 4, `L75` en phase 5), dépendances levées par la décision du 09/12/2026 (lots d'importance 3 après la calibration) et lots découpés, tous nommés au `L136`, section 2.
+
 ## Annexe : inventaire des tickets ouverts
 
 214 tickets. Priorité et estimation telles qu'écrites dans le ticket (vide : non renseignée). Mécanismes : fichiers ou fonctions du moteur cités dans le ticket (extraction automatique, indicative). Dépendances : texte des lignes « Blocked by » et « Bloque », abrégé.
