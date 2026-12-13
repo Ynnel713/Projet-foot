@@ -83,6 +83,9 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 3 | `L130` | ligne 4 de la porte A sans étiquette (outillage) |
 | 4 | `L127` | test de scène du `L105`, départ arrêté (outillage) |
 | 5 | `L135` | diagnostic des changements de sens de la place (mesure seule) |
+| 6a | `L138a` (créé) | échantillon du test « attribut 99 contre 11 » et classement des paires (mesure seule) ; passé en tête au `L134`, qu'il bloque (règle 2) |
+| 6b | `L138b` (créé) | repli après la perte : l'allure pour le seul Work Rate, Teamwork retiré (DEC-035, correctif) ; règle 2 |
+| 6c | `L138c` (créé) | tenir sa place sans ballon : pas de sprint décidé (Q3 du `L138a`, correctif) ; règle 2 |
 | 6 | `L134` | zone morte d'arrivée sur une cible mobile (contrat à écrire) |
 | 7 | `L139` (créé) | audit 2 : porteur, duels, passe, tir, gardien ; relecture de R6 |
 | 8 | `L140` (créé) | rustines restantes R5, R9, R10 : diagnostic, puis retrait ou réécriture, une par une |
@@ -209,3 +212,6 @@ Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Syn
 - 13/12/2026, clôture : expert passage 1 REJECTED (A1 et A2 bloquants : 14 lots d'importance 3 non rangés, dépendances levées le 09/12 non nommées ; A3 réserve, Blocked by du `L124` ; A4 facultatif, règle 4), corrigés (liste d'après la calibration et dépendances levées nommées, lots découpés, contrôle mécanique, règle 1 complétée, `L124` et règle 4) ; expert passage 2 APPROVED_WITH_RESERVATIONS (A1 réserve : `L41` placé avant `L40c` et `L40d` ; A2 facultatif, ligne du `L124` dans `PLAN_V2.md`, corrigée ; A3 facultatif, faux positif du script de contrôle) ; QC VALIDÉ aux deux passages. **Réserve A1 acceptée par le propriétaire le 13/12/2026 : « Accepter A1 »** ; appliquée : `L40c` et `L40d` placés avant `L41` en phase 4.
 - 13/12/2026, commit bloqué par le contrôle d'intégrité (`.claude/agents/expert.md` est un fichier surveillé) ; empreinte de référence mise à jour (`integrite.ps1 -Action MettreAJour`, seule celle de `expert.md` change) avec l'autorisation du propriétaire : « Oui, autorise » ; `.claude/qc/empreintes.json` ajouté aux fichiers revus ; expert passage 3 APPROVED, QC VALIDÉ.
 - 13/12/2026, Claude : rédaction après l'accord du propriétaire ; `L132` (clos sans correction, `b23e135`) et ses suites `L134`, `L135` intégrés en phase 0.
+- 13/12/2026, Claude : `L138a` ajouté à la phase 0 avant le `L134` (règle 2 : créé en cours de route, il bloque le ticket en cours ; le test du `L138` ne passait sur `main` que par son échantillon), décision du propriétaire « A, ouvre le L138a » (DEC-033).
+- 13/12/2026, Claude : `L138b` ajouté à la phase 0 (correctif né du `L138a`, critère d'arrêt (a) de DEC-034 ; décision du propriétaire « Q0 oui, comme Fred », DEC-035).
+- 13/12/2026, Claude : `L138c` ajouté à la phase 0 (réponse du propriétaire à Q3 du `L138a`).

@@ -1,0 +1,84 @@
+32 graines (0 à 31) ; durée par graine : 58 à 77 s
+
+-- décision : couples (paire | grandeur) trouvés avec les graines 0 à K - 1
+   K =  1 : 9 couples ; 2K = 2 : 12 couples ; différents
+   K =  2 : 12 couples ; 2K = 4 : 18 couples ; différents
+   K =  4 : 18 couples ; 2K = 8 : 20 couples ; différents
+   K =  8 : 20 couples ; 2K = 16 : 25 couples ; différents
+   K = 16 : 25 couples ; 2K = 32 : 28 couples ; différents
+   K saturé : aucun (critère d arrêt 1)
+
+-- résolution : couples (paire | grandeur) trouvés avec les graines 0 à K - 1
+   K =  1 : 6 couples ; 2K = 2 : 6 couples ; identiques
+   K =  2 : 6 couples ; 2K = 4 : 6 couples ; identiques
+   K =  4 : 6 couples ; 2K = 8 : 6 couples ; identiques
+   K =  8 : 6 couples ; 2K = 16 : 6 couples ; identiques
+   K = 16 : 6 couples ; 2K = 32 : 6 couples ; identiques
+   K saturé : 1
+
+-- décision, toutes les graines (32) : 28 couples
+   Aggression + Anticipation | think.cible@presser : 5 graines, 6 cas ; NON DÉCLARÉE ; ex. [1, 10, 'Cameron Archer', 'presser', 'target']
+   Anticipation + Positioning | think.allure@tenir sa place : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [6, 7, 'Marvin Senaya', 'tenir sa place', 'intensity']
+   Anticipation + Teamwork | think.allure@se replier : 4 graines, 4 cas ; NON DÉCLARÉE ; ex. [12, 11, 'Cameron Archer', 'se replier', 'intensity']
+   Anticipation + Teamwork | think.allure@tenir sa place : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [25, 15, 'Axel Tuanzebe', 'tenir sa place', 'intensity']
+   Anticipation + Work Rate | think.allure@se replacer : 19 graines, 31 cas ; déclarée ; ex. [2, 4, 'Sinaly Diomandé', 'se replacer', 'intensity']
+   Anticipation + Work Rate | think.allure@tenir sa place : 6 graines, 7 cas ; NON DÉCLARÉE ; ex. [1, 18, 'Mathys Detourbet', 'tenir sa place', 'intensity']
+   Decisions + Teamwork | think.allure@se replier : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [3, 17, 'Romain Faivre', 'se replier', 'intensity']
+   Decisions + Work Rate | think.allure@se replacer : 3 graines, 3 cas ; NON DÉCLARÉE ; ex. [11, 8, 'Kévin Danois', 'se replacer', 'intensity']
+   Decisions + Work Rate | think.allure@se replier : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [3, 17, 'Romain Faivre', 'se replier', 'intensity']
+   Jumping Reach + Taille | think.cible@venir au ballon : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [8, 10, 'Aleksandr Golovin', 'venir au ballon', 'target']
+   Marking + Pace | think.cible@marquer : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [19, 17, 'Eric Dier', 'marquer', 'target']
+   Off the Ball + Teamwork | think.cible@se démarquer : 23 graines, 35 cas ; déclarée ; ex. [0, 1, 'Romain Faivre', 'se démarquer', 'target']
+   Pace + Positioning | think.cible@compenser : 7 graines, 10 cas ; NON DÉCLARÉE ; ex. [0, 3, 'Christian Mawissa', 'compenser', 'target']
+   Pace + Positioning | think.cible@se replacer : 29 graines, 178 cas ; déclarée ; ex. [0, 3, 'Mohammed Salisu', 'se replacer', 'target']
+   Pace + Positioning | think.cible@se replier : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [12, 15, 'Mohammed Salisu', 'se replier', 'target']
+   Pace + Positioning | think.cible@tenir sa place : 6 graines, 7 cas ; NON DÉCLARÉE ; ex. [3, 3, 'Vanderson', 'tenir sa place', 'target']
+   Pace + Positioning | think.cible@tenir sa zone : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [21, 15, 'Kévin Danois', 'tenir sa zone', 'target']
+   Pace + Teamwork | think.cible@se replacer : 2 graines, 2 cas ; NON DÉCLARÉE ; ex. [14, 1, 'Mohammed Salisu', 'se replacer', 'target']
+   Positioning + Rushing Out (Tendency) | think.cible@se replacer : 32 graines, 1059 cas ; déclarée ; ex. [0, 0, 'Paul Nardi', 'se replacer', 'target']
+   Positioning + Teamwork | think.cible@repasser derrière le ballon : 7 graines, 20 cas ; NON DÉCLARÉE ; ex. [2, 4, 'Fredrik Oppegård', 'repasser derrière le ballon', 'target']
+   Positioning + Teamwork | think.cible@se replacer : 32 graines, 537 cas ; déclarée ; ex. [0, 0, 'Vanderson', 'se replacer', 'target']
+   Positioning + Teamwork | think.cible@se replier : 28 graines, 217 cas ; NON DÉCLARÉE ; ex. [0, 7, 'Cameron Archer', 'se replier', 'target']
+   Positioning + Teamwork | think.cible@tenir sa place : 32 graines, 451 cas ; déclarée ; ex. [0, 2, 'Eric Dier', 'tenir sa place', 'target']
+   Positioning + Work Rate | think.allure@tenir sa place : 4 graines, 4 cas ; NON DÉCLARÉE ; ex. [6, 7, 'Marvin Senaya', 'tenir sa place', 'intensity']
+   Teamwork + Work Rate | think.allure@repasser derrière le ballon : 13 graines, 98 cas ; NON DÉCLARÉE ; ex. [2, 4, 'Danny Namaso', 'repasser derrière le ballon', 'intensity']
+   Teamwork + Work Rate | think.allure@se replacer : 6 graines, 11 cas ; NON DÉCLARÉE ; ex. [0, 3, 'Sinaly Diomandé', 'se replacer', 'intensity']
+   Teamwork + Work Rate | think.allure@se replier : 28 graines, 225 cas ; NON DÉCLARÉE ; ex. [0, 7, 'Cameron Archer', 'se replier', 'intensity']
+   Teamwork + Work Rate | think.allure@tenir sa place : 6 graines, 7 cas ; NON DÉCLARÉE ; ex. [1, 13, 'Lamine Camara', 'tenir sa place', 'intensity']
+
+-- résolution, toutes les graines (32) : 6 couples
+   Dribbling + Pace | decision.receiver_space_danger : 32 graines, 583 cas ; déclarée ; ex. [0, 0, 'Assane Dioussé', 'decision.receiver_space_danger']
+   Jumping Reach + Strength | duel_aerien.win_probability : 32 graines, 2816 cas ; déclarée ; ex. [0, 0, 'Kévin Danois', 'duel_aerien.win_probability']
+   Jumping Reach + Taille | duel_aerien.effective_height_m : 32 graines, 2816 cas ; déclarée ; ex. [0, 0, 'Kévin Danois', 'duel_aerien.effective_height_m']
+   Jumping Reach + Taille | duel_aerien.win_probability : 32 graines, 2816 cas ; déclarée ; ex. [0, 0, 'Kévin Danois', 'duel_aerien.win_probability']
+   Pace + Vision | scan.scan_rate_per_s : 32 graines, 2684 cas ; déclarée ; ex. [0, 0, 'Kévin Danois', 'scan.scan_rate_per_s']
+   Strength + Taille | duel_aerien.win_probability : 32 graines, 2816 cas ; déclarée ; ex. [0, 0, 'Kévin Danois', 'duel_aerien.win_probability']
+
+-- conditionnelles, toutes les graines (32) : 15 couples
+   Anticipation + Positioning | think.allure@tenir sa place : 2 graines, 2 cas ; NON DÉCLARÉE ; ex. [26, 13, 'Danny Namaso', 'tenir sa place', 'intensity']
+   Anticipation + Positioning | think.cible@se replacer : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [15, 3, 'Vanderson', 'se replacer', 'target']
+   Anticipation + Positioning | think.cible@tenir sa place : 2 graines, 2 cas ; NON DÉCLARÉE ; ex. [26, 13, 'Danny Namaso', 'tenir sa place', 'target']
+   Anticipation + Teamwork | think.allure@se replacer : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [21, 13, 'Kévin Danois', 'se replacer', 'intensity']
+   Anticipation + Teamwork | think.allure@se replier : 2 graines, 2 cas ; NON DÉCLARÉE ; ex. [13, 4, 'Cameron Archer', 'se replier', 'intensity']
+   Anticipation + Teamwork | think.allure@tenir sa place : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [25, 15, 'Fredrik Oppegård', 'tenir sa place', 'intensity']
+   Anticipation + Work Rate | think.allure@se replacer : 19 graines, 36 cas ; déclarée ; ex. [1, 9, 'Cameron Archer', 'se replacer', 'intensity']
+   Anticipation + Work Rate | think.allure@se replier : 5 graines, 6 cas ; NON DÉCLARÉE ; ex. [12, 11, 'Cameron Archer', 'se replier', 'intensity']
+   Anticipation + Work Rate | think.allure@tenir sa place : 22 graines, 97 cas ; NON DÉCLARÉE ; ex. [0, 8, 'Axel Tuanzebe', 'tenir sa place', 'intensity']
+   Marking + Teamwork | think.cible@marquer : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [21, 6, 'Christian Mawissa', 'marquer', 'target']
+   Marking + Teamwork | think.vitesse de cible@marquer : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [21, 6, 'Christian Mawissa', 'marquer', 'target_velocity']
+   Off the Ball + Teamwork | think.cible@se démarquer : 2 graines, 2 cas ; déclarée ; ex. [10, 12, 'Kévin Danois', 'se démarquer', 'target']
+   Pace + Teamwork | think.cible@se replacer : 25 graines, 76 cas ; NON DÉCLARÉE ; ex. [1, 1, 'Eric Dier', 'se replacer', 'target']
+   Pace + Teamwork | think.cible@se replier : 1 graines, 1 cas ; NON DÉCLARÉE ; ex. [12, 15, 'Mohammed Salisu', 'se replier', 'target']
+   Pace + Teamwork | think.cible@tenir sa place : 11 graines, 17 cas ; NON DÉCLARÉE ; ex. [3, 3, 'Vanderson', 'tenir sa place', 'target']
+
+R3 en défaut (toutes graines) : aucune
+décision, K = 1 : DIFFÉRENTS entre les deux relevés ; seulement ici : [] ; seulement dans l'autre : ['Anticipation + Teamwork | think.allure@se replier', 'Anticipation + Work Rate | think.allure@se replacer', 'Jumping Reach + Taille | think.cible@venir au ballon', 'Teamwork + Work Rate | think.allure@repasser derrière le ballon']
+décision, K = 2 : DIFFÉRENTS entre les deux relevés ; seulement ici : ['Aggression + Anticipation | think.cible@presser', 'Anticipation + Work Rate | think.allure@tenir sa place', 'Teamwork + Work Rate | think.allure@tenir sa place'] ; seulement dans l'autre : ['Anticipation + Teamwork | think.allure@se replier', 'Anticipation + Work Rate | think.allure@se replacer', 'Jumping Reach + Taille | think.cible@venir au ballon', 'Teamwork + Work Rate | think.allure@repasser derrière le ballon']
+décision, K = 4 : DIFFÉRENTS entre les deux relevés ; seulement ici : ['Decisions + Teamwork | think.allure@se replier', 'Decisions + Work Rate | think.allure@se replier'] ; seulement dans l'autre : ['Anticipation + Teamwork | think.allure@se replier', 'Decisions + Work Rate | think.allure@tenir sa place', 'Jumping Reach + Taille | think.cible@venir au ballon']
+décision, K = 8 : DIFFÉRENTS entre les deux relevés ; seulement ici : ['Decisions + Teamwork | think.allure@se replier', 'Decisions + Work Rate | think.allure@se replier'] ; seulement dans l'autre : ['Anticipation + Teamwork | think.allure@se replier', 'Decisions + Work Rate | think.allure@se replacer', 'Decisions + Work Rate | think.allure@tenir sa place', 'Jumping Reach + Taille | think.cible@venir au ballon', 'Marking + Teamwork | think.cible@marquer']
+décision, K = 16 : DIFFÉRENTS entre les deux relevés ; seulement ici : ['Decisions + Teamwork | think.allure@se replier', 'Decisions + Work Rate | think.allure@se replier', 'Pace + Positioning | think.cible@se replier'] ; seulement dans l'autre : ['Anticipation + Work Rate | think.allure@se replier', 'Decisions + Work Rate | think.allure@tenir sa place', 'Marking + Teamwork | think.cible@marquer', 'Positioning + Work Rate | think.allure@se replacer']
+résolution, K = 1 : identiques entre les deux relevés
+résolution, K = 2 : identiques entre les deux relevés
+résolution, K = 4 : identiques entre les deux relevés
+résolution, K = 8 : identiques entre les deux relevés
+résolution, K = 16 : identiques entre les deux relevés
