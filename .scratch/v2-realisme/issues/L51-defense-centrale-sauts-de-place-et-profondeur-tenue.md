@@ -36,4 +36,4 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
 ## Comments
-
+- 13/12/2026, `L135` (DEC-031, propriétaire : « Oui aux trois ») : **mesure d'entrée du cas sans ballon**. Rôle `replacement`, 10 matchs, PC, `main` `779bd50` : la place change de sens 16,46 fois par minute de rôle (fenêtres de 0,5 s), 13,58 sans le retard de ligne, contre 7,42 pour le ballon ; termes responsables : hauteur de ligne sans ballon 36 % (pression sur le porteur, attaquant le plus avancé, vitesse de la dernière ligne), retard de ligne 35 %, cerveau 16 %, ballon 9 %. Sonde réutilisable : `mesures/L135-termes-de-la-place.py` (lecture `mesures/L135-lecture.log`). Rejoint la dette n° 3.
