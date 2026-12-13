@@ -93,6 +93,10 @@ def _run_m(down: bool) -> tuple[float, float]:
     seed_streams(0)
     for step in range(15):
         defender = _step_player(defender, ball, 0.1, (10.0 + 0.1 * step) / 60.0, [holder, defender])
+        # le porteur file vraiment à sa vitesse, ballon au pied (ticket v2-realisme/L134 : arrivé sur une cible qui
+        # bouge, le défenseur va à sa vitesse ; un porteur figé à 6 m/s déclarés le laissait en attente devant lui)
+        holder = replace(holder, position=holder.position + holder.velocity * 0.1)
+        ball.position = ball.position + holder.velocity * 0.1
     return defender.position.distance_to(start), defender.velocity.length()
 
 

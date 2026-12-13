@@ -54,7 +54,7 @@ Ils modifient la consigne de n'importe quel rôle, à des moments précis, sans 
 | `match._step_player` | cible dans le prolongement de sa course, allure gardée ; ou freinage sur place | battu (`BEATEN_RUN_M`) ; au sol après un glissé raté | v2-realisme/04r, 04j |
 | `evitement.avoid_teammates` | cible infléchie ou allure réduite, côté tenu | coéquipier sur sa route ; le prioritaire passe (porteur, receveur, gardien qui sort, chasseur du ballon libre) | v2-realisme/11f, 15a2 |
 
-Pour mémoire, hors du test : `cerveau.think` rend aussi l'intention précédente telle quelle (tête tournée, 08e ; perte pas encore perçue, 10), sans la modifier ; `movement.step` exécute la consigne (Pace, Acceleration, Agility, fatigue).
+Pour mémoire, hors du test : `cerveau.think` rend aussi l'intention précédente telle quelle (tête tournée, 08e ; perte pas encore perçue, 10), sans la modifier ; `movement.step` exécute la consigne (Pace, Acceleration, Agility, fatigue) ; arrivé à moins de 0,1 m d'une cible qui bouge, il vise la vitesse de cette cible reçue avec la consigne, plafonnée comme hors de la zone, au lieu de s'arrêter (v2-realisme/L134, DEC-027) : exécution de la consigne, aucune décision ni lecture d'attribut nouvelle.
 
 ## 4. Sites sans rôle lisible, résolus
 

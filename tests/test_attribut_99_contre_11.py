@@ -93,6 +93,8 @@ ACCEPTED_PAIRS: dict[tuple[frozenset[str], str], str] = {
     (frozenset({"Anticipation", "Teamwork"}), "think.allure@se replier"): _L138B,
     (frozenset({"Decisions", "Teamwork"}), "think.allure@se replier"): _L138B,
     (frozenset({"Anticipation", "Work Rate"}), "think.allure@tenir sa place"): _L138C,
+    # main + L134 (L138a, graine de scène 1) : même mécanisme, ajouté à la reprise du L134
+    (frozenset({"Decisions", "Work Rate"}), "think.allure@tenir sa place"): _L138C,
 }
 # Modulateurs de R3 branchés : n'agissent que dans leur condition (Composure : la pression).
 MODULATEURS_R3 = ("Composure",)

@@ -186,3 +186,12 @@ def test_each_acceleration_costs_its_speed_gain() -> None:
     assert _cost(3.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M)
     assert _cost(6.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M + FAST_RUN_COST * 4.0 * 0.1)
     assert _cost(3.0, dt=0.1, gain=-1.0) == pytest.approx(0.0)
+
+
+def test_arrived_on_a_moving_target_he_runs_at_its_speed() -> None:  # ticket v2-realisme/L134 (DEC-027)
+    moving = _player_state(position=Vec2(50.0, 30.0))
+    moving.velocity, moving.facing = Vec2(1.5, 0.0), Vec2(1.0, 0.0)
+    after = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0, Vec2(1.5, 0.0))
+    assert abs(after.velocity.x - 1.5) < 1e-9 and abs(after.velocity.y) < 1e-9  # à sa vitesse, sans freiner
+    still = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0)  # cible immobile : il s'arrête, comme avant
+    assert still.velocity.length() < moving.velocity.length()
