@@ -595,3 +595,44 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 13/12/2026, proposée par Fred ;
   - 13/12/2026, validée par le propriétaire : « Retirer (Recommandé) » ; « Ticket séparé (Recommandé) » ; diagnostic « Plus tard » ; restriction « Maintenir (Recommandé) ».
+
+### DEC-029 — Méthode du test « attribut 99 contre 11 »
+
+- **Ticket** : `v2-realisme/L138`
+- **Date** : 13/12/2026
+- **Question** : comment vérifier automatiquement, sans toucher au moteur, que chaque attribut agit là où la carte le déclare et qu'aucun effet n'est calculé deux fois (R1) ?
+- **Contexte** : la leçon du `L126` (Teamwork et Work Rate sur la même allure de retour) n'a été vue qu'à la porte A, par une mesure ponctuelle ; le test de rayon (`tests/test_v2engine_rayon_attributs.py`) ne voit que les mélanges écrits dans une même expression.
+- **Décision** : deux parties. (1) Le « où » se lit statiquement : chaque lecture d'attribut (façade, champ dédié, contexte du registre) est comparée aux modules cités dans la colonne État de la carte, ou à la fonction citée dans la ligne du contexte. (2) Le double comptage se détecte par rejeu contrefactuel d'un seul appel, à des instants figés d'un match réel à graine fixée, un joueur et un attribut à la fois, à 11 puis à 99, générateurs restaurés : `cerveau.think` (cible, allure, vitesse de cible à action inchangée) et les fonctions de résolution publiques (premier paramètre `PlayerState`, sortie numérique). Une paire d'attributs qui change la même grandeur est signalée, sauf contexte commun du registre lu seul ou cumul déjà inscrit (`CUMULS_HORS_REGISTRE`). Le rapport donne l'effet cumulé (11/11, 99/11, 11/99, 99/99). Aucune liste blanche hors des acceptations du propriétaire, citées et datées ; une acceptation devenue inutile fait échouer le test.
+- **Justification** : la lecture statique dit où un attribut est lu, pas s'il compte deux fois ; le rejeu d'un seul pas isole l'effet de chaque attribut sans le bruit d'un match entier et tient en moins de 90 s.
+- **Alternatives** : scènes synthétiques par attribut (couverture partielle, effets dépendants de la situation manqués) ; comparaison de séries de matchs (lente, bruitée, ne localise pas l'effet).
+- **Risques** : effets qui se composent dans le temps (un état modifié par un attribut, puis lu par un autre) non vus ; attributs qui n'agissent que par l'énergie (Stamina) sans effet au rejeu d'un pas ; paires légitimes (effets distincts sur une même grandeur) à trancher une par une.
+- **Garde-fous** : cas négatifs synthétiques (ancienne loi du `L126`, lecture hors module déclaré, paire d'un contexte) ; contrôle de déterminisme au bit près ; tableau de couverture.
+- **Critères d'arrêt** : (a) état caché non restaurable sans toucher `v2engine/` ; (b) déterminisme en échec ; (c) plus de 3 attributs physiques ou mentaux sans effet sur 20 instants ; (d) test de plus de 90 s.
+- **Tests** : `tests/test_attribut_99_contre_11.py`.
+- **Systèmes concernés** : aucun fichier de `v2engine/` ; carte des attributs (colonne État) selon les écarts acceptés.
+- **Niveau** : 1 (Fred) pour la méthode ; découpage en un seul ticket décidé par le propriétaire.
+- **Statut** : appliquée
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, découpage tranché par le propriétaire : « Un seul ».
+  - 13/12/2026, précisions de Fred appliquées pendant l'implémentation, niveau 1 (consignées sur réserve A1 de l'expert, acceptée par le propriétaire : « Consigner (Recommandé) ») : règle R5 de Pace (baisse de la part d'allure, vitesse de cible proportionnelle à la vitesse maximale : pas un effet), sonde de l'allure qui suit la cible, règle de la paire confirmée (chacun seul à 99 depuis 11/11 ; paires conditionnelles : information sans échec).
+
+### DEC-030 — Suite des écarts de la première exécution du test « attribut 99 contre 11 »
+
+- **Ticket** : `v2-realisme/L138`
+- **Date** : 13/12/2026
+- **Question** : pour chaque écart de la première exécution (8 lectures hors des modules cités, 5 paires de décision, 8 paires de résolution), faut-il déclarer, corriger, accepter ou affiner le test ?
+- **Contexte** : première exécution du test de DEC-029 ; aucune liste blanche hors des acceptations du propriétaire ; aucun fichier de `v2engine/` modifiable.
+- **Décision** : aucune correction du moteur. Les lectures hors module se déclarent dans la colonne État de la carte (dont `joueur_libre`, diagnostic sans effet sur le jeu). Les paires voulues vont dans une table « Paires déclarées » de la carte, indexée par (paire, grandeur), chaque ligne citant son fondement et la décision datée du propriétaire, lue par le test (une ligne inutile ou sans date fait échouer). Composure n'est pas déclarée : le test vérifie qu'il ne change rien sans pression (R3) sur les sorties où il forme une paire, et n'exempte la paire que là. L'interaction Teamwork + Positioning est réécrite (P : erreur spatiale de la place ; T : retard à suivre la place qui bouge, `L114`), ainsi que le rayon de Positioning (« à la bonne hauteur »). `ACCEPTED_PAIRS` est indexé par (paire, grandeur) et réservé aux acceptations provisoires (vide).
+- **Justification** : les effets sont déjà écrits (A7, A14, A15, R5, Taille, Strength au contact aérien, `L108b`, `L114`) ; aucune paire ne calcule deux fois le même effet dans la même situation ; une indexation par paire seule masquerait un double comptage ailleurs.
+- **Alternatives** : tout dans `ACCEPTED_PAIRS` (doublon de la carte, trop large) ; déclarer Composure (ne vérifie pas R3) ; corriger Positioning + Teamwork (contredit `L114`, aucun effet mesuré deux fois).
+- **Risques** : Positioning + Teamwork (le commentaire `bloc.py:47-48` dit « de la même façon », à reprendre hors de ce ticket) ; trois tirages d'Off the Ball sur un même appel dans le dos (16, 23, 09i), à lire en témoin à la porte de la phase 4 ; une ligne d'équipe faible qui remettrait trop souvent l'attaquant en jeu, témoin à la porte de la défense (`L54`).
+- **Garde-fous** : cas négatifs (paire déclarée sur une autre grandeur, Composure qui agit sans pression, ligne sans date) ; ligne inutile = échec.
+- **Critères d'arrêt** : ceux de DEC-029 ; aucun fichier de `v2engine/` modifié.
+- **Tests** : `tests/test_attribut_99_contre_11.py`.
+- **Systèmes concernés** : `docs/CARTE_ATTRIBUTS_V2.md` (colonne État, Interactions, table « Paires déclarées », rayon de Positioning) ; test.
+- **Niveau** : 3
+- **Statut** : appliquée
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, validée par le propriétaire : lectures « Compléter (Recommandé) » ; paires « Table dans la carte (Recommandé) » ; sang-froid « Vérifier R3 (Recommandé) » ; Teamwork + Positioning « Oui, distinctes (Recommandé) ».
