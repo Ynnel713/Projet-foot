@@ -1,0 +1,292 @@
+diff --git a/tests/test_v2engine_bloc.py b/tests/test_v2engine_bloc.py
+index e99464f..0dea5d9 100644
+--- a/tests/test_v2engine_bloc.py
++++ b/tests/test_v2engine_bloc.py
+@@ -961,3 +961,91 @@ def test_he_follows_a_sliding_place_closely_and_smoothly() -> None:  # ticket v2
+             assert abs(speed - previous) < 1.0  # ni arrêt brusque ni départ sec d'un pas à l'autre
+             previous, lag = speed, player.position.distance_to(place)
+         assert lag < 1.5  # il colle à sa place, quelle que soit sa discipline
++
++
++# Ticket v2-realisme/L132, option (a) (DEC-026) : il suit sa place qui glisse au lieu de s'arrêter dessus.
++
++def test_a_still_place_keeps_the_last_metre_law() -> None:
++    from v2engine.bloc import follow_share
++    place = Vec2(30.0, 20.0)
++    for gap in (0.0, 0.3, 0.8, 1.5, 6.0):
++        player = _p("M0", 30.0, 20.0 + gap)
++        assert follow_share(player, 0.4, place, Vec2(0.0, 0.0)) == 0.4 * return_share(player, place)
++
++
++def test_following_his_place_never_makes_him_faster_than_his_return_pace() -> None:
++    from v2engine.bloc import follow_share
++    from v2engine.defense import replacement_intensity
++    place = Vec2(30.0, 20.0)
++    for work_rate in (11, 99):  # au-delà du dernier mètre : la même allure qu'avant, quelle que soit la glissade
++        player = _p("M0", 30.0, 23.0, **{"Work Rate": work_rate})
++        pace = replacement_intensity(player, True)
++        for speed in (0.0, 1.6, 4.4, 10.0):
++            assert follow_share(player, pace, place, Vec2(speed, 0.0)) == pace
++    player = _p("M0", 30.0, 20.0)  # sur sa place : l'allure de la glissade, bornée par son allure de retour
++    from v2engine.movement import reachable_speed_mps
++    assert follow_share(player, 0.4, place, Vec2(1.0, 0.0)) == 1.0 / reachable_speed_mps(player)
++    assert follow_share(player, 0.4, place, Vec2(20.0, 0.0)) == 0.4
++
++
++def test_he_keeps_running_with_a_sliding_place_instead_of_stopping_on_it() -> None:
++    from v2engine.bloc import follow_share
++    from v2engine.defense import replacement_intensity
++    from v2engine.movement import step
++    for work_rate in (11, 99):
++        player = _p("M0", 30, 20, **{"Work Rate": work_rate})
++        player.facing = Vec2(0.0, 1.0)
++        pace, slide, dt = replacement_intensity(player, True), Vec2(0.0, 1.6), 0.1  # glissade médiane (L131)
++        for k in range(1, 101):
++            place = Vec2(30.0, 20.0) + slide * (dt * k)
++            player = step(player, dt, place, 0.0, follow_share(player, pace, place, slide), slide, look_at=place)
++            if k > 20:  # une fois lancé : jamais sous le seuil d'arrêt de la ligne 3b, collé à sa place
++                assert player.velocity.length() > 0.5 and player.position.distance_to(place) < 0.5
++
++
++def _sliding_bloc() -> tuple[Bloc, list[PlayerState], PlayerState]:
++    player = _p("M0", 32, 16)
++    players = [player, _p("Y", 90.0, 34.0), _p("Z", 20.0, 34.0, team="away")]
++    return Bloc.from_players(TEAM), players, player
++
++
++def test_the_place_velocity_is_read_from_one_update_to_the_next() -> None:
++    bloc, players, player = _sliding_bloc()
++    ball = BallState(position=Vec2(60.0, 34.0), velocity=Vec2(0.0, 0.0), holder=None)
++    bloc.update(players, ball, 0.0)
++    assert bloc.place_velocity(player, ("r",), Vec2(30.0, 20.0)) == Vec2(0.0, 0.0)  # premier pas : nulle
++    bloc.update(players, ball, 0.1)
++    velocity = bloc.place_velocity(player, ("r",), Vec2(30.0, 20.2))
++    assert abs(velocity.x) < 1e-9 and abs(velocity.y - 2.0) < 1e-9
++    assert bloc.place_velocity(player, ("r",), Vec2(30.0, 20.2)) == velocity  # rappel dans le même pas
++    bloc.update(players, ball, 0.2)
++    assert bloc.place_velocity(player, ("autre rôle",), Vec2(30.0, 20.4)) == Vec2(0.0, 0.0)  # clé changée
++    bloc.update(players, ball, 0.3)
++    bloc.update(players, ball, 0.4)  # un pas sans appel
++    assert bloc.place_velocity(player, ("autre rôle",), Vec2(30.0, 20.8)) == Vec2(0.0, 0.0)
++
++
++def test_his_intention_carries_the_velocity_of_his_sliding_place() -> None:
++    random.seed(2)
++    bloc, players, player = _sliding_bloc()
++    player.position = bloc.reference(player, Vec2(95.0, 34.0), DEFENSE_PLACEE)
++    seen = []
++    for k in range(3):  # le ballon glisse en largeur : sa place aussi
++        ball = BallState(position=Vec2(95.0, 34.0 + 0.3 * k), velocity=Vec2(0.0, 3.0), holder=None)
++        bloc.update(players, ball, 0.1 * k)
++        intention = think(player, ball, players, 0.1 * k / 60.0, None, DEFENSE_PLACEE, bloc)
++        assert intention.role == REPLACEMENT
++        seen.append(intention.target_velocity)
++    assert seen[0] == Vec2(0.0, 0.0) and seen[2].y > 0.0
++
++
++def test_the_passing_lane_he_closes_has_no_velocity() -> None:
++    from v2engine.cerveau import _follow_place
++    bloc, players, player = _sliding_bloc()
++    ball = BallState(position=Vec2(60.0, 34.0), velocity=Vec2(0.0, 0.0), holder=None)
++    for k in range(3):  # ce point suit sa propre position (04b) : il ne le poursuit pas
++        bloc.update(players, ball, 0.1 * k)
++        lane = Vec2(30.0, 20.0 + k)
++        bloc.lanes[player.name] = lane
++        _, velocity = _follow_place(bloc, player, REPLACEMENT, False, DEFENSE_PLACEE, lane, 0.4)
++        assert velocity == Vec2(0.0, 0.0)
+diff --git a/tests/test_v2engine_movement.py b/tests/test_v2engine_movement.py
+index ff123b8..260094e 100644
+--- a/tests/test_v2engine_movement.py
++++ b/tests/test_v2engine_movement.py
+@@ -186,3 +186,12 @@ def test_each_acceleration_costs_its_speed_gain() -> None:
+     assert _cost(3.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M)
+     assert _cost(6.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M + FAST_RUN_COST * 4.0 * 0.1)
+     assert _cost(3.0, dt=0.1, gain=-1.0) == pytest.approx(0.0)
++
++
++def test_arrived_on_a_moving_target_he_runs_at_its_speed() -> None:  # ticket v2-realisme/L132 (DEC-027)
++    moving = _player_state(position=Vec2(50.0, 30.0))
++    moving.velocity, moving.facing = Vec2(1.5, 0.0), Vec2(1.0, 0.0)
++    after = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0, Vec2(1.5, 0.0))
++    assert abs(after.velocity.x - 1.5) < 1e-9 and abs(after.velocity.y) < 1e-9  # à sa vitesse, sans freiner
++    still = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0)  # cible immobile : il s'arrête, comme avant
++    assert still.velocity.length() < moving.velocity.length()
+diff --git a/tests/test_v2engine_tacle_glisse.py b/tests/test_v2engine_tacle_glisse.py
+index da5ad2b..76234fd 100644
+--- a/tests/test_v2engine_tacle_glisse.py
++++ b/tests/test_v2engine_tacle_glisse.py
+@@ -93,6 +93,10 @@ def _run_m(down: bool) -> tuple[float, float]:
+     seed_streams(0)
+     for step in range(15):
+         defender = _step_player(defender, ball, 0.1, (10.0 + 0.1 * step) / 60.0, [holder, defender])
++        # le porteur file vraiment à sa vitesse, ballon au pied (ticket v2-realisme/L132 : arrivé sur une cible qui
++        # bouge, le défenseur va à sa vitesse ; un porteur figé à 6 m/s déclarés le laissait en attente devant lui)
++        holder = replace(holder, position=holder.position + holder.velocity * 0.1)
++        ball.position = ball.position + holder.velocity * 0.1
+     return defender.position.distance_to(start), defender.velocity.length()
+ 
+ 
+diff --git a/v2engine/bloc.py b/v2engine/bloc.py
+index 00af390..d09e6c7 100644
+--- a/v2engine/bloc.py
++++ b/v2engine/bloc.py
+@@ -370,6 +370,15 @@ def return_share(player: PlayerState, point: Vec2) -> float:
+     return min(1.0, player.position.distance_to(point) / ARRIVAL_M)
+ 
+ 
++def follow_share(player: PlayerState, pace: float, point: Vec2, point_velocity: Vec2) -> float:
++    """Part de sa vitesse max pour suivre sa place qui glisse (ticket v2-realisme/L132, option (a), DEC-026) : la loi
++    du dernier mètre (`return_share`) lue dans le repère de la place, plus la vitesse de la place, jamais au-delà de son
++    allure de retour `pace` (Work Rate, `defense.replacement_intensity`) : il suit sa place au lieu de s'arrêter dessus,
++    sans aller plus vite qu'avant. Place immobile : la loi du `L128` telle quelle."""
++    follow = point_velocity.length() / reachable_speed_mps(player) if point_velocity.length() > 0.0 else 0.0
++    return min(pace, pace * return_share(player, point) + follow)
++
++
+ def return_time_s(player: PlayerState, distance_m: float, speed_mps: float) -> float:
+     """Temps pour revenir à `ARRIVAL_M` de sa place depuis `distance_m`, à l'allure réellement exécutée par la loi de
+     retour (`return_share`) quand sa pleine allure de retour vaut `speed_mps` (ticket v2-realisme/L105, réserve A1 de
+@@ -564,6 +573,11 @@ class Bloc:
+     lanes: dict[str, Vec2] = field(default_factory=dict)
+     lane_reads: dict[tuple[str, str, str], bool] = field(default_factory=dict)
+     _owner: str | None = None
++    # vitesse de la place visée (ticket v2-realisme/L132, DEC-026) : instants des deux dernières mises à jour ; joueur ->
++    # (instant, clé du rôle, place visée, vitesse rendue)
++    _clock: float | None = None
++    _prev_clock: float | None = None
++    _place_track: dict[str, tuple[float | None, tuple, Vec2, Vec2]] = field(default_factory=dict)
+ 
+     @classmethod
+     def from_players(cls, players: list[PlayerState]) -> Bloc:
+@@ -604,6 +618,7 @@ class Bloc:
+         de l'équipe (celui qui cale la ligne) perçoit comme tel, à la place où il le perçoit : une course dans son dos qu'il
+         n'a pas vue ne fait pas redescendre la ligne. Sans mémoire : les vraies positions."""
+         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
++        self._prev_clock, self._clock = self._clock, now_s  # vitesse de la place (ticket L132)
+         self._update_build_up(players, ball, holder)
+         self._ramp_build_up(now_s)
+         self._track_losses(ball, holder, now_s)
+@@ -884,3 +899,23 @@ class Bloc:
+         if lane is not None and lane.distance_to(place) <= LANE_FROM_PLACE_M:  # ligne de passe lue (04b) : il la ferme
+             return lane
+         return place
++
++    def closes_lane(self, player: PlayerState, situation: str | None, point: Vec2) -> bool:
++        """`point`, rendu par `replacement`, est-il la ligne de passe qu'il ferme (04b) plutôt que sa place ?"""
++        return situation == DEFENSE_PLACEE and self.lanes.get(player.name) == point
++
++    def place_velocity(self, player: PlayerState, key: tuple, point: Vec2) -> Vec2:
++        """Vitesse de la place que `player` vise (ticket v2-realisme/L132, DEC-026) : différence finie avec la place visée
++        à la mise à jour précédente du bloc, sous la même clé (rôle, avec ou sans ballon, place ou ligne de passe) ;
++        nulle au premier pas, après un pas sans appel ou quand la clé change. Rappel dans le même pas : même vitesse.
++        Appelée seulement par les rôles de retour du cerveau ; `replacement` et `reference` restent sans effet de bord."""
++        clock = self._clock
++        previous = self._place_track.get(player.name)
++        if previous is not None and previous[0] == clock and previous[1] == key:
++            return previous[3]
++        velocity = Vec2(0.0, 0.0)
++        if previous is not None and previous[1] == key and clock is not None and self._prev_clock is not None \
++                and previous[0] == self._prev_clock and clock > previous[0]:
++            velocity = (point - previous[2]) * (1.0 / (clock - previous[0]))
++        self._place_track[player.name] = (clock, key, point, velocity)
++        return velocity
+diff --git a/v2engine/cerveau.py b/v2engine/cerveau.py
+index 9cee3f7..22e2be8 100644
+--- a/v2engine/cerveau.py
++++ b/v2engine/cerveau.py
+@@ -16,7 +16,7 @@ from v2engine.jeu_aerien import BALLON_AERIEN
+ from v2engine.anticipation import loose_ball_target, reaction_delay_s, receiving_point
+ from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, timing_probability, zone_spot
+ from v2engine.ball_state import BallState
+-from v2engine.bloc import RETURN_BEHIND_M, Bloc, holds_place, return_share
++from v2engine.bloc import RETURN_BEHIND_M, Bloc, follow_share, holds_place
+ from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
+ from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE_SURFACE,
+                               DefensiveRoles, arrival_time_s, own_goal, replacement_intensity, follow_intensity,
+@@ -505,10 +505,11 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
+                         distance_m=player.position.distance_to(target), target_velocity=rival.velocity)
+         if target == base and bloc is not None and situation is not None:  # rien à corriger : il tient sa place (02f)
+             place = bloc.replacement(player, ball.position, situation, now_s)  # loi de retour (ticket L119)
+-            return make(role, "tenir sa place" if holds_place(player, place) else "se replacer", place,
+-                        replacement_intensity(player, True) * return_share(player, place),
++            # il suit sa place qui glisse (ticket v2-realisme/L132)
++            pace, moving = _follow_place(bloc, player, role, True, situation, place, replacement_intensity(player, True))
++            return make(role, "tenir sa place" if holds_place(player, place) else "se replacer", place, pace,
+                         reason="attaque de la surface, il garde sa place derrière le ballon",
+-                        distance_m=player.position.distance_to(place))
++                        distance_m=player.position.distance_to(place), target_velocity=moving)
+         # place ramenée derrière le ballon ou côté but de l'adversaire le plus avancé : il y court (course sans ballon)
+         return make(role, "se replacer", target, replacement_intensity(player, target == base),
+                     reason="attaque de la surface, il reste derrière le ballon",
+@@ -521,10 +522,11 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
+         place = bloc.replacement(player, ball.position, situation, minute * 60.0)
+         phase = _build_up_note(bloc, player)  # phase de construction tracée (ticket v2-realisme/25b)
+         holding = holds_place(player, place)
+-        return make(role, "tenir sa place" if holding else "se replacer", place,
+-                    replacement_intensity(player, True) * return_share(player, place),
++        # il suit sa place qui glisse (ticket v2-realisme/L132)
++        pace, moving = _follow_place(bloc, player, role, True, situation, place, replacement_intensity(player, True))
++        return make(role, "tenir sa place" if holding else "se replacer", place, pace,
+                     reason=f"en possession, il {'tient' if holding else 'rejoint'} sa place dans le bloc{phase}",
+-                    distance_m=player.position.distance_to(place))
++                    distance_m=player.position.distance_to(place), target_velocity=moving)
+     if role == RECEVEUR:
+         point = receiving_point(player, ball)  # point d'attaque aérien sur le premier vol (ticket v2-realisme/15a1)
+         if ball.misread is not None and ball.misread[0] == player.name and minute * 60.0 < ball.misread[1]:
+@@ -579,10 +581,12 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
+         urgent = retreat_urgent(player, ball, players, place, replacement_intensity(player, False, False),
+                                 minute * 60.0, proportional=True)  # course contre la menace (ticket v2-realisme/L108b)
+         holding = holds_place(player, place)
+-        return make(role, "tenir sa place" if holding else "se replacer", place,
+-                    replacement_intensity(player, False, urgent) * return_share(player, place),
++        # il suit sa place qui glisse (ticket v2-realisme/L132), cible après le recadrage 10m3
++        pace, moving = _follow_place(bloc, player, role, False, situation, place,
++                                     replacement_intensity(player, False, urgent))
++        return make(role, "tenir sa place" if holding else "se replacer", place, pace,
+                     reason=f"loin du ballon, il {'tient' if holding else 'rejoint'} sa place dans le bloc{phase}",
+-                    distance_m=player.position.distance_to(place))
++                    distance_m=player.position.distance_to(place), target_velocity=moving)
+     if role == BALLON_LIBRE:
+         point = loose_ball_target(player, ball.position, ball.velocity)
+         return make(role, "aller au ballon", point, reason="ballon libre, il va le chercher",
+@@ -702,6 +706,18 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
+     return replace(moved, role=GARDIEN, reason=f"{state} : {moved.reason}")
+ 
+ 
++def _follow_place(bloc: Bloc, player: PlayerState, role: str, in_possession: bool, situation: str | None, place: Vec2,
++                  pace: float) -> tuple[float, Vec2]:
++    """Allure et vitesse visée pour suivre sa place qui glisse (ticket v2-realisme/L132, option (a), DEC-026) : vitesse
++    de la place (`Bloc.place_velocity`), nulle sur la ligne de passe qu'il ferme (04b : ce point suit sa propre
++    position) ; allure de `bloc.follow_share`, jamais au-delà de son allure de retour `pace`."""
++    lane = bloc.closes_lane(player, situation, place)
++    velocity = bloc.place_velocity(player, (role, in_possession, lane), place)
++    if lane:
++        velocity = Vec2(0.0, 0.0)
++    return follow_share(player, pace, place, velocity), velocity
++
++
+ def _build_up_note(bloc: Bloc | None, player: PlayerState) -> str:
+     """Mention de la phase de construction dans la raison (ticket v2-realisme/25b) : sa place de référence en dépend."""
+     return " (construction)" if bloc is not None and bloc.in_build_up(player.team) else ""
+diff --git a/v2engine/movement.py b/v2engine/movement.py
+index 2e21fae..d8c7504 100644
+--- a/v2engine/movement.py
++++ b/v2engine/movement.py
+@@ -365,12 +365,15 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
+         room = max(0.0, distance - 0.5 * closing * dt)
+         stopping_speed = math.sqrt(half_step * half_step + 2.0 * decel * room) - half_step
+         desired_velocity = target_velocity + to_target * (stopping_speed / distance)
++    else:
++        # arrivé sur une cible qui bouge, il va à sa vitesse au lieu de s'arrêter (ticket v2-realisme/L132, DEC-027) ;
++        # cible immobile : vitesse nulle, comme avant
++        desired_velocity = target_velocity
++    if desired_velocity.x or desired_velocity.y:
+         # de face, de côté ou à reculons (ticket 07b) : selon le cap du début du pas
+         capped_speed = effective_max_speed * direction_speed_factor(state.facing, desired_velocity)
+         if desired_velocity.length() > capped_speed:
+             desired_velocity = desired_velocity.normalized() * capped_speed
+-    else:
+-        desired_velocity = Vec2(0.0, 0.0)
+ 
+     # Montée en vitesse : forme exacte en pas discret (indépendante de `dt`). Si elle ferait ralentir (baisse
+     # d'intensité, arrivée, changement de direction), le joueur freine à `decel` (Agility, 12a) vers la vitesse visée.
