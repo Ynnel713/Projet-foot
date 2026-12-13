@@ -14,6 +14,7 @@ Une porte dit si le moteur est en état de passer au thème suivant. Décision d
 - **Référence par défaut** : la révision d'avant le thème. **Exception** : une dette acceptée par le propriétaire (réserve nommée) se compare à la base d'après le ticket qui l'a créée, sinon la porte serait rouge mécaniquement sur une dette déjà tranchée (leçon du `L121`, section 9 de `revision-feuille-de-route.md`). Toute exception est écrite ici avant la série.
 - **Trace conservée** : révisions, sorties brutes (banc, sondes), tableau de la porte cités ici ; la porte D (`L124`) vérifie qu'aucune métrique n'a glissé depuis.
 - Script : `scripts/porte.py` (lit les relevés JSON du banc et des sondes, rend le tableau).
+- **Contrôle complet du test « attribut 99 contre 11 »** (DEC-034, ticket `L138a`), rejoué à chaque porte : `.venv\Scripts\python.exe -m pytest tests/test_attribut_99_contre_11.py -q -p no:cacheprovider -n 0 -m integration` (graines de scène 0 à 31, environ 19 min sur le PC) ; un couple non déclaré ou une ligne de la table qui ne sert plus fait échouer.
 
 ## Porte A — cœur collectif, bascule comprise (`L121b`)
 

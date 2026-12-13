@@ -1,0 +1,66 @@
+== main
+  paire seule, K =  1 : 5
+  paire seule, K =  2 : 7
+  paire seule, K =  4 : 9
+  paire seule, K =  8 : 11
+  paire seule, K = 16 : 14
+  paire seule, K = 32 : 15
+  paire et grandeur sans l action, K =  1 : 5
+  paire et grandeur sans l action, K =  2 : 7
+  paire et grandeur sans l action, K =  4 : 9
+  paire et grandeur sans l action, K =  8 : 11
+  paire et grandeur sans l action, K = 16 : 14
+  paire et grandeur sans l action, K = 32 : 15
+  couples vus dans 3 graines ou plus : 19 ; dans 1 ou 2 graines : 9
+  fréquents (>= 3 graines) absents de K = 16 : []
+== L134
+  paire seule, K =  1 : 8
+  paire seule, K =  2 : 8
+  paire seule, K =  4 : 10
+  paire seule, K =  8 : 13
+  paire seule, K = 16 : 14
+  paire seule, K = 32 : 14
+  paire et grandeur sans l action, K =  1 : 8
+  paire et grandeur sans l action, K =  2 : 8
+  paire et grandeur sans l action, K =  4 : 10
+  paire et grandeur sans l action, K =  8 : 13
+  paire et grandeur sans l action, K = 16 : 14
+  paire et grandeur sans l action, K = 32 : 14
+  couples vus dans 3 graines ou plus : 16 ; dans 1 ou 2 graines : 11
+  fréquents (>= 3 graines) absents de K = 16 : []
+K = 32, seulement main : {'Decisions + Teamwork | think.allure@se replier': 1, 'Marking + Pace | think.cible@marquer': 1, 'Decisions + Work Rate | think.allure@se replier': 1, 'Pace + Positioning | think.cible@tenir sa zone': 1, 'Pace + Positioning | think.cible@se replier': 1}
+K = 32, seulement main + L134 : {'Marking + Teamwork | think.cible@marquer': 1, 'Positioning + Work Rate | think.allure@se replacer': 1, 'Decisions + Work Rate | think.allure@tenir sa place': 1, 'Anticipation + Work Rate | think.allure@se replier': 1}
+fréquents (>= 3 graines) identiques entre les deux : False
+graines sur 32 (main / main + L134) :
+  Aggression + Anticipation | think.cible@presser : 5 / 8
+  Anticipation + Positioning | think.allure@tenir sa place : 1 / 1
+  Anticipation + Teamwork | think.allure@se replier : 4 / 2
+  Anticipation + Teamwork | think.allure@tenir sa place : 1 / 1
+  Anticipation + Work Rate | think.allure@se replacer : 19 / 20
+  Anticipation + Work Rate | think.allure@se replier : 0 / 1
+  Anticipation + Work Rate | think.allure@tenir sa place : 6 / 4
+  Decisions + Teamwork | think.allure@se replier : 1 / 0
+  Decisions + Work Rate | think.allure@se replacer : 3 / 2
+  Decisions + Work Rate | think.allure@se replier : 1 / 0
+  Decisions + Work Rate | think.allure@tenir sa place : 0 / 1
+  Jumping Reach + Taille | think.cible@venir au ballon : 1 / 2
+  Marking + Pace | think.cible@marquer : 1 / 0
+  Marking + Teamwork | think.cible@marquer : 0 / 1
+  Off the Ball + Teamwork | think.cible@se démarquer : 23 / 23
+  Pace + Positioning | think.cible@compenser : 7 / 4
+  Pace + Positioning | think.cible@se replacer : 29 / 32
+  Pace + Positioning | think.cible@se replier : 1 / 0
+  Pace + Positioning | think.cible@tenir sa place : 6 / 4
+  Pace + Positioning | think.cible@tenir sa zone : 1 / 0
+  Pace + Teamwork | think.cible@se replacer : 2 / 2
+  Positioning + Rushing Out (Tendency) | think.cible@se replacer : 32 / 32
+  Positioning + Teamwork | think.cible@repasser derrière le ballon : 7 / 12
+  Positioning + Teamwork | think.cible@se replacer : 32 / 32
+  Positioning + Teamwork | think.cible@se replier : 28 / 27
+  Positioning + Teamwork | think.cible@tenir sa place : 32 / 32
+  Positioning + Work Rate | think.allure@se replacer : 0 / 1
+  Positioning + Work Rate | think.allure@tenir sa place : 4 / 1
+  Teamwork + Work Rate | think.allure@repasser derrière le ballon : 13 / 16
+  Teamwork + Work Rate | think.allure@se replacer : 6 / 3
+  Teamwork + Work Rate | think.allure@se replier : 28 / 27
+  Teamwork + Work Rate | think.allure@tenir sa place : 6 / 4

@@ -42,13 +42,17 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import combinations
 
+import pytest
+
 import v2engine.contextes as contextes
 from tests.scenes import Scene, run, seed_scene, with_attribute
 from tests.test_v2engine_garde_attributs import carte_states, mini_match
 from tests.test_v2engine_rayon_attributs import CUMULS_HORS_REGISTRE
 from v2engine import cerveau, flux
 from v2engine.attaque_surface import select_box_attackers, select_box_guard
+from v2engine.bloc import Bloc
 from v2engine.cerveau import Intention, think
+from v2engine.geometry import Vec2
 from v2engine.movement import max_speed_mps
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -62,17 +66,34 @@ FACADE = {"condition", "contextes", "attributes"}  # la façade et le registre :
 CONSTRUCTION = {"match._build_players"}
 FIELDS = {"pace": "Pace", "acceleration": "Acceleration", "stamina": "Stamina", "height_m": "Taille"}
 TAILLE = (1.60, 2.00)  # tailles extrêmes, comme la garde du 17d (`FIELD_CHARACTERISTICS`)
-SEED = 5
+# Échantillon fixé par la puissance de détection (DEC-034, ticket v2-realisme/L138a), jamais au vu des résultats : test
+# courant sur les graines de scène 0 à 3 (voit à 94 % un couple présent dans une graine sur deux) ; marqueur
+# `integration` sur les graines 0 à 31, rejoué à chaque porte (voit à 97 % un couple présent dans 10 % des graines).
+SCENE_SEEDS = (0, 1, 2, 3)
+INTEGRATION_SEEDS = tuple(range(32))
 INSTANTS = 20  # instants figés, un toutes les STEP_S secondes de match
 STEP_S = 3.0
 CONTINUOUS = ("target", "intensity", "target_velocity")
+# Tous les tests du fichier sur un même processus de pytest-xdist : l'échantillon n'est calculé qu'une fois (avis de
+# Fred, L138a ; `--dist loadgroup` dans `addopts`).
+pytestmark = pytest.mark.xdist_group("attribut_99_contre_11")
 
 # Acceptations provisoires du propriétaire, en attente d'une correction, chacune avec sa décision datée et citée (aucun
 # autre ajout permis ; les paires voulues s'inscrivent dans la carte, table « Paires déclarées », DEC-030).
 # Lecture hors des modules déclarés : (attribut, module.fonction) -> décision.
 ACCEPTED_READS: dict[tuple[str, str], str] = {}
 # Paires d'attributs sur une même grandeur : (frozenset({A, B}), grandeur) -> décision.
-ACCEPTED_PAIRS: dict[tuple[frozenset[str], str], str] = {}
+_L138B = ("correctif v2-realisme/L138b : l'allure du repli pour le seul Work Rate (DEC-035, propriétaire, 13/12/2026 : "
+          "« Q0 oui, comme Fred »)")
+_L138C = ("correctif v2-realisme/L138c : sans ballon, pas de sprint décidé pour tenir sa place (propriétaire, 13/12/2026, Q3 "
+          "du L138a : « Non pour tenir sa place sans ballon »)")
+ACCEPTED_PAIRS: dict[tuple[frozenset[str], str], str] = {
+    (frozenset({"Teamwork", "Work Rate"}), "think.allure@se replier"): _L138B,
+    (frozenset({"Teamwork", "Work Rate"}), "think.allure@repasser derrière le ballon"): _L138B,
+    (frozenset({"Anticipation", "Teamwork"}), "think.allure@se replier"): _L138B,
+    (frozenset({"Decisions", "Teamwork"}), "think.allure@se replier"): _L138B,
+    (frozenset({"Anticipation", "Work Rate"}), "think.allure@tenir sa place"): _L138C,
+}
 # Modulateurs de R3 branchés : n'agissent que dans leur condition (Composure : la pression).
 MODULATEURS_R3 = ("Composure",)
 GRANDEURS = {"target": "cible", "intensity": "allure", "target_velocity": "vitesse de cible"}
@@ -137,19 +158,34 @@ def context_rows(text: str) -> dict[str, str]:
 
 
 def declared_pairs(text: str) -> tuple[dict[tuple[frozenset[str], str], str], list[str]]:
-    """Table « Paires déclarées » de la carte : ((paire, grandeur) -> décision, lignes sans décision datée)."""
+    """Table « Paires déclarées » de la carte : ((paire, grandeur) -> ligne de la table, lignes invalides). Déclaration
+    par mécanisme (DEC-034) : une ligne de la décision porte la grandeur sans action (`think.cible`) et la liste des
+    actions dont cette grandeur vient de la même fonction, citée par fichier:ligne, sans joker ; elle vaut pour chacune
+    de ces actions, et pour elles seules. Une ligne de résolution porte `module.fonction`, sans action."""
     section = text.split("\n### Paires déclarées", 1)[1].split("\n### ", 1)[0]
-    declared, undated = {}, []
+    declared, invalid = {}, []
     for line in section.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if not line.startswith("|") or len(cells) < 5 or cells[0] in ("Paire", "---"):
+        if not line.startswith("|") or len(cells) < 6 or cells[0] in ("Paire", "---"):
             continue
-        quantity = re.fullmatch(r"`([^`]+)`", cells[1])
-        if " + " not in cells[0] or quantity is None or not re.search(r"\b\d{2}/\d{2}/\d{4}\b", cells[4]):
-            undated.append(line)
+        quantity = re.fullmatch(r"`([^`@*]+)`", cells[1])
+        actions = [a for a in re.findall(r"`([^`]+)`", cells[2]) if "." not in a and "*" not in a]
+        if " + " not in cells[0] or quantity is None or not re.search(r"\b\d{2}/\d{2}/\d{4}\b", cells[5]):
+            invalid.append(line)
             continue
-        declared[(frozenset(a.strip() for a in cells[0].split(" + ")), quantity.group(1))] = cells[4]
-    return declared, undated
+        if quantity.group(1).startswith("think."):
+            if not actions or not re.search(r"\b\w+\.py:\d+\b", cells[2]):
+                invalid.append(line)
+                continue
+            keys = [f"{quantity.group(1)}@{action}" for action in actions]
+        elif actions:
+            invalid.append(line)
+            continue
+        else:
+            keys = [quantity.group(1)]
+        for key in keys:
+            declared[(frozenset(a.strip() for a in cells[0].split(" + ")), key)] = line.strip()
+    return declared, invalid
 
 
 def think_quantity(case: tuple) -> str:
@@ -207,6 +243,7 @@ class Outcome:
     values: tuple  # (target, intensity, target_velocity)
     direct_reads: bool  # l'attribut modifié a-t-il été lu hors d'un contexte du registre ?
     pace_follows_target: bool = False  # allure changée, mais rendue par le seul déplacement de la cible (sonde)
+    mate: str | None = None  # partenaire, adversaire ou zone assignés : partie du choix (décision de Fred, L138a)
 
 
 class _ReadLog:
@@ -258,17 +295,23 @@ def _value(attribute: str, high: bool):
     return HIGH if high else LOW
 
 
-@lru_cache(maxsize=1)
-def instants() -> tuple[bytes, ...]:
+@lru_cache(maxsize=None)
+def scene_instants(seed: int) -> tuple[bytes, ...]:
     """Instants figés d'un match réel à graine fixée : scène, état de `random` et des flux."""
     players, holder = mini_match()
-    seed_scene(SEED)
+    seed_scene(seed)
     scene = Scene.full(players, holder=holder)
     frozen = []
     for _ in range(INSTANTS):
         run(scene, STEP_S)
         frozen.append(pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()})))
     return tuple(frozen)
+
+
+@lru_cache(maxsize=None)
+def instants(seeds: tuple[int, ...] = SCENE_SEEDS) -> tuple[bytes, ...]:
+    """Instants figés des graines de scène `seeds`, mis bout à bout (un rang par instant de l'échantillon)."""
+    return tuple(blob for seed in seeds for blob in scene_instants(seed))
 
 
 def shifted(blob: bytes, name: str, delta) -> bytes:
@@ -299,9 +342,65 @@ def replay(blob: bytes, name: str, changes: tuple[tuple[str, object], ...], log:
                  scene.bloc, scene.defense, scene.transition, scene.intentions.get(name), False)
 
 
+PLACE_FUNCTIONS = ("reference", "target", "replacement")  # places que `bloc.Bloc` calcule pour un joueur
+
+
+def _counted(method, function: str, name: str, calls: dict[str, int]):
+    """`method`, qui compte ses appels pour le joueur `name` dans `calls[function]`."""
+    def counting(self, player, *args, **kwargs):
+        if player.name == name:
+            calls[function] += 1
+        return method(self, player, *args, **kwargs)
+    return counting
+
+
+def pinned_places(blob: bytes, name: str, changes: tuple[tuple[str, object], ...],
+                  base: tuple[tuple[str, object], ...]) -> Intention | None:
+    """Le rejeu `changes`, les places que `bloc.Bloc` calcule pour `name` (`PLACE_FUNCTIONS`) remplacées, appel par
+    appel, par celles du rejeu `base` : la décision de sprinter, la branche suivie et la part de retour se recalculent
+    sur ces places. Allure égale à celle de `base` : l'attribut n'agit sur l'allure que par la place (ticket
+    v2-realisme/L138a, avis de Fred du 13/12/2026 : sonde qui gèle la cible et l'urgence obtenue)."""
+    originals = {f: getattr(Bloc, f) for f in PLACE_FUNCTIONS}
+    recorded: dict[str, list] = {f: [] for f in PLACE_FUNCTIONS}
+
+    def record(function, original):
+        def recording(self, player, *args, **kwargs):
+            place = original(self, player, *args, **kwargs)
+            if player.name == name:
+                recorded[function].append(place)
+            return place
+        return recording
+
+    def play(function, original):
+        played = iter(recorded[function])
+
+        def playing(self, player, *args, **kwargs):
+            place = original(self, player, *args, **kwargs)
+            return next(played, place) if player.name == name else place
+        return playing
+
+    try:
+        counts = {}
+        for wrap, changed in ((record, base), (play, changes)):
+            calls = {f: 0 for f in PLACE_FUNCTIONS}
+            for function, original in originals.items():
+                setattr(Bloc, function, wrap(function, original))
+                setattr(Bloc, function, _counted(getattr(Bloc, function), function, name, calls))
+            intention = replay(blob, name, changed)
+            for function, original in originals.items():
+                setattr(Bloc, function, original)
+            counts[wrap.__name__] = calls
+        # réserve A3 de l'expert : places rejouées appel par appel ; un nombre d'appels différent rendrait l'association
+        # incertaine, la sonde ne conclut alors pas (l'allure est comptée comme un effet)
+        return intention if counts["record"] == counts["play"] else None
+    finally:
+        for function, original in originals.items():
+            setattr(Bloc, function, original)
+
+
 def _outcome(intention: Intention, direct: bool) -> Outcome:
     return Outcome(intention.role, intention.action,
-                   (intention.target, intention.intensity, intention.target_velocity), direct)
+                   (intention.target, intention.intensity, intention.target_velocity), direct, mate=intention.mate)
 
 
 def attributes_to_test() -> list[str]:
@@ -329,10 +428,15 @@ def effects(attributes: list[str], frozen: tuple[bytes, ...]) -> dict[tuple[int,
                         # Sonde : profil haut rejoué, le joueur décalé du déplacement de sa cible. Si l'allure redevient
                         # celle du profil bas, elle ne dépend que de son écart à la cible : conséquence du déplacement de
                         # la cible, pas un second calcul de l'allure (loi de retour, `bloc.return_share`).
-                        probe = replay(shifted(blob, name, high.values[0] - low.values[0]), name,
-                                       ((attribute, _value(attribute, True)),))
-                        pair["high"] = replace(high, pace_follows_target=math.isclose(probe.intensity, low.values[1],
-                                                                                       abs_tol=1e-9))
+                        # Seconde sonde (L138a) : places du profil bas rejouées dans le profil haut, l'urgence, la
+                        # branche et la part de retour recalculées sur elles ; l'allure revenue au profil bas suit la
+                        # place, rien d'autre.
+                        changes = ((attribute, _value(attribute, True)),)
+                        probes = (replay(shifted(blob, name, high.values[0] - low.values[0]), name, changes),
+                                  pinned_places(blob, name, changes, ((attribute, _value(attribute, False)),)))
+                        pair["high"] = replace(high, pace_follows_target=any(
+                            probe is not None and math.isclose(probe.intensity, low.values[1], abs_tol=1e-9)
+                            for probe in probes))
                     found[(index, name, attribute)] = pair
         return found
     finally:
@@ -345,7 +449,8 @@ def changed_fields(pair: dict, attribute: str | None = None) -> tuple[bool, set[
     une part d'allure qui baisse quand seul Pace monte (même vitesse visée, vitesse maximale plus haute) et une vitesse
     de cible dont la part de la vitesse maximale ne change pas ne sont pas des effets ; une part qui monte en est un."""
     low, high = pair["low"], pair["high"]
-    if (low.role, low.action) != (high.role, high.action):
+    # qui il marque, quelle zone il prend : un choix, tranché au temps d'arrivée (décision de Fred, niveau 1, L138a)
+    if (low.role, low.action, low.mate) != (high.role, high.action, high.mate):
         return True, set()
     fields = {f for f, a, b in zip(CONTINUOUS, low.values, high.values) if a != b}
     if high.pace_follows_target:
@@ -417,14 +522,14 @@ def confirmed(pairs: dict, frozen: tuple[bytes, ...]) -> tuple[dict, dict]:
     return kept, conditional
 
 
-@lru_cache(maxsize=1)
-def engine_effects() -> dict:
-    return effects(attributes_to_test(), instants())
+@lru_cache(maxsize=None)
+def engine_effects(seeds: tuple[int, ...] = SCENE_SEEDS) -> dict:
+    return effects(attributes_to_test(), instants(seeds))
 
 
-@lru_cache(maxsize=1)
-def engine_pairs() -> tuple[dict, dict]:
-    return confirmed(double_counts(engine_effects()), instants())
+@lru_cache(maxsize=None)
+def engine_pairs(seeds: tuple[int, ...] = SCENE_SEEDS) -> tuple[dict, dict]:
+    return confirmed(double_counts(engine_effects(seeds)), instants(seeds))
 
 
 # --- 3. Frontières de résolution : probabilités et paramètres d'un joueur -------------------------------------------
@@ -532,9 +637,9 @@ def resolution_changes(pair: dict) -> dict[str, bool]:
             in zip(pair["low"].values, pair["high"].values) if a != b}
 
 
-@lru_cache(maxsize=1)
-def engine_resolution_effects() -> dict:
-    return resolution_effects(attributes_to_test(), instants())
+@lru_cache(maxsize=None)
+def engine_resolution_effects(seeds: tuple[int, ...] = SCENE_SEEDS) -> dict:
+    return resolution_effects(attributes_to_test(), instants(seeds))
 
 
 def resolution_double_counts(found: dict, calm_labels: set[str] = frozenset()) -> dict[frozenset[str], list[tuple[int, str, str]]]:
@@ -556,10 +661,12 @@ def resolution_double_counts(found: dict, calm_labels: set[str] = frozenset()) -
     return pairs
 
 
-def r3_check(frozen: tuple[bytes, ...], modulator: str = "Composure", functions=None) -> tuple[set[str], list[str]]:
+def r3_check(frozen: tuple[bytes, ...], modulator: str = "Composure", functions=None,
+             found: dict | None = None) -> tuple[set[str], list[str]]:
     """Règle R3 sur les fonctions de résolution où le modulateur change la sortie avec une autre note, aux instants
     figés : rejouées sans pression (`_arguments(calm=True)`). Rend (sorties où il ne change rien sans pression, sorties
-    en défaut : il agit sans pression, ou l'appel sans pression ne se fait pas)."""
+    en défaut : il agit sans pression, ou l'appel sans pression ne se fait pas). `found` : effets de résolution du même
+    échantillon que `frozen` (par défaut, ceux de l'échantillon courant)."""
     import importlib
     if functions is None:
         functions = [(f"{m}.{f}", getattr(importlib.import_module(f"v2engine.{m}"), f), params)
@@ -567,7 +674,7 @@ def r3_check(frozen: tuple[bytes, ...], modulator: str = "Composure", functions=
     # Sorties où le modulateur change la valeur avec une autre note du même joueur (une paire) ; une fonction qui ne
     # calcule que son facteur (`possession.composure_factor`) n'en est pas une : la pression s'y applique ailleurs.
     movers: dict[tuple[int, str, str], set[str]] = {}
-    for (index, name, attribute), pair in engine_resolution_effects().items():
+    for (index, name, attribute), pair in (engine_resolution_effects() if found is None else found).items():
         for label in resolution_changes(pair):
             movers.setdefault((index, name, resolution_quantity((0, "", label))), set()).add(attribute)
     moved = {label for (_, _, label), names in movers.items() if modulator in names and len(names) > 1}
@@ -592,9 +699,9 @@ def r3_check(frozen: tuple[bytes, ...], modulator: str = "Composure", functions=
     return calm, faults
 
 
-@lru_cache(maxsize=1)
-def engine_r3() -> tuple[set[str], list[str]]:
-    return r3_check(instants())
+@lru_cache(maxsize=None)
+def engine_r3(seeds: tuple[int, ...] = SCENE_SEEDS) -> tuple[set[str], list[str]]:
+    return r3_check(instants(seeds), found=engine_resolution_effects(seeds))
 
 
 # --- Tests ----------------------------------------------------------------------------------------------------------
@@ -624,18 +731,49 @@ def test_aucun_double_comptage_aux_frontieres_de_la_resolution():
 
 
 def test_les_acceptations_servent_encore():
-    """Une acceptation ou une paire déclarée devenue inutile fait échouer : seuls restent des écarts réels."""
+    """Une acceptation de lecture devenue inutile fait échouer (l'usage des paires se contrôle sur les 32 graines)."""
     gaps = set(undeclared_reads(engine_reads(), CARTE.read_text(encoding="utf-8")))
     assert set(ACCEPTED_READS) <= gaps
-    used = used_declarations(engine_pairs()[0], think_quantity) | used_declarations(
-        resolution_double_counts(engine_resolution_effects(), engine_r3()[0]), resolution_quantity)
-    unused = (set(ACCEPTED_PAIRS) | set(_declared())) - used
-    assert not unused, "Paires déclarées qui ne servent plus :\n" + "\n".join(
-        f"{' + '.join(sorted(k))} : {q}" for k, q in sorted(unused, key=lambda kq: (sorted(kq[0]), kq[1])))
+
+
+def unused_declarations(seeds: tuple[int, ...]) -> list[str]:
+    """Acceptations provisoires et lignes de la table qu'aucun cas de l'échantillon `seeds` n'emploie. Une interaction
+    conditionnelle (l'un n'agit que si l'autre est à 99) emploie la ligne : le mécanisme déclaré existe encore."""
+    kept, conditional = engine_pairs(seeds)
+    used = used_declarations(kept, think_quantity) | used_declarations(conditional, think_quantity) | used_declarations(
+        resolution_double_counts(engine_resolution_effects(seeds), engine_r3(seeds)[0]), resolution_quantity)
+    declared = _declared()
+    unused = [f"acceptation : {' + '.join(sorted(k))} : {q}" for k, q in sorted(
+        set(ACCEPTED_PAIRS) - used, key=lambda kq: (sorted(kq[0]), kq[1]))]
+    return unused + sorted(set(declared.values()) - {declared[key] for key in used if key in declared})
+
+
+def _report(pairs: dict) -> str:
+    return "\n".join(f"{' + '.join(sorted(k))} : {len(v)} cas, par ex. {v[0]}"
+                     for k, v in sorted(pairs.items(), key=lambda kv: sorted(kv[0])))
+
+
+@pytest.mark.integration
+def test_integration_aucun_double_comptage_sur_32_graines():
+    """Contrôle complet (DEC-034), rejoué à chaque porte : graines de scène 0 à 31, décision et résolution."""
+    seeds = INTEGRATION_SEEDS
+    pairs = undeclared_pairs(engine_pairs(seeds)[0], think_quantity, _declared())
+    pairs_r = undeclared_pairs(resolution_double_counts(engine_resolution_effects(seeds), engine_r3(seeds)[0]),
+                               resolution_quantity, _declared())
+    assert not pairs and not pairs_r, "Paires d'attributs sur une même grandeur (R1) :\n" + _report(pairs) + \
+        "\n" + _report(pairs_r)
+
+
+@pytest.mark.integration
+def test_integration_paires_et_acceptations_servent_encore():
+    """Une acceptation provisoire ou une ligne de la table qu'aucun cas des 32 graines n'emploie fait échouer."""
+    unused = unused_declarations(INTEGRATION_SEEDS)
+    assert not unused, "Paires déclarées qui ne servent plus :\n" + "\n".join(unused)
 
 
 def test_table_des_paires_declarees_datee():
-    """Chaque ligne de la table « Paires déclarées » nomme une paire, une grandeur et une décision datée."""
+    """Chaque ligne de la table « Paires déclarées » nomme une paire, une grandeur, ses actions (décision) avec la
+    fonction citée par fichier:ligne, et une décision datée."""
     declared, undated = declared_pairs(CARTE.read_text(encoding="utf-8"))
     assert declared and not undated, undated
 
@@ -704,12 +842,41 @@ def test_paire_declaree_pour_une_autre_grandeur_signalee():
         frozenset({"Pace", "Vision"}): [(0, "J", "decision.perception_error")]}
 
 
+_TABLE = "\n### Paires déclarées\n\n| Paire | Grandeur | Actions | Rôle | Fondement | Décision |\n|---|---|---|---|---|---|\n"
+
+
+def test_changement_de_marque_compte_comme_un_choix():
+    """Décision de Fred (L138a) : un autre adversaire marqué est un changement de choix ; au même adversaire, une cible
+    déplacée reste un changement de cible."""
+    def pair(mate_low, mate_high, x_high):
+        return {"low": Outcome("marquage", "marquer", (Vec2(80.0, 30.0), 0.5, Vec2(0.0, 0.0)), False, mate=mate_low),
+                "high": Outcome("marquage", "marquer", (Vec2(x_high, 30.0), 0.5, Vec2(0.0, 0.0)), False,
+                                mate=mate_high)}
+    assert changed_fields(pair("A", "B", 84.0)) == (True, set())
+    assert changed_fields(pair("A", "A", 84.0)) == (False, {"target"})
+
+
 def test_ligne_declaree_sans_date_signalee():
-    text = ("\n### Paires déclarées\n\n| Paire | Grandeur | Rôle | Fondement | Décision |\n|---|---|---|---|---|\n"
-            "| A + B | `scan.scan_rate_per_s` | r | f | propriétaire, 13/12/2026 |\n"
-            "| C + D | `scan.scan_rate_per_s` | r | f | à trancher |\n\n### Suite\n")
+    text = (_TABLE + "| A + B | `scan.scan_rate_per_s` | — | r | f | propriétaire, 13/12/2026 |\n"
+            "| C + D | `scan.scan_rate_per_s` | — | r | f | à trancher |\n\n### Suite\n")
     declared, undated = declared_pairs(text)
     assert list(declared) == [(frozenset({"A", "B"}), "scan.scan_rate_per_s")] and len(undated) == 1
+
+
+def test_paire_declaree_par_mecanisme_et_action_hors_liste_signalee():
+    """DEC-034 : la ligne vaut pour les actions qu'elle énumère ; la même paire sur une action hors liste échoue ; une
+    ligne de la décision sans action, avec un joker ou sans fichier:ligne est invalide."""
+    text = (_TABLE + "| A + B | `think.cible` | `se replacer`, `tenir sa place` (`bloc.Bloc.replacement`, bloc.py:876) "
+            "| r | f | propriétaire, 13/12/2026 |\n"
+            "| C + D | `think.cible` | `se replacer` | r | f | propriétaire, 13/12/2026 |\n"
+            "| E + F | `think.cible@*` | — | r | f | propriétaire, 13/12/2026 |\n"
+            "| G + H | `think.allure` | `*` (bloc.py:876) | r | f | propriétaire, 13/12/2026 |\n\n### Suite\n")
+    declared, invalid = declared_pairs(text)
+    pair = frozenset({"A", "B"})
+    assert set(declared) == {(pair, "think.cible@se replacer"), (pair, "think.cible@tenir sa place")}
+    assert len(invalid) == 3
+    cases = {pair: [(0, "J", "se replacer", "target"), (0, "J", "se replier", "target")]}
+    assert undeclared_pairs(cases, think_quantity, declared) == {pair: [(0, "J", "se replier", "target")]}
 
 
 def test_composure_qui_agit_sans_pression_signale():

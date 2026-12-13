@@ -675,3 +675,84 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 13/12/2026, proposée par Fred ;
   - 13/12/2026, validée par le propriétaire : « Oui, comme Fred » ;
   - 13/12/2026, réserve A1 de l'expert à la clôture du `L135`, acceptée par le propriétaire (« Accepter A1 ») : la place n'est pas la cause dominante, mais le lien est réel (42 % contre environ 18 % au hasard) ; cause « la place a changé de sens dans les 2 s précédentes » ajoutée au marquage du `L134`.
+
+### DEC-033 — Test « attribut 99 contre 11 » rouge au `L134` : échantillon et classement des paires
+
+- **Ticket** : `v2-realisme/L134` (ticket ouvert : `L138a`)
+- **Date** : 13/12/2026
+- **Question** : que faire du test du `L138` rouge au `L134`, quand les paires signalées existent déjà sur `main` et que seul l'échantillon (graine de scène 5, 20 instants) les cachait ?
+- **Contexte** : diagnostic aux graines de scène 5 à 8 : mêmes familles de paires sur `main` et avec le `L134` (Positioning + Teamwork, cible de « se replier » ; Teamwork + Work Rate, allure de « se replier », « se replacer », « tenir sa place » ; cas isolés). Le filtre de contexte du test porte sur tout le pas, pas sur la grandeur. Teamwork + Work Rate sur l'allure de « se replacer » reste après le `L128` (à diagnostiquer). DEC-029 (Fred) avait fixé une graine et 20 instants.
+- **Décision** : `L134` en pause, non clos (code figé, `mesures/L134-zone-morte.diff`). `L138a` en tête de phase 0, avant le `L134` (mesure seule) : échantillon fixé par une règle (graines de scène 0 à K − 1, K par saturation), contrôle `main` contre `main` + `L134`, classement de chaque paire (contexte mal filtré / même mécanisme à déclarer / double comptage, corrigé dans un ticket de phase 0 ou accepté provisoirement par le propriétaire) ; `L141` et `L134` bloqués par le `L138a`.
+- **Justification** : un garde-fou qui dépend de son échantillon ne garde rien ; diagnostic avant déclaration ; pas de graine choisie au résultat.
+- **Alternatives** : déclarer les paires de la graine 5 (double comptage possible validé) ; changer de graine (rustine) ; `ACCEPTED_PAIRS` sans diagnostic (fragile).
+- **Risques** : test plus long que 90 s (critère (d) de DEC-029) ; correctif de double comptage qui retarde la porte 0.
+- **Garde-fous** : règle d'échantillon écrite avant lecture ; aucune déclaration sans classement et décision datée.
+- **Critères d'arrêt** : pas de saturation à K = 16 ; ensembles différents entre `main` et `main` + `L134` ; test au-delà de 5 min en série ; double comptage confirmé Teamwork / Work Rate sur une allure de retour ; dans chacun de ces cas, retour au propriétaire.
+- **Tests** : `tests/test_attribut_99_contre_11.py` élargi, déterminisme, cas négatifs ; suite complète du `L134` ensuite.
+- **Systèmes concernés** : test du `L138`, carte des attributs (« Paires déclarées »), ordre de la phase 0 (`L134`, `L141`).
+- **Niveau** : 3 (Fred) ; confiance élevée sur le constat, moyenne sur le classement
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, validée par le propriétaire : « A, ouvre le L138a ».
+
+### DEC-034 — `L138a` : puissance de détection au lieu de la saturation, déclaration par mécanisme, classement immédiat
+
+- **Ticket** : `v2-realisme/L138a`
+- **Date** : 13/12/2026
+- **Question** : critères d'arrêt 1 à 3 du `L138a` franchis (décision non saturée à 32 graines de scène : 28 couples ; écarts `main` / `main` + `L134` par des couples vus dans 1 graine sur 32 ; 58 à 77 s par graine) : quelle règle d'échantillon et quel usage du test ?
+- **Contexte** : noyau stable (Teamwork + Work Rate sur les allures de retour, Positioning + Teamwork sur la cible de repli, Pace + Positioning…) et traîne de couples rares nés de situations rares ; la grandeur `think.<x>@<action>` fragmente un même mécanisme sur plusieurs actions.
+- **Décision** : (1) échantillon fixé par la puissance de détection, non par saturation : test courant sur les graines de scène 0 à 3 (voit à 94 % un couple présent dans une graine sur deux), marqueur `integration` sur les graines 0 à 31, rejoué à chaque porte (voit à 97 % un couple présent dans 10 % des graines) ; tout couple non déclaré échoue, jamais de liste blanche ; (2) déclaration par mécanisme : une ligne de la table porte la paire, la grandeur et la liste des actions dont la grandeur vient de la même fonction (fichier:ligne), sans joker ; cas négatif : la même paire sur une action hors liste échoue ; (3) classement immédiat des couples des 32 graines, Teamwork + Work Rate sur les allures de retour d'abord ; couples conditionnels classés avec leur famille au-delà de 5 graines sur 32.
+- **Justification** : la saturation exacte est inaccessible (situations rares) ; le classement est le livrable, l'échantillon ne fait que détecter ; DEC-030 interdit l'indexation par paire seule.
+- **Alternatives** : classer le noyau seul (contrôle complet rouge sur la traîne) ; arrêter sans classer (porte 0 bloquée) ; saturation à K plus grand (non atteinte à 32).
+- **Risques** : double comptage d'une situation rare vu seulement au contrôle complet ; seuils 0,5 et 0,1 choisis par méthode, sans repère établi.
+- **Garde-fous** : graines choisies par le budget, jamais au vu des résultats ; aucune ligne déclarée sans rejeu contrefactuel ni décision datée.
+- **Critères d'arrêt** : (a) le rejeu montre que Teamwork et Work Rate règlent la même allure de retour dans la même situation ; (b) les graines 32 à 63 révèlent, après classement, un couple nouveau vu dans 2 graines sur 32 ou plus ; (c) les graines 0 à 3 dépassent 5 min en série ; dans chaque cas, retour au propriétaire.
+- **Tests** : test courant sur les graines 0 à 3, marqueur `integration` sur 0 à 31, cas négatif d'action hors liste, déterminisme.
+- **Systèmes concernés** : `tests/test_attribut_99_contre_11.py`, `docs/CARTE_ATTRIBUTS_V2.md` (« Paires déclarées »).
+- **Niveau** : 3 (Fred) ; confiance élevée sur le constat, moyenne sur les seuils
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, validée par le propriétaire : « A ».
+
+### DEC-035 — Repli après la perte : Teamwork retiré de l'allure (critère (a) de DEC-034)
+
+- **Ticket** : `v2-realisme/L138a` (correctif : `L138b`)
+- **Date** : 13/12/2026
+- **Question** : après une perte, un joueur très collectif court plus vite vers le bloc (contexte « repli après la perte », Teamwork 0,3) et suit mieux la ligne qui recule (`line_lag_s`) : garder les deux effets ?
+- **Contexte** : rejeu contrefactuel du `L138a` (53 cas) : sur « se replier » et « repasser derrière le ballon », Teamwork n'agit sur l'allure que par ce contexte ; le `L128` a retiré Teamwork de l'allure de retour à sa place, pas de celle du repli ; schéma du double comptage du `L126` (deux calculs « revenir plus tôt »).
+- **Décision** : l'allure du repli pour le seul Work Rate ; Teamwork garde le suivi de la ligne et l'étiquette « tenir sa place ». Correctif au `L138b` (phase 0, avant le `L141`) ; d'ici là, acceptation provisoire datée de la paire dans le test du `L138a`.
+- **Justification** : une seule couche par effet de Teamwork ; cohérence avec le `L128`.
+- **Alternatives** : garder les deux effets (poids validés le 17/11/2026, un seul calcul au sens de R1).
+- **Risques** : les joueurs collectifs perdent un peu de vitesse de repli, si elle était voulue.
+- **Garde-fous** : contrat du `L138b` validé avant le code ; série avant / après, porte A.
+- **Critères d'arrêt** : ceux du contrat du `L138b`.
+- **Tests** : ceux du `L138b` ; le contrôle complet du test du `L138` signale la fin de l'acceptation provisoire (`test_integration_paires_et_acceptations_servent_encore`, graines 0 à 31).
+- **Systèmes concernés** : `v2engine/defense.py` (`retreat_intensity`), `v2engine/contextes.py`, `docs/CARTE_ATTRIBUTS_V2.md`, `docs/REGISTRE_COUCHES_V2.md`.
+- **Niveau** : 3 (Fred) ; constante produit, décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred ;
+  - 13/12/2026, validée par le propriétaire : « Q0 oui, comme Fred ».
+
+### DEC-036 — `L138a` : critère (c) de DEC-034, graines 0 à 3 gardées, repère de durée à 6 min
+
+- **Ticket** : `v2-realisme/L138a`
+- **Date** : 13/12/2026
+- **Question** : le test courant (graines 0 à 3) prend 5 min 33 en série sur le PC, au-delà du repère de 5 min (critère (c) de DEC-034) : garder l'échantillon ou passer à 3 graines ?
+- **Contexte** : dépassement dû à la sonde des places (`pinned_places`, avis de Fred), pas aux graines ; 3 graines : détection d'un couple présent dans une graine sur deux de 94 % à 87,5 %.
+- **Décision** : graines 0 à 3 gardées ; repère de durée en série porté à 6 min.
+- **Justification** : échantillon fixé avant la mesure (DEC-034 : jamais au vu des résultats) ; contrôle complet sur les graines 0 à 31 au marqueur `integration`.
+- **Alternatives** : 3 graines ; moins d'instants par graine ; cache disque (rejeté : masque un changement du moteur).
+- **Risques** : environ 30 s de plus par suite en série ; en parallèle, chaque processus recalcule l'échantillon (durée de la suite complète mesurée au `L138a`).
+- **Garde-fous** : un nouveau dépassement du repère de 6 min revient au propriétaire.
+- **Critères d'arrêt** : test courant au-delà de 6 min en série.
+- **Tests** : `tests/test_attribut_99_contre_11.py`.
+- **Systèmes concernés** : `tests/test_attribut_99_contre_11.py`.
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred (option A) ;
+  - 13/12/2026, validée par le propriétaire : « A, garde 4 graines, repère à 6 min ».
+

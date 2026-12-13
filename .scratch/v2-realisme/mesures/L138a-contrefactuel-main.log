@@ -1,0 +1,19 @@
+53 cas « Teamwork + Work Rate » rejoués (un par graine et par couple)
+  graine 0, instant 3, Sinaly Diomandé (se replacer) : base ['se replacer', 0.45, 41.955, 28.435] ; Teamwork hors contexte ['se replacer', 0.32, 39.728, 28.435] ; contexte seul ['se replacer', 0.45, 41.955, 28.435] ; actions identiques : True
+  graine 1, instant 13, Lamine Camara (tenir sa place) : base ['tenir sa place', 0.37, 60.585, 31.523] ; Teamwork hors contexte ['tenir sa place', 0.170764, 58.132, 31.523] ; contexte seul ['tenir sa place', 0.37, 60.585, 31.523] ; actions identiques : True
+  graine 4, instant 12, Eric Dier (tenir sa place) : base ['tenir sa place', 0.37, 75.918, 27.27] ; Teamwork hors contexte ['tenir sa place', 0.273814, 71.796, 27.27] ; contexte seul ['tenir sa place', 0.37, 75.918, 27.27] ; actions identiques : True
+  graine 7, instant 6, Sinaly Diomandé (tenir sa place) : base ['tenir sa place', 0.37, 25.907, 25.434] ; Teamwork hors contexte ['tenir sa place', 0.304241, 31.025, 24.831] ; contexte seul ['tenir sa place', 0.37, 25.907, 25.434] ; actions identiques : True
+  graine 12, instant 9, Clément Akpa (tenir sa place) : base ['tenir sa place', 0.37, 29.033, 48.533] ; Teamwork hors contexte ['tenir sa place', 0.100781, 33.43, 48.533] ; contexte seul ['tenir sa place', 0.37, 29.033, 48.533] ; actions identiques : True
+  graine 15, instant 9, Clément Akpa (se replacer) : base ['se replacer', 0.45, 35.593, 51.613] ; Teamwork hors contexte ['se replacer', 0.37, 37.767, 51.613] ; contexte seul ['se replacer', 0.45, 35.593, 51.613] ; actions identiques : True
+  graine 19, instant 17, Sinaly Diomandé (se replacer) : base ['se replacer', 0.45, 46.535, 31.023] ; Teamwork hors contexte ['se replacer', 0.32, 42.017, 31.023] ; contexte seul ['se replacer', 0.45, 46.535, 31.023] ; actions identiques : True
+  graine 21, instant 13, Kévin Danois (se replacer) : base ['se replacer', 0.45, 42.327, 28.167] ; Teamwork hors contexte ['se replacer', 0.37, 47.188, 28.167] ; contexte seul ['se replacer', 0.45, 42.327, 28.167] ; actions identiques : True
+  graine 24, instant 12, Mohammed Salisu (se replacer) : base ['se replacer', 0.45, 57.141, 48.083] ; Teamwork hors contexte ['se replacer', 0.32, 60.339, 48.083] ; contexte seul ['se replacer', 0.45, 57.141, 48.083] ; actions identiques : True
+  graine 25, instant 15, Axel Tuanzebe (tenir sa place) : base ['tenir sa place', 0.37, 29.497, 20.868] ; Teamwork hors contexte ['tenir sa place', 0.294084, 32.068, 20.868] ; contexte seul ['tenir sa place', 0.37, 29.497, 20.868] ; actions identiques : True
+  graine 26, instant 10, Kévin Danois (tenir sa place) : base ['tenir sa place', 0.302681, 50.162, 37.542] ; Teamwork hors contexte ['tenir sa place', 0.254074, 50.811, 37.542] ; contexte seul ['tenir sa place', 0.302681, 50.162, 37.542] ; actions identiques : True
+  graine 26, instant 13, Mohammed Salisu (se replacer) : base ['se replacer', 0.45, 66.314, 50.499] ; Teamwork hors contexte ['se replacer', 0.32, 66.907, 50.499] ; contexte seul ['se replacer', 0.45, 66.314, 50.499] ; actions identiques : True
+
+Répartition (grandeur ; Teamwork dans le contexte ; Teamwork hors contexte ; Work Rate) :
+  think.allure@repasser derrière le ballon ; contexte agit ; hors contexte : aucun effet sur l'allure ; WR agit : 13
+  think.allure@se replacer ; contexte sans effet ; hors contexte : allure changée avec la cible ; WR agit : 6
+  think.allure@se replier ; contexte agit ; hors contexte : aucun effet sur l'allure ; WR agit : 28
+  think.allure@tenir sa place ; contexte sans effet ; hors contexte : allure changée avec la cible ; WR agit : 6
