@@ -45,7 +45,7 @@ from itertools import combinations
 import pytest
 
 import v2engine.contextes as contextes
-from tests.scenes import Scene, run, seed_scene, with_attribute
+from tests.scenes import Scene, player, run, seed_scene, with_attribute
 from tests.test_v2engine_garde_attributs import carte_states, mini_match
 from tests.test_v2engine_rayon_attributs import CUMULS_HORS_REGISTRE
 from v2engine import cerveau, flux
@@ -745,7 +745,66 @@ def unused_declarations(seeds: tuple[int, ...]) -> list[str]:
     declared = _declared()
     unused = [f"acceptation : {' + '.join(sorted(k))} : {q}" for k, q in sorted(
         set(ACCEPTED_PAIRS) - used, key=lambda kq: (sorted(kq[0]), kq[1]))]
+    # ligne permanente rare (DEC-037) : employée par sa scène dédiée si l'échantillon ne la tire pas ; une acceptation
+    # provisoire, elle, n'a pas de scène et échoue toujours
+    used |= {key for key in RARE_SCENES if key in declared and key not in used and rare_scene_used(key)}
     return unused + sorted(set(declared.values()) - {declared[key] for key in used if key in declared})
+
+
+# --- Lignes rares : preuve par une scène dédiée (ticket v2-realisme/L138d, DEC-037) ---------------------------------
+# Une ligne permanente de la table « Paires déclarées » que le hasard des graines 0 à 31 ne tire pas (mécanisme rare par
+# construction) est employée si une scène construite, déterministe, la montre : rejeu 99 contre 11 des deux attributs,
+# paire confirmée sur la grandeur et l'action déclarées. Chaque scène a son cas négatif : l'attribut neutralisé dans les
+# modules de son mécanisme, la scène ne montre plus la paire (mutation). Aucune acceptation provisoire n'entre ici.
+
+def _retreat_after_loss(midfielder_x: float, holder_x: float, holder_vx: float, after_loss_s: float) -> bytes:
+    """Perte du ballon : le milieu « M » est devant le ballon, le porteur adverse « P » repart vers le but de « M ».
+    Instant figé `after_loss_s` après la perte, sans lecture de la menace pour « M » (`ball.threat_reads`) : son
+    premier pas d'épisode, le seul où Decisions agit (erreur de jugement tirée une fois, `defense.retreat_urgent`)."""
+    home = [player("GK", poste="GK", x=4, y=34), player("DC1", x=25, y=28), player("DC2", x=25, y=40),
+            player("M", x=midfielder_x, y=34), player("H", x=holder_x, y=30)]
+    away = [player("P", team="away", x=holder_x, y=34), player("A9", team="away", x=35, y=34),
+            player("AGK", team="away", poste="GK", x=100, y=34)]
+    seed_scene(0)
+    scene = Scene.full(home + away, holder="H")
+    run(scene, 1.0)
+    scene.ball.holder, scene.ball.position = "P", scene.get("P").position  # perte : le ballon passe à « P »
+    scene.players = [replace(p, velocity=Vec2(holder_vx, 0.0)) if p.name == "P" else p for p in scene.players]
+    run(scene, after_loss_s)
+    scene.ball.threat_reads.pop("M", None)
+    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+
+
+# (paire, grandeur) -> (scène, modules du mécanisme par attribut, pour la mutation). Ligne de la carte : Decisions +
+# Work Rate, allure de « se replier » (Q4 du `L138a`) : Decisions juge la menace (`decision.perception_error`, lu par
+# `defense.retreat_urgent`), Work Rate l'allure (`defense.retreat_intensity`, marge d'urgence ; contexte du repli tant
+# qu'il existe).
+RARE_SCENES = {
+    (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
+        (lambda: _retreat_after_loss(80.0, 55.0, -3.0, 1.0),
+         {"Decisions": ("decision",), "Work Rate": ("defense", "contextes")}),
+}
+
+
+@lru_cache(maxsize=None)
+def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
+    """La scène dédiée de la ligne `key` montre-t-elle la paire sur sa grandeur (paire confirmée, DEC-034) ?"""
+    build, _ = RARE_SCENES[key]
+    frozen = (build(),)
+    kept, _ = confirmed(double_counts(effects(sorted(key[0]), frozen)), frozen)
+    return key in used_declarations(kept, think_quantity)
+
+
+def _neutralized(monkeypatch, attribute: str, modules: tuple[str, ...]) -> None:
+    """Mutation : `attribute` lu à la note moyenne dans les modules de son mécanisme."""
+    import importlib
+    for name in modules:
+        module = importlib.import_module(f"v2engine.{name}")
+        original = module.effective_rating
+
+        def neutral(player, wanted, context=None, _original=original):
+            return 55.0 if wanted == attribute else _original(player, wanted, context)
+        monkeypatch.setattr(module, "effective_rating", neutral)
 
 
 def _report(pairs: dict) -> str:
@@ -764,9 +823,24 @@ def test_integration_aucun_double_comptage_sur_32_graines():
         "\n" + _report(pairs_r)
 
 
+@pytest.mark.parametrize("key", sorted(RARE_SCENES, key=lambda k: (sorted(k[0]), k[1])),
+                         ids=lambda k: f"{'+'.join(sorted(k[0]))}@{k[1]}")
+def test_scene_rare_montre_sa_ligne_et_echoue_sous_mutation(key, monkeypatch):
+    """DEC-037 : la scène montre la paire sur la grandeur déclarée ; chaque attribut neutralisé dans son mécanisme, elle
+    ne la montre plus ; la ligne existe dans la table de la carte (une acceptation provisoire n'a pas de scène)."""
+    assert key in _declared() and key not in ACCEPTED_PAIRS
+    _, mechanisms = RARE_SCENES[key]
+    assert rare_scene_used.__wrapped__(key)
+    for attribute in sorted(key[0]):
+        with monkeypatch.context() as patched:
+            _neutralized(patched, attribute, mechanisms[attribute])
+            assert not rare_scene_used.__wrapped__(key), f"{attribute} neutralisé : la scène montre encore la paire"
+
+
 @pytest.mark.integration
 def test_integration_paires_et_acceptations_servent_encore():
-    """Une acceptation provisoire ou une ligne de la table qu'aucun cas des 32 graines n'emploie fait échouer."""
+    """Une acceptation provisoire qu'aucun cas des 32 graines n'emploie fait échouer ; une ligne de la table aussi, sauf
+    si sa scène dédiée la montre (ligne rare, DEC-037)."""
     unused = unused_declarations(INTEGRATION_SEEDS)
     assert not unused, "Paires déclarées qui ne servent plus :\n" + "\n".join(unused)
 

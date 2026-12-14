@@ -8,7 +8,7 @@
 
 **What to build :** contrat proposé (à valider) : (1) zéro rustine active au sens du `L115`, hors calibrations précoces renvoyées à `L80` (R3, R4, R7, R8) ; (2) tests de `L137` et `L138` verts ; (3) porte A rejouée sur le moteur de la phase 0, lignes 1 à 15 ; (4) tableau des dettes relu, chaque dette avec ticket ou porte ; (5) buts, tirs et face-à-face rapportés (témoins, sans verdict).
 
-**Blocked by :** `L130`, `L127`, `L134`, `L135`, `L137`, `L138`, `L138a`, `L138b`, `L138c`, `L139`, `L140` et tout ticket ajouté à la phase 0. **Bloque :** toute la phase 1.
+**Blocked by :** `L130`, `L127`, `L134`, `L135`, `L137`, `L138`, `L138a`, `L138b`, `L138c`, `L138d`, `L139`, `L140` et tout ticket ajouté à la phase 0. **Bloque :** toute la phase 1.
 
 ## Estimation
 
