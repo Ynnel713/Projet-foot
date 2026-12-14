@@ -213,8 +213,9 @@ PLANS = {
     # n'agit que par l'énergie (sprint entamé, réserve) : effet rare en 60 s depuis le partage des collisions selon
     # Strength (ticket v2-realisme/11b, première divergence à la graine 4 au lieu de 1) ; 10 graines. Depuis la ligne
     # avec ballon (ticket v2-realisme/09j), première divergence à la graine 21 en 60 s, à la graine 2 (67 s de jeu) en
-    # 120 s : scène de 120 s
-    "Stamina": Plan(mini_match, 120.0, 10),
+    # 120 s : scène de 120 s. Depuis le retrait de la marge du suiveur pendant la passe (ticket v2-realisme/L140b,
+    # 14/12/2026), plus de divergence sur 10 graines de 120 s : graine 11, pas 646 (en 180 s : graine 5) ; 20 graines (PC)
+    "Stamina": Plan(mini_match, 120.0, 20),
     # n'agissent que sur un ballon qui passe entre les plafonds des deux profils (tête en saut, ticket
     # v2-hauteur-ballon/03a) ou sur la chance de contre évaluée : rare en 60 s (aucune divergence sur 3 graines),
     # première divergence de l'un et de l'autre à la graine 2 en 120 s, pas 881 (27/11/2026). Jumping Reach : depuis le

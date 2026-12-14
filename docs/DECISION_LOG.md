@@ -796,3 +796,23 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
+
+### DEC-041 — `L140b` : rustine R9 (`pass_anchor`) retirée, engagement du suiveur renvoyé au diagnostic `L149`
+
+- **Ticket** : `v2-realisme/L140b` (phase 0, avant le `L141`)
+- **Date** : 14/12/2026
+- **Question** : retirer, garder ou réécrire à la cause R9 (`DefensiveRoles.pass_anchor`, `L113`) : pendant une passe en vol, le suiveur en place gardait son receveur à `FOLLOW_M` du point de réception du premier tick de la passe.
+- **Contexte** : sans R9 (100 matchs, PC), changements de rôle dus au suivi 1,67 → 2,00 par joueur et par minute, allers-retours 0,57 → 0,75 (niveau d'avant le `L113`), ballons libres disputés + 6,7 % ; charge, pressing, couverture, buts, tirs, face-à-face dans le bruit. Le marquage clignote aussi (rôle quitté 28,35 → 29,89 par minute).
+- **Décision** : option A. R9 retirée : `FOLLOW_M` strict autour du point de réception courant ; diagnostic `L149` (engagement des attributions défensives, suivi du pressing et marquage ensemble), en fin de phase 2, avant le `L54`.
+- **Justification** : R9 agit sur le lâcher pendant la passe, là où le défaut se voit ; la cause supposée est l'absence d'engagement de la décision de suivre, reprise chaque tick sur un seuil de distance ; règle « Aucune rustine » (décision du propriétaire du 14/12/2026) ; précédent du `L140a`.
+- **Alternatives** : (B) réécriture à la cause en phase 0 (mécanisme nouveau avec constante à fonder, cause partagée avec le marquage, relève de la phase 2) ; (C) garder R9 (rustine).
+- **Risques** : le suiveur hésite de nouveau pendant les passes jusqu'à la correction propre ; ballons libres disputés en hausse (témoin, à surveiller à la porte 0).
+- **Critères d'arrêt** : série après le retrait : changements de rôle dus au suivi au plus 2,12 ; après contrôle des fausses découvertes, aucun indicateur significatif autre que les ballons libres disputés et les désignations de chasseur ; porte A dans sa bande.
+- **Tests** : `tests/test_v2engine_defense.py` (suivi pendant la passe, `L140b`) ; suite complète.
+- **Systèmes concernés** : `v2engine/defense.py` (`DefensiveRoles.update`), `docs/REGISTRE_COUCHES_V2.md` (ligne « Marquer »).
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 14/12/2026, proposée par Fred (niveau 3, option A) ;
+  - 14/12/2026, validée par le propriétaire : « GO, retire R9 et crée le diagnostic ».
+- **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée ; la branche du `L140a` n'en prend aucun.

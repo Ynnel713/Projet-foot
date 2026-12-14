@@ -116,7 +116,8 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 7 | `L65` | arbitre : ce qu'il voit et gravité de la faute (défendre sans faute ; prérequis de `L106`) |
 | 8 | `L55` | physique de la tête (prérequis de `L57` et `L56`) |
 | 9 | `L57` | dégagement de la tête et seconds ballons |
-| 10 | `L54` | **porte 2** : validation de la défense |
+| 10 | `L149` (créé) | engagement des attributions défensives sans événement du ballon (diagnostic ; `L140b`, retrait de R9 ; règle 2) |
+| 11 | `L54` | **porte 2** : validation de la défense |
 
 ### Phase 3 — Gardien (porte 3 : `L106`)
 
