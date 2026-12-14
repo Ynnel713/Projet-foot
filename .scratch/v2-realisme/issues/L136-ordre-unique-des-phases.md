@@ -86,6 +86,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 6a | `L138a` (créé) | échantillon du test « attribut 99 contre 11 » et classement des paires (mesure seule) ; passé en tête au `L134`, qu'il bloque (règle 2) |
 | 6b | `L138b` (créé) | repli après la perte : l'allure pour le seul Work Rate, Teamwork retiré (DEC-035, correctif) ; règle 2 |
 | 6c | `L138c` (créé) | tenir sa place sans ballon : pas de sprint décidé (Q3 du `L138a`, correctif) ; règle 2 |
+| 6b0 | `L138d` (créé) | lignes rares de la table des paires prouvées par une scène dédiée (outillage, DEC-037) ; passé en tête au `L138b`, qu'il bloque (règle 2) |
 | 6 | `L134` | zone morte d'arrivée sur une cible mobile (contrat à écrire) |
 | 7 | `L139` (créé) | audit 2 : porteur, duels, passe, tir, gardien ; relecture de R6 |
 | 8 | `L140` (créé) | rustines restantes R5, R9, R10 : diagnostic, puis retrait ou réécriture, une par une |
@@ -215,3 +216,4 @@ Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Syn
 - 13/12/2026, Claude : `L138a` ajouté à la phase 0 avant le `L134` (règle 2 : créé en cours de route, il bloque le ticket en cours ; le test du `L138` ne passait sur `main` que par son échantillon), décision du propriétaire « A, ouvre le L138a » (DEC-033).
 - 13/12/2026, Claude : `L138b` ajouté à la phase 0 (correctif né du `L138a`, critère d'arrêt (a) de DEC-034 ; décision du propriétaire « Q0 oui, comme Fred », DEC-035).
 - 13/12/2026, Claude : `L138c` ajouté à la phase 0 (réponse du propriétaire à Q3 du `L138a`).
+- 13/12/2026, Claude : `L138d` ajouté à la phase 0 avant le `L138b` (règle 2 : créé en cours de route, il bloque le ticket en cours), décision du propriétaire (Q2 du `L138b` : « A : ticket d'outillage », DEC-037).

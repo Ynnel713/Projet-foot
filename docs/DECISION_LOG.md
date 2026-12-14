@@ -756,3 +756,22 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 13/12/2026, proposée par Fred (option A) ;
   - 13/12/2026, validée par le propriétaire : « A, garde 4 graines, repère à 6 min ».
 
+### DEC-037 — `L138b` : traîne du contrôle complet, « repasser derrière le ballon » déclaré, lignes rares prouvées par une scène
+
+- **Ticket** : `v2-realisme/L138b` (outillage : `v2-realisme/L138d`, phase 0, bloquant le `L138b`)
+- **Date** : 13/12/2026
+- **Question** : après le correctif du `L138b`, le contrôle complet (graines 0 à 31) échoue sur deux points de traîne : Pace + Positioning sur « repasser derrière le ballon » (1 cas, non déclaré) et la ligne Decisions + Work Rate « se replier » employée par aucun cas ; comment les traiter sans rustine ?
+- **Contexte** : même fonction `bloc.Bloc.target` pour « se replier » et « repasser derrière le ballon » (cerveau.py:556) ; Decisions n'agit qu'à la création de la lecture de menace (defense.py:352-353), donc au premier pas d'un épisode : ligne rare par construction (1 / 0 sur `main` / `main` + `L134`, `L138a`) ; mécanisme présent dans le code.
+- **Décision** : (1) « repasser derrière le ballon » ajouté à la ligne Pace + Positioning, `think.cible` (dans le `L138b`) ; (2) une ligne permanente de la table est employée sur les graines 0 à 31 ou couverte par une scène dédiée déterministe (rejeu 99 contre 11 des deux attributs, cas négatif par mutation) ; les acceptations provisoires inutilisées échouent toujours ; ticket d'outillage `L138d`, en tête de phase 0 (il bloque le `L138b`, exception de la règle 2) ; `L138b` en pause jusqu'au passage du contrôle complet.
+- **Justification** : distinguer le signal (couple nouveau, à classer) du hasard d'échantillon (ligne rare vivante) ; DEC-034 gardée (aucune liste blanche, aucune ligne sans rejeu).
+- **Alternatives** : arrêt sans proposition ; marquage « rare » sans preuve ; retrait de la ligne Decisions + Work Rate (contredit Q4 du `L138a`, reviendrait) ; vérification statique du mécanisme par fichier:ligne (fragile) ; règle et scène faites dans le `L138b` (responsabilités mêlées).
+- **Risques** : scène qui prouve un mécanisme absent en match ; coût d'une clôture de plus.
+- **Garde-fous** : cas négatif par mutation obligatoire ; aucune ligne sans cas contrefactuel ni décision datée.
+- **Critères d'arrêt** : contrôle complet 0 à 31 vert après ces seules modifications ; scène sensible aux deux attributs et en échec sous mutation ; graines 0 à 3 sous 6 min (DEC-036) ; sinon retour au propriétaire.
+- **Tests** : scène dédiée et mutations ; `-m integration` ; suite courante ; déterminisme.
+- **Systèmes concernés** : `docs/CARTE_ATTRIBUTS_V2.md` (« Paires déclarées »), `tests/test_attribut_99_contre_11.py`.
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 13/12/2026, proposée par Fred (niveau 3) ;
+  - 13/12/2026, validée par le propriétaire : Q1 « Oui, comme Fred », Q2 « A : ticket d'outillage ».
