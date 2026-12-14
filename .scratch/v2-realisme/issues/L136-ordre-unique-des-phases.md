@@ -89,7 +89,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 6b0 | `L138d` (créé) | lignes rares de la table des paires prouvées par une scène dédiée (outillage, DEC-037) ; passé en tête au `L138b`, qu'il bloque (règle 2) |
 | 6 | `L134` | zone morte d'arrivée sur une cible mobile (contrat à écrire) |
 | 7 | `L139` (créé), découpé le 14/12/2026 en `L139a` puis `L139b` | audit 2 : porteur et passe, relecture de R6 (`L139a`) ; duels, tir, gardien (`L139b`) |
-| 8 | `L140` (créé) | rustines restantes R5, R9, R10 : diagnostic, puis retrait ou réécriture, une par une |
+| 8 | `L140` (créé), découpé le 14/12/2026 en `L140a`, `L140b` puis `L140c` | rustines restantes : R5 et exception du dernier défenseur (`L140a`), R9 (`L140b`), R10 (`L140c`) : diagnostic, puis retrait ou réécriture, une par une |
 | 9 | `L141` (créé) | **porte 0** : zéro rustine active (hors calibrations précoces, renvoyées à `L80`), tests de `L137` et `L138` verts, porte A rejouée, dettes relues |
 
 ### Phase 1 — Structure d'équipe et collectif (porte 1 : `L142`)
@@ -158,6 +158,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 23 | `L39` | centres : erreur continue et variété |
 | 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) |
 | 25 | `L16` | solde de la liste de transition, partie 1 (à découper au lancement) |
+| 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) |
 | 26 | `L144` (créé) | **porte 4** : attaque (remplace la porte B, `L122`) |
 
 ### Phase 5 — Match complet, puis calibration (porte 5 : `L124`, porte D)

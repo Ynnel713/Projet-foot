@@ -472,20 +472,6 @@ def _from_own_goal(team: str, x: float) -> float:
     return x if team == "home" else PITCH_LENGTH_M - x
 
 
-def carry_mode(holder: PlayerState, players: list[PlayerState], mode: str | None) -> str | None:
-    """Transition qui pèse ses conduites et ses gestes du duel (lot v2-realisme/L94) : celle de son équipe, sauf pour le
-    défenseur central dernier joueur de champ de son équipe dans sa moitié, qui les juge en conservation (poids
-    existants de `_TRANSITION_WEIGHTS`, perte plus chère, gain moins cher). Ses passes gardent la transition de
-    l'équipe. Aucune constante nouvelle."""
-    depth = _from_own_goal(holder.team, holder.position.x)
-    if holder.poste != "DC" or depth > PITCH_LENGTH_M / 2.0:
-        return mode
-    if any(p.team == holder.team and p.poste != "GK" and p.name != holder.name
-           and _from_own_goal(p.team, p.position.x) < depth for p in players):
-        return mode
-    return CONSERVATION
-
-
 def first_pressing_line(team: str, opponents: list[PlayerState]) -> float | None:
     """Hauteur de la première ligne de pressing adverse, en distance au but de `team` : le `FIRST_LINE_RANK`-ième
     adversaire de champ le plus proche de ce but (ticket 15b1). None s'il y a moins d'adversaires de champ."""
@@ -596,11 +582,10 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
         and DECISION.random() < adopt_plan_probability(holder) else None
 
     team = holder.team
-    carrying = carry_mode(holder, players, mode)  # dernier défenseur prudent balle au pied (lot L94)
-    options = dribble_options(holder, opponents, gene, carrying, projection=1.0)
+    options = dribble_options(holder, opponents, gene, mode, projection=1.0)
     if not one_touch:  # contournement d'un défenseur à portée (ticket v2-realisme/04g, lot L18)
-        options += take_on_options(holder, opponents, gene, carrying, seen_opponents, beaten)
-        options += hook_options(holder, opponents, gene, carrying, seen_opponents, beaten)  # crochet (04h, lot L19)
+        options += take_on_options(holder, opponents, gene, mode, seen_opponents, beaten)
+        options += hook_options(holder, opponents, gene, mode, seen_opponents, beaten)  # crochet (04h, lot L19)
     if holder_to_goal <= SHOOTING_RANGE_M:
         # qualité de l'occasion (ticket 28a) : chance de but, contres compris (même loi qu'à la résolution) ; depuis le
         # ticket v2-realisme/18k, un tir non marqué rend le ballon à l'adversaire (`shot_value`)
@@ -1038,7 +1023,7 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
         point = reached or holder.position + heading * DRIBBLE_STEP_M
         end = reached or holder.position
         gained = danger(end, holder.team)
-        value = (option_value(holder, mode, keep, gained, carry_loss_point(holder, point))
+        value = (option_value(holder, mode, keep, gained, holder.position)
                  - zone_penalty(holder, mode, keep, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
         options.append(Action("dribble", value, point=point))
     return options
@@ -1047,15 +1032,6 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
 def own_box(holder: PlayerState, point: Vec2) -> bool:
     """`point` est-il dans la surface que défend l'équipe du porteur ?"""
     return in_penalty_area("away" if holder.team == "home" else "home", point)
-
-
-def carry_loss_point(holder: PlayerState, point: Vec2) -> Vec2:
-    """Où se compte la perte d'une conduite vers `point` : là où il est ; pour le gardien dont le point atteint sort de
-    sa surface, devant son propre but, vide derrière lui (lot v2-realisme/L94, validé par le propriétaire le
-    08/12/2026). Borne : la surface, aucune constante nouvelle."""
-    if holder.poste == "GK" and not own_box(holder, point):
-        return Vec2(0.0 if holder.team == "home" else PITCH_LENGTH_M, PITCH_WIDTH_M / 2.0)
-    return holder.position
 
 
 def saturated(point: Vec2, team: str, opponents: list[PlayerState]) -> bool:
@@ -1222,12 +1198,11 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     share = anticipation_share(holder)
     # la valeur RÉELLE d'une conduite vue autrement reste celle de la vraie direction (il s'arrête où l'espace
     # s'arrête) ; une direction se reconnaît à son point réel, distinct d'une direction à l'autre
-    carrying = carry_mode(holder, players, mode)  # lot L94, comme `evaluate_options`
-    real_dribbles = dribble_options(holder, opponents, gene, carrying, 1.0)
+    real_dribbles = dribble_options(holder, opponents, gene, mode, 1.0)
     direction = {real.point: i for i, real in enumerate(real_dribbles)}
     seen_world = opponents if seen_opponents is None else seen_opponents
     seen_as = {} if share >= 1.0 and seen_opponents is None else {
-        real.point: seen for real, seen in zip(real_dribbles, dribble_options(holder, seen_world, gene, carrying, share))}
+        real.point: seen for real, seen in zip(real_dribbles, dribble_options(holder, seen_world, gene, mode, share))}
     if header and seen_as:  # amorti : conduites perçues pondérées comme les réelles (réserve A1 de l'expert, 15c1)
         cushioned = header_cushion(holder, players, mode, incoming)
         seen_as = {point: replace(seen, value=cushioned(seen.value)) for point, seen in seen_as.items()}

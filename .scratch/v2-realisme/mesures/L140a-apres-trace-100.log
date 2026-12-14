@@ -1,0 +1,26 @@
+100 matchs, 19 processus : environ 20 min
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\simulafoot\scripts\sonde_trace_sans_ballon.py", line 974, in <module>
+    main(sys.argv[1:])
+  File "C:\simulafoot\scripts\sonde_trace_sans_ballon.py", line 970, in main
+    _print(out)
+  File "C:\simulafoot\scripts\mesure_conduite_surface.py", line 419, in _print
+    _print(v, indent + "    ")
+  File "C:\simulafoot\scripts\mesure_conduite_surface.py", line 421, in _print
+    print(f"{indent}{k} : {v}")
+  File "C:\Users\olivi\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 25: character maps to <undefined>
+matchs : 100
+minutes-joueur sans ballon : 101767
+changements de rôle, par cause (part, par joueur et par minute) :
+    ballon : tenu : 30.3% (4.46/min)
+    ballon : passe : 24.9% (3.66/min)
+    attribution : suivi du pressing d'équipe, receveur (non) suivi par l'équipe, hors des 25 m : 11.3% (1.67/min)
+    ballon : libre : 4.2% (0.61/min)
+    attribution : marquage perdu : 2.9% (0.42/min)
+    attribution : marquage gagné : 2.8% (0.41/min)
+    situation perçue changée : 2.7% (0.40/min)
