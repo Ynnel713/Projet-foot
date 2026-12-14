@@ -135,3 +135,18 @@ Doubles comptages (R1 à R5 de la carte) : aucun établi. Composure lit trois ef
 Observations hors phase 0 (pour les lots d'attaque, phase 4) : les passes en profondeur gardées ne montent pas avec Passing (0,56 sous 50, 0,47 de 50 à 70, 0,52 au-delà) ; les passes d'anticipation gardées sont moins nombreuses à entente haute (0,43) qu'à entente basse (0,51). Effet de sélection probable (les bons passeurs tentent plus dur), non démontré : à lire au `L144` ou par le test du `L138`, pas ici.
 
 **Synthèse :** R6 est relue et **à garder** (P1) ; aucune rustine lourde dans la passe elle-même ; une contradiction (P2) et une rustine (P3) dans la décision du porteur ; deux constantes jamais confrontées au moteur (P4, P5) ; propositions P2 à P6 et P8 en tickets de la phase 0 sur décision du propriétaire, P7 renvoyée à la calibration.
+
+## Décisions du propriétaire du 14/12/2026 sur les propositions du `L139a`
+
+Réponses du propriétaire, citées telles quelles ; rappel du propriétaire : « ces 8 points ne sont pas des tickets. Pas de nouvelle ouverture tant que la phase 0 / porte 0 n'est pas tranchée. »
+
+| P | Décision (mots du propriétaire) | Où c'est inscrit |
+|---|---|---|
+| P1 | « GO — à inscrire comme garde de porte (revérif du risque de passe à chaque porte). Pas un ticket maintenant, une ligne de contrôle. » | `docs/agents/portes.md`, règle commune (garde du risque de passe) ; contrat de la porte 0 (`L141`) |
+| P2 | « NO GO direct — incohérence réelle (vitesse instantanée vs accélération progressive), mais diagnostic d'abord (systémique, L115). Ticket mesure seul. » | `L141`, Comments : inscrit, non ouvert (A2 de l'expert à reprendre : projection selon Anticipation, `DRIBBLE_MARGIN_S`) |
+| P3 | « GO — abandon de 45 passes/match sur seuil calibré pour un volume : c'est une rustine de volume. Correctif après diagnostic comportemental (redécider sur ce qu'il voit), pas de seuil nouveau sans attribut. » | `L141`, Comments : inscrit, non ouvert (A3 de l'expert : stabilité des redécisions) ; à confronter au critère (1) de la porte 0, « zéro rustine active » |
+| P4 | « GO — mesure seule à inscrire (jamais comparée au moteur). Pas de correctif avant chiffre. » | `L141`, Comments : inscrit, non ouvert |
+| P5 | « GO — à traiter : l'écart 16 % vs 49 % est un signal fort, probable divergence de définition. Diagnostic définition d'abord, mesure tête comprise. » | `L141`, Comments : inscrit, non ouvert |
+| P6 | « GO — rattacher au L140, pas de ticket séparé. » | `L140`, Comments |
+| P7 | « GO — renvoi à la calibration L80–L82, conformément à la règle L115. » | `L80`, note du 14/12/2026 |
+| P8 | « NO GO sur retrait — ne pas retirer « frappe de loin » sans savoir pourquoi elle est morte. Inscrire en dette « règle sans effet » ; décision à la calibration, pas maintenant. » | `docs/agents/portes.md`, tableau des dettes, ligne 14 ; `L80`, note du 14/12/2026 |
