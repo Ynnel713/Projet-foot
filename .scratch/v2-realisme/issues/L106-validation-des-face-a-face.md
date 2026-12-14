@@ -44,4 +44,4 @@ Confiance : moyenne. Temps machine à part : séries de 100 matchs avant/après.
 - [ ] Cas extrêmes listés avec minute et joueurs
 
 ## Comments
-
+- 14/12/2026, Décisions du propriétaire sur le `L139b` : **Q8** (« GO pour Q8 ») : Eccentricity gardée, le départ anticipé reste une tendance (K2 tenu : − 0,50 % puis − 0,25 % de chance de but entre 25 et 99) ; à mesurer à cette porte : les sorties inattendues (`whim`, `gardien.py`), non mesurées au `L139b`. **Q3** : la définition du face-à-face (`L147`) est tranchée avant cette porte ; One on Ones agit aujourd'hui sur 35 % des tirs.
