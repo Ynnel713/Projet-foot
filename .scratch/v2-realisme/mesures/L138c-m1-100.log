@@ -1,0 +1,49 @@
+﻿matchs : 100
+buts : 644
+replacement :
+  décisions : 23619472
+  pas urgents : 6520537 / 23619472 (27.6 %)
+  pas urgents, étiquette tenir : 2278694 / 10861757 (21.0 %)
+  pas urgents, étiquette se replacer : 4241843 / 12757715 (33.2 %)
+  départs au sprint : 235535
+  départs avec threat_s ≤ réaction (critère M1) : 71451 / 235535 (30.3 %)
+  départs menace dans la zone (35 m) : 70495 / 235535 (29.9 %)
+  départs étiquette tenir : 67529 / 235535 (28.7 %)
+  départs threat_s ≤ réaction et tenir : 37113 / 235535 (15.8 %)
+  écart à la place au départ (m), médiane : 6.93
+  écart, menace dans la zone, médiane : 4.0
+  marge > réaction (sprint inévitable dans la zone) : 137121 / 235535 (58.2 %)
+  par poste (critère / départs) :
+    DC : 17507 / 63204
+    MC : 8878 / 30684
+    LB : 7237 / 26704
+    RB : 6788 / 26499
+    BU : 8297 / 21579
+    AD : 6483 / 19460
+    AG : 6641 / 19068
+    MDC : 4638 / 15456
+    MOC : 4982 / 12881
+repli :
+  décisions : 2306867
+  pas urgents : 740811 / 2306867 (32.1 %)
+  pas urgents, étiquette tenir : 169708 / 694451 (24.4 %)
+  pas urgents, étiquette se replacer : 571103 / 1612416 (35.4 %)
+  départs au sprint : 32099
+  départs avec threat_s ≤ réaction (critère M1) : 5575 / 32099 (17.4 %)
+  départs menace dans la zone (35 m) : 5464 / 32099 (17.0 %)
+  départs étiquette tenir : 4855 / 32099 (15.1 %)
+  départs threat_s ≤ réaction et tenir : 1876 / 32099 (5.8 %)
+  écart à la place au départ (m), médiane : 12.84
+  écart, menace dans la zone, médiane : 7.26
+  marge > réaction (sprint inévitable dans la zone) : 19442 / 32099 (60.6 %)
+  par poste (critère / départs) :
+    BU : 2042 / 8050
+    MC : 733 / 4970
+    AG : 572 / 4649
+    AD : 580 / 4627
+    MOC : 362 / 2744
+    MDC : 398 / 2284
+    RB : 240 / 1794
+    LB : 239 / 1500
+    DC : 409 / 1481
+durée (min) : 16.6
