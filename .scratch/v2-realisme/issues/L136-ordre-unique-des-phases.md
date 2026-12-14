@@ -88,7 +88,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 6c | `L138c` (créé) | tenir sa place sans ballon : pas de sprint décidé (Q3 du `L138a`, correctif) ; règle 2 |
 | 6b0 | `L138d` (créé) | lignes rares de la table des paires prouvées par une scène dédiée (outillage, DEC-037) ; passé en tête au `L138b`, qu'il bloque (règle 2) |
 | 6 | `L134` | zone morte d'arrivée sur une cible mobile (contrat à écrire) |
-| 7 | `L139` (créé) | audit 2 : porteur, duels, passe, tir, gardien ; relecture de R6 |
+| 7 | `L139` (créé), découpé le 14/12/2026 en `L139a` puis `L139b` | audit 2 : porteur et passe, relecture de R6 (`L139a`) ; duels, tir, gardien (`L139b`) |
 | 8 | `L140` (créé) | rustines restantes R5, R9, R10 : diagnostic, puis retrait ou réécriture, une par une |
 | 9 | `L141` (créé) | **porte 0** : zéro rustine active (hors calibrations précoces, renvoyées à `L80`), tests de `L137` et `L138` verts, porte A rejouée, dettes relues |
 
