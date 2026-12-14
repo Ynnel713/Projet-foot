@@ -775,3 +775,42 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 13/12/2026, proposée par Fred (niveau 3) ;
   - 13/12/2026, validée par le propriétaire : Q1 « Oui, comme Fred », Q2 « A : ticket d'outillage ».
+
+### DEC-038 — `L138b` : témoin Teamwork inversé, lecture et sonde avant clôture
+
+- **Ticket** : `v2-realisme/L138b`
+- **Date** : 14/12/2026
+- **Question** : l'écart de vitesse de repli à 1,5 s (profil Teamwork 99 contre 11) passe de −0,024 à −0,278 m/s au lieu de baisser : arrêter le correctif ?
+- **Contexte** : déplacement de −0,254 conforme en signe et en asymétrie au retrait du contexte 0,7 WR + 0,3 TW ; écart « avant » déjà nul, la prémisse du contrat (écart positif dû à la couche) était fausse ; gardes d'équipe inchangées, porte A verte.
+- **Décision** : pas d'arrêt (témoin, critère d'arrêt du contrat limité au critère déclaré et aux gardes) ; sonde par famille d'actions et par niveau (M1, `.scratch/v2-realisme/mesures/L138b-sonde-teamwork.py`), avant (`main` `b6f578a`) / après ; résidu rapporté au propriétaire et versé à la porte `L141`, aucun réglage.
+- **Justification** : expliquer le témoin plutôt que le supposer.
+- **Alternatives** : accepter sans sonde (explication non établie) ; arrêter (aucun critère atteint) ; ajuster `line_lag` ou `_STAYS` (rustine, cible sur un témoin).
+- **Risques** : le résidu révèle un effet net de Teamwork contraire au réalisme, à traiter à `L141`.
+- **Garde-fous** : parts d'actions stables à ± 3 points ; au moins 80 % du déplacement porté par la famille repli ; résidu rattaché à une lecture connue de Teamwork.
+- **Critères d'arrêt** : l'un des trois non tenu : niveau 3, retour au propriétaire.
+- **Tests** : sonde M1, graines 0 à 99, PC ; témoin Work Rate « après ».
+- **Systèmes concernés** : `scripts/v2_indicators.py` (lecture seule), `v2engine/defense.py`, `v2engine/bloc.py` (lecture).
+- **Niveau** : 1 (Fred)
+- **Statut** : autorisée (N1)
+- **Historique** :
+  - 14/12/2026, proposée par Fred.
+
+### DEC-039 — `L138b` : ligne Decisions + Work Rate « se replier » devenue conditionnelle, preuve de la scène rare alignée sur l'échantillon
+
+- **Ticket** : `v2-realisme/L138b`
+- **Date** : 14/12/2026
+- **Question** : après le retrait de Teamwork de l'allure du repli, la ligne Decisions + Work Rate « se replier » n'est plus confirmable (courbes de Work Rate au même plancher 0,55 : à Work Rate 11, Decisions ne change plus l'allure) ; la scène du `L138d` échoue et le contrôle complet la dit inutilisée : retirer la ligne ou changer la preuve ?
+- **Contexte** : tableau 2×2 de la scène (Decisions, Work Rate) : (11,11) 0,55 ; (99,11) 0,55 ; (11,99) 1,0 ; (99,99) 0,70 ; interaction conditionnelle conforme à Q4 du `L138a` ; le chemin de l'échantillon (`unused_declarations`) compte déjà une interaction conditionnelle comme emploi de la ligne, la scène (`rare_scene_used`) exigeait une paire confirmée (What to build du `L138d`, choix pris sous la délégation du 13/12).
+- **Décision** : la scène rare emploie sa ligne si elle montre la paire confirmée ou conditionnelle sur la grandeur et l'action déclarées ; le cas négatif exige que chaque attribut neutralisé fasse disparaître la paire des deux ensembles ; modules de mutation de Work Rate ramenés à `defense` ; carte annotée ; fait dans le `L138b`.
+- **Justification** : une seule règle de preuve de vie pour une ligne déclarée, que le cas vienne d'une graine ou d'une scène ; détection des doubles comptages inchangée (paires confirmées seules) ; Q4 reste vérifiée.
+- **Alternatives** : retirer la ligne et la scène (Q4 non vérifiée, test ignoré) ; profil de base 55/55 pour la scène (deux règles de paire) ; arrêt sans proposition.
+- **Risques** : une ligne passe pour vivante alors qu'elle n'agit que dans un coin du profil ; une mutation partielle masquée si le cas négatif n'était pas durci.
+- **Garde-fous** : aucune constante ni courbe touchée ; acceptations provisoires sans scène ; mutation obligatoire sur chaque attribut, paire absente des deux ensembles.
+- **Critères d'arrêt** : scène qui ne montre pas la paire (confirmée ou conditionnelle) ; une mutation qui la laisse dans l'un des deux ensembles ; contrôle complet 0 à 31 non vert pour une autre raison ; test courant au-delà de 6 min en série ; dans chaque cas, retour au propriétaire.
+- **Tests** : `test_scene_rare_montre_sa_ligne_et_echoue_sous_mutation` ; `-m integration` (graines 0 à 31) ; suite courante au compte attendu, sans ignoré de plus.
+- **Systèmes concernés** : `tests/test_attribut_99_contre_11.py`, `docs/CARTE_ATTRIBUTS_V2.md` (« Paires déclarées »).
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 14/12/2026, proposée par Fred (option B étroite) ;
+  - 14/12/2026, validée par le propriétaire : « B, comme Fred ».

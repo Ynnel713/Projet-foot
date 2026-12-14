@@ -83,15 +83,9 @@ pytestmark = pytest.mark.xdist_group("attribut_99_contre_11")
 # Lecture hors des modules déclarés : (attribut, module.fonction) -> décision.
 ACCEPTED_READS: dict[tuple[str, str], str] = {}
 # Paires d'attributs sur une même grandeur : (frozenset({A, B}), grandeur) -> décision.
-_L138B = ("correctif v2-realisme/L138b : l'allure du repli pour le seul Work Rate (DEC-035, propriétaire, 13/12/2026 : "
-          "« Q0 oui, comme Fred »)")
 _L138C = ("correctif v2-realisme/L138c : sans ballon, pas de sprint décidé pour tenir sa place (propriétaire, 13/12/2026, Q3 "
           "du L138a : « Non pour tenir sa place sans ballon »)")
 ACCEPTED_PAIRS: dict[tuple[frozenset[str], str], str] = {
-    (frozenset({"Teamwork", "Work Rate"}), "think.allure@se replier"): _L138B,
-    (frozenset({"Teamwork", "Work Rate"}), "think.allure@repasser derrière le ballon"): _L138B,
-    (frozenset({"Anticipation", "Teamwork"}), "think.allure@se replier"): _L138B,
-    (frozenset({"Decisions", "Teamwork"}), "think.allure@se replier"): _L138B,
     (frozenset({"Anticipation", "Work Rate"}), "think.allure@tenir sa place"): _L138C,
 }
 # Modulateurs de R3 branchés : n'agissent que dans leur condition (Composure : la pression).
@@ -777,22 +771,25 @@ def _retreat_after_loss(midfielder_x: float, holder_x: float, holder_vx: float, 
 
 # (paire, grandeur) -> (scène, modules du mécanisme par attribut, pour la mutation). Ligne de la carte : Decisions +
 # Work Rate, allure de « se replier » (Q4 du `L138a`) : Decisions juge la menace (`decision.perception_error`, lu par
-# `defense.retreat_urgent`), Work Rate l'allure (`defense.retreat_intensity`, marge d'urgence ; contexte du repli tant
-# qu'il existe).
+# `defense.retreat_urgent`), Work Rate l'allure (`defense.retreat_intensity`, marge d'urgence). Depuis le `L138b`
+# (DEC-035), interaction conditionnelle : à Work Rate 11, l'allure est au plancher commun des deux courbes (0,55),
+# que Decisions décide le sprint ou non (DEC-039).
 RARE_SCENES = {
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
         (lambda: _retreat_after_loss(80.0, 55.0, -3.0, 1.0),
-         {"Decisions": ("decision",), "Work Rate": ("defense", "contextes")}),
+         {"Decisions": ("decision",), "Work Rate": ("defense",)}),
 }
 
 
 @lru_cache(maxsize=None)
 def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
-    """La scène dédiée de la ligne `key` montre-t-elle la paire sur sa grandeur (paire confirmée, DEC-034) ?"""
+    """La scène dédiée de la ligne `key` montre-t-elle la paire sur sa grandeur ? Même preuve que l'échantillon
+    (`unused_declarations`, DEC-039) : paire confirmée (DEC-034) ou interaction conditionnelle. Sous mutation, la paire
+    doit donc disparaître des deux ensembles."""
     build, _ = RARE_SCENES[key]
     frozen = (build(),)
-    kept, _ = confirmed(double_counts(effects(sorted(key[0]), frozen)), frozen)
-    return key in used_declarations(kept, think_quantity)
+    kept, conditional = confirmed(double_counts(effects(sorted(key[0]), frozen)), frozen)
+    return key in used_declarations(kept, think_quantity) | used_declarations(conditional, think_quantity)
 
 
 def _neutralized(monkeypatch, attribute: str, modules: tuple[str, ...]) -> None:
@@ -834,7 +831,7 @@ def test_scene_rare_montre_sa_ligne_et_echoue_sous_mutation(key, monkeypatch):
     for attribute in sorted(key[0]):
         with monkeypatch.context() as patched:
             _neutralized(patched, attribute, mechanisms[attribute])
-            assert not rare_scene_used.__wrapped__(key), f"{attribute} neutralisé : la scène montre encore la paire"
+            assert not rare_scene_used.__wrapped__(key), f"{attribute} neutralisé : la scène montre encore la paire (confirmée ou conditionnelle)"
 
 
 @pytest.mark.integration
@@ -894,11 +891,13 @@ def test_ancienne_loi_du_L126_detectee(monkeypatch):
 
 def test_paire_d_un_contexte_exemptee_et_lecture_directe_signalee():
     low = Outcome("r", "a", (1, 1, 1), False)
-    found = {(0, "J", "Work Rate"): {"low": low, "high": replace(low, values=(1, 2, 1))},
-             (0, "J", "Teamwork"): {"low": low, "high": replace(low, values=(1, 3, 1))}}
-    assert not double_counts(found)  # même contexte (repli après la perte), lus seulement par lui
-    found[(0, "J", "Teamwork")]["high"] = replace(low, values=(1, 3, 1), direct_reads=True)
-    assert frozenset({"Work Rate", "Teamwork"}) in double_counts(found)
+    # même contexte (porteur tête haute), lus seulement par lui ; l'ancien exemple, « repli après la perte » (Work Rate
+    # et Teamwork), est retiré au ticket v2-realisme/L138b
+    found = {(0, "J", "Dribbling"): {"low": low, "high": replace(low, values=(1, 2, 1))},
+             (0, "J", "Technique"): {"low": low, "high": replace(low, values=(1, 3, 1))}}
+    assert not double_counts(found)
+    found[(0, "J", "Technique")]["high"] = replace(low, values=(1, 3, 1), direct_reads=True)
+    assert frozenset({"Dribbling", "Technique"}) in double_counts(found)
 
 
 def test_lecture_hors_module_declare_detectee():

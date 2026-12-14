@@ -77,7 +77,7 @@ def test_player_ahead_of_the_ball_retreats_at_his_work_rate_intensity() -> None:
         assert intention.role == REPLI and intention.action == "se replier"
         assert intention.target.x < ahead.position.x  # il revient vers son but
         intensities[note] = intention.intensity
-        # contexte « repli après la perte » depuis le ticket v2-attributs-contextes/03 (Work Rate 0,7, Teamwork 0,3) ;
+        # allure du repli selon Work Rate seul (contexte retiré au ticket v2-realisme/L138b) ;
         # porteur arrêté à 60 m de son but : il a le temps, course de retour sans sprint (ticket v2-realisme/L108b)
         assert intention.intensity == retreat_intensity(ahead, urgent=False)
     assert intensities[99] > intensities[11]

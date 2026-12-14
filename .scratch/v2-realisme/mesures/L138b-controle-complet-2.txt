@@ -1,0 +1,22 @@
+﻿bringing up nodes...
+bringing up nodes...
+
+.F                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_integration_paires_et_acceptations_servent_encore ____________
+[gw0] win32 -- Python 3.12.10 C:\simulafoot\.venv\Scripts\python.exe
+
+    @pytest.mark.integration
+    def test_integration_paires_et_acceptations_servent_encore():
+        """Une acceptation provisoire qu'aucun cas des 32 graines n'emploie fait échouer ; une ligne de la table aussi, sauf
+        si sa scène dédiée la montre (ligne rare, DEC-037)."""
+        unused = unused_declarations(INTEGRATION_SEEDS)
+>       assert not unused, "Paires déclarées qui ne servent plus :\n" + "\n".join(unused)
+E       AssertionError: Paires déclarées qui ne servent plus :
+E         | Decisions + Work Rate | `think.allure` | `se replier` (`defense.retreat_urgent`, defense.py:338 ; `defense.retreat_intensity`, defense.py:284) | idem, allure du repli | `L108b` | propriétaire, 13/12/2026 (Q4 du `L138a`) |
+E       assert not ['| Decisions + Work Rate | `think.allure` | `se replier` (`defense.retreat_urgent`, defense.py:338 ; `defense.retreat_intensity`, defense.py:284) | idem, allure du repli | `L108b` | propriétaire, 13/12/2026 (Q4 du `L138a`) |']
+
+tests\test_attribut_99_contre_11.py:839: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_attribut_99_contre_11.py::test_integration_paires_et_acceptations_servent_encore@attribut_99_contre_11
+1 failed, 1 passed in 1122.27s (0:18:42)

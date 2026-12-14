@@ -551,8 +551,8 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == REPLACEMENT and situation == TRANSITION_DEFENSIVE and bloc is not None \
             and forward * (player.position.x - ball.position.x) > -behind_m:
         # Repli (ticket v2-collectif/10) : devant le ballon à la perte, il rejoint sa place dans le bloc sans attendre
-        # l'écart toléré (Teamwork), à l'intensité du contexte « repli après la perte » (Work Rate et Teamwork, courbe
-        # du presseur ; ticket v2-attributs-contextes/03).
+        # l'écart toléré (Teamwork), à l'allure de son Work Rate (courbe du presseur ; Teamwork retiré de l'allure au
+        # ticket v2-realisme/L138b, DEC-035).
         place = bloc.target(player, ball.position, situation, minute * 60.0)
         if behind_m:  # perte dans son camp (ticket v2-realisme/10m3) : il repasse au moins 3 m derrière le ballon
             x = forward * min(forward * place.x, forward * ball.position.x - behind_m)

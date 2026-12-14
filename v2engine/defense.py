@@ -66,7 +66,7 @@ Contre-pressing (ticket v2-collectif/10, constantes validées par le propriétai
 (ni ballon pris par le gardien, ni coup franc de hors-jeu, ni engagement) déclenche le pressing d'équipe ci-dessus
 pour l'équipe qui a perdu, pendant `TRIGGER_S` = 5 s. Ne suivent que les joueurs à `FOLLOW_M` = 15 m ou moins du
 ballon (Teamwork, même tirage), sauf les `REST_DEFENDERS` = 2 joueurs de champ les plus reculés, qui protègent
-l'axe. Les autres se replient (`cerveau`, intensité du contexte « repli après la perte », `retreat_intensity`).
+l'axe. Les autres se replient (`cerveau`, intensité selon Work Rate, `retreat_intensity`).
 
 Presseur selon la zone (ticket v2-realisme/10a, constantes validées par le propriétaire le 18/11/2026 ; chiffres réels
 non trouvés, ordres de grandeur calés sur le bloc sans ballon de 32 x 40 m) : la zone de responsabilité d'un joueur est
@@ -134,7 +134,6 @@ from typing import TYPE_CHECKING
 from v2engine.anticipation import reaction_delay_s, receiving_point
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
-from v2engine.contextes import REPLI_APRES_LA_PERTE, contextual_rating
 from v2engine.ball_state import BallState
 from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
 from v2engine.flux import DEFENSE
@@ -166,12 +165,12 @@ _REPLACE_INTENSITY = (0.55, 0.10, 0.45, 0.65)  # Work Rate, sans ballon
 _HOLD_INTENSITY = (0.40, 0.08, 0.32, 0.48)  # Work Rate, en possession
 # Selon l'urgence (ticket v2-realisme/L108b, constantes écrites au ticket avant le code, direction validée par le
 # propriétaire le 09/12/2026) : urgence décidée par chaque joueur, course contre la menace (`retreat_urgent`, ci-dessous).
-# Hors urgence, le repli devient une course de retour (même contexte « repli après la perte », 0,55 à 0,70 ;
+# Hors urgence, le repli devient une course de retour (Work Rate, 0,55 à 0,70 ;
 # 0,625 à la note moyenne) et le replacement sans ballon un trot rapide (Work Rate, 0,37 à 0,53 ; 0,45 à la note
 # moyenne, ≈ 13,8 km/h pour un joueur moyen, sous les 14,4 km/h de la haute intensité de Bradley 2009). Repère réel :
 # course à haute intensité 1 834 à 3 138 m par match selon le poste (Bradley 2009, résumé), le moteur en faisait 1,2 à
 # 2,9 fois plus. Le plancher du marquage et de la couverture reste `_REPLACE_INTENSITY`.
-_RETURN_INTENSITY = (0.625, 0.075, 0.55, 0.70)  # contexte « repli après la perte », ballon dans la moitié adverse
+_RETURN_INTENSITY = (0.625, 0.075, 0.55, 0.70)  # repli hors urgence (Work Rate), ballon dans la moitié adverse
 _REPLACE_CALM_INTENSITY = (0.45, 0.08, 0.37, 0.53)  # Work Rate, sans ballon, hors urgence
 # Course contre la menace (ticket v2-realisme/L108b, réserve A2 refusée puis modèle et constantes validés par le
 # propriétaire le 09/12/2026 ; la ligne médiane ne déclenche plus rien). Chaque défenseur sans ballon compare le temps de
@@ -283,11 +282,12 @@ def press_intensity(player: PlayerState) -> float:
 
 
 def retreat_intensity(player: PlayerState, urgent: bool = True) -> float:
-    """Part de sa vitesse max pour se replier après la perte (ticket v2-collectif/10) : courbe du presseur, appliquée
-    depuis le ticket v2-attributs-contextes/03 au contexte « repli après la perte » (Work Rate 0,7, Teamwork 0,3)
-    au lieu de Work Rate seul. Hors urgence (`urgent` faux : il a le temps, course contre la menace `retreat_urgent`, ticket v2-realisme/L108b),
-    course de retour sur le même contexte."""
-    return _curve(contextual_rating(player, REPLI_APRES_LA_PERTE), _PRESS_INTENSITY if urgent else _RETURN_INTENSITY)
+    """Part de sa vitesse max pour se replier après la perte (ticket v2-collectif/10) : courbe du presseur, selon Work
+    Rate seul. Hors urgence (`urgent` faux : il a le temps, course contre la menace `retreat_urgent`, ticket
+    v2-realisme/L108b), course de retour, Work Rate seul aussi. Teamwork n'y est plus (ticket v2-realisme/L138b,
+    DEC-035) : il agissait déjà sur le repli par le retard de sa ligne (`bloc.line_lag_s`), deux effets « revenir plus
+    tôt » pour un même attribut ; le contexte « repli après la perte » du ticket v2-attributs-contextes/03 est retiré."""
+    return _curve(effective_rating(player, "Work Rate"), _PRESS_INTENSITY if urgent else _RETURN_INTENSITY)
 
 
 def replacement_intensity(player: PlayerState, in_possession: bool, urgent: bool = True) -> float:

@@ -66,12 +66,9 @@ LECTURE_DU_PRESSING = Contexte("lecture du pressing", PERCEPTION,
                                (("Vision", 0.5), ("Anticipation", 0.3), ("Decisions", 0.2)), "v2-collectif/15b1",
                                "decision.reads_third_man_probability")
 
-# Repli après la perte (ticket v2-attributs-contextes/03, réduit le 17/11/2026) : devant le ballon à la perte, le
-# joueur revient dans le bloc d'autant plus vite qu'il a l'envie de l'effort (Work Rate) et la discipline de reprendre
-# sa place (Teamwork) (`defense.retreat_intensity`, courbe du presseur inchangée). Poids validés le 17/11/2026 ;
-# source : non trouvé.
-REPLI_APRES_LA_PERTE = Contexte("repli après la perte", DECISION, (("Work Rate", 0.7), ("Teamwork", 0.3)),
-                                "v2-attributs-contextes/03", "defense.retreat_intensity")
+# Repli après la perte (ticket v2-attributs-contextes/03) : contexte retiré au ticket v2-realisme/L138b (DEC-035,
+# propriétaire, 13/12/2026) ; l'allure du repli suit Work Rate seul (`defense.retreat_intensity`), Teamwork y agissait
+# déjà par le retard de sa ligne (double comptage).
 
 # Choix défensif (ticket v2-attributs-contextes/04a, réduit le 17/11/2026) : le défenseur au contact choisit quand
 # tacler ; le discernement du ticket v2-realisme/11h (renoncer au tacle par derrière ou de côté hors urgence) et le
@@ -141,7 +138,7 @@ LIRE_L_INTENTION = Contexte("lire l'intention du passeur", PERCEPTION,
 
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
-                                                  REPLI_APRES_LA_PERTE, CHOIX_DEFENSIF, LIRE_LE_GESTE,
+                                                  CHOIX_DEFENSIF, LIRE_LE_GESTE,
                                                   GOUT_DU_RISQUE, COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE,
                                                   GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, TIMING_DE_LA_PROFONDEUR,
                                                   LIRE_L_INTENTION)})
