@@ -1,0 +1,21 @@
+﻿arrêts relevés 755 (avec xG après frappe : 755) ; tirs relevés 3914
+
+K1 : Spearman(chance du 28a, xG après frappe) sur les arrêts = 0.484 -> manqué (seuil 0,5)
+  issue par tiers de chance du 28a (lue par l'issue) :
+    [0.010 ; 0.049] n=251 capté 62.2% repoussé 21.5% claqué 16.3%
+    [0.049 ; 0.088] n=252 capté 61.5% repoussé 23.0% claqué 15.5%
+    [0.088 ; 0.900] n=252 capté 50.8% repoussé 33.7% claqué 15.5%
+  issue par tiers de xG après frappe :
+    [0.000 ; 0.000] n=251 capté 65.3% repoussé 22.7% claqué 12.0%
+    [0.000 ; 0.013] n=252 capté 56.0% repoussé 27.8% claqué 16.3%
+    [0.014 ; 0.895] n=252 capté 53.2% repoussé 27.8% claqué 19.0%
+  moyennes : chance du 28a 0.100 ; xG après frappe 0.060
+
+K2 : Eccentricity 99 contre 25, chance de but rapportée à la référence 40, 3914 tirs (2167 où elle change quelque chose)
+  moyenne des écarts relatifs par tir = -0.25% ; écart relatif des sommes = -1.19% -> tenu (seuil 2 %)
+  chance moyenne : 25 -> 0.1630 ; 40 -> 0.1626 ; 99 -> 0.1611
+  sur les seuls tirs concernés : 25 -> 0.1706 ; 99 -> 0.1671
+
+T1 : tirs jugés en face-à-face : 1354 sur 3799 tirs jugés (35.6%)
+  chance de but moyenne sur ces tirs : One on Ones 25 -> 0.2870 ; 90 -> 0.1928 (écart relatif -32.8%)
+  distance au but de ces tirs : médiane 15.9 m ; quartiles 12.8 / 18.8 m
