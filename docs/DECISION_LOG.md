@@ -775,3 +775,24 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 13/12/2026, proposée par Fred (niveau 3) ;
   - 13/12/2026, validée par le propriétaire : Q1 « Oui, comme Fred », Q2 « A : ticket d'outillage ».
+
+### DEC-040 — `L138c` : « tenir sa place » déclarée comme étiquette de « se replacer », pas de correctif moteur
+
+- **Ticket** : `v2-realisme/L138c` (phase 0, avant le `L141`)
+- **Date** : 14/12/2026
+- **Question** : comment réaliser « pas de sprint décidé pour tenir sa place » (Q3 du `L138a`, propriétaire, 13/12/2026) alors que « tenir sa place » n'est qu'une étiquette (`bloc.holds_place`, écart à la place sous la tolérance de Teamwork, 2 à 9 m) posée sur la même loi de retour que « se replacer » ?
+- **Contexte** : appliqué à la lettre (urgence coupée quand `holds_place`), Teamwork déciderait du droit de sprinter, avec un saut au seuil : nouvelle lecture d'allure par Teamwork, contraire à DEC-001 (`L128`). Fred (niveau 3) : option A rejetée ; hypothèse de cause (menace déjà dans la zone de danger, `threat_time_s` nul, marge de Work Rate supérieure au délai de réaction : sprint dès 1 m d'écart) soumise au diagnostic M1, critère fixé avant la série : confirmée si au moins 50 % des départs au sprint du replacement ont lieu avec `threat_s` ≤ délai de réaction. Mesure (PC, graines 0 à 99, sonde `.scratch/v2-realisme/mesures/L138c-sonde-m1.py`, moteur inchangé) : 30,3 % (71 451 / 235 535) ; non confirmée. Règle posée avant la mesure : requalifier en correction d'étiquette.
+- **Décision** : option C. Les paires Anticipation + Work Rate et Decisions + Work Rate sur `think.allure` déclarent aussi l'action `tenir sa place` (même fonction `defense.retreat_urgent` et `defense.replacement_intensity`) ; l'acceptation provisoire `_L138C` du test « attribut 99 contre 11 » est retirée ; aucun code moteur ; la Q3 du `L138a` est remplacée par cette décision.
+- **Justification** : « tenir » et « se replacer » sont une seule loi de retour (`L119`, `L128`) ; seule l'étiquette suit Teamwork ; corriger le moteur sur l'étiquette réintroduirait Teamwork dans l'allure ; la cause supposée d'un sprint propre à la tenue n'est pas majoritaire.
+- **Alternatives** : (A) urgence coupée sous la tolérance de Teamwork (contraire à DEC-001) ; (B) distance fixe sans attribut (nulle à 1 m, rustine au-delà) ; (D) urgence réservée à une place qui s'éloigne (couche nouvelle sans cause mesurée) ; correctif « pas de nouveau départ au sprint quand la menace est dans la zone » (cause non confirmée par M1).
+- **Risques** : le sprint pour 2 à 4 m quand la menace est déjà dans la zone reste à l'écran (départ médian à 4,0 m de la place dans ce cas, 40 % à 3 m ou moins) ; nombreux départs au sprint en replacement (environ 118 par joueur et par match, 27,6 % des pas de replacement jugés urgents), observés pendant M1, non diagnostiqués.
+- **Garde-fous** : aucune lecture d'attribut ni constante nouvelle ; la table des paires reste par mécanisme (DEC-034) ; le test « attribut 99 contre 11 » et son contrôle complet restent verts sans l'acceptation.
+- **Critères d'arrêt** : test courant et contrôle complet (graines 0 à 31) verts après ces seules modifications ; sinon retour au propriétaire.
+- **Tests** : `tests/test_attribut_99_contre_11.py` (courant et `-m integration`) ; suite complète.
+- **Systèmes concernés** : `docs/CARTE_ATTRIBUTS_V2.md` (« Paires déclarées »), `tests/test_attribut_99_contre_11.py`.
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
+  - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
+- **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
