@@ -15,3 +15,4 @@
 Trois diagnostics 2 h ; correctifs et tests 2 h ; lecture et rapport 1 h ; clôture 1 h 20. **Total 6 h 20**, confiance faible : **à découper au lancement** (un ticket par rustine, `L140a` à `L140c`). Temps machine : trois paires de séries de 100 matchs (environ 1 h), porte A.
 
 ## Comments
+- 14/12/2026, P6 du `L139a` (décision du propriétaire : « GO — rattacher au L140, pas de ticket séparé ») : l'exception du dernier défenseur `carry_mode` (`L94` : le défenseur central, dernier joueur de champ dans sa moitié, juge ses conduites en conservation) est rattachée ici, avec l'autre règle du même lot (exception par poste, R5 de la carte). À diagnostiquer comme les rustines R5, R9 et R10.
