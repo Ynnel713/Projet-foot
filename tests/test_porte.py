@@ -97,6 +97,24 @@ def test_gate_a_contract_matches_portes_md() -> None:
     assert all(ligne.ref == "banc-ref" for ligne in tested if ", AG " in ligne.nom or ", DC " in ligne.nom)
 
 
+def test_gate_0_contract_matches_portes_md() -> None:
+    """Porte 0 (ticket v2-realisme/L141, DEC-054) : 25 tests comme la porte A ; ligne 13 contre le L140b ; course rapide
+    AD, AG, MOC, MC, MDC, LB contre le L140c ; BU, DC, RB contre la référence par défaut ; L117 en information."""
+    lignes = porte.PORTES["0"]
+    tested = [ligne for ligne in lignes if not ligne.info]
+    assert len(tested) == 25
+    assert next(ligne for ligne in tested if ligne.nom.startswith("13.")).ref == "banc-l140b"
+    for p in ("AD", "AG", "MOC", "MC", "MDC", "LB"):
+        assert next(ligne for ligne in tested if f", {p} " in ligne.nom).ref == "banc-l140c"
+        assert any(ligne.info and ligne.ref == "banc-ref" and f", {p}," in ligne.nom for ligne in lignes)
+    for p in ("BU", "DC", "RB"):
+        assert next(ligne for ligne in tested if f", {p} " in ligne.nom).ref == "banc-ref"
+    assert all(ligne.ref != "banc-l117" for ligne in tested)
+    assert {ligne.ref for ligne in lignes if ligne.info and "L117" in ligne.nom} == {"banc-l117"}
+    assert [ligne.nom for ligne in tested if ligne.nom[:2] in ("1.", "5.", "6.")] == \
+        [ligne.nom for ligne in porte.PORTES["A"] if ligne.nom[:2] in ("1.", "5.", "6.")]
+
+
 def test_main_runs_on_files_and_reports_missing_records(tmp_path, capsys) -> None:
     lignes = (Ligne("a", "banc-ref", "banc-cand", "k", DEUX),)
     porte.PORTES["test"] = lignes

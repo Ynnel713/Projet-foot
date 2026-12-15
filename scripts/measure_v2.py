@@ -66,7 +66,7 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     A/B du ticket v2-realisme/08f, seul interrupteur du banc qui change le jeu)."""
     real = {name: getattr(match, name) for name in ("pass_velocity", "pass_launch", "resolve_tackle", "choose_action", "dribble_lost",
                                                      "long_touch_velocity", "_touch_intercepted", "attempt_control", "_play_restart",
-                                                     "lane_closed_during_turn", "contact_share", "_unsettle",
+                                                     "contact_share", "_unsettle",
                                                      "resolve_shoulder_duel", "tackle_attempt_factor",
                                                      "should_attempt_tackle")}
     restarting = {"on": False}  # remise en jeu en cours : sa passe n'entre pas dans la calibration (ticket v2-realisme/18g)
@@ -88,12 +88,6 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     def pass_launch(passer, target, *args, **kwargs):
         _on_pass(passer, target, args, kwargs)
         return real["pass_launch"](passer, target, *args, **kwargs)
-
-    def lane_closed_during_turn(*args, **kwargs):  # passe abandonnée après la rotation (ticket 07e, réserve A1)
-        closed = real["lane_closed_during_turn"](*args, **kwargs)
-        collector.count["rotation : passes abandonnées, ligne fermée"] += closed
-        collector.count["rotation : passes jugées après la rotation"] += 1
-        return closed
 
     def play_restart(*args, **kwargs):
         restarting["on"] = True
@@ -245,7 +239,6 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     match.resolve_tackle, match.choose_action, match.dribble_lost = resolve_tackle, choose_action, dribble_lost
     match.long_touch_velocity, match._touch_intercepted = long_touch_velocity, touch_intercepted
     match.attempt_control, match._play_restart = attempt_control, play_restart
-    match.lane_closed_during_turn = lane_closed_during_turn  # ticket v2-realisme/07e
     match.contact_share, match._unsettle = contact_share, unsettle  # ticket v2-realisme/11e
     match.resolve_shoulder_duel = resolve_shoulder_duel
     match.tackle_attempt_factor = tackle_attempt_factor  # ticket v2-realisme/11h
@@ -1004,9 +997,6 @@ def report(c: Collector, detail: bool = False) -> dict:
     contact_report(k, n, out)  # ticket v2-realisme/11e
     free_ball_report(k, n, out)  # ticket v2-realisme/11k
     engagement_report(c, out)  # ticket v2-realisme/28a
-    out["rotation : passes abandonnées, ligne fermée, par match"] = k["rotation : passes abandonnées, ligne fermée"] / n
-    out["rotation : passes abandonnées, ligne fermée (part des passes jugées après la rotation)"] = (
-        k["rotation : passes abandonnées, ligne fermée"] / max(1, k["rotation : passes jugées après la rotation"]))
     decided = max(1, k["vision : décisions"])  # champ de vision du porteur (ticket v2-realisme/08a)
     out["vision : adversaires non vus par le porteur à la décision (moyenne)"] = k["vision : adversaires non vus (somme)"] / decided
     out["vision : adversaires non vus à 5 m au plus (moyenne)"] = k["vision : adversaires non vus à 5 m (somme)"] / decided

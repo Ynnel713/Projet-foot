@@ -92,6 +92,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 8 | `L140` (créé), découpé le 14/12/2026 en `L140a`, `L140b` puis `L140c` | rustines restantes : R5 et exception du dernier défenseur (`L140a`), R9 (`L140b`), R10 (`L140c`) : diagnostic, puis retrait ou réécriture, une par une |
 | 8a | `L145`, `L146`, `L147` (créés le 14/12/2026) | diagnostics du `L139b` : ballon pris au contact, faute au tacle, définition du face-à-face (règle 2) |
 | 8b | `L151`, `L153` (créés le 15/12/2026) | correctifs décidés par le propriétaire : le tacle seul prend le ballon au contact (DEC-045) ; face-à-face à ligne libre et pression nulle (DEC-047) ; règle 2 |
+| 8c | `L156` (créé le 15/12/2026) | retrait de la rustine P3 (`LANE_CLOSED_DROP`) : le porteur redécide une fois sur ce qu'il voit après sa rotation (Q-L141a, DEC-054) ; règle 2 |
 | 9 | `L141` (créé) | **porte 0** : zéro rustine active (hors calibrations précoces, renvoyées à `L80`), tests de `L137` et `L138` verts, porte A rejouée, dettes relues |
 
 ### Phase 1 — Structure d'équipe et collectif (porte 1 : `L142`)
@@ -165,6 +166,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) |
 | 25 | `L16` | solde de la liste de transition, partie 1 (à découper au lancement) |
 | 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) |
+| 25c | `L157` (créé le 15/12/2026) | redécision après la rotation sur ce qu'il voit, clés de jugement continues (repli (B) du `L156`, DEC-056 et DEC-057 ; règle 2) |
 | 26 | `L144` (créé) | **porte 4** : attaque (remplace la porte B, `L122`) |
 
 ### Phase 5 — Match complet, puis calibration (porte 5 : `L124`, porte D)
@@ -225,3 +227,5 @@ Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Syn
 - 13/12/2026, Claude : `L138c` ajouté à la phase 0 (réponse du propriétaire à Q3 du `L138a`).
 - 13/12/2026, Claude : `L138d` ajouté à la phase 0 avant le `L138b` (règle 2 : créé en cours de route, il bloque le ticket en cours), décision du propriétaire (Q2 du `L138b` : « A : ticket d'outillage », DEC-037).
 - 15/12/2026, Claude : `L154` ajouté à la phase 0, avant le `L141` (diagnostic né du `L151`, mesure M1 non tenue), décision du propriétaire du 15/12/2026 sur Q-L151b : « Clore, diagnostic en phase 0 (Recommandé) ».
+- 15/12/2026, Claude : `L156` ajouté à la phase 0, avant le `L141` (règle 2 : retrait de la rustine P3, exigé par le critère (1) du contrat de la porte 0), décision du propriétaire « Ok avec Fred » (Q-L141a, DEC-054).
+- 15/12/2026 (session du `L156`) : `L157` ajouté en fin de phase 4, avant `L144` (règle 2) : repli (B) du `L156` (DEC-056, « B ») et lecture de ses témoins (DEC-057, « Oui j'accepte »).

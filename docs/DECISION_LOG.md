@@ -1044,3 +1044,66 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : autorisée (N1), appliquée
 - **Historique** :
   - 15/12/2026, proposée par Fred ; appliquée ; C2 précisé avant la série (pas où le ballon est hors de portée du porteur).
+
+### DEC-054 — `L141` : rustines restantes au critère (1) et références de la porte 0 rejouée (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L141 (porte 0, mesure seule)
+- **Question** : comment le critère « zéro rustine active » traite-t-il `LANE_CLOSED_DROP` (P3), `ABANDON_LEAD_S` et `save_shares` (Q4), et quelles références prendre pour la porte A rejouée ?
+- **Contexte** : R1, R2, R5, R9 et R10 retirées ; P3 qualifiée de « rustine de volume » (propriétaire, 14/12/2026) ; `ABANDON_LEAD_S` renvoyée à la porte 3 (Q6 du `L139b`) ; Q4 inscrite, non ouverte ; dettes acceptées pendant la phase : ligne 13 (`L140b`) et ligne 15 sur six postes (`L140c`, dette 17).
+- **Décision** : P3 retirée par un ticket de fin de phase 0 (`L156` : une seule redécision à la fin de la rotation, sans seuil ; repli : retrait seul et cause en phase 4), dont la porte 0 dépend ; `ABANDON_LEAD_S` seule exception écrite au critère (1), reprise en phase 3 ; Q4 dette de modèle, pas une rustine (dette n° 19, porte 3) ; références : `b0d3924` par défaut, ligne 13 contre `L140b-apres-100`, ligne 15 (AD, AG, MOC, MC, LB, MDC) contre `L140c-apres-100`, exception MC et MDC du `L117` en information ; dette n° 18 (ballons libres, `L140b`) ajoutée au tableau.
+- **Justification** : « une rustine existante se retire » (`CLAUDE.md`) et précédents `L140a` à `L140c` ; une dette acceptée se compare à la base d'après son ticket (règle commune des portes) ; Q4 n'agit pas là où le défaut se voit.
+- **Alternatives** : garder P3 jusqu'à la phase 4 (porte 0 avec une rustine connue) ; nouvelle série de référence sur `b0d3924` (inutile si le contrôle des graines 0 à 4 est identique).
+- **Risques** : redécision instable (réserve A3 du `L139a`) ; lignes rouges de la porte A dues au retrait de P3 ; crochet du banc qui changerait le déroulé d'un match.
+- **Critères d'arrêt** : redécisions au plus 1 par passe tournée ; porte A dans sa bande ; garde K1 tenue ; contrôle des graines 0 à 4 identique à `L133-apres-100`, sinon référence rejouée.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, validée par le propriétaire : « Ok avec Fred ».
+
+### DEC-055 — `L156` : redécision à la fin de la rotation avec l'erreur de jugement de la décision (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L156 (phase 0, systémique)
+- **Question** : comment faire redécider le porteur à la fin de sa rotation sur ce qu'il voit, sans que le tirage neuf de l'erreur de jugement décide à sa place, et sans seuil nouveau ?
+- **Contexte** : décision du propriétaire du 14/12/2026 (P3 du `L139a`) ; DEC-054. Diagnostic du `L156` (PC, 100 matchs) : la redécision ordinaire change d'avis dans 75 % des cas sans baisse de la chance, et remplacerait environ 410 passes par match contre 44.
+- **Décision** : à la décision qui crée la rotation, l'erreur de jugement est gardée par option, en écarts-types (comme `felt`) ; à la fin de la rotation d'une passe au sol, une seule `choose_action` relit ces tirages (option nouvelle : tirage neuf ; erreur multipliée par le `sigma` du moment) ; durée de vie : la rotation ; `lane_closed_during_turn` et `LANE_CLOSED_DROP` retirés ; `OPEN_LANE_PROBABILITY` gardée (validée au v2-collectif/06, lue ailleurs).
+- **Justification** : seul ce qui a changé sous les yeux du joueur déplace son choix ; même logique que `felt` (ticket 33) ; aucune constante ; Decisions et Composure lus une fois (`perception_error`).
+- **Alternatives** : (C) redécision avec tirage neuf, artificielle selon le diagnostic ; (B) retrait seul, gardé comme repli ; persistance sur toute la possession, plus large que la cause.
+- **Risques** : choix trop figé (passes dans des lignes fermées) ou bruit résiduel des options nouvelles.
+- **Critères d'arrêt** : au plus une redécision par passe tournée (test) ; même choix à scène figée ; changements d'avis sans baisse de la chance ≤ 20 % ; taux croissant avec la baisse et ≥ 50 % pour 0,3 et plus ; porte A dans sa bande ; K1 ; témoins buts, tirs, face-à-face. Un point manqué : arrêt et retour au propriétaire, repli (B).
+- **Niveau** : 2 (Fred), confiance moyenne ; soumis avant application (DEC-020)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 2).
+  - 15/12/2026, validée par le propriétaire : « GO — option (A) de Fred et critères validés. »
+  - 15/12/2026, critère 5 manqué (tirs par équipe + 10,9 %) : option (A) retirée, repli (B) (DEC-056).
+
+### DEC-056 — `L156` : repli (B) après le critère manqué de l'option (A) (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L156 (phase 0, systémique)
+- **Question** : critère 5 manqué (tirs par équipe 19,86 → 22,02, + 10,9 %, bande ± 5 %) : repli (B) ou diagnostic d'abord ?
+- **Décision** : repli (B) déclaré : renoncement à la ligne fermée retiré (`lane_closed_during_turn`, `LANE_CLOSED_DROP`), la passe décidée part à la fin de la rotation, sans redécision ; mécanisme (A) retiré du code (relevés `L156-apres-100.json` et `L156-apres-sonde-100.json` gardés) ; défaut rendu (passes jouées dans une ligne fermée) mesuré et documenté ; redécision sur ce qu'il voit à reconcevoir en phase 4, en assurant d'abord la continuité des clés de jugement (options nouvelles, conduites repérées par leur rang).
+- **Justification** : le critère d'arrêt était écrit et validé avant la série ; la hausse des tirs éloigne du réel ; garder (A) à tort ferait mesurer les portes 1 à 3 sur un moteur plus instable.
+- **Alternatives** : diagnostic d'environ 1 h avant de choisir (relecture après coup d'un critère manqué).
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, validée par le propriétaire : « B ».
+
+### DEC-057 — `L156` : lecture des témoins du repli (B) et de la ligne 2 de la porte A (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L156 (phase 0, systémique)
+- **Question** : témoins hors bande vers le bas (tirs par équipe 19,86 → 18,53, − 6,7 %, significatif ; buts 6,57 → 5,90, − 10 %, non signalé après contrôle des fausses découvertes ; face-à-face 3,80 → 3,60, non significatif) et ligne 2 de la porte A rouge (+ 5,6 % contre la référence du contrat) : arrêt, ou défaut revenu et renvoi à la porte 0 ?
+- **Contexte** : DEC-056 (repli B) ; garde K1 tenue (0 tranche hors IC, écart 0,00 point) ; pertes de balle 221,8 → 240,9 par match ; ligne 2 : `main` → `f0f731f` + 3,4 % (significatif), `f0f731f` → + `L156` + 2,1 % (non significatif après Holm). Contradiction entre la règle du projet (« le défaut d'origine qui revient alors n'est pas un échec ») et le critère écrit pour (B) (« une garde manquée l'est ») : tranchée par le propriétaire.
+- **Décision** : témoins lus comme le défaut revenu (passes jouées dans une ligne fermée après la rotation), à condition que la sonde de rotation sur (B) attribue aux passes parties après une baisse d'au moins 0,3 (sous 0,7) au moins la moitié des + 19 pertes par match, sinon diagnostic avant clôture ; dette inscrite au tableau des dettes (cause en phase 4 : redécision avec continuité des clés de jugement) ; base des témoins des tickets des phases 1 et 2 : `L156-B-apres-100.json` et non `f0f731f` ; ligne 2 renvoyée au critère 3 de la porte 0 (rejeu sur les graines 100 à 199, puis le propriétaire), relecture du critère 4 du ticket (contre le cumul de la phase 0) acceptée explicitement.
+- **Justification** : CLAUDE.md, méthode (rustine retirée, défaut revenu mesuré et documenté) ; contrat de la porte 0, critère 5 (témoins en lecture seule) ; apport propre du `L156` à la ligne 2 dans la bande.
+- **Alternatives** : arrêt sans clôture (bloque la porte 0 pour un défaut attendu et rangé) ; garder la rustine (exclu, 14/12/2026) ; seconde version de (A) (exclue, DEC-056) ; porter la ligne 2 au `L156` (lui imputerait un cumul de la phase 0).
+- **Risques** : baisse des tirs due à un autre effet que les passes tournées ; part du `L156` dans la ligne 2 sous-estimée.
+- **Critères d'arrêt** : sonde : pertes attendues sur les passes que l'ancienne règle abandonnait ≥ la moitié des + 19 pertes par match ; ligne 2 : rejeu sur les graines 100 à 199 à la porte 0.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, validée par le propriétaire : « Oui j'accepte ».
+

@@ -1,0 +1,79 @@
+matchs : 100
+compteurs par match :
+  baisse|0.0-0.1 : 237.34
+  baisse|0.1-0.2 : 45.65
+  baisse|0.2-0.3 : 33.05
+  baisse|>=0.3 : 42.95
+  baisse|hausse : 183.32
+  passes jugées après la rotation : 542.31
+  rejeu|baisse 0.0-0.1|autre (clearance) : 0.06
+  rejeu|baisse 0.0-0.1|autre (hook) : 0.93
+  rejeu|baisse 0.0-0.1|autre (take_on) : 0.53
+  rejeu|baisse 0.0-0.1|autre passe : 34.82
+  rejeu|baisse 0.0-0.1|conduite : 12.87
+  rejeu|baisse 0.0-0.1|même passe : 187.42
+  rejeu|baisse 0.0-0.1|tir : 0.71
+  rejeu|baisse 0.1-0.2|autre (clearance) : 0.06
+  rejeu|baisse 0.1-0.2|autre (hook) : 0.54
+  rejeu|baisse 0.1-0.2|autre (take_on) : 0.27
+  rejeu|baisse 0.1-0.2|autre passe : 16.58
+  rejeu|baisse 0.1-0.2|conduite : 10.1
+  rejeu|baisse 0.1-0.2|même passe : 17.72
+  rejeu|baisse 0.1-0.2|tir : 0.38
+  rejeu|baisse 0.2-0.3|autre (clearance) : 0.03
+  rejeu|baisse 0.2-0.3|autre (hook) : 0.42
+  rejeu|baisse 0.2-0.3|autre (take_on) : 0.15
+  rejeu|baisse 0.2-0.3|autre passe : 15.19
+  rejeu|baisse 0.2-0.3|conduite : 9.99
+  rejeu|baisse 0.2-0.3|même passe : 7.08
+  rejeu|baisse 0.2-0.3|tir : 0.19
+  rejeu|baisse >=0.3|autre (clearance) : 0.07
+  rejeu|baisse >=0.3|autre (hook) : 0.41
+  rejeu|baisse >=0.3|autre (take_on) : 0.19
+  rejeu|baisse >=0.3|autre passe : 23.21
+  rejeu|baisse >=0.3|conduite : 15.54
+  rejeu|baisse >=0.3|même passe : 2.98
+  rejeu|baisse >=0.3|tir : 0.55
+  rejeu|baisse hausse|autre (clearance) : 0.03
+  rejeu|baisse hausse|autre (hook) : 0.75
+  rejeu|baisse hausse|autre (take_on) : 0.34
+  rejeu|baisse hausse|autre passe : 20.28
+  rejeu|baisse hausse|conduite : 5.12
+  rejeu|baisse hausse|même passe : 156.37
+  rejeu|baisse hausse|tir : 0.43
+  rejeu|tous|autre (clearance) : 0.25
+  rejeu|tous|autre (hook) : 3.05
+  rejeu|tous|autre (take_on) : 1.48
+  rejeu|tous|autre passe : 110.08
+  rejeu|tous|conduite : 53.62
+  rejeu|tous|même passe : 371.57
+  rejeu|tous|nouvelle rotation : 63.93
+  rejeu|tous|tir : 2.26
+rejeu, passes tous (54231) :
+  même passe : 68.5 % [68.1 ; 68.9] (37157 / 54231)
+  autre passe : 20.3 % [19.9 ; 20.7] (11008 / 54231)
+  conduite : 9.9 % [9.6 ; 10.1] (5362 / 54231)
+  tir : 0.4 % [0.4 ; 0.5] (226 / 54231)
+  nouvelle rotation : 11.8 % [11.5 ; 12.1] (6393 / 54231)
+rejeu, passes partie (0) :
+  même passe : 0.0 % [0.0 ; 0.0] (0 / 0)
+  autre passe : 0.0 % [0.0 ; 0.0] (0 / 0)
+  conduite : 0.0 % [0.0 ; 0.0] (0 / 0)
+  tir : 0.0 % [0.0 ; 0.0] (0 / 0)
+  nouvelle rotation : 0.0 % [0.0 ; 0.0] (0 / 0)
+rejeu, passes renoncée (0) :
+  même passe : 0.0 % [0.0 ; 0.0] (0 / 0)
+  autre passe : 0.0 % [0.0 ; 0.0] (0 / 0)
+  conduite : 0.0 % [0.0 ; 0.0] (0 / 0)
+  tir : 0.0 % [0.0 ; 0.0] (0 / 0)
+  nouvelle rotation : 0.0 % [0.0 ; 0.0] (0 / 0)
+changement d'avis par tranche de baisse (rejeu : autre que la même passe) :
+  hausse : 14.7 % sur 18332
+  0.0-0.1 : 21.0 % sur 23734
+  0.1-0.2 : 61.2 % sur 4565
+  0.2-0.3 : 78.6 % sur 3305
+  >=0.3 : 93.1 % sur 4295
+critère 2 : changement d'avis sans baisse (hausse ou 0 à 0,1 ; seuil 20 % au plus) : 18.3 % sur 42066
+critère 3 : croissant (hausse <= 0,1-0,2 <= 0,2-0,3 <= 0,3 et plus) et 0,3 et plus >= 50 % : True
+contrôle de la sonde (redécision réelle identique au rejeu) : 0 / 0
+durée (min) : 30.4

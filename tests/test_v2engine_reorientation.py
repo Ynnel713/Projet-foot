@@ -174,9 +174,10 @@ def test_backheel_accuracy_reads_technique_not_passing() -> None:
     assert pass_success_probability(same, target, [], backheel=True) < pass_success_probability(same, target, [])
 
 
-def test_pass_is_dropped_when_its_lane_closes_during_the_turn(monkeypatch) -> None:
-    """Réserve A1 de l'expert : un adversaire entre dans la ligne pendant la rotation ; à l'échéance, la passe ne part
-    pas, le porteur redécide (ici : il conduit)."""
+def test_pass_leaves_even_when_its_lane_closes_during_the_turn(monkeypatch) -> None:
+    """Ticket v2-realisme/L156 (repli (B), DEC-056) : le renoncement de la réserve A1 de l'expert (marge de 0,3 posée
+    pour un volume) est retiré ; un adversaire entre dans la ligne pendant la rotation, la passe décidée part quand
+    même, sans redécision. Défaut rendu, corrigé à la cause en phase 4."""
     holder = _facing(player("P", x=50.0, y=34.0), Vec2(1.0, 0.0))
     behind = player("Derriere", x=35.0, y=34.0)
     players = [holder, behind]
@@ -184,21 +185,26 @@ def test_pass_is_dropped_when_its_lane_closes_during_the_turn(monkeypatch) -> No
     monkeypatch.setattr(match, "should_attempt_tackle", lambda *args, **kwargs: False)
     ball = _ball_with(monkeypatch, Action("pass", 1.0, behind, rotation_s=0.25), holder, players)
     _step_ball(ball, 0.1, players, 0.0)
-    assert ball.pending is not None and ball.pending[3] > 0.9  # ligne libre à la décision
+    assert ball.pending is not None and pass_success_probability(holder, behind, []) > 0.9  # ligne libre à la décision
     cutter = player("Coupeur", "away", x=42.0, y=34.0)  # sur la ligne, à mi-chemin
     players = players + [cutter]
-    monkeypatch.setattr(match, "choose_action", lambda *args, **kwargs: Action("dribble", 1.0))
+    calls = []
+    monkeypatch.setattr(match, "choose_action", lambda *args, **kwargs: calls.append(1) or Action("dribble", 1.0))
     _step_ball(ball, 0.1, players, 0.3)
-    assert ball.holder == "P" and ball.receiver is None and ball.pending is None
+    assert ball.holder is None and ball.receiver == "Derriere" and ball.pending is None and not calls
 
 
-def test_a_pass_already_risky_at_the_decision_still_leaves() -> None:
+def test_a_pass_already_risky_at_the_decision_still_leaves(monkeypatch) -> None:
     holder = _facing(player("P", x=50.0, y=34.0), Vec2(1.0, 0.0))
     behind, cutter = player("Derriere", x=35.0, y=34.0), player("Coupeur", "away", x=42.0, y=34.0)
-    chance = pass_success_probability(holder, behind, [cutter])
-    assert chance < decision.OPEN_LANE_PROBABILITY
-    assert not decision.lane_closed_during_turn(holder, behind, [cutter], False, chance)  # rien n'a changé : elle part
-    assert decision.lane_closed_during_turn(holder, behind, [cutter], False, 0.95)  # fermée depuis la décision
+    players = [holder, behind, cutter]
+    assert pass_success_probability(holder, behind, [cutter]) < decision.OPEN_LANE_PROBABILITY
+    monkeypatch.setattr(match, "dribble_lost", lambda *args, **kwargs: False)
+    monkeypatch.setattr(match, "should_attempt_tackle", lambda *args, **kwargs: False)
+    ball = _ball_with(monkeypatch, Action("pass", 1.0, behind, rotation_s=0.25), holder, players)
+    _step_ball(ball, 0.1, players, 0.0)
+    _step_ball(ball, 0.1, players, 0.3)
+    assert ball.holder is None and ball.receiver == "Derriere"  # choisie en voyant le danger : elle part
 
 
 def test_turning_holder_faces_his_gesture_even_running_fast() -> None:

@@ -1,0 +1,107 @@
+matchs : 100
+compteurs par match :
+  baisse|0.0-0.1 : 242.32
+  baisse|0.0-0.1|renoncées : 0.0
+  baisse|0.0-0.1|sous 0,7 : 19.62
+  baisse|0.1-0.2 : 46.72
+  baisse|0.1-0.2|renoncées : 0.0
+  baisse|0.1-0.2|sous 0,7 : 18.14
+  baisse|0.2-0.3 : 34.03
+  baisse|0.2-0.3|renoncées : 0.0
+  baisse|0.2-0.3|sous 0,7 : 17.47
+  baisse|>=0.3 : 43.91
+  baisse|>=0.3|renoncées : 43.91
+  baisse|>=0.3|sous 0,7 : 43.91
+  baisse|hausse : 183.25
+  baisse|hausse|renoncées : 0.0
+  baisse|hausse|sous 0,7 : 12.79
+  contrôle : redécision réelle identique au rejeu : 43.91
+  contrôle : redécisions réelles comparées : 43.91
+  passes jugées après la rotation : 550.23
+  rejeu|baisse 0.0-0.1|autre (clearance) : 0.16
+  rejeu|baisse 0.0-0.1|autre (hook) : 2.28
+  rejeu|baisse 0.0-0.1|autre (take_on) : 1.16
+  rejeu|baisse 0.0-0.1|autre passe : 105.99
+  rejeu|baisse 0.0-0.1|conduite : 71.1
+  rejeu|baisse 0.0-0.1|même passe : 59.87
+  rejeu|baisse 0.0-0.1|tir : 1.76
+  rejeu|baisse 0.1-0.2|autre (clearance) : 0.01
+  rejeu|baisse 0.1-0.2|autre (hook) : 0.5
+  rejeu|baisse 0.1-0.2|autre (take_on) : 0.17
+  rejeu|baisse 0.1-0.2|autre passe : 21.8
+  rejeu|baisse 0.1-0.2|conduite : 19.25
+  rejeu|baisse 0.1-0.2|même passe : 4.47
+  rejeu|baisse 0.1-0.2|tir : 0.52
+  rejeu|baisse 0.2-0.3|autre (clearance) : 0.01
+  rejeu|baisse 0.2-0.3|autre (hook) : 0.3
+  rejeu|baisse 0.2-0.3|autre (take_on) : 0.11
+  rejeu|baisse 0.2-0.3|autre passe : 16.99
+  rejeu|baisse 0.2-0.3|conduite : 14.12
+  rejeu|baisse 0.2-0.3|même passe : 2.14
+  rejeu|baisse 0.2-0.3|tir : 0.36
+  rejeu|baisse >=0.3|autre (clearance) : 0.02
+  rejeu|baisse >=0.3|autre (hook) : 0.4
+  rejeu|baisse >=0.3|autre (take_on) : 0.18
+  rejeu|baisse >=0.3|autre passe : 22.84
+  rejeu|baisse >=0.3|conduite : 19.35
+  rejeu|baisse >=0.3|même passe : 0.55
+  rejeu|baisse >=0.3|tir : 0.57
+  rejeu|baisse hausse|autre (clearance) : 0.08
+  rejeu|baisse hausse|autre (hook) : 1.99
+  rejeu|baisse hausse|autre (take_on) : 0.83
+  rejeu|baisse hausse|autre passe : 79.93
+  rejeu|baisse hausse|conduite : 52.94
+  rejeu|baisse hausse|même passe : 46.2
+  rejeu|baisse hausse|tir : 1.28
+  rejeu|même passe, rotation restante > 0 : 1.6
+  rejeu|partie|autre (clearance) : 0.26
+  rejeu|partie|autre (hook) : 5.07
+  rejeu|partie|autre (take_on) : 2.27
+  rejeu|partie|autre passe : 224.71
+  rejeu|partie|conduite : 157.41
+  rejeu|partie|même passe : 112.68
+  rejeu|partie|nouvelle rotation : 114.0
+  rejeu|partie|tir : 3.92
+  rejeu|renoncée|autre (clearance) : 0.02
+  rejeu|renoncée|autre (hook) : 0.4
+  rejeu|renoncée|autre (take_on) : 0.18
+  rejeu|renoncée|autre passe : 22.84
+  rejeu|renoncée|conduite : 19.35
+  rejeu|renoncée|même passe : 0.55
+  rejeu|renoncée|nouvelle rotation : 13.23
+  rejeu|renoncée|tir : 0.57
+  rejeu|tous|autre (clearance) : 0.28
+  rejeu|tous|autre (hook) : 5.47
+  rejeu|tous|autre (take_on) : 2.45
+  rejeu|tous|autre passe : 247.55
+  rejeu|tous|conduite : 176.76
+  rejeu|tous|même passe : 113.23
+  rejeu|tous|nouvelle rotation : 127.23
+  rejeu|tous|tir : 4.49
+  renoncements (règle actuelle) : 43.91
+rejeu, passes tous (55023) :
+  même passe : 20.6 % [20.2 ; 21.0] (11323 / 55023)
+  autre passe : 45.0 % [44.5 ; 45.5] (24755 / 55023)
+  conduite : 32.1 % [31.6 ; 32.6] (17676 / 55023)
+  tir : 0.8 % [0.7 ; 0.9] (449 / 55023)
+  nouvelle rotation : 23.1 % [22.8 ; 23.5] (12723 / 55023)
+rejeu, passes partie (50632) :
+  même passe : 22.3 % [21.8 ; 22.6] (11268 / 50632)
+  autre passe : 44.4 % [43.9 ; 44.8] (22471 / 50632)
+  conduite : 31.1 % [30.5 ; 31.6] (15741 / 50632)
+  tir : 0.8 % [0.7 ; 0.9] (392 / 50632)
+  nouvelle rotation : 22.5 % [22.2 ; 22.8] (11400 / 50632)
+rejeu, passes renoncée (4391) :
+  même passe : 1.3 % [0.9 ; 1.6] (55 / 4391)
+  autre passe : 52.0 % [50.7 ; 53.3] (2284 / 4391)
+  conduite : 44.1 % [42.7 ; 45.3] (1935 / 4391)
+  tir : 1.3 % [1.0 ; 1.6] (57 / 4391)
+  nouvelle rotation : 30.1 % [28.7 ; 31.6] (1323 / 4391)
+changement d'avis par tranche de baisse (rejeu : autre que la même passe) :
+  hausse : 74.8 % sur 18325
+  0.0-0.1 : 75.3 % sur 24232
+  0.1-0.2 : 90.4 % sur 4672
+  0.2-0.3 : 93.7 % sur 3403
+  >=0.3 : 98.7 % sur 4391
+contrôle de la sonde (redécision réelle identique au rejeu) : 4391 / 4391
+durée (min) : 35.9

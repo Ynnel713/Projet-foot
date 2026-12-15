@@ -49,13 +49,13 @@ from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
 from v2engine.decision import (DECISION_INTERVAL_S, choose_action, dribble_lost, dribble_speed_factor, header_gesture,
                                header_twin,
-                               lane_closed_during_turn, long_touch_velocity, thinks_one_touch)
+                               long_touch_velocity, thinks_one_touch)
 from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR,
                               DefensiveRoles, line_exit, own_goal)
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
 from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
-                                 launch_speed_mps, missed_control_velocity, pass_launch, pass_success_probability, pass_velocity,
+                                 launch_speed_mps, missed_control_velocity, pass_launch, pass_velocity,
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
@@ -1135,12 +1135,11 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             lost = dribble_lost(holder, rivals, action.rotation_s)
             if action.kind == "pass":  # le receveur a bougé pendant la rotation : la passe va où il est
                 action = replace(action, target=next((p for p in players if p.name == action.target.name), action.target))
-            # ligne fermée pendant la rotation (réserve A1 de l'expert) : il renonce et redécide, déjà tourné
-            # relance longue en l'air (ticket v2-collectif/15a) : pas de ligne à fermer, elle part
-            if lost or action.kind != "pass" or getattr(action, "lofted", False) or not lane_closed_during_turn(
-                    holder, _aimed(action), rivals, getattr(action, "backheel", False), pending[3]):
-                return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, False, fouls, shots, lost=lost,
-                                memory=memory)
+            # renoncement à la ligne fermée pendant la rotation (07e, A1 de l'expert ; marge de 0,3 posée pour un
+            # volume) retiré au ticket v2-realisme/L156 (DEC-056, repli (B)) : la passe décidée part ; défaut rendu,
+            # passes jouées dans une ligne fermée, correction à la cause en phase 4 (redécision sur ce qu'il voit)
+            return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, False, fouls, shots, lost=lost,
+                            memory=memory)
         # plan de passe (ticket v2-collectif/14) : lu par son receveur à sa première décision, effacé à toute décision
         planned = ball.plan[1] if ball.plan is not None and ball.plan[0] == holder.name else None
         # jeu à une touche (ticket v2-collectif/31a) : il juge ses options tout de suite, ses passes sans rotation comme
@@ -1206,13 +1205,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         turn = 0.0 if set_piece else getattr(action, "rotation_s", 0.0)
         if turn > 0.0:
             ball.dribble = None
-            target = getattr(action, "target", None)
-            # chance qu'il croyait à la décision, sur les adversaires qu'il percevait (ticket v2-realisme/46, R1) : un
-            # adversaire qu'il ne voyait pas et qu'il découvre dans sa ligne en se retournant la ferme (`lane_closed_during_turn`)
-            believed = rivals if seen_opponents is None else seen_opponents
-            chance = pass_success_probability(holder, _aimed(action), believed, getattr(action, "backheel", False),
-                                              lofted=getattr(action, "lofted", False)) if action.kind == "pass" else 1.0
-            ball.pending = (holder.name, action, now_s + turn, chance)
+            ball.pending = (holder.name, action, now_s + turn)
             ball.next_decision_s = now_s + turn
             return None
         lost = action.kind == "dribble" and dribble_lost(holder, rivals, carried_s)

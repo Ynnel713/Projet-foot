@@ -64,6 +64,51 @@ Famille : 25 tests (15 métriques, dont 2 pour les arrêts, 2 pour les distances
 - Rejeu (graines 100 à 199) : banc `L121b-50b077c-banc-g100-199.json`, `L121b-16bdc2d-banc-g100-199.json`, `L121b-cand-banc-g100-199.json` ; sonde du bloc `L121b-16bdc2d-bloc-g100-199.json`, `L121b-cand-bloc-g100-199.json` ; script `mesures/L121b-rejeu.py`, sortie `L121b-rejeu-g100-199.log` (DC + 2,1 %, non confirmé ; écarts du `L105` non confirmés).
 - Verdict du propriétaire : voir `L121b`.
 
+## Porte 0 — moteur sain (`L141`)
+
+**Statut du contrat** : proposé le 15/12/2026 ; **validé par le propriétaire le 15/12/2026** (« Ok avec Fred » : Q-L141a tranchée en (a), Q-L141b selon l'avis de Fred ; DEC-054). Série après le `L156` (P3).
+
+**Candidat** : pointe de la branche `claude/v2-realisme-porte0` (`f0f731f` = `main` `b0d3924` + les correctifs systémiques de la phase 0 : `L134`, `L138b`, `L140a`, `L140b`, `L140c`, `L151` avec `L154`, `L153`), plus le `L156` (retrait de P3, Q-L141a). **Référence par défaut** : moteur de `main` `b0d3924`, identique à `df42ca3` (`L133`) : aucun commit de `v2engine/` entre les deux. Graines 0 à 99, PC, 12 processus au plus.
+
+### Critères
+
+| # | Critère | Vert si |
+|---|---|---|
+| 1 | Aucune rustine active au sens du `L115` | R1, R2, R5, R9, R10 retirées (vérifié dans `v2engine/` le 15/12/2026) ; R3, R4, R7, R8 (calibrations précoces) renvoyées à `L80` ; **P3** (`LANE_CLOSED_DROP`, `decision.py:122`) : retirée par le `L156` (Q-L141a) ; **`ABANDON_LEAD_S`** (`gardien.py:61`, dette n° 15) : **seule exception écrite**, reprise en phase 3 (Q6 du `L139b`, confirmée le 15/12/2026, Q-L141b) ; **Q4** du `L139b` (`save_shares` lit la chance d'avant la frappe) : **pas une rustine** (le modèle lit la mauvaise grandeur, rien n'est posé là où le défaut se voit ; avis de Fred) : dette de modèle n° 19, porte 3. Une rustine présente, non retirée et non couverte par une exception écrite ici : **rouge**. |
+| 2 | Tests du registre des couches (`L137`) et « attribut 99 contre 11 » (`L138`) | suite complète verte sur le candidat ; contrôle complet `-m integration` (graines de scène 0 à 31) vert (règle commune) |
+| 3 | Porte A rejouée, lignes 1 à 15 | aucune ligne rouge après rejeu (règle commune : alerte ou rouge rejoué sur les graines 100 à 199, puis le propriétaire tranche) ; références ci-dessous |
+| 4 | Tableau des dettes relu | chaque ligne a un ticket ouvert ou une porte de relecture ; lignes 18 et 19 ajoutées (ci-dessous) ; dette n° 13 tranchée (ci-dessous) |
+| 5 | Témoins de la règle 4 : buts, tirs, face-à-face | **lecture seule**, contre la référence par défaut (`bench_series --comparer`) ; jamais une cible. Le compte des face-à-face baisse mécaniquement avec la nouvelle définition (`L153`) : il se lit avec la part du temps du gardien en face-à-face |
+| 6 | Garde du risque de passe (règle commune, K1 du `L139a`) | passes au sol : au plus 1 tranche hors de l'IC à 95 % et écart global d'au plus 1 point ; tranche 0 à 0,5 m suivie sans verdict |
+
+### Références de la porte A rejouée (critère 3)
+
+| Lignes | Référence | Raison |
+|---|---|---|
+| 1 à 4 | `mesures/L130-main-trace-100.json` (sonde corrigée, moteur `1ba1979`, identique à `b0d3924` pour `v2engine/`) | référence par défaut |
+| 5 | `mesures/L133-apres-bloc-100.json` | référence par défaut, comme au `L140c` |
+| 6 | `mesures/L133-apres-suivi-100.json` | référence par défaut |
+| 7 à 12, 14 ; ligne 15 BU, DC, RB | `mesures/L133-apres-100.json` | référence par défaut |
+| 13 (ballons libres disputés) | **exception** : `mesures/L140b-apres-100.json` | dette acceptée au `L140b` (« oui, j'accepte la ligne rouge », 14/12/2026), dette n° 18 |
+| 15, AD, AG, MOC, MC, LB, MDC | **exception** : `mesures/L140c-apres-100.json` | dette acceptée au `L140c` (dette n° 17) ; l'exception MC et MDC du `L117` ne s'applique pas à cette porte |
+
+- **Lecture des exceptions, écrite avant la série** : `L140b-apres` et `L140c-apres` sont mesurés sur `9353cc5` + un seul correctif (moteur de `9353cc5` identique à `b0d3924`, `git diff` vide sur `v2engine/`, vérifié le 15/12/2026). L'écart du candidat contre elles mesure ce que **le reste de la phase 0 ajoute à une dette déjà acceptée** : une ligne rouge se lit « dette aggravée par les autres correctifs », jamais « dette du `L140b` ou du `L140c` ».
+- **Lignes « info »** (sans verdict, hors famille) : lignes 13 et 15 (six postes) contre la référence par défaut ; MC et MDC contre `L117-apres-100.json` (dette n° 4, relue à la porte D).
+- Famille : 25 tests, comme la porte A.
+- **Outils inchangés** : sondes de trace, de suivi, du bloc, `bench_series` et `porte.py` identiques entre `b0d3924` et `f0f731f` (vérifié le 15/12/2026). `measure_v2.py` et `v2_indicators.py` ne changent que des compteurs du `L151` et du `L153` (crochet `long_touch_velocity` à la place de `lost_carry_outcome`, gestes ratés, part du temps en face-à-face), aucune clé lue par la porte. **Contrôle avant la série** : graines 0 à 4 du moteur `b0d3924` rejouées avec les scripts du candidat ; clés de la porte A identiques à `L133-apres-100.json` : références gardées ; sinon, référence complète rejouée sur `b0d3924` (banc et trois sondes) et bases `L140b` et `L140c` reprises.
+- **Outillage** : `scripts/porte.py` reçoit une table « 0 » (rôles `banc-l140b`, `banc-l140c`) ; aucun code moteur.
+
+### Dettes relues à cette porte (critère 4)
+
+- **Dette n° 13** (virages lents) : relevé du `L134` (340 virages consécutifs à 0,5 m/s par 90 min, au-dessus de 204 ; « cible qui bouge » 80 % des virages contre 68 % au hasard) ; contrôle à l'écran des 5 cas tirés (`mesures/L134-tirage.log`, réserve A1 du `L134`) fait avant la série. Diagnostic en fin de phase 0 si une cause porte la moitié des virages lents **au-delà de son repère au hasard** ou si 3 cas sur 5 montrent un à-coup visible ; sinon, porte D.
+- **Dette n° 3** (sauts de la ligne sans ballon) : `sonde_hauteur_ligne`, lecture seule, non-régression contre 14,5 par minute (porte A).
+- Dettes n° 15 à 19 : vérifier ticket et porte de relecture.
+
+### Questions au propriétaire (avis de Fred, niveau 3, 15/12/2026 ; réponse du propriétaire du 15/12/2026 : « Ok avec Fred »)
+
+- **Q-L141a, P3 (`LANE_CLOSED_DROP` = 0,3)** : après s'être retourné avec le ballon, le porteur renonce à sa passe si la ligne s'est assez fermée, selon un seuil posé pour ramener les abandons de 65 à 16 par match. (a) Fred : on le retire maintenant, par un ticket de fin de phase 0 (diagnostic, puis le porteur redécide une seule fois, sur ce qu'il voit à la fin de sa rotation ; `OPEN_LANE_PROBABILITY` part avec la fonction s'il n'a pas de repère) ; la porte 0 l'attend ; si la redécision ne tient pas sans grandeur nouvelle, retrait seul et cause rangée en phase 4. (b) On le garde jusqu'à la phase 4 : la porte 0 passe avec une rustine connue, contre la règle « Aucune rustine ».
+- **Q-L141b, `ABANDON_LEAD_S` = 0,3 s** : renvoyée à la porte 3 le 14/12/2026 (Q6 du `L139b`), alors que la règle du même jour dit de retirer toute rustine. Fred : seule exception écrite au critère (1), reprise en phase 3 avec la cause commune du gardien (environ un demi-tour tous les quatre matchs).
+
 ## Tableau des dettes (permanent ; décision du propriétaire du 12/12/2026)
 
 Une ligne par dette, jamais regroupées (les lignes 4 et 5 sont deux postes et deux causes) ; chaque ligne a un ticket de suivi ouvert ou la porte qui la relit (une ligne sans ticket ouvert ni porte de relecture bloque la fusion). Mis à jour à chaque porte et à chaque ticket qui touche une dette. Valeurs PC, 100 matchs, graines 0 à 99 sauf mention.
@@ -87,6 +132,9 @@ Une ligne par dette, jamais regroupées (les lignes 4 et 5 sont deux postes et d
 | 15 | Hystérésis de la sortie du gardien (`ABANDON_LEAD_S` 0,3 s, `gardien.py`, `L35b`) | marge sans attribut contre le clignotement (même famille que R1 du `L115`) ; 0,24 demi-tour par match | `L139b` (moteur `df42ca3`) | aucune ; à la reprise, remplacer par une grandeur déjà dérivée d'un attribut (délai de réaction du gardien), pas rechiffrer la marge (avis de Fred) | décision du propriétaire du 14/12/2026 (Q6 du `L139b`, « GO pour Q6 ») ; avec la cause commune `S1` si elle la couvre | porte 3 (`L106`) |
 | 16 | Règle sans effet : ancien tir analytique (`attempt_shot`, `classify_unscored`, remplacés par le tir en vol, 05a et 05e, appelés par des tests ; `neutral_open_chance`, scripts de mesure ; `shooting.py`) | code gardé, sans effet sur le jeu ; le cône `block_probability` n'en fait pas partie (il définit le face-à-face, `L147`) | `L139b` (moteur `df42ca3`) | aucune | décision du propriétaire du 14/12/2026 (Q7 du `L139b`, « GO pour Q7 ») ; décision à la calibration (`L80` à `L82`) | calibration (`L80`) |
 | 17 | Course rapide en baisse après le retrait de R10 (`L140c`) : le joueur devant le ballon ne sprinte plus pour repasser 3 m derrière lui après une perte dans son camp | porte A (`L140c`, 100 matchs, PC), course au-dessus de 19,8 km/h : AD − 10,1 %, AG − 7,3 %, MOC − 8,0 %, MC − 6,5 % (base du `L117`), LB − 5,9 %, MDC − 5,9 % (base du `L117` ; − 4,2 % contre la référence par défaut) | `main` `9353cc5` (références `L133`, `L117`) | ± 5 % | `L150` (place côté but après une perte, diagnostic) ; suivi `L124` | porte 1 (`L142`) ; porte D |
+| 18 | Ballons libres disputés en hausse après le retrait de R9 (`L140b`) : le clignotement du suivi revient, l'effet de texture accepté au `L113` (− 6 %) s'inverse | 465,8 → 499,6 par match (+ 7,2 %, p = 1,7e-24 ; porte A du `L140b`, 100 matchs, PC) | `main` `9353cc5` (`L133-apres-100`) | ± 5 % | décision du propriétaire du 14/12/2026 (« oui, j'accepte la ligne rouge ») ; `L149` (engagement des attributions défensives, diagnostic, phase 2) | porte 0 (`L141`, contre `L140b-apres-100`) ; porte 2 (`L54`) |
+| 19 | Issue de l'arrêt (capté, repoussé, claqué, `save_shares`, `shooting.py`) lue sur la chance d'avant la frappe (`ShotFlight.chance`) au lieu de ce que le gardien a eu à arrêter ; échelle `SAVE_DIFFICULTY_REF` 0,30 sans repère (constante au propriétaire) | K1 du `L139b` manqué (ρ = 0,491 puis 0,484) | `L139b` (moteur `df42ca3`) | captés décroissants par tiers de marge, IC des tiers extrêmes disjoints, garde ± 5 % sur arrêts et corners (critère du `L139b`) | Q4 du `L139b` (« GO pour Q4 », 14/12/2026, inscrit, non ouvert) ; dette de modèle, pas une rustine (avis de Fred, `L141`) | porte 3 (`L106`) |
+| 20 | Passes jouées dans une ligne fermée pendant la rotation du porteur : la rustine P3 (`LANE_CLOSED_DROP`, marge de 0,3) retirée au `L156` (repli (B), DEC-056), la passe décidée part toujours | 42,3 passes par match que l'ancienne règle abandonnait, 24,8 pertes attendues par match (IC [23,9 ; 25,8], sonde `L156-B-sonde-100`) ; banc : pertes de balle 221,8 → 240,9, tirs par équipe 19,86 → 18,53 (− 6,7 %), buts 6,57 → 5,90 | `f0f731f` (`L156-avant-100`) | défaut revenu, sans seuil (DEC-057, « Oui j'accepte ») ; base des témoins des phases 1 et 2 : `L156-B-apres-100` | `L157` (phase 4 : redécision sur ce qu'il voit, clés de jugement continues) | porte 4 (`L144`) |
 
 ## Réserve A3 du `L128`, reformulée par le propriétaire (12/12/2026)
 

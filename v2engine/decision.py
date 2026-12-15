@@ -114,12 +114,6 @@ _BACKHEEL_IDEA = (0.06, 0.06, 0.005, 0.2)
 # méthode StatsBomb, écart de 0,0 s entre la réception et la passe) : niveau à caler sur environ 9 %.
 _ONE_TOUCH_IDEA_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.14), (55.0, 0.385), (99.0, 0.70))
 ONE_TOUCH_PRESSURE_GAIN = 0.5
-# Ligne fermée pendant la rotation (même ticket, réserve A1 de l'expert ; constante recommandée et validée par délégation
-# du propriétaire, 13/11/2026) : il renonce à la passe si sa chance de réussite est passée sous `OPEN_LANE_PROBABILITY`
-# en perdant au moins `LANE_CLOSED_DROP` depuis la décision. Sans cette marge (toute baisse sous 0,7), 65 passes par
-# match étaient abandonnées sur de petites variations (baisse médiane 0,13 ; 8 matchs) ; avec 0,3 : environ 16 par match,
-# les lignes réellement coupées.
-LANE_CLOSED_DROP = 0.3
 # Ballon perdu pendant la rotation qui précède la passe ou le tir (ticket v2-realisme/04b, constantes proposées le
 # 08/11/2026, validées d'office ; chiffres réels : non trouvés, dette signalée au L151) : touche trop longue, il s'arrête
 # devant le porteur à une distance tirée dans `LONG_TOUCH_M`, dans un angle de +/- `LONG_TOUCH_DEG` autour de sa direction.
@@ -399,15 +393,6 @@ def with_rotation(value: float, holder: PlayerState, mode: str | None, keep: flo
         return value
     _, loss_weight = _TRANSITION_WEIGHTS[mode]
     return keep * value - (1.0 - keep) * loss_weight * loss_cost(holder.position, holder.team)
-
-
-def lane_closed_during_turn(holder: PlayerState, target: PlayerState, opponents: list[PlayerState], backheel: bool,
-                            decided_chance: float) -> bool:
-    """Après sa rotation (ticket v2-realisme/07e, réserve A1 de l'expert), le porteur renonce à la passe si sa ligne
-    s'est fermée pendant la rotation : la chance de réussite est tombée sous `OPEN_LANE_PROBABILITY` en perdant au moins
-    `LANE_CLOSED_DROP` depuis la décision. Une passe déjà risquée à la décision, choisie en connaissance de cause, part."""
-    now = pass_success_probability(holder, target, opponents, backheel)
-    return now < OPEN_LANE_PROBABILITY and decided_chance - now >= LANE_CLOSED_DROP
 
 
 def backheel_idea_probability(holder: PlayerState) -> float:
