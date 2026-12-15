@@ -877,3 +877,14 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 15/12/2026 (« A : garder, mesurer (Recommandé) »)
 - **Historique** :
   - 15/12/2026, proposée par Fred ; validée par le propriétaire (option A).
+
+### DEC-053 — `L154` : contrat du diagnostic de la course au ballon lâché
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L154 (phase 0, diagnostic)
+- **Question** : quels critères et quel critère d'arrêt déclarer, sans cible de volume ?
+- **Décision** : C1 (fenêtre atteignable, seuil 10 %), C2 (un adversaire court vers le ballon hors de portée du porteur, 50 %), C3 (prises / atteignables, 0,5), C4 (tacles en fenêtre lâchée, ballon à plus de 1,5 m), Q4 (réserve A1 : 3 % des gestes ratés ou 0,2 par match) ; arrêt : neutralité sur 3 graines, échantillon (1 500 fenêtres, 30 gestes ratés), IC qui chevauche un seuil : rejeu sur les graines 100 à 199 puis le propriétaire tranche. Numéro 053 : 052 pris sur la branche du `L153`.
+- **Justification** : la lecture du code établit l'absence de poursuite (`designate_chasers` muet tant qu'un porteur existe) ; la mesure dit seulement si une course était possible.
+- **Niveau** : 1 (Fred), seuils de lecture et non constantes produit
+- **Statut** : autorisée (N1), appliquée
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; appliquée ; C2 précisé avant la série (pas où le ballon est hors de portée du porteur).
