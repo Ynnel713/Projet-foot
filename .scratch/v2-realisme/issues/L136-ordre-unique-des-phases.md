@@ -90,6 +90,8 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 6 | `L134` | zone morte d'arrivée sur une cible mobile (contrat à écrire) |
 | 7 | `L139` (créé), découpé le 14/12/2026 en `L139a` puis `L139b` | audit 2 : porteur et passe, relecture de R6 (`L139a`) ; duels, tir, gardien (`L139b`) |
 | 8 | `L140` (créé) | rustines restantes R5, R9, R10 : diagnostic, puis retrait ou réécriture, une par une |
+| 8a | `L145`, `L146`, `L147` (créés le 14/12/2026) | diagnostics du `L139b` : ballon pris au contact, faute au tacle, définition du face-à-face (règle 2) |
+| 8b | `L151`, `L153` (créés le 15/12/2026) | correctifs décidés par le propriétaire : le tacle seul prend le ballon au contact (DEC-045) ; face-à-face à ligne libre et pression nulle (DEC-047) ; règle 2 |
 | 9 | `L141` (créé) | **porte 0** : zéro rustine active (hors calibrations précoces, renvoyées à `L80`), tests de `L137` et `L138` verts, porte A rejouée, dettes relues |
 
 ### Phase 1 — Structure d'équipe et collectif (porte 1 : `L142`)
@@ -116,6 +118,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 7 | `L65` | arbitre : ce qu'il voit et gravité de la faute (défendre sans faute ; prérequis de `L106`) |
 | 8 | `L55` | physique de la tête (prérequis de `L57` et `L56`) |
 | 9 | `L57` | dégagement de la tête et seconds ballons |
+| 9b | `L152` (créé le 15/12/2026) | faute au tacle liée à l'issue du duel (DEC-046, décision du propriétaire) ; règle 2 |
 | 10 | `L54` | **porte 2** : validation de la défense |
 
 ### Phase 3 — Gardien (porte 3 : `L106`)

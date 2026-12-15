@@ -91,3 +91,7 @@ Numéro réservé pour le correctif : `L153` (« Face-à-face : cône vide et ho
 - A2 (facultatif, noté pour le `L153`) : mesurer la part du temps passé par le gardien en FACE_A_FACE (`gardien.face_to_face`, évalué à chaque pas) avant et après.
 - Points à surveiller au `L153` (expert) : part de face-à-face et One on Ones à la porte gardien (`L106`), effet cumulé pression et One on Ones sur la chance de but, témoins buts, tirs et face-à-face (la baisse mécanique du compte de face-à-face n'est pas une variation de volume de jeu).
 - Durée : estimée 2 h 15, réelle environ 2 h (écart sous 30 %).
+
+## Décision du propriétaire (15/12/2026)
+
+Réponse du propriétaire du 15/12/2026 à la question Q-L147 : « Q-L147, face-à-face […] Quelle définition ? » : « (a) D4, en phase 0 (Recommandé) ». Option (a) retenue : face-à-face seulement si la ligne de tir est libre (cône `block_probability` gardé) et qu'aucun défenseur de champ ne gêne la frappe, par la règle « pression au tir nulle » (`shot_pressure(...) == 0`, une seule règle partagée, réserve A1 de l'expert) : environ 9,5 % des tirs ; correctif en fin de phase 0, avant la porte `L141`. DEC-047 validée. Correctif créé : [`L153`](L153-face-a-face-cone-vide-et-pression-nulle.md), phase 0, ajouté à la fin, avant le `L141` (règle 2).

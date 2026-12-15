@@ -797,7 +797,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
 
-### DEC-047 — `L147` : définition du face-à-face, cône vide et aucun défenseur dans le rayon de pression du tir (proposée)
+### DEC-047 — `L147` : définition du face-à-face, cône vide et pression au tir nulle (validée par le propriétaire)
 
 - **Ticket** : `v2-realisme/L147` (phase 0, diagnostic)
 - **Date** : 15/12/2026
@@ -811,6 +811,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Tests** : unitaires de `one_on_one` (défenseur dans le rayon ; hors rayon et hors cône) ; série avant/après de 100 matchs.
 - **Systèmes concernés** : `v2engine/shooting.py` (`one_on_one`), `v2engine/gardien.py` (`face_to_face`), `v2engine/match.py` (profil du gardien au tir).
 - **Niveau** : 3 (Fred), confiance moyenne
-- **Statut** : proposée ; décision du propriétaire attendue (Q-L147)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Q-L147, face-à-face […] Quelle définition ? » : « (a) D4, en phase 0 (Recommandé) ») ; règle « pression au tir nulle » ; correctif `L153`, phase 0
 - **Historique** :
   - 15/12/2026, proposée par Fred (niveau 3) après M1 ; hors de la délégation du 14/12/2026 : question posée au propriétaire au rapport.
+  - 15/12/2026, validée par le propriétaire (option a, phase 0) ; `L153` créé en fin de phase 0.
