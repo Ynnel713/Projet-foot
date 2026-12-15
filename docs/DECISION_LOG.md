@@ -442,6 +442,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 12/12/2026, troisième décision soumise : DEC-026 (`L132`), acceptée (« Accepter (Recommandé) ») ; la réévaluation de la restriction se fait dans le `L132`, à sa clôture.
   - 13/12/2026, réévaluation au `L132` : DEC-026 a échoué à son critère ; restriction maintenue, choix du propriétaire : « Maintenir (Recommandé) » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
   - 15/12/2026, `L151` : la proposition de niveau 2 de Fred, en trois volets, a d'abord été soumise en une seule question (« Valider (Recommandé) ») ; écart de forme relevé par le propriétaire (chaque décision de niveau 2 se soumet séparément), régularisé sur sa réponse du 15/12/2026 (« Oui, trace les trois et poursuis le L151 ») : trois décisions tracées séparément, DEC-048, DEC-049 et DEC-050 ; compte : **3 sur 3** ; réévaluation de la restriction due dans le `L151` (question au propriétaire au rapport de fin de ticket).
+  - 15/12/2026, réévaluation à la fin du `L151` (DEC-048, DEC-049, DEC-050, validées ; justes sur le fond, mais les remarques du propriétaire ont ajouté le critère de la course au ballon lâché) : restriction maintenue, choix du propriétaire : « Oui, garde la soumission préalable pour 3 décisions » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
 
 ### DEC-021 — Durée de bascule du placement de construction (C1)
 
