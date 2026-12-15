@@ -796,3 +796,21 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
+
+### DEC-047 — `L147` : définition du face-à-face, cône vide et aucun défenseur dans le rayon de pression du tir (proposée)
+
+- **Ticket** : `v2-realisme/L147` (phase 0, diagnostic)
+- **Date** : 15/12/2026
+- **Question** : quelle définition du face-à-face (`shooting.one_on_one`, lue par l'arrêt, l'xG et l'avance du gardien) retenir, sans seuil nouveau ?
+- **Contexte** : Q3 du `L139b` (« GO pour Q3 », 14/12/2026). D1 (25 m, cône de 1 m vide) range 35,0 % des tirs en face-à-face, défenseur à 1,8 m en médiane ; D3 = 9,5 % de D1 ; D4 (par le rayon) = 9,2 % des tirs, défenseur à 4,7 m, 35,8 % de buts ; D4b (pression au tir nulle, réserve A1 de l'expert) = 9,5 % (sonde `L147`, graines 0 à 99, PC).
+- **Décision proposée** : D4 = D1 et aucun défenseur de champ ne gêne la frappe, de préférence par `shot_pressure(...) == 0` (une seule règle partagée, réserve A1 de l'expert ; la variante par le rayon laisse une bande de 0,4 % des tirs sans pression ni face-à-face) ; cône `block_probability` gardé ; correctif systémique en fin de phase 0, avant `L141`.
+- **Justification** : un face-à-face est un tir que personne ne peut gêner ; le rayon de pression existe déjà, avec un repère cité (StatsBomb) ; avec la règle « pression nulle », pression (Composure) et One on Ones se partagent les tirs sans chevauchement (par le rayon, il reste une bande de 0,4 % des tirs au-delà de 17,7 m) ; D2 compare la course des défenseurs à celle du gardien jusqu'au tireur, alors que le gardien n'y va jamais.
+- **Alternatives** : D2 ou D3 (tirs très proches seulement, par construction) ; temps d'arrivée avant la frappe (constante nouvelle) ; D1 conservée (défaut mesuré) ; D4 en phase 3.
+- **Risques** : D4 trop stricte (One on Ones presque inerte) ; effet sur les témoins buts et face-à-face des phases 1 et 2.
+- **Critères d'arrêt** : contrat du correctif, lu sur la porte 0 et les témoins (règle 4) ; porte gardien `L106` en témoin.
+- **Tests** : unitaires de `one_on_one` (défenseur dans le rayon ; hors rayon et hors cône) ; série avant/après de 100 matchs.
+- **Systèmes concernés** : `v2engine/shooting.py` (`one_on_one`), `v2engine/gardien.py` (`face_to_face`), `v2engine/match.py` (profil du gardien au tir).
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : proposée ; décision du propriétaire attendue (Q-L147)
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3) après M1 ; hors de la délégation du 14/12/2026 : question posée au propriétaire au rapport.
