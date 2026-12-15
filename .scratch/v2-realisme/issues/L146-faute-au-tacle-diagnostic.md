@@ -85,3 +85,7 @@ Numéro réservé pour le correctif : `L152` (« Faute au tacle liée à l'issue
 
 - 15/12/2026, passage 1 : expert APPROVED (A1 facultatif : calcul de composition non versionné, consigné ici : chance de faute calculée et part observée par groupe gagnant / raté, par glissé et par tiers de base, sur `L146-faute-100.json` ; A2 facultatif : base moyenne 0,36 contre 0,30 au ticket 30, effet de sélection probable, à reprendre au `L80`) ; QC VALIDÉ ; clôture VALIDÉ.
 - Durée : estimée 2 h 10, réelle environ 1 h 50 (écart sous 30 %).
+
+## Décision du propriétaire (15/12/2026)
+
+Réponse du propriétaire du 15/12/2026 à la question Q-L146 : « Q-L146, faute au tacle […] Que faire ? » : « (a) Lier faute et issue (Recommandé) ». Option (a) retenue : correctif en phase 2 (défense), la faute liée à l'issue du tacle, à nombre total de fautes de tacle constant ; le Tackling agira donc indirectement sur la faute (la règle du ticket 30 du 04/11/2026, faute liée à la seule Aggression, est levée pour ce correctif) ; l'écart de risque entre tacle gagnant et tacle raté sera proposé chiffré au propriétaire dans le ticket. DEC-046 validée. Correctif créé : [`L152`](L152-faute-au-tacle-liee-a-l-issue-du-duel.md), phase 2, ajouté à la fin, avant la porte `L54` (règle 2).

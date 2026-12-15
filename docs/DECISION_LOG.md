@@ -797,7 +797,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
 
-### DEC-046 — `L146` : faute au tacle liée à l'issue du duel (proposée)
+### DEC-046 — `L146` : faute au tacle liée à l'issue du duel (validée par le propriétaire)
 
 - **Ticket** : `v2-realisme/L146` (phase 0, diagnostic)
 - **Date** : 15/12/2026
@@ -811,6 +811,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Tests** : à poser au correctif.
 - **Systèmes concernés** : `v2engine/duel.py` (`resolve_tackle`, `tackle_probabilities`).
 - **Niveau** : 3 (Fred)
-- **Statut** : proposée ; décision du propriétaire attendue (Q-L146)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Q-L146, faute au tacle […] Que faire ? » : « (a) Lier faute et issue (Recommandé) ») ; correctif `L152`, phase 2
 - **Historique** :
   - 15/12/2026, proposée par Fred (niveau 3) ; hors de la délégation du 14/12/2026 : question posée au propriétaire au rapport.
+  - 15/12/2026, validée par le propriétaire (option a) ; `L152` créé en fin de phase 2.
