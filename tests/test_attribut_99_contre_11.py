@@ -85,11 +85,12 @@ ACCEPTED_READS: dict[tuple[str, str], str] = {}
 # Paires d'attributs sur une même grandeur : (frozenset({A, B}), grandeur) -> décision.
 _L138B = ("correctif v2-realisme/L138b : l'allure du repli pour le seul Work Rate (DEC-035, propriétaire, 13/12/2026 : "
           "« Q0 oui, comme Fred »)")
+# v2-realisme/L140c (rustine R10 retirée) : l'acceptation de « repasser derrière le ballon » tombe avec l'action ; celle de
+# Decisions + Teamwork sur « se replier » aussi, aucun cas des graines 0 à 31 ne l'employant plus (acceptations
+# provisoires strictes, DEC-037) ; si le couple revient, il se réinscrit sur la même décision (DEC-035).
 ACCEPTED_PAIRS: dict[tuple[frozenset[str], str], str] = {
     (frozenset({"Teamwork", "Work Rate"}), "think.allure@se replier"): _L138B,
-    (frozenset({"Teamwork", "Work Rate"}), "think.allure@repasser derrière le ballon"): _L138B,
     (frozenset({"Anticipation", "Teamwork"}), "think.allure@se replier"): _L138B,
-    (frozenset({"Decisions", "Teamwork"}), "think.allure@se replier"): _L138B,
 }
 # Modulateurs de R3 branchés : n'agissent que dans leur condition (Composure : la pression).
 MODULATEURS_R3 = ("Composure",)

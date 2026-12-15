@@ -16,7 +16,7 @@ from v2engine.jeu_aerien import BALLON_AERIEN
 from v2engine.anticipation import loose_ball_target, reaction_delay_s, receiving_point
 from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, timing_probability, zone_spot
 from v2engine.ball_state import BallState
-from v2engine.bloc import RETURN_BEHIND_M, Bloc, holds_place, return_share
+from v2engine.bloc import Bloc, holds_place, return_share
 from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
 from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE_SURFACE,
                               DefensiveRoles, arrival_time_s, own_goal, replacement_intensity, follow_intensity,
@@ -546,20 +546,13 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == LECTURE:
         return make(role, "couper la passe", seen.read_point, reason="passe lue, il court l'intercepter",
                          distance_m=player.position.distance_to(seen.read_point))
-    behind_m = RETURN_BEHIND_M if bloc is not None and bloc.returns_behind(player) else 0.0
     forward = 1.0 if player.team == "home" else -1.0
     if role == REPLACEMENT and situation == TRANSITION_DEFENSIVE and bloc is not None \
-            and forward * (player.position.x - ball.position.x) > -behind_m:
+            and forward * (player.position.x - ball.position.x) > 0.0:
         # Repli (ticket v2-collectif/10) : devant le ballon à la perte, il rejoint sa place dans le bloc sans attendre
         # l'écart toléré (Teamwork), à l'intensité du contexte « repli après la perte » (Work Rate et Teamwork, courbe
         # du presseur ; ticket v2-attributs-contextes/03).
         place = bloc.target(player, ball.position, situation, minute * 60.0)
-        if behind_m:  # perte dans son camp (ticket v2-realisme/10m3) : il repasse au moins 3 m derrière le ballon
-            x = forward * min(forward * place.x, forward * ball.position.x - behind_m)
-            place = clamp_to_pitch(Vec2(x, place.y))
-            return make(REPLI, "repasser derrière le ballon", place, retreat_intensity(player),
-                        reason="ballon perdu dans son camp, il repasse derrière le ballon",
-                        distance_m=player.position.distance_to(place))
         # urgence décidée par lui, course contre la menace (ticket v2-realisme/L108b)
         urgent = retreat_urgent(player, ball, players, place, retreat_intensity(player, False), minute * 60.0)
         return make(REPLI, "se replier", place, retreat_intensity(player, urgent),
@@ -573,9 +566,6 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         # loi de retour à la place (ticket v2-realisme/L119) : allure selon l'écart, sans seuil ni point tenu
         place = bloc.replacement(player, ball.position, situation, minute * 60.0)  # ticket v2-collectif/04
         phase = _build_up_note(bloc, player)  # ticket v2-realisme/25b
-        if behind_m and situation == TRANSITION_DEFENSIVE:  # 10m3, réserve A1 de l'expert : revenu derrière le ballon,
-            # il ne remonte pas au-delà de 3 m derrière lui tant que le retour dure (sans quoi il piétine à la limite)
-            place = clamp_to_pitch(Vec2(forward * min(forward * place.x, forward * ball.position.x - behind_m), place.y))
         urgent = retreat_urgent(player, ball, players, place, replacement_intensity(player, False, False),
                                 minute * 60.0, proportional=True)  # course contre la menace (ticket v2-realisme/L108b)
         holding = holds_place(player, place)

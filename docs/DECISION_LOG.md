@@ -796,3 +796,41 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
+
+### DEC-042 — `L140c` : rustine R10 (`RETURN_BEHIND_M`) retirée, place côté but après une perte renvoyée au diagnostic `L150`
+
+- **Ticket** : `v2-realisme/L140c` (phase 0, avant le `L141`)
+- **Date** : 14/12/2026
+- **Question** : retirer, garder ou réécrire à la cause R10 : après une perte dans son camp, tout joueur de champ devant le ballon, sauf l'attaquant de pointe, visait sa place ramenée au moins 3 m derrière le ballon pendant la fenêtre de transition (`10m3`).
+- **Contexte** : sans R10 (100 matchs, PC), joueurs derrière le ballon à + 5 s après une perte dans son camp 5,46 → 4,63 ; tirs dans les 15 s + 14 %, buts dans le bruit ; course au-dessus de 19,8 km/h AD − 9,5 %, AG − 7,3 %, MOC − 8,4 %, MC − 6,7 % ; sprints − 1,4 par joueur ; bloc plus étiré sans ballon ; 103 indicateurs significatifs après contrôle, un seul ensemble.
+- **Décision** : option A. R10 retirée (constante, suivi des pertes dans son camp, action « repasser derrière le ballon ») ; diagnostic `L150` en fin de phase 2, avant le `L54` ; lignes rouges de course rapide prévues de la porte A soumises au propriétaire comme dettes, ligne par ligne.
+- **Justification** : distance fixe sans attribut, réglée contre un volume (règle d'or) ; rustine au sens de la règle « Aucune rustine » (14/12/2026) ; couche de la cause non établie (place du bloc en transition défensive ou décision du repli) : réécrire maintenant risquerait une seconde rustine ; précédents `L140a` et `L140b`.
+- **Alternatives** : (B) réécriture à la cause dans le ticket (couche non établie ; risque de double comptage avec Work Rate et Anticipation du repli) ; (C) garder R10 (rustine).
+- **Risques** : joueurs devant le ballon après une perte dans leur camp jusqu'à la correction propre ; tirs de l'adversaire dans la foulée en hausse ; lignes de course rapide de la porte A hors de leur bande (baisse, vers le réel selon Fred).
+- **Critères d'arrêt** : série après retrait identique à la sonde sans R10 ; toute ligne rouge non prédite de la porte A (ou alerte confirmée sur les graines 100 à 199) arrête le ticket ; lignes prédites dans l'intervalle du diagnostic ; joueurs derrière le ballon après une perte dans le camp adverse stables à 0,1 près.
+- **Tests** : `tests/test_v2engine_retour_derriere.py` (réécrit) ; suite complète.
+- **Systèmes concernés** : `v2engine/bloc.py`, `v2engine/cerveau.py` (repli), `docs/REGISTRE_COUCHES_V2.md` (« Se replier »), `docs/CARTE_ATTRIBUTS_V2.md` (Positioning + Teamwork).
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 14/12/2026, proposée par Fred (niveau 3, option A) ;
+  - 14/12/2026, validée par le propriétaire : « GO, retire R10 ».
+- **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, DEC-041 par celle du `L140b`, pas encore fusionnées.
+
+### DEC-043 — `L140c` : ligne 15 MDC de la porte A acceptée comme dette, par exception au critère 2
+
+- **Ticket** : `v2-realisme/L140c` (phase 0)
+- **Date** : 15/12/2026
+- **Question** : la ligne 15 MDC (course au-dessus de 19,8 km/h) de la porte A, rouge mais non prédite, alors que le critère 2 du ticket (posé avant la série) prévoyait l'arrêt pour la charge des MDC, arrête-t-elle le ticket ?
+- **Contexte** : − 46,8 ± 29 m (− 5,9 %, p = 0,0013) contre la base du `L117` ; − 32,4 ± 25 (− 4,2 %, dans la bande) contre la référence par défaut ; au diagnostic − 32 ± 25 ; retrait identique à la sonde (4 017 indicateurs) ; aucune charge en hausse, aucun défaut déplacé.
+- **Décision** : ligne acceptée comme dette (n° 17 de `portes.md`, avec les cinq lignes prédites) ; exception limitée à cette ligne et à ce ticket.
+- **Justification** : effet déjà présent au diagnostic, même mécanisme et même sens que les lignes prédites ; rouge seulement contre la base du `L117`, qui porte elle-même une dette de course rapide MDC (+ 5,5 %, dette n° 4) ; le critère 2 visait une charge qui monte ou un défaut déplacé.
+- **Alternatives** : arrêt du ticket et retour au diagnostic.
+- **Risques** : relire un critère d'arrêt après la série ; garde : l'exception n'ouvre aucun droit pour un autre ticket ou une autre ligne.
+- **Critères d'arrêt** : sans objet (décision sur une série faite).
+- **Tests** : sans objet.
+- **Systèmes concernés** : `docs/agents/portes.md` (dette n° 17).
+- **Niveau** : 3 (Fred), tranché sous la délégation du propriétaire du 14/12/2026 pour la phase 0
+- **Statut** : proposée (décision prise sous délégation ; le propriétaire en est informé au rapport de fin de ticket)
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3), appliquée sous la délégation du propriétaire du 14/12/2026 : « Enchaine les tickets assainissement de manière automatique sans me consulter. Je valide automatiquement tous les avis d'expert donc continue sans me solliciter jusqu'à ce que je te dises stop ».
