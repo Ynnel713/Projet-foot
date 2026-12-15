@@ -1,0 +1,34 @@
+matchs : 100
+buts : 644
+tirs relevés : 3802
+G1 (L139b : 35 %, 35,6 % au rejeu) :
+  D1 actuelle : part des tirs : 1329 / 3802 (35.0 %)
+  D1 actuelle : distance médiane (m) : 15.9
+  D1 actuelle : défenseur de champ le plus proche, médiane (m) : 1.8
+  D1 actuelle : qualité moyenne : 0.227
+  D1 actuelle : part de buts : 22.4 %
+G2 :
+  D2 course au tireur (25 m ou moins) : part des tirs : 196 / 3802 (5.2 %)
+  D2 course au tireur (25 m ou moins) : distance médiane (m) : 4.8
+  D2 course au tireur (25 m ou moins) : défenseur de champ le plus proche, médiane (m) : 2.8
+  D2 course au tireur (25 m ou moins) : qualité moyenne : 0.43
+  D2 course au tireur (25 m ou moins) : part de buts : 38.3 %
+  D3 actuelle et course : part des tirs : 126 / 3802 (3.3 %)
+  D3 actuelle et course : distance médiane (m) : 13.1
+  D3 actuelle et course : défenseur de champ le plus proche, médiane (m) : 5.5
+  D3 actuelle et course : qualité moyenne : 0.476
+  D3 actuelle et course : part de buts : 42.1 %
+  D1 sans D2 (un défenseur arrive avant le gardien) : part des tirs : 1203 / 3802 (31.6 %)
+  D1 sans D2 (un défenseur arrive avant le gardien) : distance médiane (m) : 16.0
+  D1 sans D2 (un défenseur arrive avant le gardien) : défenseur de champ le plus proche, médiane (m) : 1.6
+  D1 sans D2 (un défenseur arrive avant le gardien) : qualité moyenne : 0.201
+  D1 sans D2 (un défenseur arrive avant le gardien) : part de buts : 20.4 %
+  D3 / D1 : 126 / 1329 (9.5 %)
+  DÉFINITION ACTUELLE TROP LARGE (D3 <= D1 / 2) : True
+G3 (hors face-à-face, 25 m ou moins) :
+  ni D1 : part des tirs : 1896 / 3802 (49.9 %)
+  ni D1 : distance médiane (m) : 12.9
+  ni D1 : défenseur de champ le plus proche, médiane (m) : 1.1
+  ni D1 : qualité moyenne : 0.156
+  ni D1 : part de buts : 16.2 %
+durée (min) : 24.0

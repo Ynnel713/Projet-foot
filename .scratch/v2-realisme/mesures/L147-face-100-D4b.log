@@ -1,0 +1,4 @@
+Réserve A1 de l'expert (L147) : variante D4b = D1 et pression au tir nulle (shot_pressure == 0), relevé L147-face-100.json, constantes importées de v2engine.shooting
+D4b D1 et pression nulle : 363 / 3802 (9.5 %) ; distance médiane 14.4 m ; plus proche médiane 4.5 m ; qualité 0.347 ; buts 35.8 %
+D1 sans D4b : 966 / 3802 (25.4 %) ; distance médiane 16.2 m ; plus proche médiane 1.4 m ; qualité 0.182 ; buts 17.4 %
+bande : pression nulle mais dans le rayon (D4b sans D4) : 14 / 3802 (0.4 %) ; distance médiane 20.4 m ; plus proche médiane 3.6 m ; qualité 0.097 ; buts 35.7 %
