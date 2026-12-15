@@ -1,0 +1,27 @@
+matchs : 100
+buts : 644
+pas de replacement sans ballon : 23619472
+pas au sprint : 6520537 / 23619472 (27.6 %)
+C1 : relances parmi les départs, menace dans la zone (décisif, >= 50 %) : 22086 / 70495 (31.3 %)
+C1 bis : relances parmi les départs, hors zone : 32977 / 165040 (20.0 %)
+départs au sprint : 235535
+départs, menace dans la zone : 70495 / 235535 (29.9 %)
+départs sans arrêt antérieur dans l'épisode : 127032 / 235535 (53.9 %)
+C2 : rejugé et reparti au même pas / relâchements :
+  à sa place, zone : 452043 / 477652 (94.6 %)
+  à sa place, hors zone : 34380 / 52748 (65.2 %)
+  derrière le ballon, zone : 741490 / 747502 (99.2 %)
+  derrière le ballon, hors zone : 1026437 / 1120979 (91.6 %)
+C3 :
+  arrêts : 144531
+  arrêts à sa place : 43977 / 144531 (30.4 %)
+  durée médiane du sprint, arrêt à sa place (s) : 2.6
+  arrêts derrière le ballon : 100554 / 144531 (69.6 %)
+  durée médiane du sprint, arrêt derrière le ballon (s) : 1.0
+  écart médian au départ, relances (m) : 3.48
+  écart médian au départ, autres départs (m) : 8.5
+  temps médian entre l'arrêt et la relance (s) : 0.6
+  vitesse médiane au départ, relances (m/s) : 1.96
+  vitesse médiane à l'arrêt (m/s) : 2.99
+  relances avec marge > réaction : 23880 / 55063 (43.4 %)
+durée (min) : 26.7

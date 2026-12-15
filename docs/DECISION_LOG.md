@@ -796,3 +796,22 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
+
+### DEC-044 — `L138e` : sprints en boucle du replacement non confirmés ; relâchement « revenu derrière le ballon » renvoyé au `L150`
+
+- **Ticket** : `v2-realisme/L138e` (phase 0, diagnostic)
+- **Date** : 15/12/2026
+- **Question** : après l'infirmation de l'hypothèse (sprint, arrêt à 1 m de sa place, sprint), quelle suite donner ?
+- **Contexte** : relances 31,3 % des départs au sprint avec la menace dans la zone (seuil déclaré 50 %) ; drapeau relâché puis relevé au même pas dans 94,6 % à 99,2 % des cas dans la zone ; vrais arrêts à 70 % « revenu derrière le ballon » (`defense.retreat_urgent`, defense.py:355-358).
+- **Décision** : aucun correctif ; le relâchement « revenu derrière le ballon » est inscrit comme contexte du `L150` (place côté but après une perte, diagnostic, phase 2).
+- **Justification** : cause non confirmée ; limite géométrique sans attribut de la même famille que R10 (retirée au `L140c`), à diagnostiquer avec elle ; ouvrir un correctif sans cause serait une rustine.
+- **Alternatives** : aucune suite (rejetée : prémisse fausse, `return_share` ne freine qu'en deçà de 1 m) ; ticket de correctif (rejeté : aucune cause confirmée).
+- **Risques** : relances courtes (0,6 s, 3,5 m) laissées en l'état jusqu'au `L150`.
+- **Critères d'arrêt** : sans objet (aucun changement du moteur).
+- **Tests** : sans objet.
+- **Systèmes concernés** : `v2engine/defense.py` (`retreat_urgent`), lu seulement.
+- **Niveau** : 1 (Fred)
+- **Statut** : appliquée (niveau 1)
+- **Historique** :
+  - 15/12/2026, décidée par Fred (niveau 1), appliquée sous la délégation du propriétaire du 14/12/2026 pour la phase 0.
+- **Numérotation** : DEC-038 et DEC-039 (branche du `L138b`), DEC-041 (branche du `L140b`), DEC-042 et DEC-043 (branche du `L140c`) ne sont pas encore sur `main`.
