@@ -101,7 +101,7 @@ def test_hooked_defender_is_beaten_and_the_hook_is_traced() -> None:
         ball = BallState(position=Vec2(50.3, 34.0), velocity=Vec2(0.0, 0.0), holder="Porteur")
         ball.log = EventLog([])
         point = hook_point(holder, defender, -1)
-        won = _take_on(ball, holder, "Défenseur", point, [holder, defender], 10.0, "hook")
+        won, _ = _take_on(ball, holder, "Défenseur", point, [holder, defender], 10.0, "hook")
         event = ball.log.events[-1]
         assert event.kind == CROCHET and event.other == "Défenseur"
         assert event.detail == ("réussi" if won else "raté")

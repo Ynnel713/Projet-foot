@@ -441,6 +441,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 12/12/2026, deuxième décision soumise : DEC-023 (`L133`) ; reste une.
   - 12/12/2026, troisième décision soumise : DEC-026 (`L132`), acceptée (« Accepter (Recommandé) ») ; la réévaluation de la restriction se fait dans le `L132`, à sa clôture.
   - 13/12/2026, réévaluation au `L132` : DEC-026 a échoué à son critère ; restriction maintenue, choix du propriétaire : « Maintenir (Recommandé) » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
+  - 15/12/2026, `L151` : la proposition de niveau 2 de Fred, en trois volets, a d'abord été soumise en une seule question (« Valider (Recommandé) ») ; écart de forme relevé par le propriétaire (chaque décision de niveau 2 se soumet séparément), régularisé sur sa réponse du 15/12/2026 (« Oui, trace les trois et poursuis le L151 ») : trois décisions tracées séparément, DEC-048, DEC-049 et DEC-050 ; compte : **3 sur 3** ; réévaluation de la restriction due dans le `L151` (question au propriétaire au rapport de fin de ticket).
 
 ### DEC-021 — Durée de bascule du placement de construction (C1)
 
@@ -815,3 +816,63 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 15/12/2026, proposée par Fred (niveau 3) ; hors de la délégation du 14/12/2026 (choix de modèle, constante) : question posée au propriétaire au rapport.
   - 15/12/2026, validée par le propriétaire (option A) ; `L151` créé en fin de phase 0.
+
+### DEC-048 — `L151` : perte en conduite, touche du pas lâchée tout de suite, ballon libre disputé sur le terrain
+
+- **Ticket** : `v2-realisme/L151`
+- **Date** : 15/12/2026
+- **Question** : après la suppression de l'attribution de `lost_carry_outcome` (DEC-045), que devient le ballon perdu en conduite ?
+- **Contexte** : diagnostic `L145` (dépossessions en conduite : 14,71 par match) ; décision du propriétaire du 15/12/2026 : « A : seul le tacle (Recommandé) ».
+- **Décision** : la perte (tirage `dribble_lost`, Dribbling sous gêne, inchangé) allonge tout de suite la touche du pas de `conduite.LOOSE_TOUCH_STRETCH` ; sans point de conduite, la touche suivante est lâchée jusqu'à la décision suivante ; le ballon n'est attribué à personne : l'adversaire qui atteint la touche la rend libre (`_touch_intercepted`), puis la prend ou la manque au contrôle (First Touch) ; y arriver dépend des courses (Pace, Acceleration, Anticipation).
+- **Justification** : ballon libre, issue émergente ; aucune lecture d'attribut, constante ni tirage ajoutés.
+- **Alternatives** : fenêtre `OFF_BALANCE_S` (constante hors de sa cause, effet décalé) ; multiplicateur dépendant du contexte (lecture nouvelle) ; pas d'allongement (la perte en conduite disparaîtrait).
+- **Risques** : `LOOSE_TOUCH_STRETCH` 2,0 sans repère réel (validé le 07/12/2026 pour la touche lâchée après un contact perdu, réutilisation acceptée avec l'option A) : **dette, à calibrer au `L80`** (remarque du propriétaire du 15/12/2026 : multiplicateur à justifier) ; pertes en conduite qui s'effondrent si la touche est presque toujours rattrapée.
+- **Critères d'arrêt** : C-conduite (Dribbling bas > haut) ; C-récupération (la part des touches lâchées reprises par l'adversaire varie avec ses notes de vitesse et de contrôle, sur demande du propriétaire du 15/12/2026) ; au moins 1 perte par match par ce canal.
+- **Systèmes concernés** : `v2engine/decision.py`, `v2engine/match.py`.
+- **Niveau** : 2 (Fred), soumise avant application (DEC-020)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Valider (Recommandé) », puis « Oui, trace les trois et poursuis le L151 », après ses remarques sur le multiplicateur et sur la récupération)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; soumise avec DEC-049 et DEC-050 en une question ; tracée séparément sur demande du propriétaire.
+
+### DEC-049 — `L151` : contournement ou crochet raté, ballon au défenseur visé sur le même tirage que le duel
+
+- **Ticket** : `v2-realisme/L151`
+- **Date** : 15/12/2026
+- **Question** : au contournement ou crochet raté, qui a le ballon et comment ?
+- **Contexte** : dépossessions par match au `L145` : crochet 4,07, contournement 2,69.
+- **Décision** : ballon au défenseur visé ; p = chance du geste (`take_on_probability`, `hook_probability`), q = 1 − p, même tirage u : raté si u ≥ p ; maîtrisé si (1 − u) < q × `clean_tackle_share(q)` = q², sinon contré (déviation de la jambe du `11u`) ; traitement commun avec le tacle gagné.
+- **Justification** : la marge du duel déjà joué décide ; aucune lecture d'attribut, constante, tirage ni seuil ajoutés. La forme de la courbe (part maîtrisée = chance de gagner) vient du `11u` (validée par délégation le 08/12/2026, sans chiffre réel) : ni seuil nouveau, ni repère.
+- **Alternatives** : part maîtrisée lue sur Tackling contre Strength (double lecture) ; tacle résolu après le duel (double duel) ; toujours maîtrisé ; touche longue sans attribution (contredit DEC-045).
+- **Critères d'arrêt** : C1-contournement (Tackling du défenseur visé, rapport > 1, IC disjoints) ; part maîtrisée croissante avec q.
+- **Systèmes concernés** : `v2engine/duel.py`, `v2engine/match.py`.
+- **Niveau** : 2 (Fred), soumise avant application (DEC-020)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Valider (Recommandé) », puis « Oui, trace les trois et poursuis le L151 » : « vérifier que "nettement dominé" s'appuie sur la marge du duel existant », vérifié)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; tracée séparément sur demande du propriétaire.
+
+### DEC-050 — `L151` : perte pendant la rotation, touche trop longue sans attribution
+
+- **Ticket** : `v2-realisme/L151`
+- **Date** : 15/12/2026
+- **Question** : que devient le ballon perdu pendant la rotation qui précède la passe ou le tir ?
+- **Contexte** : dépossessions en rotation au `L145` : 2,78 par match.
+- **Décision** : touche longue tirée (`LONG_TOUCH_M`, `LONG_TOUCH_DEG`, inchangées), sans attribution ; `DISPOSSESSION_RADIUS_M` supprimé.
+- **Justification** : le porteur presque arrêté ne peut pas lâcher une touche de conduite ; conservateur.
+- **Risques** : `LONG_TOUCH_M` et `LONG_TOUCH_DEG` « validées d'office » le 08/11/2026 sans chiffre réel (dette signalée par Fred, à relire à la porte 0).
+- **Critères d'arrêt** : zéro perte « rotation » attribuée (C3).
+- **Systèmes concernés** : `v2engine/decision.py`, `v2engine/match.py`.
+- **Niveau** : 2 (Fred), soumise avant application (DEC-020)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Valider (Recommandé) », puis « Oui, trace les trois et poursuis le L151 »)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; tracée séparément sur demande du propriétaire.
+
+### DEC-051 — `L151` : critère d'arrêt atteint, correctif gardé, critères C-récupération et C3 à reposer
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L151
+- **Question** : C-récupération et C3 (à la lettre) échouent, tirs (+ 5,5 %) et face-à-face (+ 10 %) hors de la bande : accepter, compléter ou arrêter ?
+- **Décision proposée** : arrêter et renvoyer au propriétaire ; garder le code sans retouche ; mesures seules M1 (course au ballon lâché selon Pace et Acceleration, à distance comparable), M2 (origine des pertes « conduite », libellé distinct dans la trace), M3 (origine des tirs en plus) déclarées avant ; C-récupération mal posé (il exclut la course ; le contrôle d'un ballon lent est saturé, comme dans la réalité) ; C3 tenu sur le fond, à confirmer par M2. Signalé : les tacles ne réagissent pas à la disparition de 24 dépossessions par match (à diagnostiquer à la porte 0 ou en phase 2, jamais comme cible de volume).
+- **Alternatives** : accepter en l'état (critère du propriétaire non tenu) ; compléter dans le ticket (double lecture R1 ou constante nouvelle) ; retirer le correctif (perd le canal du tacle, rapport 3,83 contre 1,02).
+- **Niveau** : 3 (critère non tenu ; compteur DEC-020 à 3 sur 3)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« A : garder, mesurer (Recommandé) »)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; validée par le propriétaire (option A).

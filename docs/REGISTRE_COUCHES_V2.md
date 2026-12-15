@@ -72,6 +72,7 @@ Une consigne posée avec le rôle en variable, hors d'une branche `if role == �
 | Passer, tirer, conduire (choix du porteur) | `decision.choose_action` (options : `decision.evaluate_options`) | exécution de la passe et du tir dans `match` | v2-collectif/02 et suivants, v2-realisme/04d | voir `docs/CARTE_ATTRIBUTS_V2.md` (Passing, Vision, Decisions, Finishing, Long Shots…) |
 | Tirer : issue | `shooting.shot_probability`, `shooting.classify_unscored` | arrêt du gardien (`shooting.keeper_reach_m`) | v2-socle, v2-realisme/05 | Finishing, Composure, Long Shots |
 | Duel : tenter un tacle, son issue | `duel.should_attempt_tackle`, `duel.tackle_attempt_factor`, `duel.resolve_tackle` | faute (`duel.foul_probability`), ballon dévié | v2-realisme/04 (lot du duel) | Tackling, Aggression, Balance, Strength |
+| Ballon pris au contact du porteur (seul calcul, DEC-045) | tacle gagné (`duel.resolve_tackle`) ou contournement et crochet ratés (`duel.gesture_outcome`, tiré une fois avec le duel) ; issue commune `match._ball_won_at_contact` (maîtrisé ou contré, part `duel.clean_tackle_share`) | perte en conduite : touche lâchée sans attribution (`conduite.LOOSE_TOUCH_STRETCH`), jouée sur le terrain (`match._touch_intercepted`, contrôle par First Touch) ; rotation : touche longue (`decision.long_touch_velocity`) | v2-realisme/11u, L145, L151 | Tackling, Dribbling (et attributs du duel) ; aucun pour l'attribution |
 
 ## 6. Constats à la création (lecture, aucun correctif ; à ranger par le propriétaire)
 

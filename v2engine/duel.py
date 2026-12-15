@@ -610,9 +610,22 @@ def take_on_probability(holder: PlayerState, defender: PlayerState, side: int) -
     return min(TAKE_ON_MAX, base * speed * take_on_vulnerability(holder, defender, side))
 
 
-def take_on_succeeds(holder: PlayerState, defender: PlayerState, side: int) -> bool:
-    """Tirage du contournement (flux DUEL)."""
-    return DUEL.random() < take_on_probability(holder, defender, side)
+def gesture_outcome(probability: float) -> tuple[bool, bool]:
+    """Tirage du contournement ou du crochet (flux DUEL), un seul tirage `u` (ticket v2-realisme/L151, DEC-049) :
+    (réussi, ballon maîtrisé par le défenseur visé). Réussi si u < `probability`. Raté : le défenseur visé a gagné le
+    duel avec la chance q = 1 - `probability` ; comme au tacle gagné (ticket 11u), il maîtrise le ballon avec la part
+    `clean_tackle_share(q)` = q de ses gains, sur le même tirage ((1 - u) < q x q), sinon le ballon est contré sur sa
+    jambe. Aucun attribut lu ici : la marge du duel déjà joué décide."""
+    draw = DUEL.random()
+    if draw < probability:
+        return True, False
+    defender_win = 1.0 - probability
+    return False, (1.0 - draw) < defender_win * clean_tackle_share(defender_win)
+
+
+def take_on_succeeds(holder: PlayerState, defender: PlayerState, side: int) -> tuple[bool, bool]:
+    """Tirage du contournement (flux DUEL) : (réussi, ballon maîtrisé par le défenseur s'il est raté), `gesture_outcome`."""
+    return gesture_outcome(take_on_probability(holder, defender, side))
 
 
 # Le crochet (ticket v2-realisme/04h, lot L19 ; constantes proposées et validées par le propriétaire le 07/12/2026, avec
@@ -673,6 +686,6 @@ def hook_probability(holder: PlayerState, defender: PlayerState, side: int) -> f
     return min(TAKE_ON_MAX, base * momentum * turn * take_on_vulnerability(holder, defender, side))
 
 
-def hook_succeeds(holder: PlayerState, defender: PlayerState, side: int) -> bool:
-    """Tirage du crochet (flux DUEL)."""
-    return DUEL.random() < hook_probability(holder, defender, side)
+def hook_succeeds(holder: PlayerState, defender: PlayerState, side: int) -> tuple[bool, bool]:
+    """Tirage du crochet (flux DUEL) : (réussi, ballon maîtrisé par le défenseur s'il est raté), `gesture_outcome`."""
+    return gesture_outcome(hook_probability(holder, defender, side))

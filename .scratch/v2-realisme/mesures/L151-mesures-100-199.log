@@ -1,0 +1,58 @@
+matchs : 100
+compteurs par match :
+  M1 atteinte par le plus proche : 1.12
+  M1 issue|adversaire : 1.67
+  M1 issue|autre : 0.1
+  M1 issue|porteur : 23.05
+  M1 tirages : 24.83
+  M2 perte conduite|_step_loose_ball|interception d'une touche lâchée : 1.26
+  M2 perte conduite|_step_loose_ball|interception d'une touche ordinaire : 7.38
+  M2 perte conduite|_step_loose_ball|touche longue de rotation : 1.63
+  M3 face-à-face : 14.78
+  M3 pertes tirées au contact : 17.17
+  M3 pertes tirées au contact, tiers adverse : 5.31
+  M3 tirs : 40.74
+M1 :
+  < 1,5 m :
+    Δ bas (tirages) : <= -13 (338)
+    Δ haut (tirages) : >= 11 (369)
+    adversaire d'abord, bas : 6.80 % [4.59 ; 9.27]
+    adversaire d'abord, haut : 8.40 % [5.85 ; 11.44]
+    rapport haut / bas : 1.23
+    TENU : False
+  1,5 à 3 m :
+    Δ bas (tirages) : <= -13 (131)
+    Δ haut (tirages) : >= 11 (109)
+    adversaire d'abord, bas : 3.05 % [0.69 ; 6.02]
+    adversaire d'abord, haut : 0.00 % [0.00 ; 0.00]
+    rapport haut / bas : 0.0
+    TENU : False
+  >= 3 m :
+    Δ bas (tirages) : <= -13 (28)
+    Δ haut (tirages) : >= 11 (32)
+    adversaire d'abord, bas : 3.57 % [0.00 ; 10.71]
+    adversaire d'abord, haut : 3.12 % [0.00 ; 10.00]
+    rapport haut / bas : 0.88
+    TENU : False
+  toutes strates :
+    Δ bas (tirages) : <= -13 (497)
+    Δ haut (tirages) : >= 11 (510)
+    adversaire d'abord, bas : 5.63 % [3.82 ; 7.50]
+    adversaire d'abord, haut : 6.27 % [4.29 ; 8.27]
+    rapport haut / bas : 1.11
+    TENU : False
+  TENU (au moins une strate) : False
+M2 :
+  pertes « conduite » par match, par fonction et origine :
+    _step_loose_ball|interception d'une touche lâchée : 1.26
+    _step_loose_ball|interception d'une touche ordinaire : 7.38
+    _step_loose_ball|touche longue de rotation : 1.63
+  TENU (toutes du contact du ballon libre après une touche longue) : True
+M3 :
+  tirs estimés en plus par match (pondérés) : 3.597
+  part de la hausse observée des tirs (2,18) : 1.65
+  face-à-face estimés en plus par match : 1.073
+  part de la hausse observée des face-à-face (1,35) : 0.795
+  pertes tirées au contact dans le tiers adverse (part) : 0.309
+  TENU (>= 50 %) : True
+durée (min) : 23.8

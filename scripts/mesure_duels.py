@@ -73,7 +73,8 @@ class DuelProbe:
 
     def install(self):
         saved = {k: getattr(match, k) for k in ("_step_ball", "best_placed_tackler", "resolve_tackle",
-                                                "lost_carry_outcome", "occasion_quality", "_shot_origin")}
+                                                "_ball_won_at_contact", "long_touch_velocity", "occasion_quality",
+                                                "_shot_origin")}
 
         def step_ball(ball, dt, players, now_s=0.0, *args, **kwargs):
             self.now = now_s
@@ -100,13 +101,14 @@ class DuelProbe:
                 self._close(tackler.name, TACKLED if result.won else FOUL if result.foul else MISSED)
             return result
 
-        def lost_carry_outcome(holder, rivals, heading, **kwargs):  # `long_touch` : lot v2-realisme/L17b
-            taker, velocity = saved["lost_carry_outcome"](holder, rivals, heading, **kwargs)
-            if taker is not None and taker.name in self.open:
-                self._close(taker.name, LOST)
-            elif taker is not None or velocity is not None:  # (None, None) : perte tirée sans suite (L17b)
-                self.lost_alone += 1
-            return taker, velocity
+        def ball_won_at_contact(ball, winner, holder, *args, **kwargs):  # ticket v2-realisme/L151 : contournement raté
+            if winner.name in self.open:  # le tacle gagné est déjà clos par `resolve_tackle`
+                self._close(winner.name, LOST)
+            return saved["_ball_won_at_contact"](ball, winner, holder, *args, **kwargs)
+
+        def long_touch_velocity(heading):  # perte pendant la rotation : touche trop longue, sans attribution (L151)
+            self.lost_alone += 1
+            return saved["long_touch_velocity"](heading)
 
         def occasion_quality(holder, goal, keeper, opponents, mates=()):  # coéquipiers : écrans (lot L36, 05k)
             self.in_shot = True  # appelée une fois par tir tracé, juste avant `_shot_origin` (`match._execute`)
@@ -121,8 +123,8 @@ class DuelProbe:
             return origin
 
         match._step_ball, match.best_placed_tackler, match.resolve_tackle = step_ball, best_placed_tackler, resolve_tackle
-        match.lost_carry_outcome, match.occasion_quality, match._shot_origin = (lost_carry_outcome, occasion_quality,
-                                                                                shot_origin)
+        match._ball_won_at_contact, match.long_touch_velocity = ball_won_at_contact, long_touch_velocity
+        match.occasion_quality, match._shot_origin = occasion_quality, shot_origin
 
         def restore() -> None:
             for k, v in saved.items():

@@ -217,3 +217,4 @@ Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Syn
 - 13/12/2026, Claude : `L138b` ajouté à la phase 0 (correctif né du `L138a`, critère d'arrêt (a) de DEC-034 ; décision du propriétaire « Q0 oui, comme Fred », DEC-035).
 - 13/12/2026, Claude : `L138c` ajouté à la phase 0 (réponse du propriétaire à Q3 du `L138a`).
 - 13/12/2026, Claude : `L138d` ajouté à la phase 0 avant le `L138b` (règle 2 : créé en cours de route, il bloque le ticket en cours), décision du propriétaire (Q2 du `L138b` : « A : ticket d'outillage », DEC-037).
+- 15/12/2026, Claude : `L154` ajouté à la phase 0, avant le `L141` (diagnostic né du `L151`, mesure M1 non tenue), décision du propriétaire du 15/12/2026 sur Q-L151b : « Clore, diagnostic en phase 0 (Recommandé) ».

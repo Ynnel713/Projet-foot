@@ -158,6 +158,9 @@ CARRY_DRIBBLING_BINS = (0, 40, 55, 70)
 LINE_GAP_LIMITS_M = (0.1, 0.5, 1.0, 2.0)
 LINE_JUMP_M, LINE_FLIP_M, MARKING_GAP_M = 0.5, 0.1, 2.0
 CARRY_PREFIX = "calibration conduite, "
+# ballon gagné au contact sur un contournement ou un crochet raté (ticket v2-realisme/L151) : détail de `PERTE` et de
+# `TACLE_CONTRE`, hors des tacles gagnés
+GESTURE_LOSSES = ("contournement", "crochet")
 # Calibration de la passe (ticket v2-realisme/18g) : chance évaluée au lancement (`possession.pass_success_probability`,
 # celle que lit la décision) contre issue au premier contact : perdue si un adversaire touche le ballon le premier, ou si
 # le ballon sort ou est sifflé avec remise pour l'adversaire sans contact (ticket 18h) ; reçue
@@ -1692,7 +1695,11 @@ class Collector:
                 self.count[f"mésententes : {event.detail}"] += 1
                 if event.detail == ANTICIPATION_NON_LUE:  # seule celle-ci dépend de l'entente du duo : par tiers
                     self.count[f"mésententes : {tiers.get(event.team, 'entente moyenne')}"] += 1
-            if (event.kind == PERTE and event.detail == "tacle") or event.kind == TACLE_CONTRE:  # ticket 11u, lot L22
+            if event.kind in (PERTE, TACLE_CONTRE) and event.detail in GESTURE_LOSSES:  # contournement ou crochet raté (L151)
+                self.count[f"gestes ratés : {'maîtrisés' if event.kind == PERTE else 'contrés'}"] += 1
+            # tacle gagné (ticket 11u, lot L22) ; `TACLE_CONTRE` d'un geste raté exclu (ticket v2-realisme/L151)
+            if (event.kind == PERTE and event.detail == "tacle") or (event.kind == TACLE_CONTRE
+                                                                    and event.detail not in GESTURE_LOSSES):
                 issue = "propre" if event.kind == PERTE else "contré"
                 tackler_team = {"home": "away", "away": "home"}[event.team]
                 held = team_holding_after(events, event, holders=self.holders)

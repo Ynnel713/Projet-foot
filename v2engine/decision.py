@@ -120,12 +120,11 @@ ONE_TOUCH_PRESSURE_GAIN = 0.5
 # match étaient abandonnées sur de petites variations (baisse médiane 0,13 ; 8 matchs) ; avec 0,3 : environ 16 par match,
 # les lignes réellement coupées.
 LANE_CLOSED_DROP = 0.3
-# Où va le ballon perdu en conduite (ticket v2-realisme/04b, constantes proposées le 08/11/2026, validées d'office ;
-# chiffres réels : non trouvés). Un adversaire à moins de `DISPOSSESSION_RADIUS_M` (la portée du tacle, `match.TACKLE_RADIUS_M`)
-# prend le ballon avec la probabilité de la gêne (70 % à 1,5 m, 100 % au contact) ; sinon, ou si le ballon lui échappe, c'est
-# une touche trop longue : il s'arrête devant le porteur à une distance tirée dans `LONG_TOUCH_M`, dans un angle de
-# +/- `LONG_TOUCH_DEG` autour de sa direction de conduite. Sans adversaire au contact, jamais de dépossession.
-DISPOSSESSION_RADIUS_M = 1.5
+# Ballon perdu pendant la rotation qui précède la passe ou le tir (ticket v2-realisme/04b, constantes proposées le
+# 08/11/2026, validées d'office ; chiffres réels : non trouvés, dette signalée au L151) : touche trop longue, il s'arrête
+# devant le porteur à une distance tirée dans `LONG_TOUCH_M`, dans un angle de +/- `LONG_TOUCH_DEG` autour de sa direction.
+# Personne ne reçoit le ballon d'office (ticket v2-realisme/L151, DEC-045 et DEC-050) : seul le tacle prend le ballon au
+# contact ; la dépossession au plus proche (`DISPOSSESSION_RADIUS_M`, sans attribut) est retirée.
 LONG_TOUCH_M = (1.5, 4.0)
 LONG_TOUCH_DEG = 30.0
 # Valeur future d'une passe (ticket v2-collectif/13, validé par le propriétaire le 01/11/2026) : part de la valeur qui
@@ -974,23 +973,15 @@ def dribble_lost(holder: PlayerState, opponents: list[PlayerState], duration_s: 
     return DUEL.random() < dribble_loss_probability(holder, pressure(holder, opponents), duration_s)
 
 
-def lost_carry_outcome(holder: PlayerState, opponents: list[PlayerState],
-                       heading: Vec2, long_touch: bool = True) -> tuple[PlayerState | None, Vec2 | None]:
-    """Où va le ballon perdu en conduite (ticket v2-realisme/04b) : `(adversaire, None)` s'il est dépossédé, sinon
-    `(None, vitesse du ballon)` pour une touche trop longue dans la direction `heading` (vitesse de départ pour que le
-    ballon, freiné, s'arrête à la distance tirée). Aucun attribut lu : le tirage est celui de la perte (flux DUEL).
-    `long_touch=False` (conduite, lot v2-realisme/L17b, ticket 04f) : pas de touche longue tirée, `(None, None)` ; elle
-    se joue sur le terrain (`match._touch_intercepted`). La perte pendant la rotation (07e) la garde."""
-    near = [o for o in opponents if holder.position.distance_to(o.position) < DISPOSSESSION_RADIUS_M]
-    if near and DUEL.random() < pressure(holder, opponents):
-        return min(near, key=lambda o: holder.position.distance_to(o.position)), None
-    if not long_touch:
-        return None, None
+def long_touch_velocity(heading: Vec2) -> Vec2:
+    """Vitesse du ballon perdu pendant la rotation (ticket v2-realisme/07e) : touche trop longue dans la direction
+    `heading` (vitesse de départ pour que le ballon, freiné, s'arrête à la distance tirée), flux DUEL. Aucun attribut,
+    aucun adversaire : le ballon est libre (ticket v2-realisme/L151, DEC-050)."""
     distance = DUEL.uniform(*LONG_TOUCH_M)
     angle = math.radians(DUEL.uniform(-LONG_TOUCH_DEG, LONG_TOUCH_DEG))
     d = heading.normalized()
     direction = Vec2(d.x * math.cos(angle) - d.y * math.sin(angle), d.x * math.sin(angle) + d.y * math.cos(angle))
-    return None, direction * freinage.launch_speed(distance, BALL_STOPPED_MPS)
+    return direction * freinage.launch_speed(distance, BALL_STOPPED_MPS)
 
 
 def arrival_s(opponent: PlayerState, point: Vec2, projection: float = 1.0) -> float:
