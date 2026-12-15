@@ -130,6 +130,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 3 | `L100b` | face-à-face : fermeture d'angle |
 | 4 | `L100c` | face-à-face : options de l'attaquant (le face-à-face est traité d'un bloc) |
 | 5 | `L56` | tête au but et tête du gardien |
+| 5a | `L155` (créé le 15/12/2026) | diagnostic : gardien qui hésite au face-à-face et gardien en mouvement au tir (DEC-052, décision du propriétaire) ; règle 2 |
 | 6 | `L106` | **porte 3** : validation des face-à-face |
 
 ### Phase 4 — Attaque : collectif d'abord, puis technique (porte 4 : `L144`)

@@ -373,14 +373,19 @@ KEEPER_AGILITY_REFERENCE_NOTE = 65.0
 KEEPER_DIVE_MPS_PER_POINT = 0.04
 KEEPER_DIVE_BOUNDS_MPS = (4.0, 7.0)
 # Face-à-face (ticket v2-realisme/03e, déplacé ici au 03b1 pour servir aussi à l'arrêt) : un adversaire de champ à
-# `ONE_ON_ONE_RANGE_M` ou moins du but, sans défenseur de champ sur sa ligne de tir.
+# `ONE_ON_ONE_RANGE_M` ou moins du but, sans défenseur de champ sur sa ligne de tir ni assez près pour gêner sa frappe
+# (pression au tir nulle, ticket v2-realisme/L153, DEC-047).
 ONE_ON_ONE_RANGE_M = 25.0
 
 
 def one_on_one(shooter: PlayerState, goal: Vec2, defenders: list[PlayerState]) -> bool:
     """Vrai si `shooter` est seul face au gardien : à `ONE_ON_ONE_RANGE_M` ou moins de `goal`, aucun défenseur de champ
-    de `defenders` sur sa ligne de tir (`gardien.face_to_face`)."""
-    return shooter.position.distance_to(goal) <= ONE_ON_ONE_RANGE_M and block_probability(shooter, goal, defenders) == 0.0
+    de `defenders` sur sa ligne de tir, et aucun qui le mette sous pression (`shot_pressure` nulle, même règle que la
+    frappe ; ticket v2-realisme/L153). Une seule définition pour l'arrêt, l'xG et l'avance du gardien
+    (`gardien.face_to_face`)."""
+    return (shooter.position.distance_to(goal) <= ONE_ON_ONE_RANGE_M
+            and block_probability(shooter, goal, defenders) == 0.0
+            and shot_pressure(shooter, goal, defenders) == 0.0)
 
 
 def keeper_profile(keeper: PlayerState | None, face_to_face: bool) -> tuple[float, float, float]:

@@ -964,6 +964,8 @@ class Collector:
                 acc[3] += jump > BIG_JUMP_M
                 acc[4] = max(acc[4], jump)
         self.keeper_target[keeper.name] = intention.target if placed or state == FACE_A_FACE else None
+        # ticket v2-realisme/L153 (réserve A2 de l'expert du L147) : part des instants du gardien passés en face-à-face
+        self.stats["gardien : en face-à-face (part du temps)"].add(1.0 if state == FACE_A_FACE else 0.0)
         if state == FACE_A_FACE and previous != FACE_A_FACE:  # ticket v2-realisme/03e : épisodes de face-à-face
             self.count["gardien : face-à-face"] += 1
         if state == SORTIE and previous != SORTIE:

@@ -71,6 +71,7 @@ Une consigne posée avec le rôle en variable, hors d'une branche `if role == �
 |---|---|---|---|---|
 | Passer, tirer, conduire (choix du porteur) | `decision.choose_action` (options : `decision.evaluate_options`) | exécution de la passe et du tir dans `match` | v2-collectif/02 et suivants, v2-realisme/04d | voir `docs/CARTE_ATTRIBUTS_V2.md` (Passing, Vision, Decisions, Finishing, Long Shots…) |
 | Tirer : issue | `shooting.shot_probability`, `shooting.classify_unscored` | arrêt du gardien (`shooting.keeper_reach_m`) | v2-socle, v2-realisme/05 | Finishing, Composure, Long Shots |
+| Face-à-face (le porteur est-il seul face au gardien ?) | `shooting.one_on_one` : 25 m ou moins, ligne de tir libre (`shooting.block_probability` nulle) et pression au tir nulle (`shooting.shot_pressure`, même règle que la frappe ; L153, DEC-047) | profil du gardien à l'arrêt et au jugement du tireur (`shooting.keeper_profile`), avance du gardien (`gardien.face_to_face`) | v2-realisme/03e, 03b1, L153 | aucun (géométrie) ; en dépend One on Ones du gardien |
 | Duel : tenter un tacle, son issue | `duel.should_attempt_tackle`, `duel.tackle_attempt_factor`, `duel.resolve_tackle` | faute (`duel.foul_probability`), ballon dévié | v2-realisme/04 (lot du duel) | Tackling, Aggression, Balance, Strength |
 
 ## 6. Constats à la création (lecture, aucun correctif ; à ranger par le propriétaire)

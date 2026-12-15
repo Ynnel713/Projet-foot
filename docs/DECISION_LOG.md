@@ -858,3 +858,19 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 15/12/2026 (« Q-L147, face-à-face […] Quelle définition ? » : « (a) D4, en phase 0 (Recommandé) ») ; règle « pression au tir nulle » ; correctif `L153`, phase 0
   - 15/12/2026, proposée par Fred (niveau 3) après M1 ; hors de la délégation du 14/12/2026 : question posée au propriétaire au rapport.
   - 15/12/2026, validée par le propriétaire (option a, phase 0) ; `L153` créé en fin de phase 0.
+
+### DEC-052 — `L153` : écarts de C1 et des tirs expliqués, hésitation du gardien en face-à-face (validée par le propriétaire)
+- **Ticket** : `v2-realisme/L153` (phase 0, systémique)
+- **Question** : clôturer avec C1 (12,0 % de face-à-face au lieu de 9,5 ± 2 %) et tirs (- 6,1 %) hors bande ? Que faire des épisodes de face-à-face très courts ?
+- **Contexte** : critère d'arrêt du contrat déclenché. M1 : 87 % de la baisse des tirs (- 185 sur - 213) dans « ligne libre, 25 m ou moins, pression > 0 », autres tirs - 1 % ; M2 : gardien sorti, chance de but vue par le tireur 0,179 contre 0,110 gardien placé, 87 % d'écarts positifs ; M3 non significatif (+ 4,9 points) ; épisodes FACE_A_FACE d'une seule décision 10,7 % -> 17,2 % (en nombre 6,6 -> 3,75 par match, précision de l'expert à la clôture), médiane 0,7 -> 0,4 s ; pression nulle sur 100 % des face-à-face ; buts 644 -> 641 (sonde `L153-sonde-diagnostic.py`, graines 0 à 99, PC).
+- **Décision** : (a) accepter les deux écarts comme effets de la définition et clôturer `L153` ; ticket de diagnostic `L155` en phase 3 (bascule d'état du gardien et couverture du gardien en mouvement), sans code moteur.
+- **Justification** : baisse des tirs mesurée et causale (M1, M2) ; + 67 face-à-face de même nature (distance, gêne, conversion) ; hésitation ancienne, amplifiée, à corriger sans marge par un mécanisme du gardien (phase 3).
+- **Alternatives** : (b) clôturer sans ticket, point relu à `L106` ; (c) traiter l'hésitation dans `L153` (règle nouvelle, porte 0 retardée).
+- **Risques** : gardien qui hésite visible environ 4 fois par match jusqu'à la phase 3 ; + 67 face-à-face non expliqués.
+- **Critères d'arrêt** : à la porte 0 (`L141`), buts hors ± 5 % de 6,44, épisodes d'une seule décision > 17,2 % ou part de face-à-face > 13 % des tirs : question rouverte. À `L106` : épisodes d'une seule décision revenus sous 10,7 % sans constante nouvelle.
+- **Tests** : sonde `L153-sonde-diagnostic.py` rejouée à la porte 0 et à `L106`.
+- **Systèmes concernés** : `v2engine/shooting.py` (`one_on_one`, `_keeper_cover`), `v2engine/gardien.py` (`face_to_face`), `v2engine/cerveau.py` (FACE_A_FACE).
+- **Niveau** : 3 (Fred), confiance élevée (tirs) à moyenne (face-à-face, hésitation)
+- **Statut** : validée par le propriétaire le 15/12/2026 (Q-L153, options a, b, c : « A »)
+  - 15/12/2026, proposée par Fred (niveau 3) après M1 à M3 ; diagnostic M1 à M3 de niveau 1 (hors du compte DEC-020).
+  - 15/12/2026, validée par le propriétaire (option a) ; `L155` créé en fin de phase 3.
