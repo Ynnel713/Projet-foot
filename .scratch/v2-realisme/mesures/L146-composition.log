@@ -1,0 +1,13 @@
+Vérification de composition (L146, avis de Fred niveau 1), relevé L146-faute-100.json
+tirage gagnant : n = 1692 ; chance de faute calculée 0.499 ; part observée 0.505 ; base 0.389 ; réussite calculée 0.535
+tirage raté : n = 2622 ; chance de faute calculée 0.454 ; part observée 0.440 ; base 0.341 ; réussite calculée 0.321
+debout, gagnant : n = 1585 ; chance de faute calculée 0.485 ; part observée 0.493 ; base 0.390 ; réussite calculée 0.541
+debout, raté : n = 2369 ; chance de faute calculée 0.432 ; part observée 0.412 ; base 0.341 ; réussite calculée 0.325
+glissé, gagnant : n = 107 ; chance de faute calculée 0.714 ; part observée 0.692 ; base 0.377 ; réussite calculée 0.446
+glissé, raté : n = 253 ; chance de faute calculée 0.661 ; part observée 0.696 ; base 0.342 ; réussite calculée 0.281
+base basse (tiers inférieur), gagnant : n = 302 ; chance de faute calculée 0.259 ; part observée 0.235 ; base 0.201 ; réussite calculée 0.425
+base basse (tiers inférieur), raté : n = 737 ; chance de faute calculée 0.250 ; part observée 0.242 ; base 0.188 ; réussite calculée 0.244
+base moyenne, gagnant : n = 655 ; chance de faute calculée 0.457 ; part observée 0.502 ; base 0.355 ; réussite calculée 0.509
+base moyenne, raté : n = 1166 ; chance de faute calculée 0.460 ; part observée 0.447 ; base 0.347 ; réussite calculée 0.300
+base haute (tiers supérieur), gagnant : n = 735 ; chance de faute calculée 0.635 ; part observée 0.619 ; base 0.496 ; réussite calculée 0.604
+base haute (tiers supérieur), raté : n = 719 ; chance de faute calculée 0.655 ; part observée 0.631 ; base 0.488 ; réussite calculée 0.433

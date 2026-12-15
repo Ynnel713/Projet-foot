@@ -796,3 +796,21 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
+
+### DEC-046 — `L146` : faute au tacle liée à l'issue du duel (proposée)
+
+- **Ticket** : `v2-realisme/L146` (phase 0, diagnostic)
+- **Date** : 15/12/2026
+- **Question** : un tacle sur deux est sifflé et un tacle gagnant l'est autant qu'un raté ; que faire ?
+- **Contexte** : 43,14 tacles et 20,08 fautes de tacle par match ; facteurs du `11d` et du glissé 23,8 % de la chance de faute (empilement non confirmé) ; base seule 15,5 fautes par match ; faute tirée sans lien avec l'issue (duel.py:365-369), écart 50,5 / 44,0 % expliqué par la composition ; 8,55 gains annulés par match ; graines 0 à 99, PC.
+- **Décision proposée** : correctif en phase 2 (porte `L54`), classé local : faute liée à l'issue du tacle, à chance moyenne de faute constante (garde ± 5 % sur les fautes de tacle par match) ; base `_FOUL_BASELINE` et nombre de tentatives au `L80`.
+- **Justification** : défaut de comportement (le tacle propre sifflé) et non de volume ; une seule fonction (`resolve_tackle`).
+- **Alternatives** : (b) statu quo jusqu'au `L80` ; (c) baisse de la base (volume avant le `L80`, défaut intact).
+- **Risques** : Tackling agit indirectement sur la faute (contraire au ticket 30, 04/11/2026 ; R1 à examiner sur l'effet cumulé) ; constante nouvelle (écart de risque gagnant / raté).
+- **Critères d'arrêt** : à poser au contrat du correctif.
+- **Tests** : à poser au correctif.
+- **Systèmes concernés** : `v2engine/duel.py` (`resolve_tackle`, `tackle_probabilities`).
+- **Niveau** : 3 (Fred)
+- **Statut** : proposée ; décision du propriétaire attendue (Q-L146)
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3) ; hors de la délégation du 14/12/2026 : question posée au propriétaire au rapport.
