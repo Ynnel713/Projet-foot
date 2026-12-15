@@ -1,0 +1,31 @@
+﻿        """Contrôle complet (DEC-034), rejoué à chaque porte : graines de scène 0 à 31, décision et résolution."""
+        seeds = INTEGRATION_SEEDS
+        pairs = undeclared_pairs(engine_pairs(seeds)[0], think_quantity, _declared())
+        pairs_r = undeclared_pairs(resolution_double_counts(engine_resolution_effects(seeds), engine_r3(seeds)[0]),
+                                   resolution_quantity, _declared())
+>       assert not pairs and not pairs_r, "Paires d'attributs sur une même grandeur (R1) :\n" + _report(pairs) + \
+            "\n" + _report(pairs_r)
+E       AssertionError: Paires d'attributs sur une même grandeur (R1) :
+E         Pace + Positioning : 1 cas, par ex. (393, 'Vanderson', 'repasser derrière le ballon', 'target')
+E         
+E       assert (not {frozenset({'Pace', 'Positioning'}): [(393, 'Vanderson', 'repasser derrière le ballon', 'target')]})
+
+tests\test_attribut_99_contre_11.py:757: AssertionError
+___________ test_integration_paires_et_acceptations_servent_encore ____________
+[gw0] win32 -- Python 3.12.10 C:\simulafoot\.venv\Scripts\python.exe
+
+    @pytest.mark.integration
+    def test_integration_paires_et_acceptations_servent_encore():
+        """Une acceptation provisoire ou une ligne de la table qu'aucun cas des 32 graines n'emploie fait échouer."""
+        unused = unused_declarations(INTEGRATION_SEEDS)
+>       assert not unused, "Paires déclarées qui ne servent plus :\n" + "\n".join(unused)
+E       AssertionError: Paires déclarées qui ne servent plus :
+E         | Decisions + Work Rate | `think.allure` | `se replier` (`defense.retreat_urgent`, defense.py:338 ; `defense.retreat_intensity`, defense.py:284) | idem, allure du repli | `L108b` | propriétaire, 13/12/2026 (Q4 du `L138a`) |
+E       assert not ['| Decisions + Work Rate | `think.allure` | `se replier` (`defense.retreat_urgent`, defense.py:338 ; `defense.retreat_intensity`, defense.py:284) | idem, allure du repli | `L108b` | propriétaire, 13/12/2026 (Q4 du `L138a`) |']
+
+tests\test_attribut_99_contre_11.py:765: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_attribut_99_contre_11.py::test_integration_aucun_double_comptage_sur_32_graines@attribut_99_contre_11
+FAILED tests/test_attribut_99_contre_11.py::test_integration_paires_et_acceptations_servent_encore@attribut_99_contre_11
+2 failed in 1127.13s (0:18:47)
+duree: 00:18:47.9377987

@@ -70,8 +70,9 @@ SPECIALITES = {"Finishing", "Long Shots", "Penalty Taking", "Corners", "Free Kic
 # le branchera). Une entrée devenue inutile fait échouer : la liste se vide au fil des tickets.
 _REST = "v2-attributs-contextes/08"
 TRANSITION = {
-    # Work Rate : premier contexte « repli après la perte » au ticket v2-attributs-contextes/03 (réduit) ; le second,
-    # sans effet sur les buts, au ticket 08 (décision du propriétaire du 17/11/2026, ticket 03m)
+    # Work Rate : premier contexte « repli après la perte » au ticket v2-attributs-contextes/03 (réduit), retiré au
+    # ticket v2-realisme/L138b (DEC-035) ; contextes à trouver au ticket 08 (décision du propriétaire du 17/11/2026,
+    # ticket 03m)
     "Work Rate": ("17/11/2026", _REST),
     # Vision : premier contexte « lecture du pressing » au ticket v2-collectif/15b1 ; Decisions et Anticipation en
     # sont sortis au ticket v2-attributs-contextes/04a (second contexte : « choix défensif ») ; Positioning au ticket 04b
@@ -81,7 +82,10 @@ TRANSITION = {
     # Flair : premier contexte « goût du risque » au ticket v2-attributs-contextes/05 (lot L14) ; le second au ticket 08
     # Vision : second contexte « timing de la passe en profondeur » au lot v2-collectif/L40a (08/12/2026)
     "Flair": ("17/11/2026", _REST),
-    # Teamwork : second contexte « lire l'intention du passeur » au lot v2-collectif/L40b (08/12/2026), il sort de la liste
+    # Teamwork : second contexte « lire l'intention du passeur » au lot v2-collectif/L40b (08/12/2026), il sort de la liste ;
+    # il y revient au ticket v2-realisme/L138b (DEC-035, propriétaire, 13/12/2026) : « repli après la perte » retiré, un
+    # seul contexte (« lire l'intention du passeur ») ; second contexte à trouver au ticket 08
+    "Teamwork": ("13/12/2026", _REST),
     # gardien : Reflexes (réaction) et One on Ones (portée en face-à-face) lus seuls sur l'arrêt depuis le ticket
     # v2-attributs-restants/03b1 (dérogation A8 levée), Handling seul sur la prise de balle depuis le ticket 03b2,
     # Rushing Out (tendance) seul sur la hauteur et les sorties depuis le ticket 03b3a, Eccentricity (tendance) seule

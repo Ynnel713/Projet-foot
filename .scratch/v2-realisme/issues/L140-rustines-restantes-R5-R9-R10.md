@@ -1,6 +1,6 @@
 # L140: Rustines restantes R5, R9, R10 : diagnostic, puis retrait ou réécriture (une par une)
 
-**Status:** à faire (13/12/2026) ; phase 0, ordre 8 (`L136`).
+**Status:** découpé (14/12/2026) en `L140a` (R5 et exception du dernier défenseur `carry_mode`), `L140b` (R9) et `L140c` (R10), dans cet ordre, sur décision du propriétaire du 14/12/2026 (« GO, découpe et lance le L140a ») ; `L140a` livré le 14/12/2026 (R5 et dernier défenseur retirés, `L148` créé) ; phase 0, ordre 8 (`L136`).
 
 **Origine :** `L136`, constat du 13/12/2026 : trois rustines de l'audit du `L115` sont encore dans le code : R5 `carry_loss_point` (prix de la conduite du gardien, `L94`), R9 `pass_anchor` (marge pendant le vol de la passe, `L113`), R10 `RETURN_BEHIND_M` (repasser 3 m derrière le ballon après une perte dans son camp, `10m3` ; le `L105` ne l'a pas réabsorbée).
 

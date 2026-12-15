@@ -1,7 +1,8 @@
 """Tests du moteur V2, tickets v2-realisme/04a et 04b : le risque de perdre le ballon en conduisant est le même à l'évaluation
 (`decision.keep_ball_probability`) et à la résolution (`decision.dribble_lost`, un tirage par intervalle de décision).
-Voir .scratch/v2-realisme/issues/04a-conduite-risque-unifie.md. Ticket 04b : où va le ballon perdu (dépossession
-au contact, sinon touche trop longue), `decision.lost_carry_outcome`."""
+Voir .scratch/v2-realisme/issues/04a-conduite-risque-unifie.md. Ticket 04b, repris au L151 (DEC-045, DEC-048, DEC-050) :
+où va le ballon perdu ; personne ne le reçoit d'office : en conduite, la touche du pas est lâchée et se joue sur le
+terrain ; pendant la rotation, touche trop longue (`decision.long_touch_velocity`)."""
 
 from __future__ import annotations
 
@@ -10,9 +11,10 @@ from dataclasses import replace
 
 from v2engine import decision
 from v2engine.ball_state import BallState
-from v2engine.decision import (DECISION_INTERVAL_S, DISPOSSESSION_RADIUS_M, DRIBBLE_REFERENCE_S, LONG_TOUCH_DEG, LONG_TOUCH_M,
+from v2engine import conduite
+from v2engine.decision import (DECISION_INTERVAL_S, DRIBBLE_REFERENCE_S, LONG_TOUCH_DEG, LONG_TOUCH_M,
                                Action, dribble_loss_probability, dribble_lost, evaluate_options, keep_ball_probability,
-                               lost_carry_outcome)
+                               long_touch_velocity)
 from v2engine.flux import DUEL, PASSE
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.match import GOAL_CENTER_Y, TACKLE_RADIUS_M, _step_ball
@@ -110,14 +112,14 @@ def test_a_kept_carry_goes_on_as_before(monkeypatch) -> None:
 
 
 
-# --- Ticket v2-realisme/04b : où va le ballon perdu ---------------------------------------------------------------
+# --- Ticket v2-realisme/04b, repris au L151 : où va le ballon perdu ----------------------------------------------
 
 HEADING = Vec2(1.0, 0.0)
 
 
-def _outcomes(holder: PlayerState, opponents: list[PlayerState], trials: int = 2000) -> list[tuple[PlayerState | None, Vec2 | None]]:
+def _long_touches(trials: int = 2000) -> list[Vec2]:
     DUEL.seed(20261108)
-    return [lost_carry_outcome(holder, opponents, HEADING) for _ in range(trials)]
+    return [long_touch_velocity(HEADING) for _ in range(trials)]
 
 
 def _rest_distance(velocity: Vec2) -> float:
@@ -125,70 +127,48 @@ def _rest_distance(velocity: Vec2) -> float:
     return freinage.distance_to_slow(velocity.length(), BALL_STOPPED_MPS)
 
 
-def test_the_dispossession_reach_is_the_tackle_reach() -> None:
-    assert DISPOSSESSION_RADIUS_M == TACKLE_RADIUS_M
+def test_the_dispossession_to_the_nearest_is_gone() -> None:
+    # ticket v2-realisme/L151 (DEC-045) : plus de dépossession au plus proche, sans attribut
+    assert not hasattr(decision, "DISPOSSESSION_RADIUS_M") and not hasattr(decision, "lost_carry_outcome")
 
 
-def test_without_an_opponent_in_contact_the_ball_is_never_taken_and_runs_ahead_within_the_bounds() -> None:
-    holder = _player(attributes={"Dribbling": 55})
-    for rivals in ([], [_player("Adv", "away", holder.position + Vec2(1.6, 0.0))], [_player("Adv", "away", holder.position + Vec2(3.0, 0.0))]):
-        for taker, velocity in _outcomes(holder, rivals):
-            assert taker is None and velocity is not None
-            assert LONG_TOUCH_M[0] - 1e-9 <= _rest_distance(velocity) <= LONG_TOUCH_M[1] + 1e-9
-            assert abs(math.degrees(math.atan2(velocity.y, velocity.x))) <= LONG_TOUCH_DEG + 1e-9
+def test_the_long_touch_runs_ahead_within_the_bounds() -> None:
+    for velocity in _long_touches():
+        assert LONG_TOUCH_M[0] - 1e-9 <= _rest_distance(velocity) <= LONG_TOUCH_M[1] + 1e-9
+        assert abs(math.degrees(math.atan2(velocity.y, velocity.x))) <= LONG_TOUCH_DEG + 1e-9
 
 
-def test_in_contact_both_outcomes_happen_and_the_share_follows_the_pressure() -> None:
-    holder = _player(attributes={"Dribbling": 55})
-    for gap in (0.5, 1.4):
-        rival = _player("Adv", "away", holder.position + Vec2(gap, 0.0))
-        outcomes = _outcomes(holder, [rival], trials=5000)
-        taken = sum(taker is rival for taker, _ in outcomes) / len(outcomes)
-        assert 0.0 < taken < 1.0
-        assert abs(taken - pressure(holder, [rival])) < 0.03  # 0,90 à 0,5 m, 0,72 à 1,4 m
-        assert all((taker is None) == (velocity is not None) for taker, velocity in outcomes)
-
-
-def test_the_nearest_opponent_in_contact_takes_the_ball() -> None:
-    holder = _player()
-    near, far = _player("Proche", "away", holder.position + Vec2(0.4, 0.0)), _player("Loin", "away", holder.position + Vec2(1.2, 0.0))
-    takers = {taker.name for taker, _ in _outcomes(holder, [far, near]) if taker is not None}
-    assert takers == {"Proche"}
-
-
-def test_the_lost_ball_reads_no_attribute_and_no_other_stream() -> None:
-    # point de vigilance du 04a (réserve A4) : ni Composure, ni First Touch, ni vitesse de course, ni le flux PASSE
-    rival = lambda: [_player("Adv", "away", Vec2(50.8, 34.0))]
-    weak = _player(attributes={"Composure": 11, "First Touch": 11, "Dribbling": 55})
-    strong = replace(_player(attributes={"Composure": 99, "First Touch": 99, "Dribbling": 55}), velocity=Vec2(7.0, 0.0))
+def test_the_long_touch_reads_no_attribute_and_no_other_stream() -> None:
+    # point de vigilance du 04a (réserve A4) : aucun joueur lu, ni le flux PASSE
     passe_before = PASSE.getstate()
-    summary = lambda holder: [(taker is not None, velocity) for taker, velocity in _outcomes(holder, rival(), 200)]
-    assert summary(weak) == summary(strong) and {kept for kept, _ in summary(weak)} == {True, False}
+    assert _long_touches(200) == _long_touches(200)
     assert PASSE.getstate() == passe_before
 
 
-def _lost_carry_with_rival_at(gap: float, monkeypatch) -> tuple[BallState, PlayerState, PlayerState]:
+def _lost_carry_with_rival_at(gap: float, monkeypatch, lost: bool = True) -> tuple[BallState, PlayerState, PlayerState]:
     holder = replace(_player("Porteur", attributes={"Dribbling": 55}), velocity=Vec2(5.0, 0.0))
     rival = _player("Adv", "away", holder.position + Vec2(gap, 0.0))
     ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="Porteur")
     monkeypatch.setattr("v2engine.match.choose_action", lambda *args: Action("dribble", 1.0, point=Vec2(58.0, 34.0)))
-    monkeypatch.setattr("v2engine.match.dribble_lost", lambda *args, **kwargs: True)
+    monkeypatch.setattr("v2engine.match.dribble_lost", lambda *args, **kwargs: lost)
+    monkeypatch.setattr("v2engine.match.should_attempt_tackle", lambda *args, **kwargs: False)
     DUEL.seed(1)
     _step_ball(ball, 0.1, [holder, rival], now_s=1.0)
     return ball, holder, rival
 
 
-def test_a_dispossession_hands_the_ball_to_the_opponent_like_a_won_tackle(monkeypatch) -> None:
-    monkeypatch.setattr("v2engine.match.lost_carry_outcome", lambda holder, rivals, heading, **kw: (rivals[0], None))
-    ball, _, _ = _lost_carry_with_rival_at(0.3, monkeypatch)
-    assert ball.holder == "Adv" and ball.receiving and ball.dribble is None
-    assert ball.velocity == Vec2(0.0, 0.0) and ball.next_decision_s > 1.0
+def test_a_carry_loss_in_contact_hands_the_ball_to_no_one(monkeypatch) -> None:
+    # ticket v2-realisme/L151 (DEC-045, DEC-048) : adversaire au contact, sans tacle : personne ne reçoit le ballon
+    for gap in (0.3, 1.2):
+        ball, _, _ = _lost_carry_with_rival_at(gap, monkeypatch)
+        assert ball.holder == "Porteur" and not ball.receiving
 
 
-def test_a_carry_loss_without_dispossession_is_no_long_touch_any_more(monkeypatch) -> None:
-    # lot v2-realisme/L17b (ticket 04f) : adversaire à 6 m, pas de dépossession ; la touche longue tirée est réservée à
-    # la perte pendant la rotation (07e), `lost_carry_outcome(..., long_touch=True)`
-    ball, holder, _ = _lost_carry_with_rival_at(6.0, monkeypatch)
-    assert ball.holder == "Porteur" and "Porteur" not in ball.control_ban_until_s
-    taker, velocity = lost_carry_outcome(holder, [_player("Adv", "away", holder.position + Vec2(6.0, 0.0))], HEADING)
-    assert taker is None and velocity.x > 0.0  # rotation : libre devant lui, vers l'avant
+def test_a_carry_loss_stretches_the_touch_of_the_step(monkeypatch) -> None:
+    # ticket v2-realisme/L151 (DEC-048) : la touche du pas lui échappe, `LOOSE_TOUCH_STRETCH` fois plus longue
+    kept, _, _ = _lost_carry_with_rival_at(6.0, monkeypatch, lost=False)
+    lost, holder, _ = _lost_carry_with_rival_at(6.0, monkeypatch, lost=True)
+    assert lost.holder == "Porteur" and "Porteur" not in lost.control_ban_until_s
+    assert kept.touch is not None and lost.touch is not None and conduite.LOOSE_TOUCH_STRETCH > 1.0
+    assert lost.touch.lead_m > kept.touch.lead_m
+    assert long_touch_velocity(HEADING).x > 0.0  # rotation (07e) : libre devant lui, vers l'avant

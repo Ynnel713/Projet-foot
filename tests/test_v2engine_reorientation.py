@@ -103,17 +103,18 @@ def test_execution_draws_the_loss_with_the_decision_delay(monkeypatch) -> None:
     assert durations == [0.25]
 
 
-def test_ball_lost_while_turning_goes_like_a_lost_carry(monkeypatch) -> None:
+def test_ball_lost_while_turning_is_a_long_touch_to_no_one(monkeypatch) -> None:
+    # ticket v2-realisme/L151 (DEC-045, DEC-050) : adversaire au contact, sans tacle : le ballon perdu pendant la
+    # rotation part en touche trop longue, libre ; personne ne le reçoit d'office
     holder = _facing(player("P", x=50.0, y=34.0), Vec2(1.0, 0.0))
     behind, rival = player("Derriere", x=35.0, y=34.0), player("R", "away", x=50.8, y=34.0)
     players = [holder, behind, rival]
     monkeypatch.setattr(match, "dribble_lost", lambda *args, **kwargs: True)
     monkeypatch.setattr(match, "should_attempt_tackle", lambda *args, **kwargs: False)
-    monkeypatch.setattr(match, "lost_carry_outcome", lambda h, rivals, heading, **kw: (rivals[0], None))
     ball = _ball_with(monkeypatch, Action("pass", 1.0, behind, rotation_s=0.25), holder, players)
     _step_ball(ball, 0.1, players, 0.0)
     _step_ball(ball, 0.1, players, 0.3)
-    assert ball.holder == "R" and ball.receiver is None
+    assert ball.holder is None and ball.receiver is None and ball.velocity.length() > 0.0
 
 
 def test_pending_gesture_is_forgotten_when_someone_else_has_the_ball(monkeypatch) -> None:

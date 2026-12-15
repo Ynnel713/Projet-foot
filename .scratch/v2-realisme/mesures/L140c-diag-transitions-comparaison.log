@@ -1,0 +1,757 @@
+comparaison (après - avant) :
+    buts par match : 6.440 -> 6.550 (+0.110 ± 0.813)
+    buts en transition par match : 1.950 -> 2.090 (+0.140 ± 0.438)
+    part des buts en transition : 0.303 -> 0.319 (+0.016 ± 0.049)
+    buts en transition par match : second ballon (récupéré à moins de 20 m) : 0.660 -> 0.720 (+0.060 ± 0.220)
+    buts en transition par match : récupération haute (20-40 m) : 0.690 -> 0.700 (+0.010 ± 0.247)
+    buts en transition par match : contre (récupéré à 40 m ou plus) : 0.600 -> 0.670 (+0.070 ± 0.220)
+    buts en transition par match : perte du gardien : 0.510 -> 0.730 (+0.220 ± 0.235)
+    récupérations par match : 239.000 -> 239.620 (+0.620 ± 4.602)
+    part des récupérations suivies d'un tir en 15 s : 0.047 -> 0.053 (+0.005 ± 0.005, significatif)
+    part des récupérations suivies d'un but en 15 s : 0.008 -> 0.009 (+0.001 ± 0.002)
+    conversion des tirs en transition : 0.172 -> 0.165 (-0.007 ± 0.032)
+    derrière le ballon à la récupération (dans le jeu) : 6.144 -> 6.141 (-0.003 ± 0.058)
+    derrière le ballon à + 5 s (dans le jeu) : 5.898 -> 5.647 (-0.251 ± 0.070, significatif)
+    derrière le ballon à + 10 s (dans le jeu) : 6.011 -> 5.847 (-0.164 ± 0.076, significatif)
+
+avant :
+    matchs : 100
+    tête :
+        buts par match : 6.440 [5.870 ; 7.050]
+        buts en transition par match : 1.950 [1.640 ; 2.270]
+        part des buts en transition : 0.303 [0.268 ; 0.337]
+        buts en transition par match : second ballon (récupéré à moins de 20 m) : 0.660 [0.520 ; 0.810]
+        buts en transition par match : récupération haute (20-40 m) : 0.690 [0.520 ; 0.870]
+        buts en transition par match : contre (récupéré à 40 m ou plus) : 0.600 [0.470 ; 0.750]
+        buts en transition par match : perte du gardien : 0.510 [0.370 ; 0.660]
+        récupérations par match : 239.000 [236.020 ; 242.111]
+        part des récupérations suivies d'un tir en 15 s : 0.047 [0.044 ; 0.051]
+        part des récupérations suivies d'un but en 15 s : 0.008 [0.007 ; 0.009]
+        conversion des tirs en transition : 0.172 [0.148 ; 0.197]
+        derrière le ballon à la récupération (dans le jeu) : 6.144 [6.102 ; 6.186]
+        derrière le ballon à + 5 s (dans le jeu) : 5.898 [5.842 ; 5.949]
+        derrière le ballon à + 10 s (dans le jeu) : 6.011 [5.955 ; 6.064]
+    par genre de récupération :
+        dans le jeu : 208.4 récup./match, tir 4.9%, but 0.86%, 1.79 buts/match
+        remise en jeu : 24.9 récup./match, tir 4.2%, but 0.60%, 0.15 buts/match
+        gardien : 5.7 récup./match, tir 0.5%, but 0.17%, 0.01 buts/match
+    par mode (dans le jeu) ou remise :
+        dans le jeu : passe interceptée : 144.2 récup./match, tir 4.8%, but 0.83%, 1.19 buts/match
+        dans le jeu : conduite : 23.0 récup./match, tir 4.6%, but 0.78%, 0.18 buts/match
+        dans le jeu : contrôle : 12.2 récup./match, tir 6.9%, but 1.22%, 0.15 buts/match
+        dans le jeu : ballon libre : 14.2 récup./match, tir 4.0%, but 0.99%, 0.14 buts/match
+        remise en jeu : coup franc : 3.8 récup./match, tir 14.4%, but 2.09%, 0.08 buts/match
+        dans le jeu : tacle : 4.2 récup./match, tir 3.1%, but 1.18%, 0.05 buts/match
+        dans le jeu : dégagement : 1.0 récup./match, tir 25.2%, but 3.88%, 0.04 buts/match
+        remise en jeu : corner : 2.0 récup./match, tir 5.4%, but 1.47%, 0.03 buts/match
+        remise en jeu : sortie de but : 11.3 récup./match, tir 1.6%, but 0.18%, 0.02 buts/match
+        remise en jeu : touche : 7.6 récup./match, tir 2.7%, but 0.26%, 0.02 buts/match
+        dans le jeu : rotation : 2.8 récup./match, tir 6.1%, but 0.72%, 0.02 buts/match
+        dans le jeu : crochet : 4.0 récup./match, tir 4.5%, but 0.50%, 0.02 buts/match
+        gardien : ballon libre : 5.7 récup./match, tir 0.5%, but 0.17%, 0.01 buts/match
+        dans le jeu : contournement : 2.7 récup./match, tir 2.2%, but 0.00%, 0.00 buts/match
+        remise en jeu : penalty : 0.1 récup./match, tir 0.0%, but 0.00%, 0.00 buts/match
+    par lieu de la récupération :
+        20-40 m : 18.8 récup./match, tir 23.3%, but 3.67%, 0.69 buts/match
+        moins de 20 m du but adverse : 2.6 récup./match, tir 74.3%, but 25.29%, 0.66 buts/match
+        40-60 m : 73.0 récup./match, tir 5.1%, but 0.60%, 0.44 buts/match
+        60-80 m : 97.0 récup./match, tir 1.3%, but 0.14%, 0.14 buts/match
+        80 m et plus : 47.6 récup./match, tir 0.2%, but 0.04%, 0.02 buts/match
+    par poste du joueur qui perd le ballon :
+        GK : 5.1 récup./match, tir 30.9%, but 9.92%, 0.51 buts/match
+        DC : 33.2 récup./match, tir 8.3%, but 1.05%, 0.35 buts/match
+        MC : 37.2 récup./match, tir 4.9%, but 0.73%, 0.27 buts/match
+        MDC : 18.7 récup./match, tir 6.8%, but 1.13%, 0.21 buts/match
+        AG : 25.7 récup./match, tir 2.4%, but 0.54%, 0.14 buts/match
+        LB : 15.4 récup./match, tir 6.1%, but 0.84%, 0.13 buts/match
+        AD : 26.2 récup./match, tir 2.4%, but 0.38%, 0.10 buts/match
+        RB : 18.3 récup./match, tir 4.1%, but 0.55%, 0.10 buts/match
+        BU : 36.4 récup./match, tir 1.5%, but 0.25%, 0.09 buts/match
+        MOC : 22.8 récup./match, tir 1.8%, but 0.22%, 0.05 buts/match
+    buts en transition, par famille :
+        second ballon (récupéré à moins de 20 m) :
+            buts en transition : 66
+            délai (s) : moyenne 2.66, médiane 2.0
+            passes : moyenne 0.14, médiane 0.0
+            porteurs : moyenne 1.14, médiane 1.0
+            derrière : moyenne 0.53, médiane 0.0
+            derrière + 5 s : moyenne 4.60, médiane 6.0
+            derrière au tir : moyenne 0.70, médiane 0.0
+            attaquants près du but : moyenne 1.77, médiane 2.0
+            défenseurs près du but : moyenne 3.76, médiane 4.0
+            vitesse des porteurs (m/s) : moyenne 2.43, médiane 2.3
+            avancée du ballon (m/s) : moyenne 1.61, médiane 1.7
+            tir : distance : moyenne 10.58, médiane 11.8
+            tir : qualité : moyenne 0.57, médiane 0.6
+            tir : origine :
+                récupération : 37
+                dribble : 25
+                centre : 1
+                coup franc : 1
+                passe au sol : 1
+                passe en retrait : 1
+            passes (répartition) :
+                0 : 59
+                1 : 6
+                3 : 1
+            surnombre au tir (attaquants > défenseurs près du but) : 11%
+            rôle du perdant :
+                gardien : 34
+                replacement : 15
+                ballon libre : 6
+                tenir sa place : 6
+                porteur : 3
+                appel : 2
+            poste du perdant :
+                GK : 34
+                DC : 8
+                MDC : 5
+                AG : 5
+                LB : 4
+                MOC : 3
+            mode de la perte :
+                dans le jeu : passe interceptée : 35
+                dans le jeu : contrôle : 10
+                dans le jeu : None : 8
+                dans le jeu : conduite : 5
+                dans le jeu : tacle : 2
+                dans le jeu : dégagement : 2
+                remise en jeu : sortie de but : 2
+                remise en jeu : coup franc : 1
+        récupération haute (20-40 m) :
+            buts en transition : 69
+            délai (s) : moyenne 6.01, médiane 4.9
+            passes : moyenne 0.81, médiane 0.0
+            porteurs : moyenne 1.68, médiane 1.0
+            derrière : moyenne 2.59, médiane 3.0
+            derrière + 5 s : moyenne 2.58, médiane 2.0
+            derrière au tir : moyenne 1.58, médiane 1.0
+            attaquants près du but : moyenne 1.64, médiane 1.0
+            défenseurs près du but : moyenne 4.51, médiane 5.0
+            vitesse des porteurs (m/s) : moyenne 3.11, médiane 3.0
+            avancée du ballon (m/s) : moyenne 2.66, médiane 2.5
+            tir : distance : moyenne 15.18, médiane 15.0
+            tir : qualité : moyenne 0.26, médiane 0.2
+            tir : origine :
+                dribble : 45
+                récupération : 15
+                coup franc : 3
+                passe en retrait : 2
+                centre : 2
+                passe en profondeur : 2
+            passes (répartition) :
+                0 : 37
+                1 : 15
+                2 : 11
+                3 : 5
+                4 : 1
+            surnombre au tir (attaquants > défenseurs près du but) : 10%
+            rôle du perdant :
+                tenir sa place : 25
+                gardien : 14
+                replacement : 9
+                ballon libre : 9
+                porteur : 8
+                appel : 3
+            poste du perdant :
+                DC : 17
+                GK : 14
+                MC : 12
+                MDC : 9
+                AD : 4
+                LB : 4
+            mode de la perte :
+                dans le jeu : passe interceptée : 42
+                dans le jeu : conduite : 8
+                remise en jeu : coup franc : 6
+                dans le jeu : contrôle : 3
+                dans le jeu : None : 3
+                dans le jeu : dégagement : 2
+                remise en jeu : corner : 2
+                remise en jeu : touche : 1
+        contre (récupéré à 40 m ou plus) :
+            buts en transition : 60
+            délai (s) : moyenne 10.92, médiane 11.3
+            passes : moyenne 1.85, médiane 2.0
+            porteurs : moyenne 2.58, médiane 3.0
+            derrière : moyenne 5.52, médiane 5.0
+            derrière + 5 s : moyenne 2.40, médiane 2.5
+            derrière au tir : moyenne 0.90, médiane 1.0
+            attaquants près du but : moyenne 1.78, médiane 2.0
+            défenseurs près du but : moyenne 4.10, médiane 4.0
+            vitesse des porteurs (m/s) : moyenne 3.22, médiane 3.0
+            avancée du ballon (m/s) : moyenne 3.95, médiane 3.8
+            tir : distance : moyenne 13.74, médiane 13.0
+            tir : qualité : moyenne 0.27, médiane 0.2
+            tir : origine :
+                dribble : 44
+                passe en profondeur : 8
+                récupération : 3
+                passe en retrait : 2
+                centre : 2
+                rebond : 1
+            passes (répartition) :
+                0 : 5
+                1 : 19
+                2 : 23
+                3 : 7
+                4 : 5
+                5 : 1
+            surnombre au tir (attaquants > défenseurs près du but) : 0%
+            rôle du perdant :
+                tenir sa place : 35
+                porteur : 8
+                appel : 6
+                replacement : 5
+                gardien : 3
+                ballon libre : 3
+            poste du perdant :
+                MC : 12
+                DC : 10
+                AG : 8
+                MDC : 7
+                RB : 5
+                LB : 5
+            mode de la perte :
+                dans le jeu : passe interceptée : 42
+                dans le jeu : conduite : 5
+                dans le jeu : None : 3
+                dans le jeu : rotation : 2
+                dans le jeu : tacle : 2
+                dans le jeu : contrôle : 2
+                dans le jeu : crochet : 1
+                gardien : None : 1
+    buts en transition :
+        buts en transition : 195
+        délai (s) : moyenne 6.38, médiane 4.9
+        passes : moyenne 0.90, médiane 0.0
+        porteurs : moyenne 1.77, médiane 1.0
+        derrière : moyenne 2.79, médiane 3.0
+        derrière + 5 s : moyenne 2.57, médiane 3.0
+        derrière au tir : moyenne 1.07, médiane 1.0
+        attaquants près du but : moyenne 1.73, médiane 2.0
+        défenseurs près du but : moyenne 4.13, médiane 4.0
+        vitesse des porteurs (m/s) : moyenne 2.91, médiane 2.9
+        avancée du ballon (m/s) : moyenne 2.70, médiane 2.6
+        tir : distance : moyenne 13.18, médiane 13.2
+        tir : qualité : moyenne 0.37, médiane 0.3
+        tir : origine :
+            dribble : 114
+            récupération : 55
+            passe en profondeur : 10
+            centre : 5
+            passe en retrait : 5
+            coup franc : 4
+            passe au sol : 1
+            rebond : 1
+        passes (répartition) :
+            0 : 101
+            1 : 40
+            2 : 34
+            3 : 13
+            4 : 6
+            5 : 1
+        surnombre au tir (attaquants > défenseurs près du but) : 7%
+        rôle du perdant :
+            tenir sa place : 66
+            gardien : 51
+            replacement : 29
+            porteur : 19
+            ballon libre : 18
+            appel : 11
+        poste du perdant :
+            GK : 51
+            DC : 35
+            MC : 27
+            MDC : 21
+            AG : 14
+            LB : 13
+        mode de la perte :
+            dans le jeu : passe interceptée : 119
+            dans le jeu : conduite : 18
+            dans le jeu : contrôle : 15
+            dans le jeu : None : 14
+            remise en jeu : coup franc : 8
+            dans le jeu : tacle : 5
+            dans le jeu : dégagement : 4
+            remise en jeu : corner : 3
+    défenseurs au tir :
+        défenseurs relevés : 1950
+        devant le ballon au tir (part) : 89%
+        devant le ballon au tir, par poste (part du poste) :
+            DC : 82% (418)
+            MC : 90% (293)
+            BU : 98% (225)
+            MDC : 91% (194)
+            LB : 83% (187)
+            RB : 82% (183)
+            AD : 97% (177)
+            AG : 98% (175)
+            MOC : 93% (98)
+        devant le ballon : rôle au tir :
+            repli : 815
+            replacement : 464
+            marquage : 161
+            presseur : 158
+            couverture : 127
+            lecture de passe : 7
+            tenir sa place : 4
+            compensation : 3
+        devant le ballon : action à + 1 s :
+            repasser derrière le ballon : 695
+            se replier : 187
+            marquer : 179
+            se replacer : 172
+            presser : 143
+            couvrir : 138
+            tenir sa place : 128
+            se démarquer : 33
+        devant le ballon : allure à + 1 s (moyenne) : 0.74
+        devant le ballon : allure au tir (moyenne) : 0.736
+        devant le ballon : vitesse moyenne pendant le contre (m/s) : 3.58
+        devant le ballon : distance au ballon au tir (m) : 22.4
+        devant le ballon : énergie à la récupération : 0.86
+        derrière le ballon : hors de sa place (> 15 m, part) : 47%
+        derrière le ballon : rôle au tir :
+            couverture : 63
+            repli : 53
+            presseur : 44
+            replacement : 26
+            marquage : 19
+            lecture de passe : 3
+            compensation : 1
+        tous : rôle à + 1 s :
+            repli : 955
+            replacement : 278
+            marquage : 193
+            presseur : 188
+            couverture : 154
+            tenir sa place : 65
+            appel : 34
+            compensation : 24
+            zone de surface : 12
+            lecture de passe : 12
+    défenseurs au tir, contres seulement :
+        défenseurs relevés : 600
+        devant le ballon au tir (part) : 91%
+        devant le ballon au tir, par poste (part du poste) :
+            DC : 84% (121)
+            MC : 93% (100)
+            BU : 96% (71)
+            MDC : 92% (63)
+            RB : 85% (59)
+            LB : 88% (58)
+            AD : 95% (55)
+            AG : 100% (52)
+            MOC : 95% (21)
+        devant le ballon : rôle au tir :
+            replacement : 303
+            repli : 97
+            marquage : 59
+            presseur : 51
+            couverture : 33
+            lecture de passe : 3
+        devant le ballon : action à + 1 s :
+            se replacer : 113
+            repasser derrière le ballon : 94
+            se replier : 78
+            marquer : 77
+            tenir sa place : 63
+            presser : 47
+            couvrir : 35
+            se démarquer : 15
+        devant le ballon : allure à + 1 s (moyenne) : 0.645
+        devant le ballon : allure au tir (moyenne) : 0.636
+        devant le ballon : vitesse moyenne pendant le contre (m/s) : 3.85
+        devant le ballon : distance au ballon au tir (m) : 19.7
+        devant le ballon : énergie à la récupération : 0.866
+        derrière le ballon : hors de sa place (> 15 m, part) : 65%
+        derrière le ballon : rôle au tir :
+            couverture : 26
+            presseur : 11
+            repli : 6
+            marquage : 5
+            replacement : 5
+            lecture de passe : 1
+        tous : rôle à + 1 s :
+            repli : 186
+            replacement : 168
+            marquage : 80
+            presseur : 60
+            couverture : 32
+            tenir sa place : 30
+            appel : 15
+            compensation : 13
+            receveur visé : 6
+            lecture de passe : 4
+
+après :
+    matchs : 100
+    tête :
+        buts par match : 6.550 [6.020 ; 7.140]
+        buts en transition par match : 2.090 [1.790 ; 2.400]
+        part des buts en transition : 0.319 [0.285 ; 0.354]
+        buts en transition par match : second ballon (récupéré à moins de 20 m) : 0.720 [0.560 ; 0.890]
+        buts en transition par match : récupération haute (20-40 m) : 0.700 [0.530 ; 0.880]
+        buts en transition par match : contre (récupéré à 40 m ou plus) : 0.670 [0.510 ; 0.850]
+        buts en transition par match : perte du gardien : 0.730 [0.560 ; 0.930]
+        récupérations par match : 239.620 [236.239 ; 243.140]
+        part des récupérations suivies d'un tir en 15 s : 0.053 [0.049 ; 0.056]
+        part des récupérations suivies d'un but en 15 s : 0.009 [0.007 ; 0.010]
+        conversion des tirs en transition : 0.165 [0.144 ; 0.186]
+        derrière le ballon à la récupération (dans le jeu) : 6.141 [6.101 ; 6.181]
+        derrière le ballon à + 5 s (dans le jeu) : 5.647 [5.601 ; 5.691]
+        derrière le ballon à + 10 s (dans le jeu) : 5.847 [5.793 ; 5.899]
+    par genre de récupération :
+        dans le jeu : 208.6 récup./match, tir 5.5%, but 0.92%, 1.92 buts/match
+        remise en jeu : 25.3 récup./match, tir 4.4%, but 0.63%, 0.16 buts/match
+        gardien : 5.7 récup./match, tir 0.5%, but 0.18%, 0.01 buts/match
+    par mode (dans le jeu) ou remise :
+        dans le jeu : passe interceptée : 144.8 récup./match, tir 5.5%, but 0.86%, 1.24 buts/match
+        dans le jeu : conduite : 22.1 récup./match, tir 4.3%, but 0.81%, 0.18 buts/match
+        dans le jeu : contrôle : 12.1 récup./match, tir 8.0%, but 1.49%, 0.18 buts/match
+        dans le jeu : ballon libre : 14.3 récup./match, tir 5.3%, but 1.05%, 0.15 buts/match
+        dans le jeu : tacle : 4.8 récup./match, tir 6.0%, but 1.65%, 0.08 buts/match
+        remise en jeu : sortie de but : 11.4 récup./match, tir 1.7%, but 0.44%, 0.05 buts/match
+        remise en jeu : coup franc : 3.7 récup./match, tir 17.1%, but 1.34%, 0.05 buts/match
+        remise en jeu : touche : 8.0 récup./match, tir 2.6%, but 0.50%, 0.04 buts/match
+        dans le jeu : dégagement : 1.0 récup./match, tir 23.8%, but 3.96%, 0.04 buts/match
+        dans le jeu : contournement : 2.9 récup./match, tir 5.8%, but 1.02%, 0.03 buts/match
+        dans le jeu : rotation : 2.7 récup./match, tir 5.2%, but 0.75%, 0.02 buts/match
+        remise en jeu : corner : 2.0 récup./match, tir 3.9%, but 0.98%, 0.02 buts/match
+        gardien : ballon libre : 5.7 récup./match, tir 0.5%, but 0.18%, 0.01 buts/match
+        dans le jeu : crochet : 3.9 récup./match, tir 1.5%, but 0.00%, 0.00 buts/match
+        remise en jeu : penalty : 0.1 récup./match, tir 0.0%, but 0.00%, 0.00 buts/match
+    par lieu de la récupération :
+        moins de 20 m du but adverse : 3.0 récup./match, tir 66.0%, but 24.00%, 0.72 buts/match
+        20-40 m : 18.9 récup./match, tir 27.4%, but 3.70%, 0.70 buts/match
+        40-60 m : 71.2 récup./match, tir 5.7%, but 0.69%, 0.49 buts/match
+        60-80 m : 99.5 récup./match, tir 1.3%, but 0.15%, 0.15 buts/match
+        80 m et plus : 46.9 récup./match, tir 0.4%, but 0.06%, 0.03 buts/match
+    par poste du joueur qui perd le ballon :
+        GK : 5.6 récup./match, tir 31.3%, but 13.06%, 0.73 buts/match
+        DC : 33.3 récup./match, tir 9.3%, but 1.35%, 0.45 buts/match
+        LB : 15.4 récup./match, tir 6.9%, but 1.29%, 0.20 buts/match
+        MC : 37.0 récup./match, tir 5.9%, but 0.51%, 0.19 buts/match
+        MDC : 17.9 récup./match, tir 7.4%, but 0.73%, 0.13 buts/match
+        AG : 26.5 récup./match, tir 2.4%, but 0.45%, 0.12 buts/match
+        MOC : 23.7 récup./match, tir 2.0%, but 0.34%, 0.08 buts/match
+        RB : 17.7 récup./match, tir 5.3%, but 0.45%, 0.08 buts/match
+        AD : 27.1 récup./match, tir 2.4%, but 0.26%, 0.07 buts/match
+        BU : 35.3 récup./match, tir 1.6%, but 0.11%, 0.04 buts/match
+    buts en transition, par famille :
+        second ballon (récupéré à moins de 20 m) :
+            buts en transition : 72
+            délai (s) : moyenne 2.62, médiane 2.2
+            passes : moyenne 0.15, médiane 0.0
+            porteurs : moyenne 1.12, médiane 1.0
+            derrière : moyenne 0.43, médiane 0.0
+            derrière + 5 s : moyenne 3.00, médiane 2.5
+            derrière au tir : moyenne 0.26, médiane 0.0
+            attaquants près du but : moyenne 1.71, médiane 2.0
+            défenseurs près du but : moyenne 3.28, médiane 3.0
+            vitesse des porteurs (m/s) : moyenne 2.46, médiane 2.2
+            avancée du ballon (m/s) : moyenne 1.77, médiane 1.6
+            tir : distance : moyenne 11.79, médiane 13.1
+            tir : qualité : moyenne 0.53, médiane 0.5
+            tir : origine :
+                récupération : 41
+                dribble : 23
+                passe au sol : 4
+                passe en retrait : 2
+                coup franc : 1
+                passe en profondeur : 1
+            passes (répartition) :
+                0 : 64
+                1 : 6
+                2 : 1
+                3 : 1
+            surnombre au tir (attaquants > défenseurs près du but) : 10%
+            rôle du perdant :
+                gardien : 44
+                replacement : 10
+                ballon libre : 9
+                tenir sa place : 7
+                porteur : 2
+            poste du perdant :
+                GK : 44
+                DC : 11
+                MC : 4
+                LB : 3
+                BU : 3
+                MOC : 2
+            mode de la perte :
+                dans le jeu : passe interceptée : 39
+                dans le jeu : None : 10
+                dans le jeu : contrôle : 7
+                dans le jeu : conduite : 6
+                dans le jeu : tacle : 3
+                remise en jeu : corner : 2
+                remise en jeu : sortie de but : 2
+                dans le jeu : dégagement : 1
+        récupération haute (20-40 m) :
+            buts en transition : 70
+            délai (s) : moyenne 5.96, médiane 4.7
+            passes : moyenne 0.84, médiane 0.0
+            porteurs : moyenne 1.71, médiane 1.0
+            derrière : moyenne 2.37, médiane 2.0
+            derrière + 5 s : moyenne 2.34, médiane 2.0
+            derrière au tir : moyenne 1.01, médiane 1.0
+            attaquants près du but : moyenne 2.03, médiane 2.0
+            défenseurs près du but : moyenne 3.76, médiane 4.0
+            vitesse des porteurs (m/s) : moyenne 2.94, médiane 2.9
+            avancée du ballon (m/s) : moyenne 2.54, médiane 2.5
+            tir : distance : moyenne 15.06, médiane 15.5
+            tir : qualité : moyenne 0.29, médiane 0.2
+            tir : origine :
+                dribble : 38
+                récupération : 14
+                passe en profondeur : 5
+                passe au sol : 5
+                coup franc : 2
+                passe en retrait : 2
+                centre : 2
+                rebond : 2
+            passes (répartition) :
+                0 : 38
+                1 : 14
+                2 : 11
+                3 : 5
+                4 : 2
+            surnombre au tir (attaquants > défenseurs près du but) : 10%
+            rôle du perdant :
+                gardien : 26
+                tenir sa place : 17
+                replacement : 11
+                porteur : 6
+                ballon libre : 5
+                appel : 3
+            poste du perdant :
+                GK : 26
+                DC : 16
+                LB : 10
+                MC : 4
+                AG : 4
+                MOC : 3
+            mode de la perte :
+                dans le jeu : passe interceptée : 41
+                dans le jeu : contrôle : 8
+                remise en jeu : coup franc : 4
+                dans le jeu : conduite : 4
+                dans le jeu : dégagement : 3
+                dans le jeu : None : 3
+                remise en jeu : sortie de but : 3
+                remise en jeu : touche : 2
+        contre (récupéré à 40 m ou plus) :
+            buts en transition : 67
+            délai (s) : moyenne 10.93, médiane 11.5
+            passes : moyenne 1.70, médiane 1.0
+            porteurs : moyenne 2.51, médiane 2.0
+            derrière : moyenne 5.24, médiane 5.0
+            derrière + 5 s : moyenne 2.24, médiane 2.0
+            derrière au tir : moyenne 0.84, médiane 0.0
+            attaquants près du but : moyenne 1.60, médiane 1.0
+            défenseurs près du but : moyenne 3.70, médiane 4.0
+            vitesse des porteurs (m/s) : moyenne 3.34, médiane 3.1
+            avancée du ballon (m/s) : moyenne 3.97, médiane 3.6
+            tir : distance : moyenne 14.29, médiane 15.2
+            tir : qualité : moyenne 0.27, médiane 0.2
+            tir : origine :
+                dribble : 54
+                passe en profondeur : 6
+                centre : 3
+                passe au sol : 3
+                récupération : 1
+            passes (répartition) :
+                0 : 8
+                1 : 27
+                2 : 16
+                3 : 12
+                4 : 2
+                5 : 2
+            surnombre au tir (attaquants > défenseurs près du but) : 6%
+            rôle du perdant :
+                tenir sa place : 39
+                porteur : 12
+                replacement : 5
+                appel : 4
+                ballon libre : 4
+                gardien : 3
+            poste du perdant :
+                DC : 18
+                MC : 11
+                MDC : 8
+                LB : 7
+                AG : 7
+                RB : 5
+            mode de la perte :
+                dans le jeu : passe interceptée : 44
+                dans le jeu : conduite : 8
+                dans le jeu : tacle : 4
+                dans le jeu : contournement : 3
+                dans le jeu : contrôle : 3
+                remise en jeu : touche : 2
+                dans le jeu : None : 2
+                gardien : None : 1
+    buts en transition :
+        buts en transition : 209
+        délai (s) : moyenne 6.40, médiane 4.9
+        passes : moyenne 0.88, médiane 0.0
+        porteurs : moyenne 1.77, médiane 1.0
+        derrière : moyenne 2.62, médiane 2.0
+        derrière + 5 s : moyenne 2.30, médiane 2.0
+        derrière au tir : moyenne 0.70, médiane 0.0
+        attaquants près du but : moyenne 1.78, médiane 2.0
+        défenseurs près du but : moyenne 3.57, médiane 3.0
+        vitesse des porteurs (m/s) : moyenne 2.90, médiane 2.9
+        avancée du ballon (m/s) : moyenne 2.74, médiane 2.7
+        tir : distance : moyenne 13.69, médiane 13.9
+        tir : qualité : moyenne 0.37, médiane 0.3
+        tir : origine :
+            dribble : 115
+            récupération : 56
+            passe en profondeur : 12
+            passe au sol : 12
+            centre : 5
+            passe en retrait : 4
+            coup franc : 3
+            rebond : 2
+        passes (répartition) :
+            0 : 110
+            1 : 47
+            2 : 28
+            3 : 18
+            4 : 4
+            5 : 2
+        surnombre au tir (attaquants > défenseurs près du but) : 9%
+        rôle du perdant :
+            gardien : 73
+            tenir sa place : 63
+            replacement : 26
+            porteur : 20
+            ballon libre : 18
+            appel : 7
+        poste du perdant :
+            GK : 73
+            DC : 45
+            LB : 20
+            MC : 19
+            MDC : 13
+            AG : 12
+        mode de la perte :
+            dans le jeu : passe interceptée : 124
+            dans le jeu : contrôle : 18
+            dans le jeu : conduite : 18
+            dans le jeu : None : 15
+            dans le jeu : tacle : 8
+            remise en jeu : coup franc : 5
+            remise en jeu : sortie de but : 5
+            dans le jeu : dégagement : 4
+    défenseurs au tir :
+        défenseurs relevés : 2090
+        devant le ballon au tir (part) : 93%
+        devant le ballon au tir, par poste (part du poste) :
+            DC : 86% (440)
+            MC : 95% (337)
+            BU : 99% (231)
+            LB : 89% (202)
+            AD : 99% (200)
+            MDC : 93% (198)
+            RB : 87% (193)
+            AG : 100% (177)
+            MOC : 99% (112)
+        devant le ballon : rôle au tir :
+            repli : 862
+            replacement : 572
+            presseur : 174
+            marquage : 172
+            couverture : 147
+            lecture de passe : 5
+            zone de surface : 4
+            compensation : 4
+        devant le ballon : action à + 1 s :
+            se replier : 963
+            se replacer : 194
+            marquer : 189
+            tenir sa place : 173
+            presser : 172
+            couvrir : 147
+            se démarquer : 33
+            compenser : 21
+        devant le ballon : allure à + 1 s (moyenne) : 0.733
+        devant le ballon : allure au tir (moyenne) : 0.731
+        devant le ballon : vitesse moyenne pendant le contre (m/s) : 3.42
+        devant le ballon : distance au ballon au tir (m) : 23.2
+        devant le ballon : énergie à la récupération : 0.864
+        derrière le ballon : hors de sa place (> 15 m, part) : 53%
+        derrière le ballon : rôle au tir :
+            couverture : 57
+            presseur : 51
+            marquage : 19
+            replacement : 15
+            lecture de passe : 3
+            repli : 1
+        tous : rôle à + 1 s :
+            repli : 976
+            replacement : 347
+            presseur : 205
+            marquage : 201
+            couverture : 164
+            tenir sa place : 71
+            appel : 33
+            zone de surface : 27
+            compensation : 22
+            lecture de passe : 14
+    défenseurs au tir, contres seulement :
+        défenseurs relevés : 670
+        devant le ballon au tir (part) : 92%
+        devant le ballon au tir, par poste (part du poste) :
+            DC : 87% (142)
+            MC : 92% (114)
+            BU : 97% (74)
+            LB : 86% (66)
+            RB : 83% (63)
+            MDC : 90% (61)
+            AD : 100% (59)
+            AG : 100% (54)
+            MOC : 100% (37)
+        devant le ballon : rôle au tir :
+            replacement : 373
+            repli : 99
+            presseur : 51
+            marquage : 44
+            couverture : 42
+            lecture de passe : 4
+            compensation : 1
+        devant le ballon : action à + 1 s :
+            se replier : 196
+            se replacer : 140
+            marquer : 79
+            tenir sa place : 72
+            presser : 59
+            couvrir : 31
+            compenser : 17
+            se démarquer : 9
+        devant le ballon : allure à + 1 s (moyenne) : 0.64
+        devant le ballon : allure au tir (moyenne) : 0.64
+        devant le ballon : vitesse moyenne pendant le contre (m/s) : 3.71
+        devant le ballon : distance au ballon au tir (m) : 21.2
+        devant le ballon : énergie à la récupération : 0.874
+        derrière le ballon : hors de sa place (> 15 m, part) : 66%
+        derrière le ballon : rôle au tir :
+            couverture : 22
+            presseur : 21
+            marquage : 6
+            replacement : 5
+            lecture de passe : 2
+        tous : rôle à + 1 s :
+            replacement : 210
+            repli : 202
+            marquage : 83
+            presseur : 71
+            couverture : 33
+            tenir sa place : 31
+            compensation : 18
+            appel : 9
+            lecture de passe : 5
+            receveur visé : 3

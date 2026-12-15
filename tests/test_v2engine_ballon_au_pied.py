@@ -16,7 +16,7 @@ from v2engine import cerveau, conduite, match
 from v2engine.ball_state import BallState
 from v2engine.conduite import (TOUCH_MIN_S, Touch, ball_at, ball_velocity, new_touch, touch_due, touch_length_m,
                                travelled_m)
-from v2engine.decision import DECISION_INTERVAL_S, Action, lost_carry_outcome
+from v2engine.decision import DECISION_INTERVAL_S, Action, long_touch_velocity
 from v2engine.trace import EventLog, TOUCHE_LONGUE
 from v2engine.geometry import Vec2
 from v2engine.condition import effective_rating
@@ -315,7 +315,7 @@ def test_no_interception_when_the_opponent_is_off_the_path_or_the_ball_is_at_his
         scene.players[0] = replace(carrier, position=carrier.position + carrier.velocity * 0.1)
         match._step_ball(scene.ball, 0.1, scene.players, now)
     assert scene.ball.holder == "P"
-    # ballon à portée de sa jambe (1 m) : personne ne le prend entre deux touches, seule la dépossession (04b) s'applique
+    # ballon à portée de sa jambe (1 m) : personne ne le prend entre deux touches, seul le tacle le prend (L151, DEC-045)
     scene = _interception_scene(Vec2(40.8, 34.0))
     assert match._touch_intercepted(scene.ball, scene.get("P"), scene.players, scene.ball.position, 0.1, 10.0) is None
     scene.ball.position = Vec2(40.95, 34.0)  # 0,95 m devant lui, le défenseur dessus
@@ -324,12 +324,9 @@ def test_no_interception_when_the_opponent_is_off_the_path_or_the_ball_is_at_his
     assert match._touch_intercepted(scene.ball, scene.get("P"), scene.players, Vec2(41.1, 34.0), 0.1, 10.0).name == "D"
 
 
-def test_carry_loss_draw_keeps_only_dispossession_at_contact() -> None:
-    carrier = _runner(5.0)
-    far = player("D", "away", x=33.0, y=34.0)  # à 3 m : pas au contact
-    assert lost_carry_outcome(carrier, [far], Vec2(1.0, 0.0), long_touch=False) == (None, None)
-    taker, velocity = lost_carry_outcome(carrier, [far], Vec2(1.0, 0.0))  # rotation (07e) : touche longue gardée
-    assert taker is None and velocity.length() > 0.0
+def test_carry_loss_draw_hands_the_ball_to_no_one() -> None:
+    # ticket v2-realisme/L151 (DEC-045, DEC-050) : la perte n'attribue plus le ballon ; rotation (07e) : touche longue
+    assert long_touch_velocity(Vec2(1.0, 0.0)).length() > 0.0
 
 
 def test_the_carrier_runs_to_the_meeting_point_of_his_touch_then_straight_at_a_ball_he_has_not_met() -> None:

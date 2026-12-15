@@ -365,12 +365,15 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         room = max(0.0, distance - 0.5 * closing * dt)
         stopping_speed = math.sqrt(half_step * half_step + 2.0 * decel * room) - half_step
         desired_velocity = target_velocity + to_target * (stopping_speed / distance)
+    else:
+        # arrivé sur une cible qui bouge, il va à sa vitesse au lieu de s'arrêter (ticket v2-realisme/L134, DEC-027) ;
+        # cible immobile : vitesse nulle, comme avant
+        desired_velocity = target_velocity
+    if desired_velocity.x or desired_velocity.y:
         # de face, de côté ou à reculons (ticket 07b) : selon le cap du début du pas
         capped_speed = effective_max_speed * direction_speed_factor(state.facing, desired_velocity)
         if desired_velocity.length() > capped_speed:
             desired_velocity = desired_velocity.normalized() * capped_speed
-    else:
-        desired_velocity = Vec2(0.0, 0.0)
 
     # Montée en vitesse : forme exacte en pas discret (indépendante de `dt`). Si elle ferait ralentir (baisse
     # d'intensité, arrivée, changement de direction), le joueur freine à `decel` (Agility, 12a) vers la vitesse visée.

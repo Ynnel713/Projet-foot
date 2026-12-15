@@ -1,0 +1,46 @@
+﻿matchs : 100
+buts : 641
+tirs relevés : 3589
+G1 (L139b : 35 %, 35,6 % au rejeu) :
+  D1 actuelle : part des tirs : 430 / 3589 (12.0 %)
+  D1 actuelle : distance médiane (m) : 14.5
+  D1 actuelle : défenseur de champ le plus proche, médiane (m) : 4.2
+  D1 actuelle : qualité moyenne : 0.328
+  D1 actuelle : part de buts : 33.7 %
+G2 :
+  D2 course au tireur (25 m ou moins) : part des tirs : 164 / 3589 (4.6 %)
+  D2 course au tireur (25 m ou moins) : distance médiane (m) : 6.3
+  D2 course au tireur (25 m ou moins) : défenseur de champ le plus proche, médiane (m) : 3.6
+  D2 course au tireur (25 m ou moins) : qualité moyenne : 0.453
+  D2 course au tireur (25 m ou moins) : part de buts : 38.4 %
+  D3 actuelle et course : part des tirs : 103 / 3589 (2.9 %)
+  D3 actuelle et course : distance médiane (m) : 12.8
+  D3 actuelle et course : défenseur de champ le plus proche, médiane (m) : 5.7
+  D3 actuelle et course : qualité moyenne : 0.537
+  D3 actuelle et course : part de buts : 49.5 %
+  D1 sans D2 (un défenseur arrive avant le gardien) : part des tirs : 327 / 3589 (9.1 %)
+  D1 sans D2 (un défenseur arrive avant le gardien) : distance médiane (m) : 15.1
+  D1 sans D2 (un défenseur arrive avant le gardien) : défenseur de champ le plus proche, médiane (m) : 4.0
+  D1 sans D2 (un défenseur arrive avant le gardien) : qualité moyenne : 0.262
+  D1 sans D2 (un défenseur arrive avant le gardien) : part de buts : 28.7 %
+  D3 / D1 : 103 / 430 (24.0 %)
+  DÉFINITION ACTUELLE TROP LARGE (D3 <= D1 / 2) : True
+M1 (Fred) :
+  D4 actuelle et hors du rayon de pression : part des tirs : 419 / 3589 (11.7 %)
+  D4 actuelle et hors du rayon de pression : distance médiane (m) : 14.3
+  D4 actuelle et hors du rayon de pression : défenseur de champ le plus proche, médiane (m) : 4.3
+  D4 actuelle et hors du rayon de pression : qualité moyenne : 0.334
+  D4 actuelle et hors du rayon de pression : part de buts : 33.9 %
+  D1 sans D4 (défenseur dans le rayon de pression) : part des tirs : 11 / 3589 (0.3 %)
+  D1 sans D4 (défenseur dans le rayon de pression) : distance médiane (m) : 21.6
+  D1 sans D4 (défenseur dans le rayon de pression) : défenseur de champ le plus proche, médiane (m) : 3.6
+  D1 sans D4 (défenseur dans le rayon de pression) : qualité moyenne : 0.091
+  D1 sans D4 (défenseur dans le rayon de pression) : part de buts : 27.3 %
+  D4 / D1 : 419 / 430 (97.4 %)
+G3 (hors face-à-face, 25 m ou moins) :
+  ni D1 : part des tirs : 2629 / 3589 (73.3 %)
+  ni D1 : distance médiane (m) : 14.0
+  ni D1 : défenseur de champ le plus proche, médiane (m) : 1.2
+  ni D1 : qualité moyenne : 0.158
+  ni D1 : part de buts : 17.2 %
+durée (min) : 26.0

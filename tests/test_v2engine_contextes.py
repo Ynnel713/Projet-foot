@@ -35,7 +35,7 @@ def test_the_registry_is_read_only() -> None:
 
 def test_the_registry_holds_its_contexts_with_their_weights() -> None:
     assert set(CONTEXTES) == {"porteur tête haute", "idée de jouer de première", "lecture du pressing",
-                              "repli après la perte", "choix défensif", "lire le geste du porteur", "goût du risque",
+                              "choix défensif", "lire le geste du porteur", "goût du risque",
                               "couverture de la profondeur", "placement sur une ligne de passe",
                               "garder le ballon après un contact", "geste en déséquilibre",
                               "timing de la passe en profondeur", "lire l'intention du passeur"}
@@ -49,9 +49,8 @@ def test_the_registry_holds_its_contexts_with_their_weights() -> None:
     # ticket v2-collectif/15b1, poids validés par le propriétaire le 17/11/2026
     assert contextes.LECTURE_DU_PRESSING.poids == (("Vision", 0.5), ("Anticipation", 0.3), ("Decisions", 0.2))
     assert contextes.LECTURE_DU_PRESSING.temps == contextes.PERCEPTION
-    # ticket v2-attributs-contextes/03, poids validés par le propriétaire le 17/11/2026
-    assert contextes.REPLI_APRES_LA_PERTE.poids == (("Work Rate", 0.7), ("Teamwork", 0.3))
-    assert contextes.REPLI_APRES_LA_PERTE.temps == contextes.DECISION
+    # ticket v2-attributs-contextes/03 : « repli après la perte » retiré au ticket v2-realisme/L138b (DEC-035)
+    assert not hasattr(contextes, "REPLI_APRES_LA_PERTE")
     assert contextes.CHOIX_DEFENSIF.poids == (("Decisions", 0.7), ("Anticipation", 0.3))
     assert contextes.CHOIX_DEFENSIF.temps == contextes.DECISION
     # ticket v2-realisme/04r (lot L18b), poids validés par délégation du propriétaire le 07/12/2026
