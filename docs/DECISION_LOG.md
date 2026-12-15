@@ -796,3 +796,21 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
+
+### DEC-045 — `L145` : ballon pris au contact, un seul calcul (proposée)
+
+- **Ticket** : `v2-realisme/L145` (phase 0, diagnostic)
+- **Date** : 15/12/2026
+- **Question** : deux calculs donnent le ballon au défenseur au contact (attribution sans attribut de `decision.lost_carry_outcome`, tacle `duel.resolve_tackle`) ; lequel garder ?
+- **Contexte** : dépossessions 24,25 par match, 85,1 % des ballons pris au contact, rapport 1,02 entre quintiles extrêmes du Tackling du plus proche (IC recouvrants) ; tacle gagné propre, rapport 11 (IC disjoints) ; graines 0 à 99, PC.
+- **Décision proposée** : le tacle seul attribue le ballon au contact ; la perte en conduite devient une touche lâchée jouée sur le terrain (réutiliser `LOOSE_TOUCH_STRETCH`, à décider par le propriétaire ; repli : `LONG_TOUCH_M`) ; contournement ou crochet raté : ballon au défenseur visé, maîtrisé ou contré sur le même tirage (modèle du `11u`).
+- **Justification** : une seule couche par comportement ; chaque attribut lu une fois ; la réserve A1 du `04b` (garde-fous absents de la dépossession) disparaît avec la branche.
+- **Alternatives** : B, dépossession qui lit Tackling et Strength (double comptage, deux calculs) ; C, dette acceptée.
+- **Risques** : baisse des ballons pris au contact, en partie rendue par les touches lâchées interceptées (non mesurée) ; aucun volume visé.
+- **Critères d'arrêt** : C1 à C3 du `L145` (section « Avis de Fred »).
+- **Tests** : à poser au correctif.
+- **Systèmes concernés** : `v2engine/decision.py` (`lost_carry_outcome`), `v2engine/match.py` (perte en conduite, tacle), `v2engine/conduite.py`.
+- **Niveau** : 3 (Fred)
+- **Statut** : proposée ; décision du propriétaire attendue (Q-L145)
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3) ; hors de la délégation du 14/12/2026 (choix de modèle, constante) : question posée au propriétaire au rapport.
