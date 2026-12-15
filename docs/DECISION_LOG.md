@@ -797,7 +797,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
 
-### DEC-045 — `L145` : ballon pris au contact, un seul calcul (proposée)
+### DEC-045 — `L145` : ballon pris au contact, un seul calcul (validée par le propriétaire)
 
 - **Ticket** : `v2-realisme/L145` (phase 0, diagnostic)
 - **Date** : 15/12/2026
@@ -811,6 +811,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Tests** : à poser au correctif.
 - **Systèmes concernés** : `v2engine/decision.py` (`lost_carry_outcome`), `v2engine/match.py` (perte en conduite, tacle), `v2engine/conduite.py`.
 - **Niveau** : 3 (Fred)
-- **Statut** : proposée ; décision du propriétaire attendue (Q-L145)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Q-L145, ballon pris au contact […] Que faire ? » : « A : seul le tacle (Recommandé) ») ; correctif `L151`, phase 0
 - **Historique** :
   - 15/12/2026, proposée par Fred (niveau 3) ; hors de la délégation du 14/12/2026 (choix de modèle, constante) : question posée au propriétaire au rapport.
+  - 15/12/2026, validée par le propriétaire (option A) ; `L151` créé en fin de phase 0.

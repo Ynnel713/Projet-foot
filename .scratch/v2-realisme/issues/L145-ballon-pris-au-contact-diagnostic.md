@@ -94,3 +94,9 @@ Numéro réservé pour le correctif : `L151` (« Ballon pris au contact : un seu
 **Clôture allégée** (15/12/2026) : expert APPROVED (A1 facultatif : au contrat du `L151`, séparer les ballons gagnés par le tacle de ceux ramassés sur une touche lâchée et lire C1 sur le total et sur chaque canal ; A2 facultatif : neutralité de la sonde à étendre à quelques matchs complets si elle est réemployée) ; QC VALIDÉ ; décision de clôture VALIDÉ. La question Q-L145 reste au propriétaire avant toute création du `L151`.
 
 **Durée** : estimée 2 h 30, réelle environ 2 h 10 (− 13 %). Temps machine à part : sonde 25 min, suite 6 min.
+
+## Décision du propriétaire (15/12/2026)
+
+Réponse du propriétaire du 15/12/2026 à la question Q-L145 : « Q-L145, ballon pris au contact […] Que faire ? » : « A : seul le tacle (Recommandé) ». Option A retenue : un seul calcul du ballon pris au contact, le tacle ; la perte en conduite devient une touche lâchée jouée sur le terrain (allongement `LOOSE_TOUCH_STRETCH` 2,0 réutilisé, accepté avec l'option) ; contournement ou crochet raté : ballon au défenseur visé (modèle du `11u`). DEC-045 validée. Correctif créé : [`L151`](L151-ballon-pris-au-contact-un-seul-calcul.md), phase 0, ajouté à la fin, avant le `L141` (règle 2).
+
+- 15/12/2026, passage 2 de clôture (les octets de la sonde avaient été réécrits aux changements de branche, contenu identique, diff git identique) : expert APPROVED (A1 et A2 facultatifs, déjà reportés au `L151`) ; QC VALIDÉ ; clôture VALIDÉ.
