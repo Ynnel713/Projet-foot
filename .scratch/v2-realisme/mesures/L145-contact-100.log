@@ -1,0 +1,45 @@
+matchs : 100
+buts : 644
+K1 :
+  dépossessions par match (banc L133 : 24,25) : 24.25
+  dépossessions après conduite, par match : 14.71
+  dépossessions après contournement, par match : 2.69
+  dépossessions après crochet, par match : 4.07
+  dépossessions après rotation, par match : 2.78
+  tacles gagnés par match (banc L133 : 8,37) : 8.37
+  tacles gagnés propres par match : 4.24
+K2 :
+  quintiles du Tackling du plus proche (exposition) : <= 35 / >= 73
+  dépossession : Tackling bas : 17.83 [16.46 ; 19.29] pour 10 000 pas
+  dépossession : Tackling haut : 18.18 [16.56 ; 19.84] pour 10 000 pas
+  dépossession : rapport haut / bas : 1.02
+  dépossession : IC disjoints : False
+  tacle gagné propre : Tackling bas : 0.54 [0.28 ; 0.78] pour 10 000 pas
+  tacle gagné propre : Tackling haut : 5.88 [5.01 ; 6.83] pour 10 000 pas
+  tacle gagné propre : rapport haut / bas : 11.0
+  tacle gagné propre : IC disjoints : True
+  tacle gagné (tous) : Tackling bas : 2.68 [2.19 ; 3.24] pour 10 000 pas
+  tacle gagné (tous) : Tackling haut : 9.14 [7.98 ; 10.35] pour 10 000 pas
+  tacle gagné (tous) : rapport haut / bas : 3.42
+  tacle gagné (tous) : IC disjoints : True
+  part des dépossessions parmi les ballons pris (dépossessions + tacles gagnés propres) : 2425 / 2849 (85.1 %)
+  DOUBLE MODÈLE CONFIRMÉ : True
+K2 Strength (descriptif) :
+  quintiles de la Strength du porteur (exposition) : <= 50 / >= 75
+  dépossession : Strength basse : 15.96 [14.73 ; 17.20] pour 10 000 pas
+  dépossession : Strength haute : 18.72 [17.29 ; 20.16] pour 10 000 pas
+  dépossession : rapport haute / basse : 1.17
+  dépossession : IC disjoints : True
+  tacle gagné propre : Strength basse : 6.04 [5.19 ; 6.97] pour 10 000 pas
+  tacle gagné propre : Strength haute : 0.93 [0.59 ; 1.30] pour 10 000 pas
+  tacle gagné propre : rapport haute / basse : 0.15
+  tacle gagné propre : IC disjoints : True
+K3 :
+  pas d'exposition par match : 13275
+  dépossessions pour 10 000 pas d'exposition : 18.27
+  tacles gagnés propres pour 10 000 pas : 3.19
+  total pour 10 000 pas : 21.46
+  dépossessions après un geste qui lit le Tackling (contournement, crochet) : 676 / 2425
+  tacles tentés par match : 43.14
+  tacles : fautes par match : 20.08
+durée (min) : 25.4

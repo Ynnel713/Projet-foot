@@ -815,3 +815,18 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 15/12/2026, décidée par Fred (niveau 1), appliquée sous la délégation du propriétaire du 14/12/2026 pour la phase 0.
 - **Numérotation** : DEC-038 et DEC-039 (branche du `L138b`), DEC-041 (branche du `L140b`), DEC-042 et DEC-043 (branche du `L140c`) ne sont pas encore sur `main`.
+### DEC-045 — `L145` : ballon pris au contact, un seul calcul (validée par le propriétaire)
+- **Ticket** : `v2-realisme/L145` (phase 0, diagnostic)
+- **Question** : deux calculs donnent le ballon au défenseur au contact (attribution sans attribut de `decision.lost_carry_outcome`, tacle `duel.resolve_tackle`) ; lequel garder ?
+- **Contexte** : dépossessions 24,25 par match, 85,1 % des ballons pris au contact, rapport 1,02 entre quintiles extrêmes du Tackling du plus proche (IC recouvrants) ; tacle gagné propre, rapport 11 (IC disjoints) ; graines 0 à 99, PC.
+- **Décision proposée** : le tacle seul attribue le ballon au contact ; la perte en conduite devient une touche lâchée jouée sur le terrain (réutiliser `LOOSE_TOUCH_STRETCH`, à décider par le propriétaire ; repli : `LONG_TOUCH_M`) ; contournement ou crochet raté : ballon au défenseur visé, maîtrisé ou contré sur le même tirage (modèle du `11u`).
+- **Justification** : une seule couche par comportement ; chaque attribut lu une fois ; la réserve A1 du `04b` (garde-fous absents de la dépossession) disparaît avec la branche.
+- **Alternatives** : B, dépossession qui lit Tackling et Strength (double comptage, deux calculs) ; C, dette acceptée.
+- **Risques** : baisse des ballons pris au contact, en partie rendue par les touches lâchées interceptées (non mesurée) ; aucun volume visé.
+- **Critères d'arrêt** : C1 à C3 du `L145` (section « Avis de Fred »).
+- **Tests** : à poser au correctif.
+- **Systèmes concernés** : `v2engine/decision.py` (`lost_carry_outcome`), `v2engine/match.py` (perte en conduite, tacle), `v2engine/conduite.py`.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Q-L145, ballon pris au contact […] Que faire ? » : « A : seul le tacle (Recommandé) ») ; correctif `L151`, phase 0
+  - 15/12/2026, proposée par Fred (niveau 3) ; hors de la délégation du 14/12/2026 (choix de modèle, constante) : question posée au propriétaire au rapport.
+  - 15/12/2026, validée par le propriétaire (option A) ; `L151` créé en fin de phase 0.
