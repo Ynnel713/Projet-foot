@@ -1,0 +1,16 @@
+﻿matchs : 20
+appels dans le dos comptés par match : 76.35
+contrôle (collecteur) par match : 76.35
+comptés décidés dans le dos, par match : 19.75
+comptés vers un espace libre, par match : 56.6
+comptés avec une passe de l'équipe en vol, par match : 55.7
+comptés passe en vol, passeur pressé, par match : 53.65
+comptés vers un espace libre, passe en vol, par match : 42.35
+comptés conclus par la réception, par match : 11.0
+ligne du hors-jeu au début, décidés (m depuis le but de l'attaquant ; plus petit = défense plus haute) : 67.76093876206761
+ligne du hors-jeu à la fin, décidés (m depuis le but de l'attaquant ; plus petit = défense plus haute) : 71.44634008250188
+ligne du hors-jeu au début, espace libre (m depuis le but de l'attaquant ; plus petit = défense plus haute) : 69.46200782165506
+ligne du hors-jeu à la fin, espace libre (m depuis le but de l'attaquant ; plus petit = défense plus haute) : 72.82202300245478
+appels dans le dos décidés, par match : 394.35
+arc : passe à un autre, par match : 60.7
+arc : porteur pas prêt, par match : 206.45

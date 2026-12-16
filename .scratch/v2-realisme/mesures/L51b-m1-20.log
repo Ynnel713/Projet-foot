@@ -1,0 +1,39 @@
+﻿0 AJ Auxerre 2-5 AS Monaco 0e3d2fff8f8a6cd8c083133831eadfed3728b1d8591700bc11f7ae60cb463be6
+1 Angers SCO 6-1 ESTAC Troyes a8f3615c54410ae6bf8d1320825dd0c11e108b51706522d2cc28386f6cf11e23
+2 FC Lorient 4-4 FC Toulouse 56b75ef5406bc011206bdfd618b2b54e4d15df832f72d21ce18ec8d0d7bf3977
+3 LOSC Lille 5-2 Le Havre AC 42caa2b1378b6132aa56c78e4da6045565af87ef7ee0cf516464fc8756d8702a
+4 Le Mans FC 3-3 OGC Nice c16d80dd500d1ac1b884922ce79aa88e365905ac77f0fe997f84510efe5dd246
+5 Olympique Lyon 3-3 Olympique Marseille 3148671a80abceb32c8d0fdefb5f74c7ee7b84a994582c2c0f5ed43606e531d6
+6 Paris FC 1-7 Paris Saint-Germain 5e6ad180d02b82ac51f5d94451bf5784d90a8e938d3b44b19bb1da6da19b6ab4
+7 RC Lens 3-4 RC Strasbourg Alsace cd778869974c1995400920b98bcf6fbf66d3bf53f49a40d602f5ebb27d1812fa
+8 Stade Brestois 29 2-0 Stade Rennais FC 0bd7b8cc664a72b0cdc8433834544b8203cd3ba506f9c4f77209789e7037b50e
+9 AJ Auxerre 3-1 AS Monaco bfc0f68b5530660b81be21d82e3c0c2533762ebbaa447e2ff3b1359756ae2059
+10 Angers SCO 2-3 ESTAC Troyes 513d606fc469702d1092d8d81bba2410e9d46fda6d7dba9f7f091b4f47a4e1f7
+11 FC Lorient 3-5 FC Toulouse 5281f303c527cc8dc52ec3027c14cfd0b71c1322866c5fed659fc5ea508303f5
+12 LOSC Lille 2-1 Le Havre AC 62d831ba5632bdbc1acc2b89a89c1aace09ec0f6d9d00499cdf171ce1e11cd71
+13 Le Mans FC 2-5 OGC Nice d7cf6a03990120adccf176bb0f91f38e27c4bf3418ac7892ca49bd8236bc94a4
+14 Olympique Lyon 6-3 Olympique Marseille e66a0257411a65f2833fbef82d8015b62c3a61c695aa25210f0e6bd42aa68fd9
+15 Paris FC 1-2 Paris Saint-Germain 377d99b2af7525fa06122b45b37988fdca59e894f34a6b4c79f4e669125f60f3
+16 RC Lens 2-3 RC Strasbourg Alsace b0f2ae7b425ac71ff34fba1467618eda30165842a12a2ac037a3d9c76aed95b1
+17 Stade Brestois 29 1-4 Stade Rennais FC f27619608f0b205e77443daa57af6c11a5464c7337f8991d15bd865d8eef2f82
+18 AJ Auxerre 3-2 AS Monaco 286d1a0b5d3d0e62b6d0d16c4bb9fe382d4a1eff87e41723ec0f7ae1158dde54
+19 Angers SCO 4-3 ESTAC Troyes b631e5afa57934c36f92d329abee818a1d5a98e1c3a6dd506e990256b5f66410
+matchs : 20 ; minutes d'équipe sans ballon : 2140.2 ; écarts de décomposition : 0
+réel : sauts francs 14.49 par minute, dont passe 9.09 ; changements de sens 9.96 par minute
+    pression : passe (porteur adverse perdu ou retrouvé) : départ : 4.56
+    plafond : s'applique ou cesse : 3.51
+    pression : passe (porteur adverse perdu ou retrouvé) : réception : 3.12
+    pression : passe (porteur adverse perdu ou retrouvé) : autre : 1.41
+    plafond : même attaquant déplacé : 1.28
+    plafond : autre attaquant : 0.61
+    ballon : 0.00
+contrefactuel : sauts francs 8.38 par minute, dont passe 3.68 ; changements de sens 6.38 par minute
+    plafond : s'applique ou cesse : 2.49
+    pression : passe (porteur adverse perdu ou retrouvé) : réception : 2.18
+    plafond : même attaquant déplacé : 1.46
+    pression : passe (porteur adverse perdu ou retrouvé) : autre : 1.41
+    plafond : autre attaquant : 0.75
+    pression : passe (porteur adverse perdu ou retrouvé) : départ : 0.09
+    ballon : 0.00
+sauts francs « passe » : -59.5% ; changements de sens : -35.9%
+durée : 3.9 min

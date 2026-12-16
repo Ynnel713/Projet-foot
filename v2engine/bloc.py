@@ -37,7 +37,10 @@ Hauteur de la ligne défensive sans ballon (ticket v2-collectif/05, revue par le
 de 5 m de son but :
 - 35 m de son but ballon au centre, suivant le ballon comme le bloc (ligne médiane 45 m, moyenne 47 m, dans
   arXiv 2511.06191) ; + 5 m si le porteur adverse est pressé (adversaire à moins de 3 m), - 5 m s'il est libre
-  (le plus proche à 9 m ou plus), progressif entre les deux ;
+  (le plus proche à 9 m ou plus), progressif entre les deux. Pendant le vol d'une passe adverse (ticket
+  v2-realisme/L51b, DEC-061), la ligne garde la lecture faite sur le passeur au dernier pas où il avait le ballon,
+  et relit au contrôle du receveur : pas de retour à une position « neutre » pendant le vol (0 sans lecture de la
+  possession en cours) ;
 - au plus 5 m AU-DESSUS de l'attaquant adverse le plus avancé (`offside.TRAP_DEPTH_M`), moins ce que l'attaquant
   gagne sur 30 m sur le défenseur le plus lent de la ligne (vitesses max, Pace : capacité, règle R5). Jusqu'au
   ticket 23, la ligne devait rester 2 m DERRIÈRE cet attaquant : sans hors-jeu c'était le seul garde-fou, et il
@@ -80,7 +83,10 @@ est possible -- porteur adverse non pressé (aucun défenseur à `PRESSED_M` ou 
 `DEPTH_SPACE_M` = 25 m au moins de son but --, le défenseur de la dernière ligne de la forme de départ le plus éloigné
 du ballon dans la largeur se place `DEPTH_DROP_M` = 3 m plus bas que la ligne, vers son but. Pas si un attaquant est
 déjà au-delà de la ligne : le décalage ne remet jamais en jeu, à cet instant, un attaquant hors jeu (piège du ticket
-23). Le défenseur retenu est lu dans `Bloc.depth_cover` (tracé, `MatchTrace.depth_covers`).
+23). Le défenseur retenu est lu dans `Bloc.depth_cover` (tracé, `MatchTrace.depth_covers`). Pendant le vol d'une passe
+adverse (ticket v2-realisme/L51b, DEC-061), le couvreur désigné au départ reste en couverture, sans nouveau tirage ;
+seules les conditions de l'espace (ligne à `DEPTH_SPACE_M` au moins, personne au-delà) sont relues : si l'une tombe, il
+cesse et n'est pas remplacé avant le contrôle suivant.
 
 Positioning en défense (ticket v2-attributs-contextes/04b, lot L15 ; constantes proposées par Claude le 07/12/2026 et
 validées par délégation du propriétaire ; chiffres réels non trouvés, ordres de grandeur) :
@@ -541,6 +547,9 @@ class Bloc:
     build_up_spread: dict[str, float] = field(default_factory=dict)
     _build_up_clock: float | None = None
     depth_cover: dict[str, str] = field(default_factory=dict)  # équipe -> défenseur qui couvre la profondeur (10c)
+    # équipe sans ballon -> terme de pression lu sur le porteur adverse de la possession en cours, tenu pendant le vol de
+    # sa passe (ticket v2-realisme/L51b) ; oublié hors possession adverse
+    release_pressure: dict[str, float] = field(default_factory=dict)
     outlets: dict[str, str] = field(default_factory=dict)  # équipe -> attaquant de pointe qui reste haut (09f)
     # équipe -> (joueur qui tient le couloir extérieur gauche, puis droit) en possession installée (ticket 09b)
     wide: dict[str, tuple[str, str]] = field(default_factory=dict)
@@ -589,6 +598,9 @@ class Bloc:
         de l'équipe (celui qui cale la ligne) perçoit comme tel, à la place où il le perçoit : une course dans son dos qu'il
         n'a pas vue ne fait pas redescendre la ligne. Sans mémoire : les vraies positions."""
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
+        # passe en vol : son receveur visé, qui ne sert qu'à reconnaître une passe adverse (ticket v2-realisme/L51b)
+        receiver = next((p for p in players if p.name == ball.receiver), None) \
+            if holder is None and ball.receiver and ball.last_pass_team is not None else None
         self._update_build_up(players, ball, holder)
         self._ramp_build_up(now_s)
         for team in self.shapes:
@@ -600,10 +612,17 @@ class Bloc:
                 self.lines.pop(team, None)
                 continue
             height = LINE_HEIGHT_M + (_progress(team, ball.position.x) - _CENTER.x) * BLOCK_SHIFT[0]
+            # passe adverse en vol (ticket v2-realisme/L51b, DEC-061) : la ligne garde la lecture faite sur le passeur
+            in_flight = receiver is not None and receiver.team != team and ball.last_pass_team == receiver.team
             if holder is not None and holder.team != team:
                 gap = min(p.position.distance_to(holder.position) for p in own)
                 free = min(max((gap - PRESSED_M) / (FREE_M - PRESSED_M), 0.0), 1.0)  # 0 pressé, 1 libre
-                height += PRESSURE_STEP_M * (1.0 - 2.0 * free)
+                self.release_pressure[team] = PRESSURE_STEP_M * (1.0 - 2.0 * free)
+                height += self.release_pressure[team]
+            elif in_flight:
+                height += self.release_pressure.get(team, 0.0)
+            else:  # ballon libre hors passe, à l'équipe ou mort : plus de possession adverse en cours
+                self.release_pressure.pop(team, None)
             if memory is None:
                 deepest = max(rivals, key=lambda p: -_progress(team, p.position.x))  # attaquant le plus près de notre but
                 deepest_x = deepest.position.x
@@ -624,9 +643,13 @@ class Bloc:
             _remember(self.line_history.setdefault(team, []), now_s, self.lines[team])
             # couverture de la profondeur (ticket v2-realisme/10c) : porteur adverse non pressé, espace dans le dos,
             # personne au-delà de la ligne ; le défenseur de la dernière ligne le plus éloigné du ballon dans la largeur
-            self.depth_cover.pop(team, None)
-            if holder is not None and holder.team != team and gap > PRESSED_M \
-                    and self.lines[team] >= DEPTH_SPACE_M and _progress(team, deepest_x) >= self.lines[team]:
+            # pendant le vol d'une passe adverse, le couvreur désigné au départ reste, sans nouveau tirage, tant que
+            # l'espace existe (ticket v2-realisme/L51b) ; s'il cesse, personne ne le remplace avant le contrôle suivant
+            kept = self.depth_cover.pop(team, None)
+            space = self.lines[team] >= DEPTH_SPACE_M and _progress(team, deepest_x) >= self.lines[team]
+            if in_flight and kept is not None and space:
+                self.depth_cover[team] = kept
+            elif holder is not None and holder.team != team and gap > PRESSED_M and space:
                 last = [p for p in own if _progress(team, p.home_target.x) <= back + 1.0]
                 far = max(last, key=lambda p: abs(p.position.y - ball.position.y))
                 key = (team, far.name, holder.name)

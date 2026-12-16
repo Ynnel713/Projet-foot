@@ -1154,3 +1154,35 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 16/12/2026, proposée par Fred (niveau 3).
   - 16/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. » ; le propriétaire a demandé le 16/12/2026 : « Arrête toi après ce ticket ».
+
+### DEC-061 — `L51b` : référence de la dernière ligne pendant la passe adverse (lecture de la frappe tenue pendant le vol)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L51b (phase 1, lot L51, systémique)
+- **Question** : comment la hauteur de la dernière ligne (terme de pression ± `PRESSURE_STEP_M`) et le couvreur de la profondeur cessent-ils de disparaître pendant le vol d'une passe adverse sans refaire le `L120` ?
+- **Contexte** : `bloc.py` (`Bloc.update`) : terme et couvreur n'existent qu'avec un porteur adverse ; `L51a` : sauts francs « passe » 9,28 sur 14,69 par minute (63 %), couvreur disparu pendant 27 passes en profondeur sur 27 ; `L120` : v1 (receveur relu à chaque pas) refusée par le propriétaire le 11/12/2026, v2 (receveur au point de réception) « inacceptable » (− 16 %, occasions + 6,5 %, face-à-face + 7,7 %). La piste de DEC-060 (« le receveur visé ») est corrigée par Fred : le receveur sert seulement à reconnaître une passe adverse en vol, jamais à lire la pression.
+- **Décision** : pendant une passe adverse en vol (receveur adverse défini, dernière passe adverse), terme de pression = valeur au dernier pas avec porteur adverse (0 sans valeur) ; couvreur désigné maintenu sans nouveau tirage, conditions géométriques (ligne d'au moins `DEPTH_SPACE_M`, personne au-delà de la ligne) relues à chaque pas ; relecture à la réception ; ballon libre hors passe inchangé ; aucune constante, durée ou marge nouvelle ; aucune couche nouvelle (registre : `L51b` ajouté à « Revenir à sa place, sans ballon »). Précédée de la mesure M1 (boucle ouverte, 20 matchs, moteur `df572f6`, `mesures/L51b-m1-20.log`) : sauts francs « passe » 9,09 → 3,68 par minute (− 59,5 %), changements de sens de la hauteur 9,96 → 6,38 (− 35,9 %), empreintes du match 0 identiques au banc.
+- **Justification** : l'état « neutre » pendant le vol est artificiel ; la ligne réelle décide à la frappe selon la pression sur le passeur et réajuste au contrôle ; une seule variation par passe au lieu de deux ; restreint à la cause mesurée (passe adverse en vol).
+- **Alternatives** : receveur relu à chaque pas (v1 du `L120`, refusée par le propriétaire) ; receveur au point de réception (v2 du `L120`, inacceptable) ; pression lue sur le ballon (saut de 10 m en moins de 0,5 s, contraire au repère de la passe en retrait) ; couvreur seul (1,4 passe par match, ne touche pas 63 % des sauts).
+- **Risques** : ligne restée haute pendant un ballon long d'un passeur pressé (face-à-face) ; saut de réception persistant (retournements) ; effet réduit en boucle fermée comme au `L120` v2.
+- **Critères d'arrêt** : série « après » (100 matchs, graines 0 à 99, PC, contre `L51b-avant-100.json`, moteur `df572f6`) : sauts francs « passe » d'au plus 5,57 par minute, retournements de la dernière ligne d'au plus 8,88 (garde 9,32), ligne 2 de la porte A en baisse (IC à 95 % sous 0, Holm), couvreur jamais perdu pendant le vol hors condition géométrique, buts, tirs, face-à-face, grosses occasions ± 5 % ; un échec -> retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 3) ; M1 lancée (niveau 1) avant la question.
+  - 16/12/2026, validée par le propriétaire : « option 1 ».
+
+### DEC-062 — `L51b` : critère 5 manqué (appels dans le dos + 15 %), mesure avant décision (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L51b (phase 1, lot L51, systémique)
+- **Question** : le contrat (DEC-061) demandait « appels dans le dos » dans le bruit ; la série « après » le donne à + 15 % (74,62 -> 85,88 par match, significatif), les autres critères tenus : clore, retirer, ou mesurer d'abord ?
+- **Contexte** : l'attaquant décide un appel dans le dos sur la vraie ligne du hors-jeu (`cerveau.decide`, `off_ball.depth_run`, `offside.offside_line`), sans appel nouveau pendant une passe en vol ; l'indicateur (`scripts/v2_indicators.py`, `Collector._deep_run`) compte toute course qui crée une option et finit à 2 m ou moins de la ligne lue à la fin de la course : une ligne qui ne recule plus pendant la passe classe autrement les mêmes courses.
+- **Décision** : mesure seule d'abord (20 matchs appariés, avant / après, `mesures/L51b-appels.py`), lecture déclarée avant : au moins 70 % de la hausse venant de courses non décidées dans le dos, et appels dans le dos décidés dans ± 5 % -> clôture avec le correctif ; sinon retour au propriétaire. Aucune seconde version du moteur. **Résultat** (`L51b-appels-comparaison.log`) : comptés 76,35 -> 88,40 par match ; hausse + 12,05, dont courses vers un espace libre + 11,95 (99 %) ; appels dans le dos décidés 394,4 -> 379,0 par match (− 3,9 %) ; ligne du hors-jeu à la fin des courses vers un espace libre environ 1 m plus haute (72,8 -> 71,8 m depuis le but de l'attaquant) : effet de la mesure et du modèle, clôture avec le correctif.
+- **Justification** : une ligne qui tient pendant la passe d'un passeur pressé laisse les courses finir plus près d'elle ; les décisions des attaquants ne changent pas ; buts, tirs, face-à-face et grosses occasions sans écart significatif.
+- **Alternatives** : clore sans mesurer (risque d'accepter une vraie dérive) ; retirer le correctif (sauts « passe » revenus à 9,3 par minute, gain sur la dette n° 21 perdu).
+- **Risques** : l'indicateur « appels dans le dos » change de sens à la porte 1 (lecture : il compte des fins de course près de la ligne, pas des décisions) ; recul des appels en arc « porteur pas prêt » (− 5,6 % sur 20 matchs) non diagnostiqué.
+- **Critères d'arrêt** : ceux de la lecture déclarée.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 3 : option 3, puis option 1 si la mesure confirme).
+  - 16/12/2026, validée par le propriétaire : « Oui » (à la question « Je lance la mesure de l'option 3 ? », qui énonçait la règle : si au moins 70 % de la hausse vient du classement et que les appels décidés restent dans ± 5 %, on clôt avec le correctif).

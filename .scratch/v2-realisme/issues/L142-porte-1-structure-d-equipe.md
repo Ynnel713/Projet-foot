@@ -15,3 +15,4 @@
 Contrat 40 min ; lecture 40 min ; clôture allégée 40 min. **Total 2 h**, confiance moyenne. Temps machine : environ 45 min.
 
 ## Comments
+- 16/12/2026, Claude (clôture du `L51b`, réserve A1 de l'expert acceptée par le propriétaire : « oui ») : relire buts et face-à-face contre la base de la phase 1 (au `L51b` : + 6,3 % et + 6,1 % en point, non significatifs, 100 matchs) ; si le point reste au-dessus de + 5 %, rejouer les graines 100 à 199 ; hausse confirmée -> diagnostic des ballons longs de passeurs pressés pendant le vol (lecture de la pression tenue, DEC-061) avant d'ouvrir la phase 2, jamais un réglage de volume. Relire aussi les appels en arc « porteur pas prêt » (− 5,6 % sur 20 matchs, A2) et lire « appels dans le dos » comme un compteur de fins de course près de la ligne, pas de décisions (DEC-062).
