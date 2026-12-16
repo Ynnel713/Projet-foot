@@ -1220,3 +1220,52 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 16/12/2026, validée par le propriétaire : « Oui, je valide le contrat ».
   - 16/12/2026, Claude, avant la série : cône de ± 100° : la condition (b) de Q1 est vraie par construction (deux directions sont à 180° au plus) ; le rapport lit en plus la fréquence de (a) et (c).
   - 16/12/2026, après la série : condition 2 de Q2 remplie à la lettre (83,2 % et 71,0 % des signaux sans montée), mais la ligne est déjà au plafond ou à la pression maximale dans environ 80 % de ces cas (vrais signaux manqués : 16,3 % et 10,4 %). Fred (niveau 3) : pas de `L53c` pour les signaux ; mesure complémentaire M1 (montée ou descente pendant le vol, par terme) et M2 (défenseur qui traîne : retard dans ce que `line_lag_s` explique, place sous la ligne par forme ou écart propre) ; `L53c` limité à « plus de montée après le départ du ballon » si les montées font au moins 20 % du mouvement de la ligne en vol ; sinon `09k` clos comme couvert. Réserve de Claude : le critère d'arrêt « causes sous 50 % » invoqué par Fred ne s'applique pas (causes trouvées au-delà de 90 %) ; la raison retenue est que ces causes sont des limites validées, pas des défauts. **Dérogation au contrat validée par le propriétaire le 16/12/2026 : « Oui, je suis Fred »**.
+
+### DEC-065 — `L53b` : posture de trois-quarts du défenseur de la dernière ligne (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53b (phase 1, lot L53, systémique)
+- **Question** : comment orienter le défenseur de la dernière ligne pour voir ballon et attaquant, sans seconde couche, omniscience ni double comptage ?
+- **Contexte** : `L53a` : attaquant dans le dos hors du cône 55,4 % [52,5 ; 58,0], non perçu 18,2 % au départ des passes adverses en profondeur ; tout non-porteur regarde le ballon (`match.py`, choix du cap) ; cône de ± 100°.
+- **Décision** : défenseurs de la dernière ligne sans ballon, rôles de placement (ni presseur ni désigné sur ballon libre ou aérien), y compris pendant le vol d'une passe adverse : corps tourné depuis le ballon vers l'attaquant surveillé de max(0, θ − 90°) ; attaquant surveillé = désigné pour le marqueur, sinon l'adversaire de champ le plus proche à sa position perçue (mémoire) ; cap distinct passé au seul `movement.desired_facing` (`faces_run` garde le ballon) ; aucun attribut nouveau.
+- **Justification** : métier du poste ; qualité par Vision, Anticipation, Agility et Marking déjà branchés ; règle continue, ballon toujours vu ; seuil de 90° = demi-plan avant, choix géométrique.
+- **Alternatives** : bissectrice permanente (plus large que la cause, ralentit la montée sans gain) ; probabilité de posture par Marking ou Positioning (double comptage R1) ; Concentration (non branchée, `v2-collectif/21`) ; changer `look_at` (toucherait `faces_run`).
+- **Risques** : ligne trop lucide (moins de face-à-face) ; montée plus lente de trois-quarts (`direction_speed_factor`), mesurée et non corrigée.
+- **Critères d'arrêt** : un critère du contrat du `L53b` manqué, ou face-à-face en baisse de plus de 15 % : arrêt et retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, Fred : proposition (posture pour tous, aucun attribut, rotation max(0, θ − 90°), cap distinct).
+  - 16/12/2026, validée par le propriétaire : « validé ».
+
+### DEC-066 — `L53b` : contrôle « attribut 99 contre 11 » rouge sur quatre paires préexistantes révélées par l'échantillon (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53b ; ticket ouvert : `L53b1` (diagnostic des quatre paires, mesure seule, avant la clôture du `L53b`)
+- **Question** : comment traiter quatre paires R1 (Acceleration + Positioning, « se replacer » ; Acceleration + Teamwork et Pace + Teamwork, « se démarquer » ; Anticipation + Positioning, « tenir sa place » ; cible, un cas sur 640 chacune), confirmées sous le code de base `6e55164` et révélées par le changement d'échantillon du `L53b` ?
+- **Contexte** : le `L53b` ne touche que le cap du corps ; rejeu des instants 110 et 479 identique au centimètre sous la base ; base verte sur son propre échantillon ; autres critères du `L53b` tenus. Même schéma que DEC-033 (`L134`).
+- **Décision** : ticket de diagnostic `L53b1`, mesure seule, inséré avant la clôture du `L53b` (exception de la règle 2 : il bloque le ticket en cours) ; classement de chaque paire : défaut du rejeu (correction de méthode du test), même mécanisme (ligne « Paires déclarées » datée), double comptage (ticket correctif en fin de phase 1, avant le `L142`, acceptation provisoire datée limitée à `think.cible@<action>`), inexpliqué (propriétaire) ; puis contrôle complet vert et clôture du `L53b`.
+- **Justification** : un garde-fou rouge pendant la phase 1 ne garde plus rien ; la préexistence prouve l'absence de lien avec le `L53b`, pas la légitimité de la paire ; DEC-033 : aucune déclaration ni acceptation sans classement.
+- **Alternatives** : clore le `L53b` par dérogation, diagnostic en fin de phase (garde-fou rouge pour la phase) ; corriger dans le `L53b` (hors de sa cause) ; déclarer ou accepter sans diagnostic (DEC-033) ; changer d'échantillon (rustine).
+- **Risques** : retard du `L53b` d'environ une demi-journée ; un défaut de méthode du test (consommation des flux dans le pas) qui demande une décision sur le test.
+- **Garde-fous** : code du `L53b` figé ; chaque cas rattaché à un chemin fichier:ligne avec mutation par chemin ; aucune ligne de table sans décision datée.
+- **Critères d'arrêt** : cas non rattaché à un chemin reproductible, double comptage confirmé, défaut du rejeu confirmé, diagnostic au-delà de 3 h : retour au propriétaire.
+- **Niveau** : 3 (Fred) ; confiance élevée sur la conduite, faible sur les chemins
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (option B).
+  - 16/12/2026, validée par le propriétaire : « Option B ».
+
+### DEC-067 — `L53b1` : correction de la méthode du contrôle « attribut 99 contre 11 » (tirages servis par joueur, contextes communs figés) (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53b1 ; ticket ouvert : `L53b2` (méthode du test, test seul, clôture normale, bloque le `L53b`)
+- **Question** : comment corriger les deux défauts de méthode du test (M1 : décalage des flux par les tirages d'autres joueurs ; M2 : exemption du contexte partagé levée par une lecture directe sans effet sur la grandeur) sans liste blanche ni changement d'échantillon, en gardant la détection d'un vrai double comptage ?
+- **Contexte** : les quatre paires du `L53b` sont classées (a) au `L53b1` ; flux servi par joueur : la cible revient exactement au profil 11 (Acceleration, Pace) ; chance de lecture de la ligne de passe figée : Anticipation n'a plus d'effet.
+- **Décision** : dans `confirmed` seulement (cas candidats), rejeu sondé : tirages des 11 flux servis par joueur à partir du profil 11/11, notes des contextes contenant les deux attributs figées pour le joueur suivi ; classement « confirmé » (chacun agit seul), « conditionnel » (seul 99/99 agit, DEC-039), « écarté » (ni échec ni emploi d'une ligne déclarée) ; règle prudente : sonde inconcluante, paire gardée ; `effects` et `double_counts` inchangés ; cas négatifs N1 à N4 ; limite écrite au test : un attribut lu directement et par un contexte commun sur une même grandeur n'est plus signalé comme paire (double lecture d'un seul attribut, hors de la portée du test par paires, sujet d'un ticket éventuel « un attribut, deux chemins sur une même grandeur »).
+- **Justification** : un effet par simple décalage du hasard n'est pas un mécanisme ; une combinaison déclarée dans un contexte n'est pas un double comptage ; correctif ramené aux deux causes mesurées.
+- **Alternatives** : flux par joueur dans le moteur (D-V13, tous les matchs et la porte 0 à rejouer) ; correction dans le `L53b1` (clôture ambiguë) ; drapeau direct limité au joueur suivi (insuffisant à l'instant 479) ; liste blanche ou changement de graines (rustine, DEC-033).
+- **Risques** : une ligne de « Paires déclarées » cesse de servir (Pace + Positioning, « compenser », exposée) ; attribution des tirages par les cadres d'appel fragile.
+- **Critères d'arrêt** : sur les graines 0 à 31 (PC), une des quatre paires encore confirmée, une autre paire non déclarée confirmée, une ligne déclarée qui ne sert plus, un cas négatif en défaut, une sonde inconcluante sur les quatre cas, ou un contrôle d'intégration au-delà de 26 min : retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (option A).
+  - 16/12/2026, validée par le propriétaire : « Option A ».

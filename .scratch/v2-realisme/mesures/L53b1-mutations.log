@@ -1,0 +1,11 @@
+Flux placement servi par joueur :
+  110 Takumi Minamino Acceleration : 11 (57.665, 36.798, 'se replacer') ; 99 (62.425, 42.713, 'se replacer') ; 99 flux servi par joueur (57.665, 36.798, 'se replacer') -> revient au profil 11 : effet par le seul décalage du flux
+  110 Takumi Minamino Positioning : 11 (57.244, 36.103, 'se replacer') ; 99 (57.631, 40.072, 'se replacer') ; 99 flux servi par joueur (57.631, 40.072, 'se replacer') -> ne revient pas : effet propre
+  110 Mathys Detourbet Acceleration : 11 (54.944, 3.812, 'se démarquer') ; 99 (45.769, 2.581, 'se démarquer') ; 99 flux servi par joueur (54.944, 3.812, 'se démarquer') -> revient au profil 11 : effet par le seul décalage du flux
+  110 Mathys Detourbet Pace : 11 (54.944, 3.812, 'se démarquer') ; 99 (45.769, 2.581, 'se démarquer') ; 99 flux servi par joueur (54.944, 3.812, 'se démarquer') -> revient au profil 11 : effet par le seul décalage du flux
+  110 Mathys Detourbet Teamwork : 11 (54.311, 3.812, 'se démarquer') ; 99 (59.249, 3.812, 'se démarquer') ; 99 flux servi par joueur (59.249, 3.812, 'se démarquer') -> ne revient pas : effet propre
+  479 Fredrik Oppegård Anticipation : 11 (28.976, 19.962, 'tenir sa place') ; 99 (29.915, 21.171, 'tenir sa place') ; 99 flux servi par joueur (29.915, 21.171, 'tenir sa place') -> ne revient pas : effet propre
+  479 Fredrik Oppegård Positioning : 11 (28.976, 19.962, 'tenir sa place') ; 99 (29.915, 21.171, 'tenir sa place') ; 99 flux servi par joueur (29.915, 21.171, 'tenir sa place') -> ne revient pas : effet propre
+Chance de lecture de la ligne de passe figée :
+  479 Fredrik Oppegård Anticipation : 11 (28.976, 19.962, 'tenir sa place') ; 99 (29.915, 21.171, 'tenir sa place') ; 99 chance de lecture figée (0.182) (28.976, 19.962, 'tenir sa place') -> revient au profil 11 : effet par le seul contexte
+  479 Fredrik Oppegård Positioning : 11 (28.976, 19.962, 'tenir sa place') ; 99 (29.915, 21.171, 'tenir sa place') ; 99 chance de lecture figée (0.180) (28.748, 19.352, 'tenir sa place') -> ne revient pas

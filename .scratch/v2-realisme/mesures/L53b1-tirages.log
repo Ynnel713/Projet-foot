@@ -1,0 +1,48 @@
+=== instant 110, Takumi Minamino
+  Acceleration : 11 -> tenir sa place / se replacer / cible (57.665, 36.798) mate None ; 99 -> tenir sa place / se replacer / cible (62.425, 42.713) mate None
+    tirages : 11 -> 24, 99 -> 21
+    première divergence au tirage 19 :
+      17: 11 ('placement', 0.779407, 'bloc.py:855 _draw_error') | 99 ('placement', 0.779407, 'bloc.py:855 _draw_error')
+      18: 11 ('placement', 0.249602, 'bloc.py:856 _draw_error') | 99 ('placement', 0.249602, 'bloc.py:856 _draw_error')
+      19: 11 ('defense', 0.185065, 'defense.py:938 _willing') | 99 ('placement', 0.101224, 'bloc.py:855 _draw_error')
+      20: 11 ('placement', 0.101224, 'bloc.py:855 _draw_error') | 99 ('placement', 0.475596, 'bloc.py:856 _draw_error')
+      21: 11 ('placement', 0.475596, 'bloc.py:856 _draw_error') | 99 None
+      22: 11 ('placement', 0.663395, 'bloc.py:855 _draw_error') | 99 None
+  Positioning : 11 -> tenir sa place / se replacer / cible (57.244, 36.103) mate None ; 99 -> tenir sa place / se replacer / cible (57.631, 40.072) mate None
+    tirages : 11 -> 24, 99 -> 24
+    suites de tirages identiques
+=== instant 110, Mathys Detourbet
+  Acceleration : 11 -> appel / se démarquer / cible (54.944, 3.812) mate Vanderson ; 99 -> appel / se démarquer / cible (45.769, 2.581) mate Vanderson
+    tirages : 11 -> 25, 99 -> 22
+    première divergence au tirage 19 :
+      17: 11 ('placement', 0.779407, 'bloc.py:855 _draw_error') | 99 ('placement', 0.779407, 'bloc.py:855 _draw_error')
+      18: 11 ('placement', 0.249602, 'bloc.py:856 _draw_error') | 99 ('placement', 0.249602, 'bloc.py:856 _draw_error')
+      19: 11 ('defense', 0.185065, 'defense.py:938 _willing') | 99 ('placement', 0.101224, 'off_ball.py:183 depth_run')
+      20: 11 ('placement', 0.101224, 'bloc.py:855 _draw_error') | 99 ('decision', 0.058137, 'offside.py:184 respects_the_line')
+      21: 11 ('placement', 0.475596, 'bloc.py:856 _draw_error') | 99 ('decision', 0.180839, 'cerveau.py:435 decide')
+      22: 11 ('placement', 0.663395, 'off_ball.py:183 depth_run') | 99 None
+  Pace : 11 -> appel / se démarquer / cible (54.944, 3.812) mate Vanderson ; 99 -> appel / se démarquer / cible (45.769, 2.581) mate Vanderson
+    tirages : 11 -> 25, 99 -> 22
+    première divergence au tirage 19 :
+      17: 11 ('placement', 0.779407, 'bloc.py:855 _draw_error') | 99 ('placement', 0.779407, 'bloc.py:855 _draw_error')
+      18: 11 ('placement', 0.249602, 'bloc.py:856 _draw_error') | 99 ('placement', 0.249602, 'bloc.py:856 _draw_error')
+      19: 11 ('defense', 0.185065, 'defense.py:938 _willing') | 99 ('placement', 0.101224, 'off_ball.py:183 depth_run')
+      20: 11 ('placement', 0.101224, 'bloc.py:855 _draw_error') | 99 ('decision', 0.058137, 'offside.py:184 respects_the_line')
+      21: 11 ('placement', 0.475596, 'bloc.py:856 _draw_error') | 99 ('decision', 0.180839, 'cerveau.py:435 decide')
+      22: 11 ('placement', 0.663395, 'off_ball.py:183 depth_run') | 99 None
+  Teamwork : 11 -> appel / se démarquer / cible (54.311, 3.812) mate Vanderson ; 99 -> appel / se démarquer / cible (59.249, 3.812) mate Vanderson
+    tirages : 11 -> 25, 99 -> 24
+    première divergence au tirage 22 :
+      20: 11 ('placement', 0.101224, 'bloc.py:855 _draw_error') | 99 ('placement', 0.101224, 'bloc.py:855 _draw_error')
+      21: 11 ('placement', 0.475596, 'bloc.py:856 _draw_error') | 99 ('placement', 0.475596, 'bloc.py:856 _draw_error')
+      22: 11 ('placement', 0.663395, 'off_ball.py:183 depth_run') | 99 ('decision', 0.058137, 'off_ball.py:221 choose_space')
+      23: 11 ('decision', 0.058137, 'off_ball.py:221 choose_space') | 99 ('decision', 0.180839, 'offside.py:184 respects_the_line')
+      24: 11 ('decision', 0.180839, 'offside.py:184 respects_the_line') | 99 None
+      25: 11 None | 99 None
+=== instant 479, Fredrik Oppegård
+  Anticipation : 11 -> replacement / tenir sa place / cible (28.976, 19.962) mate None ; 99 -> replacement / tenir sa place / cible (29.915, 21.171) mate None
+    tirages : 11 -> 2, 99 -> 2
+    suites de tirages identiques
+  Positioning : 11 -> replacement / tenir sa place / cible (28.976, 19.962) mate None ; 99 -> replacement / tenir sa place / cible (29.915, 21.171) mate None
+    tirages : 11 -> 2, 99 -> 2
+    suites de tirages identiques
