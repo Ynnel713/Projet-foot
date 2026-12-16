@@ -1,0 +1,35 @@
+100 matchs, 12 processus : environ 20 min
+matchs : 100
+écarts de décomposition (pas) : 0
+sauts de plus de 0.5 m en un pas (part des pas sans ballon) : 0.1336
+sauts par minute d'équipe sans ballon : 80.16
+causes (part des sauts) :
+    ballon : 0.414
+    pression : porteur pressé ou libéré : 0.18
+    plafond : même attaquant déplacé : 0.161
+    pression : passe (porteur adverse perdu ou retrouvé) : 0.133
+    plafond : s'applique ou cesse : 0.087
+    plafond : autre attaquant : 0.025
+causes (par minute d'équipe sans ballon) :
+    ballon : 33.17
+    pression : porteur pressé ou libéré : 14.47
+    plafond : même attaquant déplacé : 12.91
+    pression : passe (porteur adverse perdu ou retrouvé) : 10.68
+    plafond : s'applique ou cesse : 6.94
+    plafond : autre attaquant : 2.0
+sauts francs de plus de 2.0 m en un pas, par minute d'équipe sans ballon :
+    pression : passe (porteur adverse perdu ou retrouvé) : 9.28
+    plafond : s'applique ou cesse : 3.51
+    plafond : même attaquant déplacé : 1.29
+    plafond : autre attaquant : 0.61
+    ballon : 0.0
+    pression : porteur pressé ou libéré : 0.0
+taille moyenne des sauts (m) :
+    ballon : 0.66
+    pression : porteur pressé ou libéré : 0.83
+    plafond : même attaquant déplacé : 1.08
+    pression : passe (porteur adverse perdu ou retrouvé) : 4.09
+    plafond : s'applique ou cesse : 2.43
+    plafond : autre attaquant : 1.96
+retournements en profondeur, dernière ligne (par joueur et par minute sans ballon) : 8.884
+durée (min) : 24.8

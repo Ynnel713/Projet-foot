@@ -1,0 +1,4 @@
+sauts francs de plus de 2 m, par minute d'équipe sans ballon ; porte A eeded09 -> df572f6 : 20.21 -> 20.5 (+1.4%, IC ± 1.0%) ; p = 0.00338 ; n = 100
+sauts francs de plus de 2 m, par minute d'équipe sans ballon ; référence b0d3924 -> df572f6 : 20.34 -> 20.5 (+0.8%, IC ± 1.0%) ; p = 0.131 ; n = 100
+retournements en profondeur, dernière ligne, par joueur et par minute ; porte A eeded09 -> df572f6 : 6.384 -> 8.91 (+39.6%, IC ± 1.8%) ; p = 0 ; n = 100
+retournements en profondeur, dernière ligne, par joueur et par minute ; référence b0d3924 -> df572f6 : 8.842 -> 8.91 (+0.8%, IC ± 0.7%) ; p = 0.0269 ; n = 100

@@ -1107,3 +1107,34 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 15/12/2026, proposée par Fred (niveau 3).
   - 15/12/2026, validée par le propriétaire : « Oui j'accepte ».
 
+### DEC-058 — `L141` : dette n° 13 (virages lents) à la porte 0, lecture du seuil et contrôle à l'écran (validée par délégation du propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L141 (porte 0, mesure seule)
+- **Question** : la condition de diagnostic de la dette n° 13 (« une cause porte la moitié des virages lents au-delà de son repère au hasard ») est-elle remplie, et comment faire le contrôle à l'écran des 5 cas tirés au `L134` alors que le moteur du candidat ne rejoue pas ces moments ?
+- **Contexte** : relevé du `L134` (« avant », 10 matchs, `main` `779bd50`) : 340 virages consécutifs à 0,5 m/s par 90 min (> 204) ; cible qui bouge 80 % (68 % au hasard), place retournée 42 % (25 %), rôle changé 37 % (20 %). Le texte de la porte 0 (DEC-054) précise DEC-032 par « au-delà de son repère au hasard ». Le `L134` laissait l'écran au propriétaire ; précédent du `L131` (échantillonnage de la position affichée).
+- **Décision** : (1) lecture par la part attribuable, (part dans les virages − part au hasard) / (1 − part au hasard) : cible qui bouge 37,5 %, place retournée 23 %, rôle changé 21 % : condition non remplie ; (2) option (A) : les 5 cas du `L134-tirage.log` rejoués sur le moteur du tirage (`779bd50`, empreintes vérifiées) et lus à l'affichage (courbe de l'écran, pas de 0,056 s, t − 3 s à t + 3 s, vitesse sur 0,25 s) ; à-coup si (i) deux changements de sens de plus de 90° en 2 s ou moins, ou (ii) un changement de sens de plus de 90° sans passer sous 1 m/s ; diagnostic en fin de phase 0 si 3 cas sur 5 ou plus, sinon dette n° 13 à la porte D.
+- **Justification** : le texte validé de la porte (rang 1) ; l'ajout « au-delà de son repère au hasard » serait vide en lecture brute ; les 5 cas sont nommés par le contrat (un nouveau tirage changerait l'échantillon après coup) ; seuils repris de la règle d'arrêt du `L131` (0,5 et 1 m/s), aucune constante produit.
+- **Alternatives** : (B) nouveau tirage sur le candidat ; (C) lecture par la trace seule ; (D) laisser l'écran au propriétaire (porte non verte sur le critère 4) : rejetées.
+- **Risques** : lecture (a) voulue par le propriétaire (la dette passerait au diagnostic) ; critère d'à-coup trop large. Les 5 horodatages restent donnés pour un regard humain.
+- **Critères d'arrêt** : un match non reproduit arrête le contrôle (pas de tirage de remplacement) ; 3 à-coups sur 5 : diagnostic.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire (délégation)
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. »
+
+### DEC-059 — `L141` : ligne 2 de la porte A après rejeu (validée par délégation du propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L141 (porte 0, mesure seule)
+- **Question** : allers-retours en 2 s, défense replacement : + 5,6 % sur les graines 0 à 99 (rouge), + 4,5 % ± 1,7 % sur 100 à 199 (significatif, dans la bande) : critère 3 de la porte 0 vert ?
+- **Contexte** : décomposition DEC-057 (correctifs de la phase 0 + 3,4 %, `L156` + 2,1 %) ; précédent du `L121b` (DC, dette n° 5) ; rejeu `mesures/L141-rejeu-g100-199.log` (`L141-rejeu.py`).
+- **Décision** : vert, rouge non confirmé (règle commune : rouge = significatif et hors de la bande) ; garde avant le verdict : écart apparié sur 200 graines + 5,0 % [+ 3,8 ; + 6,3], borne basse sous + 5 % : tenue ; l'écart devient la dette n° 21 (référence `b0d3924`, base de surveillance `df572f6`, seuil + 5 % au plus contre `df572f6`), suivie par le `L51` (sa mesure d'entrée lit cette ligne et attribue l'écart : clignotement du suivi revenu au `L140b`, place, `L156`), relue à la porte 1 (`L142`) puis à la porte D (`L124`).
+- **Justification** : règle commune de `docs/agents/portes.md` ; rustines retirées, défaut revenu rangé là où sa cause se corrige (`L51`, phase 1).
+- **Alternatives** : (b) diagnostic en fin de phase 0 avant la porte : rejeté (double emploi avec la mesure d'entrée du `L51`, écart dans la bande).
+- **Risques** : effet réel sous-estimé (des défenseurs qui hésitent passent en phase 1 sans diagnostic propre) ; part du clignotement à diagnostiquer.
+- **Critères d'arrêt** : à la porte 1, ligne 2 au-delà de + 5 % contre `df572f6`, significative après Holm : retour au propriétaire, la phase 2 ne s'ouvre pas.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire (délégation)
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 3).
+  - 16/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. »

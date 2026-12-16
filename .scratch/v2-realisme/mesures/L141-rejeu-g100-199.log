@@ -1,0 +1,12 @@
+1. Changements de rôle par match
+  référence 1.502e+04 ; candidat 1.528e+04 ; écart +262.3 ± 1.6e+02 (+1.7%) ; p = 0.00116 ; n = 100 ; contexte
+2. Allers-retours en 2 s, défense replacement, par minute
+  référence 2.467 ; candidat 2.579 ; écart +0.1113 ± 0.041 (+4.5%) ; p = 7.31e-08 ; n = 100 ; vert (non confirmé)
+3a. Arrêts, défense replacement, par minute
+  référence 5.52 ; candidat 5.556 ; écart +0.03631 ± 0.049 (+0.7%) ; p = 0.149 ; n = 100 ; contexte
+3b. Arrêts, possession tenir sa place, par minute
+  référence 5.541 ; candidat 5.532 ; écart -0.008382 ± 0.046 (-0.2%) ; p = 0.72 ; n = 100 ; contexte
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  référence 23.08 ; candidat 23.06 ; écart -0.01605 ± 0.2 (-0.1%) ; p = 0.875 ; n = 100 ; contexte
+
+Garde, ligne 2 sur 200 graines : référence 2.472 ; candidat 2.596 ; écart +5.0% [+3.8% ; +6.3%] ; p = 6.63e-15 ; n = 200 ; borne basse sous + 5 % : vert, dette n° 21
