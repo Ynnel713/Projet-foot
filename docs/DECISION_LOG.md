@@ -1186,3 +1186,19 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 16/12/2026, proposée par Fred (niveau 3 : option 3, puis option 1 si la mesure confirme).
   - 16/12/2026, validée par le propriétaire : « Oui » (à la question « Je lance la mesure de l'option 3 ? », qui énonçait la règle : si au moins 70 % de la hausse vient du classement et que les appels décidés restent dans ± 5 %, on clôt avec le correctif).
+
+### DEC-063 — `L51c` : plafond de la dernière ligne, clos sans correction (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L51c (phase 1, lot L51, systémique)
+- **Question** : comment retirer les bonds du plafond de l'attaquant le plus avancé (3,2 par minute d'équipe sans ballon : changement d'attaquant 1,1, d'ancre 1,0, vue rafraîchie 1,05) sans rustine ?
+- **Contexte** : le plafond lit l'attaquant le plus avancé par la mémoire d'un seul défenseur, le plus bas à l'instant (`08e`, validé le 13/11/2026 : une course dans son dos qu'il n'a pas vue ne fait pas redescendre la ligne). Mesures en boucle ouverte (`mesures/L51c-m1.py` à `L51c-m3.py`, 20 matchs, PC, moteur `134a5f2`) : plafond sur tous les attaquants (E1) − 8 % ; vue mise en commun de la dernière ligne (A) − 90 %, mais angle mort dans le dos 28,3 % -> 2,3 % (ligne omnisciente) ; ancre fixée par la forme − 13 %, angle mort + 60 %, vue rafraîchie + 72 %.
+- **Décision** : clore sans correction ; aucun code moteur ; le défaut est repris par la communication du gardien (`v2-attributs-restants/03a`, critère ajouté) ; la piste « délai de réaction » de DEC-060 est retirée (un saut retardé reste un saut).
+- **Justification** : chaque bond restant vient d'une perception à un seul regard ; aucune variante sans constante ne le retire sans rendre la ligne omnisciente ou plus souvent surprise ; une communication entre défenseurs demanderait une durée ou une distance nouvelle, sans repère.
+- **Alternatives** : (b) communication entre défenseurs avec une valeur nouvelle, fixée par le propriétaire ; (c) ancre par la forme malgré l'angle mort ; E1 seul (− 8 %).
+- **Risques** : bonds de la ligne visibles jusqu'au ticket du gardien (phase 3 au mieux) ; retournements de la dernière ligne qu'ils nourrissent, relus à la porte 1.
+- **Critères d'arrêt** : sans objet (aucun correctif).
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, Fred : E1 + A proposé, puis A abandonné après M2, puis ancre par la forme proposée sous réserve de M3 ; M3 échouée, renvoi au bilan du bloc annoncé avant la mesure.
+  - 16/12/2026, validée par le propriétaire : « A », réponse à la question qui se terminait par « Je clos le L51c sans correction (option a) ? » : option (a), clore sans correction (rien à voir avec la variante A de M1, abandonnée).
