@@ -247,7 +247,8 @@ PLACEMENT, SORTIE, INTERVENTION, RELANCE, FACE_A_FACE = "placement", "sortie", "
 
 def face_to_face(keeper: PlayerState, holder: PlayerState | None, players: list[PlayerState]) -> bool:
     """Vrai si `holder` (porteur du ballon) est seul face au gardien `keeper` : adversaire de champ, à `FACE_RANGE_M` ou
-    moins du but du gardien, sans coéquipier du gardien sur sa ligne de tir. Un défenseur resté derrière lui ne compte pas."""
+    moins du but du gardien, sans coéquipier du gardien sur sa ligne de tir ni assez près pour le mettre sous pression
+    (`shooting.one_on_one`, ticket v2-realisme/L153). Un défenseur resté loin derrière lui ne compte pas."""
     if holder is None or holder.team == keeper.team or holder.poste == "GK":
         return False
     return one_on_one(holder, own_goal(keeper.team), [p for p in players if p.team == keeper.team])

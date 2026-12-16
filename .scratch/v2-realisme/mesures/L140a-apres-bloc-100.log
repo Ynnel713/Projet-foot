@@ -1,0 +1,185 @@
+100 matchs, 19 processus : environ 12 min
+matchs : 100
+distance à sa place, dernier tiers :
+    toutes : 4.4 m, > 8 m 21%, > 15 m 6%
+    AG : 8.1 m, > 8 m 43%, > 15 m 17%
+    AD : 7.6 m, > 8 m 40%, > 15 m 15%
+    BU : 7.5 m, > 8 m 43%, > 15 m 9%
+    MOC : 5.7 m, > 8 m 28%, > 15 m 6%
+    RB : 3.1 m, > 8 m 12%, > 15 m 5%
+    MC : 2.9 m, > 8 m 11%, > 15 m 3%
+    LB : 2.5 m, > 8 m 9%, > 15 m 3%
+    DC : 3.0 m, > 8 m 12%, > 15 m 2%
+    MDC : 2.4 m, > 8 m 9%, > 15 m 2%
+distance à sa place, défense placée :
+    toutes : 6.8 m, > 8 m 30%, > 15 m 13%
+    BU : 8.3 m, > 8 m 35%, > 15 m 17%
+    AG : 7.9 m, > 8 m 36%, > 15 m 16%
+    AD : 7.7 m, > 8 m 35%, > 15 m 15%
+    RB : 6.8 m, > 8 m 31%, > 15 m 15%
+    LB : 6.7 m, > 8 m 31%, > 15 m 14%
+    MC : 7.1 m, > 8 m 34%, > 15 m 13%
+    MOC : 7.4 m, > 8 m 35%, > 15 m 13%
+    MDC : 6.5 m, > 8 m 32%, > 15 m 12%
+    DC : 4.9 m, > 8 m 20%, > 15 m 8%
+distance à sa place, possession installée :
+    toutes : 6.0 m, > 8 m 25%, > 15 m 13%
+    AD : 7.6 m, > 8 m 29%, > 15 m 17%
+    AG : 7.5 m, > 8 m 29%, > 15 m 16%
+    BU : 6.6 m, > 8 m 31%, > 15 m 15%
+    RB : 6.1 m, > 8 m 24%, > 15 m 14%
+    MOC : 7.2 m, > 8 m 33%, > 15 m 13%
+    LB : 5.6 m, > 8 m 22%, > 15 m 13%
+    MC : 5.5 m, > 8 m 22%, > 15 m 11%
+    DC : 5.1 m, > 8 m 21%, > 15 m 11%
+    MDC : 5.3 m, > 8 m 21%, > 15 m 11%
+distance à sa place, transition défensive :
+    toutes : 8.5 m, > 8 m 44%, > 15 m 15%
+    AD : 11.1 m, > 8 m 61%, > 15 m 26%
+    AG : 11.1 m, > 8 m 63%, > 15 m 25%
+    RB : 10.0 m, > 8 m 51%, > 15 m 23%
+    MOC : 9.6 m, > 8 m 55%, > 15 m 17%
+    LB : 8.6 m, > 8 m 45%, > 15 m 16%
+    MC : 8.9 m, > 8 m 48%, > 15 m 15%
+    MDC : 8.2 m, > 8 m 43%, > 15 m 13%
+    BU : 7.6 m, > 8 m 37%, > 15 m 10%
+    DC : 5.7 m, > 8 m 24%, > 15 m 4%
+distance à sa place, transition offensive :
+    toutes : 9.7 m, > 8 m 49%, > 15 m 22%
+    AG : 15.1 m, > 8 m 76%, > 15 m 46%
+    AD : 14.9 m, > 8 m 73%, > 15 m 44%
+    BU : 12.0 m, > 8 m 66%, > 15 m 30%
+    RB : 11.1 m, > 8 m 56%, > 15 m 30%
+    MOC : 12.0 m, > 8 m 65%, > 15 m 30%
+    LB : 9.2 m, > 8 m 48%, > 15 m 22%
+    MC : 8.2 m, > 8 m 43%, > 15 m 15%
+    MDC : 6.6 m, > 8 m 33%, > 15 m 9%
+    DC : 5.3 m, > 8 m 24%, > 15 m 5%
+à plus de 8 m de sa place, dernier tiers : rôle / action :
+    tenir sa place / se replacer : 29%
+    appel / se démarquer : 15%
+    replacement / se replacer : 11%
+    attaque de la surface / attaquer la surface : 10%
+    porteur / contrôler : 9%
+    remise en jeu / aller tirer la remise : 7%
+    receveur visé / venir au ballon : 5%
+    garde derrière le ballon / se replacer : 4%
+à plus de 15 m de sa place, dernier tiers : rôle / action :
+    tenir sa place / se replacer : 30%
+    remise en jeu / aller tirer la remise : 16%
+    replacement / se replacer : 12%
+    attaque de la surface / attaquer la surface : 9%
+    appel / se démarquer : 8%
+    porteur / contrôler : 8%
+    porteur / conduire : 4%
+    receveur visé / venir au ballon : 4%
+à plus de 8 m de sa place, défense placée : rôle / action :
+    replacement / se replacer : 50%
+    marquage / marquer : 20%
+    presseur / presser : 10%
+    couverture / couvrir : 8%
+    lecture de passe / couper la passe : 3%
+    tenir sa place / se replacer : 2%
+    ballon libre / aller au ballon : 2%
+    replacement / tenir sa place : 1%
+à plus de 15 m de sa place, défense placée : rôle / action :
+    replacement / se replacer : 60%
+    marquage / marquer : 17%
+    couverture / couvrir : 8%
+    presseur / presser : 7%
+    lecture de passe / couper la passe : 2%
+    ballon libre / aller au ballon : 2%
+    tenir sa place / se replacer : 1%
+    presseur / couvrir : 1%
+à plus de 8 m de sa place, possession installée : rôle / action :
+    replacement / se replacer : 38%
+    tenir sa place / se replacer : 24%
+    appel / se démarquer : 14%
+    porteur / contrôler : 8%
+    remise en jeu / aller tirer la remise : 8%
+    receveur visé / venir au ballon : 3%
+    porteur / conduire : 1%
+    attaque de la surface / attaquer la surface : 1%
+à plus de 15 m de sa place, possession installée : rôle / action :
+    replacement / se replacer : 63%
+    tenir sa place / se replacer : 14%
+    remise en jeu / aller tirer la remise : 11%
+    porteur / contrôler : 4%
+    appel / se démarquer : 4%
+    receveur visé / venir au ballon : 1%
+    porteur / conduire : 1%
+    attaque de la surface / attaquer la surface : 0%
+à plus de 8 m de sa place, transition défensive : rôle / action :
+    marquage / marquer : 26%
+    replacement / se replacer : 22%
+    repli / se replier : 18%
+    presseur / presser : 11%
+    repli / repasser derrière le ballon : 8%
+    couverture / couvrir : 5%
+    lecture de passe / couper la passe : 2%
+    compensation / compenser : 2%
+à plus de 15 m de sa place, transition défensive : rôle / action :
+    marquage / marquer : 31%
+    repli / se replier : 23%
+    replacement / se replacer : 16%
+    presseur / presser : 9%
+    repli / repasser derrière le ballon : 8%
+    couverture / couvrir : 4%
+    lecture de passe / couper la passe : 2%
+    ballon libre / aller au ballon : 2%
+à plus de 8 m de sa place, transition offensive : rôle / action :
+    tenir sa place / se replacer : 50%
+    appel / se démarquer : 31%
+    porteur / contrôler : 8%
+    receveur visé / venir au ballon : 4%
+    replacement / se replacer : 3%
+    porteur / conduire : 1%
+    attaque de la surface / attaquer la surface : 1%
+    porteur / se retourner : 0%
+à plus de 15 m de sa place, transition offensive : rôle / action :
+    tenir sa place / se replacer : 52%
+    appel / se démarquer : 28%
+    porteur / contrôler : 9%
+    receveur visé / venir au ballon : 4%
+    replacement / se replacer : 3%
+    porteur / conduire : 1%
+    attaque de la surface / attaquer la surface : 1%
+    porteur / se retourner : 0%
+joueurs figés par match : 5.6
+figés : poste | rôle :
+    DC|lecture de passe : 1.09
+    DC|replacement : 0.39
+    MC|lecture de passe : 0.33
+    BU|appel : 0.28
+    BU|remise en jeu : 0.24
+    DC|marquage : 0.2
+    AG|remise en jeu : 0.18
+    MDC|lecture de passe : 0.16
+replacements sans ballon jugés urgents (part du temps de décision) : 21.2% ; AD 28.8%, AG 28.2%, BU 35.7%, DC 14.1%, GK 0.0%, LB 18.4%, MC 24.8%, MDC 21.3%, MOC 28.1%, RB 18.4%
+pertes dans le jeu par match : 212.3
+joueurs à plus de 5 m de leur place à la perte (par perte) : 8.1
+délai jusqu'au rôle défensif : médiane 0.7 s, quartiles 0.6 / 0.8 s (n = 172036) ; jamais en 6 s : 0%
+délai jusqu'au premier pas vers sa place : médiane 1.4 s, quartiles 0.7 / 2.0 s (n = 159881) ; jamais en 6 s : 7%
+dispersion dans l'équipe (dernier moins premier pas, pertes de 3 s ou plus) : médiane 3.1 s, quartiles 2.0 / 4.3 s (n = 19721)
+revenants (replacement, repli) : dispersion de la prise de rôle (perception), pertes de 3 s ou plus : médiane 0.2 s, quartiles 0.1 / 0.4 s (n = 18836) ; revenants par perte 5.7
+revenants loin de leur cible (pleine allure) : premier pas vers elle : médiane 1.2 s, quartiles 0.8 / 1.6 s (n = 107276) ; jamais en 6 s : 1% (par perte 5.1)
+revenants loin de leur cible : dispersion du premier pas (pertes de 3 s ou plus) : médiane 1.0 s, quartiles 0.6 / 1.4 s (n = 17707)
+premier pas vers sa place, par rôle à la perte :
+    tenir sa place : 1.4 s (n = 83610), sans pas en 3 s ou plus : 4529
+    replacement : 1.3 s (n = 25827), sans pas en 3 s ou plus : 1027
+    appel : 1.3 s (n = 24534), sans pas en 3 s ou plus : 916
+    receveur visé : 1.8 s (n = 10717), sans pas en 3 s ou plus : 1280
+    garde derrière le ballon : 1.2 s (n = 4934), sans pas en 3 s ou plus : 194
+    attaque de la surface : 1.5 s (n = 4227), sans pas en 3 s ou plus : 101
+    ballon libre : 1.3 s (n = 2929), sans pas en 3 s ou plus : 265
+    porteur : 1.9 s (n = 2196), sans pas en 3 s ou plus : 300
+    ballon aérien : 1.2 s (n = 370), sans pas en 3 s ou plus : 16
+    presseur : 0.7 s (n = 276), sans pas en 3 s ou plus : 46
+après la perte (équipe qui perd, joueurs de champ) :
+    + 0 s : distance moyenne à sa place 10.9 m, derrière le ballon 6.27 (n = 21234)
+    + 1 s : distance moyenne à sa place 9.1 m, derrière le ballon 5.65 (n = 21157)
+    + 2 s : distance moyenne à sa place 8.8 m, derrière le ballon 5.56 (n = 20666)
+    + 3 s : distance moyenne à sa place 8.5 m, derrière le ballon 5.69 (n = 19866)
+    + 5 s : distance moyenne à sa place 8.3 m, derrière le ballon 5.91 (n = 18391)
+coulissement : ballon déplacé de 5 m ou plus en largeur sur 2 s : corrélation 0.61, centre de l'équipe / ballon 0.19 (n = 82519)
+durée (min) : 21.5

@@ -1,0 +1,27 @@
+matchs : 100
+compteurs par match :
+  ancienne règle : passes abandonnées, parties ici : 42.3
+  ancienne règle : pertes attendues (x1000) : 24838.07
+  baisse|0.0-0.1 : 241.41
+  baisse|0.0-0.1|pertes attendues (x1000) : 25717.14
+  baisse|0.1-0.2 : 46.05
+  baisse|0.1-0.2|pertes attendues (x1000) : 13485.25
+  baisse|0.2-0.3 : 32.7
+  baisse|0.2-0.3|pertes attendues (x1000) : 11265.69
+  baisse|>=0.3 : 42.3
+  baisse|>=0.3|pertes attendues (x1000) : 24838.07
+  baisse|hausse : 178.72
+  baisse|hausse|pertes attendues (x1000) : 16959.11
+  passes parties après la rotation : 541.18
+  passes tournées perdues pendant la rotation ou sans chance crue : 4.92
+  pertes attendues, toutes (x1000) : 92265.26
+ancienne règle : passes abandonnées qui partent, par match : 42.3
+ancienne règle : pertes attendues sur ces passes, par match : 24.84
+  IC 95 % (bootstrap par match) : [23.87 ; 25.76]
+pertes attendues par tranche de baisse, par match :
+  hausse : 16.96 sur 178.7 passes
+  0.0-0.1 : 25.72 sur 241.4 passes
+  0.1-0.2 : 13.49 sur 46.0 passes
+  0.2-0.3 : 11.27 sur 32.7 passes
+  >=0.3 : 24.84 sur 42.3 passes
+durée (min) : 28.4

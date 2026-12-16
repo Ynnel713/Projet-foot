@@ -114,18 +114,11 @@ _BACKHEEL_IDEA = (0.06, 0.06, 0.005, 0.2)
 # méthode StatsBomb, écart de 0,0 s entre la réception et la passe) : niveau à caler sur environ 9 %.
 _ONE_TOUCH_IDEA_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.14), (55.0, 0.385), (99.0, 0.70))
 ONE_TOUCH_PRESSURE_GAIN = 0.5
-# Ligne fermée pendant la rotation (même ticket, réserve A1 de l'expert ; constante recommandée et validée par délégation
-# du propriétaire, 13/11/2026) : il renonce à la passe si sa chance de réussite est passée sous `OPEN_LANE_PROBABILITY`
-# en perdant au moins `LANE_CLOSED_DROP` depuis la décision. Sans cette marge (toute baisse sous 0,7), 65 passes par
-# match étaient abandonnées sur de petites variations (baisse médiane 0,13 ; 8 matchs) ; avec 0,3 : environ 16 par match,
-# les lignes réellement coupées.
-LANE_CLOSED_DROP = 0.3
-# Où va le ballon perdu en conduite (ticket v2-realisme/04b, constantes proposées le 08/11/2026, validées d'office ;
-# chiffres réels : non trouvés). Un adversaire à moins de `DISPOSSESSION_RADIUS_M` (la portée du tacle, `match.TACKLE_RADIUS_M`)
-# prend le ballon avec la probabilité de la gêne (70 % à 1,5 m, 100 % au contact) ; sinon, ou si le ballon lui échappe, c'est
-# une touche trop longue : il s'arrête devant le porteur à une distance tirée dans `LONG_TOUCH_M`, dans un angle de
-# +/- `LONG_TOUCH_DEG` autour de sa direction de conduite. Sans adversaire au contact, jamais de dépossession.
-DISPOSSESSION_RADIUS_M = 1.5
+# Ballon perdu pendant la rotation qui précède la passe ou le tir (ticket v2-realisme/04b, constantes proposées le
+# 08/11/2026, validées d'office ; chiffres réels : non trouvés, dette signalée au L151) : touche trop longue, il s'arrête
+# devant le porteur à une distance tirée dans `LONG_TOUCH_M`, dans un angle de +/- `LONG_TOUCH_DEG` autour de sa direction.
+# Personne ne reçoit le ballon d'office (ticket v2-realisme/L151, DEC-045 et DEC-050) : seul le tacle prend le ballon au
+# contact ; la dépossession au plus proche (`DISPOSSESSION_RADIUS_M`, sans attribut) est retirée.
 LONG_TOUCH_M = (1.5, 4.0)
 LONG_TOUCH_DEG = 30.0
 # Valeur future d'une passe (ticket v2-collectif/13, validé par le propriétaire le 01/11/2026) : part de la valeur qui
@@ -402,15 +395,6 @@ def with_rotation(value: float, holder: PlayerState, mode: str | None, keep: flo
     return keep * value - (1.0 - keep) * loss_weight * loss_cost(holder.position, holder.team)
 
 
-def lane_closed_during_turn(holder: PlayerState, target: PlayerState, opponents: list[PlayerState], backheel: bool,
-                            decided_chance: float) -> bool:
-    """Après sa rotation (ticket v2-realisme/07e, réserve A1 de l'expert), le porteur renonce à la passe si sa ligne
-    s'est fermée pendant la rotation : la chance de réussite est tombée sous `OPEN_LANE_PROBABILITY` en perdant au moins
-    `LANE_CLOSED_DROP` depuis la décision. Une passe déjà risquée à la décision, choisie en connaissance de cause, part."""
-    now = pass_success_probability(holder, target, opponents, backheel)
-    return now < OPEN_LANE_PROBABILITY and decided_chance - now >= LANE_CLOSED_DROP
-
-
 def backheel_idea_probability(holder: PlayerState) -> float:
     """Chance que le porteur pense à une talonnade à cette décision (Flair, ticket 07e)."""
     baseline, amplitude, low, high = _BACKHEEL_IDEA
@@ -470,20 +454,6 @@ def reads_third_man_probability(holder: PlayerState) -> float:
 def _from_own_goal(team: str, x: float) -> float:
     """Distance à son propre but dans l'axe du terrain (domicile défend x = 0)."""
     return x if team == "home" else PITCH_LENGTH_M - x
-
-
-def carry_mode(holder: PlayerState, players: list[PlayerState], mode: str | None) -> str | None:
-    """Transition qui pèse ses conduites et ses gestes du duel (lot v2-realisme/L94) : celle de son équipe, sauf pour le
-    défenseur central dernier joueur de champ de son équipe dans sa moitié, qui les juge en conservation (poids
-    existants de `_TRANSITION_WEIGHTS`, perte plus chère, gain moins cher). Ses passes gardent la transition de
-    l'équipe. Aucune constante nouvelle."""
-    depth = _from_own_goal(holder.team, holder.position.x)
-    if holder.poste != "DC" or depth > PITCH_LENGTH_M / 2.0:
-        return mode
-    if any(p.team == holder.team and p.poste != "GK" and p.name != holder.name
-           and _from_own_goal(p.team, p.position.x) < depth for p in players):
-        return mode
-    return CONSERVATION
 
 
 def first_pressing_line(team: str, opponents: list[PlayerState]) -> float | None:
@@ -596,11 +566,10 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
         and DECISION.random() < adopt_plan_probability(holder) else None
 
     team = holder.team
-    carrying = carry_mode(holder, players, mode)  # dernier défenseur prudent balle au pied (lot L94)
-    options = dribble_options(holder, opponents, gene, carrying, projection=1.0)
+    options = dribble_options(holder, opponents, gene, mode, projection=1.0)
     if not one_touch:  # contournement d'un défenseur à portée (ticket v2-realisme/04g, lot L18)
-        options += take_on_options(holder, opponents, gene, carrying, seen_opponents, beaten)
-        options += hook_options(holder, opponents, gene, carrying, seen_opponents, beaten)  # crochet (04h, lot L19)
+        options += take_on_options(holder, opponents, gene, mode, seen_opponents, beaten)
+        options += hook_options(holder, opponents, gene, mode, seen_opponents, beaten)  # crochet (04h, lot L19)
     if holder_to_goal <= SHOOTING_RANGE_M:
         # qualité de l'occasion (ticket 28a) : chance de but, contres compris (même loi qu'à la résolution) ; depuis le
         # ticket v2-realisme/18k, un tir non marqué rend le ballon à l'adversaire (`shot_value`)
@@ -974,23 +943,15 @@ def dribble_lost(holder: PlayerState, opponents: list[PlayerState], duration_s: 
     return DUEL.random() < dribble_loss_probability(holder, pressure(holder, opponents), duration_s)
 
 
-def lost_carry_outcome(holder: PlayerState, opponents: list[PlayerState],
-                       heading: Vec2, long_touch: bool = True) -> tuple[PlayerState | None, Vec2 | None]:
-    """Où va le ballon perdu en conduite (ticket v2-realisme/04b) : `(adversaire, None)` s'il est dépossédé, sinon
-    `(None, vitesse du ballon)` pour une touche trop longue dans la direction `heading` (vitesse de départ pour que le
-    ballon, freiné, s'arrête à la distance tirée). Aucun attribut lu : le tirage est celui de la perte (flux DUEL).
-    `long_touch=False` (conduite, lot v2-realisme/L17b, ticket 04f) : pas de touche longue tirée, `(None, None)` ; elle
-    se joue sur le terrain (`match._touch_intercepted`). La perte pendant la rotation (07e) la garde."""
-    near = [o for o in opponents if holder.position.distance_to(o.position) < DISPOSSESSION_RADIUS_M]
-    if near and DUEL.random() < pressure(holder, opponents):
-        return min(near, key=lambda o: holder.position.distance_to(o.position)), None
-    if not long_touch:
-        return None, None
+def long_touch_velocity(heading: Vec2) -> Vec2:
+    """Vitesse du ballon perdu pendant la rotation (ticket v2-realisme/07e) : touche trop longue dans la direction
+    `heading` (vitesse de départ pour que le ballon, freiné, s'arrête à la distance tirée), flux DUEL. Aucun attribut,
+    aucun adversaire : le ballon est libre (ticket v2-realisme/L151, DEC-050)."""
     distance = DUEL.uniform(*LONG_TOUCH_M)
     angle = math.radians(DUEL.uniform(-LONG_TOUCH_DEG, LONG_TOUCH_DEG))
     d = heading.normalized()
     direction = Vec2(d.x * math.cos(angle) - d.y * math.sin(angle), d.x * math.sin(angle) + d.y * math.cos(angle))
-    return None, direction * freinage.launch_speed(distance, BALL_STOPPED_MPS)
+    return direction * freinage.launch_speed(distance, BALL_STOPPED_MPS)
 
 
 def arrival_s(opponent: PlayerState, point: Vec2, projection: float = 1.0) -> float:
@@ -1038,7 +999,7 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
         point = reached or holder.position + heading * DRIBBLE_STEP_M
         end = reached or holder.position
         gained = danger(end, holder.team)
-        value = (option_value(holder, mode, keep, gained, carry_loss_point(holder, point))
+        value = (option_value(holder, mode, keep, gained, holder.position)
                  - zone_penalty(holder, mode, keep, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
         options.append(Action("dribble", value, point=point))
     return options
@@ -1047,15 +1008,6 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
 def own_box(holder: PlayerState, point: Vec2) -> bool:
     """`point` est-il dans la surface que défend l'équipe du porteur ?"""
     return in_penalty_area("away" if holder.team == "home" else "home", point)
-
-
-def carry_loss_point(holder: PlayerState, point: Vec2) -> Vec2:
-    """Où se compte la perte d'une conduite vers `point` : là où il est ; pour le gardien dont le point atteint sort de
-    sa surface, devant son propre but, vide derrière lui (lot v2-realisme/L94, validé par le propriétaire le
-    08/12/2026). Borne : la surface, aucune constante nouvelle."""
-    if holder.poste == "GK" and not own_box(holder, point):
-        return Vec2(0.0 if holder.team == "home" else PITCH_LENGTH_M, PITCH_WIDTH_M / 2.0)
-    return holder.position
 
 
 def saturated(point: Vec2, team: str, opponents: list[PlayerState]) -> bool:
@@ -1222,12 +1174,11 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     share = anticipation_share(holder)
     # la valeur RÉELLE d'une conduite vue autrement reste celle de la vraie direction (il s'arrête où l'espace
     # s'arrête) ; une direction se reconnaît à son point réel, distinct d'une direction à l'autre
-    carrying = carry_mode(holder, players, mode)  # lot L94, comme `evaluate_options`
-    real_dribbles = dribble_options(holder, opponents, gene, carrying, 1.0)
+    real_dribbles = dribble_options(holder, opponents, gene, mode, 1.0)
     direction = {real.point: i for i, real in enumerate(real_dribbles)}
     seen_world = opponents if seen_opponents is None else seen_opponents
     seen_as = {} if share >= 1.0 and seen_opponents is None else {
-        real.point: seen for real, seen in zip(real_dribbles, dribble_options(holder, seen_world, gene, carrying, share))}
+        real.point: seen for real, seen in zip(real_dribbles, dribble_options(holder, seen_world, gene, mode, share))}
     if header and seen_as:  # amorti : conduites perçues pondérées comme les réelles (réserve A1 de l'expert, 15c1)
         cushioned = header_cushion(holder, players, mode, incoming)
         seen_as = {point: replace(seen, value=cushioned(seen.value)) for point, seen in seen_as.items()}

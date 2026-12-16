@@ -12,6 +12,7 @@ place dans la famille (dette acceptée lue contre la référence par défaut). G
 Usage (racine du dépôt) :
   .venv\Scripts\python.exe -m scripts.porte A banc-ref=REF.json banc-cand=CAND.json trace-ref=... trace-cand=...
       suivi-ref=... suivi-cand=... bloc-ref=... bloc-cand=... banc-l117=...
+  porte 0 (ticket v2-realisme/L141) : mêmes rôles, plus banc-l140b=... banc-l140c=...
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from __future__ import annotations
 import json
 import statistics
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable
 
 from scripts.bench_series import p_value, summary
@@ -96,7 +97,41 @@ PORTE_A: tuple[Ligne, ...] = (
     *(Ligne(f"15 (info, dette du L117). Course au-dessus de 19,8 km/h, {p}, contre la référence par défaut",
             "banc-ref", "banc-cand", CHARGE + p, DEUX, info=True) for p in L117_EXCEPTION),
 )
-PORTES = {"A": PORTE_A}
+# Porte 0, moteur sain (ticket v2-realisme/L141, contrat validé le 15/12/2026, DEC-054) : porte A rejouée ; dettes
+# acceptées pendant la phase 0 lues contre la base d'après le ticket qui les a créées (ligne 13 : `L140b`, dette 18 ;
+# ligne 15, six postes : `L140c`, dette 17) ; l'exception MC et MDC du L117 ne s'applique pas ; écarts contre la
+# référence par défaut et contre le L117 rapportés en information
+L140C_DEBT = ("AD", "AG", "MOC", "MC", "MDC", "LB")
+
+
+def _porte_0() -> tuple[Ligne, ...]:
+    lignes = []
+    for ligne in PORTE_A:
+        if ligne.info:
+            continue
+        if ligne.nom.startswith("13."):
+            lignes.append(replace(ligne, nom=ligne.nom + " (référence : L140b)", ref="banc-l140b"))
+            lignes.append(replace(ligne, nom="13 (info, dette du L140b). Ballons libres disputés par match, contre la "
+                                         "référence par défaut", info=True))
+        elif ligne.nom.startswith("15."):
+            poste = ligne.nom.split(", ")[1].split(" ")[0]
+            nom = f"15. Course au-dessus de 19,8 km/h, {poste} (m par joueur)"
+            if poste in L140C_DEBT:
+                lignes.append(replace(ligne, nom=nom + " (référence : L140c)", ref="banc-l140c"))
+                lignes.append(replace(ligne, nom=f"15 (info, dette du L140c). Course au-dessus de 19,8 km/h, {poste}, "
+                                                 "contre la référence par défaut", ref="banc-ref", info=True))
+            else:
+                lignes.append(replace(ligne, nom=nom, ref="banc-ref"))
+            if poste in L117_EXCEPTION:
+                lignes.append(replace(ligne, nom=f"15 (info, dette du L117). Course au-dessus de 19,8 km/h, {poste}, "
+                                                 "contre le L117", ref="banc-l117", info=True))
+        else:
+            lignes.append(ligne)
+    return tuple(lignes)
+
+
+PORTE_0 = _porte_0()
+PORTES = {"A": PORTE_A, "0": PORTE_0}
 
 
 def _load(path: str) -> dict:

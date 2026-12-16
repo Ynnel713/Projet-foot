@@ -65,8 +65,8 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     `defence_perception` faux : la ligne et le marquage lisent les vraies positions, comme avant le ticket 08e (mesure
     A/B du ticket v2-realisme/08f, seul interrupteur du banc qui change le jeu)."""
     real = {name: getattr(match, name) for name in ("pass_velocity", "pass_launch", "resolve_tackle", "choose_action", "dribble_lost",
-                                                     "lost_carry_outcome", "_touch_intercepted", "attempt_control", "_play_restart",
-                                                     "lane_closed_during_turn", "contact_share", "_unsettle",
+                                                     "long_touch_velocity", "_touch_intercepted", "attempt_control", "_play_restart",
+                                                     "contact_share", "_unsettle",
                                                      "resolve_shoulder_duel", "tackle_attempt_factor",
                                                      "should_attempt_tackle")}
     restarting = {"on": False}  # remise en jeu en cours : sa passe n'entre pas dans la calibration (ticket v2-realisme/18g)
@@ -88,12 +88,6 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     def pass_launch(passer, target, *args, **kwargs):
         _on_pass(passer, target, args, kwargs)
         return real["pass_launch"](passer, target, *args, **kwargs)
-
-    def lane_closed_during_turn(*args, **kwargs):  # passe abandonnée après la rotation (ticket 07e, réserve A1)
-        closed = real["lane_closed_during_turn"](*args, **kwargs)
-        collector.count["rotation : passes abandonnées, ligne fermée"] += closed
-        collector.count["rotation : passes jugées après la rotation"] += 1
-        return closed
 
     def play_restart(*args, **kwargs):
         restarting["on"] = True
@@ -149,12 +143,16 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
         lost = real["dribble_lost"](holder, opponents, *args, **kwargs)
         # durée du tirage (lot v2-realisme/L17 : temps de conduite depuis la décision précédente, attente du ballon comprise)
         collector.on_dribble(holder, opponents, lost, *args[:1], **kwargs)
+        # perte en conduite (ticket v2-realisme/L151, DEC-048) : touche lâchée jouée sur le terrain, il garde le ballon ;
+        # la perte pendant la rotation passe par `long_touch_velocity`
+        if lost and getattr(sys._getframe(1).f_locals.get("action"), "kind", None) == "dribble":
+            collector.on_lost_carry(False, kept=True)
         return lost
 
-    def lost_carry_outcome(*args, **kwargs):  # ticket v2-realisme/04b : où va le ballon perdu en conduite
-        outcome = real["lost_carry_outcome"](*args, **kwargs)
-        collector.on_lost_carry(outcome[0] is not None, kept=outcome[0] is None and outcome[1] is None)
-        return outcome
+    def long_touch_velocity(heading):  # ticket v2-realisme/L151 : perte pendant la rotation, touche trop longue
+        velocity = real["long_touch_velocity"](heading)
+        collector.on_lost_carry(False)
+        return velocity
 
     def touch_intercepted(ball, holder, *args, **kwargs):  # lot v2-realisme/L17b : ballon pris entre deux touches
         taker = real["_touch_intercepted"](ball, holder, *args, **kwargs)
@@ -239,9 +237,8 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
     defense.DefensiveRoles._closest_to = classmethod(closest_to)
     match.pass_velocity, match.pass_launch = pass_velocity, pass_launch
     match.resolve_tackle, match.choose_action, match.dribble_lost = resolve_tackle, choose_action, dribble_lost
-    match.lost_carry_outcome, match._touch_intercepted = lost_carry_outcome, touch_intercepted
+    match.long_touch_velocity, match._touch_intercepted = long_touch_velocity, touch_intercepted
     match.attempt_control, match._play_restart = attempt_control, play_restart
-    match.lane_closed_during_turn = lane_closed_during_turn  # ticket v2-realisme/07e
     match.contact_share, match._unsettle = contact_share, unsettle  # ticket v2-realisme/11e
     match.resolve_shoulder_duel = resolve_shoulder_duel
     match.tackle_attempt_factor = tackle_attempt_factor  # ticket v2-realisme/11h
@@ -985,6 +982,9 @@ def report(c: Collector, detail: bool = False) -> dict:
     for follow in ("repris", "sortie (touche)", "sortie (corner)", "sortie (sortie de but)"):
         out[f"tacles contrés, suite : {follow} (part)"] = (
             k[f"tacles contrés, suite : {follow}"] / max(1, k["tacles gagnés : contré"]))
+    # contournement ou crochet raté : ballon au défenseur visé, maîtrisé ou contré (ticket v2-realisme/L151, DEC-049)
+    out["gestes ratés : ballon maîtrisé par le défenseur par match"] = k["gestes ratés : maîtrisés"] / n
+    out["gestes ratés : ballon contré par match"] = k["gestes ratés : contrés"] / n
     out["crochets par équipe et par match"] = k["crochets"] / (2 * n)  # ticket v2-realisme/04h, lot L19
     out["crochets réussis (part)"] = k["crochets réussis"] / max(1, k["crochets"])
     out["crochets dans sa surface par match"] = k["crochets dans sa surface"] / n
@@ -997,9 +997,6 @@ def report(c: Collector, detail: bool = False) -> dict:
     contact_report(k, n, out)  # ticket v2-realisme/11e
     free_ball_report(k, n, out)  # ticket v2-realisme/11k
     engagement_report(c, out)  # ticket v2-realisme/28a
-    out["rotation : passes abandonnées, ligne fermée, par match"] = k["rotation : passes abandonnées, ligne fermée"] / n
-    out["rotation : passes abandonnées, ligne fermée (part des passes jugées après la rotation)"] = (
-        k["rotation : passes abandonnées, ligne fermée"] / max(1, k["rotation : passes jugées après la rotation"]))
     decided = max(1, k["vision : décisions"])  # champ de vision du porteur (ticket v2-realisme/08a)
     out["vision : adversaires non vus par le porteur à la décision (moyenne)"] = k["vision : adversaires non vus (somme)"] / decided
     out["vision : adversaires non vus à 5 m au plus (moyenne)"] = k["vision : adversaires non vus à 5 m (somme)"] / decided

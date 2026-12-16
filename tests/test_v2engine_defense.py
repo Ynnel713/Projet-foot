@@ -227,24 +227,24 @@ def _pressing() -> DefensiveRoles:
     return defense
 
 
-def test_the_follower_keeps_his_receiver_while_the_reception_point_glides(monkeypatch) -> None:
-    """Ticket v2-realisme/L113, variante étroite : pendant une passe, le suiveur en place garde son attaquant tant
-    qu'il est à `FOLLOW_M` du point de réception du premier tick de la passe, même si ce point a glissé ; sans temps
-    ni constante. Ballon contrôlé : `FOLLOW_M` strict."""
+def test_the_follower_reads_the_current_reception_point_during_a_pass(monkeypatch) -> None:
+    """Ticket v2-realisme/L140b (R9 retirée) : pendant une passe, le rayon de suivi est centré sur le point de
+    réception courant, comme ballon contrôlé ; aucune marge sur son glissement. Le suiveur lâche l'attaquant que ce
+    glissement met au-delà de `FOLLOW_M` (défaut d'origine du `L113`, rendu jusqu'à sa correction propre, `L149`)."""
     from v2engine.defense import FOLLOW_M
 
     start, glided = Vec2(70.0, 20.0), Vec2(70.0, 17.0)  # le point de réception glisse de 3 m
     defense = _pressing()
     assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, start, 0.0) == "R"
-    # 17 m du point courant, 14 m du point de départ : gardé pendant la passe
-    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, glided, 0.1) == "R"
-    # ballon contrôlé au point glissé : FOLLOW_M strict, lâché
+    # 17 m du point courant, 14 m du point de départ : lâché pendant la passe
+    assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, glided, 0.1) is None
+    # ballon contrôlé au point glissé : même règle
     assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, glided, 0.2, in_flight=False) is None
 
 
 def test_no_margin_for_a_receiver_who_runs_away_or_a_new_one(monkeypatch) -> None:
-    """Le glissement du centre est la seule marge : l'attaquant qui s'éloigne au-delà de `FOLLOW_M` du point de départ
-    est lâché ; un attaquant que personne ne suivait n'est pris qu'à `FOLLOW_M` du point courant."""
+    """Aucune marge (ticket v2-realisme/L140b) : l'attaquant qui s'éloigne au-delà de `FOLLOW_M` est lâché ; un
+    attaquant que personne ne suivait n'est pris qu'à `FOLLOW_M` du point courant."""
     from v2engine.defense import FOLLOW_M
 
     start, glided = Vec2(70.0, 20.0), Vec2(70.0, 17.0)
@@ -259,15 +259,16 @@ def test_no_margin_for_a_receiver_who_runs_away_or_a_new_one(monkeypatch) -> Non
 
 
 def test_a_receiver_beyond_the_radius_does_not_stop_the_others_being_followed(monkeypatch) -> None:
-    """Ticket v2-realisme/L113 (réserve A1 de l'expert) : quand le suiveur en place d'un receveur gardé au-delà de
-    `FOLLOW_M` n'est plus disponible pour le suivre, les autres receveurs dans le rayon restent suivis."""
+    """Ticket v2-realisme/L113 (réserve A1 de l'expert), relu au `L140b` : un receveur sorti du rayon par le
+    glissement du point de réception, dont le suiveur ne suit plus, n'empêche pas les autres receveurs dans le rayon
+    d'être suivis."""
     from v2engine import defense as defense_module
     from v2engine.defense import FOLLOW_M
 
     start, glided = Vec2(70.0, 20.0), Vec2(70.0, 17.0)
     defense = _pressing()
     assert _follow_tick(defense, monkeypatch, 20.0 + FOLLOW_M - 1.0, start, 0.0) == "R"
-    # tick suivant : le point de réception a glissé, R est gardé au-delà de FOLLOW_M mais F ne suit plus
+    # tick suivant : le point de réception a glissé, R est au-delà de FOLLOW_M et F ne suit plus
     defense.follows.update({"F": False, "G": True})
     monkeypatch.setattr(defense_module, "receiving_point", lambda player, ball: glided)
     players = [_p("H", team="away", x=glided.x, y=glided.y, poste="MC"), _p("P", x=glided.x - 1, y=glided.y, poste="MC"),

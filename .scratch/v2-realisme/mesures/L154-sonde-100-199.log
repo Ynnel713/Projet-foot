@@ -1,0 +1,61 @@
+﻿matchs : 100
+compteurs par match :
+  atteignables : 0.67
+  atteignables non prises|fin par décision du porteur : 0.64
+  atteignables, prises : 0.03
+  atteignables, un adversaire court vers le ballon : 0.62
+  fenêtres : 24.83
+  fenêtres où un adversaire court vers le ballon : 9.63
+  fin|autre porteur : 0.1
+  fin|décision du porteur : 23.05
+  fin|fin du match : 0.01
+  fin|prise : 1.67
+  gestes ratés : 9.23
+  gestes ratés, visé au sol : 0.0
+  gestes ratés, visé au sol ou déséquilibré : 0.12
+  gestes ratés, visé déséquilibré (pas au sol) : 0.12
+  prises : 1.67
+  tacles : 43.77
+  tacles en fenêtre, ballon à plus de 1,5 m : 0.02
+  tacles pendant la fenêtre : 0.36
+  tacles, ballon à plus de 1,5 m du porteur : 0.33
+C1 fenêtres atteignables (seuil 10 %) :
+  valeur : 2.70 % [2.07 ; 3.36]
+  effectif : 67 / 2483
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+C2 un adversaire court vers le ballon, parmi les atteignables (seuil 50 %) :
+  valeur : 92.54 % [86.76 ; 98.18]
+  effectif : 62 / 67
+  au-dessus du seuil : True
+  IC chevauche le seuil : False
+C2 (information) toutes fenêtres :
+  valeur : 38.78 % [36.95 ; 40.41]
+  effectif : 963 / 2483
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+C3 prises / atteignables (seuil 0,5) :
+  valeur : 0.04 [0.00 ; 0.10]
+  effectif : 3 / 67
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+C3 atteignables non prises, par cause (par match) :
+  fin par décision du porteur : 0.64
+C4 tacles en fenêtre lâchée :
+  par match : 0.36
+  part des tacles : 0.0082
+  dont ballon à plus de 1,5 m (part) : 0.0556
+  tous tacles, ballon à plus de 1,5 m du porteur (part) : 0.0075
+Q4 gestes ratés, visé au sol ou déséquilibré (seuil 3 %) :
+  valeur : 1.30 % [0.55 ; 2.06]
+  effectif : 12 / 923
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+Q4 par match (seuil 0,2) :
+  valeur : 0.12 [0.06 ; 0.19]
+  effectif : 12 / 100
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+Q4 non négligeable : False
+arrêt : échantillon suffisant (>= 1 500 fenêtres, >= 30 gestes ratés) : True
+durée (min) : 29.5

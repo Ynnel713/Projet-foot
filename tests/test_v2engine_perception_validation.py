@@ -18,7 +18,7 @@ from v2engine.decision import Action
 from v2engine.geometry import Vec2
 from v2engine.match import _step_ball
 from v2engine.perception_memory import PerceptionMemory
-from v2engine.trace import PERTE, DecisionRecord, EventLog, ScanEvent, TraceEvent
+from v2engine.trace import PERTE, TACLE_CONTRE, DecisionRecord, EventLog, ScanEvent, TraceEvent
 from tests.scenes import player
 
 
@@ -90,20 +90,33 @@ def test_without_memory_the_loss_is_not_judged(monkeypatch) -> None:
     assert next(e for e in ball.log.events if e.kind == PERTE).seen is None
 
 
-@pytest.mark.parametrize("kind, detail", [("dribble", "conduite"), ("pass", "rotation")])
-def test_a_ball_lost_on_the_move_records_the_taker_seen_or_not(monkeypatch, kind, detail) -> None:
+@pytest.mark.parametrize("kind", ["dribble", "pass"])
+def test_a_ball_lost_on_the_move_is_handed_to_no_one(monkeypatch, kind) -> None:
+    # ticket v2-realisme/L151 (DEC-045, DEC-048, DEC-050) : conduite ou rotation, adversaire au contact dans son dos :
+    # aucune perte attribuée (critère C3)
     holder = _east(player("P", x=50.0, y=34.0))
-    taker = player("T", "away", x=48.0, y=34.0)  # dans son dos
+    taker = player("T", "away", x=49.5, y=34.0)  # dans son dos, au contact
     players = [holder, taker]
     action = Action(kind, 1.0, target=player("M", x=60.0, y=34.0)) if kind == "pass" else Action(kind, 1.0)
-    monkeypatch.setattr(match, "lost_carry_outcome", lambda *args, **kwargs: (taker, Vec2(0.0, 0.0)))
     monkeypatch.setattr(match, "should_attempt_tackle", lambda *args, **kwargs: False)
     ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="P")
     ball.log = EventLog([])
     match._execute(ball, holder, action, players, [taker], Vec2(105.0, 34.0), None, 1.0, False, None, None,
                    lost=True, memory=_memory(players))
+    assert not any(e.kind == PERTE for e in ball.log.events) and ball.holder != "T"
+
+
+@pytest.mark.parametrize("gesture", ["contournement", "crochet"])
+def test_a_failed_take_on_records_the_defender_seen_or_not(gesture) -> None:
+    # ticket v2-realisme/L151 (DEC-049) : contournement ou crochet raté, ballon maîtrisé par le défenseur visé
+    holder = _east(player("P", x=50.0, y=34.0))
+    taker = player("T", "away", x=48.0, y=34.0)  # dans son dos
+    players = [holder, taker]
+    ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="P")
+    ball.log = EventLog([])
+    match._ball_won_at_contact(ball, taker, holder, players, 1.0, _memory(players), True, gesture, gesture)
     loss = next(e for e in ball.log.events if e.kind == PERTE)
-    assert (loss.detail, loss.other, loss.seen) == (detail, "T", False)
+    assert (loss.detail, loss.other, loss.seen) == (gesture, "T", False) and ball.holder == "T"
 
 
 def test_a_pass_intercepted_is_not_a_contact_loss() -> None:
@@ -176,3 +189,16 @@ def test_indicators_are_reproducible_for_a_fixed_seed() -> None:
         out = report(run(1, duration_minutes=2.0))
         outs.append({k: out[k] for k in keys if k in out})
     assert outs[0] == outs[1] and outs[0]
+
+
+def test_a_failed_take_on_is_not_counted_as_a_won_tackle() -> None:
+    # ticket v2-realisme/L151 : le ballon contré ou maîtrisé après un geste raté reste hors des tacles gagnés
+    c = ind.Collector()
+    c.matches = 1
+    c.on_events([TraceEvent(0, 1.0, PERTE, "home", "P", None, "contournement", "T", True),
+                 TraceEvent(1, 2.0, TACLE_CONTRE, "home", "P", None, "crochet", "T"),
+                 TraceEvent(2, 3.0, TACLE_CONTRE, "home", "P", None, "debout", "T")])
+    out = report(c)
+    assert out["tacles gagnés par match"] == 1.0
+    assert out["gestes ratés : ballon maîtrisé par le défenseur par match"] == 1.0
+    assert out["gestes ratés : ballon contré par match"] == 1.0

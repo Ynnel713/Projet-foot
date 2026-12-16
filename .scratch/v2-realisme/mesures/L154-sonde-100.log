@@ -1,0 +1,60 @@
+﻿matchs : 100
+compteurs par match :
+  atteignables : 0.89
+  atteignables non prises|fin par décision du porteur : 0.87
+  atteignables, prises : 0.02
+  atteignables, un adversaire court vers le ballon : 0.78
+  fenêtres : 24.48
+  fenêtres où un adversaire court vers le ballon : 9.25
+  fin|autre porteur : 0.04
+  fin|décision du porteur : 22.89
+  fin|prise : 1.55
+  gestes ratés : 9.24
+  gestes ratés, visé au sol : 0.0
+  gestes ratés, visé au sol ou déséquilibré : 0.27
+  gestes ratés, visé déséquilibré (pas au sol) : 0.27
+  prises : 1.55
+  tacles : 43.65
+  tacles en fenêtre, ballon à plus de 1,5 m : 0.07
+  tacles pendant la fenêtre : 0.4
+  tacles, ballon à plus de 1,5 m du porteur : 0.2
+C1 fenêtres atteignables (seuil 10 %) :
+  valeur : 3.64 % [2.91 ; 4.32]
+  effectif : 89 / 2448
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+C2 un adversaire court vers le ballon, parmi les atteignables (seuil 50 %) :
+  valeur : 87.64 % [80.00 ; 94.32]
+  effectif : 78 / 89
+  au-dessus du seuil : True
+  IC chevauche le seuil : False
+C2 (information) toutes fenêtres :
+  valeur : 37.79 % [35.59 ; 40.11]
+  effectif : 925 / 2448
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+C3 prises / atteignables (seuil 0,5) :
+  valeur : 0.02 [0.00 ; 0.06]
+  effectif : 2 / 89
+  au-dessus du seuil : False
+  IC chevauche le seuil : False
+C3 atteignables non prises, par cause (par match) :
+  fin par décision du porteur : 0.87
+C4 tacles en fenêtre lâchée :
+  par match : 0.4
+  part des tacles : 0.0092
+  dont ballon à plus de 1,5 m (part) : 0.175
+  tous tacles, ballon à plus de 1,5 m du porteur (part) : 0.0046
+Q4 gestes ratés, visé au sol ou déséquilibré (seuil 3 %) :
+  valeur : 2.92 % [1.78 ; 4.06]
+  effectif : 27 / 924
+  au-dessus du seuil : False
+  IC chevauche le seuil : True
+Q4 par match (seuil 0,2) :
+  valeur : 0.27 [0.17 ; 0.39]
+  effectif : 27 / 100
+  au-dessus du seuil : True
+  IC chevauche le seuil : True
+Q4 non négligeable : True
+arrêt : échantillon suffisant (>= 1 500 fenêtres, >= 30 gestes ratés) : True
+durée (min) : 22.6

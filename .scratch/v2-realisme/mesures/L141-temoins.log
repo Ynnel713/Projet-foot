@@ -1,0 +1,5 @@
+buts par match : référence 6.44 ; candidat 5.9 ; écart -0.54 ± 0.61 (-8.4%) ; p = 0.0811 ; n = 100
+tirs par équipe : référence 19.59 ; candidat 18.53 ; écart -1.06 ± 0.8 (-5.4%) ; p = 0.00905 ; n = 100
+face-à-face : tirs par match : référence 13.74 ; candidat 3.6 ; écart -10.14 ± 0.86 (-73.8%) ; p = 6.52e-118 ; n = 100
+gardien : face-à-face par match : référence 61.39 ; candidat 21.59 ; écart -39.8 ± 2.2 (-64.8%) ; p = 1.29e-268 ; n = 100
+gardien : en face-à-face (part du temps), candidat seul (compteur du L153, absent de la référence) : 0.1265% ; n = 100

@@ -1,0 +1,26 @@
+avant haut : n = 41169, vitesse moyenne 2.213 m/s, sprints décidés parmi repli 59.3%
+   repli   part  56.3%  vitesse 2.519
+   ballon  part  14.9%  vitesse 2.713
+   place   part   4.7%  vitesse 1.320
+   autres  part  24.2%  vitesse 1.367
+avant bas : n = 42110, vitesse moyenne 2.237 m/s, sprints décidés parmi repli 60.2%
+   repli   part  61.3%  vitesse 2.270
+   ballon  part  15.6%  vitesse 2.727
+   place   part   4.2%  vitesse 1.641
+   autres  part  18.9%  vitesse 1.856
+après haut : n = 40720, vitesse moyenne 2.169 m/s, sprints décidés parmi repli 58.0%
+   repli   part  56.5%  vitesse 2.430
+   ballon  part  14.5%  vitesse 2.693
+   place   part   4.8%  vitesse 1.346
+   autres  part  24.2%  vitesse 1.410
+après bas : n = 41228, vitesse moyenne 2.447 m/s, sprints décidés parmi repli 59.9%
+   repli   part  60.9%  vitesse 2.587
+   ballon  part  15.6%  vitesse 2.766
+   place   part   4.7%  vitesse 1.694
+   autres  part  18.8%  vitesse 1.917
+
+écart haut - bas : avant -0.023, après -0.278, déplacement -0.255
+   repli   : contribution au déplacement -0.231 (91%) ; part, plus grand changement par niveau 0.4 points ; écart après -0.204
+   ballon  : contribution au déplacement -0.016 (6%) ; part, plus grand changement par niveau 0.3 points ; écart après -0.039
+   place   : contribution au déplacement -0.007 (3%) ; part, plus grand changement par niveau 0.5 points ; écart après -0.015
+   autres  : contribution au déplacement +0.001 (-0%) ; part, plus grand changement par niveau 0.1 points ; écart après -0.020

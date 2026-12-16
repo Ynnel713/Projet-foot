@@ -9,7 +9,7 @@ from dataclasses import replace
 import pytest
 
 from tests.scenes import Scene, player, run, seed_scene
-from v2engine import cerveau, gardien, movement
+from v2engine import cerveau, gardien, movement, shooting
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
 from v2engine.geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, Vec2
@@ -247,6 +247,31 @@ def test_a_defender_who_stayed_behind_the_attacker_or_far_to_the_side_does_not_b
     for spot in [(22.0, 34.0), (10.0, 50.0)]:  # derrière le porteur ; loin du cône de tir
         keeper, attacker, players, _ = _one_on_one(defender=spot)
         assert gardien.face_to_face(keeper, attacker, players)
+
+
+def test_a_defender_pressing_the_attacker_off_the_shot_line_breaks_the_face_to_face() -> None:
+    # ticket v2-realisme/L153 (DEC-047) : ligne de tir libre, mais tireur sous pression -> pas de face-à-face
+    for spot in [(16.0, 35.5), (17.5, 34.0)]:  # à côté du porteur, puis juste derrière lui (pression divisée par deux)
+        keeper, attacker, players, ball = _one_on_one(defender=spot)
+        defenders = [p for p in players if p.team == "home"]
+        assert shooting.block_probability(attacker, GOAL_HOME, defenders) == 0.0  # hors du cône de tir
+        assert shooting.shot_pressure(attacker, GOAL_HOME, defenders) > 0.0
+        assert not gardien.face_to_face(keeper, attacker, players)
+        assert not shooting.one_on_one(attacker, GOAL_HOME, defenders)
+        assert cerveau.think(keeper, ball, players, 1.0, {}).reason.startswith("placement")
+
+
+@pytest.mark.parametrize("distance", [8.0, 16.0, 24.0])
+def test_the_face_to_face_is_the_empty_shot_line_and_no_shot_pressure_one_rule_for_all(distance: float) -> None:
+    # ticket v2-realisme/L153 : une seule règle, lue par l'arrêt, l'xG et le gardien (`shooting.one_on_one`)
+    for dx in (-6.0, -3.0, -1.5, 0.0, 1.5, 3.0, 6.0):
+        for dy in (-5.0, -2.0, -0.8, 0.8, 2.0, 5.0):
+            keeper, attacker, players, _ = _one_on_one(distance, defender=(distance + dx, 34.0 + dy))
+            defenders = [p for p in players if p.team == "home"]
+            expected = (shooting.block_probability(attacker, GOAL_HOME, defenders) == 0.0
+                        and shooting.shot_pressure(attacker, GOAL_HOME, defenders) == 0.0)
+            assert shooting.one_on_one(attacker, GOAL_HOME, defenders) is expected
+            assert gardien.face_to_face(keeper, attacker, players) is expected
 
 
 def test_beyond_the_range_or_for_a_goalkeeper_or_a_teammate_there_is_no_face_to_face() -> None:

@@ -49,13 +49,13 @@ from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
 from v2engine.decision import (DECISION_INTERVAL_S, choose_action, dribble_lost, dribble_speed_factor, header_gesture,
                                header_twin,
-                               lane_closed_during_turn, lost_carry_outcome, thinks_one_touch)
+                               long_touch_velocity, thinks_one_touch)
 from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR,
                               DefensiveRoles, line_exit, own_goal)
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
 from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
-                                 launch_speed_mps, missed_control_velocity, pass_launch, pass_success_probability, pass_velocity,
+                                 launch_speed_mps, missed_control_velocity, pass_launch, pass_velocity,
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
@@ -890,6 +890,39 @@ def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> None:
     ball.position = start
 
 
+def _ball_won_at_contact(ball: BallState, winner: PlayerState, holder: PlayerState, players: list[PlayerState],
+                         now_s: float, memory: PerceptionMemory | None, clean: bool, lost_by: str, blocked_by: str,
+                         sliding: bool = False) -> None:
+    """Le défenseur `winner` gagne le ballon au contact du porteur `holder` : tacle gagné (ticket v2-realisme/11u) ou
+    contournement et crochet ratés (ticket v2-realisme/L151, DEC-049), seul calcul du ballon pris au contact (DEC-045).
+    `clean` : il le maîtrise (perte tracée `lost_by`) ; sinon le ballon est contré sur sa jambe, libre (tracé
+    `blocked_by`, déviation du 11u). `sliding` : tacle glissé, il reste au sol après un ballon contré (04j)."""
+    if not clean:
+        _log(ball, now_s, TACLE_CONTRE, holder.team, holder.name, blocked_by, winner.name)
+        # ballon en conduite : la vitesse de sa touche en cours, sinon celle du porteur (`ball.velocity` d'un ballon tenu
+        # est nulle ; réserve A2 de l'expert du 11u)
+        carried = conduite.ball_velocity(ball.touch, now_s) if ball.touch is not None else holder.velocity
+        ball.velocity = tackle_deflection(winner, ball.position, carried, DUEL)
+        ball.holder, ball.touch, ball.dribble, ball.pending = None, None, None, None
+        ball.last_toucher, ball.released_by, ball.receiver, ball.readers = winner.name, None, None, {}
+        ball.receiving = False
+        ball.control_ban_until_s[winner.name] = now_s + MISS_RETRY_S  # il l'a touché, pas maîtrisé
+        if sliding:  # au sol après son glissé, comme après un glissé raté (04j)
+            ball.down_until_s[winner.name] = now_s + SLIDE_DOWN_S
+            ball.unsettled_until_s[winner.name] = max(ball.unsettled_until_s.get(winner.name, 0.0), now_s + SLIDE_DOWN_S)
+        _clear_offside(ball)  # joué par un défenseur : la passe signalée est terminée
+        _unsettle(holder, ball, now_s)  # contact subi (12c) : il dispute le ballon libre après son délai
+        return
+    _log(ball, now_s, PERTE, holder.team, holder.name, lost_by, winner.name, seen=_seen_by(memory, holder, winner, now_s))
+    ball.holder = winner.name
+    ball.hesitation.pop(winner.name, None)  # il a le ballon : il joue, il n'attend plus
+    # nouveau porteur : contrôle et lève la tête avant de décider (v2-socle/06)
+    ball.next_decision_s = now_s + reception_delay_s(winner, [p for p in players if p.team != winner.team])
+    ball.receiving = True
+    ball.velocity = Vec2(0.0, 0.0)
+    _clear_offside(ball)  # nouveau porteur : la passe signalée est terminée
+
+
 def _touch_intercepted(ball: BallState, holder: PlayerState, players: list[PlayerState], start: Vec2, dt: float,
                        now_s: float) -> PlayerState | None:
     """Ballon poussé devant le porteur, entre deux touches (ticket v2-realisme/04f, lot L17b) : l'adversaire qu'il frôle
@@ -1065,34 +1098,11 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                     ball.down_until_s[challenger.name] = now_s + SLIDE_DOWN_S
                     ball.unsettled_until_s[challenger.name] = max(ball.unsettled_until_s.get(challenger.name, 0.0),
                                                                   now_s + SLIDE_DOWN_S)
-            if result.won and not getattr(result, "clean", True):  # ballon contré, libre (ticket v2-realisme/11u, lot L22)
-                _log(ball, now_s, TACLE_CONTRE, holder.team, holder.name, "glissé" if sliding else "debout",
-                     challenger.name)
-                # ballon en conduite : la vitesse de sa touche en cours, sinon celle du porteur (`ball.velocity` d'un
-                # ballon tenu est nulle ; réserve A2 de l'expert)
-                carried = conduite.ball_velocity(ball.touch, now_s) if ball.touch is not None else holder.velocity
-                ball.velocity = tackle_deflection(challenger, ball.position, carried, DUEL)
-                ball.holder, ball.touch, ball.dribble, ball.pending = None, None, None, None
-                ball.last_toucher, ball.released_by, ball.receiver, ball.readers = challenger.name, None, None, {}
-                ball.receiving = False
-                ball.control_ban_until_s[challenger.name] = now_s + MISS_RETRY_S  # il l'a touché, pas maîtrisé
-                if sliding:  # au sol après son glissé, comme après un glissé raté (04j)
-                    ball.down_until_s[challenger.name] = now_s + SLIDE_DOWN_S
-                    ball.unsettled_until_s[challenger.name] = max(ball.unsettled_until_s.get(challenger.name, 0.0),
-                                                                  now_s + SLIDE_DOWN_S)
-                _clear_offside(ball)  # joué par un défenseur : la passe signalée est terminée
-                _unsettle(holder, ball, now_s)  # tacle subi (12c) : il dispute le ballon libre après son délai
-                return None
-            if result.won:
-                _log(ball, now_s, PERTE, holder.team, holder.name, "tacle", challenger.name,
-                     seen=_seen_by(memory, holder, challenger, now_s))
-                ball.holder = challenger.name
-                ball.hesitation.pop(challenger.name, None)  # il a le ballon : il joue, il n'attend plus
-                # nouveau porteur : contrôle et lève la tête avant de décider (v2-socle/06)
-                ball.next_decision_s = now_s + reception_delay_s(challenger, [p for p in players if p.team != challenger.team])
-                ball.receiving = True
-                ball.velocity = Vec2(0.0, 0.0)
-                _clear_offside(ball)  # nouveau porteur : la passe signalée est terminée
+            if result.won:  # possession propre ou ballon contré (ticket v2-realisme/11u, lot L22)
+                _ball_won_at_contact(ball, challenger, holder, players, now_s, memory, getattr(result, "clean", True),
+                                     "tacle", "glissé" if sliding else "debout", sliding)
+                if not getattr(result, "clean", True):
+                    return None
             elif getattr(result, "foul", False):  # faute : avantage ou coup de sifflet (ticket v2-collectif/30)
                 _foul(ball, challenger, holder, players, now_s, fouls)
             if not result.won and not getattr(result, "foul", False):  # tacle subi sans perdre le ballon, sans faute (12c)
@@ -1125,12 +1135,11 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             lost = dribble_lost(holder, rivals, action.rotation_s)
             if action.kind == "pass":  # le receveur a bougé pendant la rotation : la passe va où il est
                 action = replace(action, target=next((p for p in players if p.name == action.target.name), action.target))
-            # ligne fermée pendant la rotation (réserve A1 de l'expert) : il renonce et redécide, déjà tourné
-            # relance longue en l'air (ticket v2-collectif/15a) : pas de ligne à fermer, elle part
-            if lost or action.kind != "pass" or getattr(action, "lofted", False) or not lane_closed_during_turn(
-                    holder, _aimed(action), rivals, getattr(action, "backheel", False), pending[3]):
-                return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, False, fouls, shots, lost=lost,
-                                memory=memory)
+            # renoncement à la ligne fermée pendant la rotation (07e, A1 de l'expert ; marge de 0,3 posée pour un
+            # volume) retiré au ticket v2-realisme/L156 (DEC-056, repli (B)) : la passe décidée part ; défaut rendu,
+            # passes jouées dans une ligne fermée, correction à la cause en phase 4 (redécision sur ce qu'il voit)
+            return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, False, fouls, shots, lost=lost,
+                            memory=memory)
         # plan de passe (ticket v2-collectif/14) : lu par son receveur à sa première décision, effacé à toute décision
         planned = ball.plan[1] if ball.plan is not None and ball.plan[0] == holder.name else None
         # jeu à une touche (ticket v2-collectif/31a) : il juge ses options tout de suite, ses passes sans rotation comme
@@ -1196,18 +1205,17 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         turn = 0.0 if set_piece else getattr(action, "rotation_s", 0.0)
         if turn > 0.0:
             ball.dribble = None
-            target = getattr(action, "target", None)
-            # chance qu'il croyait à la décision, sur les adversaires qu'il percevait (ticket v2-realisme/46, R1) : un
-            # adversaire qu'il ne voyait pas et qu'il découvre dans sa ligne en se retournant la ferme (`lane_closed_during_turn`)
-            believed = rivals if seen_opponents is None else seen_opponents
-            chance = pass_success_probability(holder, _aimed(action), believed, getattr(action, "backheel", False),
-                                              lofted=getattr(action, "lofted", False)) if action.kind == "pass" else 1.0
-            ball.pending = (holder.name, action, now_s + turn, chance)
+            ball.pending = (holder.name, action, now_s + turn)
             ball.next_decision_s = now_s + turn
             return None
         lost = action.kind == "dribble" and dribble_lost(holder, rivals, carried_s)
-        if action.kind in ("take_on", "hook"):  # contournement (04g) ou crochet (04h) : raté, ballon perdu (04b)
-            lost = not _take_on(ball, holder, action.target.name, action.point, players, now_s, action.kind)
+        if action.kind in ("take_on", "hook"):  # contournement (04g) ou crochet (04h)
+            won, clean = _take_on(ball, holder, action.target.name, action.point, players, now_s, action.kind)
+            if not won:  # raté : ballon au défenseur visé, maîtrisé ou contré (ticket v2-realisme/L151, DEC-049)
+                gesture = "crochet" if action.kind == "hook" else "contournement"
+                defender = next(p for p in players if p.name == action.target.name)
+                _ball_won_at_contact(ball, defender, holder, players, now_s, memory, clean, gesture, gesture)
+                return None
         return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, set_piece, fouls, shots,
                         lost=lost, memory=memory)
     return _step_loose_ball(ball, dt, players, now_s, decisions, offsides, modes, restarts, fouls, shots, receptions,
@@ -1222,17 +1230,18 @@ def _take_on_passage_s(holder: PlayerState, point: Vec2) -> float:
 
 
 def _take_on(ball: BallState, holder: PlayerState, defender_name: str, point: Vec2, players: list[PlayerState],
-             now_s: float, kind: str = "take_on") -> bool:
+             now_s: float, kind: str = "take_on") -> tuple[bool, bool]:
     """Résout le contournement décidé (ticket v2-realisme/04g) sur l'état réel du défenseur, même fonction qu'à la
     décision (`duel.take_on_probability`, vulnérabilité du 04r comprise), et le trace. Réussi : le défenseur est battu
     (ticket 04r, `BallState.beaten`) : pendant `TAKE_ON_BEATEN_S` il garde sa course dans la direction du déséquilibre
     (`duel.beaten_direction`), et jusqu'à la fin du passage du porteur (`_take_on_passage_s`) il ne peut ni tacler ni
     toucher le ballon (`unsettled_until_s`) ni être recontourné ; la physique fait le reste. `kind` « hook » : le crochet
     (ticket v2-realisme/04h, lot L19), même résolution avec sa propre chance (`duel.hook_probability`), même état du
-    battu, tracé `CROCHET`."""
+    battu, tracé `CROCHET`. Rend (réussi, ballon maîtrisé par le défenseur s'il est raté), un seul tirage
+    (`duel.gesture_outcome`, ticket v2-realisme/L151)."""
     defender = next(p for p in players if p.name == defender_name)
     side = take_on_side(holder, defender, point)
-    won = (hook_succeeds if kind == "hook" else take_on_succeeds)(holder, defender, side)
+    won, clean = (hook_succeeds if kind == "hook" else take_on_succeeds)(holder, defender, side)
     own_box = in_penalty_area("away" if holder.team == "home" else "home", holder.position)
     _log(ball, now_s, CROCHET if kind == "hook" else CONTOURNEMENT, holder.team, holder.name,
          ("réussi" if won else "raté") + (", dans sa surface" if own_box else ""), defender.name)
@@ -1240,7 +1249,7 @@ def _take_on(ball: BallState, holder: PlayerState, defender_name: str, point: Ve
         passed = now_s + max(TAKE_ON_BEATEN_S, _take_on_passage_s(holder, point))
         ball.unsettled_until_s[defender.name] = max(ball.unsettled_until_s.get(defender.name, 0.0), passed)
         ball.beaten[defender.name] = (now_s + TAKE_ON_BEATEN_S, beaten_direction(holder, defender, side), passed)
-    return won
+    return won, clean
 
 
 def _record_decision(decisions: list[DecisionRecord] | None, memory: PerceptionMemory | None, holder: PlayerState,
@@ -1299,37 +1308,29 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
     if ball.dribble is not None and not set_piece and not holder.in_hands:
         # il décide le ballon à portée (lot L17) : il le rejoue aussitôt vers son nouveau point (lot L17b, ticket 04f),
         # le ballon ne file plus vers l'ancien pendant qu'il part ailleurs
-        ball.touch = conduite.new_touch(holder, now_s, ball.position, point, CONTROL_RADIUS_M)
+        # perte en conduite (ticket v2-realisme/L151, DEC-048) : la touche de ce pas lui échappe, allongée comme la
+        # touche lâchée après un contact perdu (`LOOSE_TOUCH_STRETCH`, dette à calibrer au L80) ; le terrain la joue
+        loose = lost and action.kind == "dribble"
+        ball.touch = conduite.new_touch(holder, now_s, ball.position, point, CONTROL_RADIUS_M,
+                                        conduite.LOOSE_TOUCH_STRETCH if loose else 1.0)
+    elif lost and action.kind == "dribble":  # conduite sans touche de ce pas : la suivante lui échappe, jusqu'à sa décision
+        ball.loose_touch[holder.name] = ball.next_decision_s
     if not carry:
         # passe ou tir : frappé à son pied, ballon à portée (lot L17, ticket 04e) ; il part de sa position, comme avant le
         # L17, où sont calées la passe (L38b) et la frappe
         ball.position, ball.touch = holder.position, None
+    if lost and action.kind == "dribble":
+        return None  # perte en conduite : il garde le ballon, sa touche lâchée se joue sur le terrain (L151, DEC-048)
     if lost:
-        # Ballon perdu en conduite (ticket v2-realisme/04a), même risque que celui de l'évaluation. Où il va (ticket
-        # 04b) : à l'adversaire au contact, comme un tacle gagné, ou libre devant le porteur (touche trop longue).
-        # En conduite (lot L17b, ticket 04f), seulement la dépossession : la touche trop longue se joue sur le terrain
-        # (`_touch_intercepted`) ; sans adversaire qui l'emporte, il garde le ballon et conduit.
+        # Ballon perdu pendant la rotation (ticket v2-realisme/07e) : touche trop longue, libre devant le porteur ;
+        # personne ne le reçoit d'office (ticket v2-realisme/L151, DEC-045 et DEC-050).
         heading = (point - holder.position) if point is not None else holder.velocity
         if heading.length() < 1e-9:
             heading = goal - holder.position
-        taker, velocity = lost_carry_outcome(holder, rivals, heading, long_touch=action.kind != "dribble")
-        if taker is None and velocity is None:
-            return None
-        ball.dribble, ball.velocity = None, velocity if velocity is not None else Vec2(0.0, 0.0)
-        if taker is not None:
-            _log(ball, now_s, PERTE, holder.team, holder.name, {"dribble": "conduite", "take_on": "contournement", "hook": "crochet"}.get(
-                action.kind, "rotation"),
-                 taker.name, seen=_seen_by(memory, holder, taker, now_s))
-            ball.holder = taker.name
-            ball.hesitation.pop(taker.name, None)
-            ball.next_decision_s = now_s + reception_delay_s(taker, [p for p in players if p.team != taker.team])
-            ball.receiving = True
-            ball.velocity = Vec2(0.0, 0.0)
-            _clear_offside(ball)
-            return None
+        ball.dribble, ball.velocity = None, long_touch_velocity(heading)
         _log(ball, now_s, TOUCHE_LONGUE, holder.team, holder.name)
         ball.holder = None
-        ball.touch = None  # contournement raté (04g) : sa touche de conduite s'arrête, le ballon est libre
+        ball.touch = None
         ball.position = clamp_to_pitch(holder.position + ball.velocity.normalized() * CONTROL_RADIUS_M)
         ball.control_ban_until_s[holder.name] = now_s + MISS_RETRY_S
         ball.last_toucher, ball.released_by, ball.receiver, ball.readers = holder.name, None, None, {}

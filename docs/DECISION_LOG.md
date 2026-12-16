@@ -441,6 +441,8 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 12/12/2026, deuxième décision soumise : DEC-023 (`L133`) ; reste une.
   - 12/12/2026, troisième décision soumise : DEC-026 (`L132`), acceptée (« Accepter (Recommandé) ») ; la réévaluation de la restriction se fait dans le `L132`, à sa clôture.
   - 13/12/2026, réévaluation au `L132` : DEC-026 a échoué à son critère ; restriction maintenue, choix du propriétaire : « Maintenir (Recommandé) » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
+  - 15/12/2026, `L151` : la proposition de niveau 2 de Fred, en trois volets, a d'abord été soumise en une seule question (« Valider (Recommandé) ») ; écart de forme relevé par le propriétaire (chaque décision de niveau 2 se soumet séparément), régularisé sur sa réponse du 15/12/2026 (« Oui, trace les trois et poursuis le L151 ») : trois décisions tracées séparément, DEC-048, DEC-049 et DEC-050 ; compte : **3 sur 3** ; réévaluation de la restriction due dans le `L151` (question au propriétaire au rapport de fin de ticket).
+  - 15/12/2026, réévaluation à la fin du `L151` (DEC-048, DEC-049, DEC-050, validées ; justes sur le fond, mais les remarques du propriétaire ont ajouté le critère de la course au ballon lâché) : restriction maintenue, choix du propriétaire : « Oui, garde la soumission préalable pour 3 décisions » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
 
 ### DEC-021 — Durée de bascule du placement de construction (C1)
 
@@ -776,6 +778,45 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 13/12/2026, proposée par Fred (niveau 3) ;
   - 13/12/2026, validée par le propriétaire : Q1 « Oui, comme Fred », Q2 « A : ticket d'outillage ».
 
+### DEC-038 — `L138b` : témoin Teamwork inversé, lecture et sonde avant clôture
+
+- **Ticket** : `v2-realisme/L138b`
+- **Date** : 14/12/2026
+- **Question** : l'écart de vitesse de repli à 1,5 s (profil Teamwork 99 contre 11) passe de −0,024 à −0,278 m/s au lieu de baisser : arrêter le correctif ?
+- **Contexte** : déplacement de −0,254 conforme en signe et en asymétrie au retrait du contexte 0,7 WR + 0,3 TW ; écart « avant » déjà nul, la prémisse du contrat (écart positif dû à la couche) était fausse ; gardes d'équipe inchangées, porte A verte.
+- **Décision** : pas d'arrêt (témoin, critère d'arrêt du contrat limité au critère déclaré et aux gardes) ; sonde par famille d'actions et par niveau (M1, `.scratch/v2-realisme/mesures/L138b-sonde-teamwork.py`), avant (`main` `b6f578a`) / après ; résidu rapporté au propriétaire et versé à la porte `L141`, aucun réglage.
+- **Justification** : expliquer le témoin plutôt que le supposer.
+- **Alternatives** : accepter sans sonde (explication non établie) ; arrêter (aucun critère atteint) ; ajuster `line_lag` ou `_STAYS` (rustine, cible sur un témoin).
+- **Risques** : le résidu révèle un effet net de Teamwork contraire au réalisme, à traiter à `L141`.
+- **Garde-fous** : parts d'actions stables à ± 3 points ; au moins 80 % du déplacement porté par la famille repli ; résidu rattaché à une lecture connue de Teamwork.
+- **Critères d'arrêt** : l'un des trois non tenu : niveau 3, retour au propriétaire.
+- **Tests** : sonde M1, graines 0 à 99, PC ; témoin Work Rate « après ».
+- **Systèmes concernés** : `scripts/v2_indicators.py` (lecture seule), `v2engine/defense.py`, `v2engine/bloc.py` (lecture).
+- **Niveau** : 1 (Fred)
+- **Statut** : autorisée (N1)
+- **Historique** :
+  - 14/12/2026, proposée par Fred.
+
+### DEC-039 — `L138b` : ligne Decisions + Work Rate « se replier » devenue conditionnelle, preuve de la scène rare alignée sur l'échantillon
+
+- **Ticket** : `v2-realisme/L138b`
+- **Date** : 14/12/2026
+- **Question** : après le retrait de Teamwork de l'allure du repli, la ligne Decisions + Work Rate « se replier » n'est plus confirmable (courbes de Work Rate au même plancher 0,55 : à Work Rate 11, Decisions ne change plus l'allure) ; la scène du `L138d` échoue et le contrôle complet la dit inutilisée : retirer la ligne ou changer la preuve ?
+- **Contexte** : tableau 2×2 de la scène (Decisions, Work Rate) : (11,11) 0,55 ; (99,11) 0,55 ; (11,99) 1,0 ; (99,99) 0,70 ; interaction conditionnelle conforme à Q4 du `L138a` ; le chemin de l'échantillon (`unused_declarations`) compte déjà une interaction conditionnelle comme emploi de la ligne, la scène (`rare_scene_used`) exigeait une paire confirmée (What to build du `L138d`, choix pris sous la délégation du 13/12).
+- **Décision** : la scène rare emploie sa ligne si elle montre la paire confirmée ou conditionnelle sur la grandeur et l'action déclarées ; le cas négatif exige que chaque attribut neutralisé fasse disparaître la paire des deux ensembles ; modules de mutation de Work Rate ramenés à `defense` ; carte annotée ; fait dans le `L138b`.
+- **Justification** : une seule règle de preuve de vie pour une ligne déclarée, que le cas vienne d'une graine ou d'une scène ; détection des doubles comptages inchangée (paires confirmées seules) ; Q4 reste vérifiée.
+- **Alternatives** : retirer la ligne et la scène (Q4 non vérifiée, test ignoré) ; profil de base 55/55 pour la scène (deux règles de paire) ; arrêt sans proposition.
+- **Risques** : une ligne passe pour vivante alors qu'elle n'agit que dans un coin du profil ; une mutation partielle masquée si le cas négatif n'était pas durci.
+- **Garde-fous** : aucune constante ni courbe touchée ; acceptations provisoires sans scène ; mutation obligatoire sur chaque attribut, paire absente des deux ensembles.
+- **Critères d'arrêt** : scène qui ne montre pas la paire (confirmée ou conditionnelle) ; une mutation qui la laisse dans l'un des deux ensembles ; contrôle complet 0 à 31 non vert pour une autre raison ; test courant au-delà de 6 min en série ; dans chaque cas, retour au propriétaire.
+- **Tests** : `test_scene_rare_montre_sa_ligne_et_echoue_sous_mutation` ; `-m integration` (graines 0 à 31) ; suite courante au compte attendu, sans ignoré de plus.
+- **Systèmes concernés** : `tests/test_attribut_99_contre_11.py`, `docs/CARTE_ATTRIBUTS_V2.md` (« Paires déclarées »).
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 14/12/2026, proposée par Fred (option B étroite) ;
+  - 14/12/2026, validée par le propriétaire : « B, comme Fred ».
+
 ### DEC-040 — `L138c` : « tenir sa place » déclarée comme étiquette de « se replacer », pas de correctif moteur
 
 - **Ticket** : `v2-realisme/L138c` (phase 0, avant le `L141`)
@@ -796,6 +837,64 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 14/12/2026, proposée par Fred (niveau 3 : option A rejetée, diagnostic M1, option C si non confirmée) ;
   - 14/12/2026, validée par le propriétaire : « Oui, lance M1 », puis, après M1, « Oui, option C ».
 - **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée.
+
+### DEC-041 — `L140b` : rustine R9 (`pass_anchor`) retirée, engagement du suiveur renvoyé au diagnostic `L149`
+
+- **Ticket** : `v2-realisme/L140b` (phase 0, avant le `L141`)
+- **Date** : 14/12/2026
+- **Question** : retirer, garder ou réécrire à la cause R9 (`DefensiveRoles.pass_anchor`, `L113`) : pendant une passe en vol, le suiveur en place gardait son receveur à `FOLLOW_M` du point de réception du premier tick de la passe.
+- **Contexte** : sans R9 (100 matchs, PC), changements de rôle dus au suivi 1,67 → 2,00 par joueur et par minute, allers-retours 0,57 → 0,75 (niveau d'avant le `L113`), ballons libres disputés + 6,7 % ; charge, pressing, couverture, buts, tirs, face-à-face dans le bruit. Le marquage clignote aussi (rôle quitté 28,35 → 29,89 par minute).
+- **Décision** : option A. R9 retirée : `FOLLOW_M` strict autour du point de réception courant ; diagnostic `L149` (engagement des attributions défensives, suivi du pressing et marquage ensemble), en fin de phase 2, avant le `L54`.
+- **Justification** : R9 agit sur le lâcher pendant la passe, là où le défaut se voit ; la cause supposée est l'absence d'engagement de la décision de suivre, reprise chaque tick sur un seuil de distance ; règle « Aucune rustine » (décision du propriétaire du 14/12/2026) ; précédent du `L140a`.
+- **Alternatives** : (B) réécriture à la cause en phase 0 (mécanisme nouveau avec constante à fonder, cause partagée avec le marquage, relève de la phase 2) ; (C) garder R9 (rustine).
+- **Risques** : le suiveur hésite de nouveau pendant les passes jusqu'à la correction propre ; ballons libres disputés en hausse (témoin, à surveiller à la porte 0).
+- **Critères d'arrêt** : série après le retrait : changements de rôle dus au suivi au plus 2,12 ; après contrôle des fausses découvertes, aucun indicateur significatif autre que les ballons libres disputés et les désignations de chasseur ; porte A dans sa bande.
+- **Tests** : `tests/test_v2engine_defense.py` (suivi pendant la passe, `L140b`) ; suite complète.
+- **Systèmes concernés** : `v2engine/defense.py` (`DefensiveRoles.update`), `docs/REGISTRE_COUCHES_V2.md` (ligne « Marquer »).
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 14/12/2026, proposée par Fred (niveau 3, option A) ;
+  - 14/12/2026, validée par le propriétaire : « GO, retire R9 et crée le diagnostic ».
+- **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, pas encore fusionnée ; la branche du `L140a` n'en prend aucun.
+
+### DEC-042 — `L140c` : rustine R10 (`RETURN_BEHIND_M`) retirée, place côté but après une perte renvoyée au diagnostic `L150`
+
+- **Ticket** : `v2-realisme/L140c` (phase 0, avant le `L141`)
+- **Date** : 14/12/2026
+- **Question** : retirer, garder ou réécrire à la cause R10 : après une perte dans son camp, tout joueur de champ devant le ballon, sauf l'attaquant de pointe, visait sa place ramenée au moins 3 m derrière le ballon pendant la fenêtre de transition (`10m3`).
+- **Contexte** : sans R10 (100 matchs, PC), joueurs derrière le ballon à + 5 s après une perte dans son camp 5,46 → 4,63 ; tirs dans les 15 s + 14 %, buts dans le bruit ; course au-dessus de 19,8 km/h AD − 9,5 %, AG − 7,3 %, MOC − 8,4 %, MC − 6,7 % ; sprints − 1,4 par joueur ; bloc plus étiré sans ballon ; 103 indicateurs significatifs après contrôle, un seul ensemble.
+- **Décision** : option A. R10 retirée (constante, suivi des pertes dans son camp, action « repasser derrière le ballon ») ; diagnostic `L150` en fin de phase 2, avant le `L54` ; lignes rouges de course rapide prévues de la porte A soumises au propriétaire comme dettes, ligne par ligne.
+- **Justification** : distance fixe sans attribut, réglée contre un volume (règle d'or) ; rustine au sens de la règle « Aucune rustine » (14/12/2026) ; couche de la cause non établie (place du bloc en transition défensive ou décision du repli) : réécrire maintenant risquerait une seconde rustine ; précédents `L140a` et `L140b`.
+- **Alternatives** : (B) réécriture à la cause dans le ticket (couche non établie ; risque de double comptage avec Work Rate et Anticipation du repli) ; (C) garder R10 (rustine).
+- **Risques** : joueurs devant le ballon après une perte dans leur camp jusqu'à la correction propre ; tirs de l'adversaire dans la foulée en hausse ; lignes de course rapide de la porte A hors de leur bande (baisse, vers le réel selon Fred).
+- **Critères d'arrêt** : série après retrait identique à la sonde sans R10 ; toute ligne rouge non prédite de la porte A (ou alerte confirmée sur les graines 100 à 199) arrête le ticket ; lignes prédites dans l'intervalle du diagnostic ; joueurs derrière le ballon après une perte dans le camp adverse stables à 0,1 près.
+- **Tests** : `tests/test_v2engine_retour_derriere.py` (réécrit) ; suite complète.
+- **Systèmes concernés** : `v2engine/bloc.py`, `v2engine/cerveau.py` (repli), `docs/REGISTRE_COUCHES_V2.md` (« Se replier »), `docs/CARTE_ATTRIBUTS_V2.md` (Positioning + Teamwork).
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 14/12/2026, proposée par Fred (niveau 3, option A) ;
+  - 14/12/2026, validée par le propriétaire : « GO, retire R10 ».
+- **Numérotation** : DEC-038 et DEC-039 sont prises par la branche du `L138b`, DEC-041 par celle du `L140b`, pas encore fusionnées.
+
+### DEC-043 — `L140c` : ligne 15 MDC de la porte A acceptée comme dette, par exception au critère 2
+
+- **Ticket** : `v2-realisme/L140c` (phase 0)
+- **Date** : 15/12/2026
+- **Question** : la ligne 15 MDC (course au-dessus de 19,8 km/h) de la porte A, rouge mais non prédite, alors que le critère 2 du ticket (posé avant la série) prévoyait l'arrêt pour la charge des MDC, arrête-t-elle le ticket ?
+- **Contexte** : − 46,8 ± 29 m (− 5,9 %, p = 0,0013) contre la base du `L117` ; − 32,4 ± 25 (− 4,2 %, dans la bande) contre la référence par défaut ; au diagnostic − 32 ± 25 ; retrait identique à la sonde (4 017 indicateurs) ; aucune charge en hausse, aucun défaut déplacé.
+- **Décision** : ligne acceptée comme dette (n° 17 de `portes.md`, avec les cinq lignes prédites) ; exception limitée à cette ligne et à ce ticket.
+- **Justification** : effet déjà présent au diagnostic, même mécanisme et même sens que les lignes prédites ; rouge seulement contre la base du `L117`, qui porte elle-même une dette de course rapide MDC (+ 5,5 %, dette n° 4) ; le critère 2 visait une charge qui monte ou un défaut déplacé.
+- **Alternatives** : arrêt du ticket et retour au diagnostic.
+- **Risques** : relire un critère d'arrêt après la série ; garde : l'exception n'ouvre aucun droit pour un autre ticket ou une autre ligne.
+- **Critères d'arrêt** : sans objet (décision sur une série faite).
+- **Tests** : sans objet.
+- **Systèmes concernés** : `docs/agents/portes.md` (dette n° 17).
+- **Niveau** : 3 (Fred), tranché sous la délégation du propriétaire du 14/12/2026 pour la phase 0
+- **Statut** : proposée (décision prise sous délégation ; le propriétaire en est informé au rapport de fin de ticket)
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3), appliquée sous la délégation du propriétaire du 14/12/2026 : « Enchaine les tickets assainissement de manière automatique sans me consulter. Je valide automatiquement tous les avis d'expert donc continue sans me solliciter jusqu'à ce que je te dises stop ».
 
 ### DEC-044 — `L138e` : sprints en boucle du replacement non confirmés ; relâchement « revenu derrière le ballon » renvoyé au `L150`
 
@@ -858,3 +957,184 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 15/12/2026 (« Q-L147, face-à-face […] Quelle définition ? » : « (a) D4, en phase 0 (Recommandé) ») ; règle « pression au tir nulle » ; correctif `L153`, phase 0
   - 15/12/2026, proposée par Fred (niveau 3) après M1 ; hors de la délégation du 14/12/2026 : question posée au propriétaire au rapport.
   - 15/12/2026, validée par le propriétaire (option a, phase 0) ; `L153` créé en fin de phase 0.
+
+### DEC-048 — `L151` : perte en conduite, touche du pas lâchée tout de suite, ballon libre disputé sur le terrain
+
+- **Ticket** : `v2-realisme/L151`
+- **Date** : 15/12/2026
+- **Question** : après la suppression de l'attribution de `lost_carry_outcome` (DEC-045), que devient le ballon perdu en conduite ?
+- **Contexte** : diagnostic `L145` (dépossessions en conduite : 14,71 par match) ; décision du propriétaire du 15/12/2026 : « A : seul le tacle (Recommandé) ».
+- **Décision** : la perte (tirage `dribble_lost`, Dribbling sous gêne, inchangé) allonge tout de suite la touche du pas de `conduite.LOOSE_TOUCH_STRETCH` ; sans point de conduite, la touche suivante est lâchée jusqu'à la décision suivante ; le ballon n'est attribué à personne : l'adversaire qui atteint la touche la rend libre (`_touch_intercepted`), puis la prend ou la manque au contrôle (First Touch) ; y arriver dépend des courses (Pace, Acceleration, Anticipation).
+- **Justification** : ballon libre, issue émergente ; aucune lecture d'attribut, constante ni tirage ajoutés.
+- **Alternatives** : fenêtre `OFF_BALANCE_S` (constante hors de sa cause, effet décalé) ; multiplicateur dépendant du contexte (lecture nouvelle) ; pas d'allongement (la perte en conduite disparaîtrait).
+- **Risques** : `LOOSE_TOUCH_STRETCH` 2,0 sans repère réel (validé le 07/12/2026 pour la touche lâchée après un contact perdu, réutilisation acceptée avec l'option A) : **dette, à calibrer au `L80`** (remarque du propriétaire du 15/12/2026 : multiplicateur à justifier) ; pertes en conduite qui s'effondrent si la touche est presque toujours rattrapée.
+- **Critères d'arrêt** : C-conduite (Dribbling bas > haut) ; C-récupération (la part des touches lâchées reprises par l'adversaire varie avec ses notes de vitesse et de contrôle, sur demande du propriétaire du 15/12/2026) ; au moins 1 perte par match par ce canal.
+- **Systèmes concernés** : `v2engine/decision.py`, `v2engine/match.py`.
+- **Niveau** : 2 (Fred), soumise avant application (DEC-020)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Valider (Recommandé) », puis « Oui, trace les trois et poursuis le L151 », après ses remarques sur le multiplicateur et sur la récupération)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; soumise avec DEC-049 et DEC-050 en une question ; tracée séparément sur demande du propriétaire.
+
+### DEC-049 — `L151` : contournement ou crochet raté, ballon au défenseur visé sur le même tirage que le duel
+
+- **Ticket** : `v2-realisme/L151`
+- **Date** : 15/12/2026
+- **Question** : au contournement ou crochet raté, qui a le ballon et comment ?
+- **Contexte** : dépossessions par match au `L145` : crochet 4,07, contournement 2,69.
+- **Décision** : ballon au défenseur visé ; p = chance du geste (`take_on_probability`, `hook_probability`), q = 1 − p, même tirage u : raté si u ≥ p ; maîtrisé si (1 − u) < q × `clean_tackle_share(q)` = q², sinon contré (déviation de la jambe du `11u`) ; traitement commun avec le tacle gagné.
+- **Justification** : la marge du duel déjà joué décide ; aucune lecture d'attribut, constante, tirage ni seuil ajoutés. La forme de la courbe (part maîtrisée = chance de gagner) vient du `11u` (validée par délégation le 08/12/2026, sans chiffre réel) : ni seuil nouveau, ni repère.
+- **Alternatives** : part maîtrisée lue sur Tackling contre Strength (double lecture) ; tacle résolu après le duel (double duel) ; toujours maîtrisé ; touche longue sans attribution (contredit DEC-045).
+- **Critères d'arrêt** : C1-contournement (Tackling du défenseur visé, rapport > 1, IC disjoints) ; part maîtrisée croissante avec q.
+- **Systèmes concernés** : `v2engine/duel.py`, `v2engine/match.py`.
+- **Niveau** : 2 (Fred), soumise avant application (DEC-020)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Valider (Recommandé) », puis « Oui, trace les trois et poursuis le L151 » : « vérifier que "nettement dominé" s'appuie sur la marge du duel existant », vérifié)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; tracée séparément sur demande du propriétaire.
+
+### DEC-050 — `L151` : perte pendant la rotation, touche trop longue sans attribution
+
+- **Ticket** : `v2-realisme/L151`
+- **Date** : 15/12/2026
+- **Question** : que devient le ballon perdu pendant la rotation qui précède la passe ou le tir ?
+- **Contexte** : dépossessions en rotation au `L145` : 2,78 par match.
+- **Décision** : touche longue tirée (`LONG_TOUCH_M`, `LONG_TOUCH_DEG`, inchangées), sans attribution ; `DISPOSSESSION_RADIUS_M` supprimé.
+- **Justification** : le porteur presque arrêté ne peut pas lâcher une touche de conduite ; conservateur.
+- **Risques** : `LONG_TOUCH_M` et `LONG_TOUCH_DEG` « validées d'office » le 08/11/2026 sans chiffre réel (dette signalée par Fred, à relire à la porte 0).
+- **Critères d'arrêt** : zéro perte « rotation » attribuée (C3).
+- **Systèmes concernés** : `v2engine/decision.py`, `v2engine/match.py`.
+- **Niveau** : 2 (Fred), soumise avant application (DEC-020)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« Valider (Recommandé) », puis « Oui, trace les trois et poursuis le L151 »)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; tracée séparément sur demande du propriétaire.
+
+### DEC-051 — `L151` : critère d'arrêt atteint, correctif gardé, critères C-récupération et C3 à reposer
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L151
+- **Question** : C-récupération et C3 (à la lettre) échouent, tirs (+ 5,5 %) et face-à-face (+ 10 %) hors de la bande : accepter, compléter ou arrêter ?
+- **Décision proposée** : arrêter et renvoyer au propriétaire ; garder le code sans retouche ; mesures seules M1 (course au ballon lâché selon Pace et Acceleration, à distance comparable), M2 (origine des pertes « conduite », libellé distinct dans la trace), M3 (origine des tirs en plus) déclarées avant ; C-récupération mal posé (il exclut la course ; le contrôle d'un ballon lent est saturé, comme dans la réalité) ; C3 tenu sur le fond, à confirmer par M2. Signalé : les tacles ne réagissent pas à la disparition de 24 dépossessions par match (à diagnostiquer à la porte 0 ou en phase 2, jamais comme cible de volume).
+- **Alternatives** : accepter en l'état (critère du propriétaire non tenu) ; compléter dans le ticket (double lecture R1 ou constante nouvelle) ; retirer le correctif (perd le canal du tacle, rapport 3,83 contre 1,02).
+- **Niveau** : 3 (critère non tenu ; compteur DEC-020 à 3 sur 3)
+- **Statut** : validée par le propriétaire le 15/12/2026 (« A : garder, mesurer (Recommandé) »)
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; validée par le propriétaire (option A).
+
+### DEC-052 — `L153` : écarts de C1 et des tirs expliqués, hésitation du gardien en face-à-face (validée par le propriétaire)
+- **Ticket** : `v2-realisme/L153` (phase 0, systémique)
+- **Question** : clôturer avec C1 (12,0 % de face-à-face au lieu de 9,5 ± 2 %) et tirs (- 6,1 %) hors bande ? Que faire des épisodes de face-à-face très courts ?
+- **Contexte** : critère d'arrêt du contrat déclenché. M1 : 87 % de la baisse des tirs (- 185 sur - 213) dans « ligne libre, 25 m ou moins, pression > 0 », autres tirs - 1 % ; M2 : gardien sorti, chance de but vue par le tireur 0,179 contre 0,110 gardien placé, 87 % d'écarts positifs ; M3 non significatif (+ 4,9 points) ; épisodes FACE_A_FACE d'une seule décision 10,7 % -> 17,2 % (en nombre 6,6 -> 3,75 par match, précision de l'expert à la clôture), médiane 0,7 -> 0,4 s ; pression nulle sur 100 % des face-à-face ; buts 644 -> 641 (sonde `L153-sonde-diagnostic.py`, graines 0 à 99, PC).
+- **Décision** : (a) accepter les deux écarts comme effets de la définition et clôturer `L153` ; ticket de diagnostic `L155` en phase 3 (bascule d'état du gardien et couverture du gardien en mouvement), sans code moteur.
+- **Justification** : baisse des tirs mesurée et causale (M1, M2) ; + 67 face-à-face de même nature (distance, gêne, conversion) ; hésitation ancienne, amplifiée, à corriger sans marge par un mécanisme du gardien (phase 3).
+- **Alternatives** : (b) clôturer sans ticket, point relu à `L106` ; (c) traiter l'hésitation dans `L153` (règle nouvelle, porte 0 retardée).
+- **Risques** : gardien qui hésite visible environ 4 fois par match jusqu'à la phase 3 ; + 67 face-à-face non expliqués.
+- **Critères d'arrêt** : à la porte 0 (`L141`), buts hors ± 5 % de 6,44, épisodes d'une seule décision > 17,2 % ou part de face-à-face > 13 % des tirs : question rouverte. À `L106` : épisodes d'une seule décision revenus sous 10,7 % sans constante nouvelle.
+- **Tests** : sonde `L153-sonde-diagnostic.py` rejouée à la porte 0 et à `L106`.
+- **Systèmes concernés** : `v2engine/shooting.py` (`one_on_one`, `_keeper_cover`), `v2engine/gardien.py` (`face_to_face`), `v2engine/cerveau.py` (FACE_A_FACE).
+- **Niveau** : 3 (Fred), confiance élevée (tirs) à moyenne (face-à-face, hésitation)
+- **Statut** : validée par le propriétaire le 15/12/2026 (Q-L153, options a, b, c : « A »)
+  - 15/12/2026, proposée par Fred (niveau 3) après M1 à M3 ; diagnostic M1 à M3 de niveau 1 (hors du compte DEC-020).
+  - 15/12/2026, validée par le propriétaire (option a) ; `L155` créé en fin de phase 3.
+
+### DEC-053 — `L154` : contrat du diagnostic de la course au ballon lâché
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L154 (phase 0, diagnostic)
+- **Question** : quels critères et quel critère d'arrêt déclarer, sans cible de volume ?
+- **Décision** : C1 (fenêtre atteignable, seuil 10 %), C2 (un adversaire court vers le ballon hors de portée du porteur, 50 %), C3 (prises / atteignables, 0,5), C4 (tacles en fenêtre lâchée, ballon à plus de 1,5 m), Q4 (réserve A1 : 3 % des gestes ratés ou 0,2 par match) ; arrêt : neutralité sur 3 graines, échantillon (1 500 fenêtres, 30 gestes ratés), IC qui chevauche un seuil : rejeu sur les graines 100 à 199 puis le propriétaire tranche. Numéro 053 : 052 pris sur la branche du `L153`.
+- **Justification** : la lecture du code établit l'absence de poursuite (`designate_chasers` muet tant qu'un porteur existe) ; la mesure dit seulement si une course était possible.
+- **Niveau** : 1 (Fred), seuils de lecture et non constantes produit
+- **Statut** : autorisée (N1), appliquée
+- **Historique** :
+  - 15/12/2026, proposée par Fred ; appliquée ; C2 précisé avant la série (pas où le ballon est hors de portée du porteur).
+
+### DEC-054 — `L141` : rustines restantes au critère (1) et références de la porte 0 rejouée (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L141 (porte 0, mesure seule)
+- **Question** : comment le critère « zéro rustine active » traite-t-il `LANE_CLOSED_DROP` (P3), `ABANDON_LEAD_S` et `save_shares` (Q4), et quelles références prendre pour la porte A rejouée ?
+- **Contexte** : R1, R2, R5, R9 et R10 retirées ; P3 qualifiée de « rustine de volume » (propriétaire, 14/12/2026) ; `ABANDON_LEAD_S` renvoyée à la porte 3 (Q6 du `L139b`) ; Q4 inscrite, non ouverte ; dettes acceptées pendant la phase : ligne 13 (`L140b`) et ligne 15 sur six postes (`L140c`, dette 17).
+- **Décision** : P3 retirée par un ticket de fin de phase 0 (`L156` : une seule redécision à la fin de la rotation, sans seuil ; repli : retrait seul et cause en phase 4), dont la porte 0 dépend ; `ABANDON_LEAD_S` seule exception écrite au critère (1), reprise en phase 3 ; Q4 dette de modèle, pas une rustine (dette n° 19, porte 3) ; références : `b0d3924` par défaut, ligne 13 contre `L140b-apres-100`, ligne 15 (AD, AG, MOC, MC, LB, MDC) contre `L140c-apres-100`, exception MC et MDC du `L117` en information ; dette n° 18 (ballons libres, `L140b`) ajoutée au tableau.
+- **Justification** : « une rustine existante se retire » (`CLAUDE.md`) et précédents `L140a` à `L140c` ; une dette acceptée se compare à la base d'après son ticket (règle commune des portes) ; Q4 n'agit pas là où le défaut se voit.
+- **Alternatives** : garder P3 jusqu'à la phase 4 (porte 0 avec une rustine connue) ; nouvelle série de référence sur `b0d3924` (inutile si le contrôle des graines 0 à 4 est identique).
+- **Risques** : redécision instable (réserve A3 du `L139a`) ; lignes rouges de la porte A dues au retrait de P3 ; crochet du banc qui changerait le déroulé d'un match.
+- **Critères d'arrêt** : redécisions au plus 1 par passe tournée ; porte A dans sa bande ; garde K1 tenue ; contrôle des graines 0 à 4 identique à `L133-apres-100`, sinon référence rejouée.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, validée par le propriétaire : « Ok avec Fred ».
+
+### DEC-055 — `L156` : redécision à la fin de la rotation avec l'erreur de jugement de la décision (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L156 (phase 0, systémique)
+- **Question** : comment faire redécider le porteur à la fin de sa rotation sur ce qu'il voit, sans que le tirage neuf de l'erreur de jugement décide à sa place, et sans seuil nouveau ?
+- **Contexte** : décision du propriétaire du 14/12/2026 (P3 du `L139a`) ; DEC-054. Diagnostic du `L156` (PC, 100 matchs) : la redécision ordinaire change d'avis dans 75 % des cas sans baisse de la chance, et remplacerait environ 410 passes par match contre 44.
+- **Décision** : à la décision qui crée la rotation, l'erreur de jugement est gardée par option, en écarts-types (comme `felt`) ; à la fin de la rotation d'une passe au sol, une seule `choose_action` relit ces tirages (option nouvelle : tirage neuf ; erreur multipliée par le `sigma` du moment) ; durée de vie : la rotation ; `lane_closed_during_turn` et `LANE_CLOSED_DROP` retirés ; `OPEN_LANE_PROBABILITY` gardée (validée au v2-collectif/06, lue ailleurs).
+- **Justification** : seul ce qui a changé sous les yeux du joueur déplace son choix ; même logique que `felt` (ticket 33) ; aucune constante ; Decisions et Composure lus une fois (`perception_error`).
+- **Alternatives** : (C) redécision avec tirage neuf, artificielle selon le diagnostic ; (B) retrait seul, gardé comme repli ; persistance sur toute la possession, plus large que la cause.
+- **Risques** : choix trop figé (passes dans des lignes fermées) ou bruit résiduel des options nouvelles.
+- **Critères d'arrêt** : au plus une redécision par passe tournée (test) ; même choix à scène figée ; changements d'avis sans baisse de la chance ≤ 20 % ; taux croissant avec la baisse et ≥ 50 % pour 0,3 et plus ; porte A dans sa bande ; K1 ; témoins buts, tirs, face-à-face. Un point manqué : arrêt et retour au propriétaire, repli (B).
+- **Niveau** : 2 (Fred), confiance moyenne ; soumis avant application (DEC-020)
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 2).
+  - 15/12/2026, validée par le propriétaire : « GO — option (A) de Fred et critères validés. »
+  - 15/12/2026, critère 5 manqué (tirs par équipe + 10,9 %) : option (A) retirée, repli (B) (DEC-056).
+
+### DEC-056 — `L156` : repli (B) après le critère manqué de l'option (A) (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L156 (phase 0, systémique)
+- **Question** : critère 5 manqué (tirs par équipe 19,86 → 22,02, + 10,9 %, bande ± 5 %) : repli (B) ou diagnostic d'abord ?
+- **Décision** : repli (B) déclaré : renoncement à la ligne fermée retiré (`lane_closed_during_turn`, `LANE_CLOSED_DROP`), la passe décidée part à la fin de la rotation, sans redécision ; mécanisme (A) retiré du code (relevés `L156-apres-100.json` et `L156-apres-sonde-100.json` gardés) ; défaut rendu (passes jouées dans une ligne fermée) mesuré et documenté ; redécision sur ce qu'il voit à reconcevoir en phase 4, en assurant d'abord la continuité des clés de jugement (options nouvelles, conduites repérées par leur rang).
+- **Justification** : le critère d'arrêt était écrit et validé avant la série ; la hausse des tirs éloigne du réel ; garder (A) à tort ferait mesurer les portes 1 à 3 sur un moteur plus instable.
+- **Alternatives** : diagnostic d'environ 1 h avant de choisir (relecture après coup d'un critère manqué).
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, validée par le propriétaire : « B ».
+
+### DEC-057 — `L156` : lecture des témoins du repli (B) et de la ligne 2 de la porte A (validée par le propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L156 (phase 0, systémique)
+- **Question** : témoins hors bande vers le bas (tirs par équipe 19,86 → 18,53, − 6,7 %, significatif ; buts 6,57 → 5,90, − 10 %, non signalé après contrôle des fausses découvertes ; face-à-face 3,80 → 3,60, non significatif) et ligne 2 de la porte A rouge (+ 5,6 % contre la référence du contrat) : arrêt, ou défaut revenu et renvoi à la porte 0 ?
+- **Contexte** : DEC-056 (repli B) ; garde K1 tenue (0 tranche hors IC, écart 0,00 point) ; pertes de balle 221,8 → 240,9 par match ; ligne 2 : `main` → `f0f731f` + 3,4 % (significatif), `f0f731f` → + `L156` + 2,1 % (non significatif après Holm). Contradiction entre la règle du projet (« le défaut d'origine qui revient alors n'est pas un échec ») et le critère écrit pour (B) (« une garde manquée l'est ») : tranchée par le propriétaire.
+- **Décision** : témoins lus comme le défaut revenu (passes jouées dans une ligne fermée après la rotation), à condition que la sonde de rotation sur (B) attribue aux passes parties après une baisse d'au moins 0,3 (sous 0,7) au moins la moitié des + 19 pertes par match, sinon diagnostic avant clôture ; dette inscrite au tableau des dettes (cause en phase 4 : redécision avec continuité des clés de jugement) ; base des témoins des tickets des phases 1 et 2 : `L156-B-apres-100.json` et non `f0f731f` ; ligne 2 renvoyée au critère 3 de la porte 0 (rejeu sur les graines 100 à 199, puis le propriétaire), relecture du critère 4 du ticket (contre le cumul de la phase 0) acceptée explicitement.
+- **Justification** : CLAUDE.md, méthode (rustine retirée, défaut revenu mesuré et documenté) ; contrat de la porte 0, critère 5 (témoins en lecture seule) ; apport propre du `L156` à la ligne 2 dans la bande.
+- **Alternatives** : arrêt sans clôture (bloque la porte 0 pour un défaut attendu et rangé) ; garder la rustine (exclu, 14/12/2026) ; seconde version de (A) (exclue, DEC-056) ; porter la ligne 2 au `L156` (lui imputerait un cumul de la phase 0).
+- **Risques** : baisse des tirs due à un autre effet que les passes tournées ; part du `L156` dans la ligne 2 sous-estimée.
+- **Critères d'arrêt** : sonde : pertes attendues sur les passes que l'ancienne règle abandonnait ≥ la moitié des + 19 pertes par match ; ligne 2 : rejeu sur les graines 100 à 199 à la porte 0.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, validée par le propriétaire : « Oui j'accepte ».
+
+### DEC-058 — `L141` : dette n° 13 (virages lents) à la porte 0, lecture du seuil et contrôle à l'écran (validée par délégation du propriétaire)
+- **Date** : 15/12/2026
+- **Ticket** : v2-realisme/L141 (porte 0, mesure seule)
+- **Question** : la condition de diagnostic de la dette n° 13 (« une cause porte la moitié des virages lents au-delà de son repère au hasard ») est-elle remplie, et comment faire le contrôle à l'écran des 5 cas tirés au `L134` alors que le moteur du candidat ne rejoue pas ces moments ?
+- **Contexte** : relevé du `L134` (« avant », 10 matchs, `main` `779bd50`) : 340 virages consécutifs à 0,5 m/s par 90 min (> 204) ; cible qui bouge 80 % (68 % au hasard), place retournée 42 % (25 %), rôle changé 37 % (20 %). Le texte de la porte 0 (DEC-054) précise DEC-032 par « au-delà de son repère au hasard ». Le `L134` laissait l'écran au propriétaire ; précédent du `L131` (échantillonnage de la position affichée).
+- **Décision** : (1) lecture par la part attribuable, (part dans les virages − part au hasard) / (1 − part au hasard) : cible qui bouge 37,5 %, place retournée 23 %, rôle changé 21 % : condition non remplie ; (2) option (A) : les 5 cas du `L134-tirage.log` rejoués sur le moteur du tirage (`779bd50`, empreintes vérifiées) et lus à l'affichage (courbe de l'écran, pas de 0,056 s, t − 3 s à t + 3 s, vitesse sur 0,25 s) ; à-coup si (i) deux changements de sens de plus de 90° en 2 s ou moins, ou (ii) un changement de sens de plus de 90° sans passer sous 1 m/s ; diagnostic en fin de phase 0 si 3 cas sur 5 ou plus, sinon dette n° 13 à la porte D.
+- **Justification** : le texte validé de la porte (rang 1) ; l'ajout « au-delà de son repère au hasard » serait vide en lecture brute ; les 5 cas sont nommés par le contrat (un nouveau tirage changerait l'échantillon après coup) ; seuils repris de la règle d'arrêt du `L131` (0,5 et 1 m/s), aucune constante produit.
+- **Alternatives** : (B) nouveau tirage sur le candidat ; (C) lecture par la trace seule ; (D) laisser l'écran au propriétaire (porte non verte sur le critère 4) : rejetées.
+- **Risques** : lecture (a) voulue par le propriétaire (la dette passerait au diagnostic) ; critère d'à-coup trop large. Les 5 horodatages restent donnés pour un regard humain.
+- **Critères d'arrêt** : un match non reproduit arrête le contrôle (pas de tirage de remplacement) ; 3 à-coups sur 5 : diagnostic.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire (délégation)
+- **Historique** :
+  - 15/12/2026, proposée par Fred (niveau 3).
+  - 15/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. »
+
+### DEC-059 — `L141` : ligne 2 de la porte A après rejeu (validée par délégation du propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L141 (porte 0, mesure seule)
+- **Question** : allers-retours en 2 s, défense replacement : + 5,6 % sur les graines 0 à 99 (rouge), + 4,5 % ± 1,7 % sur 100 à 199 (significatif, dans la bande) : critère 3 de la porte 0 vert ?
+- **Contexte** : décomposition DEC-057 (correctifs de la phase 0 + 3,4 %, `L156` + 2,1 %) ; précédent du `L121b` (DC, dette n° 5) ; rejeu `mesures/L141-rejeu-g100-199.log` (`L141-rejeu.py`).
+- **Décision** : vert, rouge non confirmé (règle commune : rouge = significatif et hors de la bande) ; garde avant le verdict : écart apparié sur 200 graines + 5,0 % [+ 3,8 ; + 6,3], borne basse sous + 5 % : tenue ; l'écart devient la dette n° 21 (référence `b0d3924`, base de surveillance `df572f6`, seuil + 5 % au plus contre `df572f6`), suivie par le `L51` (sa mesure d'entrée lit cette ligne et attribue l'écart : clignotement du suivi revenu au `L140b`, place, `L156`), relue à la porte 1 (`L142`) puis à la porte D (`L124`).
+- **Justification** : règle commune de `docs/agents/portes.md` ; rustines retirées, défaut revenu rangé là où sa cause se corrige (`L51`, phase 1).
+- **Alternatives** : (b) diagnostic en fin de phase 0 avant la porte : rejeté (double emploi avec la mesure d'entrée du `L51`, écart dans la bande).
+- **Risques** : effet réel sous-estimé (des défenseurs qui hésitent passent en phase 1 sans diagnostic propre) ; part du clignotement à diagnostiquer.
+- **Critères d'arrêt** : à la porte 1, ligne 2 au-delà de + 5 % contre `df572f6`, significative après Holm : retour au propriétaire, la phase 2 ne s'ouvre pas.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire (délégation)
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 3).
+  - 16/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. »

@@ -66,7 +66,7 @@ Contre-pressing (ticket v2-collectif/10, constantes validées par le propriétai
 (ni ballon pris par le gardien, ni coup franc de hors-jeu, ni engagement) déclenche le pressing d'équipe ci-dessus
 pour l'équipe qui a perdu, pendant `TRIGGER_S` = 5 s. Ne suivent que les joueurs à `FOLLOW_M` = 15 m ou moins du
 ballon (Teamwork, même tirage), sauf les `REST_DEFENDERS` = 2 joueurs de champ les plus reculés, qui protègent
-l'axe. Les autres se replient (`cerveau`, intensité du contexte « repli après la perte », `retreat_intensity`).
+l'axe. Les autres se replient (`cerveau`, intensité selon Work Rate, `retreat_intensity`).
 
 Presseur selon la zone (ticket v2-realisme/10a, constantes validées par le propriétaire le 18/11/2026 ; chiffres réels
 non trouvés, ordres de grandeur calés sur le bloc sans ballon de 32 x 40 m) : la zone de responsabilité d'un joueur est
@@ -134,7 +134,6 @@ from typing import TYPE_CHECKING
 from v2engine.anticipation import reaction_delay_s, receiving_point
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
-from v2engine.contextes import REPLI_APRES_LA_PERTE, contextual_rating
 from v2engine.ball_state import BallState
 from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
 from v2engine.flux import DEFENSE
@@ -166,12 +165,12 @@ _REPLACE_INTENSITY = (0.55, 0.10, 0.45, 0.65)  # Work Rate, sans ballon
 _HOLD_INTENSITY = (0.40, 0.08, 0.32, 0.48)  # Work Rate, en possession
 # Selon l'urgence (ticket v2-realisme/L108b, constantes écrites au ticket avant le code, direction validée par le
 # propriétaire le 09/12/2026) : urgence décidée par chaque joueur, course contre la menace (`retreat_urgent`, ci-dessous).
-# Hors urgence, le repli devient une course de retour (même contexte « repli après la perte », 0,55 à 0,70 ;
+# Hors urgence, le repli devient une course de retour (Work Rate, 0,55 à 0,70 ;
 # 0,625 à la note moyenne) et le replacement sans ballon un trot rapide (Work Rate, 0,37 à 0,53 ; 0,45 à la note
 # moyenne, ≈ 13,8 km/h pour un joueur moyen, sous les 14,4 km/h de la haute intensité de Bradley 2009). Repère réel :
 # course à haute intensité 1 834 à 3 138 m par match selon le poste (Bradley 2009, résumé), le moteur en faisait 1,2 à
 # 2,9 fois plus. Le plancher du marquage et de la couverture reste `_REPLACE_INTENSITY`.
-_RETURN_INTENSITY = (0.625, 0.075, 0.55, 0.70)  # contexte « repli après la perte », ballon dans la moitié adverse
+_RETURN_INTENSITY = (0.625, 0.075, 0.55, 0.70)  # repli hors urgence (Work Rate), ballon dans la moitié adverse
 _REPLACE_CALM_INTENSITY = (0.45, 0.08, 0.37, 0.53)  # Work Rate, sans ballon, hors urgence
 # Course contre la menace (ticket v2-realisme/L108b, réserve A2 refusée puis modèle et constantes validés par le
 # propriétaire le 09/12/2026 ; la ligne médiane ne déclenche plus rien). Chaque défenseur sans ballon compare le temps de
@@ -283,11 +282,12 @@ def press_intensity(player: PlayerState) -> float:
 
 
 def retreat_intensity(player: PlayerState, urgent: bool = True) -> float:
-    """Part de sa vitesse max pour se replier après la perte (ticket v2-collectif/10) : courbe du presseur, appliquée
-    depuis le ticket v2-attributs-contextes/03 au contexte « repli après la perte » (Work Rate 0,7, Teamwork 0,3)
-    au lieu de Work Rate seul. Hors urgence (`urgent` faux : il a le temps, course contre la menace `retreat_urgent`, ticket v2-realisme/L108b),
-    course de retour sur le même contexte."""
-    return _curve(contextual_rating(player, REPLI_APRES_LA_PERTE), _PRESS_INTENSITY if urgent else _RETURN_INTENSITY)
+    """Part de sa vitesse max pour se replier après la perte (ticket v2-collectif/10) : courbe du presseur, selon Work
+    Rate seul. Hors urgence (`urgent` faux : il a le temps, course contre la menace `retreat_urgent`, ticket
+    v2-realisme/L108b), course de retour, Work Rate seul aussi. Teamwork n'y est plus (ticket v2-realisme/L138b,
+    DEC-035) : il agissait déjà sur le repli par le retard de sa ligne (`bloc.line_lag_s`), deux effets « revenir plus
+    tôt » pour un même attribut ; le contexte « repli après la perte » du ticket v2-attributs-contextes/03 est retiré."""
+    return _curve(effective_rating(player, "Work Rate"), _PRESS_INTENSITY if urgent else _RETURN_INTENSITY)
 
 
 def replacement_intensity(player: PlayerState, in_possession: bool, urgent: bool = True) -> float:
@@ -490,9 +490,6 @@ class DefensiveRoles:
     trigger_until: dict[str, float] = field(default_factory=dict)  # équipe -> fin du pressing d'équipe
     follows: dict[str, bool] = field(default_factory=dict)  # partenaire -> suit le pressing d'équipe en cours
     followed: dict[str, str] = field(default_factory=dict)  # partenaire qui suit -> receveur qu'il ferme
-    following: set[str] = field(default_factory=set)  # partenaires qui suivent un receveur à ce tick (L113)
-    # passe en vol (ticket L113) : (receveur visé, point de réception au premier tick de la passe), None sinon
-    pass_anchor: tuple[str, Vec2] | None = None
     last_holder: tuple[str, str, float] | None = None  # (nom, équipe, progression) du porteur précédent
     seen_misses: set[tuple[str, float]] = field(default_factory=set)
     # compensations (ticket 09)
@@ -612,7 +609,6 @@ class DefensiveRoles:
         il le perçoit, pas là où il est ; le ballon et son porteur restent connus de tous, et le plan de l'équipe (qui
         est dangereux, qui est le receveur proche) reste sur les vraies positions. Sans mémoire : les vraies positions."""
         self.assignments = {}
-        following_before, self.following = self.following, set()  # suiveurs du tick précédent (ticket L113)
         self.exits_before, self.exits = self.exits, {}  # aucun rôle à ce tick (ballon libre) : aucune sortie gardée
         self.cover_found, self.reserved = {}, set()
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
@@ -623,18 +619,14 @@ class DefensiveRoles:
             receiver = next((p for p in players if p.name == ball.receiver), None) if ball.receiver else None
             if receiver is None or ball.last_pass_team != receiver.team:
                 self.zones_held = {}  # ballon libre : plus de zone active à garder (10f, réserve A2)
-                self.pass_anchor = None
                 return
             point = clamp_to_pitch(receiving_point(receiver, ball))  # même point que le receveur (ticket v2-realisme/15a1)
-            if self.pass_anchor is None or self.pass_anchor[0] != receiver.name:  # premier tick de cette passe
-                self.pass_anchor = (receiver.name, point)
             holder = replace(receiver, position=point, velocity=Vec2(0.0, 0.0))
             # titulaires du passeur gardés : il peut récupérer le ballon (passe coupée, rendue) ; ceux des
             # compensations sont réécrits à chaque tick par `_compensate`, qui lit `previous`
             self.holders = {k: v for k, v in previous.items() if k[1] != holder.name and k[0] != COMPENSATION}
         else:
             self.holders = {}
-            self.pass_anchor = None  # ballon contrôlé : plus de passe en vol (ticket L113)
             # effort et ligne lue valent pour la détention en cours : oubliés quand le porteur change (A1 et A2 de
             # l'expert, passage 2 ; sans cela, un presseur retrouvant plus tard ce porteur était mis au repos après un
             # effort quasi nul)
@@ -747,29 +739,15 @@ class DefensiveRoles:
         if self.trigger_until.get(team, 0.0) > now_s:  # pressing d'équipe : les partenaires proches suivent (Teamwork)
             marked = {a.mate for a in self.assignments.values()}
             defenders = [p for p in players if p.team == team]
-            # Passe en vol (ticket v2-realisme/L113, variante étroite décidée par le propriétaire) : le centre du rayon
-            # est le point de réception, qui glisse avec le ballon ; le suiveur en place garde son receveur s'il reste
-            # à FOLLOW_M du point de réception du premier tick de la passe. La marge est ce glissement, sans temps ni
-            # constante ; ballon contrôlé ou libre : FOLLOW_M strict. Sans elle, il le lâchait quand le centre glissait
-            # de quelques décimètres, puis le reprenait (L112b, L113 : 80 % des lâchers au rayon)
-            anchor = self.pass_anchor[1] if self.pass_anchor is not None and ball.holder is None else None
-            kept = {receiver: follower for follower, receiver in self.followed.items()
-                    if follower in following_before} if anchor is not None else {}
-            beyond = {p.name for p in players if p.name in kept and p.position.distance_to(holder.position) > FOLLOW_M
-                      and p.position.distance_to(anchor) <= FOLLOW_M}
             # le plus libre d'abord : le plus loin de tout défenseur
             near = sorted((p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"
                            and p.name not in marked
-                           and (p.position.distance_to(holder.position) <= FOLLOW_M or p.name in beyond)),
+                           and p.position.distance_to(holder.position) <= FOLLOW_M),
                           key=lambda p: -min(d.position.distance_to(p.position) for d in defenders))
             # chacun garde son receveur jusqu'à la fin du pressing d'équipe (sans quoi il change de cible en courant)
             near.sort(key=lambda p: p.name not in self.followed.values())
             for receiver in near:
                 followers = [p for p in free if self.follows.get(p.name)]
-                if receiver.name in beyond:  # au-delà de FOLLOW_M : seul son suiveur en place le garde
-                    followers = [p for p in followers if p.name == kept[receiver.name]]
-                    if not followers:  # son suiveur a pris un autre rôle : les autres receveurs restent à suivre
-                        continue
                 if not followers:
                     break
                 # le central qui sortirait sans couverture ne suit pas (ticket v2-realisme/10b)
@@ -782,7 +760,6 @@ class DefensiveRoles:
                     [p for p in followers if self.followed.get(p.name) not in {r.name for r in near}] or followers,
                     receiver, memory, now_s)
                 self.followed[marker.name] = receiver.name
-                self.following.add(marker.name)
                 # côté ballon, sur la ligne de passe : il ferme la solution plutôt que de couvrir son but
                 where, moving = self._seen_at(marker, receiver, memory, now_s)
                 spot = _goal_side(where, holder.position, marking_distance_m(marker))

@@ -1,0 +1,16 @@
+match 2 : FC Lorient 7-2 FC Toulouse ; empreinte identique au L134 « avant » : True
+match 5 : Olympique Lyon 1-2 Olympique Marseille ; empreinte identique au L134 « avant » : True
+match 6 : Paris FC 3-9 Paris Saint-Germain ; empreinte identique au L134 « avant » : True
+match 7 : RC Lens 2-4 RC Strasbourg Alsace ; empreinte identique au L134 « avant » : True
+
+match 2, 12:36.5, Thomas Jørgensen : changements de sens à [-0.42, 1.98] s ; vitesse minimale autour : [0.07, 0.45] m/s ; (i) aller-retour False ; (ii) sans freinage False ; à-coup : non
+
+match 5, 20:16.0, Mads Bidstrup : changements de sens à [-0.37, 2.43] s ; vitesse minimale autour : [0.51, 0.33] m/s ; (i) aller-retour False ; (ii) sans freinage False ; à-coup : non
+
+match 5, 63:26.5, Moussa Niakhaté : changements de sens à [] s ; vitesse minimale autour : [] m/s ; (i) aller-retour False ; (ii) sans freinage False ; à-coup : non
+
+match 6, 0:28.5, Achraf Hakimi : changements de sens à [-0.42] s ; vitesse minimale autour : [0.72] m/s ; (i) aller-retour False ; (ii) sans freinage False ; à-coup : non
+
+match 7, 84:52.0, Michaël Cuisance : changements de sens à [-0.54] s ; vitesse minimale autour : [0.26] m/s ; (i) aller-retour False ; (ii) sans freinage False ; à-coup : non
+
+à-coups : 0 cas sur 5 ; verdict : dette n° 13 à la porte D

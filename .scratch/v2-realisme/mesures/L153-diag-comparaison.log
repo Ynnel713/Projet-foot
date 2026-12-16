@@ -1,0 +1,60 @@
+﻿avant :
+  matchs : 100
+  buts : 644
+  tirs : 3802
+  D1 (face-à-face au tir) : 1329
+  D1 à pression nulle (part) : 0.272385252069225
+  épisodes FACE_A_FACE : 6139
+  épisode FACE_A_FACE, durée médiane (s) : 0.7
+  épisode FACE_A_FACE, part d'une seule décision (0 s) : 0.10685779442906011
+après :
+  matchs : 100
+  buts : 641
+  tirs : 3589
+  D1 (face-à-face au tir) : 430
+  D1 à pression nulle (part) : 1.0
+  épisodes FACE_A_FACE : 2182
+  épisode FACE_A_FACE, durée médiane (s) : 0.4
+  épisode FACE_A_FACE, part d'une seule décision (0 s) : 0.17186067827681026
+décomposition des tirs (cône, pression, gardien, distance) :
+  cône occupé ou > 25 m | pression > 0 | gardien FACE | 11-18 m : avant 20, après 0, écart -20
+  cône occupé ou > 25 m | pression > 0 | gardien FACE | 18-25 m : avant 12, après 0, écart -12
+  cône occupé ou > 25 m | pression > 0 | gardien FACE | < 11 m : avant 10, après 0, écart -10
+  cône occupé ou > 25 m | pression > 0 | gardien autre | 11-18 m : avant 875, après 938, écart +63
+  cône occupé ou > 25 m | pression > 0 | gardien autre | 18-25 m : avant 240, après 233, écart -7
+  cône occupé ou > 25 m | pression > 0 | gardien autre | < 11 m : avant 559, après 492, écart -67
+  cône occupé ou > 25 m | pression > 0 | gardien autre | > 25 m : avant 522, après 479, écart -43
+  cône occupé ou > 25 m | pression nulle | gardien FACE | < 11 m : avant 5, après 5, écart +0
+  cône occupé ou > 25 m | pression nulle | gardien autre | 11-18 m : avant 68, après 55, écart -13
+  cône occupé ou > 25 m | pression nulle | gardien autre | 18-25 m : avant 16, après 18, écart +2
+  cône occupé ou > 25 m | pression nulle | gardien autre | < 11 m : avant 91, après 106, écart +15
+  cône occupé ou > 25 m | pression nulle | gardien autre | > 25 m : avant 55, après 51, écart -4
+  ligne libre | pression > 0 | gardien FACE | 11-18 m : avant 465, après 4, écart -461
+  ligne libre | pression > 0 | gardien FACE | 18-25 m : avant 298, après 3, écart -295
+  ligne libre | pression > 0 | gardien FACE | < 11 m : avant 146, après 6, écart -140
+  ligne libre | pression > 0 | gardien autre | 11-18 m : avant 35, après 447, écart +412
+  ligne libre | pression > 0 | gardien autre | 18-25 m : avant 9, après 193, écart +184
+  ligne libre | pression > 0 | gardien autre | < 11 m : avant 14, après 129, écart +115
+  ligne libre | pression nulle | gardien FACE | 11-18 m : avant 156, après 177, écart +21
+  ligne libre | pression nulle | gardien FACE | 18-25 m : avant 97, après 108, écart +11
+  ligne libre | pression nulle | gardien FACE | < 11 m : avant 99, après 109, écart +10
+  ligne libre | pression nulle | gardien autre | 11-18 m : avant 2, après 13, écart +11
+  ligne libre | pression nulle | gardien autre | 18-25 m : avant 1, après 4, écart +3
+  ligne libre | pression nulle | gardien autre | < 11 m : avant 7, après 19, écart +12
+M1 :
+  baisse totale des tirs : 213
+  cellule M1 (ligne libre, <= 25 m, pression > 0, gardien FACE) : avant 909, après 13
+  part de la baisse dans la cellule M1 (seuil 70 %) : 421 %
+  ligne libre, <= 25 m, pression > 0 (tout état du gardien) : avant 967, après 782
+  part de la baisse dans cette cellule élargie : 87 %
+  reste des tirs (hors cellule élargie) : avant 2835, après 2807
+M2 (cellule M1, série avant) :
+  tirs : 909
+  écart médian xG gardien réel - gardien placé (seuil > 0) : 0.0276
+  écart moyen : 0.0693
+  part des écarts > 0 : 87 %
+  xG moyen gardien réel : 0.179
+  xG moyen gardien placé : 0.1097
+M3 (porteur pressé à 25 m ou moins dans les 2 s avant le tir) :
+  avant, D4b : 362 tirs, part 40.9 %
+  après, D1 : 430 tirs, part 45.8 %

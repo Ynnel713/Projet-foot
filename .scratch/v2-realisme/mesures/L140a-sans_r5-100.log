@@ -1,0 +1,70 @@
+variante : sans_r5
+matchs : 100
+GK :
+    décisions en jeu par match : 42.4
+    possessions par match : 30.9
+    mètres conduits par possession : 5.46
+    mètres conduits par match (équipe de 2 x famille) : 168.60 ± 9.94
+    part conduite des décisions : 31.7%
+    contournements par match : 0.03
+    crochets par match : 0.1
+    pertes en conduite ou geste par match : 1.4
+    buts encaissés dans les 15 s après une perte (total) : 38
+    dégagements par match : 0.0
+    passes en l'air, part des passes : 15.4%
+    conduites visant hors de sa surface par match : 11.42
+    conduites commencées hors de sa surface par match : 11.03
+    mètres conduits hors de sa surface par match : 31.2
+    gestes tentés hors de sa surface : 0
+DC :
+    décisions en jeu par match : 322.6
+    possessions par match : 243.3
+    mètres conduits par possession : 5.89
+    mètres conduits par match (équipe de 2 x famille) : 1432.54 ± 64.73
+    part conduite des décisions : 25.5%
+    contournements par match : 1.93
+    crochets par match : 2.23
+    pertes en conduite ou geste par match : 10.62
+    buts encaissés dans les 15 s après une perte (total) : 4
+    dégagements par match : 0.85
+    passes en l'air, part des passes : 0.6%
+    conduites visant au-delà de la ligne médiane par match : 34.04
+    mètres conduits au-delà de la ligne médiane par match : 437.6
+    gestes tentés dans son tiers par match : 0.7
+LAT :
+    décisions en jeu par match : 282.4
+    possessions par match : 195.6
+    mètres conduits par possession : 5.92
+    mètres conduits par match (équipe de 2 x famille) : 1158.37 ± 42.98
+    part conduite des décisions : 31.0%
+    contournements par match : 2.77
+    crochets par match : 2.64
+    pertes en conduite ou geste par match : 10.56
+    buts encaissés dans les 15 s après une perte (total) : 12
+    dégagements par match : 0.46
+    passes en l'air, part des passes : 1.6%
+MIL :
+    décisions en jeu par match : 672.0
+    possessions par match : 490.4
+    mètres conduits par possession : 5.26
+    mètres conduits par match (équipe de 2 x famille) : 2579.77 ± 74.65
+    part conduite des décisions : 26.5%
+    contournements par match : 4.15
+    crochets par match : 5.7
+    pertes en conduite ou geste par match : 17.35
+    buts encaissés dans les 15 s après une perte (total) : 4
+    dégagements par match : 0.42
+    passes en l'air, part des passes : 0.1%
+ATT :
+    décisions en jeu par match : 635.0
+    possessions par match : 355.8
+    mètres conduits par possession : 6.39
+    mètres conduits par match (équipe de 2 x famille) : 2274.12 ± 66.49
+    part conduite des décisions : 43.5%
+    contournements par match : 4.48
+    crochets par match : 6.0
+    pertes en conduite ou geste par match : 29.74
+    buts encaissés dans les 15 s après une perte (total) : 5
+    dégagements par match : 0.14
+    passes en l'air, part des passes : 1.9%
+durée (min) : 22.9

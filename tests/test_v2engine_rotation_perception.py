@@ -1,6 +1,7 @@
-"""Renoncer à la passe après la rotation quand l'adversaire apparaît (ticket v2-realisme/46, R1) : la chance gardée à la
-décision est celle que le porteur croyait, sur les adversaires qu'il percevait ; en se retournant, il découvre dans sa
-ligne un adversaire qu'il ne voyait pas et renonce. Une passe risquée choisie en voyant le danger part toujours."""
+"""Fin de la rotation (ticket v2-realisme/46, R1, repris au ticket v2-realisme/L156, repli (B), DEC-056) : le
+renoncement à la ligne fermée (marge de 0,3 posée pour un volume) est retiré ; la passe décidée part, que l'adversaire
+découvert dans la ligne en se retournant ait été vu ou non à la décision. Défaut rendu (passes jouées dans une ligne
+fermée), corrigé à la cause en phase 4 : redécider sur ce qu'il voit."""
 
 from __future__ import annotations
 
@@ -8,7 +9,7 @@ from dataclasses import replace
 
 import v2engine.match as match
 from v2engine.ball_state import BallState
-from v2engine.decision import LANE_CLOSED_DROP, OPEN_LANE_PROBABILITY, Action
+from v2engine.decision import Action
 from v2engine.geometry import Vec2
 from v2engine.match import _step_ball
 from tests.scenes import player
@@ -37,34 +38,35 @@ def _scene(monkeypatch, cutter_seen_at: Vec2 | None):
     memory = _Memory({} if cutter_seen_at is None else {"Coupeur": cutter_seen_at})
     ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder=holder.name)
     _step_ball(ball, 0.1, players, 0.0, memory=memory)
-    assert ball.pending is not None  # il se retourne d'abord
-    monkeypatch.setattr(match, "choose_action", lambda *args, **kwargs: Action("dribble", 1.0))  # s'il redécide
+    assert ball.pending is not None and len(ball.pending) == 3  # il se retourne d'abord ; plus de chance gardée
+    calls = []
+    monkeypatch.setattr(match, "choose_action", lambda *args, **kwargs: calls.append(1) or Action("dribble", 1.0))
     _step_ball(ball, 0.1, players, 0.3, memory=memory)
-    return ball
+    return ball, calls
 
 
-def test_hidden_cutter_discovered_after_the_turn_drops_the_pass(monkeypatch) -> None:
-    ball = _scene(monkeypatch, cutter_seen_at=Vec2(42.0, 50.0))  # cru loin de la ligne (vu il y a longtemps)
-    assert ball.holder == "P" and ball.receiver is None and ball.pending is None  # il renonce et redécide
+def test_hidden_cutter_discovered_after_the_turn_no_longer_drops_the_pass(monkeypatch) -> None:
+    ball, calls = _scene(monkeypatch, cutter_seen_at=Vec2(42.0, 50.0))  # cru loin de la ligne (vu il y a longtemps)
+    assert ball.holder is None and ball.receiver == "Derriere" and not calls  # elle part, sans redécision
 
 
 def test_cutter_seen_at_the_decision_lets_the_risky_pass_leave(monkeypatch) -> None:
-    ball = _scene(monkeypatch, cutter_seen_at=None)  # perçu à sa vraie place : risque connu
-    assert ball.holder is None and ball.receiver == "Derriere"  # elle part, comme avant le ticket
+    ball, calls = _scene(monkeypatch, cutter_seen_at=None)  # perçu à sa vraie place : risque connu
+    assert ball.holder is None and ball.receiver == "Derriere" and not calls  # elle part, comme avant le ticket
 
 
-def test_believed_chance_is_kept_at_the_decision(monkeypatch) -> None:
-    """La chance gardée pendant la rotation est celle qu'il croyait : haute si l'adversaire est cru loin, basse s'il
-    est perçu dans la ligne."""
+def test_no_chance_is_kept_for_the_end_of_the_turn(monkeypatch) -> None:
+    """Remplace le test de la chance crue gardée à la décision (ticket 46) : le geste en attente ne porte plus que le
+    porteur, l'action et son échéance, que l'adversaire soit cru loin ou perçu dans la ligne."""
     holder = replace(player("P", x=50.0, y=34.0), facing=Vec2(1.0, 0.0))
     behind, cutter = player("Derriere", x=35.0, y=34.0), player("Coupeur", "away", x=42.0, y=34.0)
     players = [holder, behind, cutter]
     monkeypatch.setattr(match, "dribble_lost", lambda *args, **kwargs: False)
     monkeypatch.setattr(match, "should_attempt_tackle", lambda *args, **kwargs: False)
     monkeypatch.setattr(match, "choose_action", lambda *args, **kwargs: Action("pass", 1.0, behind, rotation_s=0.25))
-    far = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder=holder.name)
-    _step_ball(far, 0.1, players, 0.0, memory=_Memory({"Coupeur": Vec2(42.0, 50.0)}))
-    near = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder=holder.name)
-    _step_ball(near, 0.1, players, 0.0, memory=_Memory({}))
-    # écart à la mesure de la ligne qui se ferme, pas de valeurs absolues (réserve A3 du ticket 46)
-    assert near.pending[3] < OPEN_LANE_PROBABILITY and far.pending[3] - near.pending[3] >= LANE_CLOSED_DROP
+    for places in ({"Coupeur": Vec2(42.0, 50.0)}, {}):
+        ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder=holder.name)
+        _step_ball(ball, 0.1, players, 0.0, memory=_Memory(places))
+        assert ball.pending[0] == "P" and ball.pending[1].target.name == "Derriere" and ball.pending[2] == 0.25
+        assert len(ball.pending) == 3
+

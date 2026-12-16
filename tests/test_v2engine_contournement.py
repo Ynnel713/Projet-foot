@@ -77,7 +77,7 @@ def test_beaten_defender_is_unsettled_and_the_take_on_is_traced() -> None:
         ball = BallState(position=Vec2(50.3, 34.0), velocity=Vec2(0.0, 0.0), holder="Porteur")
         ball.log = EventLog([])
         point = take_on_point(holder, defender, 1)
-        won = _take_on(ball, holder, "Défenseur", point, [holder, defender], 10.0)
+        won, _ = _take_on(ball, holder, "Défenseur", point, [holder, defender], 10.0)
         event = ball.log.events[-1]
         assert event.kind == CONTOURNEMENT and event.other == "Défenseur"
         assert event.detail == ("réussi" if won else "raté")
@@ -167,3 +167,19 @@ def test_beaten_defender_recovers_by_physics_launched_later_agile_sooner_never_f
     assert launched > standing  # lancé, il met plus longtemps à revenir
     assert agile < clumsy  # Agility par la physique seule (freinage, virage, rotation)
     assert lean < -0.1  # arrêté, il s'est décalé du côté où il a mordu (jamais gelé)
+
+
+def test_one_draw_decides_the_winner_and_whether_the_defender_masters_the_ball() -> None:
+    # ticket v2-realisme/L151 (DEC-049) : même gagnant qu'avec le seul tirage du duel ; raté : maîtrisé avec la part q
+    from v2engine.duel import clean_tackle_share, gesture_outcome
+    from v2engine.flux import DUEL
+    for p in (0.2, 0.5, 0.8):
+        DUEL.seed(7)
+        draws = [DUEL.random() for _ in range(20000)]
+        DUEL.seed(7)
+        outcomes = [gesture_outcome(p) for _ in range(20000)]
+        assert [won for won, _ in outcomes] == [u < p for u in draws]
+        assert not any(clean for won, clean in outcomes if won)
+        failed = [clean for won, clean in outcomes if not won]
+        q = 1.0 - p
+        assert abs(sum(failed) / len(failed) - clean_tackle_share(q)) < 0.02  # q au carré parmi les pertes, soit q
