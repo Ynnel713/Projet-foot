@@ -1,0 +1,6 @@
+retournements (par joueur et par minute) : 6.264 -> 8.775 ; écart +2.511 [+2.257 ; +2.764] ; p = 1.04e-83
+avec changement de sens de la place (par joueur et par minute) : 5.522 -> 7.689 ; écart +2.167 [+1.929 ; +2.404] ; p = 1.58e-71
+sans (par joueur et par minute) : 0.742 -> 1.086 ; écart +0.344 [+0.297 ; +0.391] ; p = 8.18e-47
+part des retournements ajoutés sans changement de sens de la place : 13.7% (seuil du contrat 50 % : défaut de comportement)
+  avant : part sans changement de sens de la place 11.8%
+  après : part sans changement de sens de la place 12.4%
