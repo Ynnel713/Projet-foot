@@ -323,20 +323,25 @@ def turn_toward(facing: Vec2, desired: Vec2, max_angle_rad: float) -> Vec2:
 
 
 def desired_facing(position: Vec2, velocity: Vec2, look_at: Vec2 | None, turning: bool = False,
-                   facing_run: bool | None = None) -> Vec2:
+                   facing_run: bool | None = None, posture: Vec2 | None = None) -> Vec2:
     """Direction où le joueur veut tourner le corps (ticket 07a) : sens de course en course rapide, le ballon sinon ;
     sans ballon à regarder (`look_at` absent ou sur lui), le sens de course, ou aucune. `turning` : il se retourne vers
     son geste (ticket v2-realisme/07e, réserve A2 de l'expert), `look_at` prime même en course rapide. `facing_run` :
-    choix déjà fait par `faces_run` (ticket 07b) ; absent, le seuil de course rapide seul."""
+    choix déjà fait par `faces_run` (ticket 07b) ; absent, le seuil de course rapide seul. `posture` : direction du
+    corps du défenseur de trois-quarts (`posture.defender_facing`, ticket v2-realisme/L53b), à la place du ballon hors
+    course rapide."""
     run = velocity.length() >= FACING_RUN_SPEED_MPS if facing_run is None else facing_run
     if look_at is None or (run and not turning):
         return velocity
+    if posture is not None and not turning:
+        return posture
     to_ball = look_at - position
     return to_ball if to_ball.length() >= 1e-9 else velocity
 
 
 def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_factor: float = 1.0,
-         target_velocity: Vec2 = Vec2(0.0, 0.0), look_at: Vec2 | None = None, turning: bool = False) -> PlayerState:
+         target_velocity: Vec2 = Vec2(0.0, 0.0), look_at: Vec2 | None = None, turning: bool = False,
+         posture: Vec2 | None = None) -> PlayerState:
     """Avance `state` de `dt` secondes, en dirigeant le joueur vers `target` (sa position de
     formation ou le ballon, voir `match.py`) -- vitesse plafonnée par Pace et la fatigue
     (Stamina), montée en vitesse exponentielle pilotée par Acceleration, freinage borné et loi
@@ -347,7 +352,8 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
     rapprochement, sans quoi il resterait à sa distance de freinage derrière un porteur en conduite. `look_at` : le
     ballon, que son corps regarde hors course rapide (cap, ticket v2-realisme/07a). Vitesse max réduite de côté et à
     reculons selon l'angle entre le cap et la direction voulue (ticket v2-realisme/07b) ; il se retourne pour courir
-    vers une cible lointaine (`faces_run`)."""
+    vers une cible lointaine (`faces_run`). `posture` : cap du défenseur de trois-quarts (ticket v2-realisme/L53b),
+    lu par le seul choix du cap ; `faces_run` garde `look_at`."""
     # fatigue : réserve d'énergie (ticket 12e) ; `minute` n'est plus lue ici (gardée pour les appelants)
     # réserve rapide (12f) : plafond de sprint, appliqué avant la part d'intensité `speed_factor`
     effective_max_speed = reachable_speed_mps(state) * speed_factor
@@ -414,7 +420,8 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
                                                       0.5 * (speed + new_speed), dt, new_speed - speed),
                                   sprint_energy=spend_sprint_energy(state.condition.sprint_energy, state.stamina,
                                                                     0.5 * (speed + new_speed), dt)),
-        facing=turn_toward(state.facing, desired_facing(new_position, run_direction, look_at, turning, facing_run),
+        facing=turn_toward(state.facing, desired_facing(new_position, run_direction, look_at, turning, facing_run,
+                                                        posture),
                             turn_rate_rad_s(agility) * dt),
         facing_run=facing_run,
         height_m=state.height_m,  # taille de la fiche (ticket v2-hauteur-ballon/03a)

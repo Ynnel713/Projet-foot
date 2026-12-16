@@ -45,6 +45,7 @@ from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, max_speed_mps, 
 from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, designate_chasers,
                               nearest_field_player, think)
 from v2engine.perception_memory import MemoryReading, PerceptionMemory
+from v2engine.posture import defender_facing
 from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
 from v2engine.decision import (DECISION_INTERVAL_S, choose_action, dribble_lost, dribble_speed_factor, header_gesture,
@@ -2004,6 +2005,7 @@ def _step_player(
     transition: TransitionPlay | None = None,
     played_minute: float | None = None,
     scanning: bool = False,
+    memory: PerceptionMemory | None = None,
 ) -> PlayerState:
     """Un tick d'un joueur : son cerveau (`cerveau.think` : perception, interprétation, décision) donne son
     intention, puis l'exécution le déplace vers la cible, à l'intensité voulue (ADR 0001). `runs` : espaces visés
@@ -2028,6 +2030,7 @@ def _step_player(
     # Cap (tickets v2-realisme/07a et 07c) : il regarde le ballon ; receveur visé d'une passe en vol, il s'ouvre vers le
     # but adverse en gardant le ballon devant lui (`reception.open_facing`), le temps que sa rotation le permet.
     look_at = ball.position
+    posture = None
     turning = ball.pending is not None and ball.pending[0] == player.name
     if turning:  # il se retourne vers son geste (ticket 07e)
         action = ball.pending[1]  # vers la position actuelle du receveur (A4 de l'expert)
@@ -2039,6 +2042,8 @@ def _step_player(
         look_at = None
     elif ball.receiver == player.name and ball.holder is None:
         look_at = player.position + open_facing(player.position, ball.position, player.team, player.facing) * 50.0
+    else:  # défenseur de la dernière ligne de trois-quarts, ballon et attaquant surveillé (ticket v2-realisme/L53b)
+        posture = defender_facing(player, intention, ball, players or [], memory, minute * 60.0)
     # évitement des coéquipiers (ticket v2-realisme/11f) : cible infléchie ou intensité réduite, côté tenu 0,2 s ; le
     # receveur visé, le gardien qui va au ballon et le désigné sur ballon libre ont la priorité, comme le porteur
     # (réserve A1). Le gardien garde toujours le rôle « gardien » (`cerveau._keeper`) : sa sortie ou sa prise de balle se
@@ -2062,7 +2067,7 @@ def _step_player(
     avoid = avoid_teammates(player, intention.target, intention.intensity, players or [], ball.holder, minute * 60.0,
                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
-                 avoid.target_velocity, look_at=look_at, turning=turning)
+                 avoid.target_velocity, look_at=look_at, turning=turning, posture=posture)
     # `step` rend un nouvel état : ses deux champs d'évitement sont posés en place, sans `dataclasses.replace` (copie
     # complète des champs, ticket acceleration-v2/01a) ; copie gardée si un appelant lui substitue une fonction qui rend
     # l'état reçu
@@ -2250,7 +2255,8 @@ def simulate_match(
         ball.chasers = designate_chasers(ball, players)  # chasseur du ballon libre, stable (ticket v2-realisme/11l)
         played = played_minute(minute, trace.second_half_start_minute, half_tick * tick_seconds / 60.0)
         players = [_step_player(p, ball, tick_seconds, minute, players, runs, intentions, situations, bloc, defense,
-                                transition, played_minute=played, scanning=p.name in scanning) for p in players]
+                                transition, played_minute=played, scanning=p.name in scanning, memory=memory)
+                   for p in players]
         for loser in _resolve_player_collisions(players):  # contact perdu : Balance (ticket v2-realisme/12c)
             _unsettle(loser, ball, i * tick_seconds)
         _shoulder_duels(players, ball, i * tick_seconds, trace.fouls)  # duel d'épaule à la course (11c)
