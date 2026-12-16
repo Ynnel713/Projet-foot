@@ -43,3 +43,5 @@ Confiance : élevée. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à
 ### Visionnage du propriétaire (09/12/2026)
 
 Volet géométrie collective ajouté (proposition « L106 » du document d'analyse) : la validation reprend les mesures du `L98` (distance à sa place du bloc, joueurs figés, délai et dispersion de la bascule, suivi latéral du bloc), en plus des comportements défensifs individuels.
+
+Relevé du `L53a` (16/12/2026, DEC-064) : au départ des passes adverses en profondeur, 27,0 % des défenseurs qui laissent un attaquant en jeu sous la ligne le font en le marquant (397 cas sur 40 matchs, `mesures/L53a-diag-40.log`) ; à lire avec le marquage de la phase 2.

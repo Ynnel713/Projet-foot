@@ -1202,3 +1202,21 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 16/12/2026, Fred : E1 + A proposé, puis A abandonné après M2, puis ancre par la forme proposée sous réserve de M3 ; M3 échouée, renvoi au bilan du bloc annoncé avant la mesure.
   - 16/12/2026, validée par le propriétaire : « A », réponse à la question qui se terminait par « Je clos le L51c sans correction (option a) ? » : option (a), clore sans correction (rien à voir avec la variante A de M1, abandonnée).
+
+### DEC-064 — `L53` : contrat du diagnostic `L53a` et découpage du lot (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53a (phase 1, lot L53, diagnostic, mesure seule)
+- **Question** : quel contrat de mesure pour le diagnostic qui ouvre le lot `L53` (anciens `08g`, posture de trois-quarts, et `09k`, montée de ligne au signal), et quel découpage, sans seconde couche ni rustine ?
+- **Contexte** : tout non-porteur regarde le ballon (`match.py`, choix du cap) ; la hauteur de ligne a déjà un terme de pression (porteur pressé sous `PRESSED_M`, libre au-delà de `FREE_M`, ± `PRESSURE_STEP_M`), figé pendant le vol d'une passe adverse (`L51b`) ; plafond de l'attaquant le plus avancé perçu ; angle mort dans le dos 28,3 % (DEC-063).
+- **Décision** : `L53a` mesure seule, 40 matchs, moteur `134ad37` ; Q1 posture au départ des passes adverses en profondeur, (a) attaquant hors du cône, (b) cap de trois-quarts qui mettrait ballon et attaquant dans le cône, (c) attaquant non perçu ; `L53b` si (b) au moins 20 % de (a). Q2 montées de ligne par terme et par contexte du porteur ; `L53c` si montées « suicidaires » au moins 20 %, ou au moins 50 % des situations de signal sans montée dans le retard `line_lag_s`. Q3 vol de la passe et défenseurs qui couvrent l'attaquant, par cause ; plus de 50 % dus au marquage : phase 2. Q4 origine de `PRESSED_M`, `FREE_M`, `PRESSURE_STEP_M`, `TRAP_DEPTH_M`. Découpage : `L53b` (posture) avant `L53c` (montée au signal), systémiques, porte 1 ; le `L53c` enrichit le terme de pression existant, sans terme à côté.
+- **Justification** : méthode de `CLAUDE.md` ; la montée lit des signaux perçus (`08e`) : la posture, qui change la perception, passe avant.
+- **Alternatives** : (B) posture sans diagnostic (rejetée : sa cause touche la perception, systémique) ; montée avant posture (rejetée : base de la montée déplacée ensuite).
+- **Risques** : posture de faible poids (la barre de Q1 l'écarte) ; ordre inutile (une série de référence de plus) ; ligne trop clairvoyante après la posture (critère du `L53b` : face-à-face et retournements suivis).
+- **Critères d'arrêt** : causes retenues sous 50 % des cas ; correctif qui demanderait une amplitude, une durée ou une distance sans grandeur tirée d'un attribut.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, Fred : option A (diagnostic unique) avec l'ordre de l'option C (posture d'abord).
+  - 16/12/2026, validée par le propriétaire : « Oui, je valide le contrat ».
+  - 16/12/2026, Claude, avant la série : cône de ± 100° : la condition (b) de Q1 est vraie par construction (deux directions sont à 180° au plus) ; le rapport lit en plus la fréquence de (a) et (c).
+  - 16/12/2026, après la série : condition 2 de Q2 remplie à la lettre (83,2 % et 71,0 % des signaux sans montée), mais la ligne est déjà au plafond ou à la pression maximale dans environ 80 % de ces cas (vrais signaux manqués : 16,3 % et 10,4 %). Fred (niveau 3) : pas de `L53c` pour les signaux ; mesure complémentaire M1 (montée ou descente pendant le vol, par terme) et M2 (défenseur qui traîne : retard dans ce que `line_lag_s` explique, place sous la ligne par forme ou écart propre) ; `L53c` limité à « plus de montée après le départ du ballon » si les montées font au moins 20 % du mouvement de la ligne en vol ; sinon `09k` clos comme couvert. Réserve de Claude : le critère d'arrêt « causes sous 50 % » invoqué par Fred ne s'applique pas (causes trouvées au-delà de 90 %) ; la raison retenue est que ces causes sont des limites validées, pas des défauts. **Dérogation au contrat validée par le propriétaire le 16/12/2026 : « Oui, je suis Fred »**.

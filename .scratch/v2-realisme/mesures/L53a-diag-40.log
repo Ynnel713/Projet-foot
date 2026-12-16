@@ -1,0 +1,53 @@
+﻿0 AJ Auxerre 2-0 AS Monaco ce1ed4cb51e30bc4e9f51072c29bea13b60f62f4a5824591c2bb92c5fa32a6f2
+1 Angers SCO 4-1 ESTAC Troyes ff47f2ca4f2dbd04132a62e2e8efe5f74eb71bd15be5a96829183ba3feec4dde
+2 FC Lorient 0-2 FC Toulouse 4a9db1603eb26e9a3ac95d8e933f850ebcc7d5507bfc41aff14023815419e72e
+matchs : 40 ; écarts de décomposition : 0 ; buts 5.95, tirs 36.48, hors-jeu sifflés 4.17 par match
+retournements de la dernière ligne : 8.415 par joueur et par minute
+Q1, posture (départ des passes adverses en profondeur, défenseurs de la dernière ligne) :
+    attaquant dans le dos : 2883 cas ; (a) hors du cône 1597 (55.4%) ; (b) parmi (a) 1597 (100.0%) ; (c) non perçu 524 (18.2%)
+    attaquant devant : 3996 cas ; (a) hors du cône 770 (19.3%) ; (b) parmi (a) 770 (100.0%) ; (c) non perçu 196 (4.9%)
+    attaquant tous : 6879 cas ; (a) hors du cône 2367 (34.4%) ; (b) parmi (a) 2367 (100.0%) ; (c) non perçu 720 (10.5%)
+    IC 95 % de (a), attaquant dans le dos : [52.5% ; 58.0%]
+Q2, montées d'au moins 1.0 m avec porteur adverse : 36863 (20.00 par minute d'équipe face à un porteur)
+    passe en retrait reçue : 11111 (30.1% des montées ; temps 30.9% ; 19.52 par minute de ce contexte) ; termes {'plafond': 6602, 'pression': 4084, 'ballon': 60, "plafond : s'applique ou cesse": 365}
+    dos au but : 2800 (7.6% des montées ; temps 2.4% ; 64.35 par minute de ce contexte) ; termes {'pression': 1331, 'plafond': 766, 'ballon': 583, "plafond : s'applique ou cesse": 120}
+    pressé : 9963 (27.0% des montées ; temps 49.8% ; 10.86 par minute de ce contexte) ; termes {'pression': 3348, 'plafond': 4960, "plafond : s'applique ou cesse": 631, 'ballon': 1024}
+    libre face au jeu avec appel : 14 (0.0% des montées ; temps 0.3% ; 2.62 par minute de ce contexte) ; termes {'plafond': 13, 'ballon': 1}
+    libre face au jeu sans appel : 158 (0.4% des montées ; temps 0.8% ; 10.26 par minute de ce contexte) ; termes {'plafond': 119, "plafond : s'applique ou cesse": 12, 'ballon': 20, 'pression': 7}
+    autre : 12817 (34.8% des montées ; temps 15.9% ; 43.83 par minute de ce contexte) ; termes {'pression': 9943, 'plafond': 2090, 'ballon': 330, "plafond : s'applique ou cesse": 454}
+    situations de signal (montée d'au moins 1 m dans le plus grand retard de ligne) :
+      réception d'une passe en retrait : 17110, sans montée 14238 (83.2%)
+          sans montée, plafond appliqué, pression sous le maximum : 8760 (61.5%)
+          sans montée, plafond libre, pression sous le maximum : 2797 (19.6%)
+          sans montée, plafond appliqué, pression déjà au maximum : 1900 (13.3%)
+          sans montée, plafond libre, pression déjà au maximum : 781 (5.5%)
+      porteur qui passe dos au but : 7277, sans montée 5169 (71.0%)
+          sans montée, plafond appliqué, pression déjà au maximum : 1965 (38.0%)
+          sans montée, plafond libre, pression déjà au maximum : 1698 (32.8%)
+          sans montée, plafond libre, pression sous le maximum : 757 (14.6%)
+          sans montée, plafond appliqué, pression sous le maximum : 749 (14.5%)
+Q3, vol des passes adverses (1463 s par match) : variation absolue de la hauteur 2.52 m/s ; par terme (m/s) : ballon 1.19, pression 0.00, plafond 1.26, plafond : s'applique ou cesse 0.11
+    passes en profondeur : 1802 (45.0 par match) ; défenseurs qui couvrent l'attaquant : 1470 (0.82 par passe)
+        place à la ligne, défenseur derrière (retard) : 526 (35.8%)
+        autre : replacement : 482 (32.8%)
+        marquage : 397 (27.0%)
+        autre : couverture : 37 (2.5%)
+        autre : zone de surface : 12 (0.8%)
+        autre : presseur : 8 (0.5%)
+        autre : compensation : 7 (0.5%)
+        autre : garde derrière le ballon : 1 (0.1%)
+    passes toutes : 50003 (1250.1 par match) ; défenseurs qui couvrent l'attaquant : 27610 (0.55 par passe)
+        place à la ligne, défenseur derrière (retard) : 8628 (31.2%)
+        marquage : 7650 (27.7%)
+        autre : replacement : 5605 (20.3%)
+        autre : couverture : 3060 (11.1%)
+        autre : presseur : 1335 (4.8%)
+        autre : zone de surface : 1024 (3.7%)
+        autre : compensation : 230 (0.8%)
+        autre : lecture de passe : 22 (0.1%)
+        autre : tenir sa place : 20 (0.1%)
+        autre : garde derrière le ballon : 20 (0.1%)
+        couverture de la profondeur : 10 (0.0%)
+        autre : repli : 6 (0.0%)
+    écart sous la ligne (passes en profondeur) : médiane 4.2 m, quartile haut 6.0 m
+durée : 6.3 min

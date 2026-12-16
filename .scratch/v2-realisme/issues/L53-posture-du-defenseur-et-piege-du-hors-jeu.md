@@ -36,4 +36,6 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
 ## Comments
+- 16/12/2026, Claude : lot ouvert (branche `claude/v2-realisme-L53`, depuis `134ad37`) ; diagnostic `L53a` créé en tête (`L53a-diagnostic-posture-et-montee-de-ligne.md`, contrat DEC-064, validé par le propriétaire : « Oui, je valide le contrat ») ; correctifs `L53b` (posture) puis `L53c` (montée au signal) créés selon ses mesures.
+- 16/12/2026, Claude : diagnostic `L53a` fait (implémenté, en attente de clôture) : `L53b` (posture de trois-quarts) et `L53c` (pas de montée de la ligne pendant le vol d'une passe adverse, `09k` réduit) créés ; signaux de montée de l'ancien `09k` non repris (limites validées ; décision du propriétaire du 16/12/2026 : « Oui, je suis Fred ») ; marquage qui laisse l'attaquant en jeu (27 % des cas) relevé pour la phase 2.
 
