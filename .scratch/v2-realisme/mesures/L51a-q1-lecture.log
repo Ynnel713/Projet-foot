@@ -1,0 +1,32 @@
+Q1, échelle 0,5 s : changements de sens de la place (D + C) 16.47 -> 16.59 par minute de rôle ; écart +0.120 [-0.145 ; +0.378] (+0.7%) ; n = 40
+   cerveau                  -0.163 [-0.284 ; -0.033] ; part de l'écart -136%
+   ligne (hauteur)          +0.124 [-0.016 ; +0.269] ; part de l'écart +103%
+   retard de ligne          +0.116 [-0.077 ; +0.295] ; part de l'écart +97%
+   ballon                   +0.038 [-0.004 ; +0.078] ; part de l'écart +32%
+   erreur de Positioning    +0.001 [-0.006 ; +0.008] ; part de l'écart +1%
+   situation                +0.001 [-0.001 ; +0.004] ; part de l'écart +1%
+   ligne de passe           +0.001 [-0.022 ; +0.026] ; part de l'écart +1%
+   couverture et pointe     +0.001 [-0.009 ; +0.010] ; part de l'écart +1%
+   construction             -0.000 [-0.000 ; +0.000] ; part de l'écart -0%
+   largeur tenue            -0.000 [-0.000 ; +0.000] ; part de l'écart -0%
+   causes retenues : 0% de l'écart (critère d'arrêt : moins de 50 % -> retour au propriétaire)
+Q1, échelle 0,1 s : changements de sens de la place (D + C) 23.86 -> 24.22 par minute de rôle ; écart +0.353 [-0.119 ; +0.841] (+1.5%) ; n = 40
+   retard de ligne          +0.249 [-0.120 ; +0.612] ; part de l'écart +71%
+   ligne (hauteur)          +0.158 [+0.017 ; +0.306] ; part de l'écart +45%  <- cause (>= 25 %, IC hors 0)
+   cerveau                  -0.133 [-0.239 ; -0.022] ; part de l'écart -38%
+   ballon                   +0.093 [+0.003 ; +0.180] ; part de l'écart +26%  <- cause (>= 25 %, IC hors 0)
+   couverture et pointe     -0.010 [-0.029 ; +0.011] ; part de l'écart -3%
+   ligne de passe           -0.005 [-0.032 ; +0.022] ; part de l'écart -2%
+   situation                -0.001 [-0.002 ; +0.001] ; part de l'écart -0%
+   erreur de Positioning    +0.001 [-0.008 ; +0.010] ; part de l'écart +0%
+   construction             +0.000 [-0.000 ; +0.000] ; part de l'écart +0%
+   causes retenues : 71% de l'écart (critère d'arrêt : moins de 50 % -> retour au propriétaire)
+
+Q3 (DC, population C, df572f6) : sauts de la cible à 0,1 s (>= 0,6 m en un pas), par minute de rôle
+   minutes de rôle DC par match : 169 ; sauts : 53.44 par minute de rôle
+   0,6-1 m      29.667 par minute (55.5%)
+   1-2 m        10.081 par minute (18.9%)
+   2-4 m        6.239 par minute (11.7%)
+   4 m et plus  7.451 par minute (13.9%)
+   terme de plus grande contribution, tous sauts : ligne (hauteur) 45% ; retard de ligne 34% ; ballon 16% ; cerveau 4% ; ligne de passe 1% ; couverture et pointe 1% ; erreur de Positioning 0% ; situation 0%
+   sauts de plus de 2 m : 13.691 par minute (25.6%) ; terme : retard de ligne 57% ; ligne (hauteur) 27% ; cerveau 7% ; couverture et pointe 4% ; ligne de passe 3% ; ballon 2% ; erreur de Positioning 0% ; situation 0%

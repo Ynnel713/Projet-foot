@@ -1138,3 +1138,19 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 16/12/2026, proposée par Fred (niveau 3).
   - 16/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. »
+
+### DEC-060 — `L51` : contrat du diagnostic `L51a` et découpage du lot (validée par délégation du propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L51a (phase 1, diagnostic, mesure seule)
+- **Question** : quel contrat de mesure pour le diagnostic qui ouvre le lot `L51` (anciens `10b3` et `10c2`, dettes n° 3 et 21), et quel découpage du lot ?
+- **Contexte** : propositions d'origine du `10b3` (lisser la place) et du `10c2` (hystérésis, `DEPTH_DROP_M` rechiffré) devenues des rustines interdites ; terme de pression de la hauteur de ligne et couvreur de la profondeur présents seulement s'il existe un porteur adverse (`bloc.py`, `Bloc.update`) ; retournements de la dernière ligne + 40 % entre la porte A et `b0d3924`, non attribués.
+- **Décision** : `L51a` mesure seule. Q1 : `L135-termes-de-la-place.py`, 40 matchs, `b0d3924` contre `df572f6`, cause = au moins 25 % de l'écart et IC hors de 0 ; Q2 : bissection de `sonde_hauteur_ligne` (20 matchs), commit retenu si saut d'au moins 1,0 par joueur et par minute, contrôle de l'effet de seuil (plus de 50 % des retournements ajoutés sans changement de sens de la place : défaut de la sonde, garde reformulée sur décision du propriétaire) ; Q3 : sauts de place des DC à 0,1 s par terme ; Q4 : épisodes du couvreur de la profondeur (20 matchs), cause « couverture liée au porteur » si au moins 50 %. Gardes : retournements 8,88 au plus + 5 %, ligne 2 + 5 % au plus (Holm), témoins ± 5 %. Arrêt si les causes retenues expliquent moins de 50 % de l'écart, ou si une cause ne se corrige qu'avec une marge sans attribut. Découpage : `L51b` (référence pendant la passe), `L51c` (plafond de l'attaquant le plus avancé), `L51d` (si Q2 désigne un commit), créés seulement si leur cause porte au moins 20 % du total ; systémiques, porte 1.
+- **Justification** : méthode de `CLAUDE.md` (diagnostic avant correctif systémique, aucune rustine) ; une cause probable commune (pression et couverture disparaissent sans porteur, pendant la passe).
+- **Alternatives** : correctifs d'origine des `10b3` et `10c2` (rustines) : rejetés.
+- **Risques** : cause commune à la passe démentie (le `L51b` ne ferait pas baisser la ligne 2 : son critère d'arrêt le montre) ; effet de seuil de la sonde pris pour un défaut, ou l'inverse (la garde de la porte 1 le rattrape).
+- **Critères d'arrêt** : ceux du contrat.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire (délégation)
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 3).
+  - 16/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. » ; le propriétaire a demandé le 16/12/2026 : « Arrête toi après ce ticket ».
