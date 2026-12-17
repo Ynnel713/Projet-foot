@@ -1927,3 +1927,18 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : (1) « A : forme continue (Recommandé) » ; (2) « Oui, partout (Recommandé) » (réponses aux deux questions du lot).
 - **Historique** :
   - 17/12/2026, décision du propriétaire au lot `AUTHORED-RULES` ; appliquée (`docs/AUTHORED_RULES.md`, `docs/REGISTRE_CONSTANTES.md`, `docs/agents/validation-tickets.md`, fiches de l'expert et du contrôle qualité).
+
+### DEC-114 — PER-01 : hauteur de la dernière ligne transmise à la voix (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/PER-01` (mesure seule, aucun code moteur)
+- **Question** : le défenseur de la dernière ligne connaît-il la hauteur de sa ligne (la ligne de hors-jeu qu'il tient) comme une consigne d'équipe communiquée, ou seulement par la position perçue de ses partenaires ?
+- **Contexte** : `bloc.py:614-642` calcule une hauteur par équipe (ballon ; pression sur le porteur en positions réelles, l. 618 ; plafond par l'attaquant que perçoit le défenseur le plus bas, l. 629-632 ; gain de vitesse sur les vitesses atteignables réelles, l. 636-637) ; `_line_for` (l. 736-753) la donne à chacun avec le retard de Teamwork (`line_lag_s`, 0 à 1,5 s), sans condition de vue. DEC-063 : la perception à un seul regard produit les bonds de la ligne.
+- **Décision** : option A : consigne d'équipe transmise à la voix par le défenseur le plus bas, reçue avec le retard de Teamwork, seule lecture ; classée « perçu avec délai, canal voix, Teamwork » dans `docs/PERCEPTION.md` et l'audit (`.scratch/v2-realisme/mesures/per-01-audit.md`) ; lectures omniscientes résiduelles et émetteur sans attribut inscrits en dette D-24 (DEC-108), sans correctif. Aucun changement du moteur.
+- **Justification** : sur un terrain, la ligne monte sur ordre et les voisins d'une ligne à plat sont dans la vision latérale ; le regard seul (scans de 0,1 à 0,6 par seconde) laisserait une ligne périmée jusqu'à 10 s et multiplierait les sauts (D-10, dette n° 21 de `portes.md`) ; « suivre la ligne qui bouge » appartient à Teamwork (`docs/CARTE_ATTRIBUTS_V2.md`, `L114`, `L138`) : y ajouter Vision ferait traîner deux fois le même joueur.
+- **Alternatives** : B, regard seul (sauts, double comptage, contradiction avec la carte) ; C, mixte (seconde couche sur la hauteur du défenseur, sans défaut mesuré) ; Leadership comme émetteur (hors de son rayon).
+- **Risques** : lignes trop disciplinées côté opposé, moins de hors-jeu ratés que dans la réalité ; relu au visionnage et à la porte 1.
+- **Critères d'arrêt** : retour au propriétaire avec l'option C si le visionnage montre des défenseurs alignés au mètre près alors que leur voisin est hors de leur champ depuis plus de 2 s ; tout changement futur du canal garde les sauts de ligne sans ballon dans 14,6 par minute ± 5 % (graines 0 à 99).
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A, confiance moyenne).
+- **Statut** : validée par le propriétaire le 17/12/2026 : « À la voix, comme Fred ».
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au lot `PER-01` ; inscrite dans `docs/PERCEPTION.md` (section 4) et l'audit ; aucun code.
