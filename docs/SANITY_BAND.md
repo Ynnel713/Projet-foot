@@ -21,3 +21,11 @@ Il est nommé en dette au tableau des dettes et rappelé au prochain CAL-01.
 Cible de calibration retenue le 17/12/2026 : 5,7 buts (main, 100 matchs, post-L43b) → 2,7. Le 6,44 de L143 est écarté comme artefact.
 
 Il ne bloque ni L142, ni L54, ni L106, ni L144, ni L124 (décision du propriétaire du 17/12/2026, DEC-088).
+
+Baseline staging 17/12/2026, 20 matchs, graines 1–20 (référence de CAL-01, `docs/CAL_01_PROTOCOLE.md`, DEC-090 ; PC, `claude/v2-realisme-staging` 928393f, `.scratch/v2-realisme/mesures/staging-staging-20.json` ; moyenne des 20 matchs de la liste `par match`, tirs cadrés agrégés : 36,5 %) :
+
+| Buts | Tirs / équipe | Tirs cadrés | Passes (2 équipes) | Passes réussies | Centres / équipe | Corners | Fautes | Hors-jeu | Tacles |
+|------|---------------|-------------|--------------------|-----------------|------------------|---------|--------|----------|--------|
+| 5,1  | 17,4          | 36,3 %      | 1 299              | 83,3 %          | 4,4              | 4,0     | 24,0   | 5,2      | 44,6   |
+
+CAL-01 est le seul consommateur prévu de cette bande. La bande ne bloque aucune porte.

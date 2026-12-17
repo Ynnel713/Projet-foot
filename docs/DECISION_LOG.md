@@ -1589,3 +1589,131 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « L168 : oui, reporter après calibration. Diagnostic sans hypothèse actionnable, même famille que L149/L150/L155/L166. Reporte L168 après cal (2 h 30 estimées, à confirmer). L169 reste avant cal (L08b-d l'attend). Crée DEC-089. »
 - **Historique** :
   - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-090 — Revue de la feuille de route (partie 2) : CAL-01, checkpoint de calibration par porte (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment voir la dérive des volumes avant la calibration terminale ?
+- **Décision** : lot `methode/CAL-01` (3 h, « Outillage et méthode ») ; protocole `docs/CAL_01_PROTOCOLE.md` et gabarit `.scratch/v2-realisme/mesures/cal-XX-porte-ID.md` (Windows refuse `<` et `>` dans un nom de fichier) ; 20 matchs, graines 1 à 20, le jour de chaque porte (`L142`, `L54`, `L106`, `L144`), dix volumes de `docs/SANITY_BAND.md`, écart à la baseline staging du 17/12/2026 recopiée dans la bande, alerte à ± 15 % (dette avec lot d'origine), volume hors bande à ± 15 % ou moins : témoin (libellé `hors bande (témoin)` ajouté pour ce cas) ; jamais bloquant ; non lancé avant `L142`. Les portes n'attendent pas CAL-01 dans la colonne « Attend » (il ne bloque rien). les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : 6 h de calibration terminale ne rattrapent pas 400 h construites à 5,7 buts quand la cible est 2,7 ; voir la dérive à chaque porte.
+- **Alternatives** : sans objet
+- **Risques** : 20 matchs donnent une direction, pas une significativité.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « CAL-01 créé le 17/12/2026 (3 h). Checkpoint de calibration par porte, 20 matchs graines 1–20, 10 volumes, rapport attaché à la porte, jamais bloquant. Seuil d'alerte ±15 % vs baseline. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+  - 17/12/2026, réserve A2 de l'expert (seuil de ± 15 % voisin du bruit de 20 matchs) acceptée par le propriétaire : « Colonne « bruit attendu » (Recommandé) » ; colonne d'information ajoutée au protocole et au gabarit, seuil inchangé.
+
+### DEC-091 — Revue de la feuille de route (partie 2) : PER-01, couche perception formalisée (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : que perçoit chaque joueur, avec quel délai, quelle précision, quel champ ?
+- **Décision** : lot `methode/PER-01` (4 h) ; spécification `docs/PERCEPTION.md` (quatre sections et audit) ; sonde en lecture seule classant chaque variable lue par les comportements de défense collective en `perçu direct`, `perçu avec délai`, `variable d'équipe non perçue`, `omniscient` ; sortie `.scratch/v2-realisme/mesures/per-01-audit.md` ; aucun correctif. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : la perception est citée (`L53c`, `L51c`) sans être spécifiée ; sans elle, toute correction de ligne, de bloc ou de pressing est une rustine potentielle.
+- **Alternatives** : sans objet
+- **Risques** : l'audit peut révéler beaucoup de lectures omniscientes (charge de la partie 3).
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « PER-01 créé le 17/12/2026 (4 h). Spec de perception + audit sonde des comportements défensifs. Aucun code moteur. Les correctifs déclenchés par l'audit viennent en Partie 3. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-092 — Revue de la feuille de route (partie 2) : SCE-01, batterie de huit scénarios canoniques (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment mesurer les scénarios de match (fin de match, score, infériorité numérique, coups de pied arrêtés) ?
+- **Décision** : lot `methode/SCE-01` (5 h) ; `docs/SCE_01_SCENARIOS.md` : S1 à S8, 10 matchs chacun (graines 201 à 210) ; aucun runner d'état initial n'existe au 17/12/2026 (vérifié dans `scripts/`) : le lot l'écrit en outillage et s'arrête si l'injection demande du code moteur ; S1 non lancé, baseline au premier lancement du runner. S3 et S4 dépendent du jeu à dix (`L91`, après la calibration) ; S2 du gardien qui monte (`L78`). Libellé de S1 lu « l'équipe mène 1-0 à la 85e » (la description du propriétaire porte sur l'équipe qui mène). les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : cible non négociable du propriétaire ; aucun lot ne la portait ; `L73` et `L78` en dépendent.
+- **Alternatives** : sans objet
+- **Risques** : une partie des scénarios mesure des comportements absents avant leurs lots (valeur nulle = baseline).
+- **Critères d'arrêt** : arrêt du lot si le runner exige du code moteur.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « SCE-01 créé le 17/12/2026 (5 h). 8 scénarios canoniques × 10 matchs (graines 201–210). Runner d'injection d'état initial. Baseline S1 mesurée ; S2–S8 au prochain jalon. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-093 — Revue de la feuille de route (partie 2) : VIS-01, grille de visionnage et cadence (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment rendre le visionnage du propriétaire reproductible ?
+- **Décision** : lot `methode/VIS-01` (5 h : grille 1 h, synthèse et suivi 4 h ; visionnage du propriétaire hors budget) ; `docs/GRILLE_VISIONNAGE.md` (neuf items a à i, vert / jaune / rouge, au plus deux tickets par visionnage, ni arbre ni sous-lot) ; créneaux `methode/VIS-02` à `VIS-07` (0 h), attachés à `L142`, `L54`, `L106`, `L144`, `L124`, `L82`. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : deux visionnages ont produit dix tickets urgents et l'arbre `L100` (environ 15 h) sur un diagnostic unique.
+- **Alternatives** : sans objet
+- **Risques** : un rouge au-delà de deux attend le créneau suivant.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « VIS-01 créé le 17/12/2026 (5 h). Grille de visionnage en 9 items, échelle vert/jaune/rouge, sortie : au plus 2 tickets par visionnage. Cadence 1 match / 20 lots, créneaux VIS-02 à VIS-07. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-094 — Revue de la feuille de route (partie 2) : ATT-01, cibles d'effet visible par attribut (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : un attribut branché se voit-il sur un match ?
+- **Décision** : lot `methode/ATT-01` (3 h) ; `docs/ATTRIBUTS_VISIBLES.md` : attribut à 20 puis à 80, 5 matchs appariés (graines 301 à 305), candidat visible au-delà de 15 % d'écart, tableau des dix plus visibles à noter par le propriétaire au premier VIS-xx ; ligne de renvoi en tête de la section 3 de l'onglet « Fait ». Écart signalé : la décision parle de 44 attributs branchés, l'onglet « Fait » en compte 34 sur 52 ; le lot part de l'onglet. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : « branché » change un nombre, « visible » change ce qu'on voit ; la cible est le réalisme perçu.
+- **Alternatives** : sans objet
+- **Risques** : 5 matchs par valeur ne suffisent pas pour les attributs à effet rare.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « ATT-01 créé le 17/12/2026 (3 h). Audit de visibilité à l'œil des 44 attributs branchés (test ±20 pts, 5+5 matchs, graines 301–305). Les jaunes/rouges déclenchent des tickets en Partie 3 ou sont acceptés comme dettes. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-095 — Revue de la feuille de route (partie 2) : CON-01, registre des constantes (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : les constantes du moteur sont-elles des lois, des choix validés ou des rustines ?
+- **Décision** : lot `methode/CON-01` (1 h, premier de la partie 2) ; `docs/REGISTRE_CONSTANTES.md` : valeur, emplacement, type (loi physique, constante authored, seuil de perception, constante de réglage, inconnu), justification, test d'ablation ; liste minimale de dix constantes ; question du 30 m/s écrite avec les deux lectures (clamp ou borne physique), soumise au propriétaire, non tranchée par le lot. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : une constante non nommée est une rustine qui s'ignore ; le registre des couches (`L137`) ne les nomme pas.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « CON-01 créé le 17/12/2026 (1 h). Registre des constantes : valeur, type, justification, test d'ablation. 30 m/s à trancher (clamp vs borne physique). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-096 — Revue de la feuille de route (partie 2) : POOL-01, regroupement statistique sur staging (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : les effets non significatifs de `L51b`, `L53b`, `L163` (face-à-face, buts) sont-ils réels ?
+- **Décision** : lot `methode/POOL-01` (3 h, prérequis `L142`) ; `docs/POOL_01_PROTOCOLE.md` : 100 paires appariées par graine (1 à 100), machine seule, même nombre de processus des deux côtés, tests appariés, Benjamini-Hochberg à 5 % ; non lancé. Point signalé : la décision cite « main post-L43b graines 1–100 » ; la série post-`L43b` porte sur les graines 0 à 99 d'une révision antérieure à la phase 0, et après la fusion main égale staging : la référence appariée est la révision d'avant la fusion (`6b61a2b`), jouée en worktree. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : à 5,7 buts (écart-type ≈ 1,5), un effet de − 0,34 but demande environ 150 à 200 matchs appariés ; trois lectures de 100 matchs concluraient chacune « non significatif ».
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : extension à 200 paires seulement sur décision du propriétaire, si un effet plausible dépasse 3 %.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « POOL-01 créé le 17/12/2026 (3 h). 100 paires staging vs main (graines 1–100), machine seule, BH 5 %. Extensible à 200 paires sur décision du propriétaire si effet plausible > 3 %. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+  - 17/12/2026, réserve A1 de l'expert (puissance : écart-type de la différence appariée ≈ 3,4 buts, environ 800 paires nécessaires, 17 % de puissance à 100 paires) acceptée par le propriétaire : « Accepter, trancher au lancement (Recommandé) » ; phrase de puissance corrigée dans le protocole, choix (environ 800 paires, face-à-face, ou intervalle sans verdict) soumis au propriétaire au lancement.
+
+### DEC-097 — Revue de la feuille de route (partie 2) : SJ05 à SJ08 avant la calibration, SJ09 à SJ12 après (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : où se rangent les styles de joueurs ?
+- **Décision** : rien n'est déplacé : SJ05 à SJ08 (centraux, latéraux, milieux, ailiers) restent avant `L80` à `L82` ; SJ09 à SJ11 restent après la calibration (partie 1) ; SJ12 est retiré (DEC-098).
+- **Justification** (du propriétaire) : ces quatre familles touchent chaque ballon et se voient au centre du cadre ; la calibration doit être cohérente avec elles.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « SJ05–SJ08 restent avant L80–L82 (déjà le cas). SJ09–SJ12 restent après (déjà fait en Partie 1). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-098 — Revue de la feuille de route (partie 2) : huit lots retirés pour financer les instruments (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment financer les 24 h des instruments ?
+- **Décision** : `L92`, `L16`, `L79`, `L67`, `L13`, `L41`, `L26`, `SJ12` retirés (26 h 35 ; statut « Retiré — décision du propriétaire du 17/12/2026, remplacé par CAL-01 / VIS-01 / SCE-01 / ATT-01 », fichiers de lot mis à jour, onglet des livrés). Vérification des attentes : contrairement à la liste du propriétaire, `L79` était attendu par `L86`, `L87`, `L88` et `L89` (après la calibration) : retiré de leur colonne « Attend » ; aucun autre lot n'attendait les sept autres. Total suivi : 388 h 15 + 24 h − 26 h 35 = 385 h 40. Tickets : 196 en comptant un ticket par instrument, créneau et lot retiré, 191 à la colonne « Nb tickets », les lots retirés en comptant 13.
+- **Justification** (du propriétaire) : les instruments remplacent les validations dispersées ; les validations d'après la calibration deviennent en partie redondantes.
+- **Alternatives** : sans objet
+- **Risques** : `L86` à `L89` (cartons, remplacements, VAR) se feront sans la règle commune du temps additionnel du `L79`.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « 8 tickets retirés le 17/12/2026 (26 h 35) : L92, L16, L79, L67, L13, L41, L26, SJ12. Motif : remplacés par CAL-01, VIS-01, SCE-01, ATT-01. Total net après Partie 2 : 385 h 40. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
