@@ -10,7 +10,7 @@
 
 **Blocked by :** `L08a`.
 
-**Bloque :** `L12`, `L13`, `L80`, `L81`.
+**Bloque :** `L08b` (DEC-073, 17/12/2026), `L12`, `L13`, `L80`, `L81`.
 
 **Status:** à faire
 

@@ -1,0 +1,41 @@
+﻿bringing up nodes...
+bringing up nodes...
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+____________ test_integration_aucun_double_comptage_sur_32_graines ____________
+[gw0] win32 -- Python 3.12.10 C:\simulafoot\.venv\Scripts\python.exe
+
+    @pytest.mark.integration
+    def test_integration_aucun_double_comptage_sur_32_graines():
+        """Contrôle complet (DEC-034), rejoué à chaque porte : graines de scène 0 à 31, décision et résolution."""
+        seeds = INTEGRATION_SEEDS
+        pairs = undeclared_pairs(engine_pairs(seeds)[0], think_quantity, _declared())
+        pairs_r = undeclared_pairs(resolution_double_counts(engine_resolution_effects(seeds), engine_r3(seeds)[0]),
+                                   resolution_quantity, _declared())
+>       assert not pairs and not pairs_r, "Paires d'attributs sur une même grandeur (R1) :\n" + _report(pairs) + \
+            "\n" + _report(pairs_r)
+E       AssertionError: Paires d'attributs sur une même grandeur (R1) :
+E         Off the Ball + Pace : 1 cas, par ex. (539, 'Matthis Abline', 'se démarquer', 'target')
+E         
+E       assert (not {frozenset({'Off the Ball', 'Pace'}): [(539, 'Matthis Abline', 'se démarquer', 'target')]})
+
+tests\test_attribut_99_contre_11.py:959: AssertionError
+___________ test_integration_paires_et_acceptations_servent_encore ____________
+[gw0] win32 -- Python 3.12.10 C:\simulafoot\.venv\Scripts\python.exe
+
+    @pytest.mark.integration
+    def test_integration_paires_et_acceptations_servent_encore():
+        """Une acceptation provisoire qu'aucun cas des 32 graines n'emploie fait échouer ; une ligne de la table aussi, sauf
+        si sa scène dédiée la montre (ligne rare, DEC-037)."""
+        unused = unused_declarations(INTEGRATION_SEEDS)
+>       assert not unused, "Paires déclarées qui ne servent plus :\n" + "\n".join(unused)
+E       AssertionError: Paires déclarées qui ne servent plus :
+E         | Jumping Reach + Taille | `think.cible` | `venir au ballon` (`anticipation.receiving_point`, anticipation.py:158 ; `portee.player_ceiling_m`, portee.py:121) | hauteur atteinte = taille + détente, même modèle que le duel aérien | lignes Jumping Reach et Taille (« s'ajoute ») | propriétaire, 13/12/2026 (Q5 du `L138a` : « Oui, même modèle de hauteur ») |
+E       assert not ["| Jumping Reach + Taille | `think.cible` | `venir au ballon` (`anticipation.receiving_point`, anticipation.py:158 ; ...Jumping Reach et Taille (« s'ajoute ») | propriétaire, 13/12/2026 (Q5 du `L138a` : « Oui, même modèle de hauteur ») |"]
+
+tests\test_attribut_99_contre_11.py:982: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_attribut_99_contre_11.py::test_integration_aucun_double_comptage_sur_32_graines@attribut_99_contre_11
+FAILED tests/test_attribut_99_contre_11.py::test_integration_paires_et_acceptations_servent_encore@attribut_99_contre_11
+2 failed in 1145.87s (0:19:05)

@@ -909,6 +909,24 @@ def _retreat_after_loss(midfielder_x: float, holder_x: float, holder_vx: float, 
     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
 
 
+def _cross_to_receiver(top_m: float) -> bytes:
+    """Centre en l'air vers le receveur « R » (ticket v2-realisme/L163, demande M2 de Fred) : ballon au sommet de sa
+    trajectoire (`top_m`, vitesse verticale nulle), coup de pied arrêté dans la surface (`set_piece_cross` : il le joue
+    de la tête, `anticipation.receiving_point`). Le premier point du vol sous son plafond (taille + détente,
+    `portee.player_ceiling_m`) où il est à temps se déplace avec l'une et l'autre."""
+    home = [player("GK", poste="GK", x=4, y=34), player("DC1", x=25, y=28), player("C", x=60, y=34, poste="MC"),
+            player("R", x=76.0, y=34, poste="BU")]
+    away = [player("D1", team="away", x=70, y=20), player("AGK", team="away", poste="GK", x=100, y=34)]
+    seed_scene(0)
+    scene = Scene.full(home + away, holder="C")
+    run(scene, 1.0)
+    ball = scene.ball
+    ball.holder, ball.position, ball.velocity, ball.receiver = None, scene.get("C").position, Vec2(15.0, 0.0), "R"
+    ball.last_pass_team, ball.last_toucher, ball.set_piece_cross = "home", "C", True
+    ball.z, ball.vz, ball.landed = top_m, 0.0, False
+    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+
+
 # (paire, grandeur) -> (scène, modules du mécanisme par attribut, pour la mutation). Ligne de la carte : Decisions +
 # Work Rate, allure de « se replier » (Q4 du `L138a`) : Decisions juge la menace (`decision.perception_error`, lu par
 # `defense.retreat_urgent`), Work Rate l'allure (`defense.retreat_intensity`, marge d'urgence). Depuis le `L138b`
@@ -918,6 +936,11 @@ RARE_SCENES = {
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
         (lambda: _retreat_after_loss(80.0, 55.0, -3.0, 1.0),
          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
+    # Ligne Jumping Reach + Taille, cible de « venir au ballon » (Q5 du `L138a`) : rare depuis le `L163` (échantillon des
+    # graines 0 à 31 régénéré par le moteur testé ; `anticipation.receiving_point` inchangé). Taille neutralisée : taille
+    # médiane du poste (`portee.player_height_m`).
+    (frozenset({"Jumping Reach", "Taille"}), "think.cible@venir au ballon"):
+        (lambda: _cross_to_receiver(5.6), {"Jumping Reach": ("portee",), "Taille": ("portee",)}),
 }
 
 
@@ -933,8 +956,14 @@ def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
 
 
 def _neutralized(monkeypatch, attribute: str, modules: tuple[str, ...]) -> None:
-    """Mutation : `attribute` lu à la note moyenne dans les modules de son mécanisme."""
+    """Mutation : `attribute` lu à la note moyenne dans les modules de son mécanisme ; Taille, champ de la fiche : la
+    taille médiane du poste (`neutral_height_m`)."""
     import importlib
+    if attribute == "Taille":
+        for name in modules:
+            module = importlib.import_module(f"v2engine.{name}")
+            monkeypatch.setattr(module, "player_height_m", lambda p, _m=module: _m.neutral_height_m(p.poste))
+        return
     for name in modules:
         module = importlib.import_module(f"v2engine.{name}")
         original = module.effective_rating

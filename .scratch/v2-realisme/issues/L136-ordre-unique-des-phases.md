@@ -102,10 +102,12 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 1 | `L51` | défense centrale : sauts de place et profondeur tenue |
 | 2 | `L53` | posture du défenseur et piège du hors-jeu (alignement, montée de la ligne) |
 | 3 | `L96` | côté faible en défense |
-| 4 | `L08b`, `L08c`, `L08d` | pressing coordonné par les décisions des joueurs (style Pressing) |
+| 3b | `L163` (créé le 17/12/2026) | temps d'arrivée d'un joueur en mouvement ou déjà sur place (diagnostic puis une seule grandeur) ; bloque `L08c` (DEC-075 ; règle 2, en tête du lot car il le bloque) |
+| 4 | `L08c`, `L08d`, `L08b` | pressing coordonné par les décisions des joueurs (style Pressing) ; ordre interne `L08c` -> `L08d` -> `L08b` (DEC-073, 17/12/2026) |
 | 5 | `L44` | pressing et solutions de passe ; contacts entre coéquipiers |
 | 5b | `L160` (créé le 17/12/2026) | lecture du renversement par le côté faible, conditionnel (point 3 du `L96`, DEC-070 ; règle 2) |
 | 5c | `L162` (créé le 17/12/2026) | diagnostic du côté faible en longueur (ailier haut, milieu du côté faible), né de la clôture sans correction du `L96` (règle 2) |
+| 5d | `L166` (créé le 17/12/2026) | diagnostic des demi-tours du gardien en sortie (réserve A1 de l'expert au `L163` ; règle 2) |
 | 6 | `L142` (créé) | **porte 1** : structure (compacité, alignement, coulissement, pressing suivi) |
 
 ### Phase 2 — Défense (porte 2 : `L54`)
@@ -124,6 +126,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 9b | `L152` (créé le 15/12/2026) | faute au tacle liée à l'issue du duel (DEC-046, décision du propriétaire) ; règle 2 |
 | 10 | `L149` (créé) | engagement des attributions défensives sans événement du ballon (diagnostic ; `L140b`, retrait de R9 ; règle 2) |
 | 10b | `L150` (créé) | place côté but après une perte : qui revient derrière le ballon (diagnostic ; `L140c`, retrait de R10 ; règle 2) |
+| 10c | `L164` (créé le 17/12/2026) | interception, point de rencontre et ballon libre sur le temps d'arrivée commun (`L163`, DEC-076 ; règle 2) |
 | 11 | `L54` | **porte 2** : validation de la défense |
 
 ### Phase 3 — Gardien (porte 3 : `L106`)
@@ -170,6 +173,8 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) |
 | 25c | `L157` (créé le 15/12/2026) | redécision après la rotation sur ce qu'il voit, clés de jugement continues (repli (B) du `L156`, DEC-056 et DEC-057 ; règle 2) |
 | 25d | `L161` (créé le 17/12/2026) | renversement appuyé ou en l'air (complément de DEC-070 au `L96` ; règle 2) |
+| 25e | `L165` (créé le 17/12/2026) | attaque sur le temps d'arrivée commun ; marges de course (`REACTION_S`, `DRIBBLE_MARGIN_S`, `THROUGH_RACE_MARGIN_S`) à leur cause (`L163`, DEC-076 ; règle 2) |
+| 25f | `L167` (créé le 17/12/2026) | point de réception aérien : instant exact rejeté par un arrondi (A4 de l'expert au `L163`, DEC-077 ; règle 2) |
 | 26 | `L144` (créé) | **porte 4** : attaque (remplace la porte B, `L122`) |
 
 ### Phase 5 — Match complet, puis calibration (porte 5 : `L124`, porte D)
@@ -234,3 +239,7 @@ Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Syn
 - 15/12/2026 (session du `L156`) : `L157` ajouté en fin de phase 4, avant `L144` (règle 2) : repli (B) du `L156` (DEC-056, « B ») et lecture de ses témoins (DEC-057, « Oui j'accepte »).
 - 17/12/2026 (session du `L96`) : `L160` ajouté en fin de phase 1, avant `L142` (règle 2 : point 3 du `L96` sorti, décision du propriétaire « Oui, ticket à part », DEC-070) ; `L161` ajouté en fin de phase 4, avant `L144` (règle 2 : renversement trop lent du moteur, décision du propriétaire « Plafond 30 m/s (Recommandé) », complément de DEC-070).
 - 17/12/2026 (session du `L96`) : `L96` clos sans correction ; `L162` ajouté en fin de phase 1, avant `L142` (règle 2), décision du propriétaire « (a) Retirer et clore (Recommandé) » ; `L160` attend le `L162`.
+- 17/12/2026 (session du `L08b`) : ordre interne du lot inversé, `L08c` puis `L08d` puis `L08b` (DEC-073, décision du propriétaire « GO conditionnel. Ordre L08c → L08d → L08b ; dose 15 % budget styles sur la seule décision d’engagement ; pas de hauteur de bloc liée au style ; marge 1 s notée pour vérification. Aucun buff, aucun attribut nouveau. ») ; `defense.PRESS_ZONE_MARGIN_S` (1 s, sans origine trouvée) notée pour vérification, à ranger.
+- 17/12/2026 (session du `L08c`) : `L163` créé et rangé devant le lot `L08b-d` (règle 2 : il bloque le `L08c`, suspendu), décision du propriétaire « GO, pause du L08c et correction du temps d'arrivée d'abord » (DEC-075).
+- 17/12/2026 (session du `L163`) : `L164` ajouté en fin de phase 2, avant `L54`, et `L165` en fin de phase 4, avant `L144` (règle 2), décision du propriétaire « GO, calcul unique pour la défense et le gardien d'abord » (DEC-076).
+- 17/12/2026 (clôture du `L163`) : `L166` ajouté en fin de phase 1, avant `L142` (règle 2, réserve A1 acceptée : « GO, j'accepte la réserve A1, clôture le L163 ») ; `L167` ajouté en fin de phase 4, avant `L144` (règle 2, A4 de l'expert).
