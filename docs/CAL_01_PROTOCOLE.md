@@ -64,12 +64,67 @@ Un volume dans la bande mais à plus de ± 15 % de la baseline est noté `dans l
 
 ## 7. Leviers par volume (annexe, DEC-109)
 
-Ajoutée le 17/12/2026 sur décision du propriétaire (lot `methode/CAL-01-LEVIERS`, 2 h, qui la vérifie et la complète). Pour chaque volume hors bande, les comportements du moteur qui peuvent le faire bouger : les « leviers ». **Si un volume reste hors bande après `L80` à `L82`, ce n'est pas un raté de calibration : c'est le signal qu'un levier manque, et la suite est un ticket de comportement, pas un ticket de calibration.**
+Ajoutée le 17/12/2026 sur décision du propriétaire, vérifiée et complétée le même jour par le lot `methode/CAL-01-LEVIERS`. Pour chaque volume hors bande, elle donne les comportements du moteur qui peuvent le faire bouger : les « leviers ».
 
-| Volume | Leviers candidats (lots) | Ce que fait le levier |
-|---|---|---|
-| Buts par match | `L39`, `L70`, `L148`, `L157` | centres (erreur continue, variété), fatigue (exécution et lucidité), prudence du porteur selon le coût de la perte, redécision après la rotation |
-| Centres par équipe | `L39` | décision et exécution du centre |
-| Corners par match | `L39`, `L60`, `L61` | centres contrés ou dégagés en corner ; placement et exécution du corner |
+**Règle.** Si un volume reste hors bande après `L80` à `L82`, ce n'est pas un raté de calibration. C'est le signal qu'un levier manque, et la suite est un ticket de comportement, pas un ticket de calibration. Avant `L80`, un levier lit son volume en **témoin**, jamais comme cible (règle d'or de `CLAUDE.md`). Un CAL-01 qui nomme une dette (section 5) cite le levier de ce tableau comme « lot d'origine probable », ou « aucun levier connu ».
 
-Les sept autres volumes (tirs, tirs cadrés, passes, passes réussies, fautes, hors-jeu, tacles) n'ont pas encore de levier nommé : le lot `CAL-01-LEVIERS` les complète avant le premier CAL-01. Un levier lit son volume en **témoin**, jamais comme cible avant `L80` (règle d'or de `CLAUDE.md`).
+**Lecture.** « Vérifié » : la fiche du lot décrit un comportement qui fait varier ce volume (fichier dans `.scratch/v2-realisme/issues/` ou `.scratch/v2-collectif/issues/`). « Indirect » : le lot agit sur ce qui suit l'événement, pas sur son nombre. « Non vérifié » : pas de fiche à lire (lots `SJ`), rattachement par le titre seul. Seuls les lots ouverts avant la calibration sont cités.
+
+### 7.1 Les trois volumes de la liste du propriétaire
+
+| Volume | Levier | Verdict | Ce que dit la fiche |
+|---|---|---|---|
+| Buts par match | `L148` | vérifié | 31 buts encaissés dans les 15 s après une perte du gardien (100 matchs) ; prudence du porteur selon le coût de la perte |
+| | `L157` | vérifié | l'option (A) du `L156` donnait + 10,9 % de tirs par équipe ; diagnostic des tirs en plus, puis redécision |
+| | `L39` | vérifié | centre contré par le premier défenseur, centre trop près du gardien : erreur continue du centre |
+| | `L70` | vérifié | la fatigue élargit la dispersion du geste : « la frappe ratée devient plus fréquente » (frappe de loin, centre long) |
+| | ajouts : `L32`, `L30` ; `L100a1`, `L100b`, `L100c` ; `L62`, `L63`, `L64` | vérifié | part de tirs non cadrés (`L32` : 35b ; `L30` : arrivée du ballon) ; conversion du face-à-face (gardien qui s'engage, ferme l'angle ; options de l'attaquant) ; coups de pied arrêtés, avancés avant la calibration parce qu'ils produisent des buts (DEC-099) |
+| Centres par équipe | `L39` | vérifié, **en partie** | la fiche porte l'**exécution** du centre (écart, hauteur, variété), pas la décision de centrer : elle change ce que donne un centre, peu leur nombre |
+| | `L48` | vérifié | dédoublement du latéral (course qui amène au centre) |
+| | `L10`, `SJ06`, `SJ08` | non vérifié | consigne de largeur ; latéral piston ; ailier classique |
+| | — | **levier manquant** | aucun lot ouvert ne porte la **décision de centrer** (centrer plutôt que repiquer ou remiser) ; à 4,4 centres par équipe contre 10 – 16, c'est le premier levier à chercher si `L39` et `L48` ne font pas bouger le volume |
+| Corners par match | `L93` | vérifié | levier **direct** : interception déviée qui peut sortir en corner ; constat de la fiche : 4,5 corners par match contre environ 10, 160 passes interceptées presque toutes contrôlées |
+| | `L100a1` | vérifié | issue « dévié en corner » du face-à-face (15 % des arrêts gagnés dans la surface) |
+| | `L39` | vérifié | centre contré par le premier défenseur (corner possible) |
+| | `L60`, `L61` | **indirect** (correction de la liste de départ) | placement et exécution **sur** un corner : ils changent ce que rapporte un corner (buts, seconds ballons), pas le nombre de corners obtenus |
+
+### 7.2 Les sept autres volumes
+
+| Volume | Levier | Verdict | Ce que dit la fiche |
+|---|---|---|---|
+| Tirs par équipe | `L157` | vérifié | tirs en plus de l'option (A) : changements d'avis sans baisse de chance (18,3 %) |
+| | `L148` | vérifié | moins de décisions risquées du porteur sous pression |
+| | `L100c`, `L25` | vérifié | l'attaquant choisit entre tir, feinte, passe ; feinte de frappe |
+| | `L20` | vérifié | cadrage en un contre un : reculer, orienter vers l'extérieur, attendre le soutien |
+| Tirs cadrés | `L32` | vérifié | puissance selon Long Shots ; effets sur la difficulté et la part de tirs non cadrés (35b) |
+| | `L30` | vérifié | difficulté de frappe selon l'arrivée du ballon : risque de tir non cadré accru |
+| | `L70` | vérifié | dispersion de la frappe avec la fatigue |
+| | `L100b`, `L56` | vérifié | volume de blocage du gardien ; tir de la tête |
+| Passes (2 équipes) | `L11` | vérifié | tempo du porteur : délai après contrôle, garder le ballon plutôt qu'une passe forcée |
+| | `L21`, `L24` | vérifié | protéger le ballon, conserver dos au but au lieu de passer |
+| | `L27` | vérifié | contrôle imparfait : plus de ballons perdus au contrôle, donc des possessions plus courtes |
+| | `L12` | vérifié | style Possession et tempo |
+| | — | **aucun levier direct** | aucun lot ouvert ne vise le rythme de passe lui-même (1 299 contre 850 – 1 050) ; il est rangé dans `L80` (« volumes, passes, rythme ») : s'il reste hors bande après `L80`, ticket de comportement sur le temps de possession du porteur |
+| Passes réussies | `L157` | vérifié | 42,3 passes par match jouées dans une ligne fermée pendant la rotation, environ 24,8 pertes (dette n° 20 de `portes.md`) |
+| | `L99` | vérifié | passes à travers deux ou trois adversaires : risque évalué contre réussite réelle |
+| | `L40d`, `L40c` | vérifié | passe d'anticipation surestimée par le passeur ; passe lobée quand le sol est trop risqué |
+| | `L44` | vérifié | sous pressing, solutions faciles (≥ 80 % de réussite) laissées au porteur |
+| | `L27`, `L70` | vérifié | contrôle imparfait ; passe longue dégradée par la fatigue |
+| Fautes par match | `L66` | vérifié | charge dans le dos, tenir l'adversaire : fautes nouvelles |
+| | `L65` | vérifié | l'arbitre siffle ce qu'il voit : faute non vue = non sifflée |
+| | `L23`, `L21` | vérifié | faute au duel au ballon ; le défenseur contre un porteur qui protège ne tacle qu'en contournant ou en faisant faute |
+| | `L152` | **indirect** | répartit les fautes entre tacle gagnant et tacle raté « à nombre de fautes inchangé » : ne bouge pas le volume |
+| Hors-jeu par match | `L65` | vérifié | l'assistant voit ou non le hors-jeu (position, angle) |
+| | `L48` | vérifié | pas de course si elle met hors-jeu à coup sûr |
+| | `L64`, `L63` | vérifié | ligne et piège au coup franc centré ; hors-jeu devenu vraie remise en jeu (`L63`, sans effet sur le nombre) |
+| | dette D-08 | — | 5,2 par match sur staging contre 3,5 sur main (+ 45 %, `docs/DETTES.md`) : à attribuer au premier CAL-01 (`L142`) |
+| Tacles par match | `L20` | vérifié | coller, passer devant ou rester à distance : moins de tacles tentés quand il contient |
+| | `L23` | vérifié | duel au ballon libre : gain net, ballon contré ou faute |
+| | `L21`, `L70` | vérifié | tacle seulement en contournant le porteur qui protège ; tacle dégradé par la fatigue |
+| | `L152` | indirect | 8,55 tacles gagnés annulés par match sur 16,92 : change l'issue, pas le nombre tenté |
+
+### 7.3 Ce que l'annexe n'est pas
+
+- Pas une liste de réglages : aucun de ces lots ne vise son volume avant `L80` ; il le lit en témoin dans son rapport.
+- Pas une garantie : un levier « vérifié » dit que le comportement peut faire bouger le volume, pas dans quel sens ni de combien.
+- Mise à jour : un lot créé ou retiré qui touche un de ces dix volumes met cette annexe à jour à sa clôture.
