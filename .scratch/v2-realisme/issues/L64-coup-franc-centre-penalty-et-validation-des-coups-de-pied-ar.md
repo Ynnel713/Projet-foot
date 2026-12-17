@@ -17,7 +17,9 @@
 
 **Bloque :** `L75`, `L80`, `L86`, `L87` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** à faire ; avancé de « Après la calibration » à la phase 5, avant `L124` et `L80`, décision du propriétaire du 17/12/2026 (DEC-099) ; il attend la fin des autres coups de pied arrêtés (`L59` à `L63`), pas la calibration ; validation croisée (mesure) avec le groupe.
+
+**Test de légitimité :** à écrire au contrat, avant le code (`docs/AUTHORED_RULES.md`, section 2 : type, signature d'état, borne, attributs qui branchent l'issue, ablation, contradiction) ; message de commit avec la DEC et la section 2 (DEC-100).
 
 ## Estimation
 

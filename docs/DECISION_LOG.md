@@ -1717,3 +1717,143 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « 8 tickets retirés le 17/12/2026 (26 h 35) : L92, L16, L79, L67, L13, L41, L26, SJ12. Motif : remplacés par CAL-01, VIS-01, SCE-01, ATT-01. Total net après Partie 2 : 385 h 40. »
 - **Historique** :
   - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-099 — Revue de la feuille de route (partie 3) : L62, L63, L64 avant la calibration (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : où se rangent les coups de pied arrêtés authored ?
+- **Décision** : `L62` (coup franc direct et touche longue, 3 h 20), `L63` (coup franc indirect et passe en retrait au gardien, 3 h 20) et `L64` (coup franc centré, penalty et validation des coups de pied arrêtés, 4 h 35) passent de « Après la calibration » à la phase 5, juste après `L61` et avant `L124` et `L80`. Attentes : `L62` = `L32`, `L59`, `L61` ; `L63` = `L61` (aucun prérequis moteur, passage après le groupe des coups de pied arrêtés) ; `L64` = `L59`, `L60`, `L61`, `L62`, `L63` (`L82` retiré des trois). Vagues de la phase 5 : `L62` et `L63` en vague 3, `L64` en vague 4 ; vagues d'« Après la calibration » recalculées (`L86` à `L91`, qui ne dépendent plus de `L64` dans leur phase). `L86` garde `L64` et `L82` : inchangé. Fichiers de lot : `Blocked by` complétés (`L61`), statut et test de légitimité (`docs/AUTHORED_RULES.md`) ajoutés.
+- **Justification** (du propriétaire) : les coups de pied arrêtés authored produisent des buts ; calibrer les volumes puis ajouter 11 h 20 de coups de pied arrêtés qui produisent des buts serait absurde.
+- **Alternatives** : sans objet
+- **Risques** : la phase 5 s'allonge de 11 h 20 avant la calibration.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L62, L63, L64 déplacés avant L124/L80 le 17/12/2026. Motif : les CPA authored produisent des buts ; ils doivent être calibrés avec les volumes, pas après. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-100 — Revue de la feuille de route (partie 3) : règles des séquences authored (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : à quelles conditions une séquence authored est-elle acceptable ?
+- **Décision** : `docs/AUTHORED_RULES.md` (lot `methode/AUTHORED-RULES`, 2 h, « Outillage et méthode », juste après `CON-01`) : trois catégories (loi générale, constante physique, séquence authored), test de légitimité (type, signature et borne si authored, référence si constante, ablation, contradiction), grille des quatre cas nommés, règle de commit (référence de la DEC et de la section du test obligatoire, refus au contrôle qualité sinon). Le 30 m/s y est rattaché à la constante vivante `possession.MAX_PASS_MPS` (DEC-070, citée par la décision, est retirée).
+- **Justification** (du propriétaire) : le propriétaire accepte les séquences authored si elles sont intelligentes, bornées, étiquetées et sans incohérence avec les lois générales ; la condition doit devenir une règle lisible, pas un accord oral, pour qu'une rustine ne passe pas déguisée.
+- **Alternatives** : sans objet
+- **Risques** : frontière entre authored et rustine à éprouver sur les premiers cas.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « `docs/AUTHORED_RULES.md` créé le 17/12/2026 (2 h). Trois catégories (loi / constante physique / authored), test d'ablation, grille des 4 cas nommés. Règle de commit : référence DEC obligatoire pour tout authored ou constante. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-101 — Revue de la feuille de route (partie 3) : L157 découpé au lancement (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : comment éviter qu'un lot mixte diagnostic et correctif dérive ?
+- **Décision** : `L157` (6 h 15) est déclaré découpé à son lancement en `L157a` (diagnostic, 2 h ; arrêt si les passes jouées dans une ligne fermée pendant un pivot sont moins de 10 % des passes sous pression : clôture en dette, sans `L157b`) et `L157b` (correctif, 4 h 15, clés de jugement continues : Vision, Decisions, Composure, Passing ; conditionnel). Aucun des deux n'est créé maintenant ; le tableau garde `L157` à 6 h 15 et un ticket ; mention et hypothèse actionnable ajoutées au fichier de lot.
+- **Justification** (du propriétaire) : le précédent `L143` / `L158` montre que les lots mixtes diagnostic et correctif dérivent : deux livrables, deux issues possibles.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : `L157a` : moins de 10 % des passes sous pression → dette, pas de `L157b`.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L157 découpé en L157a (2 h, diagnostic, critère d'arrêt à 10 % des passes sous pression) et L157b (4 h 15, correctif conditionnel). Total inchangé 6 h 15. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-102 — Revue de la feuille de route (partie 3) : registre des dettes nommées (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : où nommer une dette pour que CAL-01 ne la réinvente pas à chaque porte ?
+- **Décision** : `docs/DETTES.md` (lot `methode/DETTES`, 2 h, « Outillage et méthode ») : identifiant, description, origine, mesure, cible et bande, lot porteur, statut, seuil CAL-01 ; quinze dettes D-01 à D-15. Écarts relevés en lisant les sources : D-09 (coulissement) vaut 0,25 contre 0,39 dans `docs/agents/portes.md` (dette n° 2), le brief citait 0,19 ; le tableau des dettes de `portes.md` (numéros 1 à 21) reste celui des portes, le registre y renvoie, et `docs/CAL_01_PROTOCOLE.md` (inchangé, sur décision) cite encore `portes.md` : un CAL-01 inscrit la dette dans les deux quand elle touche une métrique de porte.
+- **Justification** (du propriétaire) : les dettes sont éparpillées ; les dettes n° 10 et 11 sont renvoyées à `L80` à `L82` ; un registre unique nommé, avec lot porteur et seuil, est la seule façon pour CAL-01 de nommer une dette sans la réinventer.
+- **Alternatives** : sans objet
+- **Risques** : deux tableaux de dettes à tenir en cohérence (rapprochement à faire par le lot DETTES).
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « `docs/DETTES.md` créé le 17/12/2026 (2 h). 15 dettes nommées, lot porteur, seuil CAL-01. Toute dette hors bande à un CAL-01 est ajoutée au tableau. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-103 — Revue de la feuille de route (partie 3) : 30 m/s tranché à CON-01 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : le 30 m/s est-il une borne physique ou un plafond posé sur la passe ?
+- **Décision** : pas de décision maintenant : `CON-01` lit le code (lecture seule) et écrit les deux lectures dans `docs/REGISTRE_CONSTANTES.md` ; le propriétaire tranche au retour. Plafond sur la vitesse de passe → rustine, retrait et mesure de la conséquence (loi générale : énergie de la frappe, pas un plafond sur le ballon en vol). Borne physique → constante physique inscrite, pas de retrait. Constante concernée : `possession.MAX_PASS_MPS` (passes, tirs, frappe du gardien).
+- **Justification** (du propriétaire) : trancher avec le code lu, pas avant.
+- **Alternatives** : sans objet
+- **Risques** : un retrait changerait passes, tirs et frappes du gardien en même temps.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « trancher à CON-01. Ne pas décider maintenant. […] Si clamp sur vitesse de passe : c'est une rustine, retirer et mesurer la conséquence (loi générale = énergie cinétique de la frappe, pas un plafond sur le ballon en vol). Si borne physique : l'inscrire comme constante physique, pas de retrait. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-104 — Revue de la feuille de route (partie 3) : 90° du L53b (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : la posture de trois-quarts du `L53b` est-elle une loi continue ou un seuil ?
+- **Décision** : acceptée comme authored si l'orientation du défenseur de la dernière ligne est un mélange continu (poids fonction de la position relative, sans `if angle >= 90`), refusée si seuil. Vérification en lecture seule dans le passage de `CON-01`. Seuil → ticket « Continuité de la loi : posture de trois-quarts » (type authored, attribut qui branche, test d'ablation), à la discrétion du propriétaire à la lecture du rapport. Continu → `L53b` clos définitivement et réserve retirée.
+- **Justification** (du propriétaire) : authored acceptable seulement si continu.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « accepté comme authored si continu, refusé si seuil. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-105 — Revue de la feuille de route (partie 3) : 1 m de l'axe du L96 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : le côté faible peut-il revenir près de l'axe ?
+- **Décision** : retour uniquement en biais doux dans le score de placement (poids fonction de la distance à l'axe), jamais en position forcée ; retrait du `L96` confirmé ; aucun ticket tant que `PER-01` n'a pas rendu son audit.
+- **Justification** (du propriétaire) : une position forcée est une rustine ; un biais continu est acceptable.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « retour uniquement en biais doux dans le score de placement (poids fonction de la distance à l'axe), jamais en position forcée. Le retrait du L96 est confirmé. Pas de ticket tant que PER-01 n'a pas produit son audit. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-106 — Revue de la feuille de route (partie 3) : 5 m du piège du hors-jeu (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : le piège du hors-jeu se déclenche-t-il par un seuil ?
+- **Décision** : accepté comme authored si la décision de monter est une fonction continue de la distance entre la ligne et l'attaquant ; vérification en lecture seule dans le passage de `CON-01` qu'il n'y a pas de seuil binaire. Seuil → ticket « Continuité de la loi : piège du hors-jeu » (même mécanisme que DEC-104). Continu → clos.
+- **Justification** (du propriétaire) : un seuil binaire (« attaquant à moins de 5 m alors piège ») est une rustine.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « accepté comme authored si fonction continue de la distance ligne/attaquant. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-107 — Revue de la feuille de route (partie 3) : enchaînement confirmé (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : dans quel ordre attaquer la suite sans redemander ?
+- **Décision** : `docs/NEXT_ACTIONS.md` : CON-01, CAL-01 (protocole ; exécution à `L142`), PER-01, ATT-01, SCE-01, VIS-01 ; puis `L08b-d` (`L08d` puis `L08b`), `L44`, `L162b`, `L142` ; puis POOL-01, CAL-01 exécuté, VIS-02, `L54` ; `L62` à `L64` avant `L124` et `L80` ; SJ05 à SJ08 avant la calibration. Écart relevé : au tableau, `L08b-d` attend `L169` (diagnostic des contre-pressings longs, 2 h, phase 1, DEC-086) : `L169` passe avant `L08b-d` ; il est noté dans le document. L'ordre « `L08d` puis `L08b` » vient de DEC-073 et DEC-083.
+- **Justification** (du propriétaire) : figer les prochains livrables pour enchaîner sans redemander.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Enchaînement confirmé le 17/12/2026 : instruments → phase 1 (L08b-d, L44, L162b) → porte 1 (L142) → POOL-01 + CAL-01 + VIS-02 → phase 2. CPA avant L124/L80. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-108 — Revue de la feuille de route (partie 3) : règle du juste-à-temps (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : comment arrêter la boucle clôture sans correction → diagnostic → ticket conditionnel ?
+- **Décision** : trois règles ajoutées à la section « Méthode » de `CLAUDE.md` : (1) aucun ticket créé à la clôture d'un ticket sans correction ; la question ouverte devient une dette nommée de `docs/DETTES.md` avec son lot porteur, le ticket ne se crée qu'à la reprise ; (2) au plus deux tickets conditionnels actifs par lot porteur ; (3) un diagnostic sans hypothèse actionnable écrite avant le lancement est refusé au contrôle qualité (suite écrite pour un résultat négatif, positif, ambigu). Vérification des lots de la partie 3 : hypothèse actionnable ajoutée en tête de `L157` (avec le découpage) et de `L162b` ; `L142` (porte) renvoie à son contrat ; `L62` à `L64` (correctifs) reçoivent le test de légitimité. Aucun autre ticket retiré. La règle 2 du `L136` (ticket créé en cours de route ajouté à sa phase) s'applique désormais aux seuls tickets créés à la reprise.
+- **Justification** (du propriétaire) : environ 40 h de diagnostics créés par des clôtures sans correction ; la boucle s'auto-alimente ; précédent `L118a` / `L118b` : diagnostic sans hypothèse, 6 h perdues.
+- **Alternatives** : sans objet
+- **Risques** : une question ouverte peut rester longtemps en dette avant sa reprise.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Règle du juste-à-temps le 17/12/2026 : aucun ticket créé à la clôture sans correction (dette nommée à la place) ; plafond 2 tickets conditionnels actifs par lot porteur ; refus QC si un diagnostic n'a pas d'hypothèse actionnable écrite avant lancement. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.

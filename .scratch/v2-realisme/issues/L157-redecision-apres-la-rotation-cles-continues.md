@@ -12,7 +12,13 @@
 
 **Critères (à déclarer au contrat, avant la série) :** repris du `L156` (changements d'avis sans baisse, croissance avec la baisse), garde des témoins contre la base de la phase où il se joue.
 
-**Classification :** systémique. **Critère d'arrêt :** à poser au contrat.
+**Découpage au lancement (décision du propriétaire du 17/12/2026, DEC-101) :** découpé en `L157a` (diagnostic) et `L157b` (correctif) à son lancement ; ni l'un ni l'autre n'est créé avant. Total inchangé : 6 h 15.
+- **`L157a` — diagnostic (2 h)** : mesurer les passes jouées dans une ligne fermée pendant un pivot (environ 42 par match, dette n° 20 de `docs/agents/portes.md`), dire si la cause est le pivot ou la fermeture, rendre un verdict actionnable. **Critère d'arrêt :** si le volume mesuré est inférieur à 10 % des passes sous pression, clore en dette nommée (`docs/DETTES.md`) sans créer `L157b`.
+- **`L157b` — correctif (4 h 15)** : redécision après le pivot, clés de jugement continues (Vision, Decisions, Composure, Passing). Créé seulement sur le verdict de `L157a`.
+
+**Hypothèse actionnable (règle du juste-à-temps, DEC-108) :** les passes perdues viennent de la décision figée au début du pivot. Diagnostic négatif (moins de 10 % des passes sous pression, ou cause hors du pivot) : clore en dette, retirer la partie correctif. Positif : créer `L157b`. Ambigu : étendre la série (graines 100 à 199) avant de trancher.
+
+**Classification :** systémique. **Critère d'arrêt :** voir `L157a` ; celui de `L157b` à poser à sa création.
 
 **Blocked by :** porte 3 (`L106`). **Bloque :** `L144`.
 

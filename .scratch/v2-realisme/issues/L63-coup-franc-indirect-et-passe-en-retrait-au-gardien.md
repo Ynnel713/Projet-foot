@@ -11,11 +11,13 @@
 
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L40` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L40`, `L61` (dépendances des tickets fusionnés, ramenées aux lots ; aucun prérequis moteur de plus, `L61` ajouté le 17/12/2026 pour passer après le groupe des coups de pied arrêtés, DEC-099).
 
 **Bloque :** `L64`, `L69`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** à faire ; avancé de « Après la calibration » à la phase 5, avant `L124` et `L80`, décision du propriétaire du 17/12/2026 (DEC-099).
+
+**Test de légitimité :** à écrire au contrat, avant le code (`docs/AUTHORED_RULES.md`, section 2 : type, signature d'état, borne, attributs qui branchent l'issue, ablation, contradiction) ; message de commit avec la DEC et la section 2 (DEC-100).
 
 ## Estimation
 

@@ -8,6 +8,8 @@
 
 **Critère d'arrêt (DEC-084) :** si le diagnostic ne produit pas de cause actionnable en 2 h de sonde, le lot se clôt en dette nommée (tableau des dettes) et la partie correctif est retirée.
 
+**Hypothèse actionnable (règle du juste-à-temps, DEC-108, ajoutée le 17/12/2026) :** l'écart en longueur (environ 17 m) vient de ce que le côté faible ne lit pas le renversement pendant le vol (lecture du `L160`). Diagnostic négatif (pas de cause actionnable en 2 h de sonde) : clore en dette nommée (`docs/DETTES.md`) et retirer la partie correctif. Positif (cause nommée, mesurable) : corriger à la cause. Ambigu : rejouer la sonde sur les graines 100 à 199 avant de trancher.
+
 **Classification :** mesure seule pour la partie diagnostic ; à poser avant le code pour la partie correctif (vraisemblablement systémique).
 
 **Blocked by :** aucun. **Bloque :** porte 1 (`L142`).

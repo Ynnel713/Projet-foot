@@ -4,6 +4,8 @@
 
 **Origine :** `L136` : la phase 2 (défense) ne démarre qu'avec la porte 1 verte.
 
+**Hypothèse actionnable (DEC-108) :** sans objet pour une porte : son contrat (`docs/agents/portes.md`) fixe avant la série les métriques, les seuils et la suite à donner (verte, alerte rejouée, rouge). Le jour de la porte : `CAL-01` (rapport attaché, non bloquant), puis `POOL-01` et `VIS-02` (`docs/NEXT_ACTIONS.md`).
+
 **Classification :** mesure seule. **Critère d'arrêt :** contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant la série.
 
 **What to build :** contrat à proposer, sur le modèle de la porte A : compacité, distances entre lignes, alignement de la dernière ligne, coulissement, pressings suivis d'une récupération, couverture du presseur, sauts de place ; témoins : buts, tirs, face-à-face (règle 4 du `L136`).
