@@ -20,6 +20,14 @@ pressing ; taille du groupe de candidats au pressing (`DefensiveRoles._press_poo
 Fin d'épisode simulée par la règle : premier changement de porteur de l'épisode où aucun suiveur engagé ne gagne sa
 course (durée depuis le début de l'épisode), ou récupération, sinon fin du pressing actuel (5 s).
 
+Moteur qui porte une sortie par condition (`DefensiveRoles.pressing_since` : règle DEC-074 essayée au `L08c`, retirée
+par DEC-079 ; gardé pour la mesure d'une règle future) : plus de simulation ;
+la durée est celle du moteur (fin lue quand l'équipe quitte `pressing_since` : récupération si elle tient le ballon,
+sinon course perdue par tous ; épisodes ouverts au coup de sifflet : « fin du match »). Critère C2 : juste après chaque
+`update` où l'équipe qui presse joue ses courses sur un nouveau porteur, chaque suiveur à qui le moteur attribue un
+marquage d'un receveur proche du porteur est recompté par la course de cette sonde (marge non positive : violation).
+Analyse : médiane, quartiles, 95e centile des durées, part au-delà de 10 s (seuil de C3, DEC-078).
+
 Usage (PC) :
   relevé : .venv\Scripts\python.exe -m scripts.sonde_courses_pressing 10 --processus 10 --json f.json
   analyse : .venv\Scripts\python.exe -m scripts.sonde_courses_pressing --analyse f.json"""
@@ -43,7 +51,7 @@ from scripts.mesure_conduite_surface import _print
 from scripts.mesure_valeur_conduites import AUDIT_SEED, fingerprint
 from v2engine import defense as defense_module
 from v2engine import match
-from v2engine.defense import FOLLOW_M, PRESSEUR, arrival_time_s, marking_distance_m
+from v2engine.defense import FOLLOW_M, MARQUAGE, PRESSEUR, arrival_time_s, marking_distance_m
 from v2engine.freinage import travel_time_s
 from v2engine.geometry import clamp_to_pitch
 from v2engine.movement import max_speed_mps, reachable_speed_mps
@@ -91,14 +99,41 @@ class Probe:
         self.last_press: tuple[str, str] | None = None  # (porteur, presseur) au pas précédent
         self.last_t: float | None = None
         self.pools: list[int] = []  # taille du groupe de candidats au pressing
+        self.c2_checked = 0  # C2 (L08c) : marquages de suiveurs vérifiés au changement de porteur
+        self.c2_violations = 0
+        self.now_s = 0.0
 
     def defense_update(self, real):
         probe = self
 
-        def wrapped(self, *args, **kwargs):
+        def wrapped(self, players, ball, *args, **kwargs):
             probe.defense = self
-            return real(self, *args, **kwargs)
+            before = dict(getattr(self, "press_carrier", {}))
+            out = real(self, players, ball, *args, **kwargs)
+            if hasattr(self, "pressing_since"):
+                probe._check_c2(self, players, ball, before)
+            return out
         return wrapped
+
+    def _check_c2(self, d, players, ball, before: dict) -> None:
+        holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
+        if holder is None:
+            return
+        team = "away" if holder.team == "home" else "home"
+        if team not in d.pressing_since or d.press_carrier.get(team) != holder.name \
+                or before.get(team) == holder.name:
+            return
+        by_name = {p.name: p for p in players}
+        for name, a in d.assignments.items():
+            f, r = by_name.get(name), by_name.get(a.mate)
+            if a.role != MARQUAGE or not d.follows.get(name) or d.followed.get(name) != a.mate or f is None \
+                    or r is None or r.poste == "GK" or r.position.distance_to(holder.position) > FOLLOW_M:
+                continue
+            pass_m = holder.position.distance_to(r.position)
+            flight = travel_time_s(pass_m, launch_speed_mps(pass_m))
+            self.c2_checked += 1
+            if flight is not None and flight - arrival_time_s(f, _marking_spot(r, holder, marking_distance_m(f))) <= 0.0:
+                self.c2_violations += 1
 
     def counter_press(self, real):
         probe = self
@@ -125,7 +160,7 @@ class Probe:
 
         def wrapped(self, team, players, now_s, *args, **kwargs):
             out = real(self, team, players, now_s, *args, **kwargs)
-            probe._open(team, now_s, self.trigger_until[team])
+            probe._open(team, now_s, self.trigger_until[team] if hasattr(self, "trigger_until") else math.inf)
             return out
         return wrapped
 
@@ -156,10 +191,14 @@ class Probe:
             self.last_press = (holder.name, presser)
         else:
             self.last_press = None
+        self.now_s = now_s
+        conditional = d is not None and hasattr(d, "pressing_since")
         for team in list(self.episodes):
             ep = self.episodes[team]
             if holder is not None and holder.team == team:
                 self._close(team, now_s, "récupération")
+            elif conditional and team not in d.pressing_since:
+                self._close(team, now_s, "course perdue par tous")
             elif now_s >= ep["until"]:
                 self._close(team, ep["until"], "fin des 5 s")
         if holder is None or holder.name == self.last_holder:
@@ -195,13 +234,16 @@ class Probe:
             ratio = reachable_speed_mps(f) / max_speed_mps(f.pace)
             self.races.append((now_s / 60.0, _family(f.poste), ratio, None if math.isinf(margin) else margin,
                                ep["kind"], was, stops, gap, flight))
-        if followers and not any_win:
+        if followers and not any_win and not conditional:
             ep["end"] = now_s - ep["t0"]
 
     def result(self) -> dict:
+        for team in list(self.episodes):
+            self._close(team, self.now_s, "fin du match")
         return {"courses": self.races, "épisodes": self.closed, "sans receveur proche": self.no_receiver,
                 "pressing (s)": self.press_s, "changements de presseur": self.press_changes,
-                "groupe de presseurs": [sum(self.pools), len(self.pools)]}
+                "groupe de presseurs": [sum(self.pools), len(self.pools)],
+                "C2 vérifiés": self.c2_checked, "C2 violations": self.c2_violations}
 
 
 def play(i: int, duration_minutes: float = 90.0) -> dict:
@@ -278,6 +320,10 @@ def analyse(results: list[dict]) -> dict:
         f"{sum(m['changements de presseur'] for m in results) / press_min:.2f} (moyenne des matchs "
         f"{statistics.fmean(changes):.2f} ± {1.96 * statistics.stdev(changes) / math.sqrt(len(changes)) if len(changes) > 1 else 0:.2f}"
         f" ; {press_min:.0f} min de pressing)")
+    if any("C2 vérifiés" in m for m in results):
+        out["C2 : suiveurs qui gardent un receveur inatteignable"] = (
+            f"{sum(m.get('C2 violations', 0) for m in results)} sur {sum(m.get('C2 vérifiés', 0) for m in results)}"
+            " marquages vérifiés au changement de porteur")
     pools = [m["groupe de presseurs"] for m in results]
     out["témoin : taille moyenne du groupe de candidats au pressing"] = round(
         sum(p[0] for p in pools) / max(1, sum(p[1] for p in pools)), 3)
@@ -287,6 +333,10 @@ def analyse(results: list[dict]) -> dict:
             continue
         out[f"épisodes {kind}"] = len(sub)
         out[f"{kind} : durée actuelle"] = _q([e[4] for e in sub], "s")
+        durations = sorted(e[4] for e in sub)
+        if len(durations) >= 20:
+            out[f"{kind} : durée actuelle, 95e centile"] = f"{statistics.quantiles(durations, n=20)[-1]:.2f} s"
+        out[f"{kind} : C3, part au-delà de 10 s"] = _ci(sum(1 for d in durations if d > 10.0), len(durations))
         out[f"{kind} : durée simulée par la règle"] = _q([e[1] for e in sub], "s")
         reasons: dict[str, int] = {}
         for e in sub:

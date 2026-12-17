@@ -1418,3 +1418,32 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Niveau** : 3 (Fred)
 - **Statut** : validée par le propriétaire
 - **Historique** : 17/12/2026, proposée par Fred (niveau 3) ; propriétaire : « GO, lance la trace M1 et la scène M2 », puis « go pour déclarer ».
+
+### DEC-078 — `L08c` : sonde rejouée après le `L163` ; pas de gradient de fatigue sur les courses (C1 intenable) ; règle DEC-074 gardée, fatigue en témoin, diagnostic de l'engagement à part (`L168`) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L08c (phase 1, systémique) ; crée `v2-realisme/L168`
+- **Question** : C1 de DEC-074 (courses gagnées qui baissent avec la fatigue) étant intenable selon la sonde rejouée sur le moteur du `L163`, faut-il coder, reformuler C1 ou changer de piste ?
+- **Décision** : règle DEC-074 codée telle quelle ; C1 devient un témoin (tableau fatigue × distance au point, attaquants et milieux, avec intervalles de confiance ; découpage par minute) ; critères d'arrêt : C2 (0 suiveur qui garde un receveur qu'il ne peut plus atteindre avant le ballon) et C3 (durées d'épisode ; plus de 5 % des contre-pressings au-delà de 10 s -> arrêt et retour au propriétaire) ; contrôle de l'instrument : au moins 95 % de courses gagnées à 0-1 m. Ticket de diagnostic `L168` (« l'engagement dans le pressing baisse-t-il avec la fatigue ? », sans code moteur) en fin de phase 1.
+- **Justification** : sonde de 100 matchs (PC, `.scratch/v2-realisme/mesures/L163-sonde-apres2-100.*`) : courses gagnées 26,6 % (C0 tenu) ; à distance égale du point, aucun gradient de fatigue chez les attaquants et milieux (6-10 m : 35,6 % à moins de 0,90 de la pointe, 36,1 % à 0,98 ou plus) ; la sonde lit la même vitesse que `movement.time_to_reach_s` (`reachable_speed_mps`, énergie comprise), aucun artefact ; 2 à 12 % de vitesse en moins font 0,1 à 0,25 s contre des marges étalées sur plus de 2 s ; en vrai, le pressing baisse en fin de match surtout par l'engagement (efforts consentis), peu par la vitesse de pointe (connaissance générale, non vérifiée ici).
+- **Alternatives** : coder avec C1 (échec connu, rejeté) ; engagement lu sur l'énergie dans le `L08c` (seconde lecture interdite par le ticket, constante, double comptage possible avec Work Rate et Stamina, rejeté ici, renvoyé au `L168`) ; suspendre (durée fixe sans attribut gardée, rejeté).
+- **Risques** : épisodes longs sans plafond (C3) ; baisse réelle de l'engagement non modélisée tant que le `L168` n'est pas fait.
+- **Critères d'arrêt** : C2 = 0 cas (test et sonde, 100 matchs, graines 0-99, PC) ; C3 : au plus 5 % des contre-pressings au-delà de 10 s (critère d'arrêt validé par le propriétaire, pas une constante du moteur) ; au moins 95 % de courses gagnées à 0-1 m. C2 ou C3 manqué : arrêt, sans seconde version.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO B, fatigue en témoin, seuil 5 % validé »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) après la sonde rejouée sur le moteur du `L163` ; validée.
+  - 17/12/2026, C3 manqué à la série « après » : règle retirée, `L08c` clos sans correction (DEC-079).
+
+### DEC-079 — `L08c` : C3 manqué ; règle DEC-074 retirée, `L08c` clos sans correction, diagnostic des contre-pressings longs (`L169`) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L08c (phase 1, systémique) ; crée `v2-realisme/L169` (diagnostic sans code, fin de phase 1)
+- **Question** : C3 étant manqué (critère d'arrêt de DEC-078), que faire de la règle DEC-074 et du ticket ?
+- **Décision** : correction retirée sans seconde version (`v2engine/` et `tests/` identiques à `f654b23`, `TRIGGER_S` = 5 s gardé) ; `L08c` clos sans correction ; sonde `scripts/sonde_courses_pressing.py` gardée en lecture seule (mesure d'une règle future : durées sans plafond, 95e centile, part au-delà de 10 s, C2) ; ticket `L169`, diagnostic sans code moteur : cause de chaque contre-pressing de plus de 10 s (aucun receveur à moins de `FOLLOW_M` : l'épisode continuait ; épisode traversant un arrêt de jeu ou un ballon libre ; porteur qui garde le ballon), part de chaque cause avec IC, 100 matchs, graines 0-99, PC ; toute règle de sortie reprise ensuite passe par une nouvelle proposition de Fred et une décision du propriétaire, avec le cas « aucune course jouée » tranché par écrit ; leçon en section 9 de `docs/agents/revision-feuille-de-route.md`.
+- **Justification** : 100 matchs appariés (PC, `.scratch/v2-realisme/mesures/L08c-sonde-apres-100.log`, `L08c-comparaison.log`) : C2 tenu (0 violation sur 88 720 marquages vérifiés) ; instrument 96,8 % à 0-1 m ; C3 manqué : 6,5 % [6,2 ; 6,9] des contre-pressings au-delà de 10 s (seuil 5 %), médiane des épisodes longs 26,2 s, 311 sans changement de porteur ; porte 1 : compacité autour du ballon 11,81 -> 12,50 m (+ 5,9 %), couverture du presseur 0,604 -> 0,568 (- 6,0 %), significatifs ; témoins : buts 5,78 -> 5,16, tirs par équipe 17,6 -> 15,85, face-à-face 3,55 -> 3,05, pressings suivis d'une récupération en 5 s 0,208 -> 0,170.
+- **Alternatives** : suspendre (même effet, engage la même règle, rejeté) ; plafond de durée (rustine, deux couches, exclu par DEC-074, rejeté) ; fin d'épisode sans receveur proche codée sans diagnostic (seconde version interdite, cause non mesurée, rejeté) ; seuil de C3 relevé (critère déplacé après coup, rejeté).
+- **Risques** : durée fixe de 5 s maintenue sans lecture d'attribut jusqu'à la nouvelle règle ; la cause peut se révéler unique et simple (coût : une série).
+- **Critères d'arrêt** : retrait vérifié (diff vide de `v2engine/` et `tests/` contre `f654b23`) ; suite PC au compte attendu ; diagnostic : chaque épisode de plus de 10 s attribué à une cause, parts avec IC.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO, retire la règle et clos le L08c »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) après la série « après » du `L08c` ; validée.
