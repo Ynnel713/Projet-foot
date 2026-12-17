@@ -15,9 +15,11 @@ Un match complet par vingt lots livrés, aux créneaux VIS-02 à VIS-07 :
 | VIS-04 | porte 3 (`L106`) |
 | VIS-05 | porte 4 (`L144`) |
 | VIS-06 | porte 5 (`L124`) |
-| VIS-07 | fin de la calibration (`L82`) |
+| VIS-07 | fin de la calibration (`L82`) — **porte dure** (DEC-110) : deux matchs complets sur le moteur calibré, grille signée par le propriétaire ; sans elle, la calibration n'est pas déclarée verte |
 
 Le match visionné est tiré sur la révision de la porte, graine notée dans le ticket du créneau.
+
+Les tickets nés des visionnages VIS-02 à VIS-07 sont pris sur la réserve « correctifs post-VIS-xx » (lot `methode/RESERVE-VIS`, 25 h non allouées, activables seulement sur GO du propriétaire, DEC-111).
 
 ## Séquencement
 

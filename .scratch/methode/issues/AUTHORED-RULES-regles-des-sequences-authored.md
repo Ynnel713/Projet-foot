@@ -8,7 +8,7 @@
 
 **Classification :** mesure seule (aucun code moteur). **Critère d'arrêt :** document relu et accepté par le propriétaire.
 
-**Blocked by :** aucun.
+**Blocked by :** `CON-01` (classification du 30 m/s et vérifications de continuité des quatre cas nommés ; ajouté le 17/12/2026 à la demande du propriétaire).
 
 ## Estimation
 

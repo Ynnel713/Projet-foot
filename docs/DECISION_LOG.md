@@ -1857,3 +1857,45 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « Règle du juste-à-temps le 17/12/2026 : aucun ticket créé à la clôture sans correction (dette nommée à la place) ; plafond 2 tickets conditionnels actifs par lot porteur ; refus QC si un diagnostic n'a pas d'hypothèse actionnable écrite avant lancement. »
 - **Historique** :
   - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-109 — Après la revue de la feuille de route : leviers par volume de CAL-01 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : suite de la revue de la feuille de route du 17/12/2026 (après la partie 3 ; aucun code moteur)
+- **Question** : que faire d'un volume encore hors bande après la calibration ?
+- **Décision** : lot `methode/CAL-01-LEVIERS` (2 h, « Outillage et méthode », à faire avant le premier CAL-01) ; annexe « Leviers par volume » ajoutée à `docs/CAL_01_PROTOCOLE.md` (section 7) : buts → `L39`, `L70`, `L148`, `L157` ; centres → `L39` ; corners → `L39`, `L60`, `L61` ; les sept autres volumes à compléter par le lot ; un volume hors bande après `L80` à `L82` signale un levier manquant et donne un ticket de comportement, pas de calibration. Un levier lit son volume en témoin, jamais comme cible avant `L80`.
+- **Justification** (du propriétaire) : si un volume reste hors bande après la calibration, ce n'est pas un raté de calibration mais un levier qui manque.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : recommandation « CAL-01 levier (2 h) : dans le protocole, lister les comportements candidats-leviers par volume hors bande (buts → L39, L70, L148, L157 ; centres → L39 ; corners → L39 + L60/L61). Si un volume reste hors bande après L80–L82, ce n'est pas un raté de calibration, c'est un signal « le levier manque » → ticket comportement, pas ticket calibration. », puis « Appliquer les trois. Réserve : 25 h. (Marge plus réaliste pour 6 visionnages ; ligne non dépensée sans GO, donc coût nul tant qu'inactive.) CAL-01 : laisser tel quel avec la note. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».
+
+### DEC-110 — Après la revue de la feuille de route : VIS-07 en porte dure (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : suite de la revue de la feuille de route du 17/12/2026 (après la partie 3 ; aucun code moteur)
+- **Question** : la calibration peut-elle être déclarée verte sans l'œil du propriétaire ?
+- **Décision** : VIS-07 devient une porte dure : deux matchs complets sur le moteur calibré (candidat de `L82`), grille de `docs/GRILLE_VISIONNAGE.md` signée par le propriétaire ; sans elle, la calibration n'est pas déclarée verte et `L82` ne se clôt pas (fiche de `L82` et de VIS-07 mises à jour) ; les 32 lots « Après la calibration » attendent VIS-07 au tableau (colonne « Attend » ; leurs fiches gardent `L82`, la règle est portée par VIS-07, `L82` et le tableau). VIS-07 attend le candidat de `L82`, pas sa clôture (pas de dépendance circulaire).
+- **Justification** (du propriétaire) : « passe l'œil d'un connaisseur » est une exigence non négociable ; un créneau facultatif ne la garantit pas.
+- **Alternatives** : sans objet
+- **Risques** : la calibration peut attendre la disponibilité du propriétaire.
+- **Critères d'arrêt** : grille signée par le propriétaire.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : recommandation « VIS-07 en porte dure (0 h, décision) : le passage de la calibration ne se prononce pas « vert » avant que le propriétaire ait regardé 2 matchs complets sur le moteur calibré et signé la grille. Aujourd'hui VIS-07 est un créneau dans le tableau ; il doit être un refus bloquant. », puis « Appliquer les trois. Réserve : 25 h. (Marge plus réaliste pour 6 visionnages ; ligne non dépensée sans GO, donc coût nul tant qu'inactive.) CAL-01 : laisser tel quel avec la note. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».
+
+### DEC-111 — Après la revue de la feuille de route : réserve « correctifs post-VIS-xx » (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : suite de la revue de la feuille de route du 17/12/2026 (après la partie 3 ; aucun code moteur)
+- **Question** : comment financer les tickets nés des visionnages sans en faire des orphelins ?
+- **Décision** : lot `methode/RESERVE-VIS` : 25 h non allouées, activables seulement sur GO du propriétaire ; chaque activation est notée (date, GO, ticket, heures) et la réserve baisse d'autant ; ligne budgétaire, 0 ticket. Total suivi : 389 h 40 + 2 h (CAL-01-LEVIERS) + 25 h = 416 h 40, dont 391 h 40 hors réserve ; 126 lots, 194 tickets à la colonne. `docs/GRILLE_VISIONNAGE.md` renvoie à la réserve.
+- **Justification** (du propriétaire) : sans réserve, VIS-02 à VIS-07 produisent des tickets orphelins ; 25 h, marge plus réaliste pour six visionnages ; coût nul tant que la ligne est inactive.
+- **Alternatives** : sans objet
+- **Risques** : la réserve gonfle le total affiché (lu avec et sans réserve).
+- **Critères d'arrêt** : réserve épuisée ou fin de VIS-07.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : recommandation « Buffer de remédiation (20–25 h) : une ligne budgétaire nommée « correctifs post-VIS-xx », non allouée, activable sur GO. Sans ce buffer, VIS-02 → VIS-07 produisent des tickets orphelins. », puis « Appliquer les trois. Réserve : 25 h. (Marge plus réaliste pour 6 visionnages ; ligne non dépensée sans GO, donc coût nul tant qu'inactive.) CAL-01 : laisser tel quel avec la note. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».

@@ -61,3 +61,15 @@ Un volume dans la bande mais à plus de ± 15 % de la baseline est noté `dans l
 - Pas un critère de porte : la porte reste verte ou rouge sur ses propres critères de phase.
 - Pas une cible : avant `L80`, aucun ticket ne vise un volume (règle d'or de `CLAUDE.md`).
 - Pas un réglage : aucune constante n'est touchée à la suite d'un CAL-01 ; une alerte ouvre au plus un diagnostic.
+
+## 7. Leviers par volume (annexe, DEC-109)
+
+Ajoutée le 17/12/2026 sur décision du propriétaire (lot `methode/CAL-01-LEVIERS`, 2 h, qui la vérifie et la complète). Pour chaque volume hors bande, les comportements du moteur qui peuvent le faire bouger : les « leviers ». **Si un volume reste hors bande après `L80` à `L82`, ce n'est pas un raté de calibration : c'est le signal qu'un levier manque, et la suite est un ticket de comportement, pas un ticket de calibration.**
+
+| Volume | Leviers candidats (lots) | Ce que fait le levier |
+|---|---|---|
+| Buts par match | `L39`, `L70`, `L148`, `L157` | centres (erreur continue, variété), fatigue (exécution et lucidité), prudence du porteur selon le coût de la perte, redécision après la rotation |
+| Centres par équipe | `L39` | décision et exécution du centre |
+| Corners par match | `L39`, `L60`, `L61` | centres contrés ou dégagés en corner ; placement et exécution du corner |
+
+Les sept autres volumes (tirs, tirs cadrés, passes, passes réussies, fautes, hors-jeu, tacles) n'ont pas encore de levier nommé : le lot `CAL-01-LEVIERS` les complète avant le premier CAL-01. Un levier lit son volume en **témoin**, jamais comme cible avant `L80` (règle d'or de `CLAUDE.md`).

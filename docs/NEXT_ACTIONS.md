@@ -3,7 +3,7 @@
 Décision du propriétaire du 17/12/2026 (DEC-107), à la fin de la revue de la feuille de route (parties 1 à 3). Claude Code enchaîne dans cet ordre sans redemander ; chaque lot garde sa clôture (expert + contrôle qualité) et la règle des délégations de `CLAUDE.md`.
 
 1. **CON-01** (1 h, instrument) : registre des constantes, deux lectures du 30 m/s, vérifications de continuité du `L53b` (90°), du `L96` (1 m) et du piège du hors-jeu (5 m) (DEC-103 à DEC-106), en lecture seule.
-2. **CAL-01** (3 h, instrument) : protocole et gabarit (livrés à la partie 2). **Ne pas lancer avant `L142`.**
+2. **CAL-01** (3 h, instrument) : protocole et gabarit (livrés à la partie 2). **Ne pas lancer avant `L142`.** Avec **CAL-01-LEVIERS** (2 h, DEC-109), annexe des leviers par volume, à faire avant le premier CAL-01.
 3. **PER-01** (4 h, instrument) : spécification de la perception et audit des comportements défensifs.
 4. **ATT-01** (3 h, instrument) : audit de visibilité à l'œil des attributs branchés (34, et non 44, comme corrigé à la partie 2).
 5. **SCE-01** (5 h, instrument) : huit scénarios ; S1 mesuré une fois écrit le runner d'injection d'état initial.
@@ -14,3 +14,5 @@ Décision du propriétaire du 17/12/2026 (DEC-107), à la fin de la revue de la 
 10. **SJ05 à SJ08** avant la calibration (rang inchangé, DEC-097).
 
 Lots d'outillage de la partie 3 : `AUTHORED-RULES` (`docs/AUTHORED_RULES.md`) et `DETTES` (`docs/DETTES.md`), 2 h chacun au tableau, rangés juste après `CON-01` ; leurs documents sont créés à la revue (partie 3) et le lot les relit et les complète (DETTES : rapprochement avec `docs/agents/portes.md`).
+
+Ajouts du 17/12/2026 après la partie 3 : VIS-07 devient une porte dure de la calibration (deux matchs, grille signée ; DEC-110) ; les tickets nés des visionnages sont pris sur la réserve `RESERVE-VIS` (25 h, sur GO seulement ; DEC-111).
