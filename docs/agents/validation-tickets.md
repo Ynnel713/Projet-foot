@@ -31,7 +31,16 @@ Conséquence : un commit sans ticket clôturé est désormais refusé (avant, un
 | `.claude/agents/expert.md` | projet | Sous-agent expert, outils Read/Grep/Glob seulement (pas d'écriture, pas de shell, pas de MCP) |
 | `.claude/skills/valider-ticket-simulafoot/SKILL.md` | projet | Orchestration : dossier, expert, vérifications, QC, décision, traçabilité |
 | `.claude/skills/valider-ticket-simulafoot/cloture.py` | projet | Empreinte du changement + table de décision déterministe (`--selftest`) |
-| `controle-qualite`, `/valider-etape`, `.claude/qc/*` | global + projet, **inchangés** | Contrôle qualité existant, journal, verrou de commit |
+| `controle-qualite`, `/valider-etape`, `.claude/qc/*` | global + projet ; inchangés jusqu'au 17/12/2026, puis règle des constantes et séquences authored ajoutée à `controle-qualite` (DEC-113) | Contrôle qualité existant, journal, verrou de commit |
+
+## Constantes, seuils et séquences authored (depuis le 17/12/2026, DEC-100 et DEC-113)
+
+Règle de `docs/AUTHORED_RULES.md` (section 4), reprise ici à la demande du propriétaire (17/12/2026) :
+
+- un ticket qui introduit une constante, un seuil ou un déclencheur écrit au contrat, avant le code, le test de légitimité (section 2 : type, signature et borne si authored, source si constante physique, ablation, contradiction) ; la constante est inscrite dans `docs/REGISTRE_CONSTANTES.md` avec son type (correspondance des types : section 1 de `docs/AUTHORED_RULES.md`) ;
+- une séquence authored porte dans le code l'étiquette `AUTHORED:` et la référence de sa DEC ;
+- le message de commit cite la DEC et la section 2 de `docs/AUTHORED_RULES.md` ;
+- l'expert (`.claude/agents/expert.md`, section « Seuils ») rend REJECTED et le contrôle qualité (`.claude/agents/controle-qualite.md`, section « Règles ») rend REFUSÉ si le test, l'inscription au registre ou l'étiquette manque ; une validation du propriétaire ne légitime pas un seuil tout ou rien (constante de réglage, refus automatique (1) de l'expert).
 
 ## Fred : conseil, hors de la clôture (depuis le 12/12/2026)
 

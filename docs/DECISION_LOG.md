@@ -1913,3 +1913,17 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « Option A. Garder 30 m/s, ouvrir la dette. Raison : L32 (Puissance de frappe et course du tireur, 3 h 40, phase 4, avant L144) couvre déjà exactement ce problème — « Vitesse du tir selon Long Shots et l'élan ». La dette n'est donc pas un ticket à créer, c'est un renvoi : D-XX “vitesse de frappe fixe à 30 m/s, résolue par L32”. Coût : 0. Si L32 n'était pas là, j'aurais dit B, mais il est là. »
 - **Historique** :
   - 17/12/2026, décision du propriétaire au `CON-01` ; appliquée.
+
+### DEC-113 — AUTHORED-RULES : « authored » réservé aux séquences, une validation ne légitime pas un nombre ; règle de commit reprise par l'expert et le contrôle qualité (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/AUTHORED-RULES` (mesure seule, aucun code moteur)
+- **Question** : (1) comment faire correspondre les cinq types du registre des constantes (`CON-01`) et les catégories de `docs/AUTHORED_RULES.md`, en particulier une valeur validée par le propriétaire qui n'est ni physique ni une séquence ; (2) la règle de commit de `docs/AUTHORED_RULES.md` doit-elle être reprise par les fiches de l'expert et du contrôle qualité ?
+- **Décision** : (1) option A, sans nouvelle catégorie : « authored » est réservé aux séquences déclenchées par une signature d'état ; le type `constante authored` du registre devient `paramètre de loi`, rangé « loi générale », légitime seulement s'il règle la forme d'une loi continue (pas de seuil, issue branchée sur les attributs), sa valeur restant une constante produit à calibrer ; un seuil ou une durée tout ou rien, même validé, est une `constante de réglage` (rustine candidate : refus pour du code nouveau, dette pour l'existant) ; un `seuil de perception` est une constante physique s'il a une source de physiologie, sinon `inconnu`. (2) Règle reprise dans `docs/agents/validation-tickets.md`, `.claude/agents/expert.md` (REJECTED si le test de légitimité, l'inscription au registre ou l'étiquette `AUTHORED:` manque) et `.claude/agents/controle-qualite.md` (REFUSÉ dans le même cas).
+- **Justification** : `CLAUDE.md`, « aucune rustine, même avec l'accord du propriétaire » ; avis de Fred (niveau 3) : sans cette séparation, « validé » deviendrait synonyme de « légitime » et des seuils entreraient sous étiquette.
+- **Alternatives** : B, quatrième catégorie « paramètre de loi » (mêmes verdicts, risque de rebaptiser tout nombre validé) ; C, tout nombre validé est authored (`FOLLOW_M` passerait ; rejetée par Fred). Pour (2) : reprise dans `validation-tickets.md` seul, ou aucune reprise.
+- **Risques** : si A est trop strict, des seuils validés deviennent des dettes nommées (sans ticket ni code, réversible) ; l'expert et le contrôle qualité refusent désormais un ticket sans test de légitimité.
+- **Critères d'arrêt** : sans objet (aucun changement du moteur).
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A).
+- **Statut** : validée par le propriétaire le 17/12/2026 : (1) « A : forme continue (Recommandé) » ; (2) « Oui, partout (Recommandé) » (réponses aux deux questions du lot).
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au lot `AUTHORED-RULES` ; appliquée (`docs/AUTHORED_RULES.md`, `docs/REGISTRE_CONSTANTES.md`, `docs/agents/validation-tickets.md`, fiches de l'expert et du contrôle qualité).
