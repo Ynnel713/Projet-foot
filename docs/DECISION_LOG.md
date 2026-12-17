@@ -1899,3 +1899,17 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : recommandation « Buffer de remédiation (20–25 h) : une ligne budgétaire nommée « correctifs post-VIS-xx », non allouée, activable sur GO. Sans ce buffer, VIS-02 → VIS-07 produisent des tickets orphelins. », puis « Appliquer les trois. Réserve : 25 h. (Marge plus réaliste pour 6 visionnages ; ligne non dépensée sans GO, donc coût nul tant qu'inactive.) CAL-01 : laisser tel quel avec la note. »
 - **Historique** :
   - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».
+
+### DEC-112 — CON-01 : 30 m/s gardé comme constante physique, vitesse du tir renvoyée au L32 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/CON-01` (registre des constantes, mesure seule)
+- **Question** : `possession.MAX_PASS_MPS` (30 m/s) est-il un clamp à retirer ou une borne physique (DEC-103) ?
+- **Décision** : option A. 30 m/s inscrit dans `docs/REGISTRE_CONSTANTES.md` comme constante physique provisoire, sans retrait. La vitesse fixe de tous les tirs (`match.SHOT_SPEED_MPS = MAX_PASS_MPS`) devient la dette D-18 de `docs/DETTES.md`, renvoyée au lot `L32` (puissance de frappe et course du tireur, phase 4, avant `L144`) ; aucun ticket nouveau.
+- **Justification** (du propriétaire) : `L32` couvre déjà la vitesse du tir selon Long Shots et l'élan ; coût nul. Sans `L32`, l'option B (retrait) aurait été retenue.
+- **Alternatives** : option B, retrait de la constante et loi de frappe du tir dans le même lot (passes, tirs et parades changés en même temps).
+- **Risques** : les tirs restent uniformes jusqu'au `L32`.
+- **Critères d'arrêt** : sans objet (aucun changement du moteur).
+- **Niveau** : propriétaire (avis de Fred, niveau 3 : option A, constante physique provisoire et dette « vitesse de frappe selon le joueur »).
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Option A. Garder 30 m/s, ouvrir la dette. Raison : L32 (Puissance de frappe et course du tireur, 3 h 40, phase 4, avant L144) couvre déjà exactement ce problème — « Vitesse du tir selon Long Shots et l'élan ». La dette n'est donc pas un ticket à créer, c'est un renvoi : D-XX “vitesse de frappe fixe à 30 m/s, résolue par L32”. Coût : 0. Si L32 n'était pas là, j'aurais dit B, mais il est là. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au `CON-01` ; appliquée.
