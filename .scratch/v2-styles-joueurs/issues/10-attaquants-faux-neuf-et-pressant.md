@@ -2,7 +2,7 @@
 
 **Chantier :** `v2-styles-joueurs`. **Priorité :** P2. **Catégorie :** comportement.
 
-**Status:** ouvert (05/12/2026, chantier validé par le propriétaire)
+**Status:** ouvert (05/12/2026, chantier validé par le propriétaire) ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
 
 **Catalogue redéfini par le propriétaire le 05/12/2026** (19 styles, qui est le joueur et non une consigne d'équipe, `spec.md`) : ce ticket est mis à jour en conséquence.
 

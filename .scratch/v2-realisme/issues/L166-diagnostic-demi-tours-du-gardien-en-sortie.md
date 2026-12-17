@@ -1,6 +1,6 @@
 # L166: Diagnostic des demi-tours du gardien en sortie
 
-**Status:** à faire (17/12/2026) ; phase 1, ajouté à la fin, avant la porte 1 (`L142`) (règle 2) ; réserve A1 de l'expert au `L163`, acceptée par le propriétaire : « GO, j'accepte la réserve A1, clôture le L163 ».
+**Status:** à faire (17/12/2026) ; phase 1, ajouté à la fin, avant la porte 1 (`L142`) (règle 2) ; réserve A1 de l'expert au `L163`, acceptée par le propriétaire : « GO, j'accepte la réserve A1, clôture le L163 » ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
 
 **Origine :** depuis le temps d'arrivée commun (`L163`, `movement.time_to_reach_s`), les demi-tours du gardien en sortie passent de 0,22 à 0,58 par match (3,3 % -> 8,9 % des sorties ; 100 matchs appariés, PC, `L163-avant-100.log` et `L163-apres2-100.log`, lignes 73-74) ; sorties par match et face-à-face inchangés. À l'écran : un gardien qui sort à la rencontre d'un adversaire puis rebrousse chemin, environ une fois tous les deux matchs.
 

@@ -1,6 +1,6 @@
 # L168: Diagnostic : l'engagement dans le pressing baisse-t-il avec la fatigue ?
 
-**Status:** à faire (17/12/2026) ; phase 1, ajouté à la fin, avant la porte 1 (`L142`) (règle 2) ; créé par la décision du propriétaire du 17/12/2026 au `L08c` : « GO B, fatigue en témoin, seuil 5 % validé » (DEC-078).
+**Status:** à faire (17/12/2026) ; phase 1, ajouté à la fin, avant la porte 1 (`L142`) (règle 2) ; créé par la décision du propriétaire du 17/12/2026 au `L08c` : « GO B, fatigue en témoin, seuil 5 % validé » (DEC-078) ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-089)
 
 **Origine :** au `L08c`, la sonde des courses du pressing (100 matchs, PC, `.scratch/v2-realisme/mesures/L163-sonde-apres2-100.*`) ne montre aucun gradient de fatigue sur les courses gagnées : à distance égale, un attaquant fatigué gagne autant de courses qu'un frais (2 à 12 % de vitesse en moins font 0,1 à 0,25 s). En vrai, une équipe presse moins en fin de match surtout parce que ses joueurs s'engagent moins souvent (efforts intenses consentis), pas parce qu'ils perdent leurs courses. À l'écran : un attaquant à bout de forces en fin de match se lance dans le pressing aussi souvent qu'à la première minute.
 

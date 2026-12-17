@@ -8,7 +8,7 @@
 
 **What to build :** contrat à proposer, sur le modèle de la porte A : compacité, distances entre lignes, alignement de la dernière ligne, coulissement, pressings suivis d'une récupération, couverture du presseur, sauts de place ; témoins : buts, tirs, face-à-face (règle 4 du `L136`).
 
-**Blocked by :** porte 0 (`L141`), `L51`, `L53`, `L96`, `L08b-d`, `L44` et tout ticket ajouté à la phase 1. **Bloque :** toute la phase 2.
+**Blocked by :** porte 0 (`L141`), `L08b-d`, `L44`, `L162b` (DEC-086, 17/12/2026 : `L158` retiré, `L166` reporté après la calibration, `L162` et `L160` fusionnés en `L162b` ; `L51`, `L53` et `L96` livrés ; `L169` passe par `L08b-d`). **Bloque :** toute la phase 2.
 
 ## Estimation
 

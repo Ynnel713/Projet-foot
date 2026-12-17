@@ -1447,3 +1447,145 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « GO, retire la règle et clos le L08c »
 - **Historique** :
   - 17/12/2026, proposée par Fred (niveau 3) après la série « après » du `L08c` ; validée.
+
+### DEC-080 — Revue de la feuille de route (partie 1) : `L143` retiré, remplacé par le checkpoint de calibration par porte (CAL-01) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 (aucun code moteur) ; `v2-realisme/L143`
+- **Question** : faut-il garder le diagnostic « d'où viennent les buts » (`L143`, phase 2, 3 h 55) ?
+- **Décision** : `L143` retiré (statut « Retiré — décision du propriétaire du 17/12/2026, remplacé par le checkpoint de calibration par porte (CAL-01, partie 2) »), sorti du tableau et du total ; aucun lot ne l'attendait.
+- **Justification** (du propriétaire) : doublon du `L110` (diagnostic des buts en transition, livré le 09/12) ; mesure de l'origine de chaque but sur un moteur non stabilisé (main 5,7, `L143` 6,44, `L51b` 6,3 buts par match) ; « un diagnostic sur un volume faux produit du faux ».
+- **Alternatives** : le garder après la porte 1 (rejeté par le propriétaire).
+- **Risques** : l'origine des buts n'est relue qu'aux checkpoints CAL-01 (partie 2).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L143 retiré le 17/12/2026, remplacé par CAL-01 (checkpoint de calibration par porte, à créer en partie 2). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-081 — Revue de la feuille de route (partie 1) : `L158` retiré, reporté après calibration sous condition de volume stabilisé (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L158`
+- **Question** : faut-il faire l'audit « un attribut, deux chemins sur une même grandeur » (`L158`, 4 h 30) avant la porte 1 ?
+- **Décision** : `L158` retiré (statut « Retiré — décision du propriétaire du 17/12/2026, reporté après calibration sous condition de volume stabilisé »), sorti du tableau, du total et de la colonne « Attend » du `L142`.
+- **Justification** (du propriétaire) : audit sur un moteur non calibré ni assemblé (staging) ; DEC-067 a déjà accepté l'angle mort (`L53b2`) ; le `L163` (temps d'arrivée commun) unifie déjà deux chemins.
+- **Alternatives** : le garder en phase 1 (rejeté par le propriétaire).
+- **Risques** : un double chemin non vu jusqu'à la reprise après calibration.
+- **Critères d'arrêt** : reprise seulement après calibration et volumes stabilisés.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Retiré — décision du propriétaire du 17/12/2026, reporté après calibration sous condition de volume stabilisé »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-082 — Revue de la feuille de route (partie 1) : seize lots reportés après la calibration (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : quels lots ouverts n'ont pas leur place avant la calibration ?
+- **Décision** : `L149`, `L150`, `L166`, `L72`, `L41`, `L49`, `L17c`, `L26`, `L77`, `L58`, `L16`, `L13`, `SJ09`, `SJ10`, `SJ11`, `SJ12` passent dans la section « Après la calibration » du tableau (heures inchangées, ligne « reporté après calibration — décision du 17/12/2026 », `L82` ajouté à leur colonne « Attend », vagues recalculées dans la section). Les lots d'avant la calibration ne les attendent plus : `L54` (sans `L149`, `L150`), `L142` (sans `L166`), `L78` (sans `L58`, attend `L73` seul), `L50` (sans `L49`), `L73` et `L75` (sans `L72`), `L81` et `L124` (sans `L49`). SJ05 à SJ08 restent avant la calibration. Le `L155`, cité dans la liste du propriétaire, n'est pas reporté : il est fusionné dans `L100a1` (DEC-085, section 1.5 de la même décision, et décompte des tickets de la section 1.9).
+- **Justification** (du propriétaire) : diagnostics sans hypothèse actionnable (`L149`, `L150`, `L155`, `L166`), tickets de phase 4 sans effet sur les volumes de base, styles d'attaquants non prioritaires ; précédent `L118a` / `L118b` (« sous le seuil, pas de correctif »).
+- **Alternatives** : les garder à leur phase (rejeté par le propriétaire).
+- **Risques** : la porte 4 (`L144`) et la porte 5 (`L124`) se jouent sans la validation du jeu sans ballon (`L49`), du jeu aérien (`L58`) ni des styles (`L13`) ; la calibration hérite des défauts qu'ils auraient montrés.
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Reportés après calibration le 17/12/2026 : L149, L150, L155, L166, L72, L41, L49, L17c, L26, L77, L58, L16, L13, SJ09–SJ12. Motif : diagnostic sans hypothèse actionnable, ou ticket sans impact sur les volumes de base, ou style attaquant non prioritaire. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée (`L155` fusionné, voir DEC-085).
+
+### DEC-083 — Revue de la feuille de route (partie 1) : un ticket par lot pour `L08b-d`, `L54`, `L59`, `L60`, `L62`, `L64` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : les lots à plusieurs tickets se clôturent-ils ticket par ticket ?
+- **Décision** : un lot livré = un ticket. `L08b` et `L08d` fusionnés dans `.scratch/v2-realisme/issues/L08b-d-style-pressing-et-suiveurs-du-pressing.md` (critères des deux tickets repris ; deux séries appariées, une par changement de comportement du moteur, `L08d` puis `L08b` : ordre confirmé par le propriétaire, voir l'historique) ; estimation du lot portée à 3 h 50 (réponse du propriétaire, voir l'historique) ; `L54`, `L59`, `L60`, `L62` et `L64` avaient déjà un fichier de lot unique depuis le 04/12/2026 (révision de la feuille de route) : seule la colonne « Nb tickets » passe à 1. Estimations inchangées. `L100a1` à `L100d` restent distincts.
+- **Justification** (du propriétaire) : 204 tickets pour 121 lots ; 40 min de clôture par sous-ticket fusionnable.
+- **Alternatives** : garder un ticket par sous-ticket (rejeté par le propriétaire).
+- **Risques** : sans objet pour la mesure : `L08b-d` garde deux séries appariées, une par changement de comportement du moteur (le « seul passage » d'abord prévu a été annulé par le propriétaire le 17/12/2026 : « L08b-d reste à deux séries appariées (L08b puis L08d), comme prévu au ticket initial. Annule la mention « un seul passage » dans DEC-083 et dans le ticket. »).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Fusion des tickets par lot le 17/12/2026 : L08b-d, L54, L59, L60, L62, L64. Un lot livré = un ticket. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+  - 17/12/2026, mesure en un seul passage annulée par le propriétaire (deux séries appariées).
+  - 17/12/2026, réserves de l'expert à la clôture de la revue, soumises une par une : ordre des séries (A1), réponse du propriétaire « L08d puis L08b (Recommandé) » (l'ordre de DEC-073 prévaut sur « L08b puis L08d » de son message) ; estimation du lot (A2), réponse « 3 h 50 (Recommandé) » (au lieu de 1 h 10 au tableau ; total 385 h 35 -> 388 h 15).
+
+### DEC-084 — Revue de la feuille de route (partie 1) : `L162` et `L160` fusionnés en `L162b` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; crée `v2-realisme/L162b`
+- **Question** : garder séparés le diagnostic du côté faible en longueur (`L162`, 2 h 40) et la lecture du renversement qui en dépend (`L160`, 3 h 10) ?
+- **Décision** : un lot `L162b` « Diagnostic côté faible en longueur + lecture du renversement (conditionnel au diagnostic) », 4 h ; critère d'arrêt : si le diagnostic ne produit pas de cause actionnable en 2 h de sonde, clôture en dette nommée et retrait de la partie correctif. `L160` n'est plus un lot ; `L162b` remplace `L162` et `L160` dans l'attente du `L142`. Fichier `.scratch/v2-realisme/issues/L162b-cote-faible-en-longueur-et-lecture-du-renversement.md`.
+- **Justification** (du propriétaire) : `L160` est conditionnel aux conclusions du `L162` ; même sujet.
+- **Alternatives** : deux lots (rejeté par le propriétaire).
+- **Risques** : 2 h de sonde peuvent ne pas suffire à séparer longueur et largeur.
+- **Critères d'arrêt** : 2 h de sonde au plus sans cause actionnable.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Fusion L162 + L160 en L162b (4 h, critère d'arrêt : 2 h de sonde max) le 17/12/2026. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-085 — Revue de la feuille de route (partie 1) : `L95` et `L97` fusionnés dans `L148` ; `L155` fusionné dans `L100a1` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L148`, `L100a1`
+- **Question** : trois lots (`L95`, `L97`, `L148`) portent la même question (décision du porteur sous pression) ; le constat du `L155` (gardien qui hésite) doit-il rester un ticket isolé ?
+- **Décision** : `L148` = « Prudence du porteur selon coût de la perte, tous postes, incluant passes en retrait à contre-sens et centraux qui portent trop le ballon », 6 h (au lieu de 3 h 25 + 3 h 40 + 3 h 25 = 10 h 30), critères des `L95` et `L97` repris, marque « urgent » héritée et place du `L95` dans l'ordre de la phase 4 ; `L95` et `L97` ne sont plus des lots. `L100a1` reçoit le critère : « le gardien qui hésite au face-à-face (un pas puis retour, ~4/match) et le gardien en mouvement au tir font partie des issues mesurées ; si la cause est le défenseur qui entre et sort de la zone de gêne, la corriger dans le même lot » (estimation inchangée, 3 h 15) ; `L155` n'est plus un lot, `L106` ne l'attend plus.
+- **Justification** (du propriétaire) : un diagnostic, un correctif ; éviter un ticket isolé pour le constat du `L155`.
+- **Alternatives** : lots séparés (rejeté par le propriétaire).
+- **Risques** : `L148` dépasse le seuil de 4 h (découpage à examiner au lancement, règle de `CLAUDE.md`).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L148 fusionné = « Prudence du porteur selon coût de la perte, tous postes, incluant passes en retrait à contre-sens et centraux qui portent trop le ballon ». Estimation : 6 h » ; « L100a1 : ajouter en critère d'acceptation « le gardien qui hésite au face-à-face (un pas puis retour, ~4/match) et le gardien en mouvement au tir font partie des issues mesurées ; si la cause est le défenseur qui entre et sort de la zone de gêne, la corriger dans le même lot ». Estimation inchangée (3:15). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-086 — Revue de la feuille de route (partie 1) : porte 1 (`L142`) débloquée, attente réduite à `L08b-d`, `L44`, `L162b` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L142`
+- **Question** : quels lots la porte 1 attend-elle encore ?
+- **Décision** : colonne « Attend » du `L142` = `L08b-d`, `L44`, `L162b` ; il n'attend plus `L158` (retiré), `L160` et `L162` (fusionnés en `L162b`), `L166` (reporté), ni `L168`. Le `L169` reste sur le chemin par `L08b-d`, qui l'attend. Critères du `L142` inchangés (compacité, alignement, coulissement, pressing suivi ; buts, tirs, face-à-face en témoins ; 100 matchs).
+- **Justification** (du propriétaire) : lever le verrou circulaire `L142` ↔ `L162` / `L166`.
+- **Alternatives** : sans objet.
+- **Risques** : `L168` (diagnostic de l'engagement dans le pressing selon la fatigue, créé le 17/12/2026 au `L08c`, postérieur à la liste du propriétaire) restait en phase 1 sans que la porte l'attende : reporté après la calibration (DEC-089).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L142 débloqué le 17/12/2026 : dépendances réduites à [L08b-d, L44, L162b]. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-087 — Revue de la feuille de route (partie 1) : branche `claude/v2-realisme-staging`, base de mesure unique (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : sur quelle base mesurer les volumes avant de fixer le budget de la calibration (main 5,7, `L51b` 6,3, `L143` 6,44 buts par match) ?
+- **Décision** : branche `claude/v2-realisme-staging` = main (`6b61a2b`) + `L51b`, `L53b`, `L53c`, `L159`, `L96`, `L163` ; ces branches étaient empilées l'une sur l'autre depuis main, sans conflit : staging est créée au sommet `928393f` (qui porte aussi `L51c`, `L53a`, `L53b1`, `L53b2` et `L08c`, tous sans code moteur ou clos sans correction ; `v2engine/` identique à `f654b23`). Mesure de 20 matchs, graines 1 à 20, sur main et sur staging, même machine (PC), même protocole (`bench_series`). Pas de fusion dans main avant la porte 1 verte, sur GO du propriétaire.
+- **Justification** : 20 matchs, graines 1 à 20, PC (`.scratch/v2-realisme/mesures/staging-main-20.json`, `staging-staging-20.json`, `staging-comparaison-20.md`) : buts 6,0 (main) -> 5,1 (staging), tirs par équipe 18,4 -> 17,4, centres par équipe 3,7 -> 4,4, hors-jeu 3,5 -> 5,2 ; passes, fautes, corners, tacles proches ; direction seulement. Recoupement sur 100 matchs (graines 0 à 99) : main après le `L43b` 5,7 buts, série « avant » du `L08c` (moteur identique à staging) 5,8 buts. Staging n'est pas à 6,44 : la cible de calibration reste environ 5,7 -> 2,7. Actée par le propriétaire le 17/12/2026 : « C'est acté : la cible de calibration est 5,7 → 2,7 » (ligne ajoutée à `docs/SANITY_BAND.md`).
+- **Alternatives** : sans objet.
+- **Risques** : 20 matchs donnent une direction, pas une significativité.
+- **Critères d'arrêt** : mesure produite avant toute décision de budget de calibration (partie 2).
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Branche staging créée le 17/12/2026 = main + L51b + L53b + L53c + L159 + L96 + L163. Mesure 20 matchs, comparatif main vs staging, avant décision de calibration. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-088 — Revue de la feuille de route (partie 1) : bande de sanity des volumes (`docs/SANITY_BAND.md`) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : quelles bornes de volume sont acceptables ?
+- **Décision** : `docs/SANITY_BAND.md` (dix indicateurs, bande acceptable, repère réel, mesure de main après le `L43b`) ; garde-fou, pas critère de porte : il ne bloque ni `L142`, ni `L54`, ni `L106`, ni `L144`, ni `L124` ; lu à chaque checkpoint CAL-01 et à chaque mesure de branche ; un volume hors bande est nommé en dette. Note ajoutée en tête de la section « 1. Le match moyen » de l'onglet « Fait » ; les mesures de cet onglet restent brutes.
+- **Justification** (du propriétaire) : aucun document n'écrivait les bornes acceptables.
+- **Alternatives** : sans objet.
+- **Risques** : sans objet (aucun blocage).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Bande de sanity créée le 17/12/2026 (docs/SANITY_BAND.md). Garde-fou, pas critère de porte. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-089 — Revue de la feuille de route (partie 1) : `L168` reporté après la calibration (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L168`
+- **Question** : le diagnostic « l'engagement dans le pressing baisse-t-il avec la fatigue ? » (`L168`, créé au `L08c`), que la porte 1 n'attend plus (DEC-086), reste-t-il en phase 1 ?
+- **Décision** : `L168` passe dans la section « Après la calibration » du tableau (ligne « reporté après calibration », `L82` ajouté à sa colonne « Attend », heures inchangées : 2 h au tableau et au ticket ; le propriétaire citait 2 h 30, « à confirmer »). `L169` reste avant la calibration (`L08b-d` l'attend).
+- **Justification** (du propriétaire) : diagnostic sans hypothèse actionnable, même famille que `L149`, `L150`, `L155`, `L166`.
+- **Alternatives** : le garder en phase 1 (rejeté par le propriétaire).
+- **Risques** : la fatigue reste un témoin du pressing jusqu'après la calibration (DEC-078).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L168 : oui, reporter après calibration. Diagnostic sans hypothèse actionnable, même famille que L149/L150/L155/L166. Reporte L168 après cal (2 h 30 estimées, à confirmer). L169 reste avant cal (L08b-d l'attend). Crée DEC-089. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.

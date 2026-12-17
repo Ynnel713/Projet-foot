@@ -1,6 +1,6 @@
 # L162: Diagnostic du côté faible en longueur : ailier haut, milieu du côté faible
 
-**Status:** à faire (17/12/2026) ; phase 1, ajouté à la fin de la phase, avant la porte 1 (`L142`) (règle 2) ; diagnostic, aucun code moteur ; créé à la clôture sans correction du `L96` (décision du propriétaire du 17/12/2026 : « (a) Retirer et clore (Recommandé) »).
+**Status:** fusionné dans `L162b` (17/12/2026, `.scratch/v2-realisme/issues/L162b-cote-faible-en-longueur-et-lecture-du-renversement.md`, DEC-084) ; statut précédent : à faire (17/12/2026) ; phase 1, ajouté à la fin de la phase, avant la porte 1 (`L142`) (règle 2) ; diagnostic, aucun code moteur ; créé à la clôture sans correction du `L96` (décision du propriétaire du 17/12/2026 : « (a) Retirer et clore (Recommandé) »).
 
 **Origine :** au `L96`, la borne de rentrée du gardien du côté faible (DEC-070 à DEC-072, retirées) a écarté le latéral opposé de 5,0 à 12,8 m de l'axe (défense placée, ballon dans un couloir extérieur ; compacité côté ballon tenue, buts stables), mais l'ailier opposé est resté à plus de 15 m de tout défenseur 53,1 % du temps (71,1 % avant ; cible 30 %), à 20,0 m du latéral : l'écart restant est surtout **en longueur** (environ 17 m), l'ailier se tenant plus haut que la dernière ligne. En transition défensive, la part est montée (14,2 % -> 18,3 %), en partie par un défaut d'écriture de la borne (ailier hors de portée : le latéral repartait vers sa place de formation, même au-delà de l'ailier). Mesures : `.scratch/v2-realisme/mesures/L96-*.log`.
 

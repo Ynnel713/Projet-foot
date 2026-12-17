@@ -1,6 +1,6 @@
 # L160: Lecture du renversement par le côté faible (conditionnel)
 
-**Status:** à faire (17/12/2026) ; phase 1, ajouté à la fin de la phase, avant la porte 1 (`L142`) (règle 2) ; **conditionnel** : sa condition d'ouverture se lisait sur la série « après » du `L96`, clos sans correction (17/12/2026) ; il attend désormais les conclusions du diagnostic `L162` (côté faible en longueur), qui dira s'il garde un objet. Créé par la décision du propriétaire du 17/12/2026 sur Q3 du `L96` : « Oui, ticket à part » (DEC-070).
+**Status:** fusionné dans `L162b` (17/12/2026, `.scratch/v2-realisme/issues/L162b-cote-faible-en-longueur-et-lecture-du-renversement.md`, DEC-084) ; statut précédent : à faire (17/12/2026) ; phase 1, ajouté à la fin de la phase, avant la porte 1 (`L142`) (règle 2) ; **conditionnel** : sa condition d'ouverture se lisait sur la série « après » du `L96`, clos sans correction (17/12/2026) ; il attend désormais les conclusions du diagnostic `L162` (côté faible en longueur), qui dira s'il garde un objet. Créé par la décision du propriétaire du 17/12/2026 sur Q3 du `L96` : « Oui, ticket à part » (DEC-070).
 
 **Origine :** point 3 de la fiche `L96`, sorti de ce lot (Fred, DEC-070 : autre déclencheur, autre attribut, une série avant/après par changement de comportement).
 

@@ -71,6 +71,7 @@ Confiance : moyenne (point délicat : plongeon et gestes contre le gardien sans 
 - [ ] Scène : porteur seul qui conduit droit sur le gardien : issues variées sur 1 000 tirages, aucune issue certaine ; avec un geste, réussite selon Dribbling contre One on Ones
 - [ ] Le gardien n'utilise plus Tackling ni Aggression pour intervenir sur le porteur (test)
 - [ ] En match (100 matchs, PC, avant/après) : les 8 métriques du `L106` ; distribution des issues dans la cible, ni {80 % arrêt, 20 % but} ni {100 % but} ; plus de gardien dépassé de près sans geste ; buts dans le bruit ou écart expliqué
+- [ ] Le gardien qui hésite au face-à-face (un pas puis retour, environ 4 par match) et le gardien en mouvement au tir font partie des issues mesurées ; si la cause est le défenseur qui entre et sort de la zone de gêne, elle se corrige dans ce lot (constat du `L155`, fusionné le 17/12/2026, DEC-085)
 - [ ] Déterminisme à graine fixée (deux exécutions, PC) ; suite complète passée
 
 ## Comments

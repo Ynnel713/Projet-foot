@@ -1,6 +1,6 @@
 # L149: Engagement des attributions défensives sans événement du ballon (diagnostic)
 
-**Status:** à faire (14/12/2026) ; phase 2 (défense), ajouté à la fin, avant le `L54` (règle 2) ; diagnostic, aucun code moteur.
+**Status:** à faire (14/12/2026) ; phase 2 (défense), ajouté à la fin, avant le `L54` (règle 2) ; diagnostic, aucun code moteur ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
 
 **Origine :** `L140b` (retrait de la rustine R9, `pass_anchor`), décision du propriétaire du 14/12/2026 : « GO, retire R9 et crée le diagnostic », sur l'avis de Fred (niveau 3). Sans R9, le suiveur du pressing d'équipe lâche puis reprend son receveur quand le point de réception glisse pendant la passe : changements de rôle dus au suivi 1,67 → 2,00 par joueur et par minute, allers-retours en 2 s 0,57 → 0,75 (niveau d'avant le `L113`), ballons libres disputés + 6,7 % (100 matchs, PC). Le marquage clignote aussi (rôle quitté 28,35 → 29,89 par minute, allers-retours 6,29 → 7,01). Piste laissée ouverte par le `L118a` : le va-et-vient des attributions sans événement du ballon.
 

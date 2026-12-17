@@ -1,6 +1,8 @@
-# L148: Prudence du porteur selon le coût de la perte, tous postes (diagnostic)
+# L148: Prudence du porteur selon le coût de la perte, tous postes, incluant passes en retrait à contre-sens et centraux qui portent trop le ballon
 
 **Status:** à faire (14/12/2026) ; phase 4 (`L136`), ajouté à la fin de la phase, avant sa porte `L144` (règle 2).
+
+**Fusion du 17/12/2026** (DEC-085, décision du propriétaire) : `L95` (passes en retrait à contre-sens) et `L97` (défenseurs centraux qui portent trop le ballon) sont fusionnés ici : même question, la décision du porteur sous pression ; un diagnostic, un correctif. Fichiers d'origine conservés (statut « fusionné dans `L148` ») : causes probables et pistes des `L95` et `L97` à reprendre au diagnostic. Le lot hérite de leur marque « urgent » (visionnage du 08/12/2026).
 
 **Origine :** réserve A1 de l'expert à la clôture du `L140a`, acceptée par le propriétaire le 14/12/2026 (« oui, j'accepte A1 »). Le `L140a` a retiré les deux rustines du `L94` (gardien « but vide » R5 et exception du dernier défenseur) au nom de la règle « Aucune rustine » ; le défaut d'origine est revenu, accepté par le propriétaire jusqu'à sa correction à la cause.
 
@@ -24,7 +26,28 @@
 
 ## Estimation
 
-Diagnostic 1 h 30 ; proposition et consultation 45 min ; rapport 30 min ; clôture allégée (mesure seule) 40 min. **Total 3 h 25**, confiance faible (périmètre de la cause à établir). Temps machine à part : une série de diagnostic de 100 matchs (environ 25 min, PC).
+**Total 6 h** après la fusion du 17/12/2026 (L148 3 h 25 + L95 3 h 40 + L97 3 h 25 = 10 h 30, ramenées à 6 h par le propriétaire ; au-delà de 4 h : découpage à examiner au lancement). Avant la fusion : diagnostic 1 h 30 ; proposition et consultation 45 min ; rapport 30 min ; clôture allégée (mesure seule) 40 min, total 3 h 25, confiance faible (périmètre de la cause à établir). Temps machine à part : une série de diagnostic de 100 matchs (environ 25 min, PC).
+
+## Acceptance criteria
+
+Depuis le `L95` :
+- [ ] Diagnostic rapporté (100 matchs, PC) : part des retraits à contre-sens, cause dominante, repère réel sourcé ou « non trouvé »
+- [ ] Correction et constantes validées par le propriétaire avant le code
+- [ ] Scène : porteur non pressé dans le tiers offensif, 3 attaquants contre 2 défenseurs devant lui, ailier libre : il joue vers l'avant ou conduit, pas le retrait long
+- [ ] Scène : porteur pressé, axe saturé, aucune option vers l'avant sûre : le retrait reste choisi
+- [ ] En match (100 matchs, PC) : retraits à contre-sens en forte baisse (seuil posé après le diagnostic) ; part totale des passes en retrait en baisse ; pertes dans les 5 s sans hausse notable ; buts dans le bruit ou écart expliqué
+- [ ] Déterminisme à graine fixée (deux exécutions, PC) ; suite complète passée
+
+Depuis le `L97` :
+- [ ] Diagnostic rapporté (100 matchs, PC) : part des conduites de centraux avec une passe sûre disponible, part due à l'erreur de perception, repère réel sourcé ou « non trouvé »
+- [ ] Correction et constantes validées par le propriétaire avant le code
+- [ ] Scène : central libre, coéquipier libre à 10-15 m, aucun adversaire à 15 m : il passe plus souvent qu'il ne conduit
+- [ ] Scène : central à Dribbling, Composure et Flair élevés, espace libre devant lui : il peut encore conduire
+- [ ] En match (100 matchs, PC) : part de conduite des centraux nettement sous celle des milieux (seuil posé après le diagnostic) ; possession et buts dans le bruit ou écart expliqué
+- [ ] (réserve A1 du `L94`) Buts encaissés dans les 15 s après une perte d'un central en conduite ou sur un geste : de 14 (après le `L94`) vers 3 à 7 sur 100 matchs (PC), relevé `.scratch/v2-realisme/mesures/L94-pertes-centraux.py`
+- [ ] (réserve A2 du `L94`) Scène : central pressé, gardien marqué ou retiré, aucune solution courte sûre : relance longue ou dégagement (part de passes en l'air ou de dégagements vérifiée), jamais un contournement dans son tiers
+- [ ] Déterminisme à graine fixée (deux exécutions, PC) ; suite complète passée
 
 ## Comments
 - 14/12/2026, création à la clôture du `L140a` (réserve A1 de l'expert, acceptée par le propriétaire).
+- 17/12/2026, Claude : `L95` et `L97` fusionnés ici (DEC-085).

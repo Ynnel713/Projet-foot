@@ -1,6 +1,6 @@
 # L155: Gardien qui hésite au face-à-face et gardien en mouvement au tir (diagnostic)
 
-**Status:** à faire (15/12/2026) ; phase 3 (gardien), ajouté à la fin, avant la porte `L106` (règle 2) ; diagnostic, aucun code moteur.
+**Status:** fusionné dans `L100a1` (17/12/2026, `.scratch/v2-realisme/issues/L100a1-face-a-face-engagement-et-plongeon-dans-les-pieds.md`, DEC-085) ; statut précédent : à faire (15/12/2026) ; phase 3 (gardien), ajouté à la fin, avant la porte `L106` (règle 2) ; diagnostic, aucun code moteur.
 
 **Origine :** `L153` (correctif du face-à-face, 15/12/2026) : décision du propriétaire du 15/12/2026 sur Q-L153 : « A » (option a de Fred, DEC-052).
 

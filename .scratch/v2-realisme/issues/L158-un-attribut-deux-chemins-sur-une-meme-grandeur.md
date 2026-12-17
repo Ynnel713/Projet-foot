@@ -1,6 +1,6 @@
 # L158: Contrôle « un attribut, deux chemins sur une même grandeur »
 
-**Status:** à faire ; phase 1, ajouté à la fin de la phase, avant la porte 1 (`L142`) (règle 2) ; créé le 16/12/2026 sur l'angle mort accepté par DEC-067 (ticket `L53b2`), point facultatif A1 de l'expert du `L53b2` ; création décidée par le propriétaire le 16/12/2026 : « Oui go ».
+**Status:** retiré (17/12/2026) — décision du propriétaire du 17/12/2026, reporté après calibration sous condition de volume stabilisé (DEC-081) ; statut précédent : à faire ; phase 1, ajouté à la fin de la phase, avant la porte 1 (`L142`) (règle 2) ; créé le 16/12/2026 sur l'angle mort accepté par DEC-067 (ticket `L53b2`), point facultatif A1 de l'expert du `L53b2` ; création décidée par le propriétaire le 16/12/2026 : « Oui go ».
 
 **Origine :** depuis le `L53b2`, le contrôle « attribut 99 contre 11 » fige les contextes communs aux deux attributs d'une paire : il ne signale plus un attribut lu **directement** et **par un contexte** sur une même grandeur (double lecture d'un seul attribut, hors de la portée d'un test par paires ; limite écrite dans `tests/test_attribut_99_contre_11.py`). Exemple relevé au `L53b1` : Positioning agit sur la cible de « tenir sa place » par l'erreur de placement (`bloc.positioning_error_m`, bloc.py:298) et par la lecture de la ligne de passe (contexte LIGNE_DE_PASSE, bloc.py:325). Le contrôle des lectures (`undeclared_reads`) vérifie qu'une lecture est déclarée dans la carte, pas qu'un même attribut ne compte pas deux fois sur un même effet.
 
