@@ -1,6 +1,6 @@
 # Registre des dettes nommées
 
-Créé le 17/12/2026 (DEC-102), lot `methode/DETTES` (2 h), section « Outillage et méthode ». Revue de la feuille de route, partie 3. **Instrument de lecture : aucune dette n'est corrigée par ce registre.**
+Créé le 17/12/2026 (DEC-102), lot `methode/DETTES` (2 h), section « Outillage et méthode ». Revue de la feuille de route, partie 3. Relu le 17/12/2026 par le lot : quinze dettes vérifiées à leur source, lots porteurs fermés remplacés par la porte qui relit la dette, rapprochement avec `docs/agents/portes.md` (sections en fin de document). **Instrument de lecture : aucune dette n'est corrigée par ce registre.**
 
 **Pourquoi :** les dettes sont éparpillées (onglet « Fait », tableau des lots, réserves de l'expert, tableau des dettes de `docs/agents/portes.md`). Un registre unique, avec un lot porteur et un seuil, permet à `CAL-01` de nommer une dette sans la réinventer à chaque porte.
 
@@ -27,10 +27,10 @@ Mesures de référence : main post-`L43b` (100 matchs, `docs/SANITY_BAND.md`) po
 | D-06 | Volume de course au trot en hausse après le `L128` | `portes.md`, dette n° 10 | km par joueur de champ + 5,8 % (12,89 → 13,63) ; non dégradé ; ± 5 % | `L80` (calibration) | renvoyée post-cal | aucun volume CAL-01 ; relue aux portes (`portes.md`) |
 | D-07 | Arrêts en possession (tenir sa place) en hausse après le `L128` | `portes.md`, dette n° 11 | 5,05 → 5,50 par minute (+ 9,0 %) ; base ; ± 5 % | `L80` (calibration) | renvoyée post-cal | aucun volume CAL-01 ; relue aux portes |
 | D-08 | Hors-jeu de staging au-dessus de la bande | partie 1, staging 20 matchs | 5,2 par match ; 3 – 4 ; 3 – 5 | nommée au premier CAL-01 | à nommer à `L142` | hors-jeu par match |
-| D-09 | Coulissement latéral : les joueurs suivent moins leur place qu'elle ne bouge | `L125` ; `portes.md`, dette n° 2 ; Fait | joueurs 0,25 contre place 0,39 (`portes.md` ; le brief du 17/12 cite 0,19) ; à définir ; — | `L51` (héritage) | ouverte | aucun volume CAL-01 ; relue aux portes |
-| D-10 | Sauts de la ligne sans ballon, surtout à la passe | `L120`, `L119` ; `portes.md`, dette n° 3 | 14,6 par minute (65 % à la passe) ; à définir ; non-régression | `L51` (héritage) | ouverte | aucun volume CAL-01 ; relue aux portes |
-| D-11 | Défenseurs centraux figés plus souvent | `L119d` ; `portes.md`, dette n° 1 | 14,1 figés par match tous postes (+ 75 %), 3,81 DC ; — ; — | aucun : prix du retour progressif | acceptée | aucun |
-| D-12 | Sauts de place des centraux (terme du porteur pressé) | Fait §2 (défense) | non chiffrée ; — ; — | `L51` | ouverte | aucun |
+| D-09 | Coulissement latéral : les joueurs suivent moins leur place qu'elle ne bouge | `L125` ; `portes.md`, dette n° 2 ; Fait | joueurs 0,25 contre place 0,39 (`portes.md` ; le brief du 17/12 cite 0,19) ; à définir ; — | porte D (`L124`), relecture (`portes.md`, n° 2) ; `L51` (héritage) clos le 16/12/2026 | ouverte | aucun volume CAL-01 ; relue aux portes |
+| D-10 | Sauts de la ligne sans ballon, surtout à la passe | `L120`, `L119` ; `portes.md`, dette n° 3 | 14,6 par minute (65 % à la passe) ; à définir ; non-régression | porte 1 (`L142`) et porte D (`L124`), relecture et non-régression (`portes.md`, n° 3) ; `L51` clos le 16/12/2026 (`L51b` a traité la ligne pendant le vol de la passe) | ouverte | aucun volume CAL-01 ; relue aux portes |
+| D-11 | Défenseurs centraux figés plus souvent | `L119d` ; `portes.md`, dette n° 1 | 14,1 figés par match tous postes (+ 75 %), 3,81 DC ; — ; — | aucun : prix du retour progressif (réserve du `L119` acceptée, `L119d`, 11/12/2026) ; relue à la porte D (`L124`, `portes.md`, n° 1) | acceptée | aucun |
+| D-12 | Sauts de place des centraux (terme du porteur pressé) | Fait §2 (défense) ; `L51` (ancien `10b3`) | non chiffrée ; — ; — | porte 1 (`L142`), à nommer avec une mesure ; `L51` clos le 16/12/2026 (`L51a` : la ligne fait du yo-yo parce que sa place oscille) | ouverte | aucun |
 | D-13 | La dernière ligne monte pendant le vol de la passe (`L53c` retiré) | `L53c` | non chiffrée ; — ; — | `PER-01` (audit) | ouverte | aucun |
 | D-14 | Face-à-face du gardien − 8 %, buts − 6 % (effets non significatifs) | `L51b`, `L53b`, `L163` | 100 matchs : non significatifs ; — ; — | `POOL-01` | ouverte (statistique) | aucun (test apparié de `POOL-01`) |
 | D-15 | Durée d'un match de staging plus longue que main | partie 1, staging 20 matchs | 172 s contre 124 s (18 contre 10 processus) ; — ; — | `POOL-01` (machine seule, 10 processus) | à vérifier | durée par match (rapport CAL-01) |
@@ -38,5 +38,51 @@ Mesures de référence : main post-`L43b` (100 matchs, `docs/SANITY_BAND.md`) po
 | D-17 | Seuils binaires de distance des comportements défensifs (`FOLLOW_M` 15 m et 20 autres seuils de `defense.py` et `bloc.py` sans repère réel), rustines candidates | `CON-01` (`docs/REGISTRE_CONSTANTES.md`, famille « seuils binaires ») | 21 seuils tout ou rien ; loi continue (distance ou temps d'arrivée pondéré) ou repère réel ; — | `PER-01` (audit des comportements défensifs) | ouverte | aucun volume CAL-01 |
 | D-18 | Vitesse de frappe fixe à 30 m/s : tous les tirs (penalties, têtes, parades, tirs dévissés compris) partent à `possession.MAX_PASS_MPS` (`match.SHOT_SPEED_MPS`), quel que soit le tireur | `CON-01` ; DEC-112 | 30 m/s pour tout tireur ; vitesse selon Long Shots et l'élan ; — | `L32` (phase 4, avant `L144`) ; au lancement, `L32` reprend tous les usages de `SHOT_SPEED_MPS` (`match.py:497`, `:768`, `:788`, `:1371`, `:1414`), la vitesse de la parade dérivant du tir reçu (remarque de l'expert du `CON-01`), sinon la dette n'est résolue qu'en partie | ouverte (renvoi, pas de ticket nouveau) | aucun volume CAL-01 |
 | D-19 | Durées et effectif fixes, tout ou rien, des comportements défensifs : `TRIGGER_S` 5 s (durée du pressing d'équipe), `HESITATION_S` 1,5 s (flottement du défenseur qui lève la main), `OFFSIDE_OUT_S` 1,5 s (attaquant fautif écarté), `REST_DEFENDERS` 2 (joueurs restés derrière au contre-pressing) ; validées par le propriétaire, reclassées `constante de réglage` (DEC-113) | `AUTHORED-RULES` (réserve A1 de l'expert) ; `docs/REGISTRE_CONSTANTES.md` | 4 constantes sans attribut ni repère réel ; fin ou effectif tirés d'une loi (attributs, temps d'arrivée, situation) ; — | `PER-01` (audit des comportements défensifs) | ouverte | aucun volume CAL-01 |
+
+## Vérification à la source (lot `DETTES`, 17/12/2026)
+
+Lecture seule : aucune dette n'est corrigée.
+
+| ID | Source lue | Résultat |
+|---|---|---|
+| D-01 à D-05 | `docs/SANITY_BAND.md` (lignes du match moyen et baseline staging) ; onglet « Fait » du tableau | Chiffres conformes (5,7 / 5,1 ; 18,6 / 17,4 ; 4,8 / 4,4 ; 4,6 / 4,0 ; 1 274 / 1 299 ; bandes identiques). Lots porteurs ouverts : `L39` (phase 4), `L59` à `L64` (phase 5), `L80` à `L82` |
+| D-06, D-07 | `portes.md`, dettes n° 10 et 11 | Conformes (12,89 → 13,63 km, + 5,8 % ; 5,05 → 5,50 par minute, + 9,0 %) ; `L80` ouvert |
+| D-08 | `.scratch/v2-realisme/mesures/staging-comparaison-20.md` | Conforme : 5,2 par match sur staging contre 3,5 sur main (+ 45,1 %, 20 matchs) ; bande 3 – 5 |
+| D-09 | `portes.md`, n° 2 ; `L125` | Chiffres conformes ; **lot porteur fermé** : `L51` n'est plus au tableau (`L51a`, `L51b`, `L51c` livrés le 16/12/2026) ; remplacé par la porte qui la relit (porte D, comme `portes.md`) |
+| D-10 | `portes.md`, n° 3 ; `L120` | Chiffres conformes ; **lot porteur fermé** (`L51`) ; remplacé par les portes de relecture de `portes.md` (porte 1, porte D) |
+| D-11 | `portes.md`, n° 1 ; `L119d` | Chiffres conformes ; acceptation retrouvée (réserve du `L119`, « acceptés comme prix des gains validés ») ; `portes.md` la relit à la porte D : ajouté |
+| D-12 | onglet « Fait » (défense collective : « sauts de place des centraux ») ; `L51` (ticket fusionné `10b3`) | Non chiffrée ; **lot porteur fermé** (`L51`) ; rattachée à la porte 1, qui devra la mesurer (à nommer) |
+| D-13 | `L53c` (livré le 17/12/2026, clos sans correction) | Conforme ; `PER-01` ouvert |
+| D-14 | `docs/POOL_01_PROTOCOLE.md` ; `L53b` | Conforme (face-à-face − 8 %, buts − 6 %, non significatifs) ; `POOL-01` ouvert, après `L142` |
+| D-15 | `.scratch/v2-realisme/mesures/staging-*-20.log` ; `docs/CAL_01_PROTOCOLE.md`, `docs/POOL_01_PROTOCOLE.md` | Conforme (18 processus contre 10 ; 172 s contre 124 s cités par les deux protocoles) |
+| D-16 à D-19 | `docs/REGISTRE_CONSTANTES.md` ; DEC-112, DEC-113 | Ajoutées le 17/12/2026 par `CON-01` et `AUTHORED-RULES`, vérifiées à leur clôture |
+
+## Rapprochement avec le tableau des dettes de `docs/agents/portes.md` (n° 1 à 21)
+
+| `portes.md` | Dette | Ici | Lot porteur et relecture (`portes.md`) | Écart relevé le 17/12/2026 |
+|---|---|---|---|---|
+| 1 | Joueurs figés, DC d'abord | D-11 | réserve du `L119` ; suivi `L124` ; porte D | aucun |
+| 2 | Coulissement latéral | D-09 | porte D | aucun (lot porteur aligné ici) |
+| 3 | Sauts de la ligne sans ballon | D-10 | `L120` clos ; porte 1 (non-régression) ; porte D | aucun (lot porteur aligné ici) |
+| 4 | Course rapide MDC et MC | — | réserve du `L117` ; suivi `L124` ; porte D | aucun |
+| 5 | Course rapide DC | — | réserve A1 du `L121b` ; suivi `L124` ; porte D | aucun |
+| 6 | Teamwork dans la distance (double comptage) | — | `L128` livré (Teamwork dans ± 2 %) ; porte D | aucun |
+| 7 | Compensation (rôle) | — | réserve A2 du `L117` ; suivi `L124` ; porte D | aucun |
+| 8 | Cinq écarts du `L105`, face-à-face d'abord | — | suivi `L124` ; porte D | voisine de D-14 (face-à-face) ; `POOL-01` la lira |
+| 9 | Départ arrêté ignoré par `return_time_s` | — | limite connue, bornée par un test ; porte D | aucun |
+| 10 | Volume de course après le `L128` | D-06 | calibration (`L80` à `L82`) ; porte D | aucun |
+| 11 | Arrêts en possession, tenir sa place | D-07 | `L132` clos ; calibration ; porte D | aucun |
+| 12 | Ligne 4 de la porte A (sonde) | — | **levée** au `L130` | aucune dette ouverte |
+| 13 | Virages lents, tous rôles | — | porte 0 faite ; porte D | aucun |
+| 14 | Règle sans effet : frappe de loin | — | décision à la calibration (`L80`) | aucun |
+| 15 | Hystérésis de la sortie du gardien (`ABANDON_LEAD_S` 0,3 s) | — | porte 3 (`L106`) | marge sans attribut : **constante de réglage** au sens de DEC-113, non inscrite au registre des constantes (hors des familles défensives classées par `CON-01`) |
+| 16 | Règle sans effet : ancien tir analytique | — | décision à la calibration (`L80`) | aucun |
+| 17 | Course rapide en baisse après le retrait de R10 | — | `L150` ; porte 1 (`L142`) ; porte D | **`L150` reporté après la calibration** (DEC-082) : il ne peut plus porter la dette avant la porte 1 ; restent les relectures (porte 1, porte D) |
+| 18 | Ballons libres disputés en hausse après le retrait de R9 | — | `L149` ; porte 0 faite ; porte 2 (`L54`) | **`L149` reporté après la calibration** (DEC-082) ; reste la relecture de la porte 2 |
+| 19 | Issue de l'arrêt lue sur la chance d'avant la frappe | — | porte 3 (`L106`) | aucun |
+| 20 | Passes dans une ligne fermée pendant la rotation | — | `L157` (phase 4) ; porte 4 (`L144`) | aucun |
+| 21 | Allers-retours en 2 s, défense replacement | — | `L51` ; porte 1 (`L142`) ; porte D | **`L51` clos** le 16/12/2026 (`L51a` diagnostic, `L51b` : − 3,7 % contre `df572f6`) ; restent les relectures (porte 1, porte D) |
+
+Les écarts en gras (n° 17, 18, 21) et la marge du gardien (n° 15) touchent la colonne « lot porteur » de `portes.md`, que ce lot ne modifie pas : ils sont à reporter dans `portes.md` par le ticket de porte qui relit chaque dette (`L142` pour 17 et 21, `L54` pour 18, `L106` pour 15), ou plus tôt sur décision du propriétaire.
 
 Les dettes n° 4 à 9 et 12 à 21 de `portes.md` (course rapide, Teamwork dans la distance, compensation, virages lents, règles sans effet, hystérésis du gardien, ballons libres, issue de l'arrêt, passes dans une ligne fermée pendant la rotation, allers-retours) restent suivies dans `portes.md` ; elles entrent ici quand un CAL-01 ou une clôture sans correction les touche.
