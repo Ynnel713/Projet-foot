@@ -104,6 +104,8 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 3 | `L96` | côté faible en défense |
 | 4 | `L08b`, `L08c`, `L08d` | pressing coordonné par les décisions des joueurs (style Pressing) |
 | 5 | `L44` | pressing et solutions de passe ; contacts entre coéquipiers |
+| 5b | `L160` (créé le 17/12/2026) | lecture du renversement par le côté faible, conditionnel (point 3 du `L96`, DEC-070 ; règle 2) |
+| 5c | `L162` (créé le 17/12/2026) | diagnostic du côté faible en longueur (ailier haut, milieu du côté faible), né de la clôture sans correction du `L96` (règle 2) |
 | 6 | `L142` (créé) | **porte 1** : structure (compacité, alignement, coulissement, pressing suivi) |
 
 ### Phase 2 — Défense (porte 2 : `L54`)
@@ -167,6 +169,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 25 | `L16` | solde de la liste de transition, partie 1 (à découper au lancement) |
 | 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) |
 | 25c | `L157` (créé le 15/12/2026) | redécision après la rotation sur ce qu'il voit, clés de jugement continues (repli (B) du `L156`, DEC-056 et DEC-057 ; règle 2) |
+| 25d | `L161` (créé le 17/12/2026) | renversement appuyé ou en l'air (complément de DEC-070 au `L96` ; règle 2) |
 | 26 | `L144` (créé) | **porte 4** : attaque (remplace la porte B, `L122`) |
 
 ### Phase 5 — Match complet, puis calibration (porte 5 : `L124`, porte D)
@@ -229,3 +232,5 @@ Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Syn
 - 15/12/2026, Claude : `L154` ajouté à la phase 0, avant le `L141` (diagnostic né du `L151`, mesure M1 non tenue), décision du propriétaire du 15/12/2026 sur Q-L151b : « Clore, diagnostic en phase 0 (Recommandé) ».
 - 15/12/2026, Claude : `L156` ajouté à la phase 0, avant le `L141` (règle 2 : retrait de la rustine P3, exigé par le critère (1) du contrat de la porte 0), décision du propriétaire « Ok avec Fred » (Q-L141a, DEC-054).
 - 15/12/2026 (session du `L156`) : `L157` ajouté en fin de phase 4, avant `L144` (règle 2) : repli (B) du `L156` (DEC-056, « B ») et lecture de ses témoins (DEC-057, « Oui j'accepte »).
+- 17/12/2026 (session du `L96`) : `L160` ajouté en fin de phase 1, avant `L142` (règle 2 : point 3 du `L96` sorti, décision du propriétaire « Oui, ticket à part », DEC-070) ; `L161` ajouté en fin de phase 4, avant `L144` (règle 2 : renversement trop lent du moteur, décision du propriétaire « Plafond 30 m/s (Recommandé) », complément de DEC-070).
+- 17/12/2026 (session du `L96`) : `L96` clos sans correction ; `L162` ajouté en fin de phase 1, avant `L142` (règle 2), décision du propriétaire « (a) Retirer et clore (Recommandé) » ; `L160` attend le `L162`.
