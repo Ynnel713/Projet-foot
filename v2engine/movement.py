@@ -120,7 +120,10 @@ BALL_CONE_BAND_DEG = 5.0
 FACING_RUN_BAND_MPS = 0.3
 
 
-@lru_cache(maxsize=None)
+# Cache borné (ticket v2-realisme/L159) : `_lerp` reçoit aussi des valeurs continues (angle entre le cap et la course,
+# notes modulées), qui ajoutaient environ 1,15 million d'entrées (180 Mo) par match sans limite ; les repères d'attributs,
+# eux, reviennent sans cesse et restent en cache. Fonction pure : résultats identiques au bit près.
+@lru_cache(maxsize=4096)
 def _lerp(note: float, points: tuple[tuple[float, float], ...]) -> float:
     """Interpolation linéaire par repères, bornée aux extrémités (jamais d'extrapolation hors de
     la plage connue)."""

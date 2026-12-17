@@ -11,37 +11,37 @@
   - les scripts se lancent comme modules : `.venv\Scripts\python.exe -m scripts.bench_series …`.
 - Application : double-clic sur `simulafoot.bat` (racine du dépôt) : il affiche la branche et le dernier commit, lance l'API (`.venv\Scripts\python.exe -m uvicorn`, port 8000) et l'UI (`npm run dev`, port 5173) dans deux fenêtres, puis ouvre le navigateur. Il montre l'état du dossier tel qu'il est (branche en cours et modifications non commitées comprises) ; pour suivre l'avancement, c'est la branche de travail (aujourd'hui `claude/fusion-sur-main`). Fermer les deux fenêtres pour arrêter.
 
-## Vitesse des séries et des sondes (règles du 17/12/2026)
+## Vitesse des séries et des sondes (règles du 17/12/2026, tickets `v2-realisme/L53c` et `L159`)
 
-Constat du 17/12/2026 (ticket `v2-realisme/L53c`) : la sonde `L53c-entree.py` sur 200 matchs à 18 processus a démarré à 17,9 cœurs effectifs, puis est tombée à 3 à 4,7 cœurs. Cause : la mémoire vive (15,4 Go) était pleine, avec environ 2 Go engagés par processus, soit 36 Go pour 18 processus. Il restait 1 Go libre, 10,5 Go étaient passés dans le fichier d'échange, avec environ 230 000 pages par seconde. Le processeur n'était pas bridé : alimentation sur « Meilleures performances », fréquence au maximum, aucun autre programme lourd. La sonde « avant » du même ticket a duré 6 h au lieu d'environ 30 min, très probablement pour la même raison. Le facteur limitant du poste est donc la **mémoire**, pas le nombre de cœurs.
+**Constat** (17/12/2026, `L53c`) : la sonde `L53c-entree.py` sur 200 matchs à 18 processus a démarré à 17,9 cœurs effectifs, puis est tombée à 3 à 4,7. La mémoire vive (15,4 Go) était pleine : environ 2 Go engagés par processus, 10,5 Go dans le fichier d'échange. La sonde « avant » du même ticket a duré 6 h au lieu d'environ 30 min.
 
-1. **Nombre de processus.** Prendre le plus petit de trois nombres :
-   - le plafond fixé par le propriétaire (aujourd'hui 18) ;
-   - la mémoire : (mémoire disponible au lancement − 2 Go de marge) ÷ pic par processus du script, arrondi vers le bas ;
-   - le nombre de matchs.
+**Causes et corrections** (`L159`) :
+- environ 610 Mo réservés par chaque processus dès l'import du moteur, par les fils de calcul de numpy (OpenBLAS, chargé par pandas) : un seul fil par processus (`scripts/processus.py`, `tests/conftest.py`) ;
+- environ 180 Mo de plus à chaque match, par un cache sans limite du moteur (`movement._lerp`) : cache borné.
 
-   La mémoire disponible au lancement se lit avec `(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory`, en Ko.
-2. **Pic par processus.** Il se lit dans le tableau ci-dessous. Pour un script nouveau, modifié ou absent du tableau, le mesurer avant la grande série, sur la petite série qui la précède ou sur 2 matchs à 1 processus. La mesure est le plus grand `PeakPagedMemorySize64` des processus `python` à la fin des matchs. Inscrire ensuite la valeur dans le tableau.
-3. **Contrôle en cours de route.** Faire le premier contrôle 5 minutes après le lancement, puis un à chaque point d'étape. Mesurer :
+Résultats identiques au bit près. Depuis, un processus engage environ 110 Mo au départ et 240 à 260 Mo en jouant, sans croissance d'un match à l'autre. Essai du 17/12/2026 : `bench_series` 36 matchs à 18 processus, 17,9 cœurs effectifs et 5 Go encore libres. Le poste n'est donc plus limité par la mémoire à 18 processus.
+
+1. **Nombre de processus** : le plafond fixé par le propriétaire (aujourd'hui 18), sans dépasser le nombre de matchs. La mémoire ne limite plus : 18 × 0,26 Go ≈ 4,7 Go. Elle redevient la limite si le pic par processus d'un script dépasse environ (mémoire libre − 2 Go) ÷ 18, soit environ 0,4 Go avec 9 Go libres. Dans ce cas, prendre (mémoire libre − 2 Go) ÷ pic par processus.
+2. **Tout script de mesure qui joue des matchs importe `scripts.processus` en premier** (`import scripts.processus  # noqa: F401`, avant `v2engine` et `ligue1sim`). C'est le cas de `bench_series`, `sonde_hauteur_ligne` et `sonde_trace_sans_ballon`. Une sonde de `.scratch/` qui importe `scripts.sonde_hauteur_ligne` après `ligue1sim` ne l'a pas : poser la ligne en tête, ou lancer avec `$env:OPENBLAS_NUM_THREADS=1`. Sans elle, compter environ 610 Mo de plus par processus.
+3. **Pic par processus** : il se lit dans le tableau ci-dessous. Pour un script nouveau ou modifié, le relever sur sa première petite série : le plus grand `PagedMemorySize64` des processus `python`.
+4. **Contrôle en cours de route** : 5 minutes après le lancement, puis à chaque point d'étape, mesurer :
    - les cœurs effectifs : écart du temps processeur cumulé des processus `python` sur 20 s, divisé par 20 ;
    - la mémoire libre.
 
-   Le calcul est sain si les cœurs effectifs atteignent au moins 80 % du nombre de processus et s'il reste plus de 1 Go libre. Sinon, la machine sature.
-   - Avant la moitié de la série : arrêter sa propre tâche, puis relancer avec moins de processus, nombre recalculé sur le pic observé.
-   - Après la moitié : laisser finir et noter le ralentissement dans le ticket.
-Tant que la mémoire d'un processus grandit d'un match à l'autre (`L159`), une série longue se joue en tranches (`--debut`) de quelques matchs par processus (3 au `L53c`), pour que chaque tranche reparte de processus neufs.
-4. **Avant de lancer.**
-   - Garder le PC éveillé (demande de l'application, jusqu'à la fin de la session).
-   - Un seul travail lourd à la fois.
-   - Annoncer la durée calculée avec le nombre réel de processus.
-   - Au-delà d'environ 1 h, découper la série en tranches avec `--debut` (règle de `CLAUDE.md`), pour qu'une interruption ne perde qu'une tranche.
+   Le calcul est sain si les cœurs effectifs atteignent au moins 80 % du nombre de processus et s'il reste plus de 1 Go libre. Sinon, la machine sature :
+   - avant la moitié de la série : arrêter sa propre tâche et relancer avec moins de processus ;
+   - après la moitié : laisser finir et noter le ralentissement dans le ticket.
+5. **Avant de lancer** :
+   - garder le PC éveillé (demande de l'application, jusqu'à la fin de la session) ;
+   - un seul travail lourd à la fois ;
+   - annoncer la durée calculée avec le nombre réel de processus ;
+   - au-delà d'environ 1 h, découper la série en tranches avec `--debut` (règle de `CLAUDE.md`).
 
 | Script | Pic par processus | Mesure |
 |---|---|---|
-| `.scratch/v2-realisme/mesures/L53c-entree.py` | grandit à chaque match joué par le même processus : environ 1,0 Go au 1er match, 1,2 Go au 3e, 2,0 à 2,3 Go vers le 7e, plus de 3 Go au 11e | 17/12/2026 ; en tranches de 36 matchs à 12 processus (3 matchs par processus, processus neufs à chaque tranche) : 12 cœurs effectifs, environ 7 min par tranche |
-| `scripts.bench_series` | environ 1,3 Go (2 matchs sur 1 processus) ; croissance au-delà de 2 matchs non mesurée | 17/12/2026, 4,4 min pour 2 matchs |
-| `scripts/sonde_trace_sans_ballon.py` | à mesurer | — |
-| `scripts/sonde_hauteur_ligne.py` | à mesurer | — |
+| `scripts.bench_series` | processus de calcul : environ 0,22 Go (36 matchs à 18 processus, 5,7 min) ; 0,26 Go seul (4 matchs à la suite sur 1 processus, sans croissance) ; processus principal : environ 0,7 Go (il garde toutes les valeurs brutes) | 17/12/2026, après le `L159` ; avant : environ 1,3 Go pour 2 matchs, puis environ 180 Mo de plus par match |
+| `.scratch/v2-realisme/mesures/L53c-entree.py` | avant le `L159` : environ 1,0 Go au 1er match, puis environ 0,2 Go de plus par match (plus de 3 Go au 11e) ; après : à relever (elle n'importe pas `scripts.processus` en premier) | 17/12/2026 |
+| `scripts/sonde_trace_sans_ballon.py`, `scripts/sonde_hauteur_ligne.py` | non relevés ; mêmes corrections que `bench_series` | — |
 
 ## Empreintes et références : Linux contre Windows
 

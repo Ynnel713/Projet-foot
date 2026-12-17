@@ -1,0 +1,7 @@
+Mémoire engagée après import, sans réglage (environnement du poste) puis avec OPENBLAS_NUM_THREADS=1 (17/12/2026, PC, script C:/Users/olivi/AppData/Local/Temp/claude/s/242081047840/scratchpad/import-mem.py) :
+départ 7
+v2engine.match 671
+départ 7
+v2engine.match 59
+Coût du cache sans limite (1 153 252 entrées, nombre d'un match) :
+engagée avant 79 Mo, après 262 Mo : + 182 Mo pour 1153252 entrées

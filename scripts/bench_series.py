@@ -31,6 +31,7 @@ from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 
+import scripts.processus  # noqa: F401  (en premier : un seul fil de calcul numérique, ticket v2-realisme/L159)
 from scripts.graines_validation import check_series
 from scripts.measure_v2 import HIGH, LOW, TICK_S, report, run
 from scripts.v2_indicators import Collector

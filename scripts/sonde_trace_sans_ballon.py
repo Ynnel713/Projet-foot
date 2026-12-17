@@ -53,6 +53,7 @@ import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
+import scripts.processus  # noqa: F401  (en premier : un seul fil de calcul numérique, ticket v2-realisme/L159)
 from ligue1sim.clubs import load_clubs
 from ligue1sim.season import CLUBS_PATH
 from scripts.graines_validation import check_series
