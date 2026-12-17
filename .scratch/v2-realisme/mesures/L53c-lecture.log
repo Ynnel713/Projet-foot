@@ -1,0 +1,10 @@
+200 matchs appariés ; empreintes avant ['b7dde59680fc', '1daaf85c3b80', 'b246dfaca6c3']
+C1 passes vers l'avant qui montent ≥ 1 m : 14.37% -> 0.29% [0.25% ; 0.33%] ; seuil borne haute < 5 % : TENU
+C2 passes en retrait qui montent ≥ 1 m : 51.68% -> 51.53% ; écart relatif -0.3% [-1.2% ; +0.6%] ; dans ± 5 % : TENU
+C3 cas « poursuite » : 1176 -> 1185 ; rapport 1.01 [0.92 ; 1.12] ; sous 0,5 : MANQUÉ
+C4 retournements de la dernière ligne (par joueur et par minute) : 8.495 -> 8.487 ; -0.1% [-0.6% ; +0.4%] ; borne haute ≤ + 5 % : TENU
+C6 hors-jeu par match : 4.86 -> 4.45 ; -8.5% [-16.3% ; +0.2%] ; au-dessus de - 10 % : MANQUÉ
+C8 sauts de perception hors vol des passes vers l'avant, par match : 505.9 -> 509.9 ; +0.8% [-0.8% ; +2.3%] ; au-dessus de - 5 % : TENU
+témoin buts par match (sonde) : 5.93 -> 5.96
+témoin tirs par match (sonde) : 36.9 -> 36.3
+verdicts : C1 TENU ; C2 TENU ; C3 MANQUÉ ; C4 TENU ; C6 MANQUÉ ; C8 TENU

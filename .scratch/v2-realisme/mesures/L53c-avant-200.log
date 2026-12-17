@@ -1,0 +1,67 @@
+﻿200 matchs ; empreintes des matchs 0 à 2 : ['b7dde59680fcaa3024955e737a5be52829fa9587c88e83aaf83854f523227ae7', '1daaf85c3b803e641b8eca51bfaa387ed1e5c28943e94144b43f6313976d8257', 'b246dfaca6c37d882fc8116abce6390578b6554c98cb737f9e38d6963b4a8908']
+
+=== classement à ± 3 m ===
+vers l'avant : 86865 vols (217.2 par équipe et par match) ; montée ≥ 1 m : 12482 (14.4% [14.1% ; 14.7%], 31.20 par équipe et par match) ; montée max médiane 0.03 m, 90e centile 1.65 m ; dernière ligne réelle montée ≥ 1 m : 13.5%
+   (A) part des montées dans le mouvement en vol : 13.6% (44760 m / 283508 m)
+   montée ballon : 136.8 m (0.3%) ; descente 187747.4 m
+   montée plafond : s'applique ou cesse : 2826.4 m (6.3%) ; descente 7634.2 m
+   montée plafond (i) autre attaquant : 3970.9 m (8.9%) ; descente 4727.1 m
+   montée plafond (ii) autre ancre : 2771.6 m (6.2%) ; descente 4445.3 m
+   montée plafond (iii) nouvelle perception : 2770.9 m (6.2%) ; descente 2456.6 m
+   montée plafond (iv) mouvement continu : 32283.5 m (72.1%) ; descente 76497.8 m
+   >> contrôle ballon 0.3% (< 2 % attendu) ; (i)+(ii)+(iii) 21.3% ; (iv) 72.1% des mètres de montée ; borne haute 14.7% contre 5 %
+   par étiquette : sans étiquette 11542/79334 ; appel servi dans les pieds 335/2967 ; passe en profondeur 31/1119 ; relance longue 306/1101 ; passe d'anticipation 68/1038 ; centre 163/784 ; passe d'anticipation non lue 23/326 ; passe en retrait 11/141 ; talonnade 3/55
+en retrait : 87391 vols (218.5 par équipe et par match) ; montée ≥ 1 m : 45161 (51.7% [50.6% ; 52.8%], 112.90 par équipe et par match) ; montée max médiane 1.09 m, 90e centile 4.08 m ; dernière ligne réelle montée ≥ 1 m : 14.2%
+   (A) part des montées dans le mouvement en vol : 58.7% (155156 m / 109285 m)
+   montée ballon : 96768.6 m (62.4%) ; descente 23.0 m
+   montée pression : 0.0 m (0.0%) ; descente 30.0 m
+   montée plafond : s'applique ou cesse : 4983.6 m (3.2%) ; descente 3666.1 m
+   montée plafond (i) autre attaquant : 7197.9 m (4.6%) ; descente 8770.1 m
+   montée plafond (ii) autre ancre : 3507.2 m (2.3%) ; descente 5424.5 m
+   montée plafond (iii) nouvelle perception : 3646.8 m (2.4%) ; descente 3145.1 m
+   montée plafond (iv) mouvement continu : 39051.7 m (25.2%) ; descente 88225.8 m
+latérale : 70643 vols (176.6 par équipe et par match) ; montée ≥ 1 m : 7139 (10.1% [9.9% ; 10.3%], 17.85 par équipe et par match) ; montée max médiane 0.02 m, 90e centile 1.01 m ; dernière ligne réelle montée ≥ 1 m : 6.6%
+   (A) part des montées dans le mouvement en vol : 35.2% (27670 m / 50943 m)
+   montée ballon : 8002.2 m (28.9%) ; descente 7986.0 m
+   montée plafond : s'applique ou cesse : 1393.7 m (5.0%) ; descente 1844.3 m
+   montée plafond (i) autre attaquant : 1961.9 m (7.1%) ; descente 2174.8 m
+   montée plafond (ii) autre ancre : 1249.8 m (4.5%) ; descente 2041.3 m
+   montée plafond (iii) nouvelle perception : 1409.7 m (5.1%) ; descente 1258.2 m
+   montée plafond (iv) mouvement continu : 13652.6 m (49.3%) ; descente 35638.1 m
+
+=== classement à ± 0 m ===
+vers l'avant : 120818 vols (302.0 par équipe et par match) ; montée ≥ 1 m : 15208 (12.6% [12.3% ; 12.8%], 38.02 par équipe et par match) ; montée max médiane 0.02 m, 90e centile 1.40 m ; dernière ligne réelle montée ≥ 1 m : 11.7%
+   (A) part des montées dans le mouvement en vol : 14.8% (54339 m / 312318 m)
+   montée ballon : 216.3 m (0.4%) ; descente 195622.0 m
+   montée plafond : s'applique ou cesse : 3460.3 m (6.4%) ; descente 8603.1 m
+   montée plafond (i) autre attaquant : 4871.9 m (9.0%) ; descente 5829.1 m
+   montée plafond (ii) autre ancre : 3356.3 m (6.2%) ; descente 5457.1 m
+   montée plafond (iii) nouvelle perception : 3518.8 m (6.5%) ; descente 3042.6 m
+   montée plafond (iv) mouvement continu : 38915.7 m (71.6%) ; descente 93763.9 m
+en retrait : 124081 vols (310.2 par équipe et par match) ; montée ≥ 1 m : 49574 (40.0% [39.2% ; 40.8%], 123.94 par équipe et par match) ; montée max médiane 0.50 m, 90e centile 3.60 m ; dernière ligne réelle montée ≥ 1 m : 11.9%
+   (A) part des montées dans le mouvement en vol : 56.9% (173247 m / 131418 m)
+   montée ballon : 104691.4 m (60.4%) ; descente 134.3 m
+   montée pression : 0.0 m (0.0%) ; descente 30.0 m
+   montée plafond : s'applique ou cesse : 5743.3 m (3.3%) ; descente 4541.5 m
+   montée plafond (i) autre attaquant : 8258.8 m (4.8%) ; descente 9842.8 m
+   montée plafond (ii) autre ancre : 4172.3 m (2.4%) ; descente 6454.0 m
+   montée plafond (iii) nouvelle perception : 4308.7 m (2.5%) ; descente 3817.4 m
+   montée plafond (iv) mouvement continu : 46072.0 m (26.6%) ; descente 106597.9 m
+
+Garde de non-fuite : sauts de perception (i)-(iii) de plus de 0.5 m en un pas, hors vol des passes vers l'avant : 101180 (505.9 par match) ; plafond (i) autre attaquant|descente 22610 ; plafond (i) autre attaquant|montée 23475 ; plafond (ii) autre ancre|descente 17853 ; plafond (ii) autre ancre|montée 13998 ; plafond (iii) nouvelle perception|descente 6407 ; plafond (iii) nouvelle perception|montée 16837
+
+=== Q2 : 9670 passes en profondeur, 2891 défenseurs à la place à la ligne mais derrière ===
+   (1) transition : 616 (21.3%)
+   (2) retard Teamwork exact : 116 (4.0%)
+   (2) retard Teamwork exact : saut : 4 (0.1%)
+   (3) poursuite : 1176 (40.7%)
+   (4) intention : compensation : 20 (0.7%)
+   (4) intention : couverture : 3 (0.1%)
+   (4) intention : presseur : 6 (0.2%)
+   (4) intention : replacement : 801 (27.7%)
+   (4) intention : zone de surface : 10 (0.3%)
+   (4) propre au joueur : 840 (29.1%)
+   non attribué : 139 (4.8%)
+   montée de la ligne dans la fenêtre, (2) retard Teamwork exact : saut : 1 m ; ballon 50% ; pression 50%
+   montée de la ligne dans la fenêtre, (3) poursuite : 2418 m ; ballon 2% ; plafond (i) autre attaquant 6% ; plafond (ii) autre ancre 3% ; plafond (iii) nouvelle perception 2% ; plafond (iv) mouvement continu 75% ; plafond : s'applique ou cesse 3% ; pression 9%
+durée : 362.9 min

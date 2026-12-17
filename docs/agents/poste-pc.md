@@ -11,6 +11,38 @@
   - les scripts se lancent comme modules : `.venv\Scripts\python.exe -m scripts.bench_series …`.
 - Application : double-clic sur `simulafoot.bat` (racine du dépôt) : il affiche la branche et le dernier commit, lance l'API (`.venv\Scripts\python.exe -m uvicorn`, port 8000) et l'UI (`npm run dev`, port 5173) dans deux fenêtres, puis ouvre le navigateur. Il montre l'état du dossier tel qu'il est (branche en cours et modifications non commitées comprises) ; pour suivre l'avancement, c'est la branche de travail (aujourd'hui `claude/fusion-sur-main`). Fermer les deux fenêtres pour arrêter.
 
+## Vitesse des séries et des sondes (règles du 17/12/2026)
+
+Constat du 17/12/2026 (ticket `v2-realisme/L53c`) : la sonde `L53c-entree.py` sur 200 matchs à 18 processus a démarré à 17,9 cœurs effectifs, puis est tombée à 3 à 4,7 cœurs. Cause : la mémoire vive (15,4 Go) était pleine, avec environ 2 Go engagés par processus, soit 36 Go pour 18 processus. Il restait 1 Go libre, 10,5 Go étaient passés dans le fichier d'échange, avec environ 230 000 pages par seconde. Le processeur n'était pas bridé : alimentation sur « Meilleures performances », fréquence au maximum, aucun autre programme lourd. La sonde « avant » du même ticket a duré 6 h au lieu d'environ 30 min, très probablement pour la même raison. Le facteur limitant du poste est donc la **mémoire**, pas le nombre de cœurs.
+
+1. **Nombre de processus.** Prendre le plus petit de trois nombres :
+   - le plafond fixé par le propriétaire (aujourd'hui 18) ;
+   - la mémoire : (mémoire disponible au lancement − 2 Go de marge) ÷ pic par processus du script, arrondi vers le bas ;
+   - le nombre de matchs.
+
+   La mémoire disponible au lancement se lit avec `(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory`, en Ko.
+2. **Pic par processus.** Il se lit dans le tableau ci-dessous. Pour un script nouveau, modifié ou absent du tableau, le mesurer avant la grande série, sur la petite série qui la précède ou sur 2 matchs à 1 processus. La mesure est le plus grand `PeakPagedMemorySize64` des processus `python` à la fin des matchs. Inscrire ensuite la valeur dans le tableau.
+3. **Contrôle en cours de route.** Faire le premier contrôle 5 minutes après le lancement, puis un à chaque point d'étape. Mesurer :
+   - les cœurs effectifs : écart du temps processeur cumulé des processus `python` sur 20 s, divisé par 20 ;
+   - la mémoire libre.
+
+   Le calcul est sain si les cœurs effectifs atteignent au moins 80 % du nombre de processus et s'il reste plus de 1 Go libre. Sinon, la machine sature.
+   - Avant la moitié de la série : arrêter sa propre tâche, puis relancer avec moins de processus, nombre recalculé sur le pic observé.
+   - Après la moitié : laisser finir et noter le ralentissement dans le ticket.
+Tant que la mémoire d'un processus grandit d'un match à l'autre (`L159`), une série longue se joue en tranches (`--debut`) de quelques matchs par processus (3 au `L53c`), pour que chaque tranche reparte de processus neufs.
+4. **Avant de lancer.**
+   - Garder le PC éveillé (demande de l'application, jusqu'à la fin de la session).
+   - Un seul travail lourd à la fois.
+   - Annoncer la durée calculée avec le nombre réel de processus.
+   - Au-delà d'environ 1 h, découper la série en tranches avec `--debut` (règle de `CLAUDE.md`), pour qu'une interruption ne perde qu'une tranche.
+
+| Script | Pic par processus | Mesure |
+|---|---|---|
+| `.scratch/v2-realisme/mesures/L53c-entree.py` | grandit à chaque match joué par le même processus : environ 1,0 Go au 1er match, 1,2 Go au 3e, 2,0 à 2,3 Go vers le 7e, plus de 3 Go au 11e | 17/12/2026 ; en tranches de 36 matchs à 12 processus (3 matchs par processus, processus neufs à chaque tranche) : 12 cœurs effectifs, environ 7 min par tranche |
+| `scripts.bench_series` | environ 1,3 Go (2 matchs sur 1 processus) ; croissance au-delà de 2 matchs non mesurée | 17/12/2026, 4,4 min pour 2 matchs |
+| `scripts/sonde_trace_sans_ballon.py` | à mesurer | — |
+| `scripts/sonde_hauteur_ligne.py` | à mesurer | — |
+
 ## Empreintes et références : Linux contre Windows
 
 À graine égale, un match n'est pas identique au bit près entre Windows et Linux (bibliothèque mathématique du système, écarts amplifiés au fil du match), mais les moyennes concordent (vérification ci-dessous). En conséquence :
