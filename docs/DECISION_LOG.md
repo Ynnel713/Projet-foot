@@ -1971,3 +1971,18 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 18/12/2026 : « Document et D-25 à D-27 acceptés — avec une réserve inscrite dedans. »
 - **Historique** :
   - 18/12/2026, réserve du propriétaire à l'acceptation d'`ATT-01`.
+
+### DEC-117 — SCE-01 : S1 mesuré en fenêtre observée sur des matchs entiers, sans injection d'état initial (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/SCE-01` (mesure seule, aucun code moteur)
+- **Question** : comment mesurer S1 (« l'équipe mène 1-0 à la 85e ») alors que l'injection d'un état initial demande du code moteur ?
+- **Contexte** : `simulate_match` (`v2engine/match.py:2131`) part toujours du coup d'envoi, à 0-0, énergie pleine, sans paramètre d'état initial ; le moteur ne lit le score nulle part pour le jeu (seul `added_time.added_minutes` compte les buts) ; V2 n'a ni carton rouge ni exclusion. DEC-092 prévoit l'arrêt du lot si le runner exige du code moteur : arrêt et question au propriétaire.
+- **Décision** : S1 (et S2 par la même voie) se mesure en **fenêtre observée** : matchs joués en entier (graines d'indice 201 à 210, `AUDIT_SEED + k` comme le banc), fenêtre de la 85e minute jouée au coup de sifflet final, chaque équipe classée par son score réel à la 85e (mène, égalité, mené) ; appelé « S1 observé », jamais « S1 injecté ». Le runner d'injection est une dette (D-29, lot porteur `L78`) ; S3 et S4 une dette (D-30, lot porteur `L91`) ; S5 à S8 seront des scènes repérées dans les traces de matchs entiers, définitions écrites avant leur série.
+- **Justification** : le moteur ne lit pas le score, donc « mène 1-0 » et « 0-0 » donnent le même jeu ; la fatigue de fin de match n'est réelle que si le match est joué depuis le début ; la fenêtre observée donne la référence contre laquelle `L78` se mesurera ; juste-à-temps (DEC-108).
+- **Alternatives** : B, buts fictifs ajoutés à la trace depuis `scripts/` (écartée : rustine, fausse le temps additionnel) ; C, ticket moteur créant un point d'entrée d'état initial maintenant (écartée : rien ne change à l'écran avant `L78`, contraire au juste-à-temps).
+- **Risques** : effectif de chaque groupe non maîtrisé ; biais de sélection (l'équipe qui mène est plus souvent la plus forte) ; une fatigue mal modélisée resterait à lire dans la fenêtre, pas dans un état figé.
+- **Critère d'arrêt** : au moins 5 équipes « mène » et 5 équipes « égalité » à la 85e ; sinon la référence est déclarée non lisible et la série est étendue aux indices 211 à 260, sans interprétation des chiffres avant.
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Option A comme Fred, mesure S1 sur matchs entiers ».
+- **Historique** :
+  - 18/12/2026, arrêt du lot `SCE-01` avant le code (injection impossible sans code moteur), avis de Fred, décision du propriétaire.

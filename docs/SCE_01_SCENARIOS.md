@@ -1,6 +1,6 @@
 # SCE-01 — Batterie de scénarios canoniques
 
-Créé le 17/12/2026 (DEC-092), lot `methode/SCE-01` (5 h), section « Outillage et méthode ». **Statut : spécification ; runner à écrire par le lot, aucun scénario lancé.**
+Créé le 17/12/2026 (DEC-092), lot `methode/SCE-01` (5 h), section « Outillage et méthode ». **Statut (18/12/2026) : runner en fenêtre observée écrit (`scripts/scenarios.py`, DEC-117) ; S1 observé mesuré (60 matchs, indices 201 à 260, rapport `.scratch/v2-realisme/mesures/sce-01-S1-20261218.md`) ; S2 relevé au passage ; S3, S4 en dette (D-30) ; S5 à S8 à définir avant leur série.**
 
 **Pourquoi :** le propriétaire a posé comme cible des matchs à scénarios réalistes (fin de match, score, fatigue, infériorité numérique, coups de pied arrêtés). `L73` (limites connues et adaptation au score) et `L78` (gestion du score) en dépendent sans la spécifier. La batterie rend « fin de match réaliste » mesurable.
 
@@ -13,7 +13,11 @@ Créé le 17/12/2026 (DEC-092), lot `methode/SCE-01` (5 h), section « Outillage
 
 ## Runner
 
-Aucun runner d'état initial n'existe au 17/12/2026 : `scripts/bench_series.py` part toujours du coup d'envoi à 0-0, 11 contre 11 ; aucun script de `scripts/` n'injecte score, minute ou personnel (vérifié le 17/12/2026). Le lot écrit `scripts/scenarios.py` (outillage, hors moteur) : construction du match par l'API publique de `v2engine`, état initial appliqué avant la première action, mêmes indicateurs que `bench_series`. **Si une injection demande un changement de `v2engine/`** (par exemple démarrer à la 85e avec un score, ou retirer un joueur), le lot s'arrête et la question part au propriétaire : ce serait du code moteur, hors de ce lot.
+**Décision du 18/12/2026 (DEC-117, avis de Fred niveau 3, option A du propriétaire « Option A comme Fred, mesure S1 sur matchs entiers ») :** l'injection d'un état initial demande du code moteur (`simulate_match`, `v2engine/match.py:2131`, part toujours du coup d'envoi ; le score n'est lu nulle part pour le jeu ; aucun carton rouge). Le lot s'est arrêté avant le code. `scripts/scenarios.py` joue donc les matchs **en entier** (graines et affiches du banc, indice `k` : `AUDIT_SEED + k`) et lit la fin de match dans la trace : fenêtre de la minute jouée `--de` (85 par défaut) au coup de sifflet final, chaque équipe classée par son score réel à cette minute (mène, égalité, mené). On parle de « S1 observé », jamais de « S1 injecté ». Mesures M1 à M6 : docstring du script et critères du ticket. Le runner d'injection reste une dette (D-29, lot porteur `L78`). Critère d'arrêt : au moins 5 équipes par groupe comparé, sinon extension aux indices 211 à 260.
+
+Usage : `.venv\Scripts\python.exe -m scripts.scenarios --debut 201 --matchs 10 --processus 10 --json sortie.json`.
+
+Texte d'origine (17/12/2026) : aucun runner d'état initial n'existe au 17/12/2026 : `scripts/bench_series.py` part toujours du coup d'envoi à 0-0, 11 contre 11 ; aucun script de `scripts/` n'injecte score, minute ou personnel (vérifié le 17/12/2026). Le lot écrit `scripts/scenarios.py` (outillage, hors moteur) : construction du match par l'API publique de `v2engine`, état initial appliqué avant la première action, mêmes indicateurs que `bench_series`. **Si une injection demande un changement de `v2engine/`** (par exemple démarrer à la 85e avec un score, ou retirer un joueur), le lot s'arrête et la question part au propriétaire : ce serait du code moteur, hors de ce lot.
 
 ## Les huit scénarios
 
@@ -30,7 +34,12 @@ Aucun runner d'état initial n'existe au 17/12/2026 : `scripts/bench_series.py` 
 
 Les scénarios dont la dépendance n'est pas livrée se mesurent quand même : la valeur nulle ou fausse est la baseline, pas un échec.
 
+**Mode de mesure depuis DEC-117 :**
+- S1, S2 : fenêtre observée de fin de match (fait : S1 observé et S2 relevés le 18/12/2026, 60 matchs ; S1 : l'équipe qui mène joue plus haut qu'à égalité, M2 −0,38 joueur dans ses 30 m, M5 +0,44 joueur à plus de 40 m, IC excluant 0 ; inverse d'un bloc bas, cause probable la force des équipes, dette D-31 ; S2 : aucun écart). Les centres par minute de S2 ne sont pas encore relevés (à ajouter au runner à la reprise, `L78`).
+- S3, S4 : non mesurables (aucune exclusion dans V2), dette D-30, lot porteur `L91`.
+- S5 à S8 : scènes repérées dans les traces de matchs entiers, pas injectées ; définitions (rayons, distances, fenêtres de temps) écrites avant chaque série ; effectif non fixé d'avance. Sources de la trace repérées, à vérifier au lancement de chaque scène : S5 corners (`RestartEvent`, `kind` corner ; sous-population « fin de match, équipe menée » à part, rare) ; S6 centre en retrait (`DecisionRecord` passe et piste du ballon `ball_track`, zone de réception à définir) ; S7 relance du gardien sous pressing (`RestartEvent` sortie de but, ballon tenu par le gardien dans `ball_track`, adversaires proches dans `ticks`) ; S8 contre après une perte au milieu (`TraceEvent` de perte, lieu lu dans `ball_track`, joueurs derrière le ballon dans `ticks`).
+
 ## Calendrier
 
-- S1 : baseline au premier lancement du runner (10 rejeux, environ 15 min).
+- S1 : baseline au premier lancement du runner (10 rejeux, environ 15 min). Fait le 18/12/2026 en fenêtre observée : 10 matchs non lisibles (4 équipes à égalité), extension à 60 matchs (8 min de machine au total, PC).
 - S2 à S8 : à la fin de la partie 3 ou au prochain CAL-01, sur décision du propriétaire.
