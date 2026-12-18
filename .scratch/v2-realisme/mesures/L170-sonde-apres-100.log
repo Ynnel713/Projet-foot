@@ -1,0 +1,102 @@
+﻿100 matchs, 18 processus : environ 14 min
+matchs : 100
+buts par match : 5.16
+C0 : courses gagnées (suiveurs engagés, changements de porteur) : 21.5% [21.4% ; 21.6%] (n = 653729)
+dont le ballon s'arrête avant le receveur : 0.0% [0.0% ; 0.0%] (n = 653729)
+changements de porteur sans receveur proche : 3346
+marge vol moins arrivée (finie) : médiane -1.13 s, quartiles -2.10 / -0.13 (n = 653729)
+courses gagnées, contre-pressing : 45.0% [44.5% ; 45.5%] (n = 41002)
+courses gagnées, déclencheur : 19.9% [19.8% ; 20.0%] (n = 612727)
+courses gagnées, suiveur à 0-1 m de son point : 97.7% [97.3% ; 98.0%] (n = 8201)
+courses gagnées, suiveur à 1-3 m de son point : 94.4% [94.2% ; 94.6%] (n = 48449)
+courses gagnées, suiveur à 3-6 m de son point : 78.9% [78.6% ; 79.1%] (n = 79007)
+courses gagnées, suiveur à 6-99 m de son point : 4.7% [4.6% ; 4.8%] (n = 518072)
+vol de la passe (fini) : médiane 1.48 s, quartiles 1.23 / 1.65 (n = 653729)
+courses gagnées, receveur déjà suivi : 67.3% [66.9% ; 67.8%] (n = 42000)
+courses gagnées, nouveau receveur : 18.3% [18.2% ; 18.4%] (n = 611729)
+attaquant : courses gagnées : 24.8% [24.6% ; 25.1%] (n = 176514)
+attaquant, fatigue < 0,90 : 27.0% [26.4% ; 27.6%] (n = 23979)
+attaquant, fatigue 0,90-0,95 : 23.2% [22.9% ; 23.6%] (n = 54245)
+attaquant, fatigue 0,95-0,98 : 24.2% [23.7% ; 24.7%] (n = 33102)
+attaquant, fatigue >= 0,98 : 25.7% [25.4% ; 26.1%] (n = 65188)
+attaquant, minutes 0-15 : 27.5% [27.0% ; 28.1%] (n = 26775)
+attaquant, minutes 75-90 : 22.5% [22.0% ; 22.9%] (n = 35359)
+milieu : courses gagnées : 31.7% [31.5% ; 31.9%] (n = 211209)
+milieu, fatigue < 0,90 : 42.6% [40.9% ; 44.2%] (n = 3520)
+milieu, fatigue 0,90-0,95 : 35.8% [35.3% ; 36.3%] (n = 29975)
+milieu, fatigue 0,95-0,98 : 31.6% [31.2% ; 32.0%] (n = 52848)
+milieu, fatigue >= 0,98 : 30.4% [30.1% ; 30.6%] (n = 124866)
+milieu, minutes 0-15 : 31.6% [31.1% ; 32.1%] (n = 31574)
+milieu, minutes 75-90 : 31.4% [31.0% ; 31.9%] (n = 42409)
+défenseur : courses gagnées : 11.1% [11.0% ; 11.3%] (n = 266006)
+défenseur, fatigue < 0,90 : 0.0% [0.0% ; 65.8%] (n = 2)
+défenseur, fatigue 0,90-0,95 : 11.8% [11.4% ; 12.2%] (n = 20120)
+défenseur, fatigue 0,95-0,98 : 11.2% [11.0% ; 11.5%] (n = 69869)
+défenseur, fatigue >= 0,98 : 11.0% [10.9% ; 11.2%] (n = 176015)
+défenseur, minutes 0-15 : 10.1% [9.8% ; 10.4%] (n = 40067)
+défenseur, minutes 75-90 : 11.1% [10.9% ; 11.4%] (n = 53392)
+(b) changements de presseur par minute de pressing : 4.95 (moyenne des matchs 4.95 ± 0.08 ; 4631 min de pressing)
+C2 : suiveurs qui gardent un receveur inatteignable : 0 sur 89297 marquages vérifiés au changement de porteur
+C4 : pas de jeu arrêté avec un pressing d'équipe ouvert : 3648 sur 1394893 pas de jeu arrêté
+témoin : taille moyenne du groupe de candidats au pressing : 2.904
+épisodes contre-pressing : 17575
+contre-pressing : durée actuelle : médiane 2.80 s, quartiles 0.30 / 4.50 (n = 17575)
+contre-pressing : durée actuelle, 95e centile : 9.10 s
+contre-pressing : C3, part au-delà de 10 s : 3.6% [3.3% ; 3.9%] (n = 17575)
+contre-pressing : durée simulée par la règle : médiane 2.80 s, quartiles 0.30 / 4.50 (n = 17575)
+contre-pressing : fins simulées :
+    arrêt de jeu : 669 (3.8%)
+    course perdue par tous : 5217 (29.7%)
+    fin du match : 7 (0.0%)
+    relancé : 9774 (55.6%)
+    récupération : 1908 (10.9%)
+contre-pressing : changements de porteur par épisode : 0.81
+épisodes déclencheur : 90002
+déclencheur : durée actuelle : médiane 2.90 s, quartiles 1.40 / 4.60 (n = 90002)
+déclencheur : durée actuelle, 95e centile : 8.50 s
+déclencheur : C3, part au-delà de 10 s : 2.6% [2.5% ; 2.7%] (n = 90002)
+déclencheur : durée simulée par la règle : médiane 2.90 s, quartiles 1.40 / 4.60 (n = 90002)
+déclencheur : fins simulées :
+    arrêt de jeu : 3348 (3.7%)
+    course perdue par tous : 15974 (17.7%)
+    fin du match : 49 (0.1%)
+    relancé : 56319 (62.6%)
+    récupération : 14312 (15.9%)
+déclencheur : changements de porteur par épisode : 0.81
+contre-pressing : épisodes de plus de 10 s (chronologie) : 632
+contre-pressing, cause 2 ballon mort ou libre : 16.6% [13.6% ; 19.7%] (105 sur 632)
+contre-pressing, cause 3 porteur qui garde : 8.9% [6.8% ; 10.9%] (56 sur 632)
+contre-pressing, cause 1a aucun receveur proche : 5.2% [3.6% ; 7.0%] (33 sur 632)
+contre-pressing, cause 4 pressing tenu : 68.4% [64.3% ; 72.4%] (432 sur 632)
+contre-pressing, cause 5 autre : 0.9% [0.3% ; 1.7%] (6 sur 632)
+contre-pressing, H : 1a + 2 + 3 (aucune course à juger) : 30.7% [26.8% ; 34.6%] (194 sur 632) ; seuil positif : part >= 66,7 % et borne basse > 50 %
+contre-pressing : part du temps des épisodes longs :
+    jeu arrêté : 0.2%
+    ballon libre : 36.0%
+    ballon tenu : 64.1%
+    au moins un suiveur marque : 46.0%
+contre-pressing : changements de porteur (épisodes longs) :
+    sans receveur proche (1a) : 99
+    sans suiveur engagé (1b, fin) : 0
+    une course gagnée au moins : 1128
+    toutes perdues (fin) : 50
+contre-pressing : plus longue possession / durée (médiane) : 0.31
+déclencheur : épisodes de plus de 10 s (chronologie) : 2354
+déclencheur, cause 2 ballon mort ou libre : 16.6% [14.9% ; 18.2%] (390 sur 2354)
+déclencheur, cause 3 porteur qui garde : 11.0% [9.9% ; 12.3%] (260 sur 2354)
+déclencheur, cause 1a aucun receveur proche : 4.7% [3.9% ; 5.6%] (111 sur 2354)
+déclencheur, cause 4 pressing tenu : 67.5% [65.6% ; 69.4%] (1588 sur 2354)
+déclencheur, cause 5 autre : 0.2% [0.0% ; 0.4%] (5 sur 2354)
+déclencheur, H : 1a + 2 + 3 (aucune course à juger) : 32.3% [30.4% ; 34.1%] (761 sur 2354) ; seuil positif : part >= 66,7 % et borne basse > 50 %
+déclencheur : part du temps des épisodes longs :
+    jeu arrêté : 0.2%
+    ballon libre : 35.6%
+    ballon tenu : 64.5%
+    au moins un suiveur marque : 62.0%
+déclencheur : changements de porteur (épisodes longs) :
+    sans receveur proche (1a) : 446
+    sans suiveur engagé (1b, fin) : 0
+    une course gagnée au moins : 5340
+    toutes perdues (fin) : 75
+déclencheur : plus longue possession / durée (médiane) : 0.33
+durée (min) : 12.1
