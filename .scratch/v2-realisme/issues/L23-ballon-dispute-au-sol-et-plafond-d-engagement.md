@@ -9,6 +9,12 @@
 - **`v2-realisme/28b`** (P1, 2 h 05 ; change le jeu, série avant/après à part) : Plafond d'engagement autour du ballon. Fichier : `.scratch/v2-realisme/issues/28b-plafond-d-engagement-autour-du-ballon.md`.
   - What to build : Selon le diagnostic du 28a, limiter par équipe le nombre de joueurs qui s'engagent vers le ballon (chasseur, presseur, suiveurs, soutien) : au-delà du plafond validé, un joueur garde ou rejoint sa place de référence ou un espace libre (`off_ball.choose_space`), avec une durée minimale d'engagement pour éviter les allers-retours. Le choix de qui reste engagé suit le temps d'arrivée (comme le chasseur du `11l`).
 
+**Test de légitimité au contrat, avant tout code (audit de la feuille de route du 18/12/2026, lot 3, DEC-144 ; `docs/AUTHORED_RULES.md`, section 2 ; DEC-113) :** le « plafond d'engagement » et la « durée minimale d'engagement » (`28b`), ainsi que la « fenêtre courte » du duel au ballon (`11t`), sont classés au contrat, chacun dans un des types du registre (`docs/REGISTRE_CONSTANTES.md`) :
+- **loi** (`paramètre de loi`) : fonction continue des attributs, sans seuil, issue branchée sur les attributs (par exemple, qui reste engagé selon le temps d'arrivée et Teamwork) ;
+- **constante physique sourcée** (`loi physique`) : borne du corps ou du jeu, avec sa source ;
+- **constante de réglage** (rustine candidate) : nombre posé pour obtenir un résultat.
+Une constante de réglage sans attribut ni repère réel : **le ticket est refusé** (DEC-113 ; `CLAUDE.md`, « Aucune rustine », même avec l'accord du propriétaire). Toute constante retenue est inscrite au registre `CON-01` (`docs/REGISTRE_CONSTANTES.md`) avec son type, sa justification et son test d'ablation, dans le même ticket.
+
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
 **Blocked by :** `L22` (dépendances des tickets fusionnés, ramenées aux lots).

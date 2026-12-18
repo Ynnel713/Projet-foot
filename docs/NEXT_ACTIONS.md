@@ -17,6 +17,8 @@ Lots d'outillage de la partie 3 : `AUTHORED-RULES` (`docs/AUTHORED_RULES.md`) et
 
 Ajouts du 17/12/2026 après la partie 3 : VIS-07 devient une porte dure de la calibration (deux matchs, grille signée ; DEC-110) ; les tickets nés des visionnages sont pris sur la réserve `RESERVE-VIS` (25 h, sur GO seulement ; DEC-111).
 
+Ajouts du 18/12/2026, audit de la feuille de route, lot 3 (DEC-142 à DEC-145) : go/no-go de la calibration sur les buts en tête de `L124` (au-dessus de 4,5 par match : pas de `L80`, diagnostic de levier manquant) ; `RESERVE-CAL` (10 h conditionnelles, sur GO) ; `L148` découpé au lancement en `L148a` (diagnostic) et `L148b` (correctif conditionnel) ; test de légitimité au contrat de `L23` et `L152` ; dette D-40 (re-contrôle CAL-01 après `L86` et `L91`).
+
 Ajouts du 18/12/2026, chaîne « mapping attribut → effet » (DEC-123 à DEC-125), **DIST-01** exécuté le 18/12/2026 (`.scratch/v2-realisme/mesures/dist-01.md` : écart-type inter-attributs 6,0, hétérogène ; P90 entre 65 et 83 pour les 33 notes ; First Touch → contrôle saturant, plafond dès 50 sur ballon idéal et dès 65 à 20 m/s sans pression, à lire par le critère d'équivalence d'ATT-01c) → **ATT-01c** exécuté le 18/12/2026 (70 contre 80 : Aggression et Decisions visibles, Tackling non concluant, Anticipation invisible au seuil de 15 % ; écarts compatibles avec une croissance proportionnelle entre 60 et 85, sans distinguer une droite d'une courbe en S, tableau 4 de `docs/ATTRIBUTS_VISIBLES.md`) → **SCURVE-01** (conditionnel, non activé : 3 h + 15 h de reprise de la calibration, hors total ; activation sur seule décision du propriétaire ; si activé, avant `L80`).
 
 ## Règles de gouvernance
