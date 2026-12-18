@@ -2005,3 +2005,12 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Justification** : mesure seule, même outil qu'ATT-01 (`scripts.measure_v2.run` avec `levels`), aucune dépendance réelle à POOL-01 ni à CAL-01 exécuté.
 - **Niveau** : propriétaire.
 - **Statut** : validée par le propriétaire le 18/12/2026 : « Dérogation accordée pour ATT-01b seul : mesure seule, même outil qu'ATT-01, aucun code moteur, aucune dépendance réelle à POOL-01 ni à CAL-01 exécuté. Lance-le maintenant. Écris la dérogation datée (DEC-119) : « ATT-01b exécuté avant POOL-01 et CAL-01, mesure seule, 60→85 sur les 7 attributs visibles ». POOL-01 attend toujours L142. »
+
+### DEC-120 — VIS-01 : grille acceptée ; un rouge couvert par une dette portée avant L80 ne crée pas de ticket (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/VIS-01` (aucun code)
+- **Question** : un rouge vu au visionnage, déjà couvert par une dette, crée-t-il un ticket ?
+- **Décision** : grille de `docs/GRILLE_VISIONNAGE.md` acceptée (match fixé par créneau, indice 700 + n, rejouable par `scripts/record_v2_trace.py` et `/v2?fixture=` ; repères mesurés par item ; suivi des créneaux). Un rouge ne crée pas de ticket s'il est couvert par une dette ouverte dont le lot porteur passe avant `L80`, ou par un ticket déjà prévu ; une dette « renvoyée post-cal » ou « acceptée » ne couvre pas et le rouge compte dans les deux tickets du visionnage ; le numéro de la dette est noté dans la ligne rouge. Précision (réserve A1 de l'expert, acceptée par le propriétaire le 18/12/2026 : « Accepter A1 ») : le lot porteur doit passer après le créneau et ne pas être encore exécuté ; une dette portée par le visionnage lui-même (« premier VIS-xx ») ou par la porte du créneau ne couvre pas.
+- **Justification** : éviter de recréer des tickets déjà portés (juste-à-temps, DEC-108) sans faire disparaître de la grille un défaut visible renvoyé après la calibration.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Acceptée, avec une précision : la dette qui couvre un rouge doit être ouverte avec un lot porteur avant L80 (ou un ticket déjà prévu). Une dette « renvoyée post-cal » ou « acceptée » ne couvre pas — sinon un rouge visible sur un défaut post-cal disparaîtrait de la grille. Note le numéro de dette dans la ligne rouge du tableau ; si elle est post-cal, elle compte dans les 2 tickets. »

@@ -12,10 +12,14 @@
 
 0 h au tableau (temps de visionnage du propriétaire hors budget ; synthèse comptée dans VIS-01).
 
+## Match (mode opératoire de `docs/GRILLE_VISIONNAGE.md`, VIS-01)
+
+Indice 705 (graine `AUDIT_SEED + k`, affiche du banc), enregistré sous `vis-05` sur la révision de la porte ; adresse `http://localhost:5173/v2?fixture=vis-05`. Révision et affiche notées ici au créneau.
+
 ## Compte rendu
 
-| Item | Minute | Vu | Couleur | Ticket |
-|---|---|---|---|---|
+| Item | Minute | Vu | Couleur | Dette (couvrante : oui / non) | Ticket |
+|---|---|---|---|---|---|
 
 ## Comments
 
