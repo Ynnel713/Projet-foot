@@ -104,6 +104,21 @@ Lecture A3 (Anticipation en interceptions par passe adverse) : +14,6 %, IC A2 [+
 
 Au premier VIS-xx, First Touch et Long Shots restent à regarder : ni démontrés invisibles, ni visibles. Ce sont des mesures d'équipe entière ; l'écart entre deux joueurs isolés sera plus faible encore. Sens du résultat, déclaré avant la série : négatif pour quatre attributs → « visible à l'extrême seulement », D-28 gardée ouverte pour eux seuls, lot porteur premier VIS-xx, aucun ticket, aucun correctif.
 
+## Tableau 4 — écart de 10 points, 70 → 80 (ATT-01c, 18/12/2026)
+
+Lot `ATT-01c` (DEC-124) : même protocole et mêmes métriques qu'ATT-01, toute l'équipe à 80 contre toute l'équipe à 70, affiches 306 à 310 (indices 612 à 621, chacune jouée deux fois rôles inversés), 40 matchs, PC, 18 processus, 6,6 min ; série `.scratch/methode/mesures/att01c_serie.py`, résultats `att01c-serie.jsonl`, calcul `att01c_analyse.py`, tableau `att01c-analyse.txt`. Protocole, attributs et classement déclarés dans le ticket avant la série (quatre attributs établis à ATT-01b ; First Touch écarté car au plafond à 70 comme à 80 sans pression, DIST-01 ; Passing et Long Shots écartés faute de puissance possible). Classe `invisible` (réserve A1, acceptée par le propriétaire le 18/12/2026) : IC 95 % de l'écart relatif entièrement dans ] −15 % ; +15 % [.
+
+| Attribut | Métrique | 80 | 70 | Écart [IC 95 %, 9 ddl] | Écart relatif [IC 95 %] | IC A2 (5 affiches, 4 ddl) | Attendu si proportionnel (10/25 de 60 → 85) | 70 → 80 |
+|---|---|---|---|---|---|---|---|---|
+| Aggression | fautes par équipe | 21,5 | 15,9 | +5,6 [+2,3 ; +8,9] | +30 % [+12 % ; +47 %] | [+1,9 ; +9,3] | +5,6 | **visible** |
+| Decisions | écart au meilleur choix | 0,153 | 0,192 | −0,039 [−0,058 ; −0,021] | −23 % [−34 % ; −12 %] | [−0,055 ; −0,024] | −0,034 | **visible** |
+| Tackling | tacles gagnés | 6,0 | 4,7 | +1,3 [−1,0 ; +3,6] | +24 % [−19 % ; +68 %] | [−1,2 ; +3,8] | +1,2 | jaune |
+| Anticipation | interceptions | 99,1 | 93,1 | +6,0 [−0,5 ; +12,5] | +6,2 % [−0,6 % ; +13,0 %] | [−0,5 ; +12,5] | +4,7 | invisible |
+
+Lecture A3 (Anticipation en interceptions par passe adverse) : +12,6 %, IC A2 [+0,011 ; +0,027], soit un IC relatif d'environ [+7 % ; +18 %] : effet établi, équivalence sous 15 % non établie avec cette lecture (réserve A2 de l'expert, acceptée par le propriétaire le 18/12/2026).
+
+**Lecture :** le critère du ticket est rempli : deux attributs (Aggression, Decisions) restent visibles à 10 points d'écart entre deux équipes entières. Tackling est non concluant faute de puissance (prévu avant la série : demi-IC relatif attendu 58 %), pas absent. Anticipation est `invisible` au seuil de 15 % sur la métrique déclarée (interceptions brutes) ; son effet est établi dans le bon sens, mais la lecture par passe adverse (A3, plus juste puisque l'équipe à 70 fait moins de passes) n'établit pas qu'il reste sous 15 %. Les écarts mesurés sont compatibles avec une croissance proportionnelle à la note entre 60 et 85 (10/25 de l'écart 60 → 85), mais la série (10 matchs, affiches différentes d'ATT-01b) ne distingue pas une loi linéaire d'une courbe en S (réserve A1 de l'expert, acceptée par le propriétaire le 18/12/2026) : seule une série sur des affiches communes à plusieurs niveaux pourrait trancher la forme de la loi. Ce sont des mesures d'équipe entière ; l'écart entre deux joueurs isolés sera plus faible. Sens du résultat, déclaré avant la série : positif → clôture, résultat versé à la lecture de SCURVE-01 par le propriétaire ; aucun ticket, aucun correctif, aucune dette nouvelle.
+
 ## Suite
 
 Pas de correctif dans ATT-01 (juste-à-temps, DEC-108 : des dettes, aucun ticket créé).

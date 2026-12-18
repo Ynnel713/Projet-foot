@@ -1,0 +1,19 @@
+| Attribut | Métrique | Haut (80) | Bas (70) | Écart haut - bas [IC 95 %] | Écart relatif [IC 95 %] | Matchs | Inopérant | Classement |
+|---|---|---|---|---|---|---|---|---|
+| Aggression | <lambda> | 21.5 | 15.9 | +5.6 [+2.327 ; +8.873] | +29.9% [+12.4% ; +47.4%] | 10 | non | visible |
+| Tackling | <lambda> | 6 | 4.7 | +1.3 [-1.013 ; +3.613] | +24.3% [-18.9% ; +67.5%] | 10 | non | jaune |
+| Decisions | <lambda> | 0.1525 | 0.1918 | -0.03937 [-0.05821 ; -0.02054] | -22.9% [-33.8% ; -11.9%] | 10 | non | visible |
+| Anticipation | <lambda> | 99.1 | 93.1 | +6 [-0.5298 ; +12.53] | +6.2% [-0.6% ; +13.0%] | 10 | non | invisible |
+
+Lecture A2 (IC sur les 5 moyennes par affiche, Student 4 ddl) et A3 (Anticipation par passe adverse) :
+- Aggression : écart +5.6 [IC A2 +1.943 ; +9.257], relatif +29.9%
+- Tackling : écart +1.3 [IC A2 -1.244 ; +3.844], relatif +24.3%
+- Decisions : écart -0.03937 [IC A2 -0.05495 ; -0.0238], relatif -22.9%
+- Anticipation : écart +6 [IC A2 -0.4658 ; +12.47], relatif +6.2%
+- Anticipation (A3) : écart +0.01908 [IC A2 +0.01077 ; +0.02738], relatif +12.6%
+
+Témoins (jamais critères), moyenne par équipe et par match, haut / bas :
+- Aggression : passes 606.70 / 561.90 ; tirs 20.50 / 15.70 ; buts sur tir 2.90 / 2.30
+- Tackling : passes 621.40 / 626.50 ; tirs 16.90 / 21.30 ; buts sur tir 2.90 / 3.20
+- Decisions : passes 588.60 / 611.20 ; tirs 25.70 / 18.10 ; buts sur tir 3.20 / 2.50
+- Anticipation : passes 654.00 / 618.40 ; tirs 19.10 / 15.00 ; buts sur tir 3.60 / 2.20
