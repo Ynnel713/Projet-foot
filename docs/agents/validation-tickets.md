@@ -42,6 +42,18 @@ Règle de `docs/AUTHORED_RULES.md` (section 4), reprise ici à la demande du pro
 - le message de commit cite la DEC et la section 2 de `docs/AUTHORED_RULES.md` ;
 - l'expert (`.claude/agents/expert.md`, section « Seuils ») rend REJECTED et le contrôle qualité (`.claude/agents/controle-qualite.md`, section « Règles ») rend REFUSÉ si le test, l'inscription au registre ou l'étiquette manque ; une validation du propriétaire ne légitime pas un seuil tout ou rien (constante de réglage, refus automatique (1) de l'expert).
 
+## Réserves de l'expert : `FOND` ou `RÉDACTION` (depuis le 18/12/2026, DEC-148)
+
+L'expert étiquette chaque réserve `FOND` (elle touche une décision, un chiffre ou une interprétation qui change le verdict ou une dette) ou `RÉDACTION` (formulation, guillemets, référence manquante). Seules les réserves `FOND` remontent au propriétaire, une par une (`CLAUDE.md`, « Délégations et réserves de l'expert »). Les réserves `RÉDACTION` sont corrigées par la session principale puis vérifiées par l'expert au passage suivant, sans solliciter le propriétaire : application explicite de la règle « les améliorations facultatives ne demandent pas d'acceptation ». La table de clôture ne change pas : si une réserve `RÉDACTION` n'est pas levée par un passage `APPROVED`, la clôture reste `BLOQUÉ` sans acceptation du propriétaire. Dans le doute, `FOND`.
+
+## Contrôle de clôture : légitimité, puissance, dénominateur (depuis le 18/12/2026, DEC-148)
+
+Ajouté au contrôle de clôture (expert, section « Seuils » de `.claude/agents/expert.md` ; coût annoncé : environ 10 min par ticket) :
+
+- tout nouveau seuil, durée ou marge est classé `loi / constante physique / constante de réglage` avant le code ; une constante de réglage sans attribut ni repère réel est refusée (DEC-113 ; types du registre : `docs/REGISTRE_CONSTANTES.md`) ;
+- tout critère d'arrêt portant sur un volume ou un comportement déclare, avant la série, le calcul de puissance (effet attendu comparé à l'incertitude à N matchs) ; sans calcul, le critère n'est pas déclaré, ou la série est dimensionnée pour lui ;
+- toute métrique de ratio déclare son dénominateur avant la série.
+
 ## Fred : conseil, hors de la clôture (depuis le 12/12/2026)
 
 L'agent `fred` (`.claude/agents/fred.md`, chantier `.scratch/agent-fred/`) arbitre des questions de conception **pendant** un ticket. Il n'entre ni dans la table de clôture, ni dans le journal, ni dans le verrou : un avis de Fred ne vaut jamais verdict. Ses décisions de niveau 1 et 2 sont listées dans le fichier ticket (section « Décisions de Fred », avec leur numéro `DEC-NNN` de `docs/DECISION_LOG.md`) ; l'expert, qui lit le ticket, les examine comme toute décision d'implémentation. Le dossier de revue du skill ne change pas : on n'y ajoute ni l'avis de Fred ni sa recommandation comme argument.

@@ -1,6 +1,6 @@
 # L166: Diagnostic des demi-tours du gardien en sortie
 
-**Status:** à faire (17/12/2026) ; phase 1, ajouté à la fin, avant la porte 1 (`L142`) (règle 2) ; réserve A1 de l'expert au `L163`, acceptée par le propriétaire : « GO, j'accepte la réserve A1, clôture le L163 » ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
+**Status:** à faire (17/12/2026) ; **rangé après la calibration** (DEC-082, aligné sur le tableau le 18/12/2026, DEC-147) ; placé à l'origine en phase 1, ajouté à la fin, avant la porte 1 (`L142`) (règle 2) ; réserve A1 de l'expert au `L163`, acceptée par le propriétaire : « GO, j'accepte la réserve A1, clôture le L163 » ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
 
 **Origine :** depuis le temps d'arrivée commun (`L163`, `movement.time_to_reach_s`), les demi-tours du gardien en sortie passent de 0,22 à 0,58 par match (3,3 % -> 8,9 % des sorties ; 100 matchs appariés, PC, `L163-avant-100.log` et `L163-apres2-100.log`, lignes 73-74) ; sorties par match et face-à-face inchangés. À l'écran : un gardien qui sort à la rencontre d'un adversaire puis rebrousse chemin, environ une fois tous les deux matchs.
 
@@ -8,7 +8,7 @@
 
 **Classification :** diagnostic (mesure seule) ; la correction éventuelle sera classée au lancement. **Critère d'arrêt :** cause établie sur un échantillon de demi-tours (au moins 30), ou retour au propriétaire.
 
-**Blocked by :** `L163`. **Bloque :** porte 1 (`L142`).
+**Blocked by :** `L163` (livré), `L82` et `VIS-07` (phase « Après la calibration »). **Bloque :** aucun lot (ne bloque plus la porte 1 depuis son report, DEC-082).
 
 ## Estimation
 

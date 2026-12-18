@@ -55,7 +55,7 @@ Un volume dans la bande mais à plus de ± 15 % de la baseline est noté `dans l
 
 - Écart à la baseline **supérieur à ± 15 %** : le volume est nommé en dette au tableau des dettes (`docs/agents/portes.md`) avec son lot d'origine probable (exemple : « buts + 18 % → dette portée par L20 / L23 »).
 - Volume hors bande mais écart **inférieur ou égal à ± 15 %** : simple témoin, rappelé au CAL-01 suivant.
-- 20 matchs donnent une direction, pas une significativité : aucun test statistique n'est tiré de CAL-01 (voir `POOL-01` pour les effets à confirmer).
+- 20 matchs donnent une direction, pas une significativité : aucun test statistique n'est tiré de CAL-01 (voir `POOL-01` pour les effets à confirmer), **sauf une exception** : CAL-01 est une lecture par porte ; le seul test qui en est tiré est le go/no-go de `L124` (intervalle à 95 % à 20 matchs, bascule sur les 100 matchs de la porte, puis propriétaire) — DEC-142. Le contrôle de la dette D-40 avant la clôture de `L91` reprend la même définition et la même bascule (DEC-146).
 - **Bruit attendu** (réserve A2 de l'expert, acceptée par le propriétaire le 17/12/2026 : « Colonne « bruit attendu » (Recommandé) ») : sur 20 matchs, le hasard seul déplace déjà les buts d'environ 15 % d'une série à l'autre (erreur type de la différence ≈ 0,77 but). Le rapport porte, pour chaque volume, une colonne d'information « bruit attendu » : deux erreurs types de la différence des deux moyennes, calculées sur les listes `par match` des deux séries (√(s²_porte / 20 + s²_baseline / 20) × 2), en % de la baseline. Une dette dont l'écart reste dans ce bruit est marquée « dans le bruit ». Le seuil de ± 15 % est inchangé.
 
 ## 6. Ce que CAL-01 n'est pas
