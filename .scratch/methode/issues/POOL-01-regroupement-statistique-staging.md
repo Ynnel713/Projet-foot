@@ -23,3 +23,4 @@
 ## Comments
 
 - 17/12/2026, Claude : créé à la revue de la feuille de route, partie 2 (DEC-096).
+- 18/12/2026, Claude (audit de la feuille de route, lot 2, DEC-141) : **décision au lancement.** 100 paires donnent environ 17 % de puissance pour l'effet visé (− 0,34 but ; écart-type de la différence environ 3,4 buts, `docs/POOL_01_PROTOCOLE.md`, réserve A1 acceptée le 17/12/2026) ; il en faudrait environ 800 pour 80 %. Au lancement, le propriétaire tranche : environ 800 paires (en tranches), ou 100 paires publiées avec leur intervalle de confiance, sans verdict binaire (option (b) du protocole, viser les face-à-face, reste ouverte). Le calcul de puissance est écrit avant la série, sur l'écart-type recalculé. Estimation inchangée (3 h).

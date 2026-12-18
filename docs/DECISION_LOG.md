@@ -2233,3 +2233,47 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Décision** : écrire « staging 6,02 → 2,7 » (main 5,7 rappelé) dans les deux documents ; la cible 2,7 et la bande 2,3 – 3,2 ne changent pas.
 - **Niveau** : propriétaire (décision d'audit du 18/12/2026).
 - **Statut** : validée par le propriétaire le 18/12/2026 : « Corrige en « staging 6,02 → 2,7 » (source : DEC-118 […]) ».
+
+### DEC-138 — Audit de la feuille de route, lot 2 : `L172` créé, sonde de rôle « couvreur du presseur » avant la porte 1 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2` (clôture hors chantier, aucun code moteur ; tableau `tickets-restants-2026.xlsx`, hors git) ; `v2-realisme/L172`
+- **Question** : la porte 1 doit-elle trancher D-36 sur une sonde écrite le jour même, ou sur une sonde mesurée avant elle ?
+- **Contexte** : DEC-129 demandait à `L142` une sonde de rôle sur l'ellipse de couverture avant de trancher Q1 (`.scratch/v2-realisme/mesures/L08d-diagnostic-couverture.md`, section 4). Prémisse vérifiée dans le code : le rôle `COUVERTURE` n'est attribué que porteur dans la moitié défendue (`v2engine/defense.py:681-682`) ; le seul autre couvreur attribué est le couvreur réservé d'une sortie de central (`_reserve_coverer`, `10b2`).
+- **Décision** : `L172` créé, phase 1, après `L171`, avant `L142` (ordre `L171` → `L172` → `L142`), mesure seule, 2 h ; question « dans la moitié adverse, qui couvre le presseur, par rôle, avec quels attributs, et à quelle fréquence ? » ; catégories attitré / accidentel (suiveur, bloc, marquage, indiscipliné) / personne ; règle de décision : rôle absent et couverture accidentelle majoritaire → D-36 confirmée, `L173` activable à `L142` ; rôle existant mal affecté ou bloc majoritaire → D-36 requalifiée ; ambigu → sonde étendue (graines 100 à 199), pas de conclusion. Dérogation à DEC-108 point 1 (règle 3 du `L136`), valable pour ce seul ticket.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Crée le ticket, phase 1 (Structure d'équipe et collectif), avant L142 (porte 1), mesure seule, 2 h ».
+
+### DEC-139 — Audit de la feuille de route, lot 2 : `L142` étendu à 3 h, ordre du jour de la porte 1 et règle de sortie binaire (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2` ; `v2-realisme/L142`
+- **Question** : la porte 1 peut-elle trancher cinq dettes (D-34 à D-38) et ses métriques en 2 h, sans ordre du jour écrit ?
+- **Contexte** : les commentaires de `L142` (DEC-127 à DEC-133) lui demandaient de « nommer le lot porteur » de D-34 à D-37, sans ordre ni règle de sortie ; D-38 avait `L142` pour seul porteur.
+- **Décision** : `L142` passe de 2 h à 3 h ; attend `L171` (livré) et `L172` ; ordre du jour : (1) métriques de la porte 1 (seuils figés, graines 0 à 99, rejeu 100 à 199 si alerte) ; (2) D-36 sur le résultat de `L172` ; (3) D-35, D-34 et D-38 suivent le verdict sur D-36, sans décision séparée, et **aucune quatrième règle de sortie du pressing avant que le rôle couvreur existe** (leçon des `L08c`, `L170`, `L08d`) ; (4) D-37 sur le résultat de `L171`. Règle de sortie : chaque décision (D-34 à D-38) est inscrite ici ou dans `docs/DETTES.md` à la clôture, avec un verdict binaire (corriger, dette acceptée, retrait) ; pas de « à revoir plus tard ».
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Estimation : 2 h → 3 h (raison : cinq dettes + métriques de porte, pas deux heures) ».
+
+### DEC-140 — Audit de la feuille de route, lot 2 : lots conditionnels `L173` (couvreur du presseur) et `L174` (style Pressing) ; D-34, D-35 et D-38 rattachées à D-36 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2` ; `v2-realisme/L173`, `v2-realisme/L174`
+- **Question** : quel lot porte D-34 à D-38, maintenant qu'aucune dette ne doit garder une porte pour seul porteur (une porte n'est pas un lot correctif) ?
+- **Contexte** : D-34 à D-38 avaient `L142` pour seul porteur (`docs/DETTES.md`). D-34, D-35 et D-38 sont des symptômes de D-36 (trois règles de sortie retirées avec la même signature, contacts liés aux suiveurs).
+- **Décision** : `L173`, couvreur du presseur dans la moitié adverse, phase 2, 3 h 50, conditionnel, attend `L142` et `L172`, porteur de D-36 et de D-34, D-35, D-38 (« symptômes de D-36 ; ne pas traiter séparément ; pas de quatrième règle de sortie avant le rôle ») ; un rôle comme le couvreur existant, pas un seuil ; `L54` l'attend. `L174`, style Pressing visible sur une grandeur non saturée, phase 5, 3 h 50, conditionnel, attend `L171` (livré), `L142` et `L54` ; aucun buff, aucune dose (DEC-131, DEC-133) ; porteur de D-37 avec `L171`. Chaque lot est retiré si `L142` tranche sa dette « dette acceptée » (aucune ligne orpheline). Dérogation à DEC-108 point 1 (règle 3 du `L136`) pour ces deux tickets ; un seul conditionnel par lot porteur (DEC-108 point 2).
+- **Portée** : la règle « aucune dette ne garde une porte pour seul porteur » est générale et délibérée (doctrine de l'audit : la porte est un rendez-vous, pas un fourre-tout) ; réserve A1 de l'expert tranchée par le propriétaire le 18/12/2026 : « option B. La règle générale est voulue — c'est la doctrine de l'audit (la porte est un rendez-vous, pas un four-tout). Ne restreins pas DEC-140 : garde la formulation générale et ajoute une ligne indiquant qu'elle est délibérée. » Cas restants : D-08 et D-12, sans lot candidat évident en phase 1 ou 2, inscrites « carrier à nommer — cas restant » dans `docs/DETTES.md`, avec un rendez-vous (porte 1 ou lot 3 de l'audit) ; aucun ticket créé.
+- **Points de lancement** : Teamwork n'est lu par `L173` qu'après vérification de la carte des attributs et avis de Fred (il règle déjà l'engagement des suiveurs, `_FOLLOWS`) ; le couvreur existant lit Pace et Acceleration (temps d'arrivée), Anticipation (titulaire) et Positioning (place).
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Lot conditionnel « couvreur du presseur » […] Phase 2 (Défense), 3 h 50, conditionnel » ; « Lot conditionnel « Style Pressing » […] Phase 5 (Match complet et calibration), 3 h 50, conditionnel ».
+
+### DEC-141 — Arbitrages d'audit du 18/12/2026, lot 2 : architecture de D-36 et de la porte 1 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2`
+- **Question** : quels arbitrages structurants l'audit du 18/12/2026 pose-t-il sur le pressing et la porte 1 ?
+- **Décision** (une entrée de synthèse ; détail dans DEC-138 à DEC-140) :
+  - D-36 d'abord : le défaut est un rôle manquant (couvreur du presseur dans la moitié adverse), pas une quatrième règle de sortie du pressing ;
+  - D-34, D-35 et D-38 rattachées à D-36 (lot `L173`), décidées avec elle à la porte 1 ;
+  - `L172` créé avant `L142` (DEC-138) ;
+  - `L142` étendu à 3 h, avec son ordre du jour et sa règle de sortie binaire (DEC-139) ;
+  - deux lots conditionnels créés, `L173` (couvreur) et `L174` (style Pressing) (DEC-140) ;
+  - base de calibration : staging 6,02 → 2,7 (rappel de DEC-137, inchangée) ;
+  - alignements documentaires : `docs/PLAN_V2.md` (ligne de `L106`) aligné sur le tableau (`L56` ajouté, `L100a2` et `L37b` retirés) ; note « décision au lancement » ajoutée à `POOL-01` (100 paires ≈ 17 % de puissance ; 800 paires ou intervalle tranchés par le propriétaire au lancement ; calcul de puissance écrit avant la série ; estimation inchangée).
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « inscris une entrée d'audit (DEC-xxx, « arbitrages d'audit du 18/12/2026 ») qui consigne en une entrée les décisions structurantes du lot 2 ».
