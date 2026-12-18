@@ -13,7 +13,7 @@
 
 **Classification :** à poser au lancement. **Critère d'arrêt :** à poser au lancement, avant le code.
 
-**Blocked by :** `L169` (diagnostic des contre-pressings longs, après la clôture sans correction du `L08c`). **Bloque :** porte 1 (`L142`), `L12`, `L13`, `L80`, `L81`.
+**Blocked by :** `L169` (diagnostic des contre-pressings longs, après la clôture sans correction du `L08c`) : rempli (`L169` livré le 18/12/2026). Ni D-35, ni D-34, ni une sortie du pressing par condition ne sont des prérequis (DEC-127, 18/12/2026). **Bloque :** porte 1 (`L142`), `L12`, `L13`, `L80`, `L81`.
 
 ## Estimation
 
@@ -37,3 +37,4 @@ Depuis le `L08b` (sa propre série de 200 matchs appariés, après celle du `L08
 ## Comments
 
 - 17/12/2026, Claude : lot fusionné en un ticket sur décision du propriétaire (revue de la feuille de route, partie 1, DEC-083).
+- 18/12/2026, Claude : diagnostic de la chaîne de blocage `L08b` / DEC-073 ; avis de Fred (niveau 3) ; décision du propriétaire (DEC-127, « Option 1 comme Fred ») : le style Pressing multiplie la cote du tirage d'engagement Teamwork existant (`v2engine/defense.py:523`), jamais `TRIGGER_S`, `FOLLOW_M` ni `REST_DEFENDERS` ; prérequis restant : `L08d`, dans ce lot ; le rapport du `L08b` dit que son effet est mesuré sous la fenêtre fixe de 5 s (série à rejouer si une sortie par condition est adoptée plus tard).
