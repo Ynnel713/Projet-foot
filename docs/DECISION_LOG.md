@@ -2149,3 +2149,17 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 18/12/2026 : « A, retirer (Recommandé) » ; lot compté comme prérequis de la porte 1 : « Oui, prérequis rempli (Recommandé) »
 - **Historique** :
   - 18/12/2026, proposée par Fred (niveau 3) après l'échec de C2 du `L08b` ; option A et prérequis de la porte 1 validés par le propriétaire.
+
+### DEC-131 — Diagnostic « base pressing » (`L171`) avant toute nouvelle version du style Pressing ; aucune série du style avant lui ; aucune dose au-delà de DEC-073 ; règle reprise par l'expert (décision du propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : projet/suite-L08b (après la clôture du lot `v2-realisme/L08b-d`) ; crée `v2-realisme/L171`
+- **Question** : après DEC-130 (style Pressing invisible, base d'engagement saturée, D-37), que faire avant de revenir au style Pressing ?
+- **Décision** : (1) D-37 formulée « base pressing saturée à environ 87 %, style Pressing invisible », lot porteur à nommer à la porte 1, patch rejoué seulement si l'engagement de base descend sous environ 0,7 (fait au `L08b-d`) ; (2) ticket `L171`, diagnostic « base pressing » (pourquoi 87 %, constantes et attributs, distribution par équipe, marge nécessaire pour un style visible), phase 1, avant `L142`, dérogation à DEC-108 point 1 ; (3) aucune série du style Pressing avant la livraison de `L171` ; (4) aucune dose de style au-delà de DEC-073 (levier de 2 ou 3, L^k) : saturation et buff ; (5) `defense.py:681-682` (couverture du presseur seulement porteur dans la moitié défendue) vérifié et cité avant D-36 et D-37 (fait au `L08b-d`) ; (6) règle permanente : les points (3) et (4) sont des refus automatiques de l'expert (`.claude/agents/expert.md`, refus 6) et une règle de gouvernance (`docs/NEXT_ACTIONS.md`).
+- **Justification** : DEC-130 (+ 1,3 point d'engagement à L = 1,15 sur une base de 0,87 ; C2 hors d'atteinte par la puissance) ; une dose plus forte viserait un volume sur une base saturée (rustine).
+- **Alternatives** : laisser D-37 attendre son lot porteur sans diagnostic (DEC-108 point 1 ; écartée par le propriétaire) ; diagnostic après la porte 1 (écartée : placement « Phase 1, avant L142 »).
+- **Risques** : porte 1 retardée d'environ 2 h.
+- **Critères d'arrêt** : `L171` créé avec son hypothèse actionnable (DEC-108 point 3) ; refus 6 dans `.claude/agents/expert.md` ; règle de gouvernance dans `docs/NEXT_ACTIONS.md` ; tableau des tickets à jour.
+- **Niveau** : décision du propriétaire (sans avis de Fred).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Crée un ticket diagnostic « base pressing » avant toute nouvelle version du style : pourquoi l'engagement de base est à 87 %, quelles constantes/attributs, distribution par équipe, headroom nécessaire pour un style visible. Ne pas relancer de série de style Pressing avant ce diagnostic. Ne pas augmenter la dose (2 ou 3) : saturation/buff. » ; placement : « Phase 1, avant L142 (Recommandé) »
+- **Historique** :
+  - 18/12/2026, décision du propriétaire après la clôture du `L08b-d`.
