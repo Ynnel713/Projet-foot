@@ -2163,3 +2163,18 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 18/12/2026 : « Crée un ticket diagnostic « base pressing » avant toute nouvelle version du style : pourquoi l'engagement de base est à 87 %, quelles constantes/attributs, distribution par équipe, headroom nécessaire pour un style visible. Ne pas relancer de série de style Pressing avant ce diagnostic. Ne pas augmenter la dose (2 ou 3) : saturation/buff. » ; placement : « Phase 1, avant L142 (Recommandé) »
 - **Historique** :
   - 18/12/2026, décision du propriétaire après la clôture du `L08b-d`.
+
+### DEC-132 — `L162b` : clôture en dette nommée, côté faible resserré en largeur rattaché à `PER-01` (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L162b (phase 1, mesure seule)
+- **Question** : au vu de la sonde (100 matchs, PC), clore le lot en dette nommée, rejouer les graines 100 à 199 (clause « ambigu ») ou ouvrir une autre cause ?
+- **Contexte** : R1 fausse (ailier opposé à plus de 15 m de tout défenseur : écart médian 6,6 m en longueur, 17,4 m en largeur) ; R2 fausse (défenseur le plus proche à moins de 0,5 m/s vers le receveur au départ 59,7 % [58,7 ; 60,8], seuil 60 % ; receveur libre à la réception 17,2 %, seuil 50 % ; la défense regagne 6,3 m pendant le vol) ; R3 fausse (plus proche : milieu du côté faible 52,7 %, latéral 29,2 %, autre 18,1 %, seuil 50 %) ; latéral et milieu du côté faible à environ 5 m de l'axe ; cause du resserrement déjà nommée au `L96` (`BLOCK_SHIFT`, `SLIDE_FAR_TUCK`, garde de 1 m, D-16) et traitement fixé par DEC-105.
+- **Décision** : clôture en dette nommée selon la suite déclarée (DEC-084), partie correctif retirée ; pas de rejeu (R2 est une conjonction dont la seconde condition est à 33 points de son seuil : aucun rejeu ne peut la rendre vraie) ; dette D-39 rattachée à D-16, lot porteur `PER-01` (DEC-105), relue à `L142` en non-régression.
+- **Justification** : l'effet que visait la lecture du renversement (receveur libre à l'arrivée) est absent ; la seule cause lisible est déjà gouvernée par DEC-105.
+- **Alternatives** : rejeu 100 à 199 (sans issue décisive possible) ; correctif du placement du côté faible maintenant (contraire à DEC-105) ; cible « 5 m de l'axe » (mesure actuelle, pas un repère).
+- **Risques** : défaut de lecture du renversement clos trop tôt, si le témoin à `L142` le contredisait ; repère réel conditionnel (largeur ballon sur une aile) non trouvé.
+- **Critères d'arrêt** : à `PER-01`, largeur de l'équipe qui défend en défense placée, ballon dans un couloir extérieur (100 matchs, graines 0 à 99, PC, critère déclaré avant la série) : dans la bande réelle 35 à 48 m, dette acceptée ; sous 35 m, ticket « biais doux » (DEC-105) avec garde de ± 5 % sur la compacité autour du ballon et la couverture du presseur.
+- **Niveau** : 3 (Fred), confiance élevée sur la clôture, moyenne sur la dette
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Clore maintenant (Recommandé) »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) ; validée par le propriétaire (« Clore maintenant (Recommandé) »).

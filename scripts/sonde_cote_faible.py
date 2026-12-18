@@ -15,8 +15,20 @@ les instances du match) et `match.think` (rôle et situation perçue de chaque j
 - compacité côté ballon (critère C3 du `L96`, DEC-070) : surface de l'enveloppe convexe des cinq défenseurs de champ les
   plus proches du ballon (repère de Forcher et al., 2023) ; écart à l'axe moyen des joueurs de la dernière ligne (bande
   la plus basse de la forme de départ, comme `Bloc`) hors gardien du côté faible (le plus large de ce côté au départ,
-  même règle que `Bloc._update_weak_guards`, recopiée ici pour mesurer aussi le moteur d'avant), et écart à l'axe de ce
-  gardien.
+  même règle que la correction retirée du `L96`, recopiée ici pour mesurer aussi le moteur d'avant), et écart à l'axe de
+  ce gardien.
+
+Décomposition en longueur (ticket v2-realisme/L162b, questions 1 et 2 du `L162`), pour l'ailier opposé présent :
+- écart au défenseur le plus proche en longueur (le long du terrain) et en largeur ;
+- profondeur de l'ailier par rapport à la dernière ligne qui défend (moyenne des joueurs de la bande la plus basse de
+  la forme de départ, positif = ailier plus loin du but que cette ligne) et par rapport à la ligne des milieux (MDC, MC,
+  MOC, AG, AD : moyenne de leur distance au but) ;
+- qui est le défenseur le plus proche : latéral du côté faible, milieu du côté faible (MDC, MC, MOC, AG ou AD parti de ce
+  côté, le plus large au départ), autre ; et son rôle défensif du tick (`DefensiveRoles.assignments`, sinon « bloc ») ;
+- milieu du côté faible : distance à l'ailier, écart en longueur (positif = milieu plus près de son but que l'ailier)
+  et écart à l'axe.
+Changements de côté : vitesse de rapprochement du défenseur le plus proche vers le receveur au départ de la passe (ce
+défenseur va-t-il déjà vers lui avant que le ballon parte ?) et distance gagnée pendant le vol.
 
 Changements de côté réels (définition de `joueur_libre` : passeur et receveur visé de part et d'autre de l'axe, plus de
 `SWITCH_WIDTH_M` d'écart en largeur au départ) : durée du vol jusqu'à la prise de balle, distance du receveur au défenseur
@@ -57,6 +69,7 @@ SAMPLE_S = 0.5
 FAR_M = 15.0
 TOUCHLINE_M = 27.0  # ballon « sur la touche » : à moins de 7 m d'elle
 FULLBACKS = frozenset({"LB", "RB", "LWB", "RWB"})
+MIDFIELD = frozenset({"MDC", "MC", "MOC", "AG", "AD"})
 SECONDS_PER_MATCH = 125.0  # PC, L159
 PARALLEL_EFFICIENCY = 0.9
 _AXIS = PITCH_WIDTH_M / 2.0
@@ -180,10 +193,35 @@ class Probe:
         weak = [p for p in last if (p.home_target.y - _AXIS) * ball_lat < 0]
         guard = min(weak, key=lambda p: (-abs(p.home_target.y - _AXIS), p.name)) if weak else None
         others = [abs(p.position.y - _AXIS) for p in last if guard is None or p.name != guard.name]
+        # décomposition en longueur (L162b) : profondeurs mesurées en distance au but qui défend
+        wide_depth = _to_goal(defend, wide.position.x)
+        line_depth = statistics.fmean(_to_goal(defend, p.position.x) for p in last)
+        mids = [p for p in defenders if p.poste in MIDFIELD]
+        mid_depth = statistics.fmean(_to_goal(defend, p.position.x) for p in mids) if mids else None
+        weak_mids = [p for p in mids if (p.home_target.y - _AXIS) * ball_lat < 0]
+        weak_mid = min(weak_mids, key=lambda p: (-abs(p.home_target.y - _AXIS), p.name)) if weak_mids else None
+        if backs and nearest.name in {b.name for b in backs}:
+            who = "latéral du côté faible"
+        elif weak_mid is not None and nearest.name == weak_mid.name:
+            who = "milieu du côté faible"
+        else:
+            who = "autre"
+        assignment = self.defense.assignments.get(nearest.name) if self.defense is not None else None
+        role = assignment.role if assignment is not None else "bloc"
+        mid_info = None
+        if weak_mid is not None:
+            mid_info = (round(weak_mid.position.distance_to(wide.position), 1),
+                        round(wide_depth - _to_goal(defend, weak_mid.position.x), 1),
+                        round(abs(weak_mid.position.y - _AXIS), 1))
         self.samples.append((def_situation, on_touchline, True, width > WIDE_EDGE_M, round(width, 1), round(distance, 1),
                              round(reach, 2), marked, fb_distance, fb_width, to_goal, round(_hull_area([p.position for p in five]), 1),
                              round(statistics.fmean(others), 2) if others else None,
-                             None if guard is None else round(abs(guard.position.y - _AXIS), 1)))
+                             None if guard is None else round(abs(guard.position.y - _AXIS), 1),
+                             round(abs(nearest.position.x - wide.position.x), 1),
+                             round(abs(nearest.position.y - wide.position.y), 1),
+                             round(wide_depth - line_depth, 1),
+                             None if mid_depth is None else round(wide_depth - mid_depth, 1),
+                             who, role, mid_info))
 
     def _follow_pass(self, now_s, field, ball, holder, live) -> None:
         if self.open_pass is not None:
@@ -213,12 +251,19 @@ class Probe:
             return
         defenders = [d for d in field if d.team != team]
         gap = min(d.position.distance_to(receiver.position) for d in defenders) if defenders else None
+        closing = None
+        if defenders:  # L162b : le défenseur le plus proche va-t-il déjà vers le receveur au départ de la passe ?
+            near = min(defenders, key=lambda d: d.position.distance_to(receiver.position))
+            towards = receiver.position - near.position
+            if towards.length() > 0.0:
+                u = towards.normalized()
+                closing = round(near.velocity.x * u.x + near.velocity.y * u.y, 2)
         self.open_pass = {"t": now_s, "équipe": team, "receveur": receiver.name, "départ": gap,
-                          "extérieur": abs(a) > WIDE_EDGE_M}
+                          "extérieur": abs(a) > WIDE_EDGE_M, "rapprochement": closing}
 
     def _close(self, p, outcome, gap, now_s) -> None:
         self.switches.append((round(now_s - p["t"], 2), None if p["départ"] is None else round(p["départ"], 1),
-                              None if gap is None else round(gap, 1), outcome, p["extérieur"]))
+                              None if gap is None else round(gap, 1), outcome, p["extérieur"], p["rapprochement"]))
         self.open_pass = None
 
     def result(self) -> dict:
@@ -291,6 +336,33 @@ def _block(rows: list[tuple], flight: float | None) -> dict:
     guards = [r[13] for r in present if r[13] is not None]
     if guards:
         out["gardien du côté faible : écart à l'axe"] = _q(guards, "m")
+    if present and len(present[0]) > 14:  # décomposition en longueur (L162b)
+        out["écart au défenseur le plus proche : en longueur"] = _q([r[14] for r in present], "m")
+        out["écart au défenseur le plus proche : en largeur"] = _q([r[15] for r in present], "m")
+        out["écart en longueur plus grand qu'en largeur"] = _ci(sum(r[14] > r[15] for r in present), len(present))
+        far_rows = [r for r in present if r[5] > FAR_M]
+        if far_rows:
+            out[f"ailier à plus de {FAR_M:g} m : écart en longueur"] = _q([r[14] for r in far_rows], "m")
+            out[f"ailier à plus de {FAR_M:g} m : écart en largeur"] = _q([r[15] for r in far_rows], "m")
+            out[f"ailier à plus de {FAR_M:g} m : plus loin du but que la dernière ligne de plus de 5 m"] = _ci(
+                sum(r[16] > 5.0 for r in far_rows), len(far_rows))
+            out[f"ailier à plus de {FAR_M:g} m : défenseur le plus proche"] = {
+                k: _ci(v, len(far_rows)) for k, v in Counter(r[18] for r in far_rows).most_common()}
+            out[f"ailier à plus de {FAR_M:g} m : rôle du défenseur le plus proche"] = {
+                k: _ci(v, len(far_rows)) for k, v in Counter(r[19] for r in far_rows).most_common()}
+            mid_far = [r[20] for r in far_rows if r[20] is not None]
+            if mid_far:
+                out[f"ailier à plus de {FAR_M:g} m : milieu du côté faible, distance à l'ailier"] = _q([m[0] for m in mid_far], "m")
+                out[f"ailier à plus de {FAR_M:g} m : milieu du côté faible, plus près de son but que l'ailier de"] = _q(
+                    [m[1] for m in mid_far], "m")
+                out[f"ailier à plus de {FAR_M:g} m : milieu du côté faible, écart à l'axe"] = _q([m[2] for m in mid_far], "m")
+                out[f"ailier à plus de {FAR_M:g} m : milieu du côté faible à plus de {FAR_M:g} m de lui"] = _ci(
+                    sum(m[0] > FAR_M for m in mid_far), len(mid_far))
+        out["profondeur de l'ailier : devant la dernière ligne de"] = _q([r[16] for r in present], "m")
+        mids = [r[17] for r in present if r[17] is not None]
+        if mids:
+            out["profondeur de l'ailier : devant la ligne des milieux de"] = _q(mids, "m")
+        out["défenseur le plus proche"] = {k: _ci(v, len(present)) for k, v in Counter(r[18] for r in present).most_common()}
     with_back = [r for r in present if r[8] is not None]
     if with_back:
         out["latéral opposé : distance à l'ailier"] = _q([r[8] for r in with_back], "m")
@@ -314,6 +386,14 @@ def analyse(results: list[dict]) -> dict:
     out[f"changements de côté reçus : receveur libre (plus de {FREE_M:g} m) à la réception"] = _ci(
         sum(g > FREE_M for g in gaps), len(gaps))
     out["changements de côté partis du couloir extérieur"] = _ci(sum(s[4] for s in switches), len(switches))
+    closing = [s[5] for s in switches if len(s) > 5 and s[5] is not None]
+    if closing:  # L162b : lecture du renversement avant le départ du ballon
+        out["changements de côté : défenseur le plus proche, vitesse vers le receveur au départ"] = _q(closing, "m/s")
+        out["changements de côté : défenseur le plus proche immobile ou s'éloignant au départ (moins de 0,5 m/s vers lui)"] = _ci(
+            sum(c < 0.5 for c in closing), len(closing))
+    won = [s[1] - s[2] for s in received if s[1] is not None and s[2] is not None]
+    if won:
+        out["changements de côté reçus : distance regagnée par la défense pendant le vol"] = _q(won, "m")
     rows = [r for m in results for r in m["échantillons"]]
     for label, keep in (("toutes", lambda r: True),
                         ("défense placée", lambda r: r[0] == "défense placée"),
