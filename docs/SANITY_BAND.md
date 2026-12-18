@@ -18,7 +18,7 @@ Témoin à chaque CAL-01 et à chaque mesure de branche.
 Règle : un volume hors bande est un témoin, pas un critère de porte.
 Il est nommé en dette au tableau des dettes et rappelé au prochain CAL-01.
 
-Cible de calibration retenue le 17/12/2026 : 5,7 buts (main, 100 matchs, post-L43b) → 2,7. Le 6,44 de L143 est écarté comme artefact.
+Cible de calibration retenue le 17/12/2026 : main 5,7 (100 matchs, post-L43b) ; staging 6,02 (100 matchs, DEC-118) → cible 2,7 (écriture corrigée le 18/12/2026, DEC-137). Le 6,44 de L143 est écarté comme artefact.
 
 Il ne bloque ni L142, ni L54, ni L106, ni L144, ni L124 (décision du propriétaire du 17/12/2026, DEC-088).
 

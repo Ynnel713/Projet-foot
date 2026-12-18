@@ -2,7 +2,7 @@
 
 Créé le 17/12/2026 (DEC-090), lot `methode/CAL-01` (3 h), section « Outillage et méthode ». Revue de la feuille de route, partie 2.
 
-**Rôle :** voir la dérive des volumes à chaque porte, pas seulement à la calibration (L80 à L82). La cible de calibration est actée : 5,7 → 2,7 buts par match (`docs/SANITY_BAND.md`). CAL-01 **ne refuse jamais une porte** : il produit un rapport attaché à la porte.
+**Rôle :** voir la dérive des volumes à chaque porte, pas seulement à la calibration (L80 à L82). La cible de calibration est actée : staging 6,02 → 2,7 buts par match (moyenne du build staging, 100 matchs, DEC-118 ; main 5,7) (`docs/SANITY_BAND.md`, DEC-137). CAL-01 **ne refuse jamais une porte** : il produit un rapport attaché à la porte.
 
 ## 1. Entrée
 

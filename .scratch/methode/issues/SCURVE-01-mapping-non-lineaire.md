@@ -2,7 +2,7 @@
 
 > **Ne démarre que sur décision du propriétaire après lecture d'ATT-01c (ou des résultats d'ATT-01 et d'ATT-01b). Si activé, doit être livré AVANT L80 (calibration).**
 
-**Status:** conditionnel, non activé, non démarré (créé le 18/12/2026, DEC-125) ; section « Outillage et méthode » ; non démarrable.
+**Status:** conditionnel, non activé, non démarré (créé le 18/12/2026, DEC-125) ; section « Outillage et méthode » ; non démarrable (colonne « Démarrable » du tableau alignée le 18/12/2026 : « Non — décision propriétaire », DEC-136).
 
 **Condition d'activation :** décision du propriétaire, jamais automatique, après lecture d'ATT-01c (70 contre 80 conclu « invisible ») ou des résultats d'ATT-01 (20 contre 80) et d'ATT-01b (60 contre 85).
 

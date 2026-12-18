@@ -1562,6 +1562,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « Branche staging créée le 17/12/2026 = main + L51b + L53b + L53c + L159 + L96 + L163. Mesure 20 matchs, comparatif main vs staging, avant décision de calibration. »
 - **Historique** :
   - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+  - 18/12/2026, base de mesure corrigée : voir DEC-137 — main 5,7, staging 6,02 → cible 2,7 (entrée et citation du 17/12 inchangées).
 
 ### DEC-088 — Revue de la feuille de route (partie 1) : bande de sanity des volumes (`docs/SANITY_BAND.md`) (validée par le propriétaire)
 - **Date** : 17/12/2026
@@ -2194,3 +2195,41 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 18/12/2026, proposée par Fred (niveau 3) ; validée par le propriétaire (« A, rien dans le moteur (Recommandé) »).
   - 18/12/2026, réserve A1 de l'expert acceptée par le propriétaire (« Accepter A1 ») : la lecture C est qualifiée, sans changer la décision ; les comptes « suiveurs réalisés » (cumulatif depuis le dernier lancement) et « receveurs proches » (receveurs marqués compris) sont des majorants ; seul « engagés disponibles bien plus nombreux que les receveurs » est établi, et le tirage reste un facteur de qualité (proximité du suiveur choisi) ; la décision repose sur Q4 (facteur 19) ; si `L142` s'appuie sur C, il remesure les suiveurs actifs par pas contre les receveurs proches non marqués.
+
+### DEC-134 — Audit de la feuille de route, lot 1 : dépendances des portes 2 et 3 complétées ; E01 annoté (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1` (clôture hors chantier, aucun code moteur ; tableau `tickets-restants-2026.xlsx`, hors git)
+- **Question** : les portes 2 (`L54`) et 3 (`L106`) attendent-elles tous les lots ouverts de leur phase ?
+- **Contexte** : `L54` attendait `L20, L23, L52, L152, L164` seulement ; `L99`, `L93`, `L65`, `L55` et `L57` sont en phase 2 et ouverts. `L106` n'attendait pas `L56` (phase 3, ouvert). `E01` (« Écran et mise en scène, en parallèle ») attend `L49`, `L86` et `L89`, tous d'après la calibration.
+- **Décision** : `L54` attend `L20, L23, L52, L55, L57, L65, L93, L99, L152, L164` et passe en vague 3 (`L57` est en vague 2) ; `L106` attend aussi `L56` ; fiches `L54` et `L106` alignées (« Blocked by »). `E01` reste dans sa section (écran hors de l'ordre des phases, `CLAUDE.md`), annoté « attend des lots d'après la calibration » : il ne démarre qu'après `L82`, comme `E02` à `E06` et `E09` qui l'attendent en chaîne.
+- **Justification** : une porte mesure sa phase entière (règle 1, `L136`) ; aucune dépendance ajoutée ne pointe vers une phase ultérieure.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Ajoute à la colonne « Attend » de L54 les lots qui satisfont (a)+(b)+(c) » ; « E01 doit être « Après la calibration » ou annoté « attend des lots post-calibration » ».
+
+### DEC-135 — Audit de la feuille de route, lot 1 : étiquette « Urgent » retirée de `L102` ; `L62` à `L64` notés (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1`
+- **Question** : un lot d'importance 3 rangé après la calibration peut-il rester « Urgent » ?
+- **Contexte** : `L102` portait « Urgent » (visionnage du 09/12) en importance 3, après la calibration. `L100a2`, cité par l'audit, ne portait déjà plus l'étiquette dans la colonne « Urgent » (prémisse inexacte, aucun changement). `L62`, `L63` et `L64` sont en importance 3 mais avancés avant la calibration par DEC-099 ; leur colonne « Thème » était vide.
+- **Décision** : colonne « Urgent » de `L102` vidée ; `L102` et `L100a2` restent après la calibration. `L62` à `L64` : importance 3 inchangée, note « avancés par DEC-099 du 17/12/2026 (CPA avant calibration) ; l'importance 3 n'est pas mise à jour » dans la Synthèse ; « Thème » aligné sur « Phase 5 », comme les autres lots de la phase.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Décision d'audit : retirer l'étiquette « Urgent » (l'importance 3 prime) » ; « Ne pas changer l'importance ».
+
+### DEC-136 — Audit de la feuille de route, lot 1 : SCURVE-01 non démarrable sans décision du propriétaire (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1` ; `methode/SCURVE-01`
+- **Question** : la colonne « Démarrable » du tableau peut-elle dire « Oui » pour un lot conditionnel non activé ?
+- **Contexte** : le tableau disait « Oui » ; la fiche du lot et DEC-125 le disent non démarrable, activé sur seule décision du propriétaire. ATT-01c n'établit pas le besoin : écarts compatibles avec une croissance proportionnelle entre 60 et 85, sans distinguer une droite d'une courbe en S (Anticipation seule invisible au seuil).
+- **Décision** : « Démarrable » = « Non — décision propriétaire » ; estimation 0 h au total (3 h + 15 h si activé, non budgétées) ; DEC-125 inchangée.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « SCURVE-01 : non démarrable sans décision propriétaire ; aucune preuve de nécessité (ATT-01c) ; 18 h conditionnelles non budgétées. »
+
+### DEC-137 — Audit de la feuille de route, lot 1 : cible de calibration écrite depuis la moyenne du build staging (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1`
+- **Question** : de quel point part la cible de calibration de 2,7 buts par match ?
+- **Contexte** : `docs/CAL_01_PROTOCOLE.md` et `docs/SANITY_BAND.md` écrivaient « 5,7 → 2,7 » (main, 100 matchs, post-L43b) ; DEC-118 a fixé la moyenne du build staging à 6,02 (100 matchs). Aucune occurrence dans les fiches `L80`, `L81`, `L82`, `L124`, `L144` ni dans `docs/NEXT_ACTIONS.md` ; D-01 (`docs/DETTES.md`) déjà juste. La justification de DEC-089 (« 5,7 buts ») reste telle quelle (historique).
+- **Complète** : DEC-087 (justification et citation du propriétaire du 17/12/2026 « 5,7 → 2,7 », gardées telles quelles, historiques ; ligne d'historique de renvoi vers DEC-137 ajoutée le 18/12/2026, réserve A1 de l'expert acceptée par le propriétaire).
+- **Décision** : écrire « staging 6,02 → 2,7 » (main 5,7 rappelé) dans les deux documents ; la cible 2,7 et la bande 2,3 – 3,2 ne changent pas.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Corrige en « staging 6,02 → 2,7 » (source : DEC-118 […]) ».

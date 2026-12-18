@@ -13,7 +13,7 @@
 
 **Changements de comportement du moteur :** 0. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L02`, `L20`, `L23`, `L51`, `L52`, `L53`, `L96`, `L98` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L02`, `L20`, `L23`, `L51`, `L52`, `L53`, `L96`, `L98` (dépendances des tickets fusionnés, ramenées aux lots). Audit du 18/12/2026 (DEC-134) : la porte attend tous les lots ouverts de la phase 2, soit `L20`, `L23`, `L52`, `L55`, `L57`, `L65`, `L93`, `L99`, `L152`, `L164` (colonne « Attend » du tableau).
 
 **Bloque :** `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
