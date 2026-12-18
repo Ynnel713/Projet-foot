@@ -1,0 +1,32 @@
+matchs : 100 ; nouvelles affectations de suiveurs : 401847
+temps de passe (pass_travel_s) : 5 m 0.73 s ; 10 m 1.32 s ; 15 m 1.80 s ; 20 m 2.21 s
+passeraient la condition : 22.1 % [22.0 ; 22.2] (n = 401847)
+-- par nature
+   contre-pressing : 11.0 % [10.8 ; 11.2] (n = 76051) ; part des affectations 18.9 %
+   déclencheur : 24.7 % [24.5 ; 24.8] (n = 325796) ; part des affectations 81.1 %
+-- par distance au point (m)
+   1-3 : 84.1 % [83.6 ; 84.6] (n = 22786) ; part des affectations 5.7 %
+   3-6 : 66.4 % [66.0 ; 66.7] (n = 64400) ; part des affectations 16.0 %
+   6-10 : 24.1 % [23.8 ; 24.3] (n = 97444) ; part des affectations 24.2 %
+   < 1 : 90.9 % [89.8 ; 92.0] (n = 2836) ; part des affectations 0.7 %
+   >= 10 : 0.4 % [0.4 ; 0.5] (n = 214381) ; part des affectations 53.3 %
+-- par famille
+   attaquant : 19.3 % [19.1 ; 19.5] (n = 128408) ; part des affectations 32.0 %
+   défenseur : 27.4 % [27.2 ; 27.7] (n = 99542) ; part des affectations 24.8 %
+   milieu : 21.1 % [21.0 ; 21.3] (n = 173897) ; part des affectations 43.3 %
+-- par Pace
+   60-75 : 22.5 % [22.3 ; 22.6] (n = 255381) ; part des affectations 63.6 %
+   < 60 : 20.5 % [20.1 ; 20.8] (n = 41420) ; part des affectations 10.3 %
+   >= 75 : 21.9 % [21.7 ; 22.2] (n = 105046) ; part des affectations 26.1 %
+-- par Acceleration
+   60-75 : 22.8 % [22.6 ; 23.0] (n = 235812) ; part des affectations 58.7 %
+   < 60 : 22.9 % [22.5 ; 23.3] (n = 45015) ; part des affectations 11.2 %
+   >= 75 : 20.5 % [20.3 ; 20.7] (n = 121020) ; part des affectations 30.1 %
+-- par Teamwork
+   60-75 : 20.9 % [20.7 ; 21.1] (n = 188784) ; part des affectations 47.0 %
+   < 60 : 21.5 % [21.1 ; 21.8] (n = 49516) ; part des affectations 12.3 %
+   >= 75 : 23.7 % [23.5 ; 23.9] (n = 163547) ; part des affectations 40.7 %
+marge des affectations refusées (passe - arrivée, s) : médiane -1.08 ; quartiles -1.76 / -0.53
+contre-pressings : 21072 ; rest_defense_count : 2 : 61.2 %, 3 : 14.9 %, 4 : 23.9 %
+suiveurs engagés que 09g aurait gardés derrière : 4012 (0.19 par contre-pressing)
+durée : 12.0 min

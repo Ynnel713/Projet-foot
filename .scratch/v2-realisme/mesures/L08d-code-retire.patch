@@ -1,0 +1,261 @@
+diff --git a/docs/REGISTRE_COUCHES_V2.md b/docs/REGISTRE_COUCHES_V2.md
+index 41c5d8a2..aff01eb6 100644
+--- a/docs/REGISTRE_COUCHES_V2.md
++++ b/docs/REGISTRE_COUCHES_V2.md
+@@ -26,7 +26,7 @@ Colonne « Couches inscrites » : les seules fonctions autorisées à poser une
+ | Revenir à sa place, sans ballon | `REPLACEMENT` | `cerveau.decide` (décide) ; `cerveau.think` (ballon mort seulement : place de départ ou place dans le bloc, au trot) | `bloc.Bloc.replacement` (place du bloc, `bloc.Bloc.reference`, décalée de l'erreur `bloc.Bloc.placement_error` ; ligne de passe lue en défense placée) | `defense.replacement_intensity` × `bloc.return_share` ; urgence `defense.retreat_urgent` | v2-collectif/04, 02d, 02e, 04b, 09b, 10c, 12d, 25b, L108b, L114, L116, L119, L128 ; L51b (pendant le vol d'une passe adverse, la hauteur de ligne garde la lecture de la pression faite sur le passeur et le couvreur de la profondeur reste désigné ; même référence, aucune couche ni lecture d'attribut nouvelle) ; 29 (ballon mort) | Work Rate (allure), Positioning (erreur), Teamwork (retard de ligne `bloc.line_lag_s`, étiquette `bloc.holds_place`), Pace (urgence) |
+ | Tenir sa place, en possession | `TENIR` | `cerveau.decide` | `bloc.Bloc.replacement`, même loi que sans ballon | `defense.replacement_intensity` (trot de possession) × `bloc.return_share` | v2-realisme/02f, 12d, L119, L128 | Work Rate, Teamwork (étiquette, retard de ligne) |
+ | Presser | `PRESSEUR` | `defense.DefensiveRoles.update` (décide cible et allure du presseur attribué) ; `cerveau.decide` (relais ; décide seul le presseur sans attribution : indiscipline ou sans rôles d'équipe, section 4) | `defense.press_point` (ligne de passe ou de tir fermée) ; sans attribution : le ballon, ou derrière le presseur affecté | `defense.press_intensity` ; sans attribution : pleine allure | v2-collectif/07, 08, 10a, 10k, 11g | Work Rate (allure, repos `defense.press_rest_s`), Teamwork (sortir du bloc, `defense.leave_probability`), Anticipation (situation perçue) |
+-| Marquer | `MARQUAGE` | `defense.DefensiveRoles.update` (cible : marquage des 25 m et suivi du pressing) ; `cerveau.decide` (allure) | côté but de l'attaquant (`defense.marking_distance_m`), ou côté ballon du receveur suivi | `defense.follow_intensity` (vitesse de l'attaquant suivi) | v2-collectif/07, 10b, 10f, 18d ; L112b (suivi du pressing) ; L140b (marge du suiveur pendant la passe, `pass_anchor` du `L113`, retirée : `FOLLOW_M` strict autour du point de réception courant ; engagement du suiveur et du marqueur : diagnostic `L149`) | Marking (distance), Teamwork (suivre le pressing, `defense.follow_probability`), Pace (allure suivie) |
++| Marquer | `MARQUAGE` | `defense.DefensiveRoles.update` (cible : marquage des 25 m et suivi du pressing) ; `cerveau.decide` (allure) | côté but de l'attaquant (`defense.marking_distance_m`), ou côté ballon du receveur suivi | `defense.follow_intensity` (vitesse de l'attaquant suivi) | v2-collectif/07, 10b, 10f, 18d ; L112b (suivi du pressing) ; L140b (marge du suiveur pendant la passe, `pass_anchor` du `L113`, retirée : `FOLLOW_M` strict autour du point de réception courant ; engagement du suiveur et du marqueur : diagnostic `L149`) ; L08d (DEC-128 : nouveau receveur du suiveur seulement s'il arrive avant la passe, `DefensiveRoles._in_time` ; à la perte, joueurs restés derrière par `rest_defense_count`, 09g) | Marking (distance), Teamwork (suivre le pressing, `defense.follow_probability`), Pace et Acceleration (allure suivie ; temps d'arrivée du suiveur, `movement.time_to_reach_s`), Anticipation (délai de réaction au contre-pressing, `anticipation.reaction_delay_s`) |
+ | Couvrir | `COUVERTURE` | `defense.DefensiveRoles.update` (cible) ; `cerveau.decide` (allure) | côté but du porteur, décalée de l'erreur `bloc.Bloc.placement_error` | `defense.follow_intensity` | v2-collectif/07, 10b, 10b2, 18d | Positioning (erreur), Pace (allure suivie) |
+ | Compenser | `COMPENSATION` | `defense.DefensiveRoles._compensate` (cible) ; `cerveau.decide` (relais, allure par défaut) | place laissée par le partenaire sorti | pleine allure (aucune loi : constat 6.2) | v2-collectif/09 | Teamwork (combler la place, `defense.DefensiveRoles._covers`) |
+ | Tenir une zone de la surface | `ZONE_SURFACE` | `defense.DefensiveRoles.update` (cible) ; `cerveau.decide` (relais, allure par défaut) | zone de la surface tenue quand le ballon est sur l'aile | pleine allure (aucune loi : constat 6.2) | v2-realisme/10f | aucun |
+diff --git a/tests/test_v2engine_transition_defensive.py b/tests/test_v2engine_transition_defensive.py
+index ba36bce5..10f022bc 100644
+--- a/tests/test_v2engine_transition_defensive.py
++++ b/tests/test_v2engine_transition_defensive.py
+@@ -1,5 +1,5 @@
+ """Transition attaque-défense (ticket v2-collectif/10) : réaction à la perte (délai d'Anticipation), contre-pressing des
+-joueurs proches du ballon (hors les deux plus reculés), repli des autres à l'intensité de leur Work Rate."""
++joueurs qui arrivent avant la passe (hors les plus reculés, ticket v2-realisme/L08d), repli des autres à l'intensité de leur Work Rate."""
+ 
+ from __future__ import annotations
+ 
+@@ -48,8 +48,11 @@ def test_loss_starts_a_counter_press_followed_near_the_ball_but_not_by_the_deepe
+     defense = _loss(players, "Gagnant", {"home": TRANSITION_DEFENSIVE, "away": TRANSITION_OFFENSIVE})
+     assert defense.trigger_until["home"] > 0.1
+     assert defense.follows["Proche"] and defense.follows["Perdant"]  # à 15 m ou moins, Teamwork 99 : 95 %
+-    assert players[2].position.distance_to(players[5].position) > FOLLOW_M and not defense.follows["Loin"]
+-    # les deux plus reculés protègent l'axe, même à moins de 15 m du ballon
++    # « Loin » (à plus de 15 m du ballon) n'est plus exclu par un rayon (ticket v2-realisme/L08d, DEC-128) : il accepte,
++    # mais n'arrive avant la passe sur aucun receveur proche du porteur, donc ne marque personne
++    assert players[2].position.distance_to(players[5].position) > FOLLOW_M
++    assert "Loin" not in defense.assignments
++    # les deux plus reculés protègent l'axe (un attaquant adverse resté haut : `rest_defense_count` = 2)
+     assert not defense.follows["Arrière1"] and not defense.follows["Arrière2"]
+ 
+ 
+diff --git a/v2engine/defense.py b/v2engine/defense.py
+index ba7e2aec..7fe24876 100644
+--- a/v2engine/defense.py
++++ b/v2engine/defense.py
+@@ -41,8 +41,11 @@ décalage et parts non trouvés, ordres de grandeur ajustables) :
+   du rayon de tacle (1,5 m) : il laisse le porteur se retourner ;
+ - déclencheurs collectifs (passe en retrait d'au moins `BACKWARD_PASS_M` = 3 m, réserve A2 de l'expert ; porteur qui
+   reçoit en reculant vers son but ; contrôle raté) : pressing d'équipe pendant `TRIGGER_S` = 5 s ; chaque partenaire
+-  suit, Teamwork 99 -> 95 %, 55 -> 80 %, 11 -> 55 %, un tirage par déclenchement, et marque côté ballon, le plus libre
+-  d'abord, chaque receveur à moins de `FOLLOW_M` = 15 m du ballon.
++  accepte de suivre, Teamwork 99 -> 95 %, 55 -> 80 %, 11 -> 55 %, un tirage par déclenchement, et marque côté ballon,
++  le plus libre d'abord, chaque receveur à moins de `FOLLOW_M` = 15 m du ballon ; il ne prend un nouveau receveur que
++  s'il arrive à son point de marquage avant la passe (ticket v2-realisme/L08d, DEC-128 : temps d'arrivée, délai de
++  réaction d'Anticipation compté seulement au contre-pressing, contre le temps de passe du porteur à ce receveur, sans
++  marge ; celui qui le suit déjà le garde).
+ 
+ Passe adverse en vol (réserve A2 du ticket 07, reprise au ticket v2-collectif/09) : les rôles sont attribués comme si
+ le receveur avait déjà le ballon, à son point de réception ; sans cela, le marqueur lâchait son attaquant au départ de
+@@ -64,9 +67,11 @@ R3) ; le repli du joueur qui a quitté sa place relève du ticket 10.
+ 
+ Contre-pressing (ticket v2-collectif/10, constantes validées par le propriétaire le 02/11/2026) : une perte dans le jeu
+ (ni ballon pris par le gardien, ni coup franc de hors-jeu, ni engagement) déclenche le pressing d'équipe ci-dessus
+-pour l'équipe qui a perdu, pendant `TRIGGER_S` = 5 s. Ne suivent que les joueurs à `FOLLOW_M` = 15 m ou moins du
+-ballon (Teamwork, même tirage), sauf les `REST_DEFENDERS` = 2 joueurs de champ les plus reculés, qui protègent
+-l'axe. Les autres se replient (`cerveau`, intensité selon Work Rate, `retreat_intensity`).
++pour l'équipe qui a perdu, pendant `TRIGGER_S` = 5 s. Suivent ceux qui l'acceptent (Teamwork, même tirage) et
++arrivent avant la passe (ticket v2-realisme/L08d, DEC-128 : la course remplace le rayon de 15 m autour du ballon),
++sauf les joueurs de champ les plus reculés, autant qu'en possession (`rest_defense_count`, ticket 09g : un de plus que
++les attaquants adverses restés haut, entre `REST_DEFENDERS` = 2 et `REST_DEFENDERS_MAX` = 4), qui protègent l'axe.
++Les autres se replient (`cerveau`, intensité selon Work Rate, `retreat_intensity`).
+ 
+ Presseur selon la zone (ticket v2-realisme/10a, constantes validées par le propriétaire le 18/11/2026 ; chiffres réels
+ non trouvés, ordres de grandeur calés sur le bloc sans ballon de 32 x 40 m) : la zone de responsabilité d'un joueur est
+@@ -139,7 +144,7 @@ from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
+ from v2engine.flux import DEFENSE
+ from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+ from v2engine.movement import PlayerState, max_speed_mps, time_to_reach_s
+-from v2engine.possession import MISS_RETRY_S
++from v2engine.possession import MISS_RETRY_S, pass_travel_s
+ from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+ 
+ if TYPE_CHECKING:
+@@ -490,6 +495,8 @@ class DefensiveRoles:
+     lanes: dict[tuple[str, str], str | None] = field(default_factory=dict)  # (presseur, porteur) -> receveur fermé
+     shot_lanes: dict[tuple[str, str], bool] = field(default_factory=dict)  # (presseur, porteur) -> lit le tir (10k)
+     trigger_until: dict[str, float] = field(default_factory=dict)  # équipe -> fin du pressing d'équipe
++    # équipe -> instant de la perte, pendant un contre-pressing (L08d : délai de réaction encore à payer)
++    lost_at: dict[str, float] = field(default_factory=dict)
+     follows: dict[str, bool] = field(default_factory=dict)  # partenaire -> suit le pressing d'équipe en cours
+     followed: dict[str, str] = field(default_factory=dict)  # partenaire qui suit -> receveur qu'il ferme
+     last_holder: tuple[str, str, float] | None = None  # (nom, équipe, progression) du porteur précédent
+@@ -517,19 +524,22 @@ class DefensiveRoles:
+     def start_team_press(self, team: str, players: list[PlayerState], now_s: float,
+                          excluded: frozenset[str] = frozenset()) -> None:
+         self.trigger_until[team] = now_s + TRIGGER_S
++        self.lost_at.pop(team, None)  # déclencheur : pas de changement de situation, pas de délai de réaction
+         self.followed = {}
+         for p in players:
+             if p.team == team:
+                 self.follows[p.name] = p.name not in excluded and DEFENSE.random() < follow_probability(p)
+ 
+     def _counter_press(self, team: str, players: list[PlayerState], ball: BallState, now_s: float) -> None:
+-        """Contre-pressing à la perte (ticket v2-collectif/10) : pressing d'équipe pour `team`, suivi seulement par les
+-        joueurs proches du ballon, hors les plus reculés."""
++        """Contre-pressing à la perte (ticket v2-collectif/10) : pressing d'équipe pour `team`, hors les plus reculés,
++        autant qu'en possession (`rest_defense_count`, ticket 09g ; L08d, DEC-128) ; qui suit quel receveur se décide
++        par la course (`_in_time`)."""
+         goal = own_goal(team)
+         field_players = sorted((p for p in players if p.team == team and p.poste != "GK"),
+                                key=lambda p: abs(p.position.x - goal.x))
+-        far = {p.name for p in field_players if p.position.distance_to(ball.position) > FOLLOW_M}
+-        self.start_team_press(team, players, now_s, frozenset(far | {p.name for p in field_players[:REST_DEFENDERS]}))
++        deepest = field_players[:rest_defense_count(team, ball.position, players)]
++        self.start_team_press(team, players, now_s, frozenset(p.name for p in deepest))
++        self.lost_at[team] = now_s
+ 
+     def _watch_triggers(self, players: list[PlayerState], ball: BallState, holder: PlayerState | None,
+                         now_s: float, situations: dict[str, str] | None = None) -> None:
+@@ -756,6 +766,9 @@ class DefensiveRoles:
+                 followers = [p for p in followers if p.name not in self.reserved and not self._leaves_uncovered(
+                     p, _goal_side(receiver.position, holder.position, marking_distance_m(p)), receiver.name, players,
+                     free, places, goal, ball, now_s)]
++                # L08d (DEC-128) : un nouveau receveur seulement s'il arrive avant la passe ; qui le suit déjà le garde
++                followers = [p for p in followers if self.followed.get(p.name) == receiver.name
++                             or self._in_time(p, receiver, holder, team, memory, now_s)]
+                 if not followers:
+                     continue
+                 marker = next((p for p in followers if self.followed.get(p.name) == receiver.name), None) or self._closest_to(
+@@ -859,6 +872,20 @@ class DefensiveRoles:
+             self.cover_draws[key] = DEFENSE.random() < follow_probability(candidate)
+         return self.cover_draws[key]
+ 
++    def _in_time(self, follower: PlayerState, receiver: PlayerState, holder: PlayerState, team: str,
++                 memory: PerceptionMemory | None, now_s: float) -> bool:
++        """Le suiveur arrive-t-il à son point de marquage côté ballon avant la passe du porteur à ce receveur (ticket
++        v2-realisme/L08d, DEC-128) ? Temps d'arrivée commun (`time_to_reach_s`), délai de réaction d'Anticipation
++        compté seulement au contre-pressing, pour ce qu'il en reste depuis la perte (`cerveau.think` garde son action
++        offensive pendant ce délai, ticket 10 ; aux déclencheurs, rien ne change de situation) ; temps de passe dosée
++        (`possession.pass_travel_s`) ; sans marge. Receveur là où le suiveur le perçoit, comme son point de marquage."""
++        where, _ = self._seen_at(follower, receiver, memory, now_s)
++        spot = _goal_side(where, holder.position, marking_distance_m(follower))
++        delay = 0.0
++        if team in self.lost_at:
++            delay = max(0.0, self.lost_at[team] + reaction_delay_s(follower) - now_s)
++        return time_to_reach_s(follower, spot, delay) <= pass_travel_s(holder.position.distance_to(where))
++
+     @staticmethod
+     def _seen_at(marker: PlayerState, attacker: PlayerState, memory: PerceptionMemory | None,
+                  now_s: float) -> tuple[Vec2, Vec2]:
+diff --git a/tests/test_v2engine_suiveurs_pressing_l08d.py b/tests/test_v2engine_suiveurs_pressing_l08d.py
+new file mode 100644
+index 00000000..192338ba
+--- /dev/null
++++ b/tests/test_v2engine_suiveurs_pressing_l08d.py
+@@ -0,0 +1,108 @@
++"""Suiveurs du pressing d'équipe par décision individuelle (ticket v2-realisme/L08d, DEC-128) : un coéquipier qui
++accepte de suivre (Teamwork, tirage inchangé) ne prend un nouveau receveur que s'il arrive à son point de marquage avant
++la passe ; celui qui le suit déjà le garde ; délai de réaction d'Anticipation compté au contre-pressing seulement ; à la
++perte, restent derrière autant de joueurs qu'en possession (`rest_defense_count`, ticket 09g)."""
++
++from __future__ import annotations
++
++from scenes import seed_scene
++from v2engine.anticipation import reaction_delay_s
++from v2engine.ball_state import BallState
++from v2engine.defense import (FOLLOW_M, MARQUAGE, DefensiveRoles, _goal_side, marking_distance_m, own_goal,
++                              rest_defense_count)
++from v2engine.geometry import Vec2
++from v2engine.movement import PlayerState, time_to_reach_s
++from v2engine.possession import pass_travel_s
++
++
++def _p(name: str, team: str = "home", x: float = 50.0, y: float = 34.0, poste: str = "MC", **attributes: int) -> PlayerState:
++    return PlayerState(name=name, team=team, poste=poste, position=Vec2(x, y), velocity=Vec2(0.0, 0.0), pace=60,
++                       acceleration=60, stamina=60, home_target=Vec2(x, y),
++                       attributes={k.replace("_", " "): v for k, v in attributes.items()} or None)
++
++
++def _press(players: list[PlayerState], follows: dict[str, bool], followed: dict[str, str] | None = None) -> DefensiveRoles:
++    """L'extérieur (« H ») a le ballon ; le domicile lance un pressing d'équipe (déclencheur), engagements imposés."""
++    holder = next(p for p in players if p.name == "H")
++    ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
++    defense = DefensiveRoles()
++    defense.update(players, ball, None, 0.0)
++    defense.start_team_press("home", players, 0.0)
++    defense.follows = dict(follows)
++    defense.followed = dict(followed or {})
++    defense.update(players, ball, None, 0.1)
++    return defense
++
++
++def _scene() -> list[PlayerState]:
++    # H porte à 40 m, R à 12 m de lui ; P presse, C couvre ; « Proche » est à 2 m de R, « Loin » à une vingtaine de mètres
++    return [_p("H", "away", x=40), _p("R", "away", x=40, y=46), _p("P", x=42), _p("C", x=30),
++            _p("Proche", x=40, y=48, Teamwork=99), _p("Loin", x=55, y=55, Teamwork=99)]
++
++
++def test_an_engaged_follower_marks_a_receiver_only_if_he_arrives_before_the_pass() -> None:
++    defense = _press(_scene(), {"Proche": True, "Loin": True})
++    assert defense.assignments["Proche"].role == MARQUAGE and defense.assignments["Proche"].mate == "R"
++    alone = _press(_scene(), {"Proche": False, "Loin": True})
++    assert "Loin" not in alone.assignments  # engagé, mais trop loin pour fermer R avant la passe : il tient le bloc
++
++
++def test_the_follower_already_on_the_receiver_keeps_him() -> None:
++    # pas de sortie nouvelle (DEC-128) : celui qui suit déjà ce receveur n'est pas retesté
++    defense = _press(_scene(), {"Proche": False, "Loin": True}, followed={"Loin": "R"})
++    assert defense.assignments["Loin"].role == MARQUAGE and defense.assignments["Loin"].mate == "R"
++
++
++def test_the_reaction_delay_counts_after_a_loss_only() -> None:
++    holder, receiver = _p("H", "away", x=40), _p("R", "away", x=40, y=46)
++    flight = pass_travel_s(holder.position.distance_to(receiver.position))
++    delay = reaction_delay_s(_p("F"))
++    follower = None
++    for step in range(200):  # un suiveur qui arrive avant la passe sans délai, mais pas avec le délai complet
++        candidate = _p("F", x=40.0, y=46.0 + 0.05 * step)  # derrière R, de plus en plus loin
++        spot = _goal_side(receiver.position, holder.position, marking_distance_m(candidate))
++        if flight - delay < time_to_reach_s(candidate, spot) <= flight:
++            follower = candidate
++            break
++    assert follower is not None
++    defense = DefensiveRoles()
++    assert defense._in_time(follower, receiver, holder, "home", None, 1.0)  # déclencheur : aucun délai
++    defense.lost_at["home"] = 1.0  # contre-pressing à l'instant de la perte : tout le délai reste à payer
++    assert not defense._in_time(follower, receiver, holder, "home", None, 1.0)
++    assert defense._in_time(follower, receiver, holder, "home", None, 1.0 + delay)  # délai écoulé
++
++
++def _loss_scene(high: int) -> tuple[list[PlayerState], BallState]:
++    # le domicile (but en x = 0) perd le ballon à 70 m ; `high` attaquants extérieurs restés dans sa moitié
++    home = [_p(f"J{k}", x=20.0 + 6.0 * k, y=10.0 + 6.0 * k, Teamwork=99) for k in range(8)]
++    away = [_p("H", "away", x=70)] + [_p(f"A{k}", "away", x=30.0 + k, y=20.0 + 10.0 * k) for k in range(high)]
++    players = home + away
++    holder = away[0]
++    return players, BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
++
++
++def test_at_a_loss_as_many_players_stay_back_as_in_possession() -> None:
++    goal = own_goal("home")
++    for high, expected in ((1, 2), (2, 3), (3, 4)):
++        seed_scene(1)
++        players, ball = _loss_scene(high)
++        assert rest_defense_count("home", ball.position, players) == expected
++        defense = DefensiveRoles()
++        defense._counter_press("home", players, ball, 0.0)
++        field = sorted((p for p in players if p.team == "home"), key=lambda p: abs(p.position.x - goal.x))
++        assert all(not defense.follows[p.name] for p in field[:expected])
++        assert defense.lost_at["home"] == 0.0
++
++
++def test_a_player_far_from_the_ball_but_close_to_a_reachable_receiver_follows_after_a_loss() -> None:
++    seed_scene(1)
++    holder, receiver = _p("H", "away", x=40), _p("R", "away", x=40, y=48)
++    far = _p("Loin", x=41, y=52, Teamwork=99)  # à plus de 15 m du ballon, à 4 m de R
++    players = [holder, receiver, _p("P", x=42), _p("C", x=30), _p("D1", x=10, y=20), _p("D2", x=10, y=48), far]
++    assert far.position.distance_to(holder.position) > FOLLOW_M
++    ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
++    defense = DefensiveRoles()
++    defense._counter_press("home", players, ball, 0.0)
++    defense.follows["Loin"] = True  # accepte (Teamwork 99) : plus exclu par le rayon autour du ballon
++    defense.update(players, ball, None, 1.5)  # délai de réaction écoulé
++    assert defense.assignments["Loin"].role == MARQUAGE and defense.assignments["Loin"].mate == "R"
