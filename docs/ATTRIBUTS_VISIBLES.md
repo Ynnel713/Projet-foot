@@ -81,6 +81,29 @@ Un écart de plus de 15 % est nécessaire, pas suffisant. Sept attributs seuleme
 | Passing | passes perdues 17,4 % → 14,3 % (−19,6 %) | | premier VIS-xx |
 | Anticipation | interceptions 69,6 → 81,9 (+16,2 %) | | premier VIS-xx |
 
+## Tableau 3 — plage réelle 60 → 85 (ATT-01b, 18/12/2026)
+
+Lot `ATT-01b` (DEC-116 ; exécuté avant POOL-01 et CAL-01 par dérogation, DEC-119) : même protocole et mêmes métriques qu'ATT-01, toute l'équipe à 85 contre toute l'équipe à 60, mêmes affiches (indices 602 à 611), 70 matchs, PC, 18 processus, 10,1 min ; pilote `.scratch/methode/mesures/att01b_serie.py`, résultats `att01b-serie.jsonl`, calcul `att01b_analyse.py`, tableau `att01b-analyse.txt`. Critère d'arrêt non atteint (aucun forçage inopérant, série complète). Classement déclaré avant la série, inchangé après lecture.
+
+| Attribut | Métrique | 85 | 60 | Écart [IC 95 %, 9 ddl] | Écart relatif | IC A2 (5 affiches, 4 ddl) | 20 → 80 (ATT-01) | 60 → 85 |
+|---|---|---|---|---|---|---|---|---|
+| Aggression | fautes par équipe | 22,6 | 8,5 | +14,1 [+8,9 ; +19,3] | +91 % | [+9,0 ; +19,2] | +186 % | **visible** |
+| Tackling | tacles gagnés | 5,3 | 2,4 | +2,9 [+0,7 ; +5,1] | +75 % | [+0,6 ; +5,2] | +164 % | **visible** |
+| Decisions | écart au meilleur choix | 0,125 | 0,209 | −0,084 [−0,095 ; −0,072] | −50 % | [−0,092 ; −0,076] | −100 % | **visible** |
+| First Touch | contrôles ratés par passe réussie | 0,032 | 0,039 | −0,007 [−0,017 ; +0,004] | −19 % | [−0,016 ; +0,002] | −185 % | jaune |
+| Anticipation | interceptions | 95,5 | 83,8 | +11,7 [+7,4 ; +16,0] | +13 % | [+6,3 ; +17,1] | +16 % | jaune (sens établi) |
+| Passing | part de passes perdues (en fait interceptées, remarque A1) | 13,2 % | 14,6 % | −1,3 pt [−3,8 ; +1,2] | −9,5 % | [−2,5 ; −0,1] | −20 % | jaune |
+| Long Shots | part des tirs hors surface | 25 % | 29 % | −3,2 pt [−23,5 ; +17,1] | −12 % | [−14,8 ; +8,4] | +135 % | jaune |
+
+Lecture A3 (Anticipation en interceptions par passe adverse) : +14,6 %, IC A2 [+0,005 ; +0,037], sous 15 % aussi.
+
+**Lecture :** trois attributs restent visibles entre deux équipes ordinaires (Aggression, Tackling, Decisions). Les quatre autres ne sont pas établis visibles à 60 → 85, pour deux raisons différentes (réserve A1 de l'expert, acceptée par le propriétaire le 18/12/2026) :
+
+- **Effet faible mais établi** : Anticipation (+13 %, IC excluant 0) et Passing (−9,5 %, IC à 9 ddl contenant 0, mais IC par affiche A2 [−2,5 ; −0,1] point) : l'effet existe dans le bon sens, sous 15 %.
+- **Non concluant faute de puissance** : First Touch (−19 %, IC relatif d'environ [−48 % ; +10 %]) et Long Shots (−12 %, IC relatif d'environ [−87 % ; +63 %]) : 10 matchs ne permettent ni d'établir ni d'exclure un effet de 15 % ; « jaune » veut dire ici « non mesuré avec assez de matchs », pas « effet absent ». Pour First Touch, l'effet sature au-dessus de 60 (0,95 contrôle raté par passe réussie à 20, 0,04 à 60, 0,03 à 85). Pour Long Shots, la courbe n'est pas monotone (7 % de tirs de loin à 20, 29 % à 60, 38 % à 80 dans ATT-01, 25 % à 85) : du bruit, pas un effet logé sous 60.
+
+Au premier VIS-xx, First Touch et Long Shots restent à regarder : ni démontrés invisibles, ni visibles. Ce sont des mesures d'équipe entière ; l'écart entre deux joueurs isolés sera plus faible encore. Sens du résultat, déclaré avant la série : négatif pour quatre attributs → « visible à l'extrême seulement », D-28 gardée ouverte pour eux seuls, lot porteur premier VIS-xx, aucun ticket, aucun correctif.
+
 ## Suite
 
 Pas de correctif dans ATT-01 (juste-à-temps, DEC-108 : des dettes, aucun ticket créé).
@@ -88,4 +111,4 @@ Pas de correctif dans ATT-01 (juste-à-temps, DEC-108 : des dettes, aucun ticket
 - `rouge` : Vision → dette D-26.
 - `jaune` : Dribbling, Flair, Finishing, Work Rate, Off the Ball, Reflexes, One on Ones, Handling → dette D-27.
 - `non mesuré` : les 18 attributs du tableau 1 sans métrique → dette D-25 (métriques par attribut à écrire sur la trace).
-- `visible` (les 7 du tableau 2) : plage réelle 60 → 85 non testée → dette D-28 ; lot porteur `ATT-01b` (réserve du propriétaire du 18/12/2026, DEC-116), avant le premier VIS-xx : même protocole (DEC-115), équipe entière à 85 contre équipe entière à 60, sur les 7 visibles seulement (70 matchs) ; un attribut sous 15 % à 60 – 85 signale un écart entre deux joueurs réels trop faible pour se voir à l'œil. Les jaunes et les non mesurés ne sont pas refaits (D-25, D-27). Ticket créé au lancement du lot (DEC-108).
+- `visible` (les 7 du tableau 2) : plage réelle 60 → 85 non testée → dette D-28 ; lot porteur `ATT-01b` (réserve du propriétaire du 18/12/2026, DEC-116), avant le premier VIS-xx : même protocole (DEC-115), équipe entière à 85 contre équipe entière à 60, sur les 7 visibles seulement (70 matchs) ; un attribut sous 15 % à 60 – 85 signale un écart entre deux joueurs réels trop faible pour se voir à l'œil. Les jaunes et les non mesurés ne sont pas refaits (D-25, D-27). Ticket créé au lancement du lot (DEC-108). **Fait le 18/12/2026 (tableau 3) :** Aggression, Tackling, Decisions visibles à 60 → 85 ; First Touch, Long Shots, Passing, Anticipation visibles à l'extrême seulement, D-28 gardée ouverte pour ces quatre.

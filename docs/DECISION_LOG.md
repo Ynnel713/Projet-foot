@@ -1996,3 +1996,12 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Justification** : une moyenne de build se lit sur un grand échantillon ; une comparaison de porte reste appariée sur les mêmes graines.
 - **Niveau** : propriétaire.
 - **Statut** : validée par le propriétaire le 18/12/2026 : « Oui : remplace la moyenne du build par 6,02 (100 matchs), mais garde 5,1 comme référence appariée de CAL-01 (graines 1–20, comparaison par graine). Mets D-01 à 6,02, crée D-32 (+5,6 % de buts staging vs main, porteur POOL-01), ne pool pas SCE-01. » La dette est numérotée D-33, D-32 étant déjà prise par S5 à S8 de SCE-01.
+
+### DEC-119 — ATT-01b exécuté avant POOL-01 et CAL-01 (dérogation, validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/ATT-01b` (mesure seule, aucun code moteur)
+- **Question** : ATT-01b peut-il passer avant POOL-01 et CAL-01 exécuté, que le tableau des lots lui fait attendre ?
+- **Décision** : dérogation (règle 3 de l'ordre des phases), valable pour ce seul ticket : « ATT-01b exécuté avant POOL-01 et CAL-01, mesure seule, 60→85 sur les 7 attributs visibles ». POOL-01 attend toujours `L142`.
+- **Justification** : mesure seule, même outil qu'ATT-01 (`scripts.measure_v2.run` avec `levels`), aucune dépendance réelle à POOL-01 ni à CAL-01 exécuté.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Dérogation accordée pour ATT-01b seul : mesure seule, même outil qu'ATT-01, aucun code moteur, aucune dépendance réelle à POOL-01 ni à CAL-01 exécuté. Lance-le maintenant. Écris la dérogation datée (DEC-119) : « ATT-01b exécuté avant POOL-01 et CAL-01, mesure seule, 60→85 sur les 7 attributs visibles ». POOL-01 attend toujours L142. »

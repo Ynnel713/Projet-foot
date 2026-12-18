@@ -1,0 +1,28 @@
+| Attribut | Métrique | Haut (85) | Bas (60) | Écart haut - bas [IC 95 %] | Écart relatif | Matchs | Inopérant | Classement |
+|---|---|---|---|---|---|---|---|---|
+| Aggression | <lambda> | 22.6 | 8.5 | +14.1 [+8.948 ; +19.25] | +90.7% | 10 | non | visible |
+| First Touch | first_touch | 0.03218 | 0.03893 | -0.006747 [-0.01708 ; +0.003586] | -19.0% | 10 | non | jaune |
+| Tackling | <lambda> | 5.3 | 2.4 | +2.9 [+0.6519 ; +5.148] | +75.3% | 10 | non | visible |
+| Long Shots | hors_surface | 0.2548 | 0.2869 | -0.03204 [-0.2353 ; +0.1712] | -11.8% | 10 | non | jaune |
+| Decisions | <lambda> | 0.1254 | 0.2092 | -0.08379 [-0.09548 ; -0.07211] | -50.1% | 10 | non | visible |
+| Passing | part_perdue | 0.1323 | 0.1455 | -0.01313 [-0.03796 ; +0.01171] | -9.5% | 10 | non | jaune |
+| Anticipation | <lambda> | 95.5 | 83.8 | +11.7 [+7.368 ; +16.03] | +13.1% | 10 | non | jaune (sens établi) |
+
+Lecture A2 (IC sur les 5 moyennes par affiche, Student 4 ddl) et A3 (Anticipation par passe adverse) :
+- Aggression : écart +14.1 [IC A2 +9.03 ; +19.17], relatif +90.7%
+- First Touch : écart -0.006747 [IC A2 -0.01588 ; +0.002384], relatif -19.0%
+- Tackling : écart +2.9 [IC A2 +0.6025 ; +5.198], relatif +75.3%
+- Long Shots : écart -0.03204 [IC A2 -0.1484 ; +0.08436], relatif -11.8%
+- Decisions : écart -0.08379 [IC A2 -0.09205 ; -0.07554], relatif -50.1%
+- Passing : écart -0.01313 [IC A2 -0.02495 ; -0.001298], relatif -9.5%
+- Anticipation : écart +11.7 [IC A2 +6.349 ; +17.05], relatif +13.1%
+- Anticipation (A3) : écart +0.02103 [IC A2 +0.005289 ; +0.03678], relatif +14.6%
+
+Témoins (jamais critères), moyenne par équipe et par match, haut / bas :
+- Aggression : passes 605.30 / 599.00 ; tirs 18.50 / 16.60 ; buts sur tir 3.70 / 2.80
+- First Touch : passes 636.80 / 604.50 ; tirs 16.10 / 18.70 ; buts sur tir 2.40 / 3.80
+- Tackling : passes 614.60 / 635.30 ; tirs 19.30 / 20.50 ; buts sur tir 4.40 / 4.10
+- Long Shots : passes 613.70 / 605.50 ; tirs 17.70 / 18.80 ; buts sur tir 2.00 / 2.60
+- Decisions : passes 568.80 / 629.70 ; tirs 29.50 / 10.80 ; buts sur tir 5.40 / 2.00
+- Passing : passes 640.40 / 603.50 ; tirs 20.90 / 15.80 ; buts sur tir 3.50 / 1.80
+- Anticipation : passes 632.50 / 620.00 ; tirs 22.60 / 15.40 ; buts sur tir 4.40 / 2.80
