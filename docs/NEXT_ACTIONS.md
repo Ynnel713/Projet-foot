@@ -9,7 +9,7 @@ Décision du propriétaire du 17/12/2026 (DEC-107), à la fin de la revue de la 
 5. **SCE-01** (5 h, instrument) : huit scénarios ; S1 mesuré une fois écrit le runner d'injection d'état initial.
 6. **VIS-01** (5 h, instrument) : grille et cadence ; premier visionnage (VIS-02) au créneau de `L142`.
 7. **`L08b-d`** (3 h 50, moteur, `L08d` puis `L08b`, ordre de DEC-073 et DEC-083) → **`L44`** → **`L162b`** → **`L142`** (porte 1 verte). Au tableau, `L08b-d` attend `L169` (diagnostic des contre-pressings longs, 2 h, phase 1) : `L169` passe donc avant `L08b-d`.
-8. **POOL-01** (3 h, machine seule ; choix du nombre de paires au lancement, réserve A1) → **CAL-01 exécuté** → **VIS-02** (premier visionnage) → **`L54`** (phase 2).
+8. **POOL-01** (3 h, machine seule ; choix du nombre de paires au lancement, réserve A1) → **CAL-01 exécuté** → **ATT-01b** (1 h, 70 matchs : les 7 attributs visibles d'ATT-01 refaits à 60 contre 85, dette D-28, DEC-116) → **VIS-02** (premier visionnage) → **`L54`** (phase 2).
 9. **`L62`, `L63`, `L64`** (coups de pied arrêtés, désormais avant la calibration, DEC-099) : avant `L124` et `L80`.
 10. **SJ05 à SJ08** avant la calibration (rang inchangé, DEC-097).
 

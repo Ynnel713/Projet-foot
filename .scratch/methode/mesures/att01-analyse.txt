@@ -1,0 +1,36 @@
+| Attribut | Métrique | Haut (80) | Bas (20) | Écart haut - bas [IC 95 %] | Écart relatif | Matchs | Inopérant | Classement |
+|---|---|---|---|---|---|---|---|---|
+| Passing | part_perdue | 0.143 | 0.1741 | -0.03105 [-0.05571 ; -0.006389] | -19.6% | 10 | non | visible |
+| First Touch | first_touch | 0.03763 | 0.947 | -0.9094 [-0.9586 ; -0.8602] | -184.7% | 10 | non | visible |
+| Dribbling | <lambda> | 5.4 | 5 | +0.4 [-1.684 ; +2.484] | +7.7% | 10 | non | jaune |
+| Flair | <lambda> | 13.8 | 11.5 | +2.3 [-3.826 ; +8.426] | +18.2% | 10 | non | jaune |
+| Tackling | <lambda> | 5 | 0.5 | +4.5 [+2.308 ; +6.692] | +163.6% | 10 | non | visible |
+| Aggression | <lambda> | 22.8 | 0.8 | +22 [+17.46 ; +26.54] | +186.4% | 10 | non | visible |
+| Decisions | <lambda> | 0.148 | 0.4439 | -0.2959 [-0.3164 ; -0.2754] | -100.0% | 10 | non | visible |
+| Vision | <lambda> | 0.1966 | 0.1259 | +0.07065 [+0.03483 ; +0.1065] | +43.8% | 10 | non | rouge |
+| Anticipation | <lambda> | 81.9 | 69.6 | +12.3 [+6.343 ; +18.26] | +16.2% | 10 | non | visible |
+| Finishing | finition | 0.7356 | 0.7897 | -0.05409 [-0.5731 ; +0.4649] | -7.1% | 10 | non | jaune |
+| Long Shots | hors_surface | 0.3835 | 0.07491 | +0.3086 [+0.07639 ; +0.5408] | +134.6% | 10 | non | visible |
+| Work Rate | temps de pressing par match (s) | 1009 | 876.4 | +132.9 [+30.04 ; +235.7] | +14.1% | 10 | non | jaune (sens établi) |
+| Off the Ball | appels par joueur | 30.87 | 29.27 | +1.6 [-8.665 ; +11.86] | +5.3% | 10 | non | jaune |
+| Reflexes | gardien | 0.9464 | 1.031 | -0.08418 [-0.6343 ; +0.466] | -8.5% | 10 | non | jaune |
+| One on Ones | gardien | 1.341 | 1.295 | +0.0454 [-0.843 ; +0.9338] | +3.4% | 10 | non | jaune |
+| Handling | gardien | 1.242 | 1.047 | +0.1952 [-0.7636 ; +1.154] | +17.1% | 10 | non | jaune |
+
+Témoins (jamais critères), moyenne par équipe et par match, haut / bas :
+- Passing : passes 622.60 / 483.80 ; tirs 24.80 / 14.30 ; buts sur tir 3.60 / 2.80
+- First Touch : passes 718.70 / 360.40 ; tirs 32.90 / 6.40 ; buts sur tir 4.60 / 0.70
+- Dribbling : passes 616.60 / 633.10 ; tirs 19.10 / 18.00 ; buts sur tir 3.30 / 3.10
+- Flair : passes 626.00 / 630.30 ; tirs 17.50 / 16.90 ; buts sur tir 3.20 / 3.20
+- Tackling : passes 579.80 / 615.80 ; tirs 21.30 / 17.90 ; buts sur tir 3.40 / 2.50
+- Aggression : passes 647.10 / 616.20 ; tirs 17.40 / 19.20 ; buts sur tir 2.40 / 3.00
+- Decisions : passes 674.40 / 565.80 ; tirs 31.90 / 3.10 ; buts sur tir 6.10 / 0.50
+- Vision : passes 656.40 / 401.80 ; tirs 16.70 / 30.40 ; buts sur tir 2.70 / 3.80
+- Anticipation : passes 653.70 / 538.30 ; tirs 31.10 / 12.50 ; buts sur tir 5.70 / 2.00
+- Finishing : passes 602.90 / 609.90 ; tirs 19.30 / 14.50 ; buts sur tir 2.70 / 1.70
+- Long Shots : passes 636.30 / 599.80 ; tirs 18.20 / 14.90 ; buts sur tir 2.20 / 2.60
+- Work Rate : passes 604.70 / 620.40 ; tirs 25.90 / 16.60 ; buts sur tir 4.30 / 3.10
+- Off the Ball : passes 592.80 / 642.60 ; tirs 19.70 / 17.10 ; buts sur tir 3.10 / 2.30
+- Reflexes : passes 625.00 / 606.20 ; tirs 26.30 / 16.40 ; buts sur tir 3.50 / 2.30
+- One on Ones : passes 633.00 / 626.40 ; tirs 17.50 / 15.30 ; buts sur tir 3.50 / 3.50
+- Handling : passes 603.60 / 620.90 ; tirs 18.70 / 17.90 ; buts sur tir 3.70 / 3.50

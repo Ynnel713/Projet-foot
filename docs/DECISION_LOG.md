@@ -1942,3 +1942,32 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « À la voix, comme Fred ».
 - **Historique** :
   - 17/12/2026, décision du propriétaire au lot `PER-01` ; inscrite dans `docs/PERCEPTION.md` (section 4) et l'audit ; aucun code.
+
+### DEC-115 — ATT-01 : audit de visibilité en équipe entière, métriques par action (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/ATT-01` (mesure seule, aucun code moteur)
+- **Question** : comment mesurer l'ampleur 20 / 80 des 34 attributs branchés dans les 3 h du lot, avec 5 affiches appariées (graines 301 à 305) ?
+- **Contexte** : le protocole de `docs/ATTRIBUTS_VISIBLES.md` prévoit un seul joueur forcé et la métrique propre à chaque comportement ; l'outil existant (`scripts/measure_v2.py`, `_force_attribute`, `profile_tally`) force toute une équipe et ne compte que des actions par équipe ; vitesse, endurance, placement, marquage, détente, centres et relances n'y ont pas de métrique par équipe ; la Taille se lit sur `height_m`, pas par `player_attribute` (`v2engine/portee.py:116-118`).
+- **Décision** : option 1 : toute l'équipe à 80 contre toute l'équipe à 20, chaque affiche jouée deux fois rôles inversés ; métriques par action déclarées dans le ticket avant la série ; écart relatif = (haut − bas) / moyenne(haut, bas), sur la grandeur que l'attribut gouverne ; `visible` si |écart| ≥ 15 % et IC 95 % (Student, 9 degrés de liberté) qui exclut 0 dans le bon sens, `rouge` si l'IC exclut 0 dans le mauvais sens, `jaune` sinon, `non mesuré` si forçage inopérant ou métrique absente ; les non mesurés forment une seule dette de `docs/DETTES.md` (lot porteur : premier VIS-xx) ; volumes (tirs, buts, passes) publiés comme témoins seulement.
+- **Justification** : l'effet par action dépend peu du nombre de joueurs forcés, et l'équipe entière donne environ dix fois plus d'actions mesurées ; un seul joueur noierait l'effet avec 5 affiches ; tient les 3 h ; respecte DEC-108 et la règle d'or.
+- **Alternatives** : 2, nouvel outil de métriques sur la trace (34 attributs, 6 à 8 h) ; 3, protocole littéral (un seul joueur, plus long et plus bruité).
+- **Risques** : effets collectifs amplifiés par le forçage d'équipe ; environ la moitié des attributs non mesurés ; attributs du gardien peu concluants (événements rares) ; le tableau 2 choisi sur les seuls attributs mesurés.
+- **Critères d'arrêt** : témoins Passing, Tackling et Flair (au moins 2 sur 3 significatifs dans le bon sens, sinon arrêt) ; plus de 2 forçages inopérants hors Taille, arrêt ; série incomplète relancée une fois, puis arrêt ; aucun attribut reclassé après lecture des résultats.
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A).
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Équipe entière, comme Fred ».
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au lot `ATT-01`, avant la série.
+
+### DEC-116 — ATT-01 : « visible » veut dire « visible à l'extrême » ; plage réelle 60 → 85 à vérifier (ATT-01b) (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/ATT-01` (mesure seule, aucun code moteur), réserve du propriétaire à l'acceptation du document
+- **Question** : que vaut le classement `visible` d'ATT-01 pour un effectif réel ?
+- **Contexte** : ATT-01 force 20 contre 80 (DEC-115) ; il mesure l'amplitude maximale d'un attribut ; sur un effectif réel, les notes vivent entre 60 et 90.
+- **Décision** : `docs/ATTRIBUTS_VISIBLES.md` dit en tête de sa limite de lecture que « visible » veut dire « visible à l'extrême », pas « visible entre deux joueurs ordinaires » ; dette D-28 « plage réelle 60 → 85 non testée », lot porteur premier VIS-xx, sans ticket maintenant (DEC-108) ; avant le premier VIS-xx (VIS-02), lot `ATT-01b` (environ 1 h, 70 matchs, environ 15 min de machine) : même protocole que DEC-115, équipe entière à 85 contre équipe entière à 60, sur les 7 attributs `visible` seulement (Aggression, First Touch, Tackling, Long Shots, Decisions, Passing, Anticipation) ; les 8 `jaune` et les 18 `non mesuré` ne sont pas refaits (D-25, D-27 suffisent).
+- **Justification** : les 7 visibles portent la conclusion ; si un seul décroche sous 15 % à 60 – 85, l'écart réel entre deux joueurs est trop faible pour se voir à l'œil, ce que la cible du réalisme perçu demande de savoir.
+- **Alternatives** : refaire les 16 attributs mesurés (écartée : les jaunes ne sont déjà pas établis à 20 – 80).
+- **Risques** : à 60 – 85, l'IC à 10 matchs peut rester large ; un `jaune` à 60 – 85 ne prouvera pas l'absence d'effet.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Document et D-25 à D-27 acceptés — avec une réserve inscrite dedans. »
+- **Historique** :
+  - 18/12/2026, réserve du propriétaire à l'acceptation d'`ATT-01`.
