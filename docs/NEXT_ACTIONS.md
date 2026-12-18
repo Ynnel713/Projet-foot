@@ -16,3 +16,5 @@ Décision du propriétaire du 17/12/2026 (DEC-107), à la fin de la revue de la 
 Lots d'outillage de la partie 3 : `AUTHORED-RULES` (`docs/AUTHORED_RULES.md`) et `DETTES` (`docs/DETTES.md`), 2 h chacun au tableau, rangés juste après `CON-01` ; leurs documents sont créés à la revue (partie 3) et le lot les relit et les complète (DETTES : rapprochement avec `docs/agents/portes.md`).
 
 Ajouts du 17/12/2026 après la partie 3 : VIS-07 devient une porte dure de la calibration (deux matchs, grille signée ; DEC-110) ; les tickets nés des visionnages sont pris sur la réserve `RESERVE-VIS` (25 h, sur GO seulement ; DEC-111).
+
+Ajouts du 18/12/2026, chaîne « mapping attribut → effet » (DEC-123 à DEC-125), aucun démarré : **DIST-01** (1 h, démarrable : distribution des 34 attributs branchés et lecture de 3 à 4 mappings) → **ATT-01c** (1 h : test 70 contre 80, graines d'affiche 306 à 310) → **SCURVE-01** (conditionnel, non activé : 3 h + 15 h de reprise de la calibration, hors total ; activation sur seule décision du propriétaire ; si activé, avant `L80`).

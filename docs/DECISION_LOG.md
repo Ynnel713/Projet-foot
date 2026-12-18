@@ -2042,3 +2042,38 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 18/12/2026 : « (a) seulement. Deux raisons : la confirmation de l'hypothèse est fragile (IC bas 64,6 sous le seuil 66,7 — l'hypothèse n'est pas robustement établie) et L08c a déjà dégradé la compacité de 5,9 %. Adopter deux changements à la fois rendrait toute régression inattribuable — contraire à la règle « une cause, un correctif ». (a) traite la cause dominante (60,8 %, ballon mort) et c'est une loi générale : le pressing s'arrête à l'arrêt de jeu, point. (b) est un second mécanisme (32,4 %, pressings réellement tenus) : ticket séparé, après mesure du résiduel post-(a). Si le résiduel > 10 s reste porté par les « vrais pressings tenus », alors (b) se justifiera sur données. Pas avant. »
 - **Historique** :
   - 18/12/2026, proposée par Fred (niveau 3), parties (a) et (b) ; partie (a) seule validée. Précision de Claude au propriétaire, même jour : la partie (b) visait les changements de porteur sans receveur proche (2,7 % des épisodes longs), pas les pressings réellement tenus (32,4 %), inchangés dans les deux options ; décision inchangée, le résiduel post-(a) dira quelle part reste et de quelle cause.
+
+### DEC-123 — DIST-01 : pré-audit de distribution des 34 attributs branchés, avec lecture de 3 à 4 mappings attribut → effet (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/DIST-01` (mesure seule, aucun code moteur ; section « Outillage et méthode »)
+- **Question** : sur quelle distribution réelle des notes s'appuiera toute normalisation ou non-linéarité future du passage attribut → effet ?
+- **Décision** : lot `DIST-01` (1 h), « Pré-audit de distribution des attributs branchés », démarrable, sans prérequis. Pour chacun des 34 attributs branchés (onglet « Fait », section 3 : 7 physiques, 10 mentaux, 9 techniques, 7 de gardien, 1 autre), sur l'ensemble des joueurs de la base : moyenne, écart-type, médiane, percentiles 10, 25, 50, 75 et 90 ; une colonne verdict `homogène` / `hétérogène` (seuil : écart-type inter-attributs au-delà de 5 points) ; une note sur la plage réellement peuplée (attributs avec peu de joueurs sous 40 ou au-dessus de 80). Sortie : `.scratch/v2-realisme/mesures/dist-01.md`. Pré-tâche incluse, sans ticket propre : lecture dans le code de 3 à 4 mappings attribut → effet, au moins un par famille (physique, mental, technique, gardien), chacun classé `linéaire`, `saturant`, `seuil` ou `autre`, consignés dans `dist-01.md` (ou `dist-01-mappings.md`). Paramètre de toute normalisation ou non-linéarité future. Rang : avant `ATT-01c`, puis `SCURVE-01` (DEC-124, DEC-125).
+- **Écarts à la demande, signalés au propriétaire et tranchés le 18/12/2026** : la demande plaçait DIST-01 immédiatement avant ATT-01 et faisait attendre DIST-01 à ATT-01 ; ATT-01 est livré depuis le 18/12/2026 (exécuté le 17/12), ATT-01b aussi : DIST-01 est rangé démarrable, avant le test 70 contre 80 (`ATT-01c`). La demande parlait de 44 attributs branchés ; l'onglet « Fait » en compte 34 (écart déjà relevé à DEC-094) : le lot part de l'onglet. `L169` était donné en cours ; il est livré (`f553607`). Aucun démarrage maintenant.
+- **Justification** : une forme de mapping (S-curve, saturante, asymétrique) ne se choisit pas sans connaître où vivent les notes ; ATT-01b a montré une saturation de First Touch au-dessus de 60, d'où la lecture des mappings.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « DIST-01 créé le 18/12/2026 (1 h). Pré-audit de distribution des 44 attributs branchés. Paramètre de toute normalisation ou non-linéarité future. » ; « lecture de 3–4 mappings inclus, classe linéaire/saturant/seuil/autre » ; rang : « Démarrable, avant 70/80 ».
+- **Historique** :
+  - 18/12/2026, ajout à la feuille de route par le propriétaire (chaîne « mapping attribut → effet »), rang corrigé après signalement des écarts.
+
+### DEC-124 — ATT-01c : test 70 contre 80, « 10 points d'écart sont-ils visibles ? » (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/ATT-01c` (mesure seule, aucun code moteur ; section « Outillage et méthode »)
+- **Question** : un écart de 10 points entre deux joueurs se voit-il ? ATT-01 teste 20 contre 80, ATT-01b 60 contre 85 : ni l'un ni l'autre ne répond à l'écart ordinaire de 10 points.
+- **Décision** : lot `ATT-01c` (1 h), test 70 contre 80, 5 + 5 matchs (graines d'affiche 306 à 310, chacune jouée deux fois rôles inversés, indices fixés au lancement), même protocole et mêmes métriques qu'ATT-01 (DEC-115) ; critère : au moins un attribut passe le test 70 contre 80 ; attributs testés fixés au lancement, avant la série. Attend `DIST-01`. ATT-01 reste à 3 h, livré, inchangé.
+- **Écart à la demande, signalé au propriétaire et tranché le 18/12/2026** : la demande ajoutait ce critère à ATT-01 (3 h → 4 h) ou, à défaut, créait un lot `ATT-01b` ; ATT-01 est clos et le nom `ATT-01b` est déjà pris (60 contre 85, livré le 18/12/2026) : lot séparé `ATT-01c`.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Test 70 vs 80 ajouté à ATT-01 (1 h) ou en lot séparé ATT-01b. » ; puis : « Nouveau lot ATT-01c ».
+- **Historique** :
+  - 18/12/2026, ajout à la feuille de route par le propriétaire ; nom et rattachement corrigés après signalement des écarts.
+
+### DEC-125 — SCURVE-01 : mapping non linéaire attribut → effet, conditionnel, non activé (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/SCURVE-01` (conditionnel, non démarré ; section « Outillage et méthode »)
+- **Question** : que faire si un écart d'attribut réaliste ne se voit pas à l'écran ?
+- **Décision** : lot `SCURVE-01`, « Mapping non linéaire attribut → effet (conditionnel) », estimation 3 h + 15 h de reprise de la calibration, **conditionnelle, non comptée dans le total tant que non activé**. **Activation sur seule décision du propriétaire, jamais automatique**, après lecture d'`ATT-01c` (70 contre 80 conclu « invisible ») ou des résultats d'ATT-01 et d'ATT-01b déjà disponibles. Si activé : livré avant `L80` (calibration). Contenu si activé : choisir la forme sur données (S-curve centrée sur la moyenne et l'écart-type de DIST-01, saturante en 1 − exp(−k·x), asymétrique à pente forte en haut ; jamais par défaut), implémenter, mesurer sur 100 matchs, refaire l'audit ATT-01 sur le nouveau mapping. Attend `ATT-01c` et `DIST-01`. Non démarrable.
+- **Écart à la demande, signalé au propriétaire et tranché le 18/12/2026** : la demande conditionnait l'activation à « ATT-01 conclut 20 contre 80 invisible sur au moins un attribut » ; ATT-01 est déjà lu : aucun attribut n'y est établi invisible (8 `jaune`, 18 `non mesuré`), et First Touch sature au-dessus de 60 (ATT-01b) ; condition retenue : lecture d'ATT-01c ou des résultats d'ATT-01 et d'ATT-01b.
+- **Risques** : un mapping global touche tous les comportements à la fois (couche unique par comportement, `docs/REGISTRE_COUCHES_V2.md`) ; toute constante de forme reste au propriétaire ; un mapping choisi pour la visibilité ne doit pas devenir une rustine de volume (règle d'or avant `L80`).
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « SCURVE-01 créé le 18/12/2026, conditionnel à ATT-01. Non activé. Si activé, avant L80. Forme à choisir sur données (S-curve / saturante / asymétrique). » ; condition : « ATT-01c invisible ou lecture ».
+- **Historique** :
+  - 18/12/2026, ajout à la feuille de route par le propriétaire ; condition d'activation reformulée après signalement des écarts.
