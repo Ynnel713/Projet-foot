@@ -28,15 +28,28 @@ sinon course perdue par tous ; épisodes ouverts au coup de sifflet : « fin du 
 marquage d'un receveur proche du porteur est recompté par la course de cette sonde (marge non positive : violation).
 Analyse : médiane, quartiles, 95e centile des durées, part au-delà de 10 s (seuil de C3, DEC-078).
 
+Mode contrefactuel (`--contrefactuel`, ticket v2-realisme/L169, DEC-121) : la sonde ne se contente plus de lire, elle
+rejoue dans son propre processus la règle de sortie DEC-074 du `L08c` (retirée par DEC-079, jamais commitée), texte repris
+tel quel de la transcription de session du 17/12/2026 et substitué à `DefensiveRoles.update` et `start_team_press` ;
+`v2engine/` n'est pas modifié et n'importe jamais ce module. Ce mode n'est pas une référence du moteur : une reprise de
+la règle repart de la proposition validée, pas d'ici. Il relève en plus la chronologie de chaque épisode (temps ballon
+tenu, libre, jeu arrêté ; plus longue possession ; changements de porteur sans receveur proche, sans suiveur engagé,
+avec une course gagnée, perdus par tous ; temps de marquage réel) et classe chaque épisode de plus de 10 s par sa
+cause dominante (`cause`, règle du ticket `L169`, écrite avant la série).
+
 Usage (PC) :
   relevé : .venv\Scripts\python.exe -m scripts.sonde_courses_pressing 10 --processus 10 --json f.json
+  contrefactuel : ... -m scripts.sonde_courses_pressing 100 --processus 18 --contrefactuel --json f.json
   analyse : .venv\Scripts\python.exe -m scripts.sonde_courses_pressing --analyse f.json"""
 
 from __future__ import annotations
 
+import __future__
 import argparse
+import inspect
 import json
 import math
+import textwrap
 import random
 import statistics
 import sys
@@ -62,6 +75,140 @@ PARALLEL_EFFICIENCY = 0.9
 DEFENDERS = frozenset({"DC", "LB", "RB", "LWB", "RWB"})
 MIDFIELDERS = frozenset({"MDC", "MC", "MOC", "MG", "MD"})
 FATIGUE_BANDS = (0.90, 0.95, 0.98)  # vitesse atteignable / pointe : < 0,90, 0,90-0,95, 0,95-0,98, >= 0,98
+LONG_S = 10.0  # épisode long : seuil de C3 (DEC-078), pas un paramètre du moteur
+BOOTSTRAP_DRAWS = 2000
+BOOTSTRAP_SEED = 20261218
+CAUSES = ("2 ballon mort ou libre", "3 porteur qui garde", "1a aucun receveur proche", "4 pressing tenu", "5 autre")
+
+# --- Règle DEC-074 du `L08c`, rejouée (mode contrefactuel, L169, DEC-121) : texte des modifications du 17/12/2026 ---
+_L08C_FUNCTIONS = '''
+def wins_follow_race(follower, receiver, holder):
+    pass_m = holder.position.distance_to(receiver.position)
+    flight = travel_time_s(pass_m, launch_speed_mps(pass_m))
+    if flight is None:
+        return True
+    spot = _goal_side(receiver.position, holder.position, marking_distance_m(follower))
+    return arrival_time_s(follower, spot) < flight
+
+
+def start_team_press(self, team, players, now_s, excluded=frozenset()):
+    self.pressing_since[team] = now_s
+    self.press_carrier.pop(team, None)
+    self.followed = {}
+    for p in players:
+        if p.team == team:
+            self.follows[p.name] = p.name not in excluded and DEFENSE.random() < follow_probability(p)
+            self.reach.pop(p.name, None)
+
+
+def _end_team_press(self, team, players):
+    del self.pressing_since[team]
+    self.press_carrier.pop(team, None)
+    for p in players:
+        if p.team == team:
+            self.reach.pop(p.name, None)
+            self.followed.pop(p.name, None)
+
+
+def _play_races(self, team, holder, players):
+    self.press_carrier[team] = holder.name
+    receivers = [p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"
+                 and p.position.distance_to(holder.position) <= FOLLOW_M]
+    followers = [p for p in players if p.team == team and p.poste != "GK" and self.follows.get(p.name)]
+    names = {r.name for r in receivers}
+    for f in followers:
+        won = frozenset(r.name for r in receivers if wins_follow_race(f, r, holder))
+        kept = self.followed.get(f.name)
+        if kept in names:
+            won = won & {kept}
+        self.reach[f.name] = won
+        if not won:
+            self.followed.pop(f.name, None)
+    if receivers and not any(self.reach[f.name] for f in followers):
+        self._end_team_press(team, players)
+'''
+
+_L08C_UPDATE_EDITS = (
+    ("""        self._watch_triggers(players, ball, holder, now_s, situations)  # le vrai porteur, même pendant une passe
+        previous = self.holders""",
+     """        self._watch_triggers(players, ball, holder, now_s, situations)  # le vrai porteur, même pendant une passe
+        if holder is not None:  # sortie du pressing d'équipe par condition (L08c) : récupération, ou courses jouées
+            for pressing in list(self.pressing_since):
+                if holder.team == pressing:
+                    self._end_team_press(pressing, players)
+                elif self.press_carrier.get(pressing) != holder.name:
+                    self._play_races(pressing, holder, players)
+        previous = self.holders"""),
+    ("""        if self.trigger_until.get(team, 0.0) > now_s:  # pressing d'équipe : les partenaires proches suivent (Teamwork)""",
+     """        if team in self.pressing_since:  # pressing d'équipe : les partenaires proches suivent (Teamwork)"""),
+    ("""                followers = [p for p in free if self.follows.get(p.name)]
+                if not followers:
+                    break
+""",
+     """                followers = [p for p in free if self.follows.get(p.name)]
+                if not followers:
+                    break
+                # seulement les receveurs qu'il gagne à la course depuis le porteur (L08c, DEC-074)
+                followers = [p for p in followers if p.name not in self.reach or receiver.name in self.reach[p.name]]
+"""),
+)
+
+
+def install_dec074() -> dict:
+    """Substitue la règle du `L08c` dans ce processus (mode contrefactuel) ; rend ce qu'il faut pour la retirer."""
+    cls = defense_module.DefensiveRoles
+    saved = {"update": cls.update, "start_team_press": cls.start_team_press, "__init__": cls.__init__}
+    source = inspect.getsource(saved["update"])
+    for old, new in _L08C_UPDATE_EDITS:
+        if source.count(old) != 1:
+            raise RuntimeError("moteur différent de celui du L08c : substitution impossible")
+        source = source.replace(old, new)
+    source = textwrap.dedent(source)
+    namespace = vars(defense_module)
+    namespace.setdefault("travel_time_s", travel_time_s)
+    namespace.setdefault("launch_speed_mps", launch_speed_mps)
+    flags = __future__.annotations.compiler_flag
+    local: dict = {}
+    exec(compile(_L08C_FUNCTIONS + "\n" + source, "<regle L08c>", "exec", flags=flags, dont_inherit=True), namespace,
+         local)
+    namespace["wins_follow_race"] = local["wins_follow_race"]
+    real_init = saved["__init__"]
+
+    def init(self, *args, **kwargs):
+        real_init(self, *args, **kwargs)
+        self.pressing_since, self.press_carrier, self.reach = {}, {}, {}
+    cls.__init__ = init
+    cls.update = local["update"]
+    cls.start_team_press = local["start_team_press"]
+    cls._end_team_press = local["_end_team_press"]
+    cls._play_races = local["_play_races"]
+    return saved
+
+
+def remove_dec074(saved: dict) -> None:
+    cls = defense_module.DefensiveRoles
+    for name, value in saved.items():
+        setattr(cls, name, value)
+    for name in ("_end_team_press", "_play_races"):
+        if name in vars(cls):
+            delattr(cls, name)
+    vars(defense_module).pop("wins_follow_race", None)
+
+
+def cause(ep: dict) -> str:
+    """Cause dominante d'un épisode long (ticket L169, règle écrite avant la série), dans cet ordre."""
+    duration = ep["duration"]
+    if duration <= 0.0:
+        return CAUSES[4]
+    if ep["dead_s"] + ep["loose_s"] >= 0.5 * duration:
+        return CAUSES[0]
+    if ep["changes"] == 0 or ep["longest_s"] >= 0.5 * duration:
+        return CAUSES[1]
+    if ep["races_none"] + ep["races_won"] + ep["races_lost"] + ep["races_nofollower"] == 0:
+        return CAUSES[4]
+    if ep["races_none"] >= ep["races_won"]:
+        return CAUSES[2]
+    return CAUSES[3]
 
 
 def _family(poste: str) -> str:
@@ -102,6 +249,8 @@ class Probe:
         self.c2_checked = 0  # C2 (L08c) : marquages de suiveurs vérifiés au changement de porteur
         self.c2_violations = 0
         self.now_s = 0.0
+        self.long_episodes: list[dict] = []  # chronologie des épisodes de plus de LONG_S (mode contrefactuel)
+        self.holder_since: float | None = None
 
     def defense_update(self, real):
         probe = self
@@ -109,9 +258,11 @@ class Probe:
         def wrapped(self, players, ball, *args, **kwargs):
             probe.defense = self
             before = dict(getattr(self, "press_carrier", {}))
+            pressing_before = set(getattr(self, "pressing_since", ()))
             out = real(self, players, ball, *args, **kwargs)
             if hasattr(self, "pressing_since"):
                 probe._check_c2(self, players, ball, before)
+                probe._races_played(self, players, ball, before, pressing_before)
             return out
         return wrapped
 
@@ -134,6 +285,27 @@ class Probe:
             self.c2_checked += 1
             if flight is not None and flight - arrival_time_s(f, _marking_spot(r, holder, marking_distance_m(f))) <= 0.0:
                 self.c2_violations += 1
+
+    def _races_played(self, d, players, ball, before: dict, pressing_before: set) -> None:
+        """Chronologie (L169) : pour chaque équipe dont le moteur vient de jouer les courses sur un nouveau porteur."""
+        holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
+        if holder is None:
+            return
+        team = "away" if holder.team == "home" else "home"
+        ep = self.episodes.get(team)
+        if ep is None or team not in pressing_before or before.get(team) == holder.name:
+            return
+        receivers = [p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"
+                     and p.position.distance_to(holder.position) <= FOLLOW_M]
+        followers = [p for p in players if p.team == team and p.poste != "GK" and d.follows.get(p.name)]
+        if not receivers:
+            ep["races_none"] += 1
+        elif not followers:
+            ep["races_nofollower"] += 1
+        elif any(d.reach.get(f.name) for f in followers):
+            ep["races_won"] += 1
+        else:
+            ep["races_lost"] += 1
 
     def counter_press(self, real):
         probe = self
@@ -160,7 +332,7 @@ class Probe:
 
         def wrapped(self, team, players, now_s, *args, **kwargs):
             out = real(self, team, players, now_s, *args, **kwargs)
-            probe._open(team, now_s, self.trigger_until[team] if hasattr(self, "trigger_until") else math.inf)
+            probe._open(team, now_s, math.inf if hasattr(self, "pressing_since") else self.trigger_until[team])
             return out
         return wrapped
 
@@ -168,13 +340,24 @@ class Probe:
         old = self.episodes.get(team)
         if old is not None:
             self._close(team, now_s, "relancé")
-        self.episodes[team] = {"kind": self.kind_next, "t0": now_s, "until": until, "end": None, "changes": 0}
+        self.episodes[team] = {"kind": self.kind_next, "t0": now_s, "until": until, "end": None, "changes": 0,
+                               "dead_s": 0.0, "loose_s": 0.0, "held_s": 0.0, "longest_s": 0.0, "marking_s": 0.0,
+                               "races_none": 0, "races_nofollower": 0, "races_won": 0, "races_lost": 0}
 
     def _close(self, team: str, now_s: float, why: str) -> None:
         ep = self.episodes.pop(team)
         actual = min(now_s, ep["until"]) - ep["t0"]
         simulated, reason = (ep["end"], "course perdue par tous") if ep["end"] is not None else (actual, why)
         self.closed.append((ep["kind"], simulated, reason, ep["changes"], actual))
+        if actual > LONG_S and self.defense is not None and hasattr(self.defense, "pressing_since"):
+            held = self.holder_since
+            if held is not None:  # possession encore en cours à la fin de l'épisode
+                ep["longest_s"] = max(ep["longest_s"], now_s - max(held, ep["t0"]))
+            record = {k: ep[k] for k in ("kind", "changes", "dead_s", "loose_s", "held_s", "longest_s", "marking_s",
+                                         "races_none", "races_nofollower", "races_won", "races_lost")}
+            record.update(duration=actual, end=reason)
+            record["cause"] = cause(record)
+            self.long_episodes.append(record)
 
     def __call__(self, now_s: float, players, ball, scoring_team) -> None:
         d = self.defense
@@ -193,6 +376,8 @@ class Probe:
             self.last_press = None
         self.now_s = now_s
         conditional = d is not None and hasattr(d, "pressing_since")
+        if conditional:
+            self._chronology(d, players, ball, holder, now_s, dt)
         for team in list(self.episodes):
             ep = self.episodes[team]
             if holder is not None and holder.team == team:
@@ -237,17 +422,39 @@ class Probe:
         if followers and not any_win and not conditional:
             ep["end"] = now_s - ep["t0"]
 
+    def _chronology(self, d, players, ball, holder, now_s: float, dt: float) -> None:
+        """Temps ballon tenu, libre, jeu arrêté ; plus longue possession ; temps de marquage réel (L169)."""
+        name = holder.name if holder is not None else None
+        if name != getattr(self, "_holder_name", None):
+            if self.holder_since is not None:
+                for ep in self.episodes.values():
+                    ep["longest_s"] = max(ep["longest_s"], now_s - max(self.holder_since, ep["t0"]))
+            self.holder_since = now_s if name is not None else None
+            self._holder_name = name
+        for team, ep in self.episodes.items():
+            if ball.restart is not None:
+                ep["dead_s"] += dt
+            elif holder is None:
+                ep["loose_s"] += dt
+            else:
+                ep["held_s"] += dt
+            if any(a.role == MARQUAGE and d.follows.get(n) for n, a in d.assignments.items()
+                   if any(p.name == n and p.team == team for p in players)):
+                ep["marking_s"] += dt
+
     def result(self) -> dict:
         for team in list(self.episodes):
             self._close(team, self.now_s, "fin du match")
         return {"courses": self.races, "épisodes": self.closed, "sans receveur proche": self.no_receiver,
                 "pressing (s)": self.press_s, "changements de presseur": self.press_changes,
                 "groupe de presseurs": [sum(self.pools), len(self.pools)],
-                "C2 vérifiés": self.c2_checked, "C2 violations": self.c2_violations}
+                "C2 vérifiés": self.c2_checked, "C2 violations": self.c2_violations,
+                "épisodes longs": self.long_episodes}
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 90.0, contrefactuel: bool = False) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
+    saved = install_dec074() if contrefactuel else None
     probe = Probe()
     cls = defense_module.DefensiveRoles
     real = (cls.update, cls._counter_press, cls.start_team_press, cls._press_pool)
@@ -262,6 +469,8 @@ def play(i: int, duration_minutes: float = 90.0) -> dict:
     finally:
         cls.update, cls._counter_press, cls.start_team_press = real[:3]
         cls._press_pool = staticmethod(real[3])
+        if saved is not None:
+            remove_dec074(saved)
     out = {"match": i, "affiche": f"{home.name} {trace.home_goals}-{trace.away_goals} {away.name}",
            "empreinte": fingerprint(trace), "buts": trace.home_goals + trace.away_goals, **probe.result()}
     del trace
@@ -320,10 +529,10 @@ def analyse(results: list[dict]) -> dict:
         f"{sum(m['changements de presseur'] for m in results) / press_min:.2f} (moyenne des matchs "
         f"{statistics.fmean(changes):.2f} ± {1.96 * statistics.stdev(changes) / math.sqrt(len(changes)) if len(changes) > 1 else 0:.2f}"
         f" ; {press_min:.0f} min de pressing)")
-    if any("C2 vérifiés" in m for m in results):
-        out["C2 : suiveurs qui gardent un receveur inatteignable"] = (
-            f"{sum(m.get('C2 violations', 0) for m in results)} sur {sum(m.get('C2 vérifiés', 0) for m in results)}"
-            " marquages vérifiés au changement de porteur")
+    checked = sum(m.get("C2 vérifiés", 0) for m in results)
+    out["C2 : suiveurs qui gardent un receveur inatteignable"] = (
+        f"{sum(m.get('C2 violations', 0) for m in results)} sur {checked} marquages vérifiés au changement de porteur"
+        if checked else "C2 non relevé (aucun marquage vérifié : moteur sans sortie par condition)")
     pools = [m["groupe de presseurs"] for m in results]
     out["témoin : taille moyenne du groupe de candidats au pressing"] = round(
         sum(p[0] for p in pools) / max(1, sum(p[1] for p in pools)), 3)
@@ -343,6 +552,64 @@ def analyse(results: list[dict]) -> dict:
             reasons[e[2]] = reasons.get(e[2], 0) + 1
         out[f"{kind} : fins simulées"] = {k: f"{v} ({v / len(sub):.1%})" for k, v in sorted(reasons.items())}
         out[f"{kind} : changements de porteur par épisode"] = round(statistics.fmean(e[3] for e in sub), 2)
+    if any(m.get("épisodes longs") for m in results):
+        out.update(analyse_causes(results))
+    return out
+
+
+def _bootstrap(results: list[dict], kind: str, label: str) -> str:
+    """Part de `label` parmi les épisodes longs `kind`, IC à 95 % par bootstrap par match (épisodes d'un même match
+    non indépendants)."""
+    counts = [(sum(1 for e in m["épisodes longs"] if e["kind"] == kind and e["cause"] == label),
+               sum(1 for e in m["épisodes longs"] if e["kind"] == kind)) for m in results]
+    k, n = sum(c[0] for c in counts), sum(c[1] for c in counts)
+    if not n:
+        return "n = 0"
+    rng = random.Random(BOOTSTRAP_SEED)
+    shares = []
+    for _ in range(BOOTSTRAP_DRAWS):
+        sample = [counts[rng.randrange(len(counts))] for _ in counts]
+        total = sum(c[1] for c in sample)
+        if total:
+            shares.append(sum(c[0] for c in sample) / total)
+    shares.sort()
+    lo, hi = shares[int(0.025 * len(shares))], shares[int(0.975 * len(shares)) - 1]
+    return f"{k / n:.1%} [{lo:.1%} ; {hi:.1%}] ({k} sur {n})"
+
+
+def analyse_causes(results: list[dict]) -> dict:
+    out: dict = {}
+    episodes = [e for m in results for e in m["épisodes longs"]]
+    for kind in ("contre-pressing", "déclencheur"):
+        sub = [e for e in episodes if e["kind"] == kind]
+        if not sub:
+            continue
+        out[f"{kind} : épisodes de plus de {LONG_S:g} s (chronologie)"] = len(sub)
+        for label in CAUSES:
+            out[f"{kind}, cause {label}"] = _bootstrap(results, kind, label)
+        no_race = [label for label in CAUSES[:3]]
+        for m in results:
+            for e in m["épisodes longs"]:
+                e["_h"] = e["cause"] in no_race
+        k = sum(1 for e in sub if e["_h"])
+        out[f"{kind}, H : 1a + 2 + 3 (aucune course à juger)"] = _bootstrap(
+            [{"épisodes longs": [dict(e, cause="H" if e["_h"] else "non") for e in m["épisodes longs"]]}
+             for m in results], kind, "H") + f" ; seuil positif : part >= 66,7 % et borne basse > 50 %"
+        total = sum(e["duration"] for e in sub)
+        out[f"{kind} : part du temps des épisodes longs"] = {
+            "jeu arrêté": f"{sum(e['dead_s'] for e in sub) / total:.1%}",
+            "ballon libre": f"{sum(e['loose_s'] for e in sub) / total:.1%}",
+            "ballon tenu": f"{sum(e['held_s'] for e in sub) / total:.1%}",
+            "au moins un suiveur marque": f"{sum(e['marking_s'] for e in sub) / total:.1%}"}
+        out[f"{kind} : changements de porteur (épisodes longs)"] = {
+            "sans receveur proche (1a)": sum(e["races_none"] for e in sub),
+            "sans suiveur engagé (1b, fin)": sum(e["races_nofollower"] for e in sub),
+            "une course gagnée au moins": sum(e["races_won"] for e in sub),
+            "toutes perdues (fin)": sum(e["races_lost"] for e in sub)}
+        out[f"{kind} : plus longue possession / durée (médiane)"] = f"{statistics.median(e['longest_s'] / e['duration'] for e in sub):.2f}"
+    for m in results:
+        for e in m["épisodes longs"]:
+            e.pop("_h", None)
     return out
 
 
@@ -358,6 +625,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--debut", type=int, default=0)
     parser.add_argument("--json")
     parser.add_argument("--analyse")
+    parser.add_argument("--contrefactuel", action="store_true",
+                        help="rejoue la règle DEC-074 du L08c dans ce processus (L169, DEC-121), dépôt inchangé")
     args = parser.parse_args(argv)
     if args.analyse:
         _print(analyse(_load(args.analyse)))
@@ -369,10 +638,10 @@ def main(argv: list[str] | None = None) -> None:
     started = time.perf_counter()
     indices = range(args.debut, args.debut + args.matchs)
     if workers == 1:
-        results = [play(i) for i in indices]
+        results = [play(i, contrefactuel=args.contrefactuel) for i in indices]
     else:
         with ProcessPoolExecutor(workers) as pool:
-            results = list(pool.map(play, indices))
+            results = list(pool.map(play, indices, [90.0] * len(indices), [args.contrefactuel] * len(indices)))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump({"matchs": results}, f, ensure_ascii=False)
