@@ -19,7 +19,7 @@ Mesures de référence : main post-`L43b` (100 matchs, `docs/SANITY_BAND.md`) po
 
 | ID | Description | Origine | Mesure actuelle ; cible ; bande | Lot porteur | Statut | Seuil CAL-01 |
 |---|---|---|---|---|---|---|
-| D-01 | Buts par match trop nombreux | Fait §1 ; DEC-087, DEC-088 | 5,7 (staging 20 : 5,1) ; 2,7 ; 2,3 – 3,2 | `L80` – `L82` | renvoyée post-cal | buts par match, écart > ± 15 % à la baseline |
+| D-01 | Buts par match trop nombreux | Fait §1 ; DEC-087, DEC-088 | 6,02 (build staging, 100 matchs, 18/12/2026, DEC-118 ; main 100 matchs : 5,7 ; référence appariée CAL-01, graines 1 à 20 : 5,1) ; 2,7 ; 2,3 – 3,2 | `L80` – `L82` | renvoyée post-cal | buts par match, écart > ± 15 % à la baseline |
 | D-02 | Tirs par équipe trop nombreux | Fait §1 | 18,6 (staging 20 : 17,4) ; 12 – 13 ; 11 – 14 | `L80` – `L82` | renvoyée post-cal | tirs par équipe |
 | D-03 | Centres trop rares | Fait §1 | 4,8 par équipe (staging 20 : 4,4) ; 12 – 15 ; 10 – 16 | `L39`, puis `L80` – `L82` | renvoyée post-cal | centres par équipe |
 | D-04 | Corners trop rares | Fait §1 | 4,6 par match (staging 20 : 4,0) ; 9 – 10 ; 8 – 11 | `L59` à `L64`, puis `L80` – `L82` | renvoyée post-cal | corners par match |
@@ -51,6 +51,7 @@ Mesures de référence : main post-`L43b` (100 matchs, `docs/SANITY_BAND.md`) po
 | D-30 | S3 et S4 de `SCE-01` (supériorité et infériorité numériques) non mesurables : V2 n'a ni carton rouge ni exclusion | `SCE-01` (DEC-117) | non mesurable ; match à dix jouable ; — | `L91` (après la calibration) | renvoyée post-cal | aucun volume CAL-01 |
 | D-31 | S1 observé : l'équipe qui mène à la 85e joue plus haut qu'une équipe à égalité (joueurs de champ dans ses 30 m 1,21 contre 1,58 ; à plus de 40 m 7,20 contre 6,76 ; IC excluant 0), l'inverse d'un bloc bas ; le moteur ne lit pas le score : cause probable la force des équipes (38 matchs sur 60 à 2 buts d'écart ou plus à la 85e), non vérifiée | `SCE-01` (`.scratch/v2-realisme/mesures/sce-01-S1-20261218.md`, DEC-117) | écarts ci-contre (60 matchs, indices 201 à 260, PC) ; bloc qui recule quand l'équipe mène ; — | `L78` (diagnostic de la cause à sa reprise) | ouverte | aucun volume CAL-01 |
 | D-32 | S5 à S8 de `SCE-01` (corner à la 90e, centre en retrait, relance du gardien sous pressing, contre après une perte au milieu) non définis et non mesurés : sources de trace notées, non vérifiées | `SCE-01`, réserve du propriétaire (18/12/2026) | non mesurés ; définition, source vérifiée et baseline au lancement du lot repris ; — | S5 `L60`, S6 `L52`, S7 `L148`, S8 `L150` (après la calibration) | ouverte | aucun volume CAL-01 |
+| D-33 | Buts du build staging au-dessus de main : 6,02 par match (100 matchs, indices 21 à 120) contre 5,7 (main, 100 matchs, post-`L43b`), + 5,6 % ; cause non établie (différence de build ou d'échantillon) | réserve du propriétaire au `SCE-01` (18/12/2026, DEC-118) | + 5,6 % ; écart attribué à sa cause ; — | `POOL-01` | ouverte | buts par match |
 
 ## Vérification à la source (lot `DETTES`, 17/12/2026)
 

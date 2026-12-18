@@ -36,6 +36,8 @@ Les dix volumes de `docs/SANITY_BAND.md`, lus dans le JSON comme **moyenne sur l
 |---|---|---|---|---|---|---|---|---|---|
 | 5,1 | 17,4 | 36,3 % | 1 299 | 83,3 % | 4,4 | 4,0 | 24,0 | 5,2 | 44,6 |
 
+**Moyenne du build staging (18/12/2026, DEC-118) : 6,02 buts par match** (100 matchs, indices 21 à 120, IC à 95 % [5,54 ; 6,50], PC, `claude/v2-realisme-staging` 8673e2e, même moteur que 928393f ; `.scratch/v2-realisme/mesures/staging-staging-100-indices-21-120-20261218.json`). Autres volumes de cette série : tirs 17,7 par équipe, tirs cadrés 39,1 %, passes 1 290, passes réussies 83,2 %, centres 4,2 par équipe, corners 3,9, fautes 25,1, hors-jeu 4,5, tacles 46,9. Le 5,1 des graines 1 à 20 était un échantillon bas (IC de la série à 100 matchs excluant 5,1) ; il **reste la référence appariée de CAL-01** : une porte rejoue les graines 1 à 20 et se compare graine par graine, pas à la moyenne du build. Les 60 matchs de `SCE-01` (indices 201 à 260) ne sont pas réunis à cette moyenne (décision du propriétaire du 18/12/2026).
+
 Réserve de mesure : la baseline staging a tourné sur 18 processus, la série main du même jour sur 10. Les volumes ne dépendent pas du nombre de processus (une graine par match), mais la durée par match si (124 s contre 172 s) : CAL-01 tourne à 10 processus pour que la durée reste comparable.
 
 ## 4. Rapport

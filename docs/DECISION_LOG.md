@@ -1986,3 +1986,13 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 18/12/2026 : « Option A comme Fred, mesure S1 sur matchs entiers ».
 - **Historique** :
   - 18/12/2026, arrêt du lot `SCE-01` avant le code (injection impossible sans code moteur), avis de Fred, décision du propriétaire.
+
+### DEC-118 — Buts du build staging : moyenne 6,02 (100 matchs), 5,1 gardé comme référence appariée de CAL-01 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : réserve du propriétaire après la clôture de `methode/SCE-01`
+- **Question** : la baseline staging (5,1 buts, 20 matchs, graines 1 à 20) est-elle la moyenne du build ?
+- **Contexte** : SCE-01 mesure 6,52 buts sur 60 matchs du même build (indices 201 à 260) ; même moteur que 928393f et mêmes affiches (indices 1 à 20 rejoués à l'identique). Série de contrôle : 100 matchs, indices 21 à 120, 6,02 buts, IC à 95 % [5,54 ; 6,50] : exclut 5,1 (critère posé avant la série).
+- **Décision** : moyenne du build staging = 6,02 (100 matchs) dans `docs/SANITY_BAND.md`, `docs/CAL_01_PROTOCOLE.md` et D-01 ; 5,1 reste la référence appariée de CAL-01 (graines 1 à 20, comparaison graine par graine) ; les 60 matchs de SCE-01 ne sont pas réunis à cette moyenne ; dette D-33 (+ 5,6 % de buts staging contre main, lot porteur `POOL-01`).
+- **Justification** : une moyenne de build se lit sur un grand échantillon ; une comparaison de porte reste appariée sur les mêmes graines.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Oui : remplace la moyenne du build par 6,02 (100 matchs), mais garde 5,1 comme référence appariée de CAL-01 (graines 1–20, comparaison par graine). Mets D-01 à 6,02, crée D-32 (+5,6 % de buts staging vs main, porteur POOL-01), ne pool pas SCE-01. » La dette est numérotée D-33, D-32 étant déjà prise par S5 à S8 de SCE-01.
