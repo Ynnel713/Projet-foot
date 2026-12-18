@@ -4,6 +4,29 @@ Créé le 17/12/2026 (DEC-092), lot `methode/SCE-01` (5 h), section « Outillage
 
 **Pourquoi :** le propriétaire a posé comme cible des matchs à scénarios réalistes (fin de match, score, fatigue, infériorité numérique, coups de pied arrêtés). `L73` (limites connues et adaptation au score) et `L78` (gestion du score) en dépendent sans la spécifier. La batterie rend « fin de match réaliste » mesurable.
 
+## Statut de la batterie (18/12/2026) : livraison partielle, 2 scénarios sur 8
+
+Réserve du propriétaire du 18/12/2026 : « Acceptable comme livraison partielle à condition de le dire dans le document ». **La batterie complète n'existe pas.** `SCE-01` a livré le runner en fenêtre observée et deux scénarios mesurés ; les six autres restent à faire, repris au lot indiqué (juste-à-temps, DEC-108 : aucun ticket créé maintenant, dettes D-30 et D-32).
+
+| | Scénario | Statut | Repris au lot | Dette |
+|---|---|---|---|---|
+| S1 | Mène à la 85e | **mesuré** (fenêtre observée, 60 matchs, indices 201 à 260) | rejoué à `L78` (gestion du score) | D-29, D-31 |
+| S2 | Mené à la 85e | **mesuré** (même série ; centres par minute non relevés) | rejoué à `L78` | D-29 |
+| S3 | Supériorité numérique | **bloqué** : aucune exclusion dans V2 | `L91` (après la calibration) | D-30 |
+| S4 | Infériorité numérique | **bloqué** : idem | `L91` | D-30 |
+| S5 | Corner à la 90e | **non défini, non mesuré** ; source de trace notée, non vérifiée | `L60` (phase 5) | D-32 |
+| S6 | Centre en retrait | **non défini, non mesuré** ; idem | `L52` (phase 2) | D-32 |
+| S7 | Gardien qui relance sous pressing | **non défini, non mesuré** ; idem | `L148` (phase 4) | D-32 |
+| S8 | Contre après une perte au milieu | **non défini, non mesuré** ; idem | `L150` (après la calibration) | D-32 |
+
+Chaque scène S5 à S8 est définie (rayons, distances, fenêtres de temps), sa source vérifiée dans la trace et sa baseline mesurée **au lancement du lot repris**, avant son code moteur, avec `scripts/scenarios.py` étendu.
+
+## Matchs joués par SCE-01 (réserve du propriétaire du 18/12/2026 sur les 6,5 buts par match)
+
+- **Build** : `claude/v2-realisme-staging` à `7876dc1` ; aucun fichier de `v2engine/`, `ligue1sim/` ni `data/` n'a changé depuis `928393f`, build de la baseline staging 20 matchs (`git log 928393f..7876dc1`, vide sur ces dossiers). Contrôle : `scripts/scenarios.py` rejoué sur les indices 1 à 20 redonne **exactement**, match par match, les buts de la baseline staging (5,1 ; `.scratch/v2-realisme/mesures/sce-01-controle-indices-1-20-20261218.json`). Hypothèse (a), build différent : écartée.
+- **Équipes** : celles du banc, sans sélection : indice `k`, Ligue 1, `clubs[2k mod 18]` contre `clubs[2k+1 mod 18]`, les mêmes 9 affiches que la baseline staging. Hypothèse (b), équipes plus contrastées choisies pour SCE-01 : écartée ; ce n'est pas un choix de configuration.
+- **Cause (c), variation d'échantillon** : 6,52 buts sur 60 matchs (écart-type 2,49, erreur type 0,32) contre 5,10 sur 20 matchs (écart-type 2,29, erreur type 0,51) : écart 1,42 pour une erreur type de l'écart de 0,61, **2,3 erreurs types** (l'erreur type de la baseline à 20 matchs compte aussi). Les deux échantillons réunis : 6,16 sur 80 matchs. Contre la référence main 5,7 (100 matchs, build post-`L43b`, autre build) : environ 2 erreurs types. Signal à la limite, non tranché par ce lot : la baseline staging à 20 matchs pourrait être basse. Les écarts de 2 buts ou plus (38 matchs sur 60) suivent le volume de buts du moteur (D-01), pas une configuration.
+
 ## Protocole commun
 
 - **État initial figé** : score, minute, personnel, fatigue (réserve d'énergie de chaque joueur), possession et position du ballon quand le scénario le précise.

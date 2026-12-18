@@ -1,0 +1,741 @@
+{
+ "relevés": [
+  {
+   "indice": 1,
+   "domicile": "Angers SCO",
+   "extérieur": "ESTAC Troyes",
+   "score à la fenêtre": [
+    1,
+    0
+   ],
+   "score final": [
+    1,
+    0
+   ],
+   "début de la fenêtre (minute moteur)": 87.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.4953170028818444,
+     "M2 joueurs dans ses 30 m": 1.95,
+     "M3 fautes par 10 min": 3.00050008334722,
+     "M4 temps de jeu effectif": 0.7683333333333333,
+     "M5 joueurs à plus de 40 m": 5.998333333333333,
+     "M6 gardien hors de sa surface": 0.095
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.5046829971181557,
+     "M2 joueurs dans ses 30 m": 1.255,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.7683333333333333,
+     "M5 joueurs à plus de 40 m": 7.6466666666666665,
+     "M6 gardien hors de sa surface": 0.06833333333333333
+    }
+   ]
+  },
+  {
+   "indice": 2,
+   "domicile": "FC Lorient",
+   "extérieur": "FC Toulouse",
+   "score à la fenêtre": [
+    0,
+    3
+   ],
+   "score final": [
+    0,
+    3
+   ],
+   "début de la fenêtre (minute moteur)": 88.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.5031309556221073,
+     "M2 joueurs dans ses 30 m": 1.0291666666666666,
+     "M3 fautes par 10 min": 1.6668981803028176,
+     "M4 temps de jeu effectif": 0.8222222222222222,
+     "M5 joueurs à plus de 40 m": 7.573611111111111,
+     "M6 gardien hors de sa surface": 0.12777777777777777
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.49686904437789275,
+     "M2 joueurs dans ses 30 m": 1.1055555555555556,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8222222222222222,
+     "M5 joueurs à plus de 40 m": 7.211111111111111,
+     "M6 gardien hors de sa surface": 0.016666666666666666
+    }
+   ]
+  },
+  {
+   "indice": 3,
+   "domicile": "LOSC Lille",
+   "extérieur": "Le Havre AC",
+   "score à la fenêtre": [
+    4,
+    0
+   ],
+   "score final": [
+    4,
+    0
+   ],
+   "début de la fenêtre (minute moteur)": 89.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.4912126537785589,
+     "M2 joueurs dans ses 30 m": 1.128698224852071,
+     "M3 fautes par 10 min": 1.7769880053309626,
+     "M4 temps de jeu effectif": 0.8045602605863192,
+     "M5 joueurs à plus de 40 m": 6.946745562130178,
+     "M6 gardien hors de sa surface": 0.11982248520710059
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.5087873462214412,
+     "M2 joueurs dans ses 30 m": 0.9408284023668639,
+     "M3 fautes par 10 min": 3.553976010661925,
+     "M4 temps de jeu effectif": 0.8045602605863192,
+     "M5 joueurs à plus de 40 m": 7.363905325443787,
+     "M6 gardien hors de sa surface": 0.0029585798816568047
+    }
+   ]
+  },
+  {
+   "indice": 4,
+   "domicile": "Le Mans FC",
+   "extérieur": "OGC Nice",
+   "score à la fenêtre": [
+    1,
+    5
+   ],
+   "score final": [
+    1,
+    5
+   ],
+   "début de la fenêtre (minute moteur)": 92.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.38323353293413176,
+     "M2 joueurs dans ses 30 m": 1.9483333333333333,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8666666666666667,
+     "M5 joueurs à plus de 40 m": 6.088333333333333,
+     "M6 gardien hors de sa surface": 0.075
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.6167664670658682,
+     "M2 joueurs dans ses 30 m": 0.5416666666666666,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8666666666666667,
+     "M5 joueurs à plus de 40 m": 8.475,
+     "M6 gardien hors de sa surface": 0.13666666666666666
+    }
+   ]
+  },
+  {
+   "indice": 5,
+   "domicile": "Olympique Lyon",
+   "extérieur": "Olympique Marseille",
+   "score à la fenêtre": [
+    1,
+    0
+   ],
+   "score final": [
+    1,
+    0
+   ],
+   "début de la fenêtre (minute moteur)": 88.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.44052339413164154,
+     "M2 joueurs dans ses 30 m": 0.40925925925925927,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8333333333333334,
+     "M5 joueurs à plus de 40 m": 8.325925925925926,
+     "M6 gardien hors de sa surface": 0.003703703703703704
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.5594766058683585,
+     "M2 joueurs dans ses 30 m": 1.9037037037037037,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8333333333333334,
+     "M5 joueurs à plus de 40 m": 6.298148148148148,
+     "M6 gardien hors de sa surface": 0.07037037037037037
+    }
+   ]
+  },
+  {
+   "indice": 6,
+   "domicile": "Paris FC",
+   "extérieur": "Paris Saint-Germain",
+   "score à la fenêtre": [
+    1,
+    4
+   ],
+   "score final": [
+    2,
+    4
+   ],
+   "début de la fenêtre (minute moteur)": 88.41,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.38285714285714284,
+     "M2 joueurs dans ses 30 m": 2.2583333333333333,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8392857142857143,
+     "M5 joueurs à plus de 40 m": 5.438095238095238,
+     "M6 gardien hors de sa surface": 0.0761904761904762
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.6171428571428571,
+     "M2 joueurs dans ses 30 m": 0.46785714285714286,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8392857142857143,
+     "M5 joueurs à plus de 40 m": 8.48452380952381,
+     "M6 gardien hors de sa surface": 0.18095238095238095
+    }
+   ]
+  },
+  {
+   "indice": 7,
+   "domicile": "RC Lens",
+   "extérieur": "RC Strasbourg Alsace",
+   "score à la fenêtre": [
+    4,
+    0
+   ],
+   "score final": [
+    6,
+    0
+   ],
+   "début de la fenêtre (minute moteur)": 88.9483,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.6177730192719486,
+     "M2 joueurs dans ses 30 m": 1.4448717948717948,
+     "M3 fautes par 10 min": 1.5386588024105636,
+     "M4 temps de jeu effectif": 0.767948717948718,
+     "M5 joueurs à plus de 40 m": 7.105128205128205,
+     "M6 gardien hors de sa surface": 0.001282051282051282
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.3822269807280514,
+     "M2 joueurs dans ses 30 m": 1.6615384615384616,
+     "M3 fautes par 10 min": 1.5386588024105636,
+     "M4 temps de jeu effectif": 0.767948717948718,
+     "M5 joueurs à plus de 40 m": 6.212820512820513,
+     "M6 gardien hors de sa surface": 0.09871794871794871
+    }
+   ]
+  },
+  {
+   "indice": 8,
+   "domicile": "Stade Brestois 29",
+   "extérieur": "Stade Rennais FC",
+   "score à la fenêtre": [
+    1,
+    3
+   ],
+   "score final": [
+    1,
+    4
+   ],
+   "début de la fenêtre (minute moteur)": 89.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.4506258692628651,
+     "M2 joueurs dans ses 30 m": 1.8263888888888888,
+     "M3 fautes par 10 min": 1.6668981803028176,
+     "M4 temps de jeu effectif": 0.8,
+     "M5 joueurs à plus de 40 m": 6.048611111111111,
+     "M6 gardien hors de sa surface": 0.09861111111111111
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.5493741307371349,
+     "M2 joueurs dans ses 30 m": 0.8180555555555555,
+     "M3 fautes par 10 min": 0.8334490901514088,
+     "M4 temps de jeu effectif": 0.8,
+     "M5 joueurs à plus de 40 m": 7.498611111111111,
+     "M6 gardien hors de sa surface": 0.004166666666666667
+    }
+   ]
+  },
+  {
+   "indice": 9,
+   "domicile": "AJ Auxerre",
+   "extérieur": "AS Monaco",
+   "score à la fenêtre": [
+    1,
+    4
+   ],
+   "score final": [
+    1,
+    5
+   ],
+   "début de la fenêtre (minute moteur)": 88.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.5550634780041335,
+     "M2 joueurs dans ses 30 m": 1.2102564102564102,
+     "M3 fautes par 10 min": 0.7693294012052818,
+     "M4 temps de jeu effectif": 0.7038461538461539,
+     "M5 joueurs à plus de 40 m": 7.308974358974359,
+     "M6 gardien hors de sa surface": 0.12179487179487179
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.44493652199586653,
+     "M2 joueurs dans ses 30 m": 1.5833333333333333,
+     "M3 fautes par 10 min": 0.7693294012052818,
+     "M4 temps de jeu effectif": 0.7038461538461539,
+     "M5 joueurs à plus de 40 m": 6.443589743589744,
+     "M6 gardien hors de sa surface": 0.05512820512820513
+    }
+   ]
+  },
+  {
+   "indice": 10,
+   "domicile": "Angers SCO",
+   "extérieur": "ESTAC Troyes",
+   "score à la fenêtre": [
+    2,
+    0
+   ],
+   "score final": [
+    4,
+    1
+   ],
+   "début de la fenêtre (minute moteur)": 89.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.5104166666666666,
+     "M2 joueurs dans ses 30 m": 2.276666666666667,
+     "M3 fautes par 10 min": 1.0001666944490732,
+     "M4 temps de jeu effectif": 0.72,
+     "M5 joueurs à plus de 40 m": 5.291666666666667,
+     "M6 gardien hors de sa surface": 0.07833333333333334
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.4895833333333333,
+     "M2 joueurs dans ses 30 m": 1.31,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.72,
+     "M5 joueurs à plus de 40 m": 6.868333333333333,
+     "M6 gardien hors de sa surface": 0.08333333333333333
+    }
+   ]
+  },
+  {
+   "indice": 11,
+   "domicile": "FC Lorient",
+   "extérieur": "FC Toulouse",
+   "score à la fenêtre": [
+    1,
+    4
+   ],
+   "score final": [
+    1,
+    4
+   ],
+   "début de la fenêtre (minute moteur)": 91.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.540270429159318,
+     "M2 joueurs dans ses 30 m": 0.5291666666666667,
+     "M3 fautes par 10 min": 0.8334490901514088,
+     "M4 temps de jeu effectif": 0.7402777777777778,
+     "M5 joueurs à plus de 40 m": 7.940277777777778,
+     "M6 gardien hors de sa surface": 0.14722222222222223
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.45972957084068194,
+     "M2 joueurs dans ses 30 m": 1.3444444444444446,
+     "M3 fautes par 10 min": 4.1672454507570444,
+     "M4 temps de jeu effectif": 0.7402777777777778,
+     "M5 joueurs à plus de 40 m": 6.558333333333334,
+     "M6 gardien hors de sa surface": 0.006944444444444444
+    }
+   ]
+  },
+  {
+   "indice": 12,
+   "domicile": "LOSC Lille",
+   "extérieur": "Le Havre AC",
+   "score à la fenêtre": [
+    6,
+    1
+   ],
+   "score final": [
+    6,
+    1
+   ],
+   "début de la fenêtre (minute moteur)": 92.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.5849565477974228,
+     "M2 joueurs dans ses 30 m": 1.7666666666666666,
+     "M3 fautes par 10 min": 3.333796360605635,
+     "M4 temps de jeu effectif": 0.7602777777777778,
+     "M5 joueurs à plus de 40 m": 6.638888888888889,
+     "M6 gardien hors de sa surface": 0.12222222222222222
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.41504345220257716,
+     "M2 joueurs dans ses 30 m": 1.6347222222222222,
+     "M3 fautes par 10 min": 0.8334490901514088,
+     "M4 temps de jeu effectif": 0.7602777777777778,
+     "M5 joueurs à plus de 40 m": 7.154166666666667,
+     "M6 gardien hors de sa surface": 0.002777777777777778
+    }
+   ]
+  },
+  {
+   "indice": 13,
+   "domicile": "Le Mans FC",
+   "extérieur": "OGC Nice",
+   "score à la fenêtre": [
+    0,
+    6
+   ],
+   "score final": [
+    0,
+    7
+   ],
+   "début de la fenêtre (minute moteur)": 88.55,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.4880466472303207,
+     "M2 joueurs dans ses 30 m": 1.7854588796185935,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.7219907131801405,
+     "M5 joueurs à plus de 40 m": 6.517282479141835,
+     "M6 gardien hors de sa surface": 0.057210965435041714
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.5119533527696793,
+     "M2 joueurs dans ses 30 m": 1.5840286054827175,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.7219907131801405,
+     "M5 joueurs à plus de 40 m": 7.163289630512515,
+     "M6 gardien hors de sa surface": 0.07151370679380215
+    }
+   ]
+  },
+  {
+   "indice": 14,
+   "domicile": "Olympique Lyon",
+   "extérieur": "Olympique Marseille",
+   "score à la fenêtre": [
+    4,
+    1
+   ],
+   "score final": [
+    4,
+    1
+   ],
+   "début de la fenêtre (minute moteur)": 92.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.5220685111989459,
+     "M2 joueurs dans ses 30 m": 0.8481481481481481,
+     "M3 fautes par 10 min": 1.1113169105389868,
+     "M4 temps de jeu effectif": 0.9388888888888889,
+     "M5 joueurs à plus de 40 m": 7.824074074074074,
+     "M6 gardien hors de sa surface": 0.014814814814814815
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.477931488801054,
+     "M2 joueurs dans ses 30 m": 1.5148148148148148,
+     "M3 fautes par 10 min": 1.1113169105389868,
+     "M4 temps de jeu effectif": 0.9388888888888889,
+     "M5 joueurs à plus de 40 m": 6.318518518518519,
+     "M6 gardien hors de sa surface": 0.06851851851851852
+    }
+   ]
+  },
+  {
+   "indice": 15,
+   "domicile": "Paris FC",
+   "extérieur": "Paris Saint-Germain",
+   "score à la fenêtre": [
+    1,
+    9
+   ],
+   "score final": [
+    2,
+    9
+   ],
+   "début de la fenêtre (minute moteur)": 91.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.5797911100315764,
+     "M2 joueurs dans ses 30 m": 1.4022222222222223,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.7544444444444445,
+     "M5 joueurs à plus de 40 m": 6.9511111111111115,
+     "M6 gardien hors de sa surface": 0.07222222222222222
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.4202088899684236,
+     "M2 joueurs dans ses 30 m": 1.4,
+     "M3 fautes par 10 min": 3.3337037448605367,
+     "M4 temps de jeu effectif": 0.7544444444444445,
+     "M5 joueurs à plus de 40 m": 7.1322222222222225,
+     "M6 gardien hors de sa surface": 0.13
+    }
+   ]
+  },
+  {
+   "indice": 16,
+   "domicile": "RC Lens",
+   "extérieur": "RC Strasbourg Alsace",
+   "score à la fenêtre": [
+    2,
+    3
+   ],
+   "score final": [
+    3,
+    3
+   ],
+   "début de la fenêtre (minute moteur)": 91.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.474061433447099,
+     "M2 joueurs dans ses 30 m": 0.8954545454545455,
+     "M3 fautes par 10 min": 2.7276860130322738,
+     "M4 temps de jeu effectif": 0.6984848484848485,
+     "M5 joueurs à plus de 40 m": 7.121212121212121,
+     "M6 gardien hors de sa surface": 0.004545454545454545
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.525938566552901,
+     "M2 joueurs dans ses 30 m": 1.1727272727272726,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.6984848484848485,
+     "M5 joueurs à plus de 40 m": 7.118181818181818,
+     "M6 gardien hors de sa surface": 0.11818181818181818
+    }
+   ]
+  },
+  {
+   "indice": 17,
+   "domicile": "Stade Brestois 29",
+   "extérieur": "Stade Rennais FC",
+   "score à la fenêtre": [
+    1,
+    3
+   ],
+   "score final": [
+    2,
+    3
+   ],
+   "début de la fenêtre (minute moteur)": 88.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.5532365396249244,
+     "M2 joueurs dans ses 30 m": 1.0791666666666666,
+     "M3 fautes par 10 min": 1.6668981803028176,
+     "M4 temps de jeu effectif": 0.7583333333333333,
+     "M5 joueurs à plus de 40 m": 7.0375,
+     "M6 gardien hors de sa surface": 0.08333333333333333
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.44676346037507564,
+     "M2 joueurs dans ses 30 m": 1.0541666666666667,
+     "M3 fautes par 10 min": 0.8334490901514088,
+     "M4 temps de jeu effectif": 0.7583333333333333,
+     "M5 joueurs à plus de 40 m": 7.180555555555555,
+     "M6 gardien hors de sa surface": 0.005555555555555556
+    }
+   ]
+  },
+  {
+   "indice": 18,
+   "domicile": "AJ Auxerre",
+   "extérieur": "AS Monaco",
+   "score à la fenêtre": [
+    0,
+    2
+   ],
+   "score final": [
+    0,
+    2
+   ],
+   "début de la fenêtre (minute moteur)": 86.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.5450606585788561,
+     "M2 joueurs dans ses 30 m": 0.7236111111111111,
+     "M3 fautes par 10 min": 0.8334490901514088,
+     "M4 temps de jeu effectif": 0.7930555555555555,
+     "M5 joueurs à plus de 40 m": 7.651388888888889,
+     "M6 gardien hors de sa surface": 0.1375
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.45493934142114384,
+     "M2 joueurs dans ses 30 m": 1.0069444444444444,
+     "M3 fautes par 10 min": 2.5003472704542267,
+     "M4 temps de jeu effectif": 0.7930555555555555,
+     "M5 joueurs à plus de 40 m": 7.019444444444445,
+     "M6 gardien hors de sa surface": 0.09861111111111111
+    }
+   ]
+  },
+  {
+   "indice": 19,
+   "domicile": "Angers SCO",
+   "extérieur": "ESTAC Troyes",
+   "score à la fenêtre": [
+    2,
+    4
+   ],
+   "score final": [
+    3,
+    4
+   ],
+   "début de la fenêtre (minute moteur)": 87.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mené",
+     "M1 possession": 0.48858329008822005,
+     "M2 joueurs dans ses 30 m": 2.6077777777777778,
+     "M3 fautes par 10 min": 2.000222246916322,
+     "M4 temps de jeu effectif": 0.72,
+     "M5 joueurs à plus de 40 m": 5.135555555555555,
+     "M6 gardien hors de sa surface": 0.07666666666666666
+    },
+    {
+     "côté": "away",
+     "groupe": "mène",
+     "M1 possession": 0.51141670991178,
+     "M2 joueurs dans ses 30 m": 0.7966666666666666,
+     "M3 fautes par 10 min": 0.6667407489721073,
+     "M4 temps de jeu effectif": 0.72,
+     "M5 joueurs à plus de 40 m": 7.924444444444444,
+     "M6 gardien hors de sa surface": 0.09222222222222222
+    }
+   ]
+  },
+  {
+   "indice": 20,
+   "domicile": "FC Lorient",
+   "extérieur": "FC Toulouse",
+   "score à la fenêtre": [
+    3,
+    1
+   ],
+   "score final": [
+    3,
+    1
+   ],
+   "début de la fenêtre (minute moteur)": 90.0,
+   "équipes": [
+    {
+     "côté": "home",
+     "groupe": "mène",
+     "M1 possession": 0.4764414135151891,
+     "M2 joueurs dans ses 30 m": 1.606060606060606,
+     "M3 fautes par 10 min": 1.8184573420215158,
+     "M4 temps de jeu effectif": 0.8166666666666667,
+     "M5 joueurs à plus de 40 m": 6.509090909090909,
+     "M6 gardien hors de sa surface": 0.14242424242424243
+    },
+    {
+     "côté": "away",
+     "groupe": "mené",
+     "M1 possession": 0.5235585864848109,
+     "M2 joueurs dans ses 30 m": 0.753030303030303,
+     "M3 fautes par 10 min": 0.0,
+     "M4 temps de jeu effectif": 0.8166666666666667,
+     "M5 joueurs à plus de 40 m": 7.83030303030303,
+     "M6 gardien hors de sa surface": 0.010606060606060607
+    }
+   ]
+  }
+ ],
+ "S1": {
+  "groupe": "mène",
+  "référence": "égalité",
+  "équipes": 20,
+  "équipes de référence": 0,
+  "lisible": false,
+  "mesures": {}
+ },
+ "S2": {
+  "groupe": "mené",
+  "référence": "égalité",
+  "équipes": 20,
+  "équipes de référence": 0,
+  "lisible": false,
+  "mesures": {}
+ },
+ "empreinte": "bd38558ecad3c327087da4402c396e5210a5444c299e92a2762840f8781a0243"
+}
