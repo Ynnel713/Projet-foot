@@ -15,6 +15,7 @@ Usage (racine du dépôt) :
   porte 0 (ticket v2-realisme/L141) : mêmes rôles, plus banc-l140b=... banc-l140c=...
   porte 1 (ticket v2-realisme/L142) : banc, trace, suivi, bloc (réf. et cand.), ligne-ref=... ligne-cand=...
       banc-l53b=... banc-l117=... banc-l133=...
+  batterie de non-dégradation (DEC-155, ticket v2-realisme/L173) : batterie banc-ref=REF.json banc-cand=CAND.json
 """
 
 from __future__ import annotations
@@ -185,6 +186,112 @@ def _porte_1() -> tuple[Ligne, ...]:
 PORTE_1 = _porte_1()
 PORTES = {"A": PORTE_A, "0": PORTE_0, "1": PORTE_1}
 
+# Batterie de non-dégradation (DEC-155, 19/12/2026, ticket v2-realisme/L173 ; contrat : docs/agents/portes.md, section
+# « Batterie de non-dégradation et gardes des dettes ») : 12 clés du banc figées, rapportées dans toute série d'un lot
+# systémique contre la référence du moteur d'aujourd'hui ; bande = max(5 %, 1,96·SE de la différence appariée par
+# graine, en part de la référence) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines
+# 100 à 199, puis le propriétaire), jamais un verdict ; témoins (10 à 12) : baisse rapportée sans alerte
+Z_95 = 1.96
+BATTERIE: tuple[Ligne, ...] = tuple(Ligne(nom, "banc-ref", "banc-cand", cle, sens) for nom, cle, sens in (
+    ("1. Compacité autour du ballon (m)", "compacité autour du ballon (m)", DEUX),
+    ("2. Distance défense-milieu sans ballon (m)", "distance défense-milieu sans ballon (m)", DEUX),
+    ("3. Hauteur du bloc sans ballon (m)", "hauteur du bloc sans ballon (m)", DEUX),
+    ("4. Pressings suivis d'une récupération en 5 s (part)", "pressings suivis d'une récupération en 5 s (part)",
+     BAISSE),
+    ("5. Couverture du presseur (part)", "couverture du presseur (part)", BAISSE),
+    ("6. Défense préventive, possession installée (part)",
+     "défense préventive, possession installée : un de plus que les attaquants restés haut (part)", BAISSE),
+    ("7. Tirs de l'adversaire dans les 15 s d'une perte, par match",
+     "tirs de l'adversaire dans les 15 s d'une perte, par match", HAUSSE),
+    ("8. Hors-jeu par match", "hors-jeu par match", DEUX),
+    ("9. Distance au-dessus de 19,8 km/h (part)", "distance au-dessus de 19,8 km/h (part)", DEUX),
+    ("10. Buts par match (témoin)", "buts par match", HAUSSE),
+    ("11. Tirs par équipe (témoin)", "tirs par équipe", HAUSSE),
+    ("12. Gardien : face-à-face par match (témoin)", "gardien : face-à-face par match", HAUSSE),
+))
+TEMOINS = ("10.", "11.", "12.")
+
+
+def same_matches(ref: dict, cand: dict) -> None:
+    """Séries non appariées refusées : mêmes graines des deux côtés (la machine se vérifie au registre)."""
+    if sorted(ref["matchs"]) != sorted(cand["matchs"]):
+        raise ValueError("séries non appariées : graines différentes")
+
+
+def guard_band(ref_mean: float, s: dict, floor: float = BAND) -> float:
+    """Bande de garde en part de la référence : max(5 %, 1,96·SE de la différence appariée) (DEC-155)."""
+    se = s["écart-type"] / s["n"] ** 0.5
+    return max(floor, Z_95 * se / abs(ref_mean)) if ref_mean else float("inf")
+
+
+def out_of_band(sens: str, ref_mean: float, diff: float, band: float) -> bool:
+    """Hors de la bande dans le sens `sens` (HAUSSE, BAISSE ou DEUX)."""
+    if not ref_mean:
+        return False
+    rel = diff / abs(ref_mean)
+    return {HAUSSE: rel > band, BAISSE: rel < -band, DEUX: abs(rel) > band}[sens]
+
+
+def battery(ref: dict, cand: dict) -> list[dict]:
+    same_matches(ref, cand)
+    rows = []
+    for ligne in BATTERIE:
+        ref_v, cand_v, s = paired(values(ref, ligne.extract), values(cand, ligne.extract))
+        band = guard_band(ref_v, s)
+        temoin = ligne.nom.startswith(TEMOINS)
+        verdict = "vert"
+        if out_of_band(ligne.sens, ref_v, s["moyenne"], band):
+            verdict = "alerte"
+        elif temoin and out_of_band(BAISSE, ref_v, s["moyenne"], band):
+            verdict = "baisse rapportée"
+        rows.append({"ligne": ligne, "référence": ref_v, "candidat": cand_v, "écart": s["moyenne"], "bande": band,
+                     "n": s["n"], "verdict": verdict})
+    return rows
+
+
+def render_battery(rows: list[dict]) -> str:
+    out = ["Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; "
+           "une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).", ""]
+    for r in rows:
+        rel = r["écart"] / r["référence"] if r["référence"] else float("nan")
+        out.append(f"{r['ligne'].nom}\n  référence {r['référence']:.4g} ; candidat {r['candidat']:.4g} ; écart "
+                   f"{r['écart']:+.4g} ({rel:+.1%}) ; bande ± {r['bande']:.1%} ; n = {r['n']} ; "
+                   f"alerte si {r['ligne'].sens} ; {r['verdict']}")
+    out += ["", f"Alertes : {sum(r['verdict'] == 'alerte' for r in rows)}"]
+    return "\n".join(out)
+
+
+# Gardes exécutables des dettes acceptées (DEC-155) : registre versionné `docs/agents/gardes-dettes.json`, lu par
+# `tests/test_gardes_dettes.py` dans la suite par défaut ; série périmée (empreinte de `v2engine/` changée) = échec
+REGISTRE_GARDES = "docs/agents/gardes-dettes.json"
+
+
+def engine_fingerprint(root: str = ".") -> str:
+    """sha256 des fichiers `.py` de `v2engine/` (chemin et contenu, fins de ligne ramenées à LF : Windows et Linux)."""
+    import hashlib
+    from pathlib import Path
+    h = hashlib.sha256()
+    base = Path(root) / "v2engine"
+    for path in sorted(base.rglob("*.py")):
+        h.update(path.relative_to(base).as_posix().encode("utf-8") + b"\0")
+        h.update(path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    return h.hexdigest()
+
+
+def debt_guards(registre: dict, docs: dict[str, dict]) -> list[dict]:
+    """Une ligne par dette : série courante contre sa référence, bande de garde dans les deux sens."""
+    cand = docs[registre["série courante"]["fichier"]]
+    rows = []
+    for d in registre["dettes"]:
+        ref = docs[d["référence"]]
+        same_matches(ref, cand)
+        ref_v, cand_v, s = paired(values(ref, d["clé"]), values(cand, d["clé"]))
+        band = guard_band(ref_v, s)
+        rows.append({"dette": d["dette"], "clé": d["clé"], "référence": ref_v, "candidat": cand_v,
+                     "écart": s["moyenne"], "bande": band, "n": s["n"],
+                     "hors bande": out_of_band(DEUX, ref_v, s["moyenne"], band)})
+    return rows
+
 
 def _load(path: str) -> dict:
     with open(path, encoding="utf-8") as f:
@@ -271,6 +378,12 @@ def render(rows: list[dict]) -> str:
 def main(argv: list[str]) -> None:
     porte, *pairs = argv
     paths = dict(p.split("=", 1) for p in pairs)
+    if porte == "batterie":
+        missing = {"banc-ref", "banc-cand"} - set(paths)
+        if missing:
+            raise SystemExit(f"relevés manquants : {', '.join(sorted(missing))}")
+        print(render_battery(battery(_load(paths["banc-ref"]), _load(paths["banc-cand"]))))
+        return
     lignes = PORTES[porte]
     needed = {r for ligne in lignes for r in (ligne.ref, ligne.cand)}
     missing = needed - set(paths)

@@ -1,0 +1,53 @@
+comparaison appariée par graine : 100 matchs
+K1 attitré présent (échantillons couverts), moitié adverse, pressing
+  avant 0.003152 ; après 0.8598 ; écart +0.8566 [+0.8524 ; +0.8609] (+27173.1%, bande ± 134.2%) ; n = 100
+K1 attitré présent (échantillons couverts), moitié propre, pressing
+  avant 0.8376 ; après 0.8526 ; écart +0.01495 [+0.01037 ; +0.01953] (+1.8%, bande ± 5.0%) ; n = 100
+K1 couverture, moitié adverse, pressing
+  avant 0.4098 ; après 0.6271 ; écart +0.2172 [+0.21 ; +0.2245] (+53.0%, bande ± 5.0%) ; n = 100
+K1 couverture, moitié propre, pressing
+  avant 0.7309 ; après 0.7618 ; écart +0.03093 [+0.02591 ; +0.03596] (+4.2%, bande ± 5.0%) ; n = 100
+K1 minutes de pressing, moitié adverse
+  avant 16.77 ; après 17.38 ; écart +0.6088 [+0.3432 ; +0.8745] (+3.6%, bande ± 5.0%) ; n = 100
+K1 minutes de pressing, moitié propre
+  avant 20.28 ; après 19.79 ; écart -0.4907 [-0.7771 ; -0.2043] (-2.4%, bande ± 5.0%) ; n = 100
+K1 échantillons pressés, moitié adverse, pressing
+  avant 667 ; après 690 ; écart +23.07 [+11.1 ; +35.04] (+3.5%, bande ± 5.0%) ; n = 100
+K1 échantillons pressés, moitié propre, pressing
+  avant 927.2 ; après 907.8 ; écart -19.37 [-32.96 ; -5.776] (-2.1%, bande ± 5.0%) ; n = 100
+K5 changements de couvreur par minute de pressing, moitié adverse
+  avant 0 ; après 4.202 ; écart +4.202 [+4.097 ; +4.308] ; n = 100
+K5 changements de couvreur par minute de pressing, moitié propre
+  avant 5.267 ; après 5.083 ; écart -0.1847 [-0.3265 ; -0.04275] (-3.5%, bande ± 5.0%) ; n = 100
+K6 PPDA (deux équipes)
+  avant 5.929 ; après 6.042 ; écart +0.113 [-0.05884 ; +0.2848] (+1.9%, bande ± 5.0%) ; n = 100
+K6 receveurs proches marqués, moitié adverse, pressing
+  avant 0.7622 ; après 0.6958 ; écart -0.06647 [-0.07146 ; -0.06148] (-8.7%, bande ± 5.0%) ; n = 100
+K6 receveurs proches marqués, moitié propre, pressing
+  avant 0.9061 ; après 0.8901 ; écart -0.01602 [-0.01992 ; -0.01212] (-1.8%, bande ± 5.0%) ; n = 100
+K6 récupérations dans le tiers adverse
+  avant 10.19 ; après 10.59 ; écart +0.4 [-0.3855 ; +1.185] (+3.9%, bande ± 7.7%) ; n = 100
+K7 part des couvreurs : attitré, moitié adverse, pressing
+  avant 0.002662 ; après 0.6284 ; écart +0.6258 [+0.6209 ; +0.6307] (+23506.9%, bande ± 183.8%) ; n = 100
+K7 part des couvreurs : attitré, moitié propre, pressing
+  avant 0.5894 ; après 0.5874 ; écart -0.00191 [-0.005865 ; +0.002045] (-0.3%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : bloc, moitié adverse, pressing
+  avant 0.1441 ; après 0.04459 ; écart -0.09953 [-0.1047 ; -0.09432] (-69.1%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : bloc, moitié propre, pressing
+  avant 0.08589 ; après 0.0847 ; écart -0.001186 [-0.004536 ; +0.002164] (-1.4%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : indiscipliné, moitié adverse, pressing
+  avant 0.05697 ; après 0.02112 ; écart -0.03585 [-0.04054 ; -0.03116] (-62.9%, bande ± 8.2%) ; n = 100
+K7 part des couvreurs : indiscipliné, moitié propre, pressing
+  avant 0.03072 ; après 0.03218 ; écart +0.001458 [-0.0004738 ; +0.00339] (+4.7%, bande ± 6.3%) ; n = 100
+K7 part des couvreurs : presseur désigné, moitié adverse, pressing
+  avant 0.179 ; après 0.1069 ; écart -0.07204 [-0.07669 ; -0.06739] (-40.3%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : presseur désigné, moitié propre, pressing
+  avant 0.1104 ; après 0.1083 ; écart -0.002128 [-0.005085 ; +0.0008298] (-1.9%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : suiveur, receveur atteignable, moitié adverse, pressing
+  avant 0.3465 ; après 0.1131 ; écart -0.2334 [-0.2408 ; -0.2259] (-67.3%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : suiveur, receveur atteignable, moitié propre, pressing
+  avant 0.09852 ; après 0.1025 ; écart +0.004018 [+0.001121 ; +0.006914] (+4.1%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : suiveur, receveur hors d'atteinte, moitié adverse, pressing
+  avant 0.2708 ; après 0.08575 ; écart -0.185 [-0.192 ; -0.178] (-68.3%, bande ± 5.0%) ; n = 100
+K7 part des couvreurs : suiveur, receveur hors d'atteinte, moitié propre, pressing
+  avant 0.06378 ; après 0.06495 ; écart +0.001168 [-0.001146 ; +0.003482] (+1.8%, bande ± 5.0%) ; n = 100

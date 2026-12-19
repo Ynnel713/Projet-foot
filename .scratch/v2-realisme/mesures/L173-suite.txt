@@ -1,0 +1,6 @@
+﻿E         Use -v to get more diff)
+
+tests\test_analyse_estimations.py:108: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_analyse_estimations.py::test_registre_reel_lu_sans_rejet_et_sortie_deterministe
+1 failed, 4535 passed, 5 skipped in 347.79s (0:05:47)

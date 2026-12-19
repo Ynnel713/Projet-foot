@@ -444,6 +444,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 15/12/2026, `L151` : la proposition de niveau 2 de Fred, en trois volets, a d'abord été soumise en une seule question (« Valider (Recommandé) ») ; écart de forme relevé par le propriétaire (chaque décision de niveau 2 se soumet séparément), régularisé sur sa réponse du 15/12/2026 (« Oui, trace les trois et poursuis le L151 ») : trois décisions tracées séparément, DEC-048, DEC-049 et DEC-050 ; compte : **3 sur 3** ; réévaluation de la restriction due dans le `L151` (question au propriétaire au rapport de fin de ticket).
   - 15/12/2026, réévaluation à la fin du `L151` (DEC-048, DEC-049, DEC-050, validées ; justes sur le fond, mais les remarques du propriétaire ont ajouté le critère de la course au ballon lâché) : restriction maintenue, choix du propriétaire : « Oui, garde la soumission préalable pour 3 décisions » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
   - 17/12/2026, `L96` : première décision de niveau 2 soumise depuis le 15/12/2026 : DEC-071, validée (« Oui, comme Fred (Recommandé) ») ; compte : 1 sur 3.
+  - 19/12/2026, `L173` : DEC-156 soumise avant application, validée (« Valider (Recommandé) ») ; compte depuis le 15/12/2026 : 2 sur 3 (DEC-071, DEC-156).
 
 ### DEC-021 — Durée de bascule du placement de construction (C1)
 
@@ -2441,3 +2442,53 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critères d'arrêt** : à la porte 2, DC au-dessus de 19,8 km/h hors + 5 % contre le candidat de la porte 1, ou retournements de la dernière ligne hors + 5 % : diagnostic des sorties du central avant la phase 3
 - **Niveau** : 3 (Fred) ; décisions du propriétaire
 - **Statut** : validée par le propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; « B : rôle pendant le pressing (Recommandé) » ; « (b) chaîne complète (Recommandé) » ; « Valider tout (Recommandé) »
+
+### DEC-155 — Corrections de méthode après la porte 1 : base d'abord, batterie de non-dégradation, bande contre le bruit, gardes exécutables des dettes (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 (intégration, pas de ticket nouveau) ; suite du `L142`
+- **Question** : comment appliquer la décision du propriétaire du 19/12/2026 : « L142 suite — trois corrections de méthode, sans nouvelle refonte, intégrées à L173 (critères de verdict inchangés) et à la note de méthode : 1. Batterie de non-dégradation fixe : 12 indicateurs écrits avant la série, bande = max(±5 %, ±1,96·SE) ; rapportée dans toute série d'un lot systémique ; référence = moteur d'aujourd'hui. ~2 h, une fois. 2. Les trois rouges de L163 (sprints centraux, demi-tours de la ligne, ballons libres) rapportés dans la série de L173 contre la référence d'aujourd'hui, avant L175. ~0. 3. Garde exécutable par dette acceptée dans la suite de tests (échec si l'écart dépasse la bande). ~30 min par dette, 3 dettes. 4. Règle de méthode : tout ticket qui change un comportement mesure d'abord la base sur laquelle il agit ; la bande de garde se définit contre le bruit (SE), pas en ±5 % fixe. Pas de nouveau ticket. Mettre à jour la note de méthode et le contrat de L173 avant le code. »
+- **Contexte** : clés du banc lues dans `L142-cand-banc-100.json` ; `scripts/porte.py` calcule déjà la SE appariée ; prémisse signalée : les rouges propres du `L163` étaient ballons libres, DC et demi-tours du gardien en sortie (0,22 → 0,58 par match) ; les retournements de la dernière ligne étaient verts à la porte 1 (− 4,5 %), mais dans le critère d'arrêt de DEC-154
+- **Décision** : 12 clés du banc figées dans `docs/agents/portes.md` (compacité, défense-milieu, hauteur du bloc sans ballon, récupération en 5 s, couverture du presseur, défense préventive en possession installée, tirs adverses dans les 15 s d'une perte, hors-jeu, part au-dessus de 19,8 km/h, buts, tirs par équipe, face-à-face du gardien) ; SE de la différence appariée par graine, en part de la référence ; séries non appariées refusées ; sortie de bande traitée comme une alerte (rejeu sur les graines 100 à 199) ; rapport dans la série de `L173` de DC, MDC, ballons libres, retournements de la ligne et demi-tours du gardien ; gardes des dettes n° 18, 22 / D-41 et 4-17 (MDC) contre `L142-cand-banc-100`, dans les deux sens, registre versionné, série périmée = échec ; règle courte dans `CLAUDE.md` (section « Méthode »), instrument dans `docs/agents/portes.md`, renvoi dans `.scratch/methode/spec.md` ; seuils des portes inchangés ; `L173` réestimé à 7 h 30, quatre étapes internes, une seule clôture
+- **Justification** : banc seul, sans série de plus ; formule décidée équivalente à l'alerte des portes sans Holm ; prémisse ambiguë couverte par un rapport plus large ; batterie fixe indépendante des dettes ; garde qui ne peut pas être sautée
+- **Alternatives** : SE de la référence seule ; Holm sur la batterie ; dettes dans la batterie ; garde en avertissement (série périmée) ou marquée `integration` ; sous-ticket d'outillage
+- **Risques** : fausses alertes sur les lignes bruitées (témoins, hors-jeu : 1,96·SE ≈ 10,7 % à la porte 1) ; une série de 100 matchs (environ 10 min) à chaque changement de `v2engine/`, même local
+- **Critères d'arrêt** : garde verte sur la référence contre elle-même, rouge sur une série modifiée (DC + 10 %) ; batterie de la référence contre elle-même : 12 écarts nuls
+- **Niveau** : 1 (Fred : clés, SE, rapport, placement, estimation) ; 3 (série périmée), tranché par le propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 (texte ci-dessus) ; réponses du même jour : « (a) Échec jusqu'à nouvelle série (Recommandé) » ; « Rapporter les deux (Recommandé) »
+
+### DEC-156 — `L173` : choix du couvreur du presseur pendant le pressing d'équipe, moitié adverse (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 (phase 2, systémique)
+- **Question** : pendant un pressing d'équipe, porteur dans la moitié adverse, parmi qui choisir le couvreur du presseur, et lit-on Teamwork ?
+- **Décision** : (1) même loi que dans la moitié propre (premier arrivé au point de couverture, Pace, Acceleration ; titulaire gardé par `_keep`, Anticipation ; placement par `bloc.placement_error`, Positioning), parmi tous les libres non réservés, attribué avant les suiveurs ; Teamwork n'est pas lu ; condition `own_half or` pressing d'équipe en cours (`trigger_until`, contre-pressing compris), `v2engine/defense.py`
+- **Justification** : une seule couche « Couvrir » sur tout le terrain ; couvrir est une tâche de position, pas l'engagement dans le pressing ; lire le tirage `follows` ferait décider deux rôles par Teamwork (effet cumulé, R1, DEC-067)
+- **Alternatives** : (2) couvreur parmi les suiveurs, rejetée (Teamwork hors de son rayon, exclusions du contre-pressing) ; (3) sans objet (un rôle par tick)
+- **Risques** : moins de receveurs fermés (suiveur retiré) ; oscillation du titulaire au contre-pressing
+- **Critères d'arrêt** : K1 (couverture de 41,0 % à au moins 57 %, hausse significative appariée, part attitré ≥ 50 %, minutes de pressing en moitié adverse dans la bande) ; K2 dans la bande ; K5 (changements de couvreur en moitié adverse ≤ taux en moitié propre) ; K6 (receveurs proches marqués et récupérations hautes dans la bande ou en baisse d'au plus la bande, PPDA qui ne baisse pas) ; K3 sans alerte ; un critère manqué : arrêt et retour au propriétaire
+- **Niveau** : 2 (Fred) ; soumise avant application (restriction transitoire, DEC-020 : 2 sur 3 depuis la réévaluation du 15/12/2026, après DEC-071)
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Valider (Recommandé) » ; appliquée, puis **retirée** avec le code du couvreur le même jour (DEC-157)
+- **Historique** :
+  - 19/12/2026, proposée par Fred (niveau 2) ; soumise au propriétaire avant application ; validée.
+  - 19/12/2026, retirée avec le couvreur (DEC-157).
+
+### DEC-157 — `L173` : couvreur du presseur en moitié adverse retiré après la série (décision du propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 ; suites : L176, L175, L174
+- **Question** : critère d'arrêt K6 franchi (receveurs proches marqués pendant le pressing en moitié adverse − 8,7 % sur les graines 0 à 99, − 9,2 % sur 100 à 199, bande 5 %) alors que K1 est tenu (couverture 41,0 → 62,7 %) : garder le couvreur et nommer la baisse en dette (`L175`), ou le retirer ? Et, avec le couvreur, quelle référence pour la garde MDC (− 8,6 % sur 0 à 99, − 3,2 % sur 100 à 199) ?
+- **Contexte** : M1 (réussite des passes vers les receveurs proches) + 1,1 % et + 0,1 %, dans la bande ; PPDA + 1,9 % et − 0,9 % ; récupérations dans le tiers adverse + 3,9 % et + 4,1 % ; batterie sans alerte sur les deux tranches ; patch du `L08d` rejoué sur le moteur avec couvreur : couverture − 0,9 %, compacité + 6,1 %, tirs par équipe − 8,6 %
+- **Décision** : couvreur retiré, moteur revenu à `236986c` ; outillage de DEC-155 gardé ; question MDC sans objet (garde verte contre `L142-cand-banc-100`) ; par les règles écrites : `L176` retiré (D-35 redevient un symptôme de D-36, D-19a revient à `PER-01`), `L175` continue sans couvreur avec le risque A3 dit avant sa série, `L174` perd `L173` et `L176` de ses dépendances, porteurs de la dette MDC : `L164`, `L175`
+- **Justification** : choix du propriétaire, contre l'avis de Fred (« garder, dette portée par `L175` »)
+- **Alternatives** : garder le couvreur et nommer la baisse des receveurs marqués en dette (Fred)
+- **Risques** : le presseur reste couvert environ 4 fois sur 10 dans le pressing haut ; D-36 sans correctif
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Retirer le couvreur » (question A) ; « Référence 725 m (Recommandé) » (question B, sans objet après le retrait)
+
+### DEC-158 — `L173` retiré : statut de D-36, diagnostic dédié `L182` (décision du propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 ; création de v2-realisme/L182
+- **Question** : après le retrait du couvreur, que devient D-36 (avec D-34, D-35, D-38 et D-12) : A ouverte et portée par `L175` (couverture en garde), B dette acceptée jusqu'après `L82`, ou C diagnostic dédié avant `L175` ?
+- **Décision** : C : `L182` (diagnostic de la couverture du presseur dans le pressing haut, mesure seule, 1 h 30, phase 2, avant `L175` ; dérogation à la règle 2 du `L136` et à DEC-108 point 1, valables pour ce seul ticket) ; hypothèse et règle de décision écrites à la création (DEC-108 point 3) : disponibles mal placés → A ; effectif saturé → B ; ambigu → palier d'entrée de `L175` ; `L175` attend `L182`
+- **Justification** : choix du propriétaire, contre l'avis de Fred (A) ; quatre essais retirés sur D-36 (`L08c`, `L170`, `L08d`, `L173`)
+- **Alternatives** : A (Fred) ; B
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « C : diagnostic dédié »

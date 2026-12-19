@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import random
+import re
+from pathlib import Path
 
 import pytest
 
@@ -156,3 +158,41 @@ def test_line_4_reads_the_defending_side_only() -> None:  # A1 de l'expert (L121
                                                        "défense|replacement|5": 50, "possession|replacement|10": 40}}
     line = next(ligne for ligne in porte.PORTES["A"] if ligne.nom.startswith("4."))
     assert line.extract(match) == 8 / 2.0  # 8 discontinuités du camp défense en 2 minutes du camp défense
+
+# Batterie de non-dégradation (DEC-155, ticket v2-realisme/L173)
+def test_guard_band_is_five_percent_when_noise_is_small() -> None:
+    s = {"n": 100, "écart-type": 1.0, "moyenne": 0.0}  # 1,96·SE = 0,196, soit 0,2 % d'une référence de 100
+    assert porte.guard_band(100.0, s) == pytest.approx(0.05)
+
+
+def test_guard_band_follows_the_noise_when_se_dominates() -> None:
+    s = {"n": 100, "écart-type": 40.0, "moyenne": 0.0}  # 1,96·SE = 7,84, soit 7,84 % de 100
+    assert porte.guard_band(100.0, s) == pytest.approx(0.0784)
+    assert not porte.out_of_band(DEUX, 100.0, 7.0, porte.guard_band(100.0, s))  # 7 % : dans la bande élargie
+    assert porte.out_of_band(DEUX, 100.0, -8.0, porte.guard_band(100.0, s))
+
+
+def test_battery_reads_paired_seeds_only_and_refuses_unpaired_series() -> None:
+    cles = [ligne.extract for ligne in porte.BATTERIE]
+    ref = _bench({k: [100.0] * 20 for k in cles})
+    cand = _bench({k: [100.0] * 20 for k in cles})
+    cand["par match"][cles[0]] = [None] * 5 + [110.0] * 15  # n incomplet : 15 graines appariées sur cette ligne
+    rows = porte.battery(ref, cand)
+    assert rows[0]["n"] == 15 and rows[0]["verdict"] == "alerte" and rows[1]["n"] == 20
+    with pytest.raises(ValueError):
+        porte.battery(ref, _bench({k: [100.0] * 20 for k in cles}, seeds=list(range(1, 21))))
+
+
+def test_battery_witnesses_alert_on_a_rise_only() -> None:
+    cles = [ligne.extract for ligne in porte.BATTERIE]
+    ref = _bench({k: [100.0] * 20 for k in cles})
+    cand = _bench({k: [90.0] * 20 for k in cles})  # tout baisse de 10 %
+    verdicts = {r["ligne"].nom.split(".")[0]: r["verdict"] for r in porte.battery(ref, cand)}
+    assert verdicts["10"] == verdicts["11"] == verdicts["12"] == "baisse rapportée"
+    assert verdicts["7"] == "vert" and verdicts["5"] == "alerte" and verdicts["1"] == "alerte"
+
+
+def test_battery_keys_are_those_of_portes_md() -> None:
+    texte = (Path(__file__).resolve().parents[1] / "docs" / "agents" / "portes.md").read_text(encoding="utf-8")
+    section = texte.split("## Batterie de non-dégradation")[1].split("**Gardes exécutables")[0]
+    assert [ligne.extract for ligne in porte.BATTERIE] == re.findall(r"^\| \d+ \| `([^`]+)`", section, re.M)

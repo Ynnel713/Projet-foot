@@ -16,7 +16,7 @@
 
 **Retrait :** si `L142` tranche D-37 « dette acceptée » ou retient l'option (c) (base désaturée sans style), ce lot est retiré (ligne retirée du tableau, D-37 statuée) ; si le propriétaire reporte le style après `L82` (DEC-133), le lot passe dans « Après la calibration ». Si `L175`, `L173` ou `L176` est retiré à `L142`, il ne l'attend plus.
 
-**Blocked by :** `L171` (livré), `L142`, `L54`, `L175`, `L173`, `L176`. **Bloque :** porte 5 (`L124`). Importance 2.
+**Blocked by :** `L171` (livré), `L142`, `L54`, `L175` (`L173` et `L176` retirés le 19/12/2026, DEC-157 ; la durée de l'épisode revient à D-19a, `PER-01`). **Bloque :** porte 5 (`L124`). Importance 2.
 
 ## Estimation
 

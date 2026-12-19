@@ -1,0 +1,28 @@
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.83 ; candidat 11.59 ; écart -0.2408 (-2.0%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.97 ; candidat 13.92 ; écart -0.04811 (-0.3%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.89 ; candidat 32.99 ; écart +0.09817 (+0.3%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.2046 ; candidat 0.2026 ; écart -0.002019 (-1.0%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+5. Couverture du presseur (part)
+  référence 0.6091 ; candidat 0.7003 ; écart +0.09128 (+15.0%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8854 ; candidat 0.8766 ; écart -0.008775 (-1.0%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 10.51 ; candidat 10.31 ; écart -0.2 (-1.9%) ; bande ± 8.1% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.54 ; candidat 4.27 ; écart -0.27 (-5.9%) ; bande ± 13.4% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.07446 ; candidat 0.07254 ; écart -0.00192 (-2.6%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 5.83 ; candidat 6.2 ; écart +0.37 (+6.3%) ; bande ± 12.4% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 18.1 ; candidat 17.59 ; écart -0.51 (-2.8%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; vert
+12. Gardien : face-à-face par match (témoin)
+  référence 21.69 ; candidat 21.27 ; écart -0.42 (-1.9%) ; bande ± 6.9% ; n = 100 ; alerte si hausse ; vert
+
+Alertes : 0

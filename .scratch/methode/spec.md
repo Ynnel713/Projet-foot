@@ -18,3 +18,4 @@ Instruments qui transforment l'œil du connaisseur en mesure : aucun code moteur
 | POOL-01 | 3 h | `docs/POOL_01_PROTOCOLE.md` | L142 | DEC-096 |
 | VIS-02 à VIS-07 | 0 h | créneaux de visionnage ; VIS-07 porte dure, deux matchs, grille signée (DEC-110) | L142, L54, L106, L144, L124, candidat de L82 | DEC-093, DEC-110 |
 | RESERVE-VIS | 25 h (non allouées) | réserve « correctifs post-VIS-xx » | GO du propriétaire | DEC-111 |
+| Batterie de non-dégradation et gardes des dettes | dans `L173` (étapes A et B) | `docs/agents/portes.md`, section « Batterie de non-dégradation et gardes des dettes » | `L142` | DEC-155 |
