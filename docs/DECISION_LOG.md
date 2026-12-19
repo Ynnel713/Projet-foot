@@ -443,6 +443,8 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 13/12/2026, réévaluation au `L132` : DEC-026 a échoué à son critère ; restriction maintenue, choix du propriétaire : « Maintenir (Recommandé) » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
   - 15/12/2026, `L151` : la proposition de niveau 2 de Fred, en trois volets, a d'abord été soumise en une seule question (« Valider (Recommandé) ») ; écart de forme relevé par le propriétaire (chaque décision de niveau 2 se soumet séparément), régularisé sur sa réponse du 15/12/2026 (« Oui, trace les trois et poursuis le L151 ») : trois décisions tracées séparément, DEC-048, DEC-049 et DEC-050 ; compte : **3 sur 3** ; réévaluation de la restriction due dans le `L151` (question au propriétaire au rapport de fin de ticket).
   - 15/12/2026, réévaluation à la fin du `L151` (DEC-048, DEC-049, DEC-050, validées ; justes sur le fond, mais les remarques du propriétaire ont ajouté le critère de la course au ballon lâché) : restriction maintenue, choix du propriétaire : « Oui, garde la soumission préalable pour 3 décisions » ; réévaluation après trois nouvelles décisions de niveau 2 soumises (compte : 0 sur 3).
+  - 17/12/2026, `L96` : première décision de niveau 2 soumise depuis le 15/12/2026 : DEC-071, validée (« Oui, comme Fred (Recommandé) ») ; compte : 1 sur 3.
+  - 19/12/2026, `L173` : DEC-156 soumise avant application, validée (« Valider (Recommandé) ») ; compte depuis le 15/12/2026 : 2 sur 3 (DEC-071, DEC-156).
 
 ### DEC-021 — Durée de bascule du placement de construction (C1)
 
@@ -1154,3 +1156,1349 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Historique** :
   - 16/12/2026, proposée par Fred (niveau 3).
   - 16/12/2026, appliquée sous la délégation du propriétaire du 15/12/2026 : « Lance le ticket 0 et les tickets logiques suivants de manière automatique sans me solliciter jusqu'à ce que je te dise stop. Je valide automatiquement toutes les recommandations de Fred et des experts. » ; le propriétaire a demandé le 16/12/2026 : « Arrête toi après ce ticket ».
+
+### DEC-061 — `L51b` : référence de la dernière ligne pendant la passe adverse (lecture de la frappe tenue pendant le vol)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L51b (phase 1, lot L51, systémique)
+- **Question** : comment la hauteur de la dernière ligne (terme de pression ± `PRESSURE_STEP_M`) et le couvreur de la profondeur cessent-ils de disparaître pendant le vol d'une passe adverse sans refaire le `L120` ?
+- **Contexte** : `bloc.py` (`Bloc.update`) : terme et couvreur n'existent qu'avec un porteur adverse ; `L51a` : sauts francs « passe » 9,28 sur 14,69 par minute (63 %), couvreur disparu pendant 27 passes en profondeur sur 27 ; `L120` : v1 (receveur relu à chaque pas) refusée par le propriétaire le 11/12/2026, v2 (receveur au point de réception) « inacceptable » (− 16 %, occasions + 6,5 %, face-à-face + 7,7 %). La piste de DEC-060 (« le receveur visé ») est corrigée par Fred : le receveur sert seulement à reconnaître une passe adverse en vol, jamais à lire la pression.
+- **Décision** : pendant une passe adverse en vol (receveur adverse défini, dernière passe adverse), terme de pression = valeur au dernier pas avec porteur adverse (0 sans valeur) ; couvreur désigné maintenu sans nouveau tirage, conditions géométriques (ligne d'au moins `DEPTH_SPACE_M`, personne au-delà de la ligne) relues à chaque pas ; relecture à la réception ; ballon libre hors passe inchangé ; aucune constante, durée ou marge nouvelle ; aucune couche nouvelle (registre : `L51b` ajouté à « Revenir à sa place, sans ballon »). Précédée de la mesure M1 (boucle ouverte, 20 matchs, moteur `df572f6`, `mesures/L51b-m1-20.log`) : sauts francs « passe » 9,09 → 3,68 par minute (− 59,5 %), changements de sens de la hauteur 9,96 → 6,38 (− 35,9 %), empreintes du match 0 identiques au banc.
+- **Justification** : l'état « neutre » pendant le vol est artificiel ; la ligne réelle décide à la frappe selon la pression sur le passeur et réajuste au contrôle ; une seule variation par passe au lieu de deux ; restreint à la cause mesurée (passe adverse en vol).
+- **Alternatives** : receveur relu à chaque pas (v1 du `L120`, refusée par le propriétaire) ; receveur au point de réception (v2 du `L120`, inacceptable) ; pression lue sur le ballon (saut de 10 m en moins de 0,5 s, contraire au repère de la passe en retrait) ; couvreur seul (1,4 passe par match, ne touche pas 63 % des sauts).
+- **Risques** : ligne restée haute pendant un ballon long d'un passeur pressé (face-à-face) ; saut de réception persistant (retournements) ; effet réduit en boucle fermée comme au `L120` v2.
+- **Critères d'arrêt** : série « après » (100 matchs, graines 0 à 99, PC, contre `L51b-avant-100.json`, moteur `df572f6`) : sauts francs « passe » d'au plus 5,57 par minute, retournements de la dernière ligne d'au plus 8,88 (garde 9,32), ligne 2 de la porte A en baisse (IC à 95 % sous 0, Holm), couvreur jamais perdu pendant le vol hors condition géométrique, buts, tirs, face-à-face, grosses occasions ± 5 % ; un échec -> retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 3) ; M1 lancée (niveau 1) avant la question.
+  - 16/12/2026, validée par le propriétaire : « option 1 ».
+
+### DEC-062 — `L51b` : critère 5 manqué (appels dans le dos + 15 %), mesure avant décision (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L51b (phase 1, lot L51, systémique)
+- **Question** : le contrat (DEC-061) demandait « appels dans le dos » dans le bruit ; la série « après » le donne à + 15 % (74,62 -> 85,88 par match, significatif), les autres critères tenus : clore, retirer, ou mesurer d'abord ?
+- **Contexte** : l'attaquant décide un appel dans le dos sur la vraie ligne du hors-jeu (`cerveau.decide`, `off_ball.depth_run`, `offside.offside_line`), sans appel nouveau pendant une passe en vol ; l'indicateur (`scripts/v2_indicators.py`, `Collector._deep_run`) compte toute course qui crée une option et finit à 2 m ou moins de la ligne lue à la fin de la course : une ligne qui ne recule plus pendant la passe classe autrement les mêmes courses.
+- **Décision** : mesure seule d'abord (20 matchs appariés, avant / après, `mesures/L51b-appels.py`), lecture déclarée avant : au moins 70 % de la hausse venant de courses non décidées dans le dos, et appels dans le dos décidés dans ± 5 % -> clôture avec le correctif ; sinon retour au propriétaire. Aucune seconde version du moteur. **Résultat** (`L51b-appels-comparaison.log`) : comptés 76,35 -> 88,40 par match ; hausse + 12,05, dont courses vers un espace libre + 11,95 (99 %) ; appels dans le dos décidés 394,4 -> 379,0 par match (− 3,9 %) ; ligne du hors-jeu à la fin des courses vers un espace libre environ 1 m plus haute (72,8 -> 71,8 m depuis le but de l'attaquant) : effet de la mesure et du modèle, clôture avec le correctif.
+- **Justification** : une ligne qui tient pendant la passe d'un passeur pressé laisse les courses finir plus près d'elle ; les décisions des attaquants ne changent pas ; buts, tirs, face-à-face et grosses occasions sans écart significatif.
+- **Alternatives** : clore sans mesurer (risque d'accepter une vraie dérive) ; retirer le correctif (sauts « passe » revenus à 9,3 par minute, gain sur la dette n° 21 perdu).
+- **Risques** : l'indicateur « appels dans le dos » change de sens à la porte 1 (lecture : il compte des fins de course près de la ligne, pas des décisions) ; recul des appels en arc « porteur pas prêt » (− 5,6 % sur 20 matchs) non diagnostiqué.
+- **Critères d'arrêt** : ceux de la lecture déclarée.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 3 : option 3, puis option 1 si la mesure confirme).
+  - 16/12/2026, validée par le propriétaire : « Oui » (à la question « Je lance la mesure de l'option 3 ? », qui énonçait la règle : si au moins 70 % de la hausse vient du classement et que les appels décidés restent dans ± 5 %, on clôt avec le correctif).
+
+### DEC-063 — `L51c` : plafond de la dernière ligne, clos sans correction (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L51c (phase 1, lot L51, systémique)
+- **Question** : comment retirer les bonds du plafond de l'attaquant le plus avancé (3,2 par minute d'équipe sans ballon : changement d'attaquant 1,1, d'ancre 1,0, vue rafraîchie 1,05) sans rustine ?
+- **Contexte** : le plafond lit l'attaquant le plus avancé par la mémoire d'un seul défenseur, le plus bas à l'instant (`08e`, validé le 13/11/2026 : une course dans son dos qu'il n'a pas vue ne fait pas redescendre la ligne). Mesures en boucle ouverte (`mesures/L51c-m1.py` à `L51c-m3.py`, 20 matchs, PC, moteur `134a5f2`) : plafond sur tous les attaquants (E1) − 8 % ; vue mise en commun de la dernière ligne (A) − 90 %, mais angle mort dans le dos 28,3 % -> 2,3 % (ligne omnisciente) ; ancre fixée par la forme − 13 %, angle mort + 60 %, vue rafraîchie + 72 %.
+- **Décision** : clore sans correction ; aucun code moteur ; le défaut est repris par la communication du gardien (`v2-attributs-restants/03a`, critère ajouté) ; la piste « délai de réaction » de DEC-060 est retirée (un saut retardé reste un saut).
+- **Justification** : chaque bond restant vient d'une perception à un seul regard ; aucune variante sans constante ne le retire sans rendre la ligne omnisciente ou plus souvent surprise ; une communication entre défenseurs demanderait une durée ou une distance nouvelle, sans repère.
+- **Alternatives** : (b) communication entre défenseurs avec une valeur nouvelle, fixée par le propriétaire ; (c) ancre par la forme malgré l'angle mort ; E1 seul (− 8 %).
+- **Risques** : bonds de la ligne visibles jusqu'au ticket du gardien (phase 3 au mieux) ; retournements de la dernière ligne qu'ils nourrissent, relus à la porte 1.
+- **Critères d'arrêt** : sans objet (aucun correctif).
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, Fred : E1 + A proposé, puis A abandonné après M2, puis ancre par la forme proposée sous réserve de M3 ; M3 échouée, renvoi au bilan du bloc annoncé avant la mesure.
+  - 16/12/2026, validée par le propriétaire : « A », réponse à la question qui se terminait par « Je clos le L51c sans correction (option a) ? » : option (a), clore sans correction (rien à voir avec la variante A de M1, abandonnée).
+
+### DEC-064 — `L53` : contrat du diagnostic `L53a` et découpage du lot (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53a (phase 1, lot L53, diagnostic, mesure seule)
+- **Question** : quel contrat de mesure pour le diagnostic qui ouvre le lot `L53` (anciens `08g`, posture de trois-quarts, et `09k`, montée de ligne au signal), et quel découpage, sans seconde couche ni rustine ?
+- **Contexte** : tout non-porteur regarde le ballon (`match.py`, choix du cap) ; la hauteur de ligne a déjà un terme de pression (porteur pressé sous `PRESSED_M`, libre au-delà de `FREE_M`, ± `PRESSURE_STEP_M`), figé pendant le vol d'une passe adverse (`L51b`) ; plafond de l'attaquant le plus avancé perçu ; angle mort dans le dos 28,3 % (DEC-063).
+- **Décision** : `L53a` mesure seule, 40 matchs, moteur `134ad37` ; Q1 posture au départ des passes adverses en profondeur, (a) attaquant hors du cône, (b) cap de trois-quarts qui mettrait ballon et attaquant dans le cône, (c) attaquant non perçu ; `L53b` si (b) au moins 20 % de (a). Q2 montées de ligne par terme et par contexte du porteur ; `L53c` si montées « suicidaires » au moins 20 %, ou au moins 50 % des situations de signal sans montée dans le retard `line_lag_s`. Q3 vol de la passe et défenseurs qui couvrent l'attaquant, par cause ; plus de 50 % dus au marquage : phase 2. Q4 origine de `PRESSED_M`, `FREE_M`, `PRESSURE_STEP_M`, `TRAP_DEPTH_M`. Découpage : `L53b` (posture) avant `L53c` (montée au signal), systémiques, porte 1 ; le `L53c` enrichit le terme de pression existant, sans terme à côté.
+- **Justification** : méthode de `CLAUDE.md` ; la montée lit des signaux perçus (`08e`) : la posture, qui change la perception, passe avant.
+- **Alternatives** : (B) posture sans diagnostic (rejetée : sa cause touche la perception, systémique) ; montée avant posture (rejetée : base de la montée déplacée ensuite).
+- **Risques** : posture de faible poids (la barre de Q1 l'écarte) ; ordre inutile (une série de référence de plus) ; ligne trop clairvoyante après la posture (critère du `L53b` : face-à-face et retournements suivis).
+- **Critères d'arrêt** : causes retenues sous 50 % des cas ; correctif qui demanderait une amplitude, une durée ou une distance sans grandeur tirée d'un attribut.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, Fred : option A (diagnostic unique) avec l'ordre de l'option C (posture d'abord).
+  - 16/12/2026, validée par le propriétaire : « Oui, je valide le contrat ».
+  - 16/12/2026, Claude, avant la série : cône de ± 100° : la condition (b) de Q1 est vraie par construction (deux directions sont à 180° au plus) ; le rapport lit en plus la fréquence de (a) et (c).
+  - 16/12/2026, après la série : condition 2 de Q2 remplie à la lettre (83,2 % et 71,0 % des signaux sans montée), mais la ligne est déjà au plafond ou à la pression maximale dans environ 80 % de ces cas (vrais signaux manqués : 16,3 % et 10,4 %). Fred (niveau 3) : pas de `L53c` pour les signaux ; mesure complémentaire M1 (montée ou descente pendant le vol, par terme) et M2 (défenseur qui traîne : retard dans ce que `line_lag_s` explique, place sous la ligne par forme ou écart propre) ; `L53c` limité à « plus de montée après le départ du ballon » si les montées font au moins 20 % du mouvement de la ligne en vol ; sinon `09k` clos comme couvert. Réserve de Claude : le critère d'arrêt « causes sous 50 % » invoqué par Fred ne s'applique pas (causes trouvées au-delà de 90 %) ; la raison retenue est que ces causes sont des limites validées, pas des défauts. **Dérogation au contrat validée par le propriétaire le 16/12/2026 : « Oui, je suis Fred »**.
+
+### DEC-065 — `L53b` : posture de trois-quarts du défenseur de la dernière ligne (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53b (phase 1, lot L53, systémique)
+- **Question** : comment orienter le défenseur de la dernière ligne pour voir ballon et attaquant, sans seconde couche, omniscience ni double comptage ?
+- **Contexte** : `L53a` : attaquant dans le dos hors du cône 55,4 % [52,5 ; 58,0], non perçu 18,2 % au départ des passes adverses en profondeur ; tout non-porteur regarde le ballon (`match.py`, choix du cap) ; cône de ± 100°.
+- **Décision** : défenseurs de la dernière ligne sans ballon, rôles de placement (ni presseur ni désigné sur ballon libre ou aérien), y compris pendant le vol d'une passe adverse : corps tourné depuis le ballon vers l'attaquant surveillé de max(0, θ − 90°) ; attaquant surveillé = désigné pour le marqueur, sinon l'adversaire de champ le plus proche à sa position perçue (mémoire) ; cap distinct passé au seul `movement.desired_facing` (`faces_run` garde le ballon) ; aucun attribut nouveau.
+- **Justification** : métier du poste ; qualité par Vision, Anticipation, Agility et Marking déjà branchés ; règle continue, ballon toujours vu ; seuil de 90° = demi-plan avant, choix géométrique.
+- **Alternatives** : bissectrice permanente (plus large que la cause, ralentit la montée sans gain) ; probabilité de posture par Marking ou Positioning (double comptage R1) ; Concentration (non branchée, `v2-collectif/21`) ; changer `look_at` (toucherait `faces_run`).
+- **Risques** : ligne trop lucide (moins de face-à-face) ; montée plus lente de trois-quarts (`direction_speed_factor`), mesurée et non corrigée.
+- **Critères d'arrêt** : un critère du contrat du `L53b` manqué, ou face-à-face en baisse de plus de 15 % : arrêt et retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, Fred : proposition (posture pour tous, aucun attribut, rotation max(0, θ − 90°), cap distinct).
+  - 16/12/2026, validée par le propriétaire : « validé ».
+
+### DEC-066 — `L53b` : contrôle « attribut 99 contre 11 » rouge sur quatre paires préexistantes révélées par l'échantillon (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53b ; ticket ouvert : `L53b1` (diagnostic des quatre paires, mesure seule, avant la clôture du `L53b`)
+- **Question** : comment traiter quatre paires R1 (Acceleration + Positioning, « se replacer » ; Acceleration + Teamwork et Pace + Teamwork, « se démarquer » ; Anticipation + Positioning, « tenir sa place » ; cible, un cas sur 640 chacune), confirmées sous le code de base `6e55164` et révélées par le changement d'échantillon du `L53b` ?
+- **Contexte** : le `L53b` ne touche que le cap du corps ; rejeu des instants 110 et 479 identique au centimètre sous la base ; base verte sur son propre échantillon ; autres critères du `L53b` tenus. Même schéma que DEC-033 (`L134`).
+- **Décision** : ticket de diagnostic `L53b1`, mesure seule, inséré avant la clôture du `L53b` (exception de la règle 2 : il bloque le ticket en cours) ; classement de chaque paire : défaut du rejeu (correction de méthode du test), même mécanisme (ligne « Paires déclarées » datée), double comptage (ticket correctif en fin de phase 1, avant le `L142`, acceptation provisoire datée limitée à `think.cible@<action>`), inexpliqué (propriétaire) ; puis contrôle complet vert et clôture du `L53b`.
+- **Justification** : un garde-fou rouge pendant la phase 1 ne garde plus rien ; la préexistence prouve l'absence de lien avec le `L53b`, pas la légitimité de la paire ; DEC-033 : aucune déclaration ni acceptation sans classement.
+- **Alternatives** : clore le `L53b` par dérogation, diagnostic en fin de phase (garde-fou rouge pour la phase) ; corriger dans le `L53b` (hors de sa cause) ; déclarer ou accepter sans diagnostic (DEC-033) ; changer d'échantillon (rustine).
+- **Risques** : retard du `L53b` d'environ une demi-journée ; un défaut de méthode du test (consommation des flux dans le pas) qui demande une décision sur le test.
+- **Garde-fous** : code du `L53b` figé ; chaque cas rattaché à un chemin fichier:ligne avec mutation par chemin ; aucune ligne de table sans décision datée.
+- **Critères d'arrêt** : cas non rattaché à un chemin reproductible, double comptage confirmé, défaut du rejeu confirmé, diagnostic au-delà de 3 h : retour au propriétaire.
+- **Niveau** : 3 (Fred) ; confiance élevée sur la conduite, faible sur les chemins
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (option B).
+  - 16/12/2026, validée par le propriétaire : « Option B ».
+
+### DEC-067 — `L53b1` : correction de la méthode du contrôle « attribut 99 contre 11 » (tirages servis par joueur, contextes communs figés) (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53b1 ; ticket ouvert : `L53b2` (méthode du test, test seul, clôture normale, bloque le `L53b`)
+- **Question** : comment corriger les deux défauts de méthode du test (M1 : décalage des flux par les tirages d'autres joueurs ; M2 : exemption du contexte partagé levée par une lecture directe sans effet sur la grandeur) sans liste blanche ni changement d'échantillon, en gardant la détection d'un vrai double comptage ?
+- **Contexte** : les quatre paires du `L53b` sont classées (a) au `L53b1` ; flux servi par joueur : la cible revient exactement au profil 11 (Acceleration, Pace) ; chance de lecture de la ligne de passe figée : Anticipation n'a plus d'effet.
+- **Décision** : dans `confirmed` seulement (cas candidats), rejeu sondé : tirages des 11 flux servis par joueur à partir du profil 11/11, notes des contextes contenant les deux attributs figées pour le joueur suivi ; classement « confirmé » (chacun agit seul), « conditionnel » (seul 99/99 agit, DEC-039), « écarté » (ni échec ni emploi d'une ligne déclarée) ; règle prudente : sonde inconcluante, paire gardée ; `effects` et `double_counts` inchangés ; cas négatifs N1 à N4 ; limite écrite au test : un attribut lu directement et par un contexte commun sur une même grandeur n'est plus signalé comme paire (double lecture d'un seul attribut, hors de la portée du test par paires, sujet d'un ticket éventuel « un attribut, deux chemins sur une même grandeur », créé le 16/12/2026 : `L158`, fin de phase 1, décision du propriétaire « Oui go »).
+- **Justification** : un effet par simple décalage du hasard n'est pas un mécanisme ; une combinaison déclarée dans un contexte n'est pas un double comptage ; correctif ramené aux deux causes mesurées.
+- **Alternatives** : flux par joueur dans le moteur (D-V13, tous les matchs et la porte 0 à rejouer) ; correction dans le `L53b1` (clôture ambiguë) ; drapeau direct limité au joueur suivi (insuffisant à l'instant 479) ; liste blanche ou changement de graines (rustine, DEC-033).
+- **Risques** : une ligne de « Paires déclarées » cesse de servir (Pace + Positioning, « compenser », exposée) ; attribution des tirages par les cadres d'appel fragile.
+- **Critères d'arrêt** : sur les graines 0 à 31 (PC), une des quatre paires encore confirmée, une autre paire non déclarée confirmée, une ligne déclarée qui ne sert plus, un cas négatif en défaut, une sonde inconcluante sur les quatre cas, ou un contrôle d'intégration au-delà de 26 min : retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred) ; confiance moyenne
+- **Statut** : validée par le propriétaire
+- **Historique** :
+  - 16/12/2026, proposée par Fred (option A).
+  - 16/12/2026, validée par le propriétaire : « Option A ».
+
+### DEC-068 — `L53c` : contrat de la mesure d'entrée (montées de ligne en vol, retards au-delà de Teamwork) (validée par le propriétaire)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53c (phase 1, lot L53, systémique)
+- **Question** : comment mesurer, sans code moteur, les montées de la dernière ligne pendant le vol des passes adverses vers l'avant, avec quel seuil « marginal », et comment attribuer les retards au-delà de Teamwork (71,7 %, L53a M2) ?
+- **Contexte** : L53a M1 (montées 34,6 % du mouvement en vol, toutes passes) et M2 ; réserve A1 du L53a acceptée par le propriétaire le 16/12/2026 (« j'accepte ») ; DEC-063 (bonds de perception du plafond non corrigés, repris par 03a) ; l'étiquette de la passe au départ porte l'intention (match.py:1435-1439), pas la géométrie ; le moteur montre au défenseur la ligne d'il y a line_lag_s (bloc.py:736-753).
+- **Décision** : passes classées par l'avancée réelle du ballon pendant le vol (± BACKWARD_PASS_M = 3 m, latérales à part ; sensibilité à 0 m) ; métrique principale : part des passes vers l'avant où la ligne de référence monte d'au moins 1 m au-dessus de sa valeur au départ (IC 95 %), répartie par terme (ballon en contrôle, plafond : (i) changement d'attaquant, (ii) d'ancre, (iii) nouvelle perception, (iv) mouvement continu de l'attaquant) ; marginal si la borne haute de l'IC est sous 5 % : clos sans correction ; sinon correction seulement si (iv) est majoritaire (soumise à Fred avant le code), retour au propriétaire si (i)+(ii)+(iii) le sont (DEC-063) ; question 2 : transition, retard Teamwork exact (ligne vue par `_line_for`), poursuite, propre au joueur ; sonde hors moteur, moteur fec89be, graines 0 à 39, PC.
+- **Justification** : le hors-jeu se juge au départ, une montée en vol sur une passe vers l'avant est fautive ; le classement par étiquette et le décompte line_lag_s × vitesse ne correspondent pas au moteur ; la répartition par cause évite de rouvrir DEC-063 par la bande.
+- **Alternatives** : étiquette du moteur ; gain du receveur visé ; part du mouvement (dépend du pas de temps) ; vitesse de montée seule.
+- **Risques** : seuil de 5 % sans repère réel ; bonds de perception (environ 8 % des vols, estimation) qui dominent la lecture.
+- **Critères d'arrêt** : montée par le terme du ballon sur les passes vers l'avant ≥ 2 % des mètres de montée : sonde à corriger avant lecture ; non attribués > 10 % à la question 2 : inconcluant, retour au propriétaire ; bonds de DEC-063 ou cause « propre au joueur » majoritaires : niveau 3.
+- **Niveau** : 2 (Fred), confiance moyenne ; soumis au propriétaire avant application
+- **Statut** : validée par le propriétaire le 16/12/2026 : « Go »
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 2) ; validée par le propriétaire le 16/12/2026 : « Go ».
+
+### DEC-069 — `L53c` : plafond de la dernière ligne tenu pendant le vol d'une passe adverse vers l'avant (validée par le propriétaire, sous conditions)
+- **Date** : 16/12/2026
+- **Ticket** : v2-realisme/L53c (phase 1, lot L53, systémique)
+- **Question** : quelle correction de la hauteur de la dernière ligne pendant le vol d'une passe adverse vers l'avant, à la cause (iv) « mouvement continu de l'attaquant le plus avancé », sans couche nouvelle ni constante ?
+- **Contexte** : mesure d'entrée (PC, fec89be, 40 matchs, `L53c-entree-40.log`) : montée ≥ 1 m dans 14,6 % [14,0 ; 15,3] des passes vers l'avant ; (iv) 72,6 % des mètres, (i)+(ii)+(iii) 21,0 % ; passes en retrait 51,2 % (ballon 63 %), juste ; Q2 poursuite 34,3 % dont 72 % par (iv) ; pression déjà tenue en vol (L51b, DEC-061).
+- **Décision** : plafond mémorisé à chaque pas avec porteur adverse ; pendant le vol d'une passe adverse dont la vitesse du ballon, lue au premier pas du vol, a une composante strictement positive vers notre but : plafond = min(plafond mémorisé, plafond courant) (peut descendre, ne monte pas) ; relecture au contrôle ; sans valeur mémorisée : plafond courant ; terme du ballon et pression inchangés ; aucune constante, aucun attribut, aucune couche nouvelle (registre : L53c ajouté à l'entrée du L51b).
+- **Justification** : le hors-jeu se juge au départ ; restreint à la cause mesurée (passes vers l'avant) ; même forme que la pression tenue du L51b ; le sens se lit sur le ballon perçu, pas sur l'intention du passeur.
+- **Alternatives** : plafond tenu pour toute passe (coupe la montée juste sur retrait) ; receveur visé exclu du plafond (bonds (i), contraire à DEC-061) ; classement par avancée réelle ± 3 m (inconnue au départ) ; modulation par attribut (R1, Teamwork déjà dans line_lag_s).
+- **Risques** : bonds (i)-(iii) montants masqués pendant ces vols (DEC-063 inchangée hors vol) ; saut de cible au contrôle (retournements) ; receveur plus libre entre les lignes ; hors-jeu en baisse.
+- **Critères d'arrêt** : *remplacés par le contrat C1 à C8 pré-enregistré dans le ticket le 16/12/2026 (200 matchs appariés), seul appliqué* ; proposition initiale : sonde L53c-entree, 40 matchs appariés : passes vers l'avant montant ≥ 1 m, borne haute de l'IC 95 % ≥ 5 % ; passes en retrait hors 51,2 % ± 5 % relatif ; cas « poursuite » non divisés par deux ; série de 100 matchs (graines 0 à 99, PC) : retournements > 8,88, ligne 2 de la porte A en hausse significative (Holm), hors-jeu en baisse > 10 %, face-à-face hors ± 15 % ; un échec -> retour au propriétaire, sans seconde version.
+- **Niveau** : 2 (Fred), confiance moyenne ; soumis au propriétaire avant application
+- **Statut** : **retirée le 17/12/2026** (contrat manqué : C3, C6) ; validée par le propriétaire le 16/12/2026, sous conditions : « GO conditionnel — correction validée, code pas encore lancé tant que deux points ne sont pas écrits noir sur blanc » ; conditions : critère hors-jeu précisé (baisse relative, base chiffrée), définitions et bases écrites avant la série, garde de non-fuite sur les sauts de perception hors vol des passes vers l'avant, replacement au contrôle sans délai nouveau, un IC qui chevauche un seuil vaut échec, moteur figé pendant les mesures, DEC-063 non rouverte ; contrat pré-enregistré dans le ticket
+- **Historique** :
+  - 16/12/2026, proposée par Fred (niveau 2) ; validée sous conditions par le propriétaire (« GO conditionnel ») ; contrat pré-enregistré.
+  - 17/12/2026, appliquée puis retirée : contrat manqué sur la sonde de 200 matchs appariés (C3 « poursuite » 1 176 -> 1 185, rapport 1,01 ; C6 hors-jeu − 8,5 %, IC [− 16,3 ; + 0,2] qui chevauche − 10 %) ; C1 tenu (14,4 % -> 0,3 %), C2, C4, C8 tenus ; pas de seconde version ; `L53c` clos sans correction (délégation du propriétaire du 17/12/2026 : « je valide automatiquement toutes tes recommandations et celles des experts »).
+
+### DEC-070 — `L96` : rentrée du dernier joueur du côté faible bornée par sa course jusqu'à l'ailier opposé (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L96 (phase 1, systémique)
+- **Question** : où et comment corriger la place du côté faible pour que le latéral opposé ne laisse plus l'ailier adverse seul : borne par l'adversaire dans la place du bloc (A), correction géométrique du coulissement seule (B), rôle défensif nouveau (C) ; la lecture du renversement (point 3 de la fiche) dans ce ticket ou à part ?
+- **Contexte** : diagnostic (PC, 100 matchs, `L96-diagnostic-100.log`) : défense placée, ballon dans un couloir extérieur, ailier opposé à plus de 15 m de tout défenseur 71,1 %, latéral opposé à 5,0 m de l'axe (3,5 m ballon sur la touche) ; cause : translation du bloc (`BLOCK_SHIFT[1]`) et rentrée du côté opposé (`SLIDE_FAR_TUCK`) composées, la garde de l'axe de 1 m devenant la limite ; aucune lecture de l'ailier ; vol médian d'un changement de côté 1,9 s.
+- **Décision** : option A, restreinte à la défense placée et au dernier joueur de la ligne du côté faible : dans `Bloc.reference`, après le coulissement, sa rentrée est bornée de sorte que son temps de course depuis sa place jusqu'à l'ailier opposé (position perçue, mémoire de perception comme au `08e`) ne dépasse pas le vol d'une passe partie du ballon vers cet ailier (partie déterministe du modèle de passe, aucun tirage) ; jamais poussé au-delà de sa place d'avant le coulissement ; temps de course : capacité (Pace, Acceleration, comme `defense.arrival_time_s`) ; Anticipation non lue ; erreur de Positioning appliquée ensuite, inchangée ; aucune couche nouvelle (comportement « revenir à sa place » du registre), aucune constante produit. Point 3 (lecture du renversement) sorti en ticket conditionnel `L160`, fin de phase 1.
+- **Justification** : le latéral opposé réel se resserre mais reste à portée de son ailier pendant le vol d'un changement de côté ; la borne dépend de l'adversaire, du ballon et du joueur, pas d'une largeur fixe.
+- **Alternatives** : B (une part ou une largeur sans repère réel : rustine) ; C (une couche de plus pour une place, pas un rôle) ; A avec le délai d'Anticipation dans la place (effet nouveau hors de son rayon : lire, pas se placer).
+- **Risques** : l'axe perd un joueur de couverture ; Pace lu aussi par le retour d'urgence du même joueur (effet cumulé à relire par l'expert) ; vol calculé différent du 1,9 s mesuré.
+- **Critères d'arrêt** : 100 matchs appariés, PC, graines 0 à 99, critères déclarés avant la série : C1, ailier opposé à plus de 15 m de tout défenseur en défense placée de 71,1 % à 30 % au plus (arrêt au-dessus de 45 %) ; C2, distance médiane au défenseur le plus proche de 17,9 m à 13 m au plus ; C3, compacité côté ballon (surface des cinq défenseurs les plus proches du ballon ; écart à l'axe des autres joueurs de la dernière ligne) dans ± 5 % ; témoins : receveur libre d'un changement de côté (16,7 %), buts, tirs, face-à-face (règle 4) ; un critère manqué : arrêt et retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred), confiance moyenne
+- **Statut** : **retirée le 17/12/2026** (contrat manqué : C1 53,1 %, C2 15,5 m) ; validée par le propriétaire le 17/12/2026 (Q1 « Oui, comme Fred », Q2 « Oui, ces critères », Q3 « Oui, ticket à part », Q4 « Oui, Pace et Acceleration » ; complément : « Plafond 30 m/s (Recommandé) »)
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) ; validée par le propriétaire (quatre réponses ci-dessus).
+  - 17/12/2026, **complément** (prémisse du vol démentie avant le code) : le vol du modèle de passe au sol (`possession.pass_travel_s`, arrivée à 6 m/s) dure 3,9 s sur 50 m et rendrait la borne presque sans effet ; les 1,9 s du diagnostic étaient des passes d'environ 30 m (longueur réelle 24 m, receveur qui vient au ballon), pas des renversements d'une aile à l'autre. Fred (niveau 3) : la borne lit le vol d'un ballon frappé au plafond `possession.MAX_PASS_MPS` (30 m/s : 2,6 s sur 50 m, au sol, freinage du moteur) ; la lenteur du renversement du moteur est un défaut de l'attaque, rangé en phase 4 (`L161`). Repère lu : frappe de l'intérieur du pied d'un professionnel 23,5 m/s en moyenne (chapitre de biomécanique du tir) ; 30 m/s retenu comme vitesse maximale d'une frappe longue. **Validé par le propriétaire le 17/12/2026 : « Plafond 30 m/s (Recommandé) »**. Critère d'arrêt inchangé ; témoin ajouté : le receveur libre d'un changement de côté devrait baisser nettement ; s'il ne baisse pas, diagnostic avant tout réglage.
+  - 17/12/2026, **retirée** : 100 matchs appariés (PC, graines 0 à 99) : gardien du côté faible 4,3 -> 14,9 m de l'axe, latéral opposé 5,0 -> 12,8 m mais à 20,0 m de l'ailier (écart surtout en longueur) ; C1 71,1 % -> 53,1 % [52,7 ; 53,5] (manqué, arrêt au-dessus de 45 %) ; C2 17,9 -> 15,5 m (manqué) ; C3 tenu (surface + 0,3 %, largeur de la ligne − 0,4 %) ; transition 14,2 % -> 18,3 % (manqué, DEC-071), en partie par un défaut d'écriture (ailier hors de portée : retour vers la place de formation, au-delà de l'ailier) ; témoins dans le bruit (buts − 0,16 [− 0,84 ; + 0,52], tirs − 0,1, face-à-face + 0,14) ; receveur libre d'un changement de côté 16,7 % -> 15,9 %. Fred (niveau 3) : seuil C1 posé sans vérifier la longueur (son erreur) ; recommande le retrait. Propriétaire : « (a) Retirer et clore (Recommandé) ». Code retiré, `L162` (diagnostic en longueur) créé en fin de phase 1.
+
+### DEC-071 — `L96` : borne du côté faible dans les deux situations sans ballon (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L96 (phase 1, systémique)
+- **Question** : la borne de DEC-070, restreinte à la défense placée, fait sauter la place de référence du gardien du côté faible de 9 à 12 m au passage de la transition défensive à la défense placée, contre le ticket 10m2 (`test_the_block_tightens_at_the_loss_and_hands_over_to_set_defence_without_a_jump`, saut < 2 m) : (a) borne dans les deux situations sans ballon ; (b) défense placée seule, test 10m2 revu ?
+- **Décision** : (a) : la borne s'applique sans ballon (défense placée et transition défensive), même forme et même coulissement ; en transition, l'ailier opposé est peu large (13,4 m de l'axe, médiane du diagnostic) : la borne y joue rarement.
+- **Justification** : un test qui échoue se corrige, il ne s'assouplit pas ; un saut de cible au changement de situation est le défaut que le 10m2 interdit.
+- **Alternatives** : (b), rejetée.
+- **Risques** : en transition, un peu moins de monde dans l'axe.
+- **Critères d'arrêt** : C1 à C3 de DEC-070 inchangés ; test 10m2 passé sans modification ; en transition défensive, part où l'ailier opposé est à plus de 15 m de tout défenseur (14,2 %) qui ne monte pas (bande ± 5 %) ; buts dans la bande ; un critère manqué : arrêt et retour au propriétaire.
+- **Niveau** : 2 (Fred) ; soumise avant application (restriction transitoire, DEC-020 : 1 sur 3)
+- **Statut** : **retirée le 17/12/2026** avec DEC-070 (critère de transition manqué : 14,2 % -> 18,3 %) ; validée par le propriétaire le 17/12/2026 : « Oui, comme Fred (Recommandé) »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 2) ; soumise et validée par le propriétaire.
+  - 17/12/2026, retirée avec la correction du `L96` (décision du propriétaire : « (a) Retirer et clore (Recommandé) »).
+
+### DEC-072 — `L96` : exception à la borne « Pace par le plus lent de la ligne » pour le gardien du côté faible ; paires déclarées (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L96 (phase 1, systémique)
+- **Question** : la borne de DEC-070 lit la Pace individuelle du gardien du côté faible, contre la décision du propriétaire du 13/12/2026 (Q2 du `L138a`, ligne « Pace + Positioning » de la carte : « Pace n'agit que via le défenseur le plus lent de la ligne, jamais individuellement ») ; la Q4 du `L96` avait été acceptée sans ce rappel. Exception, ou vitesse de la ligne ? Et déclaration des paires révélées par le contrôle « attribut 99 contre 11 » (Acceleration + Positioning, « se replacer » ; Off the Ball + Pace, « se démarquer », ancre de l'appel lue sur la situation perçue).
+- **Décision** : exception : la place du gardien du côté faible lit sa propre vitesse (Pace, Acceleration) ; la borne du 13/12 reste la règle pour la hauteur de la ligne et les autres places ; les deux paires sont déclarées dans la carte (lignes datées).
+- **Justification** : la borne du 13/12 vise un comportement collectif (la ligne tient au rythme de son plus lent) ; le `L96` porte sur la portée d'un seul joueur jusqu'à son ailier, que décide sa propre vitesse. L'option « vitesse de la ligne » mêlerait une Pace commune et une Acceleration individuelle, et placerait un latéral lent comme un rapide.
+- **Alternatives** : vitesse du plus lent de la dernière ligne (rejetée).
+- **Risques** : un latéral rapide se resserre trop ; paire Off the Ball + Pace : l'ancre défensive d'un appel lancé sous une perception en retard (défaut existant, même cause que « Off the Ball + Teamwork »), signalé, non corrigé ici.
+- **Critères d'arrêt** : ceux de DEC-070 et DEC-071 ; contrôle « attribut 99 contre 11 » vert avec les paires déclarées.
+- **Niveau** : 3 (Fred), erreur de forme reconnue par Fred (Q4 posée sans rappel de la borne du 13/12)
+- **Statut** : **retirée le 17/12/2026** avec DEC-070 (code retiré : exception et paires sans objet, carte des attributs inchangée ; la borne du 13/12 reste entière) ; validée par le propriétaire le 17/12/2026 : « Oui, exception (Recommandé) » ; « Déclarer les deux (Recommandé) »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) après le signal du contrôle ; soumise en rappelant la décision du 13/12 ; validée.
+  - 17/12/2026, retirée avec la correction du `L96`.
+
+### DEC-073 — `L08b` : le style Pressing agit par un facteur de cote sur la seule décision « s'engager ou tenir sa place » ; ordre L08c, L08d, L08b (validée par le propriétaire, sous conditions)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L08b (phase 1, lot L08b-d)
+- **Question** : par quel mécanisme le style d'équipe Pressing (levier `pressing` de `consignes.py`, borné à 1 ± 0,15) agit-il sur le jeu sans être une rustine ni une valeur cible, et dans quel ordre traiter `L08b`, `L08c`, `L08d` ?
+- **Décision** : le style change ce que le plan collectif demande, l'attribut décide si le joueur le fait et comment. Le levier multiplie la cote de la probabilité donnée par l'attribut (p' = p·L / (p·L + 1 − p)) sur la seule décision « s'engager ou tenir sa place » créée par `L08d` (accepter de quitter sa place pour suivre) et `L08c` (poursuivre le contre-pressing) ; une seule fonction, une seule couche ; avec Défensif, appliqué seulement dans la zone déclencheur (`PRESS_TRIGGERS`). Non touchés : choix du presseur (`_press_pool`, `_keep`), zones (`in_zone`, `ZONE_DEPTH_M`, `ZONE_WIDTH_M`, `ZONE_HOLD_MARGIN_M`), seuils « pressé / libre » de `bloc.py` (`PRESSED_M`, `FREE_M`, `PRESSURE_STEP_M`), intensité et repos du presseur (Work Rate), distance d'arrêt (Aggression), lecture de ligne (Anticipation), déclencheurs. Pas de hauteur de bloc liée au style (levier `block_height` non branché). Ordre : `L08c`, puis `L08d`, puis `L08b` (remplissage de `STYLE_LEVERS`, fonction de cote, filtre de zone, test anti-buff). Constantes produit : écart du style Pressing sur le levier `pressing` + 0,15 (plafond du budget des styles) ; facteur de cote L = levier (1,15 : 0,55 -> 0,58, 0,80 -> 0,82).
+- **Justification** : brancher le levier sur des seuils physiques ou de perception poserait une valeur cible déguisée (rustine) ; le brancher sur la note d'un attribut casserait le test anti-buff et R1 ; le brancher aujourd'hui sur `FOLLOW_M`, `REST_DEFENDERS` ou `TRIGGER_S` le poserait sur des constantes que `L08c` et `L08d` suppriment. La ligne monte par la règle existante quand le porteur est plus souvent pressé.
+- **Alternatives** : (A) multiplier seuils et marges (rejetée : marge déguisée) ; (B) déplacer la note effective d'un attribut (rejetée : buff, R1) ; (3) brancher maintenant sur les rayons et délais actuels (rejetée : travail refait) ; dose plus forte (L^k) à décider seulement d'après l'écart mesuré entre équipes Pressing et non Pressing, jamais pour viser un volume.
+- **Risques** : écart faible à l'écran entre équipes Pressing et non Pressing (repère PPDA, environ 7 contre 13 à 16, connaissance générale non vérifiée) ; conditions de `L08c` et `L08d` pas encore écrites.
+- **Critères d'arrêt** : 200 matchs appariés (graines 0 à 199, critères déclarés avant la série) : joueurs engagés par pressing d'équipe et récupérations dans le tiers adverse en hausse (IC95 hors de 0) pour les équipes Pressing ; équipes sans le style dans le bruit (± 5 %) ; buts et tirs en témoins (bande ± 5 %) ; test anti-buff tenu ; L = 1 identique au moteur sans style (mêmes empreintes). Échec : arrêt et retour au propriétaire, sans seconde version.
+- **Point signalé** : `defense.PRESS_ZONE_MARGIN_S` = 1 s (choix du presseur) sans origine trouvée (ni attribut, ni repère réel, ni décision citée) : notée pour vérification, hors de ce lot, à ranger dans sa phase ; à ne pas multiplier par le style.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO conditionnel. Ordre L08c → L08d → L08b ; dose 15 % budget styles sur la seule décision d’engagement ; pas de hauteur de bloc liée au style ; marge 1 s notée pour vérification. Aucun buff, aucun attribut nouveau. »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) ; validée par le propriétaire sous conditions (aucun buff, aucun attribut nouveau).
+  - 18/12/2026, hypothèse de la justification (« des constantes que `L08c` et `L08d` suppriment ») démentie pour `TRIGGER_S` par DEC-079 ; lecture tranchée par DEC-127 : le style se pose sur le tirage d'engagement existant, `L08b` n'attend pas de sortie par condition ; texte de la décision inchangé.
+
+### DEC-074 — `L08c` : sortie du pressing d'équipe par la course « temps d'arrivée contre temps de vol du ballon », `TRIGGER_S` retiré (validée par le propriétaire, sous conditions)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L08c (phase 1, lot L08b-d, systémique)
+- **Question** : quelle condition remplace la durée fixe `defense.TRIGGER_S` = 5 s (validée le 02/11/2026, ticket v2-collectif/10), qui décide, avec quels attributs ?
+- **Décision** : à chaque changement de porteur, chaque suiveur engagé (tirage Teamwork existant, un par épisode) garde son receveur s'il arrive à son point de marquage côté ballon (`arrival_time_s`, énergie incluse depuis le `L08a`) avant le ballon (`freinage.travel_time_s` à `possession.launch_speed_mps`) ; sinon il sort jusqu'au porteur suivant et reprend le repli ; l'épisode finit quand personne ne gagne sa course, ou à la récupération ; règle valable pour tous les pressings d'équipe (contre-pressing et déclencheurs : passe en retrait, réception en reculant, contrôle raté) ; aucun plafond de durée, aucune constante, aucun tirage ni attribut nouveau ; le délai de réaction d'Anticipation n'est pas ajouté (passe interne à la possession adverse, pas un changement de situation). Le style Pressing (`L08b`, DEC-073) multipliera la cote du seul tirage d'engagement, jamais la course. `FOLLOW_M` et `REST_DEFENDERS` restent au `L08d` ; l'engagement des attributions sans mémoire au `L149`.
+- **Justification** : critère du football réel (le ballon échappe à la pression, les jambes lâchent) ; la règle des 5-6 s (Guardiola, Klopp) est une consigne d'entraînement, gardée comme repère de lecture ; la fatigue limite déjà par le temps d'arrivée.
+- **Alternatives** : sortie collective synchronisée (rejetée) ; Teamwork retiré à chaque porteur (cumul, rejeté) ; seuil de densité adverse (rustine, rejeté) ; plafond de 5-6 s (constante, rejeté) ; délai de réaction d'Anticipation (hors de son cas, rejeté) ; règle limitée au contre-pressing (deux couches pour un comportement, rejetée).
+- **Risques** : critère trop strict (sonde d'entrée) ; receveur supposé cible de la passe ; pressing prolongé si le porteur garde longtemps le ballon (pas de plafond).
+- **Critères d'arrêt (conditions du propriétaire)** : sonde d'entrée sur 10 matchs avant le code, retour au propriétaire sans code si presque personne ne gagne sa course ; critère principal stratifié par poste et par fatigue (attaquants et milieux contre défenseurs ; le critère brut fin contre début de match est confondu par le `L08a`, défenseurs frais à 0,98), défenseurs en témoins ; arrêt sur comportement seulement (durée des épisodes, lâcher, courses gagnées) ; buts, tirs, face-à-face et récupérations rapides en témoins, jamais critère d'arrêt sur volume avant `L80`. Échec : arrêt et retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO conditionnel — règle de Fred adoptée, DEC-074. Conditions : · Sonde 10 matchs avant code ; si presque personne ne gagne sa course → retour, pas de code. · Critère principal stratifié par rôle/fatigue (attaquants vs défenseurs) : le critère brut fin vs début est confondu par L08a (défenseurs frais à 0,98). Les défenseurs restent témoins. · Buts, tirs, face-à-face, récupérations rapides : témoins/dashboard, pas critère d’arrêt sur volume avant L80. · Arrêt sur comportement : durée des épisodes, lâcher, courses gagnées ; pas de plafond 5 s, aucune constante ni attribut nouveau. · Style Pressing branché plus tard au L08b (DEC-073), pas ici. Fusion après porte 1. »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3), relue par la session principale (risque du pressing prolongé ajouté) ; validée sous conditions.
+
+### DEC-075 — `L08c` : sonde d'entrée de DEC-074 ; course biaisée par `arrival_time_s` (départ arrêté) ; `L08c` suspendu, correction du temps d'arrivée d'abord (`L163`) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L08c (phase 1, systémique) ; crée `v2-realisme/L163`
+- **Question** : la condition de retour de DEC-074 (« presque personne ne gagne sa course ») est-elle atteinte, et que faire ?
+- **Décision** : pas de code au `L08c`, suspendu sans être clos ; `TRIGGER_S` (5 s) gardé d'ici là. Ticket `L163` créé, « temps d'arrivée d'un joueur en mouvement ou déjà sur place » : diagnostic sans code (lecteurs de `defense.arrival_time_s`, écart à l'inversion exacte de `movement.distance_covered_m`), puis une seule grandeur (vitesse initiale vers le point, vitesse atteignable du `L08a`, τ d'Acceleration) ; rangé en phase 1 devant `L08c`, qu'il bloque (règle 2). Après lui, même sonde (`scripts/sonde_courses_pressing.py`, 10 matchs), lue par épisode et sur les receveurs déjà suivis ; les conditions de DEC-074 restent valables à la reprise.
+- **Justification** : sonde d'entrée (10 matchs, PC, `.scratch/v2-realisme/mesures/L08c-sonde-entree-10.log`) : courses gagnées 8,8 % (n = 49 084), 15,1 % sur un receveur déjà suivi, mais 73,0 % seulement à 0-1 m de son point ; aucun gradient de fatigue (attaquants 12,3 % à moins de 0,90 de la pointe contre 11,2 % à 0,98 ou plus). `arrival_time_s` ajoute τ (1,0 à 1,5 s) même à distance nulle et pour un joueur lancé : portée accordée 2,2 m contre 5,0 m (départ arrêté, montée exacte du moteur) et 9,2 m (lancé à 5 m/s) sur un vol de 1,47 s. Le moteur a deux grandeurs pour un même fait (`arrival_time_s` sans élan, `movement.reach_in_m` sans énergie), chacune fausse d'un côté.
+- **Alternatives** : coder maintenant (rejeté : joueurs placés qui lâchent à tort) ; `reach_in_m` dans la seule règle (seconde couche, sans fatigue, rejeté) ; clore `L08c` (rejeté) ; retrait ad hoc du τ ou marge (rustine, rejeté).
+- **Risques** : gradient de fatigue faible même corrigé (environ 0,5 m sur 1,47 s à 0,90 de la pointe) : C1 stratifié de DEC-074 possiblement intenable, à trancher alors par le propriétaire, jamais par un réglage ; la correction touche le pressing, la couverture, le premier au ballon (`cerveau`) et la sortie du gardien (`gardien`).
+- **Critères d'arrêt** : à la reprise du `L08c`, au moins 95 % de courses gagnées à 0-1 m de son point (contrôle de l'instrument, pas une cible de jeu) ; gradient de fatigue des attaquants et milieux lu avec son intervalle de confiance, défenseurs en témoins.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO, pause du L08c et correction du temps d'arrivée d'abord »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) après la sonde d'entrée ; validée.
+
+### DEC-076 — `L163` : un seul calcul public du temps d'arrivée ; seuls la défense et le gardien y passent au `L163`, les autres lecteurs dans leur phase (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L163 (phase 1, systémique) ; crée `L164` (phase 2) et `L165` (phase 4)
+- **Question** : l'inventaire de l'étape 1 trouve six estimations du temps pour atteindre un point ; les unifier toutes au `L163`, ou seulement celle de la défense ?
+- **Décision** : une fonction publique de `v2engine/movement.py` (temps pour atteindre un point : élan vers le point, vitesse atteignable du `L08a`, montée en vitesse exacte par inversion de `distance_covered_m`, délai éventuel passé par l'appelant pendant lequel le joueur garde sa vitesse) ; l'inversion de `decision._time_to_cover_s` y est déplacée (sorties identiques pour la passe en profondeur). Au `L163`, seul `defense.arrival_time_s` et tous ses lecteurs passent dessus (pressing, titulaire, couverture, zone de surface, compensations, premier au ballon de `cerveau`, sortie du gardien), en une fois. Les autres lecteurs passent dessus dans leur phase : `L164` (phase 2 : interception et point de rencontre d'`anticipation.py`, ballon libre d'`occasion._arrival_s`) et `L165` (phase 4 : `movement.reach_in_m`, `decision.race_arrival_s`, `decision.arrival_s`). Le délai de réaction (Anticipation) reste une couche à part, ajoutée par l'appelant. `TOUCH_M` gardé (portée du contact, géométrie). Énergie pour tous, chacun avec son ticket. Aucune marge retouchée au `L163` ; rustines candidates notées pour leur phase : `defense.PRESS_ZONE_MARGIN_S` (1 s, déjà notée, DEC-073), `decision.DRIBBLE_MARGIN_S`, `decision.THROUGH_RACE_MARGIN_S` et `decision.REACTION_S` (0,3 s chacune, au `L165`) ; `gardien.RUSH_MARGIN_S` (Rushing Out) légitime dans son principe, calé sur l'ancien calcul : sorties du gardien en témoin. Point à vérifier au `L163` : la note d'Acceleration lue (`effective_rating` contre `state.acceleration` de `step`) ne doit pas compter la fatigue une seconde fois avec l'énergie.
+- **Justification** : six changements de comportement dans une même série empêcheraient d'isoler la cause d'un échec de porte, toucheraient l'attaque avant son tour et dépasseraient 400 lignes ; corriger la seule défense sans fonction publique laisserait les six couches.
+- **Alternatives** : unifier les six au `L163` (option B, rejetée) ; garder l'ancien calcul pour le gardien (seconde couche, rejeté).
+- **Risques** : pressing nerveux (un temps qui dépend de la vitesse fait basculer le presseur d'un pas à l'autre) ; gardien plus timide face à un attaquant lancé ; groupe de presseurs rétréci par `PRESS_ZONE_MARGIN_S` (écarts de temps plus grands à courte distance) ; coût de calcul de l'inversion.
+- **Critères d'arrêt** (100 matchs appariés, graines 0 à 99, PC, posés avant la série) : (a) sonde du `L08c` rejouée, au moins 95 % de courses gagnées à 0-1 m de son point (bandes 1-3 m et 3-5 m rapportées) ; (b) changements de presseur par minute de pressing au plus + 10 % ; (c) métriques de la porte 1 (`L142`) sans dégradation ; (d) durée d'un match au plus + 5 %. Témoins : sorties du gardien sur ballon libre, taille du groupe de presseurs, buts, tirs, face-à-face (bande ± 5 %). Échec : arrêt et retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO, calcul unique pour la défense et le gardien d'abord »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) après l'inventaire de l'étape 1 du `L163` ; validée.
+
+### DEC-077 — `L163` : contrôle « attribut 99 contre 11 » rouge ; Off the Ball + Pace déclarée par son chemin, scène rare pour Jumping Reach + Taille
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L163 (phase 1, systémique)
+- **Question** : la paire non déclarée Off the Ball + Pace (« se démarquer », cible, 1 cas, graine 26, instant 19) et la ligne Jumping Reach + Taille désormais non employée viennent-elles du `L163` ?
+- **Décision** : trace M1 avant toute déclaration ; résultat (a) : Pace n'agit que par la défense adverse (`defense.DefensiveRoles._leaves_uncovered`, defense.py:840, temps d'arrivée de l'attaquant), dont les marquages déplacent l'appel ; aucune lecture de Pace par le joueur ; chemin antérieur au `L163`. Paire déclarée dans la carte avec ce chemin. Jumping Reach + Taille : scène dédiée (DEC-037, centre de coup de pied arrêté), verte, rouge sous mutation (nouvelle mutation de la taille : médiane du poste).
+- **Justification** : échantillon régénéré par le moteur testé ; `anticipation.receiving_point` non touché ; même paire révélée au `L96` par un autre changement.
+- **Alternatives** : déclarer sans trace (rejeté) ; bloquer le `L163` jusqu'à une correction (rejeté : chemin antérieur, lecture légitime de la menace par l'adversaire) ; retirer la ligne Jumping Reach + Taille (rejeté : contredit la Q5 du `L138a`).
+- **Risques** : un attaquant rapide qui ferait de meilleurs appels que son Off the Ball ne le justifie ; la trace montre que c'est l'adversaire qui s'adapte.
+- **Constat en passant** : `anticipation.aerial_attack` rejette par un arrondi (4e-16 m) l'instant exact où le ballon repasse sous le plafond ; le point tombe sur la grille de 0,1 s (défaut existant, hors du `L163`, à ranger dans un ticket).
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire
+- **Historique** : 17/12/2026, proposée par Fred (niveau 3) ; propriétaire : « GO, lance la trace M1 et la scène M2 », puis « go pour déclarer ».
+
+### DEC-078 — `L08c` : sonde rejouée après le `L163` ; pas de gradient de fatigue sur les courses (C1 intenable) ; règle DEC-074 gardée, fatigue en témoin, diagnostic de l'engagement à part (`L168`) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L08c (phase 1, systémique) ; crée `v2-realisme/L168`
+- **Question** : C1 de DEC-074 (courses gagnées qui baissent avec la fatigue) étant intenable selon la sonde rejouée sur le moteur du `L163`, faut-il coder, reformuler C1 ou changer de piste ?
+- **Décision** : règle DEC-074 codée telle quelle ; C1 devient un témoin (tableau fatigue × distance au point, attaquants et milieux, avec intervalles de confiance ; découpage par minute) ; critères d'arrêt : C2 (0 suiveur qui garde un receveur qu'il ne peut plus atteindre avant le ballon) et C3 (durées d'épisode ; plus de 5 % des contre-pressings au-delà de 10 s -> arrêt et retour au propriétaire) ; contrôle de l'instrument : au moins 95 % de courses gagnées à 0-1 m. Ticket de diagnostic `L168` (« l'engagement dans le pressing baisse-t-il avec la fatigue ? », sans code moteur) en fin de phase 1.
+- **Justification** : sonde de 100 matchs (PC, `.scratch/v2-realisme/mesures/L163-sonde-apres2-100.*`) : courses gagnées 26,6 % (C0 tenu) ; à distance égale du point, aucun gradient de fatigue chez les attaquants et milieux (6-10 m : 35,6 % à moins de 0,90 de la pointe, 36,1 % à 0,98 ou plus) ; la sonde lit la même vitesse que `movement.time_to_reach_s` (`reachable_speed_mps`, énergie comprise), aucun artefact ; 2 à 12 % de vitesse en moins font 0,1 à 0,25 s contre des marges étalées sur plus de 2 s ; en vrai, le pressing baisse en fin de match surtout par l'engagement (efforts consentis), peu par la vitesse de pointe (connaissance générale, non vérifiée ici).
+- **Alternatives** : coder avec C1 (échec connu, rejeté) ; engagement lu sur l'énergie dans le `L08c` (seconde lecture interdite par le ticket, constante, double comptage possible avec Work Rate et Stamina, rejeté ici, renvoyé au `L168`) ; suspendre (durée fixe sans attribut gardée, rejeté).
+- **Risques** : épisodes longs sans plafond (C3) ; baisse réelle de l'engagement non modélisée tant que le `L168` n'est pas fait.
+- **Critères d'arrêt** : C2 = 0 cas (test et sonde, 100 matchs, graines 0-99, PC) ; C3 : au plus 5 % des contre-pressings au-delà de 10 s (critère d'arrêt validé par le propriétaire, pas une constante du moteur) ; au moins 95 % de courses gagnées à 0-1 m. C2 ou C3 manqué : arrêt, sans seconde version.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO B, fatigue en témoin, seuil 5 % validé »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) après la sonde rejouée sur le moteur du `L163` ; validée.
+  - 17/12/2026, C3 manqué à la série « après » : règle retirée, `L08c` clos sans correction (DEC-079).
+
+### DEC-079 — `L08c` : C3 manqué ; règle DEC-074 retirée, `L08c` clos sans correction, diagnostic des contre-pressings longs (`L169`) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : v2-realisme/L08c (phase 1, systémique) ; crée `v2-realisme/L169` (diagnostic sans code, fin de phase 1)
+- **Question** : C3 étant manqué (critère d'arrêt de DEC-078), que faire de la règle DEC-074 et du ticket ?
+- **Décision** : correction retirée sans seconde version (`v2engine/` et `tests/` identiques à `f654b23`, `TRIGGER_S` = 5 s gardé) ; `L08c` clos sans correction ; sonde `scripts/sonde_courses_pressing.py` gardée en lecture seule (mesure d'une règle future : durées sans plafond, 95e centile, part au-delà de 10 s, C2) ; ticket `L169`, diagnostic sans code moteur : cause de chaque contre-pressing de plus de 10 s (aucun receveur à moins de `FOLLOW_M` : l'épisode continuait ; épisode traversant un arrêt de jeu ou un ballon libre ; porteur qui garde le ballon), part de chaque cause avec IC, 100 matchs, graines 0-99, PC ; toute règle de sortie reprise ensuite passe par une nouvelle proposition de Fred et une décision du propriétaire, avec le cas « aucune course jouée » tranché par écrit ; leçon en section 9 de `docs/agents/revision-feuille-de-route.md`.
+- **Justification** : 100 matchs appariés (PC, `.scratch/v2-realisme/mesures/L08c-sonde-apres-100.log`, `L08c-comparaison.log`) : C2 tenu (0 violation sur 88 720 marquages vérifiés) ; instrument 96,8 % à 0-1 m ; C3 manqué : 6,5 % [6,2 ; 6,9] des contre-pressings au-delà de 10 s (seuil 5 %), médiane des épisodes longs 26,2 s, 311 sans changement de porteur ; porte 1 : compacité autour du ballon 11,81 -> 12,50 m (+ 5,9 %), couverture du presseur 0,604 -> 0,568 (- 6,0 %), significatifs ; témoins : buts 5,78 -> 5,16, tirs par équipe 17,6 -> 15,85, face-à-face 3,55 -> 3,05, pressings suivis d'une récupération en 5 s 0,208 -> 0,170.
+- **Alternatives** : suspendre (même effet, engage la même règle, rejeté) ; plafond de durée (rustine, deux couches, exclu par DEC-074, rejeté) ; fin d'épisode sans receveur proche codée sans diagnostic (seconde version interdite, cause non mesurée, rejeté) ; seuil de C3 relevé (critère déplacé après coup, rejeté).
+- **Risques** : durée fixe de 5 s maintenue sans lecture d'attribut jusqu'à la nouvelle règle ; la cause peut se révéler unique et simple (coût : une série).
+- **Critères d'arrêt** : retrait vérifié (diff vide de `v2engine/` et `tests/` contre `f654b23`) ; suite PC au compte attendu ; diagnostic : chaque épisode de plus de 10 s attribué à une cause, parts avec IC.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 17/12/2026 : « GO, retire la règle et clos le L08c »
+- **Historique** :
+  - 17/12/2026, proposée par Fred (niveau 3) après la série « après » du `L08c` ; validée.
+
+### DEC-080 — Revue de la feuille de route (partie 1) : `L143` retiré, remplacé par le checkpoint de calibration par porte (CAL-01) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 (aucun code moteur) ; `v2-realisme/L143`
+- **Question** : faut-il garder le diagnostic « d'où viennent les buts » (`L143`, phase 2, 3 h 55) ?
+- **Décision** : `L143` retiré (statut « Retiré — décision du propriétaire du 17/12/2026, remplacé par le checkpoint de calibration par porte (CAL-01, partie 2) »), sorti du tableau et du total ; aucun lot ne l'attendait.
+- **Justification** (du propriétaire) : doublon du `L110` (diagnostic des buts en transition, livré le 09/12) ; mesure de l'origine de chaque but sur un moteur non stabilisé (main 5,7, `L143` 6,44, `L51b` 6,3 buts par match) ; « un diagnostic sur un volume faux produit du faux ».
+- **Alternatives** : le garder après la porte 1 (rejeté par le propriétaire).
+- **Risques** : l'origine des buts n'est relue qu'aux checkpoints CAL-01 (partie 2).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L143 retiré le 17/12/2026, remplacé par CAL-01 (checkpoint de calibration par porte, à créer en partie 2). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-081 — Revue de la feuille de route (partie 1) : `L158` retiré, reporté après calibration sous condition de volume stabilisé (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L158`
+- **Question** : faut-il faire l'audit « un attribut, deux chemins sur une même grandeur » (`L158`, 4 h 30) avant la porte 1 ?
+- **Décision** : `L158` retiré (statut « Retiré — décision du propriétaire du 17/12/2026, reporté après calibration sous condition de volume stabilisé »), sorti du tableau, du total et de la colonne « Attend » du `L142`.
+- **Justification** (du propriétaire) : audit sur un moteur non calibré ni assemblé (staging) ; DEC-067 a déjà accepté l'angle mort (`L53b2`) ; le `L163` (temps d'arrivée commun) unifie déjà deux chemins.
+- **Alternatives** : le garder en phase 1 (rejeté par le propriétaire).
+- **Risques** : un double chemin non vu jusqu'à la reprise après calibration.
+- **Critères d'arrêt** : reprise seulement après calibration et volumes stabilisés.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Retiré — décision du propriétaire du 17/12/2026, reporté après calibration sous condition de volume stabilisé »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-082 — Revue de la feuille de route (partie 1) : seize lots reportés après la calibration (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : quels lots ouverts n'ont pas leur place avant la calibration ?
+- **Décision** : `L149`, `L150`, `L166`, `L72`, `L41`, `L49`, `L17c`, `L26`, `L77`, `L58`, `L16`, `L13`, `SJ09`, `SJ10`, `SJ11`, `SJ12` passent dans la section « Après la calibration » du tableau (heures inchangées, ligne « reporté après calibration — décision du 17/12/2026 », `L82` ajouté à leur colonne « Attend », vagues recalculées dans la section). Les lots d'avant la calibration ne les attendent plus : `L54` (sans `L149`, `L150`), `L142` (sans `L166`), `L78` (sans `L58`, attend `L73` seul), `L50` (sans `L49`), `L73` et `L75` (sans `L72`), `L81` et `L124` (sans `L49`). SJ05 à SJ08 restent avant la calibration. Le `L155`, cité dans la liste du propriétaire, n'est pas reporté : il est fusionné dans `L100a1` (DEC-085, section 1.5 de la même décision, et décompte des tickets de la section 1.9).
+- **Justification** (du propriétaire) : diagnostics sans hypothèse actionnable (`L149`, `L150`, `L155`, `L166`), tickets de phase 4 sans effet sur les volumes de base, styles d'attaquants non prioritaires ; précédent `L118a` / `L118b` (« sous le seuil, pas de correctif »).
+- **Alternatives** : les garder à leur phase (rejeté par le propriétaire).
+- **Risques** : la porte 4 (`L144`) et la porte 5 (`L124`) se jouent sans la validation du jeu sans ballon (`L49`), du jeu aérien (`L58`) ni des styles (`L13`) ; la calibration hérite des défauts qu'ils auraient montrés.
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Reportés après calibration le 17/12/2026 : L149, L150, L155, L166, L72, L41, L49, L17c, L26, L77, L58, L16, L13, SJ09–SJ12. Motif : diagnostic sans hypothèse actionnable, ou ticket sans impact sur les volumes de base, ou style attaquant non prioritaire. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée (`L155` fusionné, voir DEC-085).
+
+### DEC-083 — Revue de la feuille de route (partie 1) : un ticket par lot pour `L08b-d`, `L54`, `L59`, `L60`, `L62`, `L64` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : les lots à plusieurs tickets se clôturent-ils ticket par ticket ?
+- **Décision** : un lot livré = un ticket. `L08b` et `L08d` fusionnés dans `.scratch/v2-realisme/issues/L08b-d-style-pressing-et-suiveurs-du-pressing.md` (critères des deux tickets repris ; deux séries appariées, une par changement de comportement du moteur, `L08d` puis `L08b` : ordre confirmé par le propriétaire, voir l'historique) ; estimation du lot portée à 3 h 50 (réponse du propriétaire, voir l'historique) ; `L54`, `L59`, `L60`, `L62` et `L64` avaient déjà un fichier de lot unique depuis le 04/12/2026 (révision de la feuille de route) : seule la colonne « Nb tickets » passe à 1. Estimations inchangées. `L100a1` à `L100d` restent distincts.
+- **Justification** (du propriétaire) : 204 tickets pour 121 lots ; 40 min de clôture par sous-ticket fusionnable.
+- **Alternatives** : garder un ticket par sous-ticket (rejeté par le propriétaire).
+- **Risques** : sans objet pour la mesure : `L08b-d` garde deux séries appariées, une par changement de comportement du moteur (le « seul passage » d'abord prévu a été annulé par le propriétaire le 17/12/2026 : « L08b-d reste à deux séries appariées (L08b puis L08d), comme prévu au ticket initial. Annule la mention « un seul passage » dans DEC-083 et dans le ticket. »).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Fusion des tickets par lot le 17/12/2026 : L08b-d, L54, L59, L60, L62, L64. Un lot livré = un ticket. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+  - 17/12/2026, mesure en un seul passage annulée par le propriétaire (deux séries appariées).
+  - 17/12/2026, réserves de l'expert à la clôture de la revue, soumises une par une : ordre des séries (A1), réponse du propriétaire « L08d puis L08b (Recommandé) » (l'ordre de DEC-073 prévaut sur « L08b puis L08d » de son message) ; estimation du lot (A2), réponse « 3 h 50 (Recommandé) » (au lieu de 1 h 10 au tableau ; total 385 h 35 -> 388 h 15).
+
+### DEC-084 — Revue de la feuille de route (partie 1) : `L162` et `L160` fusionnés en `L162b` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; crée `v2-realisme/L162b`
+- **Question** : garder séparés le diagnostic du côté faible en longueur (`L162`, 2 h 40) et la lecture du renversement qui en dépend (`L160`, 3 h 10) ?
+- **Décision** : un lot `L162b` « Diagnostic côté faible en longueur + lecture du renversement (conditionnel au diagnostic) », 4 h ; critère d'arrêt : si le diagnostic ne produit pas de cause actionnable en 2 h de sonde, clôture en dette nommée et retrait de la partie correctif. `L160` n'est plus un lot ; `L162b` remplace `L162` et `L160` dans l'attente du `L142`. Fichier `.scratch/v2-realisme/issues/L162b-cote-faible-en-longueur-et-lecture-du-renversement.md`.
+- **Justification** (du propriétaire) : `L160` est conditionnel aux conclusions du `L162` ; même sujet.
+- **Alternatives** : deux lots (rejeté par le propriétaire).
+- **Risques** : 2 h de sonde peuvent ne pas suffire à séparer longueur et largeur.
+- **Critères d'arrêt** : 2 h de sonde au plus sans cause actionnable.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Fusion L162 + L160 en L162b (4 h, critère d'arrêt : 2 h de sonde max) le 17/12/2026. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-085 — Revue de la feuille de route (partie 1) : `L95` et `L97` fusionnés dans `L148` ; `L155` fusionné dans `L100a1` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L148`, `L100a1`
+- **Question** : trois lots (`L95`, `L97`, `L148`) portent la même question (décision du porteur sous pression) ; le constat du `L155` (gardien qui hésite) doit-il rester un ticket isolé ?
+- **Décision** : `L148` = « Prudence du porteur selon coût de la perte, tous postes, incluant passes en retrait à contre-sens et centraux qui portent trop le ballon », 6 h (au lieu de 3 h 25 + 3 h 40 + 3 h 25 = 10 h 30), critères des `L95` et `L97` repris, marque « urgent » héritée et place du `L95` dans l'ordre de la phase 4 ; `L95` et `L97` ne sont plus des lots. `L100a1` reçoit le critère : « le gardien qui hésite au face-à-face (un pas puis retour, ~4/match) et le gardien en mouvement au tir font partie des issues mesurées ; si la cause est le défenseur qui entre et sort de la zone de gêne, la corriger dans le même lot » (estimation inchangée, 3 h 15) ; `L155` n'est plus un lot, `L106` ne l'attend plus.
+- **Justification** (du propriétaire) : un diagnostic, un correctif ; éviter un ticket isolé pour le constat du `L155`.
+- **Alternatives** : lots séparés (rejeté par le propriétaire).
+- **Risques** : `L148` dépasse le seuil de 4 h (découpage à examiner au lancement, règle de `CLAUDE.md`).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L148 fusionné = « Prudence du porteur selon coût de la perte, tous postes, incluant passes en retrait à contre-sens et centraux qui portent trop le ballon ». Estimation : 6 h » ; « L100a1 : ajouter en critère d'acceptation « le gardien qui hésite au face-à-face (un pas puis retour, ~4/match) et le gardien en mouvement au tir font partie des issues mesurées ; si la cause est le défenseur qui entre et sort de la zone de gêne, la corriger dans le même lot ». Estimation inchangée (3:15). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-086 — Revue de la feuille de route (partie 1) : porte 1 (`L142`) débloquée, attente réduite à `L08b-d`, `L44`, `L162b` (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L142`
+- **Question** : quels lots la porte 1 attend-elle encore ?
+- **Décision** : colonne « Attend » du `L142` = `L08b-d`, `L44`, `L162b` ; il n'attend plus `L158` (retiré), `L160` et `L162` (fusionnés en `L162b`), `L166` (reporté), ni `L168`. Le `L169` reste sur le chemin par `L08b-d`, qui l'attend. Critères du `L142` inchangés (compacité, alignement, coulissement, pressing suivi ; buts, tirs, face-à-face en témoins ; 100 matchs).
+- **Justification** (du propriétaire) : lever le verrou circulaire `L142` ↔ `L162` / `L166`.
+- **Alternatives** : sans objet.
+- **Risques** : `L168` (diagnostic de l'engagement dans le pressing selon la fatigue, créé le 17/12/2026 au `L08c`, postérieur à la liste du propriétaire) restait en phase 1 sans que la porte l'attende : reporté après la calibration (DEC-089).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L142 débloqué le 17/12/2026 : dépendances réduites à [L08b-d, L44, L162b]. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-087 — Revue de la feuille de route (partie 1) : branche `claude/v2-realisme-staging`, base de mesure unique (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : sur quelle base mesurer les volumes avant de fixer le budget de la calibration (main 5,7, `L51b` 6,3, `L143` 6,44 buts par match) ?
+- **Décision** : branche `claude/v2-realisme-staging` = main (`6b61a2b`) + `L51b`, `L53b`, `L53c`, `L159`, `L96`, `L163` ; ces branches étaient empilées l'une sur l'autre depuis main, sans conflit : staging est créée au sommet `928393f` (qui porte aussi `L51c`, `L53a`, `L53b1`, `L53b2` et `L08c`, tous sans code moteur ou clos sans correction ; `v2engine/` identique à `f654b23`). Mesure de 20 matchs, graines 1 à 20, sur main et sur staging, même machine (PC), même protocole (`bench_series`). Pas de fusion dans main avant la porte 1 verte, sur GO du propriétaire.
+- **Justification** : 20 matchs, graines 1 à 20, PC (`.scratch/v2-realisme/mesures/staging-main-20.json`, `staging-staging-20.json`, `staging-comparaison-20.md`) : buts 6,0 (main) -> 5,1 (staging), tirs par équipe 18,4 -> 17,4, centres par équipe 3,7 -> 4,4, hors-jeu 3,5 -> 5,2 ; passes, fautes, corners, tacles proches ; direction seulement. Recoupement sur 100 matchs (graines 0 à 99) : main après le `L43b` 5,7 buts, série « avant » du `L08c` (moteur identique à staging) 5,8 buts. Staging n'est pas à 6,44 : la cible de calibration reste environ 5,7 -> 2,7. Actée par le propriétaire le 17/12/2026 : « C'est acté : la cible de calibration est 5,7 → 2,7 » (ligne ajoutée à `docs/SANITY_BAND.md`).
+- **Alternatives** : sans objet.
+- **Risques** : 20 matchs donnent une direction, pas une significativité.
+- **Critères d'arrêt** : mesure produite avant toute décision de budget de calibration (partie 2).
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Branche staging créée le 17/12/2026 = main + L51b + L53b + L53c + L159 + L96 + L163. Mesure 20 matchs, comparatif main vs staging, avant décision de calibration. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+  - 18/12/2026, base de mesure corrigée : voir DEC-137 — main 5,7, staging 6,02 → cible 2,7 (entrée et citation du 17/12 inchangées).
+
+### DEC-088 — Revue de la feuille de route (partie 1) : bande de sanity des volumes (`docs/SANITY_BAND.md`) (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1
+- **Question** : quelles bornes de volume sont acceptables ?
+- **Décision** : `docs/SANITY_BAND.md` (dix indicateurs, bande acceptable, repère réel, mesure de main après le `L43b`) ; garde-fou, pas critère de porte : il ne bloque ni `L142`, ni `L54`, ni `L106`, ni `L144`, ni `L124` ; lu à chaque checkpoint CAL-01 et à chaque mesure de branche ; un volume hors bande est nommé en dette. Note ajoutée en tête de la section « 1. Le match moyen » de l'onglet « Fait » ; les mesures de cet onglet restent brutes.
+- **Justification** (du propriétaire) : aucun document n'écrivait les bornes acceptables.
+- **Alternatives** : sans objet.
+- **Risques** : sans objet (aucun blocage).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Bande de sanity créée le 17/12/2026 (docs/SANITY_BAND.md). Garde-fou, pas critère de porte. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-089 — Revue de la feuille de route (partie 1) : `L168` reporté après la calibration (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 1 ; `v2-realisme/L168`
+- **Question** : le diagnostic « l'engagement dans le pressing baisse-t-il avec la fatigue ? » (`L168`, créé au `L08c`), que la porte 1 n'attend plus (DEC-086), reste-t-il en phase 1 ?
+- **Décision** : `L168` passe dans la section « Après la calibration » du tableau (ligne « reporté après calibration », `L82` ajouté à sa colonne « Attend », heures inchangées : 2 h au tableau et au ticket ; le propriétaire citait 2 h 30, « à confirmer »). `L169` reste avant la calibration (`L08b-d` l'attend).
+- **Justification** (du propriétaire) : diagnostic sans hypothèse actionnable, même famille que `L149`, `L150`, `L155`, `L166`.
+- **Alternatives** : le garder en phase 1 (rejeté par le propriétaire).
+- **Risques** : la fatigue reste un témoin du pressing jusqu'après la calibration (DEC-078).
+- **Critères d'arrêt** : sans objet.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L168 : oui, reporter après calibration. Diagnostic sans hypothèse actionnable, même famille que L149/L150/L155/L166. Reporte L168 après cal (2 h 30 estimées, à confirmer). L169 reste avant cal (L08b-d l'attend). Crée DEC-089. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée.
+
+### DEC-090 — Revue de la feuille de route (partie 2) : CAL-01, checkpoint de calibration par porte (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment voir la dérive des volumes avant la calibration terminale ?
+- **Décision** : lot `methode/CAL-01` (3 h, « Outillage et méthode ») ; protocole `docs/CAL_01_PROTOCOLE.md` et gabarit `.scratch/v2-realisme/mesures/cal-XX-porte-ID.md` (Windows refuse `<` et `>` dans un nom de fichier) ; 20 matchs, graines 1 à 20, le jour de chaque porte (`L142`, `L54`, `L106`, `L144`), dix volumes de `docs/SANITY_BAND.md`, écart à la baseline staging du 17/12/2026 recopiée dans la bande, alerte à ± 15 % (dette avec lot d'origine), volume hors bande à ± 15 % ou moins : témoin (libellé `hors bande (témoin)` ajouté pour ce cas) ; jamais bloquant ; non lancé avant `L142`. Les portes n'attendent pas CAL-01 dans la colonne « Attend » (il ne bloque rien). les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : 6 h de calibration terminale ne rattrapent pas 400 h construites à 5,7 buts quand la cible est 2,7 ; voir la dérive à chaque porte.
+- **Alternatives** : sans objet
+- **Risques** : 20 matchs donnent une direction, pas une significativité.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « CAL-01 créé le 17/12/2026 (3 h). Checkpoint de calibration par porte, 20 matchs graines 1–20, 10 volumes, rapport attaché à la porte, jamais bloquant. Seuil d'alerte ±15 % vs baseline. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+  - 17/12/2026, réserve A2 de l'expert (seuil de ± 15 % voisin du bruit de 20 matchs) acceptée par le propriétaire : « Colonne « bruit attendu » (Recommandé) » ; colonne d'information ajoutée au protocole et au gabarit, seuil inchangé.
+
+### DEC-091 — Revue de la feuille de route (partie 2) : PER-01, couche perception formalisée (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : que perçoit chaque joueur, avec quel délai, quelle précision, quel champ ?
+- **Décision** : lot `methode/PER-01` (4 h) ; spécification `docs/PERCEPTION.md` (quatre sections et audit) ; sonde en lecture seule classant chaque variable lue par les comportements de défense collective en `perçu direct`, `perçu avec délai`, `variable d'équipe non perçue`, `omniscient` ; sortie `.scratch/v2-realisme/mesures/per-01-audit.md` ; aucun correctif. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : la perception est citée (`L53c`, `L51c`) sans être spécifiée ; sans elle, toute correction de ligne, de bloc ou de pressing est une rustine potentielle.
+- **Alternatives** : sans objet
+- **Risques** : l'audit peut révéler beaucoup de lectures omniscientes (charge de la partie 3).
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « PER-01 créé le 17/12/2026 (4 h). Spec de perception + audit sonde des comportements défensifs. Aucun code moteur. Les correctifs déclenchés par l'audit viennent en Partie 3. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-092 — Revue de la feuille de route (partie 2) : SCE-01, batterie de huit scénarios canoniques (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment mesurer les scénarios de match (fin de match, score, infériorité numérique, coups de pied arrêtés) ?
+- **Décision** : lot `methode/SCE-01` (5 h) ; `docs/SCE_01_SCENARIOS.md` : S1 à S8, 10 matchs chacun (graines 201 à 210) ; aucun runner d'état initial n'existe au 17/12/2026 (vérifié dans `scripts/`) : le lot l'écrit en outillage et s'arrête si l'injection demande du code moteur ; S1 non lancé, baseline au premier lancement du runner. S3 et S4 dépendent du jeu à dix (`L91`, après la calibration) ; S2 du gardien qui monte (`L78`). Libellé de S1 lu « l'équipe mène 1-0 à la 85e » (la description du propriétaire porte sur l'équipe qui mène). les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : cible non négociable du propriétaire ; aucun lot ne la portait ; `L73` et `L78` en dépendent.
+- **Alternatives** : sans objet
+- **Risques** : une partie des scénarios mesure des comportements absents avant leurs lots (valeur nulle = baseline).
+- **Critères d'arrêt** : arrêt du lot si le runner exige du code moteur.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « SCE-01 créé le 17/12/2026 (5 h). 8 scénarios canoniques × 10 matchs (graines 201–210). Runner d'injection d'état initial. Baseline S1 mesurée ; S2–S8 au prochain jalon. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-093 — Revue de la feuille de route (partie 2) : VIS-01, grille de visionnage et cadence (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment rendre le visionnage du propriétaire reproductible ?
+- **Décision** : lot `methode/VIS-01` (5 h : grille 1 h, synthèse et suivi 4 h ; visionnage du propriétaire hors budget) ; `docs/GRILLE_VISIONNAGE.md` (neuf items a à i, vert / jaune / rouge, au plus deux tickets par visionnage, ni arbre ni sous-lot) ; créneaux `methode/VIS-02` à `VIS-07` (0 h), attachés à `L142`, `L54`, `L106`, `L144`, `L124`, `L82`. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : deux visionnages ont produit dix tickets urgents et l'arbre `L100` (environ 15 h) sur un diagnostic unique.
+- **Alternatives** : sans objet
+- **Risques** : un rouge au-delà de deux attend le créneau suivant.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « VIS-01 créé le 17/12/2026 (5 h). Grille de visionnage en 9 items, échelle vert/jaune/rouge, sortie : au plus 2 tickets par visionnage. Cadence 1 match / 20 lots, créneaux VIS-02 à VIS-07. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-094 — Revue de la feuille de route (partie 2) : ATT-01, cibles d'effet visible par attribut (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : un attribut branché se voit-il sur un match ?
+- **Décision** : lot `methode/ATT-01` (3 h) ; `docs/ATTRIBUTS_VISIBLES.md` : attribut à 20 puis à 80, 5 matchs appariés (graines 301 à 305), candidat visible au-delà de 15 % d'écart, tableau des dix plus visibles à noter par le propriétaire au premier VIS-xx ; ligne de renvoi en tête de la section 3 de l'onglet « Fait ». Écart signalé : la décision parle de 44 attributs branchés, l'onglet « Fait » en compte 34 sur 52 ; le lot part de l'onglet. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : « branché » change un nombre, « visible » change ce qu'on voit ; la cible est le réalisme perçu.
+- **Alternatives** : sans objet
+- **Risques** : 5 matchs par valeur ne suffisent pas pour les attributs à effet rare.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « ATT-01 créé le 17/12/2026 (3 h). Audit de visibilité à l'œil des 44 attributs branchés (test ±20 pts, 5+5 matchs, graines 301–305). Les jaunes/rouges déclenchent des tickets en Partie 3 ou sont acceptés comme dettes. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-095 — Revue de la feuille de route (partie 2) : CON-01, registre des constantes (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : les constantes du moteur sont-elles des lois, des choix validés ou des rustines ?
+- **Décision** : lot `methode/CON-01` (1 h, premier de la partie 2) ; `docs/REGISTRE_CONSTANTES.md` : valeur, emplacement, type (loi physique, constante authored, seuil de perception, constante de réglage, inconnu), justification, test d'ablation ; liste minimale de dix constantes ; question du 30 m/s écrite avec les deux lectures (clamp ou borne physique), soumise au propriétaire, non tranchée par le lot. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : une constante non nommée est une rustine qui s'ignore ; le registre des couches (`L137`) ne les nomme pas.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « CON-01 créé le 17/12/2026 (1 h). Registre des constantes : valeur, type, justification, test d'ablation. 30 m/s à trancher (clamp vs borne physique). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-096 — Revue de la feuille de route (partie 2) : POOL-01, regroupement statistique sur staging (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : les effets non significatifs de `L51b`, `L53b`, `L163` (face-à-face, buts) sont-ils réels ?
+- **Décision** : lot `methode/POOL-01` (3 h, prérequis `L142`) ; `docs/POOL_01_PROTOCOLE.md` : 100 paires appariées par graine (1 à 100), machine seule, même nombre de processus des deux côtés, tests appariés, Benjamini-Hochberg à 5 % ; non lancé. Point signalé : la décision cite « main post-L43b graines 1–100 » ; la série post-`L43b` porte sur les graines 0 à 99 d'une révision antérieure à la phase 0, et après la fusion main égale staging : la référence appariée est la révision d'avant la fusion (`6b61a2b`), jouée en worktree. les instruments sont créés comme lots ouverts, documents de protocole écrits, exécution plus tard lot par lot (réponse du propriétaire du 17/12/2026 : « Créer les instruments (Recommandé) »).
+- **Justification** (du propriétaire) : à 5,7 buts (écart-type ≈ 1,5), un effet de − 0,34 but demande environ 150 à 200 matchs appariés ; trois lectures de 100 matchs concluraient chacune « non significatif ».
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : extension à 200 paires seulement sur décision du propriétaire, si un effet plausible dépasse 3 %.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « POOL-01 créé le 17/12/2026 (3 h). 100 paires staging vs main (graines 1–100), machine seule, BH 5 %. Extensible à 200 paires sur décision du propriétaire si effet plausible > 3 %. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+  - 17/12/2026, réserve A1 de l'expert (puissance : écart-type de la différence appariée ≈ 3,4 buts, environ 800 paires nécessaires, 17 % de puissance à 100 paires) acceptée par le propriétaire : « Accepter, trancher au lancement (Recommandé) » ; phrase de puissance corrigée dans le protocole, choix (environ 800 paires, face-à-face, ou intervalle sans verdict) soumis au propriétaire au lancement.
+
+### DEC-097 — Revue de la feuille de route (partie 2) : SJ05 à SJ08 avant la calibration, SJ09 à SJ12 après (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : où se rangent les styles de joueurs ?
+- **Décision** : rien n'est déplacé : SJ05 à SJ08 (centraux, latéraux, milieux, ailiers) restent avant `L80` à `L82` ; SJ09 à SJ11 restent après la calibration (partie 1) ; SJ12 est retiré (DEC-098).
+- **Justification** (du propriétaire) : ces quatre familles touchent chaque ballon et se voient au centre du cadre ; la calibration doit être cohérente avec elles.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « SJ05–SJ08 restent avant L80–L82 (déjà le cas). SJ09–SJ12 restent après (déjà fait en Partie 1). »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-098 — Revue de la feuille de route (partie 2) : huit lots retirés pour financer les instruments (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
+- **Question** : comment financer les 24 h des instruments ?
+- **Décision** : `L92`, `L16`, `L79`, `L67`, `L13`, `L41`, `L26`, `SJ12` retirés (26 h 35 ; statut « Retiré — décision du propriétaire du 17/12/2026, remplacé par CAL-01 / VIS-01 / SCE-01 / ATT-01 », fichiers de lot mis à jour, onglet des livrés). Vérification des attentes : contrairement à la liste du propriétaire, `L79` était attendu par `L86`, `L87`, `L88` et `L89` (après la calibration) : retiré de leur colonne « Attend » ; aucun autre lot n'attendait les sept autres. Total suivi : 388 h 15 + 24 h − 26 h 35 = 385 h 40. Tickets : 196 en comptant un ticket par instrument, créneau et lot retiré, 191 à la colonne « Nb tickets », les lots retirés en comptant 13.
+- **Justification** (du propriétaire) : les instruments remplacent les validations dispersées ; les validations d'après la calibration deviennent en partie redondantes.
+- **Alternatives** : sans objet
+- **Risques** : `L86` à `L89` (cartons, remplacements, VAR) se feront sans la règle commune du temps additionnel du `L79`.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « 8 tickets retirés le 17/12/2026 (26 h 35) : L92, L16, L79, L67, L13, L41, L26, SJ12. Motif : remplacés par CAL-01, VIS-01, SCE-01, ATT-01. Total net après Partie 2 : 385 h 40. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
+
+### DEC-099 — Revue de la feuille de route (partie 3) : L62, L63, L64 avant la calibration (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : où se rangent les coups de pied arrêtés authored ?
+- **Décision** : `L62` (coup franc direct et touche longue, 3 h 20), `L63` (coup franc indirect et passe en retrait au gardien, 3 h 20) et `L64` (coup franc centré, penalty et validation des coups de pied arrêtés, 4 h 35) passent de « Après la calibration » à la phase 5, juste après `L61` et avant `L124` et `L80`. Attentes : `L62` = `L32`, `L59`, `L61` ; `L63` = `L61` (aucun prérequis moteur, passage après le groupe des coups de pied arrêtés) ; `L64` = `L59`, `L60`, `L61`, `L62`, `L63` (`L82` retiré des trois). Vagues de la phase 5 : `L62` et `L63` en vague 3, `L64` en vague 4 ; vagues d'« Après la calibration » recalculées (`L86` à `L91`, qui ne dépendent plus de `L64` dans leur phase). `L86` garde `L64` et `L82` : inchangé. Fichiers de lot : `Blocked by` complétés (`L61`), statut et test de légitimité (`docs/AUTHORED_RULES.md`) ajoutés.
+- **Justification** (du propriétaire) : les coups de pied arrêtés authored produisent des buts ; calibrer les volumes puis ajouter 11 h 20 de coups de pied arrêtés qui produisent des buts serait absurde.
+- **Alternatives** : sans objet
+- **Risques** : la phase 5 s'allonge de 11 h 20 avant la calibration.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L62, L63, L64 déplacés avant L124/L80 le 17/12/2026. Motif : les CPA authored produisent des buts ; ils doivent être calibrés avec les volumes, pas après. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-100 — Revue de la feuille de route (partie 3) : règles des séquences authored (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : à quelles conditions une séquence authored est-elle acceptable ?
+- **Décision** : `docs/AUTHORED_RULES.md` (lot `methode/AUTHORED-RULES`, 2 h, « Outillage et méthode », juste après `CON-01`) : trois catégories (loi générale, constante physique, séquence authored), test de légitimité (type, signature et borne si authored, référence si constante, ablation, contradiction), grille des quatre cas nommés, règle de commit (référence de la DEC et de la section du test obligatoire, refus au contrôle qualité sinon). Le 30 m/s y est rattaché à la constante vivante `possession.MAX_PASS_MPS` (DEC-070, citée par la décision, est retirée).
+- **Justification** (du propriétaire) : le propriétaire accepte les séquences authored si elles sont intelligentes, bornées, étiquetées et sans incohérence avec les lois générales ; la condition doit devenir une règle lisible, pas un accord oral, pour qu'une rustine ne passe pas déguisée.
+- **Alternatives** : sans objet
+- **Risques** : frontière entre authored et rustine à éprouver sur les premiers cas.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « `docs/AUTHORED_RULES.md` créé le 17/12/2026 (2 h). Trois catégories (loi / constante physique / authored), test d'ablation, grille des 4 cas nommés. Règle de commit : référence DEC obligatoire pour tout authored ou constante. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-101 — Revue de la feuille de route (partie 3) : L157 découpé au lancement (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : comment éviter qu'un lot mixte diagnostic et correctif dérive ?
+- **Décision** : `L157` (6 h 15) est déclaré découpé à son lancement en `L157a` (diagnostic, 2 h ; arrêt si les passes jouées dans une ligne fermée pendant un pivot sont moins de 10 % des passes sous pression : clôture en dette, sans `L157b`) et `L157b` (correctif, 4 h 15, clés de jugement continues : Vision, Decisions, Composure, Passing ; conditionnel). Aucun des deux n'est créé maintenant ; le tableau garde `L157` à 6 h 15 et un ticket ; mention et hypothèse actionnable ajoutées au fichier de lot.
+- **Justification** (du propriétaire) : le précédent `L143` / `L158` montre que les lots mixtes diagnostic et correctif dérivent : deux livrables, deux issues possibles.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : `L157a` : moins de 10 % des passes sous pression → dette, pas de `L157b`.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « L157 découpé en L157a (2 h, diagnostic, critère d'arrêt à 10 % des passes sous pression) et L157b (4 h 15, correctif conditionnel). Total inchangé 6 h 15. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-102 — Revue de la feuille de route (partie 3) : registre des dettes nommées (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : où nommer une dette pour que CAL-01 ne la réinvente pas à chaque porte ?
+- **Décision** : `docs/DETTES.md` (lot `methode/DETTES`, 2 h, « Outillage et méthode ») : identifiant, description, origine, mesure, cible et bande, lot porteur, statut, seuil CAL-01 ; quinze dettes D-01 à D-15. Écarts relevés en lisant les sources : D-09 (coulissement) vaut 0,25 contre 0,39 dans `docs/agents/portes.md` (dette n° 2), le brief citait 0,19 ; le tableau des dettes de `portes.md` (numéros 1 à 21) reste celui des portes, le registre y renvoie, et `docs/CAL_01_PROTOCOLE.md` (inchangé, sur décision) cite encore `portes.md` : un CAL-01 inscrit la dette dans les deux quand elle touche une métrique de porte.
+- **Justification** (du propriétaire) : les dettes sont éparpillées ; les dettes n° 10 et 11 sont renvoyées à `L80` à `L82` ; un registre unique nommé, avec lot porteur et seuil, est la seule façon pour CAL-01 de nommer une dette sans la réinventer.
+- **Alternatives** : sans objet
+- **Risques** : deux tableaux de dettes à tenir en cohérence (rapprochement à faire par le lot DETTES).
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « `docs/DETTES.md` créé le 17/12/2026 (2 h). 15 dettes nommées, lot porteur, seuil CAL-01. Toute dette hors bande à un CAL-01 est ajoutée au tableau. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-103 — Revue de la feuille de route (partie 3) : 30 m/s tranché à CON-01 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : le 30 m/s est-il une borne physique ou un plafond posé sur la passe ?
+- **Décision** : pas de décision maintenant : `CON-01` lit le code (lecture seule) et écrit les deux lectures dans `docs/REGISTRE_CONSTANTES.md` ; le propriétaire tranche au retour. Plafond sur la vitesse de passe → rustine, retrait et mesure de la conséquence (loi générale : énergie de la frappe, pas un plafond sur le ballon en vol). Borne physique → constante physique inscrite, pas de retrait. Constante concernée : `possession.MAX_PASS_MPS` (passes, tirs, frappe du gardien).
+- **Justification** (du propriétaire) : trancher avec le code lu, pas avant.
+- **Alternatives** : sans objet
+- **Risques** : un retrait changerait passes, tirs et frappes du gardien en même temps.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « trancher à CON-01. Ne pas décider maintenant. […] Si clamp sur vitesse de passe : c'est une rustine, retirer et mesurer la conséquence (loi générale = énergie cinétique de la frappe, pas un plafond sur le ballon en vol). Si borne physique : l'inscrire comme constante physique, pas de retrait. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-104 — Revue de la feuille de route (partie 3) : 90° du L53b (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : la posture de trois-quarts du `L53b` est-elle une loi continue ou un seuil ?
+- **Décision** : acceptée comme authored si l'orientation du défenseur de la dernière ligne est un mélange continu (poids fonction de la position relative, sans `if angle >= 90`), refusée si seuil. Vérification en lecture seule dans le passage de `CON-01`. Seuil → ticket « Continuité de la loi : posture de trois-quarts » (type authored, attribut qui branche, test d'ablation), à la discrétion du propriétaire à la lecture du rapport. Continu → `L53b` clos définitivement et réserve retirée.
+- **Justification** (du propriétaire) : authored acceptable seulement si continu.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « accepté comme authored si continu, refusé si seuil. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-105 — Revue de la feuille de route (partie 3) : 1 m de l'axe du L96 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : le côté faible peut-il revenir près de l'axe ?
+- **Décision** : retour uniquement en biais doux dans le score de placement (poids fonction de la distance à l'axe), jamais en position forcée ; retrait du `L96` confirmé ; aucun ticket tant que `PER-01` n'a pas rendu son audit.
+- **Justification** (du propriétaire) : une position forcée est une rustine ; un biais continu est acceptable.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « retour uniquement en biais doux dans le score de placement (poids fonction de la distance à l'axe), jamais en position forcée. Le retrait du L96 est confirmé. Pas de ticket tant que PER-01 n'a pas produit son audit. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-106 — Revue de la feuille de route (partie 3) : 5 m du piège du hors-jeu (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : le piège du hors-jeu se déclenche-t-il par un seuil ?
+- **Décision** : accepté comme authored si la décision de monter est une fonction continue de la distance entre la ligne et l'attaquant ; vérification en lecture seule dans le passage de `CON-01` qu'il n'y a pas de seuil binaire. Seuil → ticket « Continuité de la loi : piège du hors-jeu » (même mécanisme que DEC-104). Continu → clos.
+- **Justification** (du propriétaire) : un seuil binaire (« attaquant à moins de 5 m alors piège ») est une rustine.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « accepté comme authored si fonction continue de la distance ligne/attaquant. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-107 — Revue de la feuille de route (partie 3) : enchaînement confirmé (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : dans quel ordre attaquer la suite sans redemander ?
+- **Décision** : `docs/NEXT_ACTIONS.md` : CON-01, CAL-01 (protocole ; exécution à `L142`), PER-01, ATT-01, SCE-01, VIS-01 ; puis `L08b-d` (`L08d` puis `L08b`), `L44`, `L162b`, `L142` ; puis POOL-01, CAL-01 exécuté, VIS-02, `L54` ; `L62` à `L64` avant `L124` et `L80` ; SJ05 à SJ08 avant la calibration. Écart relevé : au tableau, `L08b-d` attend `L169` (diagnostic des contre-pressings longs, 2 h, phase 1, DEC-086) : `L169` passe avant `L08b-d` ; il est noté dans le document. L'ordre « `L08d` puis `L08b` » vient de DEC-073 et DEC-083.
+- **Justification** (du propriétaire) : figer les prochains livrables pour enchaîner sans redemander.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Enchaînement confirmé le 17/12/2026 : instruments → phase 1 (L08b-d, L44, L162b) → porte 1 (L142) → POOL-01 + CAL-01 + VIS-02 → phase 2. CPA avant L124/L80. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-108 — Revue de la feuille de route (partie 3) : règle du juste-à-temps (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : revue de la feuille de route du 17/12/2026, partie 3 (arbitrages, aucun code moteur)
+- **Question** : comment arrêter la boucle clôture sans correction → diagnostic → ticket conditionnel ?
+- **Décision** : trois règles ajoutées à la section « Méthode » de `CLAUDE.md` : (1) aucun ticket créé à la clôture d'un ticket sans correction ; la question ouverte devient une dette nommée de `docs/DETTES.md` avec son lot porteur, le ticket ne se crée qu'à la reprise ; (2) au plus deux tickets conditionnels actifs par lot porteur ; (3) un diagnostic sans hypothèse actionnable écrite avant le lancement est refusé au contrôle qualité (suite écrite pour un résultat négatif, positif, ambigu). Vérification des lots de la partie 3 : hypothèse actionnable ajoutée en tête de `L157` (avec le découpage) et de `L162b` ; `L142` (porte) renvoie à son contrat ; `L62` à `L64` (correctifs) reçoivent le test de légitimité. Aucun autre ticket retiré. La règle 2 du `L136` (ticket créé en cours de route ajouté à sa phase) s'applique désormais aux seuls tickets créés à la reprise.
+- **Justification** (du propriétaire) : environ 40 h de diagnostics créés par des clôtures sans correction ; la boucle s'auto-alimente ; précédent `L118a` / `L118b` : diagnostic sans hypothèse, 6 h perdues.
+- **Alternatives** : sans objet
+- **Risques** : une question ouverte peut rester longtemps en dette avant sa reprise.
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Règle du juste-à-temps le 17/12/2026 : aucun ticket créé à la clôture sans correction (dette nommée à la place) ; plafond 2 tickets conditionnels actifs par lot porteur ; refus QC si un diagnostic n'a pas d'hypothèse actionnable écrite avant lancement. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 3) ; appliquée.
+
+### DEC-109 — Après la revue de la feuille de route : leviers par volume de CAL-01 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : suite de la revue de la feuille de route du 17/12/2026 (après la partie 3 ; aucun code moteur)
+- **Question** : que faire d'un volume encore hors bande après la calibration ?
+- **Décision** : lot `methode/CAL-01-LEVIERS` (2 h, « Outillage et méthode », à faire avant le premier CAL-01) ; annexe « Leviers par volume » ajoutée à `docs/CAL_01_PROTOCOLE.md` (section 7) : buts → `L39`, `L70`, `L148`, `L157` ; centres → `L39` ; corners → `L39`, `L60`, `L61` ; les sept autres volumes à compléter par le lot ; un volume hors bande après `L80` à `L82` signale un levier manquant et donne un ticket de comportement, pas de calibration. Un levier lit son volume en témoin, jamais comme cible avant `L80`.
+- **Justification** (du propriétaire) : si un volume reste hors bande après la calibration, ce n'est pas un raté de calibration mais un levier qui manque.
+- **Alternatives** : sans objet
+- **Risques** : sans objet
+- **Critères d'arrêt** : sans objet
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : recommandation « CAL-01 levier (2 h) : dans le protocole, lister les comportements candidats-leviers par volume hors bande (buts → L39, L70, L148, L157 ; centres → L39 ; corners → L39 + L60/L61). Si un volume reste hors bande après L80–L82, ce n'est pas un raté de calibration, c'est un signal « le levier manque » → ticket comportement, pas ticket calibration. », puis « Appliquer les trois. Réserve : 25 h. (Marge plus réaliste pour 6 visionnages ; ligne non dépensée sans GO, donc coût nul tant qu'inactive.) CAL-01 : laisser tel quel avec la note. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».
+
+### DEC-110 — Après la revue de la feuille de route : VIS-07 en porte dure (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : suite de la revue de la feuille de route du 17/12/2026 (après la partie 3 ; aucun code moteur)
+- **Question** : la calibration peut-elle être déclarée verte sans l'œil du propriétaire ?
+- **Décision** : VIS-07 devient une porte dure : deux matchs complets sur le moteur calibré (candidat de `L82`), grille de `docs/GRILLE_VISIONNAGE.md` signée par le propriétaire ; sans elle, la calibration n'est pas déclarée verte et `L82` ne se clôt pas (fiche de `L82` et de VIS-07 mises à jour) ; les 32 lots « Après la calibration » attendent VIS-07 au tableau (colonne « Attend » ; leurs fiches gardent `L82`, la règle est portée par VIS-07, `L82` et le tableau). VIS-07 attend le candidat de `L82`, pas sa clôture (pas de dépendance circulaire).
+- **Justification** (du propriétaire) : « passe l'œil d'un connaisseur » est une exigence non négociable ; un créneau facultatif ne la garantit pas.
+- **Alternatives** : sans objet
+- **Risques** : la calibration peut attendre la disponibilité du propriétaire.
+- **Critères d'arrêt** : grille signée par le propriétaire.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : recommandation « VIS-07 en porte dure (0 h, décision) : le passage de la calibration ne se prononce pas « vert » avant que le propriétaire ait regardé 2 matchs complets sur le moteur calibré et signé la grille. Aujourd'hui VIS-07 est un créneau dans le tableau ; il doit être un refus bloquant. », puis « Appliquer les trois. Réserve : 25 h. (Marge plus réaliste pour 6 visionnages ; ligne non dépensée sans GO, donc coût nul tant qu'inactive.) CAL-01 : laisser tel quel avec la note. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».
+
+### DEC-111 — Après la revue de la feuille de route : réserve « correctifs post-VIS-xx » (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : suite de la revue de la feuille de route du 17/12/2026 (après la partie 3 ; aucun code moteur)
+- **Question** : comment financer les tickets nés des visionnages sans en faire des orphelins ?
+- **Décision** : lot `methode/RESERVE-VIS` : 25 h non allouées, activables seulement sur GO du propriétaire ; chaque activation est notée (date, GO, ticket, heures) et la réserve baisse d'autant ; ligne budgétaire, 0 ticket. Total suivi : 389 h 40 + 2 h (CAL-01-LEVIERS) + 25 h = 416 h 40, dont 391 h 40 hors réserve ; 126 lots, 194 tickets à la colonne. `docs/GRILLE_VISIONNAGE.md` renvoie à la réserve.
+- **Justification** (du propriétaire) : sans réserve, VIS-02 à VIS-07 produisent des tickets orphelins ; 25 h, marge plus réaliste pour six visionnages ; coût nul tant que la ligne est inactive.
+- **Alternatives** : sans objet
+- **Risques** : la réserve gonfle le total affiché (lu avec et sans réserve).
+- **Critères d'arrêt** : réserve épuisée ou fin de VIS-07.
+- **Niveau** : propriétaire
+- **Statut** : validée par le propriétaire le 17/12/2026 : recommandation « Buffer de remédiation (20–25 h) : une ligne budgétaire nommée « correctifs post-VIS-xx », non allouée, activable sur GO. Sans ce buffer, VIS-02 → VIS-07 produisent des tickets orphelins. », puis « Appliquer les trois. Réserve : 25 h. (Marge plus réaliste pour 6 visionnages ; ligne non dépensée sans GO, donc coût nul tant qu'inactive.) CAL-01 : laisser tel quel avec la note. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».
+
+### DEC-112 — CON-01 : 30 m/s gardé comme constante physique, vitesse du tir renvoyée au L32 (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/CON-01` (registre des constantes, mesure seule)
+- **Question** : `possession.MAX_PASS_MPS` (30 m/s) est-il un clamp à retirer ou une borne physique (DEC-103) ?
+- **Décision** : option A. 30 m/s inscrit dans `docs/REGISTRE_CONSTANTES.md` comme constante physique provisoire, sans retrait. La vitesse fixe de tous les tirs (`match.SHOT_SPEED_MPS = MAX_PASS_MPS`) devient la dette D-18 de `docs/DETTES.md`, renvoyée au lot `L32` (puissance de frappe et course du tireur, phase 4, avant `L144`) ; aucun ticket nouveau.
+- **Justification** (du propriétaire) : `L32` couvre déjà la vitesse du tir selon Long Shots et l'élan ; coût nul. Sans `L32`, l'option B (retrait) aurait été retenue.
+- **Alternatives** : option B, retrait de la constante et loi de frappe du tir dans le même lot (passes, tirs et parades changés en même temps).
+- **Risques** : les tirs restent uniformes jusqu'au `L32`.
+- **Critères d'arrêt** : sans objet (aucun changement du moteur).
+- **Niveau** : propriétaire (avis de Fred, niveau 3 : option A, constante physique provisoire et dette « vitesse de frappe selon le joueur »).
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Option A. Garder 30 m/s, ouvrir la dette. Raison : L32 (Puissance de frappe et course du tireur, 3 h 40, phase 4, avant L144) couvre déjà exactement ce problème — « Vitesse du tir selon Long Shots et l'élan ». La dette n'est donc pas un ticket à créer, c'est un renvoi : D-XX “vitesse de frappe fixe à 30 m/s, résolue par L32”. Coût : 0. Si L32 n'était pas là, j'aurais dit B, mais il est là. »
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au `CON-01` ; appliquée.
+
+### DEC-113 — AUTHORED-RULES : « authored » réservé aux séquences, une validation ne légitime pas un nombre ; règle de commit reprise par l'expert et le contrôle qualité (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/AUTHORED-RULES` (mesure seule, aucun code moteur)
+- **Question** : (1) comment faire correspondre les cinq types du registre des constantes (`CON-01`) et les catégories de `docs/AUTHORED_RULES.md`, en particulier une valeur validée par le propriétaire qui n'est ni physique ni une séquence ; (2) la règle de commit de `docs/AUTHORED_RULES.md` doit-elle être reprise par les fiches de l'expert et du contrôle qualité ?
+- **Décision** : (1) option A, sans nouvelle catégorie : « authored » est réservé aux séquences déclenchées par une signature d'état ; le type `constante authored` du registre devient `paramètre de loi`, rangé « loi générale », légitime seulement s'il règle la forme d'une loi continue (pas de seuil, issue branchée sur les attributs), sa valeur restant une constante produit à calibrer ; un seuil ou une durée tout ou rien, même validé, est une `constante de réglage` (rustine candidate : refus pour du code nouveau, dette pour l'existant) ; un `seuil de perception` est une constante physique s'il a une source de physiologie, sinon `inconnu`. (2) Règle reprise dans `docs/agents/validation-tickets.md`, `.claude/agents/expert.md` (REJECTED si le test de légitimité, l'inscription au registre ou l'étiquette `AUTHORED:` manque) et `.claude/agents/controle-qualite.md` (REFUSÉ dans le même cas).
+- **Justification** : `CLAUDE.md`, « aucune rustine, même avec l'accord du propriétaire » ; avis de Fred (niveau 3) : sans cette séparation, « validé » deviendrait synonyme de « légitime » et des seuils entreraient sous étiquette.
+- **Alternatives** : B, quatrième catégorie « paramètre de loi » (mêmes verdicts, risque de rebaptiser tout nombre validé) ; C, tout nombre validé est authored (`FOLLOW_M` passerait ; rejetée par Fred). Pour (2) : reprise dans `validation-tickets.md` seul, ou aucune reprise.
+- **Risques** : si A est trop strict, des seuils validés deviennent des dettes nommées (sans ticket ni code, réversible) ; l'expert et le contrôle qualité refusent désormais un ticket sans test de légitimité.
+- **Critères d'arrêt** : sans objet (aucun changement du moteur).
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A).
+- **Statut** : validée par le propriétaire le 17/12/2026 : (1) « A : forme continue (Recommandé) » ; (2) « Oui, partout (Recommandé) » (réponses aux deux questions du lot).
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au lot `AUTHORED-RULES` ; appliquée (`docs/AUTHORED_RULES.md`, `docs/REGISTRE_CONSTANTES.md`, `docs/agents/validation-tickets.md`, fiches de l'expert et du contrôle qualité).
+
+### DEC-114 — PER-01 : hauteur de la dernière ligne transmise à la voix (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/PER-01` (mesure seule, aucun code moteur)
+- **Question** : le défenseur de la dernière ligne connaît-il la hauteur de sa ligne (la ligne de hors-jeu qu'il tient) comme une consigne d'équipe communiquée, ou seulement par la position perçue de ses partenaires ?
+- **Contexte** : `bloc.py:614-642` calcule une hauteur par équipe (ballon ; pression sur le porteur en positions réelles, l. 618 ; plafond par l'attaquant que perçoit le défenseur le plus bas, l. 629-632 ; gain de vitesse sur les vitesses atteignables réelles, l. 636-637) ; `_line_for` (l. 736-753) la donne à chacun avec le retard de Teamwork (`line_lag_s`, 0 à 1,5 s), sans condition de vue. DEC-063 : la perception à un seul regard produit les bonds de la ligne.
+- **Décision** : option A : consigne d'équipe transmise à la voix par le défenseur le plus bas, reçue avec le retard de Teamwork, seule lecture ; classée « perçu avec délai, canal voix, Teamwork » dans `docs/PERCEPTION.md` et l'audit (`.scratch/v2-realisme/mesures/per-01-audit.md`) ; lectures omniscientes résiduelles et émetteur sans attribut inscrits en dette D-24 (DEC-108), sans correctif. Aucun changement du moteur.
+- **Justification** : sur un terrain, la ligne monte sur ordre et les voisins d'une ligne à plat sont dans la vision latérale ; le regard seul (scans de 0,1 à 0,6 par seconde) laisserait une ligne périmée jusqu'à 10 s et multiplierait les sauts (D-10, dette n° 21 de `portes.md`) ; « suivre la ligne qui bouge » appartient à Teamwork (`docs/CARTE_ATTRIBUTS_V2.md`, `L114`, `L138`) : y ajouter Vision ferait traîner deux fois le même joueur.
+- **Alternatives** : B, regard seul (sauts, double comptage, contradiction avec la carte) ; C, mixte (seconde couche sur la hauteur du défenseur, sans défaut mesuré) ; Leadership comme émetteur (hors de son rayon).
+- **Risques** : lignes trop disciplinées côté opposé, moins de hors-jeu ratés que dans la réalité ; relu au visionnage et à la porte 1.
+- **Critères d'arrêt** : retour au propriétaire avec l'option C si le visionnage montre des défenseurs alignés au mètre près alors que leur voisin est hors de leur champ depuis plus de 2 s ; tout changement futur du canal garde les sauts de ligne sans ballon dans 14,6 par minute ± 5 % (graines 0 à 99).
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A, confiance moyenne).
+- **Statut** : validée par le propriétaire le 17/12/2026 : « À la voix, comme Fred ».
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au lot `PER-01` ; inscrite dans `docs/PERCEPTION.md` (section 4) et l'audit ; aucun code.
+
+### DEC-115 — ATT-01 : audit de visibilité en équipe entière, métriques par action (validée par le propriétaire)
+- **Date** : 17/12/2026
+- **Ticket** : `methode/ATT-01` (mesure seule, aucun code moteur)
+- **Question** : comment mesurer l'ampleur 20 / 80 des 34 attributs branchés dans les 3 h du lot, avec 5 affiches appariées (graines 301 à 305) ?
+- **Contexte** : le protocole de `docs/ATTRIBUTS_VISIBLES.md` prévoit un seul joueur forcé et la métrique propre à chaque comportement ; l'outil existant (`scripts/measure_v2.py`, `_force_attribute`, `profile_tally`) force toute une équipe et ne compte que des actions par équipe ; vitesse, endurance, placement, marquage, détente, centres et relances n'y ont pas de métrique par équipe ; la Taille se lit sur `height_m`, pas par `player_attribute` (`v2engine/portee.py:116-118`).
+- **Décision** : option 1 : toute l'équipe à 80 contre toute l'équipe à 20, chaque affiche jouée deux fois rôles inversés ; métriques par action déclarées dans le ticket avant la série ; écart relatif = (haut − bas) / moyenne(haut, bas), sur la grandeur que l'attribut gouverne ; `visible` si |écart| ≥ 15 % et IC 95 % (Student, 9 degrés de liberté) qui exclut 0 dans le bon sens, `rouge` si l'IC exclut 0 dans le mauvais sens, `jaune` sinon, `non mesuré` si forçage inopérant ou métrique absente ; les non mesurés forment une seule dette de `docs/DETTES.md` (lot porteur : premier VIS-xx) ; volumes (tirs, buts, passes) publiés comme témoins seulement.
+- **Justification** : l'effet par action dépend peu du nombre de joueurs forcés, et l'équipe entière donne environ dix fois plus d'actions mesurées ; un seul joueur noierait l'effet avec 5 affiches ; tient les 3 h ; respecte DEC-108 et la règle d'or.
+- **Alternatives** : 2, nouvel outil de métriques sur la trace (34 attributs, 6 à 8 h) ; 3, protocole littéral (un seul joueur, plus long et plus bruité).
+- **Risques** : effets collectifs amplifiés par le forçage d'équipe ; environ la moitié des attributs non mesurés ; attributs du gardien peu concluants (événements rares) ; le tableau 2 choisi sur les seuls attributs mesurés.
+- **Critères d'arrêt** : témoins Passing, Tackling et Flair (au moins 2 sur 3 significatifs dans le bon sens, sinon arrêt) ; plus de 2 forçages inopérants hors Taille, arrêt ; série incomplète relancée une fois, puis arrêt ; aucun attribut reclassé après lecture des résultats.
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A).
+- **Statut** : validée par le propriétaire le 17/12/2026 : « Équipe entière, comme Fred ».
+- **Historique** :
+  - 17/12/2026, décision du propriétaire au lot `ATT-01`, avant la série.
+
+### DEC-116 — ATT-01 : « visible » veut dire « visible à l'extrême » ; plage réelle 60 → 85 à vérifier (ATT-01b) (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/ATT-01` (mesure seule, aucun code moteur), réserve du propriétaire à l'acceptation du document
+- **Question** : que vaut le classement `visible` d'ATT-01 pour un effectif réel ?
+- **Contexte** : ATT-01 force 20 contre 80 (DEC-115) ; il mesure l'amplitude maximale d'un attribut ; sur un effectif réel, les notes vivent entre 60 et 90.
+- **Décision** : `docs/ATTRIBUTS_VISIBLES.md` dit en tête de sa limite de lecture que « visible » veut dire « visible à l'extrême », pas « visible entre deux joueurs ordinaires » ; dette D-28 « plage réelle 60 → 85 non testée », lot porteur premier VIS-xx, sans ticket maintenant (DEC-108) ; avant le premier VIS-xx (VIS-02), lot `ATT-01b` (environ 1 h, 70 matchs, environ 15 min de machine) : même protocole que DEC-115, équipe entière à 85 contre équipe entière à 60, sur les 7 attributs `visible` seulement (Aggression, First Touch, Tackling, Long Shots, Decisions, Passing, Anticipation) ; les 8 `jaune` et les 18 `non mesuré` ne sont pas refaits (D-25, D-27 suffisent).
+- **Justification** : les 7 visibles portent la conclusion ; si un seul décroche sous 15 % à 60 – 85, l'écart réel entre deux joueurs est trop faible pour se voir à l'œil, ce que la cible du réalisme perçu demande de savoir.
+- **Alternatives** : refaire les 16 attributs mesurés (écartée : les jaunes ne sont déjà pas établis à 20 – 80).
+- **Risques** : à 60 – 85, l'IC à 10 matchs peut rester large ; un `jaune` à 60 – 85 ne prouvera pas l'absence d'effet.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Document et D-25 à D-27 acceptés — avec une réserve inscrite dedans. »
+- **Historique** :
+  - 18/12/2026, réserve du propriétaire à l'acceptation d'`ATT-01`.
+
+### DEC-117 — SCE-01 : S1 mesuré en fenêtre observée sur des matchs entiers, sans injection d'état initial (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/SCE-01` (mesure seule, aucun code moteur)
+- **Question** : comment mesurer S1 (« l'équipe mène 1-0 à la 85e ») alors que l'injection d'un état initial demande du code moteur ?
+- **Contexte** : `simulate_match` (`v2engine/match.py:2131`) part toujours du coup d'envoi, à 0-0, énergie pleine, sans paramètre d'état initial ; le moteur ne lit le score nulle part pour le jeu (seul `added_time.added_minutes` compte les buts) ; V2 n'a ni carton rouge ni exclusion. DEC-092 prévoit l'arrêt du lot si le runner exige du code moteur : arrêt et question au propriétaire.
+- **Décision** : S1 (et S2 par la même voie) se mesure en **fenêtre observée** : matchs joués en entier (graines d'indice 201 à 210, `AUDIT_SEED + k` comme le banc), fenêtre de la 85e minute jouée au coup de sifflet final, chaque équipe classée par son score réel à la 85e (mène, égalité, mené) ; appelé « S1 observé », jamais « S1 injecté ». Le runner d'injection est une dette (D-29, lot porteur `L78`) ; S3 et S4 une dette (D-30, lot porteur `L91`) ; S5 à S8 seront des scènes repérées dans les traces de matchs entiers, définitions écrites avant leur série.
+- **Justification** : le moteur ne lit pas le score, donc « mène 1-0 » et « 0-0 » donnent le même jeu ; la fatigue de fin de match n'est réelle que si le match est joué depuis le début ; la fenêtre observée donne la référence contre laquelle `L78` se mesurera ; juste-à-temps (DEC-108).
+- **Alternatives** : B, buts fictifs ajoutés à la trace depuis `scripts/` (écartée : rustine, fausse le temps additionnel) ; C, ticket moteur créant un point d'entrée d'état initial maintenant (écartée : rien ne change à l'écran avant `L78`, contraire au juste-à-temps).
+- **Risques** : effectif de chaque groupe non maîtrisé ; biais de sélection (l'équipe qui mène est plus souvent la plus forte) ; une fatigue mal modélisée resterait à lire dans la fenêtre, pas dans un état figé.
+- **Critère d'arrêt** : au moins 5 équipes « mène » et 5 équipes « égalité » à la 85e ; sinon la référence est déclarée non lisible et la série est étendue aux indices 211 à 260, sans interprétation des chiffres avant.
+- **Niveau** : propriétaire (avis de Fred, niveau 3, option A).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Option A comme Fred, mesure S1 sur matchs entiers ».
+- **Historique** :
+  - 18/12/2026, arrêt du lot `SCE-01` avant le code (injection impossible sans code moteur), avis de Fred, décision du propriétaire.
+
+### DEC-118 — Buts du build staging : moyenne 6,02 (100 matchs), 5,1 gardé comme référence appariée de CAL-01 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : réserve du propriétaire après la clôture de `methode/SCE-01`
+- **Question** : la baseline staging (5,1 buts, 20 matchs, graines 1 à 20) est-elle la moyenne du build ?
+- **Contexte** : SCE-01 mesure 6,52 buts sur 60 matchs du même build (indices 201 à 260) ; même moteur que 928393f et mêmes affiches (indices 1 à 20 rejoués à l'identique). Série de contrôle : 100 matchs, indices 21 à 120, 6,02 buts, IC à 95 % [5,54 ; 6,50] : exclut 5,1 (critère posé avant la série).
+- **Décision** : moyenne du build staging = 6,02 (100 matchs) dans `docs/SANITY_BAND.md`, `docs/CAL_01_PROTOCOLE.md` et D-01 ; 5,1 reste la référence appariée de CAL-01 (graines 1 à 20, comparaison graine par graine) ; les 60 matchs de SCE-01 ne sont pas réunis à cette moyenne ; dette D-33 (+ 5,6 % de buts staging contre main, lot porteur `POOL-01`).
+- **Justification** : une moyenne de build se lit sur un grand échantillon ; une comparaison de porte reste appariée sur les mêmes graines.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Oui : remplace la moyenne du build par 6,02 (100 matchs), mais garde 5,1 comme référence appariée de CAL-01 (graines 1–20, comparaison par graine). Mets D-01 à 6,02, crée D-32 (+5,6 % de buts staging vs main, porteur POOL-01), ne pool pas SCE-01. » La dette est numérotée D-33, D-32 étant déjà prise par S5 à S8 de SCE-01.
+
+### DEC-119 — ATT-01b exécuté avant POOL-01 et CAL-01 (dérogation, validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/ATT-01b` (mesure seule, aucun code moteur)
+- **Question** : ATT-01b peut-il passer avant POOL-01 et CAL-01 exécuté, que le tableau des lots lui fait attendre ?
+- **Décision** : dérogation (règle 3 de l'ordre des phases), valable pour ce seul ticket : « ATT-01b exécuté avant POOL-01 et CAL-01, mesure seule, 60→85 sur les 7 attributs visibles ». POOL-01 attend toujours `L142`.
+- **Justification** : mesure seule, même outil qu'ATT-01 (`scripts.measure_v2.run` avec `levels`), aucune dépendance réelle à POOL-01 ni à CAL-01 exécuté.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Dérogation accordée pour ATT-01b seul : mesure seule, même outil qu'ATT-01, aucun code moteur, aucune dépendance réelle à POOL-01 ni à CAL-01 exécuté. Lance-le maintenant. Écris la dérogation datée (DEC-119) : « ATT-01b exécuté avant POOL-01 et CAL-01, mesure seule, 60→85 sur les 7 attributs visibles ». POOL-01 attend toujours L142. »
+
+### DEC-120 — VIS-01 : grille acceptée ; un rouge couvert par une dette portée avant L80 ne crée pas de ticket (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/VIS-01` (aucun code)
+- **Question** : un rouge vu au visionnage, déjà couvert par une dette, crée-t-il un ticket ?
+- **Décision** : grille de `docs/GRILLE_VISIONNAGE.md` acceptée (match fixé par créneau, indice 700 + n, rejouable par `scripts/record_v2_trace.py` et `/v2?fixture=` ; repères mesurés par item ; suivi des créneaux). Un rouge ne crée pas de ticket s'il est couvert par une dette ouverte dont le lot porteur passe avant `L80`, ou par un ticket déjà prévu ; une dette « renvoyée post-cal » ou « acceptée » ne couvre pas et le rouge compte dans les deux tickets du visionnage ; le numéro de la dette est noté dans la ligne rouge. Précision (réserve A1 de l'expert, acceptée par le propriétaire le 18/12/2026 : « Accepter A1 ») : le lot porteur doit passer après le créneau et ne pas être encore exécuté ; une dette portée par le visionnage lui-même (« premier VIS-xx ») ou par la porte du créneau ne couvre pas.
+- **Justification** : éviter de recréer des tickets déjà portés (juste-à-temps, DEC-108) sans faire disparaître de la grille un défaut visible renvoyé après la calibration.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Acceptée, avec une précision : la dette qui couvre un rouge doit être ouverte avec un lot porteur avant L80 (ou un ticket déjà prévu). Une dette « renvoyée post-cal » ou « acceptée » ne couvre pas — sinon un rouge visible sur un défaut post-cal disparaîtrait de la grille. Note le numéro de dette dans la ligne rouge du tableau ; si elle est post-cal, elle compte dans les 2 tickets. »
+
+### DEC-121 — `L169` : classement des contre-pressings longs par une copie de la règle DEC-074 rejouée dans la sonde, vérifiée à l'empreinte contre le `L08c` (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L169 (phase 1, diagnostic, mesure seule)
+- **Question** : comment classer par cause les épisodes de plus de 10 s de la règle DEC-074, dont le code n'a jamais été commité, alors que le moteur actuel garde `TRIGGER_S` = 5 s ?
+- **Décision** : mode contrefactuel de `scripts/sonde_courses_pressing.py` (`--contrefactuel`) : règle DEC-074 rejouée par substitution dans le processus de la sonde, texte repris des modifications du `L08c` conservées dans la transcription de session du 17/12/2026, dépôt moteur inchangé, aucun tirage ni constante ; palier 0 : lecture de `L08c-sonde-apres-100.json` ; palier 1 : empreintes des graines 0 à 9 identiques au `L08c`, sinon accord statistique sur 100 matchs (C3 contre-pressing dans [6,2 ; 6,9] %, déclencheurs 5,8 % ± 0,7 point, 1 153 contre-pressings longs ± 10 %, fins et changements de porteur à p > 0,05) ; palier 2 : chronologie par épisode et cause dominante selon la règle écrite dans le ticket avant la série, parts avec IC par bootstrap par match ; hypothèse DEC-108 écrite dans le ticket avant la série.
+- **Justification** : l'observation du moteur actuel (repli après 5 s) biaise les durées sans point de comparaison ; la copie est vérifiable match par match, la règle ne tirant rien et `v2engine/` étant identique à `f654b23` (diff vide, vérifié le 18/12/2026).
+- **Alternatives** : observation seule du moteur actuel (option A, rejetée : biais non mesurable) ; copie de travail reconstruite dans un worktree (rejetée, plus lourde ; transcription gardée comme texte source) ; classement depuis le seul JSON du `L08c` (rejeté : pas de chronologie).
+- **Risques** : copie fidèle en moyenne seulement ; script pris pour une référence moteur (garde-fou : mode signalé contrefactuel, jamais importé par `v2engine/` ; la reprise de la règle repart de la proposition validée, pas du script).
+- **Critères d'arrêt** : palier 1 manqué ou « autre » au-delà de 20 % : arrêt et retour au propriétaire, sans seconde copie ni règle de cause retouchée après coup.
+- **Niveau** : 3 (Fred)
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Option B comme Fred » ; écart assumé à la lettre de DEC-079 (« sonde gardée en lecture seule ») pour ce seul ticket.
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) ; validée.
+
+### DEC-122 — `L169` : règle de sortie du pressing d'équipe, partie (a) seule : fin à l'arrêt de jeu ; reprise du `L08c` au `L170` (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L169 (phase 1, diagnostic) ; crée `v2-realisme/L170` (phase 1, systémique, ajouté à la fin de la phase, avant `L142`)
+- **Question** : au vu du diagnostic des contre-pressings longs, quelle règle de sortie complète du pressing d'équipe ?
+- **Décision** : DEC-074 gardée (course « temps d'arrivée contre temps de vol » à chaque changement de porteur, tirage Teamwork unique par épisode, style Pressing sur la seule cote d'engagement, DEC-073) et complétée par la seule partie (a) de la proposition de Fred : **l'épisode de pressing d'équipe se termine dès que le ballon est mort** (`ball.restart` non nul : touche, sortie de but, corner, faute, coup franc), puisqu'une remise en jeu n'est ni une perte ni une récupération (`situation.py`) et que tous les joueurs se replacent (`cerveau.py`). Partie (b) de Fred (après un changement de porteur, fin sauf si au moins un suiveur gagne sa course, donc aussi sans receveur à `FOLLOW_M` ou moins) **non adoptée** : la question reste ouverte en dette D-34, portée par `L170`, et se tranche sur données après la mesure du résiduel post-(a). Le texte du `L08c` est gardé pour le reste (sans receveur proche : l'épisode continue ; sans suiveur engagé ou toutes courses perdues : fin). `TRIGGER_S` retiré à la reprise ; aucun plafond, aucune constante, aucun tirage ni attribut nouveau.
+- **Justification** : sonde contrefactuelle (PC, 100 matchs, graines 0-99, `.scratch/v2-realisme/mesures/L169-sonde-100.*`, copie exacte : 100 empreintes sur 100), 1 153 contre-pressings de plus de 10 s : ballon mort ou libre 60,8 % [58,1 ; 63,5] (81 % du temps en jeu arrêté, médiane 34,8 s), pressing tenu 32,4 % [29,6 ; 35,3], porteur qui garde 3,9 %, aucun receveur proche 2,7 % ; H = 67,4 % [64,6 ; 70,3]. Propriétaire : une cause, un correctif ; une régression de la porte 1 doit rester attribuable (le `L08c` avait déjà dégradé la compacité de 5,9 %).
+- **Alternatives** : règle de Fred complète, (a) + (b) (non adoptée : deux changements à la fois) ; courses jugées au tireur d'un arrêt de jeu (état fantôme, rejeté par Fred) ; plafond ou `TRIGGER_S` (rustine, rejeté).
+- **Risques** : C3 pourrait rester au-dessus de 5 % avec (a) seul (pressings tenus et cas sans receveur proche intacts) ; compacité et couverture déjà dégradées au `L08c`.
+- **Critères d'arrêt** (posés au `L170`, avant le code) : C0, palier d'entrée sans code (règle (a) rejouée par la sonde contrefactuelle, 100 matchs, graines 0-99, PC) : contre-pressings au-delà de 10 s ≤ 5 % (seuil DEC-078) ; après code : C3 même seuil, C4 0 pas de simulation en pressing d'équipe pendant un arrêt de jeu, C2 0 receveur inatteignable gardé, instrument ≥ 95 % des courses gagnées à 0-1 m, porte 1 : compacité autour du ballon et couverture du presseur dans ± 5 % ; témoins en bande ± 5 % : buts, tirs, face-à-face, récupérations en 5 s. Un critère manqué : arrêt et retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « (a) seulement. Deux raisons : la confirmation de l'hypothèse est fragile (IC bas 64,6 sous le seuil 66,7 — l'hypothèse n'est pas robustement établie) et L08c a déjà dégradé la compacité de 5,9 %. Adopter deux changements à la fois rendrait toute régression inattribuable — contraire à la règle « une cause, un correctif ». (a) traite la cause dominante (60,8 %, ballon mort) et c'est une loi générale : le pressing s'arrête à l'arrêt de jeu, point. (b) est un second mécanisme (32,4 %, pressings réellement tenus) : ticket séparé, après mesure du résiduel post-(a). Si le résiduel > 10 s reste porté par les « vrais pressings tenus », alors (b) se justifiera sur données. Pas avant. »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3), parties (a) et (b) ; partie (a) seule validée. Précision de Claude au propriétaire, même jour : la partie (b) visait les changements de porteur sans receveur proche (2,7 % des épisodes longs), pas les pressings réellement tenus (32,4 %), inchangés dans les deux options ; décision inchangée, le résiduel post-(a) dira quelle part reste et de quelle cause.
+
+### DEC-123 — DIST-01 : pré-audit de distribution des 34 attributs branchés, avec lecture de 3 à 4 mappings attribut → effet (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/DIST-01` (mesure seule, aucun code moteur ; section « Outillage et méthode »)
+- **Question** : sur quelle distribution réelle des notes s'appuiera toute normalisation ou non-linéarité future du passage attribut → effet ?
+- **Décision** : lot `DIST-01` (1 h), « Pré-audit de distribution des attributs branchés », démarrable, sans prérequis. Pour chacun des 34 attributs branchés (onglet « Fait », section 3 : 7 physiques, 10 mentaux, 9 techniques, 7 de gardien, 1 autre), sur l'ensemble des joueurs de la base : moyenne, écart-type, médiane, percentiles 10, 25, 50, 75 et 90 ; une colonne verdict `homogène` / `hétérogène` (seuil : écart-type inter-attributs au-delà de 5 points) ; une note sur la plage réellement peuplée (attributs avec peu de joueurs sous 40 ou au-dessus de 80). Sortie : `.scratch/v2-realisme/mesures/dist-01.md`. Pré-tâche incluse, sans ticket propre : lecture dans le code de 3 à 4 mappings attribut → effet, au moins un par famille (physique, mental, technique, gardien), chacun classé `linéaire`, `saturant`, `seuil` ou `autre`, consignés dans `dist-01.md` (ou `dist-01-mappings.md`). Paramètre de toute normalisation ou non-linéarité future. Rang : avant `ATT-01c`, puis `SCURVE-01` (DEC-124, DEC-125).
+- **Écarts à la demande, signalés au propriétaire et tranchés le 18/12/2026** : la demande plaçait DIST-01 immédiatement avant ATT-01 et faisait attendre DIST-01 à ATT-01 ; ATT-01 est livré depuis le 18/12/2026 (exécuté le 17/12), ATT-01b aussi : DIST-01 est rangé démarrable, avant le test 70 contre 80 (`ATT-01c`). La demande parlait de 44 attributs branchés ; l'onglet « Fait » en compte 34 (écart déjà relevé à DEC-094) : le lot part de l'onglet. `L169` était donné en cours ; il est livré (`f553607`). Aucun démarrage maintenant.
+- **Justification** : une forme de mapping (S-curve, saturante, asymétrique) ne se choisit pas sans connaître où vivent les notes ; ATT-01b a montré une saturation de First Touch au-dessus de 60, d'où la lecture des mappings.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « DIST-01 créé le 18/12/2026 (1 h). Pré-audit de distribution des 44 attributs branchés. Paramètre de toute normalisation ou non-linéarité future. » ; « lecture de 3–4 mappings inclus, classe linéaire/saturant/seuil/autre » ; rang : « Démarrable, avant 70/80 ».
+- **Historique** :
+  - 18/12/2026, ajout à la feuille de route par le propriétaire (chaîne « mapping attribut → effet »), rang corrigé après signalement des écarts.
+
+### DEC-124 — ATT-01c : test 70 contre 80, « 10 points d'écart sont-ils visibles ? » (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/ATT-01c` (mesure seule, aucun code moteur ; section « Outillage et méthode »)
+- **Question** : un écart de 10 points entre deux joueurs se voit-il ? ATT-01 teste 20 contre 80, ATT-01b 60 contre 85 : ni l'un ni l'autre ne répond à l'écart ordinaire de 10 points.
+- **Décision** : lot `ATT-01c` (1 h), test 70 contre 80, 5 + 5 matchs (graines d'affiche 306 à 310, chacune jouée deux fois rôles inversés, indices fixés au lancement), même protocole et mêmes métriques qu'ATT-01 (DEC-115) ; critère : au moins un attribut passe le test 70 contre 80 ; attributs testés fixés au lancement, avant la série. Attend `DIST-01`. ATT-01 reste à 3 h, livré, inchangé.
+- **Écart à la demande, signalé au propriétaire et tranché le 18/12/2026** : la demande ajoutait ce critère à ATT-01 (3 h → 4 h) ou, à défaut, créait un lot `ATT-01b` ; ATT-01 est clos et le nom `ATT-01b` est déjà pris (60 contre 85, livré le 18/12/2026) : lot séparé `ATT-01c`.
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Test 70 vs 80 ajouté à ATT-01 (1 h) ou en lot séparé ATT-01b. » ; puis : « Nouveau lot ATT-01c ».
+- **Historique** :
+  - 18/12/2026, ajout à la feuille de route par le propriétaire ; nom et rattachement corrigés après signalement des écarts.
+
+### DEC-126 — `L170` : porte 1 manquée (compacité + 6,0 %, couverture - 5,8 %, pressings suivis d'une récupération en 5 s - 19 %) ; code gardé sur la branche, mesure de décomposition avant le choix A ou B (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `v2-realisme/L170` (phase 1, systémique)
+- **Question** : les écarts de porte 1 du `L170`, égaux à ceux du `L08c` (+ 5,9 / - 6,0 %), sont-ils l'effet réaliste de la fin des pressings perdus (moins de temps en pressing d'équipe) ou un défaut à part ?
+- **Décision** : aucune retouche du moteur ; code gardé sur la branche, non fusionné ; mesure seule de décomposition (M1), confirmation de C4 (M2), lecture des courses perdues (M3) ; règle écrite avant la série (DEC-108), rendue contraignante par le propriétaire. Strates : pressing d'équipe de l'équipe qui défend actif ou non (base : `trigger_until` dans le futur ; L170 : `pressing_since`) × situation de l'équipe qui défend × moitié du ballon (propre ou adverse, vue de l'équipe qui défend), sur les échantillons du banc (`Collector._geometry`, une fois par seconde, mêmes fonctions `local_compactness` et `pressing_cover`). Strate jugée : au moins 1 % des échantillons de l'indicateur dans chaque série. Écart d'une strate : écart relatif après - avant, IC 95 % par match apparié (Student, matchs où la strate existe dans les deux séries) ; « hors bande » = estimation au-delà de 5 % dans le mauvais sens (compacité en hausse, couverture en baisse) et IC qui exclut 0. Décomposition de l'écart global (échantillons regroupés) : effet de composition = somme des (part après - part avant) × moyenne avant ; effet dans les strates = somme des part après × (moyenne après - moyenne avant) ; part expliquée = composition / écart global. **Positif** (option A, dette nommée : lignes 7, 9 et 10 de la porte 1 lues contre la base `L170`, porte de relecture désignée ; recul de couverture concentré dans la moitié adverse -> dette « couverture du presseur dans la moitié adverse », lot porteur désigné par le propriétaire, aucun ticket créé) : pour les deux indicateurs, part expliquée d'au moins 80 % et aucune strate jugée au-delà de 2 % dans le mauvais sens avec un IC qui exclut 0. **Négatif** (option B : retrait comme au `L08c`, dette, leçon en section 9, pas de seconde version) : une strate jugée **sans** pressing d'équipe hors bande pour l'un des deux indicateurs. **Ambigu** (tout autre cas, dont une strate entre 2 et 5 %, une strate avec pressing hors bande ou une part expliquée entre 50 et 80 %) : graines 100 à 199 rejouées, puis décision du propriétaire, défaut B. M2 : pas où un pressing d'équipe est encore ouvert après la mise à jour des rôles alors que le ballon était déjà mort au début de cette mise à jour (branche `L170`) ; 0 -> C4 présenté comme tenu sous cette lecture ; autre chose -> C4 manqué. M3 : écart (temps d'arrivée - vol de la passe) des courses perdues, tranches de 0,25 s, lecture sans seuil. Séries : base `a440ba1` (moteur identique à `f654b23`) dans `C:\simulafoot-series\L170-base`, branche `L170` dans le dépôt ; graines 0 à 99, PC, 18 processus ; sonde `.scratch/v2-realisme/mesures/l170_strates.py` (mesure seule, aucun fichier de `v2engine/`).
+- **Justification** : C3 (3,6 %), C2 (0) et l'instrument (97,7 %) tenus ; écart attribuable à DEC-074, non à la partie (a) ; le rôle COUVERTURE n'existe que dans la moitié défendue (`v2engine/defense.py`) ; une référence bâtie sur une durée fixe de 5 s (C2 violé) peut rendre la bande intenable pour toute règle de sortie.
+- **Alternatives** : A immédiate (seuil déplacé après coup, cause non mesurée) ; B immédiate (règle conforme jetée, durée fixe gardée) ; diagnostic de la couche de couverture (correctif présumé, plus large que la cause).
+- **Risques** : décomposition trompeuse (un défaut réel du bloc caché jusqu'à la porte 2 ou au visionnage ; la dette le rend retrouvable) ; témoins écrits « en bande ± 5 % » au ticket hors bande (buts - 10,7 %, tirs - 9,0 %, face-à-face - 16,6 %), lecture non tranchée.
+- **Critères d'arrêt** : la règle ci-dessus, 100 matchs appariés, graines 0 à 99, PC ; ambigu -> graines 100 à 199 puis propriétaire.
+- **Niveau** : 3 (Fred), tranché par le propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « D — la règle reste sur la branche, la mesure part, et la règle de décision de Fred est rendue contraignante. »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) après la série « après » du `L170` ; règle de décision rendue contraignante par le propriétaire.
+  - 18/12/2026, mesure jouée (100 matchs appariés, PC) : **négatif** ; composition - 7 % (compacité) et - 21 % (couverture) de l'écart ; strates sans pressing hors bande (couverture, défense placée, moitié adverse - 30 % ; compacité, défense placée, moitié propre + 5,7 %) ; M2 = 0 (C4 tenu sous cette lecture) ; option B appliquée : code retiré, `L170` clos sans correction, dette D-35, leçon en section 9.
+
+### DEC-125 — SCURVE-01 : mapping non linéaire attribut → effet, conditionnel, non activé (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `methode/SCURVE-01` (conditionnel, non démarré ; section « Outillage et méthode »)
+- **Question** : que faire si un écart d'attribut réaliste ne se voit pas à l'écran ?
+- **Décision** : lot `SCURVE-01`, « Mapping non linéaire attribut → effet (conditionnel) », estimation 3 h + 15 h de reprise de la calibration, **conditionnelle, non comptée dans le total tant que non activé**. **Activation sur seule décision du propriétaire, jamais automatique**, après lecture d'`ATT-01c` (70 contre 80 conclu « invisible ») ou des résultats d'ATT-01 et d'ATT-01b déjà disponibles. Si activé : livré avant `L80` (calibration). Contenu si activé : choisir la forme sur données (S-curve centrée sur la moyenne et l'écart-type de DIST-01, saturante en 1 − exp(−k·x), asymétrique à pente forte en haut ; jamais par défaut), implémenter, mesurer sur 100 matchs, refaire l'audit ATT-01 sur le nouveau mapping. Attend `ATT-01c` et `DIST-01`. Non démarrable.
+- **Écart à la demande, signalé au propriétaire et tranché le 18/12/2026** : la demande conditionnait l'activation à « ATT-01 conclut 20 contre 80 invisible sur au moins un attribut » ; ATT-01 est déjà lu : aucun attribut n'y est établi invisible (8 `jaune`, 18 `non mesuré`), et First Touch sature au-dessus de 60 (ATT-01b) ; condition retenue : lecture d'ATT-01c ou des résultats d'ATT-01 et d'ATT-01b.
+- **Risques** : un mapping global touche tous les comportements à la fois (couche unique par comportement, `docs/REGISTRE_COUCHES_V2.md`) ; toute constante de forme reste au propriétaire ; un mapping choisi pour la visibilité ne doit pas devenir une rustine de volume (règle d'or avant `L80`).
+- **Niveau** : propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « SCURVE-01 créé le 18/12/2026, conditionnel à ATT-01. Non activé. Si activé, avant L80. Forme à choisir sur données (S-curve / saturante / asymétrique). » ; condition : « ATT-01c invisible ou lecture ».
+- **Historique** :
+  - 18/12/2026, ajout à la feuille de route par le propriétaire ; condition d'activation reformulée après signalement des écarts.
+
+### DEC-127 — Chaîne de blocage `L08b` / DEC-073 : le style Pressing se pose sur le tirage d'engagement existant ; D-35 sort des prérequis de `L08b-d` ; références de la porte 1 pour les métriques liées au pressing (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : diagnostic de la chaîne de blocage `L08b` / DEC-073 (lecture seule, aucun code moteur) ; concerne `v2-realisme/L08b-d`, `L142`, D-34, D-35
+- **Question** : `L08b` attend-il une sortie du pressing par condition (`docs/NEXT_ACTIONS.md`, point 7 ; D-35), ou seulement que le style ne soit pas posé sur `TRIGGER_S`, `FOLLOW_M` ni `REST_DEFENDERS` (DEC-073) ?
+- **Décision** : (1) le style Pressing multiplie la cote du tirage d'engagement Teamwork, unique par déclenchement (`v2engine/defense.py:523`, `follow_probability`), tirage que DEC-074 désignait déjà et qui ne dépend pas de la règle de sortie ; `TRIGGER_S` n'est ni lu ni multiplié ; (2) l'ordre de DEC-073 est tenu (`L08c` clos, DEC-079) ; le prérequis restant est `L08d` (décision « quitter sa place pour suivre », à la place de `FOLLOW_M` et `REST_DEFENDERS`) ; (3) D-35 et D-34 sortent des prérequis de `L08b-d` et restent ouvertes, lot porteur à nommer à la porte 1 (`L142`) ; « Blocked by : `L169` » est rempli (`L169` livré) ; (4) le contrat de `L142` nomme le moteur de référence de chaque métrique et dit, pour la compacité autour du ballon, les pressings suivis d'une récupération en 5 s et la couverture du presseur, si la référence est bâtie sur la fenêtre fixe de 5 s ; toute strate de comparaison se définit par un état identique dans les deux séries (situation de l'équipe qui défend, moitié du ballon), jamais par un indicateur interne du moteur jugé (`trigger_until`, `pressing_since`).
+- **Justification** : DEC-073 n'écrit aucune condition de sortie ; DEC-074 : « multipliera la cote du seul tirage d'engagement, jamais la course » ; le tirage ne lit pas `TRIGGER_S` (`defense.py:519` contre `:523`) ; la condition « attend une sortie par condition » apparaît le 18/12/2026 (`NEXT_ACTIONS.md`, `17cbc09` ; `DETTES.md`, D-35) sans citation du propriétaire ; boucle `L08b-d` -> D-35 -> `L142` -> `L08b-d` (colonne « Attend » du tableau, `DETTES.md`, `L142`) ; DEC-126 : une référence bâtie sur une durée fixe de 5 s peut rendre la bande intenable pour toute règle de sortie.
+- **Alternatives** : `L08b` attend une sortie par condition (rejetée : condition absente de DEC-073, interblocage de la phase 2) ; lot porteur de D-35 nommé maintenant (rejetée : cause non établie, anticipe `L142`) ; `L08b-d` retiré des prérequis de `L142` (rejetée : DEC-086) ; style sur la durée du pressing (rejetée : valeur cible, DEC-073, DEC-074).
+- **Risques** : effet du style mesuré sous la fenêtre fixe de 5 s ; série de 200 matchs du `L08b` à rejouer si une sortie par condition est adoptée plus tard (environ 40 min de machine, pas de code à refaire) ; suiveurs qui gardent un receveur hors d'atteinte un peu plus nombreux chez les équipes Pressing tant que D-35 est ouverte (ordre de grandeur de Fred, + 2,5 à + 5 % relatif, extrapolé de la cote, non mesuré) ; hypothèse écrite de DEC-073 (« `L08c` supprime `TRIGGER_S` ») démentie par DEC-079.
+- **Critères d'arrêt** : ceux de DEC-073 pour le `L08b`, inchangés ; le rapport du `L08b` dit que son effet est mesuré sous la fenêtre fixe ; à la lecture : aucun prérequis de `L08b-d`, `L44`, `L162b` ne pointe vers une dette dont le lot porteur dépend de `L142` ; contrat de `L142` refusé s'il juge une métrique liée au pressing contre une référence à fenêtre fixe sans le dire.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Option 1 comme Fred »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) au diagnostic de la chaîne de blocage `L08b` / DEC-073 ; validée par le propriétaire (option 1).
+
+### DEC-128 — `L08d` : suiveurs du pressing engagés par la course (temps d'arrivée contre temps de passe), joueurs restés derrière à la perte alignés sur 09g ; `FOLLOW_M` gardé pour les receveurs et leur lâcher (dette) (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L08b-d (partie `L08d`, phase 1, systémique)
+- **Question** : par quelles conditions individuelles remplacer `FOLLOW_M` et `REST_DEFENDERS` dans le suivi du pressing d'équipe, en gardant un tirage d'engagement Teamwork unique pour la cote du style (DEC-127) ?
+- **Décision** : tirage d'engagement Teamwork inchangé (`defense.start_team_press`, `follow_probability`), seul point du style ; une nouvelle affectation d'un suiveur à un receveur n'a lieu que si son temps d'arrivée à son point de marquage côté ballon (`movement.time_to_reach_s`, délai de réaction d'Anticipation compté seulement là où le mouvement le paie : au contre-pressing, le reste du délai depuis la perte, `cerveau.think` gardant l'action offensive pendant ce délai ; aux déclencheurs, aucun) est au plus le temps de passe du porteur au receveur (`possession.pass_travel_s`), sans marge ; elle remplace l'exclusion des joueurs à plus de `FOLLOW_M` du ballon à la perte ; un suiveur déjà affecté à ce receveur n'est pas retesté (aucune sortie nouvelle) ; à la perte, les `rest_defense_count` joueurs de champ les plus reculés (règle 09g de la possession, entre 2 et 4) ne suivent pas, à la place des `REST_DEFENDERS` fixes ; Positioning non lu ; `FOLLOW_M` gardé pour la liste des receveurs et leur lâcher (dette, lot porteur à nommer à la porte 1, `L142`) ; aucune constante nouvelle.
+- **Justification** : 26,6 % des courses des suiveurs gagnées (sonde du L163, 100 matchs, PC), 76 % des courses à plus de 6 m de leur point à l'entrée du `L08c` ; le rayon côté receveurs sert aussi à lâcher le receveur suivi : y toucher, c'est toucher la sortie du pressing (D-34, D-35) ; une seule règle « qui reste derrière » (09g, `defense.rest_defense_count`).
+- **Alternatives** : A complète, rayon remplacé aussi côté receveurs (rejetée : troisième essai de sortie, risque D-35) ; B, porte Positioning (rejetée : hors du rôle de l'attribut, R1, double couche avec 09g et 10b) ; C, rayon seul (rejetée : deux règles des joueurs restés derrière) ; temps de contrôle du receveur ajouté (rejetée : terme nouveau).
+- **Risques** : couverture du presseur en baisse ; pressing trop affaibli si le temps de passe est court (sonde d'entrée avant le code) ; délai de réaction : vérifié au lancement (payé à la perte, pas aux déclencheurs).
+- **Critères d'arrêt** : 100 matchs appariés, graines 0 à 99, PC, 18 processus ; courses gagnées par les suiveurs nouvellement affectés en hausse (IC95 hors de 0) ; part des nouvelles affectations à plus de 6 m de leur point en baisse ; compacité autour du ballon et couverture du presseur dans ± 5 % ; buts, tirs et face-à-face en témoins (± 5 %) ; échec : arrêt, retrait, retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « A comme Fred »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) au lancement du `L08d` ; option A validée par le propriétaire. Candidat de Fred pour la dette `FOLLOW_M` (`L149`) écarté : reporté après la calibration (DEC-082) ; lot porteur à nommer à `L142`.
+
+### DEC-129 — `L08d` clos sans correction ; couverture du presseur absente dans la moitié adverse nommée cause probable des trois échecs à signature identique ; aucune règle sur les suiveurs avant la porte 1
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L08b-d (partie `L08d`, phase 1, systémique) ; concerne `L142`, D-34, D-35, D-36
+- **Question** : après l'échec de DEC-128 (C3 manqué, même signature que `L08c` et `L170`), que faire du `L08d` et du lot `L08b-d` ?
+- **Décision** : (1) `L08d` clos sans correction, code retiré (`v2engine/`, `tests/`, `docs/REGISTRE_COUCHES_V2.md` identiques à `b41d054`), patch gardé (`.scratch/v2-realisme/mesures/L08d-code-retire.patch`) ; (2) diagnostic de lecture demandé par le propriétaire avant la clôture (`.scratch/v2-realisme/mesures/L08d-diagnostic-couverture.md`) : le rôle `COUVERTURE` n'existe que porteur dans la moitié défendue (`v2engine/defense.py:681-682`, constante validée par le propriétaire le 30/10/2026 au `v2-collectif/07`, avant le pressing d'équipe) ; couverture de base environ 0,78 en moitié propre contre 0,32 à 0,45 en moitié adverse (strates du `L170`) ; la perte des règles retirées s'y concentre ; la compacité monte aussi en moitié propre (question distincte) ; (3) dette D-36, lot porteur à nommer à `L142`, avec deux questions actionnables (Q1 couvreur du presseur haut, réponses A, B, C et leur suite ; Q2 compacité) et une sonde de rôle sur l'ellipse, hypothèse écrite (DEC-108) ; (4) aucune règle d'entrée ou de sortie des suiveurs avant que la porte 1 ait tranché Q1 ; `FOLLOW_M` et `REST_DEFENDERS` restent (D-17, D-19) ; (5) `L08b` démarre sur le tirage d'engagement existant (DEC-127), son rapport dit que les suiveurs ne sont pas filtrés ; (6) le contrat de `L142` ne redéfinit pas la compacité autour du ballon ni la couverture du presseur pour faire passer une règle sur les suiveurs ; l'avis de Fred sur la référence (DEC-127, point 4) est nuancé : la référence porte une fonction réelle, pas seulement un défaut.
+- **Justification** : trois règles différentes, même signature (`L08c` + 5,9 % / - 6,0 % ; `L170` + 6,0 % / - 5,8 % ; `L08d` + 5,3 % / - 6,4 %) ; pressings suivis d'une récupération en 5 s - 18 % au `L08d` (événement, pas géométrie) ; strates du `L170` : moitié adverse - 0,15 à - 0,30, moitié propre - 0,04 à + 0,06 sauf une strate de 2 % ; DEC-108 (pas de diagnostic sans hypothèse actionnable).
+- **Alternatives** : décomposition par strate du `L08d` (rejetée : ne change pas la décision de clore) ; redéfinir les métriques ou la référence (rejetée : masquerait une fonction absente) ; seconde version avec le temps de contrôle (rejetée sans décision du propriétaire, échec probable sans couvreur haut) ; garder seulement `rest_defense_count` (rejetée : effet non séparé, seconde version) ; ticket « couvreur haut » maintenant (rejetée : juste-à-temps, anticipe `L142`).
+- **Risques** : cause non isolée pour le `L08d` (rattachement par la signature) ; part du bloc, des compensations et des indisciplinés dans la couverture haute inconnue ; courses lointaines un peu plus nombreuses chez les équipes Pressing au `L08b` (+ 2,5 à + 5 % relatif, ordre de grandeur de Fred, non mesuré) ; série du `L08b` à rejouer si une règle sur les suiveurs est adoptée plus tard.
+- **Critères d'arrêt** : `v2engine/`, `tests/`, `docs/REGISTRE_COUCHES_V2.md` identiques à `b41d054` ; D-36 inscrite avec son lot porteur « à nommer à `L142` » ; leçon en section 9 de `docs/agents/revision-feuille-de-route.md` ; aucun prérequis du `L08b` vers D-36.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « avant de clore L08d, un diagnostic de lecture qui vérifie la ligne de Fred, identifie ce qui produit réellement la couverture, et écrit la question pour la porte 1 sous forme actionnable. Puis clore L08d, puis L08b. »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) après l'échec du `L08d` (DEC-128) ; diagnostic de lecture fait avant la clôture, à la demande du propriétaire ; origine de la condition « moitié propre » trouvée (`v2-collectif/07`, 30/10/2026), inconnue dans l'avis de Fred.
+
+### DEC-130 — `L08b` clos sans correction : style Pressing sans contraste mesurable sur une base d'engagement saturée ; lot `L08b-d` clos sans correction ; dette D-37 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L08b-d (partie `L08b`, phase 1, systémique) ; concerne `L142`, D-36
+- **Question** : après l'échec de C2 (récupérations dans le tiers adverse des équipes Pressing 5,79 -> 5,72, - 1,3 %, IC95 de l'écart [- 0,61 ; + 0,47] ; 200 matchs appariés, PC), que faire du `L08b` et du lot `L08b-d` ?
+- **Décision** : (1) `L08b` clos sans correction ; code retiré (`v2engine/`, `tests/`, `scripts/bench_series.py` et sa neutralisation `L08b`, `docs/REGISTRE_COUCHES_V2.md` identiques à `b41d054`), patch gardé (`.scratch/v2-realisme/mesures/L08b-code-retire.patch`) ; (2) lot `L08b-d` clos sans correction (`L08d`, DEC-129 ; `L08b`), compté comme prérequis rempli de la porte 1 (`L142`) ; (3) dette D-37 (« base pressing saturée à environ 87 %, style Pressing invisible », formulation du propriétaire du 18/12/2026 ; distincte de D-36, couverture du presseur absente dans la moitié adverse, `v2engine/defense.py:681-682`, vérifié) : cause probable, base d'engagement saturée (part des éligibles engagés 0,868 chez les équipes Pressing et 0,879 chez les autres, passes laissées par action défensive 6,11 et 6,18) ; lot porteur à nommer à `L142` ; hypothèse de reprise : patch rejoué tel quel seulement si l'engagement de base descend sous environ 0,7 après la porte 1 et D-36, C2 dimensionné par un calcul de puissance avant la série, garde « récupérations hautes de l'adversaire » déclarée ; base encore saturée -> emplacement du levier soumis au propriétaire (déclencheurs exclus par DEC-073) ; (4) + 9 % de récupérations hautes chez les adversaires des équipes Pressing (4,70 -> 5,12, IC [+ 0,08 ; + 0,76]) non établi (z environ 2,4, 24 indicateurs lus, ne passe pas Bonferroni), noté dans D-37.
+- **Justification** : critère d'arrêt de DEC-073 ; C1 tenu (engagés par pressing 7,45 -> 7,57, IC [+ 0,10 ; + 0,14]) et C3 tenu (équipes sans le style : engagés + 0,1 %, pressings d'équipe - 0,0 %, contre-pressings - 0,8 %), mais + 1,3 point d'engagement seulement, conforme au calcul (0,87 -> 0,885 à L = 1,15) ; effet attendu sur C2 environ + 0,09 récupération par match contre une demi-largeur d'IC d'environ 0,54 à 200 matchs (de l'ordre de 7 000 matchs pour le voir) ; écart d'engagement entre équipes Pressing et non Pressing - 0,106 -> + 0,004 par pressing : le style comble l'écart d'effectif sans créer de contraste.
+- **Alternatives** : garder le code et déclarer C2 hors d'atteinte (rejetée : critère réécrit après la série, constante sans effet démontré) ; dose plus forte L^k (rejetée : seconde version exclue par DEC-073, L de 2 à 3 nécessaire, volume visé) ; diagnostic du + 9 % d'abord (rejetée : DEC-108, décision inchangée).
+- **Risques** : cause de D-37 non isolée ; compte des pressings lancés (environ 410 par équipe et par match) non vérifié (épisodes ou relances) ; le + 9 % pourrait être réel (dommage évité par le retrait).
+- **Critères d'arrêt** : diff vide contre `b41d054` sur `v2engine/`, `tests/`, `scripts/bench_series.py`, `docs/REGISTRE_COUCHES_V2.md` ; D-37 inscrite avec son hypothèse ; leçon « calcul de puissance avant de déclarer un critère d'effet » en section 9 de `docs/agents/revision-feuille-de-route.md` ; suite complète au compte attendu.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 18/12/2026 : « A, retirer (Recommandé) » ; lot compté comme prérequis de la porte 1 : « Oui, prérequis rempli (Recommandé) »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) après l'échec de C2 du `L08b` ; option A et prérequis de la porte 1 validés par le propriétaire.
+
+### DEC-131 — Diagnostic « base pressing » (`L171`) avant toute nouvelle version du style Pressing ; aucune série du style avant lui ; aucune dose au-delà de DEC-073 ; règle reprise par l'expert (décision du propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : projet/suite-L08b (après la clôture du lot `v2-realisme/L08b-d`) ; crée `v2-realisme/L171`
+- **Question** : après DEC-130 (style Pressing invisible, base d'engagement saturée, D-37), que faire avant de revenir au style Pressing ?
+- **Décision** : (1) D-37 formulée « base pressing saturée à environ 87 %, style Pressing invisible », lot porteur à nommer à la porte 1, patch rejoué seulement si l'engagement de base descend sous environ 0,7 (fait au `L08b-d`) ; (2) ticket `L171`, diagnostic « base pressing » (pourquoi 87 %, constantes et attributs, distribution par équipe, marge nécessaire pour un style visible), phase 1, avant `L142`, dérogation à DEC-108 point 1 ; (3) aucune série du style Pressing avant la livraison de `L171` ; (4) aucune dose de style au-delà de DEC-073 (levier de 2 ou 3, L^k) : saturation et buff ; (5) `defense.py:681-682` (couverture du presseur seulement porteur dans la moitié défendue) vérifié et cité avant D-36 et D-37 (fait au `L08b-d`) ; (6) règle permanente : les points (3) et (4) sont des refus automatiques de l'expert (`.claude/agents/expert.md`, refus 6) et une règle de gouvernance (`docs/NEXT_ACTIONS.md`).
+- **Justification** : DEC-130 (+ 1,3 point d'engagement à L = 1,15 sur une base de 0,87 ; C2 hors d'atteinte par la puissance) ; une dose plus forte viserait un volume sur une base saturée (rustine).
+- **Alternatives** : laisser D-37 attendre son lot porteur sans diagnostic (DEC-108 point 1 ; écartée par le propriétaire) ; diagnostic après la porte 1 (écartée : placement « Phase 1, avant L142 »).
+- **Risques** : porte 1 retardée d'environ 2 h.
+- **Critères d'arrêt** : `L171` créé avec son hypothèse actionnable (DEC-108 point 3) ; refus 6 dans `.claude/agents/expert.md` ; règle de gouvernance dans `docs/NEXT_ACTIONS.md` ; tableau des tickets à jour.
+- **Niveau** : décision du propriétaire (sans avis de Fred).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Crée un ticket diagnostic « base pressing » avant toute nouvelle version du style : pourquoi l'engagement de base est à 87 %, quelles constantes/attributs, distribution par équipe, headroom nécessaire pour un style visible. Ne pas relancer de série de style Pressing avant ce diagnostic. Ne pas augmenter la dose (2 ou 3) : saturation/buff. » ; placement : « Phase 1, avant L142 (Recommandé) »
+- **Historique** :
+  - 18/12/2026, décision du propriétaire après la clôture du `L08b-d`.
+
+### DEC-132 — `L162b` : clôture en dette nommée, côté faible resserré en largeur rattaché à `PER-01` (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L162b (phase 1, mesure seule)
+- **Question** : au vu de la sonde (100 matchs, PC), clore le lot en dette nommée, rejouer les graines 100 à 199 (clause « ambigu ») ou ouvrir une autre cause ?
+- **Contexte** : R1 fausse (ailier opposé à plus de 15 m de tout défenseur : écart médian 6,6 m en longueur, 17,4 m en largeur) ; R2 fausse (défenseur le plus proche à moins de 0,5 m/s vers le receveur au départ 59,7 % [58,7 ; 60,8], seuil 60 % ; receveur libre à la réception 17,2 %, seuil 50 % ; la défense regagne 6,3 m pendant le vol) ; R3 fausse (plus proche : milieu du côté faible 52,7 %, latéral 29,2 %, autre 18,1 %, seuil 50 %) ; latéral et milieu du côté faible à environ 5 m de l'axe ; cause du resserrement déjà nommée au `L96` (`BLOCK_SHIFT`, `SLIDE_FAR_TUCK`, garde de 1 m, D-16) et traitement fixé par DEC-105.
+- **Décision** : clôture en dette nommée selon la suite déclarée (DEC-084), partie correctif retirée ; pas de rejeu (R2 est une conjonction dont la seconde condition est à 33 points de son seuil : aucun rejeu ne peut la rendre vraie) ; dette D-39 rattachée à D-16, lot porteur `PER-01` (DEC-105), relue à `L142` en non-régression.
+- **Justification** : l'effet que visait la lecture du renversement (receveur libre à l'arrivée) est absent ; la seule cause lisible est déjà gouvernée par DEC-105.
+- **Alternatives** : rejeu 100 à 199 (sans issue décisive possible) ; correctif du placement du côté faible maintenant (contraire à DEC-105) ; cible « 5 m de l'axe » (mesure actuelle, pas un repère).
+- **Risques** : défaut de lecture du renversement clos trop tôt, si le témoin à `L142` le contredisait ; repère réel conditionnel (largeur ballon sur une aile) non trouvé.
+- **Critères d'arrêt** : à `PER-01`, largeur de l'équipe qui défend en défense placée, ballon dans un couloir extérieur (100 matchs, graines 0 à 99, PC, critère déclaré avant la série) : dans la bande réelle 35 à 48 m, dette acceptée ; sous 35 m, ticket « biais doux » (DEC-105) avec garde de ± 5 % sur la compacité autour du ballon et la couverture du presseur.
+- **Niveau** : 3 (Fred), confiance élevée sur la clôture, moyenne sur la dette
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Clore maintenant (Recommandé) »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) ; validée par le propriétaire (« Clore maintenant (Recommandé) »).
+
+### DEC-133 — `L171` : base pressing, aucun correctif du tirage ; D-37 reformulée (style à poser hors du tirage d'engagement) ; relances versées à D-36 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : v2-realisme/L171 (phase 1, mesure seule)
+- **Question** : H1 et H2 établies (suite « positif » écrite avant la série), mais Q4 et la lecture C montrent qu'aucun correctif du tirage ne rend le style Pressing visible : quel correctif proposer, ou aucun ?
+- **Contexte** : 100 matchs appariés, PC : part engagée 0,873 = probabilité moyenne au tirage 0,873, Teamwork effectif médian 70 (H1) ; 53,4 % des pressings lancés pendant un épisode actif, 2,15 tirages par épisode, 237 épisodes de 8,3 s par équipe et par match (H2) ; engagement par club de 0,775 à 0,930 ; avec les suiveurs, récupérations dans le tiers adverse + 1,01 (IC [+ 0,54 ; + 1,48]), écart d'engagement nécessaire pour un effet détectable à 200 matchs 0,67 contre + 0,035 au plus avec le levier de DEC-073 (facteur 19, au minimum) ; par pas d'épisode, 7,37 engagés disponibles, 2,71 receveurs à 15 m, 2,76 suiveurs réalisés (C vraie).
+- **Décision** : aucun correctif ; clôture sans ticket (DEC-108 point 1) ; D-37 reformulée (la base n'est pas la cause de l'invisibilité, le pressing réalisé est limité par les receveurs proches ; patch du `L08b` abandonné comme piste, condition « sous 0,7 » retirée ; emplacement du style au propriétaire au contrat de `L142`, parmi les grandeurs non saturées : fréquence des déclenchements, hauteur, rayon ou orientation sur l'homme, durée de l'épisode) ; constat H2 versé à D-36 (chaque relance refait le tirage, redonne `TRIGGER_S` à l'épisode et vide `followed`, `v2engine/defense.py:519-520` : cause candidate des sauts de cible, à mesurer).
+- **Justification** : C et Q4 concordent ; aucun repère réel trouvé pour une autre forme de `_FOLLOWS` ; baisser la base retirerait des suiveurs (même signature que `L08c`, `L170`, `L08d`) sans rendre le style visible.
+- **Alternatives** : décision par pressing (tirage par épisode) maintenant : motif D-36, cause non établie ; nouvelle forme de `_FOLLOWS` : sans repère, constante nouvelle, invisible ; style posé tout de suite sur le déclenchement ou le rayon : phase 1 non close, choix du propriétaire.
+- **Risques** : style Pressing absent plus longtemps ; relances instables laissées en place jusqu'au diagnostic de D-36 ; réalisme de la base 0,87 non confirmé par un repère.
+- **Critères d'arrêt** : au contrat de `L142`, D-36 et D-37 portent un lot porteur nommé et l'emplacement du style est choisi (ou reporté après `L82`) ; toute proposition de style montre avant le code, par une sonde, une grandeur non saturée et un effet attendu au-delà de 0,77 récupération haute par équipe et par match à 200 matchs (écart-type apparié 3,67, `L08b`) ; DEC-131 reste en vigueur jusqu'à ce choix.
+- **Niveau** : 3 (Fred), confiance élevée sur l'absence de correctif du tirage, moyenne sur le rattachement à D-36
+- **Statut** : validée par le propriétaire le 18/12/2026 : « A, rien dans le moteur (Recommandé) »
+- **Historique** :
+  - 18/12/2026, proposée par Fred (niveau 3) ; validée par le propriétaire (« A, rien dans le moteur (Recommandé) »).
+  - 18/12/2026, réserve A1 de l'expert acceptée par le propriétaire (« Accepter A1 ») : la lecture C est qualifiée, sans changer la décision ; les comptes « suiveurs réalisés » (cumulatif depuis le dernier lancement) et « receveurs proches » (receveurs marqués compris) sont des majorants ; seul « engagés disponibles bien plus nombreux que les receveurs » est établi, et le tirage reste un facteur de qualité (proximité du suiveur choisi) ; la décision repose sur Q4 (facteur 19) ; si `L142` s'appuie sur C, il remesure les suiveurs actifs par pas contre les receveurs proches non marqués.
+
+### DEC-134 — Audit de la feuille de route, lot 1 : dépendances des portes 2 et 3 complétées ; E01 annoté (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1` (clôture hors chantier, aucun code moteur ; tableau `tickets-restants-2026.xlsx`, hors git)
+- **Question** : les portes 2 (`L54`) et 3 (`L106`) attendent-elles tous les lots ouverts de leur phase ?
+- **Contexte** : `L54` attendait `L20, L23, L52, L152, L164` seulement ; `L99`, `L93`, `L65`, `L55` et `L57` sont en phase 2 et ouverts. `L106` n'attendait pas `L56` (phase 3, ouvert). `E01` (« Écran et mise en scène, en parallèle ») attend `L49`, `L86` et `L89`, tous d'après la calibration.
+- **Décision** : `L54` attend `L20, L23, L52, L55, L57, L65, L93, L99, L152, L164` et passe en vague 3 (`L57` est en vague 2) ; `L106` attend aussi `L56` ; fiches `L54` et `L106` alignées (« Blocked by »). `E01` reste dans sa section (écran hors de l'ordre des phases, `CLAUDE.md`), annoté « attend des lots d'après la calibration » : il ne démarre qu'après `L82`, comme `E02` à `E06` et `E09` qui l'attendent en chaîne.
+- **Justification** : une porte mesure sa phase entière (règle 1, `L136`) ; aucune dépendance ajoutée ne pointe vers une phase ultérieure.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Ajoute à la colonne « Attend » de L54 les lots qui satisfont (a)+(b)+(c) » ; « E01 doit être « Après la calibration » ou annoté « attend des lots post-calibration » ».
+
+### DEC-135 — Audit de la feuille de route, lot 1 : étiquette « Urgent » retirée de `L102` ; `L62` à `L64` notés (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1`
+- **Question** : un lot d'importance 3 rangé après la calibration peut-il rester « Urgent » ?
+- **Contexte** : `L102` portait « Urgent » (visionnage du 09/12) en importance 3, après la calibration. `L100a2`, cité par l'audit, ne portait déjà plus l'étiquette dans la colonne « Urgent » (prémisse inexacte, aucun changement). `L62`, `L63` et `L64` sont en importance 3 mais avancés avant la calibration par DEC-099 ; leur colonne « Thème » était vide.
+- **Décision** : colonne « Urgent » de `L102` vidée ; `L102` et `L100a2` restent après la calibration. `L62` à `L64` : importance 3 inchangée, note « avancés par DEC-099 du 17/12/2026 (CPA avant calibration) ; l'importance 3 n'est pas mise à jour » dans la Synthèse ; « Thème » aligné sur « Phase 5 », comme les autres lots de la phase.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Décision d'audit : retirer l'étiquette « Urgent » (l'importance 3 prime) » ; « Ne pas changer l'importance ».
+
+### DEC-136 — Audit de la feuille de route, lot 1 : SCURVE-01 non démarrable sans décision du propriétaire (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1` ; `methode/SCURVE-01`
+- **Question** : la colonne « Démarrable » du tableau peut-elle dire « Oui » pour un lot conditionnel non activé ?
+- **Contexte** : le tableau disait « Oui » ; la fiche du lot et DEC-125 le disent non démarrable, activé sur seule décision du propriétaire. ATT-01c n'établit pas le besoin : écarts compatibles avec une croissance proportionnelle entre 60 et 85, sans distinguer une droite d'une courbe en S (Anticipation seule invisible au seuil).
+- **Décision** : « Démarrable » = « Non — décision propriétaire » ; estimation 0 h au total (3 h + 15 h si activé, non budgétées) ; DEC-125 inchangée.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « SCURVE-01 : non démarrable sans décision propriétaire ; aucune preuve de nécessité (ATT-01c) ; 18 h conditionnelles non budgétées. »
+
+### DEC-137 — Audit de la feuille de route, lot 1 : cible de calibration écrite depuis la moyenne du build staging (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot1`
+- **Question** : de quel point part la cible de calibration de 2,7 buts par match ?
+- **Contexte** : `docs/CAL_01_PROTOCOLE.md` et `docs/SANITY_BAND.md` écrivaient « 5,7 → 2,7 » (main, 100 matchs, post-L43b) ; DEC-118 a fixé la moyenne du build staging à 6,02 (100 matchs). Aucune occurrence dans les fiches `L80`, `L81`, `L82`, `L124`, `L144` ni dans `docs/NEXT_ACTIONS.md` ; D-01 (`docs/DETTES.md`) déjà juste. La justification de DEC-089 (« 5,7 buts ») reste telle quelle (historique).
+- **Complète** : DEC-087 (justification et citation du propriétaire du 17/12/2026 « 5,7 → 2,7 », gardées telles quelles, historiques ; ligne d'historique de renvoi vers DEC-137 ajoutée le 18/12/2026, réserve A1 de l'expert acceptée par le propriétaire).
+- **Décision** : écrire « staging 6,02 → 2,7 » (main 5,7 rappelé) dans les deux documents ; la cible 2,7 et la bande 2,3 – 3,2 ne changent pas.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Corrige en « staging 6,02 → 2,7 » (source : DEC-118 […]) ».
+
+### DEC-138 — Audit de la feuille de route, lot 2 : `L172` créé, sonde de rôle « couvreur du presseur » avant la porte 1 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2` (clôture hors chantier, aucun code moteur ; tableau `tickets-restants-2026.xlsx`, hors git) ; `v2-realisme/L172`
+- **Question** : la porte 1 doit-elle trancher D-36 sur une sonde écrite le jour même, ou sur une sonde mesurée avant elle ?
+- **Contexte** : DEC-129 demandait à `L142` une sonde de rôle sur l'ellipse de couverture avant de trancher Q1 (`.scratch/v2-realisme/mesures/L08d-diagnostic-couverture.md`, section 4). Prémisse vérifiée dans le code : le rôle `COUVERTURE` n'est attribué que porteur dans la moitié défendue (`v2engine/defense.py:681-682`) ; le seul autre couvreur attribué est le couvreur réservé d'une sortie de central (`_reserve_coverer`, `10b2`).
+- **Décision** : `L172` créé, phase 1, après `L171`, avant `L142` (ordre `L171` → `L172` → `L142`), mesure seule, 2 h ; question « dans la moitié adverse, qui couvre le presseur, par rôle, avec quels attributs, et à quelle fréquence ? » ; catégories attitré / accidentel (suiveur, bloc, marquage, indiscipliné) / personne ; règle de décision : rôle absent et couverture accidentelle majoritaire → D-36 confirmée, `L173` activable à `L142` ; rôle existant mal affecté ou bloc majoritaire → D-36 requalifiée ; ambigu → sonde étendue (graines 100 à 199), pas de conclusion. Dérogation à DEC-108 point 1 (règle 3 du `L136`), valable pour ce seul ticket.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Crée le ticket, phase 1 (Structure d'équipe et collectif), avant L142 (porte 1), mesure seule, 2 h ».
+
+### DEC-139 — Audit de la feuille de route, lot 2 : `L142` étendu à 3 h, ordre du jour de la porte 1 et règle de sortie binaire (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2` ; `v2-realisme/L142`
+- **Question** : la porte 1 peut-elle trancher cinq dettes (D-34 à D-38) et ses métriques en 2 h, sans ordre du jour écrit ?
+- **Contexte** : les commentaires de `L142` (DEC-127 à DEC-133) lui demandaient de « nommer le lot porteur » de D-34 à D-37, sans ordre ni règle de sortie ; D-38 avait `L142` pour seul porteur.
+- **Décision** : `L142` passe de 2 h à 3 h ; attend `L171` (livré) et `L172` ; ordre du jour : (1) métriques de la porte 1 (seuils figés, graines 0 à 99, rejeu 100 à 199 si alerte) ; (2) D-36 sur le résultat de `L172` ; (3) D-35, D-34 et D-38 suivent le verdict sur D-36, sans décision séparée, et **aucune quatrième règle de sortie du pressing avant que le rôle couvreur existe** (leçon des `L08c`, `L170`, `L08d`) ; (4) D-37 sur le résultat de `L171`. Règle de sortie : chaque décision (D-34 à D-38) est inscrite ici ou dans `docs/DETTES.md` à la clôture, avec un verdict binaire (corriger, dette acceptée, retrait) ; pas de « à revoir plus tard ».
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Estimation : 2 h → 3 h (raison : cinq dettes + métriques de porte, pas deux heures) ».
+
+### DEC-140 — Audit de la feuille de route, lot 2 : lots conditionnels `L173` (couvreur du presseur) et `L174` (style Pressing) ; D-34, D-35 et D-38 rattachées à D-36 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2` ; `v2-realisme/L173`, `v2-realisme/L174`
+- **Question** : quel lot porte D-34 à D-38, maintenant qu'aucune dette ne doit garder une porte pour seul porteur (une porte n'est pas un lot correctif) ?
+- **Contexte** : D-34 à D-38 avaient `L142` pour seul porteur (`docs/DETTES.md`). D-34, D-35 et D-38 sont des symptômes de D-36 (trois règles de sortie retirées avec la même signature, contacts liés aux suiveurs).
+- **Décision** : `L173`, couvreur du presseur dans la moitié adverse, phase 2, 3 h 50, conditionnel, attend `L142` et `L172`, porteur de D-36 et de D-34, D-35, D-38 (« symptômes de D-36 ; ne pas traiter séparément ; pas de quatrième règle de sortie avant le rôle ») ; un rôle comme le couvreur existant, pas un seuil ; `L54` l'attend. `L174`, style Pressing visible sur une grandeur non saturée, phase 5, 3 h 50, conditionnel, attend `L171` (livré), `L142` et `L54` ; aucun buff, aucune dose (DEC-131, DEC-133) ; porteur de D-37 avec `L171`. Chaque lot est retiré si `L142` tranche sa dette « dette acceptée » (aucune ligne orpheline). Dérogation à DEC-108 point 1 (règle 3 du `L136`) pour ces deux tickets ; un seul conditionnel par lot porteur (DEC-108 point 2).
+- **Portée** : la règle « aucune dette ne garde une porte pour seul porteur » est générale et délibérée (doctrine de l'audit : la porte est un rendez-vous, pas un fourre-tout) ; réserve A1 de l'expert tranchée par le propriétaire le 18/12/2026 : « option B. La règle générale est voulue — c'est la doctrine de l'audit (la porte est un rendez-vous, pas un four-tout). Ne restreins pas DEC-140 : garde la formulation générale et ajoute une ligne indiquant qu'elle est délibérée. » Cas restants : D-08 et D-12, sans lot candidat évident en phase 1 ou 2, inscrites « carrier à nommer — cas restant » dans `docs/DETTES.md`, avec un rendez-vous (porte 1 ou lot 3 de l'audit) ; aucun ticket créé.
+- **Points de lancement** : Teamwork n'est lu par `L173` qu'après vérification de la carte des attributs et avis de Fred (il règle déjà l'engagement des suiveurs, `_FOLLOWS`) ; le couvreur existant lit Pace et Acceleration (temps d'arrivée), Anticipation (titulaire) et Positioning (place).
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Lot conditionnel « couvreur du presseur » […] Phase 2 (Défense), 3 h 50, conditionnel » ; « Lot conditionnel « Style Pressing » […] Phase 5 (Match complet et calibration), 3 h 50, conditionnel ».
+
+### DEC-141 — Arbitrages d'audit du 18/12/2026, lot 2 : architecture de D-36 et de la porte 1 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot2`
+- **Question** : quels arbitrages structurants l'audit du 18/12/2026 pose-t-il sur le pressing et la porte 1 ?
+- **Décision** (une entrée de synthèse ; détail dans DEC-138 à DEC-140) :
+  - D-36 d'abord : le défaut est un rôle manquant (couvreur du presseur dans la moitié adverse), pas une quatrième règle de sortie du pressing ;
+  - D-34, D-35 et D-38 rattachées à D-36 (lot `L173`), décidées avec elle à la porte 1 ;
+  - `L172` créé avant `L142` (DEC-138) ;
+  - `L142` étendu à 3 h, avec son ordre du jour et sa règle de sortie binaire (DEC-139) ;
+  - deux lots conditionnels créés, `L173` (couvreur) et `L174` (style Pressing) (DEC-140) ;
+  - base de calibration : staging 6,02 → 2,7 (rappel de DEC-137, inchangée) ;
+  - alignements documentaires : `docs/PLAN_V2.md` (ligne de `L106`) aligné sur le tableau (`L56` ajouté, `L100a2` et `L37b` retirés) ; note « décision au lancement » ajoutée à `POOL-01` (100 paires ≈ 17 % de puissance ; 800 paires ou intervalle tranchés par le propriétaire au lancement ; calcul de puissance écrit avant la série ; estimation inchangée).
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « inscris une entrée d'audit (DEC-xxx, « arbitrages d'audit du 18/12/2026 ») qui consigne en une entrée les décisions structurantes du lot 2 ».
+
+### DEC-142 — Audit de la feuille de route, lot 3 : go/no-go de la calibration sur les buts à `L124` ; découpage de `L148` au lancement (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot3` (clôture hors chantier, aucun code moteur ; tableau `tickets-restants-2026.xlsx`, hors git) ; `v2-realisme/L124`, `v2-realisme/L148`
+- **Question** : la calibration (`L80` à `L82`) peut-elle partir d'un moteur dont les buts restent loin de la cible ? Un lot de 6 h qui mêle diagnostic et correctif peut-il démarrer d'un bloc ?
+- **Contexte** : `L124` ne portait aucune cible de buts (le lot 1 n'y avait rien trouvé à corriger, DEC-137) ; la règle de l'annexe des leviers (DEC-109) dit qu'un volume hors bande après la calibration signale un levier manquant. `L148` (6 h, au-delà du seuil de 4 h) décrit un diagnostic sans code puis un correctif « dans un ticket enfant ».
+- **Décision** : (1) en tête de l'ordre du jour de `L124`, lecture du CAL-01 « buts par match » : au-dessus de 4,5, no-go (`L80` à `L82` ne démarrent pas ; diagnostic de levier manquant, référentiel CAL-01-LEVIERS, question actionnable et règle de décision écrites d'avance, financé par `RESERVE-CAL`) ; à 4,5 ou moins, go avec la cible staging 6,02 → 2,7 (rappel de DEC-137). Le go/no-go ne refuse pas la porte : il décide du démarrage de `L80`. (2) `L148` découpé au lancement en `L148a` (diagnostic, 2 h, mesure seule) et `L148b` (correctif, 4 h, conditionnel au verdict de `L148a`, retiré s'il est négatif), sur le modèle de `L157` (DEC-101) ; aucun des deux créé avant ; total inchangé (6 h) ; pas de code avant le diagnostic.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « si buts > 4,5 : pas de passage à L80–L82 ; diagnostic de levier manquant avant » ; « découpe au lancement en L148a (diagnostic, 2 h, mesure seule) et L148b (correctif, 4 h, conditionnel au verdict de L148a, retiré si le diagnostic est négatif), comme L157 ».
+- **Complément** (réserve A2 de l'expert, acceptée par le propriétaire le 18/12/2026 : « A2 : option A — ajoute au ticket L124, comme règle binding pré-enregistrée ») : si l'intervalle à 95 % de la moyenne du CAL-01 (20 matchs) contient 4,5, la décision se lit sur la moyenne des 100 matchs de la porte `L124` (graines 0 à 99, déjà joués) ; si l'intervalle à 100 matchs contient encore 4,5, la décision revient au propriétaire, sans rejeu (graines 100 à 199) ni série supplémentaire sans son GO.
+
+### DEC-143 — Audit de la feuille de route, lot 3 : réserve de calibration conditionnelle `RESERVE-CAL` (10 h) ; dette D-40 de re-calibration après les cartons (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot3` ; `methode/RESERVE-CAL`
+- **Question** : où se finance un levier manquant découvert à `L124` ou après `L82` ? La calibration faite sans cartons ni infériorité numérique reste-t-elle juste après `L86` et `L91` ?
+- **Décision** : (1) `RESERVE-CAL`, ligne budgétaire de 10 h conditionnelles, sur GO du propriétaire seulement, comme `RESERVE-VIS` (DEC-111) ; conditions : go/no-go négatif à `L124` montrant un levier manquant, ou calibration qui échoue à la bande de sanity après `L80` à `L82` ; contenu : diagnostic de levier, correctif, remesure ; sans activation, 0 h consommée. (2) Dette D-40 (`docs/DETTES.md`) : re-contrôle CAL-01 « buts/tirs » après `L86` et `L91` ; si dérive hors bande, correctif de volume ; porteur : CAL-01 (contrôle) après `L91`, lots `L86` et `L91` cités ; aucun ticket créé (DEC-108).
+- **Point ouvert** : `L86` et `L91` sont rangés après la calibration ; l'échéance « avant de clore la phase 5 » de la demande ne peut pas s'appliquer telle quelle ; D-40 la lit « avant la clôture de `L91` », à confirmer par le propriétaire.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Créer RESERVE-CAL (réserve de calibration, 10 h conditionnelles, activable sur GO seulement, comme RESERVE-VIS) » ; « Dette de re-calibration post-cartons : crée une dette nommée dans docs/DETTES.md ».
+- **Source de la citation** : citation issue du prompt d'audit du 18/12/2026, lot 3 (texte exact fourni à l'expert au second passage).
+
+### DEC-144 — Audit de la feuille de route, lot 3 : test de légitimité au contrat de `L23` et `L152` ; D-23, D-08 et D-12 selon DEC-140 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot3` ; `v2-realisme/L23`, `v2-realisme/L152`
+- **Question** : le « plafond d'engagement » de `L23` et l'« écart de risque gagnant / raté » de `L152` peuvent-ils être codés sans classement préalable ?
+- **Décision** : (1) les contrats de `L23` et `L152` classent ces nombres avant le code : loi (fonction continue d'attributs, `paramètre de loi`), constante physique sourcée (`loi physique`), ou constante de réglage (rustine candidate) ; une constante de réglage sans attribut ni repère réel fait refuser le ticket (DEC-113) ; toute constante retenue est inscrite au registre `CON-01` (`docs/REGISTRE_CONSTANTES.md`). (2) D-23 : porte 2 pour seul porteur ; aucun lot candidat évident, inscrite « carrier à nommer — cas restant », rendez-vous au lancement de `L54`, sinon prochain lot d'audit. D-08 : `L65` écarté par écrit (il change la décision de l'arbitre assistant, pas la cause de la hausse des hors-jeu). D-12 : regroupement possible avec D-10 et D-24 sous un même instrument (candidat `scripts/sonde_hauteur_ligne.py`, à vérifier) ; « carrier à nommer — cas restant » maintenu. D-09 et D-10 inchangées (relectures aux portes, compatibles avec DEC-140).
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Écris que si c'est une constante de réglage sans attribut ni repère réel, le ticket est refusé (DEC-113) » ; « D-23 : […] applique la règle de DEC-140 ».
+- **Source de la citation** : citation issue du prompt d'audit du 18/12/2026, lot 3 (texte exact fourni à l'expert au second passage).
+
+### DEC-145 — Audit de la feuille de route, lot 3 : ménage documentaire, cellules numériques et totaux du tableau ; totaux conditionnels visibles (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot3`
+- **Question** : le tableau et `docs/PLAN_V2.md` disent-ils le même état que les fiches ?
+- **Décision** : (1) tableau : « 1 » en texte de `L124` (Nb tickets, Importance) et vague « 1 » en texte de `L164` remis en nombres ; Synthèse : total, dont réserves, dont conditionnels et hors conditionnels écrits (réponse du propriétaire du 18/12/2026 : `L173` et `L174` gardés à 3 h 50, marqués conditionnels, leur coût visible, à la différence de SCURVE-01, non activé, à 0 h) ; importance de `L174` alignée sur ses lots frères de style (`L09`, `L10`, `L12`, tous à 2) : 2 ; écart de totaux expliqué (le calcul « + 10 h 20 → 394 h 25 » de la demande est inexact : 2 h + 1 h + 3 h 50 + 3 h 50 = 10 h 40 et 382 h 05 + 10 h 40 = 392 h 45, total inscrit au lot 2 et égal à la somme de la table). (2) `docs/PLAN_V2.md` : ligne 7 (`L170` à `L174`, `L158`, `L160`, `L162`), ligne de `L54` (prérequis de DEC-134 et `L173`), statuts de `L158`, `L160`, `L162` et `L166` alignés ; autres écarts signalés au rapport sans correction.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « garde L173 et L174 à 3 h 50, marqués conditionnels, et rends les deux totaux visibles dans la Synthèse » ; « aligne l'importance de L174 sur les lots frères de style (L09, L10, L12) — si eux sont à 2, reste à 2 » ; « remets en nombres les cellules texte « 1 » de L124 (Nb tickets, Importance) et la vague texte de L164 ».
+- **Source de la citation** : citation issue du prompt d'audit du 18/12/2026, lot 3 (texte exact fourni à l'expert au second passage).
+
+### DEC-146 — Audit de la feuille de route, lot 4 : échéance et conséquence de la dette D-40 ; renvoi de CAL-01 (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot4` (clôture hors chantier, aucun code moteur) ; `v2-coach-et-gestion-de-match/L91`, `v2-realisme/L124`
+- **Question** : quand se fait le recontrôle CAL-01 des buts et des tirs après les cartons (`L86`) et le jeu à dix (`L91`), et que se passe-t-il s'il est hors bande ?
+- **Contexte** : DEC-143 avait laissé ouverte l'échéance « avant de clore la phase 5 », inapplicable (`L86` et `L91` sont rangés après la calibration) et lue « avant la clôture de `L91` ».
+- **Décision** : (1) échéance confirmée : avant la clôture de `L91` ; (2) conséquence écrite d'avance : hors bande, un lot correctif est créé et placé immédiatement après `L91` dans « Après la calibration » (règle 2 du `L136`) ; réouverture explicite de la phase 5 possible seulement sur décision écrite et datée du propriétaire (règle 3) ; dans la bande, D-40 close sans correctif ; (3) même définition et même bascule qu'à `L124` (CAL-01, 20 matchs, graines 1 à 20 ; intervalle à 95 % qui contient une borne de la bande : lecture sur la série « après » de `L91`, déjà jouée, puis propriétaire, sans série supplémentaire sans son GO) ; (4) critère de clôture ajouté à la fiche `L91` ; (5) `docs/CAL_01_PROTOCOLE.md`, section 5 : renvoi « le seul test tiré de CAL-01 est le go/no-go de `L124` » (réserve A1 facultative de l'expert au lot 3).
+- **Justification** : rouvrir en bloc la phase 5 après `L91` rouvrirait des lots sans rapport ; une dette sans conséquence écrite d'avance serait un vœu.
+- **Alternatives** : réouverture en bloc de la phase 5 après `L91`, écartée par le propriétaire (« disproportionné »).
+- **Systèmes concernés** : `docs/DETTES.md` (D-40), fiches `L91` et `L124`, `docs/CAL_01_PROTOCOLE.md`.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Confirmé : échéance « avant la clôture de L91 ». » ; « si le contrôle CAL-01 (buts/tirs, même définition qu'à L124) est hors bande avant la clôture de L91 → un lot correctif est créé et placé immédiatement après L91 dans « Après la calibration » (règle 2) ; la réouverture explicite de la phase 5 reste possible, mais seulement sur décision écrite du propriétaire (règle 3). Si dans la bande → D-40 close sans correctif. »
+- **Source de la citation** : citation issue du prompt d'audit du 18/12/2026, lot 4 (texte exact fourni à l'expert).
+
+### DEC-147 — Audit de la feuille de route, lot 4 : ménage documentaire, totaux vérifiés, `PLAN_V2` et fiches alignés (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot4` (tableau `tickets-restants-2026.xlsx`, hors git)
+- **Question** : les anomalies relevées au lot 3 sont-elles corrigées, et les totaux de la Synthèse tiennent-ils par somme ?
+- **Décision** : (1) tableau : vagues de `L161`, `L165`, `L166` et `L167` remises en nombres ; astérisque « > 4 h » ajouté à `L152`, `L157` et `L161` (18 lots marqués ; la note disait 16 pour 15) ; aucune autre cellule numérique en texte ; phrase du lot 2 écrite deux fois dans le contexte de la Synthèse, doublon retiré ; (2) totaux vérifiés par somme de la table, cohérents : 119 lots, 185 tickets, 402 h 45, dont 25 h de réserve (`RESERVE-VIS`) et 17 h 40 conditionnelles (`L173`, `L174`, `RESERVE-CAL`), 385 h 05 hors conditionnels, 360 h 05 hors réserve et hors conditionnels ; (3) `docs/PLAN_V2.md` : `L143` retiré (DEC-080), y compris dans la liste de la phase 2 ; `L149` rangé après la calibration (DEC-082), comme au tableau ; `L49` retiré des prérequis de `L124` (reporté après la calibration, DEC-082 ; `L124` reste la porte 5) ; (4) fiche `L166` : rangée après la calibration, ne bloque plus la porte 1 ; (5) fiche `L09` : le bloc bas est couvert par le style Défensif (`13c`) ; le style Pressing est déclaré dans `v2engine/consignes.py` mais sans effet visible (`STYLE_LEVERS` vide, D-37) : `L174` le rend visible, il ne le crée pas.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Les anomalies signalées sont acceptées et passent au lot 4 (vagues texte, `PLAN_V2.md`, fiche L166, astérisques « > 4 h », renvoi `CAL_01_PROTOCOLE.md:58`, vérification des totaux). »
+- **Source de la citation** : citation issue du prompt d'audit du 18/12/2026, lot 4 (texte exact fourni à l'expert).
+
+### DEC-148 — Audit de la feuille de route du 18/12/2026, lots 1 à 4, clos ; règles de gouvernance (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot4` ; lots `projet/audit-lot1` (`b9f41ea`), `projet/audit-lot2` (`e3e9225`), `projet/audit-lot3` (`a16982d`), `projet/audit-lot4`
+- **Question** : quelles décisions structurantes l'audit laisse-t-il, et quelles règles de méthode en tire-t-on ?
+- **Synthèse des décisions de l'audit** :
+  - portes réparées : `L54` attend tous les lots ouverts de la phase 2, `L106` attend `L56` (DEC-134) ;
+  - étiquettes : `L102` sans « Urgent », `E01` annoté (DEC-135) ;
+  - `SCURVE-01` : « Non — décision propriétaire », 0 h tant que non activé (DEC-136) ;
+  - cible de calibration écrite « staging 6,02 → 2,7 » (main 5,7) (DEC-137) ;
+  - porte 1 : sonde `L172`, `L142` à 3 h avec ordre du jour et sortie binaire par dette, lots conditionnels `L173` (couvreur du presseur, phase 2) et `L174` (style Pressing visible, phase 5), arbitrages d'audit et règle « une porte n'est jamais seul porteur » (DEC-138 à DEC-141) ;
+  - go/no-go de la calibration à `L124` (4,5 buts par match), lecture près du seuil sur l'intervalle à 95 % puis les 100 matchs de la porte ; `L148` découpé au lancement (DEC-142) ;
+  - `RESERVE-CAL` (10 h conditionnelles) et dette D-40 (DEC-143), test de légitimité au contrat de `L23` et `L152`, D-23, D-08, D-12 (DEC-144), ménage du lot 3 (DEC-145) ;
+  - D-40 : échéance « avant la clôture de `L91` » et conséquence écrite d'avance (DEC-146) ; ménage du lot 4 (DEC-147) ;
+  - gouvernance : la présente entrée.
+- **Décision (gouvernance)** :
+  1. **Réserves de l'expert `FOND` ou `RÉDACTION`** (`.claude/agents/expert.md`, section « Seuils » et format des anomalies ; `docs/agents/validation-tickets.md`) : seules les réserves `FOND` remontent au propriétaire, une par une ; les réserves `RÉDACTION` sont corrigées par la session principale et vérifiées par l'expert au passage suivant, sans solliciter le propriétaire (application de la règle « les améliorations facultatives ne demandent pas d'acceptation »). Aucune décision du registre ne la contredit (la règle de délégation est DEC-017, ticket `L129` ; DEC-129 porte sur `L08d`) ; la ligne de `CLAUDE.md` « chaque réserve de l'expert est soumise au propriétaire une par une » reste à préciser (question au propriétaire) (levé le 18/12/2026 : voir « Complément (alignement de `CLAUDE.md`) » ci-dessous).
+  2. **Décisions de niveau 3 de Fred regroupées aux portes** (`docs/agents/portes.md`, règle commune) : celles qui ne bloquent pas le ticket en cours sont inscrites au point « décisions de niveau 3 en attente » de la prochaine porte et soumises en une seule séance ; celles qui le bloquent restent posées une par une. **Contradiction signalée, non appliquée à `CLAUDE.md`** : sa ligne « **3** le ticket s'arrête et la question part au propriétaire » ne connaît pas de niveau 3 non bloquant ; tant qu'elle n'est pas alignée, elle prévaut et le regroupement ne s'applique pas (levé le 18/12/2026 : voir « Complément (alignement de `CLAUDE.md`) » ci-dessous). Texte minimal proposé au propriétaire : « **3** si la question bloque le ticket en cours, le ticket s'arrête et elle part au propriétaire (pas de saut au ticket suivant) ; sinon elle est inscrite au point « décisions de niveau 3 en attente » de la prochaine porte (`docs/agents/portes.md`) et soumise en une seule séance (DEC-148). »
+  3. **Contrôle de clôture : légitimité, puissance, dénominateur** (`docs/agents/validation-tickets.md`, `.claude/agents/expert.md`) : tout nouveau seuil, durée ou marge est classé (loi, constante physique, constante de réglage) avant le code, une constante de réglage sans attribut ni repère réel est refusée (DEC-113) ; tout critère d'arrêt sur un volume ou un comportement déclare son calcul de puissance avant la série (sinon il n'est pas déclaré, ou la série est dimensionnée) ; toute métrique de ratio déclare son dénominateur avant la série. Coût annoncé : environ 10 min par ticket. Le contrôle qualité (`.claude/agents/controle-qualite.md`) n'est pas modifié : le contrôle revient à l'expert.
+- **Complément (alignement de `CLAUDE.md`)** : décision du propriétaire du 18/12/2026, après la clôture du lot 4 : « Aligner CLAUDE.md ». La ligne « niveau 3 » de `CLAUDE.md` (section « Sous-agents », `fred`) reprend le texte minimal proposé au point 2 ; sur sa seconde décision du même jour (« Aligner aussi (Recommandé) »), la ligne de `CLAUDE.md` sur les réserves de l'expert (section « Délégations et réserves de l'expert ») ne soumet plus au propriétaire que les réserves `FOND`, les réserves `RÉDACTION` étant corrigées puis vérifiées par l'expert au passage suivant (point 1) ; le regroupement des questions de niveau 3 non bloquantes à la porte s'applique (`docs/agents/portes.md`, règle commune).
+- **Questions laissées au propriétaire, sans ticket** : choix de `POOL-01` au lancement (environ 800 paires en tranches, ou 100 paires publiées avec leur intervalle, sans verdict binaire) ; décision de recalibration explicite (réouverture de la phase 5) si le contrôle de D-40 est hors bande.
+- **Vérification finale** : aucun fichier de `v2engine/` dans le diff de l'audit (lots 1 à 4, depuis `d236f0c`) ; la branche se fusionne sans conflit dans `main` ; la fusion attend la porte 1 et le GO du propriétaire.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « Seules les `FOND` remontent au propriétaire, une par une. » ; « les décisions de niveau 3 qui ne bloquent pas le ticket en cours sont regroupées et soumises au propriétaire à la porte (ou à la fin d'une phase), en une seule séance » ; « tout critère d'arrêt portant sur un volume ou un comportement déclare, avant la série, le calcul de puissance (effet attendu vs incertitude à N matchs) » ; « toute métrique de ratio déclare son dénominateur avant la série ».
+- **Source de la citation** : citation issue du prompt d'audit du 18/12/2026, lot 4 (texte exact fourni à l'expert).
+
+### DEC-149 — Audit de la feuille de route, lot 5 : chaîne Pressing du 18/12/2026 (`L173` → `L175` → `L176` → `L174`) (validée par le propriétaire)
+- **Date** : 18/12/2026
+- **Ticket** : `projet/audit-lot5` (documentation seule, aucun fichier de `v2engine/`) ; `v2-realisme/L175`, `L176`, `L174`, `L142`, `L54`
+- **Question** : dans quel ordre traiter le pressing (base, couvreur, sortie, style), pour que chaque étape soit mesurée avant et après et que le style ne se pose plus sur une base saturée ?
+- **Contexte** : `L171` (DEC-133) : 87 % des éligibles s'engagent dans chaque pressing d'équipe, environ 33 min par match en épisode, levier de volonté 19 fois trop faible ; trois règles de sortie retirées avec la même signature (`L08c`, `L170`, `L08d`) faute de couvreur du presseur dans la moitié adverse (D-36) ; `L173` et `L174` créés conditionnels au lot 2 (DEC-140).
+- **Décision** : (1) chaîne Pressing en quatre étapes, chacune conditionnelle au verdict de `L142` et mesurée avant et après (ordre corrigé par la réponse A3 ci-dessous ; la demande disait base → couvreur) : **couvreur** `L173` (inchangé) → **base** `L175` (loi d'engagement continue des suiveurs, phase 2, 4 h, attend `L142` et, en option (b), `L173`) → **sortie par condition** `L176` (phase 2, 2 h 30, attend `L175` et `L173`) → **style** `L174` (re-cadré : modificateur authored borné de la loi `L175` sur déclenchement, hauteur et rayon ; attend `L142`, `L54`, `L175`, `L173`, `L176` ; 3 h 50, importance 2) ; (2) question au propriétaire à `L142`, en effet à l'écran : (a) base saturée gardée et style sur déclenchement, hauteur et rayon seuls ; (b) chaîne complète (**recommandée**) ; (c) base désaturée sans style ; plus le statut de D-25 à D-28 (porteur `VIS-02` ou « carrier à nommer — cas restant » avec rendez-vous) ; (3) métriques pré-enregistrées de `L175` : PPDA (base 11–12, Pressing 8–9, bloc bas 13–14, pour information ; critère : ne baisse pas), part des joueurs qui pressent réellement par moment de pressing (25–40 %), durée des épisodes (médiane 4–6 s, queue ≤ 10–12 s, témoin dans `L175`, critère dans `L176`), récupérations hautes (8–12, témoin), décroissance avec la fatigue, `VIS-02` et `VIS-03` ; définition, dénominateur et calcul de puissance écrits avant la série (DEC-148) ; (4) interdits : aucun buff (DEC-131), aucun seuil (D-17, D-19), pas de Teamwork × 1,15, aucune quatrième règle de sortie ; (5) règles de décision binding : `L175` gardé si la part réellement engagée va vers sa bande sans dégrader la compacité ni la couverture et que le PPDA ne baisse pas (réponse 1 ci-dessous), sinon retrait, dette nommée, re-diagnostic ; `L176` : signature changée (bloc qui ne se desserre plus, presseur couvert, durée médiane des épisodes vers 4–6 s) → D-35 close et `TRIGGER_S` devient une loi, sinon D-36 mal résolue, re-diagnostic ; (6) `L54` attend `L175` et `L176` ; dettes : D-37 portée par `L171`, `L175` et `L174`, reformulée ; D-35 portée par `L176` ; D-19 scindée en D-19a (`TRIGGER_S`, `L176`) et D-19b (`HESITATION_S`, `OFFSIDE_OUT_S`, `REST_DEFENDERS`, `PER-01`) ; D-17 inchangée (rattachée à D-36, pas touchée avant `L172`) ; (7) tableau : `L173` (vague 1, rang 36), `L175` (vague 2, rang 41, après `L173` qu'il attend), `L176` (vague 3, rang 43), `L54` (vague 4, rang 44) ; conditionnels 24 h 10, total 409 h 15, hors conditionnels 385 h 05 (inchangé, l'ajout étant entièrement conditionnel), 360 h 05 hors réserve ; broutilles : onglet « Fait », « staging 6,02 → 2,7 » ; Synthèse, `L171` : « suite : L172, puis porte 1 (L142) ».
+- **Prémisses de la demande corrigées** (signalées, pas forcées) : hors conditionnels 385 h 05 et non 391 h 35 (= 409 h 15 − l'ancien 17 h 40) ; `L176` ne peut pas être rangé avant `L173`, qu'il attend ; couverture du presseur « ~60 % » = toutes moitiés (0,604), « 23 % » = 0,235 avec la règle du `L170` retirée, base en moitié adverse 0,32 à 0,45 (défense placée 0,334), témoin de la moitié propre ≈ 0,78 ; PPDA du moteur ≈ 6,1 (« passes laissées par action défensive » du `L08b`, définition à rapprocher), donc sous la bande de base : désaturer le fait monter, pas baisser ; « la base, sans elle le style reste invisible » : `L171` établit que la base seule n'explique pas le style invisible (aucune base atteignable ne rend visible un levier de volonté) ; l'intérêt de `L175` pour le style reste à établir par la sonde de non-saturation de `L174` ; `L175` affectait aussi le rôle couvreur, que `L173` crée : frontière écrite (une seule couche) ; part des joueurs engagés (réserve A1 de l'expert) : compter les joueurs qui pressent réellement donne déjà 37,6 % au plus (presseur et 2,76 suiveurs par pas, majorant, `L171`), dans la bande ; seule la part des volontaires au tirage (74 à 87 %) est saturée ; fait versé à l'option (b) de `L142`.
+- **Avis de Fred** (niveau 3, 18/12/2026) : Q1, PPDA défini dans `docs/INDICATEURS_V2.md` avant la série, sens « ne baisse pas » ; bande 11–12 informative (le PPDA dépend aussi de la relance et de la passe) ; récupérations hautes 8–12 incompatibles avec une désaturation, témoin en bande. Q2, prérequis de `L176` = critère de `L173` atteint (niveau du témoin de la moitié propre, même définition, ± 5 %), 85 % étant un seuil sans repère. Q3, consigne d'équipe réservée dans `L175`, branchée par `L174` seul ; fatigue lue seulement par le temps d'arrivée (sinon double comptage) ; score et minute réservés au ticket coach.
+- **Réponses du propriétaire** (18/12/2026, sur l'avis de Fred, chacune « A ») : (1) « Critère = le PPDA ne baisse pas (IC de l'écart pas entièrement sous 0) ; 11–12 en information seulement ; définition du PPDA écrite dans INDICATEURS_V2 avant la série. » ; (2) « Témoin en bande (8–12), jamais cible avant L80 ; une baisse réelle des récupérations hautes est attendue et ne bloque pas L175. » ; (3) « Prérequis = couverture en haut au niveau de la moitié propre (critère de L173, même mesure, ±5 %) ; 85 % reste un repère indicatif. » ; (4) « Consigne → L174 ; fatigue lue seulement par le temps d'arrivée (« peut-il arriver avant la passe ? ») ; score et minute → ticket coach. Une couche par comportement. » Appliquées dans `L175` et `L176`.
+- **Réserves FOND de l'expert à la clôture du lot** (passage 1, APPROVED_WITH_RESERVATIONS), soumises une par une avec l'avis de Fred (niveau 3 : d'accord avec l'expert sur les quatre), réponses du propriétaire du 18/12/2026 : A1, numérateur de la part engagée : « Joueurs qui pressent (Recommandé) » (deux bases écrites ; retour au propriétaire avant le code si la remesure la place déjà dans 25–40 %) ; A2, durée des épisodes : « Témoin L175, critère L176 (Recommandé) » ; A3, ordre : « L175 attend L173 (Recommandé) » (couvreur → base → sortie → style en option (b), sans heure de plus ; en option (c) ou D-36 en dette acceptée, le risque d'un bloc desserré sans couvreur reste entier, écrit dans `L175`) ; A4, périmètre : « Suiveurs seuls (Recommandé) » (le presseur garde sa loi ; frontière avec `L173` tranchée à son lancement avec Fred contre la carte ; usages de `FOLLOW_M` `:531` et `:747` nommés, D-17 mise à jour à la clôture de `L175` ; contrôle de l'effet cumulé Teamwork et Work Rate au contrat). Règle de décision de `L175` : part réellement engagée vers 25–40 %, PPDA qui ne baisse pas, compacité et couverture dans ± 5 %.
+- **Niveau** : propriétaire (décision d'audit du 18/12/2026).
+- **Statut** : validée par le propriétaire le 18/12/2026 : « le pressing se traite en chaîne base → couvreur → sortie par condition → style, chaque étape mesurée avant/après » ; « L175 — « Loi d'engagement continue du pressing » (phase 2, 4 h, conditionnel au verdict L142 « désaturer la base » sur D-37 ; retiré si L142 tranche « dette acceptée », sans ligne orpheline ; Attend : L142) » ; « L176 — « Sortie du pressing par condition, avec couvreur » (phase 2, 2 h 30, conditionnel, Attend : L175, L173) » ; « Recommander (b), par étapes mesurées ».
+- **Source de la citation** : citation issue du prompt d'audit du 18/12/2026, lot 5 (texte exact fourni à l'expert).
+
+### DEC-150 — Audit de la feuille de route, lot 6 : visibilité des attributs du 19/12/2026 (validée par le propriétaire)
+
+- **Date** : 19/12/2026
+- **Ticket** : `projet/audit-lot6` (documentation seule, aucun fichier de `v2engine/`) ; `v2-realisme/L177` à `L181`, `L142`, `L54`, `L175` ; `methode/SCURVE-01`
+- **Question** : comment rendre visibles sur le terrain les écarts de notes dans la plage 60–85, où vit la majorité des joueurs (`DIST-01`), sans buff, sans seuil et sans couche de plus ?
+- **Contexte** : `ATT-01` (20 contre 80) : 7 attributs visibles à l'extrême, 8 jaunes, Vision dans le mauvais sens, 18 non mesurés (D-25 à D-27) ; `ATT-01b` (60 contre 85) : Aggression, Tackling, Decisions visibles, Anticipation et Passing faibles, First Touch et Long Shots non concluants (D-28) ; `ATT-01c` (70 contre 80) : écarts compatibles avec une croissance proportionnelle à la note, sans distinguer une droite d'une courbe en S ; `SCURVE-01` (mapping global) non activé faute de preuve (DEC-125, DEC-136).
+- **Décision** : (1) moyen retenu : **sigmoïde sur le percentile de chaque attribut** (pas sur la note brute), appliquée **une seule fois, à l'entrée**, courbes locales des attributs transformés retirées, une couche par attribut au registre des couches ; (2) **diagnostic d'abord** : `L177` (SCURVE-01-DIAG, phase 1, avant `L142`, 3 h demandées, 3 h 45 après la réserve A1, mesure seule, non conditionnel) : percentiles par attribut depuis `DIST-01`, forme des courbes lue dans le code, calcul de puissance avant les critères, série 65 contre 80 sur 19 attributs, sortie par attribut (effet, cause, cible, `k` proposé) ; (3) **cibles observables 65 contre 80** (binding) : Passing ≥ 8 points de réussite sous pression, Tackling ≥ 10 points de duels gagnés, Pace ≥ 0,4 m/s sur 30 m, Anticipation ≥ 0,15 s de réaction, Decisions : écart de choix risqués (seuil à chiffrer avant la série) ; (4) **règle de décision par cause** : « courbe plate » → famille activable ; « branchement faible » ou « mauvais sens » → pas de sigmoïde, ticket de re-branchement hors du lot, créé à la reprise ; « visible » → rien ; ambigu → extension proposée ; (5) **4 lots conditionnels par famille**, phase 2, avant `L175`, avant `L124` dans tous les cas : `L178` mental (5 h), `L179` technique (5 h), `L180` physique (5 h), `L181` gardien (4 h), chacun retiré sans ligne orpheline si `L177` ne classe aucun attribut de sa famille « courbe plate » ; `k` et forme proposés au propriétaire avant d'être codés ; **test automatique « 65 contre 80 »** ajouté à la suite par chaque lot ; mesure avant/après sur 100 matchs appariés ; (6) dépendances : `L142` attend `L177` ; `L175` attend `L178` à `L181` ; `L54` attend `L178` à `L181` (`L175` et `L176` déjà, DEC-149) ; `L124` les attrape par sa formule (« tous les lots des phases 0 à 5 placés avant lui »), sans ajout ; (7) `SCURVE-01` : « Non — décision propriétaire », 0 h, note de remplacement : ne pas l'activer ; (8) dettes : D-25 à D-28 portées par `L177` et, selon son verdict, `L178` à `L181` ; D-26 (Vision) va au re-branchement si la cause est « mauvais sens » ; `VIS-02` garde l'œil du propriétaire (D-28) ; (9) interdits : aucun buff, aucun seuil, transformation monotone, test « attribut 99 contre 11 » inchangé ; (10) tableau : `L177` (phase 1, rang 28, avant `L142`), `L178` à `L181` (phase 2, vague 1, rangs 42 à 45, avant `L175`, rang 46) ; + 3 h fermes et + 19 h conditionnelles : total 431 h 15, dont 43 h 10 conditionnelles, hors conditionnels 388 h 05, hors réserve et hors conditionnels 363 h 05 ; après la réserve A1 (+ 45 min sur `L177`) : total 432 h 00, hors conditionnels 388 h 50, hors réserve et hors conditionnels 363 h 50 ; onglet « Fait », section 3 : « diagnostic SCURVE-01-DIAG en cours ».
+- **Dérogations** (règle 3 du `L136`, décision écrite du propriétaire du 19/12/2026, valables pour les seuls `L177` à `L181`) : DEC-108 point 1 (tickets créés avant le diagnostic), DEC-108 point 2 (quatre lots conditionnels portés par un même diagnostic, au lieu de deux au plus), règle 2 (rang des lots `L178` à `L181` avant `L175` et non à la fin de la phase 2) ; `L181` (gardien) rangé en phase 2 et non en phase 3, pour mesurer les quatre familles ensemble avant la base du pressing.
+- **Prémisses de la demande corrigées** (signalées, pas forcées) : total 431 h 15 et non 412 h 15 (le total du tableau inclut les conditionnels : 409 h 15 + 3 h + 19 h ; 412 h 15 − 43 h 10 = 369 h 05 contredirait les 388 h 05 de la même demande, eux justes) ; « 17 attributs » : la liste en compte 18 distincts (Work Rate est parmi les 8 jaunes et cité à nouveau), et Pace porte une cible sans figurer dans la liste : 19 attributs mesurés ; « seuils D-17 concernés » : D-17 porte sur des seuils de distance des comportements défensifs (`FOLLOW_M` 15 m et 20 autres), aucun n'est une courbe d'attribut ; D-17 reste à `PER-01`, les lots n'y touchent pas ; « témoins des portes 2 à 4 relus, portes non rouvertes » : aucune de ces portes n'est jouée ; les lots relisent les témoins de la règle 4 et les métriques de la porte 1, et les portes 2 à 4 se joueront sur la carte transformée ; phase du diagnostic : la demande dit phase 1 (correctif 1) et phase 2 (correctif 4) ; rangé en phase 1, à la fin, avant `L142` (règle 2) ; Heading, cité dans la famille technique, n'est pas branché (onglet « Fait ») ; frontière avec `L175` : la courbe d'engagement `_FOLLOWS` (Teamwork) reste l'objet de `L175`, `L178` transforme Teamwork et Work Rate à l'entrée seulement ; risque d'estimation : Pace, Teamwork et Positioning n'ont pas de métrique (D-25, outil estimé 6 à 8 h par Fred), `L177` confiance faible.
+- **Réserves FOND de l'expert à la clôture du lot** (passage 1, APPROVED_WITH_RESERVATIONS), soumises une par une avec l'avis de Fred (niveau 3 : d'accord avec l'expert, calcul d'A1 vérifié ; le percentile est déjà une courbe en S sur la note, une sigmoïde centrée sur la médiane comprime la queue haute où vit la plage 60–85 des attributs de métier : Tackling 0,10 contre 0,153 pour la droite ; un percentile par poste serait une exception par poste, refusée), réponses du propriétaire du 19/12/2026 : A1, faisabilité du moyen : « Accepter A1 (Recommandé) » (`L177` : centre `c` et `k` paramètres de loi selon une règle unique, deux centres tabulés, médiane et percentile de la note 72,5 ; population : joueurs de champ, gardiens seuls pour leurs attributs, jamais par poste ; table de faisabilité 65 → 80 et 80 → 95 sans machine ; cause « transformation inadéquate », retour au propriétaire sans lot ; `L177` à 3 h 45) ; A2, haut de l'échelle : « Garde r = 0,95 (Recommandé) » (écart 80 → 95 transformé ≥ 0,95 × écart actuel, dans la table de `L177` et le test automatique des lots ; constante produit fixée par le propriétaire) ; A3, critère : « Estimé ≥ cible, borne > 0 (Recommandé) » (écart estimé ≥ cible et borne basse de l'IC 95 % > 0, dénominateur déclaré avant la série ; séries des lots d'au moins 100 matchs selon la puissance de `L177`, 80 %). Réserve RÉDACTION A4 (test de légitimité au contrat de `L178` à `L181`, `c`, `k` et `r` de type `loi`) corrigée sans solliciter le propriétaire ; amélioration facultative A5 (table des percentiles figée et versionnée) appliquée.
+- **Niveau** : propriétaire (décision d'audit du 19/12/2026).
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Décision d'audit : les écarts de notes doivent être visibles sur le terrain, en priorité dans la plage 60–85 où vit la majorité des joueurs. Moyen retenu : sigmoïde sur le percentile par attribut (pas sur la note brute), appliquée une seule fois à l'entrée, courbes locales retirées. » ; « Créer le diagnostic SCURVE-01-DIAG (3 h, mesure seule, avant L175) » ; « Créer 4 lots conditionnels par famille » ; « SCURVE-01 (mapping global) reste non activé ; ne pas l'activer. »
+- **Source de la citation** : prompt d'audit du 19/12/2026, lot 6 (texte exact fourni à l'expert).
+
+### DEC-151 — `L172` : sonde de rôle « couvreur du presseur » ; D-36 confirmée par la règle déclarée, `L173` activable à `L142`
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L172 (phase 1, mesure seule)
+- **Question** : dans la moitié adverse, qui couvre le presseur, par rôle, avec quels attributs, et à quelle fréquence ?
+- **Contexte** : 100 matchs, PC, graines 0 à 99, sonde neutre (empreintes identiques au `L171`, 100 sur 100) ; moitié adverse : couverture 39,8 %, couvreur attitré dans 0,3 % [0,2 ; 0,3] des échantillons couverts ; pendant le pressing d'équipe, suiveurs 61,7 % [60,9 ; 62,6] des couvreurs (atteignable 34,7 %, hors d'atteinte 27,0 %), bloc 14,4 % [13,9 ; 14,9], presseur désigné 17,9 %, indiscipliné 5,7 % ; sans pressing, bloc 62,1 % ; témoin moitié propre : couverture 74,1 %, attitré présent dans 83,4 % des échantillons couverts.
+- **Décision** : application de la règle de décision déclarée avant la série (DEC-108 point 3) : part attitré sous 10 %, suiveurs majoritaires devant le bloc, non ambigu (écart + 47,3 points, intervalles disjoints) : D-36 confirmée ; `L173` devient activable à `L142`, qui tranche Q1 (A partout, B pendant le pressing d'équipe, ou dette acceptée). Aucun code moteur, aucun ticket créé.
+- **Justification** : la règle était écrite et chiffrée avant la série ; le résultat est loin des seuils.
+- **Alternatives** : aucune (règle binding) ; l'hypothèse écrite n'est que partiellement confirmée (les suiveurs qui couvrent sont plus souvent atteignables que hors d'atteinte), ce qui ne change pas la branche de la règle.
+- **Risques** : la catégorie « presseur désigné » (18 %) n'était pas prévue au ticket ; elle n'entre pas dans la règle, et elle est signalée à `L142` avec D-38.
+- **Critères d'arrêt** : sans objet (mesure) ; `L173` reprend la sonde comme témoin.
+- **Niveau** : règle déclarée au ticket ; décision sur le rôle au propriétaire, à `L142`.
+- **Statut** : appliquée (règle du ticket) ; aucune décision du propriétaire requise avant `L142`.
+
+### DEC-152 — `L177` : sigmoïde sur le percentile inadéquate ; L177 clos sur la table de faisabilité, sans série ; `L178` à `L181` retirés (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L177 (SCURVE-01-DIAG, phase 1, mesure seule)
+- **Question** : jouer la série 65 contre 80 alors que la table de faisabilité exclut la cause « courbe plate » pour les 19 attributs et que les métriques des cibles manquent ?
+- **Contexte** : percentiles empiriques (6 290 joueurs de champ, 848 gardiens, `L177-percentiles.json`) : p(80) entre 0,86 et 0,98, p(95) ≥ 0,986 ; aucune sigmoïde sur le percentile ne passe la garde du haut (r = 0,95) au centre 0,5 ; au centre p(72,5), 15 attributs sur 19 aucune, les 4 autres (Aggression, Flair, Work Rate, Teamwork) seulement par une courbe qui ramène 1–65 vers environ 1–14 à 1–20 (T(65) de 14,3 à 20,2 ; joueur médian vers 2 à 16) ; avec une garde du bas à 0,95, toute transformation monotone plafonne à + 28 % sur 65 → 80 ; formes lues dans le code : aucune formule plus raide entre 80 et 95, sauf Decisions (`_ERROR_POINTS`), sans courbe admissible non plus dans l'espace de l'effet ; Anticipation − 0,183 s (cible 0,15 s atteinte) ; Pace + 0,31 m/s sur 30 m (cible 0,4 non atteinte, amplitude de la table linéaire).
+- **Décision** : `L177` clos sur la table, sans série ni sonde nouvelle ; 19 attributs classés « transformation inadéquate » ; `L178`, `L179`, `L180`, `L181` retirés (aucune famille avec un attribut « courbe plate ») ; aucune courbe locale ajoutée ; D-25 à D-28 rendues à la porte 1 (`L142`, point 6 : porteur nommé ou « carrier à nommer — cas restant ») ; un écart trop faible se corrige dans le branchement de l'attribut, par un ticket créé à la reprise (DEC-108) ; `SCURVE-01` reste non activé.
+- **Justification** : la plage 80 → 95 ne porte que 1 à 14 % des joueurs ; toute transformation sur le rang la comprime ; la seule manière de gagner sur 65 → 80 sans garde du bas est d'écraser la majorité des joueurs ; la série n'activerait aucun lot.
+- **Alternatives** : B, garde du bas et table refaite (au plus + 28 %, sans doute sous les cibles) ; C, série complète (environ 30 min de machine et plusieurs heures de sondes, aucune activation).
+- **Risques** : un lot utile retiré à tort (formule en seuil non vue) ; couvert par la lecture du point 2 avant la question ; un retrait se rouvre par une décision datée.
+- **Critères d'arrêt** : sans objet (clôture) ; à la reprise d'un attribut, son ticket de re-branchement porte sa cible et sa métrique.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 19/12/2026 : « A : clore, retirer L178-L181 (Recommandé) »
+
+### DEC-153 — `L142` : contrat de la porte 1 (27 tests contre `df572f6`, ligne 14 contre `L53b-apres-100`) (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L142 (porte 1, mesure seule)
+- **Question** : quelles lignes testées, références, exceptions et lectures seules pour la porte 1 ?
+- **Décision** : lignes 1 à 15 de la porte A contre `df572f6` (relevés `L156-B-*-100`), plus la ligne 16 (retournements de la dernière ligne, hausse hors + 5 % de 8,88) et la ligne 17 (sauts de la ligne sans ballon, hausse hors + 5 %), soit 27 tests, Holm à 0,05 ; ligne 14 en exception contre `L53b-apres-100.json` (hausse du `L53b` acceptée comme dette, rattachée à D-08), écart contre `df572f6` en information ; lignes 7, 9, 10 bâties sur `TRIGGER_S` 5 s dans les deux séries, sans strate (DEC-127) ; témoins buts, tirs, face-à-face contre `df572f6` selon la réserve A1 du `L51b` ; D-12 chiffrée par un décompte par poste de `sonde_trace_sans_ballon` (lecture seule, porteur inchangé) ; lectures seules D-39, D-24, n° 4, n° 17, candidats au pressing, demi-tours du gardien, appels en arc ; contrôle des graines 0 à 4 avant la série ; alignement de la dernière ligne déclaré non couvert, renvoyé à la porte 2. Contrat : `docs/agents/portes.md`, section « Porte 1 ».
+- **Justification** : règle commune (`portes.md`, leçon du `L121`) : pas de ligne rouge par construction sur une hausse voulue ; l'exception garde un verdict sur l'aggravation par le reste de la phase.
+- **Alternatives** : ligne 14 stricte (rouge certain, rejeu inutile) ; lecture seule (aucun verdict) ; bande dans un seul sens (asymétrie choisie après coup) ; mesure d'alignement créée le jour de la porte (ni référence ni seuil réel).
+- **Risques** : une hausse du hors-jeu qui serait un défaut, masquée à cette porte ; couverte par la porte 2 et la calibration.
+- **Critères d'arrêt** : rouge confirmé sur les graines 100 à 199 ou témoins en hausse confirmée : arrêt, retour au propriétaire, aucun correctif dans `L142`.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 19/12/2026 : « A : dette, aggravation seule (Recommandé) » ; « Valider le contrat (Recommandé) »
+
+### DEC-154 — `L142` : porte 1 verte avec trois dettes acceptées (ballons libres, course rapide DC et MDC) ; ordre du jour de la porte tranché (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L142 (porte 1, mesure seule)
+- **Question** : que faire des rouges confirmés des lignes 13 (ballons libres disputés − 5,9 % [− 6,8 ; − 5,1] sur 200 graines), 15 DC (+ 8,3 % [+ 6,3 ; + 10,2]) et 15 MDC (+ 6,9 % [+ 4,1 ; + 9,7]) ; verdicts de l'ordre du jour (D-36 avec D-34, D-35, D-38 ; question pressing avec D-37 ; D-25 à D-28 ; D-12 ; D-08 ; alignement de la dernière ligne)
+- **Contexte** : attribution par les séries des tickets : `L163` − 5,3 % (ballons libres), + 9,8 % (DC) ; MDC : `L53b` + 5,2 %, `L163` + 2,5 % puis + 2,3 % entre ses deux séries (bissection, puis Newton livré ; divergence de trajectoires du même moteur, non significative : ordre de grandeur du bruit entre deux séries) ; au `L163`, issues des ballons libres inchangées, changements de chasseur − 5,7 par match ; lignes d'oscillation vertes ou en baisse (2, 4, 16, 17) ; DC et MDC sous le repère réel (586-716 m, 857-1 001 m, `INDICATEURS_V2`) ; MDC au niveau du `L117` ; ballons libres revenus près du niveau d'avant la dette n° 18 ; D-12 : DC 17,1 contre 17,3 tous postes
+- **Décision** : trois dettes acceptées (n° 18 étendue ; n° 22 / D-41 nouvelle ; n° 4 et 17 étendues), porteurs `L164`, `L173`, `L175`, relecture à la porte 2 contre le candidat de la porte 1 (DC hors + 5 % ou retournements de la dernière ligne hors + 5 % : diagnostic des sorties du central avant la phase 3) ; D-36 option B (rôle couvreur pendant le pressing d'équipe), `L173` activé ; D-34, D-35, D-38 avec D-36, sans quatrième règle de sortie ; question pressing (b), `L175` activé avec son garde-fou, `L176` et `L174` à la suite ; D-37 avec (b) ; D-26 portée par `L157` ; D-25 et D-27 « carrier à nommer — cas restant » avec rendez-vous par phase ; D-28 : `VIS-02`, Anticipation close ; D-12 versée à D-36 et à la dette n° 13 (acceptée) ; D-08 renvoyée à la calibration avec une garde de 3 à 5 relue à chaque porte ; alignement de la dernière ligne mesuré au contrat de la porte 2, référence sur le candidat de la porte 1 ; porte 1 verte : la phase 2 s'ouvre
+- **Justification** : rouges nés de corrections faites à la cause (`L163` : 98 % de courses gagnées à 0-1 m contre 72 %), sans signature d'oscillation ; deux d'entre eux défont des dettes acceptées ; la phase 2 reprend les mêmes mécanismes
+- **Alternatives** : diagnostic par rôle avant la phase 2 (1 h 30, état transitoire) ; retrait du `L163` ; D-36 option A ou dette acceptée ; question pressing (a) ou (c) ; D-12 gardée à part
+- **Risques** : sorties du central qui trouent la ligne (relu à la porte 2) ; part de la baisse des ballons libres due à l'étiquette, non établie ; ventilation par rôle des sprints non mesurée
+- **Critères d'arrêt** : à la porte 2, DC au-dessus de 19,8 km/h hors + 5 % contre le candidat de la porte 1, ou retournements de la dernière ligne hors + 5 % : diagnostic des sorties du central avant la phase 3
+- **Niveau** : 3 (Fred) ; décisions du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; « B : rôle pendant le pressing (Recommandé) » ; « (b) chaîne complète (Recommandé) » ; « Valider tout (Recommandé) »
+
+### DEC-155 — Corrections de méthode après la porte 1 : base d'abord, batterie de non-dégradation, bande contre le bruit, gardes exécutables des dettes (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 (intégration, pas de ticket nouveau) ; suite du `L142`
+- **Question** : comment appliquer la décision du propriétaire du 19/12/2026 : « L142 suite — trois corrections de méthode, sans nouvelle refonte, intégrées à L173 (critères de verdict inchangés) et à la note de méthode : 1. Batterie de non-dégradation fixe : 12 indicateurs écrits avant la série, bande = max(±5 %, ±1,96·SE) ; rapportée dans toute série d'un lot systémique ; référence = moteur d'aujourd'hui. ~2 h, une fois. 2. Les trois rouges de L163 (sprints centraux, demi-tours de la ligne, ballons libres) rapportés dans la série de L173 contre la référence d'aujourd'hui, avant L175. ~0. 3. Garde exécutable par dette acceptée dans la suite de tests (échec si l'écart dépasse la bande). ~30 min par dette, 3 dettes. 4. Règle de méthode : tout ticket qui change un comportement mesure d'abord la base sur laquelle il agit ; la bande de garde se définit contre le bruit (SE), pas en ±5 % fixe. Pas de nouveau ticket. Mettre à jour la note de méthode et le contrat de L173 avant le code. »
+- **Contexte** : clés du banc lues dans `L142-cand-banc-100.json` ; `scripts/porte.py` calcule déjà la SE appariée ; prémisse signalée : les rouges propres du `L163` étaient ballons libres, DC et demi-tours du gardien en sortie (0,22 → 0,58 par match) ; les retournements de la dernière ligne étaient verts à la porte 1 (− 4,5 %), mais dans le critère d'arrêt de DEC-154
+- **Décision** : 12 clés du banc figées dans `docs/agents/portes.md` (compacité, défense-milieu, hauteur du bloc sans ballon, récupération en 5 s, couverture du presseur, défense préventive en possession installée, tirs adverses dans les 15 s d'une perte, hors-jeu, part au-dessus de 19,8 km/h, buts, tirs par équipe, face-à-face du gardien) ; SE de la différence appariée par graine, en part de la référence ; séries non appariées refusées ; sortie de bande traitée comme une alerte (rejeu sur les graines 100 à 199) ; rapport dans la série de `L173` de DC, MDC, ballons libres, retournements de la ligne et demi-tours du gardien ; gardes des dettes n° 18, 22 / D-41 et 4-17 (MDC) contre `L142-cand-banc-100`, dans les deux sens, registre versionné, série périmée = échec ; règle courte dans `CLAUDE.md` (section « Méthode »), instrument dans `docs/agents/portes.md`, renvoi dans `.scratch/methode/spec.md` ; seuils des portes inchangés ; `L173` réestimé à 7 h 30, quatre étapes internes, une seule clôture
+- **Justification** : banc seul, sans série de plus ; formule décidée équivalente à l'alerte des portes sans Holm ; prémisse ambiguë couverte par un rapport plus large ; batterie fixe indépendante des dettes ; garde qui ne peut pas être sautée
+- **Alternatives** : SE de la référence seule ; Holm sur la batterie ; dettes dans la batterie ; garde en avertissement (série périmée) ou marquée `integration` ; sous-ticket d'outillage
+- **Risques** : fausses alertes sur les lignes bruitées (témoins, hors-jeu : 1,96·SE ≈ 10,7 % à la porte 1) ; une série de 100 matchs (environ 10 min) à chaque changement de `v2engine/`, même local
+- **Critères d'arrêt** : garde verte sur la référence contre elle-même, rouge sur une série modifiée (DC + 10 %) ; batterie de la référence contre elle-même : 12 écarts nuls
+- **Niveau** : 1 (Fred : clés, SE, rapport, placement, estimation) ; 3 (série périmée), tranché par le propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 (texte ci-dessus) ; réponses du même jour : « (a) Échec jusqu'à nouvelle série (Recommandé) » ; « Rapporter les deux (Recommandé) »
+
+### DEC-156 — `L173` : choix du couvreur du presseur pendant le pressing d'équipe, moitié adverse (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 (phase 2, systémique)
+- **Question** : pendant un pressing d'équipe, porteur dans la moitié adverse, parmi qui choisir le couvreur du presseur, et lit-on Teamwork ?
+- **Décision** : (1) même loi que dans la moitié propre (premier arrivé au point de couverture, Pace, Acceleration ; titulaire gardé par `_keep`, Anticipation ; placement par `bloc.placement_error`, Positioning), parmi tous les libres non réservés, attribué avant les suiveurs ; Teamwork n'est pas lu ; condition `own_half or` pressing d'équipe en cours (`trigger_until`, contre-pressing compris), `v2engine/defense.py`
+- **Justification** : une seule couche « Couvrir » sur tout le terrain ; couvrir est une tâche de position, pas l'engagement dans le pressing ; lire le tirage `follows` ferait décider deux rôles par Teamwork (effet cumulé, R1, DEC-067)
+- **Alternatives** : (2) couvreur parmi les suiveurs, rejetée (Teamwork hors de son rayon, exclusions du contre-pressing) ; (3) sans objet (un rôle par tick)
+- **Risques** : moins de receveurs fermés (suiveur retiré) ; oscillation du titulaire au contre-pressing
+- **Critères d'arrêt** : K1 (couverture de 41,0 % à au moins 57 %, hausse significative appariée, part attitré ≥ 50 %, minutes de pressing en moitié adverse dans la bande) ; K2 dans la bande ; K5 (changements de couvreur en moitié adverse ≤ taux en moitié propre) ; K6 (receveurs proches marqués et récupérations hautes dans la bande ou en baisse d'au plus la bande, PPDA qui ne baisse pas) ; K3 sans alerte ; un critère manqué : arrêt et retour au propriétaire
+- **Niveau** : 2 (Fred) ; soumise avant application (restriction transitoire, DEC-020 : 2 sur 3 depuis la réévaluation du 15/12/2026, après DEC-071)
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Valider (Recommandé) » ; appliquée, puis **retirée** avec le code du couvreur le même jour (DEC-157)
+- **Historique** :
+  - 19/12/2026, proposée par Fred (niveau 2) ; soumise au propriétaire avant application ; validée.
+  - 19/12/2026, retirée avec le couvreur (DEC-157).
+
+### DEC-157 — `L173` : couvreur du presseur en moitié adverse retiré après la série (décision du propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 ; suites : L176, L175, L174
+- **Question** : critère d'arrêt K6 franchi (receveurs proches marqués pendant le pressing en moitié adverse − 8,7 % sur les graines 0 à 99, − 9,2 % sur 100 à 199, bande 5 %) alors que K1 est tenu (couverture 41,0 → 62,7 %) : garder le couvreur et nommer la baisse en dette (`L175`), ou le retirer ? Et, avec le couvreur, quelle référence pour la garde MDC (− 8,6 % sur 0 à 99, − 3,2 % sur 100 à 199) ?
+- **Contexte** : M1 (réussite des passes vers les receveurs proches) + 1,1 % et + 0,1 %, dans la bande ; PPDA + 1,9 % et − 0,9 % ; récupérations dans le tiers adverse + 3,9 % et + 4,1 % ; batterie sans alerte sur les deux tranches ; patch du `L08d` rejoué sur le moteur avec couvreur : couverture − 0,9 %, compacité + 6,1 %, tirs par équipe − 8,6 %
+- **Décision** : couvreur retiré, moteur revenu à `236986c` ; outillage de DEC-155 gardé ; question MDC sans objet (garde verte contre `L142-cand-banc-100`) ; par les règles écrites : `L176` retiré (D-35 redevient un symptôme de D-36, D-19a revient à `PER-01`), `L175` continue sans couvreur avec le risque A3 dit avant sa série, `L174` perd `L173` et `L176` de ses dépendances, porteurs de la dette MDC : `L164`, `L175`
+- **Justification** : choix du propriétaire, contre l'avis de Fred (« garder, dette portée par `L175` »)
+- **Alternatives** : garder le couvreur et nommer la baisse des receveurs marqués en dette (Fred)
+- **Risques** : le presseur reste couvert environ 4 fois sur 10 dans le pressing haut ; D-36 sans correctif
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Retirer le couvreur » (question A) ; « Référence 725 m (Recommandé) » (question B, sans objet après le retrait)
+
+### DEC-158 — `L173` retiré : statut de D-36, diagnostic dédié `L182` (décision du propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L173 ; création de v2-realisme/L182
+- **Question** : après le retrait du couvreur, que devient D-36 (avec D-34, D-35, D-38 et D-12) : A ouverte et portée par `L175` (couverture en garde), B dette acceptée jusqu'après `L82`, ou C diagnostic dédié avant `L175` ?
+- **Décision** : C : `L182` (diagnostic de la couverture du presseur dans le pressing haut, mesure seule, 1 h 30, phase 2, avant `L175` ; dérogation à la règle 2 du `L136` et à DEC-108 point 1, valables pour ce seul ticket) ; hypothèse et règle de décision écrites à la création (DEC-108 point 3) : disponibles mal placés → A ; effectif saturé → B ; ambigu → palier d'entrée de `L175` ; `L175` attend `L182`
+- **Justification** : choix du propriétaire, contre l'avis de Fred (A) ; quatre essais retirés sur D-36 (`L08c`, `L170`, `L08d`, `L173`)
+- **Alternatives** : A (Fred) ; B
+- **Niveau** : 3 (Fred) ; décision du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « C : diagnostic dédié »
+
+### DEC-159 — Chaîne pressing après le `L173` : ordre, gardes et porteurs ; fusion de la branche de staging (décision du propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : suivi de v2-realisme/L173 ; v2-realisme/L182, L175, L174, porte 2 (`L54`)
+- **Question** : après le retrait du couvreur (DEC-157) et la création de `L182` (DEC-158), quel ordre, quelles gardes et quels porteurs pour la chaîne pressing ; fusion de `claude/v2-realisme-staging` dans `main`
+- **Décision** : proposition retenue sans changement de fond. (1) `L182` lie `L175` : `L182` puis `L175` immédiatement, avant tout autre lot de la phase 2, sans dérogation à l'ordre des phases. (2) `L175` : couverture du presseur en « garde dure : ne baisse pas » (intervalle à 95 % de l'écart apparié pas entièrement sous 0, même lecture que le PPDA ; jamais un objectif). (3) D-34 et D-38 suivent D-36. (4) D-35 : porteur `L175` pour la mesure de la durée des épisodes, en témoin ; décision à la porte 2 (`L54`). (5) `L176` reste retiré. (6) `L174` reste en phase 5, après `L175` et `L54` (« Attend » : `L54`, `L175`), sur le déclenchement, la hauteur et le rayon, sans dose ni buff. (7) Si `L182` ne trouve aucun joueur disponible : D-36 acceptée, `L175` continue avec la couverture en garde « ne baisse pas » (son ticket relu avant le code pour l'inscrire). (8) GO de fusion de la branche de staging dans `main`, sous réserve que D-35 et D-36 aient un porteur nommé dans `docs/DETTES.md` et que les « Attend » de `L175`, `L54` et `L174` soient à jour (vérifié avant la fusion)
+- **Justification** : décision du propriétaire ; l'issue « effectif saturé » de la règle de `L182` (DEC-158 : dette jusqu'après `L82`) est remplacée par (7)
+- **Alternatives** : —
+- **Niveau** : décision du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Fusion staging → main : GO, sous réserve que D-35 et D-36 aient un porteur nommé dans DETTES.md et que les « Attend » de L175, L54 et L174 soient à jour. […] Priorité pressing : L182 puis L175 immédiatement, avant tout autre lot de la phase 2. […] Pas de dérogation à l'ordre des phases. Si L182 ne trouve aucun joueur disponible → D-36 acceptée, L175 continue avec couverture en garde « ne baisse pas ». »

@@ -1,6 +1,6 @@
 # L143: D'où viennent les buts : diagnostic (mesure seule)
 
-**Status:** à faire (13/12/2026) ; phase 2, ordre 1 (`L136`).
+**Status:** retiré (17/12/2026) — décision du propriétaire du 17/12/2026, remplacé par le checkpoint de calibration par porte (CAL-01, partie 2) (DEC-080) ; statut précédent : à faire (13/12/2026) ; phase 2, ordre 1 (`L136`).
 
 **Origine :** `L136` : 6,44 buts par match (`L133-apres-100`, PC) pour environ 2,7 au réel ; 19,6 tirs par équipe ; 61 face-à-face par match ; stables du `L98` au `L133`. Décision du propriétaire du 13/12/2026 : défendre avant d'attaquer. Leçon du `52b` : le symptôme (buts) venait d'une autre couche ; diagnostic avant tout correctif.
 

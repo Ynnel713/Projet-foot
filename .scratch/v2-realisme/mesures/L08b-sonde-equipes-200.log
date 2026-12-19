@@ -1,0 +1,41 @@
+durée : 47.8 min
+matchs : 200 ; empreintes identiques avec et sans style : 44 ; matchs sans équipe Pressing : 44, dont identiques : 44
+-- équipes Pressing (écart apparié avec - sans style)
+   joueurs engagés par pressing d'équipe : 7.449 -> 7.570 (+1.6 %), écart IC95 [+0.100 ; +0.141] (n = 179)
+   part des éligibles engagés : 0.868 -> 0.881 (+1.5 %), écart IC95 [+0.012 ; +0.014] (n = 179)
+   récupérations dans le tiers adverse : 5.788 -> 5.715 (-1.3 %), écart IC95 [-0.610 ; +0.465] (n = 179)
+   récupérations : 110.285 -> 109.067 (-1.1 %), écart IC95 [-2.945 ; +0.509] (n = 179)
+   passes laissées par action défensive (PPDA) : 6.110 -> 6.144 (+0.6 %), écart IC95 [-0.132 ; +0.201] (n = 179)
+   distance à haute intensité (km) : 9.965 -> 9.902 (-0.6 %), écart IC95 [-0.198 ; +0.071] (n = 179)
+   occasions concédées dans le dos : 60.933 -> 59.564 (-2.2 %), écart IC95 [-4.110 ; +1.373] (n = 179)
+   tirs concédés dans le dos : 14.028 -> 14.223 (+1.4 %), écart IC95 [-0.578 ; +0.969] (n = 179)
+   pressings d'équipe lancés : 410.749 -> 409.978 (-0.2 %), écart IC95 [-6.915 ; +5.373] (n = 179)
+   contre-pressings lancés : 107.592 -> 106.279 (-1.2 %), écart IC95 [-2.967 ; +0.341] (n = 179)
+   buts marqués : 2.827 -> 2.793 (-1.2 %), écart IC95 [-0.415 ; +0.348] (n = 179)
+   tirs : 16.212 -> 16.553 (+2.1 %), écart IC95 [-0.511 ; +1.192] (n = 179)
+-- équipes sans le style Pressing (écart apparié avec - sans style)
+   joueurs engagés par pressing d'équipe : 7.555 -> 7.566 (+0.1 %), écart IC95 [-0.005 ; +0.026] (n = 221)
+   part des éligibles engagés : 0.879 -> 0.879 (+0.0 %), écart IC95 [-0.001 ; +0.001] (n = 221)
+   récupérations dans le tiers adverse : 4.697 -> 5.118 (+9.0 %), écart IC95 [+0.084 ; +0.757] (n = 221)
+   récupérations : 108.697 -> 107.421 (-1.2 %), écart IC95 [-2.466 ; -0.086] (n = 221)
+   passes laissées par action défensive (PPDA) : 6.176 -> 6.214 (+0.6 %), écart IC95 [-0.103 ; +0.178] (n = 221)
+   distance à haute intensité (km) : 10.268 -> 10.146 (-1.2 %), écart IC95 [-0.221 ; -0.022] (n = 221)
+   occasions concédées dans le dos : 68.751 -> 69.081 (+0.5 %), écart IC95 [-1.928 ; +2.589] (n = 221)
+   tirs concédés dans le dos : 13.787 -> 14.027 (+1.7 %), écart IC95 [-0.282 ; +0.761] (n = 221)
+   pressings d'équipe lancés : 395.846 -> 395.783 (-0.0 %), écart IC95 [-4.045 ; +3.918] (n = 221)
+   contre-pressings lancés : 103.050 -> 102.176 (-0.8 %), écart IC95 [-2.096 ; +0.350] (n = 221)
+   buts marqués : 2.964 -> 3.023 (+2.0 %), écart IC95 [-0.200 ; +0.318] (n = 221)
+   tirs : 19.434 -> 19.647 (+1.1 %), écart IC95 [-0.437 ; +0.862] (n = 221)
+-- écart entre équipes Pressing et non Pressing (moyenne par équipe ; sans style -> avec style)
+   joueurs engagés par pressing d'équipe : -0.106 -> +0.004
+   part des éligibles engagés : -0.011 -> +0.002
+   récupérations dans le tiers adverse : +1.091 -> +0.597
+   récupérations : +1.588 -> +1.646
+   passes laissées par action défensive (PPDA) : -0.066 -> -0.069
+   distance à haute intensité (km) : -0.302 -> -0.244
+   occasions concédées dans le dos : -7.818 -> -9.517
+   tirs concédés dans le dos : +0.241 -> +0.196
+   pressings d'équipe lancés : +14.902 -> +14.195
+   contre-pressings lancés : +4.542 -> +4.103
+   buts marqués : -0.137 -> -0.229
+   tirs : -3.222 -> -3.094

@@ -31,7 +31,28 @@ Conséquence : un commit sans ticket clôturé est désormais refusé (avant, un
 | `.claude/agents/expert.md` | projet | Sous-agent expert, outils Read/Grep/Glob seulement (pas d'écriture, pas de shell, pas de MCP) |
 | `.claude/skills/valider-ticket-simulafoot/SKILL.md` | projet | Orchestration : dossier, expert, vérifications, QC, décision, traçabilité |
 | `.claude/skills/valider-ticket-simulafoot/cloture.py` | projet | Empreinte du changement + table de décision déterministe (`--selftest`) |
-| `controle-qualite`, `/valider-etape`, `.claude/qc/*` | global + projet, **inchangés** | Contrôle qualité existant, journal, verrou de commit |
+| `controle-qualite`, `/valider-etape`, `.claude/qc/*` | global + projet ; inchangés jusqu'au 17/12/2026, puis règle des constantes et séquences authored ajoutée à `controle-qualite` (DEC-113) | Contrôle qualité existant, journal, verrou de commit |
+
+## Constantes, seuils et séquences authored (depuis le 17/12/2026, DEC-100 et DEC-113)
+
+Règle de `docs/AUTHORED_RULES.md` (section 4), reprise ici à la demande du propriétaire (17/12/2026) :
+
+- un ticket qui introduit une constante, un seuil ou un déclencheur écrit au contrat, avant le code, le test de légitimité (section 2 : type, signature et borne si authored, source si constante physique, ablation, contradiction) ; la constante est inscrite dans `docs/REGISTRE_CONSTANTES.md` avec son type (correspondance des types : section 1 de `docs/AUTHORED_RULES.md`) ;
+- une séquence authored porte dans le code l'étiquette `AUTHORED:` et la référence de sa DEC ;
+- le message de commit cite la DEC et la section 2 de `docs/AUTHORED_RULES.md` ;
+- l'expert (`.claude/agents/expert.md`, section « Seuils ») rend REJECTED et le contrôle qualité (`.claude/agents/controle-qualite.md`, section « Règles ») rend REFUSÉ si le test, l'inscription au registre ou l'étiquette manque ; une validation du propriétaire ne légitime pas un seuil tout ou rien (constante de réglage, refus automatique (1) de l'expert).
+
+## Réserves de l'expert : `FOND` ou `RÉDACTION` (depuis le 18/12/2026, DEC-148)
+
+L'expert étiquette chaque réserve `FOND` (elle touche une décision, un chiffre ou une interprétation qui change le verdict ou une dette) ou `RÉDACTION` (formulation, guillemets, référence manquante). Seules les réserves `FOND` remontent au propriétaire, une par une (`CLAUDE.md`, « Délégations et réserves de l'expert », aligné le 18/12/2026, DEC-148). Les réserves `RÉDACTION` sont corrigées par la session principale puis vérifiées par l'expert au passage suivant, sans solliciter le propriétaire : application explicite de la règle « les améliorations facultatives ne demandent pas d'acceptation ». La table de clôture ne change pas : si une réserve `RÉDACTION` n'est pas levée par un passage `APPROVED`, la clôture reste `BLOQUÉ` sans acceptation du propriétaire. Dans le doute, `FOND`.
+
+## Contrôle de clôture : légitimité, puissance, dénominateur (depuis le 18/12/2026, DEC-148)
+
+Ajouté au contrôle de clôture (expert, section « Seuils » de `.claude/agents/expert.md` ; coût annoncé : environ 10 min par ticket) :
+
+- tout nouveau seuil, durée ou marge est classé `loi / constante physique / constante de réglage` avant le code ; une constante de réglage sans attribut ni repère réel est refusée (DEC-113 ; types du registre : `docs/REGISTRE_CONSTANTES.md`) ;
+- tout critère d'arrêt portant sur un volume ou un comportement déclare, avant la série, le calcul de puissance (effet attendu comparé à l'incertitude à N matchs) ; sans calcul, le critère n'est pas déclaré, ou la série est dimensionnée pour lui ;
+- toute métrique de ratio déclare son dénominateur avant la série.
 
 ## Fred : conseil, hors de la clôture (depuis le 12/12/2026)
 

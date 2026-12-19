@@ -1,0 +1,23 @@
+== Decisions : erreur de jugement E(n) = ((11.0, 1.1), (40.0, 0.42), (55.0, 0.36), (75.0, 0.26), (99.0, 0.08))
+   E(20) = 0.8890
+   E(50) = 0.3800
+   E(65) = 0.3100
+   E(75) = 0.2600
+   E(80) = 0.2225
+   E(95) = 0.1100
+   E(99) = 0.0800
+   droite actuelle : 65->80 0.0875 ; 80->95 0.1125 ; 1->65 0.7900
+   c = 0,5, garde du haut seule : aucune courbe admissible
+   c = 0,5, gardes du haut et du bas : aucune courbe admissible
+   c = p(72,5), garde du haut seule : aucune courbe admissible
+   c = p(72,5), gardes du haut et du bas : aucune courbe admissible
+== Anticipation : délai de réaction (s)
+   50 : 0.837
+   65 : 0.650
+   80 : 0.467
+   95 : 0.406
+== Pace : vitesse moyenne sur 30 m, départ arrêté, Acceleration 65
+   50 : vitesse de pointe 8.33 m/s ; 30 m en 4.735 s ; vitesse moyenne 6.335 m/s
+   65 : vitesse de pointe 8.89 m/s ; 30 m en 4.507 s ; vitesse moyenne 6.656 m/s
+   80 : vitesse de pointe 9.44 m/s ; 30 m en 4.305 s ; vitesse moyenne 6.968 m/s
+   95 : vitesse de pointe 9.99 m/s ; 30 m en 4.125 s ; vitesse moyenne 7.273 m/s

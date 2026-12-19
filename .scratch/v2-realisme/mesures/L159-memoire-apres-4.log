@@ -1,0 +1,9 @@
+﻿départ : engagée 108 Mo, résidente 129 Mo, objets 106560
+match 0 (1.8 min) : engagée 238 Mo après le match (pic du match : 262 Mo avec sa trace), résidente 244 Mo, objets 118693
+   caches : freinage._AIR_TABLES 17 ; freinage._AIR_TABLES (pas) 467 ; movement._lerp 4096
+match 1 (1.7 min) : engagée 241 Mo après le match (pic du match : 258 Mo avec sa trace), résidente 248 Mo, objets 118658
+   caches : freinage._AIR_TABLES 8 ; freinage._AIR_TABLES (pas) 233 ; movement._lerp 4096
+match 2 (1.8 min) : engagée 260 Mo après le match (pic du match : 260 Mo avec sa trace), résidente 267 Mo, objets 118798
+   caches : freinage._AIR_TABLES 43 ; freinage._AIR_TABLES (pas) 1118 ; movement._lerp 4096
+match 3 (1.6 min) : engagée 243 Mo après le match (pic du match : 260 Mo avec sa trace), résidente 250 Mo, objets 118650
+   caches : freinage._AIR_TABLES 6 ; freinage._AIR_TABLES (pas) 174 ; movement._lerp 4096

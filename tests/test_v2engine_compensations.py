@@ -15,7 +15,7 @@ from v2engine.bloc import Bloc
 from v2engine.defense import COMPENSATION, COUVERTURE, PRESSEUR, DefensiveRoles, arrival_time_s
 from v2engine.flux import seed_streams
 from v2engine.geometry import Vec2
-from v2engine.movement import PlayerState, accel_tau_s, max_speed_mps, step
+from v2engine.movement import PlayerState, accel_tau_s, distance_covered_m, max_speed_mps, step
 from v2engine.situation import DEFENSE_PLACEE
 
 
@@ -128,12 +128,18 @@ def test_low_teamwork_compensates_less_often() -> None:
     assert high > 0.9 and low < 0.7 and high > low  # 95 % contre 55 % (courbe du ticket 08)
 
 
+def _covered(player: PlayerState, duration_s: float) -> float:
+    """Distance que `player`, à l'arrêt et frais, couvre en `duration_s` : l'inverse du temps d'arrivée commun
+    (`movement.time_to_reach_s`, ticket v2-realisme/L163). Avant le L163 : (durée − τ) × vitesse de pointe."""
+    return distance_covered_m(0.0, max_speed_mps(player.pace), accel_tau_s(player.acceleration), duration_s)
+
+
 def test_anticipation_reaction_delay_decides_who_is_in_time() -> None:
     players, bloc, place, winger = _scene(with_dcs=False)
     mdc = next(p for p in players if p.name == "MDC")
     # milieu défensif placé pour arriver juste à temps avec 0,55 s de réaction (99 : 0,4 s ; 11 : 1,0 s)
-    margin = arrival_time_s(winger, place) - accel_tau_s(mdc.acceleration) - 0.55
-    offset = Vec2(margin * max_speed_mps(mdc.pace), 0.0)
+    # distance couverte depuis l'arrêt, montée en vitesse du moteur (temps d'arrivée commun, ticket v2-realisme/L163)
+    offset = Vec2(_covered(mdc, arrival_time_s(winger, place) - 0.55), 0.0)
 
     def compensates(anticipation: int) -> bool:
         random.seed(1)
@@ -154,8 +160,7 @@ def test_the_incumbent_compensator_on_his_way_pays_no_reaction_delay(spare_s: fl
     mdc = next(p for p in players if p.name == "MDC")
 
     def offset(spare: float) -> Vec2:  # arrivée du milieu `spare` secondes avant l'ailier
-        return Vec2((arrival_time_s(winger, place) - accel_tau_s(mdc.acceleration) - spare) * max_speed_mps(mdc.pace),
-                    0.0)
+        return Vec2(_covered(mdc, arrival_time_s(winger, place) - spare), 0.0)
     random.seed(1)
     scene, bloc, _, _ = _scene(mdc_offset=offset(1.2), with_dcs=False, Anticipation=11, Teamwork=99)
     defense = _update(scene, bloc)

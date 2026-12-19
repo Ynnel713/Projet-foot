@@ -9,6 +9,8 @@
 - **`v2-realisme/13d`** (P1, 2 h ; change le jeu, série avant/après à part) : Style Offensif. Fichier : `.scratch/v2-realisme/issues/13d-style-offensif.md`.
   - What to build : La consigne offensive augmente le nombre maximal d'appels simultanés (02g) et la projection des latéraux (02d), réduit la défense préventive au minimum validé ; contrepartie : exposition en transition.
 
+**Couverture des styles (audit de la feuille de route du 18/12/2026, lot 4, DEC-147)** : le bloc bas est couvert par `L09` (styles défensif et offensif : le style Défensif abaisse la hauteur du bloc, `13c`) ; l'absent est le style Pressing, déclaré dans `v2engine/consignes.py` mais sans effet visible (`STYLE_LEVERS` vide, dette D-37), rendu visible par `L174` (conditionnel, DEC-140).
+
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
 **Blocked by :** `L01`, `L06`, `L07` (dépendances des tickets fusionnés, ramenées aux lots).

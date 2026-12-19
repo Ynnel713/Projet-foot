@@ -21,7 +21,7 @@
 
 **Critère de refus :** distribution {80 % arrêt, 20 % but} ou {100 % but} : le lot mesuré est refusé.
 
-**Blocked by :** `L100a1`, `L100a2`, `L100b`, `L100c`, `L101`, `L33` (livré), `L37b`, `L65`, `L155` (créé le 15/12/2026, DEC-052). Pas le `L68` ni le `L100d` (après la calibration, remesure à part).
+**Blocked by :** `L100a1`, `L100a2`, `L100b`, `L100c`, `L101`, `L33` (livré), `L37b`, `L65` ; `L155` fusionné dans `L100a1` le 17/12/2026 (DEC-085). Pas le `L68` ni le `L100d` (après la calibration, remesure à part). Audit du 18/12/2026 (DEC-134) : `L56` (tête au but et tête du gardien, phase 3) ajouté ; le `L100a2` ne bloque plus depuis la décision du propriétaire du 09/12/2026 (après la calibration ; le `L106` mesure sans faute du gardien jusqu'à lui) et le `L37b` est livré : prérequis ouverts selon le tableau, `L56`, `L65`, `L100a1`, `L100b`, `L100c`, `L101`.
 
 **Status:** à faire ; **porte 3** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série.
 

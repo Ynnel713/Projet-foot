@@ -1,0 +1,66 @@
+== compacité : 11.8103 -> 12.5196 (+6.0%) ; composition -0.0500, dans les strates +0.7593, non appariées +0.0000 ; part expliquée -0.07
+  pressing | défense placée | moitié propre: part 0.244 -> 0.295 ; moyenne 8.3056 -> 9.2925 ; apparié 0.1201 IC [0.1141, 0.126] (n = 100) HORS BANDE
+  sans pressing | défense placée | moitié propre: part 0.166 -> 0.141 ; moyenne 11.7198 -> 12.4196 ; apparié 0.0572 IC [0.0426, 0.0717] (n = 100) HORS BANDE
+  pressing | défense placée | moitié adverse: part 0.115 -> 0.133 ; moyenne 12.3375 -> 13.9909 ; apparié 0.1367 IC [0.127, 0.1463] (n = 100) HORS BANDE
+  pressing | transition défensive | moitié adverse: part 0.144 -> 0.109 ; moyenne 10.7538 -> 11.5947 ; apparié 0.0796 IC [0.0729, 0.0864] (n = 100) HORS BANDE
+  sans pressing | défense placée | moitié adverse: part 0.086 -> 0.097 ; moyenne 16.2281 -> 16.6695 ; apparié 0.0236 IC [0.0078, 0.0394] (n = 100) > 2 %
+  sans pressing | possession installée | moitié propre: part 0.093 -> 0.085 ; moyenne 20.0033 -> 19.8108 ; apparié -0.0106 IC [-0.0226, 0.0015] (n = 100)
+  pressing | transition défensive | moitié propre: part 0.090 -> 0.061 ; moyenne 8.9312 -> 9.2532 ; apparié 0.0381 IC [0.0306, 0.0455] (n = 100) > 2 %
+  sans pressing | transition défensive | moitié adverse: part 0.023 -> 0.040 ; moyenne 13.6113 -> 13.4542 ; apparié -0.0105 IC [-0.0254, 0.0043] (n = 100)
+  sans pressing | transition défensive | moitié propre: part 0.018 -> 0.022 ; moyenne 9.6123 -> 10.2238 ; apparié 0.0574 IC [0.0411, 0.0738] (n = 100) HORS BANDE
+  sans pressing | dernier tiers | moitié adverse: part 0.011 -> 0.011 ; moyenne 17.0058 -> 17.1202 ; apparié -0.0074 IC [-0.1061, 0.0912] (n = 87)
+  sans pressing | possession installée | moitié adverse: part 0.007 -> 0.006 ; moyenne 12.723 -> 13.2752 ; apparié 0.0597 IC [-0.0072, 0.1267] (n = 93) (non jugée)
+  pressing | possession installée | moitié propre: part 0.003 -> 0.000 ; moyenne 16.2204 -> 19.0075 ; apparié 0.1549 IC [0.0776, 0.2322] (n = 83) (non jugée)
+  pressing | dernier tiers | moitié adverse: part 0.001 -> 0.000 ; moyenne 14.8897 -> 17.7643 ; apparié 0.2672 IC [-0.0929, 0.6273] (n = 19) (non jugée)
+  pressing | possession installée | moitié adverse: part 0.001 -> 0.000 ; moyenne 11.3041 -> 17.5292 ; apparié 0.409 IC [-0.2274, 1.0455] (n = 8) (non jugée)
+== couverture : 0.6041 -> 0.5691 (-5.8%) ; composition +0.0073, dans les strates -0.0424, non appariées +0.0000 ; part expliquée -0.209
+  pressing | défense placée | moitié propre: part 0.337 -> 0.397 ; moyenne 0.7876 -> 0.7781 ; apparié -0.0131 IC [-0.0194, -0.0068] (n = 100)
+  pressing | transition défensive | moitié adverse: part 0.193 -> 0.139 ; moyenne 0.385 -> 0.3272 ; apparié -0.1539 IC [-0.1778, -0.13] (n = 100) HORS BANDE
+  pressing | défense placée | moitié adverse: part 0.131 -> 0.137 ; moyenne 0.451 -> 0.3265 ; apparié -0.2788 IC [-0.3032, -0.2543] (n = 100) HORS BANDE
+  sans pressing | défense placée | moitié propre: part 0.118 -> 0.096 ; moyenne 0.7789 -> 0.7467 ; apparié -0.0407 IC [-0.0551, -0.0263] (n = 100) > 2 %
+  pressing | transition défensive | moitié propre: part 0.131 -> 0.088 ; moyenne 0.5849 -> 0.6163 ; apparié 0.0552 IC [0.0358, 0.0746] (n = 100)
+  sans pressing | défense placée | moitié adverse: part 0.043 -> 0.061 ; moyenne 0.3335 -> 0.2348 ; apparié -0.3 IC [-0.3495, -0.2505] (n = 100) HORS BANDE
+  sans pressing | transition défensive | moitié adverse: part 0.026 -> 0.050 ; moyenne 0.3197 -> 0.2531 ; apparié -0.2118 IC [-0.2674, -0.1562] (n = 100) HORS BANDE
+  sans pressing | transition défensive | moitié propre: part 0.022 -> 0.031 ; moyenne 0.6618 -> 0.5416 ; apparié -0.1826 IC [-0.2182, -0.1469] (n = 100) HORS BANDE
+verdict (règle DEC-126) : négatif (B) [('compacité', 'sans pressing | défense placée | moitié propre'), ('compacité', 'sans pressing | transition défensive | moitié propre'), ('couverture', 'sans pressing | défense placée | moitié adverse'), ('couverture', 'sans pressing | transition défensive | moitié adverse'), ('couverture', 'sans pressing | transition défensive | moitié propre')]
+M2 : {'avant (mesure non applicable : durée fixe)': 0, 'après : pas de jeu arrêté au début de la mise à jour': 1395068, 'après : pressing encore ouvert': 0}
+M3 : {'courses jouées': 2297029, 'courses perdues': 2041193, 'part perdue': 0.8886}
+    0.00-0.25 s 122813 (6.0%, cumul 6.0%)
+    0.25-0.50 s 140368 (6.9%, cumul 12.9%)
+    0.50-0.75 s 141822 (6.9%, cumul 19.8%)
+    0.75-1.00 s 139904 (6.9%, cumul 26.7%)
+    1.00-1.25 s 141553 (6.9%, cumul 33.6%)
+    1.25-1.50 s 148062 (7.3%, cumul 40.9%)
+    1.50-1.75 s 152158 (7.5%, cumul 48.3%)
+    1.75-2.00 s 155111 (7.6%, cumul 55.9%)
+    2.00-2.25 s 153504 (7.5%, cumul 63.5%)
+    2.25-2.50 s 146966 (7.2%, cumul 70.7%)
+    2.50-2.75 s 135312 (6.6%, cumul 77.3%)
+    2.75-3.00 s 119281 (5.8%, cumul 83.1%)
+    3.00-3.25 s 99110 (4.9%, cumul 88.0%)
+    3.25-3.50 s 78741 (3.9%, cumul 91.8%)
+    3.50-3.75 s 58933 (2.9%, cumul 94.7%)
+    3.75-4.00 s 41082 (2.0%, cumul 96.7%)
+    4.00-4.25 s 27284 (1.3%, cumul 98.1%)
+    4.25-4.50 s 17091 (0.8%, cumul 98.9%)
+    4.50-4.75 s 10021 (0.5%, cumul 99.4%)
+    4.75-5.00 s 5578 (0.3%, cumul 99.7%)
+    5.00-5.25 s 3073 (0.2%, cumul 99.8%)
+    5.25-5.50 s 1693 (0.1%, cumul 99.9%)
+    5.50-5.75 s 814 (0.0%, cumul 100.0%)
+    5.75-6.00 s 431 (0.0%, cumul 100.0%)
+    6.00-6.25 s 207 (0.0%, cumul 100.0%)
+    6.25-6.50 s 115 (0.0%, cumul 100.0%)
+    6.50-6.75 s 53 (0.0%, cumul 100.0%)
+    6.75-7.00 s 40 (0.0%, cumul 100.0%)
+    7.00-7.25 s 23 (0.0%, cumul 100.0%)
+    7.25-7.50 s 15 (0.0%, cumul 100.0%)
+    7.50-7.75 s 10 (0.0%, cumul 100.0%)
+    7.75-8.00 s 3 (0.0%, cumul 100.0%)
+    8.00-8.25 s 6 (0.0%, cumul 100.0%)
+    8.25-8.50 s 5 (0.0%, cumul 100.0%)
+    8.50-8.75 s 3 (0.0%, cumul 100.0%)
+    8.75-9.00 s 2 (0.0%, cumul 100.0%)
+    9.00-9.25 s 3 (0.0%, cumul 100.0%)
+    9.25-9.50 s 2 (0.0%, cumul 100.0%)
+    9.50-9.75 s 1 (0.0%, cumul 100.0%)

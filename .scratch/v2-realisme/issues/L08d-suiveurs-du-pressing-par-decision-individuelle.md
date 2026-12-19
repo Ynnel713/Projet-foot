@@ -10,9 +10,9 @@
 
 **Blocked by :** `L08a`.
 
-**Bloque :** `L12`, `L13`, `L80`, `L81`.
+**Bloque :** `L08b` (DEC-073, 17/12/2026), `L12`, `L13`, `L80`, `L81`.
 
-**Status:** à faire
+**Status:** fusionné dans `L08b-d` (17/12/2026, `.scratch/v2-realisme/issues/L08b-d-style-pressing-et-suiveurs-du-pressing.md`, DEC-083) ; statut précédent : à faire
 
 ## Estimation
 

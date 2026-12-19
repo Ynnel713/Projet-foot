@@ -1,0 +1,445 @@
+diff --git a/docs/REGISTRE_COUCHES_V2.md b/docs/REGISTRE_COUCHES_V2.md
+index 41c5d8a2..2ae92cd4 100644
+--- a/docs/REGISTRE_COUCHES_V2.md
++++ b/docs/REGISTRE_COUCHES_V2.md
+@@ -26,7 +26,7 @@ Colonne « Couches inscrites » : les seules fonctions autorisées à poser une
+ | Revenir à sa place, sans ballon | `REPLACEMENT` | `cerveau.decide` (décide) ; `cerveau.think` (ballon mort seulement : place de départ ou place dans le bloc, au trot) | `bloc.Bloc.replacement` (place du bloc, `bloc.Bloc.reference`, décalée de l'erreur `bloc.Bloc.placement_error` ; ligne de passe lue en défense placée) | `defense.replacement_intensity` × `bloc.return_share` ; urgence `defense.retreat_urgent` | v2-collectif/04, 02d, 02e, 04b, 09b, 10c, 12d, 25b, L108b, L114, L116, L119, L128 ; L51b (pendant le vol d'une passe adverse, la hauteur de ligne garde la lecture de la pression faite sur le passeur et le couvreur de la profondeur reste désigné ; même référence, aucune couche ni lecture d'attribut nouvelle) ; 29 (ballon mort) | Work Rate (allure), Positioning (erreur), Teamwork (retard de ligne `bloc.line_lag_s`, étiquette `bloc.holds_place`), Pace (urgence) |
+ | Tenir sa place, en possession | `TENIR` | `cerveau.decide` | `bloc.Bloc.replacement`, même loi que sans ballon | `defense.replacement_intensity` (trot de possession) × `bloc.return_share` | v2-realisme/02f, 12d, L119, L128 | Work Rate, Teamwork (étiquette, retard de ligne) |
+ | Presser | `PRESSEUR` | `defense.DefensiveRoles.update` (décide cible et allure du presseur attribué) ; `cerveau.decide` (relais ; décide seul le presseur sans attribution : indiscipline ou sans rôles d'équipe, section 4) | `defense.press_point` (ligne de passe ou de tir fermée) ; sans attribution : le ballon, ou derrière le presseur affecté | `defense.press_intensity` ; sans attribution : pleine allure | v2-collectif/07, 08, 10a, 10k, 11g | Work Rate (allure, repos `defense.press_rest_s`), Teamwork (sortir du bloc, `defense.leave_probability`), Anticipation (situation perçue) |
+-| Marquer | `MARQUAGE` | `defense.DefensiveRoles.update` (cible : marquage des 25 m et suivi du pressing) ; `cerveau.decide` (allure) | côté but de l'attaquant (`defense.marking_distance_m`), ou côté ballon du receveur suivi | `defense.follow_intensity` (vitesse de l'attaquant suivi) | v2-collectif/07, 10b, 10f, 18d ; L112b (suivi du pressing) ; L140b (marge du suiveur pendant la passe, `pass_anchor` du `L113`, retirée : `FOLLOW_M` strict autour du point de réception courant ; engagement du suiveur et du marqueur : diagnostic `L149`) | Marking (distance), Teamwork (suivre le pressing, `defense.follow_probability`), Pace (allure suivie) |
++| Marquer | `MARQUAGE` | `defense.DefensiveRoles.update` (cible : marquage des 25 m et suivi du pressing) ; `cerveau.decide` (allure) | côté but de l'attaquant (`defense.marking_distance_m`), ou côté ballon du receveur suivi | `defense.follow_intensity` (vitesse de l'attaquant suivi) | v2-collectif/07, 10b, 10f, 18d ; L112b (suivi du pressing) ; L140b (marge du suiveur pendant la passe, `pass_anchor` du `L113`, retirée : `FOLLOW_M` strict autour du point de réception courant ; engagement du suiveur et du marqueur : diagnostic `L149`) ; L08b (style Pressing : levier `pressing` des consignes sur la cote du tirage d'engagement, `defense.engagement_probability`, même tirage, aucune couche nouvelle ; avec Défensif, dans la zone déclencheur seulement, `consignes.pressing_lever`) | Marking (distance), Teamwork (suivre le pressing, `defense.follow_probability`, cote multipliée par le style Pressing), Pace (allure suivie) |
+ | Couvrir | `COUVERTURE` | `defense.DefensiveRoles.update` (cible) ; `cerveau.decide` (allure) | côté but du porteur, décalée de l'erreur `bloc.Bloc.placement_error` | `defense.follow_intensity` | v2-collectif/07, 10b, 10b2, 18d | Positioning (erreur), Pace (allure suivie) |
+ | Compenser | `COMPENSATION` | `defense.DefensiveRoles._compensate` (cible) ; `cerveau.decide` (relais, allure par défaut) | place laissée par le partenaire sorti | pleine allure (aucune loi : constat 6.2) | v2-collectif/09 | Teamwork (combler la place, `defense.DefensiveRoles._covers`) |
+ | Tenir une zone de la surface | `ZONE_SURFACE` | `defense.DefensiveRoles.update` (cible) ; `cerveau.decide` (relais, allure par défaut) | zone de la surface tenue quand le ballon est sur l'aile | pleine allure (aucune loi : constat 6.2) | v2-realisme/10f | aucun |
+diff --git a/scripts/bench_series.py b/scripts/bench_series.py
+index 87c89b33..01fb7d04 100644
+--- a/scripts/bench_series.py
++++ b/scripts/bench_series.py
+@@ -105,10 +105,23 @@ def _neutral_inside_winger() -> Callable[[], None]:
+     return restore
+ 
+ 
++def _neutral_pressing_style() -> Callable[[], None]:
++    """Lot v2-realisme/L08b-d, partie `L08b` : table des écarts de style vide (style Pressing sans effet), le moteur d'avant
++    à l'identique (même nombre de tirages ; levier neutre : probabilité de Teamwork telle quelle), séries appariées."""
++    from v2engine import consignes
++    real = consignes.STYLE_LEVERS
++    consignes.STYLE_LEVERS = {}
++
++    def restore() -> None:
++        consignes.STYLE_LEVERS = real
++    return restore
++
++
+ # Neutralisations pour les essais A/B (ticket v2-realisme/11q) : ticket -> remplacement d'une fonction du moteur, appliqué
+ # dans le processus du match avant l'instrumentation du banc, puis retiré. Chaque entrée renvoie sa restauration.
+ NEUTRALISATIONS: dict[str, Callable[[], Callable[[], None]]] = {"11h": _neutral_11h, "11p": _neutral_11p,
+-                                                                 "21c1": _neutral_21c1, "L07b": _neutral_inside_winger}
++                                                                 "21c1": _neutral_21c1, "L07b": _neutral_inside_winger,
++                                                                 "L08b": _neutral_pressing_style}
+ 
+ 
+ def parse_neutralised(text: str | None) -> tuple[str, ...]:
+diff --git a/tests/test_v2engine_consignes.py b/tests/test_v2engine_consignes.py
+index a0fd1702..749fa8e3 100644
+--- a/tests/test_v2engine_consignes.py
++++ b/tests/test_v2engine_consignes.py
+@@ -1,6 +1,6 @@
+ """Tests des consignes d'équipe V2 : lecture des styles et de la note du coach (ticket v2-realisme/13a, lot L01) ;
+-répartition par phase, budget et arbitrage des couples contradictoires (ticket v2-realisme/13j, lot L07). Structure
+-neutre, tracée sans effet sur le jeu."""
++répartition par phase, budget et arbitrage des couples contradictoires (ticket v2-realisme/13j, lot L07). Seul levier
++rempli : `pressing` du style Pressing (lot v2-realisme/L08b-d, partie `L08b`, DEC-073), choisi par `pressing_lever`."""
+ 
+ from __future__ import annotations
+ 
+@@ -13,7 +13,7 @@ from v2engine.consignes import (CONTRE_ATTAQUE, DEFENSE_PLACEE, DEFENSIF, ESPACE
+                                 NEUTRAL, OFFENSIF, PHASE_BUDGET, PHASES, POSSESSION, POSSESSION_STYLE, PRESS_TRIGGERS,
+                                 PRESSING, STYLE_BOUNDS, STYLE_LEVERS, STYLE_PHASES, TRANSITION_DEFENSIVE,
+                                 TRANSITION_OFFENSIVE, ZONE_DECLENCHEUR, PhaseInstructions, TeamInstructions, combine,
+-                                team_instructions)
++                                pressing_lever, team_instructions)
+ 
+ # table d'écarts de test, au budget maximal sur le levier le plus marqué de chaque style (les vraies valeurs arrivent
+ # avec les tickets des styles, 13b à 13f)
+@@ -35,15 +35,39 @@ def _offset(phase: PhaseInstructions, lever: str) -> float:
+     return abs(getattr(phase, lever) - NEUTRAL)
+ 
+ 
+-def test_the_structure_is_neutral_until_the_style_tickets() -> None:
+-    # 13a et 13j ne changent pas le jeu : aucune table d'écarts, et la V1 garde ses bornes
+-    assert STYLE_LEVERS == {}
++def test_only_the_pressing_lever_of_the_pressing_style_is_filled() -> None:
++    # L08b (DEC-073) : + 0,15 sur `pressing` pour le style Pressing, plafond du budget ; les autres leviers neutres
++    assert STYLE_LEVERS == {PRESSING: {"pressing": 0.15}}
+     assert STYLE_BOUNDS == pytest.approx((0.85, 1.15)) and PHASE_BUDGET == 0.15
+     assert set(LEVERS) == {"block_height", "pressing", "width", "tempo", "direct_play", "projected_players"}
+     fiche = combine(frozenset({"Pressing", "Offensif"}), 70.0)
+     assert [p.phase for p in fiche.phases] == list(PHASES)
+-    assert all(v == NEUTRAL for p in fiche.phases for v in _levers(p).values())
++    for p in fiche.phases:
++        expected = 1.15 if p.phase in (DEFENSE_PLACEE, TRANSITION_DEFENSIVE) else NEUTRAL
++        assert p.pressing == pytest.approx(expected)
++        assert all(v == NEUTRAL for lever, v in _levers(p).items() if lever != "pressing")
+     assert all(not p.conditional for p in fiche.phases)
++    # sans le style Pressing, tout est neutre
++    assert all(v == NEUTRAL for p in combine(frozenset({OFFENSIF, POSSESSION_STYLE, DEFENSIF})).phases
++               for v in _levers(p).values())
++
++
++def test_pressing_lever_of_each_phase() -> None:
++    # Pressing seul : le levier de la phase, zone sans objet
++    alone = combine(frozenset({PRESSING})).phase(DEFENSE_PLACEE)
++    assert pressing_lever(alone, False) == pytest.approx(1.15) and pressing_lever(alone, True) == pytest.approx(1.15)
++    # Possession + Pressing, transition défensive : moyenne avec l'écart nul de la Possession (budget 13j)
++    mixed = combine(frozenset({PRESSING, POSSESSION_STYLE})).phase(TRANSITION_DEFENSIVE)
++    assert pressing_lever(mixed, False) == pytest.approx(1.075)
++    # Défensif + Pressing, sans écart de Défensif sur `pressing` (pas d'arbitrage) : Pressing dans la zone seulement
++    couple = combine(frozenset({PRESSING, DEFENSIF})).phase(DEFENSE_PLACEE)
++    assert couple.press_triggers == PRESS_TRIGGERS and not couple.conditional
++    assert pressing_lever(couple, True) == pytest.approx(1.075) and pressing_lever(couple, False) == NEUTRAL
++    # avec un écart de Défensif de signe opposé (table de test) : Défensif hors de la zone, Pressing dans la zone
++    arbitrated = combine(frozenset({PRESSING, DEFENSIF}), None, TABLE).phase(DEFENSE_PLACEE)
++    inside = next(c.value for c in arbitrated.conditional if c.lever == "pressing")
++    assert pressing_lever(arbitrated, True) == pytest.approx(inside) and inside > NEUTRAL
++    assert pressing_lever(arbitrated, False) == pytest.approx(arbitrated.pressing) and arbitrated.pressing < NEUTRAL
+ 
+ 
+ def test_without_a_coach_the_instructions_are_neutral_and_have_no_note() -> None:
+@@ -166,6 +190,7 @@ def test_the_order_of_reading_does_not_matter_and_unknown_styles_have_no_effect(
+ 
+ 
+ def test_the_coach_note_and_styles_are_read(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(consignes, "STYLE_LEVERS", {})  # sans table d'écarts
+     monkeypatch.setattr(consignes.coaches, "coach_styles", lambda club: frozenset({"Pressing", "Défensif"}))
+     monkeypatch.setattr(consignes.coaches, "coach_note", lambda club: 82.0)
+     fiche = team_instructions("LOSC Lille")
+@@ -176,7 +201,7 @@ def test_the_coach_note_and_styles_are_read(monkeypatch: pytest.MonkeyPatch) ->
+     assert fiche.phase(POSSESSION).fullbacks_projected == 0
+ 
+ 
+-def test_the_instructions_are_traced_per_team_without_changing_the_match() -> None:
++def test_the_instructions_are_traced_per_team() -> None:
+     from ligue1sim.clubs import load_clubs
+     from ligue1sim.coaches import coach_note, coach_styles
+     from ligue1sim.season import CLUBS_PATH
+diff --git a/tests/test_v2engine_pressing.py b/tests/test_v2engine_pressing.py
+index 93cebe28..8371d3ec 100644
+--- a/tests/test_v2engine_pressing.py
++++ b/tests/test_v2engine_pressing.py
+@@ -1,17 +1,22 @@
+ """Pressing coordonné (ticket v2-collectif/08) : course orientée, distance d'arrêt, effort par à-coups et relais,
+-déclencheurs collectifs suivis selon Teamwork."""
++déclencheurs collectifs suivis selon Teamwork ; style Pressing sur la cote du tirage d'engagement (lot v2-realisme/L08b-d,
++partie `L08b`, DEC-073)."""
+ 
+ from __future__ import annotations
+ 
+ import random
+ 
++import pytest
++
+ from scenes import Scene, run
+ from scripts.v2_indicators import open_options
+-from v2engine import cerveau
++from v2engine import cerveau, consignes
+ from v2engine.ball_state import BallState
++from v2engine.consignes import DEFENSE_PLACEE, DEFENSIF, NEUTRAL, POSSESSION, PRESSING, TRANSITION_DEFENSIVE, combine
+ from v2engine.defense import (BACKWARD_PASS_M, MARQUAGE, PRESS_BURST_S, PRESSEUR, SHADOW_M, DefensiveRoles,
+-                              follow_probability,
++                              engagement_probability, follow_probability,
+                               good_lane_probability, press_intensity, press_point, press_rest_s, stop_distance_m)
++from v2engine.flux import seed_streams
+ from v2engine.geometry import Vec2
+ from v2engine.match import _step_player
+ from v2engine.movement import PlayerState
+@@ -265,3 +270,95 @@ def test_no_shot_line_beyond_25_m_and_forgotten_at_each_possession() -> None:
+     ball.holder, ball.position = "R", players[1].position
+     defense.update(players, ball, None, 2.0)
+     assert ("P", "H") not in defense.shot_lanes
++
++
++# --- style Pressing (lot v2-realisme/L08b-d, partie `L08b`, DEC-073) ---------------------------------------------------
++
++
++def test_the_style_multiplies_the_odds_of_the_engagement_draw() -> None:
++    for note in (99, 62, 11):
++        player = _p("T", Teamwork=note)
++        p = follow_probability(player)
++        assert engagement_probability(player) == p and engagement_probability(player, NEUTRAL) == p  # neutre : identique
++        styled = engagement_probability(player, 1.15)
++        assert styled / (1.0 - styled) == pytest.approx(1.15 * p / (1.0 - p))  # cote multipliée par le levier
++        assert p < styled < 1.0
++    # valeurs de DEC-073 : 0,55 -> 0,58 ; 0,80 -> 0,82
++    assert round(engagement_probability(_p("T", Teamwork=11), 1.15), 2) == 0.58
++    assert round(engagement_probability(_p("T", Teamwork=62), 1.15), 2) == 0.82
++
++
++def test_the_style_does_not_make_a_weak_team_good() -> None:
++    # test anti-buff : même style, Teamwork opposés -> écart d'engagement intact ; le style ne rattrape pas l'attribut
++    low, high = _p("L", Teamwork=11), _p("H", Teamwork=99)
++    assert engagement_probability(low, 1.15) < engagement_probability(high, NEUTRAL) - 0.3
++    assert engagement_probability(high, 1.15) - engagement_probability(low, 1.15) > 0.3
++    rates = {}
++    for note in (99, 11):
++        seed_streams(5)
++        followed = 0
++        for _ in range(300):
++            defense = DefensiveRoles(instructions={"home": combine(frozenset({PRESSING}))})
++            players = _scene(note)
++            defense.update(players, _back_pass(defense, players), None, 0.1, {"home": DEFENSE_PLACEE})
++            followed += sum(defense.follows[n] for n in ("D1", "D2"))
++        rates[note] = followed / 600
++    assert rates[99] > rates[11] + 0.25  # environ 96 % contre 58 %, probabiliste
++
++
++def test_press_lever_by_situation_and_trigger_zone() -> None:
++    defense = DefensiveRoles(instructions={"home": combine(frozenset({PRESSING})),
++                                           "away": combine(frozenset({PRESSING, DEFENSIF}))})
++    middle = Vec2(70.0, 34.0)  # moitié de « away » (son but en x = 105), axe
++    assert defense.press_lever("home", DEFENSE_PLACEE, middle) == pytest.approx(1.15)
++    assert defense.press_lever("home", TRANSITION_DEFENSIVE, middle) == pytest.approx(1.15)
++    assert defense.press_lever("home", POSSESSION, middle) == NEUTRAL  # hors des phases sans ballon
++    assert defense.press_lever("home", None, middle) == NEUTRAL
++    assert DefensiveRoles().press_lever("home", DEFENSE_PLACEE, middle) == NEUTRAL  # sans consignes
++    # Défensif + Pressing : seulement dans la zone déclencheur (sa moitié, un couloir, une passe en retrait)
++    center_far = Vec2(35.0, 34.0)  # moitié de « home », axe : hors de la zone de « away »
++    assert defense.press_lever("away", DEFENSE_PLACEE, center_far) == NEUTRAL
++    assert defense.press_lever("away", DEFENSE_PLACEE, middle) == pytest.approx(1.075)
++    assert defense.press_lever("away", DEFENSE_PLACEE, Vec2(35.0, 5.0)) == pytest.approx(1.075)  # couloir
++    assert defense.press_lever("away", DEFENSE_PLACEE, center_far, backward_pass=True) == pytest.approx(1.075)
++
++
++def test_a_pressing_team_engages_more_on_the_same_draws() -> None:
++    # mêmes tirages : le style ne change ni leur nombre ni leur ordre, il n'ajoute que des engagements
++    def follows(instructions):
++        seed_streams(11)
++        total = 0
++        for _ in range(300):
++            defense = DefensiveRoles(instructions=instructions)
++            players = _scene(62)
++            defense.update(players, _back_pass(defense, players), None, 0.1, {"home": DEFENSE_PLACEE})
++            total += sum(defense.follows[n] for n in ("D1", "D2"))
++        return total
++    neutral, styled = follows({}), follows({"home": combine(frozenset({PRESSING}))})
++    assert neutral == follows({"home": combine(frozenset({DEFENSIF}))})  # un autre style : identique au neutre
++    assert styled > neutral
++
++
++def _match_fingerprint(home: int, away: int) -> tuple:
++    from ligue1sim.clubs import load_clubs
++    from ligue1sim.season import CLUBS_PATH
++    from v2engine.match import simulate_match
++    clubs = load_clubs(CLUBS_PATH, "Ligue 1")
++    random.seed(20261218)
++    trace = simulate_match(clubs[home], clubs[away], duration_minutes=3.0)
++    return repr(trace.events), repr(trace.pressers)
++
++
++def test_without_the_pressing_style_the_match_is_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:
++    # Angers SCO contre LOSC Lille (ni l'un ni l'autre Pressing) : match identique avec ou sans la table du style
++    with_style = _match_fingerprint(2, 6)
++    monkeypatch.setattr(consignes, "STYLE_LEVERS", {})
++    assert _match_fingerprint(2, 6) == with_style
++
++
++def test_with_the_pressing_style_the_match_changes(monkeypatch: pytest.MonkeyPatch) -> None:
++    # AJ Auxerre contre AS Monaco (deux équipes Pressing) : le style agit sur le jeu
++    with_style = _match_fingerprint(0, 1)
++    assert _match_fingerprint(0, 1) == with_style  # déterministe à graine fixée
++    monkeypatch.setattr(consignes, "STYLE_LEVERS", {})
++    assert _match_fingerprint(0, 1) != with_style
+diff --git a/v2engine/consignes.py b/v2engine/consignes.py
+index 35b3c4ec..89975eeb 100644
+--- a/v2engine/consignes.py
++++ b/v2engine/consignes.py
+@@ -17,9 +17,12 @@ Arbitrage (13j) :
+   du levier, le couple compte pour ses deux styles (un troisième style ne l'annule pas à lui seul) ;
+ - latéraux projetés en même temps (`fullbacks_projected`) : donnée lue par le style Défensif (13c).
+ 
+-**Aucun effet sur le jeu** : `STYLE_LEVERS` est vide, toutes les consignes valent 1, et aucun module du moteur ne les lit
+-encore. Elles sont tracées (`MatchTrace.instructions`). Les tickets des styles (13b à 13g, lots L08 à L12) remplissent
+-la table des écarts et branchent chaque levier sur son mécanisme, phase par phase ; la note du coach est au 13k (L12).
++**Effet sur le jeu** : seul le levier `pressing` du style Pressing est rempli et lu (lot v2-realisme/L08b-d, partie
++`L08b`, DEC-073 et DEC-127) : il multiplie la cote du tirage d'engagement Teamwork du pressing d'équipe
++(`defense.engagement_probability`), en défense placée et en transition défensive ; avec Défensif, seulement dans la zone
++déclencheur (`pressing_lever`). Les autres leviers valent 1 et ne sont lus par aucun module. Les consignes sont tracées
++(`MatchTrace.instructions`). Les tickets des autres styles (lots L09 à L12) remplissent la table des écarts et branchent
++chaque levier sur son mécanisme, phase par phase ; la note du coach est au 13k (L12).
+ 
+ Constantes proposées par Claude et validées par délégation du propriétaire (« Considéré que je valide toujours tes
+ recommandations », 03/12/2026) : six leviers sans dimension, neutres à 1 (13a, 04/12/2026) ; phases, table phase × style,
+@@ -40,8 +43,6 @@ LEVERS: tuple[str, ...] = ("block_height", "pressing", "width", "tempo", "direct
+ NEUTRAL = 1.0
+ PHASE_BUDGET = 0.15  # écart maximal d'un levier dans une phase, tous styles confondus (plafond de la V1)
+ STYLE_BOUNDS = (NEUTRAL - PHASE_BUDGET, NEUTRAL + PHASE_BUDGET)
+-# style -> {levier: écart au neutre}. Vide jusqu'aux tickets des styles (13b à 13g).
+-STYLE_LEVERS: dict[str, dict[str, float]] = {}
+ 
+ # phases de jeu (situations du ticket v2-collectif/03) : possession installée et dernier tiers ensemble
+ POSSESSION = "possession"
+@@ -57,6 +58,11 @@ DEFENSIF = "Défensif"
+ OFFENSIF = "Offensif"
+ POSSESSION_STYLE = "Possession"
+ 
++# style -> {levier: écart au neutre}. Pressing : + 0,15 sur `pressing`, plafond du budget des styles (DEC-073, décision du
++# propriétaire du 17/12/2026 : « dose 15 % budget styles sur la seule décision d'engagement »). Les autres styles :
++# leurs tickets (lots L09 à L12).
++STYLE_LEVERS: dict[str, dict[str, float]] = {PRESSING: {"pressing": PHASE_BUDGET}}
++
+ _WITH_BALL = {"width": 1.0, "tempo": 1.0, "direct_play": 1.0, "projected_players": 1.0}
+ _TRANSITION = {"tempo": 1.0, "direct_play": 1.0, "projected_players": 1.0}
+ _WITHOUT_BALL = {"block_height": 1.0, "pressing": 1.0}
+@@ -193,6 +199,21 @@ def combine(styles: frozenset[str] | set[str] | tuple[str, ...], note: float | N
+     return TeamInstructions(styles=ordered, coach_note=note, phases=tuple(_phase(p, ordered, table) for p in PHASES))
+ 
+ 
++def pressing_lever(phase: PhaseInstructions, in_trigger_zone: bool) -> float:
++    """Levier `pressing` de `phase` au lancement d'un pressing d'équipe (lot v2-realisme/L08b-d, partie `L08b`,
++    DEC-073). Sans zone déclencheur (pas de couple Défensif + Pressing) : le levier de la phase. Avec : dans la zone, le
++    levier sous condition du Pressing s'il existe (couple arbitré, écarts de signes opposés), sinon celui de la phase ;
++    hors de la zone, le levier retenu par défaut (Défensif) s'il y a eu arbitrage, sinon neutre : le Pressing n'agit
++    que dans la zone déclencheur (13j)."""
++    if not phase.press_triggers:
++        return phase.pressing
++    conditional = next((c.value for c in phase.conditional
++                        if c.lever == "pressing" and c.condition == ZONE_DECLENCHEUR), None)
++    if in_trigger_zone:
++        return phase.pressing if conditional is None else conditional
++    return NEUTRAL if conditional is None else phase.pressing
++
++
+ def team_instructions(club_name: str) -> TeamInstructions:
+     """Consignes de l'équipe `club_name`, lues dans le fichier des entraîneurs. Club inconnu ou sans entraîneur :
+     aucun style, pas de note, consignes neutres."""
+diff --git a/v2engine/defense.py b/v2engine/defense.py
+index ba7e2aec..6eadebfd 100644
+--- a/v2engine/defense.py
++++ b/v2engine/defense.py
+@@ -134,6 +134,7 @@ from typing import TYPE_CHECKING
+ from v2engine.anticipation import reaction_delay_s, receiving_point
+ from v2engine.attributes import success_probability
+ from v2engine.condition import effective_rating
++from v2engine.consignes import NEUTRAL, PRESS_TRIGGER_LANE_M, TeamInstructions, pressing_lever
+ from v2engine.ball_state import BallState
+ from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
+ from v2engine.flux import DEFENSE
+@@ -400,6 +401,16 @@ def follow_probability(player: PlayerState) -> float:
+     return _curve(effective_rating(player, "Teamwork"), _FOLLOWS)
+ 
+ 
++def engagement_probability(player: PlayerState, lever: float = NEUTRAL) -> float:
++    """S'engage-t-il dans le pressing d'équipe (lot v2-realisme/L08b-d, partie `L08b`, DEC-073) : la probabilité de
++    Teamwork (`follow_probability`), dont le levier `pressing` des consignes multiplie la cote, p' = pL / (pL + 1 - p).
++    Levier neutre : la probabilité de Teamwork telle quelle. Seule lecture du style Pressing dans le moteur."""
++    p = follow_probability(player)
++    if lever == NEUTRAL:
++        return p
++    return p * lever / (p * lever + 1.0 - p)
++
++
+ def press_point(presser: PlayerState, holder: PlayerState, receiver: PlayerState | None,
+                 aim: Vec2 | None = None) -> Vec2:
+     """Où le presseur se présente : à sa distance d'arrêt (Aggression) du porteur, du côté de la ligne de passe vers
+@@ -510,17 +521,33 @@ class DefensiveRoles:
+     exit_cover: dict[str, tuple[str, str]] = field(default_factory=dict)
+     reserved: set[str] = field(default_factory=set)  # couvreurs retenus à ce tick (10b2) : seule la compensation
+     zones_held: dict[str, frozenset[str]] = field(default_factory=dict)  # équipe -> zones actives (10f, réserve A2)
++    # consignes de chaque équipe (lot L08b-d, partie `L08b`) : levier `pressing` du tirage d'engagement ; vide : neutre
++    instructions: dict[str, TeamInstructions] = field(default_factory=dict)
+ 
+     def resting(self, player: PlayerState, now_s: float) -> bool:
+         return self.rest_until.get(player.name, 0.0) > now_s
+ 
+     def start_team_press(self, team: str, players: list[PlayerState], now_s: float,
+-                         excluded: frozenset[str] = frozenset()) -> None:
++                         excluded: frozenset[str] = frozenset(), lever: float = NEUTRAL) -> None:
++        """Pressing d'équipe de `team` : un tirage d'engagement par joueur (Teamwork, cote multipliée par `lever`, le
++        levier `pressing` de ses consignes, `press_lever`)."""
+         self.trigger_until[team] = now_s + TRIGGER_S
+         self.followed = {}
+         for p in players:
+             if p.team == team:
+-                self.follows[p.name] = p.name not in excluded and DEFENSE.random() < follow_probability(p)
++                self.follows[p.name] = p.name not in excluded and DEFENSE.random() < engagement_probability(p, lever)
++
++    def press_lever(self, team: str, situation: str | None, ball: Vec2, backward_pass: bool = False) -> float:
++        """Levier `pressing` des consignes de `team` pour le pressing d'équipe qu'elle lance (lot L08b-d, partie
++        `L08b`) : celui de sa situation (défense placée ou transition défensive ; ailleurs, ou sans consignes : neutre).
++        Zone déclencheur (13j, lue seulement avec Défensif + Pressing) : ballon dans la moitié de terrain de `team`, ou
++        à moins de `PRESS_TRIGGER_LANE_M` d'une touche, ou passe en retrait adverse."""
++        instructions = self.instructions.get(team)
++        if instructions is None or situation not in (DEFENSE_PLACEE, TRANSITION_DEFENSIVE):
++            return NEUTRAL
++        zone = backward_pass or abs(ball.x - own_goal(team).x) <= PITCH_LENGTH_M / 2.0 \
++            or min(ball.y, PITCH_WIDTH_M - ball.y) < PRESS_TRIGGER_LANE_M
++        return pressing_lever(instructions.phase(situation), zone)
+ 
+     def _counter_press(self, team: str, players: list[PlayerState], ball: BallState, now_s: float) -> None:
+         """Contre-pressing à la perte (ticket v2-collectif/10) : pressing d'équipe pour `team`, suivi seulement par les
+@@ -529,7 +556,8 @@ class DefensiveRoles:
+         field_players = sorted((p for p in players if p.team == team and p.poste != "GK"),
+                                key=lambda p: abs(p.position.x - goal.x))
+         far = {p.name for p in field_players if p.position.distance_to(ball.position) > FOLLOW_M}
+-        self.start_team_press(team, players, now_s, frozenset(far | {p.name for p in field_players[:REST_DEFENDERS]}))
++        self.start_team_press(team, players, now_s, frozenset(far | {p.name for p in field_players[:REST_DEFENDERS]}),
++                              self.press_lever(team, TRANSITION_DEFENSIVE, ball.position))
+ 
+     def _watch_triggers(self, players: list[PlayerState], ball: BallState, holder: PlayerState | None,
+                         now_s: float, situations: dict[str, str] | None = None) -> None:
+@@ -541,7 +569,9 @@ class DefensiveRoles:
+                 self.seen_misses.add((name, until))
+                 missed = next((p for p in players if p.name == name), None)
+                 if missed is not None and until - now_s >= MISS_RETRY_S - MISS_FRESH_S:
+-                    self.start_team_press("away" if missed.team == "home" else "home", players, now_s)
++                    team = "away" if missed.team == "home" else "home"
++                    self.start_team_press(team, players, now_s, lever=self.press_lever(
++                        team, situations.get(team) if situations is not None else None, ball.position))
+         if holder is None:
+             return
+         goal = own_goal(holder.team)
+@@ -556,7 +586,10 @@ class DefensiveRoles:
+             return
+         backward = holder.velocity.x * (1.0 if goal.x > holder.position.x else -1.0) > BACKWARD_MPS
+         if progress < previous[2] - BACKWARD_PASS_M or backward:
+-            self.start_team_press("away" if holder.team == "home" else "home", players, now_s)
++            team = "away" if holder.team == "home" else "home"
++            self.start_team_press(team, players, now_s, lever=self.press_lever(
++                team, situations.get(team) if situations is not None else None, ball.position,
++                backward_pass=progress < previous[2] - BACKWARD_PASS_M))
+ 
+     def _lane(self, presser: PlayerState, holder: PlayerState, players: list[PlayerState],
+               goal: Vec2) -> PlayerState | None:
+diff --git a/v2engine/match.py b/v2engine/match.py
+index 5e5f248c..0905796a 100644
+--- a/v2engine/match.py
++++ b/v2engine/match.py
+@@ -2161,7 +2161,8 @@ def simulate_match(
+     ball.restart = kickoff(first, players, 0.0, dead_s=0.0)
+ 
+     trace = MatchTrace(home=home_club.name, away=away_club.name, tick_seconds=tick_seconds * record_every)
+-    # consignes d'équipe (ticket v2-realisme/13a) : lues et tracées, sans effet sur le jeu
++    # consignes d'équipe (ticket v2-realisme/13a) : lues et tracées ; levier `pressing` lu par le tirage d'engagement du
++    # pressing d'équipe (lot v2-realisme/L08b-d, partie `L08b`)
+     trace.instructions = {"home": team_instructions(home_club.name), "away": team_instructions(away_club.name)}
+     # style calculé de chaque titulaire à son poste (chantier v2-styles-joueurs, ticket 01), qui donne son rôle (02)
+     trace.player_styles = {p.name: player_style(p, p.poste).style for p in home_lineup.players + away_lineup.players}
+@@ -2177,7 +2178,7 @@ def simulate_match(
+         on_start(trace)
+     situations = SituationTracker(delays_s=dict(trace.reaction_delays_s))  # situation de jeu (ticket v2-collectif/03)
+     bloc = Bloc.from_players(players)  # bloc de référence dynamique (ticket v2-collectif/04)
+-    defense = DefensiveRoles()  # rôles défensifs (ticket v2-collectif/07)
++    defense = DefensiveRoles(instructions=trace.instructions)  # rôles défensifs (ticket v2-collectif/07)
+     transition = TransitionPlay()  # contre-attaque ou conservation après une récupération (ticket v2-collectif/11)
+     chances = ChanceTracker(trace.chances)  # danger et grosses occasions, lecture seule (ticket v2-collectif/28c)
+     scoring_team = None
+@@ -2227,7 +2228,8 @@ def simulate_match(
+             situations = SituationTracker(delays_s=dict(trace.reaction_delays_s))
+             memory = PerceptionMemory(players, i * tick_seconds)  # tous alignés : chacun connaît la place de tous
+             scans, scanning = ScanTracker(), set()
+-            bloc, defense, transition = Bloc.from_players(players), DefensiveRoles(), TransitionPlay()
++            bloc, defense, transition = (Bloc.from_players(players), DefensiveRoles(instructions=trace.instructions),
++                                         TransitionPlay())
+             runs.clear()
+             intentions.clear()
+             scoring_team = None

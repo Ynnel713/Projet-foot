@@ -25,7 +25,7 @@
 
 **Bloque :** `L80`.
 
-**Status:** à faire
+**Status:** fusionné dans `L148` (17/12/2026, `.scratch/v2-realisme/issues/L148-prudence-du-porteur-selon-le-cout-de-la-perte.md`, DEC-085) ; statut précédent : à faire
 
 ## Estimation
 

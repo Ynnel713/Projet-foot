@@ -1,0 +1,40 @@
+== situations : identique
+== lines : identique
+== reference : identique
+== defense.assignments : DIFFÉRENT
+   Pace 11, OtB 11 : {'Assane Dioussé': ('marquage', 'Denis Zakaria', (63.735, 27.269)), 'Axel Tuanzebe': ('compensation', 'Fredrik Oppegård', (42.531, 11.719)), 'Clément Akpa': ('compensation', 'Marvin Senaya', (49.459, 49.411)), 'Sinaly Diomandé': ('presseur', 'Aleksandr Golovin', (54.345, 24.098))}
+   Pace 11, OtB 99 : {'Assane Dioussé': ('marquage', 'Denis Zakaria', (63.735, 27.269)), 'Axel Tuanzebe': ('compensation', 'Fredrik Oppegård', (42.531, 11.719)), 'Clément Akpa': ('compensation', 'Marvin Senaya', (49.459, 49.411)), 'Sinaly Diomandé': ('presseur', 'Aleksandr Golovin', (54.345, 24.098))}
+   Pace 99, OtB 11 : {'Assane Dioussé': ('presseur', 'Aleksandr Golovin', (54.618, 23.028)), 'Clément Akpa': ('compensation', 'Marvin Senaya', (49.459, 49.411)), 'Sinaly Diomandé': ('marquage', 'Matthis Abline', (52.224, 23.942))}
+   Pace 99, OtB 99 : {'Assane Dioussé': ('presseur', 'Aleksandr Golovin', (54.618, 23.028)), 'Clément Akpa': ('compensation', 'Marvin Senaya', (49.459, 49.411)), 'Sinaly Diomandé': ('marquage', 'Matthis Abline', (52.224, 23.942))}
+== reads during defense.update : DIFFÉRENT
+   Pace 11, OtB 11 : ['time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)']
+   Pace 11, OtB 99 : ['time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)']
+   Pace 99, OtB 11 : ['time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:756(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:756(update)']
+   Pace 99, OtB 99 : ['time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:652(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:914(_compensate) <- defense.py:724(update)', 'time_to_reach_s defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:756(update)', 'reachable_speed_mps movement.py:274(time_to_reach_s) <- defense.py:262(arrival_time_s) <- defense.py:840(_leaves_uncovered) <- defense.py:756(update)']
+== box : identique
+== perceived : identique
+   Pace 11, OtB 11 : 'défense placée'
+   Pace 11, OtB 99 : 'défense placée'
+   Pace 99, OtB 11 : 'défense placée'
+   Pace 99, OtB 99 : 'défense placée'
+== runs : identique
+== reads during think : identique
+   Pace 11, OtB 11 : []
+   Pace 11, OtB 99 : []
+   Pace 99, OtB 11 : []
+   Pace 99, OtB 99 : []
+== intention : DIFFÉRENT
+   Pace 11, OtB 11 : ('appel', 'se démarquer', 'Vec2(x=41.644121744737596, y=29.762594850781493)', 0.55)
+   Pace 11, OtB 99 : ('appel', 'se démarquer', 'Vec2(x=44.697566547023264, y=30.762594850781493)', 0.55)
+   Pace 99, OtB 11 : ('appel', 'se démarquer', 'Vec2(x=44.697566547023264, y=30.762594850781493)', 0.75)
+   Pace 99, OtB 99 : ('appel', 'se démarquer', 'Vec2(x=47.697566547023264, y=34.7625948507815)', 0.55)
+== ball : identique
+   Pace 11, OtB 11 : ('Aleksandr Golovin', 'Vec2(x=55.21317788161594, y=24.161875496655203)', None)
+   Pace 11, OtB 99 : ('Aleksandr Golovin', 'Vec2(x=55.21317788161594, y=24.161875496655203)', None)
+   Pace 99, OtB 11 : ('Aleksandr Golovin', 'Vec2(x=55.21317788161594, y=24.161875496655203)', None)
+   Pace 99, OtB 99 : ('Aleksandr Golovin', 'Vec2(x=55.21317788161594, y=24.161875496655203)', None)
+== me : identique
+   Pace 11, OtB 11 : ('BU', 'away', 'Vec2(x=50.291713053727015, y=23.799495844862342)', 'Vec2(x=6.481355070077981, y=0.7455657469769073)')
+   Pace 11, OtB 99 : ('BU', 'away', 'Vec2(x=50.291713053727015, y=23.799495844862342)', 'Vec2(x=6.481355070077981, y=0.7455657469769073)')
+   Pace 99, OtB 11 : ('BU', 'away', 'Vec2(x=50.291713053727015, y=23.799495844862342)', 'Vec2(x=6.481355070077981, y=0.7455657469769073)')
+   Pace 99, OtB 99 : ('BU', 'away', 'Vec2(x=50.291713053727015, y=23.799495844862342)', 'Vec2(x=6.481355070077981, y=0.7455657469769073)')

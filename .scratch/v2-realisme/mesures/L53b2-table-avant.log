@@ -1,0 +1,36 @@
+﻿ligne déclarée | confirmé | conditionnel | résolution
+Aggression + Anticipation | think.cible@presser | 6 | 1 | 0
+Anticipation + Work Rate | think.allure@se replacer | 16 | 28 | 0
+Anticipation + Work Rate | think.allure@se replier | 0 | 13 | 0
+Anticipation + Work Rate | think.allure@tenir sa place | 6 | 79 | 0
+Decisions + Work Rate | think.allure@se replacer | 2 | 1 | 0
+Decisions + Work Rate | think.allure@se replier | 0 | 2 | 0
+Decisions + Work Rate | think.allure@tenir sa place | 0 | 0 | 0
+Dribbling + Pace | decision.receiver_space_danger | 0 | 0 | 12
+Jumping Reach + Strength | duel_aerien.win_probability | 0 | 0 | 88
+Jumping Reach + Taille | duel_aerien.effective_height_m | 0 | 0 | 88
+Jumping Reach + Taille | duel_aerien.win_probability | 0 | 0 | 88
+Jumping Reach + Taille | think.cible@venir au ballon | 1 | 0 | 0
+Off the Ball + Teamwork | think.cible@se démarquer | 37 | 1 | 0
+Pace + Positioning | think.cible@compenser | 8 | 0 | 0
+Pace + Positioning | think.cible@repasser derrière le ballon | 0 | 0 | 0
+Pace + Positioning | think.cible@se replacer | 266 | 1 | 0
+Pace + Positioning | think.cible@se replier | 1 | 0 | 0
+Pace + Positioning | think.cible@tenir sa place | 7 | 1 | 0
+Pace + Teamwork | think.cible@se replacer | 2 | 134 | 0
+Pace + Teamwork | think.cible@tenir sa place | 0 | 17 | 0
+Pace + Vision | scan.scan_rate_per_s | 0 | 0 | 88
+Positioning + Rushing Out (Tendency) | think.cible@se replacer | 875 | 0 | 0
+Positioning + Teamwork | think.cible@L140c | 0 | 0 | 0
+Positioning + Teamwork | think.cible@se replacer | 644 | 0 | 0
+Positioning + Teamwork | think.cible@se replier | 241 | 0 | 0
+Positioning + Teamwork | think.cible@tenir sa place | 448 | 0 | 0
+Strength + Taille | duel_aerien.win_probability | 0 | 0 | 88
+paires non déclarées (décision, confirmées) :
+  Acceleration + Positioning : 1 cas, [(110, 'Takumi Minamino', 'se replacer', 'target')]
+  Acceleration + Teamwork : 1 cas, [(110, 'Mathys Detourbet', 'se démarquer', 'target')]
+  Anticipation + Positioning : 1 cas, [(479, 'Fredrik Oppegård', 'tenir sa place', 'target')]
+  Pace + Teamwork : 1 cas, [(110, 'Mathys Detourbet', 'se démarquer', 'target')]
+paires non déclarées (résolution) : {}
+conditionnelles non déclarées : {'Pace + Teamwork': 3, 'Acceleration + Off the Ball': 1, 'Off the Ball + Pace': 1, 'Anticipation + Positioning': 1}
+durée : 1339 s

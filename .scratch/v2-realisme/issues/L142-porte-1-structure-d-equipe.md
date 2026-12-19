@@ -1,17 +1,72 @@
 # L142: Porte 1 : structure d'équipe et collectif (clôture allégée)
 
-**Status:** à faire (13/12/2026) ; phase 1, dernier lot (`L136`).
+**Status:** livré (19/12/2026), validé expert + QC ; porte 1 **verte** avec trois dettes acceptées (DEC-154) ; phase 1, dernier lot (`L136`).
 
 **Origine :** `L136` : la phase 2 (défense) ne démarre qu'avec la porte 1 verte.
+
+**Hypothèse actionnable (DEC-108) :** sans objet pour une porte : son contrat (`docs/agents/portes.md`) fixe avant la série les métriques, les seuils et la suite à donner (verte, alerte rejouée, rouge). Le jour de la porte : `CAL-01` (rapport attaché, non bloquant), puis `POOL-01` et `VIS-02` (`docs/NEXT_ACTIONS.md`).
 
 **Classification :** mesure seule. **Critère d'arrêt :** contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant la série.
 
 **What to build :** contrat à proposer, sur le modèle de la porte A : compacité, distances entre lignes, alignement de la dernière ligne, coulissement, pressings suivis d'une récupération, couverture du presseur, sauts de place ; témoins : buts, tirs, face-à-face (règle 4 du `L136`).
 
-**Blocked by :** porte 0 (`L141`), `L51`, `L53`, `L96`, `L08b-d`, `L44` et tout ticket ajouté à la phase 1. **Bloque :** toute la phase 2.
+**Blocked by :** porte 0 (`L141`), `L08b-d`, `L44`, `L162b` (DEC-086, 17/12/2026 : `L158` retiré, `L166` reporté après la calibration, `L162` et `L160` fusionnés en `L162b` ; `L51`, `L53` et `L96` livrés ; `L169` passe par `L08b-d`) ; audit du 18/12/2026, lot 2 (DEC-139) : `L171` (livré) et `L172` (sonde de rôle « couvreur du presseur ») ; audit du 19/12/2026, lot 6 (DEC-150) : `L177` (SCURVE-01-DIAG, diagnostic de visibilité des attributs entre 65 et 80, mesure seule). **Bloque :** toute la phase 2.
 
 ## Estimation
 
-Contrat 40 min ; lecture 40 min ; clôture allégée 40 min. **Total 2 h**, confiance moyenne. Temps machine : environ 45 min.
+Contrat 40 min ; lecture des métriques 40 min ; décisions D-34 à D-38 (dossiers, questions au propriétaire une par une) 1 h ; clôture allégée 40 min. **Total 3 h** (2 h avant l'audit du 18/12/2026, lot 2, DEC-139 : cinq dettes et les métriques de la porte ne tiennent pas en deux heures), confiance moyenne. Temps machine : environ 45 min.
+
+## Lancement et résultat (19/12/2026)
+
+Estimation annoncée : 3 h, confiance moyenne ; temps machine annoncé environ 1 h 30 (au lieu de 45 min : contrôle « attribut 99 contre 11 » complet et quatre sondes).
+
+**Contrat** (avis de Fred, niveau 3) : 27 tests contre `df572f6` (lignes 1 à 15 de la porte A, plus 16 retournements de la dernière ligne et 17 sauts de la ligne sans ballon), ligne 14 contre `L53b-apres-100` ; écrit dans `docs/agents/portes.md` (section « Porte 1 ») et validé par le propriétaire avant toute série (19/12/2026 : « A : dette, aggravation seule (Recommandé) » ; « Valider le contrat (Recommandé) » ; DEC-153). Outillage : table « 1 » de `scripts/porte.py` et son test (`tests/test_porte.py`) ; décompte par poste ajouté à `scripts/sonde_trace_sans_ballon.py` (D-12, ajout pur, neutralité vérifiée par le contrôle des graines 0 à 4).
+
+| Étape | Résultat |
+|---|---|
+| Contrôle des outils (graines 0 à 4 de `df572f6`, scripts du candidat) | 0 écart sur les lignes du contrat et sur toutes les clés communes : références gardées |
+| Tableau, graines 0 à 99 (`L142-porte-1.log`) | 23 verts ; 3 rouges : 13 ballons libres disputés − 6,3 %, 15 DC + 7,2 %, 15 MDC + 7,4 % ; 1 alerte : 12 buts sur second ballon 0,03 → 0,10 |
+| Rejeu, graines 100 à 199 (règle écrite avant : chaque ligne seule à 95 %) | 12 non confirmée ; 13 (− 5,6 %), DC (+ 9,3 %), MDC (+ 6,4 %) confirmés ; 200 graines : − 5,9 %, + 8,3 %, + 6,9 % |
+| Attribution (séries des tickets, `L142-attribution.log`) | `L163` : ballons libres − 5,3 %, DC + 9,8 % ; MDC : `L53b` + 5,2 %, `L163` + 2,5 % puis + 2,3 % entre ses deux séries (bissection, puis Newton livré ; divergence de trajectoires du même moteur, non significative : ordre de grandeur du bruit entre deux séries) |
+| Verts notables | cibles à 10 m/s − 19 % ; sauts de la ligne − 14,4 % ; retournements de la dernière ligne − 4,5 % ; coulissement + 2,9 % ; compacité, distances entre lignes, pressings suivis d'une récupération, couverture du presseur inchangés ; hors-jeu contre le `L53b` − 4,5 % |
+| Témoins (lecture seule) | buts − 2 %, face-à-face (tirs) − 1,4 %, face-à-face du gardien − 1,0 par match, non significatifs ; tirs par équipe − 5 % (significatif) ; aucun au-dessus de + 5 % : pas de rejeu |
+| Garde K1, contrôle 99 contre 11, suite | K1 tenue (1 tranche hors IC, + 0,10 point) ; 99 contre 11 : 2 passés ; suite PC : 4 524 passés, 5 ignorés |
+| D-12 (lecture seule) | DC 17,1 sauts de cible de plus de 1 m par minute sans ballon, tous postes 17,3 : pas propre aux centraux |
+
+**Décisions du propriétaire (19/12/2026, une seule séance, avis de Fred, niveau 3 ; DEC-154)** :
+1. Rouges confirmés : « A : trois dettes, relues porte 2 (Recommandé) » : dette n° 18 étendue (ballons libres), n° 22 / D-41 nouvelle (course rapide DC), n° 4 et 17 étendues (MDC) ; porteurs `L164`, `L173`, `L175`, qui déclarent ces lignes dans leurs critères contre le candidat de cette porte ; relecture à la porte 2.
+2. D-36 : « B : rôle pendant le pressing (Recommandé) » : `L173` activé ; D-34, D-35, D-38 suivent, sans quatrième règle de sortie du pressing.
+3. Question pressing : « (b) chaîne complète (Recommandé) » : `L173` → `L175` (activé, garde-fou de retour avant le code) → `L176` → `L174` ; D-37 suit.
+4. Autres dettes : « Valider tout (Recommandé) » : D-26 portée par `L157` ; D-25 et D-27 « carrier à nommer — cas restant » avec rendez-vous par phase ; D-28 : `VIS-02`, Anticipation close ; D-12 versée à D-36 et à la dette n° 13 ; D-08 renvoyée à la calibration avec une garde de 3 à 5 relue à chaque porte ; alignement de la dernière ligne mesuré au contrat de la porte 2 avec référence sur le candidat de cette porte.
+
+**Prémisse corrigée en séance** (Fred) : la ligne 13 ne compte pas des ballons disputés à plusieurs mais les épisodes où un joueur reçoit le rôle « ballon libre » ; au `L163`, issues inchangées et chasseur plus stable.
+
+**Classification :** mesure seule (aucun fichier de `v2engine/` ; outillage `scripts/porte.py`, `scripts/sonde_trace_sans_ballon.py`, test). **Critère d'arrêt :** contrat validé avant la série : atteint ; rouges confirmés remontés au propriétaire, sans correctif dans ce ticket.
+
+## Ordre du jour de la porte (audit du 18/12/2026, lot 2, DEC-139)
+
+1. Métriques de la porte 1 : seuils figés, graines 0 à 99, rejeu sur les graines 100 à 199 en cas d'alerte (`docs/agents/portes.md`).
+2. D-36 sur le résultat de `L172` (rôle couvreur du presseur en moitié adverse) : créer le rôle (activation de `L173`), requalifier, ou inscrire en dette acceptée (retrait de `L173`).
+3. D-35, D-34 et D-38, rattachées à D-36 : elles ne se tranchent pas séparément et suivent le verdict sur D-36. Règle : **aucune quatrième règle de sortie du pressing avant que le rôle couvreur existe** (leçon des `L08c`, `L170` et `L08d`).
+4. D-37 sur le résultat de `L171` (base pressing) : paramètre de loi à corriger, style à rendre visible (activation de `L174`, emplacement choisi par le propriétaire), ou dette acceptée (retrait de `L174`). Le verdict passe par la question pressing du point 5.
+5. **Question pressing au propriétaire** (audit du 18/12/2026, lot 5, DEC-149), posée en effet à l'écran, une option à la fois, avec l'avis de Fred :
+   - **(a) Base saturée gardée, style sur déclenchement, hauteur et rayon seuls** : presque tous les joueurs proches continuent de suivre chaque pressing, comme aujourd'hui ; une équipe de style Pressing se reconnaît seulement à ce qu'elle presse sur plus d'occasions, plus haut et de plus loin. Lots : `L174` seul (`L175` et `L176` retirés ; `L173` selon D-36).
+   - **(b) Chaîne complète, par étapes mesurées** (**recommandée** par l'audit) : d'abord un coéquipier couvre le presseur dans la moitié adverse (`L173`) ; puis seuls les partenaires utiles accompagnent le presseur, choisis selon leur volonté, leur distance et le fait d'arriver avant la passe, les autres tiennent leur place (`L175`) ; puis le pressing s'arrête quand on n'arrive plus avant la passe ou au coup de sifflet, sans que le bloc se desserre (`L176`) ; enfin l'équipe de style Pressing presse sur plus d'occasions, plus haut et de plus loin (`L174`). Chaque étape est mesurée avant et après, et retirée si sa signature n'apparaît pas. **Fait à connaître avant de choisir (réserve A1 de l'expert, DEC-149)** : compter les joueurs qui pressent réellement donne déjà 37,6 % au plus des joueurs de champ (presseur et 2,76 suiveurs par pas, majorant, `L171`), dans la bande visée de 25 à 40 % ; c'est la part des volontaires au tirage (74 à 87 %) qui est saturée ; si la remesure confirme que deux à quatre joueurs pressent déjà ensemble, `L175` changera peu de chose à l'écran et revient au propriétaire avant le code.
+   - **(c) Base désaturée, sans style** : le pressing devient sélectif comme en (b) (`L175`, avec `L173` et `L176` selon D-36 ; sans couvreur, retirer des suiveurs desserre le bloc et découvre le presseur, risque écrit dans `L175`), mais toutes les équipes pressent selon la même loi : aucune ne se distingue par son style (`L174` retiré, D-37 statuée sur le style).
+   - Recommandation de l'audit : (b), parce qu'en (a) le style se pose sur une base où presque tout le monde presse déjà (leçon du `L08b` : invisible), et qu'en (c) le style Pressing reste déclaré sans effet. Si Fred se trompe sur (b), le coût est borné : chaque lot est conditionnel et retiré sans ligne orpheline si sa signature n'apparaît pas.
+6. **Statut de D-25 à D-28** (`docs/DETTES.md`, attributs sans mesure de visibilité ou non établis à 60 → 85) : lot porteur écrit « premier VIS-xx », soit `VIS-02`, au créneau de cette porte (`docs/NEXT_ACTIONS.md`) ; la porte confirme pour chacune soit le porteur nommé (`VIS-02`, ou un lot nommé), soit « carrier à nommer — cas restant » avec un rendez-vous daté (DEC-140 : une porte n'est jamais seul porteur). Depuis le 19/12/2026 (DEC-150) : lots porteurs `L177` (diagnostic, livré avant cette porte) et, selon son verdict, `L178` à `L181` (lots conditionnels par famille, phase 2) ; `L177` livré le 19/12/2026, clos sur la table de faisabilité sans série, `L178` à `L181` retirés (DEC-152) : la porte nomme pour chacune un porteur ou « carrier à nommer — cas restant » (re-branchement par attribut, juste-à-temps) ; `VIS-02` reste l'œil du propriétaire sur First Touch et Long Shots (D-28).
+
+**Règle de sortie :** chaque décision (D-25 à D-28, D-34 à D-38) est inscrite au `docs/DECISION_LOG.md` ou mise à jour dans `docs/DETTES.md` à la clôture de `L142`, avec un verdict binaire : corriger, dette acceptée ou retrait. Pas de « à revoir plus tard ». Cet ordre du jour remplace « nommer le lot porteur » des commentaires DEC-127 à DEC-133 ci-dessous : les lots porteurs sont nommés (`L173`, `L174`), la porte tranche.
 
 ## Comments
+- 16/12/2026, Claude (clôture du `L51b`, réserve A1 de l'expert acceptée par le propriétaire : « oui ») : relire buts et face-à-face contre la base de la phase 1 (au `L51b` : + 6,3 % et + 6,1 % en point, non significatifs, 100 matchs) ; si le point reste au-dessus de + 5 %, rejouer les graines 100 à 199 ; hausse confirmée -> diagnostic des ballons longs de passeurs pressés pendant le vol (lecture de la pression tenue, DEC-061) avant d'ouvrir la phase 2, jamais un réglage de volume. Relire aussi les appels en arc « porteur pas prêt » (− 5,6 % sur 20 matchs, A2) et lire « appels dans le dos » comme un compteur de fins de course près de la ligne, pas de décisions (DEC-062).
+- 18/12/2026, Claude (DEC-127, décision du propriétaire : « Option 1 comme Fred ») : le contrat nomme le moteur de référence de chaque métrique ; pour la compacité autour du ballon, les pressings suivis d'une récupération en 5 s et la couverture du presseur, il dit si la référence est bâtie sur la fenêtre fixe de 5 s (`TRIGGER_S`) ; toute strate de comparaison se définit par un état identique dans les deux séries (situation de l'équipe qui défend, moitié du ballon), jamais par un indicateur interne du moteur jugé. Le lot porteur de D-34 et D-35 se nomme à cette porte.
+- 18/12/2026, Claude (DEC-129, décision du propriétaire du 18/12/2026) : le contrat de la porte 1 tranche D-36 : Q1 (couvreur du presseur dans la moitié adverse : A partout, B pendant le pressing d'équipe, C non) après une sonde de rôle sur l'ellipse de couverture, et Q2 (compacité autour du ballon avec ou sans les suiveurs dont la course ne sert pas), formulées avec leur suite dans `.scratch/v2-realisme/mesures/L08d-diagnostic-couverture.md` (section 4) ; aucune redéfinition de métrique sans repère réel ou mécanisme cité.
+- 18/12/2026, Claude (DEC-130, décision du propriétaire du 18/12/2026 : « Oui, prérequis rempli ») : le lot `L08b-d` est clos sans correction et compte comme prérequis rempli ; le contrat de la porte 1 nomme aussi le lot porteur de D-37 (style Pressing sans contraste, base d'engagement saturée : part des éligibles engagés environ 0,87 dans tous les groupes) et lit la part des éligibles engagés en base après les décisions sur D-36.
+- 18/12/2026, Claude (DEC-131, décision du propriétaire du 18/12/2026, placement « Phase 1, avant L142 (Recommandé) ») : la porte 1 attend aussi `L171` (diagnostic « base pressing ») ; le contrat lit ses réponses (Q1 à Q4) pour nommer le lot porteur de D-37.
+- 18/12/2026, Claude (DEC-133, décision du propriétaire du 18/12/2026, « A, rien dans le moteur (Recommandé) ») : `L171` livré, sans correctif ; le contrat de la porte nomme les lots porteurs de D-36 (relances qui refont le tirage, cause candidate des sauts de cible) et de D-37 (reformulée), et pose au propriétaire le choix de l'emplacement du style Pressing (fréquence des déclenchements, hauteur, rayon ou orientation sur l'homme, durée de l'épisode, ou report après `L82`).
+- 19/12/2026, Claude (audit de la feuille de route, lot 6, DEC-150) : la porte attend aussi `L177` (SCURVE-01-DIAG) ; ordre `L172` → `L177` → `L142` ; point 6 de l'ordre du jour : D-25 à D-28 portées par `L177` et les lots `L178` à `L181`.
+- 19/12/2026, Claude : `L172` livré (DEC-151, D-36 confirmée) et `L177` livré (DEC-152, `L178` à `L181` retirés) : prérequis de la porte remplis.
+- 19/12/2026, Claude : porte jouée ; contrat (DEC-153) ; trois rouges confirmés, acceptés en dettes ; ordre du jour tranché (DEC-154) ; porte verte.
+- 19/12/2026, clôture (passage 1) : expert APPROVED_WITH_RESERVATIONS, réserves A1 (tableau des dettes de `portes.md` : texte hors cellule, lignes n° 4 et 17) et A2 (attribution MDC incomplète : + 2,3 % entre les deux séries du `L163`), RÉDACTION, corrigées sans solliciter le propriétaire (DEC-148) ; QC VALIDÉ, réserves de rédaction R1 (= A1), R2 (`NEXT_ACTIONS` : MDC surtout dus au `L53b`), R3 (= A2) corrigées.
+- 19/12/2026, clôture (passage 2) : expert APPROVED ; QC VALIDÉ ; clôture VALIDÉ ; validé expert + QC.

@@ -1,0 +1,11 @@
+﻿retournements de la dernière ligne, par joueur et par minute : 8.441 -> 8.455 (+0.2%, IC [-0.8% ; +1.2%]) ; p = 0.732 ; n = 40 ; critère 4 : TENU
+1. Changements de rôle par match
+  1.52e+04 -> 1.528e+04 ; écart +79.38 [-94.04 ; +252.8] (+0.5%) ; p = 0.37 ; Holm non ; n = 100
+2. Allers-retours en 2 s, défense replacement, par minute
+  2.517 -> 2.546 ; écart +0.02877 [-0.01607 ; +0.07361] (+1.1%) ; p = 0.209 ; Holm non ; n = 100 ; critère 5 : TENU
+3a. Arrêts, défense replacement, par minute
+  5.577 -> 5.488 ; écart -0.08901 [-0.137 ; -0.04102] (-1.6%) ; p = 0.000277 ; Holm oui ; n = 100
+3b. Arrêts, possession tenir sa place, par minute
+  5.597 -> 5.571 ; écart -0.02673 [-0.07122 ; +0.01775] (-0.5%) ; p = 0.239 ; Holm non ; n = 100
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  19.41 -> 18.74 ; écart -0.6688 [-0.8335 ; -0.5041] (-3.4%) ; p = 1.74e-15 ; Holm oui ; n = 100

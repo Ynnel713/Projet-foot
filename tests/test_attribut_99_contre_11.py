@@ -28,6 +28,15 @@ place n'est pas rejoué. La partie statique compare au module : une nouvelle lec
 cité dans sa ligne État n'est pas vue. Les chances de réussite
 des gestes (passe, tir, tacle, arrêt) sont couvertes par le test de rayon (un calcul, un contexte) et par la garde
 d'effet du ticket 17d, pas par ce rejeu.
+
+Sondes de méthode (ticket v2-realisme/L53b2, DEC-067), sur les seules paires candidates (`confirmed`) : les tirages des
+flux sont servis par consommateur (le joueur des cadres d'appel de `v2engine/`), et les contextes qui contiennent les
+deux attributs sont figés pour le joueur suivi ; une paire n'est confirmée que si chacun des deux attributs agit encore.
+Limites de ces sondes : un attribut lu directement et aussi par un contexte commun sur une même grandeur n'est plus
+signalé comme paire (double lecture d'un seul attribut, hors de la portée d'un test par paires ; exemple du `L53b1` :
+Positioning, erreur de placement et lecture de la ligne de passe, « tenir sa place ») ; un attribut qui fait prendre un
+tirage de plus à un autre joueur rend la sonde inconcluante (règle prudente) : le rejeu brut décide, et un pur décalage
+du hasard dans ce sens reste signalé (faux positif possible, jamais un double comptage caché).
 """
 
 from __future__ import annotations
@@ -38,6 +47,7 @@ import pathlib
 import pickle
 import random
 import re
+import sys
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import combinations
@@ -497,19 +507,152 @@ def cumulated(blob: bytes, name: str, a: str, b: str, field: str):
             for ha in (False, True) for hb in (False, True)}
 
 
+class _Inconclusive(Exception):
+    """La sonde ne conclut pas : tirage sans joueur, joueur qui demande une valeur qu'il n'a pas reçue au profil 11/11,
+    ou nombre d'appels d'un contexte figé différent (règle prudente, comme la réserve A3 de `pinned_places`)."""
+
+
+def _draw_owner():
+    """Qui consomme ce tirage : (fichier:ligne, fonction, joueurs) du premier cadre de `v2engine/` (hors `flux`) dont les
+    variables locales contiennent un joueur ; None s'il n'y en a aucun."""
+    from v2engine.movement import PlayerState
+    frame = sys._getframe(2)
+    while frame is not None:
+        path = frame.f_code.co_filename.replace("\\", "/")
+        if "/v2engine/" in path and not path.endswith("/flux.py"):
+            names = tuple(v.name for v in frame.f_locals.values() if isinstance(v, PlayerState))
+            if names:
+                return path.rsplit("/", 1)[1], frame.f_lineno, frame.f_code.co_name, names
+        frame = frame.f_back
+    return None
+
+
+class _Probe:
+    """Sondes de méthode du `confirmed` (ticket v2-realisme/L53b2, DEC-067), sur les seuls cas candidats.
+    M1 : chaque tirage des flux (`flux.STREAMS`) est rangé, au profil 11/11, sous (flux, consommateur) ; aux autres
+    profils, chaque consommateur reçoit ses valeurs dans l'ordre, le flux étant quand même consommé : un attribut qui ne
+    change que le nombre de tirages pris par d'autres joueurs ne déplace plus la grandeur du joueur suivi.
+    M2 : les notes des contextes du registre qui contiennent les deux attributs sont figées, pour le joueur suivi, à leur
+    valeur du profil 11/11, appel par appel : seul reste ce que chaque attribut fait hors de la combinaison déclarée."""
+
+    def __init__(self, name: str, shared: set[str]):
+        self.name, self.shared = name, shared
+        self.mode = "record"
+        self.draws: dict[tuple, list] = {}
+        self.notes: dict[str, list[float]] = {}
+        self.cursor: dict = {}
+        self.originals: list[tuple[object, str, object]] = []
+
+    def install(self) -> None:
+        for stream, rng in flux.STREAMS.items():
+            for method in ("random", "getrandbits"):
+                original = getattr(type(rng), method).__get__(rng)
+                self.originals.append((rng, method, None))
+                setattr(rng, method, self._served(stream, method, original))
+        original = contextes.contextual_rating
+        for module in _engine_modules():
+            if getattr(module, "contextual_rating", None) is original:
+                self.originals.append((module, "contextual_rating", original))
+                module.contextual_rating = self._noted(original)
+
+    def uninstall(self) -> None:
+        for owner, attribute, original in reversed(self.originals):
+            if original is None:
+                delattr(owner, attribute)  # méthode d'instance posée par `install` : la classe reprend la main
+            else:
+                setattr(owner, attribute, original)
+        self.originals.clear()
+
+    def start(self, mode: str) -> None:
+        self.mode = mode
+        self.cursor = {}
+
+    def _next(self, key, recorded: dict, live):
+        if self.mode == "record":
+            value = live()
+            recorded.setdefault(key, []).append(value)
+            return value
+        values = recorded.get(key, [])
+        rank = self.cursor.get(key, 0)
+        if rank >= len(values):
+            raise _Inconclusive(key)
+        self.cursor[key] = rank + 1
+        return values[rank]
+
+    def _served(self, stream: str, method: str, original):
+        def served(*args):
+            owner = _draw_owner()
+            if owner is None:
+                raise _Inconclusive((stream, "tirage sans joueur"))
+            value = self._next((stream, method, args, owner), self.draws, lambda: original(*args))
+            if self.mode != "record":
+                original(*args)  # le flux est consommé comme dans le moteur
+            return value
+        return served
+
+    def _noted(self, original):
+        def noted(player, contexte, *args, **kwargs):
+            label = contexte if isinstance(contexte, str) else contexte.nom
+            if player.name != self.name or label not in self.shared:
+                return original(player, contexte, *args, **kwargs)
+            return self._next(("contexte", label), self.notes, lambda: original(player, contexte, *args, **kwargs))
+        return noted
+
+
+PROBE_STATS = {"sondés": 0, "inconcluants": 0}  # rapport du contrôle (taux de sondes inconcluantes, sans seuil)
+
+
+def probed_cumulated(blob: bytes, name: str, a: str, b: str, field: str):
+    """`cumulated` sous les sondes M1 et M2 (DEC-067) ; None si la sonde ne conclut pas."""
+    index = CONTINUOUS.index(field)
+    shared = {c.nom for c in contextes.CONTEXTES.values() if {a, b} <= {attribute for attribute, _ in c.poids}}
+    probe = _Probe(name, shared)
+    probe.install()
+    try:
+        effect = {}
+        for ha, hb in ((False, False), (True, False), (False, True), (True, True)):
+            probe.start("record" if (ha, hb) == (False, False) else "serve")
+            effect[(ha, hb)] = _outcome(replay(blob, name, ((a, _value(a, ha)), (b, _value(b, hb)))), False).values[index]
+        return effect
+    except _Inconclusive:
+        return None
+    finally:
+        probe.uninstall()
+
+
+def classify(effect: dict, probed: bool) -> str:
+    """« confirmé » : chacun des deux attributs, seul à 99, change la grandeur depuis le profil 11/11 (règle de la paire,
+    L138). Sinon « conditionnel » (information sans échec). Sous les sondes (DEC-067), au sens de DEC-039 : conditionnel
+    seulement si l'un n'agit que quand l'autre est à 99 ; sinon « écarté » (l'un des deux n'agit ni seul ni avec l'autre :
+    ni échec, ni emploi d'une ligne déclarée). Le rejeu brut garde l'ancienne règle (tout ce qui n'est pas confirmé)."""
+    base, a_only, b_only, both = (effect[k] for k in ((False, False), (True, False), (False, True), (True, True)))
+    a_alone, b_alone = a_only != base, b_only != base
+    if a_alone and b_alone:
+        return "confirmé"
+    if not probed or (not a_alone and both != b_only) or (not b_alone and both != a_only):
+        return "conditionnel"
+    return "écarté"
+
+
 def confirmed(pairs: dict, frozen: tuple[bytes, ...]) -> tuple[dict, dict]:
     """Règle de la paire (avis de Fred, L138) : depuis le profil 11/11, chacun des deux attributs, seul à 99, change la
     grandeur. Rend (paires confirmées, interactions conditionnelles : l'un n'agit que si l'autre est à 99, information
-    sans échec)."""
+    sans échec). Profils rejoués sous les sondes de méthode (`probed_cumulated`, ticket L53b2, DEC-067) ; une sonde qui
+    ne conclut pas laisse le rejeu brut (`cumulated`), la paire reste suspecte."""
     kept: dict[frozenset[str], list] = {}
     conditional: dict[frozenset[str], list] = {}
     for key, cases in pairs.items():
         a, b = sorted(key)
         for case in cases:
             index, name, _, field = case
-            effect = cumulated(frozen[index], name, a, b, field)
-            both = effect[(True, False)] != effect[(False, False)] and effect[(False, True)] != effect[(False, False)]
-            (kept if both else conditional).setdefault(key, []).append(case)
+            effect = probed_cumulated(frozen[index], name, a, b, field)
+            PROBE_STATS["sondés"] += 1
+            if effect is None:
+                PROBE_STATS["inconcluants"] += 1
+            verdict = classify(*((effect, True) if effect is not None else
+                                 (cumulated(frozen[index], name, a, b, field), False)))
+            if verdict != "écarté":
+                (kept if verdict == "confirmé" else conditional).setdefault(key, []).append(case)
     return kept, conditional
 
 
@@ -766,6 +909,24 @@ def _retreat_after_loss(midfielder_x: float, holder_x: float, holder_vx: float, 
     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
 
 
+def _cross_to_receiver(top_m: float) -> bytes:
+    """Centre en l'air vers le receveur « R » (ticket v2-realisme/L163, demande M2 de Fred) : ballon au sommet de sa
+    trajectoire (`top_m`, vitesse verticale nulle), coup de pied arrêté dans la surface (`set_piece_cross` : il le joue
+    de la tête, `anticipation.receiving_point`). Le premier point du vol sous son plafond (taille + détente,
+    `portee.player_ceiling_m`) où il est à temps se déplace avec l'une et l'autre."""
+    home = [player("GK", poste="GK", x=4, y=34), player("DC1", x=25, y=28), player("C", x=60, y=34, poste="MC"),
+            player("R", x=76.0, y=34, poste="BU")]
+    away = [player("D1", team="away", x=70, y=20), player("AGK", team="away", poste="GK", x=100, y=34)]
+    seed_scene(0)
+    scene = Scene.full(home + away, holder="C")
+    run(scene, 1.0)
+    ball = scene.ball
+    ball.holder, ball.position, ball.velocity, ball.receiver = None, scene.get("C").position, Vec2(15.0, 0.0), "R"
+    ball.last_pass_team, ball.last_toucher, ball.set_piece_cross = "home", "C", True
+    ball.z, ball.vz, ball.landed = top_m, 0.0, False
+    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+
+
 # (paire, grandeur) -> (scène, modules du mécanisme par attribut, pour la mutation). Ligne de la carte : Decisions +
 # Work Rate, allure de « se replier » (Q4 du `L138a`) : Decisions juge la menace (`decision.perception_error`, lu par
 # `defense.retreat_urgent`), Work Rate l'allure (`defense.retreat_intensity`, marge d'urgence). Depuis le `L138b`
@@ -775,6 +936,11 @@ RARE_SCENES = {
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
         (lambda: _retreat_after_loss(80.0, 55.0, -3.0, 1.0),
          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
+    # Ligne Jumping Reach + Taille, cible de « venir au ballon » (Q5 du `L138a`) : rare depuis le `L163` (échantillon des
+    # graines 0 à 31 régénéré par le moteur testé ; `anticipation.receiving_point` inchangé). Taille neutralisée : taille
+    # médiane du poste (`portee.player_height_m`).
+    (frozenset({"Jumping Reach", "Taille"}), "think.cible@venir au ballon"):
+        (lambda: _cross_to_receiver(5.6), {"Jumping Reach": ("portee",), "Taille": ("portee",)}),
 }
 
 
@@ -790,8 +956,14 @@ def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
 
 
 def _neutralized(monkeypatch, attribute: str, modules: tuple[str, ...]) -> None:
-    """Mutation : `attribute` lu à la note moyenne dans les modules de son mécanisme."""
+    """Mutation : `attribute` lu à la note moyenne dans les modules de son mécanisme ; Taille, champ de la fiche : la
+    taille médiane du poste (`neutral_height_m`)."""
     import importlib
+    if attribute == "Taille":
+        for name in modules:
+            module = importlib.import_module(f"v2engine.{name}")
+            monkeypatch.setattr(module, "player_height_m", lambda p, _m=module: _m.neutral_height_m(p.poste))
+        return
     for name in modules:
         module = importlib.import_module(f"v2engine.{name}")
         original = module.effective_rating
@@ -884,6 +1056,119 @@ def test_ancienne_loi_du_L126_detectee(monkeypatch):
     # même chemin que le vrai test : paire confirmée, puis non déclarée dans la carte (réserve A2 de l'expert, L138)
     left = undeclared_pairs(confirmed(double_counts(found), frozen)[0], think_quantity, _declared())
     assert frozenset({"Teamwork", "Work Rate"}) in left
+
+
+# --- Cas négatifs des sondes de méthode (ticket v2-realisme/L53b2, DEC-067) -----------------------------------------
+# Chaque sonde retire un faux effet (M1 : décalage des flux par les tirages d'autres joueurs ; M2 : contexte partagé) ;
+# une mutation qui crée un vrai double comptage doit rester confirmée, un pur décalage doit être écarté, et un tirage
+# sans joueur rend la sonde inconcluante (rejeu brut, paire gardée).
+
+def _error_scaled_by(monkeypatch, attribute: str) -> None:
+    """Mutation : l'ampleur de l'erreur de placement (Positioning) lit aussi `attribute`, directement."""
+    from v2engine import bloc
+    from v2engine.condition import effective_rating
+    original = bloc.positioning_error_m
+    monkeypatch.setattr(bloc, "positioning_error_m",
+                        lambda player: original(player) * (0.5 + effective_rating(player, attribute) / 100.0))
+
+
+@lru_cache(maxsize=None)
+def _error_cases() -> tuple[tuple[int, str], ...]:
+    """Instants et joueurs de l'échantillon courant où Positioning, seul, déplace la cible à action inchangée."""
+    return tuple(sorted((index, name) for (index, name, attribute), pair in engine_effects().items()
+                        if attribute == "Positioning" and "target" in changed_fields(pair, attribute)[1]))
+
+
+def _first_case(frozen, select) -> tuple[int, str]:
+    case = next((c for c in _error_cases() if select(frozen[c[0]], c[1])), None)
+    assert case is not None, "aucun instant de l'échantillon ne montre le mécanisme visé"
+    return case
+
+
+def test_sonde_garde_un_vrai_double_comptage_direct(monkeypatch):
+    """N1 : Acceleration lue directement dans l'ampleur de l'erreur de placement : la paire avec Positioning reste
+    confirmée sous les tirages servis par joueur."""
+    frozen = instants()
+    _error_scaled_by(monkeypatch, "Acceleration")
+    index, name = _first_case(frozen, lambda blob, n: classify(cumulated(blob, n, "Acceleration", "Positioning",
+                                                                         "target"), False) == "confirmé")
+    effect = probed_cumulated(frozen[index], name, "Acceleration", "Positioning", "target")
+    assert effect is not None and classify(effect, True) == "confirmé"
+
+
+def test_sonde_garde_un_double_comptage_hors_du_contexte_partage(monkeypatch):
+    """N2 : Anticipation, qui partage des contextes avec Positioning, lue aussi directement dans l'erreur de placement :
+    les contextes communs figés, la paire reste confirmée."""
+    frozen = instants()
+    assert _shared_context("Anticipation", "Positioning")
+    _error_scaled_by(monkeypatch, "Anticipation")
+    index, name = _first_case(frozen, lambda blob, n: classify(cumulated(blob, n, "Anticipation", "Positioning",
+                                                                         "target"), False) == "confirmé")
+    effect = probed_cumulated(frozen[index], name, "Anticipation", "Positioning", "target")
+    assert effect is not None and classify(effect, True) == "confirmé"
+
+
+def _extra_draw_for_another_player(monkeypatch, name: str, attribute: str, owned: bool = True) -> None:
+    """Mutation : au début du pas collectif, un tirage du flux placement de plus tant que `attribute` du joueur `name`
+    n'est pas à 99 (comme au `L53b1` : la vitesse de l'attaquant dispense un adversaire de compenser, son tirage
+    disparaît), pris par un autre joueur (`Bloc._draw_error`, consommateur attribué) ou, `owned` faux, sans joueur."""
+    original = Bloc.update
+
+    def update(self, players, *args, **kwargs):
+        subject = next(p for p in players if p.name == name)
+        if _with([subject], name, attribute, HIGH)[0] != subject:
+            other = next(p for p in players if p.name != name and p.poste != "GK")
+            Bloc._draw_error(other) if owned else flux.PLACEMENT.random()
+        return original(self, players, *args, **kwargs)
+    monkeypatch.setattr(Bloc, "update", update)
+
+
+def test_sonde_ecarte_un_pur_decalage_du_flux(monkeypatch):
+    """N3 : Acceleration du joueur suivi fait consommer un tirage « placement » de plus à un autre joueur : le rejeu brut
+    voit une paire avec Positioning ; les tirages servis par joueur l'écartent."""
+    frozen = instants()
+    pair = ("Acceleration", "Positioning")
+
+    def shifted_only(blob, n):
+        effect = probed_cumulated(blob, n, *pair, "target")
+        if effect is None or classify(effect, True) == "confirmé":
+            return False  # Acceleration y agit déjà vraiment : pas un cas de pur décalage
+        with pytest.MonkeyPatch.context() as patch:
+            _extra_draw_for_another_player(patch, n, "Acceleration")
+            return classify(cumulated(blob, n, *pair, "target"), False) == "confirmé"
+    index, name = _first_case(frozen, shifted_only)
+    _extra_draw_for_another_player(monkeypatch, name, "Acceleration")
+    assert classify(cumulated(frozen[index], name, *pair, "target"), False) == "confirmé"  # le faux positif brut
+    effect = probed_cumulated(frozen[index], name, *pair, "target")
+    assert effect is not None and classify(effect, True) != "confirmé"
+    kept, _ = confirmed({frozenset(pair): [(index, name, "se replacer", "target")]}, frozen)
+    assert not kept
+
+
+def test_sonde_inconcluante_garde_le_rejeu_brut(monkeypatch):
+    """N4 : un tirage sans joueur dans les cadres d'appel : la sonde ne conclut pas, le rejeu brut décide et la paire
+    reste confirmée (règle prudente)."""
+    frozen = instants()
+    pair = ("Acceleration", "Positioning")
+    _error_scaled_by(monkeypatch, "Acceleration")
+    index, name = _first_case(frozen, lambda blob, n: classify(cumulated(blob, n, *pair, "target"), False)
+                              == "confirmé")
+    _extra_draw_for_another_player(monkeypatch, name, "Acceleration", owned=False)
+    assert probed_cumulated(frozen[index], name, *pair, "target") is None
+    before = PROBE_STATS["inconcluants"]
+    kept, _ = confirmed({frozenset(pair): [(index, name, "se replacer", "target")]}, frozen)
+    assert frozenset(pair) in kept and PROBE_STATS["inconcluants"] == before + 1
+
+
+def test_classement_des_profils_sondes():
+    """Règle de classement (DEC-067, sens de DEC-039 pour « conditionnel »)."""
+    def effect(a, b, both):
+        return {(False, False): 0, (True, False): a, (False, True): b, (True, True): both}
+    assert classify(effect(1, 2, 3), True) == "confirmé"
+    assert classify(effect(0, 2, 2), True) == "écarté"  # le premier n'agit ni seul ni avec l'autre
+    assert classify(effect(0, 2, 5), True) == "conditionnel"  # il n'agit qu'avec l'autre à 99
+    assert classify(effect(0, 0, 5), True) == "conditionnel"
+    assert classify(effect(0, 2, 2), False) == "conditionnel"  # rejeu brut : ancienne règle
 
 
 def test_paire_d_un_contexte_exemptee_et_lecture_directe_signalee():

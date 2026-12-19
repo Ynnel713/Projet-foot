@@ -1,0 +1,117 @@
+﻿100 matchs, 18 processus : environ 14 min
+matchs : 100
+changements de côté par match : 81.7
+changements de côté : issue :
+    reçue : 68.0% [67.0% ; 69.0%] (n = 8170)
+    interceptée : 22.2% [21.3% ; 23.1%] (n = 8170)
+    autre partenaire : 6.6% [6.1% ; 7.2%] (n = 8170)
+    perdue : 3.2% [2.8% ; 3.6%] (n = 8170)
+changements de côté reçus : durée du vol : médiane 1.9 s, quartiles 1.7 / 2.0 (n = 5557)
+changements de côté : receveur au départ, distance au défenseur le plus proche : médiane 9.6 m, quartiles 6.3 / 14.1 (n = 8170)
+changements de côté reçus : distance au défenseur le plus proche à la réception : médiane 4.6 m, quartiles 2.6 / 7.3 (n = 5557)
+changements de côté reçus : receveur libre (plus de 9 m) à la réception : 15.9% [15.0% ; 16.9%] (n = 5557)
+changements de côté partis du couloir extérieur : 22.4% [21.5% ; 23.3%] (n = 8170)
+ballon dans un couloir extérieur, toutes :
+    échantillons : 82291
+    ailier opposé présent : 100.0% [100.0% ; 100.0%] (n = 82291)
+    dans le couloir extérieur opposé : 55.7% [55.4% ; 56.0%] (n = 82291)
+    écart à l'axe de l'ailier opposé : médiane 21.7 m, quartiles 16.3 / 23.0 (n = 82274)
+    distance au défenseur le plus proche : médiane 13.8 m, quartiles 9.6 / 18.1 (n = 82274)
+    à plus de 9 m de tout défenseur (libre) : 77.9% [77.6% ; 78.2%] (n = 82274)
+    à plus de 15 m de tout défenseur : 42.3% [41.9% ; 42.6%] (n = 82274)
+    temps de course du défenseur le plus proche : médiane 2.7 s, quartiles 2.2 / 3.2 (n = 82274)
+    rejoint après le vol médian d'un changement de côté (1.9 s) : 87.3% [87.1% ; 87.5%] (n = 82274)
+    marqué (rôle marquage sur lui) : 1.0% [0.9% ; 1.0%] (n = 82274)
+    C3 : surface des cinq défenseurs les plus proches du ballon (moyenne) : 172.6 m², médiane 147.2
+    C3 : écart à l'axe moyen de la dernière ligne, hors gardien du côté faible (moyenne) : 14.31 m (n = 82274)
+    gardien du côté faible : écart à l'axe : médiane 15.2 m, quartiles 11.3 / 17.6 (n = 82274)
+    latéral opposé : distance à l'ailier : médiane 19.9 m, quartiles 14.6 / 26.4 (n = 76389)
+    latéral opposé : écart à l'axe : médiane 14.2 m, quartiles 8.1 / 18.0 (n = 76389)
+ballon dans un couloir extérieur, défense placée :
+    échantillons : 57073
+    ailier opposé présent : 100.0% [100.0% ; 100.0%] (n = 57073)
+    dans le couloir extérieur opposé : 76.7% [76.4% ; 77.1%] (n = 57073)
+    écart à l'axe de l'ailier opposé : médiane 23.0 m, quartiles 20.6 / 23.0 (n = 57073)
+    distance au défenseur le plus proche : médiane 15.5 m, quartiles 11.8 / 19.4 (n = 57073)
+    à plus de 9 m de tout défenseur (libre) : 88.3% [88.0% ; 88.5%] (n = 57073)
+    à plus de 15 m de tout défenseur : 53.1% [52.7% ; 53.5%] (n = 57073)
+    temps de course du défenseur le plus proche : médiane 2.9 s, quartiles 2.5 / 3.3 (n = 57073)
+    rejoint après le vol médian d'un changement de côté (1.9 s) : 94.4% [94.2% ; 94.6%] (n = 57073)
+    marqué (rôle marquage sur lui) : 1.3% [1.2% ; 1.4%] (n = 57073)
+    C3 : surface des cinq défenseurs les plus proches du ballon (moyenne) : 159.5 m², médiane 131.5
+    C3 : écart à l'axe moyen de la dernière ligne, hors gardien du côté faible (moyenne) : 14.11 m (n = 57073)
+    gardien du côté faible : écart à l'axe : médiane 14.9 m, quartiles 10.9 / 17.3 (n = 57073)
+    latéral opposé : distance à l'ailier : médiane 20.0 m, quartiles 15.1 / 26.4 (n = 53331)
+    latéral opposé : écart à l'axe : médiane 12.8 m, quartiles 6.5 / 17.4 (n = 53331)
+ballon dans un couloir extérieur, transition défensive :
+    échantillons : 20076
+    ailier opposé présent : 99.9% [99.9% ; 100.0%] (n = 20076)
+    dans le couloir extérieur opposé : 8.8% [8.5% ; 9.2%] (n = 20076)
+    écart à l'axe de l'ailier opposé : médiane 15.7 m, quartiles 12.7 / 18.0 (n = 20065)
+    distance au défenseur le plus proche : médiane 9.8 m, quartiles 6.5 / 13.6 (n = 20065)
+    à plus de 9 m de tout défenseur (libre) : 55.8% [55.1% ; 56.5%] (n = 20065)
+    à plus de 15 m de tout défenseur : 18.3% [17.8% ; 18.9%] (n = 20065)
+    temps de course du défenseur le plus proche : médiane 2.2 s, quartiles 1.9 / 2.7 (n = 20065)
+    rejoint après le vol médian d'un changement de côté (1.9 s) : 72.2% [71.6% ; 72.8%] (n = 20065)
+    marqué (rôle marquage sur lui) : 0.2% [0.2% ; 0.3%] (n = 20065)
+    C3 : surface des cinq défenseurs les plus proches du ballon (moyenne) : 182.2 m², médiane 162.6
+    C3 : écart à l'axe moyen de la dernière ligne, hors gardien du côté faible (moyenne) : 14.68 m (n = 20065)
+    gardien du côté faible : écart à l'axe : médiane 16.0 m, quartiles 12.6 / 18.4 (n = 20065)
+    latéral opposé : distance à l'ailier : médiane 18.8 m, quartiles 12.5 / 25.5 (n = 18371)
+    latéral opposé : écart à l'axe : médiane 16.6 m, quartiles 12.2 / 19.0 (n = 18371)
+ballon dans un couloir extérieur, ballon sur la touche (moins de 7 m) :
+    échantillons : 15691
+    ailier opposé présent : 100.0% [99.9% ; 100.0%] (n = 15691)
+    dans le couloir extérieur opposé : 52.8% [52.0% ; 53.5%] (n = 15691)
+    écart à l'axe de l'ailier opposé : médiane 21.1 m, quartiles 14.9 / 23.0 (n = 15686)
+    distance au défenseur le plus proche : médiane 15.8 m, quartiles 11.4 / 20.0 (n = 15686)
+    à plus de 9 m de tout défenseur (libre) : 84.4% [83.8% ; 84.9%] (n = 15686)
+    à plus de 15 m de tout défenseur : 54.6% [53.8% ; 55.4%] (n = 15686)
+    temps de course du défenseur le plus proche : médiane 2.9 s, quartiles 2.4 / 3.4 (n = 15686)
+    rejoint après le vol médian d'un changement de côté (1.9 s) : 91.1% [90.6% ; 91.5%] (n = 15686)
+    marqué (rôle marquage sur lui) : 1.1% [1.0% ; 1.3%] (n = 15686)
+    C3 : surface des cinq défenseurs les plus proches du ballon (moyenne) : 217.8 m², médiane 197.8
+    C3 : écart à l'axe moyen de la dernière ligne, hors gardien du côté faible (moyenne) : 16.54 m (n = 15686)
+    gardien du côté faible : écart à l'axe : médiane 13.8 m, quartiles 8.7 / 16.9 (n = 15686)
+    latéral opposé : distance à l'ailier : médiane 21.7 m, quartiles 16.8 / 27.6 (n = 14555)
+    latéral opposé : écart à l'axe : médiane 12.0 m, quartiles 4.6 / 17.2 (n = 14555)
+ballon dans un couloir extérieur, ballon dans les 40 m du but qui défend :
+    échantillons : 22791
+    ailier opposé présent : 100.0% [100.0% ; 100.0%] (n = 22791)
+    dans le couloir extérieur opposé : 46.2% [45.5% ; 46.8%] (n = 22791)
+    écart à l'axe de l'ailier opposé : médiane 19.6 m, quartiles 15.9 / 22.9 (n = 22790)
+    distance au défenseur le plus proche : médiane 13.9 m, quartiles 9.9 / 18.3 (n = 22790)
+    à plus de 9 m de tout défenseur (libre) : 79.3% [78.8% ; 79.9%] (n = 22790)
+    à plus de 15 m de tout défenseur : 42.7% [42.1% ; 43.3%] (n = 22790)
+    temps de course du défenseur le plus proche : médiane 2.7 s, quartiles 2.2 / 3.2 (n = 22790)
+    rejoint après le vol médian d'un changement de côté (1.9 s) : 88.2% [87.7% ; 88.6%] (n = 22790)
+    marqué (rôle marquage sur lui) : 3.0% [2.8% ; 3.2%] (n = 22790)
+    C3 : surface des cinq défenseurs les plus proches du ballon (moyenne) : 134.4 m², médiane 115.1
+    C3 : écart à l'axe moyen de la dernière ligne, hors gardien du côté faible (moyenne) : 13.51 m (n = 22790)
+    gardien du côté faible : écart à l'axe : médiane 13.5 m, quartiles 8.2 / 16.7 (n = 22790)
+    latéral opposé : distance à l'ailier : médiane 21.4 m, quartiles 15.1 / 29.5 (n = 21551)
+    latéral opposé : écart à l'axe : médiane 11.4 m, quartiles 5.3 / 16.7 (n = 21551)
+ballon dans un couloir extérieur, ballon à plus de 40 m du but qui défend :
+    échantillons : 59500
+    ailier opposé présent : 100.0% [100.0% ; 100.0%] (n = 59500)
+    dans le couloir extérieur opposé : 59.3% [59.0% ; 59.7%] (n = 59500)
+    écart à l'axe de l'ailier opposé : médiane 22.8 m, quartiles 16.5 / 23.0 (n = 59484)
+    distance au défenseur le plus proche : médiane 13.8 m, quartiles 9.5 / 18.1 (n = 59484)
+    à plus de 9 m de tout défenseur (libre) : 77.4% [77.0% ; 77.7%] (n = 59484)
+    à plus de 15 m de tout défenseur : 42.1% [41.7% ; 42.5%] (n = 59484)
+    temps de course du défenseur le plus proche : médiane 2.7 s, quartiles 2.2 / 3.2 (n = 59484)
+    rejoint après le vol médian d'un changement de côté (1.9 s) : 87.0% [86.7% ; 87.2%] (n = 59484)
+    marqué (rôle marquage sur lui) : 0.2% [0.1% ; 0.2%] (n = 59484)
+    C3 : surface des cinq défenseurs les plus proches du ballon (moyenne) : 187.2 m², médiane 163.9
+    C3 : écart à l'axe moyen de la dernière ligne, hors gardien du côté faible (moyenne) : 14.62 m (n = 59484)
+    gardien du côté faible : écart à l'axe : médiane 15.7 m, quartiles 12.2 / 17.9 (n = 59484)
+    latéral opposé : distance à l'ailier : médiane 19.5 m, quartiles 14.5 / 25.3 (n = 54838)
+    latéral opposé : écart à l'axe : médiane 15.3 m, quartiles 9.6 / 18.3 (n = 54838)
+côté possession : aucun attaquant de l'autre côté de l'axe, par situation de l'équipe qui attaque :
+    possession installée : 0.0% [0.0% ; 0.0%] (n = 46000)
+    défense placée : 0.1% [0.1% ; 0.3%] (n = 4125)
+    transition offensive : 0.1% [0.0% ; 0.1%] (n = 18630)
+    dernier tiers : 0.0% [0.0% ; 0.0%] (n = 12573)
+    transition défensive : 0.0% [0.0% ; 0.4%] (n = 963)
+buts par match : 5.71
+durée (min) : 12.4

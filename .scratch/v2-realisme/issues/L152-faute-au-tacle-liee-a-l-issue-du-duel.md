@@ -16,6 +16,8 @@
 - Garde de non-dégradation : fautes de tacle par match dans une bande de ± 5 % autour de la référence (20,1 au `L146`), jamais une cible.
 - **Témoins** (règle 4, lus, jamais visés) : buts, tirs, face-à-face, coups francs et penalties.
 
+**Test de légitimité au contrat, avant tout code (audit de la feuille de route du 18/12/2026, lot 3, DEC-144 ; `docs/AUTHORED_RULES.md`, section 2 ; DEC-113) :** l'« écart de risque entre tacle gagnant et tacle raté » est classé au contrat dans un des types du registre (`docs/REGISTRE_CONSTANTES.md`) : **loi** (`paramètre de loi` : il règle la forme d'une loi continue branchée sur les attributs ; le contrat dit s'il s'applique à l'issue tout ou rien du tirage ou à sa marge continue), **constante physique sourcée** (repère réel : part des tacles sifflés selon qu'ils touchent le ballon ou non), ou **constante de réglage** (rustine candidate). Sa validation par le propriétaire (constante produit) ne suffit pas à le légitimer (DEC-113). Seuil ou constante de réglage sans attribut ni repère réel : **le ticket est refusé**. Constante retenue : inscrite au registre `CON-01` avec son type, sa justification et son test d'ablation, dans le même ticket.
+
 **Interdit :** recaler `_FOUL_BASELINE` ou viser un nombre de fautes (base et nombre de tentatives renvoyés au `L80`) ; seuil sans attribut ni repère.
 
 **Classification :** local (une fonction, une couche ; cause unique : la faute tirée sans lien avec l'issue). **Critère d'arrêt :** à poser au contrat ; échec du critère principal ou garde hors bande : arrêt et retour au propriétaire (avis de Fred d'abord).

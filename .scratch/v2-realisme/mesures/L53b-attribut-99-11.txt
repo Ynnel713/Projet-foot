@@ -1,0 +1,25 @@
+﻿F.                                                                       [100%]
+================================== FAILURES ===================================
+____________ test_integration_aucun_double_comptage_sur_32_graines ____________
+
+    @pytest.mark.integration
+    def test_integration_aucun_double_comptage_sur_32_graines():
+        """Contrôle complet (DEC-034), rejoué à chaque porte : graines de scène 0 à 31, décision et résolution."""
+        seeds = INTEGRATION_SEEDS
+        pairs = undeclared_pairs(engine_pairs(seeds)[0], think_quantity, _declared())
+        pairs_r = undeclared_pairs(resolution_double_counts(engine_resolution_effects(seeds), engine_r3(seeds)[0]),
+                                   resolution_quantity, _declared())
+>       assert not pairs and not pairs_r, "Paires d'attributs sur une même grandeur (R1) :\n" + _report(pairs) + \
+            "\n" + _report(pairs_r)
+E       AssertionError: Paires d'attributs sur une même grandeur (R1) :
+E         Acceleration + Positioning : 1 cas, par ex. (110, 'Takumi Minamino', 'se replacer', 'target')
+E         Acceleration + Teamwork : 1 cas, par ex. (110, 'Mathys Detourbet', 'se démarquer', 'target')
+E         Anticipation + Positioning : 1 cas, par ex. (479, 'Fredrik Oppegård', 'tenir sa place', 'target')
+E         Pace + Teamwork : 1 cas, par ex. (110, 'Mathys Detourbet', 'se démarquer', 'target')
+E         
+E       assert (not {frozenset({'Pace', 'Teamwork'}): [(110, 'Mathys Detourbet', 'se démarquer', 'target')], frozenset({'Acceleration', 'P...quer', 'target')], frozenset({'Anticipation', 'Positioning'}): [(479, 'Fredrik Oppegård', 'tenir sa place', 'target')]})
+
+tests\test_attribut_99_contre_11.py:816: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_attribut_99_contre_11.py::test_integration_aucun_double_comptage_sur_32_graines
+1 failed, 1 passed, 17 deselected in 1401.38s (0:23:21)

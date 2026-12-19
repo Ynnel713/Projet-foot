@@ -31,6 +31,7 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 - [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
 - [ ] Suite complète passée, compte comparé à l'attendu
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
+- [ ] **Critère de clôture (dette D-40, `docs/DETTES.md` ; audit du 18/12/2026, DEC-143 et DEC-146)** : contrôle CAL-01 buts/tirs fait et lu (même définition et même bascule qu'à `L124`) ; D-40 close (dans la bande) ou lot correctif créé et placé immédiatement après `L91` dans « Après la calibration » (hors bande, règle 2 du `L136`). La réouverture de la phase 5 demande une décision écrite et datée du propriétaire (règle 3).
 
 ## Comments
 

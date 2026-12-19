@@ -13,7 +13,7 @@
 
 **Changements de comportement du moteur :** 0. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L02`, `L20`, `L23`, `L51`, `L52`, `L53`, `L96`, `L98` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L02`, `L20`, `L23`, `L51`, `L52`, `L53`, `L96`, `L98` (dépendances des tickets fusionnés, ramenées aux lots). Audit du 18/12/2026 (DEC-134) : la porte attend tous les lots ouverts de la phase 2, soit `L20`, `L23`, `L52`, `L55`, `L57`, `L65`, `L93`, `L99`, `L152`, `L164` (colonne « Attend » du tableau). Audit du 18/12/2026, lot 2 (DEC-140) : `L173` (couvreur du presseur dans la moitié adverse, conditionnel ; retiré si `L142` tranche D-36 sans ce rôle, et la porte ne l'attend plus). Audit du 18/12/2026, lot 5 (DEC-149, chaîne Pressing) : `L175` (loi d'engagement continue du pressing, conditionnel) et `L176` (sortie du pressing par condition, avec couvreur, conditionnel) ; chacun retiré à `L142` selon la question pressing, et la porte ne l'attend plus. Audit du 19/12/2026, lot 6 (DEC-150, visibilité des attributs) : `L178`, `L179`, `L180`, `L181` (sigmoïde sur le percentile, par famille, conditionnels) ; tous retirés le 19/12/2026 (DEC-152), la porte ne les attend plus. Clôture du `L173` (19/12/2026) : `L173` et `L176` retirés (DEC-157), la porte ne les attend plus ; `L182` (diagnostic de la couverture du presseur dans le pressing haut, DEC-158) ajouté.
 
 **Bloque :** `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
@@ -43,3 +43,6 @@ Confiance : élevée. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à
 ### Visionnage du propriétaire (09/12/2026)
 
 Volet géométrie collective ajouté (proposition « L106 » du document d'analyse) : la validation reprend les mesures du `L98` (distance à sa place du bloc, joueurs figés, délai et dispersion de la bascule, suivi latéral du bloc), en plus des comportements défensifs individuels.
+
+Relevé du `L53a` (16/12/2026, DEC-064) : au départ des passes adverses en profondeur, 27,0 % des défenseurs qui laissent un attaquant en jeu sous la ligne le font en le marquant (397 cas sur 40 matchs, `mesures/L53a-diag-40.log`) ; à lire avec le marquage de la phase 2.
+- 19/12/2026, Claude (porte 1 verte, DEC-154) : le contrat de la porte 2 définit un instrument de l'alignement en profondeur de la dernière ligne et le joue aussi sur le candidat de la porte 1 comme référence ; il relit les dettes n° 4, 17, 18 et 22 (D-41) contre le candidat de la porte 1 (`L142-cand-*`) : DC au-dessus de 19,8 km/h hors + 5 % ou retournements de la dernière ligne hors + 5 % : diagnostic des sorties du central avant la phase 3 ; garde des hors-jeu 3 à 5 par match (D-08).

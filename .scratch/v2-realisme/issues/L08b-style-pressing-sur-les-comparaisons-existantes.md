@@ -12,11 +12,11 @@
 
 **Constantes produit :** poids du style à proposer au propriétaire avant le code.
 
-**Blocked by :** `L08a`.
+**Blocked by :** `L08a` (livré), `L08c`, `L08d` (DEC-073, 17/12/2026).
 
 **Bloque :** `L12`, `L13`, `L80`, `L81`.
 
-**Status:** à faire
+**Status:** fusionné dans `L08b-d` (17/12/2026, `.scratch/v2-realisme/issues/L08b-d-style-pressing-et-suiveurs-du-pressing.md`, DEC-083) ; statut précédent : à faire
 
 ## Estimation
 
@@ -32,3 +32,5 @@
 - [ ] Déterminisme, suite complète, durée réelle relevée
 
 ## Comments
+
+**17/12/2026, avis de Fred (niveau 3) et décision du propriétaire (DEC-073) :** le style n'agit pas sur les comparaisons existantes de `defense.py` et `bloc.py` (choix du presseur, zones, seuils « pressé / libre ») : il multiplie la cote de la probabilité donnée par l'attribut sur la seule décision « s'engager ou tenir sa place », créée par `L08d` (suivre) et `L08c` (poursuivre le contre-pressing) ; une fonction, une couche ; filtre de la zone déclencheur avec Défensif. Le `L08b` devient : remplir `STYLE_LEVERS` pour Pressing (+ 0,15 sur `pressing`), écrire la fonction de cote (L = levier, 1,15), appliquer le filtre de zone, test anti-buff. Pas de hauteur de bloc liée au style. Ordre `L08c` -> `L08d` -> `L08b`. Décision du propriétaire : « GO conditionnel. Ordre L08c → L08d → L08b ; dose 15 % budget styles sur la seule décision d’engagement ; pas de hauteur de bloc liée au style ; marge 1 s notée pour vérification. Aucun buff, aucun attribut nouveau. » Le titre et le « What to build » ci-dessus sont lus à la lumière de cette décision.

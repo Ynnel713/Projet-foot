@@ -1,0 +1,32 @@
+﻿0 AJ Auxerre 2-0 AS Monaco ce1ed4cb51e30bc4e9f51072c29bea13b60f62f4a5824591c2bb92c5fa32a6f2
+1 Angers SCO 4-1 ESTAC Troyes ff47f2ca4f2dbd04132a62e2e8efe5f74eb71bd15be5a96829183ba3feec4dde
+2 FC Lorient 0-2 FC Toulouse 4a9db1603eb26e9a3ac95d8e933f850ebcc7d5507bfc41aff14023815419e72e
+3 LOSC Lille 7-0 Le Havre AC 860640192d695b6e3598ced6256e0f6d3d086eb5436c2862b97766bbb9f7b44c
+4 Le Mans FC 0-5 OGC Nice f7824c4b7682334f4000d0a0d2582d2bd6ce5fdccf55c52278f21ad299827ed9
+5 Olympique Lyon 7-3 Olympique Marseille 38ca92f177c283ca7e6e0062f8b7aad0ac0e4834f5e3df9899490f3f0be54693
+6 Paris FC 3-2 Paris Saint-Germain 4f6611e628d0fabe0baf92271c19a2f5513079648be872eba5ef05c563981234
+7 RC Lens 1-1 RC Strasbourg Alsace 7763e815145c136f9cf9a956674cb990288412ab45ec605a2f0803bbc0dff57a
+8 Stade Brestois 29 1-2 Stade Rennais FC 1f89b927f9f2e5ba9cdccfc413a90ec1f724e274acb9459ae59e94e51a3c8c12
+9 AJ Auxerre 3-2 AS Monaco aa5a81bd0477e8c8d0299bbdb337ec591bcdbdb4fd8f05fb4d9aee55004cc264
+10 Angers SCO 4-4 ESTAC Troyes b166b988d240d626d7ff0788a1a1bd6a78423d537872cbd772388f6de0f24581
+11 FC Lorient 4-2 FC Toulouse 6e465ab78097d345c68412b94d29af2967d7ff081f799499cf1e1b670301f7a2
+12 LOSC Lille 5-4 Le Havre AC 8e12bb74c1a0e970f513df4ea7732e493d27cb4c42b6d3b438bdcef038cc3b3c
+13 Le Mans FC 0-7 OGC Nice a4724a2fa9cbdf909601646e32f39a163f215011799a751e85412ebfae1f8e9a
+14 Olympique Lyon 3-6 Olympique Marseille fb8210bac129c4e0334cfa07eb522504df772c84779a0b7f6d9af7c3756902fc
+15 Paris FC 4-11 Paris Saint-Germain 490cdf1108f09f4fc1c77f5e93cc4d7cb96c8861baabd559c676d7e2825be0b5
+16 RC Lens 2-2 RC Strasbourg Alsace 0288a27288989e7efff3deb15c2e58c7aeb10ad9b078789f10e15ef354032693
+17 Stade Brestois 29 2-4 Stade Rennais FC 5480b47329a7da6272362dd1b70157f70938a17534e2a3cb9654beeb4eb02d89
+18 AJ Auxerre 2-2 AS Monaco 3ecefbfd623cb34f5c1373e492d7540358de2717a826f1ed267a4bbf72986be1
+19 Angers SCO 3-4 ESTAC Troyes 24fd0238fc6345e7253833b7ae2b44edb92d39dbc5d065b6020804275b869d99
+matchs : 20 ; minutes d'équipe sans ballon : 2115.8 ; écarts de décomposition : 0 ; plafond « actuel » différent du moteur : 0 pas
+sauts francs dont le plafond bouge, par minute d'équipe sans ballon :
+    actuel : 3.18 (+0.0%)
+    E1 : 2.91 (-8.3%)
+    A : 0.31 (-90.1%)
+    E1 + A : 0.09 (-97.2%)
+causes des sauts du plafond actuel, et part retirée par chaque variante à ces mêmes pas :
+    i autre attaquant : 1.14 par minute ; E1 retire 22% ; A retire 87% ; E1 + A retire 100%
+    ii autre ancre : 0.98 par minute ; E1 retire 1% ; A retire 100% ; E1 + A retire 100%
+    iii vue rafraîchie : 1.05 par minute ; E1 retire 1% ; A retire 98% ; E1 + A retire 98%
+cause (i) : gain prépondérant dans 23% des sauts (n = 2422)
+lecture déclarée : (a) manqué ; (b) E1 + A ≤ 1,6 : tenu ; E1 ≥ 80 % de (i) : manqué ; A ≥ 80 % de (ii) : tenu

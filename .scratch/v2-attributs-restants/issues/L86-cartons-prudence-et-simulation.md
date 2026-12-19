@@ -13,7 +13,7 @@
 
 **Changements de comportement du moteur :** 3. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L64`, `L65`, `L79`, `L82` (dépendances des tickets fusionnés, ramenées aux lots ; `L82` : la phase « Après la calibration » attend la fin de la calibration).
+**Blocked by :** `L64`, `L65`, `L82` (dépendances des tickets fusionnés, ramenées aux lots ; `L79` retiré le 17/12/2026, DEC-098 ; `L82` : la phase « Après la calibration » attend la fin de la calibration).
 
 **Bloque :** `L87`, `L88`, `L89`, `L90`, `L91`, `E01`.
 

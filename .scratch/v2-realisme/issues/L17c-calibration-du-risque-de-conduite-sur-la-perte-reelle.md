@@ -8,7 +8,7 @@
 
 **Blocked by:** `L17b`, `L27`, `L28`.
 
-**Status:** à faire
+**Status:** à faire ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
 
 ## Acceptance criteria
 

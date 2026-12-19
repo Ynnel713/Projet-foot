@@ -53,6 +53,7 @@ import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
+import scripts.processus  # noqa: F401  (en premier : un seul fil de calcul numérique, ticket v2-realisme/L159)
 from ligue1sim.clubs import load_clubs
 from ligue1sim.season import CLUBS_PATH
 from scripts.graines_validation import check_series
@@ -151,6 +152,9 @@ class Probe(BlocProbe):
         self.reversal_causes: Counter = Counter()
         self.role_pairs_by_cause: Counter = Counter()
         self.jump_causes: Counter = Counter()
+        # D-12 (porte 1, ticket v2-realisme/L142) : sauts de cible par poste et temps sans ballon par poste, ajout pur
+        self.jump_poste: Counter = Counter()
+        self.poste_s: Counter = Counter()
         self.stop_causes: Counter = Counter()
         self.stop_roles: Counter = Counter()
         self.gaps: list[tuple[float, float, int]] = []  # (cible-place, erreur de Positioning, point tenu)
@@ -466,6 +470,7 @@ class Probe(BlocProbe):
                 self.depart.pop(p.name, None)
                 continue
             self.player_s += dt
+            self.poste_s[p.poste] += dt
             self._player(p, intention, now_s, ball)
         self.phases = (self.phases + [phase])[-2:]
         if ball.holder is not None:
@@ -507,6 +512,7 @@ class Probe(BlocProbe):
             jump = intention.target.distance_to(before["target"])
             if jump > JUMP_M:
                 self.jump_causes[self._jump_cause(p, intention, before, state, ball, now_s)] += 1
+                self.jump_poste[p.poste] += 1
                 state["jump_t"] = now_s
         if state["jump_t"] < 0.0:
             state["jump_t"] = before["jump_t"]
@@ -708,6 +714,8 @@ class Probe(BlocProbe):
                 "allers-retours par cause": dict(self.reversal_causes),
                 "paires par cause": {"|".join(k): v for k, v in self.role_pairs_by_cause.items()},
                 "sauts de cible par cause": dict(self.jump_causes),
+                "sauts de cible par poste": dict(self.jump_poste),
+                "secondes par poste": {k: round(v, 1) for k, v in self.poste_s.items()},
                 "arrêts par cause": dict(self.stop_causes),
                 "arrêts par rôle": {"|".join(k): v for k, v in self.stop_roles.items()},
                 "écarts": self.gaps, "trace": self.trace, "placement effectif": self.placement,

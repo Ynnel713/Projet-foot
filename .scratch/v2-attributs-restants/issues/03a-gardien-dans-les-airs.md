@@ -20,3 +20,4 @@
 - [ ] Punching élevé : plus de ballons boxés, moins captés, à réussite égale
 - [ ] Constantes produit et critères chiffrés validés par le propriétaire avant le code
 - [ ] Déterminisme à graine fixée ; suite V2 verte ; V1 inchangée
+- [ ] Communication (reprise du `v2-realisme/L51c`, clos sans correction le 16/12/2026, DEC-063) : la dernière ligne se cale sur la perception d'un seul défenseur (l'ancre) ; les bonds du plafond de l'attaquant le plus avancé (environ 3,2 par minute d'équipe sans ballon : changement d'attaquant 1,1, d'ancre 1,0, vue rafraîchie 1,05) relèvent d'un défaut de communication ; un gardien qui parle à sa ligne doit les réduire sans rendre la ligne omnisciente (angle mort dans le dos : 28,3 % des pas aujourd'hui ; `L51c-m2` : mise en commun sans voix, 2,3 %, écartée). Mesurer avec `.scratch/v2-realisme/mesures/L51c-diag.py` et `L51c-m2.py` (ils lisent `PerceptionMemory._seen`, champ interne : les relire avant de citer leurs chiffres).

@@ -1,0 +1,188 @@
+matchs : 100
+empreintes identiques à la référence (L171-sonde-100.json) : 100 / 100
+
+== moitié adverse, toutes strates : échantillons pressés 79812, couverts  39.8 % [ 39.3 ;  40.3] ; 0 / 1 / 2+ couvreurs : 60.2 % / 33.2 % / 6.6 %
+   couvreurs comptés : 37525
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                     0.2 % [  0.2 ;   0.3]          0.3 % [  0.2 ;   0.3]
+   suiveur, receveur atteignable              30.0 % [ 29.3 ;  30.7]         33.1 % [ 32.3 ;  33.8]
+   suiveur, receveur hors d'atteinte          23.4 % [ 22.8 ;  24.0]         26.8 % [ 26.1 ;  27.4]
+   presseur désigné                           18.2 % [ 17.8 ;  18.6]         21.5 % [ 21.1 ;  22.0]
+   indiscipliné                                7.3 % [  6.6 ;   7.9]          8.3 % [  7.6 ;   9.0]
+   bloc                                       20.8 % [ 20.3 ;  21.4]         23.4 % [ 22.8 ;  24.0]
+   suiveurs (les deux)                        53.4 % [ 52.5 ;  54.3]
+
+== moitié adverse, pressing, toutes situations : échantillons pressés 66697, couverts  41.0 % [ 40.5 ;  41.6] ; 0 / 1 / 2+ couvreurs : 59.0 % / 34.1 % / 7.0 %
+   couvreurs comptés : 32479
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                     0.3 % [  0.2 ;   0.3]          0.3 % [  0.2 ;   0.4]
+   suiveur, receveur atteignable              34.7 % [ 33.9 ;  35.4]         38.4 % [ 37.6 ;  39.2]
+   suiveur, receveur hors d'atteinte          27.0 % [ 26.4 ;  27.7]         31.1 % [ 30.3 ;  31.8]
+   presseur désigné                           17.9 % [ 17.5 ;  18.3]         21.2 % [ 20.8 ;  21.7]
+   indiscipliné                                5.7 % [  5.1 ;   6.2]          6.6 % [  5.9 ;   7.2]
+   bloc                                       14.4 % [ 13.9 ;  14.9]         16.7 % [ 16.1 ;  17.3]
+   suiveurs (les deux)                        61.7 % [ 60.9 ;  62.6]
+
+== moitié adverse | pressing | défense placée : échantillons pressés 26893, couverts  45.0 % [ 44.3 ;  45.8] ; 0 / 1 / 2+ couvreurs : 55.0 % / 36.0 % / 9.0 %
+   couvreurs comptés : 14792
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                     0.1 % [  0.0 ;   0.1]          0.1 % [  0.0 ;   0.1]
+   suiveur, receveur atteignable              39.3 % [ 38.3 ;  40.3]         44.8 % [ 43.7 ;  45.9]
+   suiveur, receveur hors d'atteinte          22.6 % [ 21.8 ;  23.4]         26.8 % [ 25.8 ;  27.7]
+   presseur désigné                           17.4 % [ 16.8 ;  18.0]         21.2 % [ 20.5 ;  22.0]
+   indiscipliné                                5.8 % [  5.2 ;   6.4]          6.9 % [  6.2 ;   7.6]
+   bloc                                       14.9 % [ 14.3 ;  15.5]         17.5 % [ 16.8 ;  18.3]
+   suiveurs (les deux)                        61.9 % [ 60.9 ;  62.9]
+
+== moitié adverse | pressing | transition défensive : échantillons pressés 39804, couverts  38.4 % [ 37.6 ;  39.1] ; 0 / 1 / 2+ couvreurs : 61.6 % / 32.8 % / 5.6 %
+   couvreurs comptés : 17687
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                     0.4 % [  0.3 ;   0.5]          0.5 % [  0.4 ;   0.6]
+   suiveur, receveur atteignable              30.8 % [ 29.9 ;  31.7]         33.3 % [ 32.3 ;  34.2]
+   suiveur, receveur hors d'atteinte          30.8 % [ 29.9 ;  31.6]         34.5 % [ 33.6 ;  35.4]
+   presseur désigné                           18.3 % [ 17.8 ;  18.9]         21.2 % [ 20.6 ;  21.9]
+   indiscipliné                                5.6 % [  4.9 ;   6.4]          6.3 % [  5.5 ;   7.2]
+   bloc                                       14.0 % [ 13.4 ;  14.7]         16.0 % [ 15.2 ;  16.8]
+   suiveurs (les deux)                        61.6 % [ 60.5 ;  62.6]
+
+== moitié adverse, sans pressing, toutes situations : échantillons pressés 13115, couverts  33.5 % [ 32.4 ;  34.5] ; 0 / 1 / 2+ couvreurs : 66.5 % / 28.9 % / 4.6 %
+   couvreurs comptés : 5046
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                     0.1 % [ -0.0 ;   0.1]          0.1 % [ -0.0 ;   0.2]
+   presseur désigné                           20.5 % [ 19.2 ;  21.7]         23.5 % [ 22.1 ;  24.9]
+   indiscipliné                               17.4 % [ 15.6 ;  19.1]         19.0 % [ 17.2 ;  20.8]
+   bloc                                       62.1 % [ 60.1 ;  64.1]         65.1 % [ 63.1 ;  67.0]
+   suiveurs (les deux)                         0.0 % [  0.0 ;   0.0]
+
+== moitié adverse | sans pressing | défense placée : échantillons pressés 8753, couverts  33.7 % [ 32.3 ;  35.0] ; 0 / 1 / 2+ couvreurs : 66.3 % / 29.0 % / 4.6 %
+   couvreurs comptés : 3398
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                     0.1 % [ -0.1 ;   0.2]          0.1 % [ -0.1 ;   0.2]
+   presseur désigné                           21.4 % [ 20.0 ;  22.8]         24.6 % [ 23.0 ;  26.3]
+   indiscipliné                               16.7 % [ 14.7 ;  18.6]         18.4 % [ 16.2 ;  20.5]
+   bloc                                       61.9 % [ 59.7 ;  64.2]         64.7 % [ 62.6 ;  66.9]
+   suiveurs (les deux)                         0.0 % [  0.0 ;   0.0]
+
+== moitié adverse | sans pressing | transition défensive : échantillons pressés 4362, couverts  33.0 % [ 31.3 ;  34.8] ; 0 / 1 / 2+ couvreurs : 67.0 % / 28.7 % / 4.4 %
+   couvreurs comptés : 1648
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                     0.1 % [ -0.1 ;   0.2]          0.1 % [ -0.1 ;   0.2]
+   presseur désigné                           18.6 % [ 16.5 ;  20.7]         21.2 % [ 18.9 ;  23.6]
+   indiscipliné                               18.8 % [ 16.4 ;  21.2]         20.4 % [ 17.9 ;  22.9]
+   bloc                                       62.6 % [ 59.7 ;  65.4]         65.8 % [ 62.7 ;  68.8]
+   suiveurs (les deux)                         0.0 % [  0.0 ;   0.0]
+
+== moitié propre, toutes strates : échantillons pressés 120791, couverts  74.1 % [ 73.7 ;  74.4] ; 0 / 1 / 2+ couvreurs : 25.9 % / 48.7 % / 25.4 %
+   couvreurs comptés : 125780
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                    59.4 % [ 58.9 ;  60.0]         83.4 % [ 82.9 ;  83.9]
+   suiveur, receveur atteignable               7.7 % [  7.4 ;   8.1]         10.3 % [  9.8 ;  10.8]
+   suiveur, receveur hors d'atteinte           5.0 % [  4.8 ;   5.2]          6.9 % [  6.7 ;   7.1]
+   marquage                                    2.1 % [  1.9 ;   2.3]          2.9 % [  2.6 ;   3.1]
+   presseur désigné                           11.9 % [ 11.7 ;  12.2]         16.8 % [ 16.4 ;  17.1]
+   zone de surface                             0.3 % [  0.2 ;   0.3]          0.4 % [  0.3 ;   0.4]
+   indiscipliné                                3.5 % [  3.2 ;   3.8]          4.8 % [  4.3 ;   5.3]
+   bloc                                       10.0 % [  9.8 ;  10.2]         13.4 % [ 13.1 ;  13.8]
+   suiveurs (les deux)                        12.7 % [ 12.3 ;  13.2]
+
+== moitié propre, pressing, toutes situations : échantillons pressés 92719, couverts  73.1 % [ 72.7 ;  73.6] ; 0 / 1 / 2+ couvreurs : 26.9 % / 46.8 % / 26.4 %
+   couvreurs comptés : 96942
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                    58.7 % [ 58.2 ;  59.3]         83.7 % [ 83.2 ;  84.2]
+   suiveur, receveur atteignable              10.0 % [  9.6 ;  10.4]         13.5 % [ 12.9 ;  14.1]
+   suiveur, receveur hors d'atteinte           6.4 % [  6.2 ;   6.6]          9.0 % [  8.7 ;   9.2]
+   marquage                                    1.9 % [  1.7 ;   2.1]          2.6 % [  2.3 ;   2.9]
+   presseur désigné                           11.1 % [ 10.8 ;  11.3]         15.8 % [ 15.4 ;  16.2]
+   zone de surface                             0.2 % [  0.2 ;   0.3]          0.3 % [  0.3 ;   0.4]
+   indiscipliné                                3.1 % [  2.8 ;   3.4]          4.3 % [  3.9 ;   4.8]
+   bloc                                        8.6 % [  8.4 ;   8.9]         12.0 % [ 11.6 ;  12.4]
+   suiveurs (les deux)                        16.4 % [ 15.9 ;  16.9]
+
+== moitié propre | pressing | défense placée : échantillons pressés 66698, couverts  78.9 % [ 78.3 ;  79.4] ; 0 / 1 / 2+ couvreurs : 21.1 % / 47.9 % / 30.9 %
+   couvreurs comptés : 77440
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                    58.7 % [ 58.2 ;  59.2]         86.2 % [ 85.8 ;  86.7]
+   suiveur, receveur atteignable              10.5 % [ 10.0 ;  10.9]         14.6 % [ 13.9 ;  15.2]
+   suiveur, receveur hors d'atteinte           6.6 % [  6.4 ;   6.8]          9.5 % [  9.2 ;   9.9]
+   marquage                                    2.2 % [  2.0 ;   2.4]          3.1 % [  2.8 ;   3.4]
+   presseur désigné                           10.4 % [ 10.1 ;  10.6]         15.3 % [ 14.9 ;  15.6]
+   zone de surface                             0.3 % [  0.2 ;   0.3]          0.4 % [  0.3 ;   0.4]
+   indiscipliné                                3.0 % [  2.7 ;   3.3]          4.3 % [  3.9 ;   4.8]
+   bloc                                        8.4 % [  8.1 ;   8.6]         11.9 % [ 11.5 ;  12.3]
+   suiveurs (les deux)                        17.1 % [ 16.6 ;  17.7]
+
+== moitié propre | pressing | transition défensive : échantillons pressés 26021, couverts  58.4 % [ 57.6 ;  59.3] ; 0 / 1 / 2+ couvreurs : 41.6 % / 43.8 % / 14.6 %
+   couvreurs comptés : 19502
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                    58.8 % [ 57.7 ;  59.8]         75.1 % [ 74.0 ;  76.2]
+   suiveur, receveur atteignable               8.0 % [  7.5 ;   8.5]          9.9 % [  9.3 ;  10.6]
+   suiveur, receveur hors d'atteinte           5.5 % [  5.1 ;   5.9]          6.9 % [  6.4 ;   7.4]
+   marquage                                    0.7 % [  0.6 ;   0.9]          0.9 % [  0.7 ;   1.1]
+   presseur désigné                           13.8 % [ 13.3 ;  14.4]         17.7 % [ 17.0 ;  18.5]
+   zone de surface                             0.1 % [  0.1 ;   0.2]          0.1 % [  0.1 ;   0.2]
+   indiscipliné                                3.4 % [  2.8 ;   3.9]          4.3 % [  3.6 ;   5.0]
+   bloc                                        9.7 % [  9.1 ;  10.2]         12.2 % [ 11.5 ;  12.9]
+   suiveurs (les deux)                        13.6 % [ 12.9 ;  14.2]
+
+== moitié propre, sans pressing, toutes situations : échantillons pressés 28072, couverts  77.1 % [ 76.5 ;  77.7] ; 0 / 1 / 2+ couvreurs : 22.9 % / 54.9 % / 22.2 %
+   couvreurs comptés : 28838
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                    61.9 % [ 61.0 ;  62.9]         82.3 % [ 81.5 ;  83.0]
+   suiveur, receveur atteignable               0.2 % [  0.1 ;   0.3]          0.3 % [  0.2 ;   0.4]
+   suiveur, receveur hors d'atteinte           0.3 % [  0.2 ;   0.3]          0.4 % [  0.3 ;   0.5]
+   marquage                                    2.8 % [  2.5 ;   3.1]          3.7 % [  3.2 ;   4.1]
+   presseur désigné                           14.8 % [ 14.4 ;  15.3]         19.7 % [ 19.1 ;  20.4]
+   zone de surface                             0.4 % [  0.3 ;   0.5]          0.6 % [  0.4 ;   0.7]
+   indiscipliné                                5.0 % [  4.4 ;   5.5]          6.3 % [  5.6 ;   7.1]
+   bloc                                       14.6 % [ 14.1 ;  15.1]         18.0 % [ 17.3 ;  18.6]
+   suiveurs (les deux)                         0.5 % [  0.3 ;   0.6]
+
+== moitié propre | sans pressing | défense placée : échantillons pressés 23855, couverts  78.5 % [ 77.8 ;  79.1] ; 0 / 1 / 2+ couvreurs : 21.5 % / 55.4 % / 23.1 %
+   couvreurs comptés : 25072
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                    61.9 % [ 61.0 ;  62.9]         82.8 % [ 82.1 ;  83.6]
+   suiveur, receveur atteignable               0.2 % [  0.1 ;   0.3]          0.3 % [  0.2 ;   0.4]
+   suiveur, receveur hors d'atteinte           0.3 % [  0.2 ;   0.4]          0.4 % [  0.3 ;   0.5]
+   marquage                                    3.1 % [  2.7 ;   3.4]          4.0 % [  3.6 ;   4.5]
+   presseur désigné                           14.7 % [ 14.2 ;  15.2]         19.7 % [ 19.0 ;  20.5]
+   zone de surface                             0.4 % [  0.3 ;   0.5]          0.6 % [  0.4 ;   0.7]
+   indiscipliné                                4.8 % [  4.3 ;   5.3]          6.2 % [  5.5 ;   6.9]
+   bloc                                       14.5 % [ 14.0 ;  15.0]         18.0 % [ 17.2 ;  18.7]
+   suiveurs (les deux)                         0.5 % [  0.3 ;   0.6]
+
+== moitié propre | sans pressing | transition défensive : échantillons pressés 4217, couverts  69.7 % [ 68.3 ;  71.1] ; 0 / 1 / 2+ couvreurs : 30.3 % / 52.4 % / 17.3 %
+   couvreurs comptés : 3766
+   catégorie                                      part des couvreurs     échantillons couverts avec
+   attitré                                    61.7 % [ 60.2 ;  63.2]         78.7 % [ 77.0 ;  80.4]
+   suiveur, receveur atteignable               0.2 % [  0.0 ;   0.3]          0.2 % [  0.0 ;   0.4]
+   suiveur, receveur hors d'atteinte           0.1 % [  0.0 ;   0.2]          0.1 % [  0.0 ;   0.3]
+   marquage                                    1.0 % [  0.6 ;   1.4]          1.3 % [  0.8 ;   1.8]
+   presseur désigné                           15.3 % [ 14.2 ;  16.5]         19.7 % [ 18.2 ;  21.1]
+   zone de surface                             0.3 % [  0.1 ;   0.5]          0.4 % [  0.2 ;   0.6]
+   indiscipliné                                6.1 % [  5.0 ;   7.3]          7.5 % [  6.1 ;   8.9]
+   bloc                                       15.2 % [ 14.1 ;  16.3]         18.2 % [ 16.8 ;  19.6]
+   suiveurs (les deux)                         0.3 % [  0.1 ;   0.5]
+
+== règle de décision (ticket L172, section « Lancement »)
+part attitré (échantillons couverts, moitié adverse) :   0.3 % [  0.2 ;   0.3] (seuil 10 %)
+pendant le pressing, moitié adverse : suiveurs  61.7 % [ 60.9 ;  62.6] ; bloc  14.4 % [ 13.9 ;  14.9] ; écart +47.3 points
+verdict : D-36 confirmée : L173 activable à L142
+
+== attributs (note effective, moyenne ± écart type ; n)
+   moitié adverse | couvreur | attitré (n = 90) : Positioning 71.1 ± 7.1 ; Anticipation 76.2 ± 9.9 ; Teamwork 76.5 ± 10.2 ; Work Rate 73.0 ± 9.3 ; Pace 66.4 ± 5.0 ; Acceleration 66.3 ± 6.4
+   moitié adverse | couvreur | bloc (n = 7819) : Positioning 55.7 ± 15.2 ; Anticipation 70.5 ± 12.1 ; Teamwork 70.6 ± 11.8 ; Work Rate 73.2 ± 11.4 ; Pace 66.7 ± 10.0 ; Acceleration 67.1 ± 11.0
+   moitié adverse | couvreur | indiscipliné (n = 2724) : Positioning 48.0 ± 14.3 ; Anticipation 61.5 ± 12.0 ; Teamwork 58.8 ± 8.5 ; Work Rate 65.8 ± 8.6 ; Pace 69.8 ± 12.4 ; Acceleration 68.6 ± 13.8
+   moitié adverse | couvreur | presseur désigné (n = 6843) : Positioning 47.6 ± 15.0 ; Anticipation 69.7 ± 10.8 ; Teamwork 67.9 ± 10.8 ; Work Rate 70.6 ± 10.8 ; Pace 72.0 ± 11.9 ; Acceleration 72.5 ± 11.9
+   moitié adverse | couvreur | suiveur, receveur atteignable (n = 11265) : Positioning 54.0 ± 15.0 ; Anticipation 72.2 ± 10.8 ; Teamwork 72.5 ± 10.7 ; Work Rate 75.1 ± 11.4 ; Pace 67.4 ± 10.4 ; Acceleration 68.6 ± 10.8
+   moitié adverse | couvreur | suiveur, receveur hors d'atteinte (n = 8784) : Positioning 56.7 ± 14.0 ; Anticipation 72.0 ± 11.5 ; Teamwork 73.0 ± 11.1 ; Work Rate 75.4 ± 12.0 ; Pace 65.2 ± 9.2 ; Acceleration 66.2 ± 10.1
+   moitié adverse | éligible (n = 718308) : Positioning 58.4 ± 15.9 ; Anticipation 70.4 ± 11.9 ; Teamwork 71.0 ± 11.3 ; Work Rate 71.8 ± 10.5 ; Pace 68.1 ± 9.9 ; Acceleration 68.6 ± 11.2
+   moitié propre | couvreur | attitré (n = 74776) : Positioning 62.8 ± 13.7 ; Anticipation 72.2 ± 11.8 ; Teamwork 73.3 ± 11.0 ; Work Rate 73.3 ± 10.5 ; Pace 66.7 ± 9.3 ; Acceleration 66.7 ± 10.9
+   moitié propre | couvreur | bloc (n = 12568) : Positioning 64.4 ± 12.8 ; Anticipation 71.3 ± 11.9 ; Teamwork 72.0 ± 11.3 ; Work Rate 70.8 ± 9.7 ; Pace 64.8 ± 8.8 ; Acceleration 63.3 ± 11.1
+   moitié propre | couvreur | indiscipliné (n = 4415) : Positioning 54.1 ± 14.1 ; Anticipation 61.2 ± 12.1 ; Teamwork 59.5 ± 8.7 ; Work Rate 65.0 ± 7.4 ; Pace 66.7 ± 11.3 ; Acceleration 64.9 ± 13.2
+   moitié propre | couvreur | marquage (n = 2661) : Positioning 63.4 ± 12.2 ; Anticipation 69.8 ± 12.0 ; Teamwork 70.5 ± 11.5 ; Work Rate 70.5 ± 9.3 ; Pace 65.2 ± 8.6 ; Acceleration 63.9 ± 10.4
+   moitié propre | couvreur | presseur désigné (n = 14993) : Positioning 59.9 ± 14.2 ; Anticipation 70.7 ± 12.3 ; Teamwork 71.7 ± 11.6 ; Work Rate 72.9 ± 11.2 ; Pace 65.6 ± 9.0 ; Acceleration 65.6 ± 10.4
+   moitié propre | couvreur | suiveur, receveur atteignable (n = 9742) : Positioning 61.2 ± 14.5 ; Anticipation 71.7 ± 11.5 ; Teamwork 72.8 ± 11.0 ; Work Rate 72.5 ± 10.3 ; Pace 66.0 ± 9.3 ; Acceleration 65.5 ± 11.3
+   moitié propre | couvreur | suiveur, receveur hors d'atteinte (n = 6286) : Positioning 60.9 ± 13.9 ; Anticipation 72.1 ± 11.5 ; Teamwork 73.3 ± 11.0 ; Work Rate 73.5 ± 10.9 ; Pace 65.0 ± 8.9 ; Acceleration 65.1 ± 10.8
+   moitié propre | couvreur | zone de surface (n = 339) : Positioning 64.5 ± 13.2 ; Anticipation 70.3 ± 13.0 ; Teamwork 70.3 ± 11.9 ; Work Rate 70.3 ± 10.4 ; Pace 67.6 ± 10.2 ; Acceleration 66.3 ± 12.5
+   moitié propre | éligible (n = 1087119) : Positioning 56.8 ± 16.0 ; Anticipation 69.4 ± 12.0 ; Teamwork 69.8 ± 11.2 ; Work Rate 70.9 ± 10.5 ; Pace 68.5 ± 9.9 ; Acceleration 68.8 ± 11.2
+durée : 11.9 min

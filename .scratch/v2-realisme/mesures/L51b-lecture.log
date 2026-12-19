@@ -1,0 +1,13 @@
+﻿sauts francs « passe », par minute d'équipe sans ballon : 9.269 -> 3.562 (-61.6%, IC [-64.0% ; -59.1%]) ; p = 0 ; n = 100
+sauts francs de plus de 2 m, toutes causes, par minute d'équipe sans ballon : 14.69 -> 8.322 (-43.3%, IC [-45.1% ; -41.6%]) ; p = 0 ; n = 100
+retournements en profondeur, dernière ligne, par joueur et par minute : 8.91 -> 8.475 (-4.9%, IC [-5.5% ; -4.2%]) ; p = 2.34e-48 ; n = 100
+1. Changements de rôle par match
+  1.54e+04 -> 1.52e+04 ; écart -197.5 [-370.2 ; -24.76] (-1.3%) ; p = 0.025 ; Holm non ; n = 100
+2. Allers-retours en 2 s, défense replacement, par minute
+  2.614 -> 2.517 ; écart -0.09658 [-0.1413 ; -0.05186] (-3.7%) ; p = 2.31e-05 ; Holm oui ; n = 100 ; critère 3 : TENU (baisse, IC sous 0, Holm)
+3a. Arrêts, défense replacement, par minute
+  5.569 -> 5.577 ; écart +0.007501 [-0.04377 ; +0.05878] (+0.1%) ; p = 0.774 ; Holm non ; n = 100
+3b. Arrêts, possession tenir sa place, par minute
+  5.584 -> 5.597 ; écart +0.01333 [-0.03063 ; +0.05728] (+0.2%) ; p = 0.552 ; Holm non ; n = 100
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  23.15 -> 19.41 ; écart -3.748 [-3.945 ; -3.551] (-16.2%) ; p = 3.3e-304 ; Holm oui ; n = 100

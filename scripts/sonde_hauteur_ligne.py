@@ -3,8 +3,8 @@ r"""Sauts de la hauteur de la dernière ligne sans ballon (V2, ticket v2-realism
 Lecture seule : `Bloc.update` est enveloppé ; après chaque mise à jour, la hauteur de ligne de chaque équipe est
 décomposée avec les mêmes termes que le moteur (`bloc.py`, `Bloc.update`) :
 - terme du ballon (hauteur de base plus décalage du bloc avec le ballon) ;
-- terme de pression (± `PRESSURE_STEP_M` selon que le porteur adverse est pressé ou libre, 0 sans porteur adverse :
-  ballon en vol, libre, ou porteur de l'équipe) ;
+- terme de pression (± `PRESSURE_STEP_M` selon que le porteur adverse est pressé ou libre ; pendant une passe adverse
+  en vol, la lecture du passeur tenue depuis le `L51b`, 0 avant ; 0 sinon : ballon libre ou porteur de l'équipe) ;
 - plafond de l'attaquant le plus avancé (tel que le défenseur le plus bas le perçoit), s'il s'applique.
 La décomposition est vérifiée contre la ligne du moteur (écarts comptés).
 
@@ -30,6 +30,7 @@ import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
+import scripts.processus  # noqa: F401  (en premier : un seul fil de calcul numérique, ticket v2-realisme/L159)
 from ligue1sim.clubs import load_clubs
 from ligue1sim.season import CLUBS_PATH
 from scripts.graines_validation import check_series
@@ -71,10 +72,12 @@ def components(bloc, team, players, ball, now_s, memory):
         state = "passe adverse"
     if hasattr(bloc, "pressure"):  # variante essayée au L120 (terme gardé dans le moteur), retirée : relevés d'essai
         press = bloc.pressure.get(team, 0.0)
-    elif state == "porteur adverse":  # moteur actuel : porteur adverse seulement, 0 sinon (ballon en vol compris)
+    elif state == "porteur adverse":  # porteur adverse : lu sur lui
         gap = min(p.position.distance_to(holder.position) for p in own)
         free = min(max((gap - bloc_module.PRESSED_M) / (bloc_module.FREE_M - bloc_module.PRESSED_M), 0.0), 1.0)
         press = bloc_module.PRESSURE_STEP_M * (1.0 - 2.0 * free)
+    elif state == "passe adverse":  # ticket v2-realisme/L51b : lecture du passeur tenue pendant le vol (0 avant le L51b)
+        press = getattr(bloc, "release_pressure", {}).get(team, 0.0)
     if memory is None:
         deepest = max(rivals, key=lambda p: -progress(team, p.position.x))
         deepest_x = deepest.position.x

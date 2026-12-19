@@ -1,0 +1,41 @@
+{
+  "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
+  "série courante": {
+    "fichier": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json",
+    "empreinte v2engine": "58d10bccec0e074c22a937b190bf983200400ff5baab754ae03abcda14e89b17",
+    "moteur": "236986c",
+    "graines": "0 à 99",
+    "machine": "PC",
+    "processus": 18,
+    "ticket": "v2-realisme/L142 (candidat de la porte 1)"
+  },
+  "dettes": [
+    {
+      "dette": "n° 18 (ballons libres)",
+      "clé": "ballon libre : épisodes disputés par match",
+      "référence": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json",
+      "moteur": "236986c",
+      "graines": "0 à 99",
+      "machine": "PC",
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155"
+    },
+    {
+      "dette": "n° 22 / D-41 (course rapide DC)",
+      "clé": "distance au-dessus de 19,8 km/h par joueur (m) : DC",
+      "référence": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json",
+      "moteur": "236986c",
+      "graines": "0 à 99",
+      "machine": "PC",
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155"
+    },
+    {
+      "dette": "n° 4 et 17, MDC (course rapide MDC)",
+      "clé": "distance au-dessus de 19,8 km/h par joueur (m) : MDC",
+      "référence": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json",
+      "moteur": "236986c",
+      "graines": "0 à 99",
+      "machine": "PC",
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155"
+    }
+  ]
+}

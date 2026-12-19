@@ -15,7 +15,7 @@
 
 **Bloque :** `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** retiré (17/12/2026) — décision du propriétaire du 17/12/2026, remplacé par CAL-01 / VIS-01 / SCE-01 / ATT-01 (CAL-01 et VIS-01, en partie ; DEC-098) ; statut précédent : à faire ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
 
 ## Estimation
 

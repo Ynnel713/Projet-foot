@@ -24,7 +24,7 @@ from v2engine import freinage
 from v2engine.flux import DECISION, DUEL, PERCEPTION
 from ligue1sim.pitch_geometry import PENALTY_AREA_WIDTH_M
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
-from v2engine.movement import (PlayerState, accel_tau_s, distance_covered_m, max_speed_mps, reach_in_m,
+from v2engine.movement import (PlayerState, accel_tau_s, max_speed_mps, reach_in_m, time_to_cover_s,
                                turn_rate_rad_s)
 from v2engine.off_ball import OPEN_LANE_PROBABILITY
 from v2engine.offside import is_clearly_offside, pass_margin_m, perceived_defence_line, progress
@@ -744,7 +744,7 @@ def through_spot(holder: PlayerState, runner: PlayerState, opponents: list[Playe
     spot = travel = None
     for step in range(1, int(THROUGH_SEARCH_M) + 1):
         point = runner.position + heading * float(step)
-        run_s = _time_to_cover_s(v0, vmax, tau, float(step))
+        run_s = time_to_cover_s(v0, vmax, tau, float(step))
         if from_rest:  # sa vitesse en ce point, montée en vitesse du moteur (`movement.step`)
             arrival = IDEAL_ARRIVAL_MPS + vmax - (vmax - v0) * math.exp(-run_s / tau)
         ball_s = pass_travel_s(holder.position.distance_to(point), arrival_mps=arrival)
@@ -761,21 +761,6 @@ def through_spot(holder: PlayerState, runner: PlayerState, opponents: list[Playe
     return spot, arrival
 
 
-def _time_to_cover_s(v0: float, vmax: float, tau: float, distance: float) -> float:
-    """Temps (s) pour couvrir `distance` en ligne droite depuis `v0`, avec la montée en vitesse du moteur
-    (`movement.distance_covered_m`), par bissection."""
-    low, high = 0.0, 1.0
-    while distance_covered_m(v0, vmax, tau, high) < distance:
-        high *= 2.0
-    for _ in range(30):  # la distance couverte croît avec le temps
-        middle = (low + high) / 2.0
-        if distance_covered_m(v0, vmax, tau, middle) < distance:
-            low = middle
-        else:
-            high = middle
-    return high
-
-
 def race_arrival_s(opponent: PlayerState, point: Vec2) -> float:
     """Temps pour qu'un adversaire atteigne `point` dans la course à une passe en profondeur (lot v2-collectif/L40a) :
     il garde son élan pendant `REACTION_S` (comme `arrival_s`), puis court droit au point avec la montée en vitesse du
@@ -787,7 +772,7 @@ def race_arrival_s(opponent: PlayerState, point: Vec2) -> float:
         return REACTION_S
     to_point = point - start
     v0 = max(0.0, (opponent.velocity.x * to_point.x + opponent.velocity.y * to_point.y) / distance)
-    return REACTION_S + _time_to_cover_s(v0, max_speed_mps(effective_rating(opponent, "Pace")),
+    return REACTION_S + time_to_cover_s(v0, max_speed_mps(effective_rating(opponent, "Pace")),
                                          accel_tau_s(effective_rating(opponent, "Acceleration")), distance)
 
 

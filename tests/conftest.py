@@ -11,9 +11,17 @@ avant tout commit touchant `narrative_player.py`, `sequence_generator.py`,
 narrative_player integration tests", 24/09/2026, voir le marqueur
 `integration` déclaré dans pyproject.toml)."""
 
+import os
+
 import pytest
 
 from v2engine.flux import seed_streams
+
+# Un seul fil de calcul numérique par processus de test (ticket v2-realisme/L159) : OpenBLAS, chargé avec pandas, réserve
+# sinon des tampons pour chaque processeur logique (environ 610 Mo par processus sur le PC). Les tests ne calculent pas
+# avec numpy. Posé à l'import du conftest, avant les modules de test qui chargent pandas.
+for _variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_variable, "1")
 
 
 @pytest.fixture(autouse=True)

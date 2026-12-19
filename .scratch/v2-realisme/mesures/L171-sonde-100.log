@@ -1,0 +1,37 @@
+durée : 26.0 min
+matchs : 100 (moteur tel quel ; bras « sans suiveurs » pour la pente de Q4)
+-- Q1 : engagement
+   part des éligibles engagés : 0.873 ; probabilité moyenne au tirage : 0.873
+   exclus : 0.140 des joueurs de champ au lancement
+   Teamwork effectif des joueurs de champ tirés (180 joueurs) : médiane 70.0, déciles 1 et 9 : 55.0 / 85.0, moyenne 70.3
+   probabilité d'engagement par joueur : médiane 0.906, min 0.605, max 0.950
+   joueurs par tranche de Teamwork : 50-61 37, 62-69 38, 70-79 56, 80 et plus 45, moins de 50 4
+-- Q2 : par club (moyenne des matchs)
+   RC Lens : probabilité moyenne 0.930, part engagée 0.930
+   Paris Saint-Germain : probabilité moyenne 0.918, part engagée 0.919
+   LOSC Lille : probabilité moyenne 0.915, part engagée 0.916
+   Olympique Marseille : probabilité moyenne 0.910, part engagée 0.907
+   AS Monaco : probabilité moyenne 0.907, part engagée 0.908
+   Olympique Lyon : probabilité moyenne 0.902, part engagée 0.904
+   OGC Nice : probabilité moyenne 0.899, part engagée 0.900
+   Stade Brestois 29 : probabilité moyenne 0.890, part engagée 0.889
+   Stade Rennais FC : probabilité moyenne 0.889, part engagée 0.888
+   RC Strasbourg Alsace : probabilité moyenne 0.883, part engagée 0.884
+   Paris FC : probabilité moyenne 0.878, part engagée 0.877
+   FC Lorient : probabilité moyenne 0.858, part engagée 0.859
+   AJ Auxerre : probabilité moyenne 0.852, part engagée 0.850
+   Angers SCO : probabilité moyenne 0.849, part engagée 0.848
+   FC Toulouse : probabilité moyenne 0.842, part engagée 0.842
+   ESTAC Troyes : probabilité moyenne 0.818, part engagée 0.819
+   Le Havre AC : probabilité moyenne 0.816, part engagée 0.816
+   Le Mans FC : probabilité moyenne 0.775, part engagée 0.775
+   écart entre le plus et le moins collectif : 0.155 (probabilité), 0.155 (part engagée)
+-- Q3 : relances ou épisodes
+   pressings lancés par équipe et par match : 508.3 (déclencheurs 402.9, contre-pressings 105.4)
+   part lancée pendant un épisode actif (relances) : 0.534 ; dont contre-pressings : 0.031
+   épisodes distincts par équipe et par match : 236.9 ; durée moyenne 8.3 s ; temps en épisode par match 32.9 min ; tirages par joueur et par épisode 2.15
+   par pas d'épisode avec porteur adverse : engagés disponibles 7.37, receveurs proches 2.71, suiveurs réalisés 2.76
+-- Q4 : pente des récupérations dans le tiers adverse (moteur - sans suiveurs, par équipe)
+   récupérations tiers adverse : 4.085 -> 5.095, écart +1.010 IC95 [+0.543 ; +1.477], écart-type de l'écart apparié 3.370 (n = 200)
+   récupérations : 88.27 -> 109.92, écart +21.64 (n = 200)
+   pente supposée linéaire : 1.157 récupération haute par équipe et par match pour 1,0 d'engagement
