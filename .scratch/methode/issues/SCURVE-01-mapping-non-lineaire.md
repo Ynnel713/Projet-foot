@@ -21,3 +21,4 @@
 ## Comments
 
 - 19/12/2026, Claude : remplacé par `L177` (SCURVE-01-DIAG) et les lots par famille `L178` à `L181` (audit de la feuille de route, lot 6, DEC-150) ; reste non activé, à ne pas activer.
+- 19/12/2026, Claude : `L177` clos sur la table de faisabilité, sans série ; `L178` à `L181` retirés (DEC-152) : la sigmoïde sur le percentile est inadéquate sous la garde du haut ; SCURVE-01 reste non activé, à ne pas activer.

@@ -2403,3 +2403,16 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critères d'arrêt** : sans objet (mesure) ; `L173` reprend la sonde comme témoin.
 - **Niveau** : règle déclarée au ticket ; décision sur le rôle au propriétaire, à `L142`.
 - **Statut** : appliquée (règle du ticket) ; aucune décision du propriétaire requise avant `L142`.
+
+### DEC-152 — `L177` : sigmoïde sur le percentile inadéquate ; L177 clos sur la table de faisabilité, sans série ; `L178` à `L181` retirés (validée par le propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L177 (SCURVE-01-DIAG, phase 1, mesure seule)
+- **Question** : jouer la série 65 contre 80 alors que la table de faisabilité exclut la cause « courbe plate » pour les 19 attributs et que les métriques des cibles manquent ?
+- **Contexte** : percentiles empiriques (6 290 joueurs de champ, 848 gardiens, `L177-percentiles.json`) : p(80) entre 0,86 et 0,98, p(95) ≥ 0,986 ; aucune sigmoïde sur le percentile ne passe la garde du haut (r = 0,95) au centre 0,5 ; au centre p(72,5), 15 attributs sur 19 aucune, les 4 autres (Aggression, Flair, Work Rate, Teamwork) seulement par une courbe qui ramène 1–65 vers environ 1–14 à 1–20 (T(65) de 14,3 à 20,2 ; joueur médian vers 2 à 16) ; avec une garde du bas à 0,95, toute transformation monotone plafonne à + 28 % sur 65 → 80 ; formes lues dans le code : aucune formule plus raide entre 80 et 95, sauf Decisions (`_ERROR_POINTS`), sans courbe admissible non plus dans l'espace de l'effet ; Anticipation − 0,183 s (cible 0,15 s atteinte) ; Pace + 0,31 m/s sur 30 m (cible 0,4 non atteinte, amplitude de la table linéaire).
+- **Décision** : `L177` clos sur la table, sans série ni sonde nouvelle ; 19 attributs classés « transformation inadéquate » ; `L178`, `L179`, `L180`, `L181` retirés (aucune famille avec un attribut « courbe plate ») ; aucune courbe locale ajoutée ; D-25 à D-28 rendues à la porte 1 (`L142`, point 6 : porteur nommé ou « carrier à nommer — cas restant ») ; un écart trop faible se corrige dans le branchement de l'attribut, par un ticket créé à la reprise (DEC-108) ; `SCURVE-01` reste non activé.
+- **Justification** : la plage 80 → 95 ne porte que 1 à 14 % des joueurs ; toute transformation sur le rang la comprime ; la seule manière de gagner sur 65 → 80 sans garde du bas est d'écraser la majorité des joueurs ; la série n'activerait aucun lot.
+- **Alternatives** : B, garde du bas et table refaite (au plus + 28 %, sans doute sous les cibles) ; C, série complète (environ 30 min de machine et plusieurs heures de sondes, aucune activation).
+- **Risques** : un lot utile retiré à tort (formule en seuil non vue) ; couvert par la lecture du point 2 avant la question ; un retrait se rouvre par une décision datée.
+- **Critères d'arrêt** : sans objet (clôture) ; à la reprise d'un attribut, son ticket de re-branchement porte sa cible et sa métrique.
+- **Niveau** : 3 (Fred) ; décision du propriétaire.
+- **Statut** : validée par le propriétaire le 19/12/2026 : « A : clore, retirer L178-L181 (Recommandé) »

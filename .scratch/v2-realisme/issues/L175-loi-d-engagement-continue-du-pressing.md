@@ -32,7 +32,7 @@
 
 **Retrait :** si `L142` tranche D-37 « dette acceptée » ou retient l'option (a), ce lot est retiré (ligne retirée du tableau, D-37 statuée) ; `L176`, qui l'attend, est alors retiré avec lui ; aucune ligne orpheline ne reste. Si `L173` est retiré (option (c), ou D-36 en dette acceptée), ce lot ne l'attend plus et porte le risque écrit aux gardes.
 
-**Blocked by :** `L142` ; `L173` en option (b) ; `L178`, `L179`, `L180`, `L181` (visibilité des attributs par famille, conditionnels, DEC-150 : la base du pressing se mesure sur la carte transformée, Teamwork, Work Rate et Anticipation compris ; un lot retiré n'est plus attendu). **Bloque :** `L176` ; porte 2 (`L54`) ; `L174` (style, phase 5).
+**Blocked by :** `L142` ; `L173` en option (b) ; (`L178` à `L181` retirés le 19/12/2026, DEC-152 : plus attendus). **Bloque :** `L176` ; porte 2 (`L54`) ; `L174` (style, phase 5).
 
 ## Estimation
 
@@ -43,3 +43,4 @@
 - 18/12/2026, Claude : créé par l'audit de la feuille de route, lot 5, chaîne Pressing (DEC-149).
 - 18/12/2026, Claude : réponses du propriétaire aux questions 1 à 4 de l'audit (PPDA, récupérations hautes, prérequis de `L176`, entrées du score) et aux réserves FOND A1 à A4 de l'expert (passage 1 de la clôture du lot 5), sur l'avis de Fred : « Joueurs qui pressent (Recommandé) », « Témoin L175, critère L176 (Recommandé) », « L175 attend L173 (Recommandé) », « Suiveurs seuls (Recommandé) ».
 - 19/12/2026, Claude (audit de la feuille de route, lot 6, DEC-150) : attend aussi `L178` à `L181` ; frontière avec `L178` : la courbe `_FOLLOWS` reste l'objet de ce lot, `L178` transforme Teamwork et Work Rate à l'entrée seulement (une seule couche).
+- 19/12/2026, Claude (DEC-152) : `L178` à `L181` retirés ; `L175` ne les attend plus ; la frontière avec `L178` est sans objet.
