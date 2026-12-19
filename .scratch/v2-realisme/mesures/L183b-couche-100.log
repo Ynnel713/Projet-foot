@@ -1,0 +1,45 @@
+﻿matchs : 100
+empreintes identiques à la référence (L183-sonde-100.json) : 100 / 100
+
+== ligne principale : disponible du bloc le plus rapide en retard (même sélection que L183) : 39259 lignes
+   replacement / se replacer : 45.7%
+   replacement / tenir sa place : 36.5%
+   repli / se replier : 6.0%
+   tenir sa place / tenir sa place : 4.8%
+   tenir sa place / se replacer : 3.0%
+   receveur visé / venir au ballon : 1.1%
+   marquage / marquer : 0.7%
+   appel / se démarquer : 0.5%
+   garde derrière le ballon / tenir sa place : 0.5%
+   garde derrière le ballon / se replacer : 0.4%
+   part qui suit une loi de place du bloc (garde derrière le ballon, replacement, repli, tenir sa place) :  97.1 % [ 96.9 ;  97.3]
+   situations : transition défensive 62.4%, défense placée 37.6%
+   (réf - X).u, joueur au-dessus de sa référence si > 0 : 0.07 / 2.50 / 6.30 m
+   (cible - réf).u (< 0 : cible au-dessus de la référence, côté porteur) : -1.65 / -0.28 / 0.62 m
+      dont erreur de Positioning err.u : -0.85 / -0.02 / 0.75 m ; reste, autre couche (cible - réf - err).u : -0.29 / -0.11 / 0.05 m
+   (cible - X).u, chemin restant vers sa cible (> 0 : il descend) : -0.26 / 1.06 / 4.86 m
+   part des lignes dont la cible, hors erreur, est plus d'1 m au-dessus de la référence :  14.2 % [ 13.7 ;  14.6]
+   [place] 38125 : (réf - X).u 0.05 / 2.44 / 6.19 m
+   [autre] 1134 : (réf - X).u 0.97 / 5.20 / 10.24 m
+
+== sélection témoin : tous les joueurs du bloc des mêmes échantillons : 253412 lignes
+   replacement / tenir sa place : 41.1%
+   replacement / se replacer : 34.8%
+   repli / se replier : 11.5%
+   tenir sa place / tenir sa place : 5.5%
+   tenir sa place / se replacer : 2.8%
+   appel / se démarquer : 1.8%
+   attaque de la surface / attaquer la surface : 0.6%
+   receveur visé / venir au ballon : 0.5%
+   garde derrière le ballon / se replacer : 0.5%
+   garde derrière le ballon / tenir sa place : 0.3%
+   part qui suit une loi de place du bloc (garde derrière le ballon, replacement, repli, tenir sa place) :  96.7 % [ 96.6 ;  96.8]
+   situations : transition défensive 62.4%, défense placée 37.6%
+   (réf - X).u, joueur au-dessus de sa référence si > 0 : -0.51 / 1.72 / 5.96 m
+   (cible - réf).u (< 0 : cible au-dessus de la référence, côté porteur) : -1.56 / -0.21 / 0.70 m
+      dont erreur de Positioning err.u : -0.79 / 0.00 / 0.79 m ; reste, autre couche (cible - réf - err).u : -0.27 / -0.11 / 0.07 m
+   (cible - X).u, chemin restant vers sa cible (> 0 : il descend) : -0.57 / 0.58 / 3.75 m
+   part des lignes dont la cible, hors erreur, est plus d'1 m au-dessus de la référence :  14.0 % [ 13.6 ;  14.4]
+   [place] 245100 : (réf - X).u -0.55 / 1.61 / 5.61 m
+   [autre] 8312 : (réf - X).u 3.39 / 9.42 / 15.84 m
+durée : 12.2 min

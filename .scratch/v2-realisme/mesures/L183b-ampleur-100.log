@@ -1,0 +1,55 @@
+﻿matchs : 100
+empreintes identiques à la référence (L183-sonde-100.json) : 100 / 100
+
+== ligne principale : sous-ensemble du L183 (moitié adverse, non couvert) : 39319 secondes
+   |δ| (m) : 9.58 / 15.70 / 21.22 ; montée 0.00 / 0.16 / 2.16 ; latéral 8.35 / 15.42 / 21.12
+   déplacement nul (une place déjà à portée) :   0.6 % [  0.5 ;   0.7]
+   latéral vers le ballon, parmi les déplacements latéraux :  71.9 % [ 71.3 ;  72.5]
+   plafond limitant (montée sans plafond > marge) :  79.6 % [ 78.9 ;  80.4]
+   bloqué (aucun candidat à portée même au plafond) :  59.5 % [ 58.4 ;  60.6]
+   budget b du candidat retenu <= 0 :   0.0 % [ -0.0 ;   0.0]
+   b (s) 0.58 / 0.70 / 0.83 ; r (m) 1.10 / 1.56 / 2.12 ; marge sous le plafond (m) 0.00 / 0.23 / 4.43 ; montée sans plafond (m) 5.12 / 8.55 / 12.46
+   dernière ligne après - attaquant le plus avancé (m, > 0 : ligne au-dessus de lui) : 1.88 / 3.54 / 4.68
+   côté opposé, isolement du plus libre (m) : avant 10.57 / 13.37 / 16.56 ; après 11.60 / 20.41 / 28.99 ; écart apparié -0.58 / 6.78 / 15.24
+   plus libre du côté opposé à plus de 15 m de toute place : avant  36.2 % [ 34.7 ;  37.7] ; après  64.0 % [ 63.3 ;  64.7] ; écart apparié  27.8 % [ 26.5 ;  29.1]
+
+== domaine entier de la loi (pressing actif, sans couvreur attribué) : 100602 secondes
+   |δ| (m) : 9.70 / 15.81 / 21.31 ; montée 0.00 / 0.18 / 2.49 ; latéral 8.34 / 15.44 / 21.17
+   déplacement nul (une place déjà à portée) :   0.6 % [  0.5 ;   0.7]
+   latéral vers le ballon, parmi les déplacements latéraux :  71.0 % [ 70.4 ;  71.5]
+   plafond limitant (montée sans plafond > marge) :  79.4 % [ 78.7 ;  80.2]
+   bloqué (aucun candidat à portée même au plafond) :  59.8 % [ 58.7 ;  60.9]
+   budget b du candidat retenu <= 0 :   0.0 % [  0.0 ;   0.0]
+   b (s) 0.58 / 0.70 / 0.83 ; r (m) 1.08 / 1.53 / 2.10 ; marge sous le plafond (m) 0.00 / 0.29 / 4.80 ; montée sans plafond (m) 5.14 / 8.79 / 12.82
+   dernière ligne après - attaquant le plus avancé (m, > 0 : ligne au-dessus de lui) : 1.84 / 3.51 / 4.67
+   côté opposé, isolement du plus libre (m) : avant 10.67 / 13.57 / 16.80 ; après 11.58 / 20.48 / 29.37 ; écart apparié -0.72 / 6.62 / 15.43
+   plus libre du côté opposé à plus de 15 m de toute place : avant  38.0 % [ 36.5 ;  39.5] ; après  63.8 % [ 63.2 ;  64.4] ; écart apparié  25.8 % [ 24.6 ;  27.0]
+
+== strate adverse / défense placée : 42634 secondes
+   |δ| (m) : 9.93 / 17.07 / 22.18 ; montée 0.00 / 0.04 / 0.21 ; latéral 9.75 / 16.99 / 22.13
+   déplacement nul (une place déjà à portée) :   0.8 % [  0.6 ;   0.9]
+   latéral vers le ballon, parmi les déplacements latéraux :  71.6 % [ 70.8 ;  72.4]
+   plafond limitant (montée sans plafond > marge) :  92.1 % [ 91.3 ;  92.9]
+   bloqué (aucun candidat à portée même au plafond) :  76.4 % [ 74.8 ;  77.9]
+   budget b du candidat retenu <= 0 :   0.0 % [  0.0 ;   0.0]
+   b (s) 0.56 / 0.68 / 0.81 ; r (m) 1.04 / 1.48 / 2.03 ; marge sous le plafond (m) 0.00 / 0.07 / 0.28 ; montée sans plafond (m) 5.36 / 9.20 / 13.58
+   dernière ligne après - attaquant le plus avancé (m, > 0 : ligne au-dessus de lui) : 3.09 / 4.09 / 4.99
+   côté opposé, isolement du plus libre (m) : avant 11.88 / 15.02 / 18.59 ; après 13.05 / 26.21 / 34.52 ; écart apparié 0.00 / 10.68 / 18.92
+   plus libre du côté opposé à plus de 15 m de toute place : avant  50.2 % [ 48.4 ;  52.0] ; après  70.7 % [ 69.9 ;  71.6] ; écart apparié  20.6 % [ 19.1 ;  22.1]
+
+== strate adverse / transition défensive : 57968 secondes
+   |δ| (m) : 9.57 / 15.01 / 20.59 ; montée 0.05 / 0.89 / 4.56 ; latéral 7.53 / 14.34 / 20.36
+   déplacement nul (une place déjà à portée) :   0.5 % [  0.4 ;   0.6]
+   latéral vers le ballon, parmi les déplacements latéraux :  70.5 % [ 69.9 ;  71.1]
+   plafond limitant (montée sans plafond > marge) :  70.1 % [ 69.4 ;  70.9]
+   bloqué (aucun candidat à portée même au plafond) :  47.6 % [ 46.8 ;  48.5]
+   budget b du candidat retenu <= 0 :   0.0 % [  0.0 ;   0.0]
+   b (s) 0.59 / 0.71 / 0.84 ; r (m) 1.12 / 1.58 / 2.15 ; marge sous le plafond (m) 0.16 / 2.61 / 7.94 ; montée sans plafond (m) 4.99 / 8.50 / 12.28
+   dernière ligne après - attaquant le plus avancé (m, > 0 : ligne au-dessus de lui) : 0.72 / 3.10 / 4.35
+   côté opposé, isolement du plus libre (m) : avant 10.08 / 12.61 / 15.55 ; après 10.90 / 17.83 / 25.37 ; écart apparié -1.20 / 4.76 / 12.57
+   plus libre du côté opposé à plus de 15 m de toute place : avant  29.0 % [ 27.7 ;  30.4] ; après  58.7 % [ 58.1 ;  59.3] ; écart apparié  29.6 % [ 28.4 ;  30.9]
+
+== strate propre / défense placée : 0 secondes
+
+== strate propre / transition défensive : 0 secondes
+durée : 12.2 min
