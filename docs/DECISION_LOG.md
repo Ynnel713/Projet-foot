@@ -2533,3 +2533,13 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives** : `L175` recentré sur la qualité de l'engagement (peu d'effet, garde de couverture menacée) ; `L175` recentré sur le temps (changement d'objet, avant le correctif du bloc) ; dette acceptée jusqu'après `L82` (fausse la fatigue et les distances avant la calibration) ; volet temps rattaché au lot de D-36 (deux mécanismes)
 - **Niveau** : 3 (Fred), décision du propriétaire
 - **Statut** : validée par le propriétaire le 19/12/2026 : « A. Retirer L175 (Recommandé) »
+
+### DEC-163 — Chaîne pressing après `L175` : lots porteurs de D-36 (`L183`) et de D-37 / D-35 (`L184`) (décision du propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : suivi de v2-realisme/L175 ; v2-realisme/L183, L184, L174, porte 2 (`L54`)
+- **Question** : après `L182` (DEC-161) et le retrait de `L175` (DEC-162), quand et comment créer les lots porteurs de D-36 et de D-37 / D-35 ?
+- **Décision** : `L183` (« Bloc trop loin derrière le pressing d'équipe », porteur de D-36) créé maintenant, en tête de la phase 2, avant les autres lots de la phase (dérogation à la règle 2 du `L136`, valable pour ce seul lot, règle 3) ; il commence par un diagnostic, mesure seule, qui décompose le retard d'environ 1,5 s en profondeur et en largeur, hypothèse écrite avant la série ; aucun code avant ce résultat ; correctif tiré du résultat, jamais de distance fixe. `L184` (« Cycle de vie du pressing d'équipe », porteur du volet temps de D-37 et de D-35) créé ensuite, après le correctif de D-36, avant la porte 2, commençant par un diagnostic. `L174` reste en phase 5 ; `L175` et `L176` restent retirés. Création à la reprise sur décision du propriétaire (DEC-108 point 1 : le ticket du correctif de chaque lot ne se crée qu'avec le résultat de son diagnostic)
+- **Justification** : décision du propriétaire ; D-36 et D-37 / D-35 ont désormais chacune un porteur nommé dans `docs/DETTES.md`
+- **Alternatives** : —
+- **Niveau** : décision du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Prochaine étape pressing : créer à la reprise le lot de phase 2 porteur de D-36, avant les autres lots de phase 2, commençant par un diagnostic mesure seule — décomposer le retard de 1,5 s en profondeur et largeur, hypothèse écrite avant la série ; aucun code avant ce résultat, correctif tiré du résultat, jamais de distance fixe. Créer ensuite le lot porteur de D-37/D-35 (cycle de vie du pressing), après le correctif D-36, avant la porte 2, commençant par diagnostic. Vérifier que D-36 et D-37/D-35 ont un porteur nommé dans DETTES.md. L174 reste en phase 5 ; L175 et L176 retirés. »

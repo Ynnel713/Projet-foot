@@ -27,3 +27,4 @@
 - 18/12/2026, Claude : créé par l'audit de la feuille de route, lot 2 (DEC-140).
 - 18/12/2026, Claude : re-cadré par l'audit, lot 5 (DEC-149) : ancien titre « Style Pressing visible sur une grandeur non saturée » ; le choix entre fréquence des déclenchements, hauteur, rayon ou orientation sur l'homme, durée de l'épisode devient un modificateur de la loi `L175` sur déclenchement, hauteur et rayon (`L171` : le levier de volonté est 19 fois trop faible) ; la durée de l'épisode passe à `L176` (sortie par condition) ; prérequis `L175`, `L173`, `L176` ajoutés.
 - 19/12/2026, Claude (porte 1, DEC-154) : D-37 tranchée par la question pressing en (b) : `L174` reste au bout de la chaîne (phase 5), après la porte 2.
+- 19/12/2026, Claude (DEC-163) : reste en phase 5 ; module, sur le déclenchement, la loi de base que fixera `L184` (cycle de vie du pressing d'équipe), sans seconde couche ; `L175` et `L176` restent retirés.
