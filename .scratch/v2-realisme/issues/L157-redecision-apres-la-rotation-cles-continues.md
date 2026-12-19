@@ -28,3 +28,4 @@ Diagnostic 1 h 30 ; conception (Fred, propriétaire) 45 min ; code et tests 1 h 
 
 ## Comments
 - 15/12/2026, création (session du `L156`) sur décisions du propriétaire : « B » (DEC-056) et « Oui j'accepte » (DEC-057).
+- 19/12/2026, Claude (porte 1, DEC-154) : porteur de D-26 (Vision classée dans le mauvais sens par ATT-01) ; l'écart d'ATT-01 devient une ligne de `L157a`, à vérifier à son lancement.

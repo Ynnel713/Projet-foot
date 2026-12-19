@@ -33,3 +33,4 @@
 ## Comments
 
 - 18/12/2026, Claude : créé par l'audit de la feuille de route, lot 5, chaîne Pressing (DEC-149).
+- 19/12/2026, Claude (porte 1, DEC-154) : option (b) retenue, D-36 option B : conditions remplies côté porte (`L173` et `L175` activés) ; démarre après leur livraison ; reste retiré si l'un des deux est retiré.

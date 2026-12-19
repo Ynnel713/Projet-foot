@@ -115,6 +115,27 @@ def test_gate_0_contract_matches_portes_md() -> None:
         [ligne.nom for ligne in porte.PORTES["A"] if ligne.nom[:2] in ("1.", "5.", "6.")]
 
 
+def test_gate_1_contract_matches_portes_md() -> None:
+    """Porte 1 (ticket v2-realisme/L142, DEC-153) : 27 tests ; lignes 1 à 15 contre la référence par défaut, sauf la
+    ligne 14 contre le L53b ; lignes 16 et 17 (sonde de la ligne) en hausse ; dettes n° 4 et n° 17 en information."""
+    lignes = porte.PORTES["1"]
+    tested = [ligne for ligne in lignes if not ligne.info]
+    assert len(tested) == 27
+    assert next(ligne for ligne in tested if ligne.nom.startswith("14.")).ref == "banc-l53b"
+    assert any(ligne.info and ligne.nom.startswith("14 ") and ligne.ref == "banc-ref" for ligne in lignes)
+    assert all(ligne.ref.endswith("-ref") for ligne in tested if not ligne.nom.startswith("14."))
+    assert next(ligne for ligne in tested if ligne.nom.startswith("12.")).absolu == 0.05
+    for numero in ("16.", "17."):
+        ligne = next(ligne for ligne in tested if ligne.nom.startswith(numero))
+        assert (ligne.ref, ligne.sens, ligne.bande) == ("ligne-ref", porte.HAUSSE, 0.05)
+    assert {ligne.ref for ligne in lignes if ligne.info and "n° 4" in ligne.nom} == {"banc-l117"}
+    assert {ligne.ref for ligne in lignes if ligne.info and "n° 17" in ligne.nom} == {"banc-l133"}
+    flips = next(ligne for ligne in tested if ligne.nom.startswith("16.")).extract
+    jumps = next(ligne for ligne in tested if ligne.nom.startswith("17.")).extract
+    match = {"retournements": 30, "temps dernière ligne (s)": 600.0, "pas": 6000, "sauts": {"a": 5, "b": 15}}
+    assert flips(match) == pytest.approx(3.0) and jumps(match) == pytest.approx(2.0)
+
+
 def test_main_runs_on_files_and_reports_missing_records(tmp_path, capsys) -> None:
     lignes = (Ligne("a", "banc-ref", "banc-cand", "k", DEUX),)
     porte.PORTES["test"] = lignes

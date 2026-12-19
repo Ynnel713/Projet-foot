@@ -24,3 +24,4 @@
 
 - 17/12/2026, Claude : créé à partir de l'inventaire du `L163` (DEC-076).
 - 17/12/2026, Claude : à examiner ici (A3 de l'expert au `L163`) : `time_to_reach_s` compte nulle la part de vitesse qui s'éloigne du point et ignore la vitesse latérale, donc le freinage et le demi-tour (Agility, `decel_max_mps2`, déjà lu par `movement.step`) ; optimiste pour un joueur lancé dans le mauvais sens.
+- 19/12/2026, Claude (porte 1, DEC-154) : porteur des dettes n° 18 étendue (ballons libres disputés − 5,9 % après le `L163`) et n° 22 / D-41 (course rapide DC + 8,3 %) : ses critères déclarent, avant sa série, ballons libres disputés et course au-dessus de 19,8 km/h des DC et des MDC contre le candidat de la porte 1 (`L142-cand-banc-100.json`).

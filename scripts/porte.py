@@ -13,6 +13,8 @@ Usage (racine du dépôt) :
   .venv\Scripts\python.exe -m scripts.porte A banc-ref=REF.json banc-cand=CAND.json trace-ref=... trace-cand=...
       suivi-ref=... suivi-cand=... bloc-ref=... bloc-cand=... banc-l117=...
   porte 0 (ticket v2-realisme/L141) : mêmes rôles, plus banc-l140b=... banc-l140c=...
+  porte 1 (ticket v2-realisme/L142) : banc, trace, suivi, bloc (réf. et cand.), ligne-ref=... ligne-cand=...
+      banc-l53b=... banc-l117=... banc-l133=...
 """
 
 from __future__ import annotations
@@ -131,7 +133,57 @@ def _porte_0() -> tuple[Ligne, ...]:
 
 
 PORTE_0 = _porte_0()
-PORTES = {"A": PORTE_A, "0": PORTE_0}
+
+
+# Porte 1, structure d'équipe (ticket v2-realisme/L142, contrat validé par le propriétaire le 19/12/2026, DEC-153) :
+# lignes 1 à 15 de la porte A contre la référence par défaut (`df572f6`, dettes de la phase 0 déjà comprises), sans
+# l'exception MC et MDC du L117 ; ligne 14 contre la base d'après le `L53b` (hausse acceptée comme dette, rattachée à
+# D-08), écart contre la référence par défaut en information ; lignes 16 et 17 lues par `sonde_hauteur_ligne` (relevé
+# par match : retournements sur le temps des joueurs de la dernière ligne ; sauts de plus de 0,5 m sur les minutes
+# d'équipe sans ballon de la sonde, pas de 0,1 s) ; informations : dette n° 4 (MC, MDC contre le L117) et n° 17 (six
+# postes contre le `L133`)
+def _flips(m: dict) -> float | None:
+    seconds = m["temps dernière ligne (s)"]
+    return 60.0 * m["retournements"] / seconds if seconds else None
+
+
+def _line_jumps(m: dict) -> float | None:
+    minutes = m["pas"] * 0.1 / 60.0
+    return sum(m["sauts"].values()) / minutes if minutes else None
+
+
+def _porte_1() -> tuple[Ligne, ...]:
+    lignes = []
+    for ligne in PORTE_A:
+        if ligne.info:
+            continue
+        if ligne.nom.startswith("5."):
+            lignes.append(replace(ligne, nom="5. Joueurs figés par match"))
+        elif ligne.nom.startswith("14."):
+            lignes.append(replace(ligne, nom=ligne.nom + " (référence : L53b)", ref="banc-l53b"))
+            lignes.append(replace(ligne, nom="14 (info, dette du L53b). Hors-jeu par match, contre la référence par "
+                                             "défaut", info=True))
+        elif ligne.nom.startswith("15."):
+            poste = ligne.nom.split(", ")[1].split(" ")[0]
+            lignes.append(replace(ligne, nom=f"15. Course au-dessus de 19,8 km/h, {poste} (m par joueur)",
+                                  ref="banc-ref"))
+        else:
+            lignes.append(ligne)
+    lignes.append(Ligne("16. Retournements en profondeur de la dernière ligne, par joueur et par minute",
+                        "ligne-ref", "ligne-cand", _flips, HAUSSE))
+    lignes.append(Ligne("17. Sauts de la ligne sans ballon (plus de 0,5 m en un pas), par minute d'équipe sans ballon",
+                        "ligne-ref", "ligne-cand", _line_jumps, HAUSSE))
+    for poste in L117_EXCEPTION:
+        lignes.append(Ligne(f"15 (info, dette n° 4). Course au-dessus de 19,8 km/h, {poste}, contre le L117",
+                            "banc-l117", "banc-cand", CHARGE + poste, DEUX, info=True))
+    for poste in L140C_DEBT:
+        lignes.append(Ligne(f"15 (info, dette n° 17). Course au-dessus de 19,8 km/h, {poste}, contre le L133",
+                            "banc-l133", "banc-cand", CHARGE + poste, DEUX, info=True))
+    return tuple(lignes)
+
+
+PORTE_1 = _porte_1()
+PORTES = {"A": PORTE_A, "0": PORTE_0, "1": PORTE_1}
 
 
 def _load(path: str) -> dict:

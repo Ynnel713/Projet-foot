@@ -1,0 +1,12 @@
+12. Buts sur second ballon par match (seuil absolu 0,05)
+  graines 100 à 199 : référence 0.1 ; candidat 0.04 ; écart -0.06 ± 0.073 (-60.0%) ; p = 0.106 ; n = 100 ; non confirmé
+  contexte, graines 0 à 199 : écart +0.005 [-67.9% ; +83.3%] (+7.7%) ; p = 0.842 ; n = 200
+13. Ballons libres disputés par match
+  graines 100 à 199 : référence 504.1 ; candidat 475.8 ; écart -28.33 ± 6.1 (-5.6%) ; p = 1.19e-19 ; n = 100 ; ROUGE confirmé
+  contexte, graines 0 à 199 : écart -30.04 [-6.8% ; -5.1%] (-5.9%) ; p = 6.42e-46 ; n = 200
+15. Course au-dessus de 19,8 km/h, DC (m par joueur)
+  graines 100 à 199 : référence 384.4 ; candidat 420.2 ; écart +35.79 ± 11 (+9.3%) ; p = 1.7e-10 ; n = 100 ; ROUGE confirmé
+  contexte, graines 0 à 199 : écart +31.85 [+6.3% ; +10.2%] (+8.3%) ; p = 2.17e-16 ; n = 200
+15. Course au-dessus de 19,8 km/h, MDC (m par joueur)
+  graines 100 à 199 : référence 722.3 ; candidat 768.4 ; écart +46.04 ± 26 (+6.4%) ; p = 0.000646 ; n = 78 ; ROUGE confirmé
+  contexte, graines 0 à 199 : écart +50.52 [+4.1% ; +9.7%] (+6.9%) ; p = 1.11e-06 ; n = 156
