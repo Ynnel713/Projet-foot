@@ -2625,3 +2625,18 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives** : (b) tout le déclenchement au style `L174` en phase 5 (loi de base dans le style ; phases 3 et 4 mesurées sur une défense en pressing 75 % du temps) ; (c) diagnostic séparé sur le signal (doublon avec « ballon couvert »).
 - **Niveau** : 3 (Fred) : retour au propriétaire exigé par la règle « négatif », périmètre d'un lot non créé, frontière avec `L174` (DEC-169, DEC-131). Confiance de Fred : moyenne (lien ballon couvert / déclencheur tiré de la connaissance générale du jeu, non mesuré).
 - **Statut** : validée par le propriétaire le 19/12/2026 : « A. Ballon couvert (Recommandé) ».
+
+### DEC-171 — `L185` (« Ballon couvert ») : création du lot et définitions de son diagnostic (Fred, niveau 1)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L185 ; suite : porte 2 (`L54`), `L174`
+- **Question** : quelle définition opérationnelle du « ballon couvert » le diagnostic mesure-t-il, sans seuil ni constante nouvelle, pour tester en une seule lecture D-36 (hauteur de ligne) et le volet temps de D-37 (déclenchement) ?
+- **Décision** :
+  - lot créé à la reprise, sur demande du propriétaire du 19/12/2026 (« créer le lot « ballon couvert » (phase 2, avant la porte 2, L54 l'attend) : étape 1 diagnostic mesure seule, aucun code avant le résultat ») ;
+  - ballon **couvert** = le défenseur le plus rapide arrive à portée de tacle (`TACKLE_RADIUS_M`, `match.py:112`) avant la fin du temps de décision restant du porteur (`ball.next_decision_s`, `match.py:1720`), délai de réaction compris, **et** le porteur n'est pas tourné vers le but adverse (`facing_to_goal_deg` > 90°, `reception.py:43`) ; découvert sinon ; sensibilités : porteur pressé du bloc (`free` = 0), version « ou », sans délai de réaction ; option « lignes de passe dans le dos » rejetée (couche de plus) ;
+  - H1 (D-36) : au plafond (domaine M1 du `L183b`), ballon couvert la majorité du temps ; H2 (D-37, « receveur en difficulté ») : la majorité du temps actif ouvert par les deux déclencheurs sur porteur (attribution au dernier lancement) suit une réception découverte ; trois issues contre 50 % chacune, intervalle par grappes, 100 matchs, graines 0 à 99, PC ; issues croisées écrites au ticket ; puissance : SE ≈ 0,3 point, effet minimal détectable ≈ 0,8 point (H2) et ≈ 1,1 point (H1) ;
+  - espace dans le dos défini par la sonde (distance entre le joueur de champ le plus bas et son gardien), aucune clé du banc n'existant ;
+  - point de niveau 3 en attente, sans effet sur l'étape 1 : sens de la garde PPDA à l'étape 2 (Fred recommande les deux sens, en bande DEC-155), soumis au propriétaire au contrat de l'étape 2.
+- **Justification** : « et » plutôt que « ou » : un porteur face au jeu atteint à temps peut encore jouer dans le dos, un porteur dos au jeu mais libre a le temps de se retourner ; avec « ou », H1 serait jouée d'avance. La lecture du temps de décision calculé et de l'arrivée à portée de tacle corrige les deux limites du `L184b` (A2 de l'expert).
+- **Alternatives** : porteur pressé du bloc seul (distance sans orientation ni temps) ; lignes de passe dans le dos (modèle absent du moteur).
+- **Niveau** : 1 (Fred) : conception d'une mesure, sans effet sur le moteur et sans constante nouvelle.
+- **Statut** : autorisée (niveau 1) ; création du lot demandée par le propriétaire le 19/12/2026.
