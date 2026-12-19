@@ -2390,3 +2390,16 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Niveau** : propriétaire (décision d'audit du 19/12/2026).
 - **Statut** : validée par le propriétaire le 19/12/2026 : « Décision d'audit : les écarts de notes doivent être visibles sur le terrain, en priorité dans la plage 60–85 où vit la majorité des joueurs. Moyen retenu : sigmoïde sur le percentile par attribut (pas sur la note brute), appliquée une seule fois à l'entrée, courbes locales retirées. » ; « Créer le diagnostic SCURVE-01-DIAG (3 h, mesure seule, avant L175) » ; « Créer 4 lots conditionnels par famille » ; « SCURVE-01 (mapping global) reste non activé ; ne pas l'activer. »
 - **Source de la citation** : prompt d'audit du 19/12/2026, lot 6 (texte exact fourni à l'expert).
+
+### DEC-151 — `L172` : sonde de rôle « couvreur du presseur » ; D-36 confirmée par la règle déclarée, `L173` activable à `L142`
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L172 (phase 1, mesure seule)
+- **Question** : dans la moitié adverse, qui couvre le presseur, par rôle, avec quels attributs, et à quelle fréquence ?
+- **Contexte** : 100 matchs, PC, graines 0 à 99, sonde neutre (empreintes identiques au `L171`, 100 sur 100) ; moitié adverse : couverture 39,8 %, couvreur attitré dans 0,3 % [0,2 ; 0,3] des échantillons couverts ; pendant le pressing d'équipe, suiveurs 61,7 % [60,9 ; 62,6] des couvreurs (atteignable 34,7 %, hors d'atteinte 27,0 %), bloc 14,4 % [13,9 ; 14,9], presseur désigné 17,9 %, indiscipliné 5,7 % ; sans pressing, bloc 62,1 % ; témoin moitié propre : couverture 74,1 %, attitré présent dans 83,4 % des échantillons couverts.
+- **Décision** : application de la règle de décision déclarée avant la série (DEC-108 point 3) : part attitré sous 10 %, suiveurs majoritaires devant le bloc, non ambigu (écart + 47,3 points, intervalles disjoints) : D-36 confirmée ; `L173` devient activable à `L142`, qui tranche Q1 (A partout, B pendant le pressing d'équipe, ou dette acceptée). Aucun code moteur, aucun ticket créé.
+- **Justification** : la règle était écrite et chiffrée avant la série ; le résultat est loin des seuils.
+- **Alternatives** : aucune (règle binding) ; l'hypothèse écrite n'est que partiellement confirmée (les suiveurs qui couvrent sont plus souvent atteignables que hors d'atteinte), ce qui ne change pas la branche de la règle.
+- **Risques** : la catégorie « presseur désigné » (18 %) n'était pas prévue au ticket ; elle n'entre pas dans la règle, et elle est signalée à `L142` avec D-38.
+- **Critères d'arrêt** : sans objet (mesure) ; `L173` reprend la sonde comme témoin.
+- **Niveau** : règle déclarée au ticket ; décision sur le rôle au propriétaire, à `L142`.
+- **Statut** : appliquée (règle du ticket) ; aucune décision du propriétaire requise avant `L142`.
