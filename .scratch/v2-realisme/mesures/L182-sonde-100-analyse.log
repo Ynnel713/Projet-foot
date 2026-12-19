@@ -1,0 +1,56 @@
+matchs : 100
+empreintes identiques à la référence (L173-sonde2-avant-100.json) : 100 / 100
+moitié adverse, pressing : pressés 66697, couverts 41.0%, non couverts 39319
+échéance T (porteur en P) : quartiles 1.17 / 1.26 / 1.39 s
+
+== définition effective : part des échantillons non couverts avec au moins un disponible à temps
+   principale                     1.1 % [  1.0 ;   1.3]   (négatif)
+   sans délai de réaction        15.9 % [ 15.4 ;  16.3]   (négatif)
+   ellipse                       25.8 % [ 25.0 ;  26.6]   (ambigu)
+   vol de la passe                0.2 % [  0.2 ;   0.3]   (négatif)
+   1.0 s                          4.3 % [  4.1 ;   4.5]   (négatif)
+   1.5 s                         28.7 % [ 28.1 ;  29.3]   (ambigu)
+   2.0 s                         66.0 % [ 65.2 ;  66.8]   (positif)
+   aucun disponible (à tout temps)   0.0 % [  0.0 ;   0.0]
+   catégorie du disponible à temps le plus rapide, ligne principale (440 échantillons) :
+      suiveur, receveur hors d'atteinte     80.5%
+      bloc                                  13.4%
+      indiscipliné                           4.8%
+      attitré                                1.4%
+
+== définition stricte : part des échantillons non couverts avec au moins un disponible à temps
+   principale                     0.2 % [  0.2 ;   0.3]   (négatif)
+   sans délai de réaction         5.6 % [  5.4 ;   5.9]   (négatif)
+   ellipse                        9.5 % [  9.1 ;   9.8]   (négatif)
+   vol de la passe                0.2 % [  0.1 ;   0.2]   (négatif)
+   1.0 s                          1.2 % [  1.1 ;   1.3]   (négatif)
+   1.5 s                         12.2 % [ 11.8 ;  12.6]   (négatif)
+   2.0 s                         38.3 % [ 37.6 ;  39.0]   (ambigu)
+   aucun disponible (à tout temps)   0.0 % [  0.0 ;   0.0]
+   catégorie du disponible à temps le plus rapide, ligne principale (86 échantillons) :
+      bloc                                  68.6%
+      indiscipliné                          24.4%
+      attitré                                7.0%
+
+== rôles exclus des disponibles : échantillons où eux seuls seraient à temps (ligne principale, effective)
+   presseur désigné               0.2 % [  0.1 ;   0.2]
+   zone de surface                0.0 % [  0.0 ;   0.0]
+
+== défenseurs des échantillons non couverts : catégorie, nombre par échantillon, part qui marque un receveur proche, part à temps (ligne principale)
+   bloc                                  6.45     0.0%     0.0%
+   suiveur, receveur hors d'atteinte     1.25   100.0%     0.7%
+   suiveur, receveur atteignable         0.89   100.0%     0.6%
+   attitré                               0.23     0.0%     0.1%
+   presseur désigné                      0.11     0.0%     1.6%
+   indiscipliné                          0.06     0.0%     0.9%
+   marquage                              0.01     0.0%     0.0%
+
+== retards (quartiles, s ; ajout de la réserve A2 de l'expert, lecture seule du même JSON)
+   disponible du bloc le plus rapide, temps vers P + délai de réaction : 2.40 / 2.81 / 3.25
+   même joueur, retard sur l'échéance T : 1.12 / 1.53 / 1.97 ; sans délai de réaction (bloc le plus rapide sans délai) : 0.57 / 0.97 / 1.40
+   délai de réaction de tous les défenseurs relevés : 0.48 / 0.53 / 0.67
+   suiveurs d'un receveur hors d'atteinte, retard sur T (temps vers P + délai - T) : 0.99 / 1.50 / 2.08
+
+== règle de décision (ticket L182, section « Lancement ») : définition effective, ligne principale
+part :   1.1 % [  1.0 ;   1.3] ; verdict : négatif : effectif saturé (D-36 dette acceptée, avec D-34 et D-38)
+verdict sensible à la définition : effective, 1.5 s; effective, 2.0 s; effective, ellipse; stricte, 2.0 s
