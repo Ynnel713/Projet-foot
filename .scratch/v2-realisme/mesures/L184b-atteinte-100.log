@@ -1,0 +1,70 @@
+autotest (D5 du L184, marge A) :
+   [0.0, 4.0, 7.0] : Init 10.0 s, Rel 2.0 s -> OK
+   [0.0, 6.0] : Init 10.0 s, Rel 0.0 s -> OK
+   [0.0, 1.0, 2.0, 3.0] : Init 5.0 s, Rel 3.0 s -> OK
+   marge, receveur seul à 30 m : +3.48 s -> OK (non atteignable)
+   marge, attaquant à 3 m      : -0.16 s -> OK (atteignable)
+matchs : 100
+== 0. validité de l'instrument
+   empreintes identiques à la référence (L183b-couche-100.json) : 100 / 100
+   lancements classés : 100.00 % (seuil ≥ 99,5 %)
+   fenêtre reconstruite = trigger_until : 99.999 % des pas (seuil ≥ 99,9 %) ; désaccords sur l'état actif au lancement : 0
+   écart max M + Rel + Init - T_act : 0 pas (seuil ≤ 1)
+   mi-temps : objet DefensiveRoles neuf détecté, état de la sonde remis à zéro (aucune relance à travers)
+
+== 1. excès (issue 4, DEC-168 : P ≤ 17 % = pas d'excès)
+   P = T_act / D :  75.6 % [ 75.2 ;  76.0]
+   par équipe et par match : T_act 27.5 min ; D 36.4 min ; fenêtre ouverte (tout état) 32.8 min ; T_act par minute de match 0.271
+   états pendant la fenêtre ouverte : S1 ballon mort 2.3 % ; S2 porteur adverse 56.4 % ; S3 passe adverse en vol 27.3 % ; S4 ballon à l'équipe 9.5 % ; S5 ballon libre 4.5 %
+   S1 avec porteur désigné : 0.00 min par équipe et par match
+
+== 2. partition du temps actif (issue = part ≥ 50 %)
+   temps mort (durée fixe)        7.0 % [  6.9 ;   7.2]  (1.93 min par équipe)
+   relances                      17.2 % [ 17.0 ;  17.3]  (4.72 min par équipe)
+   lancements initiaux           75.8 % [ 75.6 ;  76.0]  (20.85 min par équipe)
+   temps mort par extinction : E1 ballon mort 0.0 % ; E2 ballon à l'équipe 0.0 % ; E3 terrain repris 7.0 % ; E4 fin de transition 0.0 %
+   option A (information, majorant) : prolongation  39.5 % [ 39.1 ;  40.0]
+   lecture littérale de l'issue 3 : T_act dans des épisodes sans relance  45.5 % [ 45.1 ;  45.9]
+
+== 3. par déclencheur
+   contre-pressing         105.4 lancements par équipe et par match ; relances   8.0 % ; part de T_act  27.5 % (Init 26.8, Rel 0.7, M 0.0)
+   contrôle raté            39.2 lancements par équipe et par match ; relances  43.8 % ; part de T_act   2.8 % (Init 2.3, Rel 0.5, M 0.0)
+   passe en retrait        199.0 lancements par équipe et par match ; relances  61.8 % ; part de T_act  40.8 % (Init 27.2, Rel 6.6, M 7.0)
+   réception en reculant   164.8 lancements par équipe et par match ; relances  74.6 % ; part de T_act  28.9 % (Init 19.5, Rel 9.4, M 0.0)
+   total : 508.3 lancements par équipe et par match ; relances 53.4 % ; retrait + recul (information) 15.5
+   épisodes : 236.9 par équipe et par match ; durée médiane 6.8 s, 9e décile 14.3 s, moyenne 8.3 s ; sans relance 45.4 %
+   PPDA (information) : 5.87
+
+== témoins (jamais une cible)
+   buts par match 5.78 ; tirs par match 35.5
+
+
+######## L184b, étape 2a ########
+== 0. validité (suite)
+   lancements mesurés : 363.8 par équipe et par match ; garde observée définie 99.934 % (seuil ≥ 99 %) ; non définis : garde non définie (fin de match) 23, garde non définie (mi-temps) 25
+   temps actif tenu par ces lancements (dernier lancement) : 76.0 % de T_act (information ; le L184 attribuait le temps initial à la classe du premier lancement et les relances à celle de la relance)
+
+== A. atteinte (hypothèse : part non atteignable ≥ 50 % du temps actif ; intervalle par grappes)
+   part non atteignable, temps actif (avec délai de réaction) :  31.7 % [ 31.2 ;  32.3]
+   sensibilité sans délai de réaction                         :  15.0 % [ 14.6 ;  15.3]
+   en nombre de lancements (information)                      :  42.2 % [ 41.7 ;  42.8]
+   passe en retrait       temps actif non atteignable  33.5 % [ 32.8 ;  34.1] ; sans réaction  16.5 % [ 16.1 ;  16.8]
+   réception en reculant  temps actif non atteignable  29.7 % [ 29.1 ;  30.4] ; sans réaction  13.2 % [ 12.8 ;  13.7]
+   ISSUE (règle écrite avant la série) : négatif
+   garde observée : médiane 1.70 s, moyenne 2.06 s ; arrivée du plus rapide (réaction comprise) : médiane 1.59 s ; marge : médiane -0.20 s, 1er décile -2.25 s, 9e décile 1.44 s
+
+== B. orientation (réception en reculant : part des receveurs qui ne sont pas dos au jeu)
+   passe en retrait       pas dos au jeu : lancements  98.5 % [ 98.4 ;  98.6] ; temps actif  98.2 % [ 98.0 ;  98.4]
+   réception en reculant  pas dos au jeu : lancements  85.8 % [ 85.4 ;  86.3] ; temps actif  86.0 % [ 85.5 ;  86.5]
+
+== C. information
+   passes en retrait de 3 m ou plus de l'adversaire : 199.0 par équipe et par match ; part qui déclenche 100.0 % (par construction : même détection que le moteur)
+   tiers haut    (vu de l'équipe qui presse) :  12.2 % des lancements,  13.7 % du temps actif ; non atteignables  38.4 %
+   tiers médian  (vu de l'équipe qui presse) :  75.1 % des lancements,  74.4 % du temps actif ; non atteignables  43.4 %
+   tiers bas     (vu de l'équipe qui presse) :  12.7 % des lancements,  11.9 % du temps actif ; non atteignables  38.8 %
+   récupération pendant la fenêtre, lancements atteignables     :  15.9 % (210.0 par équipe et par match)
+   récupération pendant la fenêtre, lancements non atteignables :  13.8 % (153.6 par équipe et par match)
+   pression au lancement (rayon 5 m) : moyenne 0.193 ; part sous pression > 0 49.3 %
+   temps de décision restant au lancement (ball.next_decision_s - instant) : médiane 0.77 s, moyenne 0.97 s ; corrélation garde / décision 0.53
+   temps de décision calculé à l'avance : oui, à la réception (v2engine/match.py:1720, possession.reception_delay_s, v2engine/possession.py:494 ; orientation, type de réception, pression)
+durée de la série d'origine : 12.1 min (journal régénéré le 19/12/2026 par --analyse sur le même JSON, après correction de deux libellés, réserve A1 et remarque A3 de l'expert ; chiffres inchangés)

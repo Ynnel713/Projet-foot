@@ -2610,3 +2610,18 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - seuils : « Avis de Fred (Recommandé) » ;
   - Anticipation au déclenchement : « Oui, Anticipation (Recommandé) » ;
   - temps mort : « Après 2b, porte 2 (Recommandé) ».
+
+### DEC-170 — `L184b` : issue « négatif » ; clos en mesure seule ; volet temps de D-37 porté par le diagnostic « ballon couvert » (Fred, niveau 3)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L184b ; suite : lot de hauteur de ligne « ballon couvert » (à créer, porteur de D-36), porte 2 (`L54`), `L174`
+- **Question** : après 31,7 % [31,2 ; 32,3] de temps actif hors d'atteinte (règle « négatif »), quelle suite pour le volet temps de D-37, et où passe la frontière avec `L174` ?
+- **Décision** :
+  - `L184b` clos en mesure seule ; déclencheurs inchangés (`defense.py:557-559`) ; 2b non créée ;
+  - D-37 reformulée : l'excès ne vient pas de l'atteinte ; hypothèse de cause, testée par le lot porteur : il viendrait d'un déclencheur sur l'événement (le ballon recule) et non sur la difficulté du receveur (85,8 % des réceptions en reculant face au jeu, 98,5 % des passes en retrait, toutes les passes en retrait de 3 m déclenchent, 50,7 % des receveurs sans adversaire à moins de 5 m) ;
+  - porteur : le lot « ballon couvert », déjà attendu par la porte 2 ; son diagnostic écrit avant la série l'hypothèse « la majorité du temps actif ouvert par les deux déclencheurs suit des réceptions où le ballon est découvert », règle à trois issues contre 50 % (intervalle par grappes, 100 matchs, graines 0 à 99, PC) ; si l'issue est négative, D-37 (volet temps) est jugée à la porte 2 (dette acceptée ou non) ;
+  - frontière : la phase 2 décide quand une situation est objectivement favorable au pressing (loi de base, attributs) ; `L174` règle avec quelle facilité une équipe de style Pressing l'accepte (une couche, DEC-131) ;
+  - aucun ticket créé maintenant (DEC-108) ; aucune durée, distance ni seuil nouveau (D-19) ; aucune cible de minutes (DEC-168).
+- **Justification** : l'atteinte ne fait pas la différence (récupérations pendant la fenêtre 15,9 % des lancements atteignables contre 13,8 % des non atteignables) ; le temps actif vaut à peu près fréquence × 5 s, la sortie a déjà échoué deux fois (`L08c`, `L170`) ; un ballon couvert justifie à la fois la montée de la ligne et le pressing : une seule lecture, une seule couche.
+- **Alternatives** : (b) tout le déclenchement au style `L174` en phase 5 (loi de base dans le style ; phases 3 et 4 mesurées sur une défense en pressing 75 % du temps) ; (c) diagnostic séparé sur le signal (doublon avec « ballon couvert »).
+- **Niveau** : 3 (Fred) : retour au propriétaire exigé par la règle « négatif », périmètre d'un lot non créé, frontière avec `L174` (DEC-169, DEC-131). Confiance de Fred : moyenne (lien ballon couvert / déclencheur tiré de la connaissance générale du jeu, non mesuré).
+- **Statut** : validée par le propriétaire le 19/12/2026 : « A. Ballon couvert (Recommandé) ».
