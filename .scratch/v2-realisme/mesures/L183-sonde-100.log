@@ -1,0 +1,32 @@
+﻿matchs : 100
+empreintes identiques à la référence (L173-sonde2-avant-100.json) : 100 / 100
+moitié adverse, pressing : non couverts 39319, avec un joueur du bloc 39318 ; bloc le plus rapide en retard (R > 0) 39259, à temps exclus 59
+
+== contrôles de la sonde (critère d'arrêt de Fred)
+   max |S_prof + S_larg - A| : 4.44e-16 s
+   R du bloc le plus rapide, tous échantillons avec bloc : 1.12 / 1.53 / 1.97 s (L182 : 1,12 / 1,53 / 1,97)
+   même joueur sans délai (A - T) : 0.57 / 0.98 / 1.41 s (L182 : 0,57 / 0,97 / 1,40, plus rapide sans délai, pas forcément le même joueur)
+
+== ligne principale : disponible du bloc le plus rapide en retard
+   rho, part du retard résorbable par la position : 100.0 % [100.0 ; 100.0]  (au-dessus de 1/2)
+   part des échantillons où délai > T :   0.0 % [ -0.0 ;   0.0]
+   pi, part du temps de course due à la profondeur :  55.4 % [ 55.0 ;  55.8]  (au-dessus de 1/2)
+   sigma, part de S_prof « trop bas » (joueur côté but de P) :  87.4 % [ 87.0 ;  87.9]  (au-dessus de 1/2)
+   part des échantillons « trop bas » :  79.8 % [ 79.2 ;  80.4]
+   quartiles : A 1.85 / 2.26 / 2.70 s ; S_prof 0.72 / 1.21 / 1.74 s ; S_larg 0.55 / 0.94 / 1.42 s ; e.u -11.47 / -7.18 / -1.85 m
+
+== lignes de sensibilité (sans effet sur la règle, sauf (e) : désaccord => mixte)
+   (a) tous les joueurs du bloc en retard (253353) : pi  51.6 % [ 51.2 ;  52.1] (mixte)
+   (b) R sans délai de réaction : pi identique par construction ; rho = 1 par construction (R - A = -T < 0)
+   (c) géométrique, somme |e_prof|^2 / somme |e|^2 :  60.3 % [ 59.6 ;  61.0] (mixte)
+   (d) pondérée par le retard :  55.4 % [ 55.0 ;  55.8] (mixte)
+   (e) axes du terrain, part de la longueur (x) :  55.2 % [ 54.8 ;  55.6] (mixte)
+
+== écart à la place de référence du bloc (ligne rapportée ; même joueur)
+   39259 échantillons ; distance joueur -> référence 2.25 / 4.50 / 8.36 m ; référence -> P 10.68 / 14.14 / 18.16 m
+   sur u (axe porteur -> but, > 0 vers le but) : (réf - X).u 0.07 / 2.50 / 6.30 m ; (P - réf).u -14.92 / -10.41 / -6.04 m
+   échantillons « trop bas » (31334) : part de l'écart en profondeur portée par la référence (P - réf) 128.8%, par le retard du joueur sur sa référence (réf - X) -28.8%
+
+== règle de décision (ticket L183, section « Lancement »), dans l'ordre
+verdict : mixte : étape 2 = référence du bloc sur ses deux composantes, ou propriétaire sur avis de Fred
+durée : 12.2 min

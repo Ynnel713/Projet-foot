@@ -1,6 +1,6 @@
 # L184: Cycle de vie du pressing d'équipe (déclenchement, relance, fin) — diagnostic, puis correctif tiré du résultat (lot porteur de D-37 et D-35)
 
-**Status:** à faire ; phase 2 (défense), **après le correctif de D-36 (`L183`), avant la porte 2 (`L54`)** (décision écrite du propriétaire du 19/12/2026, DEC-163) ; lot porteur du volet temps de D-37 et de D-35 (DEC-162) ; **étape 1 : diagnostic, mesure seule** (aucun fichier de `v2engine/`), sur le moteur qui porte le correctif de `L183` ; aucun code avant son résultat ; étape 2 (correctif) créée à partir du résultat (DEC-108 point 1). Créé à la reprise, sur décision du propriétaire du 19/12/2026.
+**Status:** à faire ; phase 2 (défense), **après le correctif de D-36 (`L183b`, étape 2 du `L183`), avant la porte 2 (`L54`)** (décision écrite du propriétaire du 19/12/2026, DEC-163) ; lot porteur du volet temps de D-37 et de D-35 (DEC-162) ; **étape 1 : diagnostic, mesure seule** (aucun fichier de `v2engine/`), sur le moteur qui porte le correctif de `L183b` ; aucun code avant son résultat ; étape 2 (correctif) créée à partir du résultat (DEC-108 point 1). Créé à la reprise, sur décision du propriétaire du 19/12/2026.
 
 **Décision du propriétaire (19/12/2026, DEC-163) :** « Créer ensuite le lot porteur de D-37/D-35 (cycle de vie du pressing), après le correctif D-36, avant la porte 2, commençant par diagnostic. »
 
@@ -12,7 +12,7 @@
 
 **Question actionnable :** d'où vient le temps passé en pressing d'équipe : de la **fréquence des lancements initiaux** (déclencheurs trop nombreux), des **relances** pendant un épisode actif (chaque déclencheur remet la fenêtre de 5 s), ou de la **durée fixe** de la fenêtre (fin qui ne dépend pas du jeu) ?
 
-**Mesure (sonde du `L171` ou du `L175` étendue ; moteur de `main` après `L183`, graines 0 à 99, PC, 18 processus) :** épisodes par équipe et par match ; lancements par déclencheur (passe en retrait, réception en reculant, contrôle raté, contre-pressing) ; part des lancements pendant un épisode actif et temps ajouté par ces relances ; durée des épisodes (médiane, 9e décile) ; **temps en pressing d'équipe par minute de défense face à un porteur** (dénominateur demandé par l'expert au `L175`) ; PPDA en information. Définitions, dénominateurs et éventuel repère réel (part du temps de défense passée en pressing dans le football réel, à sourcer) fixés au lancement avec Fred, **avant la série**, dans une section « Lancement ».
+**Mesure (sonde du `L171` ou du `L175` étendue ; moteur de `main` après `L183b`, graines 0 à 99, PC, 18 processus) :** épisodes par équipe et par match ; lancements par déclencheur (passe en retrait, réception en reculant, contrôle raté, contre-pressing) ; part des lancements pendant un épisode actif et temps ajouté par ces relances ; durée des épisodes (médiane, 9e décile) ; **temps en pressing d'équipe par minute de défense face à un porteur** (dénominateur demandé par l'expert au `L175`) ; PPDA en information. Définitions, dénominateurs et éventuel repère réel (part du temps de défense passée en pressing dans le football réel, à sourcer) fixés au lancement avec Fred, **avant la série**, dans une section « Lancement ».
 
 **Hypothèse écrite avant la série (DEC-108 point 3) :** l'excès vient surtout des **relances** : un épisode se prolonge parce que chaque déclencheur pendant l'épisode remet la fenêtre de 5 s, plus que par la fréquence des lancements initiaux.
 
@@ -30,7 +30,7 @@
 
 **Classification attendue de l'étape 2 :** systémique (cause : cycle de vie du pressing d'équipe) ; attend la porte 2 (`L54`).
 
-**Blocked by :** `L183` (correctif de D-36 ; base mesurée après lui). **Bloque :** porte 2 (`L54`) ; `L174` (style Pressing, phase 5, qui module la loi de base fixée ici sur le déclenchement).
+**Blocked by :** `L183b` (correctif de D-36, étape 2 du `L183`, DEC-165 ; base mesurée après lui). **Bloque :** porte 2 (`L54`) ; `L174` (style Pressing, phase 5, qui module la loi de base fixée ici sur le déclenchement).
 
 ## Estimation
 
@@ -39,3 +39,4 @@
 ## Comments
 
 - 19/12/2026, Claude : créé sur décision du propriétaire du 19/12/2026 (DEC-163), après `L183` et avant la porte 2 ; porteur du volet temps de D-37 et de D-35.
+- 19/12/2026, Claude (DEC-165) : le correctif de D-36 est `L183b` (étape 2 du `L183`, issue « mixte » de son diagnostic) ; `L184` l'attend.

@@ -2543,3 +2543,23 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives** : —
 - **Niveau** : décision du propriétaire
 - **Statut** : validée par le propriétaire le 19/12/2026 : « Prochaine étape pressing : créer à la reprise le lot de phase 2 porteur de D-36, avant les autres lots de phase 2, commençant par un diagnostic mesure seule — décomposer le retard de 1,5 s en profondeur et largeur, hypothèse écrite avant la série ; aucun code avant ce résultat, correctif tiré du résultat, jamais de distance fixe. Créer ensuite le lot porteur de D-37/D-35 (cycle de vie du pressing), après le correctif D-36, avant la porte 2, commençant par diagnostic. Vérifier que D-36 et D-37/D-35 ont un porteur nommé dans DETTES.md. L174 reste en phase 5 ; L175 et L176 retirés. »
+
+### DEC-164 — `L183` étape 1 : définition de la part du retard due à la profondeur et à la largeur (Fred, niveau 1)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L183
+- **Question** : quelle définition de la part du retard due à la profondeur (et à la largeur) lire pour appliquer la règle à quatre issues, déclarée avant la série ?
+- **Décision** : décomposition symétrique (Shapley, deux facteurs) du temps de course A = `arrival_time_s(d, P)` du disponible du bloc le plus rapide en retard (R = A + délai − T > 0), entre profondeur (axe porteur → but défendu) et largeur, avec des positions fictives du même joueur (même vitesse, mêmes attributs, même énergie) ; π = Σ S_prof / Σ A et ρ = Σ min(R, A) / Σ R, intervalles par grappes match ; σ = part de S_prof sur les échantillons « trop bas ». Ordre de la règle : issue 4 si ρ a son intervalle sous 1/2 ; profondeur dominante si π ≥ 2/3 avec intervalle au-dessus de 1/2, puis sens « trop bas » (σ, intervalle au-dessus de 1/2), sinon retour au propriétaire ; largeur dominante si π ≤ 1/3 avec intervalle sous 1/2 ; mixte sinon, ou si la ligne sur les axes du terrain diverge. Lignes rapportées : tous les joueurs du bloc en retard, sans délai de réaction, géométrique, pondérée par le retard, axes du terrain, écart à `bloc.reference` (retiré s'il rompt la neutralité de la sonde)
+- **Justification** : A(P) = 0 (`movement.time_to_reach_s`, distance nulle), donc R(X) − R(P) = A(X) : une part rapportée à R dépasserait 100 % ; A est la seule grandeur que la position fait varier ; la décomposition est exacte et tient compte de l'élan et de la montée en vitesse du `L163` ; le sens sépare une référence trop basse d'une course de repli
+- **Alternatives** : contrefactuel sur un seul facteur (non additif) ; part géométrique pure (ignore l'élan et la montée en vitesse, gardée en sensibilité) ; décomposition de R (part hors position négative, issue 4 mal définie)
+- **Niveau** : 1 (Fred)
+- **Statut** : autorisée (N1), appliquée sans solliciter le propriétaire
+
+### DEC-165 — `L183` : issue « mixte » de la règle ; création de `L183b` et clôture de l'étape 1 (Fred, niveau 1)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L183 ; suite : v2-realisme/L183b, L184, porte 2 (`L54`)
+- **Question** : après le diagnostic (ρ 100 %, π 55,4 % [55,0 ; 55,8], mixte ; axes du terrain 55,2 % ; sens « trop bas » 87,4 % ; référence 10,4 m sous P, joueur 2,5 m au-dessus de sa référence), faut-il revenir au propriétaire ou créer le correctif ?
+- **Décision** : appliquer la règle écrite avant la série. On crée `L183b` (correctif de la référence du bloc pendant le pressing d'équipe, en hauteur et en coulissement, couche `bloc.reference`, levier tiré des temps d'arrivée et du délai de réaction, jamais de distance fixe ni de rôle désigné ; diagnostic préalable de la couche qui place le joueur au-dessus de sa référence ; classification systémique, attend la porte 2 ; critère d'arrêt : part des non-couverts avec un disponible à temps en hausse, intervalle disjoint de 1,1 %, gardes dures tenues, sinon retour au propriétaire). On clôt `L183` (mesure seule) avec `L183b` dans son diff ; `L184` attend `L183b`
+- **Justification** : issue et levier désignés par une règle écrite avant la série ; résultat robuste sur l'axe (même classe sur les axes du terrain) et sur le sens ; cause dans la référence, pas dans le suivi du joueur ; DEC-108 point 1 et DEC-163 (« correctif tiré du résultat »)
+- **Alternatives** : retour au propriétaire (rien d'ambigu à trancher à ce stade) ; étape 2 dans le même fichier (mélange mesure seule et code moteur à la clôture) ; correctif de hauteur seule (la largeur pèse 45 %)
+- **Niveau** : 1 (Fred) ; le modèle du levier se fixe au lancement de `L183b`, et toute constante revient au propriétaire
+- **Statut** : autorisée (N1), appliquée sans solliciter le propriétaire
