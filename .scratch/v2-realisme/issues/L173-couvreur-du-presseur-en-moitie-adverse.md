@@ -2,7 +2,7 @@
 
 **Status:** à faire, **conditionnel** (18/12/2026) : ne démarre qu'après le verdict positif de la porte 1 (`L142`) sur D-36 et le résultat de `L172` ; phase 2 (défense), avant la porte 2 (`L54`) ; créé par l'audit de la feuille de route du 18/12/2026, lot 2, sur décision écrite du propriétaire du 18/12/2026 (« Lot conditionnel « couvreur du presseur » […] Phase 2 (Défense), 3 h 50, conditionnel ») : dérogation à DEC-108 point 1 (règle 3 du `L136`), valable pour ce seul ticket (DEC-140). Un seul ticket conditionnel actif pour ce lot porteur (DEC-108 point 2).
 
-**Origine :** D-36 (`docs/DETTES.md`) ; `L08d` (DEC-129), option A ou B de Q1 (`.scratch/v2-realisme/mesures/L08d-diagnostic-couverture.md`, section 4) ; sonde `L172`. Lot porteur aussi de D-34, D-35 et D-38, **symptômes de D-36 : ne pas les traiter séparément ; aucune quatrième règle de sortie du pressing avant que le rôle couvreur existe** (leçon des `L08c`, `L170` et `L08d`).
+**Origine :** D-36 (`docs/DETTES.md`) ; `L08d` (DEC-129), option A ou B de Q1 (`.scratch/v2-realisme/mesures/L08d-diagnostic-couverture.md`, section 4) ; sonde `L172`. Lot porteur aussi de D-34 et D-38 (D-35 est portée par `L176` depuis le 18/12/2026, DEC-149), **symptômes de D-36 : ne pas les traiter séparément ; aucune quatrième règle de sortie du pressing avant que le rôle couvreur existe** (leçon des `L08c`, `L170` et `L08d`).
 
 **Ce que fera le joueur :** dans la moitié adverse, quand un coéquipier presse le porteur, un joueur reçoit le rôle de couvreur et se place derrière le presseur, côté but, comme le couvreur qui existe déjà dans la moitié défendue (`v2-collectif/07`) ; la couverture ne dépend plus de suiveurs lancés vers des receveurs hors d'atteinte.
 
@@ -18,7 +18,7 @@
 
 **Retrait :** si `L142` tranche D-36 « dette acceptée » ou « requalifiée » sans ce rôle, ce lot est retiré (ligne retirée du tableau, D-36 close avec sa justification, D-34, D-35 et D-38 statuées dans le même mouvement) ; aucune ligne orpheline ne reste.
 
-**Blocked by :** `L142`, `L172`. **Bloque :** porte 2 (`L54`) ; lot conditionnel `L174`, par la porte 2.
+**Blocked by :** `L142`, `L172`. **Bloque :** porte 2 (`L54`) ; lot conditionnel `L175` en option (b) de la question pressing (loi d'engagement mesurée avec le couvreur en place, réserve A3, DEC-149) ; lot conditionnel `L176` (sortie du pressing par condition, avec couvreur : son prérequis est le critère de ce lot, DEC-149) ; lot conditionnel `L174`, par la porte 2.
 
 ## Estimation
 
@@ -27,3 +27,4 @@
 ## Comments
 
 - 18/12/2026, Claude : créé par l'audit de la feuille de route, lot 2 (DEC-140).
+- 18/12/2026, Claude : audit, lot 5, chaîne Pressing (DEC-149) : D-35 passe à `L176`, qui attend ce lot ; la reprise de la sortie par condition se fait dans `L176`, pas ici (pas de quatrième règle) ; en option (b), ce lot passe avant `L175` (ordre couvreur → base → sortie → style, réponse du propriétaire à la réserve A3) ; ce qu'il lit (Teamwork compris, DEC-067) se tranche à son lancement, avec Fred, contre la carte des attributs (réserve A4).

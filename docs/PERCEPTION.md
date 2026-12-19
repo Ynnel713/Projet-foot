@@ -84,7 +84,7 @@ Sortie : `.scratch/v2-realisme/mesures/per-01-audit.md`, un tableau par comporte
 | D-13 (la ligne monte pendant le vol d'une passe) | La hauteur garde pendant le vol la pression lue sur le passeur (`bloc.py:617-623`) et le plafond de l'attaquant perçu par l'ancre : la montée vient de la hauteur d'équipe, indépendante du canal (A ou B). Elle reste ouverte. |
 | D-16 (axe tenu à 1 m) | Position forcée (`bloc.py:799-802`), pas une lecture : hors du champ de la perception. Elle reste ouverte ; son correctif (biais continu, DEC-105) n'a pas besoin de PER-01. |
 | D-17 (21 seuils binaires défensifs) | Plusieurs seuils s'appliquent à des positions réelles (`FOLLOW_M` sur les receveurs suivis, `defense.py:747`, et au contre-pressing, `defense.py:531` ; `DANGER_M`, `defense.py:703`) : seuil tout ou rien **et** lecture non perçue. À reprendre ensemble. |
-| D-19 (durées et effectif fixes) | `TRIGGER_S` et `REST_DEFENDERS` s'appliquent à des déclencheurs d'équipe sans délai (D-22) ; `HESITATION_S` et `OFFSIDE_OUT_S` ne lisent rien de perçu. À reprendre avec D-22. |
+| D-19a et D-19b (durées et effectif fixes ; scindées le 18/12/2026, DEC-149) | `TRIGGER_S` et `REST_DEFENDERS` s'appliquent à des déclencheurs d'équipe sans délai (D-22) ; `HESITATION_S` et `OFFSIDE_OUT_S` ne lisent rien de perçu. À reprendre avec D-22 (D-19a par `L176`, D-19b par `PER-01`). |
 
 Dettes nouvelles (juste-à-temps, DEC-108 ; `docs/DETTES.md`) : D-20 (rôles sur le point de réception exact), D-21 (lecture de passe sur la cible visée), D-22 (pressing d'équipe et contre-pressing instantanés pour tous), D-23 (joueurs dans le dos lus sans test de champ, ballon et porteur compris), D-24 (restes omniscients de la hauteur de ligne et émetteur sans attribut).
 
