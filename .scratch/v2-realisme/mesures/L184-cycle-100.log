@@ -1,0 +1,38 @@
+﻿autotest du découpage D5 :
+   [0.0, 4.0, 7.0] : Init 10.0 s, Rel 2.0 s -> OK
+   [0.0, 6.0] : Init 10.0 s, Rel 0.0 s -> OK
+   [0.0, 1.0, 2.0, 3.0] : Init 5.0 s, Rel 3.0 s -> OK
+matchs : 100
+== 0. validité de l'instrument
+   empreintes identiques à la référence (L183b-couche-100.json) : 100 / 100
+   lancements classés : 100.00 % (seuil ≥ 99,5 %)
+   fenêtre reconstruite = trigger_until : 99.999 % des pas (seuil ≥ 99,9 %) ; désaccords sur l'état actif au lancement : 0
+   écart max M + Rel + Init - T_act : 0 pas (seuil ≤ 1)
+   mi-temps : objet DefensiveRoles neuf détecté, état de la sonde remis à zéro (aucune relance à travers)
+
+== 1. excès (issue 4, DEC-168 : P ≤ 17 % = pas d'excès)
+   P = T_act / D :  75.6 % [ 75.2 ;  76.0]
+   par équipe et par match : T_act 27.5 min ; D 36.4 min ; fenêtre ouverte (tout état) 32.8 min ; T_act par minute de match 0.271
+   états pendant la fenêtre ouverte : S1 ballon mort 2.3 % ; S2 porteur adverse 56.4 % ; S3 passe adverse en vol 27.3 % ; S4 ballon à l'équipe 9.5 % ; S5 ballon libre 4.5 %
+   S1 avec porteur désigné : 0.00 min par équipe et par match
+
+== 2. partition du temps actif (issue = part ≥ 50 %)
+   temps mort (durée fixe)        7.0 % [  6.9 ;   7.2]  (1.93 min par équipe)
+   relances                      17.2 % [ 17.0 ;  17.3]  (4.72 min par équipe)
+   lancements initiaux           75.8 % [ 75.6 ;  76.0]  (20.85 min par équipe)
+   temps mort par extinction : E1 ballon mort 0.0 % ; E2 ballon à l'équipe 0.0 % ; E3 terrain repris 7.0 % ; E4 fin de transition 0.0 %
+   option A (information, majorant) : prolongation  39.5 % [ 39.1 ;  40.0]
+   lecture littérale de l'issue 3 : T_act dans des épisodes sans relance  45.5 % [ 45.1 ;  45.9]
+
+== 3. par déclencheur
+   contre-pressing         105.4 lancements par équipe et par match ; relances   8.0 % ; part de T_act  27.5 % (Init 26.8, Rel 0.7, M 0.0)
+   contrôle raté            39.2 lancements par équipe et par match ; relances  43.8 % ; part de T_act   2.8 % (Init 2.3, Rel 0.5, M 0.0)
+   passe en retrait        199.0 lancements par équipe et par match ; relances  61.8 % ; part de T_act  40.8 % (Init 27.2, Rel 6.6, M 7.0)
+   réception en reculant   164.8 lancements par équipe et par match ; relances  74.6 % ; part de T_act  28.9 % (Init 19.5, Rel 9.4, M 0.0)
+   total : 508.3 lancements par équipe et par match ; relances 53.4 % ; retrait + recul (information) 15.5
+   épisodes : 236.9 par équipe et par match ; durée médiane 6.8 s, 9e décile 14.3 s, moyenne 8.3 s ; sans relance 45.4 %
+   PPDA (information) : 5.87
+
+== témoins (jamais une cible)
+   buts par match 5.78 ; tirs par match 35.5
+durée : 13.7 min
