@@ -2492,3 +2492,13 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives** : A (Fred) ; B
 - **Niveau** : 3 (Fred) ; décision du propriétaire
 - **Statut** : validée par le propriétaire le 19/12/2026 : « C : diagnostic dédié »
+
+### DEC-159 — Chaîne pressing après le `L173` : ordre, gardes et porteurs ; fusion de la branche de staging (décision du propriétaire)
+- **Date** : 19/12/2026
+- **Ticket** : suivi de v2-realisme/L173 ; v2-realisme/L182, L175, L174, porte 2 (`L54`)
+- **Question** : après le retrait du couvreur (DEC-157) et la création de `L182` (DEC-158), quel ordre, quelles gardes et quels porteurs pour la chaîne pressing ; fusion de `claude/v2-realisme-staging` dans `main`
+- **Décision** : proposition retenue sans changement de fond. (1) `L182` lie `L175` : `L182` puis `L175` immédiatement, avant tout autre lot de la phase 2, sans dérogation à l'ordre des phases. (2) `L175` : couverture du presseur en « garde dure : ne baisse pas » (intervalle à 95 % de l'écart apparié pas entièrement sous 0, même lecture que le PPDA ; jamais un objectif). (3) D-34 et D-38 suivent D-36. (4) D-35 : porteur `L175` pour la mesure de la durée des épisodes, en témoin ; décision à la porte 2 (`L54`). (5) `L176` reste retiré. (6) `L174` reste en phase 5, après `L175` et `L54` (« Attend » : `L54`, `L175`), sur le déclenchement, la hauteur et le rayon, sans dose ni buff. (7) Si `L182` ne trouve aucun joueur disponible : D-36 acceptée, `L175` continue avec la couverture en garde « ne baisse pas » (son ticket relu avant le code pour l'inscrire). (8) GO de fusion de la branche de staging dans `main`, sous réserve que D-35 et D-36 aient un porteur nommé dans `docs/DETTES.md` et que les « Attend » de `L175`, `L54` et `L174` soient à jour (vérifié avant la fusion)
+- **Justification** : décision du propriétaire ; l'issue « effectif saturé » de la règle de `L182` (DEC-158 : dette jusqu'après `L82`) est remplacée par (7)
+- **Alternatives** : —
+- **Niveau** : décision du propriétaire
+- **Statut** : validée par le propriétaire le 19/12/2026 : « Fusion staging → main : GO, sous réserve que D-35 et D-36 aient un porteur nommé dans DETTES.md et que les « Attend » de L175, L54 et L174 soient à jour. […] Priorité pressing : L182 puis L175 immédiatement, avant tout autre lot de la phase 2. […] Pas de dérogation à l'ordre des phases. Si L182 ne trouve aucun joueur disponible → D-36 acceptée, L175 continue avec couverture en garde « ne baisse pas ». »
