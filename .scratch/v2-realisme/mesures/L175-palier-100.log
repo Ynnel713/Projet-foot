@@ -1,0 +1,39 @@
+matchs : 100
+empreintes identiques à la référence (L182-sonde-100.json) : 100 / 100
+
+== moitié adverse : 1006328 pas de pressing d'équipe avec porteur adverse (16.8 min par match, deux équipes)
+   joueurs de champ                  10.00 par pas
+   presseurs                          1.00 par pas
+   suiveurs                           2.33 par pas
+   receveurs proches                  3.05 par pas
+   receveurs proches non marqués      0.73 par pas
+   volontaires libres                 3.44 par pas
+   engagés (presseurs + suiveurs)     3.33 par pas
+   part réellement engagée           33.3 % [ 33.0 ;  33.5]   (bande cible 25–40 %)
+   pas par nombre d'engagés : 1 : 4.7 % ; 2 : 17.9 % ; 3 : 35.3 % ; 4 : 28.3 % ; 5 : 10.3 % ; 6 : 2.9 % ; 7 : 0.6 % ; 8 : 0.0 % ; 9 : 0.0 %
+   part des pas avec 2 à 4 engagés   81.5 %
+
+== moitié propre : 1217084 pas de pressing d'équipe avec porteur adverse (20.3 min par match, deux équipes)
+   joueurs de champ                  10.00 par pas
+   presseurs                          1.00 par pas
+   suiveurs                           2.11 par pas
+   receveurs proches                  2.45 par pas
+   receveurs proches non marqués      0.23 par pas
+   volontaires libres                 3.50 par pas
+   engagés (presseurs + suiveurs)     3.11 par pas
+   part réellement engagée           31.1 % [ 30.7 ;  31.5]   (bande cible 25–40 %)
+   pas par nombre d'engagés : 1 : 9.5 % ; 2 : 20.0 % ; 3 : 32.7 % ; 4 : 27.2 % ; 5 : 9.1 % ; 6 : 1.4 % ; 7 : 0.1 % ; 8 : 0.0 %
+   part des pas avec 2 à 4 engagés   79.9 %
+
+== les deux moitiés : 2223412 pas de pressing d'équipe avec porteur adverse (37.1 min par match, deux équipes)
+   joueurs de champ                  10.00 par pas
+   presseurs                          1.00 par pas
+   suiveurs                           2.21 par pas
+   receveurs proches                  2.72 par pas
+   receveurs proches non marqués      0.45 par pas
+   volontaires libres                 3.47 par pas
+   engagés (presseurs + suiveurs)     3.21 par pas
+   part réellement engagée           32.1 % [ 31.8 ;  32.4]   (bande cible 25–40 %)
+   pas par nombre d'engagés : 1 : 7.3 % ; 2 : 19.0 % ; 3 : 33.9 % ; 4 : 27.7 % ; 5 : 9.6 % ; 6 : 2.1 % ; 7 : 0.3 % ; 8 : 0.0 % ; 9 : 0.0 %
+   part des pas avec 2 à 4 engagés   80.6 %
+durée : 12.0 min
