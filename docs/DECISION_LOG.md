@@ -2640,3 +2640,14 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives** : porteur pressé du bloc seul (distance sans orientation ni temps) ; lignes de passe dans le dos (modèle absent du moteur).
 - **Niveau** : 1 (Fred) : conception d'une mesure, sans effet sur le moteur et sans constante nouvelle.
 - **Statut** : autorisée (niveau 1) ; création du lot demandée par le propriétaire le 19/12/2026.
+
+### DEC-172 — `L185` : issue tenue par la définition ; clos en mesure seule ; D-36 et D-37 (volet temps) jugées à la porte 2 (Fred, niveau 3)
+- **Date** : 19/12/2026
+- **Ticket** : v2-realisme/L185 ; suite : porte 2 (`L54`), `L174`
+- **Question** : l'issue « H1 négative, H2 positive » (règle écrite avant la série) permet-elle de lancer le correctif du déclencheur ?
+- **Mesure** (100 matchs, graines 0 à 99, PC, neutre) : au plafond, couvert 4,9 % [4,7 ; 5,1] ; temps actif découvert 98,5 % [98,4 ; 98,6] ; avec « ou » : 81,6 % et 58,5 % ; récupérations pendant la fenêtre : « et » 12,9 % (couvert) contre 15,0 %, « ou » 15,3 % contre 14,9 %, porteur pressé du bloc 17,5 % contre 14,3 % (+ 3,2 points [+ 2,6 ; + 3,8], seule lecture qui sépare les pressings qui récupèrent, réserve A1 de l'expert acceptée) ; montée requise et espace dans le dos identiques, couvert ou non.
+- **Décision** : L185 clos en mesure seule ; étape 2 non créée ; aucune relance ; D-36 et D-37 (volet temps) restent des dettes ouvertes, jugées à la porte 2 avec ces chiffres ; aucun ticket créé (DEC-108).
+- **Justification** : l'issue tient à la liaison « et » de DEC-171 (un correctif supprimerait environ 99 % des lancements sur ces deux déclencheurs) ; la définition « ou », proposée après la mesure, ne sépare pas non plus les pressings qui récupèrent le ballon, et une relance sur d'autres graines du même moteur ne corrige pas un choix de définition fait après coup.
+- **Alternatives** : (A, recommandée par Fred) redéfinir « couvert » en « pressé à temps OU dos au jeu », relance sur les graines 100 à 199 ; (B) appliquer l'issue telle quelle (pressing sur passe en retrait presque supprimé).
+- **Niveau** : 3 (Fred) ; confiance de Fred : moyenne.
+- **Statut** : validée par le propriétaire le 19/12/2026 : « C. Clore L185 en mesure seule (avis de Claude) ».

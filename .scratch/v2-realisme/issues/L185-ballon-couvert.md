@@ -1,6 +1,6 @@
 # L185: Ballon couvert — hauteur de ligne et déclenchement du pressing d'équipe (diagnostic, puis correctif tiré du résultat ; lot porteur de D-36 et du volet temps de D-37)
 
-**Status:** à faire ; phase 2 (défense), après `L184b` (livré le 19/12/2026, DEC-170), **avant la porte 2 (`L54`), qui l'attend** (réserve A1 de l'expert à la clôture du `L183b`, option a du propriétaire : « a. La porte 2 (L54) attend le diagnostic « ballon couvert ». ») ; créé le 19/12/2026 à la reprise (DEC-108 point 1), sur demande du propriétaire ; **étape 1 : diagnostic, mesure seule** (aucun fichier de `v2engine/`), aucun code moteur avant son résultat ; étape 2 : correctif conditionnel, créé seulement selon la règle de l'étape 1.
+**Status:** livré (19/12/2026), validé expert + QC ; étape 1 mesurée : H1 négative, H2 positive par la règle, mais issue tenue par la seule liaison « et » de la définition ; décision du propriétaire (DEC-172, « C. Clore L185 en mesure seule (avis de Claude) ») : clos en mesure seule, étape 2 non créée, D-36 et D-37 (volet temps) restent des dettes jugées à la porte 2. Historique : à faire ; phase 2 (défense), après `L184b` (livré le 19/12/2026, DEC-170), **avant la porte 2 (`L54`), qui l'attend** (réserve A1 de l'expert à la clôture du `L183b`, option a du propriétaire : « a. La porte 2 (L54) attend le diagnostic « ballon couvert ». ») ; créé le 19/12/2026 à la reprise (DEC-108 point 1), sur demande du propriétaire ; **étape 1 : diagnostic, mesure seule** (aucun fichier de `v2engine/`), aucun code moteur avant son résultat ; étape 2 : correctif conditionnel, créé seulement selon la règle de l'étape 1.
 
 **Demande du propriétaire (19/12/2026) :** « créer le lot « ballon couvert » (phase 2, avant la porte 2, L54 l'attend) : étape 1 diagnostic mesure seule, aucun code avant le résultat ; il porte D-36 […] et D-37 […]. Hypothèse « ballon couvert » et hypothèse « receveur en difficulté » écrites avant la série, avec critères, puissance et dénominateur pré-enregistrés. Gardes dures : couverture du presseur, PPDA, espace dans le dos, courses dans le dos, face-à-face. La phase 2 décide quand l'équipe presse ; L174 ne règle que la facilité du style. »
 
@@ -53,7 +53,41 @@ Sonde neutre, sous-classe de la sonde du `L184b` (`.scratch/v2-realisme/mesures/
 
 **Classification de l'étape 1 :** mesure seule (clôture allégée). **Critère d'arrêt :** règle appliquée.
 
+### Lancement (19/12/2026, écrit pendant la série, avant son résultat)
+
+Sonde `.scratch/v2-realisme/mesures/l185_sonde_ballon_couvert.py` (sous-classe de la sonde du `L184b`, sonde M1 du `L183b` embarquée, échantillon par seconde) ; série de 100 matchs lancée sur `claude/v2-realisme-staging` (moteur identique à `main` à `9133a47`), 18 processus, journal `L185-couvert-100.log`, données `L185-couvert-100.json`. Autotest : les deux scènes de la définition passent (porteur dos au jeu, défenseur à 2,5 m, 2 s pour décider : couvert ; porteur face au jeu, défenseur à 30 m : découvert) ; la première version de la scène (1 s pour décider) échouait par la scène et non par la formule : arrivée 0,57 s plus délai de réaction 0,78 s. Un essai sur 2 matchs (graines 0 et 1, empreintes identiques au `L184b`, état défini 100 %, plafond limitant reproduit 80,2 % contre 79,6 %) a vérifié la sonde ; ses chiffres ne servent à aucune décision.
+
+**Précisions de lecture (hypothèses, règle et définitions inchangées) :**
+- pendant une conduite, le temps de décision restant est celui de la réévaluation suivante (`DECISION_INTERVAL_S` = 0,5 s, `v2engine/match.py:1114-1120`) : le porteur peut jouer à chacune ; la part des secondes de H1 en réception et en conduite est rapportée ;
+- la sensibilité (a) (porteur pressé du bloc) est dégénérée sur H1 : le sous-ensemble du `L183` exige un presseur à moins de `PRESS_RADIUS_M` du porteur ; elle ne se lit que sur H2.
+
+### Résultat de l'étape 1 (19/12/2026, 100 matchs, graines 0 à 99, PC, 18 processus, 14,1 min)
+
+**Validité :** empreintes identiques au `L184b` 100 sur 100 (neutre) ; lancements classés 100 % ; fenêtre reconstruite 99,999 % ; état couvert / découvert défini pour 100 % des secondes de H1 et des lancements de H2 ; plafond limitant reproduit à l'identique (79,6 % [78,9 ; 80,4], 39 319 secondes) ; autotest des deux scènes passé.
+
+| Lecture | H1 : au plafond, part couverte | H2 : temps actif, part découverte |
+|---|---|---|
+| **Critère déclaré (temps ET orientation)** | **4,9 % [4,7 ; 5,1] : négative** | **98,5 % [98,4 ; 98,6] : positive** |
+| (b) temps OU orientation | 81,6 % [81,0 ; 82,2] | 58,5 % [58,0 ; 59,0] |
+| (c) sans délai de réaction | 5,5 % [5,2 ; 5,7] | 98,5 % [98,4 ; 98,6] |
+| (a) porteur pressé du bloc | 100 % (dégénérée) | 79,5 % [79,2 ; 79,8] |
+
+**Information :**
+- H1 : 31 313 secondes ; en réception 89,4 % (couvert 5,2 %), en conduite 10,6 % (2,0 %) ; défense placée 2,4 %, transition défensive 6,8 % ; orientation des porteurs découverts : médiane 10,2° du but adverse ; montée requise au-dessus du plafond identique, couvert ou non (7,99 m contre 8,28 m) ; espace dans le dos 28,96 m contre 27,31 m ;
+- H2 : 363,8 lancements mesurés par équipe et par match, dont 4,4 couverts ; découverts 99,1 % des lancements initiaux et 98,2 % des relances ;
+- récupération pendant la fenêtre selon l'état au lancement : définition déclarée, couvert 12,9 % contre découvert 15,0 % ; « ou », 15,3 % contre 14,9 % ; porteur pressé du bloc (3 m), 17,5 % contre 14,3 % ; écarts appariés par match, intervalle par grappes, calculés sur le JSON de la série sans nouvelle série : « et » − 2,2 points [− 4,7 ; + 0,3], « ou » + 0,4 [− 0,1 ; + 0,9], porteur pressé + 3,2 [+ 2,6 ; + 3,8] (la proximité d'un défenseur au lancement sépare les pressings qui récupèrent ; les définitions du ballon couvert, non).
+
+**Règle appliquée :** issue croisée « H1 négative, H2 positive » : correctif du déclencheur seulement ; D-36 remonte au propriétaire (niveau 3).
+
+**Lecture de Fred (19/12/2026, niveau 3) :** l'issue respecte la règle, mais elle vient de la liaison « et » de sa propre définition (DEC-171), qu'il reconnaît comme une erreur : une passe en retrait arrive de l'avant, le receveur fait face au passeur, donc au jeu, et cela est réaliste ; c'est la pression qui compte (sens du terrain : « ou »). Un correctif du déclencheur sur la définition déclarée supprimerait environ 99 % des lancements sur ces deux déclencheurs. Il propose de redéfinir « couvert » en « pressé à temps OU dos au jeu », la nouvelle définition écrite avant une relance sur les graines 100 à 199. Signal d'alarme sans effet sur ces déclencheurs : `_orient` (`v2engine/match.py:1852-1856`) tourne le joueur d'un coup au contrôle orienté.
+
+**Lecture de Claude :** avec « ou », les lancements couverts ne récupèrent pas plus que les découverts (15,3 % contre 14,9 %) : aucune des deux définitions du ballon couvert ne sépare les situations où le pressing paie (la proximité seule le fait, voir l'information ci-dessus). Une relance sur les graines 100 à 199 protège contre le bruit, pas contre le choix de la définition après la mesure, puisque le moteur est le même.
+
+**Décision du propriétaire (19/12/2026, DEC-172) :** « C. Clore L185 en mesure seule (avis de Claude) ». L185 clos en mesure seule ; étape 2 non créée ; aucune relance ; D-36 et D-37 (volet temps) restent des dettes, jugées à la porte 2 (`L54`) avec ces chiffres.
+
 ## Étape 2 — Correctif conditionnel (créé seulement selon la règle de l'étape 1 ; contrat complété au lancement)
+
+**Non créée** (décision du propriétaire du 19/12/2026, DEC-172) : le contrat ci-dessous reste pour mémoire.
 
 **Levier :** une seule lecture du ballon couvert, tirée des attributs (Pace, Acceleration et énergie par `arrival_time_s` ; Anticipation par `reaction_delay_s` ; Decisions et Composure du porteur par `reception_delay_s` ; Agility par l'orientation), lue par la hauteur de ligne et, selon l'issue, par le déclencheur. Aucune durée, distance, marge ni seuil nouveau (D-19) ; aucune rustine ; aucune cible de minutes de pressing (DEC-168) ; aucun levier de style (DEC-131, `L174`).
 
@@ -62,7 +96,7 @@ Sonde neutre, sous-classe de la sonde du `L184b` (`.scratch/v2-realisme/mesures/
 | Garde | Mesure | Dégradation |
 |---|---|---|
 | Couverture du presseur | `couverture du presseur (part)` (batterie, ligne 5) | baisse |
-| PPDA | sonde du `L184` (passes adverses par action défensive dans les 60 % adverses, `13i`) | **sens à trancher par le propriétaire au contrat de l'étape 2** (Fred, niveau 3) : moins presser un receveur tranquille fait monter le PPDA par construction ; Fred recommande une garde dans les deux sens, en bande (DEC-155) |
+| PPDA | sonde du `L184` (passes adverses par action défensive dans les 60 % adverses, `13i`) | **les deux sens, en bande** (décision du propriétaire du 19/12/2026, à préciser au contrat de l'étape 2) : bornes définies contre le bruit (SE) et l'effet mécanique attendu ; la hausse mécanique due au fait de moins presser un receveur tranquille n'est pas un échec, une hausse hors bande alerte ; la baisse reste une garde dure |
 | Espace dans le dos | sonde de l'étape 1 (définition ci-dessus) | hausse |
 | Courses dans le dos | `appels dans le dos par match` de l'adversaire (`scripts/measure_v2.py:810`) | hausse |
 | Face-à-face | `gardien : face-à-face par match` (batterie, ligne 12) | hausse |
@@ -93,3 +127,16 @@ Lecture : intervalle à 95 % de l'écart apparié par graine, bande max(± 5 %, 
 ## Comments
 
 - 19/12/2026, Claude : créé à la reprise sur demande du propriétaire, après la fusion de `25be6fa` dans `main` (GO du propriétaire). Définition du ballon couvert, dénominateurs, issues croisées et critère d'arrêt de la sonde : Fred, niveau 1 (DEC-171). Point de niveau 3 en attente, sans effet sur l'étape 1 : sens de la garde PPDA, soumis au propriétaire au contrat de l'étape 2.
+- 19/12/2026, Claude : GO du propriétaire (« GO fusion 9133a478 → main (avance rapide), puis lancer L185 étape 1 ») ; `main` sur `9133a47`. PPDA, décision du propriétaire du 19/12/2026 : « à trancher au contrat de l'étape 2 — surveillance dans les deux sens en bande, bornes définies contre le bruit (SE) et l'effet mécanique attendu ; la hausse mécanique liée au fait de moins presser un receveur tranquille n'est pas un échec, une hausse hors bande alerte ; la baisse reste une garde dure. Rien à changer à l'étape 1. » Étape 1 lancée sur `claude/v2-realisme-staging`, moteur inchangé.
+- 19/12/2026, Claude : série de 100 matchs (14,1 min, annoncé environ 12) : H1 4,9 % [4,7 ; 5,1] couvert (négative), H2 98,5 % [98,4 ; 98,6] découvert (positive) ; issue croisée « correctif du déclencheur seulement ; D-36 au propriétaire ». Fred, niveau 3 : la liaison « et » de sa définition (DEC-171) produit l'issue, il recommande « ou » et une relance sur les graines 100 à 199. Claude : avec « ou », récupérations 15,3 % contre 14,9 %, aucune définition ne sépare les pressings qui paient ; recommande la clôture. Décision du propriétaire du 19/12/2026 : « C. Clore L185 en mesure seule (avis de Claude) » (DEC-172).
+
+## Clôture (19/12/2026)
+
+- **Estimation (étape 1) :** 2 h 15 de travail effectif. **Réel : 1 h 45 environ** (contrat, définition de Fred et lecture du code 25 min ; sonde, autotest et essai 35 min ; lecture, second avis de Fred et question au propriétaire 20 min ; documentation 25 min) ; écart − 22 %, dans la marge. Machine : sonde 14,1 min (annoncé environ 12), essai sur 2 matchs 1,9 min, suite PC.
+- **Classification :** mesure seule (aucun fichier de `v2engine/`). **Critère d'arrêt atteint :** règle appliquée, retour au propriétaire, décision DEC-172.
+- **Décisions de Fred :** deux : niveau 1 (définitions du diagnostic, DEC-171, appliquée ; sa liaison « et » s'est révélée trop étroite, reconnue par Fred) ; niveau 3 (redéfinition et relance, DEC-172), soumise au propriétaire et non retenue.
+- **Suite complète :** PC, en parallèle (`-n 18`), 7 min 07 : 4 536 passés, 5 ignorés (tests NLG, venv absent), identique à l'attendu du `L184b`.
+- **Témoins (jamais une cible), moteur inchangé :** buts et tirs identiques au `L184b` par neutralité (empreintes identiques, 100 sur 100).
+- **Information pour la suite (hors de ce ticket) :** `_orient` (`v2engine/match.py:1852-1856`) tourne le joueur d'un coup au contrôle orienté (Fred : signal d'alarme sur les échelles de temps, sans effet sur ces deux déclencheurs) ; aucune dette créée, sur décision à prendre par le propriétaire.
+- 19/12/2026, revue de clôture, passage 1 : expert APPROVED_WITH_RESERVATIONS ; QC VALIDÉ. A1 (FOND) : D-37 décrivait à tort l'écart « porteur pressé » comme négligeable ; intervalle calculé par grappes sur le JSON (+ 3,2 points [+ 2,6 ; + 3,8]) ; acceptée par le propriétaire le 19/12/2026 : « Accepter A1 (Recommandé) » ; D-37, `L174` et ce ticket corrigés. A2 (FOND) : D-36 surinterprétait la mesure (« aucune définition n'a montré ») ; acceptée par le propriétaire le 19/12/2026 : « Accepter A2 (Recommandé) » ; D-36 corrigée (« non tranchée par ce diagnostic »). A3 (facultatif, non repris : chiffres de récupération hors du journal) : intervalles cités ici, calculés sur le JSON. A4 (facultatif, repris en information) : lien possible entre l'orientation « face au jeu » et la rotation instantanée de `_orient`, à surveiller à la porte 2, aucune dette créée.
+- 19/12/2026, clôture : VALIDÉ (expert APPROVED_WITH_RESERVATIONS, réserves A1 et A2 acceptées par le propriétaire ; QC VALIDÉ).
