@@ -1,0 +1,44 @@
+# L187: Gêne = temps d'arrivée
+
+**Status:** à faire (ne démarre pas avant la porte 2 verte)
+
+**Origine :** lot créé le 20/12/2026 par décision du propriétaire (DEC-200), suite du `L23b` (DEC-199, dette D-48) : « Crée un lot systémique « gêne = temps d'arrivée » (numéro libre), porteur de la dette « la gêne ignore la vitesse d'approche », phase 3 (ou après L54 — rang selon le classeur), vague 1. Contenu : une seule définition de la gêne (distance → temps d'arrivée), scènes de test, test de légitimité avant code, aucun seuil fixe. Il ne démarre pas avant la porte 2 verte. » Phase 3, rangé en fin de phase avant sa porte `L106` (règle 2 de l'ordre unique des phases), vague 1.
+
+**Classification :** systémique (une mesure partagée par plusieurs couches : contrôle, délai de réception, erreur de passe, décisions, remises en jeu, perception) ; fusion après la porte de sa phase.
+
+**Blocked by :** porte 2 (`L54`) verte.
+
+**Dette portée :** D-48 (`docs/DETTES.md`).
+
+**Ce que fera le joueur :** un défenseur qui fonce sur le joueur en train de contrôler, passer ou décider le gêne davantage qu'un défenseur planté à la même distance, parce qu'il peut l'atteindre plus tôt ; la gêne se lit au temps qu'il faut à l'adversaire pour arriver (élan, Pace, Acceleration, délai de réaction), et non plus à sa seule distance.
+
+## État du moteur (lu le 20/12/2026, `L23b`)
+
+- Gêne commune : `possession.pressure` (`possession.py:150-155`, 1 − d / `PRESSURE_RADIUS_M`, adversaire le plus proche), lue dans 5 fichiers (`possession`, `decision`, `cerveau`, `restart`, `scan`), y compris par le délai de réception (`possession.py:512`), ce qui crée une circularité si la gêne est définie par le délai du receveur.
+- Gêne du tir : loi propre en distance (`shooting.shot_pressure`, `shooting.py:146-161`, rayon selon la distance au but, défenseur dans le dos, repères chiffrés du ticket 28a).
+- `match` ne lit que le rayon `PRESSURE_RADIUS_M`, pour le journal des décisions (`match.py:1271-1273`).
+- Mesure du `L23b` (100 matchs, PC) : sur un ballon au sol disputé, contraste de K selon l'élan de l'adversaire, toutes avances confondues, − 0,3 pt [− 0,9 ; + 0,5] (muet), contrôle positif + 3,5 pt [+ 2,7 ; + 4,4] ; 52,5 % des victoires de l'adversaire passent par un contrôle raté.
+
+## Conditions (avant tout code)
+
+- **Étape 1, diagnostic** (DEC-108 : issues négatif, positif, ambigu écrites avant la série) : mesure des deux gênes (commune et du tir) ; contraste selon la vitesse d'approche stratifié par t_B ; puissance déclarée avant la série (réserve A2 du `L23b`, leçon de la section 9) ; sonde validée (DEC-185, DEC-187) ; puis question « tir inclus ou non dans la loi unique » au propriétaire (réserve A1 du `L23b`).
+- **Une seule définition de la gêne** (distance → temps d'arrivée), lue partout où la gêne commune est lue ; jamais un correctif par fichier, jamais une seconde mesure à côté de l'ancienne (registre des couches).
+- Loi du temps d'arrivée existante (DEC-076, DEC-188 : `arrival_time_s` + délai de réaction), aucune loi nouvelle du délai (D-44 reste portée par `L164`) ; la circularité avec le délai de réception est résolue au contrat, avant le code.
+- Scènes de test S1 à Sn et test de légitimité (`docs/AUTHORED_RULES.md`) avant le code ; aucun seuil fixe ; R1 (`docs/CARTE_ATTRIBUTS_V2.md`) : Pace, Acceleration et le délai de réaction ne sont pas relus ailleurs pour le même effet.
+- Effet attendu à l'écran et indicateur qui le mesure, en une ligne (DEC-187), écrits avant la série ; batterie de non-dégradation et bande DEC-155 ; buts, tirs et face-à-face en témoins.
+- Une seule série avant/après ; retrait si échec ; pas de variante.
+
+## Acceptance criteria
+
+- [ ] Étape 1 (diagnostic) avec ses trois issues, sa puissance et sa sonde validée, avant tout code
+- [ ] Question du tir posée au propriétaire, réponse citée
+- [ ] Contrat, scènes, test de légitimité et indicateur écrits avant le code
+- [ ] Une seule définition de la gêne dans le moteur ; registre des couches mis à jour
+- [ ] Une série avant/après (100 matchs, PC), retrait si échec
+- [ ] Suite complète passée, compte comparé à l'attendu ; durée réelle relevée
+
+## Estimation
+
+Diagnostic (sonde des deux gênes, puissance, série, lecture) 1 h 30 ; contrat, scènes, test de légitimité 1 h ; code et tests 1 h 30 ; série, lecture et rapport 45 min ; total **4 h 45**. Confiance : faible (circularité avec le délai de réception à résoudre ; périmètre du tir selon la réponse du propriétaire). Au-delà de 4 h : examen du découpage au lancement (diagnostic puis loi). Machine (hors total) : diagnostic, une série avant/après, suite complète.
+
+## Comments
