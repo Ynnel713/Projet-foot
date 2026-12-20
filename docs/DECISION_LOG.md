@@ -2710,3 +2710,9 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives** : (a) conception complète (titre gardé pendant le vol et « coller ») ; (b) « rester » seul.
 - **Niveau** : 3 (Fred recommande C ; écart à la règle pré-enregistrée « C0 positive : contrat de l'étape 2 »).
 - **Statut** : validée par le propriétaire le 20/12/2026 : « C, rien dans L20a3 ».
+
+### DEC-185 — Méthode : validation de toute sonde de comportement avant série (propriétaire)
+- **Date** : 20/12/2026
+- **Origine** : instruments démentis du `L20b1` (DEC-182, DEC-184).
+- **Décision** : règle en cinq points (validation sur l'ancien moteur et cas vérifiés à la main, chiffres de la base retrouvés ; atteignabilité de chaque catégorie et seuil sur données réelles ; essai de 2 matchs = contrôle technique, jamais décision ; correction d'instrument écrite au ticket avant la série suivante, essai vu signalé, série échouée archivée ; pas de comportement absent du moteur simulé par la sonde sans le dire, sinon dette nommée). Inscrite dans `docs/agents/portes.md` (section « Validation des sondes de comportement avant série », après la règle commune) et dans la checklist de lancement de `docs/agents/poste-pc.md` (point 5 « Avant de lancer »). Documentation seule ; ni lot, ni ticket.
+- **Niveau** : propriétaire. **Statut** : décidée par le propriétaire le 20/12/2026 : « Ajoute à la méthode, en documentation seule (aucun code moteur), la règle de validation de sonde, à appliquer à toute sonde de comportement avant série […] Pas de nouveau lot, pas de nouveau ticket. »

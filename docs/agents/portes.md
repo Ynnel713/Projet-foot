@@ -18,6 +18,18 @@ Une porte dit si le moteur est en état de passer au thème suivant. Décision d
 - **Décisions de niveau 3 en attente** (décision du propriétaire du 18/12/2026, audit de la feuille de route, lot 4, DEC-148) : chaque contrat de porte porte un point « décisions de niveau 3 en attente, soumises en une fois ». Les questions de niveau 3 de Fred qui ne bloquent pas le ticket en cours y sont inscrites et soumises au propriétaire en une seule séance, à la porte (ou à la fin de la phase) ; celles qui bloquent le ticket en cours restent posées une par une. La ligne « niveau 3 » de `CLAUDE.md` (section « Sous-agents », `fred`) est alignée sur cette règle depuis le 18/12/2026 (décision du propriétaire : « Aligner CLAUDE.md », DEC-148) : le regroupement s'applique.
 - **Contrôle complet du test « attribut 99 contre 11 »** (DEC-034, ticket `L138a`), rejoué à chaque porte : `.venv\Scripts\python.exe -m pytest tests/test_attribut_99_contre_11.py -q -p no:cacheprovider -n 0 -m integration` (graines de scène 0 à 31, environ 19 min sur le PC) ; un couple non déclaré ou une ligne de la table qui ne sert plus fait échouer.
 
+## Validation des sondes de comportement avant série (règle du propriétaire du 20/12/2026, DEC-185)
+
+Règle de méthode, documentation seule, pour **toute sonde de comportement** (portes et tickets), après les instruments démentis du `L20b1` (DEC-182, DEC-184 ; leçon en section 9 de `revision-feuille-de-route.md`) :
+
+1. **Validation obligatoire avant série** : la sonde tourne d'abord sur l'ancien moteur et sur un petit échantillon de cas vérifiés à la main (lecture des traces), et doit retrouver les chiffres connus de la base. Aucune série n'est lancée sans cette validation.
+2. **Cas limites testés** : chaque catégorie et chaque seuil de la sonde doit être atteignable sur données réelles (par exemple, vérifier qu'une catégorie n'est pas vide par construction).
+3. **Essai de 2 matchs = contrôle technique, jamais décision** : il ne fixe aucun seuil, aucun critère, aucune règle de décision.
+4. **Toute correction d'instrument est écrite au ticket avant la série suivante**, avec la raison et l'essai vu signalé (amendement par une DEC) ; la série échouée reste archivée, non effacée.
+5. **La sonde ne simule pas un comportement que le moteur n'a pas sans le dire** ; si le moteur est en cause : dette nommée (`docs/DETTES.md`), pas de contournement dans la mesure.
+
+Le rapport de chaque ticket qui lance une série cite la validation faite (cas vérifiés, chiffres de la base retrouvés, atteignabilité des catégories). Contrôle au lancement : point « Avant de lancer » de `docs/agents/poste-pc.md`, section « Vitesse des séries et des sondes ».
+
 ## Porte A — cœur collectif, bascule comprise (`L121b`)
 
 **Candidat** : pointe de la branche `claude/v2-realisme-L105`, `eeded09` (= `main` + les 8 commits du thème A, du `L117` au `L105` ; ce que sera `main` après la fusion, qui attend la porte verte ; décision du propriétaire du 11/12/2026). **Référence** : `main` `50b077c` (moteur du `L116`, avant le thème A), sauf exceptions ci-dessous. Graines 0 à 99, PC.

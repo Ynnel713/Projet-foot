@@ -36,6 +36,7 @@ Résultats identiques au bit près. Depuis, un processus engage environ 110 Mo a
    - un seul travail lourd à la fois ;
    - annoncer la durée calculée avec le nombre réel de processus ;
    - au-delà d'environ 1 h, découper la série en tranches avec `--debut` (règle de `CLAUDE.md`).
+   - **validation de la sonde faite et écrite au ticket** (règle du 20/12/2026, DEC-185, détail : `docs/agents/portes.md`, section « Validation des sondes de comportement avant série ») : sonde passée sur l'ancien moteur, cas vérifiés à la main, chiffres connus de la base retrouvés ; chaque catégorie et chaque seuil atteignable sur données réelles ; l'essai de 2 matchs n'a fixé ni seuil, ni critère, ni règle ; toute correction d'instrument écrite au ticket (DEC) avec l'essai vu signalé, séries échouées archivées ; aucun comportement absent du moteur simulé par la sonde sans le dire (sinon dette nommée). Sans elle, pas de série.
 
 | Script | Pic par processus | Mesure |
 |---|---|---|
