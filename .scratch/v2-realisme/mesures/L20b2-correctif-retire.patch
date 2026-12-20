@@ -1,0 +1,292 @@
+diff --git a/tests/test_v2engine_temporiser.py b/tests/test_v2engine_temporiser.py
+new file mode 100644
+index 00000000..53849429
+--- /dev/null
++++ b/tests/test_v2engine_temporiser.py
+@@ -0,0 +1,163 @@
++"""Temporiser en un contre un (ticket v2-realisme/L20b2, étape 2, DEC-192) : seul face à un attaquant qui vient sur lui,
++le presseur règle l'instant où il arrive au contact sur l'arrivée de son couvreur, ou sur l'approche du porteur vers la
++surface ; loi continue des temps d'arrivée (`arrival_time_s`, sans délai de réaction), aucun attribut ni constante
++nouvelle. Scènes S1 à S7 du contrat, écrites avant la loi."""
++
++from __future__ import annotations
++
++import math
++from dataclasses import replace
++
++from v2engine.ball_state import BallState
++from v2engine.defense import (COVER_DEPTH_M, PRESSEUR, DefensiveRoles, _goal_side, arrival_time_s,
++                              contact_instant_s, hold_off_closing_mps, own_goal, press_point, presser_course)
++from v2engine import defense as defense_module
++from v2engine.geometry import Vec2
++from v2engine.match import TACKLE_RADIUS_M
++from v2engine.movement import ARRIVAL_DEADZONE_M, PlayerState, step
++
++DT = 0.1
++
++
++def _p(name: str, team: str = "home", x: float = 50.0, y: float = 34.0, vx: float = 0.0, vy: float = 0.0,
++       poste: str = "DC", **attributes: int) -> PlayerState:
++    return PlayerState(name=name, team=team, poste=poste, position=Vec2(x, y), velocity=Vec2(vx, vy), pace=60,
++                       acceleration=60, stamina=60, home_target=Vec2(x, y),
++                       attributes={k.replace("_", " "): v for k, v in attributes.items()} or None)
++
++
++def _play(holder: PlayerState, presser: PlayerState, partners: list[PlayerState], dt: float = DT,
++          horizon_s: float = 4.0) -> list[tuple[float, float, float]]:
++    """Scène jouée pas à pas, presseur fixé (sans relais de rôle : le couvreur immobile finirait plus près du porteur
++    et prendrait le pressing) : cible et vitesse de cible de `presser_course`, celles qu'écrit `update`, presseur
++    avancé par `movement.step`, porteur à vitesse constante, partenaires immobiles. Renvoie (instant, distance,
++    vitesse du presseur vers le porteur) à chaque pas."""
++    goal = own_goal(presser.team)
++    out = []
++    t = 0.0
++    while t < horizon_s - 1e-9:
++        target, target_velocity = presser_course(presser, holder, None, None, goal, partners)
++        presser = step(presser, dt, target, t / 60.0, 1.0, target_velocity=target_velocity)
++        holder = replace(holder, position=holder.position + holder.velocity * dt)
++        t += dt
++        u = holder.position - presser.position
++        d = u.length()
++        out.append((round(t, 6), d, (presser.velocity.x * u.x + presser.velocity.y * u.y) / max(d, 1e-9)))
++    return out
++
++
++def _assignment(holder: PlayerState, presser: PlayerState, partners: list[PlayerState]):
++    """Rôle écrit par `DefensiveRoles.update` au premier pas (intégration de la loi)."""
++    ball = BallState(position=holder.position, velocity=holder.velocity, holder=holder.name)
++    defense = DefensiveRoles()
++    defense.update([holder, presser, *partners], ball, None, 0.0)
++    a = defense.assignments[presser.name]
++    assert a.role == PRESSEUR
++    return a
++
++
++def _contact_s(rows, stop: float) -> float:
++    """Instant du contact : premier pas à la distance d'arrêt (zone morte de la loi d'arrivée comprise)."""
++    return next((t for t, d, _ in rows if d <= stop + ARRIVAL_DEADZONE_M + 1e-6), math.inf)
++
++
++# porteur « away » qui attaque le but de « home » (x = 0), à `x` du but, à 4 m/s, presseur arrêté à `gap` devant lui
++def _scene(partner_at: Vec2 | None = None, vx: float = -4.0, x: float = 45.0, gap: float = 3.0):
++    holder = _p("H", team="away", x=x, y=34.0, vx=vx, poste="ATT")
++    presser = _p("P", x=x - gap, y=34.0)
++    partners = [] if partner_at is None else [_p("C", x=partner_at.x, y=partner_at.y)]
++    return holder, presser, partners
++
++
++def test_s1_alone_against_a_runner_he_does_not_step_up() -> None:
++    holder, presser, partners = _scene()
++    a = _assignment(holder, presser, partners)
++    assert (a.target, a.target_velocity) == presser_course(presser, holder, None, None, own_goal("home"), partners)
++    assert a.target_velocity != holder.velocity  # update écrit bien la course qui temporise
++    rows = _play(holder, presser, partners, horizon_s=1.0)
++    assert sum(v for _, _, v in rows) / len(rows) <= 0.0
++
++
++def test_s2_with_a_partner_on_the_cover_point_nothing_changes() -> None:
++    holder, presser, _ = _scene()
++    spot = _goal_side(holder.position, own_goal("home"), COVER_DEPTH_M)
++    partners = [_p("C", x=spot.x, y=spot.y)]
++    a = _assignment(holder, presser, partners)
++    assert a.target == press_point(presser, holder, None)
++    assert a.target_velocity == holder.velocity
++    assert hold_off_closing_mps(presser, holder, a.target, own_goal("home"), partners) is None
++
++
++def test_s3_contact_comes_later_as_the_cover_is_further_and_without_jumps() -> None:
++    # départ à 10 m (à 3 m, parti arrêté, il ne peut pas prendre assez vite sa vitesse à reculons : contact à 0,5 s
++    # quel que soit le couvreur, la scène ne distinguerait rien)
++    goal = own_goal("home")
++    holder, presser, _ = _scene(x=55.0, gap=10.0)
++    spot = _goal_side(holder.position, goal, COVER_DEPTH_M)
++    stop = press_point(presser, holder, None).distance_to(holder.position)
++    contacts = []
++    for k in range(0, 81):  # couvreur de 0 à 20 m du point de couverture, par pas de 0,25 m, vers la touche
++        h, p, partners = _scene(Vec2(spot.x, spot.y + 0.25 * k), x=55.0, gap=10.0)
++        contacts.append(_contact_s(_play(h, p, partners, horizon_s=(55.0 - 16.5) / 4.0 + 1.0), stop))  # t_b0 + 1 s
++    # critère écrit avant le prototype (Fred, DEC-193) ; les temps de la scène sont des observations, pas des constantes
++    assert all(math.isfinite(c) for c in contacts)
++    assert all(b - a <= DT + 1e-6 for a, b in zip(contacts, contacts[1:]))  # aucune hausse de plus d'un pas
++    assert all(b >= a - DT - 1e-6 for a, b in zip(contacts, contacts[1:]))  # aucune baisse de plus d'un pas
++    assert contacts[-1] >= contacts[0] + 2 * DT - 1e-6  # plus tard quand le couvreur est plus loin
++
++
++def test_s4_against_a_stationary_or_retreating_holder_nothing_changes() -> None:
++    goal = own_goal("home")
++    for vx in (0.0, 3.0):  # arrêté ; recule vers son propre but
++        holder, presser, partners = _scene(vx=vx)
++        a = _assignment(holder, presser, partners)
++        assert a.target == press_point(presser, holder, None)
++        assert a.target_velocity == holder.velocity
++        assert hold_off_closing_mps(presser, holder, a.target, goal, partners) is None
++
++
++def test_s5_he_stops_giving_ground_at_the_edge_of_the_box() -> None:
++    # porteur à 17 m de la ligne des 16,5 m qui avance à 4 m/s : il y arrive en 0,125 s ; seul
++    goal = own_goal("home")
++    holder, presser, partners = _scene(x=16.5 + 0.5)
++    target = press_point(presser, holder, None)
++    closing = hold_off_closing_mps(presser, holder, target, goal, partners)
++    t_b = 0.5 / 4.0
++    if closing is not None:  # T - t_m <= t_b (t_m : rencontre à vitesse relative, DEC-193)
++        d = presser.position.distance_to(holder.position)
++        gap = d - target.distance_to(holder.position)
++        t_m = gap / (gap / arrival_time_s(presser, target) + 4.0)
++        assert gap / closing - t_m <= t_b + 1e-9
++    holder_in, presser_in, _ = _scene(x=16.0)  # déjà dans la profondeur de la surface : rien ne change
++    assert hold_off_closing_mps(presser_in, holder_in, press_point(presser_in, holder_in, None), goal, []) is None
++
++
++def test_s6_contact_instant_does_not_depend_on_the_time_step() -> None:
++    holder, presser, partners = _scene(Vec2(43.0, 44.0), x=55.0, gap=10.0)
++    stop = press_point(presser, holder, None).distance_to(holder.position)
++    coarse = _contact_s(_play(holder, presser, partners, dt=DT, horizon_s=6.0), stop)
++    fine = _contact_s(_play(holder, presser, partners, dt=DT / 2.0, horizon_s=6.0), stop)
++    assert math.isfinite(coarse) and abs(coarse - fine) <= DT + 1e-6
++
++
++def test_s7_aggression_acts_only_through_the_stop_distance(monkeypatch) -> None:
++    goal = own_goal("home")
++    monkeypatch.setattr(defense_module, "stop_distance_m", lambda player: 1.2)
++    got = []
++    for note in (99, 11):
++        holder, _, partners = _scene(Vec2(41.0, 40.0))
++        presser = _p("P", x=42.0, y=34.0, Aggression=note)
++        target = press_point(presser, holder, None)
++        got.append(hold_off_closing_mps(presser, holder, target, goal, partners))
++    assert got[0] is not None and got[0] == got[1]
++
++
++def test_contact_instant_law() -> None:
++    # own = (d - stop) / t_p ; t_m = (d - stop) / (own + h) ; T = t_m + max(0, min(t_s, t_b) - t_m) * h / (own + h)
++    law = contact_instant_s
++    assert math.isclose(law(3.0, 1.0, 0.5, 2.0, math.inf, 4.0), 0.25 + 1.75 * 0.5)  # own = h = 4 : moitié de l'attente
++    assert math.isclose(law(3.0, 1.0, 0.5, 2.0, math.inf, 2.0), 1 / 3 + (2.0 - 1 / 3) / 3)  # h = own / 2 : un tiers
++    assert math.isclose(law(3.0, 1.0, 0.5, 0.2, math.inf, 4.0), 0.25)  # couvreur là avant la rencontre
++    assert math.isclose(law(3.0, 1.0, 0.5, 2.0, 1.0, 4.0), 0.25 + 0.75 * 0.5)  # surface avant le couvreur
++    assert math.isclose(law(3.0, 1.0, 0.5, 2.0, math.inf, 0.0), 0.5)  # porteur qui ne vient pas : sa course seule
++    assert law(1.0, 1.0, 0.5, 2.0, math.inf, 4.0) == 0.5  # déjà à sa distance d'arrêt
+diff --git a/v2engine/defense.py b/v2engine/defense.py
+index ba7e2aec..5a8c65cf 100644
+--- a/v2engine/defense.py
++++ b/v2engine/defense.py
+@@ -137,7 +137,8 @@ from v2engine.condition import effective_rating
+ from v2engine.ball_state import BallState
+ from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
+ from v2engine.flux import DEFENSE
+-from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
++from v2engine.geometry import (PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2,
++                               clamp_to_pitch)
+ from v2engine.movement import PlayerState, max_speed_mps, time_to_reach_s
+ from v2engine.possession import MISS_RETRY_S
+ from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+@@ -401,11 +402,12 @@ def follow_probability(player: PlayerState) -> float:
+ 
+ 
+ def press_point(presser: PlayerState, holder: PlayerState, receiver: PlayerState | None,
+-                aim: Vec2 | None = None) -> Vec2:
++                aim: Vec2 | None = None, distance: float | None = None) -> Vec2:
+     """Où le presseur se présente : à sa distance d'arrêt (Aggression) du porteur, du côté de la ligne de passe vers
+     `receiver` (ou de la ligne vers `aim`, le but défendu pour la ligne de tir, ticket v2-realisme/10k), à au plus
+-    `SHADOW_M` de son approche directe."""
+-    distance = stop_distance_m(presser)
++    `SHADOW_M` de son approche directe. `distance` : à cette distance du porteur au lieu de la distance d'arrêt, sur le
++    même arc (le presseur qui temporise tient l'écart, ticket v2-realisme/L20b2)."""
++    distance = stop_distance_m(presser) if distance is None else distance
+     approach = presser.position - holder.position
+     toward = aim if aim is not None else (receiver.position if receiver is not None else None)
+     if approach.length() < 1e-9 or toward is None or toward.distance_to(holder.position) < 1e-9:
+@@ -420,6 +422,75 @@ def press_point(presser: PlayerState, holder: PlayerState, receiver: PlayerState
+     return clamp_to_pitch(holder.position + Vec2(math.cos(angle), math.sin(angle)) * distance)
+ 
+ 
++def contact_instant_s(distance: float, stop: float, t_p: float, t_s: float, t_b: float, closing_by_holder: float) -> float:
++    """Instant voulu du contact (ticket v2-realisme/L20b2, DEC-192 et DEC-193) : T = t_m + max(0, min(t_s, t_b) - t_m)
++    · h / (own + h). `t_p` : son temps jusqu'à son point de contact ; own = (distance - stop) / t_p, son propre
++    rapprochement ; `h` (`closing_by_holder`) : vitesse du porteur vers lui ; t_m = (distance - stop) / (own + h),
++    l'instant de la rencontre à vitesse relative (DEC-193 : l'attaquant vient aussi) ; `t_s` : premier partenaire au
++    point de couverture ; `t_b` : porteur jusqu'à l'entrée de la surface. Il attend son couvreur en laissant venir
++    l'attaquant, pour la part du rapprochement que l'attaquant fournit lui-même, jamais au-delà de la surface."""
++    if t_p <= 0.0 or distance <= stop:
++        return t_p
++    own = (distance - stop) / t_p
++    meet = (distance - stop) / (own + closing_by_holder)
++    return meet + max(0.0, min(t_s, t_b) - meet) * (closing_by_holder / (own + closing_by_holder))
++
++
++def hold_off_closing_mps(presser: PlayerState, holder: PlayerState, target: Vec2, goal: Vec2,
++                         partners: list[PlayerState]) -> float | None:
++    """Temporiser en un contre un (ticket v2-realisme/L20b2, DEC-192) : vitesse de rapprochement voulue (m/s) du
++    presseur vers le porteur, ou None s'il monte comme avant. Loi des temps d'arrivée seule : tous viennent de
++    `arrival_time_s` (temps d'arrivée commun, sans délai de réaction : le presseur et ses partenaires sont déjà en
++    phase défensive, rien à percevoir ; dette D-44 non touchée) ; aucun attribut lu en dehors des capacités (Pace,
++    Acceleration, réserves, règle R5) : Aggression n'agit que par la distance d'arrêt, point final (`target`). Ne
++    change rien contre un porteur arrêté, qui recule ou part de côté (h nul), ni quand un partenaire est déjà sur le
++    point de couverture (`COVER_DEPTH_M`, paramètre de loi) ou que le porteur est dans la profondeur de la surface
++    (`PENALTY_AREA_DEPTH_M`, paramètre de géométrie). Limite déclarée : aucune variation mentale du choix (D-46)."""
++    approach = holder.position - presser.position
++    distance = approach.length()
++    stop = target.distance_to(holder.position)
++    if distance < 1e-9 or distance <= stop:
++        return None
++    u = approach * (1.0 / distance)
++    closing_by_holder = -(holder.velocity.x * u.x + holder.velocity.y * u.y)
++    if closing_by_holder <= 0.0:
++        return None
++    t_p = arrival_time_s(presser, target)
++    if t_p <= 0.0:
++        return None
++    meet = (distance - stop) / ((distance - stop) / t_p + closing_by_holder)  # rencontre à vitesse relative (DEC-193)
++    toward = 1.0 if goal.x > holder.position.x else -1.0
++    depth = abs(holder.position.x - goal.x) - PENALTY_AREA_DEPTH_M
++    forward = toward * holder.velocity.x
++    t_b = 0.0 if depth <= 0.0 else (depth / forward if forward > 0.0 else math.inf)
++    if t_b <= meet:
++        return None
++    spot = _goal_side(holder.position, goal, COVER_DEPTH_M)
++    t_s = math.inf
++    for partner in partners:
++        t_s = min(t_s, arrival_time_s(partner, spot))
++        if t_s <= meet:
++            return None
++    wanted = contact_instant_s(distance, stop, t_p, t_s, t_b, closing_by_holder)
++    if wanted <= meet:
++        return None
++    return (distance - stop) / wanted
++
++
++def presser_course(presser: PlayerState, holder: PlayerState, closed: PlayerState | None, aim: Vec2 | None, goal: Vec2,
++                   partners: list[PlayerState]) -> tuple[Vec2, Vec2]:
++    """Cible et vitesse de cible du presseur : son point de contact (`press_point`) à la vitesse du porteur ; s'il
++    temporise (`hold_off_closing_mps`, ticket v2-realisme/L20b2), il tient l'écart sur le même arc et le ferme au
++    rythme voulu, jusqu'à l'arrivée de son couvreur ou de l'attaquant à la surface."""
++    target = press_point(presser, holder, closed, aim=aim)
++    closing = hold_off_closing_mps(presser, holder, target, goal, partners)
++    if closing is None:
++        return target, holder.velocity
++    gap = presser.position - holder.position
++    return (press_point(presser, holder, closed, aim=aim, distance=gap.length()),
++            holder.velocity - gap.normalized() * closing)
++
++
+ def _goal_side(point: Vec2, goal: Vec2, distance: float) -> Vec2:
+     """Point à `distance` de `point`, vers le but (le point lui-même s'il est déjà dans le but)."""
+     to_goal = goal - point
+@@ -669,11 +740,13 @@ class DefensiveRoles:
+             self.holders[(PRESSEUR, holder.name)] = presser.name
+             self.burst[presser.name] = (holder.name, now_s)
+         if holder.position.distance_to(goal) <= SHOT_LANE_RANGE_M and self._reads_shot(presser, holder):
+-            target = press_point(presser, holder, None, aim=goal)  # ligne de tir (ticket v2-realisme/10k)
++            closed, aim = None, goal  # ligne de tir (ticket v2-realisme/10k)
+         else:
+-            target = press_point(presser, holder, self._lane(presser, holder, players, goal))
++            closed, aim = self._lane(presser, holder, players, goal), None
++        partners = [p for p in players if p.team == team and p.poste != "GK" and p.name != presser.name]
++        target, target_velocity = presser_course(presser, holder, closed, aim, goal, partners)
+         self.assignments[presser.name] = Assignment(
+-            PRESSEUR, target, holder.name, holder.velocity, press_intensity(presser),
++            PRESSEUR, target, holder.name, target_velocity, press_intensity(presser),
+             in_zone(presser.name, places, holder.position, goal) if presser.name in places else None,
+             places.get(presser.name))
+         free.remove(presser)

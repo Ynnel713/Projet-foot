@@ -1,0 +1,10 @@
+matchs : 100 ; épisodes stratifiés rejoués : 25190
+réel (moteur de base) : contraste +9.1 points (4351 seuls retenus)
+rejeu de base : contraste +8.0 points ; accord épisode par épisode 95.5 %
+   seul, rejeu de base : part qui monte 94.0 % (4359)
+   seul, rejeu loi A : part qui monte 89.3 % (4359)
+   soutenu, rejeu de base : part qui monte 81.6 % (20831)
+   soutenu, rejeu loi A : part qui monte 77.4 % (20831)
+loi A prédite : contraste +7.4 [+6.3 ; +8.4] points
+validation du rejeu : tenue ; règle : C1 prédit en échec -> propriétaire
+durée : 14.8 min
