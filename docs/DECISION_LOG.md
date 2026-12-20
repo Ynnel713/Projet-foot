@@ -2691,3 +2691,22 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Décision** : `L186`, phase 2, vague 1, rang 48 (après `L57`, juste avant `L54`) ; le pressing d'équipe ne part sur passe en retrait ou réception en reculant que si le receveur est en difficulté (dos au jeu, ou défenseur le plus proche arrivant avant la fin de son temps de contrôle et de jeu), sans seuil de distance ; ne touche ni D-36, ni la montée de 5 m, ni la limite de la dernière ligne ; contrat pré-enregistré (hypothèse, dénominateur, critères : part des lancements avec receveur en difficulté, récupération dans l'épisode, 12 gardes ; règle) ; une seule série, retrait si échec, pas de deuxième version. D-35 acceptée en phase 2, porteur `L186`, rendez-vous porte 2, sans code. Contrôle des dettes orphelines : D-22 et D-36 sans porteur actif, passées en « porteur à nommer — cas restant », rendez-vous porte 2.
 - **Niveau** : propriétaire.
 - **Statut** : validée par le propriétaire le 20/12/2026 : « Crée dans la roadmap phase 2 le lot porteur D-37 « Déclenchement du pressing collectif sur la difficulté du receveur », phase 2, vague 1, rang juste avant L54 (après L57), documentation seule, aucun code moteur à ce stade. » ; vaut dérogation écrite pour ce seul lot (règle 3 de l'ordre des phases).
+
+### DEC-177 — `L20a3` étape 1 : contrat de mesure C0 et Q2 (Fred, niveau 1)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20a3
+- **Décision** : contrat retenu (option a) : C0 = condition du `L20a` remesurée en modèle A (DEC-175 ; point de contact à `stop_distance_m`, seuil 5 %, trois issues), modèle B en information pour reproduire M2 ; Q2 = parmi les marqueurs à leur distance au départ et passes reçues, part encore à leur distance à la réception, contre 50 %, sur des marqueurs observés. Ajouts à Q2 en information seulement : témoin sans passe (retour vers la moyenne), décomposition receveur / marqueur de la variation pendant le vol, part des passes non reçues et coupées par le marqueur, distance de marquage relue à la réception ; issues de Q2 reformulées (négative : cause non attribuée ; positive : ne vaut que pour les départs pas à leur distance).
+- **Alternatives rejetées** : (b) contrefactuel « marqueur tenu » simulé (conduite inventée) ; (c) C0 en modèle B (contredit DEC-175).
+- **Critère d'arrêt** : sonde neutre 100 sur 100, autotest vert, reproduction de M2 (20,7 % ; B 5,0 % dans l'intervalle), sinon lecture arrêtée. Atteint.
+- **Niveau** : 1 (Fred).
+- **Statut** : autorisée (niveau 1), appliquée avant la série.
+
+### DEC-178 — `L20a3` : aucun correctif après C0 et Q2 positives ; clos en mesure seule ; « coller » candidat du `L20b` (Fred, niveau 3)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20a3
+- **Question** : quel correctif (coller, rester, aucun) après C0 7,9 % [7,2 ; 8,6] et Q2 77,7 % [76,2 ; 79,2] (100 matchs, PC) ?
+- **Mesure** : `L20a3-sonde-100.json` : perte pendant le vol portée par le receveur (+ 1,15 m) ; écart de la base hérité du départ (D-45) ; « coller » environ 1,1 cas par match avec passe reçue.
+- **Décision** : option C : aucun correctif dans `L20a3`, clos en mesure seule ; « coller » volet candidat du `L20b` (couche du presseur), mesuré à son lancement ; D-45 ouverte, porteur à nommer — cas restant, rendez-vous porte 2 ; lien D-44 (`L164`).
+- **Alternatives** : (a) conception complète (titre gardé pendant le vol et « coller ») ; (b) « rester » seul.
+- **Niveau** : 3 (Fred recommande C ; écart à la règle pré-enregistrée « C0 positive : contrat de l'étape 2 »).
+- **Statut** : validée par le propriétaire le 20/12/2026 : « C, rien dans L20a3 ».

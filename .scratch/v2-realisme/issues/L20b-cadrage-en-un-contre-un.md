@@ -6,6 +6,8 @@
 
 **What to build :** repris du `10o` (fermer l'intérieur, temporiser sans soutien, sortir fort sur un receveur dos au jeu ou un contrôle raté, ne pas plonger), contrat chiffré au lancement : inventaire du code, base mesurée d'abord, hypothèse et critère d'arrêt écrits avant le code ; le volet « attendre le soutien » réintroduit un volet abandonné au `v2-attributs-contextes/04a` : décision explicite du propriétaire avant le code.
 
+**Volet candidat « coller » (DEC-178, 20/12/2026, décision du propriétaire au `L20a3`) :** quand le marqueur à sa distance peut être au contact côté but du receveur avant le ballon (7,9 % [7,2 ; 8,6] de ces départs, environ 1,1 cas par match avec passe reçue, modèle A, `L20a3`), « sortir fort » dans la couche du presseur du point de réception, pas par un titre de marquage gardé pendant le vol (seconde couche refusée par Fred). Au lancement, mesurer d'abord la part des cas atteignables où le presseur du point de réception est déjà l'ancien marqueur, et la part au contact à la réception (base 25,9 %) ; la règle de temps suit la loi du délai tranchée par D-44 (`L164`), jamais deux lois dans une décision.
+
 **Blocked by :** `L20a`. **Bloque :** `L21`, `L24`, `L26`, `L54`, `L80`.
 
 ## Estimation
