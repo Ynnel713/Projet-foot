@@ -1,0 +1,248 @@
+diff --git a/docs/DETTES.md b/docs/DETTES.md
+index 9812a859..26399547 100644
+--- a/docs/DETTES.md
++++ b/docs/DETTES.md
+@@ -35,7 +35,7 @@ Mesures de référence : main post-`L43b` (100 matchs, `docs/SANITY_BAND.md`) po
+ | D-14 | Face-à-face du gardien − 8 %, buts − 6 % (effets non significatifs) | `L51b`, `L53b`, `L163` | 100 matchs : non significatifs ; — ; — | `POOL-01` | ouverte (statistique) | aucun (test apparié de `POOL-01`) |
+ | D-15 | Durée d'un match de staging plus longue que main | partie 1, staging 20 matchs | 172 s contre 124 s (18 contre 10 processus) ; — ; — | `POOL-01` (machine seule, 10 processus) | à vérifier | durée par match (rapport CAL-01) |
+ | D-16 | Garde de l'axe du côté faible : position forcée à 1 m de l'axe (`bloc._SLIDE_AXIS_M`, garde du ticket `v2-collectif/04`), contraire à DEC-105 (biais doux seulement) | `CON-01` (`docs/REGISTRE_CONSTANTES.md`) ; DEC-105 | latéral opposé à 5,0 m de l'axe en défense placée (`L96`, diagnostic) ; biais continu dans le score de placement ; — | `PER-01` (audit), puis ticket seulement après lui (DEC-105) | ouverte | aucun volume CAL-01 |
+-| D-17 | Seuils binaires de distance des comportements défensifs (`FOLLOW_M` 15 m et 20 autres seuils de `defense.py` et `bloc.py` sans repère réel), rustines candidates | `CON-01` (`docs/REGISTRE_CONSTANTES.md`, famille « seuils binaires ») | 21 seuils tout ou rien ; loi continue (distance ou temps d'arrivée pondéré) ou repère réel ; — | `PER-01` (audit des comportements défensifs) | ouverte | aucun volume CAL-01 |
++| D-17 | Seuils binaires de distance des comportements défensifs (`FOLLOW_M` 15 m et 19 autres seuils de `defense.py` et `bloc.py` sans repère réel), rustines candidates | `CON-01` (`docs/REGISTRE_CONSTANTES.md`, famille « seuils binaires ») | 20 seuils tout ou rien (`SHOT_LANE_RANGE_M` retiré au `L20b1`, 20/12/2026, DEC-180) ; loi continue (distance ou temps d'arrivée pondéré) ou repère réel ; — | `PER-01` (audit des comportements défensifs) | ouverte | aucun volume CAL-01 |
+ | D-18 | Vitesse de frappe fixe à 30 m/s : tous les tirs (penalties, têtes, parades, tirs dévissés compris) partent à `possession.MAX_PASS_MPS` (`match.SHOT_SPEED_MPS`), quel que soit le tireur | `CON-01` ; DEC-112 | 30 m/s pour tout tireur ; vitesse selon Long Shots et l'élan ; — | `L32` (phase 4, avant `L144`) ; au lancement, `L32` reprend tous les usages de `SHOT_SPEED_MPS` (`match.py:497`, `:768`, `:788`, `:1371`, `:1414`), la vitesse de la parade dérivant du tir reçu (remarque de l'expert du `CON-01`), sinon la dette n'est résolue qu'en partie | ouverte (renvoi, pas de ticket nouveau) | aucun volume CAL-01 |
+ | D-19a | Durée fixe du pressing d'équipe, tout ou rien : `TRIGGER_S` 5 s (les suiveurs gardent 5 s des receveurs hors d'atteinte) ; validée par le propriétaire, reclassée `constante de réglage` (DEC-113) ; scindée de D-19 le 18/12/2026 (audit, lot 5, DEC-149) | `AUTHORED-RULES` (réserve A1 de l'expert) ; `docs/REGISTRE_CONSTANTES.md` ; D-19 | 1 constante sans attribut ni repère réel ; fin de l'épisode tirée d'une loi (sortie par condition du `L08c`, DEC-074, fin à l'arrêt de jeu, avec couvreur du presseur) ; — | `L176` (lot conditionnel « sortie du pressing par condition, avec couvreur », DEC-149) ; si `L176` est retiré à `L142`, retour à `PER-01` ; `L176` retiré le 19/12/2026 (DEC-157) : retour à `PER-01` | ouverte | aucun volume CAL-01 |
+ | D-19b | Durées et effectif fixes, tout ou rien, des autres comportements défensifs : `HESITATION_S` 1,5 s (flottement du défenseur qui lève la main), `OFFSIDE_OUT_S` 1,5 s (attaquant fautif écarté), `REST_DEFENDERS` 2 (joueurs restés derrière au contre-pressing) ; validées par le propriétaire, reclassées `constante de réglage` (DEC-113) ; scindée de D-19 le 18/12/2026 (audit, lot 5, DEC-149) | `AUTHORED-RULES` (réserve A1 de l'expert) ; `docs/REGISTRE_CONSTANTES.md` ; D-19 | 3 constantes sans attribut ni repère réel ; fin ou effectif tirés d'une loi (attributs, temps d'arrivée, situation) ; — | `PER-01` (audit des comportements défensifs) | ouverte | aucun volume CAL-01 |
+@@ -65,6 +65,7 @@ Mesures de référence : main post-`L43b` (100 matchs, `docs/SANITY_BAND.md`) po
+ | D-43 | Portée du tacle debout sans source : `match.TACKLE_RADIUS_M` (1,5 m, `match.py:113`), distance à laquelle un adversaire du porteur peut tenter un tacle debout (`match.py:1074`, `:1085` ; référence de `duel.py:311`), classée `inconnu` au registre des constantes ; aucune source trouvée | `L20a1` (réserve A1 de l'expert, passage 2) ; décision du propriétaire du 20/12/2026 (« Inscris deux lignes distinctes au registre : […] tacle 1,5 m = « inconnu », en dette nommée ») | non chiffrée ; cible : une source (physiologie : longueur de jambe et fente) ou une loi (portée selon la taille et l'`Agility` du défenseur) ; l'usage du `L20a1` (point d'arrivée d'une course, paramètre de loi à calibrer, CAL-01) est distinct | **`L23`** (décision du propriétaire du 20/12/2026, lancement du `L20a2` : « D-43 : L23 comme porteur accepté » ; ajout au périmètre chiffré dans le ticket, + 1 h 30) ; reste « inconnu » au registre, jamais codé comme constante ; rendez-vous : porte 2 (`L54`) si `L23` n'est pas livré avant | ouverte | aucun volume CAL-01 |
+ | D-44 | Délai de réaction : trois modèles pour le même délai. La loi de mouvement garde l'élan pendant un délai (`movement.time_to_reach_s`, paramètre `delay_s`, `movement.py:262`) mais aucune estimation de la défense ne l'utilise : elles ajoutent `reaction_delay_s` (Anticipation) comme un temps mort à l'arrêt (loi du `L20a1`, `reception.pinned_from_behind`, `reception.py:111` ; `defense._keep`, `defense.py:602` ; couvreur `:844` ; compensation `:924` ; chasseur `cerveau.py:167`) ; `decision.py:58-69` garde l'élan pendant `REACTION_S` = 0,3 s fixe, sans attribut ; le vrai marqueur change de cible dès le départ de la passe, sans délai (`defense.py:620-626`) | `L20a2` (essai de 2 matchs : capacité d'un marqueur bien placé 1,9 % en temps mort à l'arrêt) ; décision du propriétaire du 20/12/2026 (modèle A pour la mesure, « B refusé : l'immobilité est un artefact de calcul ») | non chiffrée ; cible : un seul modèle du délai (élan gardé, durée selon Anticipation) pour les estimations et pour la reprise de cible ; aucune constante nouvelle | porteur à nommer — cas restant ; candidat : `L164` (temps d'arrivée, interception et ballon libre) ; touche la loi du `L20a1` ; **rendez-vous : porte 2 (`L54`)** ; aucun code maintenant | ouverte | aucun volume CAL-01 |
+ | D-45 | Marqueur loin de son attaquant au départ de la passe : 7,15 m en médiane, écart à sa distance de marquage 4,34 m (M2 du `L20a`, reproduit au `L20a2`) ; **cause de l'échec de tenue non confirmée** : même placé à sa distance au départ, le marqueur n'est à 1 m de son point à l'arrivée du ballon que dans 2,8 % [2,6 ; 3,0] des échecs (Q0 négative, modèle A, 100 matchs, PC), mais l'instrument est limité (délai de réaction de 0,4 à 1,0 s au moins égal au vol de 0,5 à 0,8 s, tolérance de 1 m : le critère lit surtout la course du receveur ; réserve A1 de l'expert, acceptée par le propriétaire le 20/12/2026) ; **proximité à la réception mesurée au `L20a3` (100 matchs, PC)** : un marqueur à sa distance au départ l'est encore à la réception dans 77,7 % [76,2 ; 79,2] (témoin sans passe 86,4 %), la perte pendant le vol venant du receveur qui va au ballon (+ 1,15 m) ; les 79,4 % de départs « pas à sa distance » arrivent à 7,19 m (8,94 m au départ) : **l'écart à la réception est hérité du départ** ; cause de la tenue avant la passe à diagnostiquer | `L20a2` (diagnostic, mesure seule, 20/12/2026) ; décision du propriétaire au lancement : « Si le diagnostic ne confirme pas le marqueur à 7 m comme cause, pas de correctif. » | non chiffrée ; aucune cible tant que la cause de la tenue avant la passe n'est pas établie (conduite pendant le vol tranchée au `L20a3`, DEC-178) ; aucune constante | **porteur à nommer — cas restant** (`L20a3` clos en mesure seule le 20/12/2026, DEC-178 : « C, rien dans L20a3 » ; porteur non nommé par le propriétaire) ; diagnostic de la tenue avant la passe, sans ticket créé (DEC-108 point 1) ; lue avec D-44 ; rendez-vous : porte 2 (`L54`) | ouverte | aucun volume CAL-01 |
++| D-46 | Temporiser absent : seul face à un attaquant lancé, le presseur engage comme s'il était soutenu (à portée de tacle dans la seconde 84,6 % sans soutien, 84,5 % avec ; contraste + 0,0 [− 1,0 ; + 1,1] point, `L20b`, 100 matchs, PC) ; enjeu non établi (dépassé 33,9 % contre 24,7 %, tir dans les 10 s 4,1 % contre 7,9 %, situations non appariées) | `L20b` (diagnostic, 20/12/2026) ; décision du propriétaire : « Oui, mesurer d'abord (Recommandé) » (DEC-180) | non chiffrée ; aucune cible avant la mesure appariée ; distance gardée et définition du soutien proposées au propriétaire avant le code ; risque R1 (Aggression, Decisions) à examiner | **`L20b2`** (à créer à la reprise, après `L20b1` ; mesure à situations comparables d'abord) ; rendez-vous : porte 2 (`L54`) | ouverte | aucun volume CAL-01 |
+ 
+ ## Vérification à la source (lot `DETTES`, 17/12/2026)
+ 
+diff --git a/docs/REGISTRE_CONSTANTES.md b/docs/REGISTRE_CONSTANTES.md
+index 01574971..e6d53692 100644
+--- a/docs/REGISTRE_CONSTANTES.md
++++ b/docs/REGISTRE_CONSTANTES.md
+@@ -38,13 +38,13 @@ Créé le 17/12/2026 (DEC-095), lot `methode/CON-01` (1 h), section « Outillage
+ | Famille | Constantes (fichier) | Type | Justification lue | Test d'ablation |
+ |---|---|---|---|---|
+ | Courbes d'attribut (base, amplitude, min, max) | `_MARKING_M`, `_STAYS`, `_PRESS_INTENSITY`, `_PRESS_REST_S`, `_REPLACE_INTENSITY`, `_HOLD_INTENSITY`, `_RETURN_INTENSITY`, `_REPLACE_CALM_INTENSITY`, `_URGENCY_MARGIN_S`, `_GOOD_LANE`, `_STOP_M`, `_FOLLOWS` (`defense.py:153-196`) ; `_POSITIONING_ERROR_M`, `_TEAMWORK_TOLERANCE_M`, `_DEPTH_READ`, `_LANE_READ` (`bloc.py:141-171`) ; `_LINE_READ_ERROR_M`, `_KEEP_ONSIDE`, `_SEES_FLAG` (`offside.py:82-87`) | paramètre de loi (attribut branché) | chacune lie un attribut à un effet (carte `docs/CARTE_ATTRIBUTS_V2.md`) ; bornes posées à leur ticket, rarement sourcées | attribut sans effet sur ce comportement ; contrôlé par le test « attribut 99 contre 11 » (`L138`) |
+-| Seuils binaires de distance ou de vitesse | `DANGER_M` 25, `DANGER_ZONE_M` 35, `THREAT_MIN_SPEED_MPS` 4, `FOLLOW_M` 15, `SHOT_LANE_RANGE_M` 25, `OPTION_RANGE_M` 40, `BACKWARD_MPS` 0,5, `BACKWARD_PASS_M` 3, `HOLE_AWAY_M` 10, `HOLE_FILLED_M` 5, `HOLE_DANGER_M` 20, `ZONE_DEPTH_M` 8, `ZONE_WIDTH_M` 10, `WIDE_LAST_THIRD_M` 35, `POST_ZONES_MAX_M` 20 (`defense.py`) ; `DEPTH_SPACE_M` 25, `BUILD_UP_ZONE_M` 35, `STAY_HIGH_MIN_M` 45, `LANE_RANGE_M` 8 à 30, `LANE_FROM_PLACE_M` 5 (`bloc.py`) | constante de réglage (rustine candidate), sauf validation citée | `SHOT_LANE_RANGE_M` : repère interne au moteur (8 tirs sur 167 au-delà de 25 m, ticket `10k`) ; les autres : aucun repère réel dans le code | chaque seuil devient tout ou rien à sa frontière ; loi générale attendue : distance ou temps d'arrivée pondéré en continu. Audit au lot `PER-01` (dette D-17) |
++| Seuils binaires de distance ou de vitesse | `DANGER_M` 25, `DANGER_ZONE_M` 35, `THREAT_MIN_SPEED_MPS` 4, `FOLLOW_M` 15, `OPTION_RANGE_M` 40, `BACKWARD_MPS` 0,5, `BACKWARD_PASS_M` 3, `HOLE_AWAY_M` 10, `HOLE_FILLED_M` 5, `HOLE_DANGER_M` 20, `ZONE_DEPTH_M` 8, `ZONE_WIDTH_M` 10, `WIDE_LAST_THIRD_M` 35, `POST_ZONES_MAX_M` 20 (`defense.py`) ; `DEPTH_SPACE_M` 25, `BUILD_UP_ZONE_M` 35, `STAY_HIGH_MIN_M` 45, `LANE_RANGE_M` 8 à 30, `LANE_FROM_PLACE_M` 5 (`bloc.py`) | constante de réglage (rustine candidate), sauf validation citée | aucun repère réel dans le code (`SHOT_LANE_RANGE_M` 25 m retiré au `L20b1`, décision du propriétaire du 20/12/2026, DEC-180 : remplacé par la comparaison continue du danger de la passe lue et de la conduite, `defense.carry_point`, portée `DRIBBLE_REACH_M` partagée avec le porteur, DEC-181) | chaque seuil devient tout ou rien à sa frontière ; loi générale attendue : distance ou temps d'arrivée pondéré en continu. Audit au lot `PER-01` (dette D-17) |
+ | Hystérésis et marges de maintien | `ZONE_HOLD_MARGIN_M` 2, `PRESS_ZONE_MARGIN_S` 1, `MISS_FRESH_S` 0,25 (`defense.py`) ; `_SLIDE_BLEND_M` 10 (fondu, `bloc.py:164`) | `_SLIDE_BLEND_M` : constante de calcul (fondu continu) ; les autres : constante de réglage | `ZONE_HOLD_MARGIN_M` : réserve A2 d'un expert (contre le clignotement d'une zone) | sans hystérésis : rôles qui clignotent à la frontière ; même famille que la marge de 0,3 s retirée au `L117` |
+ | Durées | `PRESS_BURST_S` 5, `TRIGGER_S` 5 (`defense.py`) ; `POSITIONING_REDRAW_S` 5, `LINE_LAG_MAX_S` 1,5, `BUILD_UP_RAMP_S` 3 (`bloc.py`) ; `HESITATION_S` 1,5, `OFFSIDE_OUT_S` 1,5 (`offside.py`) | `LINE_LAG_MAX_S` : paramètre de loi (borne d'un retard continu selon Teamwork, 28/10/2026) ; `TRIGGER_S` (02/11/2026), `HESITATION_S`, `OFFSIDE_OUT_S` (28/10/2026, « valeurs de départ ajustables ») : constante de réglage, validée (durées fixes, tout ou rien à leur fin ; dettes D-19a pour `TRIGGER_S`, D-19b pour les autres, scindées le 18/12/2026, DEC-149) ; `POSITIONING_REDRAW_S`, `PRESS_BURST_S`, `BUILD_UP_RAMP_S` : inconnu | aucune source réelle | sans durée : comportement instantané ou permanent ; `TRIGGER_S` : voir le `L08c` (sortie du contre-pressing par condition, retirée) |
+ | Parts et intensités | `FOLLOW_CATCH_UP` 0,10 (`defense.py`) ; `BLOCK_SHIFT` (0,5 ; 0,3), `LINE_BALL_FOLLOW` 0,5, `SLIDE_BALL_SIDE` 0,45, `SLIDE_FAR_TUCK` 0,5, `BUILD_UP_PRESS_SPREAD` 0,5, `LANE_SPAN` (0,2 ; 0,8), `STYLE_EXPRESSION_BASE` 0,5 (`bloc.py`) ; `HESITATION_INTENSITY` 0,4 (`offside.py`) | paramètre de loi (`SLIDE_*` 04/12/2026, `HESITATION_INTENSITY` 28/10/2026) ; les autres : constante de réglage | `FOLLOW_CATCH_UP` : 3 km/h pour un joueur moyen, 0,20 essayé sans effet | part nulle : le bloc ne suit pas le ballon ; part 1 : il le suit entièrement |
+ | Formes, hauteurs et écarts de lignes | `SHAPE_WITHOUT_BALL` 32 × 40 m, `SHAPE_WITH_BALL` 42 × 46 m, `LINE_HEIGHT_M` 35, `LINE_HEIGHT_WITH_BALL_M` 40, `PRESSURE_STEP_M` 5, `PRESSED_M` 3 / `FREE_M` 9, `CUSHION_RUN_M` 30, `GAP_DEF_MID_M`, `GAP_MID_ATT_M`, `WIDTH_HOLD_M` 23, `WIDTH_FADE_M` 10, `DEPTH_DROP_M` 3, `BUILD_UP_TOUCHLINE_M` 2, `BUILD_UP_PRESS_COUNT` (2 ; 4) (`bloc.py`) | paramètre de loi (repères tactiques ; `LINE_HEIGHT_WITH_BALL_M` 16/11/2026) ; les autres : inconnu | ordres de grandeur d'un bloc réel (compacité de 30 à 40 m) cités dans les tickets d'origine, pas dans le code | sans forme visée : le bloc n'a plus de compacité, chaque joueur suit sa seule place |
+ | Règle du jeu et perception | `OFFSIDE_TOLERANCE_M` 0,3, `ONSIDE_MARGIN_M` 1, `PASS_OFFSIDE_MARGIN_M` 0,5, `PASS_MARGIN_REFERENCE_VISION` 63,4 (`offside.py`) ; `FRONT_HALF_RAD` (`posture.py`) | `OFFSIDE_TOLERANCE_M` : inconnu (justification du 28/10/2026 : « l'œil humain ne juge pas 2 cm » ; seuil de perception sans source de physiologie, DEC-113) ; `FRONT_HALF_RAD` : paramètre de loi (géométrique) ; les autres : inconnu | Loi 11 pour le jugement ; marges non sourcées | tolérance 0 : hors-jeu au centimètre |
+-| Constantes de calcul (géométrie, effectifs) | `_LINE_BAND_M` 1 (`posture.py:29`), `_ON_AXIS_M` 1, `_DEPTH_MARGIN_M` 5, `ARRIVAL_M` 1, `LANE_REACH_M` 3, `_SLIDE_AXIS_M` 1 (`bloc.py`) ; `SHADOW_M` 1,5, `CASCADE_LEVELS` 2, `REST_DEFENDERS` 2, `REST_DEFENDERS_MAX` 4 (`defense.py`) | constante de calcul, sauf `_SLIDE_AXIS_M` (position forcée, réglage, D-16) et `REST_DEFENDERS` (constante de réglage, validée le 02/11/2026 : effectif fixe, DEC-113 ; dette D-19b) | bandes de lignes espacées d'au moins 10 m : 1 m de tolérance suffit | sans objet pour les bandes ; `REST_DEFENDERS` 0 : tout le monde presse à la perte |
++| Constantes de calcul (géométrie, effectifs) | `_LINE_BAND_M` 1 (`posture.py:29`), `_ON_AXIS_M` 1, `_DEPTH_MARGIN_M` 5, `ARRIVAL_M` 1, `LANE_REACH_M` 3, `_SLIDE_AXIS_M` 1 (`bloc.py`) ; `SHADOW_M` 1,5 (borne le côté pris par le presseur : à requalifier en constante de réglage, signalé par Fred au `L20b1`, DEC-180), `CASCADE_LEVELS` 2, `REST_DEFENDERS` 2, `REST_DEFENDERS_MAX` 4 (`defense.py`) | constante de calcul, sauf `_SLIDE_AXIS_M` (position forcée, réglage, D-16) et `REST_DEFENDERS` (constante de réglage, validée le 02/11/2026 : effectif fixe, DEC-113 ; dette D-19b) | bandes de lignes espacées d'au moins 10 m : 1 m de tolérance suffit | sans objet pour les bandes ; `REST_DEFENDERS` 0 : tout le monde presse à la perte |
+ 
+ **Remarque sur la posture (`L53b`), hors du critère de DEC-104 :** la loi de rotation est continue, mais elle ne s'applique qu'à des conditions tout ou rien (rôle de `POSTURE_ROLES`, équipe sans ballon, dernière ligne). Quand l'une bascule alors que l'attaquant est derrière le défenseur (θ > 90°), son cap passe d'un pas à l'autre de la posture au ballon, avec un saut au plus égal à θ − 90°, que la vitesse de rotation (Agility) étale. Même chose à θ = ± 180° : un attaquant qui se tient juste dans le dos du défenseur, dans l'axe du ballon, peut faire alterner le cap visé de gauche à droite (risque de tremblement visible, atténué par la vitesse de rotation). À regarder au visionnage (VIS) ; aucun ticket maintenant (juste-à-temps). Ni l'un ni l'autre n'est un seuil d'angle à 90° : DEC-104 tient.
+ 
+diff --git a/docs/REGISTRE_COUCHES_V2.md b/docs/REGISTRE_COUCHES_V2.md
+index 6c2d8ca4..8e4c4ee9 100644
+--- a/docs/REGISTRE_COUCHES_V2.md
++++ b/docs/REGISTRE_COUCHES_V2.md
+@@ -25,7 +25,7 @@ Colonne « Couches inscrites » : les seules fonctions autorisées à poser une
+ |---|---|---|---|---|---|---|
+ | Revenir à sa place, sans ballon | `REPLACEMENT` | `cerveau.decide` (décide) ; `cerveau.think` (ballon mort seulement : place de départ ou place dans le bloc, au trot) | `bloc.Bloc.replacement` (place du bloc, `bloc.Bloc.reference`, décalée de l'erreur `bloc.Bloc.placement_error` ; ligne de passe lue en défense placée) | `defense.replacement_intensity` × `bloc.return_share` ; urgence `defense.retreat_urgent` | v2-collectif/04, 02d, 02e, 04b, 09b, 10c, 12d, 25b, L108b, L114, L116, L119, L128 ; L51b (pendant le vol d'une passe adverse, la hauteur de ligne garde la lecture de la pression faite sur le passeur et le couvreur de la profondeur reste désigné ; même référence, aucune couche ni lecture d'attribut nouvelle) ; 29 (ballon mort) | Work Rate (allure), Positioning (erreur), Teamwork (retard de ligne `bloc.line_lag_s`, étiquette `bloc.holds_place`), Pace (urgence) |
+ | Tenir sa place, en possession | `TENIR` | `cerveau.decide` | `bloc.Bloc.replacement`, même loi que sans ballon | `defense.replacement_intensity` (trot de possession) × `bloc.return_share` | v2-realisme/02f, 12d, L119, L128 | Work Rate, Teamwork (étiquette, retard de ligne) |
+-| Presser | `PRESSEUR` | `defense.DefensiveRoles.update` (décide cible et allure du presseur attribué) ; `cerveau.decide` (relais ; décide seul le presseur sans attribution : indiscipline ou sans rôles d'équipe, section 4) | `defense.press_point` (ligne de passe ou de tir fermée) ; sans attribution : le ballon, ou derrière le presseur affecté | `defense.press_intensity` ; sans attribution : pleine allure | v2-collectif/07, 08, 10a, 10k, 11g | Work Rate (allure, repos `defense.press_rest_s`), Teamwork (sortir du bloc, `defense.leave_probability`), Anticipation (situation perçue) |
++| Presser | `PRESSEUR` | `defense.DefensiveRoles.update` (décide cible et allure du presseur attribué) ; `cerveau.decide` (relais ; décide seul le presseur sans attribution : indiscipline ou sans rôles d'équipe, section 4) | `defense.press_point` (ligne fermée : passe vers le receveur lu ou conduite vers le but, la plus dangereuse au sens de `danger.danger`, conduite lue en `defense.carry_point`, `L20b1`) ; sans attribution : le ballon, ou derrière le presseur affecté | `defense.press_intensity` ; sans attribution : pleine allure | v2-collectif/07, 08, 10a, 10k, 11g | Work Rate (allure, repos `defense.press_rest_s`), Teamwork (sortir du bloc, `defense.leave_probability`), Anticipation (situation perçue) |
+ | Marquer | `MARQUAGE` | `defense.DefensiveRoles.update` (cible : marquage des 25 m et suivi du pressing) ; `cerveau.decide` (allure) | côté but de l'attaquant (`defense.marking_distance_m`), ou côté ballon du receveur suivi | `defense.follow_intensity` (vitesse de l'attaquant suivi) | v2-collectif/07, 10b, 10f, 18d ; L112b (suivi du pressing) ; L140b (marge du suiveur pendant la passe, `pass_anchor` du `L113`, retirée : `FOLLOW_M` strict autour du point de réception courant ; engagement du suiveur et du marqueur : diagnostic `L149`) | Marking (distance), Teamwork (suivre le pressing, `defense.follow_probability`), Pace (allure suivie) |
+ | Couvrir | `COUVERTURE` | `defense.DefensiveRoles.update` (cible) ; `cerveau.decide` (allure) | côté but du porteur, décalée de l'erreur `bloc.Bloc.placement_error` | `defense.follow_intensity` | v2-collectif/07, 10b, 10b2, 18d | Positioning (erreur), Pace (allure suivie) |
+ | Compenser | `COMPENSATION` | `defense.DefensiveRoles._compensate` (cible) ; `cerveau.decide` (relais, allure par défaut) | place laissée par le partenaire sorti | pleine allure (aucune loi : constat 6.2) | v2-collectif/09 | Teamwork (combler la place, `defense.DefensiveRoles._covers`) |
+diff --git a/tests/test_v2engine_pressing.py b/tests/test_v2engine_pressing.py
+index 93cebe28..0e55e321 100644
+--- a/tests/test_v2engine_pressing.py
++++ b/tests/test_v2engine_pressing.py
+@@ -229,39 +229,55 @@ def test_presser_turns_to_the_shot_line_within_his_arc() -> None:
+     assert abs(on_line.y - 34.0) < 1e-9 and on_line.x < 20
+ 
+ 
+-def _shot_scene(x: float, anticipation: int) -> tuple[list[PlayerState], BallState]:
+-    holder = _p("H", team="away", x=x, y=34)
+-    players = [holder, _p("R", team="away", x=x + 5, y=20), _p("P", x=x + 1, y=38, Anticipation=anticipation)]
+-    return players, BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
+-
+-
+-def test_shot_line_read_by_anticipation_within_25_m() -> None:
+-    from v2engine.defense import SHOT_LANE_RANGE_M
+-    from v2engine.flux import seed_streams
+-    assert SHOT_LANE_RANGE_M == 25.0
+-    seed_streams(10)
+-    for note, expected in ((99, 0.85), (11, 0.40)):
+-        reads = 0
+-        for _ in range(2000):
+-            players, ball = _shot_scene(20.0, note)
+-            defense = DefensiveRoles()
+-            defense.update(players, ball, None, 0.0)
+-            read = defense.shot_lanes[("P", "H")]
+-            reads += read
+-            target = defense.assignments["P"].target
+-            expected_spot = press_point(players[2], players[0], None, aim=Vec2(0.0, 34.0))
+-            assert (target.distance_to(expected_spot) < 1e-9) == read
+-        assert abs(reads / 2000 - expected) < 0.04
+-
+-
+-def test_no_shot_line_beyond_25_m_and_forgotten_at_each_possession() -> None:
+-    players, ball = _shot_scene(30.0, 99)
++def _closed_side(holder_x: float, receiver: tuple[float, float] | None,
++                 presser: tuple[float, float] = (1.0, 4.0)) -> tuple[Vec2, list[PlayerState]]:
++    """Cible du presseur (Anticipation 99) face à un porteur de `away` (qui attaque vers x = 0) en `holder_x`."""
++    holder = _p("H", team="away", x=holder_x, y=34)
++    players = [holder, _p("P", x=holder_x + presser[0], y=34 + presser[1], Anticipation=99)]
++    if receiver is not None:
++        players.insert(1, _p("R", team="away", x=receiver[0], y=receiver[1]))
++    ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
+     defense = DefensiveRoles()
+     defense.update(players, ball, None, 0.0)
+-    assert defense.assignments["P"].role == PRESSEUR and not defense.shot_lanes
+-    players, ball = _shot_scene(20.0, 99)
+-    defense.update(players, ball, None, 1.0)
+-    assert ("P", "H") in defense.shot_lanes
+-    ball.holder, ball.position = "R", players[1].position
+-    defense.update(players, ball, None, 2.0)
+-    assert ("P", "H") not in defense.shot_lanes
++    assert defense.assignments["P"].role == PRESSEUR
++    return defense.assignments["P"].target, players
++
++
++def test_presser_closes_the_carry_when_it_threatens_more_than_the_read_pass() -> None:
++    """L20b1 (DEC-180, DEC-181) : porteur à 20 m du but, receveur lu plus loin et excentré ; la conduite de 10 m vers
++    le but menace plus que la passe : le presseur ferme le chemin du but, à toute distance (plus de seuil de 25 m)."""
++    from v2engine.danger import danger
++    from v2engine.defense import carry_point
++    goal = Vec2(0.0, 34.0)
++    for x in (20.0, 30.0):
++        target, players = _closed_side(x, (x + 5, 20.0))
++        holder, presser = players[0], players[2]
++        assert danger(carry_point(holder, goal), "away") > danger(players[1].position, "away")
++        assert target.distance_to(press_point(presser, holder, None, aim=goal)) < 1e-9
++
++
++def test_presser_closes_the_pass_when_the_read_receiver_threatens_more() -> None:
++    goal = Vec2(0.0, 34.0)
++    from v2engine.danger import danger
++    from v2engine.defense import carry_point
++    # presseur entre le porteur et son but, receveur lu hors de l'axe près de la surface : les deux arcs diffèrent
++    target, players = _closed_side(50.0, (12.0, 24.0), presser=(-2.0, 0.0))
++    holder, receiver, presser = players
++    assert danger(receiver.position, "away") > danger(carry_point(holder, goal), "away")
++    assert target.distance_to(press_point(presser, holder, receiver)) < 1e-9
++    assert target.distance_to(press_point(presser, holder, None, aim=goal)) > 1e-6
++
++
++def test_presser_without_a_read_receiver_closes_the_carry() -> None:
++    target, players = _closed_side(50.0, None)
++    holder, presser = players
++    assert target.distance_to(press_point(presser, holder, None, aim=Vec2(0.0, 34.0))) < 1e-9
++
++
++def test_carry_point_is_the_shared_dribble_reach_bounded_at_the_goal() -> None:
++    from v2engine.decision import DRIBBLE_REACH_M
++    from v2engine.defense import carry_point
++    goal = Vec2(0.0, 34.0)
++    assert DRIBBLE_REACH_M == 10.0
++    assert carry_point(_p("H", team="away", x=40, y=34), goal).distance_to(Vec2(30.0, 34.0)) < 1e-9
++    assert carry_point(_p("H", team="away", x=6, y=34), goal).distance_to(goal) < 1e-9
+diff --git a/v2engine/defense.py b/v2engine/defense.py
+index ba7e2aec..f217fd20 100644
+--- a/v2engine/defense.py
++++ b/v2engine/defense.py
+@@ -35,8 +35,8 @@ décalage et parts non trouvés, ordres de grandeur ajustables) :
+ - course orientée : il vise, à sa distance d'arrêt, le côté de la ligne de passe vers le receveur le plus dangereux
+   (le plus proche du but défendu), décalé d'au plus `SHADOW_M` = 1,5 m de son approche directe ; Anticipation règle
+   la part des bonnes lectures (99 -> 85 %, 55 -> 65 %, 11 -> 40 %, sinon un autre receveur), un tirage par porteur ;
+-  porteur à `SHOT_LANE_RANGE_M` = 25 m ou moins du but défendu : la bonne lecture, même courbe, est la ligne de tir
+-  (ticket v2-realisme/10k), sinon il garde sa lecture de passe ;
++  il ferme la conduite vers le but à la place quand elle est plus dangereuse que la passe lue (danger au point atteint
++  par une conduite de `DRIBBLE_REACH_M` contre danger du receveur, ticket v2-realisme/L20b1) ;
+ - distance d'arrêt face au porteur, Aggression (engagement au contact) : 99 -> 0,8 m, 55 -> 1,2 m, 11 -> 1,6 m, au-delà
+   du rayon de tacle (1,5 m) : il laisse le porteur se retourner ;
+ - déclencheurs collectifs (passe en retrait d'au moins `BACKWARD_PASS_M` = 3 m, réserve A2 de l'expert ; porteur qui
+@@ -134,6 +134,8 @@ from typing import TYPE_CHECKING
+ from v2engine.anticipation import reaction_delay_s, receiving_point
+ from v2engine.attributes import success_probability
+ from v2engine.condition import effective_rating
++from v2engine.danger import danger
++from v2engine.decision import DRIBBLE_REACH_M
+ from v2engine.ball_state import BallState
+ from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
+ from v2engine.flux import DEFENSE
+@@ -198,12 +200,11 @@ PRESS_BURST_S = 5.0
+ SHADOW_M = 1.5
+ TRIGGER_S = 5.0
+ FOLLOW_M = 15.0
+-# Ligne de tir (ticket v2-realisme/10k, recommandation retenue par délégation du propriétaire, 21/11/2026) : porteur à
+-# `SHOT_LANE_RANGE_M` ou moins du centre du but défendu, le presseur qui lit bien (même courbe Anticipation que la ligne
+-# de passe, `_GOOD_LANE`, un tirage par presseur et porteur) tourne vers la ligne de tir au lieu de la ligne de passe,
+-# sur le même arc (`SHADOW_M`). Diagnostic (20 matchs) : presseur à 1,5 m en médiane mais ligne de tir couverte dans
+-# 21 % des tirs de 16 à 25 m, 9 % contrés. 25 m : portée des frappes de loin retenues au 18m (8 tirs sur 167 au-delà).
+-SHOT_LANE_RANGE_M = 25.0
++# Côté fermé (ticket v2-realisme/L20b1, DEC-180 et DEC-181, décisions du propriétaire du 20/12/2026) : le presseur
++# ferme la plus dangereuse des deux menaces lues, la passe vers le receveur lu (`_lane`) ou la conduite du porteur vers
++# le centre du but défendu, lue au point atteint par une conduite de `DRIBBLE_REACH_M` (paramètre partagé : la portée
++# des conduites que le porteur évalue, `decision.py`), comparées par `danger.danger`. Remplace la ligne de tir du 10k
++# (`SHOT_LANE_RANGE_M` = 25 m et son tirage, retirés sur décision du propriétaire).
+ OPTION_RANGE_M = 40.0  # receveurs considérés par le presseur (même portée que l'indicateur des solutions de passe)
+ BACKWARD_MPS = 0.5  # porteur qui reçoit en reculant vers son but : vitesse vers son but au-delà de 0,5 m/s
+ BACKWARD_PASS_M = 3.0  # passe en retrait : le receveur est au moins 3 m plus près de son but (réserve A2 de l'expert)
+@@ -420,6 +421,12 @@ def press_point(presser: PlayerState, holder: PlayerState, receiver: PlayerState
+     return clamp_to_pitch(holder.position + Vec2(math.cos(angle), math.sin(angle)) * distance)
+ 
+ 
++def carry_point(holder: PlayerState, goal: Vec2) -> Vec2:
++    """Où serait le porteur après une conduite de `DRIBBLE_REACH_M` vers le centre du but défendu, borné au but
++    (ticket v2-realisme/L20b1) : la menace « conduite » que le presseur compare à la passe lue."""
++    return clamp_to_pitch(_goal_side(holder.position, goal, DRIBBLE_REACH_M))
++
++
+ def _goal_side(point: Vec2, goal: Vec2, distance: float) -> Vec2:
+     """Point à `distance` de `point`, vers le but (le point lui-même s'il est déjà dans le but)."""
+     to_goal = goal - point
+@@ -488,7 +495,6 @@ class DefensiveRoles:
+     burst: dict[str, tuple[str, float]] = field(default_factory=dict)
+     rest_until: dict[str, float] = field(default_factory=dict)  # presseur qui souffle -> fin du repos
+     lanes: dict[tuple[str, str], str | None] = field(default_factory=dict)  # (presseur, porteur) -> receveur fermé
+-    shot_lanes: dict[tuple[str, str], bool] = field(default_factory=dict)  # (presseur, porteur) -> lit le tir (10k)
+     trigger_until: dict[str, float] = field(default_factory=dict)  # équipe -> fin du pressing d'équipe
+     follows: dict[str, bool] = field(default_factory=dict)  # partenaire -> suit le pressing d'équipe en cours
+     followed: dict[str, str] = field(default_factory=dict)  # partenaire qui suit -> receveur qu'il ferme
+@@ -574,13 +580,6 @@ class DefensiveRoles:
+                 self.lanes[key] = DEFENSE.choice(options[1:]).name
+         return next((p for p in players if p.name == self.lanes[key]), None)
+ 
+-    def _reads_shot(self, presser: PlayerState, holder: PlayerState) -> bool:
+-        """Le presseur ferme la ligne de tir (ticket v2-realisme/10k) : Anticipation, un tirage par presseur et porteur."""
+-        key = (presser.name, holder.name)
+-        if key not in self.shot_lanes:
+-            self.shot_lanes[key] = DEFENSE.random() < good_lane_probability(presser)
+-        return self.shot_lanes[key]
+-
+     @staticmethod
+     def _press_pool(fresh: list[PlayerState], holder: PlayerState, places: dict[str, Vec2],
+                     goal: Vec2) -> list[PlayerState]:
+@@ -634,7 +633,6 @@ class DefensiveRoles:
+             # effort quasi nul)
+             self.burst = {k: v for k, v in self.burst.items() if v[0] == holder.name}
+             self.lanes = {k: v for k, v in self.lanes.items() if k[1] == holder.name}
+-            self.shot_lanes = {k: v for k, v in self.shot_lanes.items() if k[1] == holder.name}
+             if previous_holder is not None and previous_holder[0] != holder.name:
+                 self.cover_draws = {}  # tirages des couvreurs (10b) : un par porteur, comme la ligne lue
+         team = "away" if holder.team == "home" else "home"
+@@ -668,10 +666,11 @@ class DefensiveRoles:
+                           key=lambda p: arrival_time_s(p, holder.position))
+             self.holders[(PRESSEUR, holder.name)] = presser.name
+             self.burst[presser.name] = (holder.name, now_s)
+-        if holder.position.distance_to(goal) <= SHOT_LANE_RANGE_M and self._reads_shot(presser, holder):
+-            target = press_point(presser, holder, None, aim=goal)  # ligne de tir (ticket v2-realisme/10k)
++        receiver = self._lane(presser, holder, players, goal)
++        if receiver is None or danger(carry_point(holder, goal), holder.team) > danger(receiver.position, holder.team):
++            target = press_point(presser, holder, None, aim=goal)  # la conduite menace plus (ticket v2-realisme/L20b1)
+         else:
+-            target = press_point(presser, holder, self._lane(presser, holder, players, goal))
++            target = press_point(presser, holder, receiver)
+         self.assignments[presser.name] = Assignment(
+             PRESSEUR, target, holder.name, holder.velocity, press_intensity(presser),
+             in_zone(presser.name, places, holder.position, goal) if presser.name in places else None,

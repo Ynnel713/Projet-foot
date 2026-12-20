@@ -2711,8 +2711,60 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Niveau** : 3 (Fred recommande C ; écart à la règle pré-enregistrée « C0 positive : contrat de l'étape 2 »).
 - **Statut** : validée par le propriétaire le 20/12/2026 : « C, rien dans L20a3 ».
 
+### DEC-179 — `L20b` étape 1 : contrat du diagnostic H1 à H4 corrigé avant la série (Fred, niveau 1)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20b
+- **Décision** : H1 devient le contraste « cible `press_point` moins approche directe », intérieur moins extérieur, contre + 5 points (la compacité du bloc fixait la négative) ; H2 devient « à portée de tacle dans la seconde, sans soutien moins avec soutien », contre − 5 points (la distance d'arrêt fixait la positive) ; H3 mesure la vitesse de rapprochement divisée par la vitesse maximale, dos au jeu moins de face, par tranches de distance (la règle du `L20a1` biaisait vers la négative) ; H4 lit le presseur au dernier pas avant la réception, graines 0 à 199 ; anciennes statistiques en information ; deux autotests ajoutés.
+- **Alternatives rejetées** : contrat tel quel ; direction du porteur comme critère de H1 (autre couche).
+- **Niveau** : 1 (Fred). **Statut** : autorisée (niveau 1), appliquée avant la série.
+
+### DEC-180 — `L20b` : découpage de l'étape 2 après H1 à H3 positives et H4 négative (Fred, niveau 3)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20b
+- **Mesure** : `L20b-sonde-200.json` (PC) : H1 − 20,3 points (fermer l'intérieur absent) ; H2 + 0,0 point (temporiser absent) ; H3 − 0,107 (sortir fort absent) ; H4 37,6 % (un autre défenseur presse le point de réception).
+- **Décision** : L20b1 (fermer l'intérieur : côté fermé = menace la plus dangereuse, passe lue ou conduite vers le but, par `decision.danger` ; Anticipation seule ; retrait de `SHOT_LANE_RANGE_M`), étape 2 du `L20b`, systémique ; L20b3 (diagnostic de cause de sortir fort et coller, mesure seule) en fin de phase 2 avant `L54` ; L20b2 (temporiser : principe accepté, mesure à situations comparables avant toute loi), dette D-46, ticket créé à la reprise ; au plus deux conditionnels actifs (DEC-108).
+- **Alternatives** : un correctif unique sur `press_point` ; trois correctifs ouverts ensemble ; tout en dette.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 20/12/2026 : « Plan de Fred (Recommandé) » ; « La menace la plus forte (Recommandé) » ; « Oui, mesurer d'abord (Recommandé) » ; « Retirer (Recommandé) ».
+
+### DEC-181 — `L20b1` : menace « conduite » lue à la portée des conduites du porteur (Fred, niveau 3)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20b (étape 2, L20b1)
+- **Décision** : le presseur compare le danger (`danger.danger`) du receveur lu à celui du point atteint par une conduite de `DRIBBLE_REACH_M` (10 m) vers le centre du but défendu, borné au but (`defense.carry_point`) ; `DRIBBLE_REACH_M` est un paramètre partagé, importé de `decision.py` où il borne déjà les conduites évaluées par le porteur : ni constante nouvelle, ni seuil qui force l'issue. Garde de bascule : changements du côté fermé par épisode contre la base (0,706).
+- **Alternatives rejetées** : danger à la position du porteur (comparaison dégénérée) ; `decision.free_point` (dépend du presseur lui-même, import croisé, lecture d'Anticipation de plus) ; portée propre au défenseur (constante nouvelle sans repère).
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 20/12/2026 : « Oui, 10 m — mais inscris-le comme paramètre partagé déjà utilisé par le porteur, pas comme nouvelle constante ni seuil qui force l'issue ; mêmes critères et critère d'arrêt écrits avant la série, retrait si plus de passes en profondeur ou de face-à-face. »
+
+### DEC-182 — `L20b1` : critères 1 et 2 jugés sur un instrument démenti ; mesure corrigée pré-enregistrée, correctif non fusionné (Fred, niveau 3)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20b (étape 2, L20b1)
+- **Mesure** : `L20b1-apres-sonde-100.json` (PC) : critère 1 − 17,1 [− 18,2 ; − 16,0] points (seuil + 5), critère 2 + 3,1 [+ 2,1 ; + 4,0] (sens inverse) ; critères 3 (0,640 contre 0,706) et 4 tenus, batterie dans sa bande ; témoins buts 6,26 → 4,70, tirs − 25 % (règle 4, sans alerte).
+- **Diagnostic (Fred)** : `h1_sign` mesure le sens de rotation de la cible depuis l'approche directe, pas sa position finale par rapport à la ligne porteur → centre du but ; un presseur venu de l'axe qui rejoint cette ligne est compté « extérieur ». Conclusion H1 de l'étape 1 : non établie ; critères 1 et 2 sans valeur ; critères 3 et 4 valides.
+- **Décision** : option A sous conditions : mesure corrigée pré-enregistrée (situations, dénominateur, définition « entre le porteur et le but », comparaison ancien/nouveau moteur) ; séries échouées conservées ; pas de seuil binaire non justifié ; correctif sur la branche, non fusionné ; défaut non confirmé : retrait ; confirmé : clôture sur cette mesure, sans nouvelle version.
+- **Alternatives** : (B) retrait immédiat du correctif ; (C) seconde version du correctif sans nouvelle mesure.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 20/12/2026 : « A, sous condition : la mesure corrigée est pré-enregistrée avant de tourner (situations, dénominateur, définition « entre le porteur et le but », comparaison ancien/nouveau moteur) ; la série échouée reste au dossier, non effacée. Le seuil « moins d'une fois sur deux » de Fred n'est pas une loi : soit il est justifié avant la mesure comme fréquence minimale d'intérêt, soit la mesure reste descriptive sans seuil binaire. Le correctif reste sur la branche, non fusionné. Si la mesure corrigée ne confirme pas le défaut, retrait ; si elle le confirme, clôture sur cette mesure, sans nouvelle version. »
+
+### DEC-183 — `L20b1` : contrat de la mesure corrigée (« entre le porteur et le but ») avant la série (Fred, niveau 1)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20b (étape 2, L20b1)
+- **Décision** : « fermé » = cible du presseur dont la projection sur le segment porteur → point de conduite (`carry_point`) tombe dans ]0 ; longueur] et à au plus `TACKLE_RADIUS_M` (1,5 m, rayon de contact du moteur, seuil de sonde, valeur sans source D-43) de ce segment ; « dépassé » = projection ≤ 0 ; « ouvert » sinon (côté en information) ; classement par signe d'angle en sensibilité. S1 (part « ouvert » de la cible, écart apparié par graine) = vérification que la loi agit ; S2 (porteur vers le but à 0,5 m/s ou plus) jugé brut et standardisé sur deux strates (élan au pas précédent ; distance au but < 30, 30 à 50, > 50 m ; poids des deux moteurs réunis). Défaut confirmé si S1, S2 brut et S2 standardisé ont leur intervalle entièrement sous 0 ; sinon retrait (DEC-182). Aucun seuil d'ampleur ; ampleur rapportée en pas par match. Receveur de référence : le plus proche du but défendu (premier de `_lane`). Arrêt de l'instrument : neutralité 100 sur 100 sur les deux moteurs, code du candidat identique à la série échouée, autotests verts, au moins 2 000 pas S et 100 pas par strate et par moteur.
+- **Alternatives rejetées** : signe d'angle avec tolérance nulle (tranche à quelques centimètres) ; demi-plan à 90° (« côté but », pas « entre ») ; jugement sur la position réelle (autre couche) ; fréquence minimale (écartée par DEC-182) ; S2 brut seul (biais de composition).
+- **Niveau** : 1 (Fred). **Statut** : autorisée (niveau 1), appliquée avant la série.
+
+### DEC-184 — `L20b1` : « chemin libre » = côté ou derrière le porteur ; la réaction du porteur seule tranche (Fred, niveau 3)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20b (étape 2, L20b1)
+- **Mesure** : essai graines 0 et 1 (PC, sans valeur de décision) : cible « ouvert » 0,0 % sur les deux moteurs ; base « derrière » 30,4 %, candidat 0,5 %. Cause géométrique : cible à `stop_distance_m` (0,8 à 1,6 m), distance au segment ≤ 1,6 m contre un seuil de 1,5 m : « ouvert » presque inatteignable (erreur de la correction C1, DEC-183). S2 vu sur l'essai (base 87,8 %, candidat 92,3 %), signalé, non utilisé.
+- **Décision** : « chemin libre » = côté ou derrière le porteur (composantes rapportées séparément) ; S1 descriptif, hors de la règle ; défaut confirmé si S2 brut et S2 standardisé ont leur intervalle entièrement sous 0, sinon retrait, sans nouvelle version ; centres et passes de côté (issue de la possession, cônes à 45°) ajoutés en description ; atteignabilité de chaque classe pour Aggression 1, 50, 99 et validation sur l'ancien moteur sur cas vérifiés à la main, avant la série ; l'essai ne fixe aucun seuil.
+- **Alternatives rejetées** : contrat tel quel (issue fixée par l'instrument) ; seuil latéral relatif à la distance d'arrêt (seuil nouveau posé après l'essai).
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 20/12/2026 : « A, avec conditions : regroupement « chemin libre = côté ou derrière le porteur » écrit au ticket avant la série (DEC-184, essai signalé) ; règle de décision inchangée ; vérification d'atteignabilité par catégorie (Aggression 1/50/99) avant la série ; sonde validée sur l'ancien moteur sur cas vérifiés à la main ; l'essai 2 matchs ne fixe aucun seuil ; l'indicateur reste descriptif, seule la réaction du porteur tranche ; ajouter centres et passes de côté à la mesure ; si la série ne confirme pas le défaut, retrait ; pas de nouvelle version. »
+
 ### DEC-185 — Méthode : validation de toute sonde de comportement avant série (propriétaire)
 - **Date** : 20/12/2026
 - **Origine** : instruments démentis du `L20b1` (DEC-182, DEC-184).
 - **Décision** : règle en cinq points (validation sur l'ancien moteur et cas vérifiés à la main, chiffres de la base retrouvés ; atteignabilité de chaque catégorie et seuil sur données réelles ; essai de 2 matchs = contrôle technique, jamais décision ; correction d'instrument écrite au ticket avant la série suivante, essai vu signalé, série échouée archivée ; pas de comportement absent du moteur simulé par la sonde sans le dire, sinon dette nommée). Inscrite dans `docs/agents/portes.md` (section « Validation des sondes de comportement avant série », après la règle commune) et dans la checklist de lancement de `docs/agents/poste-pc.md` (point 5 « Avant de lancer »). Documentation seule ; ni lot, ni ticket.
 - **Niveau** : propriétaire. **Statut** : décidée par le propriétaire le 20/12/2026 : « Ajoute à la méthode, en documentation seule (aucun code moteur), la règle de validation de sonde, à appliquer à toute sonde de comportement avant série […] Pas de nouveau lot, pas de nouveau ticket. »
+
+### DEC-186 — `L20b1` : validation partielle déclarée ; catégorie rare ou vide = « cause non confirmée — instrument limité », sans retrait (propriétaire)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20b (étape 2, L20b1)
+- **Décision** : le rapport écrit « validation partielle — mesure nouvelle, aucun chiffre de comportement de base retrouvé » ; il donne la fréquence de « chemin libre » et « fermé » sur la série de base et vérifie à la main des occurrences réelles de « chemin libre » ; si une de ces deux catégories est rare (moins de 100 pas S sur la base, seuil de puissance de DEC-183) ou vide, verdict « cause non confirmée — instrument limité », jamais « pas de défaut », pas de retrait du correctif sur cette base. Écrit pendant la série « base », avant lecture de tout résultat.
+- **Niveau** : propriétaire. **Statut** : décidée par le propriétaire le 20/12/2026 : « Trois ajouts obligatoires au rapport de L20b1 : (1) écrire noir sur blanc « validation partielle — mesure nouvelle, aucun chiffre de comportement de base retrouvé » ; (2) donner la fréquence observée de chaque catégorie sur la série de base (« chemin libre » / « fermé »), et vérifier à la main au moins quelques occurrences réelles de « chemin libre » ; (3) si une catégorie est rare ou vide, le verdict est « cause non confirmée — instrument limité », jamais « pas de défaut », et pas de retrait du correctif sur cette base. »
