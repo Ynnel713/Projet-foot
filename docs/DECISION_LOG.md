@@ -2651,3 +2651,26 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives** : (A, recommandée par Fred) redéfinir « couvert » en « pressé à temps OU dos au jeu », relance sur les graines 100 à 199 ; (B) appliquer l'issue telle quelle (pressing sur passe en retrait presque supprimé).
 - **Niveau** : 3 (Fred) ; confiance de Fred : moyenne.
 - **Statut** : validée par le propriétaire le 19/12/2026 : « C. Clore L185 en mesure seule (avis de Claude) ».
+
+### DEC-173 — `L20` découpé en `L20a` et `L20b` ; `L20a` découpé en `L20a1`, `L20a2`, `L20a3` ; conception du marquage sur la passe (Fred, niveau 3)
+- **Date** : 19-20/12/2026
+- **Ticket** : v2-realisme/L20, L20a ; suite : L20a1, L20a2, L20a3, L20b
+- **Question** : quelle conception, en une couche par comportement, pour la conduite du marqueur sur la passe et la contrainte du receveur pris dans le dos ?
+- **Mesure** (base et M1, M2, 100 matchs chacune, PC, neutres) : avec contact dans le dos, réception dos au jeu 0,5 % ; marqueur à 6,16 m du receveur en médiane à la réception ; jamais presseur pendant le vol dans 81,4 % des cas (le receveur sort des attaquants marqués, `defense.py:620-629`) ; au départ de la passe, marqueur à 7,17 m (écart médian 4,38 m à sa distance de marquage) ; atteinte du contact avant le ballon 1,6 %.
+- **Décision** : contrainte du receveur d'abord (`L20a1`) ; tenue du marquage ensuite, diagnostic d'abord (`L20a2`, systémique) ; conduite du marqueur (coller, rester, passer devant) après, remesurée (`L20a3`) ; contact dans le dos = `TACKLE_RADIUS_M` (1,5 m, repère réel non trouvé) ; contrôle orienté bloqué au contact jusqu'au `L24`.
+- **Alternatives** : une conduite « coller » ajoutée au marquage (refusée par Fred : seconde couche « fermer sur le receveur » à côté du presseur) ; laisser le contrôle orienté (option B).
+- **Niveau** : 3 (Fred) ; mesures M1 et M2 au niveau 1.
+- **Statut** : validée par le propriétaire : « GO découpage L20a puis L20b, lancer L20a » (19/12/2026) ; Q1 « 1,5 m, distance de tacle (Recommandé) », Q2 « A. Bloquer jusqu'au L24 (Recommandé) » (19/12/2026) ; « GO découpage L20a1, L20a2, L20a3, lancer L20a1 » (20/12/2026).
+
+### DEC-174 — `L20a1` : receveur pris dans le dos, troisième version retenue (Fred, niveau 3)
+- **Date** : 20/12/2026
+- **Ticket** : v2-realisme/L20a1
+- **Question** : comment le receveur d'une passe sait-il qu'un adversaire sera au contact dans son dos, sans règle qui change d'avis en cours de vol ?
+- **Mesure** (100 matchs, graines 0 à 99, PC) :
+  - v1 (lecture à chaque pas, délai de réaction recompté) : avec contact dans le dos, dos au jeu 9,9 % (critère « plus de 50 % » mal posé : dans 72 % des cas la géométrie l'interdit) ; à géométrie possible, la règle se retourne en vol (vraie au dernier pas 52,3 %) ;
+  - v2 (lecture au départ de la passe et aux tours de tête, délai compté une fois) : vraie au dernier pas 23,6 % ;
+  - v3 (v2, plus un adversaire qui entre à 2 m dans le dos le fait passer à « pris », à sens unique) : vraie au dernier pas 75,2 % [72,6 ; 77,7], dos au jeu quand elle est vraie 63,7 % [60,0 ; 67,4], avant-centre dos au jeu 11,7 % (base 1,1 %), contrôles orientés au contact 0 % (base 58,7 %) ; 12 indicateurs de la batterie dans leur bande.
+- **Décision** : v3 retenue d'abord ; à la clôture (passage 1 : expert REJECTED, QC REFUSÉ, test de légitimité et registre des constantes manquants), réserve A2 de l'expert acceptée (le rayon senti de 2 m ne sert plus de rayon de contact : entre deux tours de tête, la même loi est relue sur ce que le receveur perçoit, à sens unique) et réserve A3 tranchée par le retrait du blocage du contrôle orienté (D-42, candidat `L24`) ; **v4 retenue** : règle vraie au dernier pas 75,5 % [72,6 ; 78,4], dos au jeu quand elle est vraie 69,9 % [67,1 ; 72,8], avant-centre dos au jeu 9,4 % ; 12 indicateurs dans leur bande ; `TACKLE_RADIUS_M` et `SENSED_RADIUS_M` inscrits au registre des constantes (`inconnu`, source à chercher ; classement révisé au passage 2, voir Statut).
+- **Alternatives** : garder v1 et reformuler le critère ; retirer le correctif et reprendre après `L20a2` (repli prévu si la v3 échouait).
+- **Niveau** : 3 (Fred).
+- **Statut** : validée par le propriétaire le 20/12/2026 : « Mesurer avant de trancher (Recommandé) », « A. Seconde version ciblée (Recommandé) », « Troisième version (Recommandé) », « Accepter A2 (Recommandé) », « Retirer le blocage » (A3, contre l'avis de Fred et de Claude, qui recommandaient de le garder à titre provisoire) ; passage 2 de la clôture, réserve A1 de l'expert (avis de Fred, niveau 3) : « A1 accepté (option A). Classe les 1,5 m de L20a1 en « paramètre de loi » : point d'arrivée d'une course, non déclencheur, non sourcé, à calibrer à CAL-01 » ; registre en deux lignes (usage du `L20a1` : paramètre de loi ; tacle debout : `inconnu`, dette D-43) ; la validation de Q1 n'est pas une preuve (DEC-113).

@@ -36,8 +36,9 @@ _NOW_S = 1e-9  # une observation de cet instant est une vue : âge nul
 # Adversaire senti (ticket v2-realisme/48, R1 et C1, validés par le propriétaire le 03/12/2026) : à la décision, le porteur
 # perçoit à sa vraie place tout adversaire à `SENSED_RADIUS_M` ou moins de lui, même hors de son champ de vision (contact,
 # bruit des appuis, voix : environ un pas et un bras tendu). Chiffre réel : non trouvé ; choisi sur le relevé du ticket 47
-# (adversaire qui contre une passe sans être vu : 1,6 m du porteur en médiane, 68 % à 2 m ou moins). Seul le porteur en
-# profite (`perceived_opponents`) ; la mémoire, le marquage et la ligne défensive restent sur la vue.
+# (adversaire qui contre une passe sans être vu : 1,6 m du porteur en médiane, 68 % à 2 m ou moins). Le porteur et, depuis
+# le ticket v2-realisme/L20a1, le receveur d'une passe en profitent (`perceived_opponents`) ; la mémoire, le marquage et la
+# ligne défensive restent sur la vue.
 SENSED_RADIUS_M = 2.0
 # Seuils de MESURE seulement (ticket v2-realisme/08d), aucun effet : une position perçue vieille et très fausse (le « fantôme »
 # du 08b, réserve A2 de l'expert) ; ni constante produit ni plafond de confiance.

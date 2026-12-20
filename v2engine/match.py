@@ -22,7 +22,7 @@ from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CO
                             REMISE, TACLE_CONTRE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE,
                             EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
-from v2engine.anticipation import pass_readers, reaction_delay_s
+from v2engine.anticipation import pass_readers, reaction_delay_s, receiving_point
 from v2engine.entente import MISREAD_TURN_S, read_probability, understanding_note
 from v2engine.ball_state import BallState, ShotFlight
 from v2engine.bloc import Bloc, build_up_pressed, builds_up
@@ -83,7 +83,8 @@ from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (AerialChallengeRecord, AerialDuelRecord, AerialRecord, BoxAttackRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
                             DepthCoverRecord, HeaderRecord, LineExitRecord, PressRecord, ReceptionEvent, RestartEvent, SituationRecord)
-from v2engine.reception import DOS_AU_JEU, blind_reception, facing_to_goal_deg, open_facing, reception_type
+from v2engine.reception import (DOS_AU_JEU, blind_reception, facing_to_goal_deg, flight_time_s, open_facing,
+                                 pinned_from_behind, reception_type)
 
 # But adverse d'une équipe, par convention de ce moteur (voir `formation.initial_positions`,
 # D-V03 : domicile attaque vers x=PITCH_LENGTH_M, extérieur vers x=0).
@@ -843,6 +844,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
     ball.hands_release = None
     ball.last_pass_team = taker.team
     ball.receiver = target.name
+    ball.receiver_pinned = None  # nouvelle passe : lecture du dos à refaire (L20a1)
     ball.plan = None
     _clear_offside(ball)
     if aerial:  # ballon en l'air : touchable sous le plafond de chaque joueur (03a)
@@ -1450,6 +1452,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.hands_release = (holder.team, holder.position) if holder.in_hands and holder.poste == "GK" else None
         ball.last_pass_team = holder.team
         ball.receiver = action.target.name
+        ball.receiver_pinned = None  # nouvelle passe : lecture du dos à refaire (L20a1)
         ball.through_pass = through
         follow = getattr(action, "follow", None)
         ball.plan = (action.target.name, follow, now_s) if follow is not None else None
@@ -2042,6 +2045,24 @@ def _step_player(
         look_at = None
     elif ball.receiver == player.name and ball.holder is None:
         look_at = player.position + open_facing(player.position, ball.position, player.team, player.facing) * 50.0
+        # pris dans le dos (ticket v2-realisme/L20a1) : un adversaire perçu peut être au contact dans son dos à l'arrivée
+        # du ballon : il ne s'ouvre pas, il regarde le ballon. Lu au départ de la passe et à chacun de ses tours de tête
+        # (08c) ; entre deux tours, la même loi relue sur ce qu'il perçoit (adversaire senti à 2 m compris,
+        # `perceived_opponents`) ne peut que le fermer (sens unique, réserve A2 de l'expert acceptée par le propriétaire le
+        # 20/12/2026) ; le délai de réaction du défenseur court depuis le départ de la passe
+        pinned = ball.receiver_pinned
+        now_s = minute * 60.0
+        fresh = pinned is None or pinned[0] != player.name
+        if fresh or scanning or not pinned[2]:
+            since = now_s if fresh else pinned[1]
+            rivals = [p for p in (players or []) if p.team != player.team]
+            point = receiving_point(player, ball)
+            seen = memory.perceived_opponents(player, rivals, now_s) if memory is not None else rivals
+            flight = flight_time_s(ball.position, ball.velocity, point, ball.z > 0.0)
+            pinned = ball.receiver_pinned = (player.name, since, pinned_from_behind(
+                player, point, seen, flight, TACKLE_RADIUS_M, reacted_s=now_s - since))
+        if pinned[2]:
+            look_at = ball.position
     else:  # défenseur de la dernière ligne de trois-quarts, ballon et attaquant surveillé (ticket v2-realisme/L53b)
         posture = defender_facing(player, intention, ball, players or [], memory, minute * 60.0)
     # évitement des coéquipiers (ticket v2-realisme/11f) : cible infléchie ou intensité réduite, côté tenu 0,2 s ; le

@@ -56,6 +56,9 @@ class BallState:
     threat_reads: dict[str, object] = field(default_factory=dict)
     last_pass_team: str | None = None  # équipe de la dernière passe, pour repérer une interception
     receiver: str | None = None  # coéquipier visé par la passe en cours, qui vient au-devant du ballon (v2-socle/01)
+    # Receveur pris dans le dos (ticket v2-realisme/L20a1, seconde version) : (receveur, instant du départ de la passe,
+    # décision), lue au départ de la passe puis à chacun de ses tours de tête (08c) ; effacée à chaque nouvelle passe.
+    receiver_pinned: tuple[str, float, bool] | None = None
     receiving: bool = False  # porteur encore dans son temps de réception, avant sa première décision (v2-socle/06)
     # Duels (v2-socle/03) : défenseurs ayant déjà tenté leur tacle dans la confrontation en cours avec
     # `engaged_holder`, et instant jusqu'auquel un défenseur au tacle raté ne peut plus tacler.

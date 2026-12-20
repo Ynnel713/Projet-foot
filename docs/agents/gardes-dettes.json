@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json",
-    "empreinte v2engine": "58d10bccec0e074c22a937b190bf983200400ff5baab754ae03abcda14e89b17",
-    "moteur": "236986c",
+    "fichier": ".scratch/v2-realisme/mesures/L20a1-v4-apres-100.json",
+    "empreinte v2engine": "10391c1ca34bf7edec4b3ad1549ada9a29aa2454ef6e6a107f7579c7780a0933",
+    "moteur": "236986c + L20a1 (quatrième version ; passage 3 de la clôture : docstring et commentaire seulement, comportement identique, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "PC",
     "processus": 18,
-    "ticket": "v2-realisme/L142 (candidat de la porte 1)"
+    "ticket": "v2-realisme/L20a1 (receveur pris dans le dos)"
   },
   "dettes": [
     {

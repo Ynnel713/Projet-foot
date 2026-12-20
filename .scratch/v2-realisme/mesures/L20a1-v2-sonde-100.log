@@ -1,0 +1,27 @@
+autotest (contact dans le dos) :
+   adversaire à 1 m côté but : contact dans le dos=True -> OK
+   adversaire à 1 m côté passeur : contact dans le dos=False -> OK
+matchs : 100
+== 0. validité de l'instrument
+   réceptions visées de joueurs de champ : 978.1 par match ; appariées 100.000 % (seuil ≥ 99 %)
+   réceptions avec un adversaire au contact dans le dos : 3322 (seuil de lecture ≥ 1 000)
+
+== H-a (receveur) : parmi les réceptions avec contact dans le dos, part dos au jeu
+   dos au jeu :   7.0 % [  6.2 ;   7.8]   <- critère déclaré
+   ISSUE H-a (règle écrite avant la série) : positive
+   de face   :  72.3 % [ 70.8 ;  73.9]
+   de profil :  20.7 % [ 19.2 ;  22.2]
+   sans contact dans le dos, dos au jeu :   0.8 % [  0.7 ;   0.9]
+
+== information
+   avant-centre (BU, ATT) :   89.2 réceptions par match ; contact dans le dos   5.6 % [  5.1 ;   6.2] ; dos au jeu   3.8 % [  3.5 ;   4.2] ; orientées malgré le contact   0.0 % [  0.0 ;   0.0]
+   autres postes          :  888.9 réceptions par match ; contact dans le dos   3.2 % [  3.0 ;   3.3] ; dos au jeu   0.7 % [  0.7 ;   0.8] ; orientées malgré le contact   0.0 % [  0.0 ;   0.0]
+   tous                   :  978.1 réceptions par match ; contact dans le dos   3.4 % [  3.2 ;   3.5] ; dos au jeu   1.0 % [  0.9 ;   1.1] ; orientées malgré le contact   0.0 % [  0.0 ;   0.0]
+   par poste (réceptions par match ; contact ; dos au jeu) : AD 86.6 ; 3.4 % ; 1.2 % ; AG 85.3 ; 3.9 % ; 1.5 % ; BU 89.2 ; 5.6 % ; 3.8 % ; DC 195.9 ; 2.6 % ; 0.2 % ; LB 74.2 ; 2.2 % ; 0.3 % ; MC 189.6 ; 4.0 % ; 0.7 % ; MDC 91.4 ; 3.2 % ; 0.5 % ; MOC 84.0 ; 3.8 % ; 1.7 % ; RB 81.8 ; 1.9 % ; 0.3 %
+
+   passes vers un receveur marqué (MARQUAGE) : 32.3 % des réceptions (315.9 par match)
+   distance du marqueur à la réception (m) : 3.46 / 6.13 / 10.37 ; au contact (≤ 1,5 m) 4.9 % ; côté but 56.9 % ; au contact ET côté but 2.4 %
+   avant-centre marqué : distance 3.42 / 5.34 / 8.81 m ; au contact côté but 2.7 % ; dos au jeu 3.7 %
+   plus proche adversaire à la réception (m), tous : 3.12 / 4.88 / 7.18
+   témoins (moteur inchangé) : buts 6.29, tirs 36.4 par match
+durée : 14.0 min
