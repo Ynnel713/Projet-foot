@@ -1,0 +1,33 @@
+autotest : 10 contrôles OK (voir la sonde) ; 100 matchs, graines 0 à 99, PC, 18 processus, 12,7 min
+matchs : 100
+== 0. validité de l'instrument
+   empreintes identiques à la référence (L20a1-v4-sonde-100.json) : 100 / 100
+   départs de passe vers un receveur marqué : 413.1 par match (41309)
+   reproduction de M2 : écart médian 4.34 m (M2 4,38) ; distance médiane 7.15 m (M2 7,17) ; titre récent  35.1 % [ 34.6 ;  35.6] (M2 31,9 %)
+
+== Q0 (critère déclaré) : parmi les départs en échec de capacité, part où le marqueur tenu aurait atteint
+   départs en échec de capacité : 40267 (97.5 % ; seuil de lecture 2 000)
+   marqueur tenu aurait atteint :   2.8 % [  2.6 ;   3.0]   <- critère déclaré
+   ISSUE Q0 (règle écrite avant la série) : négative
+   information : capacité réelle   2.5 % [  2.3 ;   2.7] ; capacité tenue   4.5 % [  4.3 ;   4.8] ; temps de vol (s) 0.50 / 0.60 / 0.80
+   modèle B (essai, délai à l'arrêt) : capacité réelle   1.7 % [  1.5 ;   1.9] ; tenue   1.9 % [  1.7 ;   2.1] ; Q0 B   0.3 % [  0.2 ;   0.3]
+   variante receveur en modèle A (déclarée, absente du moteur ; ballons au sol, 98.0 % des départs) : Q0  15.2 % [ 14.5 ;  15.8] ; échec  96.7 % [ 96.4 ;  96.9]
+   second contrefactuel (point tenu, vitesse réelle du marqueur), parmi les échecs :   3.4 % [  3.2 ;   3.6] ; tenu mais pas à vitesse réelle :  32.1 % [ 29.2 ;  35.1]
+
+== Q1 : parmi les départs avec un écart > 2 m, classes (information seulement, Q0 non positive)
+   départs en échec et avec écart > 2 m : 286.0 par match
+   C1 relais (H1)           :  11.5 % [ 11.1 ;  11.9]
+   C3 nouvelle tâche (H3)   :  30.4 % [ 29.7 ;  31.0]
+   C2 le point fuit (H2)    :  10.9 % [ 10.5 ;  11.4]
+   C4 ne court pas          :   3.2 % [  2.9 ;   3.4]
+   C5 en approche           :  44.1 % [ 43.4 ;  44.7]
+   indéfini indéfini              :   0.0 % [  0.0 ;   0.0]
+   ISSUE Q1 (règle écrite avant la série) : non lue
+
+== information (jamais lue pour les règles)
+   classes sur l'écart > 2 m seul : C1  11.7 % [ 11.2 ;  12.1] ; C3  30.2 % [ 29.6 ;  30.9] ; C2  10.9 % [ 10.5 ;  11.3] ; C4   3.2 % [  2.9 ;   3.4] ; C5  44.0 % [ 43.3 ;  44.7] ; indéfini   0.0 % [  0.0 ;   0.0]
+   titre récent, rôle précédent du marqueur : aucun 65.5 % ; marquage 17.5 % ; presseur 9.9 % ; couverture 5.1 % ; zone de surface 1.6 % ; compensation 0.4 %
+   titre récent, attaquant entré dans DANGER_M depuis moins de 1 s : 6.0 %
+   écart > 2 m, distance au point à l'attribution (m) : 8.09 / 11.52 / 15.93
+   titre stable, rapprochement (m/s) : 0.55 / 2.02 / 3.50 ; vitesse du point (m/s) 1.57 / 2.37 / 3.19
+   avant-centre : distance 2.70 / 4.90 / 8.71 m ; écart 0.52 / 2.76 / 6.28 ; ancienneté 0.30 / 1.20 / 2.40 s ; capacité réelle 6.0 % ; tenue 9.0 %
