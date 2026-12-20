@@ -927,6 +927,35 @@ def _cross_to_receiver(top_m: float) -> bytes:
     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
 
 
+_LANE_SCENE = (  # défense placée, configuration d'un instant réel (ticket v2-realisme/L186, instant 73 des graines 0 à 3,
+    # relevée sur le moteur du correctif retiré, archivé L186-correctif-retire.patch ; paire déjà vue au L138a, graines 32 à 63)
+    ("home", "MC", "H1", 47.18, 33.81, -5.50, -1.09), ("home", "MOC", "H2", 49.31, 31.88, -3.74, 1.00),
+    ("home", "BU", "H3", 70.94, 31.45, 1.24, 0.60), ("home", "DC", "H4", 37.67, 33.79, 2.17, 0.19),
+    ("home", "GK", "HGK", 16.20, 33.95, 0.0, 0.0), ("home", "AG", "H6", 45.46, 32.83, -3.38, 0.0),
+    ("home", "DC", "H7", 37.74, 17.05, 1.09, 0.19), ("home", "DC", "H8", 38.56, 50.57, 2.14, 1.52),
+    ("home", "RB", "H9", 42.24, 49.30, 0.42, 0.33), ("home", "MDC", "M", 45.70, 25.45, 1.44, -0.35),
+    ("home", "LB", "H11", 40.40, 12.63, 1.65, 0.76),
+    ("away", "GK", "AGK", 90.25, 33.63, 0.0, 0.0), ("away", "MDC", "A1", 53.53, 41.86, -3.62, 0.85),
+    ("away", "DC", "A2", 63.28, 34.77, -1.54, 0.15), ("away", "MC", "A3", 53.31, 26.97, -3.44, -0.82),
+    ("away", "AG", "A4", 36.39, 57.00, -1.91, 0.0), ("away", "MOC", "P", 48.61, 33.22, -3.25, 0.33),
+    ("away", "RB", "A6", 53.20, 7.03, -1.57, 0.13), ("away", "BU", "A7", 38.05, 39.04, 2.74, 2.33),
+    ("away", "DC", "A8", 63.33, 52.00, -1.96, 0.17), ("away", "DC", "A9", 64.11, 17.51, -1.43, 0.15),
+    ("away", "AD", "A10", 47.85, 11.28, -2.32, 2.31))
+
+
+def _lane_read_on_reception(seed: int = 12, run_s: float = 0.5) -> bytes:
+    """Défense placée de l'équipe de « M » (milieu défensif) ; « A3 » a le ballon, puis « P » le reçoit : au pas figé,
+    chaque défenseur relit sa ligne de passe vers les partenaires de « P » (un tirage par défenseur, porteur et receveur,
+    `bloc._update_lanes`) ; la ligne de « M » passe près de sa place, le bloc bouge (retard `bloc.line_lag_s`)."""
+    players = [replace(player(name, team=team, x=x, y=y, poste=poste), velocity=Vec2(vx, vy))
+               for team, poste, name, x, y, vx, vy in _LANE_SCENE]
+    seed_scene(seed)
+    scene = Scene.full(players, holder="A3")
+    run(scene, run_s)
+    scene.ball.holder, scene.ball.position = "P", scene.get("P").position  # passe reçue par « P » : lignes relues
+    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+
+
 # (paire, grandeur) -> (scène, modules du mécanisme par attribut, pour la mutation). Ligne de la carte : Decisions +
 # Work Rate, allure de « se replier » (Q4 du `L138a`) : Decisions juge la menace (`decision.perception_error`, lu par
 # `defense.retreat_urgent`), Work Rate l'allure (`defense.retreat_intensity`, marge d'urgence). Depuis le `L138b`
@@ -941,7 +970,47 @@ RARE_SCENES = {
     # médiane du poste (`portee.player_height_m`).
     (frozenset({"Jumping Reach", "Taille"}), "think.cible@venir au ballon"):
         (lambda: _cross_to_receiver(5.6), {"Jumping Reach": ("portee",), "Taille": ("portee",)}),
+    # Ligne Anticipation + Teamwork, cible de « tenir sa place » (ticket v2-realisme/L186, décision du propriétaire du
+    # 20/12/2026) : Anticipation lit la ligne de passe (contexte `LIGNE_DE_PASSE`, lu par `contextes`), Teamwork le retard
+    # à suivre la ligne (`bloc.line_lag_s`). Vue au `L138a` et au `L186`, rare dans l'échantillon (un tirage par lecture).
+    (frozenset({"Anticipation", "Teamwork"}), "think.cible@tenir sa place"):
+        (_lane_read_on_reception, {"Anticipation": ("contextes",), "Teamwork": ("bloc",)}),
 }
+
+
+def test_anticipation_et_teamwork_gardent_chacun_leur_role_sur_la_place():
+    """Décision du propriétaire du 20/12/2026 (L186) : pas de double comptage réciproque. Teamwork ne change pas la ligne
+    de passe lue (`Bloc.lanes`) ; Anticipation, ligne de passe figée, ne change pas la place (`Bloc.target`) : son seul
+    effet sur la cible passe par la ligne lue."""
+    from v2engine import bloc
+    blob = _lane_read_on_reception()
+    name = "M"
+
+    def lanes(changes):
+        replay(blob, name, changes)
+        return _LAST_BLOC[0].lanes.get(name)
+
+    original_update = bloc.Bloc.update
+
+    def keep(self, *args, **kwargs):
+        _LAST_BLOC[0] = self
+        return original_update(self, *args, **kwargs)
+
+    _LAST_BLOC = [None]
+    bloc.Bloc.update = keep
+    try:
+        assert lanes((("Teamwork", LOW),)) == lanes((("Teamwork", HIGH),))
+        assert lanes((("Anticipation", LOW),)) != lanes((("Anticipation", HIGH),))  # la scène lit bien la ligne
+        assert replay(blob, name, (("Teamwork", LOW),)).target != replay(blob, name, (("Teamwork", HIGH),)).target
+    finally:
+        bloc.Bloc.update = original_update
+    frozen_read = bloc.lane_read_probability
+    try:
+        bloc.lane_read_probability = lambda p: frozen_read(with_attribute([p], "Anticipation", LOW, only=p.name)[0]) \
+            if p.name == name else frozen_read(p)
+        assert replay(blob, name, (("Anticipation", LOW),)).target == replay(blob, name, (("Anticipation", HIGH),)).target
+    finally:
+        bloc.lane_read_probability = frozen_read
 
 
 @lru_cache(maxsize=None)
