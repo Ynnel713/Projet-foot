@@ -20,15 +20,16 @@ Une porte dit si le moteur est en état de passer au thème suivant. Décision d
 
 ## Validation des sondes de comportement avant série (règle du propriétaire du 20/12/2026, DEC-185)
 
-Règle de méthode, documentation seule, pour **toute sonde de comportement** (portes et tickets), après les instruments démentis du `L20b1` (DEC-182, DEC-184 ; leçon en section 9 de `revision-feuille-de-route.md`) :
+Règle de méthode, documentation seule, pour **toute sonde de comportement** (portes et tickets), après les instruments démentis du `L20b1` (DEC-182, DEC-184 ; leçon en section 9 de `revision-feuille-de-route.md` ; point 6 ajouté par DEC-187) :
 
 1. **Validation obligatoire avant série** : la sonde tourne d'abord sur l'ancien moteur et sur un petit échantillon de cas vérifiés à la main (lecture des traces), et doit retrouver les chiffres connus de la base. Aucune série n'est lancée sans cette validation.
 2. **Cas limites testés** : chaque catégorie et chaque seuil de la sonde doit être atteignable sur données réelles (par exemple, vérifier qu'une catégorie n'est pas vide par construction).
 3. **Essai de 2 matchs = contrôle technique, jamais décision** : il ne fixe aucun seuil, aucun critère, aucune règle de décision.
 4. **Toute correction d'instrument est écrite au ticket avant la série suivante**, avec la raison et l'essai vu signalé (amendement par une DEC) ; la série échouée reste archivée, non effacée.
 5. **La sonde ne simule pas un comportement que le moteur n'a pas sans le dire** ; si le moteur est en cause : dette nommée (`docs/DETTES.md`), pas de contournement dans la mesure.
+6. **L'indicateur qui décide du verdict mesure l'effet attendu à l'écran, pas un proxy géométrique** (ajout du 20/12/2026, DEC-187, après la réserve A2 de l'expert au `L20b`) : le ticket écrit en une ligne l'effet attendu (ce que fera le joueur ou le ballon) et l'indicateur qui le mesure ; un proxy est autorisé s'il est déclaré comme tel et accompagné d'un indicateur direct (par exemple direction du porteur, pertes) ; un indicateur incapable de distinguer l'effet visé ne peut fonder ni un retrait ni une validation.
 
-Le rapport de chaque ticket qui lance une série cite la validation faite (cas vérifiés, chiffres de la base retrouvés, atteignabilité des catégories). Contrôle au lancement : point « Avant de lancer » de `docs/agents/poste-pc.md`, section « Vitesse des séries et des sondes ».
+Le rapport de chaque ticket qui lance une série cite la validation faite (cas vérifiés, chiffres de la base retrouvés, atteignabilité des catégories, effet attendu et indicateur qui le mesure). Contrôle au lancement : point « Avant de lancer » de `docs/agents/poste-pc.md`, section « Vitesse des séries et des sondes ».
 
 ## Porte A — cœur collectif, bascule comprise (`L121b`)
 
