@@ -23,7 +23,7 @@ Une constante de réglage sans attribut ni repère réel : **le ticket est refus
 
 **Bloque :** `L06`, `L26`, `L49`, `L54`, `L57`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (20/12/2026) en `L23a` (portée du tacle debout, porteur de D-43), `L23b` (duel au ballon libre) et `L23c` (engagement autour du ballon et fin des mêlées), dans cet ordre, chacun avec une seule série avant/après ; décision du propriétaire du 20/12/2026 : « Oui au découpage en trois tickets, dans l'ordre L23a → L23b → L23c, chacun avec une seule série avant/après. » Conditions du propriétaire citées dans chaque fiche ; statut précédent : à faire
 
 ## Estimation
 
