@@ -1,0 +1,62 @@
+matchs : 100
+buts : 576
+F1 :
+  tacles tentés par match (L145 : 43,14) : 46.15
+  fautes par match (L145 : 20,08) : 20.72
+  part de faute, tous tacles : 44.9 % (4615 tacles)
+F2 :
+  faute parmi les tirages de réussite gagnants : 24.1 % [22.3 ; 25.9]
+  faute parmi les tirages ratés : 59.5 % [57.6 ; 61.5]
+  IC recouvrants (faute indépendante de la réussite) : False
+  tirages gagnants annulés par la faute, par match : 4.61
+  tirages gagnants, par match : 19.09
+F3 :
+  chance de faute moyenne : 0.4728
+  base moyenne (Aggression) : 0.3642
+  part due aux facteurs (angle, vitesse, glissé) : 23.0 %
+  EMPILEMENT CONFIRMÉ (>= 1/3) : False
+  fautes attendues par match, base seule : 16.81
+  base et angle : 20.89
+  base et vitesse : 17.03
+  base et glissé : 17.48
+  tous facteurs (moteur) : 21.82
+  tacles au plafond de 0,90 : 185 / 4615
+  facteur d'angle moyen : 1.238
+  facteur de vitesse moyen : 1.013
+  tacles glissés : 369 / 4615
+descriptif (part de faute observée) :
+  debout : 43.8 % (4246 tacles)
+  glissé : 58.0 % (369 tacles)
+  debout, de face (< 45°) : 37.4 % (2056 tacles)
+  debout, de côté (45 à 135°) : 47.4 % (1876 tacles)
+  debout, par derrière (> 135°) : 63.7 % (314 tacles)
+  debout, vitesse <= 2 m/s : 43.4 % (3816 tacles)
+  debout, vitesse 2 à 4 m/s : 45.3 % (320 tacles)
+  debout, vitesse > 4 m/s : 51.8 % (110 tacles)
+  tirage de réussite gagnant, par match : 19.09
+L152 :
+  tacles par match : 46.15
+  C3 fautes de tacle par match (garde) : 20.72
+  C1 :
+    tiers d'Aggression bas :
+      faute | gagné : 14.2 % [11.3 ; 17.2]
+      faute | raté : 38.8 % [36.2 ; 41.4]
+      IC disjoints, gagné sous raté : True
+    tiers d'Aggression milieu :
+      faute | gagné : 22.0 % [18.9 ; 25.4]
+      faute | raté : 67.0 % [63.7 ; 70.4]
+      IC disjoints, gagné sous raté : True
+    tiers d'Aggression haut :
+      faute | gagné : 30.9 % [28.0 ; 33.6]
+      faute | raté : 81.1 % [77.3 ; 83.8]
+      IC disjoints, gagné sous raté : True
+  C1 tenu (trois tiers) : True
+  C2 rapport observé (fautes / chance brute) gagné sur raté, hors plafond : 0.342
+  C2 tenu (1/3 ± 0,07) : True
+  témoins :
+    tirages gagnants par match : 19.09
+    gains annulés par la faute, par match : 4.61
+    récupérations effectives par tacle : 0.314
+    rapport faute par derrière / de face (debout) : 1.705
+    buts par match : 5.76
+  fautes par match, par graine : [19, 16, 12, 18, 24, 22, 26, 18, 27, 20, 14, 17, 16, 18, 22, 22, 27, 15, 21, 13, 26, 23, 19, 28, 14, 21, 22, 18, 14, 23, 20, 19, 19, 27, 24, 18, 21, 14, 34, 22, 16, 25, 27, 18, 24, 18, 18, 14, 15, 15, 33, 20, 27, 20, 25, 23, 19, 21, 15, 22, 20, 26, 18, 26, 20, 21, 23, 14, 26, 18, 24, 21, 28, 16, 22, 20, 13, 18, 26, 22, 13, 19, 12, 23, 19, 20, 31, 22, 18, 21, 27, 19, 15, 28, 18, 29, 24, 19, 23, 22]
