@@ -1,0 +1,967 @@
+autotest (géométrie et scène) :
+  OK
+empreintes : 100 bf037a90bfe7, 101 13ffc0cbb473, 102 08a1476e150c, 103 91b71d47d68e, 104 87292d79ca00, 105 13bc22c94421, 106 e1623922629c, 107 4f27e2624208, 108 e8dc3d366ca6, 109 ced0bd664bca
+
+== S1, I1 vrai : 7 réceptions, 10 premières
+match 100 t=195.7 receveur Amine El Ouazzani (BU, home) [78.51, 34.52] proche=6.404 (DC) I1=True Zaxe vide=False place vide=True MDC=[['Alexandre Phliponeau', 72.12, 34.43, 10.18, True]] rôle=presseur
+   cause {'place': [72.12, 34.43], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT MC   ( 56.19, 27.82) Haris Belkebla
+     ATT BU   ( 78.51, 34.52) Amine El Ouazzani
+     ATT MC   ( 58.86, 44.33) Branco van den Boomen
+     ATT AG   ( 89.14, 24.04) Amine Sbaï
+     ATT DC   ( 44.66, 29.59) Ousmane Camara
+     ATT RB   ( 46.43, 55.27) Lilian Raolisoa
+     ATT DC   ( 46.39, 46.21) Jordan Lefort
+     ATT MOC  ( 79.75, 35.35) Louis Mouton
+     ATT AD   ( 78.63, 56.01) Jim Allevinah
+     ATT LB   ( 47.53, 10.80) Joseph Kalulu
+     DEF MC   ( 73.48, 45.97) Antoine Mille
+     DEF MC   ( 71.75, 28.55) Mouhamed Diop
+     DEF AD   ( 49.96, 21.75) Merwan Ifnaoui
+     DEF BU   ( 55.67, 35.60) Jérémy Le Douaron
+     DEF AG   ( 50.22, 55.60) Hugo Picard
+     DEF DC   ( 83.91, 40.29) Junior Diaz
+     DEF LB   ( 78.84, 49.89) Ismaël Boura
+     DEF DC   ( 84.92, 34.55) Paolo Gozzi
+     DEF MDC  ( 67.96, 39.13) Alexandre Phliponeau
+     DEF RB   ( 90.58, 26.12) Yvann Titi
+match 100 t=4974.8 receveur Amine El Ouazzani (BU, home) [76.51, 35.35] proche=6.704 (DC) I1=True Zaxe vide=False place vide=True MDC=[['Alexandre Phliponeau', 64.17, 34.79, 13.7, True]] rôle=sans rôle
+   cause {'place': [64.17, 34.79], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT MC   ( 62.44, 28.03) Haris Belkebla
+     ATT BU   ( 76.51, 35.35) Amine El Ouazzani
+     ATT MC   ( 60.09, 42.94) Branco van den Boomen
+     ATT AG   ( 81.14, 19.13) Amine Sbaï
+     ATT DC   ( 55.06, 27.31) Ousmane Camara
+     ATT RB   ( 50.85, 53.88) Lilian Raolisoa
+     ATT DC   ( 55.05, 43.26) Jordan Lefort
+     ATT MOC  ( 77.09, 47.01) Louis Mouton
+     ATT AD   ( 81.97, 63.12) Jim Allevinah
+     ATT LB   ( 51.23, 13.44) Joseph Kalulu
+     DEF MC   ( 74.62, 52.60) Antoine Mille
+     DEF MC   ( 65.61, 24.11) Mouhamed Diop
+     DEF AD   ( 45.80, 17.93) Merwan Ifnaoui
+     DEF BU   ( 42.61, 36.55) Jérémy Le Douaron
+     DEF AG   ( 40.47, 56.74) Hugo Picard
+     DEF DC   ( 73.21, 43.86) Junior Diaz
+     DEF LB   ( 79.38, 42.46) Ismaël Boura
+     DEF DC   ( 80.63, 40.63) Paolo Gozzi
+     DEF MDC  ( 63.77, 43.83) Alexandre Phliponeau
+     DEF RB   ( 85.06, 34.44) Yvann Titi
+match 102 t=5177.8 receveur Josh Maja (BU, away) [28.39, 43.67] proche=5.472 (RB) I1=True Zaxe vide=False place vide=True MDC=[['Benjamin André', 34.33, 31.17, 4.11, False], ["Ngal'ayel Mukau", 34.33, 42.39, 12.81, True]] rôle=sans rôle
+   cause {'place': [34.33, 42.39], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF MOC  ( 38.59, 33.27) Hákon Arnar Haraldsson
+     DEF BU   ( 61.87, 30.83) Ayase Ueda
+     DEF DC   ( 21.22, 34.34) Alexsandro
+     DEF AD   ( 41.07, 51.70) Dilane Bakwa
+     DEF AG   ( 41.82, 17.17) Osame Sahraoui
+     DEF MDC  ( 28.00, 30.35) Benjamin André
+     DEF LB   ( 25.07, 30.19) Romain Perraud
+     DEF MDC  ( 39.77, 35.17) Ngal'ayel Mukau
+     DEF RB   ( 30.72, 48.62) Tiago Santos
+     DEF DC   ( 22.60, 31.34) Tanguy Nianzou
+     ATT MC   ( 38.08, 49.49) Rassoul Ndiaye
+     ATT MC   ( 27.28, 29.58) Amir Richardson
+     ATT DC   ( 52.60, 43.27) Ayumu Seko
+     ATT BU   ( 28.39, 43.67) Josh Maja
+     ATT DC   ( 52.91, 27.99) Vincent Sasso
+     ATT RB   ( 38.26, 11.54) Fodé Doucouré
+     ATT MDC  ( 40.38, 35.74) Junior Mwanga
+     ATT BU   ( 25.34, 24.78) Rayan Fofana
+     ATT AG   ( 27.63, 52.01) Felix Mambimbi
+     ATT LB   ( 46.58, 57.63) Enzo Koffi
+match 103 t=4257.8 receveur Jean Vercruysse (MC, home) [80.39, 41.34] proche=6.615 (MDC) I1=True Zaxe vide=False place vide=True MDC=[['Axel Witsel', 82.76, 43.01, 12.8, True]] rôle=presseur
+   cause {'place': [82.76, 43.01], 'menace': 'Jean Vercruysse', 'cause': 'C3', 'clause': '', 'candidats': 4}
+     ATT RB   ( 54.97, 50.31) Djibril Sidibé
+     ATT DC   ( 58.29, 36.52) Raúl Torrente
+     ATT LB   ( 65.32, 18.72) Yasser Larouci
+     ATT MDC  ( 71.40, 36.06) Alexandre Lauray
+     ATT MC   ( 77.14, 22.05) Milan Robin
+     ATT MC   ( 80.39, 41.34) Jean Vercruysse
+     ATT MC   ( 80.83, 14.52) Edwin Quarshie
+     ATT MC   ( 70.15, 59.05) Martin Rossignol
+     ATT BU   ( 87.16, 32.22) Louis Mafouta
+     ATT AD   ( 94.33, 41.47) Billal Brahimi
+     DEF LB   ( 89.55, 33.42) Melvin Bard
+     DEF RB   ( 75.24, 37.00) Jonathan Clauss
+     DEF MDC  ( 75.85, 36.52) Axel Witsel
+     DEF AG   ( 75.70, 33.82) Sofiane Diop
+     DEF DC   ( 87.37, 37.14) Youssouf Ndayishimiye
+     DEF BU   ( 57.70, 29.12) Mohamed Amoura
+     DEF MC   ( 88.35, 32.26) Morgan Sanson
+     DEF AD   ( 76.57, 22.36) Gauthier Hein
+     DEF DC   ( 96.04, 38.90) Moïse Bombito
+     DEF DC   ( 88.95, 17.80) Mohamed Abdelmonem
+match 105 t=980.9 receveur Ousmane Dembélé (BU, away) [20.21, 27.66] proche=6.22 (DC) I1=True Zaxe vide=False place vide=True MDC=[['Maxime Lopez', 34.43, 25.92, 7.32, False], ['Pierre Lees-Melou', 33.87, 37.37, 15.88, True]] rôle=sans rôle
+   cause {'place': [33.87, 37.37], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF RB   (  8.31, 37.04) Hamari Traoré
+     DEF AD   ( 41.54, 48.25) Ilan Kebbal
+     DEF MDC  ( 28.76, 22.90) Maxime Lopez
+     DEF DC   ( 22.89, 20.86) Diego Coppola
+     DEF AG   ( 25.89, 14.13) Moses Simon
+     DEF MDC  ( 33.76, 27.68) Pierre Lees-Melou
+     DEF DC   ( 14.05, 28.51) Otávio
+     DEF BU   ( 56.42, 28.94) Lassine Sinayoko
+     DEF LB   ( 23.05, 16.02) Thibault De Smet
+     DEF AD   ( 40.41, 39.16) Jonathan Ikoné
+     ATT RB   ( 25.10, 14.65) Achraf Hakimi
+     ATT DC   ( 59.82, 38.38) Marquinhos
+     ATT DC   ( 59.83, 28.67) Willian Pacho
+     ATT MDC  ( 41.80, 30.99) Vitinha
+     ATT BU   ( 20.21, 27.66) Ousmane Dembélé
+     ATT AG   ( 10.75, 37.97) Khvicha Kvaratskhelia
+     ATT LB   ( 44.91, 52.06) Nuno Mendes
+     ATT MC   ( 32.20, 43.21) João Neves
+     ATT MC   ( 30.82, 17.89) Fabián Ruiz
+     ATT AD   ( 20.99, 11.24) Désiré Doué
+match 105 t=1123.2 receveur Lassine Sinayoko (BU, home) [76.24, 25.76] proche=6.052 (DC) I1=True Zaxe vide=False place vide=False MDC=[['Vitinha', 75.68, 31.34, 24.06, True]] rôle=sans rôle
+   cause {'place': [75.68, 31.34], 'menace': None, 'cause': 'C4', 'clause': 'place déjà tenue'}
+     ATT RB   ( 58.49, 52.80) Hamari Traoré
+     ATT AD   ( 92.70, 37.12) Ilan Kebbal
+     ATT MDC  ( 59.90, 19.80) Maxime Lopez
+     ATT DC   ( 40.74, 21.17) Diego Coppola
+     ATT AG   ( 82.10,  3.40) Moses Simon
+     ATT MDC  ( 50.78, 35.53) Pierre Lees-Melou
+     ATT DC   ( 40.91, 28.86) Otávio
+     ATT BU   ( 76.24, 25.76) Lassine Sinayoko
+     ATT LB   ( 44.58,  9.39) Thibault De Smet
+     ATT AD   ( 78.49, 51.05) Jonathan Ikoné
+     DEF RB   ( 67.22, 17.30) Achraf Hakimi
+     DEF DC   ( 76.44, 31.81) Marquinhos
+     DEF DC   ( 70.40, 19.04) Willian Pacho
+     DEF MDC  ( 59.14, 16.87) Vitinha
+     DEF BU   ( 50.10, 27.43) Ousmane Dembélé
+     DEF AG   ( 50.52, 41.04) Khvicha Kvaratskhelia
+     DEF LB   ( 76.02, 38.79) Nuno Mendes
+     DEF MC   ( 69.02, 27.97) João Neves
+     DEF MC   ( 61.94, 15.13) Fabián Ruiz
+     DEF AD   ( 55.66,  9.23) Désiré Doué
+match 109 t=4997.1 receveur Louis Mouton (MOC, home) [77.71, 23.48] proche=6.143 (MC) I1=True Zaxe vide=False place vide=True MDC=[['Alexandre Phliponeau', 66.52, 30.59, 12.37, True]] rôle=sans rôle
+   cause {'place': [66.52, 30.59], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT MC   ( 59.79, 20.56) Haris Belkebla
+     ATT BU   ( 83.52, 27.89) Amine El Ouazzani
+     ATT MC   ( 57.00, 35.58) Branco van den Boomen
+     ATT AG   ( 87.10, 14.61) Amine Sbaï
+     ATT DC   ( 52.25, 20.79) Ousmane Camara
+     ATT RB   ( 48.50, 47.20) Lilian Raolisoa
+     ATT DC   ( 51.83, 35.75) Jordan Lefort
+     ATT MOC  ( 77.71, 23.48) Louis Mouton
+     ATT AD   ( 83.96, 56.65) Jim Allevinah
+     ATT LB   ( 64.95, 13.55) Joseph Kalulu
+     DEF MC   ( 69.52, 38.64) Antoine Mille
+     DEF MC   ( 72.28, 20.63) Mouhamed Diop
+     DEF AD   ( 66.09, 15.30) Merwan Ifnaoui
+     DEF BU   ( 50.77, 29.97) Jérémy Le Douaron
+     DEF AG   ( 47.54, 40.02) Hugo Picard
+     DEF DC   ( 83.98, 29.23) Junior Diaz
+     DEF LB   ( 84.14, 31.50) Ismaël Boura
+     DEF DC   ( 77.89, 16.47) Paolo Gozzi
+     DEF MDC  ( 61.84, 21.28) Alexandre Phliponeau
+     DEF RB   ( 80.60, 12.15) Yvann Titi
+
+== S1, I1 faux : 30 réceptions, 10 premières
+match 100 t=2206.4 receveur Louis Mouton (MOC, home) [81.68, 31.37] proche=1.004 (DC) I1=False Zaxe vide=False place vide=True MDC=[['Alexandre Phliponeau', 73.5, 32.99, 14.58, True]] rôle=sans rôle
+   cause {'place': [73.5, 32.99], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT MC   ( 63.42, 23.92) Haris Belkebla
+     ATT BU   ( 75.73, 26.03) Amine El Ouazzani
+     ATT MC   ( 55.71, 37.02) Branco van den Boomen
+     ATT AG   ( 88.26, 12.42) Amine Sbaï
+     ATT DC   ( 51.66, 22.48) Ousmane Camara
+     ATT RB   ( 46.95, 49.83) Lilian Raolisoa
+     ATT DC   ( 50.60, 38.33) Jordan Lefort
+     ATT MOC  ( 81.68, 31.37) Louis Mouton
+     ATT AD   ( 83.64, 55.99) Jim Allevinah
+     ATT LB   ( 50.76, 12.90) Joseph Kalulu
+     DEF MC   ( 68.88, 40.51) Antoine Mille
+     DEF MC   ( 71.84, 22.68) Mouhamed Diop
+     DEF AD   ( 48.47,  7.05) Merwan Ifnaoui
+     DEF BU   ( 56.61, 28.84) Jérémy Le Douaron
+     DEF AG   ( 48.14, 45.66) Hugo Picard
+     DEF DC   ( 82.31, 32.15) Junior Diaz
+     DEF LB   ( 83.79, 48.50) Ismaël Boura
+     DEF DC   ( 81.64, 23.26) Paolo Gozzi
+     DEF MDC  ( 63.36, 29.24) Alexandre Phliponeau
+     DEF RB   ( 87.85, 21.04) Yvann Titi
+match 102 t=879.3 receveur Rayan Fofana (BU, away) [29.75, 31.62] proche=1.748 (DC) I1=False Zaxe vide=True place vide=True MDC=[['Benjamin André', 43.4, 27.46, 10.81, True], ["Ngal'ayel Mukau", 43.4, 38.44, 2.86, False]] rôle=sans rôle
+   cause {'place': [43.4, 27.46], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF MOC  ( 43.75, 39.19) Hákon Arnar Haraldsson
+     DEF BU   ( 58.49, 28.94) Ayase Ueda
+     DEF DC   ( 30.76, 33.06) Alexsandro
+     DEF AD   ( 42.94, 53.21) Dilane Bakwa
+     DEF AG   ( 45.08, 21.98) Osame Sahraoui
+     DEF MDC  ( 42.21, 35.41) Benjamin André
+     DEF LB   ( 31.67, 16.15) Romain Perraud
+     DEF MDC  ( 36.66, 39.41) Ngal'ayel Mukau
+     DEF RB   ( 35.73, 41.13) Tiago Santos
+     DEF DC   ( 30.96, 39.89) Tanguy Nianzou
+     ATT MC   ( 43.79, 41.71) Rassoul Ndiaye
+     ATT MC   ( 44.37, 21.09) Amir Richardson
+     ATT DC   ( 58.75, 42.69) Ayumu Seko
+     ATT BU   ( 36.99, 43.18) Josh Maja
+     ATT DC   ( 60.31, 27.24) Vincent Sasso
+     ATT RB   ( 44.76, 10.92) Fodé Doucouré
+     ATT MDC  ( 47.72, 34.63) Junior Mwanga
+     ATT BU   ( 29.75, 31.62) Rayan Fofana
+     ATT AG   ( 33.97, 56.62) Felix Mambimbi
+     ATT LB   ( 55.78, 56.81) Enzo Koffi
+match 103 t=3011.1 receveur Louis Mafouta (BU, home) [75.79, 30.82] proche=0.605 (DC) I1=False Zaxe vide=False place vide=True MDC=[['Axel Witsel', 72.23, 39.53, 10.29, True]] rôle=sans rôle
+   cause {'place': [72.23, 39.53], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT RB   ( 46.43, 47.89) Djibril Sidibé
+     ATT DC   ( 48.93, 33.29) Raúl Torrente
+     ATT LB   ( 58.27, 19.61) Yasser Larouci
+     ATT MDC  ( 58.96, 34.13) Alexandre Lauray
+     ATT MC   ( 66.56, 19.58) Milan Robin
+     ATT MC   ( 65.06, 46.84) Jean Vercruysse
+     ATT MC   ( 65.45, 10.87) Edwin Quarshie
+     ATT MC   ( 57.85, 57.05) Martin Rossignol
+     ATT BU   ( 75.79, 30.82) Louis Mafouta
+     ATT AD   ( 84.40, 45.54) Billal Brahimi
+     DEF LB   ( 52.95, 35.46) Melvin Bard
+     DEF RB   ( 61.35, 27.80) Jonathan Clauss
+     DEF MDC  ( 68.37, 45.28) Axel Witsel
+     DEF AG   ( 61.85, 49.96) Sofiane Diop
+     DEF DC   ( 75.59, 30.24) Youssouf Ndayishimiye
+     DEF BU   ( 63.01, 24.54) Mohamed Amoura
+     DEF MC   ( 64.92, 24.66) Morgan Sanson
+     DEF AD   ( 63.33, 23.01) Gauthier Hein
+     DEF DC   ( 86.12, 44.64) Moïse Bombito
+     DEF DC   ( 79.12, 16.09) Mohamed Abdelmonem
+match 103 t=3234.1 receveur Louis Mafouta (BU, home) [82.34, 31.81] proche=1.303 (DC) I1=False Zaxe vide=False place vide=True MDC=[['Axel Witsel', 81.75, 40.58, 15.99, True]] rôle=presseur
+   cause {'place': [81.75, 40.58], 'menace': 'Louis Mafouta', 'cause': 'C3', 'clause': '', 'candidats': 3}
+     ATT RB   ( 47.87, 50.12) Djibril Sidibé
+     ATT DC   ( 50.49, 30.59) Raúl Torrente
+     ATT LB   ( 58.43, 18.01) Yasser Larouci
+     ATT MDC  ( 67.38, 32.24) Alexandre Lauray
+     ATT MC   ( 73.61, 20.51) Milan Robin
+     ATT MC   ( 70.39, 47.42) Jean Vercruysse
+     ATT MC   ( 79.42, 13.54) Edwin Quarshie
+     ATT MC   ( 61.29, 58.14) Martin Rossignol
+     ATT BU   ( 82.34, 31.81) Louis Mafouta
+     ATT AD   ( 93.48, 39.67) Billal Brahimi
+     DEF LB   ( 78.98, 46.44) Melvin Bard
+     DEF RB   ( 69.09, 15.42) Jonathan Clauss
+     DEF MDC  ( 75.48, 29.31) Axel Witsel
+     DEF AG   ( 72.31, 53.80) Sofiane Diop
+     DEF DC   ( 83.64, 31.66) Youssouf Ndayishimiye
+     DEF BU   ( 54.85, 29.36) Mohamed Amoura
+     DEF MC   ( 74.01, 22.36) Morgan Sanson
+     DEF AD   ( 70.99, 31.35) Gauthier Hein
+     DEF DC   ( 92.90, 39.85) Moïse Bombito
+     DEF DC   ( 87.38, 15.86) Mohamed Abdelmonem
+match 103 t=3879.2 receveur Mohamed Amoura (BU, away) [20.02, 31.9] proche=1.169 (LB) I1=False Zaxe vide=False place vide=True MDC=[['Alexandre Lauray', 27.03, 34.83, 12.51, True]] rôle=sans rôle
+   cause {'place': [27.03, 34.83], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF RB   ( 16.25, 45.63) Djibril Sidibé
+     DEF DC   ( 11.95, 28.55) Raúl Torrente
+     DEF LB   ( 19.21, 31.05) Yasser Larouci
+     DEF MDC  ( 33.70, 38.93) Alexandre Lauray
+     DEF MC   ( 32.75, 29.31) Milan Robin
+     DEF MC   ( 32.83, 45.33) Jean Vercruysse
+     DEF MC   ( 14.70, 31.95) Edwin Quarshie
+     DEF MC   ( 24.13, 59.13) Martin Rossignol
+     DEF BU   ( 45.80, 39.64) Louis Mafouta
+     DEF AD   ( 43.02, 41.34) Billal Brahimi
+     ATT LB   ( 46.03, 56.46) Melvin Bard
+     ATT RB   ( 46.81, 11.17) Jonathan Clauss
+     ATT MDC  ( 48.86, 41.70) Axel Witsel
+     ATT AG   ( 23.76, 53.31) Sofiane Diop
+     ATT DC   ( 45.48, 36.81) Youssouf Ndayishimiye
+     ATT BU   ( 20.02, 31.90) Mohamed Amoura
+     ATT MC   ( 45.76, 25.86) Morgan Sanson
+     ATT AD   ( 15.68, 26.57) Gauthier Hein
+     ATT DC   ( 57.05, 52.72) Moïse Bombito
+     ATT DC   ( 58.14, 15.90) Mohamed Abdelmonem
+match 103 t=3971.5 receveur Louis Mafouta (BU, home) [82.03, 31.25] proche=3.369 (DC) I1=False Zaxe vide=False place vide=False MDC=[['Axel Witsel', 79.44, 39.61, 13.82, True]] rôle=presseur
+   cause {'place': [79.44, 39.61], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT RB   ( 48.03, 47.05) Djibril Sidibé
+     ATT DC   ( 50.06, 30.21) Raúl Torrente
+     ATT LB   ( 61.81, 14.38) Yasser Larouci
+     ATT MDC  ( 66.53, 31.39) Alexandre Lauray
+     ATT MC   ( 75.58, 16.04) Milan Robin
+     ATT MC   ( 71.12, 45.65) Jean Vercruysse
+     ATT MC   ( 73.84,  8.51) Edwin Quarshie
+     ATT MC   ( 64.51, 55.43) Martin Rossignol
+     ATT BU   ( 82.03, 31.25) Louis Mafouta
+     ATT AD   ( 93.12, 40.33) Billal Brahimi
+     DEF LB   ( 78.88, 40.29) Melvin Bard
+     DEF RB   ( 76.93, 15.31) Jonathan Clauss
+     DEF MDC  ( 79.08, 27.33) Axel Witsel
+     DEF AG   ( 71.00, 45.06) Sofiane Diop
+     DEF DC   ( 80.86, 34.41) Youssouf Ndayishimiye
+     DEF BU   ( 52.65, 30.79) Mohamed Amoura
+     DEF MC   ( 76.04, 18.30) Morgan Sanson
+     DEF AD   ( 67.39, 13.22) Gauthier Hein
+     DEF DC   ( 94.78, 39.76) Moïse Bombito
+     DEF DC   ( 88.38, 14.30) Mohamed Abdelmonem
+match 103 t=4064.2 receveur Sofiane Diop (AG, away) [22.32, 39.16] proche=3.814 (DC) I1=False Zaxe vide=False place vide=False MDC=[['Alexandre Lauray', 27.45, 36.4, 20.19, True]] rôle=sans rôle
+   cause {'place': [27.45, 36.4], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF RB   ( 16.37, 30.07) Djibril Sidibé
+     DEF DC   ( 18.83, 37.62) Raúl Torrente
+     DEF LB   ( 19.24, 16.53) Yasser Larouci
+     DEF MDC  ( 35.02, 21.09) Alexandre Lauray
+     DEF MC   ( 31.94, 23.15) Milan Robin
+     DEF MC   ( 29.22, 37.33) Jean Vercruysse
+     DEF MC   ( 21.95, 25.24) Edwin Quarshie
+     DEF MC   ( 24.38, 47.65) Martin Rossignol
+     DEF BU   ( 48.58, 27.59) Louis Mafouta
+     DEF AD   ( 40.36, 47.02) Billal Brahimi
+     ATT LB   ( 39.89, 55.45) Melvin Bard
+     ATT RB   ( 39.55,  8.02) Jonathan Clauss
+     ATT MDC  ( 42.66, 38.66) Axel Witsel
+     ATT AG   ( 22.32, 39.16) Sofiane Diop
+     ATT DC   ( 50.65, 31.05) Youssouf Ndayishimiye
+     ATT BU   ( 23.73, 25.38) Mohamed Amoura
+     ATT MC   ( 38.12, 22.20) Morgan Sanson
+     ATT AD   ( 23.75, 19.05) Gauthier Hein
+     ATT DC   ( 51.27, 49.85) Moïse Bombito
+     ATT DC   ( 53.50, 19.07) Mohamed Abdelmonem
+match 103 t=4255.2 receveur Louis Mafouta (BU, home) [83.6, 32.95] proche=4.664 (DC) I1=False Zaxe vide=False place vide=False MDC=[['Axel Witsel', 82.69, 40.58, 20.53, True]] rôle=sans rôle
+   cause {'place': [82.69, 40.58], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT RB   ( 53.41, 48.01) Djibril Sidibé
+     ATT DC   ( 52.72, 33.59) Raúl Torrente
+     ATT LB   ( 63.95, 15.89) Yasser Larouci
+     ATT MDC  ( 69.60, 32.94) Alexandre Lauray
+     ATT MC   ( 77.44, 19.10) Milan Robin
+     ATT MC   ( 77.09, 42.72) Jean Vercruysse
+     ATT MC   ( 80.48, 13.06) Edwin Quarshie
+     ATT MC   ( 68.11, 56.24) Martin Rossignol
+     ATT BU   ( 83.60, 32.95) Louis Mafouta
+     ATT AD   ( 94.54, 40.43) Billal Brahimi
+     DEF LB   ( 94.22, 39.69) Melvin Bard
+     DEF RB   ( 69.34, 32.11) Jonathan Clauss
+     DEF MDC  ( 74.82, 28.22) Axel Witsel
+     DEF AG   ( 75.62, 21.04) Sofiane Diop
+     DEF DC   ( 84.55, 37.52) Youssouf Ndayishimiye
+     DEF BU   ( 57.53, 27.69) Mohamed Amoura
+     DEF MC   ( 83.50, 28.00) Morgan Sanson
+     DEF AD   ( 79.57, 20.61) Gauthier Hein
+     DEF DC   ( 92.46, 42.01) Moïse Bombito
+     DEF DC   ( 90.09, 14.70) Mohamed Abdelmonem
+match 103 t=5540.7 receveur Gauthier Hein (AD, away) [29.35, 23.08] proche=1.384 (LB) I1=False Zaxe vide=False place vide=True MDC=[['Alexandre Lauray', 44.99, 32.14, 10.07, True]] rôle=sans rôle
+   cause {'place': [44.99, 32.14], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF RB   ( 32.04, 47.56) Djibril Sidibé
+     DEF DC   ( 30.29, 33.70) Raúl Torrente
+     DEF LB   ( 29.43, 24.46) Yasser Larouci
+     DEF MDC  ( 47.08, 40.68) Alexandre Lauray
+     DEF MC   ( 33.43, 41.28) Milan Robin
+     DEF MC   ( 38.17, 45.73) Jean Vercruysse
+     DEF MC   ( 43.68, 15.89) Edwin Quarshie
+     DEF MC   ( 41.18, 50.66) Martin Rossignol
+     DEF BU   ( 53.49, 43.82) Louis Mafouta
+     DEF AD   ( 56.10, 50.68) Billal Brahimi
+     ATT LB   ( 40.43, 52.86) Melvin Bard
+     ATT RB   ( 46.91, 10.00) Jonathan Clauss
+     ATT MDC  ( 46.66, 44.06) Axel Witsel
+     ATT AG   ( 32.72, 52.30) Sofiane Diop
+     ATT DC   ( 58.64, 34.85) Youssouf Ndayishimiye
+     ATT BU   ( 31.20, 33.07) Mohamed Amoura
+     ATT MC   ( 46.92, 26.57) Morgan Sanson
+     ATT AD   ( 29.35, 23.08) Gauthier Hein
+     ATT DC   ( 58.92, 53.19) Moïse Bombito
+     ATT DC   ( 58.53, 16.78) Mohamed Abdelmonem
+match 103 t=5710.7 receveur Mohamed Amoura (BU, away) [25.12, 28.22] proche=2.072 (DC) I1=False Zaxe vide=False place vide=True MDC=[['Alexandre Lauray', 40.14, 33.25, 17.21, True]] rôle=sans rôle
+   cause {'place': [40.14, 33.25], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF RB   ( 20.69, 22.13) Djibril Sidibé
+     DEF DC   ( 26.99, 29.11) Raúl Torrente
+     DEF LB   ( 26.31, 20.34) Yasser Larouci
+     DEF MDC  ( 42.67, 19.69) Alexandre Lauray
+     DEF MC   ( 39.15, 18.62) Milan Robin
+     DEF MC   ( 32.45, 35.41) Jean Vercruysse
+     DEF MC   ( 22.93, 22.80) Edwin Quarshie
+     DEF MC   ( 37.91, 49.04) Martin Rossignol
+     DEF BU   ( 63.64, 31.07) Louis Mafouta
+     DEF AD   ( 47.60, 31.98) Billal Brahimi
+     ATT LB   ( 40.55, 53.47) Melvin Bard
+     ATT RB   ( 40.80,  7.47) Jonathan Clauss
+     ATT MDC  ( 42.85, 38.62) Axel Witsel
+     ATT AG   ( 24.53, 41.24) Sofiane Diop
+     ATT DC   ( 67.55, 31.31) Youssouf Ndayishimiye
+     ATT BU   ( 25.12, 28.22) Mohamed Amoura
+     ATT MC   ( 40.49, 22.32) Morgan Sanson
+     ATT AD   ( 25.38, 16.09) Gauthier Hein
+     ATT DC   ( 68.90, 47.75) Moïse Bombito
+     ATT DC   ( 51.80, 11.81) Mohamed Abdelmonem
+
+== S0 : 74 réceptions, 10 premières
+match 100 t=680.5 receveur Amine El Ouazzani (BU, home) [77.77, 29.63] proche=4.046 (DC) I1=False Zaxe vide=True place vide=None MDC=[['Alexandre Phliponeau', 61.49, 32.2, 3.53, False]] rôle=None
+     ATT MC   ( 62.65, 22.21) Haris Belkebla
+     ATT BU   ( 77.77, 29.63) Amine El Ouazzani
+     ATT MC   ( 60.41, 36.91) Branco van den Boomen
+     ATT AG   ( 78.04, 18.42) Amine Sbaï
+     ATT DC   ( 47.25, 24.88) Ousmane Camara
+     ATT RB   ( 51.71, 48.69) Lilian Raolisoa
+     ATT DC   ( 55.17, 36.71) Jordan Lefort
+     ATT MOC  ( 74.78, 27.81) Louis Mouton
+     ATT AD   ( 77.79, 52.66) Jim Allevinah
+     ATT LB   ( 50.99,  9.94) Joseph Kalulu
+     DEF MC   ( 63.49, 40.79) Antoine Mille
+     DEF MC   ( 62.95, 19.73) Mouhamed Diop
+     DEF AD   ( 39.49, 13.49) Merwan Ifnaoui
+     DEF BU   ( 55.91, 25.88) Jérémy Le Douaron
+     DEF AG   ( 44.74, 44.87) Hugo Picard
+     DEF DC   ( 73.94, 30.95) Junior Diaz
+     DEF LB   ( 80.39, 45.87) Ismaël Boura
+     DEF DC   ( 80.53, 21.78) Paolo Gozzi
+     DEF MDC  ( 62.23, 30.13) Alexandre Phliponeau
+     DEF RB   ( 76.37, 20.55) Yvann Titi
+match 100 t=683.4 receveur Louis Mouton (MOC, home) [84.42, 29.68] proche=0.741 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 66.83, 32.62, 1.35, False]] rôle=None
+     ATT MC   ( 65.92, 23.22) Haris Belkebla
+     ATT BU   ( 85.43, 26.70) Amine El Ouazzani
+     ATT MC   ( 63.64, 38.35) Branco van den Boomen
+     ATT AG   ( 81.18, 18.89) Amine Sbaï
+     ATT DC   ( 53.97, 23.09) Ousmane Camara
+     ATT RB   ( 54.99, 49.82) Lilian Raolisoa
+     ATT DC   ( 56.92, 38.40) Jordan Lefort
+     ATT MOC  ( 84.42, 29.68) Louis Mouton
+     ATT AD   ( 81.12, 59.60) Jim Allevinah
+     ATT LB   ( 54.65, 11.33) Joseph Kalulu
+     DEF MC   ( 65.88, 41.10) Antoine Mille
+     DEF MC   ( 67.70, 19.03) Mouhamed Diop
+     DEF AD   ( 45.65, 16.27) Merwan Ifnaoui
+     DEF BU   ( 50.48, 32.10) Jérémy Le Douaron
+     DEF AG   ( 51.47, 52.34) Hugo Picard
+     DEF DC   ( 83.81, 30.75) Junior Diaz
+     DEF LB   ( 79.74, 46.81) Ismaël Boura
+     DEF DC   ( 83.71, 29.46) Paolo Gozzi
+     DEF MDC  ( 66.11, 31.58) Alexandre Phliponeau
+     DEF RB   ( 81.53, 16.96) Yvann Titi
+match 100 t=737.1 receveur Amine El Ouazzani (BU, home) [86.73, 35.6] proche=2.554 (RB) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 75.5, 34.4, 4.5, False]] rôle=None
+     ATT MC   ( 65.94, 25.33) Haris Belkebla
+     ATT BU   ( 86.73, 35.60) Amine El Ouazzani
+     ATT MC   ( 63.90, 40.19) Branco van den Boomen
+     ATT AG   ( 83.75, 34.03) Amine Sbaï
+     ATT DC   ( 50.67, 25.21) Ousmane Camara
+     ATT RB   ( 55.05, 51.97) Lilian Raolisoa
+     ATT DC   ( 53.87, 38.14) Jordan Lefort
+     ATT MOC  ( 89.99, 28.10) Louis Mouton
+     ATT AD   ( 85.37, 57.04) Jim Allevinah
+     ATT LB   ( 53.90, 13.84) Joseph Kalulu
+     DEF MC   ( 71.95, 45.20) Antoine Mille
+     DEF MC   ( 72.97, 22.20) Mouhamed Diop
+     DEF AD   ( 59.40, 17.71) Merwan Ifnaoui
+     DEF BU   ( 56.73, 33.91) Jérémy Le Douaron
+     DEF AG   ( 60.80, 52.65) Hugo Picard
+     DEF DC   ( 89.15, 40.11) Junior Diaz
+     DEF LB   ( 82.22, 49.18) Ismaël Boura
+     DEF DC   ( 83.06, 34.28) Paolo Gozzi
+     DEF MDC  ( 80.71, 36.71) Alexandre Phliponeau
+     DEF RB   ( 89.27, 35.36) Yvann Titi
+match 100 t=883.8 receveur Amine Sbaï (AG, home) [76.18, 25.05] proche=4.836 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 63.88, 31.43, 3.98, False]] rôle=None
+     ATT MC   ( 63.12, 26.48) Haris Belkebla
+     ATT BU   ( 79.59, 31.36) Amine El Ouazzani
+     ATT MC   ( 61.04, 41.13) Branco van den Boomen
+     ATT AG   ( 76.18, 25.05) Amine Sbaï
+     ATT DC   ( 54.69, 26.17) Ousmane Camara
+     ATT RB   ( 52.35, 52.10) Lilian Raolisoa
+     ATT DC   ( 54.98, 41.54) Jordan Lefort
+     ATT MOC  ( 78.97, 31.36) Louis Mouton
+     ATT AD   ( 79.10, 52.55) Jim Allevinah
+     ATT LB   ( 51.87, 12.19) Joseph Kalulu
+     DEF MC   ( 71.52, 37.85) Antoine Mille
+     DEF MC   ( 63.95, 30.10) Mouhamed Diop
+     DEF AD   ( 48.21, 23.21) Merwan Ifnaoui
+     DEF BU   ( 49.83, 37.28) Jérémy Le Douaron
+     DEF AG   ( 45.73, 53.34) Hugo Picard
+     DEF DC   ( 77.27, 46.95) Junior Diaz
+     DEF LB   ( 81.48, 41.62) Ismaël Boura
+     DEF DC   ( 79.27, 28.76) Paolo Gozzi
+     DEF MDC  ( 67.18, 34.66) Alexandre Phliponeau
+     DEF RB   ( 69.95, 26.92) Yvann Titi
+match 100 t=1802.4 receveur Louis Mouton (MOC, home) [81.79, 28.49] proche=1.192 (MDC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 75.09, 32.32, 4.8, False]] rôle=None
+     ATT MC   ( 59.94, 24.80) Haris Belkebla
+     ATT BU   ( 83.81, 32.30) Amine El Ouazzani
+     ATT MC   ( 61.09, 36.83) Branco van den Boomen
+     ATT AG   ( 82.60, 17.94) Amine Sbaï
+     ATT DC   ( 63.62, 26.13) Ousmane Camara
+     ATT RB   ( 49.82, 51.55) Lilian Raolisoa
+     ATT DC   ( 51.61, 39.63) Jordan Lefort
+     ATT MOC  ( 81.79, 28.49) Louis Mouton
+     ATT AD   ( 86.89, 61.05) Jim Allevinah
+     ATT LB   ( 47.55, 11.40) Joseph Kalulu
+     DEF MC   ( 70.09, 42.17) Antoine Mille
+     DEF MC   ( 76.86, 26.44) Mouhamed Diop
+     DEF AD   ( 61.88, 27.18) Merwan Ifnaoui
+     DEF BU   ( 75.26, 33.29) Jérémy Le Douaron
+     DEF AG   ( 61.01, 46.21) Hugo Picard
+     DEF DC   ( 87.12, 34.34) Junior Diaz
+     DEF LB   ( 83.68, 40.86) Ismaël Boura
+     DEF DC   ( 90.60, 34.21) Paolo Gozzi
+     DEF MDC  ( 82.03, 29.65) Alexandre Phliponeau
+     DEF RB   ( 86.12, 18.01) Yvann Titi
+match 100 t=2660.0 receveur Louis Mouton (MOC, home) [77.53, 24.29] proche=3.954 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 62.63, 31.14, 3.37, False]] rôle=None
+     ATT MC   ( 58.30, 22.19) Haris Belkebla
+     ATT BU   ( 81.74, 30.19) Amine El Ouazzani
+     ATT MC   ( 57.07, 36.97) Branco van den Boomen
+     ATT AG   ( 73.05, 23.21) Amine Sbaï
+     ATT DC   ( 46.37, 21.46) Ousmane Camara
+     ATT RB   ( 49.28, 48.85) Lilian Raolisoa
+     ATT DC   ( 47.04, 37.88) Jordan Lefort
+     ATT MOC  ( 77.53, 24.29) Louis Mouton
+     ATT AD   ( 78.08, 55.44) Jim Allevinah
+     ATT LB   ( 44.46, 10.03) Joseph Kalulu
+     DEF MC   ( 66.85, 33.09) Antoine Mille
+     DEF MC   ( 57.07, 20.96) Mouhamed Diop
+     DEF AD   ( 49.42, 17.66) Merwan Ifnaoui
+     DEF BU   ( 44.30, 30.97) Jérémy Le Douaron
+     DEF AG   ( 40.23, 44.18) Hugo Picard
+     DEF DC   ( 73.97, 26.00) Junior Diaz
+     DEF LB   ( 77.49, 39.87) Ismaël Boura
+     DEF DC   ( 71.10, 25.25) Paolo Gozzi
+     DEF MDC  ( 62.63, 33.24) Alexandre Phliponeau
+     DEF RB   ( 81.82, 24.88) Yvann Titi
+match 100 t=2662.1 receveur Amine El Ouazzani (BU, home) [80.87, 30.41] proche=3.357 (RB) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 65.18, 32.65, 1.76, False]] rôle=None
+     ATT MC   ( 64.74, 23.28) Haris Belkebla
+     ATT BU   ( 80.87, 30.41) Amine El Ouazzani
+     ATT MC   ( 62.52, 38.15) Branco van den Boomen
+     ATT AG   ( 79.79, 20.33) Amine Sbaï
+     ATT DC   ( 41.94, 22.14) Ousmane Camara
+     ATT RB   ( 53.77, 49.77) Lilian Raolisoa
+     ATT DC   ( 43.08, 41.21) Jordan Lefort
+     ATT MOC  ( 81.31, 25.18) Louis Mouton
+     ATT AD   ( 80.00, 49.12) Jim Allevinah
+     ATT LB   ( 50.99, 10.47) Joseph Kalulu
+     DEF MC   ( 73.68, 28.33) Antoine Mille
+     DEF MC   ( 61.97, 22.41) Mouhamed Diop
+     DEF AD   ( 45.07, 11.40) Merwan Ifnaoui
+     DEF BU   ( 44.95, 32.10) Jérémy Le Douaron
+     DEF AG   ( 42.19, 43.71) Hugo Picard
+     DEF DC   ( 80.77, 25.55) Junior Diaz
+     DEF LB   ( 82.30, 35.34) Ismaël Boura
+     DEF DC   ( 78.23, 21.42) Paolo Gozzi
+     DEF MDC  ( 65.55, 33.50) Alexandre Phliponeau
+     DEF RB   ( 80.42, 27.09) Yvann Titi
+match 100 t=2782.7 receveur Louis Mouton (MOC, home) [81.53, 25.8] proche=7.196 (DC) I1=True Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 68.2, 31.68, 0.45, False]] rôle=None
+     ATT MC   ( 65.89, 24.16) Haris Belkebla
+     ATT BU   ( 81.07, 34.92) Amine El Ouazzani
+     ATT MC   ( 63.83, 38.80) Branco van den Boomen
+     ATT AG   ( 84.23, 30.72) Amine Sbaï
+     ATT DC   ( 58.65, 23.64) Ousmane Camara
+     ATT RB   ( 54.98, 50.75) Lilian Raolisoa
+     ATT DC   ( 58.66, 38.76) Jordan Lefort
+     ATT MOC  ( 81.53, 25.80) Louis Mouton
+     ATT AD   ( 79.52, 57.04) Jim Allevinah
+     ATT LB   ( 53.53, 11.55) Joseph Kalulu
+     DEF MC   ( 67.93, 40.58) Antoine Mille
+     DEF MC   ( 65.15, 17.62) Mouhamed Diop
+     DEF AD   ( 48.12,  8.51) Merwan Ifnaoui
+     DEF BU   ( 49.67, 33.60) Jérémy Le Douaron
+     DEF AG   ( 56.29, 47.41) Hugo Picard
+     DEF DC   ( 83.31, 35.55) Junior Diaz
+     DEF LB   ( 85.01, 46.23) Ismaël Boura
+     DEF DC   ( 84.53, 32.34) Paolo Gozzi
+     DEF MDC  ( 67.43, 32.21) Alexandre Phliponeau
+     DEF RB   ( 85.54, 34.19) Yvann Titi
+match 100 t=2786.1 receveur Amine El Ouazzani (BU, home) [87.98, 24.37] proche=1.641 (RB) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 71.49, 31.15, 2.92, False]] rôle=None
+     ATT MC   ( 65.93, 22.94) Haris Belkebla
+     ATT BU   ( 87.98, 24.37) Amine El Ouazzani
+     ATT MC   ( 63.65, 38.11) Branco van den Boomen
+     ATT AG   ( 90.84, 20.37) Amine Sbaï
+     ATT DC   ( 58.69, 22.95) Ousmane Camara
+     ATT RB   ( 55.00, 49.68) Lilian Raolisoa
+     ATT DC   ( 58.67, 38.14) Jordan Lefort
+     ATT MOC  ( 88.45, 26.69) Louis Mouton
+     ATT AD   ( 86.90, 59.32) Jim Allevinah
+     ATT LB   ( 55.64, 11.15) Joseph Kalulu
+     DEF MC   ( 68.04, 45.23) Antoine Mille
+     DEF MC   ( 65.62, 19.60) Mouhamed Diop
+     DEF AD   ( 50.22, 11.43) Merwan Ifnaoui
+     DEF BU   ( 53.00, 30.43) Jérémy Le Douaron
+     DEF AG   ( 59.58, 49.19) Hugo Picard
+     DEF DC   ( 91.84, 25.29) Junior Diaz
+     DEF LB   ( 87.12, 33.49) Ismaël Boura
+     DEF DC   ( 96.14, 29.45) Paolo Gozzi
+     DEF MDC  ( 69.19, 32.59) Alexandre Phliponeau
+     DEF RB   ( 89.16, 25.50) Yvann Titi
+match 100 t=2816.8 receveur Amine El Ouazzani (BU, home) [82.52, 29.06] proche=3.764 (RB) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 69.94, 32.67, 1.21, False]] rôle=None
+     ATT MC   ( 65.93, 25.14) Haris Belkebla
+     ATT BU   ( 82.52, 29.06) Amine El Ouazzani
+     ATT MC   ( 63.69, 40.27) Branco van den Boomen
+     ATT AG   ( 82.23, 16.62) Amine Sbaï
+     ATT DC   ( 58.66, 25.03) Ousmane Camara
+     ATT RB   ( 55.00, 51.79) Lilian Raolisoa
+     ATT DC   ( 58.81, 39.67) Jordan Lefort
+     ATT MOC  ( 87.70, 34.50) Louis Mouton
+     ATT AD   ( 87.71, 61.50) Jim Allevinah
+     ATT LB   ( 51.85, 13.31) Joseph Kalulu
+     DEF MC   ( 69.88, 45.82) Antoine Mille
+     DEF MC   ( 71.58, 15.70) Mouhamed Diop
+     DEF AD   ( 50.25, 16.55) Merwan Ifnaoui
+     DEF BU   ( 51.03, 34.17) Jérémy Le Douaron
+     DEF AG   ( 54.42, 48.45) Hugo Picard
+     DEF DC   ( 86.58, 38.36) Junior Diaz
+     DEF LB   ( 87.47, 37.99) Ismaël Boura
+     DEF DC   ( 87.89, 33.46) Paolo Gozzi
+     DEF MDC  ( 71.60, 33.30) Alexandre Phliponeau
+     DEF RB   ( 79.42, 26.92) Yvann Titi
+
+== Sint : 118 réceptions, 10 premières
+match 100 t=284.2 receveur Louis Mouton (MOC, home) [82.74, 31.34] proche=1.223 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 66.79, 32.76, 20.64, False]] rôle=None
+     ATT MC   ( 64.84, 22.11) Haris Belkebla
+     ATT BU   ( 85.75, 30.70) Amine El Ouazzani
+     ATT MC   ( 62.53, 37.03) Branco van den Boomen
+     ATT AG   ( 83.02, 19.24) Amine Sbaï
+     ATT DC   ( 51.78, 19.52) Ousmane Camara
+     ATT RB   ( 53.90, 48.54) Lilian Raolisoa
+     ATT DC   ( 50.75, 36.03) Jordan Lefort
+     ATT MOC  ( 82.74, 31.34) Louis Mouton
+     ATT AD   ( 83.15, 50.60) Jim Allevinah
+     ATT LB   ( 54.97, 10.79) Joseph Kalulu
+     DEF MC   ( 69.25, 41.64) Antoine Mille
+     DEF MC   ( 68.41, 17.58) Mouhamed Diop
+     DEF AD   ( 53.16,  9.95) Merwan Ifnaoui
+     DEF BU   ( 51.42, 29.95) Jérémy Le Douaron
+     DEF AG   ( 51.69, 46.21) Hugo Picard
+     DEF DC   ( 81.65, 30.79) Junior Diaz
+     DEF LB   ( 83.47, 43.29) Ismaël Boura
+     DEF DC   ( 84.42, 23.79) Paolo Gozzi
+     DEF MDC  ( 87.14, 26.40) Alexandre Phliponeau
+     DEF RB   ( 79.97, 13.65) Yvann Titi
+match 100 t=284.7 receveur Amine El Ouazzani (BU, home) [85.96, 30.91] proche=3.665 (MDC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 69.63, 32.97, 18.69, False]] rôle=None
+     ATT MC   ( 65.08, 23.16) Haris Belkebla
+     ATT BU   ( 85.96, 30.91) Amine El Ouazzani
+     ATT MC   ( 62.70, 37.93) Branco van den Boomen
+     ATT AG   ( 84.81, 18.91) Amine Sbaï
+     ATT DC   ( 51.81, 19.99) Ousmane Camara
+     ATT RB   ( 54.07, 49.46) Lilian Raolisoa
+     ATT DC   ( 51.11, 35.82) Jordan Lefort
+     ATT MOC  ( 83.65, 30.86) Louis Mouton
+     ATT AD   ( 84.21, 50.59) Jim Allevinah
+     ATT LB   ( 54.86, 11.65) Joseph Kalulu
+     DEF MC   ( 70.11, 42.62) Antoine Mille
+     DEF MC   ( 70.00, 18.78) Mouhamed Diop
+     DEF AD   ( 54.08, 11.51) Merwan Ifnaoui
+     DEF BU   ( 52.18, 31.15) Jérémy Le Douaron
+     DEF AG   ( 52.39, 47.04) Hugo Picard
+     DEF DC   ( 81.98, 30.02) Junior Diaz
+     DEF LB   ( 84.67, 43.68) Ismaël Boura
+     DEF DC   ( 84.95, 24.93) Paolo Gozzi
+     DEF MDC  ( 87.64, 27.66) Alexandre Phliponeau
+     DEF RB   ( 80.84, 12.93) Yvann Titi
+match 100 t=351.7 receveur Louis Mouton (MOC, home) [76.51, 36.53] proche=1.089 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 61.3, 34.42, 8.1, False]] rôle=None
+     ATT MC   ( 53.33, 26.88) Haris Belkebla
+     ATT BU   ( 76.88, 32.06) Amine El Ouazzani
+     ATT MC   ( 50.52, 39.37) Branco van den Boomen
+     ATT AG   ( 78.88, 16.84) Amine Sbaï
+     ATT DC   ( 45.25, 23.59) Ousmane Camara
+     ATT RB   ( 41.84, 51.65) Lilian Raolisoa
+     ATT DC   ( 44.37, 39.06) Jordan Lefort
+     ATT MOC  ( 76.51, 36.53) Louis Mouton
+     ATT AD   ( 79.67, 61.46) Jim Allevinah
+     ATT LB   ( 39.86, 11.11) Joseph Kalulu
+     DEF MC   ( 62.65, 45.51) Antoine Mille
+     DEF MC   ( 55.74, 25.87) Mouhamed Diop
+     DEF AD   ( 44.34, 24.13) Merwan Ifnaoui
+     DEF BU   ( 43.98, 34.52) Jérémy Le Douaron
+     DEF AG   ( 45.97, 51.48) Hugo Picard
+     DEF DC   ( 75.46, 36.24) Junior Diaz
+     DEF LB   ( 75.29, 45.00) Ismaël Boura
+     DEF DC   ( 75.39, 32.51) Paolo Gozzi
+     DEF MDC  ( 56.63, 35.91) Alexandre Phliponeau
+     DEF RB   ( 78.99, 21.08) Yvann Titi
+match 100 t=356.4 receveur Amine El Ouazzani (BU, home) [77.96, 29.68] proche=3.521 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 68.79, 33.01, 5.55, False]] rôle=None
+     ATT MC   ( 59.47, 25.47) Haris Belkebla
+     ATT BU   ( 77.96, 29.68) Amine El Ouazzani
+     ATT MC   ( 61.83, 39.88) Branco van den Boomen
+     ATT AG   ( 81.13, 18.16) Amine Sbaï
+     ATT DC   ( 51.65, 25.20) Ousmane Camara
+     ATT RB   ( 48.43, 52.37) Lilian Raolisoa
+     ATT DC   ( 51.02, 40.46) Jordan Lefort
+     ATT MOC  ( 83.73, 32.39) Louis Mouton
+     ATT AD   ( 93.54, 57.68) Jim Allevinah
+     ATT LB   ( 48.10, 10.90) Joseph Kalulu
+     DEF MC   ( 70.53, 44.59) Antoine Mille
+     DEF MC   ( 72.78, 25.16) Mouhamed Diop
+     DEF AD   ( 54.42, 14.80) Merwan Ifnaoui
+     DEF BU   ( 56.77, 32.65) Jérémy Le Douaron
+     DEF AG   ( 55.11, 56.81) Hugo Picard
+     DEF DC   ( 81.73, 33.19) Junior Diaz
+     DEF LB   ( 82.66, 44.50) Ismaël Boura
+     DEF DC   ( 81.45, 30.09) Paolo Gozzi
+     DEF MDC  ( 66.77, 37.61) Alexandre Phliponeau
+     DEF RB   ( 82.57, 19.33) Yvann Titi
+match 100 t=735.3 receveur Amine Sbaï (AG, home) [81.99, 31.99] proche=3.811 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 73.84, 34.02, 9.63, False]] rôle=None
+     ATT MC   ( 62.45, 29.25) Haris Belkebla
+     ATT BU   ( 88.74, 36.71) Amine El Ouazzani
+     ATT MC   ( 60.05, 43.08) Branco van den Boomen
+     ATT AG   ( 81.99, 31.99) Amine Sbaï
+     ATT DC   ( 45.62, 27.45) Ousmane Camara
+     ATT RB   ( 52.00, 55.82) Lilian Raolisoa
+     ATT DC   ( 47.87, 38.02) Jordan Lefort
+     ATT MOC  ( 92.71, 32.89) Louis Mouton
+     ATT AD   ( 78.98, 54.44) Jim Allevinah
+     ATT LB   ( 49.14, 14.26) Joseph Kalulu
+     DEF MC   ( 74.71, 50.04) Antoine Mille
+     DEF MC   ( 69.27, 28.73) Mouhamed Diop
+     DEF AD   ( 54.15, 22.42) Merwan Ifnaoui
+     DEF BU   ( 53.94, 35.93) Jérémy Le Douaron
+     DEF AG   ( 62.74, 52.97) Hugo Picard
+     DEF DC   ( 85.19, 47.02) Junior Diaz
+     DEF LB   ( 74.26, 48.65) Ismaël Boura
+     DEF DC   ( 85.70, 31.11) Paolo Gozzi
+     DEF MDC  ( 72.78, 37.47) Alexandre Phliponeau
+     DEF RB   ( 87.91, 35.72) Yvann Titi
+match 100 t=738.0 receveur Louis Mouton (MOC, home) [87.4, 27.92] proche=6.869 (DC) I1=True Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 75.53, 32.39, 6.91, False]] rôle=None
+     ATT MC   ( 65.99, 25.11) Haris Belkebla
+     ATT BU   ( 86.32, 33.52) Amine El Ouazzani
+     ATT MC   ( 63.54, 40.37) Branco van den Boomen
+     ATT AG   ( 85.69, 32.66) Amine Sbaï
+     ATT DC   ( 53.64, 24.81) Ousmane Camara
+     ATT RB   ( 55.04, 51.77) Lilian Raolisoa
+     ATT DC   ( 56.86, 39.01) Jordan Lefort
+     ATT MOC  ( 87.40, 27.92) Louis Mouton
+     ATT AD   ( 87.60, 59.62) Jim Allevinah
+     ATT LB   ( 55.78, 12.78) Joseph Kalulu
+     DEF MC   ( 70.09, 44.53) Antoine Mille
+     DEF MC   ( 71.95, 20.93) Mouhamed Diop
+     DEF AD   ( 59.11, 17.24) Merwan Ifnaoui
+     DEF BU   ( 56.15, 34.11) Jérémy Le Douaron
+     DEF AG   ( 59.27, 53.38) Hugo Picard
+     DEF DC   ( 89.02, 36.85) Junior Diaz
+     DEF LB   ( 86.33, 48.82) Ismaël Boura
+     DEF DC   ( 84.88, 34.31) Paolo Gozzi
+     DEF MDC  ( 83.51, 35.32) Alexandre Phliponeau
+     DEF RB   ( 90.77, 34.79) Yvann Titi
+match 100 t=813.0 receveur Louis Mouton (MOC, home) [75.66, 30.65] proche=0.878 (MDC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 65.13, 32.9, 10.35, False]] rôle=None
+     ATT MC   ( 63.08, 23.85) Haris Belkebla
+     ATT BU   ( 77.51, 29.58) Amine El Ouazzani
+     ATT MC   ( 60.41, 39.29) Branco van den Boomen
+     ATT AG   ( 79.97, 16.13) Amine Sbaï
+     ATT DC   ( 55.55, 23.83) Ousmane Camara
+     ATT RB   ( 52.15, 50.58) Lilian Raolisoa
+     ATT DC   ( 55.40, 39.00) Jordan Lefort
+     ATT MOC  ( 75.66, 30.65) Louis Mouton
+     ATT AD   ( 78.85, 60.05) Jim Allevinah
+     ATT LB   ( 49.95, 11.46) Joseph Kalulu
+     DEF MC   ( 65.12, 36.06) Antoine Mille
+     DEF MC   ( 75.44, 21.29) Mouhamed Diop
+     DEF AD   ( 41.76, 14.77) Merwan Ifnaoui
+     DEF BU   ( 52.22, 29.00) Jérémy Le Douaron
+     DEF AG   ( 49.17, 46.30) Hugo Picard
+     DEF DC   ( 79.21, 36.99) Junior Diaz
+     DEF LB   ( 81.76, 51.26) Ismaël Boura
+     DEF DC   ( 77.78, 26.07) Paolo Gozzi
+     DEF MDC  ( 75.62, 29.77) Alexandre Phliponeau
+     DEF RB   ( 81.26, 29.94) Yvann Titi
+match 100 t=814.2 receveur Amine El Ouazzani (BU, home) [80.04, 31.07] proche=3.323 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 63.32, 33.1, 13.15, False]] rôle=None
+     ATT MC   ( 63.22, 24.59) Haris Belkebla
+     ATT BU   ( 80.04, 31.07) Amine El Ouazzani
+     ATT MC   ( 61.01, 39.70) Branco van den Boomen
+     ATT AG   ( 79.96, 13.60) Amine Sbaï
+     ATT DC   ( 55.93, 24.53) Ousmane Camara
+     ATT RB   ( 52.32, 51.29) Lilian Raolisoa
+     ATT DC   ( 55.82, 39.69) Jordan Lefort
+     ATT MOC  ( 78.29, 32.16) Louis Mouton
+     ATT AD   ( 77.83, 61.75) Jim Allevinah
+     ATT LB   ( 52.74, 12.26) Joseph Kalulu
+     DEF MC   ( 66.41, 37.86) Antoine Mille
+     DEF MC   ( 75.79, 18.28) Mouhamed Diop
+     DEF AD   ( 41.22, 14.46) Merwan Ifnaoui
+     DEF BU   ( 54.16, 28.92) Jérémy Le Douaron
+     DEF AG   ( 47.17, 47.06) Hugo Picard
+     DEF DC   ( 78.23, 35.39) Junior Diaz
+     DEF LB   ( 78.30, 53.73) Ismaël Boura
+     DEF DC   ( 77.44, 28.99) Paolo Gozzi
+     DEF MDC  ( 76.32, 31.59) Alexandre Phliponeau
+     DEF RB   ( 83.46, 32.49) Yvann Titi
+match 100 t=844.1 receveur Louis Mouton (MOC, home) [86.32, 38.38] proche=1.729 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 77.17, 35.34, 13.36, False]] rôle=None
+     ATT MC   ( 65.92, 27.83) Haris Belkebla
+     ATT BU   ( 86.86, 42.44) Amine El Ouazzani
+     ATT MC   ( 63.45, 42.70) Branco van den Boomen
+     ATT AG   ( 94.36, 18.05) Amine Sbaï
+     ATT DC   ( 58.62, 27.86) Ousmane Camara
+     ATT RB   ( 55.00, 54.58) Lilian Raolisoa
+     ATT DC   ( 61.22, 44.31) Jordan Lefort
+     ATT MOC  ( 86.32, 38.38) Louis Mouton
+     ATT AD   ( 89.23, 67.11) Jim Allevinah
+     ATT LB   ( 55.83, 15.86) Joseph Kalulu
+     DEF MC   ( 87.80, 42.80) Antoine Mille
+     DEF MC   ( 75.30, 29.30) Mouhamed Diop
+     DEF AD   ( 62.80, 23.82) Merwan Ifnaoui
+     DEF BU   ( 67.04, 43.92) Jérémy Le Douaron
+     DEF AG   ( 86.65, 41.06) Hugo Picard
+     DEF DC   ( 92.17, 36.74) Junior Diaz
+     DEF LB   ( 88.07, 55.36) Ismaël Boura
+     DEF DC   ( 86.54, 36.66) Paolo Gozzi
+     DEF MDC  ( 89.80, 29.94) Alexandre Phliponeau
+     DEF RB   ( 95.91, 20.47) Yvann Titi
+match 100 t=954.6 receveur Amine El Ouazzani (BU, home) [76.86, 27.29] proche=3.878 (DC) I1=False Zaxe vide=False place vide=None MDC=[['Alexandre Phliponeau', 62.37, 31.64, 8.87, False]] rôle=None
+     ATT MC   ( 62.84, 21.76) Haris Belkebla
+     ATT BU   ( 76.86, 27.29) Amine El Ouazzani
+     ATT MC   ( 60.53, 36.78) Branco van den Boomen
+     ATT AG   ( 82.91, 13.50) Amine Sbaï
+     ATT DC   ( 43.84, 17.95) Ousmane Camara
+     ATT RB   ( 51.86, 48.61) Lilian Raolisoa
+     ATT DC   ( 46.81, 36.96) Jordan Lefort
+     ATT MOC  ( 77.94, 21.67) Louis Mouton
+     ATT AD   ( 76.80, 49.54) Jim Allevinah
+     ATT LB   ( 51.08,  9.72) Joseph Kalulu
+     DEF MC   ( 61.55, 44.48) Antoine Mille
+     DEF MC   ( 75.56, 19.66) Mouhamed Diop
+     DEF AD   ( 39.90, 12.43) Merwan Ifnaoui
+     DEF BU   ( 44.76, 29.97) Jérémy Le Douaron
+     DEF AG   ( 50.16, 49.36) Hugo Picard
+     DEF DC   ( 75.96, 35.77) Junior Diaz
+     DEF LB   ( 73.47, 34.94) Ismaël Boura
+     DEF DC   ( 77.18, 23.42) Paolo Gozzi
+     DEF MDC  ( 63.72, 24.99) Alexandre Phliponeau
+     DEF RB   ( 81.02, 23.54) Yvann Titi
+
+== S1, I1, C1 : 0 réceptions, 10 premières
+
+== S1, I1, C2 : 0 réceptions, 10 premières
+
+== S1, I1, C3 : 1 réceptions, 10 premières
+match 103 t=4257.8 receveur Jean Vercruysse (MC, home) [80.39, 41.34] proche=6.615 (MDC) I1=True Zaxe vide=False place vide=True MDC=[['Axel Witsel', 82.76, 43.01, 12.8, True]] rôle=presseur
+   cause {'place': [82.76, 43.01], 'menace': 'Jean Vercruysse', 'cause': 'C3', 'clause': '', 'candidats': 4}
+     ATT RB   ( 54.97, 50.31) Djibril Sidibé
+     ATT DC   ( 58.29, 36.52) Raúl Torrente
+     ATT LB   ( 65.32, 18.72) Yasser Larouci
+     ATT MDC  ( 71.40, 36.06) Alexandre Lauray
+     ATT MC   ( 77.14, 22.05) Milan Robin
+     ATT MC   ( 80.39, 41.34) Jean Vercruysse
+     ATT MC   ( 80.83, 14.52) Edwin Quarshie
+     ATT MC   ( 70.15, 59.05) Martin Rossignol
+     ATT BU   ( 87.16, 32.22) Louis Mafouta
+     ATT AD   ( 94.33, 41.47) Billal Brahimi
+     DEF LB   ( 89.55, 33.42) Melvin Bard
+     DEF RB   ( 75.24, 37.00) Jonathan Clauss
+     DEF MDC  ( 75.85, 36.52) Axel Witsel
+     DEF AG   ( 75.70, 33.82) Sofiane Diop
+     DEF DC   ( 87.37, 37.14) Youssouf Ndayishimiye
+     DEF BU   ( 57.70, 29.12) Mohamed Amoura
+     DEF MC   ( 88.35, 32.26) Morgan Sanson
+     DEF AD   ( 76.57, 22.36) Gauthier Hein
+     DEF DC   ( 96.04, 38.90) Moïse Bombito
+     DEF DC   ( 88.95, 17.80) Mohamed Abdelmonem
+
+== S1, I1, C4 : 6 réceptions, 10 premières
+match 100 t=195.7 receveur Amine El Ouazzani (BU, home) [78.51, 34.52] proche=6.404 (DC) I1=True Zaxe vide=False place vide=True MDC=[['Alexandre Phliponeau', 72.12, 34.43, 10.18, True]] rôle=presseur
+   cause {'place': [72.12, 34.43], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT MC   ( 56.19, 27.82) Haris Belkebla
+     ATT BU   ( 78.51, 34.52) Amine El Ouazzani
+     ATT MC   ( 58.86, 44.33) Branco van den Boomen
+     ATT AG   ( 89.14, 24.04) Amine Sbaï
+     ATT DC   ( 44.66, 29.59) Ousmane Camara
+     ATT RB   ( 46.43, 55.27) Lilian Raolisoa
+     ATT DC   ( 46.39, 46.21) Jordan Lefort
+     ATT MOC  ( 79.75, 35.35) Louis Mouton
+     ATT AD   ( 78.63, 56.01) Jim Allevinah
+     ATT LB   ( 47.53, 10.80) Joseph Kalulu
+     DEF MC   ( 73.48, 45.97) Antoine Mille
+     DEF MC   ( 71.75, 28.55) Mouhamed Diop
+     DEF AD   ( 49.96, 21.75) Merwan Ifnaoui
+     DEF BU   ( 55.67, 35.60) Jérémy Le Douaron
+     DEF AG   ( 50.22, 55.60) Hugo Picard
+     DEF DC   ( 83.91, 40.29) Junior Diaz
+     DEF LB   ( 78.84, 49.89) Ismaël Boura
+     DEF DC   ( 84.92, 34.55) Paolo Gozzi
+     DEF MDC  ( 67.96, 39.13) Alexandre Phliponeau
+     DEF RB   ( 90.58, 26.12) Yvann Titi
+match 100 t=4974.8 receveur Amine El Ouazzani (BU, home) [76.51, 35.35] proche=6.704 (DC) I1=True Zaxe vide=False place vide=True MDC=[['Alexandre Phliponeau', 64.17, 34.79, 13.7, True]] rôle=sans rôle
+   cause {'place': [64.17, 34.79], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT MC   ( 62.44, 28.03) Haris Belkebla
+     ATT BU   ( 76.51, 35.35) Amine El Ouazzani
+     ATT MC   ( 60.09, 42.94) Branco van den Boomen
+     ATT AG   ( 81.14, 19.13) Amine Sbaï
+     ATT DC   ( 55.06, 27.31) Ousmane Camara
+     ATT RB   ( 50.85, 53.88) Lilian Raolisoa
+     ATT DC   ( 55.05, 43.26) Jordan Lefort
+     ATT MOC  ( 77.09, 47.01) Louis Mouton
+     ATT AD   ( 81.97, 63.12) Jim Allevinah
+     ATT LB   ( 51.23, 13.44) Joseph Kalulu
+     DEF MC   ( 74.62, 52.60) Antoine Mille
+     DEF MC   ( 65.61, 24.11) Mouhamed Diop
+     DEF AD   ( 45.80, 17.93) Merwan Ifnaoui
+     DEF BU   ( 42.61, 36.55) Jérémy Le Douaron
+     DEF AG   ( 40.47, 56.74) Hugo Picard
+     DEF DC   ( 73.21, 43.86) Junior Diaz
+     DEF LB   ( 79.38, 42.46) Ismaël Boura
+     DEF DC   ( 80.63, 40.63) Paolo Gozzi
+     DEF MDC  ( 63.77, 43.83) Alexandre Phliponeau
+     DEF RB   ( 85.06, 34.44) Yvann Titi
+match 102 t=5177.8 receveur Josh Maja (BU, away) [28.39, 43.67] proche=5.472 (RB) I1=True Zaxe vide=False place vide=True MDC=[['Benjamin André', 34.33, 31.17, 4.11, False], ["Ngal'ayel Mukau", 34.33, 42.39, 12.81, True]] rôle=sans rôle
+   cause {'place': [34.33, 42.39], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF MOC  ( 38.59, 33.27) Hákon Arnar Haraldsson
+     DEF BU   ( 61.87, 30.83) Ayase Ueda
+     DEF DC   ( 21.22, 34.34) Alexsandro
+     DEF AD   ( 41.07, 51.70) Dilane Bakwa
+     DEF AG   ( 41.82, 17.17) Osame Sahraoui
+     DEF MDC  ( 28.00, 30.35) Benjamin André
+     DEF LB   ( 25.07, 30.19) Romain Perraud
+     DEF MDC  ( 39.77, 35.17) Ngal'ayel Mukau
+     DEF RB   ( 30.72, 48.62) Tiago Santos
+     DEF DC   ( 22.60, 31.34) Tanguy Nianzou
+     ATT MC   ( 38.08, 49.49) Rassoul Ndiaye
+     ATT MC   ( 27.28, 29.58) Amir Richardson
+     ATT DC   ( 52.60, 43.27) Ayumu Seko
+     ATT BU   ( 28.39, 43.67) Josh Maja
+     ATT DC   ( 52.91, 27.99) Vincent Sasso
+     ATT RB   ( 38.26, 11.54) Fodé Doucouré
+     ATT MDC  ( 40.38, 35.74) Junior Mwanga
+     ATT BU   ( 25.34, 24.78) Rayan Fofana
+     ATT AG   ( 27.63, 52.01) Felix Mambimbi
+     ATT LB   ( 46.58, 57.63) Enzo Koffi
+match 105 t=980.9 receveur Ousmane Dembélé (BU, away) [20.21, 27.66] proche=6.22 (DC) I1=True Zaxe vide=False place vide=True MDC=[['Maxime Lopez', 34.43, 25.92, 7.32, False], ['Pierre Lees-Melou', 33.87, 37.37, 15.88, True]] rôle=sans rôle
+   cause {'place': [33.87, 37.37], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     DEF RB   (  8.31, 37.04) Hamari Traoré
+     DEF AD   ( 41.54, 48.25) Ilan Kebbal
+     DEF MDC  ( 28.76, 22.90) Maxime Lopez
+     DEF DC   ( 22.89, 20.86) Diego Coppola
+     DEF AG   ( 25.89, 14.13) Moses Simon
+     DEF MDC  ( 33.76, 27.68) Pierre Lees-Melou
+     DEF DC   ( 14.05, 28.51) Otávio
+     DEF BU   ( 56.42, 28.94) Lassine Sinayoko
+     DEF LB   ( 23.05, 16.02) Thibault De Smet
+     DEF AD   ( 40.41, 39.16) Jonathan Ikoné
+     ATT RB   ( 25.10, 14.65) Achraf Hakimi
+     ATT DC   ( 59.82, 38.38) Marquinhos
+     ATT DC   ( 59.83, 28.67) Willian Pacho
+     ATT MDC  ( 41.80, 30.99) Vitinha
+     ATT BU   ( 20.21, 27.66) Ousmane Dembélé
+     ATT AG   ( 10.75, 37.97) Khvicha Kvaratskhelia
+     ATT LB   ( 44.91, 52.06) Nuno Mendes
+     ATT MC   ( 32.20, 43.21) João Neves
+     ATT MC   ( 30.82, 17.89) Fabián Ruiz
+     ATT AD   ( 20.99, 11.24) Désiré Doué
+match 105 t=1123.2 receveur Lassine Sinayoko (BU, home) [76.24, 25.76] proche=6.052 (DC) I1=True Zaxe vide=False place vide=False MDC=[['Vitinha', 75.68, 31.34, 24.06, True]] rôle=sans rôle
+   cause {'place': [75.68, 31.34], 'menace': None, 'cause': 'C4', 'clause': 'place déjà tenue'}
+     ATT RB   ( 58.49, 52.80) Hamari Traoré
+     ATT AD   ( 92.70, 37.12) Ilan Kebbal
+     ATT MDC  ( 59.90, 19.80) Maxime Lopez
+     ATT DC   ( 40.74, 21.17) Diego Coppola
+     ATT AG   ( 82.10,  3.40) Moses Simon
+     ATT MDC  ( 50.78, 35.53) Pierre Lees-Melou
+     ATT DC   ( 40.91, 28.86) Otávio
+     ATT BU   ( 76.24, 25.76) Lassine Sinayoko
+     ATT LB   ( 44.58,  9.39) Thibault De Smet
+     ATT AD   ( 78.49, 51.05) Jonathan Ikoné
+     DEF RB   ( 67.22, 17.30) Achraf Hakimi
+     DEF DC   ( 76.44, 31.81) Marquinhos
+     DEF DC   ( 70.40, 19.04) Willian Pacho
+     DEF MDC  ( 59.14, 16.87) Vitinha
+     DEF BU   ( 50.10, 27.43) Ousmane Dembélé
+     DEF AG   ( 50.52, 41.04) Khvicha Kvaratskhelia
+     DEF LB   ( 76.02, 38.79) Nuno Mendes
+     DEF MC   ( 69.02, 27.97) João Neves
+     DEF MC   ( 61.94, 15.13) Fabián Ruiz
+     DEF AD   ( 55.66,  9.23) Désiré Doué
+match 109 t=4997.1 receveur Louis Mouton (MOC, home) [77.71, 23.48] proche=6.143 (MC) I1=True Zaxe vide=False place vide=True MDC=[['Alexandre Phliponeau', 66.52, 30.59, 12.37, True]] rôle=sans rôle
+   cause {'place': [66.52, 30.59], 'menace': None, 'cause': 'C4', 'clause': 'place pas plus près du but que le ballon'}
+     ATT MC   ( 59.79, 20.56) Haris Belkebla
+     ATT BU   ( 83.52, 27.89) Amine El Ouazzani
+     ATT MC   ( 57.00, 35.58) Branco van den Boomen
+     ATT AG   ( 87.10, 14.61) Amine Sbaï
+     ATT DC   ( 52.25, 20.79) Ousmane Camara
+     ATT RB   ( 48.50, 47.20) Lilian Raolisoa
+     ATT DC   ( 51.83, 35.75) Jordan Lefort
+     ATT MOC  ( 77.71, 23.48) Louis Mouton
+     ATT AD   ( 83.96, 56.65) Jim Allevinah
+     ATT LB   ( 64.95, 13.55) Joseph Kalulu
+     DEF MC   ( 69.52, 38.64) Antoine Mille
+     DEF MC   ( 72.28, 20.63) Mouhamed Diop
+     DEF AD   ( 66.09, 15.30) Merwan Ifnaoui
+     DEF BU   ( 50.77, 29.97) Jérémy Le Douaron
+     DEF AG   ( 47.54, 40.02) Hugo Picard
+     DEF DC   ( 83.98, 29.23) Junior Diaz
+     DEF LB   ( 84.14, 31.50) Ismaël Boura
+     DEF DC   ( 77.89, 16.47) Paolo Gozzi
+     DEF MDC  ( 61.84, 21.28) Alexandre Phliponeau
+     DEF RB   ( 80.60, 12.15) Yvann Titi

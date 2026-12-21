@@ -15,7 +15,7 @@
 
 **Bloque :** `L54`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** découpé (21/12/2026, DEC-217 ; décision du propriétaire du 21/12/2026 : « Oui, découper ») en `L52a` (défense du centre en retrait, `10h` ; implémenté le 21/12/2026 en mesure seule, base négative, dette D-57, DEC-218) puis `L52b` (compensation d'un trou au milieu, `10i`, après le `L189` joué sur dérogation, DEC-219) ; chacun mesure sa base d'abord, puis corrige à la cause si le défaut est confirmé ; estimation reprise au lancement : 5 h pour le lot (au-dessus du seuil de 4 h), puis 3 h 50 (`L52a`) et 3 h 20 (`L52b`) une fois la validation des sondes (DEC-185) comptée ; à l'origine : à faire
+**Status:** découpé (21/12/2026, DEC-217 ; décision du propriétaire du 21/12/2026 : « Oui, découper ») en `L52a` (défense du centre en retrait, `10h` ; implémenté le 21/12/2026 en mesure seule, base négative, dette D-57, DEC-218) puis `L52b` (compensation d'un trou au milieu, `10i`, après le `L189` joué sur dérogation, DEC-219 ; implémenté le 22/12/2026 en mesure seule, base négative, dette D-59, DEC-222) ; chacun mesure sa base d'abord, puis corrige à la cause si le défaut est confirmé ; estimation reprise au lancement : 5 h pour le lot (au-dessus du seuil de 4 h), puis 3 h 50 (`L52a`) et 3 h 20 (`L52b`) une fois la validation des sondes (DEC-185) comptée ; à l'origine : à faire
 
 ## Estimation
 
