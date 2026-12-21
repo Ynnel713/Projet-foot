@@ -1,0 +1,29 @@
+
+H-D45 : 57457 départs avec écart > 2 m (287.3 par match)
+   C1       11.9 % [11.6 % ; 12.2 %]
+   C2       9.8 % [9.5 % ; 10.1 %]
+   C3       32.0 % [31.6 % ; 32.5 %]
+   C4       3.0 % [2.8 % ; 3.1 %]
+   C5a      43.2 % [42.8 % ; 43.7 %]
+   C5b      0.0 % [0.0 % ; 0.0 %]
+   indéfini 0.0 % [0.0 % ; 0.0 %]
+   C2+C4    12.8 % [12.5 % ; 13.1 %]
+   verdict : négative (None)
+
+H-D46 : 8855 épisodes ]5 ; 10] m (2372 seuls, 6483 soutenus) ; strates d0 ('terciles', 6.173, 8.259), v0 ('terciles', 3.04, 3.276) ; écartés 0.0 % ; seuls retenus 2372
+   dépassé brut : seul 39.5 %, soutenu 31.3 %
+   contraste standardisé seul − soutenu : +10.3 [+7.8 ; +12.8] points ; verdict : positive
+   information seul : rapprochement 1re seconde (médiane) 4.50 m/s ; distance minimale 0.87 m ; à portée de tacle 67.0 % ; durée 1.6 s ; tir dans les 10 s 4.9 %
+   information soutenu : rapprochement 1re seconde (médiane) 3.19 m/s ; distance minimale 2.05 m ; à portée de tacle 43.7 % ; durée 1.1 s ; tir dans les 10 s 8.5 %
+
+H-D47 : 87441 pas S (37018 « fermé » en position réelle, 50423 « libre ») ; écartés 0.0 % ; plus petite case retenue 211 pas
+   progression (S2) fermé − libre, standardisée : -0.8 [-1.0 ; -0.5] points ; verdict : positive
+   pertes fermé − libre, standardisées : -0.1 [-1.0 ; +0.7] points
+
+H3 : 90818 réceptions entre 2 et 8 m (5352 dos au jeu) ; écart à la distance d'arrêt ('terciles', 2.682, 4.381), vitesse ('terciles', 2.17, 3.905) ; réceptions dos au jeu par strate [3097, 1385, 870, 2308, 1591, 1453, 1542, 675, 3135] ; écartées 0.0 %
+   rapprochement / vmax dos − face : brut -0.115 [-0.121 ; -0.109], standardisé -0.029 [-0.033 ; -0.025] ; verdict : défaut
+   information rôle presseur : 61172 réceptions, dont 3135 dos au jeu
+   information rôle marquage : 12055 réceptions, dont 675 dos au jeu
+   information rôle autre : 17591 réceptions, dont 1542 dos au jeu
+
+H4 (information, population du L20b) : 1039 cas ; ancien marqueur presseur au dernier pas 40.4 % [37.4 % ; 43.5 %]
