@@ -274,6 +274,23 @@ def time_to_reach_s(state: PlayerState, point: Vec2, delay_s: float = 0.0) -> fl
     return delay_s + time_to_cover_s(v0, reachable_speed_mps(state), accel_tau_s(state.acceleration), length)
 
 
+REACH_BOUND_TOLERANCE = 1e-9  # tolérance de calcul (précision de Newton, 1e-12), pas une constante produit
+
+
+def reaches_by(state: PlayerState, point: Vec2, t_s: float) -> bool:
+    """`time_to_reach_s(state, point) <= t_s`, même résultat (ticket v2-realisme/L164b, optimisation exacte) : la vitesse
+    ne dépasse jamais max(vitesse actuelle, vitesse atteignable) (montée ou descente monotone de `time_to_cover_s`),
+    donc distance / ce maximum est une borne inférieure du temps d'arrivée ; au-delà de `t_s` (à la tolérance de calcul
+    près), pas besoin du calcul exact."""
+    distance = state.position.distance_to(point)
+    if distance < 1e-9:
+        return t_s >= 0.0  # même seuil que `time_to_reach_s` (distance nulle : 0)
+    ceiling = max(state.velocity.length(), reachable_speed_mps(state))
+    if distance > t_s * ceiling * (1.0 + REACH_BOUND_TOLERANCE):
+        return False
+    return time_to_reach_s(state, point) <= t_s
+
+
 def reachable_speed_mps(state: PlayerState) -> float:
     """Vitesse max que `state` peut atteindre à cet instant (ticket v2-realisme/L08a) : sa vitesse de pointe (Pace)
     réduite par sa réserve d'énergie (12e), plafonnée par sa réserve rapide (12f). Même valeur que le plafond de `step`

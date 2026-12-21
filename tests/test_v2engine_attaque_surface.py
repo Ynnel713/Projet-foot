@@ -268,7 +268,9 @@ def test_zones_are_kept_while_designated_and_the_side_survives_the_cross_flight(
     first = _zones(ball.box_attack)
     # centre en vol vers l'autre côté de l'axe : plus de déclenchement vrai, côté du centreur gardé (maintien de 2 s)
     ball.holder, ball.receiver, ball.last_pass_team = None, "MOC", "home"  # centre vers un non-désigné, dans la surface
-    next(p for p in players if p.name == "MOC").position = Vec2(99.0, 42.0)
+    # receveur à 1 m de la trajectoire (2 m avant le L164b) : parti arrêté, au temps d'arrivée commun, il ne rattrapait
+    # plus nulle part un centre à 20 m/s et visait son point d'arrêt, au bord du terrain (dans la zone de centre)
+    next(p for p in players if p.name == "MOC").position = Vec2(98.0, 42.0)
     ball.position, ball.velocity = Vec2(96.0, 30.0), Vec2(2.0, 20.0)
     ball.box_attack = select_box_attackers(ball, players, 0.5)
     assert _zones(ball.box_attack) == first and ball.box_triggers["home"].side == -1.0

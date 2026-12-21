@@ -60,10 +60,14 @@ def test_guard_turns_red_on_a_series_with_dc_ten_percent_higher() -> None:  # cr
     ref_path = registre["dettes"][1]["référence"]
     ref = _doc(ref_path)
     cle = registre["dettes"][1]["clé"]
-    cand = {"matchs": ref["matchs"], "par match": dict(ref["par match"])}
+    # Depuis le L164b (DEC-211), les dettes n'ont plus toutes la même référence : la série modifiée reprend, pour
+    # chaque dette, la valeur de sa propre référence (écart nul), sauf la course rapide DC, majorée de 10 %.
+    docs = {d["référence"]: _doc(d["référence"]) for d in registre["dettes"]}
+    cand = {"matchs": ref["matchs"], "par match": {d["clé"]: docs[d["référence"]]["par match"][d["clé"]]
+                                                   for d in registre["dettes"]}}
     cand["par match"][cle] = [v * 1.10 if v is not None else None for v in ref["par match"][cle]]
     modifie = {**registre, "série courante": {**registre["série courante"], "fichier": "modifiée"}}
-    rows = porte.debt_guards(modifie, {ref_path: ref, "modifiée": cand})
+    rows = porte.debt_guards(modifie, {**docs, "modifiée": cand})
     assert [r["hors bande"] for r in rows] == [False, True, False]
 
 

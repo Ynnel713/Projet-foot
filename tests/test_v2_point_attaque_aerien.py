@@ -12,11 +12,10 @@ from v2engine import anticipation, cerveau, defense, freinage
 from v2engine.anticipation import (ARRIVAL_EPSILON_S, aerial_attack_point, meeting_point, receiving_point)
 from v2engine.ball_state import BallState
 from v2engine.cerveau import RECEVEUR, Perception, decide
-from v2engine.condition import effective_rating
 from v2engine.geometry import Vec2
 from v2engine.hauteur import height_at, step_height, time_to_ground
 from v2engine.match import TICK_SECONDS, _launch_aerial, _step_ball
-from v2engine.movement import max_speed_mps
+from v2engine.movement import time_to_reach_s
 from v2engine.portee import CORPS, PIED, SHOULDER_SHARE, TETE, player_body_ceiling_m, player_ceiling_m, player_height_m
 from tests.scenes import player
 
@@ -45,7 +44,8 @@ def _engine_landing(ball: BallState) -> tuple[Vec2, float]:
 
 
 def _reached_in_time(p, point: Vec2, t: float) -> bool:
-    return p.position.distance_to(point) / max_speed_mps(effective_rating(p, "Pace")) <= t + ARRIVAL_EPSILON_S
+    # temps d'arrivée commun du moteur (ticket v2-realisme/L164b)
+    return time_to_reach_s(p, point) <= t + ARRIVAL_EPSILON_S
 
 
 def test_hors_d_atteinte_pendant_le_vol_point_de_chute_reel() -> None:
@@ -58,7 +58,9 @@ def test_hors_d_atteinte_pendant_le_vol_point_de_chute_reel() -> None:
     assert point.distance_to(landing) < 1.0
     assert landing.distance_to(START) == pytest.approx(PASS_M, abs=1.0)  # le ballon retombe sur le point visé
     ground = meeting_point(receiver, ball.position, ball.velocity)
-    assert ground.x < landing.x - 1.0  # l'ancienne cible, au sol, était trop courte
+    # la cible de la loi au sol n'est pas le point de chute (avant le L164b elle était trop courte ; au temps d'arrivée
+    # commun, départ arrêté, elle est trop longue)
+    assert abs(ground.x - landing.x) > 1.0
 
 
 def test_sous_la_trajectoire_premier_point_sous_son_plafond_atteint_a_temps() -> None:

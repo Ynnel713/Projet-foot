@@ -10,7 +10,7 @@ from v2engine import match, occasion
 from v2engine.ball_state import BallState
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
-from v2engine.occasion import BIG_CHANCE_DANGER, ChanceTracker, reach_probability, situation_danger
+from v2engine.occasion import BIG_CHANCE_DANGER, SEQUENCE_FLOOR, ChanceTracker, reach_probability, situation_danger
 from v2engine import freinage
 from v2engine.trace import ShotEvent
 
@@ -111,7 +111,9 @@ def test_only_an_attacker_who_read_the_opponent_pass_can_cut_it() -> None:
                      receiver="R")
     assert situation_danger("home", ball, players) == (0.0, None)
     ball.readers = {"A": Vec2(101.0, 30.0)}
-    assert situation_danger("home", ball, players)[0] >= BIG_CHANCE_DANGER
+    # au temps d'arrivée commun (L164b), parti arrêté, sa chance de toucher baisse : le danger ouvre une séquence (0,18)
+    # mais n'atteint plus le seuil de grosse occasion (0,20)
+    assert situation_danger("home", ball, players)[0] >= SEQUENCE_FLOOR
 
 
 def test_danger_is_zero_for_the_defending_team_and_on_a_dead_ball() -> None:

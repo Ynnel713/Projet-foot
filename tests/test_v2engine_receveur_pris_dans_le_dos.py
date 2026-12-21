@@ -116,7 +116,10 @@ def _receiver_reading(defender_at, memory_s: float | None) -> bool:
     receiver.facing = Vec2(1.0, 0.0)  # tourné vers le but adverse : le ballon et le point de réception sont dans son dos
     far = player("D", "away", x=90.0, poste="DC")
     memory = None if memory_s is None else PerceptionMemory([receiver, far], memory_s)  # vu une fois, loin
-    ball = BallState(position=Vec2(55.0, 34.0), velocity=Vec2(14.0, 0.0), receiver="R", last_pass_team="home")
+    # passe partie de x = 45 (55 avant le L164b) : parti arrêté, au temps d'arrivée commun, le receveur rencontre le
+    # ballon près de lui (67,5 m pour une passe de x = 55) ; un défenseur au contact de ce point serait senti (2 m ou
+    # moins) ; de x = 45, le point est à 63,2 m et le défenseur au contact du point reste à plus de 2 m de lui
+    ball = BallState(position=Vec2(45.0, 34.0), velocity=Vec2(14.0, 0.0), receiver="R", last_pass_team="home")
     receiver = _step_player(receiver, ball, 0.1, 10.0, players=[receiver, far], memory=memory)
     assert not ball.receiver_pinned[2]
     defender = player("D", "away", poste="DC", **defender_at(receiver, receiving_point(receiver, ball)))

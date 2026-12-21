@@ -90,7 +90,9 @@ def test_without_cushion_only_header_gestures_and_no_clearance_in_the_opponent_h
 
 def test_contact_ceiling_and_reception_point_are_the_chest_while_he_lets_it_drop() -> None:
     attaquant = player("Attaquant", "home", 85.0, 34.0, "BU")
-    ball = _ball(80.0, 2.5, 10.0, vz=-1.0)
+    # ballon plus haut qu'avant le L164b (2,5 m, descendant) : parti arrêté (temps d'arrivée commun), il n'atteignait
+    # le ballon qu'une fois celui-ci déjà sous la poitrine, et les deux plafonds donnaient le même point
+    ball = _ball(80.0, 3.0, 10.0)
     ball.set_piece_cross = True  # ballon qu'il prendrait de la tête (receveur d'un centre dans la surface)
     ball.receiver = "Attaquant"
     assert _contact_ceiling(attaquant, ball, True) == portee.player_ceiling_m(attaquant)
