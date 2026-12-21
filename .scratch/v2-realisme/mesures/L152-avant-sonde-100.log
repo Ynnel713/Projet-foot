@@ -1,0 +1,37 @@
+﻿matchs : 100
+buts : 626
+F1 :
+  tacles tentés par match (L145 : 43,14) : 44.95
+  fautes par match (L145 : 20,08) : 21.29
+  part de faute, tous tacles : 47.4 % (4495 tacles)
+F2 :
+  faute parmi les tirages de réussite gagnants : 51.2 % [48.8 ; 53.4]
+  faute parmi les tirages ratés : 44.7 % [42.8 ; 46.6]
+  IC recouvrants (faute indépendante de la réussite) : False
+  tirages gagnants annulés par la faute, par match : 9.52
+  tirages gagnants, par match : 18.6
+F3 :
+  chance de faute moyenne : 0.4727
+  base moyenne (Aggression) : 0.3639
+  part due aux facteurs (angle, vitesse, glissé) : 23.0 %
+  EMPILEMENT CONFIRMÉ (>= 1/3) : False
+  fautes attendues par match, base seule : 16.36
+  base et angle : 20.39
+  base et vitesse : 16.58
+  base et glissé : 16.95
+  tous facteurs (moteur) : 21.25
+  tacles au plafond de 0,90 : 174 / 4495
+  facteur d'angle moyen : 1.242
+  facteur de vitesse moyen : 1.013
+  tacles glissés : 333 / 4495
+descriptif (part de faute observée) :
+  debout : 46.3 % (4162 tacles)
+  glissé : 60.1 % (333 tacles)
+  debout, de face (< 45°) : 38.5 % (1929 tacles)
+  debout, de côté (45 à 135°) : 50.1 % (1943 tacles)
+  debout, par derrière (> 135°) : 73.1 % (290 tacles)
+  debout, vitesse <= 2 m/s : 46.2 % (3723 tacles)
+  debout, vitesse 2 à 4 m/s : 45.0 % (338 tacles)
+  debout, vitesse > 4 m/s : 57.4 % (101 tacles)
+  tirage de réussite gagnant, par match : 18.6
+durée (min) : 12.0

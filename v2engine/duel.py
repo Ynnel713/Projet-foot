@@ -30,7 +30,8 @@ _ATTEMPT_AMPLITUDE = 0.033
 
 # Probabilité de BASE qu'un tacle (gagné ou raté : un tacle qui touche le ballon peut aussi faucher) soit une faute,
 # modulée par Aggression seule -- contrepartie du guide (plus de duels tentés, plus de fautes), indépendante de
-# Tackling. Ticket v2-collectif/30, validé le 04/11/2026 : environ 30 % des tacles, soit une dizaine de fautes par
+# Tackling ; la faute tirée dépend ensuite de l'issue du tacle (ticket v2-realisme/L152, `TACKLE_FOUL_OUTCOME_RATIO`), par
+# où Tackling agit indirectement, sans lecture propre. Ticket v2-collectif/30, validé le 04/11/2026 : environ 30 % des tacles, soit une dizaine de fautes par
 # match sur ~35 tacles ; le reste des 21-26 fautes réelles (CIES) vient des fautes de contact.
 _FOUL_BASELINE = 0.30
 _FOUL_AMPLITUDE = 0.25
@@ -57,9 +58,9 @@ def foul_severity(reckless_share: float = _RECKLESS_SHARE, excessive_share: floa
 
 
 def foul_probability(aggression: float) -> float:
-    """Probabilité qu'un tacle soit une faute -- voir `_FOUL_BASELINE`. Dépend
-    uniquement d'Aggression, jamais de Tackling (le critère d'acceptation de cette phase compare
-    les deux à Tackling égal, voir docs/PLAN_V2.md)."""
+    """Probabilité de base qu'un tacle soit une faute -- voir `_FOUL_BASELINE`. Lit uniquement Aggression, jamais
+    Tackling (le critère d'acceptation de cette phase compare les deux à Tackling égal, voir docs/PLAN_V2.md) ; l'issue
+    du tacle la module ensuite (`tackle_foul_given_outcome`, ticket v2-realisme/L152)."""
     return success_probability(aggression, baseline=_FOUL_BASELINE, amplitude=_FOUL_AMPLITUDE)
 
 
@@ -243,7 +244,21 @@ TACKLE_CLOSING_FOUL_PER_MPS = 0.10
 TACKLE_CLOSING_FOUL_MAX = 1.5
 TACKLE_CLOSING_SUCCESS_PER_MPS = 0.03
 TACKLE_CLOSING_SUCCESS_MIN = 0.85
-TACKLE_FOUL_MAX = 0.90  # plafond de la probabilité de faute d'un tacle, tous facteurs compris
+TACKLE_FOUL_MAX = 0.90  # plafond de la probabilité de faute d'un tacle, tous facteurs compris (sans source : dette D-53)
+
+# Faute liée à l'issue du tacle (ticket v2-realisme/L152, DEC-206, valeurs validées par le propriétaire le 21/12/2026) :
+# un tacle dont le tirage de réussite gagne (ballon joué d'abord) est sifflé moins souvent qu'un tacle raté (loi 12 de
+# l'IFAB : toucher le ballon d'abord ne rend pas le tacle régulier ; Tscholl et al. 2007, Br J Sports Med 41 suppl. 1 :
+# moins sanctionné, ampleur non chiffrée). Paramètre de loi : rapport des facteurs gagné / raté
+# `TACKLE_FOUL_OUTCOME_RATIO` (1 : faute indépendante de l'issue, défaut du L146 ; 0 : jamais sur un tacle gagné, contraire
+# à la loi 12). Facteurs fixes, pas une conservation tacle par tacle : un bon tacleur (Tackling, par sa réussite) fait
+# moins de fautes à Aggression égale (DEC-046). Normalisation `TACKLE_FOUL_WEIGHTED_SUCCESS` : réussite moyenne des tacles
+# pondérée par leur chance de faute brute, mesurée sur 100 matchs (PC, base du L152), pour que le total de fautes reste
+# celui d'avant (hors plafond) ; à remesurer avec la base de faute (L80).
+TACKLE_FOUL_OUTCOME_RATIO = 1.0 / 3.0
+TACKLE_FOUL_WEIGHTED_SUCCESS = 0.441
+TACKLE_FOUL_LOST_FACTOR = 1.0 / (1.0 - (1.0 - TACKLE_FOUL_OUTCOME_RATIO) * TACKLE_FOUL_WEIGHTED_SUCCESS)
+TACKLE_FOUL_WON_FACTOR = TACKLE_FOUL_OUTCOME_RATIO * TACKLE_FOUL_LOST_FACTOR
 
 
 def tackle_approach_angle_deg(tackler: PlayerState, holder: PlayerState) -> float:
@@ -341,10 +356,8 @@ def slide_candidates(holder: PlayerState, players: list[PlayerState], stand_radi
             and separation_speed_mps(p, holder) > 0.0]
 
 
-def tackle_probabilities(tackler: PlayerState, holder: PlayerState, sliding: bool = False) -> tuple[float, float]:
-    """(réussite, faute) d'un tacle tenté : attributs (`tackle_success_probability`, `foul_probability`) modulés par
-    l'approche (`tackle_approach_factors`, ticket 11d) ; faute plafonnée à `TACKLE_FOUL_MAX`. `sliding` : tacle glissé
-    (ticket 04j, voir `SLIDE_RADIUS_M`)."""
+def _tackle_chances(tackler: PlayerState, holder: PlayerState, sliding: bool) -> tuple[float, float]:
+    """(réussite, faute brute avant plafond et avant l'issue) d'un tacle tenté."""
     success_factor, foul_factor = tackle_approach_factors(tackler, holder)
     if sliding:
         success_factor *= _interpolate(holder.position.distance_to(tackler.position),
@@ -352,8 +365,22 @@ def tackle_probabilities(tackler: PlayerState, holder: PlayerState, sliding: boo
                                        tuple(p[1] for p in SLIDE_DISTANCE_POINTS))
         foul_factor *= SLIDE_FOUL_FACTOR
     success = tackle_success_probability(tackler, holder) * success_factor
-    foul = min(TACKLE_FOUL_MAX, foul_probability(effective_rating(tackler, "Aggression")) * foul_factor)
-    return success, foul
+    return success, foul_probability(effective_rating(tackler, "Aggression")) * foul_factor
+
+
+def tackle_probabilities(tackler: PlayerState, holder: PlayerState, sliding: bool = False) -> tuple[float, float]:
+    """(réussite, faute) d'un tacle tenté : attributs (`tackle_success_probability`, `foul_probability`) modulés par
+    l'approche (`tackle_approach_factors`, ticket 11d) ; faute plafonnée à `TACKLE_FOUL_MAX`, avant l'issue du tacle
+    (la faute tirée dépend de l'issue : `tackle_foul_given_outcome`, ticket L152). `sliding` : tacle glissé (ticket 04j,
+    voir `SLIDE_RADIUS_M`)."""
+    success, raw_foul = _tackle_chances(tackler, holder, sliding)
+    return success, min(TACKLE_FOUL_MAX, raw_foul)
+
+
+def tackle_foul_given_outcome(raw_foul: float, won: bool) -> float:
+    """Chance de faute d'un tacle selon l'issue de son tirage de réussite (ticket v2-realisme/L152, voir
+    `TACKLE_FOUL_OUTCOME_RATIO`) : faute brute x facteur gagné ou raté, plafonnée une seule fois à `TACKLE_FOUL_MAX`."""
+    return min(TACKLE_FOUL_MAX, raw_foul * (TACKLE_FOUL_WON_FACTOR if won else TACKLE_FOUL_LOST_FACTOR))
 
 
 def resolve_tackle(tackler: PlayerState, holder: PlayerState, sliding: bool = False) -> TackleResult:
@@ -361,11 +388,12 @@ def resolve_tackle(tackler: PlayerState, holder: PlayerState, sliding: bool = Fa
     même à écart d'attributs extrême (règle "jamais binaire" du guide, voir `duel_probability`). Une faute annule le
     gain du ballon. Réussite et faute dépendent aussi de l'angle d'approche et de la vitesse (ticket 11d). `sliding` :
     tacle glissé (ticket 04j). Tacle gagné : possession propre ou ballon contré (`clean_tackle_share`, ticket 11u), lu
-    sur le même tirage que la réussite (gagné de loin : propre), sans tirage ajouté : même graine, même gagnant."""
-    success, foul_p = tackle_probabilities(tackler, holder, sliding)
+    sur le même tirage que la réussite (gagné de loin : propre), sans tirage ajouté : même graine, même gagnant. Faute
+    selon l'issue de ce tirage (`tackle_foul_given_outcome`, ticket v2-realisme/L152)."""
+    success, raw_foul = _tackle_chances(tackler, holder, sliding)
     draw = DUEL.random()
     won = draw < success
-    foul = DUEL.random() < foul_p
+    foul = DUEL.random() < tackle_foul_given_outcome(raw_foul, won)
     return TackleResult(won=won and not foul, foul=foul,
                         clean=draw < success * clean_tackle_share(success, sliding))
 

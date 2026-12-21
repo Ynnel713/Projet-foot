@@ -9,7 +9,7 @@ from scenes import player
 from v2engine import flux
 from v2engine.ball_state import BallState
 from v2engine.duel import (SLIDE_CLEAN_FACTOR, TackleResult, clean_tackle_share, resolve_tackle, tackle_deflection,
-                           tackle_probabilities)
+                           tackle_foul_given_outcome, tackle_probabilities)
 from v2engine.flux import seed_streams
 from v2engine.geometry import Vec2
 from v2engine.match import _step_ball
@@ -48,7 +48,8 @@ def test_slide_is_clean_less_often() -> None:
 
 
 def test_same_seed_same_winner_as_before() -> None:
-    """Sans tirage ajouté : gagné ou non, faute ou non, comme le tirage d'avant le 11u (réussite, puis faute)."""
+    """Sans tirage ajouté : gagné ou non, faute ou non, comme le tirage d'avant le 11u (réussite, puis faute) ; la faute
+    est lue selon l'issue du premier tirage depuis le ticket v2-realisme/L152."""
     holder, defender = _face(55)
     success, foul_p = tackle_probabilities(defender, holder)
     seed_streams(7)
@@ -56,7 +57,8 @@ def test_same_seed_same_winner_as_before() -> None:
     seed_streams(7)
     old = []
     for _ in range(500):
-        won, foul = flux.DUEL.random() < success, flux.DUEL.random() < foul_p
+        won = flux.DUEL.random() < success
+        foul = flux.DUEL.random() < tackle_foul_given_outcome(foul_p, won)
         old.append((won and not foul, foul))
     assert [(r.won, r.foul) for r in new] == old
     assert all(r.won for r in new if r.clean and not r.foul)

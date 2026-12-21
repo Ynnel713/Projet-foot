@@ -10,8 +10,8 @@ from dataclasses import replace
 import pytest
 
 from v2engine.duel import (TACKLE_FOUL_MAX, foul_probability, resolve_tackle, tackle_approach_angle_deg,
-                           tackle_approach_factors, tackle_closing_speed_mps, tackle_probabilities,
-                           tackle_success_probability)
+                           tackle_approach_factors, tackle_closing_speed_mps, tackle_foul_given_outcome,
+                           tackle_probabilities, tackle_success_probability)
 from v2engine.geometry import Vec2
 from tests.scenes import player, seed_scene
 
@@ -91,5 +91,9 @@ def test_resolved_tackles_from_behind_win_less_and_foul_more() -> None:
         results = [resolve_tackle(*_duel(angle)) for _ in range(4000)]
         rates[angle] = (sum(r.won for r in results) / 4000, sum(r.foul for r in results) / 4000)
     assert rates[0.0][0] > rates[180.0][0] + 0.15  # gagnés (sans faute) : ~0,35 contre ~0,12
-    assert rates[180.0][1] > rates[0.0][1] + 0.2  # fautes : ~0,30 contre ~0,60
-    assert rates[0.0][1] == pytest.approx(0.30, abs=0.03) and rates[180.0][1] == pytest.approx(0.60, abs=0.03)
+    assert rates[180.0][1] > rates[0.0][1] + 0.2  # fautes : ~0,29 contre ~0,68
+    for angle in (0.0, 180.0):  # faute selon l'issue du tirage (ticket v2-realisme/L152) : moyenne sur gagnés et ratés
+        success, foul = tackle_probabilities(*_duel(angle))
+        expected = success * tackle_foul_given_outcome(foul, True) + (1 - success) * tackle_foul_given_outcome(foul, False)
+        assert rates[angle][1] == pytest.approx(expected, abs=0.03)
+    assert rates[0.0][1] == pytest.approx(0.29, abs=0.03) and rates[180.0][1] == pytest.approx(0.68, abs=0.03)
