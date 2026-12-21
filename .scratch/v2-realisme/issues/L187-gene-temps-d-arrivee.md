@@ -8,7 +8,7 @@
 
 **Blocked by :** porte 2 (`L54`) verte.
 
-**Dette portée :** D-48 (`docs/DETTES.md`).
+**Dettes portées :** D-48 et D-43 (`docs/DETTES.md`) ; D-43 ajoutée le 21/12/2026 (`L23c`, DEC-202, décision du propriétaire : « L187 porte D-43 et D-48 »), avec sa contrainte : toute réduction du rayon de tacle se fait en un seul lot avec la distance d'arrêt du presseur et la zone du tacle glissé ; relit aussi la part « duel non tranché » de D-49 (grappes : 11 782 épisodes de 1 s et plus sur 13 249 sans duel tracé au `L23c`).
 
 **Ce que fera le joueur :** un défenseur qui fonce sur le joueur en train de contrôler, passer ou décider le gêne davantage qu'un défenseur planté à la même distance, parce qu'il peut l'atteindre plus tôt ; la gêne se lit au temps qu'il faut à l'adversaire pour arriver (élan, Pace, Acceleration, délai de réaction), et non plus à sa seule distance.
 
@@ -27,6 +27,7 @@
 - Scènes de test S1 à Sn et test de légitimité (`docs/AUTHORED_RULES.md`) avant le code ; aucun seuil fixe ; R1 (`docs/CARTE_ATTRIBUTS_V2.md`) : Pace, Acceleration et le délai de réaction ne sont pas relus ailleurs pour le même effet.
 - Effet attendu à l'écran et indicateur qui le mesure, en une ligne (DEC-187), écrits avant la série ; batterie de non-dégradation et bande DEC-155 ; buts, tirs et face-à-face en témoins.
 - Une seule série avant/après ; retrait si échec ; pas de variante.
+- **Condition d'instrument (DEC-202) :** journal des tacles debout tentés (manqués compris), absent de la trace au `L23c`, avant toute lecture de « peu de tacles tentés ».
 
 ## Acceptance criteria
 

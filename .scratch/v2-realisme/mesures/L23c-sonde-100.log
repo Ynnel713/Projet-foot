@@ -1,0 +1,35 @@
+durée : 12.5 min
+empreintes identiques à la référence : 100 sur 100
+== moteur : 100 matchs
+   part du temps en jeu en mêlée (R = 1.5 m) : 3.83 % [3.76 ; 3.9]
+   part du temps en jeu en mêlée (R = 2.0 m) : 7.95 % [7.83 ; 8.07]
+   part du temps en jeu en mêlée (R = 2.5 m) : 13.0 % [12.82 ; 13.17]
+   épisodes (2 m) : 50673 (506.7 par match) ; durée médiane 0.5 s, 90e centile 1.6 s, max 14.8 s ; en surface 5.2 %
+   issues : conservé 48.4 %, ballon parti (passe) 30.0 %, ballon libre 13.6 %, changement d'équipe 5.0 %, ballon parti (tir) 1.2 %, arrêt (faute) 0.9 %, ballon parti (dégagement) 0.8 %, arrêt (autre) 0.1 %
+   duels tracés par épisode : 0.08 ; épisodes de 1 s et plus : 13249, dont sans duel 11782
+   part du temps avec porteur pendant la mêlée : 0.735
+   joueurs au-delà des deux premiers (pas-joueurs, 422322) :
+      sans ballon | (ii) pressing attribué : 41.3 %
+      avec ballon | attaque : tenir sa place : 19.7 %
+      sans ballon | (iv) marqueur, homme hors du rayon : 12.6 %
+      avec ballon | attaque : appel : 10.4 %
+      sans ballon | (vi) replacement qui traverse : 6.3 %
+      sans ballon | (iii) marqueur, homme dans le rayon : 2.4 %
+      sans ballon | autre : repli : 1.0 %
+      sans ballon | (i) ballon ou porteur : 0.9 %
+      sans ballon | autre : lecture de passe : 0.9 %
+      avec ballon | attaque : receveur visé : 0.5 %
+      avec ballon | attaque : attaque de la surface : 0.5 %
+      sans ballon | autre : tenir sa place : 0.5 %
+      sans ballon | (v) replacement, place dans le rayon : 0.5 %
+      avec ballon | attaque : replacement : 0.5 %
+== Q-A : défenseurs par échantillon, par zone vue de l'équipe qui défend
+   tiers défensif, 10 m (n = 96481) : témoin : équipe avec ballon 1.74 ; (ii) pressing attribué 1.52 ; (iii) marqueur, homme dans le rayon 0.37 ; (v) replacement, place dans le rayon 0.30 ; (vi) replacement qui traverse 0.26 ; (iv) marqueur, homme hors du rayon 0.15 ; autre : lecture de passe 0.15 ; (i) ballon ou porteur 0.12 ; autre : repli 0.05 ; autre : tenir sa place 0.04 ; autre : zone de surface 0.02 ; autre : receveur visé 0.02
+   tiers défensif, 15 m (n = 96481) : témoin : équipe avec ballon 2.70 ; (ii) pressing attribué 1.70 ; (v) replacement, place dans le rayon 0.93 ; (iii) marqueur, homme dans le rayon 0.86 ; (vi) replacement qui traverse 0.33 ; autre : lecture de passe 0.19 ; (i) ballon ou porteur 0.14 ; autre : repli 0.12 ; autre : tenir sa place 0.07 ; (iv) marqueur, homme hors du rayon 0.06 ; autre : zone de surface 0.06 ; autre : compensation 0.03 ; autre : receveur visé 0.03
+   tiers médian, 10 m (n = 297017) : témoin : équipe avec ballon 2.28 ; (ii) pressing attribué 1.30 ; (iii) marqueur, homme dans le rayon 0.49 ; (iv) marqueur, homme hors du rayon 0.29 ; (vi) replacement qui traverse 0.25 ; (v) replacement, place dans le rayon 0.16 ; autre : lecture de passe 0.13 ; (i) ballon ou porteur 0.08 ; autre : repli 0.08 ; autre : tenir sa place 0.04 ; autre : receveur visé 0.02
+   tiers médian, 15 m (n = 297017) : témoin : équipe avec ballon 3.82 ; (ii) pressing attribué 1.48 ; (iii) marqueur, homme dans le rayon 1.30 ; (v) replacement, place dans le rayon 0.68 ; (vi) replacement qui traverse 0.42 ; autre : repli 0.20 ; autre : lecture de passe 0.17 ; (i) ballon ou porteur 0.10 ; autre : tenir sa place 0.07 ; (iv) marqueur, homme hors du rayon 0.05 ; autre : compensation 0.04 ; autre : receveur visé 0.03 ; autre : appel 0.02
+   tiers offensif, 10 m (n = 61639) : témoin : équipe avec ballon 2.13 ; (ii) pressing attribué 0.77 ; (iii) marqueur, homme dans le rayon 0.33 ; (iv) marqueur, homme hors du rayon 0.19 ; (vi) replacement qui traverse 0.14 ; (i) ballon ou porteur 0.08 ; autre : tenir sa place 0.06 ; autre : repli 0.05 ; autre : lecture de passe 0.04 ; (v) replacement, place dans le rayon 0.04 ; autre : receveur visé 0.04 ; autre : appel 0.02
+   tiers offensif, 15 m (n = 61639) : témoin : équipe avec ballon 3.37 ; (ii) pressing attribué 0.87 ; (iii) marqueur, homme dans le rayon 0.78 ; (vi) replacement qui traverse 0.29 ; (v) replacement, place dans le rayon 0.18 ; autre : repli 0.11 ; (i) ballon ou porteur 0.10 ; autre : tenir sa place 0.09 ; autre : lecture de passe 0.06 ; autre : receveur visé 0.04 ; autre : appel 0.04
+== contrôle : joueurs de champ à moins de 10 / 15 / 20 m (sonde) : 4.8898 / 7.8085 / 10.8895
+   banc (L23c-base) : [4.889815658512652, 7.80854419289269, 10.889469580149996]
+== témoin (L23b) : en mêlée, disputés 35.23 % (n = 22327), non disputés 16.68 % (n = 5954) ; écart 18.55 pt [17.5 ; 19.57] -> instrument valide
