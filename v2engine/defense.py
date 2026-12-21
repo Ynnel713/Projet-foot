@@ -510,6 +510,10 @@ class DefensiveRoles:
     exit_cover: dict[str, tuple[str, str]] = field(default_factory=dict)
     reserved: set[str] = field(default_factory=set)  # couvreurs retenus à ce tick (10b2) : seule la compensation
     zones_held: dict[str, frozenset[str]] = field(default_factory=dict)  # équipe -> zones actives (10f, réserve A2)
+    # porteur sur lequel les rôles de ce tick sont attribués : le vrai porteur, ou pendant une passe en vol le receveur à
+    # son point de réception (réserve A2) ; None sur un ballon libre. Source unique lue par `cerveau` pour le joueur sans
+    # rôle pendant une passe adverse (ticket v2-realisme/L188, DEC-213)
+    pressed_holder: PlayerState | None = None
 
     def resting(self, player: PlayerState, now_s: float) -> bool:
         return self.rest_until.get(player.name, 0.0) > now_s
@@ -613,6 +617,7 @@ class DefensiveRoles:
         self.assignments = {}
         self.exits_before, self.exits = self.exits, {}  # aucun rôle à ce tick (ballon libre) : aucune sortie gardée
         self.cover_found, self.reserved = {}, set()
+        self.pressed_holder = None  # ballon libre : aucun porteur, même virtuel (ticket v2-realisme/L188)
         holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
         previous_holder = self.last_holder  # avant `_watch_triggers`, qui le remplace
         self._watch_triggers(players, ball, holder, now_s, situations)  # le vrai porteur, même pendant une passe
@@ -637,6 +642,7 @@ class DefensiveRoles:
             self.shot_lanes = {k: v for k, v in self.shot_lanes.items() if k[1] == holder.name}
             if previous_holder is not None and previous_holder[0] != holder.name:
                 self.cover_draws = {}  # tirages des couvreurs (10b) : un par porteur, comme la ligne lue
+        self.pressed_holder = holder  # vrai ou virtuel (ticket v2-realisme/L188)
         team = "away" if holder.team == "home" else "home"
         goal = own_goal(team)
         # le lecteur de passe court la couper (priorité dans `cerveau`) : pas d'autre rôle pour lui

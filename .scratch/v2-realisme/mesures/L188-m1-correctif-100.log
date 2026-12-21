@@ -1,0 +1,48 @@
+﻿gains par un éligible, canal C : 10.00 par match
+gains par un éligible, canal C, Anticipation [0 ; 55[ : 0.69 par match
+gains par un éligible, canal C, Anticipation [55 ; 70[ : 2.88 par match
+gains par un éligible, canal C, Anticipation [70 ; +[ : 6.43 par match
+gains par un éligible, canal L : 63.78 par match
+gains par un éligible, canal L, Anticipation [0 ; 55[ : 1.40 par match
+gains par un éligible, canal L, Anticipation [55 ; 70[ : 13.96 par match
+gains par un éligible, canal L, Anticipation [70 ; +[ : 48.42 par match
+gains par un éligible, canal O : 3.91 par match
+gains par un éligible, canal O, Anticipation [0 ; 55[ : 0.46 par match
+gains par un éligible, canal O, Anticipation [55 ; 70[ : 1.71 par match
+gains par un éligible, canal O, Anticipation [70 ; +[ : 1.74 par match
+gains par un éligible, canal R : 26.91 par match
+gains par un éligible, canal R, Anticipation [0 ; 55[ : 3.51 par match
+gains par un éligible, canal R, Anticipation [55 ; 70[ : 10.46 par match
+gains par un éligible, canal R, Anticipation [70 ; +[ : 12.94 par match
+numérateur (collecteur) : 142.00 par match
+numérateur (sonde) : 142.00 par match
+numérateur, canal C : 17.62 par match
+numérateur, canal L : 50.38 par match
+numérateur, canal O : 18.18 par match
+numérateur, canal R : 55.82 par match
+passes au sol avec lecture calculée : 1295.10 par match
+pressings (collecteur) : 836.56 par match
+prises BALLON_LIBRE, contexte C : 256.08 par match
+éligibles, Anticipation [0 ; 55[ : 66.79 par match
+éligibles, Anticipation [55 ; 70[ : 233.47 par match
+éligibles, Anticipation [70 ; +[ : 482.47 par match
+MDC au-dessus de 19,8 km/h, rôle appel : 97.2 m par match
+MDC au-dessus de 19,8 km/h, rôle attaque de la surface : 9.9 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon aérien : 2.8 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre A : 0.0 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre B : 0.0 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre C : 50.9 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre D : 1.9 m par match
+MDC au-dessus de 19,8 km/h, rôle compensation : 72.8 m par match
+MDC au-dessus de 19,8 km/h, rôle couverture : 29.9 m par match
+MDC au-dessus de 19,8 km/h, rôle garde derrière le ballon : 0.3 m par match
+MDC au-dessus de 19,8 km/h, rôle lecture de passe : 14.1 m par match
+MDC au-dessus de 19,8 km/h, rôle marquage : 58.6 m par match
+MDC au-dessus de 19,8 km/h, rôle porteur : 5.2 m par match
+MDC au-dessus de 19,8 km/h, rôle presseur : 354.1 m par match
+MDC au-dessus de 19,8 km/h, rôle receveur visé : 23.5 m par match
+MDC au-dessus de 19,8 km/h, rôle replacement : 180.4 m par match
+MDC au-dessus de 19,8 km/h, rôle tenir sa place : 2.7 m par match
+MDC au-dessus de 19,8 km/h, rôle total : 1022.5 m par match
+MDC au-dessus de 19,8 km/h, rôle zone de surface : 118.2 m par match
+matchs où le numérateur de la sonde diffère du collecteur : 0

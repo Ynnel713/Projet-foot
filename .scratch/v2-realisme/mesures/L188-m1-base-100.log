@@ -1,0 +1,57 @@
+﻿gains par un éligible, canal A : 2.53 par match
+gains par un éligible, canal A, Anticipation [0 ; 55[ : 0.40 par match
+gains par un éligible, canal A, Anticipation [55 ; 70[ : 0.94 par match
+gains par un éligible, canal A, Anticipation [70 ; +[ : 1.19 par match
+gains par un éligible, canal C : 15.56 par match
+gains par un éligible, canal C, Anticipation [0 ; 55[ : 1.15 par match
+gains par un éligible, canal C, Anticipation [55 ; 70[ : 4.69 par match
+gains par un éligible, canal C, Anticipation [70 ; +[ : 9.72 par match
+gains par un éligible, canal L : 119.33 par match
+gains par un éligible, canal L, Anticipation [0 ; 55[ : 2.84 par match
+gains par un éligible, canal L, Anticipation [55 ; 70[ : 26.14 par match
+gains par un éligible, canal L, Anticipation [70 ; +[ : 90.35 par match
+gains par un éligible, canal O : 3.15 par match
+gains par un éligible, canal O, Anticipation [0 ; 55[ : 0.45 par match
+gains par un éligible, canal O, Anticipation [55 ; 70[ : 1.44 par match
+gains par un éligible, canal O, Anticipation [70 ; +[ : 1.26 par match
+gains par un éligible, canal R : 34.52 par match
+gains par un éligible, canal R, Anticipation [0 ; 55[ : 4.73 par match
+gains par un éligible, canal R, Anticipation [55 ; 70[ : 12.88 par match
+gains par un éligible, canal R, Anticipation [70 ; +[ : 16.91 par match
+numérateur (collecteur) : 174.39 par match
+numérateur (sonde) : 174.39 par match
+numérateur, canal A : 4.60 par match
+numérateur, canal C : 18.15 par match
+numérateur, canal L : 98.88 par match
+numérateur, canal O : 9.06 par match
+numérateur, canal R : 43.70 par match
+passes au sol avec lecture calculée : 1263.34 par match
+pressings (collecteur) : 838.76 par match
+prises BALLON_LIBRE, contexte A : 392.05 par match
+prises BALLON_LIBRE, contexte A : lecteur : 1.71 par match
+prises BALLON_LIBRE, contexte A : non éligible : 370.76 par match
+prises BALLON_LIBRE, contexte A : éligible au tirage raté : 19.58 par match
+prises BALLON_LIBRE, contexte C : 248.94 par match
+éligibles, Anticipation [0 ; 55[ : 112.29 par match
+éligibles, Anticipation [55 ; 70[ : 394.53 par match
+éligibles, Anticipation [70 ; +[ : 851.25 par match
+MDC au-dessus de 19,8 km/h, rôle appel : 138.3 m par match
+MDC au-dessus de 19,8 km/h, rôle attaque de la surface : 8.7 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon aérien : 6.2 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre A : 20.0 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre B : 0.0 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre C : 63.6 m par match
+MDC au-dessus de 19,8 km/h, rôle ballon libre D : 4.0 m par match
+MDC au-dessus de 19,8 km/h, rôle compensation : 67.5 m par match
+MDC au-dessus de 19,8 km/h, rôle couverture : 34.3 m par match
+MDC au-dessus de 19,8 km/h, rôle garde derrière le ballon : 0.0 m par match
+MDC au-dessus de 19,8 km/h, rôle lecture de passe : 18.0 m par match
+MDC au-dessus de 19,8 km/h, rôle marquage : 59.5 m par match
+MDC au-dessus de 19,8 km/h, rôle porteur : 7.2 m par match
+MDC au-dessus de 19,8 km/h, rôle presseur : 433.7 m par match
+MDC au-dessus de 19,8 km/h, rôle receveur visé : 35.1 m par match
+MDC au-dessus de 19,8 km/h, rôle replacement : 177.1 m par match
+MDC au-dessus de 19,8 km/h, rôle tenir sa place : 3.2 m par match
+MDC au-dessus de 19,8 km/h, rôle total : 1186.5 m par match
+MDC au-dessus de 19,8 km/h, rôle zone de surface : 110.0 m par match
+matchs où le numérateur de la sonde diffère du collecteur : 0

@@ -278,3 +278,73 @@ def test_a_receiver_beyond_the_radius_does_not_stop_the_others_being_followed(mo
     defense.update(players, ball, None, 0.1)
     assigned = defense.assignments.get("G")
     assert assigned is not None and assigned.role == MARQUAGE and assigned.mate == "R2"
+
+
+def _opponent_pass(monkeypatch, leaves: bool | None) -> tuple[DefensiveRoles, list[PlayerState], BallState]:
+    """Ticket v2-realisme/L188 : passe adverse en vol de (40, 20) vers H, reçue en (60, 34) (point imposé) ; P (domicile)
+    presse le receveur, D (domicile) est le plus proche du ballon, sans rôle, à 8,9 m du point de réception et sans
+    lecture. `leaves` : tirage d'indiscipline de D forcé (None : non forcé)."""
+    from v2engine import defense as defense_module
+
+    center = Vec2(60.0, 34.0)
+    monkeypatch.setattr(defense_module, "receiving_point", lambda player, ball: center)
+    players = [_p("H", team="away", x=60, y=34, poste="MC"), _p("P", x=59, y=34, poste="MC"),
+               _p("D", x=52, y=30, poste="MDC")]
+    ball = BallState(position=Vec2(40.0, 20.0), velocity=Vec2(10.0, 0.0), receiver="H", last_pass_team="away")
+    defense = DefensiveRoles()
+    if leaves is not None:
+        defense.leaving["D"] = (leaves, 1e9)
+    defense.update(players, ball, None, 0.0)
+    return defense, players, ball
+
+
+def test_virtual_holder_during_a_pass_is_the_receiver_at_his_reception_point(monkeypatch) -> None:
+    """Ticket v2-realisme/L188 : `defense.update` expose le porteur sur lequel il attribue les rôles (source unique) :
+    pendant une passe en vol, le receveur à son point de réception, à l'arrêt ; sur un ballon libre, aucun."""
+    defense, players, ball = _opponent_pass(monkeypatch, None)
+    assert defense.pressed_holder.name == "H" and defense.pressed_holder.position == Vec2(60.0, 34.0)
+    assert defense.pressed_holder.velocity == Vec2(0.0, 0.0)
+    assert defense.assignments["P"].role == PRESSEUR and "D" not in defense.assignments
+    defense.update(players, BallState(position=Vec2(40.0, 20.0), velocity=Vec2(10.0, 0.0)), None, 0.1)
+    assert defense.pressed_holder is None
+
+
+def test_unassigned_player_does_not_chase_an_opponent_pass_he_has_not_read(monkeypatch) -> None:
+    """Ticket v2-realisme/L188 (D-55) : le plus proche du ballon, sans rôle ni lecture, ne poursuit plus une passe
+    adverse qui a un receveur comme un ballon libre ; sorti du bloc (Teamwork), il couvre derrière le presseur du
+    receveur, à son point de réception, comme si le receveur avait le ballon."""
+    defense, players, ball = _opponent_pass(monkeypatch, True)
+    d = next(p for p in players if p.name == "D")
+    intention = cerveau.think(d, ball, players, 1.0, None, defense=defense)
+    assert intention.role == PRESSEUR and intention.reason == "quitte le bloc, couvre derrière le presseur"
+    assert intention.target.distance_to(Vec2(60.0, 34.0)) == pytest.approx(cerveau.COVER_BEHIND_PRESSER_M)
+    assert intention.target.x < 60.0  # côté de son but (domicile défend x = 0)
+
+
+def test_unassigned_player_who_stays_in_the_bloc_holds_it_during_an_opponent_pass(monkeypatch) -> None:
+    """Ticket v2-realisme/L188 : sans sortie du bloc, il se replace, comme si le receveur avait le ballon."""
+    defense, players, ball = _opponent_pass(monkeypatch, False)
+    d = next(p for p in players if p.name == "D")
+    assert cerveau.think(d, ball, players, 1.0, None, defense=defense).role == cerveau.REPLACEMENT
+
+
+def test_leaver_goes_to_the_reception_point_not_the_ball_when_nobody_presses(monkeypatch) -> None:
+    """Ticket v2-realisme/L188 : sans presseur affecté au receveur, le joueur sorti du bloc va au receveur, à son point
+    de réception, jamais au ballon en vol."""
+    defense, players, ball = _opponent_pass(monkeypatch, True)
+    del defense.assignments["P"]  # aucun presseur affecté au receveur
+    d = next(p for p in players if p.name == "D")
+    intention = cerveau.think(d, ball, players, 1.0, None, defense=defense)
+    assert intention.role == PRESSEUR and intention.mate == "H"
+    assert intention.target == Vec2(60.0, 34.0) and intention.target != ball.position
+
+
+def test_a_real_loose_ball_or_no_defence_keeps_the_chaser(monkeypatch) -> None:
+    """Ticket v2-realisme/L188 : un vrai ballon libre (sans receveur) reste disputé par le plus proche ; sans rôles
+    défensifs (scènes), la passe adverse garde l'ancien comportement."""
+    defense, players, ball = _opponent_pass(monkeypatch, True)
+    d = next(p for p in players if p.name == "D")
+    assert cerveau.think(d, ball, players, 1.0, None).role == cerveau.BALLON_LIBRE
+    loose = BallState(position=Vec2(40.0, 20.0), velocity=Vec2(10.0, 0.0), last_pass_team="away")
+    defense.update(players, loose, None, 0.1)
+    assert cerveau.think(d, loose, players, 1.0, None, defense=defense).role == cerveau.BALLON_LIBRE

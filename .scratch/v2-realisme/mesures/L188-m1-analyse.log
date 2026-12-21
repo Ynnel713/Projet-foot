@@ -1,0 +1,88 @@
+empreintes : base 100/100 identiques ; après 100/100 identiques
+numérateur sonde = collecteur, base : écarts dans 0 matchs
+numérateur sonde = collecteur, après : écarts dans 0 matchs
+
+-- prises de BALLON_LIBRE et numérateur, par match --
+      2.53 ->       2.36  écart     -0.17 [-0.57 ; +0.23]  gains par un éligible, canal A
+      0.40 ->       0.33  écart     -0.07 [-0.21 ; +0.07]  gains par un éligible, canal A, Anticipation [0 ; 55[
+      0.94 ->       0.85  écart     -0.09 [-0.36 ; +0.18]  gains par un éligible, canal A, Anticipation [55 ; 70[
+      1.19 ->       1.18  écart     -0.01 [-0.30 ; +0.28]  gains par un éligible, canal A, Anticipation [70 ; +[
+     15.56 ->       9.40  écart     -6.16 [-7.25 ; -5.07]  gains par un éligible, canal C
+      1.15 ->       0.61  écart     -0.54 [-0.88 ; -0.20]  gains par un éligible, canal C, Anticipation [0 ; 55[
+      4.69 ->       3.07  écart     -1.62 [-2.29 ; -0.95]  gains par un éligible, canal C, Anticipation [55 ; 70[
+      9.72 ->       5.72  écart     -4.00 [-4.78 ; -3.22]  gains par un éligible, canal C, Anticipation [70 ; +[
+    119.33 ->      64.06  écart    -55.27 [-58.54 ; -52.00]  gains par un éligible, canal L
+      2.84 ->       1.36  écart     -1.48 [-1.93 ; -1.03]  gains par un éligible, canal L, Anticipation [0 ; 55[
+     26.14 ->      14.32  écart    -11.82 [-13.62 ; -10.02]  gains par un éligible, canal L, Anticipation [55 ; 70[
+     90.35 ->      48.38  écart    -41.97 [-45.74 ; -38.20]  gains par un éligible, canal L, Anticipation [70 ; +[
+      3.15 ->       1.91  écart     -1.24 [-1.70 ; -0.78]  gains par un éligible, canal O
+      0.45 ->       0.18  écart     -0.27 [-0.45 ; -0.09]  gains par un éligible, canal O, Anticipation [0 ; 55[
+      1.44 ->       0.84  écart     -0.60 [-0.93 ; -0.27]  gains par un éligible, canal O, Anticipation [55 ; 70[
+      1.26 ->       0.89  écart     -0.37 [-0.65 ; -0.09]  gains par un éligible, canal O, Anticipation [70 ; +[
+     34.52 ->      26.55  écart     -7.97 [-9.51 ; -6.43]  gains par un éligible, canal R
+      4.73 ->       3.49  écart     -1.24 [-1.82 ; -0.66]  gains par un éligible, canal R, Anticipation [0 ; 55[
+     12.88 ->      10.24  écart     -2.64 [-3.67 ; -1.61]  gains par un éligible, canal R, Anticipation [55 ; 70[
+     16.91 ->      12.82  écart     -4.09 [-5.06 ; -3.12]  gains par un éligible, canal R, Anticipation [70 ; +[
+    174.39 ->     143.17  écart    -31.22 [-34.70 ; -27.74]  numérateur (collecteur)
+    174.39 ->     143.17  écart    -31.22 [-34.70 ; -27.74]  numérateur (sonde)
+      4.60 ->      10.04  écart     +5.44 [+4.68 ; +6.20]  numérateur, canal A
+     18.15 ->      17.34  écart     -0.81 [-1.92 ; +0.30]  numérateur, canal C
+     98.88 ->      50.38  écart    -48.50 [-51.25 ; -45.75]  numérateur, canal L
+      9.06 ->      10.16  écart     +1.10 [+0.27 ; +1.93]  numérateur, canal O
+     43.70 ->      55.25  écart    +11.55 [+9.36 ; +13.74]  numérateur, canal R
+   1263.34 ->    1282.22  écart    +18.88 [+7.13 ; +30.63]  passes au sol avec lecture calculée
+    838.76 ->     835.22  écart     -3.54 [-10.65 ; +3.57]  pressings (collecteur)
+    392.05 ->     640.17  écart   +248.12 [+240.22 ; +256.02]  prises BALLON_LIBRE, contexte A
+      1.71 ->       1.10  écart     -0.61 [-0.98 ; -0.24]  prises BALLON_LIBRE, contexte A : lecteur
+    370.76 ->     624.89  écart   +254.13 [+246.24 ; +262.02]  prises BALLON_LIBRE, contexte A : non éligible
+     19.58 ->      14.18  écart     -5.40 [-6.62 ; -4.18]  prises BALLON_LIBRE, contexte A : éligible au tirage raté
+    248.94 ->     244.45  écart     -4.49 [-9.79 ; +0.81]  prises BALLON_LIBRE, contexte C
+    112.29 ->      65.22  écart    -47.07 [-56.52 ; -37.62]  éligibles, Anticipation [0 ; 55[
+    394.53 ->     228.15  écart   -166.38 [-189.64 ; -143.12]  éligibles, Anticipation [55 ; 70[
+    851.25 ->     476.42  écart   -374.83 [-406.38 ; -343.28]  éligibles, Anticipation [70 ; +[
+
+baisse du numérateur : 31.22 par match
+  canal L : part de la baisse +1.553
+  canal A : part de la baisse -0.174
+  canal C : part de la baisse +0.026
+  canal R : part de la baisse -0.370
+  canal O : part de la baisse -0.035
+
+-- MDC au-dessus de 19,8 km/h, m par match, par rôle --
+    138.30 ->     109.03  écart    -29.27 [-45.74 ; -12.79]  appel
+      8.68 ->       9.06  écart     +0.38 [-3.80 ; +4.56]  attaque de la surface
+      6.16 ->       2.47  écart     -3.70 [-5.29 ; -2.11]  ballon aérien
+     20.04 ->      36.18  écart    +16.14 [+12.15 ; +20.14]  ballon libre A
+      0.05 ->       0.02  écart     -0.03 [-0.07 ; +0.01]  ballon libre B
+     63.64 ->      56.68  écart     -6.96 [-14.47 ; +0.54]  ballon libre C
+      3.99 ->       6.38  écart     +2.39 [+1.71 ; +3.06]  ballon libre D
+     67.50 ->      75.96  écart     +8.46 [+0.11 ; +16.80]  compensation
+     34.28 ->      33.43  écart     -0.85 [-5.88 ; +4.18]  couverture
+      0.03 ->       0.34  écart     +0.31 [-0.01 ; +0.64]  garde derrière le ballon
+     18.04 ->      12.84  écart     -5.20 [-7.51 ; -2.89]  lecture de passe
+     59.48 ->      62.15  écart     +2.67 [-4.25 ; +9.59]  marquage
+      7.20 ->       5.64  écart     -1.56 [-4.02 ; +0.89]  porteur
+    433.70 ->     343.79  écart    -89.92 [-115.07 ; -64.76]  presseur
+     35.14 ->      21.72  écart    -13.42 [-16.97 ; -9.87]  receveur visé
+    177.08 ->     186.35  écart     +9.27 [-6.18 ; +24.72]  replacement
+      3.24 ->       2.46  écart     -0.78 [-1.25 ; -0.30]  tenir sa place
+   1186.54 ->    1083.52  écart   -103.02 [-143.58 ; -62.46]  total
+    110.00 ->     119.03  écart     +9.03 [-1.18 ; +19.23]  zone de surface
+
+-- double comptage d'Anticipation : gains par éligible, par tiers --
+base : canal L, part des gains par les éligibles 0.682
+base : canal A, part des gains par les éligibles 0.014
+base : canal C, part des gains par les éligibles 0.089
+base : canal R, part des gains par les éligibles 0.197
+base : canal O, part des gains par les éligibles 0.018
+base : Anticipation [0 ; 55[ : éligibles 11229, gains canal A par éligible 0.0036, canal L 0.0253
+base : Anticipation [55 ; 70[ : éligibles 39453, gains canal A par éligible 0.0024, canal L 0.0663
+base : Anticipation [70 ; +[ : éligibles 85125, gains canal A par éligible 0.0014, canal L 0.1061
+après : canal L, part des gains par les éligibles 0.614
+après : canal A, part des gains par les éligibles 0.023
+après : canal C, part des gains par les éligibles 0.090
+après : canal R, part des gains par les éligibles 0.255
+après : canal O, part des gains par les éligibles 0.018
+après : Anticipation [0 ; 55[ : éligibles 6522, gains canal A par éligible 0.0051, canal L 0.0209
+après : Anticipation [55 ; 70[ : éligibles 22815, gains canal A par éligible 0.0037, canal L 0.0628
+après : Anticipation [70 ; +[ : éligibles 47642, gains canal A par éligible 0.0025, canal L 0.1015

@@ -1,42 +1,42 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L164b-apres-100.json",
-    "empreinte v2engine": "c7ef87e621b43f33baa7050e1c57fdffd7f0ea89152794c4ad1df85b93e99a97",
-    "moteur": "9416403c + L164b (lecteurs sur le temps d'arrivée commun, branche claude/v2-realisme-staging) ; série jouée avant l'optimisation exacte (movement.reaches_by, occasion._arrives_by) : indicateurs identiques match par match au moteur final (L164b-apres-opt-100.json pour les graines autres que 1, rejeu du match 1 L164b-apres-opt-m1.json : 3 265 clés communes identiques, les clés absentes du rejeu valent 0)",
+    "fichier": ".scratch/v2-realisme/mesures/L188-apres-100.json",
+    "empreinte v2engine": "734d0234d9deb85105f3c6f3aa0326669430771be1a0540091c048564a8f64e7",
+    "moteur": "fee27bc2 + L188 (joueur sans rôle pendant une passe adverse en vol : porteur virtuel de defense.update, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "PC",
     "processus": 18,
-    "ticket": "v2-realisme/L164b (lecteurs de la défense et du receveur sur le temps d'arrivée commun)"
+    "ticket": "v2-realisme/L188 (poursuite d'une passe adverse non lue)"
   },
   "dettes": [
     {
       "dette": "n° 18 (ballons libres)",
       "clé": "ballon libre : épisodes disputés par match",
-      "référence": ".scratch/v2-realisme/mesures/L164b-apres-100.json",
-      "moteur": "9416403c + L164b",
+      "référence": ".scratch/v2-realisme/mesures/L188-apres-100.json",
+      "moteur": "fee27bc2 + L188",
       "graines": "0 à 99",
       "machine": "PC",
-      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (474,9 -> 684,0, + 44,0 % contre L142-cand-banc-100.json ; poursuites de passes adverses en vol + 63 %, vrais ballons libres - 1,8 %), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2",
-      "référence précédente": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)"
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (474,9 -> 684,0, + 44,0 % contre L142-cand-banc-100.json ; poursuites de passes adverses en vol + 63 %, vrais ballons libres - 1,8 %), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; nouvelle référence au L188 (rupture de contenu : l'épisode s'ouvrait surtout sur des poursuites de passes adverses, 392,1 prises en contexte A contre 248,9 en contexte C à la base 9416403c ; il ne compte plus que les vrais ballons libres, 684,1 -> 125,3 ; ancienne référence L142-cand-banc-100.json citée pour mémoire, plus comparable) ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; dette relue à la porte 2 sur le nouveau contenu"
     },
     {
       "dette": "n° 22 / D-41 (course rapide DC)",
       "clé": "distance au-dessus de 19,8 km/h par joueur (m) : DC",
-      "référence": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json",
-      "moteur": "236986c",
+      "référence": ".scratch/v2-realisme/mesures/L188-apres-100.json",
+      "moteur": "fee27bc2 + L188",
       "graines": "0 à 99",
       "machine": "PC",
-      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155"
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée au L188 (dérive cumulée due au L164b : 414,5 -> 385,7 contre L142-cand-banc-100.json ; effet du seul L188 - 2,3 %, rejeu + 1,1 %, dans la bande) ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; solde de D-41 proposé à la porte 2, après le L164c",
+      "référence précédente": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)"
     },
     {
       "dette": "n° 4 et 17, MDC (course rapide MDC)",
       "clé": "distance au-dessus de 19,8 km/h par joueur (m) : MDC",
-      "référence": ".scratch/v2-realisme/mesures/L164b-apres-100.json",
-      "moteur": "9416403c + L164b",
+      "référence": ".scratch/v2-realisme/mesures/L188-apres-100.json",
+      "moteur": "fee27bc2 + L188",
       "graines": "0 à 99",
       "machine": "PC",
-      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2",
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; ré-acceptée au L188 comme effet attendu du correctif (705,0 -> 661,8, - 6,1 % ; rejeu 100 à 199 - 2,3 % ; dont 36,2 m par match de poursuites retirées), DEC-214 ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred »",
       "référence précédente": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)"
     }
   ]
