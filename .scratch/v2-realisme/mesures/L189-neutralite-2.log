@@ -1,0 +1,109 @@
+﻿autotest (scènes et décomposition) :
+  ailier vu (Vision 95) : bruit de Decisions ; étapes [['pass', 'AG', False], ['pass', 'AG', False], ['pass', 'AG', False], ['pass', 'N', False]]
+  OK
+matchs : 2
+empreintes identiques à L188-l99-sonde-100.json : 2/2
+contrôle : décisions 3981, décomposition retrouvée 1559, reconstitution identique 3981
+reconstitution du choix : 100,0 %
+témoins : buts 4.00, tirs 23.50 par match
+
+P : 1322 décisions (661.0 par match)
+I1 servie (décision) : 0.164 [0.141 ; 0.188] (demi-largeur 0.023)
+I1e servie (épisode) : 0.215 [0.186 ; 0.245] (demi-largeur 0.029) ; 1008 épisodes
+
+échelle contrefactuelle (I1 à chaque étape, points) :
+  P : n = 1322 ; I1 S0 0.175, S1 0.163, S2 0.163, S3 0.164
+    Δ08 : -0.012 [-0.020 ; -0.005] (demi-largeur 0.008)
+    Δrisque : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δbruit : 0.002 [-0.021 ; 0.024] (demi-largeur 0.023)
+    Δtotal : -0.011 [-0.026 ; 0.005] (demi-largeur 0.015)
+
+causes de l'option principale, décisions non servies : 1105 (552.5 par match)
+  hors portée            0.390 [0.336 ; 0.448] (demi-largeur 0.056)
+  non repérée            0.002 [0.002 ; 0.002] (demi-largeur 0.000)
+  relance longue seule   0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+  hors-jeu perçu         0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+  contre-attaque         0.004 [0.002 ; 0.005] (demi-largeur 0.002)
+  geste                  0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+  moins bien notée       0.490 [0.437 ; 0.540] (demi-largeur 0.052)
+  perception 08          0.012 [0.010 ; 0.013] (demi-largeur 0.001)
+  goût du risque         0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+  bruit de Decisions     0.102 [0.098 ; 0.107] (demi-largeur 0.005)
+  H1 (hors portée + non repérée) : 0.392 [0.337 ; 0.450] (demi-largeur 0.056)
+
+ce qui est joué à la place (décisions non servies) :
+  tiers médian    conduite             0.235
+  tiers médian    passe en retrait     0.219
+  tiers médian    passe latérale       0.174
+  tiers médian    passe vers l'avant   0.137
+  tiers offensif  conduite             0.081
+  tiers offensif  passe en retrait     0.078
+  tiers offensif  passe latérale       0.026
+  tiers offensif  passe vers l'avant   0.016
+  tiers offensif  tir                  0.014
+  tiers médian    geste du duel        0.013
+  tiers offensif  geste du duel        0.006
+
+I4 décomposition (« moins bien notée » dont le choix S0 est une passe au sol) : 295 sur 542 (0.544)
+  chance et keep     +0.127
+  danger de la case  +0.501
+  espace             -0.001
+  suite              +0.221
+  plan               +0.128
+  perte              +0.015
+  zone saturée       -0.009
+  rotation           +0.018
+  écart relatif médian : 0.337 ; écart moyen 0.007654
+  espace + suite + case 0.721 ; chance et keep + perte 0.142 -> sous-lecture mixte
+
+strates (I1 servie ; part « moins bien notée » parmi les non servies) :
+  tiers : tiers médian 0.176 (n 1043, moins 0.46) ; tiers offensif 0.118 (n 279, moins 0.59)
+  côté : côté du ballon 0.191 (n 948, moins 0.50) ; côté opposé 0.096 (n 374, moins 0.46)
+  poste : ailier 0.303 (n 264, moins 0.42) ; latéral 0.129 (n 1058, moins 0.50)
+  mode : None 0.163 (n 1162, moins 0.47) ; conservation 0.171 (n 70, moins 0.66) ; contre-attaque 0.178 (n 90, moins 0.69)
+  gêné : gêné 0.166 (n 1238, moins 0.49) ; libre 0.131 (n 84, moins 0.47)
+  Decisions : 55-75 0.179 (n 984, moins 0.57) ; < 55 0.117 (n 333, moins 0.28) ; > 75 0.400 (n 5, moins 0.67)
+
+signatures de H3 :
+  Decisions < 55 : n = 333 ; I1 S0 0.120, S1 0.105, S2 0.105, S3 0.117
+    Δ08 : -0.015 [-0.018 ; -0.010] (demi-largeur 0.004)
+    Δrisque : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δbruit : 0.012 [-0.010 ; 0.022] (demi-largeur 0.016)
+    Δtotal : -0.003 [-0.019 ; 0.004] (demi-largeur 0.012)
+  Decisions 55-75 : n = 984 ; I1 S0 0.191, S1 0.180, S2 0.180, S3 0.179
+    Δ08 : -0.011 [-0.021 ; -0.004] (demi-largeur 0.009)
+    Δrisque : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δbruit : -0.001 [-0.022 ; 0.026] (demi-largeur 0.024)
+    Δtotal : -0.012 [-0.025 ; 0.005] (demi-largeur 0.015)
+  Decisions > 75 : n = 5 ; I1 S0 0.600, S1 0.600, S2 0.600, S3 0.400
+    Δ08 : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δrisque : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δbruit : -0.200 [-0.200 ; 0.000] (demi-largeur 0.100)
+    Δtotal : -0.200 [-0.200 ; 0.000] (demi-largeur 0.100)
+  choix S2 risqué : n = 74 ; I1 S0 0.081, S1 0.081, S2 0.081, S3 0.149
+    Δ08 : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δrisque : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δbruit : 0.068 [0.000 ; 0.104] (demi-largeur 0.052)
+    Δtotal : 0.068 [0.000 ; 0.104] (demi-largeur 0.052)
+  choix S2 non risqué : n = 1248 ; I1 S0 0.180, S1 0.167, S2 0.167, S3 0.165
+    Δ08 : -0.013 [-0.021 ; -0.005] (demi-largeur 0.008)
+    Δrisque : 0.000 [0.000 ; 0.000] (demi-largeur 0.000)
+    Δbruit : -0.002 [-0.022 ; 0.018] (demi-largeur 0.020)
+    Δtotal : -0.015 [-0.027 ; -0.003] (demi-largeur 0.012)
+
+sensibilités (I1 servie) :
+  S1 tout poste en couloir extérieur : 0.175 [0.160 ; 0.193] (demi-largeur 0.017) ; n 1472
+  S2 libre à 5 m : 0.184 [0.177 ; 0.192] (demi-largeur 0.008) ; n 1749
+  S3 tiers défensif compris : 0.165 [0.144 ; 0.185] (demi-largeur 0.020) ; n 1421
+  S4 option évidente deux décisions de suite : 0.142 [0.135 ; 0.149] (demi-largeur 0.007) ; n 289
+  S5 ailier ou latéral libre à 9 m, passe au sol < 0,7 (par match ; servi) : < 20 m 44.5 (0.022) ; 20-30 m 223.0 (0.031) ; 30-40 m 297.5 (0.010) ; > 40 m 122.0 (0.016)
+  P_ax décisions de P avec une option axiale évidente : 99 ; côté servi 0.051, axe servi 0.293
+
+structure (jeu ouvert) :
+  passes par couloir visé (extérieur, demi-espace, axe, demi-espace, extérieur) : 0.114 / 0.193 / 0.430 / 0.139 / 0.123
+  passes par tiers de largeur : 0.264 / 0.490 / 0.246 ; reçues par ailiers et latéraux 0.277
+  entrées dans le dernier tiers par couloir : 0.117 / 0.226 / 0.431 / 0.138 / 0.088 ; par tiers de largeur : 0.252 / 0.540 / 0.208 (170.5 par match)
+
+puissance : P 1322 (>= 3 000), non servies 1105 (>= 2 000), demi-largeur max des causes 0.056 (<= 0,030), des Δ 0.023 (<= 0,015) -> NON TENUE
+H1 : positive ; H2 : ambiguë (sous-lecture mixte) ; H3 : ambiguë
+durée : 2.1 min
