@@ -1,0 +1,55 @@
+﻿matchs : 100
+contrôle V0 : lecteurs réels non éligibles sous V0 = 0 (attendu 0)
+
+H1, lecture de passe (adversaires du couloir) :
+  dans le couloir 435986, éligibles V0 135807, lecteurs réels 74957
+  VJ joueur réel   : bascules 63.09 % [62.72 % ; 63.44 %] des éligibles V0 (refusés 85680, admis 0) ; lecteurs réels qui ne le seraient plus 63.56 %
+  VB ballon freiné : bascules 5.86 % [5.72 % ; 6.01 %] des éligibles V0 (refusés 0, admis 7962) ; lecteurs réels qui ne le seraient plus 0.00 %
+  VJB les deux     : bascules 44.69 % [44.33 % ; 45.03 %] des éligibles V0 (refusés 60692, admis 2) ; lecteurs réels qui ne le seraient plus 45.35 %
+    VJ, distance au point <5   m : 53.60 %
+    VJ, distance au point 5-15 m : 78.46 %
+    VJ, distance au point >15  m : 0.00 %
+
+H1, point de rencontre : 7792134 appels ; déplacés de plus de 1 m 64.72 % [64.57 % ; 64.89 %] ; écart moyen 2.31 m
+    distance au ballon <5   m : 38.94 %
+    distance au ballon 5-15 m : 65.97 %
+    distance au ballon >15  m : 96.23 %
+
+aérien : 399054 appels ; on_time basculé 10.33 % (à temps -> plus à temps 41241, l'inverse 0) ; point déplacé de plus de 1 m 8.36 %
+
+Erreur contre la référence `step` (s) : estimation actuelle − réf. | time_to_reach_s − réf.
+  échantillon 1540392 (sans référence dans l'horizon : 5327)
+  lecture   <5    n=283593 | actuel méd -0.581 [p10 -1.186 ; p90 -0.185] | tts méd -0.028 [p10 -0.574 ; p90 +0.001]
+  lecture   5-15  n=152393 | actuel méd -0.836 [p10 -1.348 ; p90 -0.407] | tts méd -0.020 [p10 -0.466 ; p90 -0.000]
+  lecture   tous  n=435986 | actuel méd -0.679 [p10 -1.256 ; p90 -0.233] | tts méd -0.025 [p10 -0.539 ; p90 +0.000]
+  rencontre <5    n= 43897 | actuel méd -0.247 [p10 -0.640 ; p90 -0.095] | tts méd -0.000 [p10 -0.027 ; p90 +0.024]
+  rencontre 5-15  n= 32793 | actuel méd -0.594 [p10 -1.005 ; p90 -0.283] | tts méd -0.000 [p10 -0.077 ; p90 +0.000]
+  rencontre >15   n=  1183 | actuel méd -0.557 [p10 -1.093 ; p90 -0.200] | tts méd -0.001 [p10 -0.058 ; p90 -0.000]
+  rencontre tous  n= 77873 | actuel méd -0.387 [p10 -0.883 ; p90 -0.115] | tts méd -0.000 [p10 -0.043 ; p90 +0.014]
+  aerien    <5    n=290217 | actuel méd -0.218 [p10 -0.551 ; p90 -0.069] | tts méd +0.005 [p10 -0.051 ; p90 +0.093]
+  aerien    5-15  n= 49020 | actuel méd -0.539 [p10 -1.066 ; p90 -0.174] | tts méd -0.000 [p10 -0.090 ; p90 +0.009]
+  aerien    >15   n= 58386 | actuel méd -1.160 [p10 -1.511 ; p90 -0.774] | tts méd -0.018 [p10 -0.215 ; p90 -0.000]
+  aerien    tous  n=397623 | actuel méd -0.310 [p10 -1.115 ; p90 -0.075] | tts méd -0.000 [p10 -0.074 ; p90 +0.077]
+  defense   <5    n= 52524 | actuel méd -0.014 [p10 -0.453 ; p90 +0.001] | tts méd -0.014 [p10 -0.453 ; p90 +0.001]
+  defense   5-15  n=159485 | actuel méd -0.018 [p10 -0.362 ; p90 -0.000] | tts méd -0.018 [p10 -0.362 ; p90 -0.000]
+  defense   >15   n=221739 | actuel méd -0.019 [p10 -0.339 ; p90 -0.001] | tts méd -0.019 [p10 -0.339 ; p90 -0.001]
+  defense   tous  n=433748 | actuel méd -0.018 [p10 -0.361 ; p90 -0.000] | tts méd -0.018 [p10 -0.361 ; p90 -0.000]
+  reception <5    n=  9383 | actuel méd -0.006 [p10 -0.347 ; p90 +0.000] | tts méd -0.006 [p10 -0.347 ; p90 +0.000]
+  reception 5-15  n= 60712 | actuel méd -0.008 [p10 -0.362 ; p90 -0.000] | tts méd -0.008 [p10 -0.362 ; p90 -0.000]
+  reception >15   n=125067 | actuel méd -0.031 [p10 -0.369 ; p90 -0.001] | tts méd -0.031 [p10 -0.369 ; p90 -0.001]
+  reception tous  n=195162 | actuel méd -0.021 [p10 -0.366 ; p90 -0.000] | tts méd -0.021 [p10 -0.366 ; p90 -0.000]
+
+H2 (pondéré par le pas d'échantillonnage) : sous-ensemble A3 71.01 % [70.85 % ; 71.17 %] des appels ; erreur médiane de time_to_reach_s (réf. − tts) +0.038 s [+0.037 ; +0.039]
+    lecture   : sous-ensemble 79.33 %, erreur médiane +0.065 s
+    rencontre : sous-ensemble 49.40 %, erreur médiane +0.004 s
+    aerien    : sous-ensemble 26.76 %, erreur médiane +0.012 s
+    defense   : sous-ensemble 71.79 %, erreur médiane +0.039 s
+    reception : sous-ensemble 72.36 %, erreur médiane +0.056 s
+
+occasion (instrument) : 1130222 appels ; chance moyenne 0.1849 -> 0.1530 ; écart > 0,05 : 20.46 %
+
+Verdicts (contrat DEC-207) :
+  H1 lecteurs basculés 63.09 % contre 2 % : au-dessus ; points déplacés 64.72 % contre 5 % : au-dessus
+  -> H1 POSITIVE
+  H2 sous-ensemble 71.01 % contre 5 % : au-dessus ; erreur médiane +0.038 s contre 0,2 s : en dessous
+  -> H2 NÉGATIVE
