@@ -1,0 +1,33 @@
+﻿
+match 1925299 image 50547 : Jack Hingert -> Jacob  Brazete (successful, high_pass=False) ; passeur (49.90, -15.17) receveur (40.11, 5.73) ; longueur 23.08 m ; g2 3 g4 5 ; tri high_pass {'1.0': False, '2.0': False}
+   adversaire Cameron Cook                 (51.06, -3.65) avancée   9.94 écart  5.94 détecté True
+   adversaire Adriano Lebib                (47.63, -2.12) avancée  12.78 écart  3.48 détecté True
+   adversaire Tomislav Mrčela              (48.25, -9.01) avancée   6.28 écart  1.12 détecté True
+   adversaire Josh Risdon                  (45.07, 4.41) avancée  19.78 écart  3.93 détecté True
+   adversaire Nicholas Pennington          (45.49, -9.41) avancée   7.09 écart  1.55 détecté True
+   adversaire Taras  Gomulka               (40.87, -13.78) avancée   5.09 écart  7.59 détecté True
+   adversaire Jarrod Carluccio             (41.98, 0.76) avancée  17.79 écart  0.41 détecté True
+   adversaire Khoa Ngo                     (47.66, -14.42) avancée   1.63 écart  1.71 détecté True
+   adversaire David Williams               (43.34, -16.95) avancée   1.17 écart  6.70 détecté True
+   hauteur du ballon sur la seconde : [0.27, 0.33, 0.4, 0.44, 0.41, 0.34, 0.32, 0.35, 0.4, 0.41, 0.37]
+
+match 1874553 image 5285 : Panagiotis Kikianis -> Stefan Mauk (unsuccessful, high_pass=vide) ; passeur (12.18, -4.70) receveur (-9.47, 10.88) ; longueur 26.67 m ; g2 2 g4 2 ; tri z {'1.0': False, '2.0': False}
+   adversaire Ben Warland                  (-12.60, 4.31) avancée  25.38 écart  7.16 détecté True
+   adversaire Walid Shour                  (-1.57, 4.33) avancée  16.44 écart  0.70 détecté True
+   adversaire Jay O'Shea                   (4.08, -6.46) avancée   5.55 écart  6.16 détecté True
+   adversaire Thomas Waddingham            (6.59, 1.23) avancée   8.00 écart  1.55 détecté True
+   hauteur du ballon sur la seconde : [0.16, 0.16, 0.18, 0.19, 0.18, 0.15, 0.14, 0.15, 0.15, 0.16, 0.15]
+
+match 1996436 image 1409 : Chris Ikonomidis -> Valère Germain (successful, high_pass=True) ; passeur (-38.29, -28.52) receveur (-7.30, -21.34) ; longueur 31.81 m ; g2 2 g4 2 ; tri high_pass {'1.0': True, '2.0': True}
+   adversaire Nando Pijnaker               (-18.14, -19.14) avancée  21.75 écart  4.59 détecté False
+   adversaire Francis De Vries             (-25.77, -27.40) avancée  12.45 écart  1.73 détecté True
+   adversaire Jake Brimmer                 (-33.25, -27.32) avancée   5.18 écart  0.03 détecté True
+   adversaire Neyder Stiven Moreno Betancur (-37.14, -21.87) avancée   2.62 écart  6.22 détecté True
+   hauteur du ballon sur la seconde : [0.06, 0.36, 0.89, 1.49, 2.09, 2.55, 2.86, 2.96, 3.01, 2.99, 2.9]
+
+match 1986691 image 42142 : Nando Pijnaker -> Francis De Vries (successful, high_pass=False) ; passeur (14.69, -5.72) receveur (2.65, -26.10) ; longueur 23.67 m ; g2 0 g4 0 ; tri high_pass {'1.0': False, '2.0': False}
+   hauteur du ballon sur la seconde : [0.12, 0.12, 0.12, 0.11, 0.1, 0.09, 0.1, 0.11, 0.1, 0.11, 0.11]
+
+match 1986691 image 20249 : Jake Brimmer -> Luis Guillermo May Bartesaghi (successful, high_pass=False) ; passeur (-0.69, 21.64) receveur (9.25, 19.78) ; longueur 10.11 m ; g2 0 g4 0 ; tri high_pass {'1.0': False, '2.0': False}
+   adversaire Nicolas Milanovic            (8.84, 24.99) avancée   8.75 écart  5.05 détecté True
+   hauteur du ballon sur la seconde : [0.14, 0.15, 0.15, 0.14, 0.15, 0.15, 0.17, 0.17, 0.16, 0.16, 0.16]
