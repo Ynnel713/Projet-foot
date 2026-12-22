@@ -65,6 +65,7 @@ from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine.joueur_libre import audit_decision  # diagnostic du joueur libre (lot v2-realisme/L42a)
 from v2engine import conduite, effet, freinage, gardien, hauteur, portee
+from v2engine.tete import header_max_speed_mps
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
@@ -156,6 +157,7 @@ APPEL_DANS_LES_PIEDS = "appel servi dans les pieds"
 COUP_FRANC_LOBE = "coup franc lobé"  # origine d'un ballon aérien (trace, ticket v2-realisme/15a2)
 DEGAGEMENT_TETE = "dégagement de la tête"  # origine d'un ballon aérien (trace, ticket fusion-sur-main/04c)
 DEGAGEMENT_PIED = "dégagement au pied"  # origine d'un ballon aérien (lot v2-collectif/L43b)
+REMISE_TETE = "remise de la tête"  # origine d'un ballon aérien (trace, ticket v2-realisme/L55a)
 # Avantage (ticket v2-collectif/30, validé le 04/11/2026) : l'arbitre laisse jouer si l'équipe fautée garde le ballon
 # là où il vaut au moins ADVANTAGE_DANGER_MIN sur la carte du danger (`danger.danger`, environ 60 m de son propre but
 # et au-delà) ; il revient à la faute si elle le perd dans les ADVANTAGE_S secondes (« quelques secondes », loi 12 ;
@@ -1010,6 +1012,19 @@ def _launch_aerial(ball: BallState, distance_m: float) -> None:
     ball.mode, ball.z, ball.vz, ball.landed = SOL, 0.0, hauteur.launch_vz(flight, speed), False
 
 
+def _launch_from_head(ball: BallState, distance_m: float, z0: float) -> None:
+    """Remise de la tête (ticket v2-realisme/L55a, DEC-229) : le ballon part de la hauteur du contact `z0` et retombe sur
+    le point visé à `distance_m` : durée de vol tirée du freinage horizontal en vol, comme `_launch_aerial`, vitesse
+    verticale `(½·g·T² − z0) / T` (négative : remise piquée vers le sol), au plus `hauteur.max_launch_vz` (remise trop
+    molle : il retombe avant le point visé et rebondit ou roule vers lui)."""
+    speed = ball.velocity.length()
+    flight = freinage.travel_time_s(distance_m, speed, TICK_SECONDS, airborne=True)
+    cap = hauteur.max_launch_vz(speed)
+    vz = cap if flight is None or flight <= 0.0 else \
+        min(cap, (0.5 * hauteur.GRAVITY_M_S2 * flight * flight - z0) / flight)
+    ball.mode, ball.z, ball.vz, ball.landed = SOL, z0, vz, False
+
+
 def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: float = 0.0,
                decisions: list[DecisionRecord] | None = None,
                offsides: list[OffsideEvent] | None = None, modes: dict[str, str] | None = None,
@@ -1301,9 +1316,11 @@ def _deep_runners(runs: dict | None, now_s: float) -> frozenset[str]:
 
 def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerState], rivals: list[PlayerState],
              goal: Vec2, keeper: PlayerState | None, now_s: float, set_piece: bool, fouls: list[FoulEvent] | None,
-             shots: list[ShotEvent] | None, lost: bool, memory: PerceptionMemory | None = None) -> None:
+             shots: list[ShotEvent] | None, lost: bool, memory: PerceptionMemory | None = None,
+             header: tuple[float, float] | None = None) -> None:
     """Exécute l'action du porteur : conduite, tir ou passe ; `lost` : ballon perdu en conduite (04a) ou pendant la
-    rotation qui précède la passe ou le tir (ticket v2-realisme/07e), même issue (04b)."""
+    rotation qui précède la passe ou le tir (ticket v2-realisme/07e), même issue (04b). `header` : remise de la tête
+    (ticket v2-realisme/L55a), plafond du choc (m/s) et hauteur du contact (m) : la passe part de la tête."""
     point = getattr(action, "point", None)
     # contournement ou crochet : il conduit vers son point (derrière le défenseur, ou de côté)
     carry = action.kind in ("dribble", "take_on", "hook")
@@ -1444,7 +1461,8 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         aimed = _aimed(action)
         ball.velocity, aim = pass_launch(holder, aimed, [p for p in players if p.team != holder.team], backheel,
                                          getattr(action, "one_touch", False), lofted,  # de première (ticket 31a)
-                                         cross=cross, **({"arrival_mps": action.arrival_mps, "through": True} if through else {}))
+                                         cross=cross, **({"arrival_mps": action.arrival_mps, "through": True} if through else {}),
+                                         **({"header_cap_mps": header[0]} if header is not None else {}))  # L55a
         ball.pass_from = holder.position
         ball.holder = None
         ball.released_by = holder.name
@@ -1457,7 +1475,11 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         follow = getattr(action, "follow", None)
         ball.plan = (action.target.name, follow, now_s) if follow is not None else None
         opponents = [p for p in players if p.team != holder.team]
-        if lofted:  # vol aérien (ticket v2-collectif/29) : touchable seulement sous le seuil « aérien » (02a1)
+        if header is not None:  # remise de la tête (ticket v2-realisme/L55a) : elle part de la tête, en l'air
+            ball.readers = {}
+            _launch_from_head(ball, holder.position.distance_to(aim), header[1])
+            _select_aerial(ball, players, holder, action.target.name, REMISE_TETE)
+        elif lofted:  # vol aérien (ticket v2-collectif/29) : touchable seulement sous le seuil « aérien » (02a1)
             ball.readers = {}
             # centre (ticket v2-attributs-restants/01) et relance longue : il retombe sur le point tiré, où l'écart
             # d'exécution l'a placé (lot v2-realisme/L38a ; la relance longue visait son receveur auparavant)
@@ -1684,7 +1706,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 target=gesture.target.name if gesture is not None and gesture.target is not None else None,
                 ball_z_m=z_contact, x=player.position.x, y=player.position.y))
         if gesture is not None:
-            _head(ball, player, gesture, players, now_s, fouls, shots, memory, received)
+            _head(ball, player, gesture, players, now_s, fouls, shots, memory, received, z_contact)
         elif attempt_control(player, ball.velocity, opponents):
             # jeu à une touche (ticket v2-collectif/31a) : passe au sol qui lui est destinée, joueur de champ ; il décide
             # dès le tick suivant, et contrôle comme avant si son choix n'est pas une passe sans rotation
@@ -1762,14 +1784,16 @@ def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float
 
 def _head(ball: BallState, player: PlayerState, action, players: list[PlayerState], now_s: float,
           fouls: list[FoulEvent] | None, shots: list[ShotEvent] | None, memory: PerceptionMemory | None,
-          received: str) -> None:
-    """Joue le geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c), exécution provisoire : le ballon
-    repart de la tête du joueur avec la trajectoire actuelle d'une passe ou d'un tir (`_execute`, son double aux notes du
-    geste neutres), ou, pour un dégagement, en l'air vers `action.point` à la vitesse d'une passe de cette longueur,
-    joueurs qui l'attaquent retenus au départ comme pour tout ballon aérien (règle du 15a2 de main, décision du
-    propriétaire du 01/12/2026 : sans receveur visé, origine « dégagement de la tête »). `received` : origine du ballon
-    reçu, pour l'origine d'un tir de la tête (`_shot_origin`)."""
+          received: str, z_contact: float = 0.0) -> None:
+    """Joue le geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c). Remise (ticket v2-realisme/L55a,
+    DEC-229) : passe de son double, vitesse plafonnée par le choc tête contre ballon (`tete.header_max_speed_mps`, ballon
+    reçu, direction du coéquipier, corps et élan du joueur), départ à la hauteur du contact `z_contact`. Tir, exécution
+    provisoire (L56) : trajectoire actuelle d'un tir (`_execute`, son double aux notes du geste neutres). Dégagement : en
+    l'air vers `action.point` à la vitesse d'une passe de cette longueur, joueurs qui l'attaquent retenus au départ comme
+    pour tout ballon aérien (règle du 15a2 de main, décision du propriétaire du 01/12/2026 : sans receveur visé, origine
+    « dégagement de la tête »). `received` : origine du ballon reçu, pour l'origine d'un tir de la tête (`_shot_origin`)."""
     twin = header_twin(player)
+    incoming = ball.velocity  # ballon reçu, avant le geste (L55a)
     ball.came_from = (player.name, received, player.position)  # origine d'un tir de la tête (réserve A2 de l'expert)
     ball.position, ball.velocity = player.position, Vec2(0.0, 0.0)
     _ground(ball)
@@ -1779,8 +1803,11 @@ def _head(ball: BallState, player: PlayerState, action, players: list[PlayerStat
         return
     rivals = [p for p in players if p.team != player.team]
     opponent_team = "away" if player.team == "home" else "home"
+    header = None
+    if action.kind == "pass":  # remise : même plafond que sa décision (`decision.evaluate_options`, L55a)
+        header = (header_max_speed_mps(incoming, action.target.position - player.position, twin), z_contact)
     _execute(ball, twin, action, players, rivals, _OPPONENT_GOAL[player.team], _goalkeeper(opponent_team, players),
-             now_s, False, fouls, shots, lost=False, memory=memory)
+             now_s, False, fouls, shots, lost=False, memory=memory, header=header)
 
 
 def _launch_clearance(ball: BallState, player: PlayerState, point: Vec2, players: list[PlayerState], now_s: float,

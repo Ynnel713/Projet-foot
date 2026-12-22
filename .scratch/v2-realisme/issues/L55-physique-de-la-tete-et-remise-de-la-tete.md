@@ -15,7 +15,7 @@
 
 **Bloque :** `L56`, `L57`, `L58`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé au lancement (22/12/2026, DEC-228, décision du propriétaire : « 4. a) » ; modèle DEC-229 : « Tout valider ») : `L55a` (loi de sortie de la tête, remise ; `.scratch/v2-realisme/issues/L55a-loi-de-sortie-de-la-tete.md`), `L55b` (état au contact ; `L55b-etat-au-contact-de-la-tete.md`), `L55c` (timing du saut et hauteur de contact, systémique, fin de phase 2 ; `L55c-timing-du-saut-et-hauteur-de-contact.md`) ; statut précédent : à faire
 
 ## Estimation
 

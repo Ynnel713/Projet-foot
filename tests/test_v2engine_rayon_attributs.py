@@ -97,13 +97,19 @@ TRANSITION = {
     # duel aérien (ticket v2-realisme/15b1, report fusion-sur-main/04b1 ; capacité physique R5, pas un contexte du
     # registre) ; second contexte du registre à trouver (30/11/2026)
     "Jumping Reach": ("27/11/2026", _REST),
+    # Heading : vitesse de la tête au contact, lue seule (`tete.head_speed_mps`, capacité du geste, ticket
+    # v2-realisme/L55a, DEC-229) ; premier contexte « remise de la tête » (même ticket) ; second contexte à trouver
+    # (le timing du saut du `L55c` passe par la hauteur effective, pas par un contexte)
+    "Heading": ("22/12/2026", _REST),
     "Rushing Out (Tendency)": ("22/11/2026", _REST),
     "Eccentricity": ("22/11/2026", _REST),
     # Crossing : précision et dosage du centre (ticket v2-attributs-restants/01) ; second contexte, centres variés (11)
     "Crossing": ("23/11/2026", "v2-attributs-restants/11"),
     **{attribute: ("17/11/2026", _REST) for attribute in (
         "Pace", "Acceleration", "Stamina", "Agility", "Strength", "Aggression", "Tackling", "Marking",
-        "Off the Ball", "Composure", "Passing", "First Touch")},
+        "Off the Ball", "Composure", "First Touch")},
+    # Passing : second contexte « remise de la tête » au ticket v2-realisme/L55a (22/12/2026), avec « timing de la passe
+    # en profondeur » : il sort de la liste
 }
 TICKET = re.compile(r"(v2-[a-z-]+/\d+[a-z]?\d?|D-V\d+)")
 DATE = re.compile(r"^\d{2}/\d{2}/\d{4}$")
@@ -432,7 +438,6 @@ COVERAGE_EXCEPTIONS = {
     "Determination": "v2-collectif/21 ; v2-coach-et-gestion-de-match/02 et 04",
     "Bravery": "v2-realisme/17b",
     "Leadership": "v2-realisme/17c",
-    "Heading": "v2-realisme/15c",
     "Corners": "v2-realisme/16d",
     "Free Kick Taking": "v2-realisme/16e",
     "Long Throws": "v2-realisme/16f",

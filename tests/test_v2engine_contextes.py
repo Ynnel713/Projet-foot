@@ -38,7 +38,10 @@ def test_the_registry_holds_its_contexts_with_their_weights() -> None:
                               "choix défensif", "lire le geste du porteur", "goût du risque",
                               "couverture de la profondeur", "placement sur une ligne de passe",
                               "garder le ballon après un contact", "geste en déséquilibre",
-                              "timing de la passe en profondeur", "lire l'intention du passeur"}
+                              "timing de la passe en profondeur", "lire l'intention du passeur", "remise de la tête"}
+    # ticket v2-realisme/L55a, poids fixés par le propriétaire le 22/12/2026 (DEC-229)
+    assert contextes.REMISE_DE_LA_TETE.poids == (("Heading", 0.7), ("Passing", 0.3))
+    assert contextes.REMISE_DE_LA_TETE.temps == contextes.EXECUTION
     # lot v2-collectif/L40b, poids validés par le propriétaire le 08/12/2026
     assert contextes.LIRE_L_INTENTION.poids == (("Anticipation", 0.4), ("Off the Ball", 0.4), ("Teamwork", 0.2))
     assert contextes.LIRE_L_INTENTION.temps == contextes.PERCEPTION

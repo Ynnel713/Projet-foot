@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L188-apres-100.json",
-    "empreinte v2engine": "734d0234d9deb85105f3c6f3aa0326669430771be1a0540091c048564a8f64e7",
-    "moteur": "fee27bc2 + L188 (joueur sans rôle pendant une passe adverse en vol : porteur virtuel de defense.update, branche claude/v2-realisme-staging)",
+    "fichier": ".scratch/v2-realisme/mesures/L55a-apres-100.json",
+    "empreinte v2engine": "ba07e482b5e8312facdc4ea8931ca96de6af9743e4bf2c5b63dc171cd57919c1",
+    "moteur": "fb274824 + L55a (loi de sortie de la remise de la tête, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "PC",
     "processus": 18,
-    "ticket": "v2-realisme/L188 (poursuite d'une passe adverse non lue)"
+    "ticket": "v2-realisme/L55a (loi de sortie de la tête, remise) ; gardes dans la bande : ballons libres + 0,7 %, DC + 0,2 %, MDC + 1,4 % (L55a-batterie.log)"
   },
   "dettes": [
     {

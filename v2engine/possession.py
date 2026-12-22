@@ -14,6 +14,7 @@ from collections.abc import Sequence
 from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
 from v2engine import freinage
+from v2engine.contextes import REMISE_DE_LA_TETE, contextual_rating
 from v2engine.flux import PASSE
 from v2engine.reception import DE_FACE, DE_PROFIL, DOS_AU_JEU
 from v2engine.geometry import Vec2, in_penalty_area
@@ -260,19 +261,27 @@ def execution_note(passer: PlayerState, receiver: PlayerState, backheel: bool = 
         else effective_rating(passer, "Crossing") if cross else effective_rating(passer, "Passing")
 
 
+def header_pass_note(passer: PlayerState) -> float:
+    """Note qui règle la précision d'une remise de la tête (ticket v2-realisme/L55a, DEC-229) : contexte « remise de la
+    tête » (Heading 0,7, Passing 0,3)."""
+    return contextual_rating(passer, REMISE_DE_LA_TETE)
+
+
 def pass_error_sigmas(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
                       backheel: bool = False, one_touch: bool = False, lofted: bool = False,
-                      cross: bool = False, through: bool = False) -> tuple[float, float]:
+                      cross: bool = False, through: bool = False, header: bool = False) -> tuple[float, float]:
     """Écarts-types de la passe (lot v2-realisme/L38a) : direction (rad) et longueur (part de la distance). Note de
     l'exécution, pression sur le passeur (atténuée par Composure) et geste (talonnade, première) ; ni la distance ni le
-    marquage du receveur."""
-    note = execution_note(passer, receiver, backheel, lofted, cross)
+    marquage du receveur. `header` : remise de la tête (ticket v2-realisme/L55a) : note du contexte « remise de la tête »
+    (`header_pass_note`), sans la part de précision du jeu de première (Technique) : la précision de la tête n'est
+    calculée qu'une fois."""
+    note = header_pass_note(passer) if header else execution_note(passer, receiver, backheel, lofted, cross)
     factor = 1.0 + PASS_ERROR_PRESSURE_GAIN * pressure(passer, opponents) * composure_factor(passer)
     if backheel:
         factor *= BACKHEEL_ERROR_FACTOR
     if through:  # passe en profondeur dans la course (lot v2-collectif/L40a)
         factor *= THROUGH_ERROR_FACTOR
-    if one_touch:
+    if one_touch and not header:
         factor /= one_touch_precision(passer)
     return math.radians(_linear(note, PASS_DIRECTION_SIGMA_DEG)) * factor, _linear(note, PASS_LENGTH_SIGMA) * factor
 
@@ -293,20 +302,26 @@ def receiver_zone_m(distance_m: float, cap_mps: float = MAX_PASS_MPS, arrival_mp
 
 def pass_accuracy_probability(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
                               backheel: bool = False, one_touch: bool = False, lofted: bool = False,
-                              cross: bool = False, arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False) -> float:
+                              cross: bool = False, arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False,
+                              header_cap_mps: float | None = None) -> float:
     """Chance que la passe arrive dans la zone du receveur (`receiver_zone_m`), avec la loi d'écart que tire `pass_aim`
     (`pass_error_sigmas`, lot v2-realisme/L38a) : part d'un écart gaussien en travers et en longueur qui reste dans la
-    zone, comme `shooting._inside`. `arrival_mps` : vitesse d'arrivée visée (passe en profondeur, lot L40a)."""
+    zone, comme `shooting._inside`. `arrival_mps` : vitesse d'arrivée visée (passe en profondeur, lot L40a).
+    `header_cap_mps` : remise de la tête (ticket v2-realisme/L55a), vitesse plafond du choc (`tete`)."""
     distance = max(1e-6, passer.position.distance_to(receiver.position))
-    direction, length = pass_error_sigmas(passer, receiver, opponents, backheel, one_touch, lofted, cross, through)
-    zone = receiver_zone_m(distance, _speed_cap_mps(passer, lofted), arrival_mps) / distance
+    header = header_cap_mps is not None
+    direction, length = pass_error_sigmas(passer, receiver, opponents, backheel, one_touch, lofted, cross, through,
+                                          header)
+    cap = header_cap_mps if header else _speed_cap_mps(passer, lofted)
+    zone = receiver_zone_m(distance, cap, arrival_mps) / distance
     root2 = math.sqrt(2.0)
     return math.erf(zone / (root2 * direction)) * math.erf(zone / (root2 * length))
 
 
 def pass_success_probability(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
                              backheel: bool = False, one_touch: bool = False, lofted: bool = False,
-                             cross: bool = False, arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False) -> float:
+                             cross: bool = False, arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False,
+                             header_cap_mps: float | None = None) -> float:
     """Chance que la passe ne soit pas perdue (tickets v2-realisme/18g et 18h) : aucun adversaire ne touche le ballon le
     premier, et le ballon ne sort pas (ni n'est sifflé) avec remise pour l'adversaire ; même risque que celui que la passe
     court en jeu. C'est le sens que lui donne la décision (`decision.option_value` :
@@ -315,8 +330,12 @@ def pass_success_probability(passer: PlayerState, receiver: PlayerState, opponen
     précise, `UNFORESEEN_CUT` en plus ; imprécise, `_MISS_NOT_LOST` selon la longueur. Le contrôle du receveur n'y entre
     pas : raté, le ballon reste libre près de lui, ce n'est pas une perte. `lofted` : passe longue en l'air (ticket
     v2-collectif/15a), que personne ne touche en vol : ni coupe ni coupe imprévue, seule la précision compte ; la
-    retombée disputée n'y entre pas (`decision.LONG_BALL_WON`)."""
+    retombée disputée n'y entre pas (`decision.LONG_BALL_WON`). `header_cap_mps` : remise de la tête (ticket
+    v2-realisme/L55a), jugée comme une passe au sol (coupes comprises) avec sa note et son plafond ; un plafond qui ne
+    mène pas le ballon jusqu'au receveur (il meurt avant) la rend perdue."""
     length = passer.position.distance_to(receiver.position)
+    if header_cap_mps is not None and header_cap_mps < freinage.launch_speed(length, BALL_STOPPED_MPS):
+        return 0.0
     not_lost = next(share for limit, share in _MISS_NOT_LOST if length < limit)
     if lofted:  # centre compris (`cross`, Crossing ; ticket v2-attributs-restants/01)
         accurate = pass_accuracy_probability(passer, receiver, opponents, lofted=True, cross=cross)
@@ -330,7 +349,7 @@ def pass_success_probability(passer: PlayerState, receiver: PlayerState, opponen
             keep *= (1.0 - cut) ** weight
             weight *= CUT_SHADOW
     accurate = pass_accuracy_probability(passer, receiver, opponents, backheel, one_touch, arrival_mps=arrival_mps,
-                                         through=through)
+                                         through=through, header_cap_mps=header_cap_mps)
     return keep * (accurate * (1.0 - UNFORESEEN_CUT) + (1.0 - accurate) * not_lost)
 
 
@@ -391,14 +410,18 @@ def keeper_kick_reach_m(keeper: PlayerState) -> float:
 
 def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[PlayerState] = (),
              backheel: bool = False, one_touch: bool = False, lofted: bool = False, cross: bool = False,
-             arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False) -> Vec2:
+             arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False,
+             header_cap_mps: float | None = None) -> Vec2:
     """Point visé par une passe de `passer` vers `target` : là où le receveur VA être, d'autant plus précisément que le
     dosage est bon (lecture du jeu), puis l'écart d'exécution (lot v2-realisme/L38a) : angle et longueur gaussiens
-    (`pass_error_sigmas`), bornés à `PASS_ERROR_BOUND_SIGMAS`, tirés sur le flux `PASSE`."""
+    (`pass_error_sigmas`), bornés à `PASS_ERROR_BOUND_SIGMAS`, tirés sur le flux `PASSE`. `header_cap_mps` : remise de
+    la tête (ticket v2-realisme/L55a), plafond du choc et note de la tête."""
     distance = passer.position.distance_to(target.position)
-    travel_s = pass_travel_s(distance, _speed_cap_mps(passer, lofted), arrival_mps)
+    header = header_cap_mps is not None
+    travel_s = pass_travel_s(distance, header_cap_mps if header else _speed_cap_mps(passer, lofted), arrival_mps)
     ideal = target.position + target.velocity * (travel_s * dosage_quality(passer, cross))  # dans la course, selon le dosage
-    direction, length = pass_error_sigmas(passer, target, opponents, backheel, one_touch, lofted, cross, through)
+    direction, length = pass_error_sigmas(passer, target, opponents, backheel, one_touch, lofted, cross, through,
+                                          header)
     bound = PASS_ERROR_BOUND_SIGMAS
     angle = min(bound * direction, max(-bound * direction, PASSE.gauss(0.0, direction)))
     stretch = 1.0 + min(bound * length, max(-bound * length, PASSE.gauss(0.0, length)))
@@ -416,13 +439,16 @@ def pass_velocity(passer: PlayerState, target: PlayerState, opponents: Sequence[
 def pass_launch(passer: PlayerState, target: PlayerState, opponents: Sequence[PlayerState] = (),
                 backheel: bool = False, one_touch: bool = False, lofted: bool = False,
                 cross: bool = False, arrival_mps: float = IDEAL_ARRIVAL_MPS,
-                through: bool = False) -> tuple[Vec2, Vec2]:
+                through: bool = False, header_cap_mps: float | None = None) -> tuple[Vec2, Vec2]:
     """`pass_velocity` et le point visé (`pass_aim`) : une passe en l'air retombe sur ce point (ticket
     v2-hauteur-ballon/02a1). `cross` : centre (ticket v2-attributs-restants/01), passe en l'air dont Crossing règle la
     précision et le dosage. La vitesse découle de la distance du point tiré (lot v2-realisme/L38a). `arrival_mps` :
-    vitesse d'arrivée visée, celle du coureur pour une passe en profondeur dans sa course (lot v2-collectif/L40a)."""
-    aim = pass_aim(passer, target, opponents, backheel, one_touch, lofted or cross, cross, arrival_mps, through)
-    cap = _speed_cap_mps(passer, lofted)  # long ballon du gardien : plafond selon Kicking (ticket 03c1)
+    vitesse d'arrivée visée, celle du coureur pour une passe en profondeur dans sa course (lot v2-collectif/L40a).
+    `header_cap_mps` : remise de la tête (ticket v2-realisme/L55a), vitesse plafonnée par le choc (`tete`)."""
+    aim = pass_aim(passer, target, opponents, backheel, one_touch, lofted or cross, cross, arrival_mps, through,
+                   header_cap_mps)
+    # long ballon du gardien : plafond selon Kicking (ticket 03c1) ; remise de la tête : plafond du choc (L55a)
+    cap = header_cap_mps if header_cap_mps is not None else _speed_cap_mps(passer, lofted)
     speed = _launch_speed(passer.position.distance_to(aim), cap, arrival_mps)
     return (aim - passer.position).normalized() * speed, aim
 

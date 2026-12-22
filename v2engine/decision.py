@@ -28,11 +28,13 @@ from v2engine.movement import (PlayerState, accel_tau_s, max_speed_mps, reach_in
                                turn_rate_rad_s)
 from v2engine.off_ball import OPEN_LANE_PROBABILITY
 from v2engine.offside import is_clearly_offside, pass_margin_m, perceived_defence_line, progress
-from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL_MPS, LONG_PASS_M, control_probability,
+from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL_MPS, LONG_PASS_M, MAX_PASS_MPS,
+                                  control_probability,
                                   keeper_kick_reach_m, max_pass_reach_m,
                                   pass_success_probability, pass_travel_s,
                                   pressure)
 from v2engine.shooting import SHOOTING_RANGE_M, shot_outcome_shares
+from v2engine.tete import header_max_speed_mps
 
 # Constantes produit validées par le propriétaire (24/10/2026).
 DECISION_INTERVAL_S = 0.5  # le porteur réévalue ses options deux fois par seconde
@@ -309,12 +311,15 @@ BEST_CHOICE_TOLERANCE = 0.1
 # (contrôle, comme avant) quand la meilleure option à ses yeux se joue au pied (conduite, passe après rotation, tir plus
 # loin). Choix : Decisions et Vision, rôles existants. Exécution provisoire neutre : les notes du geste
 # (`HEADER_NEUTRAL_ATTRIBUTES`) valent `HEADER_NEUTRAL_NOTE` dans l'évaluation et l'exécution des gestes de la tête,
-# jusqu'aux tickets 15c2 à 15c4.
+# jusqu'aux tickets 15c2 à 15c4. Remise de la tête (ticket v2-realisme/L55a, DEC-229) : Passing n'est plus neutre, la
+# remise la lit dans son contexte (Heading 0,7, Passing 0,3) et dans le dosage ; Technique reste neutre et ne règle plus
+# la remise (précision du jeu de première retirée pour la tête) ; tir (L56) et dégagement (L57) gardent leurs notes
+# neutres.
 HEADER_PASS_RANGE_M = 20.0
 HEADER_SHOT_RANGE_M = 16.0
 CLEARANCE_DISTANCE_M = 30.0
 CLEARANCE_KEEP_SHARE = 0.4
-HEADER_NEUTRAL_ATTRIBUTES = ("Passing", "Technique", "Crossing", "Finishing", "Long Shots")
+HEADER_NEUTRAL_ATTRIBUTES = ("Technique", "Crossing", "Finishing", "Long Shots")
 HEADER_NEUTRAL_NOTE = 50
 # Choix en deux temps (revue de l'expert, A4, 04/11/2026). 1) La direction de conduite : son erreur sur chaque
 # direction est tirée une fois pendant sa possession et gardée (il se fait une idée de l'espace et s'y tient ; tirée
@@ -521,7 +526,8 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
                      build_up: bool = False, pressed: bool = False,
                      box_runners: dict[str, Vec2] | None = None,
                      beaten: frozenset[str] = frozenset(),
-                     deep_runners: frozenset[str] = frozenset(), audit: dict | None = None) -> list[Action]:
+                     deep_runners: frozenset[str] = frozenset(), audit: dict | None = None,
+                     header_ball: Vec2 | None = None) -> list[Action]:
     """Les options du porteur avec leur valeur FACTUELLE (ticket v2-collectif/33 : danger attendu, vraies capacités),
     de la meilleure à la moins bonne : un tir à portée (`SHOOTING_RANGE_M`), une passe par coéquipier envisagé (Vision),
     une conduite par direction (`DRIBBLE_DIRECTIONS_DEG`). `mode` : choix de
@@ -538,7 +544,9 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     possibles même hors de la surface. `beaten` : défenseurs battus encore déséquilibrés, qu'il ne recontourne pas
     (ticket v2-realisme/04r). `deep_runners` : coéquipiers lancés dans un appel dans le dos, visés aussi par une passe en
     profondeur (lot v2-collectif/L40a, `through_spot`). `audit` : rempli, s'il est donné, des coéquipiers vus, non jugés
-    hors-jeu et candidats (diagnostic du joueur libre, lot v2-realisme/L42a), sans tirage de plus."""
+    hors-jeu et candidats (diagnostic du joueur libre, lot v2-realisme/L42a), sans tirage de plus. `header_ball` :
+    contact de la tête (ticket v2-realisme/L55a), vitesse du ballon reçu : les passes de première sont des remises de la
+    tête, jugées avec la loi de leur exécution (note de la tête, plafond du choc, `tete.header_max_speed_mps`)."""
     opponents = [p for p in players if p.team != holder.team]
     mates = [p for p in players if p.team == holder.team and p.name != holder.name]
     # Hors-jeu (ticket v2-collectif/23, deuxième passe du 28/10/2026) : le porteur ne sert pas un coéquipier qu'il
@@ -597,13 +605,17 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
         # passe après rotation, et sa talonnade si le porteur y pense
         for heel in (False, True) if backheel and backheel_ok else (False,):
             first = one_touch and (heel or turn == 0.0)  # de première : seulement sans rotation (ticket 31a)
+            # remise de la tête (ticket L55a) : plafond du choc vers ce coéquipier
+            cap = header_max_speed_mps(header_ball, mate.position - holder.position, holder) \
+                if header_ball is not None and first and not heel else None
             option = _pass_option(holder, mate, opponents, seen_full, team, mode, share, held, margin,
-                                  seen_line, gene, 0.0 if heel else turn, heel, first, third_man=third_man)
+                                  seen_line, gene, 0.0 if heel else turn, heel, first, third_man=third_man,
+                                  header_cap_mps=cap)
             if seen_opponents is not None:  # même passe, adversaires perçus (08d)
                 option = replace(option, seen_value=_pass_option(holder, mate, seen_opponents, seen_full, team, mode,
                                                                  share, held, margin, seen_line, gene,
                                                                  0.0 if heel else turn, heel, first,
-                                                                 third_man=third_man).value)
+                                                                 third_man=third_man, header_cap_mps=cap).value)
             options.append(option)
     if deep_runners and not one_touch:  # passe en profondeur vers un appel dans le dos (lot v2-collectif/L40a)
         lag = through_read_lag_s(holder)  # timing : il lit la course avec ce retard
@@ -817,16 +829,18 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
                  seen_full: list[PlayerState], team: str, mode: str | None, share: float, held: str | None,
                  margin: float, seen_line: float, gene: float, turn: float, backheel: bool,
                  one_touch: bool = False, lofted: bool = False, third_man: bool = False, cross: bool = False,
-                 arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False, read: float = 1.0) -> Action:
+                 arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False, read: float = 1.0,
+                 header_cap_mps: float | None = None) -> Action:
     """Valeur d'une passe vers `mate` (tickets 13, 14, 33), après `turn` secondes de rotation (07e), en talonnade
     ou non, jouée de première ou non (31a), au sol ou en relance longue en l'air (15a). `third_man` : le porteur lit
     le pressing (ticket 15b1) ; la suite vers un coéquipier derrière la première ligne, quand `mate` est devant elle
     ou sur elle, est majorée de `THIRD_MAN_BONUS`. `read` : chance que le receveur lise une passe d'anticipation
-    (lot v2-collectif/L40b, `entente.read_probability`) ; non lue, elle est comptée perdue."""
+    (lot v2-collectif/L40b, `entente.read_probability`) ; non lue, elle est comptée perdue. `header_cap_mps` : remise
+    de la tête (ticket v2-realisme/L55a), plafond du choc : même loi que son exécution."""
     # le ballon arrive (v2-socle/04) ; en l'air, rien ne la coupe en vol et la retombée se dispute (ticket 15a)
     success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * LONG_BALL_WON if lofted \
         else pass_success_probability(holder, mate, opponents, backheel, one_touch, arrival_mps=arrival_mps,
-                                      through=through) * read
+                                      through=through, header_cap_mps=header_cap_mps) * read
     if lofted and not cross and launch_blocked(holder, mate.position, opponents):  # ticket v2-collectif/15e2b, R2
         success *= 1.0 - LAUNCH_BLOCK_PROBABILITY
     # temps disponible : il garde le ballon assez longtemps pour jouer (A9 reclassé au ticket 13)
@@ -834,7 +848,8 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
     ahead = _from_own_goal(team, mate.position.x) > _from_own_goal(team, holder.position.x)
     if ahead and not lofted and not through:  # L42b ; en profondeur, le point visé est déjà dans l'espace (`aimed`)
         now = receiver_space_danger(mate, opponents, pass_travel_s(holder.position.distance_to(mate.position),
-                                                                   arrival_mps=arrival_mps))
+                                                                   MAX_PASS_MPS if header_cap_mps is None
+                                                                   else header_cap_mps, arrival_mps))
     else:
         now = danger(mate.position, team)
     future, follow = now, None
@@ -1126,14 +1141,15 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     v2-realisme/43i) : pas d'amorti, gestes de la tête seulement (`header_options`). `beaten` : ticket 04r ;
     `deep_runners` : lot L40a (`evaluate_options`)."""
     found: dict = {}  # diagnostic du joueur libre (lot v2-realisme/L42a), sans tirage
+    incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     options = evaluate_options(holder, players, goal, keeper, mode, planned, seen_opponents, one_touch, build_up,
-                               pressed, box_runners, beaten, deep_runners, audit=found)
+                               pressed, box_runners, beaten, deep_runners, audit=found,
+                               header_ball=incoming if header else None)  # remise de la tête (L55a)
     evaluated = tuple(options)
 
     def audited(seen_chosen: float) -> tuple:
         return (found.get("seen", frozenset()), found.get("onside", frozenset()), found.get("candidates", frozenset()),
                 evaluated, seen_chosen)
-    incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     if header:
         options = header_options(holder, options, goal, mode, players, incoming, cushion)
     elif not (set_piece or one_touch):  # dégagement au pied, pressé dans sa zone de construction (lot L43b)
