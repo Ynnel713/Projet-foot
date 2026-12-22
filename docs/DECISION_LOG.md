@@ -3096,3 +3096,28 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : écart Sd − Sf comme critère décisif (connu d'avance par le code) ; volumes de touches, corners ou dégagements ; mesure des dégagements en touche (impossibles par construction) ; `possession.deflect` pour un futur correctif ; comptage par décision dans H2 (gardé en sensibilité).
 - **Critère d'arrêt** : une série, graines 0 à 99, PC ; graines 100 à 199 seulement si une issue est ambiguë ou la puissance insuffisante ; aucune seconde version de la sonde après lecture.
 - **Niveau** : 1 (Fred). **Statut** : autorisée (niveau 1).
+
+### DEC-225 — `L65` découpé au lancement : `L65a` arbitre qui voit, gravité de la faute en dette D-62, portée par `L86` (décision du propriétaire)
+- **Date** : 22/12/2026
+- **Ticket** : v2-realisme/L65 (découpage), v2-realisme/L65a
+- **Question** : le `L65` (arbitre qui décide sur ce qu'il voit, ancien `21a` ; gravité de la faute selon l'action, ancien `21b`), estimé 4 h, se lance-t-il tel quel ?
+- **Constat de Claude** : le moteur V2 n'a ni cartons ni expulsions (`L86`, d'après la calibration) ; la gravité (`duel.foul_severity`, parts fixes 12 % et 0,5 %) n'est qu'écrite dans la trace (`FoulEvent.severity`) : la calculer selon l'action ne changerait rien à l'écran avant `L86` ; la faute tactique citée par le `21b` relève du `L68`. Le volet arbitre change le jeu dès maintenant (fautes non sifflées, hors-jeu mal jugés). Estimation du lot au seuil de découpage (4 h).
+- **Décision du propriétaire (22/12/2026)** : « Oui, lance L65a ». `L65a` = arbitre et assistants placés, décision sur ce qu'ils voient (ancien `21a`), base mesurée d'abord, constantes au propriétaire avant le code ; gravité selon l'action (ancien `21b`) : dette D-62, porteur `L86` (cartons), aucun ticket créé (DEC-108).
+- **Statut** : validée par le propriétaire (citation ci-dessus).
+
+### DEC-226 — `L65a` : décision de l'assistant par flash-lag, retrait de `OFFSIDE_TOLERANCE_M` du jugement, fautes et sorties en identité (Fred, niveau 3, proposée)
+- **Date** : 22/12/2026
+- **Ticket** : v2-realisme/L65a
+- **Question** : comment modéliser « l'arbitre décide sur ce qu'il voit » sans rustine, alors que les sources disent que l'angle et la distance expliquent peu les erreurs (Helsen 2006 pour le hors-jeu ; Vater 2024, Hossner 2019 pour les fautes) ?
+- **Recommandation de Fred** : option C+ : fait au centimètre ; décision de l'assistant = position de l'attaquant perçue en avance (vitesse vers le but × latence flash-lag) ; `OFFSIDE_TOLERANCE_M` (origine « inconnu », DEC-113) retirée du jugement ; assistants tracés ; fautes et sorties : décision égale au fait, faute non vue en dette ; arbitre central en dette. Classification systémique. Critère d'arrêt : drapeaux à tort 10 à 26 % des décisions serrées, plus nombreux que les hors-jeu non signalés, batterie dans la bande DEC-155 ; un seul essai.
+- **Alternatives rejetées par Fred** : modèle géométrique complet (effet contredit par les sources, constantes sans repère) ; fautes masquées (aucun chiffre) ; taux plats (rustine).
+- **Décision du propriétaire (22/12/2026)** : « Option (a), proposée » : option C+ retenue, hausse probable des hors-jeu par match acceptée (D-08) ; la latence reste à proposer au propriétaire après la base.
+- **Statut** : validée par le propriétaire (citation ci-dessus), constante de latence en attente.
+
+### DEC-227 — `L65a` après la base : clore en dette (critère d'arrêt mal posé, receveurs immobiles, tolérance couplée au passeur) (Fred, niveau 3, proposée)
+- **Date** : 22/12/2026
+- **Ticket** : v2-realisme/L65a
+- **Base** (moteur `41e177bb`, graines 0 à 99, PC, sonde neutre 100/100, `L65a-base-100.log`) : 45,2 situations serrées (|e| ≤ 1 m) par match ; vitesse médiane du receveur vers le but 0,12 m/s (≥ 3 m/s : 10,9 %) ; 18,9 % [17,7 ; 20,1] des situations serrées entre 0 et 0,3 m au-delà (hors-jeu de fait, non signalés par la tolérance) ; décision changée à L = 0,08 s : 21,0 % [19,7 ; 22,3] (issue positive au contrat, portée surtout par le retrait de la tolérance) ; drapeaux à tort 3,6 à 9,6 % des situations serrées pour L de 0,05 à 0,15 s ; hors-jeu sifflés 4,56 par match.
+- **Recommandation de Fred** : ne pas coder C+. Le critère 10-26 % comparait des taux sur des dénominateurs différents (Helsen : 337 situations en 64 matchs, environ 5 par match ; ici 45) ; par match, le modèle ferait environ 4,4 erreurs contre environ 1,4 (2002) et 0,4 (2006) ; les receveurs servis sur la ligne sont presque immobiles (le flash-lag n'a rien à lire : défaut des appels, phase 4) ; la tolérance de 0,3 m est couplée au plancher de la marge du passeur (`tests/test_v2engine_offside.py:227`) : la retirer touche le passeur et les appels. Bruit gaussien de l'assistant rejeté (aucun écart-type publié). Dettes : décision de l'assistant (flash-lag) et retrait de la tolérance, portées par le lot des appels de la phase 4, rattachées à D-08 ; faute non vue.
+- **Décision du propriétaire (22/12/2026)** : « Oui, clore en dette » : `L65a` clos en mesure seule, aucun fichier de `v2engine/` ; tolérance de 0,3 m inchangée ; dettes D-63 (décision de l'assistant), D-64 (tolérance couplée au passeur), D-65 (faute non vue).
+- **Statut** : validée par le propriétaire (citation ci-dessus).
