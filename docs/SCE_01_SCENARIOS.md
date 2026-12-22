@@ -16,7 +16,7 @@ Réserve du propriétaire du 18/12/2026 : « Acceptable comme livraison partiell
 | S4 | Infériorité numérique | **bloqué** : idem | `L91` | D-30 |
 | S5 | Corner à la 90e | **non défini, non mesuré** ; source de trace notée, non vérifiée | `L60` (phase 5) | D-32 |
 | S6 | Centre en retrait | **non défini, non mesuré** ; idem | `L52` (phase 2) | D-32 |
-| S7 | Gardien qui relance sous pressing | **non défini, non mesuré** ; idem | `L148` (phase 4) | D-32 |
+| S7 | Gardien qui relance sous pressing | **non défini, non mesuré** ; idem | `L102` (après la calibration ; `L148` clos le 22/12/2026) | D-32 |
 | S8 | Contre après une perte au milieu | **non défini, non mesuré** ; idem | `L150` (après la calibration) | D-32 |
 
 Chaque scène S5 à S8 est définie (rayons, distances, fenêtres de temps), sa source vérifiée dans la trace et sa baseline mesurée **au lancement du lot repris**, avant son code moteur, avec `scripts/scenarios.py` étendu.
@@ -52,7 +52,7 @@ Texte d'origine (17/12/2026) : aucun runner d'état initial n'existe au 17/12/20
 | S4 | **Infériorité numérique 20 min** | miroir de S3 | compacité ; hauteur de ligne ; temps de possession subie | bloc resserré, axe protégé | idem S3 |
 | S5 | **Corner à la 90e** | corner pour l'équipe menée, 90e, temps additionnel | placement offensif ; placement défensif ; issue (tir, dégagement, faute) | surface chargée, marquage | `L60`, `L61` (corners travaillés) |
 | S6 | **Centre en retrait** | attaque sur un côté, ballon en retrait à 10 m du but | position du milieu axial et du central du côté faible ; issue | défense du centre en retrait | `L52` |
-| S7 | **Gardien qui relance sous pressing** | gardien ballon en main ou au pied, deux attaquants pressent | type de relance ; issue (perte, dégagement, passe réussie) ; temps de décision | relance sûre, pas de « gardien kamikaze » | `L148` |
+| S7 | **Gardien qui relance sous pressing** | gardien ballon en main ou au pied, deux attaquants pressent | type de relance ; issue (perte, dégagement, passe réussie) ; temps de décision | relance sûre, pas de « gardien kamikaze » | `L102` |
 | S8 | **Contre après une perte au milieu** | perte au rond central, transition adverse | joueurs qui reviennent derrière le ballon ; délai du premier sprint ; issue (tir, faute, dégagement) | repli, faute tactique | `L150` (après la calibration) |
 
 Les scénarios dont la dépendance n'est pas livrée se mesurent quand même : la valeur nulle ou fausse est la baseline, pas un échec.

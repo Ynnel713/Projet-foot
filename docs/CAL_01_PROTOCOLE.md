@@ -76,7 +76,7 @@ Ajoutée le 17/12/2026 sur décision du propriétaire, vérifiée et complétée
 
 | Volume | Levier | Verdict | Ce que dit la fiche |
 |---|---|---|---|
-| Buts par match | `L148` | vérifié | 31 buts encaissés dans les 15 s après une perte du gardien (100 matchs) ; prudence du porteur selon le coût de la perte |
+| Buts par match | `L148` (clos sans correction le 22/12/2026, dette D-71 : ce levier n'a pas agi) | vérifié | 31 buts encaissés dans les 15 s après une perte du gardien (100 matchs) ; prudence du porteur selon le coût de la perte |
 | | `L157` | vérifié | l'option (A) du `L156` donnait + 10,9 % de tirs par équipe ; diagnostic des tirs en plus, puis redécision |
 | | `L39` | vérifié | centre contré par le premier défenseur, centre trop près du gardien : erreur continue du centre |
 | | `L70` | vérifié | la fatigue élargit la dispersion du geste : « la frappe ratée devient plus fréquente » (frappe de loin, centre long) |
@@ -95,7 +95,7 @@ Ajoutée le 17/12/2026 sur décision du propriétaire, vérifiée et complétée
 | Volume | Levier | Verdict | Ce que dit la fiche |
 |---|---|---|---|
 | Tirs par équipe | `L157` | vérifié | tirs en plus de l'option (A) : changements d'avis sans baisse de chance (18,3 %) |
-| | `L148` | vérifié | moins de décisions risquées du porteur sous pression |
+| | `L148` (clos sans correction le 22/12/2026, dette D-70) | vérifié | moins de décisions risquées du porteur sous pression |
 | | `L100c`, `L25` | vérifié | l'attaquant choisit entre tir, feinte, passe ; feinte de frappe |
 | | `L20` | vérifié | cadrage en un contre un : reculer, orienter vers l'extérieur, attendre le soutien |
 | Tirs cadrés | `L32` | vérifié | puissance selon Long Shots ; effets sur la difficulté et la part de tirs non cadrés (35b) |
