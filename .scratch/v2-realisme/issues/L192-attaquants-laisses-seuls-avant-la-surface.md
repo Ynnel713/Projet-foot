@@ -1,8 +1,10 @@
 # L192: Attaquants laissés seuls avant la surface, et marqueurs en retard (diagnostic)
 
-**Status:** à faire (22/12/2026) ; phase 2 (défense), en tête de la phase après `L191` et `L148`, avant `L93b`, `L55c` et `L57` ; dérogation du propriétaire du 22/12/2026 (règle 3 du `L136`, DEC-233 : « Votre ordre, avec dérogation »), valable pour ce seul ticket. Diagnostic d'abord, aucun code moteur.
+**Status:** à faire (22/12/2026) ; phase 2 (défense), en tête de la phase après `L191` (livré le 22/12/2026) et `L148`, avant `L93b`, `L55c` et `L57` ; dérogation du propriétaire du 22/12/2026 (règle 3 du `L136`, DEC-233 : « Votre ordre, avec dérogation »), valable pour ce seul ticket. Diagnostic d'abord, aucun code moteur.
 
 **Origine :** même constat du propriétaire que le `L191` (« attaquants laissés totalement seuls par moment »). Réunit les tickets écrits sous les numéros `10l` et `10m` dans une ancienne copie du projet ; originaux : `.scratch/v2-realisme/apports-22-12-2026/originaux/`.
+
+**Dette portée : D-68** (22/12/2026, DEC-236, décision du propriétaire à la clôture du `L191` : « Clore, dette au L192 ») : défenseurs en replacement devant le ballon près de leur but (C2' 1,04 par instant, cible ≤ 0,5) ; première hypothèse H1 : le retard de Teamwork sur la ligne (`bloc._line_for`, `line_lag_s`) à la montée seulement, comme la directive « piège collectif » du 28/10/2026 (aujourd'hui aussi au recul) ; critère d'arrêt de Fred dans `docs/DETTES.md` (D-68). Sondes réutilisables : `scripts/sonde_suivi_ligne.py`, `scripts/sonde_ligne_ballon.py`.
 
 **Cause supposée :** le marquage ne commence qu'à `defense.DANGER_M` = 25 m du but. Au-delà, un attaquant n'est à personne en particulier. En deçà, un marqueur désigné loin de son attaquant met du temps à le rejoindre.
 

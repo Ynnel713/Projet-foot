@@ -46,6 +46,9 @@ de 5 m de son but :
   ticket 23, la ligne devait rester 2 m DERRIÈRE cet attaquant : sans hors-jeu c'était le seul garde-fou, et il
   interdisait le piège par construction. Le hors-jeu le remplace : la ligne peut monter au-dessus de l'attaquant,
   au risque d'être prise dans le dos (mesuré, ticket 23) ;
+- jamais plus loin de son but que le ballon (ticket v2-realisme/L191, DEC-234, écart nul, aucune constante) : un
+  attaquant derrière le ballon est toujours en jeu (loi 11), une ligne tenue devant le ballon ne piège personne et
+  ouvre l'espace dans son dos ; la borne n'agit que lorsque le ballon est plus près du but que la ligne calculée ;
 - la ligne monte en bloc, mais chaque défenseur la suit avec un retard d'autant plus grand que son Teamwork est
   faible (`line_lag_s`, dérivé de l'écart toléré : 99 -> 0 s, 55 -> 0,88 s, 11 -> 1,5 s). Le Positioning n'est pas relu ici : il agit déjà
   par l'erreur de placement du ticket 04, qui décale le défenseur de la ligne de la même façon. C'est la faille
@@ -638,7 +641,9 @@ class Bloc:
             # ticket 23 : la ligne peut se tenir jusqu'à TRAP_DEPTH_M au-dessus de l'attaquant le plus avancé ;
             # si elle est plus lente que lui, le gain de vitesse la fait redescendre (critère Pace du ticket 05).
             # Vitesses atteignables à cet instant (ticket v2-realisme/L08a) : une dernière ligne fatiguée recule.
-            height = min(height, _progress(team, deepest_x) + TRAP_DEPTH_M - gain)
+            # ticket v2-realisme/L191 (DEC-234) : la ligne ne se tient jamais plus loin de son but que le ballon (loi 11 :
+            # un attaquant derrière le ballon est toujours en jeu, une ligne au-dessus du ballon ne piège personne).
+            height = min(height, _progress(team, deepest_x) + TRAP_DEPTH_M - gain, _progress(team, ball.position.x))
             self.lines[team] = max(height, _DEPTH_MARGIN_M)
             _remember(self.line_history.setdefault(team, []), now_s, self.lines[team])
             # couverture de la profondeur (ticket v2-realisme/10c) : porteur adverse non pressé, espace dans le dos,
