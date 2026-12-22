@@ -1,0 +1,50 @@
+decisions 7047, passes 1970, passes reculant de 10 m et plus 22.4%
+haut (70 m+): decisions 1408, possessions 383, passes 220, retrait>=10 m 107 (49% des passes, 28% des possessions), dont >=15 m de long 88
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 88% ; >50 % perdu 86% ; meilleure option etait {'dribble': 95, 'shot': 5, 'pass': 7}
+   vers MDC/DC/GK 4% ; options 8.3 ; Decisions med 66 (toutes 72) ; gene moy 0.71 (toutes 0.67) ; erreur moy 0.42
+haut et bonne situation (valeur >= 0.024): decisions 704, possessions 227, passes 92, retrait>=10 m 41 (45% des passes, 18% des possessions), dont >=15 m de long 36
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 83% ; >50 % perdu 88% ; meilleure option etait {'dribble': 31, 'shot': 5, 'pass': 5}
+   vers MDC/DC/GK 5% ; options 8.7 ; Decisions med 66 (toutes 74) ; gene moy 0.66 (toutes 0.61) ; erreur moy 0.41
+surface/abords (85 m+): decisions 362, possessions 89, passes 31, retrait>=10 m 19 (61% des passes, 21% des possessions), dont >=15 m de long 17
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 83% ; >50 % perdu 84% ; meilleure option etait {'dribble': 18, 'shot': 1}
+   vers MDC/DC/GK 5% ; options 7.6 ; Decisions med 70 (toutes 76) ; gene moy 0.74 (toutes 0.65) ; erreur moy 0.41
+  bonne situation, Decisions 0-60: decisions 59, possessions 27, passes 15, retrait>=10 m 5 (33% des passes, 19% des possessions), dont >=15 m de long 5
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 92% ; >50 % perdu 100% ; meilleure option etait {'dribble': 5}
+   vers MDC/DC/GK 0% ; options 7.4 ; Decisions med 55 (toutes 55) ; gene moy 0.66 (toutes 0.63) ; erreur moy 0.51
+  bonne situation, Decisions 60-75: decisions 308, possessions 118, passes 56, retrait>=10 m 24 (43% des passes, 20% des possessions), dont >=15 m de long 21
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 86% ; >50 % perdu 96% ; meilleure option etait {'dribble': 15, 'shot': 5, 'pass': 4}
+   vers MDC/DC/GK 8% ; options 9.3 ; Decisions med 64 (toutes 66) ; gene moy 0.66 (toutes 0.60) ; erreur moy 0.43
+  bonne situation, Decisions 75-100: decisions 337, possessions 82, passes 21, retrait>=10 m 12 (57% des passes, 15% des possessions), dont >=15 m de long 10
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 79% ; >50 % perdu 67% ; meilleure option etait {'dribble': 11, 'pass': 1}
+   vers MDC/DC/GK 0% ; options 7.9 ; Decisions med 77 (toutes 77) ; gene moy 0.66 (toutes 0.61) ; erreur moy 0.33
+  bonne situation, gene 0-0.4: decisions 139, possessions 53, passes 19, retrait>=10 m 6 (32% des passes, 11% des possessions), dont >=15 m de long 4
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 89% ; >50 % perdu 67% ; meilleure option etait {'dribble': 6}
+   vers MDC/DC/GK 0% ; options 8.5 ; Decisions med 67 (toutes 74) ; gene moy 0.22 (toutes 0.19) ; erreur moy 0.33
+  bonne situation, gene 0.4-0.7: decisions 273, possessions 134, passes 33, retrait>=10 m 11 (33% des passes, 8% des possessions), dont >=15 m de long 10
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 84% ; >50 % perdu 91% ; meilleure option etait {'dribble': 8, 'shot': 1, 'pass': 2}
+   vers MDC/DC/GK 9% ; options 8.7 ; Decisions med 63 (toutes 74) ; gene moy 0.59 (toutes 0.59) ; erreur moy 0.39
+  bonne situation, gene 0.7-1.01: decisions 292, possessions 116, passes 40, retrait>=10 m 24 (60% des passes, 21% des possessions), dont >=15 m de long 22
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 79% ; >50 % perdu 92% ; meilleure option etait {'dribble': 17, 'shot': 4, 'pass': 3}
+   vers MDC/DC/GK 4% ; options 8.7 ; Decisions med 66 (toutes 74) ; gene moy 0.80 (toutes 0.81) ; erreur moy 0.44
+bonne situation
+   actuel retraits mauvais 12.5% des possessions, 43% des passes ; bon choix 81%
+   sans retraits mauvais 0.0% des possessions, 0% des passes ; bon choix 100%
+   garde retraits mauvais 7.7% des possessions, 34% des passes ; bon choix 87%
+   propre retraits mauvais 3.4% des possessions, 18% des passes ; bon choix 90%
+   reduite retraits mauvais 1.5% des possessions, 9% des passes ; bon choix 95%
+tout le terrain
+   actuel retraits mauvais 8.1% des possessions, 13% des passes ; bon choix 81%
+   sans retraits mauvais 0.0% des possessions, 0% des passes ; bon choix 100%
+   garde retraits mauvais 4.5% des possessions, 8% des passes ; bon choix 86%
+   propre retraits mauvais 3.1% des possessions, 5% des passes ; bon choix 88%
+   reduite retraits mauvais 1.0% des possessions, 2% des passes ; bon choix 93%
+--- hors conduite
+haut 70+ n=107 ; retrait meilleure passe/tir 39%, a moins de 10 % 41%, valeur perdue mediane 27%, >30 % perdu 49%
+   cibles [('MC', 25), ('MOC', 22), ('BU', 20), ('AG', 16), ('AD', 14), ('MDC', 4), ('RB', 3), ('LB', 3)] auteurs [('BU', 60), ('AG', 15), ('MOC', 13), ('AD', 12), ('MC', 3), ('MDC', 1)]
+   recul median 17.7 m, longueur mediane 22.5 m ; une option passe/tir valant 2x mieux existait 36%
+   retraits disponibles par decision 1.9 sur 7.8 options ; decisions par possession 3.7 ; plan tenu 0 mode Counter({'None': 107})
+bonne situation n=41 ; retrait meilleure passe/tir 34%, a moins de 10 % 37%, valeur perdue mediane 36%, >30 % perdu 56%
+   cibles [('BU', 14), ('MC', 10), ('AG', 5), ('AD', 5), ('MOC', 4), ('MDC', 2), ('LB', 1)] auteurs [('BU', 16), ('AG', 11), ('MOC', 9), ('MC', 2), ('AD', 2), ('DC', 1)]
+   recul median 19.9 m, longueur mediane 23.6 m ; une option passe/tir valant 2x mieux existait 39%
+   retraits disponibles par decision 1.9 sur 7.9 options ; decisions par possession 3.1 ; plan tenu 0 mode Counter({'None': 41})
+sans conduite possible, retrait perdant >30 %, par decision, bonne situation: {'actuel': '8.6%', 'propre': '3.1%', 'reduite': '1.3%'}

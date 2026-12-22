@@ -1,0 +1,39 @@
+postes ['AD', 'AG', 'BU', 'DC', 'GK', 'LB', 'MC', 'MDC', 'MOC', 'RB']
+son tiers GK       poss=  35 duree moy 4.6s med 3.4 >6s 20% | passe a la 1re decision 57% | conduites/poss 3.2 | avance med 8.8 m, >15m 11% | gene 1re dec 0.72 | perdu en conduisant 14% sur passe 9%
+son tiers DC       poss= 173 duree moy 3.2s med 2.2 >6s 9% | passe a la 1re decision 54% | conduites/poss 2.5 | avance med 5.5 m, >15m 5% | gene 1re dec 0.72 | perdu en conduisant 8% sur passe 12%
+son tiers lateral  poss= 145 duree moy 2.9s med 2.2 >6s 8% | passe a la 1re decision 39% | conduites/poss 2.1 | avance med 5.7 m, >15m 3% | gene 1re dec 0.71 | perdu en conduisant 12% sur passe 14%
+son tiers autre    poss= 364 duree moy 2.8s med 2.1 >6s 6% | passe a la 1re decision 66% | conduites/poss 2.0 | avance med 4.2 m, >15m 3% | gene 1re dec 0.73 | perdu en conduisant 5% sur passe 15%
+tout      GK       poss=  35 duree moy 4.6s med 3.4 >6s 20% | passe a la 1re decision 57% | conduites/poss 3.2 | avance med 8.8 m, >15m 11% | gene 1re dec 0.72 | perdu en conduisant 14% sur passe 9%
+tout      DC       poss= 244 duree moy 2.9s med 2.2 >6s 7% | passe a la 1re decision 57% | conduites/poss 2.0 | avance med 5.2 m, >15m 3% | gene 1re dec 0.70 | perdu en conduisant 8% sur passe 14%
+tout      lateral  poss= 257 duree moy 2.7s med 2.2 >6s 5% | passe a la 1re decision 44% | conduites/poss 1.7 | avance med 5.4 m, >15m 3% | gene 1re dec 0.70 | perdu en conduisant 7% sur passe 14%
+tout      autre    poss=1796 duree moy 2.7s med 2.1 >6s 6% | passe a la 1re decision 50% | conduites/poss 2.2 | avance med 4.1 m, >15m 4% | gene 1re dec 0.70 | perdu en conduisant 7% sur passe 22%
+perte dans son tiers (lieu x1<35): cout compte par le moteur / xG adverse reel 15 s
+  conduite/tacle  couverture 2-3: n=  8 cout 0.045 reel 0.147 tir 62%
+  conduite/tacle  couverture 4-10: n= 35 cout 0.035 reel 0.076 tir 57%
+  conduite/tacle  couverture 0-10: n= 43 cout 0.037 reel 0.089 tir 58%
+  passe           couverture 0-1: n=  3 cout 0.092 reel 0.086 tir 100%
+  passe           couverture 2-3: n=  6 cout 0.050 reel 0.060 tir 50%
+  passe           couverture 4-10: n= 53 cout 0.030 reel 0.045 tir 34%
+  passe           couverture 0-10: n= 62 cout 0.035 reel 0.049 tir 39%
+  temoin non perdu: xG adverse 15 s 0.012
+part des decisions ou conduire est le meilleur choix REEL, son tiers
+  GK       n= 122 choisi 80% | base 83% | perte x3 83% x6 83% x10 83% | horizon 3s 56% 4,5s 23% | x3+3s 52% x3+4,5s 22% | garde conduite 0.89 passe la plus sure 0.74 ; gene>=.7 65%
+  DC       n= 417 choisi 70% | base 73% | perte x3 73% x6 73% x10 73% | horizon 3s 54% 4,5s 26% | x3+3s 52% x3+4,5s 27% | garde conduite 0.88 passe la plus sure 0.75 ; gene>=.7 59%
+  lateral  n= 285 choisi 70% | base 72% | perte x3 73% x6 73% x10 74% | horizon 3s 61% 4,5s 38% | x3+3s 62% x3+4,5s 42% | garde conduite 0.89 passe la plus sure 0.73 ; gene>=.7 53%
+  autre    n= 657 choisi 63% | base 63% | perte x3 62% x6 63% x10 63% | horizon 3s 51% 4,5s 39% | x3+3s 51% x3+4,5s 39% | garde conduite 0.88 passe la plus sure 0.75 ; gene>=.7 62%
+conduire = meilleur choix si la conduite vaut 'garder, puis jouer la meilleure passe actuelle, plus le terrain gagne'
+  son tiers    GK       n= 122 actuel 83% -> 6% (perte x2,5 : 3%) | libre n=21 100% -> 33% | presse n=79 77% -> 0%
+  son tiers    DC       n= 417 actuel 73% -> 2% (perte x2,5 : 0%) | libre n=46 87% -> 20% | presse n=246 73% -> 0%
+  son tiers    lateral  n= 285 actuel 72% -> 8% (perte x2,5 : 3%) | libre n=48 75% -> 48% | presse n=152 73% -> 0%
+  son tiers    autre    n= 657 actuel 63% -> 4% (perte x2,5 : 2%) | libre n=81 84% -> 33% | presse n=407 59% -> 0%
+  milieu 35-70 DC       n= 300 actuel 77% -> 3% (perte x2,5 : 2%) | libre n=26 73% -> 35% | presse n=189 81% -> 0%
+  milieu 35-70 lateral  n= 372 actuel 70% -> 3% (perte x2,5 : 2%) | libre n=25 60% -> 52% | presse n=234 74% -> 0%
+  milieu 35-70 autre    n=3468 actuel 81% -> 4% (perte x2,5 : 2%) | libre n=258 87% -> 47% | presse n=2071 81% -> 0%
+  haut 70+     autre    n=1388 actuel 88% -> 26% (perte x2,5 : 17%) | libre n=156 85% -> 85% | presse n=735 90% -> 6%
+clubs/joueurs distincts DC: 32
+dosage : part a de la suite (0 = moteur actuel, 1 = suite entiere), conduire = meilleur choix
+  DC tiers                   n= 417 a=0: 73% a=0.25: 68% a=0.5: 58% a=0.75: 23% a=1: 2%
+  DC tiers libre (gene<.4)   n=  46 a=0: 87% a=0.25: 83% a=0.5: 76% a=0.75: 61% a=1: 20%
+  DC tiers presse (>=.7)     n= 246 a=0: 73% a=0.25: 66% a=0.5: 53% a=0.75: 14% a=1: 0%
+  GK tiers                   n= 122 a=0: 83% a=0.25: 82% a=0.5: 61% a=0.75: 18% a=1: 6%
+  autre haut 70+             n=1388 a=0: 88% a=0.25: 87% a=0.5: 86% a=0.75: 83% a=1: 26%

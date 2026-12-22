@@ -1,0 +1,13 @@
+Anticipation           n=4 tirs  14 /  10 | xG 1.20 / 0.62 | possession 48% | xG haut > bas 2/4
+Composure              n=4 tirs  18 /   9 | xG 1.09 / 0.96 | possession 51% | xG haut > bas 3/4
+Decisions              n=4 tirs  41 /   3 | xG 4.96 / 0.04 | possession 52% | xG haut > bas 4/4
+Dribbling              n=4 tirs  10 /  15 | xG 0.69 / 1.02 | possession 61% | xG haut > bas 1/4
+Finishing,Long_Shots   n=4 tirs  12 /  10 | xG 0.94 / 1.05 | possession 46% | xG haut > bas 2/4
+First_Touch            n=4 tirs  16 /  13 | xG 0.95 / 0.90 | possession 60% | xG haut > bas 2/4
+Marking                n=4 tirs  12 /  13 | xG 1.19 / 1.24 | possession 54% | xG haut > bas 2/4
+Off_the_Ball           n=4 tirs  10 /   7 | xG 1.45 / 0.36 | possession 45% | xG haut > bas 4/4
+Passing                n=4 tirs   3 /  30 | xG 0.26 / 3.35 | possession 38% | xG haut > bas 0/4
+Positioning            n=4 tirs  13 /  16 | xG 1.27 / 2.36 | possession 52% | xG haut > bas 2/4
+Tackling               n=4 tirs   7 /  12 | xG 1.98 / 1.19 | possession 51% | xG haut > bas 2/4
+Teamwork               n=4 tirs   6 /  15 | xG 0.16 / 1.05 | possession 52% | xG haut > bas 0/4
+Vision                 n=4 tirs   8 /  16 | xG 0.60 / 1.41 | possession 50% | xG haut > bas 2/4

@@ -1,0 +1,732 @@
+== base deux equipes : 7270 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   388            1161            2718            3003
+presseur (m)                                                               1.3             1.4             1.4             1.4
+% porteur a 5 m+ libre                                                     7.0             2.2             5.3            13.8
+attaquants a 40 m du but                                                   0.8             1.0             0.6             0.2
+% attaquants libres 5 m+                                                  57.8            53.8            66.0            76.0
+% instants 1+ attaquant libre 8 m+                                        16.8            21.8            17.5             5.2
+% attaquants sans defenseur cote but a 5 m                                62.6            62.6            75.5            84.1
+% instants attaquant derriere toute la defense                             0.0             5.4             9.1             5.2
+plus grand ecart lateral entre 2 defenseurs (m)                           18.9            15.4            15.0            14.5
+ligne cassee : profondeur (m)                                              9.6             8.8             9.7             6.9
+% ligne cassee 10 m+                                                      47.2            44.0            48.5            40.8
+  meme ligne, places prevues : profondeur                                  0.1             0.1             0.1             0.2
+  meme ligne, places prevues : ecart lateral                              13.6            13.6            13.6            13.6
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                55.9            16.5             2.1             0.6
+ballon : defenseurs derriere                                               1.9             4.1             6.7             8.6
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 48, 'couverture': 18, 'presseur': 17, 'repli': 6, 'tenir sa place': 5, 'marquage': 4}
+('1 ballon <25 m', 'lat') {'replacement': 50, 'presseur': 17, 'repli': 14, 'couverture': 9, 'tenir sa place': 5, 'marquage': 3}
+('2 25-40 m', 'DC') {'replacement': 56, 'couverture': 15, 'presseur': 13, 'tenir sa place': 7, 'marquage': 5, 'repli': 3}
+('2 25-40 m', 'lat') {'replacement': 60, 'presseur': 10, 'repli': 8, 'tenir sa place': 7, 'couverture': 6, 'compensation': 6}
+('3 40-60 m', 'DC') {'replacement': 72, 'tenir sa place': 8, 'couverture': 7, 'marquage': 6, 'presseur': 5, 'compensation': 1}
+('3 40-60 m', 'lat') {'replacement': 71, 'tenir sa place': 8, 'compensation': 6, 'marquage': 5, 'presseur': 5, 'couverture': 3}
+('4 >60 m', 'DC') {'replacement': 86, 'tenir sa place': 8, 'marquage': 4, 'presseur': 1, 'compensation': 1, 'ballon libre': 0}
+('4 >60 m', 'lat') {'replacement': 80, 'tenir sa place': 8, 'marquage': 7, 'compensation': 3, 'presseur': 2, 'ballon libre': 0}
+   ('1 ballon <25 m', 'couverture') 9.7 m ; 10 m+ : 47 % n 228
+   ('1 ballon <25 m', 'presseur') 7.4 m ; 10 m+ : 32 % n 278
+   ('1 ballon <25 m', 'replacement') 4.3 m ; 10 m+ : 15 % n 795
+   ('1 ballon <25 m', 'repli') 3.8 m ; 10 m+ : 17 % n 154
+   ('2 25-40 m', 'compensation') 10.1 m ; 10 m+ : 51 % n 169
+   ('2 25-40 m', 'couverture') 7.4 m ; 10 m+ : 27 % n 547
+   ('2 25-40 m', 'marquage') 7.7 m ; 10 m+ : 32 % n 192
+   ('2 25-40 m', 'presseur') 7.9 m ; 10 m+ : 37 % n 569
+   ('2 25-40 m', 'replacement') 4.2 m ; 10 m+ : 20 % n 2875
+   ('2 25-40 m', 'repli') 3.7 m ; 10 m+ : 6 % n 247
+   ('2 25-40 m', 'tenir sa place') 10.1 m ; 10 m+ : 51 % n 339
+   ('3 40-60 m', 'compensation') 8.2 m ; 10 m+ : 36 % n 396
+   ('3 40-60 m', 'couverture') 7.6 m ; 10 m+ : 27 % n 642
+   ('3 40-60 m', 'marquage') 8.0 m ; 10 m+ : 38 % n 652
+   ('3 40-60 m', 'presseur') 11.9 m ; 10 m+ : 63 % n 562
+   ('3 40-60 m', 'replacement') 4.6 m ; 10 m+ : 22 % n 8250
+   ('3 40-60 m', 'tenir sa place') 14.0 m ; 10 m+ : 70 % n 895
+   ('4 >60 m', 'compensation') 9.1 m ; 10 m+ : 43 % n 216
+   ('4 >60 m', 'marquage') 8.2 m ; 10 m+ : 38 % n 697
+   ('4 >60 m', 'presseur') 19.9 m ; 10 m+ : 87 % n 183
+   ('4 >60 m', 'replacement') 4.2 m ; 10 m+ : 18 % n 10561
+   ('4 >60 m', 'tenir sa place') 13.9 m ; 10 m+ : 68 % n 1002
+sans role, 1 ballon <25 m n 1826 | attaquant libre a 12 m : 4 % | dont immobile (<1,5 m/s) : 42 %
+sans role, 2 25-40 m n 4131 | attaquant libre a 12 m : 11 % | dont immobile (<1,5 m/s) : 29 %
+sans role, 3 40-60 m n 9377 | attaquant libre a 12 m : 11 % | dont immobile (<1,5 m/s) : 32 %
+sans role, 4 >60 m n 5425 | attaquant libre a 12 m : 8 % | dont immobile (<1,5 m/s) : 24 %
+-- tirs 64 xG 5.6 | defenseur le plus proche, mediane 1.5 m | tireur a 4 m+ libre 8 % | 0 defenseur devant le but 9 % | <=1 62 %
+== base 
+1 <25 n 388
+    ligne prevue devant le ballon 89 %
+    ligne prevue au-dessus de l'attaquant le plus avance 94 %
+    marge ligne-attaquant moyenne 2.8 mediane 3.2
+    situation transition défensive 35 %
+    vitesse porteur m/s moyenne 3.2 mediane 3.1
+    depasses par le ballon (joueurs) moyenne 8.0 mediane 9.0
+    vitesse des depasses m/s moyenne 2.2 mediane 2.1
+    situation défense placée 63 %
+    situation possession installée 1 %
+    qui casse la ligne : {'couverture (trop bas)': 26, 'replacement (trop haut)': 25, 'repli (trop haut)': 17, 'presseur (trop haut)': 8, 'presseur (trop bas)': 7, 'replacement (trop bas)': 3}
+2 25-40 n 1161
+    ligne prevue devant le ballon 6 %
+    ligne prevue au-dessus de l'attaquant le plus avance 21 %
+    marge ligne-attaquant moyenne -1.9 mediane -2.0
+    situation transition défensive 44 %
+    vitesse porteur m/s moyenne 2.8 mediane 2.9
+    depasses par le ballon (joueurs) moyenne 5.9 mediane 6
+    vitesse des depasses m/s moyenne 2.4 mediane 2.5
+    situation possession installée 1 %
+    situation défense placée 55 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 33, 'presseur (trop haut)': 17, 'repli (trop haut)': 12, 'replacement (trop bas)': 10, 'tenir sa place (trop haut)': 8, 'marquage (trop haut)': 5}
+3 40-60 n 2718
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 32 %
+    marge ligne-attaquant moyenne -3.4 mediane -2.9
+    situation défense placée 49 %
+    vitesse porteur m/s moyenne 2.6 mediane 2.7
+    depasses par le ballon (joueurs) moyenne 3.3 mediane 3.0
+    vitesse des depasses m/s moyenne 2.6 mediane 2.8
+    situation possession installée 1 %
+    situation transition défensive 50 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 29, 'presseur (trop haut)': 18, 'marquage (trop haut)': 12, 'replacement (trop bas)': 11, 'tenir sa place (trop haut)': 9, 'couverture (trop haut)': 6}
+4 >60 n 3003
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 46 %
+    marge ligne-attaquant moyenne -1.4 mediane 0.1
+    situation transition défensive 43 %
+    vitesse porteur m/s moyenne 2.5 mediane 2.7
+    depasses par le ballon (joueurs) moyenne 1.4 mediane 1
+    vitesse des depasses m/s moyenne 3.0 mediane 3.2
+    situation défense placée 55 %
+    situation possession installée 0 %
+    situation transition offensive 0 %
+    situation dernier tiers 1 %
+    qui casse la ligne : {'replacement (trop haut)': 40, 'marquage (trop haut)': 23, 'presseur (trop haut)': 14, 'tenir sa place (trop haut)': 11, 'compensation (trop haut)': 6, 'replacement (trop bas)': 5}
+== base home : 3396 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   130             550            1281            1435
+presseur (m)                                                               1.2             1.4             1.3             1.4
+% porteur a 5 m+ libre                                                     4.6             1.5             4.8            12.8
+attaquants a 40 m du but                                                   1.4             1.3             0.8             0.2
+% attaquants libres 5 m+                                                  59.7            58.5            72.5            77.4
+% instants 1+ attaquant libre 8 m+                                        29.2            31.3            26.3             7.6
+% attaquants sans defenseur cote but a 5 m                                61.4            65.8            79.7            83.7
+% instants attaquant derriere toute la defense                             0.0             7.3            12.3             6.6
+plus grand ecart lateral entre 2 defenseurs (m)                           18.1            15.8            14.9            14.2
+ligne cassee : profondeur (m)                                             10.9            10.3            10.8             7.5
+% ligne cassee 10 m+                                                      55.4            52.4            54.5            41.9
+  meme ligne, places prevues : profondeur                                  0.2             9.1             0.5             0.3
+  meme ligne, places prevues : ecart lateral                              13.3            14.5            13.3            13.3
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                39.2            18.5             2.3             0.9
+ballon : defenseurs derriere                                               2.3             4.3             7.1             8.8
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 39, 'couverture': 20, 'presseur': 15, 'repli': 14, 'tenir sa place': 7, 'marquage': 3}
+('1 ballon <25 m', 'lat') {'replacement': 35, 'repli': 25, 'presseur': 15, 'couverture': 10, 'tenir sa place': 7, 'marquage': 3}
+('2 25-40 m', 'DC') {'replacement': 60, 'couverture': 12, 'presseur': 10, 'tenir sa place': 7, 'marquage': 5, 'repli': 4}
+('2 25-40 m', 'lat') {'replacement': 53, 'compensation': 10, 'presseur': 10, 'repli': 10, 'tenir sa place': 7, 'couverture': 5}
+('3 40-60 m', 'DC') {'replacement': 72, 'tenir sa place': 9, 'couverture': 7, 'marquage': 6, 'presseur': 5, 'compensation': 1}
+('3 40-60 m', 'lat') {'replacement': 70, 'tenir sa place': 9, 'compensation': 8, 'presseur': 5, 'marquage': 5, 'couverture': 2}
+('4 >60 m', 'DC') {'replacement': 85, 'tenir sa place': 8, 'marquage': 5, 'presseur': 1, 'compensation': 1, 'porteur': 0}
+('4 >60 m', 'lat') {'replacement': 82, 'tenir sa place': 7, 'marquage': 5, 'compensation': 4, 'presseur': 2, 'ballon libre': 0}
+   ('1 ballon <25 m', 'couverture') 9.6 m ; 10 m+ : 49 % n 84
+   ('1 ballon <25 m', 'presseur') 8.6 m ; 10 m+ : 32 % n 85
+   ('1 ballon <25 m', 'replacement') 5.3 m ; 10 m+ : 26 % n 205
+   ('1 ballon <25 m', 'repli') 4.3 m ; 10 m+ : 19 % n 105
+   ('2 25-40 m', 'compensation') 10.4 m ; 10 m+ : 54 % n 145
+   ('2 25-40 m', 'couverture') 6.7 m ; 10 m+ : 30 % n 223
+   ('2 25-40 m', 'marquage') 7.9 m ; 10 m+ : 26 % n 94
+   ('2 25-40 m', 'presseur') 9.8 m ; 10 m+ : 48 % n 245
+   ('2 25-40 m', 'replacement') 4.7 m ; 10 m+ : 23 % n 1415
+   ('2 25-40 m', 'repli') 3.6 m ; 10 m+ : 6 % n 162
+   ('2 25-40 m', 'tenir sa place') 11.2 m ; 10 m+ : 59 % n 167
+   ('3 40-60 m', 'compensation') 9.0 m ; 10 m+ : 42 % n 216
+   ('3 40-60 m', 'couverture') 7.5 m ; 10 m+ : 27 % n 259
+   ('3 40-60 m', 'marquage') 7.8 m ; 10 m+ : 37 % n 318
+   ('3 40-60 m', 'presseur') 11.7 m ; 10 m+ : 60 % n 265
+   ('3 40-60 m', 'replacement') 5.1 m ; 10 m+ : 25 % n 3989
+   ('3 40-60 m', 'tenir sa place') 14.1 m ; 10 m+ : 70 % n 496
+   ('4 >60 m', 'compensation') 9.9 m ; 10 m+ : 49 % n 136
+   ('4 >60 m', 'marquage') 8.5 m ; 10 m+ : 42 % n 312
+   ('4 >60 m', 'presseur') 22.3 m ; 10 m+ : 87 % n 95
+   ('4 >60 m', 'replacement') 4.4 m ; 10 m+ : 20 % n 5118
+   ('4 >60 m', 'tenir sa place') 13.9 m ; 10 m+ : 68 % n 448
+sans role, 1 ballon <25 m n 443 | attaquant libre a 12 m : 9 % | dont immobile (<1,5 m/s) : 48 %
+sans role, 2 25-40 m n 2115 | attaquant libre a 12 m : 13 % | dont immobile (<1,5 m/s) : 29 %
+sans role, 3 40-60 m n 4679 | attaquant libre a 12 m : 14 % | dont immobile (<1,5 m/s) : 31 %
+sans role, 4 >60 m n 2620 | attaquant libre a 12 m : 9 % | dont immobile (<1,5 m/s) : 20 %
+-- tirs 33 xG 3.5 | defenseur le plus proche, mediane 1.5 m | tireur a 4 m+ libre 6 % | 0 defenseur devant le but 9 % | <=1 55 %
+== base home
+1 <25 n 130
+    ligne prevue devant le ballon 91 %
+    ligne prevue au-dessus de l'attaquant le plus avance 93 %
+    marge ligne-attaquant moyenne 2.7 mediane 3.2
+    situation possession installée 3 %
+    vitesse porteur m/s moyenne 2.9 mediane 3.0
+    depasses par le ballon (joueurs) moyenne 7.7 mediane 8.0
+    vitesse des depasses m/s moyenne 2.3 mediane 2.2
+    situation transition défensive 56 %
+    situation défense placée 41 %
+    qui casse la ligne : {'repli (trop haut)': 33, 'couverture (trop bas)': 25, 'replacement (trop haut)': 18, 'appel (trop haut)': 7, 'presseur (trop haut)': 7, 'replacement (trop bas)': 4}
+2 25-40 n 550
+    ligne prevue devant le ballon 7 %
+    ligne prevue au-dessus de l'attaquant le plus avance 25 %
+    marge ligne-attaquant moyenne -1.6 mediane -1.7
+    situation défense placée 51 %
+    vitesse porteur m/s moyenne 2.7 mediane 2.9
+    depasses par le ballon (joueurs) moyenne 5.7 mediane 6.0
+    vitesse des depasses m/s moyenne 2.5 mediane 2.7
+    situation transition défensive 48 %
+    situation possession installée 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 34, 'repli (trop haut)': 16, 'presseur (trop haut)': 14, 'replacement (trop bas)': 10, 'tenir sa place (trop haut)': 7, 'marquage (trop haut)': 5}
+3 40-60 n 1281
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 39 %
+    marge ligne-attaquant moyenne -2.1 mediane -1.4
+    situation défense placée 43 %
+    vitesse porteur m/s moyenne 2.5 mediane 2.7
+    depasses par le ballon (joueurs) moyenne 2.9 mediane 3
+    vitesse des depasses m/s moyenne 2.8 mediane 3.0
+    situation transition défensive 55 %
+    situation possession installée 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 30, 'presseur (trop haut)': 16, 'replacement (trop bas)': 15, 'marquage (trop haut)': 11, 'tenir sa place (trop haut)': 10, 'compensation (trop haut)': 6}
+4 >60 n 1435
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 53 %
+    marge ligne-attaquant moyenne -0.3 mediane 1.1
+    situation transition défensive 45 %
+    vitesse porteur m/s moyenne 2.5 mediane 2.6
+    depasses par le ballon (joueurs) moyenne 1.2 mediane 1
+    vitesse des depasses m/s moyenne 3.1 mediane 3.3
+    situation défense placée 53 %
+    situation possession installée 0 %
+    situation transition offensive 0 %
+    situation dernier tiers 1 %
+    qui casse la ligne : {'replacement (trop haut)': 44, 'marquage (trop haut)': 20, 'presseur (trop haut)': 14, 'tenir sa place (trop haut)': 10, 'compensation (trop haut)': 5, 'replacement (trop bas)': 5}
+== elite home : 3742 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   253             844            1433            1212
+presseur (m)                                                               1.5             1.4             1.4             1.5
+% porteur a 5 m+ libre                                                     4.0             1.3             4.2            13.0
+attaquants a 40 m du but                                                   1.6             1.4             0.6             0.2
+% attaquants libres 5 m+                                                  58.9            54.7            69.0            73.4
+% instants 1+ attaquant libre 8 m+                                        24.9            28.4            18.7             5.4
+% attaquants sans defenseur cote but a 5 m                                67.5            64.7            80.4            84.2
+% instants attaquant derriere toute la defense                             1.6             8.1            13.5             7.4
+plus grand ecart lateral entre 2 defenseurs (m)                           17.3            15.3            14.6            13.6
+ligne cassee : profondeur (m)                                             10.1             8.2             9.6             5.5
+% ligne cassee 10 m+                                                      51.8            37.9            46.9            32.7
+  meme ligne, places prevues : profondeur                                  0.0             0.0             0.0             0.0
+  meme ligne, places prevues : ecart lateral                              13.3            13.3            13.3            13.3
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                55.3            21.0             5.3             0.0
+ballon : defenseurs derriere                                               2.1             4.0             6.9             8.9
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 48, 'couverture': 22, 'presseur': 15, 'repli': 6, 'marquage': 4, 'tenir sa place': 3}
+('1 ballon <25 m', 'lat') {'replacement': 56, 'repli': 20, 'couverture': 9, 'presseur': 7, 'marquage': 3, 'tenir sa place': 3}
+('2 25-40 m', 'DC') {'replacement': 61, 'couverture': 16, 'presseur': 8, 'marquage': 6, 'tenir sa place': 4, 'repli': 3}
+('2 25-40 m', 'lat') {'replacement': 60, 'compensation': 10, 'repli': 9, 'presseur': 7, 'couverture': 5, 'marquage': 4}
+('3 40-60 m', 'DC') {'replacement': 72, 'couverture': 8, 'marquage': 7, 'tenir sa place': 6, 'presseur': 5, 'compensation': 2}
+('3 40-60 m', 'lat') {'replacement': 68, 'compensation': 10, 'tenir sa place': 6, 'marquage': 5, 'presseur': 5, 'couverture': 4}
+('4 >60 m', 'DC') {'replacement': 89, 'tenir sa place': 5, 'marquage': 4, 'compensation': 2, 'presseur': 0, 'receveur visé': 0}
+('4 >60 m', 'lat') {'replacement': 82, 'compensation': 7, 'marquage': 5, 'tenir sa place': 5, 'presseur': 0, 'ballon libre': 0}
+   ('1 ballon <25 m', 'couverture') 10.1 m ; 10 m+ : 51 % n 175
+   ('1 ballon <25 m', 'presseur') 6.2 m ; 10 m+ : 19 % n 122
+   ('1 ballon <25 m', 'replacement') 2.4 m ; 10 m+ : 20 % n 567
+   ('1 ballon <25 m', 'repli') 2.1 m ; 10 m+ : 7 % n 141
+   ('2 25-40 m', 'compensation') 9.0 m ; 10 m+ : 30 % n 208
+   ('2 25-40 m', 'couverture') 5.8 m ; 10 m+ : 22 % n 401
+   ('2 25-40 m', 'marquage') 9.3 m ; 10 m+ : 47 % n 192
+   ('2 25-40 m', 'presseur') 10.0 m ; 10 m+ : 49 % n 277
+   ('2 25-40 m', 'replacement') 2.4 m ; 10 m+ : 19 % n 2246
+   ('2 25-40 m', 'repli') 1.9 m ; 10 m+ : 11 % n 210
+   ('2 25-40 m', 'tenir sa place') 15.1 m ; 10 m+ : 73 % n 124
+   ('3 40-60 m', 'compensation') 9.6 m ; 10 m+ : 43 % n 375
+   ('3 40-60 m', 'couverture') 6.5 m ; 10 m+ : 26 % n 364
+   ('3 40-60 m', 'marquage') 7.7 m ; 10 m+ : 33 % n 393
+   ('3 40-60 m', 'presseur') 12.2 m ; 10 m+ : 71 % n 294
+   ('3 40-60 m', 'replacement') 3.1 m ; 10 m+ : 22 % n 4406
+   ('3 40-60 m', 'tenir sa place') 16.2 m ; 10 m+ : 77 % n 350
+   ('4 >60 m', 'compensation') 9.3 m ; 10 m+ : 44 % n 218
+   ('4 >60 m', 'marquage') 8.8 m ; 10 m+ : 46 % n 227
+   ('4 >60 m', 'replacement') 2.8 m ; 10 m+ : 18 % n 4416
+   ('4 >60 m', 'tenir sa place') 16.2 m ; 10 m+ : 74 % n 264
+sans role, 1 ballon <25 m n 1180 | attaquant libre a 12 m : 18 % | dont immobile (<1,5 m/s) : 40 %
+sans role, 2 25-40 m n 3691 | attaquant libre a 12 m : 17 % | dont immobile (<1,5 m/s) : 31 %
+sans role, 3 40-60 m n 5075 | attaquant libre a 12 m : 14 % | dont immobile (<1,5 m/s) : 21 %
+sans role, 4 >60 m n 2115 | attaquant libre a 12 m : 10 % | dont immobile (<1,5 m/s) : 14 %
+-- tirs 52 xG 3.7 | defenseur le plus proche, mediane 1.6 m | tireur a 4 m+ libre 2 % | 0 defenseur devant le but 8 % | <=1 58 %
+== elite home
+1 <25 n 253
+    ligne prevue devant le ballon 92 %
+    ligne prevue au-dessus de l'attaquant le plus avance 97 %
+    marge ligne-attaquant moyenne 2.9 mediane 2.9
+    situation défense placée 59 %
+    vitesse porteur m/s moyenne 3.0 mediane 3.0
+    depasses par le ballon (joueurs) moyenne 7.9 mediane 9
+    vitesse des depasses m/s moyenne 2.7 mediane 2.7
+    situation transition défensive 41 %
+    qui casse la ligne : {'replacement (trop haut)': 39, 'repli (trop haut)': 25, 'couverture (trop bas)': 15, 'presseur (trop bas)': 7, 'marquage (trop haut)': 5, 'appel (trop haut)': 3}
+2 25-40 n 844
+    ligne prevue devant le ballon 12 %
+    ligne prevue au-dessus de l'attaquant le plus avance 29 %
+    marge ligne-attaquant moyenne -1.2 mediane -1.2
+    situation défense placée 58 %
+    vitesse porteur m/s moyenne 2.8 mediane 2.8
+    depasses par le ballon (joueurs) moyenne 6.0 mediane 6.0
+    vitesse des depasses m/s moyenne 2.5 mediane 2.5
+    situation transition défensive 41 %
+    situation possession installée 0 %
+    qui casse la ligne : {'replacement (trop haut)': 37, 'repli (trop haut)': 15, 'replacement (trop bas)': 8, 'compensation (trop haut)': 7, 'presseur (trop haut)': 7, 'marquage (trop haut)': 6}
+3 40-60 n 1433
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 30 %
+    marge ligne-attaquant moyenne -2.8 mediane -2.5
+    situation défense placée 54 %
+    vitesse porteur m/s moyenne 2.6 mediane 2.7
+    depasses par le ballon (joueurs) moyenne 3.1 mediane 3
+    vitesse des depasses m/s moyenne 2.7 mediane 2.7
+    situation transition défensive 45 %
+    situation possession installée 1 %
+    situation transition offensive 1 %
+    qui casse la ligne : {'replacement (trop haut)': 29, 'presseur (trop haut)': 18, 'replacement (trop bas)': 15, 'marquage (trop haut)': 14, 'tenir sa place (trop haut)': 7, 'compensation (trop haut)': 5}
+4 >60 n 1212
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 58 %
+    marge ligne-attaquant moyenne -0.1 mediane 1.4
+    situation défense placée 53 %
+    vitesse porteur m/s moyenne 2.6 mediane 2.7
+    depasses par le ballon (joueurs) moyenne 1.1 mediane 1.0
+    vitesse des depasses m/s moyenne 3.0 mediane 3.1
+    situation transition défensive 46 %
+    situation possession installée 0 %
+    situation dernier tiers 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 44, 'marquage (trop haut)': 23, 'compensation (trop haut)': 11, 'tenir sa place (trop haut)': 9, 'replacement (trop bas)': 7, 'presseur (trop haut)': 4}
+== ligne deux equipes : 6976 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   319            1192            2547            2918
+presseur (m)                                                               1.5             1.4             1.4             1.6
+% porteur a 5 m+ libre                                                     3.4             3.7             6.1            13.7
+attaquants a 40 m du but                                                   1.1             1.0             0.4             0.1
+% attaquants libres 5 m+                                                  47.9            48.2            67.1            77.2
+% instants 1+ attaquant libre 8 m+                                        23.5            18.8            12.7             3.2
+% attaquants sans defenseur cote but a 5 m                                60.2            59.6            77.7            89.4
+% instants attaquant derriere toute la defense                             0.6             1.8             5.4             2.8
+plus grand ecart lateral entre 2 defenseurs (m)                           16.7            15.9            15.0            14.6
+ligne cassee : profondeur (m)                                              6.4             7.9             9.2             6.1
+% ligne cassee 10 m+                                                      23.8            35.7            47.0            36.6
+  meme ligne, places prevues : profondeur                                  0.0             0.2             0.1             0.2
+  meme ligne, places prevues : ecart lateral                              13.3            13.6            13.6            13.6
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                17.9             8.2             3.3             0.1
+ballon : defenseurs derriere                                               3.6             4.6             6.6             8.7
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 57, 'couverture': 16, 'presseur': 12, 'tenir sa place': 8, 'repli': 3, 'marquage': 3}
+('1 ballon <25 m', 'lat') {'replacement': 54, 'presseur': 16, 'repli': 9, 'couverture': 9, 'tenir sa place': 8, 'marquage': 2}
+('2 25-40 m', 'DC') {'replacement': 60, 'couverture': 16, 'presseur': 10, 'tenir sa place': 6, 'marquage': 4, 'compensation': 2}
+('2 25-40 m', 'lat') {'replacement': 65, 'presseur': 11, 'tenir sa place': 6, 'couverture': 5, 'repli': 5, 'compensation': 4}
+('3 40-60 m', 'DC') {'replacement': 73, 'tenir sa place': 7, 'marquage': 7, 'couverture': 6, 'presseur': 5, 'compensation': 2}
+('3 40-60 m', 'lat') {'replacement': 74, 'tenir sa place': 7, 'presseur': 5, 'compensation': 4, 'couverture': 4, 'marquage': 4}
+('4 >60 m', 'DC') {'replacement': 88, 'tenir sa place': 8, 'marquage': 4, 'compensation': 1, 'presseur': 0, 'ballon libre': 0}
+('4 >60 m', 'lat') {'replacement': 82, 'tenir sa place': 8, 'marquage': 6, 'compensation': 2, 'presseur': 2, 'ballon libre': 0}
+   ('1 ballon <25 m', 'couverture') 7.2 m ; 10 m+ : 29 % n 164
+   ('1 ballon <25 m', 'presseur') 7.8 m ; 10 m+ : 27 % n 184
+   ('1 ballon <25 m', 'replacement') 4.0 m ; 10 m+ : 9 % n 741
+   ('1 ballon <25 m', 'repli') 5.4 m ; 10 m+ : 20 % n 82
+   ('1 ballon <25 m', 'tenir sa place') 5.7 m ; 10 m+ : 10 % n 104
+   ('2 25-40 m', 'compensation') 8.7 m ; 10 m+ : 34 % n 143
+   ('2 25-40 m', 'couverture') 6.7 m ; 10 m+ : 28 % n 579
+   ('2 25-40 m', 'marquage') 9.7 m ; 10 m+ : 48 % n 193
+   ('2 25-40 m', 'presseur') 9.2 m ; 10 m+ : 40 % n 517
+   ('2 25-40 m', 'replacement') 4.2 m ; 10 m+ : 14 % n 3144
+   ('2 25-40 m', 'repli') 6.9 m ; 10 m+ : 25 % n 151
+   ('2 25-40 m', 'tenir sa place') 10.2 m ; 10 m+ : 51 % n 291
+   ('3 40-60 m', 'compensation') 8.5 m ; 10 m+ : 37 % n 323
+   ('3 40-60 m', 'couverture') 7.3 m ; 10 m+ : 26 % n 535
+   ('3 40-60 m', 'marquage') 8.1 m ; 10 m+ : 39 % n 570
+   ('3 40-60 m', 'presseur') 11.7 m ; 10 m+ : 62 % n 516
+   ('3 40-60 m', 'replacement') 4.2 m ; 10 m+ : 20 % n 7886
+   ('3 40-60 m', 'repli') 4.6 m ; 10 m+ : 34 % n 88
+   ('3 40-60 m', 'tenir sa place') 13.7 m ; 10 m+ : 68 % n 743
+   ('4 >60 m', 'compensation') 8.6 m ; 10 m+ : 35 % n 149
+   ('4 >60 m', 'marquage') 7.1 m ; 10 m+ : 34 % n 594
+   ('4 >60 m', 'presseur') 14.4 m ; 10 m+ : 72 % n 118
+   ('4 >60 m', 'replacement') 3.9 m ; 10 m+ : 16 % n 10534
+   ('4 >60 m', 'tenir sa place') 13.6 m ; 10 m+ : 67 % n 949
+sans role, 1 ballon <25 m n 1415 | attaquant libre a 12 m : 4 % | dont immobile (<1,5 m/s) : 27 %
+sans role, 2 25-40 m n 4978 | attaquant libre a 12 m : 10 % | dont immobile (<1,5 m/s) : 31 %
+sans role, 3 40-60 m n 8835 | attaquant libre a 12 m : 9 % | dont immobile (<1,5 m/s) : 31 %
+sans role, 4 >60 m n 5051 | attaquant libre a 12 m : 6 % | dont immobile (<1,5 m/s) : 26 %
+-- tirs 70 xG 4.5 | defenseur le plus proche, mediane 1.3 m | tireur a 4 m+ libre 3 % | 0 defenseur devant le but 6 % | <=1 27 %
+== ligne 
+1 <25 n 319
+    ligne prevue devant le ballon 4 %
+    ligne prevue au-dessus de l'attaquant le plus avance 5 %
+    marge ligne-attaquant moyenne -6.2 mediane -7.7
+    situation transition offensive 1 %
+    vitesse porteur m/s moyenne 3.2 mediane 3.0
+    depasses par le ballon (joueurs) moyenne 6.4 mediane 6
+    vitesse des depasses m/s moyenne 2.8 mediane 3.0
+    situation transition défensive 46 %
+    situation défense placée 52 %
+    situation possession installée 2 %
+    qui casse la ligne : {'replacement (trop haut)': 21, 'repli (trop haut)': 20, 'marquage (trop haut)': 12, 'presseur (trop haut)': 12, 'replacement (trop bas)': 11, 'tenir sa place (trop haut)': 9}
+2 25-40 n 1192
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 0 %
+    marge ligne-attaquant moyenne -6.6 mediane -7.7
+    situation transition défensive 39 %
+    vitesse porteur m/s moyenne 2.9 mediane 3.0
+    depasses par le ballon (joueurs) moyenne 5.4 mediane 6.0
+    vitesse des depasses m/s moyenne 2.7 mediane 3.0
+    situation défense placée 60 %
+    situation transition offensive 1 %
+    situation possession installée 0 %
+    qui casse la ligne : {'replacement (trop haut)': 25, 'replacement (trop bas)': 16, 'presseur (trop haut)': 15, 'marquage (trop haut)': 12, 'repli (trop haut)': 10, 'compensation (trop haut)': 5}
+3 40-60 n 2547
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 3 %
+    marge ligne-attaquant moyenne -5.0 mediane -4.3
+    situation défense placée 51 %
+    vitesse porteur m/s moyenne 2.6 mediane 2.8
+    depasses par le ballon (joueurs) moyenne 3.4 mediane 3
+    vitesse des depasses m/s moyenne 2.5 mediane 2.7
+    situation possession installée 1 %
+    situation transition défensive 48 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 31, 'presseur (trop haut)': 19, 'marquage (trop haut)': 14, 'replacement (trop bas)': 11, 'tenir sa place (trop haut)': 8, 'couverture (trop haut)': 6}
+4 >60 n 2918
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 3 %
+    marge ligne-attaquant moyenne -2.9 mediane -0.6
+    situation transition défensive 42 %
+    vitesse porteur m/s moyenne 2.5 mediane 2.6
+    depasses par le ballon (joueurs) moyenne 1.3 mediane 1.0
+    vitesse des depasses m/s moyenne 2.9 mediane 3.1
+    situation défense placée 57 %
+    situation dernier tiers 1 %
+    situation transition offensive 0 %
+    situation possession installée 0 %
+    qui casse la ligne : {'replacement (trop haut)': 50, 'marquage (trop haut)': 21, 'tenir sa place (trop haut)': 11, 'presseur (trop haut)': 9, 'replacement (trop bas)': 5, 'compensation (trop haut)': 3}
+== sprint deux equipes : 7369 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   487            1051            2631            3200
+presseur (m)                                                               1.4             1.4             1.4             1.5
+% porteur a 5 m+ libre                                                     5.7             2.9             5.4            12.2
+attaquants a 40 m du but                                                   1.2             1.3             0.6             0.1
+% attaquants libres 5 m+                                                  50.5            49.3            64.0            73.0
+% instants 1+ attaquant libre 8 m+                                        22.6            25.3            14.3             4.4
+% attaquants sans defenseur cote but a 5 m                                56.8            59.2            77.1            85.1
+% instants attaquant derriere toute la defense                             1.0             6.4             8.4             4.5
+plus grand ecart lateral entre 2 defenseurs (m)                           16.5            15.3            14.9            14.7
+ligne cassee : profondeur (m)                                              8.4             9.0            10.2             7.1
+% ligne cassee 10 m+                                                      41.3            43.5            50.8            42.7
+  meme ligne, places prevues : profondeur                                  0.1             0.1             0.2             0.2
+  meme ligne, places prevues : ecart lateral                              14.2            13.3            13.6            14.2
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                47.4            16.7             1.4             0.3
+ballon : defenseurs derriere                                               2.2             4.0             6.5             8.5
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 46, 'couverture': 16, 'presseur': 12, 'repli': 9, 'tenir sa place': 9, 'marquage': 6}
+('1 ballon <25 m', 'lat') {'replacement': 41, 'repli': 19, 'presseur': 16, 'couverture': 11, 'tenir sa place': 8, 'marquage': 3}
+('2 25-40 m', 'DC') {'replacement': 51, 'couverture': 16, 'presseur': 14, 'tenir sa place': 6, 'marquage': 6, 'repli': 4}
+('2 25-40 m', 'lat') {'replacement': 60, 'repli': 9, 'presseur': 8, 'couverture': 7, 'tenir sa place': 6, 'marquage': 6}
+('3 40-60 m', 'DC') {'replacement': 72, 'tenir sa place': 8, 'couverture': 7, 'marquage': 6, 'presseur': 4, 'compensation': 2}
+('3 40-60 m', 'lat') {'replacement': 71, 'tenir sa place': 8, 'presseur': 6, 'marquage': 5, 'compensation': 4, 'couverture': 3}
+('4 >60 m', 'DC') {'replacement': 88, 'tenir sa place': 7, 'marquage': 3, 'compensation': 1, 'presseur': 1, 'ballon libre': 0}
+('4 >60 m', 'lat') {'replacement': 81, 'tenir sa place': 7, 'marquage': 7, 'presseur': 3, 'compensation': 2, 'repli': 0}
+   ('1 ballon <25 m', 'couverture') 7.8 m ; 10 m+ : 36 % n 281
+   ('1 ballon <25 m', 'marquage') 6.5 m ; 10 m+ : 19 % n 94
+   ('1 ballon <25 m', 'presseur') 6.8 m ; 10 m+ : 30 % n 278
+   ('1 ballon <25 m', 'replacement') 3.5 m ; 10 m+ : 12 % n 885
+   ('1 ballon <25 m', 'repli') 2.9 m ; 10 m+ : 8 % n 284
+   ('1 ballon <25 m', 'tenir sa place') 6.8 m ; 10 m+ : 27 % n 169
+   ('2 25-40 m', 'compensation') 9.1 m ; 10 m+ : 41 % n 88
+   ('2 25-40 m', 'couverture') 7.9 m ; 10 m+ : 34 % n 519
+   ('2 25-40 m', 'marquage') 8.0 m ; 10 m+ : 39 % n 259
+   ('2 25-40 m', 'presseur') 7.8 m ; 10 m+ : 39 % n 520
+   ('2 25-40 m', 'replacement') 4.0 m ; 10 m+ : 19 % n 2460
+   ('2 25-40 m', 'repli') 3.8 m ; 10 m+ : 21 % n 262
+   ('2 25-40 m', 'tenir sa place') 11.7 m ; 10 m+ : 62 % n 285
+   ('3 40-60 m', 'compensation') 7.9 m ; 10 m+ : 36 % n 297
+   ('3 40-60 m', 'couverture') 8.0 m ; 10 m+ : 32 % n 578
+   ('3 40-60 m', 'marquage') 7.9 m ; 10 m+ : 41 % n 647
+   ('3 40-60 m', 'presseur') 12.1 m ; 10 m+ : 65 % n 543
+   ('3 40-60 m', 'replacement') 4.1 m ; 10 m+ : 20 % n 7998
+   ('3 40-60 m', 'repli') 10.3 m ; 10 m+ : 52 % n 141
+   ('3 40-60 m', 'tenir sa place') 13.6 m ; 10 m+ : 66 % n 899
+   ('4 >60 m', 'compensation') 7.9 m ; 10 m+ : 35 % n 187
+   ('4 >60 m', 'marquage') 8.8 m ; 10 m+ : 43 % n 685
+   ('4 >60 m', 'presseur') 21.5 m ; 10 m+ : 86 % n 209
+   ('4 >60 m', 'replacement') 3.9 m ; 10 m+ : 14 % n 11643
+   ('4 >60 m', 'tenir sa place') 13.1 m ; 10 m+ : 65 % n 969
+sans role, 1 ballon <25 m n 1827 | attaquant libre a 12 m : 9 % | dont immobile (<1,5 m/s) : 59 %
+sans role, 2 25-40 m n 3669 | attaquant libre a 12 m : 11 % | dont immobile (<1,5 m/s) : 37 %
+sans role, 3 40-60 m n 8899 | attaquant libre a 12 m : 10 % | dont immobile (<1,5 m/s) : 28 %
+sans role, 4 >60 m n 5126 | attaquant libre a 12 m : 6 % | dont immobile (<1,5 m/s) : 19 %
+-- tirs 56 xG 5.2 | defenseur le plus proche, mediane 1.7 m | tireur a 4 m+ libre 4 % | 0 defenseur devant le but 2 % | <=1 66 %
+== sprint 
+1 <25 n 487
+    ligne prevue devant le ballon 86 %
+    ligne prevue au-dessus de l'attaquant le plus avance 96 %
+    marge ligne-attaquant moyenne 2.7 mediane 2.8
+    situation transition défensive 52 %
+    vitesse porteur m/s moyenne 3.1 mediane 3.0
+    depasses par le ballon (joueurs) moyenne 7.7 mediane 8
+    vitesse des depasses m/s moyenne 2.4 mediane 2.2
+    situation défense placée 47 %
+    situation possession installée 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'repli (trop haut)': 31, 'couverture (trop bas)': 20, 'replacement (trop haut)': 13, 'tenir sa place (trop haut)': 8, 'presseur (trop haut)': 7, 'marquage (trop haut)': 6}
+2 25-40 n 1051
+    ligne prevue devant le ballon 10 %
+    ligne prevue au-dessus de l'attaquant le plus avance 31 %
+    marge ligne-attaquant moyenne -1.2 mediane -1.3
+    situation transition défensive 46 %
+    vitesse porteur m/s moyenne 2.8 mediane 2.9
+    depasses par le ballon (joueurs) moyenne 6.0 mediane 6
+    vitesse des depasses m/s moyenne 2.6 mediane 2.6
+    situation possession installée 1 %
+    situation défense placée 53 %
+    situation transition offensive 1 %
+    qui casse la ligne : {'replacement (trop haut)': 29, 'marquage (trop haut)': 13, 'repli (trop haut)': 13, 'replacement (trop bas)': 10, 'couverture (trop bas)': 8, 'presseur (trop haut)': 7}
+3 40-60 n 2631
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 30 %
+    marge ligne-attaquant moyenne -3.7 mediane -3.3
+    situation défense placée 45 %
+    vitesse porteur m/s moyenne 2.6 mediane 2.7
+    depasses par le ballon (joueurs) moyenne 3.5 mediane 3
+    vitesse des depasses m/s moyenne 3.0 mediane 3.0
+    situation transition défensive 54 %
+    situation possession installée 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 30, 'presseur (trop haut)': 15, 'replacement (trop bas)': 14, 'marquage (trop haut)': 13, 'tenir sa place (trop haut)': 9, 'repli (trop haut)': 5}
+4 >60 n 3200
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 45 %
+    marge ligne-attaquant moyenne -1.6 mediane 0.1
+    situation défense placée 57 %
+    vitesse porteur m/s moyenne 2.5 mediane 2.6
+    depasses par le ballon (joueurs) moyenne 1.5 mediane 1.0
+    vitesse des depasses m/s moyenne 3.4 mediane 3.5
+    situation transition défensive 42 %
+    situation dernier tiers 0 %
+    situation transition offensive 0 %
+    situation possession installée 0 %
+    qui casse la ligne : {'replacement (trop haut)': 47, 'marquage (trop haut)': 23, 'presseur (trop haut)': 13, 'tenir sa place (trop haut)': 8, 'replacement (trop bas)': 3, 'compensation (trop haut)': 3}
+== marq40 deux equipes : 7270 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   422            1168            2787            2893
+presseur (m)                                                               1.4             1.5             1.4             1.5
+% porteur a 5 m+ libre                                                     7.3             2.6             5.6            13.7
+attaquants a 40 m du but                                                   1.0             1.1             0.6             0.2
+% attaquants libres 5 m+                                                  28.1            37.1            51.0            53.3
+% instants 1+ attaquant libre 8 m+                                        10.2            15.8            12.3             5.2
+% attaquants sans defenseur cote but a 5 m                                33.9            46.5            59.4            64.1
+% instants attaquant derriere toute la defense                             0.0             3.5             6.9             5.4
+plus grand ecart lateral entre 2 defenseurs (m)                           17.4            15.9            15.2            14.6
+ligne cassee : profondeur (m)                                             10.8             8.7            10.3             7.0
+% ligne cassee 10 m+                                                      55.5            40.7            51.6            41.3
+  meme ligne, places prevues : profondeur                                  0.2             0.1             0.1             0.3
+  meme ligne, places prevues : ecart lateral                              13.3            13.3            13.3            13.6
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                70.6            13.5             1.2             0.0
+ballon : defenseurs derriere                                               1.7             4.1             6.8             8.8
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 43, 'couverture': 17, 'presseur': 15, 'marquage': 13, 'repli': 7, 'tenir sa place': 4}
+('1 ballon <25 m', 'lat') {'replacement': 51, 'presseur': 13, 'couverture': 11, 'repli': 11, 'marquage': 9, 'tenir sa place': 3}
+('2 25-40 m', 'DC') {'replacement': 52, 'couverture': 16, 'presseur': 13, 'marquage': 8, 'tenir sa place': 6, 'repli': 2}
+('2 25-40 m', 'lat') {'replacement': 57, 'presseur': 11, 'marquage': 10, 'repli': 7, 'tenir sa place': 6, 'couverture': 5}
+('3 40-60 m', 'DC') {'replacement': 68, 'marquage': 10, 'tenir sa place': 8, 'couverture': 6, 'presseur': 4, 'compensation': 2}
+('3 40-60 m', 'lat') {'replacement': 70, 'tenir sa place': 8, 'marquage': 7, 'presseur': 5, 'compensation': 5, 'couverture': 4}
+('4 >60 m', 'DC') {'replacement': 84, 'marquage': 8, 'tenir sa place': 7, 'compensation': 1, 'presseur': 0, 'ballon libre': 0}
+('4 >60 m', 'lat') {'replacement': 80, 'marquage': 8, 'tenir sa place': 7, 'compensation': 3, 'presseur': 2, 'ballon libre': 0}
+   ('1 ballon <25 m', 'couverture') 7.4 m ; 10 m+ : 31 % n 249
+   ('1 ballon <25 m', 'marquage') 10.0 m ; 10 m+ : 51 % n 197
+   ('1 ballon <25 m', 'presseur') 7.6 m ; 10 m+ : 40 % n 253
+   ('1 ballon <25 m', 'replacement') 4.1 m ; 10 m+ : 16 % n 833
+   ('1 ballon <25 m', 'repli') 2.6 m ; 10 m+ : 8 % n 151
+   ('2 25-40 m', 'compensation') 8.4 m ; 10 m+ : 34 % n 155
+   ('2 25-40 m', 'couverture') 6.5 m ; 10 m+ : 21 % n 556
+   ('2 25-40 m', 'marquage') 6.7 m ; 10 m+ : 24 % n 441
+   ('2 25-40 m', 'presseur') 7.5 m ; 10 m+ : 27 % n 589
+   ('2 25-40 m', 'replacement') 4.3 m ; 10 m+ : 23 % n 2689
+   ('2 25-40 m', 'repli') 2.7 m ; 10 m+ : 8 % n 204
+   ('2 25-40 m', 'tenir sa place') 12.8 m ; 10 m+ : 68 % n 293
+   ('3 40-60 m', 'compensation') 7.0 m ; 10 m+ : 29 % n 365
+   ('3 40-60 m', 'couverture') 8.8 m ; 10 m+ : 39 % n 610
+   ('3 40-60 m', 'marquage') 6.6 m ; 10 m+ : 25 % n 1055
+   ('3 40-60 m', 'presseur') 11.3 m ; 10 m+ : 61 % n 559
+   ('3 40-60 m', 'replacement') 4.9 m ; 10 m+ : 25 % n 8181
+   ('3 40-60 m', 'tenir sa place') 13.9 m ; 10 m+ : 68 % n 964
+   ('4 >60 m', 'compensation') 8.5 m ; 10 m+ : 37 % n 219
+   ('4 >60 m', 'marquage') 6.7 m ; 10 m+ : 31 % n 961
+   ('4 >60 m', 'presseur') 16.3 m ; 10 m+ : 86 % n 99
+   ('4 >60 m', 'replacement') 4.2 m ; 10 m+ : 18 % n 10171
+   ('4 >60 m', 'tenir sa place') 15.0 m ; 10 m+ : 78 % n 842
+sans role, 1 ballon <25 m n 1722 | attaquant libre a 12 m : 3 % | dont immobile (<1,5 m/s) : 24 %
+sans role, 2 25-40 m n 4093 | attaquant libre a 12 m : 6 % | dont immobile (<1,5 m/s) : 39 %
+sans role, 3 40-60 m n 9235 | attaquant libre a 12 m : 5 % | dont immobile (<1,5 m/s) : 26 %
+sans role, 4 >60 m n 5488 | attaquant libre a 12 m : 4 % | dont immobile (<1,5 m/s) : 25 %
+-- tirs 59 xG 5.1 | defenseur le plus proche, mediane 1.3 m | tireur a 4 m+ libre 3 % | 0 defenseur devant le but 8 % | <=1 63 %
+== marq40 
+1 <25 n 422
+    ligne prevue devant le ballon 91 %
+    ligne prevue au-dessus de l'attaquant le plus avance 94 %
+    marge ligne-attaquant moyenne 2.9 mediane 3.1
+    situation transition défensive 30 %
+    vitesse porteur m/s moyenne 3.2 mediane 3.1
+    depasses par le ballon (joueurs) moyenne 8.2 mediane 9.0
+    vitesse des depasses m/s moyenne 2.3 mediane 2.5
+    situation défense placée 69 %
+    situation transition offensive 0 %
+    situation possession installée 0 %
+    qui casse la ligne : {'replacement (trop haut)': 26, 'marquage (trop haut)': 25, 'couverture (trop bas)': 18, 'repli (trop haut)': 9, 'presseur (trop bas)': 8, 'replacement (trop bas)': 5}
+2 25-40 n 1168
+    ligne prevue devant le ballon 7 %
+    ligne prevue au-dessus de l'attaquant le plus avance 22 %
+    marge ligne-attaquant moyenne -1.9 mediane -2.2
+    situation défense placée 60 %
+    vitesse porteur m/s moyenne 2.8 mediane 2.9
+    depasses par le ballon (joueurs) moyenne 5.9 mediane 6.0
+    vitesse des depasses m/s moyenne 2.3 mediane 2.5
+    situation transition défensive 39 %
+    situation possession installée 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 33, 'repli (trop haut)': 12, 'marquage (trop haut)': 11, 'replacement (trop bas)': 10, 'presseur (trop haut)': 9, 'tenir sa place (trop haut)': 8}
+3 40-60 n 2787
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 33 %
+    marge ligne-attaquant moyenne -3.4 mediane -3.1
+    situation défense placée 49 %
+    vitesse porteur m/s moyenne 2.6 mediane 2.7
+    depasses par le ballon (joueurs) moyenne 3.2 mediane 3
+    vitesse des depasses m/s moyenne 2.6 mediane 2.8
+    situation possession installée 1 %
+    situation transition défensive 50 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 32, 'presseur (trop haut)': 15, 'marquage (trop haut)': 14, 'replacement (trop bas)': 11, 'tenir sa place (trop haut)': 9, 'couverture (trop haut)': 6}
+4 >60 n 2893
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 46 %
+    marge ligne-attaquant moyenne -1.6 mediane 0.0
+    situation transition défensive 43 %
+    vitesse porteur m/s moyenne 2.5 mediane 2.6
+    depasses par le ballon (joueurs) moyenne 1.2 mediane 1
+    vitesse des depasses m/s moyenne 3.1 mediane 3.3
+    situation transition offensive 0 %
+    situation défense placée 56 %
+    situation dernier tiers 0 %
+    situation possession installée 0 %
+    qui casse la ligne : {'replacement (trop haut)': 51, 'marquage (trop haut)': 22, 'tenir sa place (trop haut)': 10, 'presseur (trop haut)': 7, 'compensation (trop haut)': 5, 'replacement (trop bas)': 3}
+== ligne+sprint deux equipes : 7836 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   482            1357            2841            3156
+presseur (m)                                                               1.4             1.4             1.4             1.6
+% porteur a 5 m+ libre                                                     2.3             2.1             5.1            13.5
+attaquants a 40 m du but                                                   1.0             1.0             0.5             0.1
+% attaquants libres 5 m+                                                  46.6            49.1            66.7            78.0
+% instants 1+ attaquant libre 8 m+                                        19.1            24.4            15.2             3.5
+% attaquants sans defenseur cote but a 5 m                                52.8            59.9            78.1            83.5
+% instants attaquant derriere toute la defense                             0.2             4.9             6.6             2.4
+plus grand ecart lateral entre 2 defenseurs (m)                           16.6            16.1            15.0            14.5
+ligne cassee : profondeur (m)                                              8.1             8.2            10.0             6.8
+% ligne cassee 10 m+                                                      40.0            39.9            49.7            39.5
+  meme ligne, places prevues : profondeur                                  0.0             0.2             0.1             0.3
+  meme ligne, places prevues : ecart lateral                              14.5            13.3            13.3            13.6
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                18.5             8.7             2.1             0.2
+ballon : defenseurs derriere                                               3.4             4.6             6.3             8.6
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 53, 'presseur': 15, 'couverture': 13, 'tenir sa place': 7, 'marquage': 5, 'repli': 3}
+('1 ballon <25 m', 'lat') {'replacement': 61, 'repli': 11, 'presseur': 11, 'couverture': 6, 'tenir sa place': 6, 'marquage': 3}
+('2 25-40 m', 'DC') {'replacement': 58, 'couverture': 16, 'presseur': 13, 'marquage': 5, 'tenir sa place': 4, 'compensation': 1}
+('2 25-40 m', 'lat') {'replacement': 66, 'presseur': 10, 'couverture': 7, 'repli': 6, 'tenir sa place': 4, 'marquage': 4}
+('3 40-60 m', 'DC') {'replacement': 70, 'couverture': 8, 'tenir sa place': 7, 'presseur': 7, 'marquage': 6, 'compensation': 2}
+('3 40-60 m', 'lat') {'replacement': 70, 'tenir sa place': 7, 'presseur': 6, 'marquage': 5, 'couverture': 5, 'compensation': 5}
+('4 >60 m', 'DC') {'replacement': 88, 'tenir sa place': 8, 'marquage': 3, 'compensation': 1, 'presseur': 0, 'ballon libre': 0}
+('4 >60 m', 'lat') {'replacement': 81, 'tenir sa place': 8, 'marquage': 7, 'presseur': 3, 'compensation': 2, 'repli': 0}
+   ('1 ballon <25 m', 'couverture') 5.7 m ; 10 m+ : 15 % n 209
+   ('1 ballon <25 m', 'marquage') 6.8 m ; 10 m+ : 21 % n 85
+   ('1 ballon <25 m', 'presseur') 8.6 m ; 10 m+ : 32 % n 274
+   ('1 ballon <25 m', 'replacement') 2.9 m ; 10 m+ : 5 % n 1169
+   ('1 ballon <25 m', 'repli') 6.7 m ; 10 m+ : 29 % n 140
+   ('1 ballon <25 m', 'tenir sa place') 5.1 m ; 10 m+ : 12 % n 130
+   ('2 25-40 m', 'compensation') 8.8 m ; 10 m+ : 40 % n 127
+   ('2 25-40 m', 'couverture') 7.3 m ; 10 m+ : 29 % n 686
+   ('2 25-40 m', 'marquage') 8.5 m ; 10 m+ : 43 % n 262
+   ('2 25-40 m', 'presseur') 9.0 m ; 10 m+ : 40 % n 671
+   ('2 25-40 m', 'replacement') 3.9 m ; 10 m+ : 13 % n 3593
+   ('2 25-40 m', 'repli') 6.0 m ; 10 m+ : 25 % n 190
+   ('2 25-40 m', 'tenir sa place') 11.7 m ; 10 m+ : 58 % n 254
+   ('3 40-60 m', 'compensation') 8.4 m ; 10 m+ : 35 % n 363
+   ('3 40-60 m', 'couverture') 8.3 m ; 10 m+ : 35 % n 772
+   ('3 40-60 m', 'marquage') 7.2 m ; 10 m+ : 35 % n 672
+   ('3 40-60 m', 'presseur') 11.8 m ; 10 m+ : 66 % n 759
+   ('3 40-60 m', 'replacement') 4.0 m ; 10 m+ : 16 % n 8381
+   ('3 40-60 m', 'repli') 3.9 m ; 10 m+ : 24 % n 147
+   ('3 40-60 m', 'tenir sa place') 12.7 m ; 10 m+ : 62 % n 897
+   ('4 >60 m', 'compensation') 8.3 m ; 10 m+ : 35 % n 182
+   ('4 >60 m', 'marquage') 8.0 m ; 10 m+ : 41 % n 590
+   ('4 >60 m', 'presseur') 22.1 m ; 10 m+ : 91 % n 181
+   ('4 >60 m', 'replacement') 4.0 m ; 10 m+ : 17 % n 11351
+   ('4 >60 m', 'tenir sa place') 13.9 m ; 10 m+ : 72 % n 1035
+sans role, 1 ballon <25 m n 2325 | attaquant libre a 12 m : 2 % | dont immobile (<1,5 m/s) : 54 %
+sans role, 2 25-40 m n 5675 | attaquant libre a 12 m : 9 % | dont immobile (<1,5 m/s) : 30 %
+sans role, 3 40-60 m n 9423 | attaquant libre a 12 m : 11 % | dont immobile (<1,5 m/s) : 31 %
+sans role, 4 >60 m n 5407 | attaquant libre a 12 m : 4 % | dont immobile (<1,5 m/s) : 38 %
+-- tirs 55 xG 4.1 | defenseur le plus proche, mediane 1.5 m | tireur a 4 m+ libre 4 % | 0 defenseur devant le but 2 % | <=1 18 %
+== ligne+sprint 
+1 <25 n 482
+    ligne prevue devant le ballon 15 %
+    ligne prevue au-dessus de l'attaquant le plus avance 13 %
+    marge ligne-attaquant moyenne -4.6 mediane -7.5
+    situation défense placée 55 %
+    vitesse porteur m/s moyenne 3.0 mediane 3.0
+    depasses par le ballon (joueurs) moyenne 6.5 mediane 6.0
+    vitesse des depasses m/s moyenne 2.3 mediane 1.8
+    situation transition défensive 44 %
+    situation possession installée 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 42, 'repli (trop haut)': 18, 'marquage (trop haut)': 7, 'replacement (trop bas)': 7, 'tenir sa place (trop haut)': 7, 'presseur (trop haut)': 6}
+2 25-40 n 1357
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 1 %
+    marge ligne-attaquant moyenne -6.1 mediane -7.7
+    situation transition défensive 39 %
+    vitesse porteur m/s moyenne 2.9 mediane 3.0
+    depasses par le ballon (joueurs) moyenne 5.4 mediane 6
+    vitesse des depasses m/s moyenne 2.9 mediane 3.1
+    situation défense placée 61 %
+    situation possession installée 0 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 33, 'presseur (trop haut)': 14, 'replacement (trop bas)': 14, 'marquage (trop haut)': 11, 'repli (trop haut)': 9, 'tenir sa place (trop haut)': 5}
+3 40-60 n 2841
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 2 %
+    marge ligne-attaquant moyenne -4.8 mediane -4.3
+    situation défense placée 51 %
+    vitesse porteur m/s moyenne 2.7 mediane 2.8
+    depasses par le ballon (joueurs) moyenne 3.7 mediane 4
+    vitesse des depasses m/s moyenne 2.9 mediane 2.9
+    situation transition défensive 48 %
+    situation possession installée 1 %
+    situation transition offensive 0 %
+    qui casse la ligne : {'replacement (trop haut)': 28, 'replacement (trop bas)': 19, 'presseur (trop haut)': 17, 'marquage (trop haut)': 13, 'tenir sa place (trop haut)': 8, 'couverture (trop haut)': 5}
+4 >60 n 3156
+    ligne prevue devant le ballon 0 %
+    ligne prevue au-dessus de l'attaquant le plus avance 3 %
+    marge ligne-attaquant moyenne -3.3 mediane -0.7
+    situation défense placée 53 %
+    vitesse porteur m/s moyenne 2.6 mediane 2.6
+    depasses par le ballon (joueurs) moyenne 1.4 mediane 1.0
+    vitesse des depasses m/s moyenne 3.7 mediane 3.8
+    situation transition défensive 46 %
+    situation dernier tiers 1 %
+    situation transition offensive 0 %
+    situation possession installée 0 %
+    qui casse la ligne : {'replacement (trop haut)': 48, 'marquage (trop haut)': 20, 'presseur (trop haut)': 12, 'tenir sa place (trop haut)': 10, 'replacement (trop bas)': 6, 'compensation (trop haut)': 2}
+base <25 m du but n 238 | a un marqueur 79 % | marqueur a 4.6 m (median), a 5 m+ 47 % | intensite mediane 0.57 | libre 5 m+ 37 %
+base 25-40 m n 2769 | a un marqueur 19 % | marqueur a 6.5 m (median), a 5 m+ 63 % | intensite mediane 0.58 | libre 5 m+ 61 %
+elite <25 m du but n 146 | a un marqueur 82 % | marqueur a 7.0 m (median), a 5 m+ 65 % | intensite mediane 0.65 | libre 5 m+ 42 %
+elite 25-40 m n 1939 | a un marqueur 19 % | marqueur a 4.3 m (median), a 5 m+ 46 % | intensite mediane 0.65 | libre 5 m+ 60 %
+ligne <25 m du but n 138 | a un marqueur 78 % | marqueur a 6.6 m (median), a 5 m+ 65 % | intensite mediane 0.56 | libre 5 m+ 48 %
+ligne 25-40 m n 2293 | a un marqueur 18 % | marqueur a 4.9 m (median), a 5 m+ 50 % | intensite mediane 0.57 | libre 5 m+ 56 %
+marq40 <25 m du but n 269 | a un marqueur 87 % | marqueur a 3.2 m (median), a 5 m+ 25 % | intensite mediane 0.57 | libre 5 m+ 20 %
+marq40 25-40 m n 3032 | a un marqueur 88 % | marqueur a 3.8 m (median), a 5 m+ 35 % | intensite mediane 0.57 | libre 5 m+ 34 %

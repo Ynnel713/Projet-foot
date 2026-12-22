@@ -170,7 +170,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 23 | `L39` | centres : erreur continue et variété |
 | 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) |
 | 25 | `L16` | solde de la liste de transition, partie 1 (à découper au lancement) |
-| 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) |
+| 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) ; avancé en phase 2 le 22/12/2026, après `L191` (DEC-233, dérogation) |
 | 25c | `L157` (créé le 15/12/2026) | redécision après la rotation sur ce qu'il voit, clés de jugement continues (repli (B) du `L156`, DEC-056 et DEC-057 ; règle 2) |
 | 25d | `L161` (créé le 17/12/2026) | renversement appuyé ou en l'air (complément de DEC-070 au `L96` ; règle 2) |
 | 25e | `L165` (créé le 17/12/2026) | attaque sur le temps d'arrivée commun ; marges de course (`REACTION_S`, `DRIBBLE_MARGIN_S`, `THROUGH_RACE_MARGIN_S`) à leur cause (`L163`, DEC-076 ; règle 2) |

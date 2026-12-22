@@ -1,6 +1,6 @@
 # L148: Prudence du porteur selon le coût de la perte, tous postes, incluant passes en retrait à contre-sens et centraux qui portent trop le ballon
 
-**Status:** à faire (14/12/2026) ; phase 4 (`L136`), ajouté à la fin de la phase, avant sa porte `L144` (règle 2).
+**Status:** à faire (14/12/2026) ; **avancé en phase 2 le 22/12/2026** (défense), en tête de la phase après `L191`, avant `L192`, `L93b`, `L55c` et `L57`, par dérogation du propriétaire du 22/12/2026 (règle 3 du `L136`, DEC-233 : « Votre ordre, avec dérogation »), valable pour ce seul ticket (le propriétaire juge urgent le « QI foot » du porteur). Auparavant : phase 4 (`L136`), à la fin de la phase, avant sa porte `L144` (règle 2). Systémique : fusion après la porte 2 (`L54`).
 
 **Fusion du 17/12/2026** (DEC-085, décision du propriétaire) : `L95` (passes en retrait à contre-sens) et `L97` (défenseurs centraux qui portent trop le ballon) sont fusionnés ici : même question, la décision du porteur sous pression ; un diagnostic, un correctif. Fichiers d'origine conservés (statut « fusionné dans `L148` ») : causes probables et pistes des `L95` et `L97` à reprendre au diagnostic. Le lot hérite de leur marque « urgent » (visionnage du 08/12/2026).
 
@@ -26,7 +26,32 @@
 
 **Témoins :** buts encaissés après une perte du gardien, isolés dans les rapports des phases 1 et 2 (ils gonflent le témoin « buts » jusqu'à ce ticket).
 
-**Blocked by :** porte 3 (`L106`), comme toute la phase 4. **Bloque :** `L144`.
+**Blocked by :** rien depuis la dérogation du 22/12/2026 (DEC-233 ; auparavant porte 3, `L106`, comme toute la phase 4) ; passe après `L191` dans l'ordre demandé. **Bloque :** `L54` (porte 2, depuis le 22/12/2026), `L144`.
+
+## Note des apports du 22/12/2026 : passes en retrait et erreur de choix
+
+Constats remesurés le 22/12/2026 sur `2b83ca6b`, autre poste que le PC (`.scratch/v2-realisme/apports-22-12-2026/README.md`, scripts et sortie dans `mesures-moteur-recent/`). Ils reprennent les tickets `04k` (défenseurs et gardien qui portent trop) et `24b` (erreurs de choix, dont passes en retrait) d'une ancienne copie du projet ; `24b` touche aussi la cause 3 et la dette D-52.
+
+**04k** : possessions de plus de 6 s dans son tiers : 0 % (ancien moteur : gardien 20 %, DC 9 %) ; durée d'un DC 1,8 s (3,2 s avant). Le risque pris en conduisant n'a pas été remesuré.
+
+6 extraits de 20 min, ballon à 70 m ou plus de son but, moitié des décisions où la meilleure option vaut le plus :
+- 61 passes reculant d'au moins 10 m, 39 % des passes ; c'est la meilleure option réelle dans 11 % des cas ; valeur perdue médiane 44 %.
+- Comparé aux seules passes et tirs : meilleure option dans 25 % des cas, plus de 30 % de valeur perdue dans 46 %.
+- **Piste de cause :** `decision.choose_action` tire la même ampleur d'erreur pour toutes les options, proportionnelle à la valeur de la **meilleure** (`sigma`). Une option banale peut donc paraître excellente quand la situation est belle.
+- Même tirage rejoué hors match sur ces décisions (approximation : valeurs réelles, sans perception ni goût du risque) :
+
+| Forme de l'erreur | Possessions finissant par un mauvais retrait | Bons choix |
+|---|---|---|
+| Actuelle | 15,8 % | 62 % |
+| Gardée pendant la possession | 12,6 % | 66 % |
+| Proportionnelle à la valeur de chaque option | 6,7 % | 75 % |
+| Actuelle, divisée par deux | 4,4 % | 83 % |
+
+Changer la forme obligerait à recaler `_ERROR_POINTS`. Idée validée par le propriétaire pour le 04k : compter ce que le porteur, et le receveur, devront faire ensuite, avec le risque là où ils se trouvent ; jamais de règle par poste.
+
+À examiner au lancement : `24c` (intention tenue par le porteur, non remesuré) ; idées du `24a` (banc des attributs) à relire, sans lot (`ATT-01` existe, l'effet inversé de Passing n'y apparaît pas).
+
+**Limites :** petits échantillons, pas d'intervalle de confiance, mesures faites sur un autre poste que le PC : elles orientent, elles ne concluent pas ; la base du ticket se mesure sur 100 matchs (PC).
 
 ## Estimation
 
