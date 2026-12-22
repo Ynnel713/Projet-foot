@@ -37,3 +37,4 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+- 22/12/2026 : porteur de la dette D-61 (`docs/DETTES.md`), décision du propriétaire (« Oui, L57 porte D-61 ») après le `L93a` : un défenseur pressé dans ses 35 m dégage dans 1,4 % des situations ; le dégagement au pied est repris par son équipe dans 17 % des cas contre 40 % supposé (`CLEARANCE_KEEP_SHARE`) ; il vise toujours 30 m droit devant (`decision.clearance_point`, partagé tête et pied), jamais la touche. À relire au lancement du `L57`, avec une mesure de base d'abord.
