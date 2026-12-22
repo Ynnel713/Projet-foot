@@ -16,6 +16,12 @@ Constantes validées par le propriétaire le 22/12/2026 (« Tout valider », DEC
 Konstanz, un joueur, têtes debout lentes ; Townend 1988 vers 0,8) ; vitesse de la tête 2,5 m/s (Heading 11) à 5 m/s
 (Heading 99), linéaire (repère partiel : 3,6 à 4,1 m/s debout, Konstanz ; au-delà de 5 m/s, non trouvé). Heading seul
 règle la vitesse de la tête (Strength écartée, décision du propriétaire du 22/12/2026 : « 3. a) »).
+
+Sensibilité du geste (ticket v2-realisme/L55b, DEC-230) : une erreur d'orientation du front dévie la sortie d'autant plus
+que le ballon reçu est dur et la déviation forte (`sensitivity`, dérivée de `strike`) ; l'écart de direction de la remise
+est multiplié par `S / S_REF` (`possession.header_spread`). `S_REF` 1,90 : médiane de S mesurée sur 1 602 remises (base
+du `L55b`, PC, graines 0 à 99), le niveau moyen de précision ne bouge pas ; validée par le propriétaire le 22/12/2026
+(« Modèle de Fred avec S_ref 1,90, je valide »).
 """
 
 from __future__ import annotations
@@ -30,7 +36,25 @@ HEAD_SPEED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 2.5), (99.0, 5.0))
 # instrument numérique, pas une constante produit : orientations essayées (pas de 0,5°) et écart toléré entre la
 # direction obtenue et la direction visée
 _STEPS = 720
+S_REF = 1.90
 _AIM_TOLERANCE_RAD = math.radians(1.0)
+
+
+def sensitivity(ball_velocity: Vec2, out_velocity: Vec2, body_velocity: Vec2) -> float:
+    """Sensibilité S de la direction de sortie à l'orientation du front (L55b, DEC-230) : |dθ_sortie / dθ_front|, la
+    normale de frappe imposée par la sortie voulue (`n = (v_out − v_in) / λ`, `strike`) et la vitesse de la tête le long
+    de `n` gardée ; `dv_out/dδ = −(1 + e)(g·n⊥)·n + λ·n⊥`, `g = v_in − corps`. Renvoi, corps immobile : `1 + |v_in|/|v_out|`.
+    Sans déviation ou sans sortie : 1 (aucune géométrie à amplifier)."""
+    dx, dy = out_velocity.x - ball_velocity.x, out_velocity.y - ball_velocity.y
+    lam = math.hypot(dx, dy)
+    out = out_velocity.length()
+    if lam < 1e-9 or out < 1e-9:
+        return 1.0
+    nx, ny = dx / lam, dy / lam
+    px, py = -ny, nx
+    gn = (ball_velocity.x - body_velocity.x) * px + (ball_velocity.y - body_velocity.y) * py
+    kx, ky = -(1.0 + RESTITUTION) * gn * nx + lam * px, -(1.0 + RESTITUTION) * gn * ny + lam * py
+    return abs(-out_velocity.y * kx + out_velocity.x * ky) / (out * out)
 
 
 def head_speed_mps(player) -> float:

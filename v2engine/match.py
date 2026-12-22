@@ -56,7 +56,7 @@ from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_F
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
 from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
-                                 launch_speed_mps, missed_control_velocity, pass_launch, pass_velocity,
+                                 header_spread, launch_speed_mps, missed_control_velocity, pass_launch, pass_velocity,
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
@@ -1317,7 +1317,7 @@ def _deep_runners(runs: dict | None, now_s: float) -> frozenset[str]:
 def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerState], rivals: list[PlayerState],
              goal: Vec2, keeper: PlayerState | None, now_s: float, set_piece: bool, fouls: list[FoulEvent] | None,
              shots: list[ShotEvent] | None, lost: bool, memory: PerceptionMemory | None = None,
-             header: tuple[float, float] | None = None) -> None:
+             header: tuple[float, float, float] | None = None) -> None:
     """Exécute l'action du porteur : conduite, tir ou passe ; `lost` : ballon perdu en conduite (04a) ou pendant la
     rotation qui précède la passe ou le tir (ticket v2-realisme/07e), même issue (04b). `header` : remise de la tête
     (ticket v2-realisme/L55a), plafond du choc (m/s) et hauteur du contact (m) : la passe part de la tête."""
@@ -1462,7 +1462,8 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.velocity, aim = pass_launch(holder, aimed, [p for p in players if p.team != holder.team], backheel,
                                          getattr(action, "one_touch", False), lofted,  # de première (ticket 31a)
                                          cross=cross, **({"arrival_mps": action.arrival_mps, "through": True} if through else {}),
-                                         **({"header_cap_mps": header[0]} if header is not None else {}))  # L55a
+                                         **({"header_cap_mps": header[0], "header_spread": header[2]}
+                                            if header is not None else {}))  # L55a, L55b
         ball.pass_from = holder.position
         ball.holder = None
         ball.released_by = holder.name
@@ -1666,6 +1667,10 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                         loser_height_m=portee.player_height_m(duel.loser), probability=duel.probability,
                         ball_z_m=z_contact, first=player.name, x=player.position.x, y=player.position.y,
                         kind=ball.aerial_kind))
+                # contact perdu pendant le saut (12c), avant le geste (ticket v2-realisme/L55b, DEC-230) : le gagnant du
+                # ballon qui a perdu le contact fait sa tête en déséquilibre, avec l'élan qui lui reste
+                for p in duel.contact_loser:
+                    _unsettle(p, ball, now_s)
                 player = duel.winner
                 band = portee.player_band(player, min(z_contact, portee.player_ceiling_m(player)))
         # geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : joueur de champ, ballon en l'air touché
@@ -1804,8 +1809,9 @@ def _head(ball: BallState, player: PlayerState, action, players: list[PlayerStat
     rivals = [p for p in players if p.team != player.team]
     opponent_team = "away" if player.team == "home" else "home"
     header = None
-    if action.kind == "pass":  # remise : même plafond que sa décision (`decision.evaluate_options`, L55a)
-        header = (header_max_speed_mps(incoming, action.target.position - player.position, twin), z_contact)
+    if action.kind == "pass":  # remise : même plafond et même difficulté que sa décision (`decision.evaluate_options`)
+        cap = header_max_speed_mps(incoming, action.target.position - player.position, twin)
+        header = (cap, z_contact, header_spread(twin, action.target.position, incoming, cap))  # L55a, L55b
     _execute(ball, twin, action, players, rivals, _OPPONENT_GOAL[player.team], _goalkeeper(opponent_team, players),
              now_s, False, fouls, shots, lost=False, memory=memory, header=header)
 
@@ -1866,8 +1872,8 @@ def _cannot_contest(player: PlayerState, ball: BallState, now_s: float) -> bool:
 
 def _land(ball: BallState, duel: AerialDuelResult, z: float, now_s: float) -> None:
     """Après un duel aérien (ticket v2-realisme/15b1) : le perdant, et tout joueur qui a sauté (ballon au-dessus de sa
-    taille), ne peut pas agir pendant `LANDING_S` (porteur : sa décision est repoussée d'autant) ; le perdant du
-    contact (Strength, à égalité les deux) perd en plus le contact (12c, Balance : vitesse et délai)."""
+    taille), ne peut pas agir pendant `LANDING_S` (porteur : sa décision est repoussée d'autant). Le contact perdu du
+    perdant du contact (Strength, à égalité les deux ; 12c, Balance) est appliqué avant le geste (ticket L55b)."""
     until = now_s + LANDING_S
     for p in (duel.winner, duel.loser):
         if p is duel.loser or jumped(p, z):
@@ -1875,8 +1881,6 @@ def _land(ball: BallState, duel: AerialDuelResult, z: float, now_s: float) -> No
                 ball.next_decision_s = max(ball.next_decision_s, until)
             else:
                 ball.unsettled_until_s[p.name] = max(ball.unsettled_until_s.get(p.name, 0.0), until)
-    for p in duel.contact_loser:
-        _unsettle(p, ball, now_s)
 
 
 def _orient(player: PlayerState, ball_velocity: Vec2, oriented: bool) -> None:

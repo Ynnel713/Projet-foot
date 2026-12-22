@@ -29,7 +29,7 @@ from v2engine.movement import (PlayerState, accel_tau_s, max_speed_mps, reach_in
 from v2engine.off_ball import OPEN_LANE_PROBABILITY
 from v2engine.offside import is_clearly_offside, pass_margin_m, perceived_defence_line, progress
 from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL_MPS, LONG_PASS_M, MAX_PASS_MPS,
-                                  control_probability,
+                                  control_probability, header_spread,
                                   keeper_kick_reach_m, max_pass_reach_m,
                                   pass_success_probability, pass_travel_s,
                                   pressure)
@@ -608,14 +608,17 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
             # remise de la tête (ticket L55a) : plafond du choc vers ce coéquipier
             cap = header_max_speed_mps(header_ball, mate.position - holder.position, holder) \
                 if header_ball is not None and first and not heel else None
+            # difficulté du geste (ticket L55b) : même fonction que l'exécution (`match._head`)
+            spread = header_spread(holder, mate.position, header_ball, cap) if cap is not None else 1.0
             option = _pass_option(holder, mate, opponents, seen_full, team, mode, share, held, margin,
                                   seen_line, gene, 0.0 if heel else turn, heel, first, third_man=third_man,
-                                  header_cap_mps=cap)
+                                  header_cap_mps=cap, header_spread=spread)
             if seen_opponents is not None:  # même passe, adversaires perçus (08d)
                 option = replace(option, seen_value=_pass_option(holder, mate, seen_opponents, seen_full, team, mode,
                                                                  share, held, margin, seen_line, gene,
                                                                  0.0 if heel else turn, heel, first,
-                                                                 third_man=third_man, header_cap_mps=cap).value)
+                                                                 third_man=third_man, header_cap_mps=cap,
+                                                                 header_spread=spread).value)
             options.append(option)
     if deep_runners and not one_touch:  # passe en profondeur vers un appel dans le dos (lot v2-collectif/L40a)
         lag = through_read_lag_s(holder)  # timing : il lit la course avec ce retard
@@ -830,17 +833,18 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
                  margin: float, seen_line: float, gene: float, turn: float, backheel: bool,
                  one_touch: bool = False, lofted: bool = False, third_man: bool = False, cross: bool = False,
                  arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False, read: float = 1.0,
-                 header_cap_mps: float | None = None) -> Action:
+                 header_cap_mps: float | None = None, header_spread: float = 1.0) -> Action:
     """Valeur d'une passe vers `mate` (tickets 13, 14, 33), après `turn` secondes de rotation (07e), en talonnade
     ou non, jouée de première ou non (31a), au sol ou en relance longue en l'air (15a). `third_man` : le porteur lit
     le pressing (ticket 15b1) ; la suite vers un coéquipier derrière la première ligne, quand `mate` est devant elle
     ou sur elle, est majorée de `THIRD_MAN_BONUS`. `read` : chance que le receveur lise une passe d'anticipation
     (lot v2-collectif/L40b, `entente.read_probability`) ; non lue, elle est comptée perdue. `header_cap_mps` : remise
-    de la tête (ticket v2-realisme/L55a), plafond du choc : même loi que son exécution."""
+    de la tête (ticket v2-realisme/L55a), plafond du choc, et `header_spread` (L55b) : même loi que son exécution."""
     # le ballon arrive (v2-socle/04) ; en l'air, rien ne la coupe en vol et la retombée se dispute (ticket 15a)
     success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * LONG_BALL_WON if lofted \
         else pass_success_probability(holder, mate, opponents, backheel, one_touch, arrival_mps=arrival_mps,
-                                      through=through, header_cap_mps=header_cap_mps) * read
+                                      through=through, header_cap_mps=header_cap_mps,
+                                      header_spread=header_spread) * read
     if lofted and not cross and launch_blocked(holder, mate.position, opponents):  # ticket v2-collectif/15e2b, R2
         success *= 1.0 - LAUNCH_BLOCK_PROBABILITY
     # temps disponible : il garde le ballon assez longtemps pour jouer (A9 reclassé au ticket 13)

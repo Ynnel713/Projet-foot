@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L55a-apres-100.json",
-    "empreinte v2engine": "ba07e482b5e8312facdc4ea8931ca96de6af9743e4bf2c5b63dc171cd57919c1",
-    "moteur": "fb274824 + L55a (loi de sortie de la remise de la tête, branche claude/v2-realisme-staging)",
+    "fichier": ".scratch/v2-realisme/mesures/L55b-apres-100.json",
+    "empreinte v2engine": "bc6a41024b65e2ca16f2ecb3dcccd477069cab4052c58da05163109d7743e4ad",
+    "moteur": "a0ffbe25 + L55b (état au contact de la remise de la tête, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "PC",
     "processus": 18,
-    "ticket": "v2-realisme/L55a (loi de sortie de la tête, remise) ; gardes dans la bande : ballons libres + 0,7 %, DC + 0,2 %, MDC + 1,4 % (L55a-batterie.log)"
+    "ticket": "v2-realisme/L55b (état au contact de la remise de la tête) ; gardes dans la bande contre leurs références : ballons libres - 2,3 %, DC - 1,0 %, MDC + 1,7 % (L55b-batterie.log : batterie contre L55a-apres-100.json, 0 alerte)"
   },
   "dettes": [
     {

@@ -3138,3 +3138,31 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Constantes** : e = 0,7 (étude de Konstanz, un joueur ; Townend 1988 vers 0,8) ; u = 2,5 m/s (Heading 11) à 5 m/s (Heading 99), repère partiel 3,6 à 4,1 m/s debout (Konstanz) ; σ_t = 0,15 s à 0,03 s, M_cou = 0,20 m, F0 = 0,3 (non trouvés) ; contexte « remise de la tête » Heading 0,7, Passing 0,3 (proposition du `L14` : 0,6 / 0,4).
 - **Décision du propriétaire (22/12/2026)** : « 2. b) je vois plus passing comme la passe au pied mais 30% me semblent correct » ; « 3. a) » (Strength écartée) ; « exact je suis d'accord » (cou tordu et élan dans le `L55a`) ; demande du timing (« Le timing du saut joue énormément chez les bons joueurs de tête ») ; « Tout valider » (timing porté par Heading, Heading dans le duel aérien, contact au front, découpage, toutes les constantes).
 - **Statut** : validée par le propriétaire (citations ci-dessus).
+
+### DEC-230 — `L55b` : état au contact de la remise de la tête (déséquilibre avant le geste, sensibilité S de la loi du choc) et constante S_ref (Fred, niveau 3)
+- **Date** : 22/12/2026
+- **Ticket** : v2-realisme/L55b
+- **Question** : quelle forme pour le facteur qui multiplie les écarts-types de la remise de la tête selon l'état au contact (déséquilibre, duel, déviation, vitesse reçue), sans rustine ni double comptage ?
+- **Recommandation de Fred** : écart de direction × (1 + off_balance) × S / S_ref, écart de longueur × (1 + off_balance) ; contexte « geste en déséquilibre » existant (« écart de la frappe × (1 + pénalité) », carte des attributs) ; contact perdu (`match._unsettle`) des perdants du contact du duel aérien appliqué avant le geste de la tête (le contact précède le ballon ; retiré de `_land`, appel unique) ; S = sensibilité de la direction de sortie à l'orientation du front, dérivée de `tete.strike` (normale imposée par la sortie voulue, vitesse de la tête le long de n gardée ; renvoi, corps immobile : 1 + |v_in|/|v_out|) ; décision et exécution lisent la même loi. Écartés : pentes inventées sur la déviation et la vitesse (option du ticket, quatre constantes sans source), facteur « disputé » (la pression le porte : double comptage), facteur propre de la tête décroisée, S borné (rustine). Classification : local. Trou hors périmètre : `off_balance` non lu par les passes au pied (dette D-66).
+- **Mesures avant la question (PC, 100 matchs, graines 0 à 99, sonde neutre `l55b_sonde.py`)** : S médiane 1,891, p95 2,43, p99 2,62 ; gagnant du duel qui laisse descendre : 0 sur 1 691 duels ; plafond recalculé avec la vitesse perdue au contact sous la vitesse jouée : 32 remises sur 346 de perdants au corps (9,2 %, au-dessus du seuil de 5 % de Fred, soumis au propriétaire).
+- **Constantes** : S_ref = 1,90 (médiane mesurée arrondie à 0,05 : le niveau moyen de précision ne bouge pas ; repli physique 2,0) ; aucune autre (e, u : DEC-229 ; pénalité 0 à 0,30 et `OFF_BALANCE_S` : `v2-attributs-contextes/06`).
+- **Critère d'arrêt** : 100 matchs PC, graines 0 à 99 ; écart tiré « perdu au corps » et « déséquilibré » plus grand que « seul » de 5 % au moins ; chez les seuls, écart croissant avec la vitesse reçue et en renvoi ; écart moyen global dans ± 5 % de la base ; batterie des 12 indicateurs sans alerte, gardes DEC-155.
+- **Décision du propriétaire (22/12/2026)** : « Modèle de Fred avec S_ref 1,90, je valide » (option a, élan réduit compris).
+- **Statut** : validée par le propriétaire (citation ci-dessus).
+
+### DEC-231 — `L55b` : C3 global non tenu par la seule hausse voulue du déséquilibre ; acceptation avec C3 relu sur les remises sans déséquilibre ni contact perdu (Fred, niveau 3)
+- **Date** : 22/12/2026
+- **Ticket** : v2-realisme/L55b
+- **Question** : C3 (écart tiré moyen sur toutes les remises dans ± 5 % de la base) non tenu (+ 7,6 %, RMS + 8,6 %) : accepter ?
+- **Recommandation de Fred** : première hypothèse (S du moteur calculé autrement que le S qui a fixé S_ref) démentie par la mesure (S moteur / S sonde médian 0,995 ; S/1,90 moyen 1,003 ; erreur tirée / σ appliqué 0,90 à 1,07 par tranche de S, 50 matchs PC) ; C3 était mal posé (il incluait la hausse voulue sur les remises déséquilibrées ou perdues au corps, environ 25 %) ; remises sans déséquilibre ni contact perdu : + 4,0 % (RMS + 4,9 %), dans la bande appariée par graine max(± 5 %, ± 1,96·SE) = ± 6,0 % (± 6,2 %). Accepter avec C3' ; C2 en renvoi tenu faiblement (4,11 contre 3,98°), remises par match − 10 %, perdus au corps privés de la vitesse voulue 5,1 %, rapportés.
+- **Décision du propriétaire (22/12/2026)** : « Oui, accepter avec C3 relu comme Fred ».
+- **Statut** : validée par le propriétaire (citation ci-dessus). Leçon (section 9 de `docs/agents/revision-feuille-de-route.md`) : un critère de neutralité de niveau se pose sur la population que la normalisation règle, pas sur l'ensemble qui contient l'effet voulu.
+
+### DEC-232 — `L55b` : réserve A1 de l'expert (gagnant du duel aérien qui capte sans tête après le déplacement de `_unsettle`) (Fred, niveau 3)
+- **Date** : 22/12/2026
+- **Ticket** : v2-realisme/L55b
+- **Question** : `_unsettle` appelé avant le geste prend la branche « sans ballon » pour un gagnant qui contrôle ou capte : prise × (1 − pénalité), plus de délai de décision ni de touche lâchée ; corriger ou inscrire en dette ?
+- **Recommandation de Fred** : garder la prise réduite (loi du contexte « geste en déséquilibre », contact avant la prise) ; perte bornée à l'excédent du délai après contact sur `LANDING_S` ; rejet de « avant le geste seulement si tête » (exception par cas) ; compter les cas : au plus 1 par match → dette nommée portée par la phase 3 ; plus de 1 → correction à la cause dans le `L55b`.
+- **Mesure (PC, 100 matchs, sonde neutre `l55b_sonde_a1.py`, 100/100, `L55b-a1-100.log`)** : 1 538 duels aériens, 0 gagnant perdant du contact sans tête : le cas n'arrive pas dans le moteur actuel (règle : dette ; aucun écart observable).
+- **Décision du propriétaire (22/12/2026)** : « Oui, comme Fred ».
+- **Statut** : validée par le propriétaire (citation ci-dessus).

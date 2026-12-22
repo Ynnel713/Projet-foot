@@ -64,9 +64,11 @@ def test_the_block_probe_counts_a_player_who_lingers_not_one_who_starts_within_t
 def test_frozen_probe_leaves_the_engine_unchanged_and_counts_like_the_block_probe() -> None:
     # 45 min : assez d'épisodes pour que la comparaison ne soit pas 0 = 0 (20 min avant le ticket v2-realisme/L128, qui
     # rend les figés plus rares). Graine 7 depuis le L140a : la graine 0 n'a plus de figé en 45 min (trajectoire changée
-    # par le retrait de R5) ; graines 0 à 7 en 45 min : 0, 2, 4, 1, 2, 3, 3, 6 figés, la 7 garde la plus large marge
-    result = sonde_figes.play(7, 45.0)
-    assert result["empreinte"] == mesure_recuperations.play(7, 45.0, probe=False)["empreinte"]
+    # par le retrait de R5) ; graines 0 à 7 en 45 min : 0, 2, 4, 1, 2, 3, 3, 6 figés, la 7 garde la plus large marge.
+    # Graine 11 depuis le v2-realisme/L55b (remise de la tête selon l'état au contact) : la 7 n'a plus de figé en
+    # 45 min ; graines 0 à 11 : 1, 0, 1, 0, 0, 1, 2, 0, 3, 1, 1, 3 figés, la 11 a la plus large marge (14 épisodes)
+    result = sonde_figes.play(11, 45.0)
+    assert result["empreinte"] == mesure_recuperations.play(11, 45.0, probe=False)["empreinte"]
     # la sonde du bloc compte en ligne ce que la règle du L119d, rejouée sur les séries, compte après coup
     assert sum(result["figés"].values()) > 0
     assert sum(sonde_figes.counted_now(e) for e in result["épisodes"]) == sum(result["figés"].values())
