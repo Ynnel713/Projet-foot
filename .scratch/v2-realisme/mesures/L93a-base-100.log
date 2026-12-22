@@ -1,0 +1,113 @@
+﻿autotest (règles et scènes) :
+  scène H2 : pression 0.68, meilleure passe 0.359, dégagement présent
+  scène H1 : chance de contrôle 6 m/s 0.970, 20 m/s 0.942
+  OK
+matchs : 100
+empreintes identiques à L188-l99-sonde-100.json : 100/100
+
+=== H1 : interceptions au sol ===
+contacts adverses au sol sur passe : 12930 ; gardien 52 ; passeur sur coup de pied arrêté ou remise 56
+interceptions retenues (joueurs de champ, jeu courant) : 12822 (128.22 par match), contrôlées 0.959
+  Sd : 661 cas (6.61 par match) ; contrôlée 0.950 [0.931 ; 0.967] (demi-largeur 0.018) ; chance prévue moyenne 0.938
+  Sf : 968 cas (9.68 par match) ; contrôlée 0.961 [0.949 ; 0.972] (demi-largeur 0.012) ; chance prévue moyenne 0.961
+  autre : 11193 cas (111.93 par match) ; contrôlée 0.959 [0.956 ; 0.963] (demi-largeur 0.003) ; chance prévue moyenne 0.960
+Sd - Sf (contrôlée) : -0.011 [-0.034 ; +0.010]
+contrôle de l'instrument, par case (observé contre chance prévue moyenne) :
+  ('8-14', 'face', '-', '-') : 3171 ; observé 0.967 ; prévu 0.961
+  ('8-14', 'face', 'au bout', '-') : 2459 ; observé 0.967 ; prévu 0.962
+  ('<8', 'face', '-', '-') : 1905 ; observé 0.954 ; prévu 0.962
+  ('<8', 'face', 'au bout', '-') : 1629 ; observé 0.958 ; prévu 0.962
+  ('8-14', 'latéral', 'au bout', '-') : 624 ; observé 0.950 ; prévu 0.960
+  ('>=14', 'face', '-', '-') : 449 ; observé 0.927 ; prévu 0.937
+  ('<8', 'latéral', 'au bout', '-') : 413 ; observé 0.954 ; prévu 0.963
+  ('8-14', 'dos', '-', '-') : 313 ; observé 0.958 ; prévu 0.956
+  ('8-14', 'latéral', '-', '-') : 310 ; observé 0.948 ; prévu 0.953
+  ('8-14', 'dos', 'au bout', '-') : 279 ; observé 0.943 ; prévu 0.957
+  ('>=14', 'face', 'au bout', '-') : 256 ; observé 0.941 ; prévu 0.940
+  ('>=14', 'latéral', '-', '-') : 113 ; observé 0.973 ; prévu 0.941
+  ('>=14', 'latéral', 'au bout', '-') : 108 ; observé 0.935 ; prévu 0.923
+  ('<8', 'latéral', '-', '-') : 91 ; observé 0.978 ; prévu 0.962
+  ('<8', 'dos', 'au bout', '-') : 85 ; observé 0.953 ; prévu 0.963
+  ('>=14', 'dos', '-', '-') : 81 ; observé 0.975 ; prévu 0.944
+  ('8-14', 'latéral', '-', 'lancé') : 76 ; observé 0.961 ; prévu 0.960
+  ('8-14', 'dos', '-', 'lancé') : 66 ; observé 0.955 ; prévu 0.963
+  ('>=14', 'dos', 'au bout', '-') : 62 ; observé 0.935 ; prévu 0.936
+  ('<8', 'dos', '-', '-') : 57 ; observé 0.947 ; prévu 0.960
+  ('8-14', 'dos', 'au bout', 'lancé') : 47 ; observé 0.979 ; prévu 0.967
+  ('8-14', 'face', '-', 'lancé') : 44 ; observé 1.000 ; prévu 0.960
+  ('8-14', 'latéral', 'au bout', 'lancé') : 41 ; observé 0.927 ; prévu 0.964
+  ('<8', 'dos', 'au bout', 'lancé') : 32 ; observé 0.969 ; prévu 0.964
+  ('8-14', 'face', 'au bout', 'lancé') : 19 ; observé 1.000 ; prévu 0.954
+  ('<8', 'latéral', 'au bout', 'lancé') : 14 ; observé 1.000 ; prévu 0.954
+  ('<8', 'dos', '-', 'lancé') : 14 ; observé 1.000 ; prévu 0.969
+  ('<8', 'face', '-', 'lancé') : 11 ; observé 1.000 ; prévu 0.961
+  ('>=14', 'latéral', '-', 'lancé') : 10 ; observé 0.900 ; prévu 0.941
+  ('>=14', 'face', '-', 'lancé') : 8 ; observé 0.875 ; prévu 0.953
+  ('<8', 'latéral', '-', 'lancé') : 8 ; observé 1.000 ; prévu 0.966
+  ('>=14', 'latéral', 'au bout', 'lancé') : 7 ; observé 1.000 ; prévu 0.946
+  ('>=14', 'dos', '-', 'lancé') : 6 ; observé 1.000 ; prévu 0.965
+  ('>=14', 'dos', 'au bout', 'lancé') : 5 ; observé 1.000 ; prévu 0.928
+  ('>=14', 'face', 'au bout', 'lancé') : 5 ; observé 1.000 ; prévu 0.947
+  ('<8', 'face', 'au bout', 'lancé') : 4 ; observé 1.000 ; prévu 0.970
+8 à 14 m/s : effort 0.961 (4278) contre sans effort 0.967 (3171) (vérification, attendu proche)
+lecteurs : 6403, contrôlée 0.963 ; non lecteurs contrôlée 0.955
+  ballon <8 m/s : réceptions visées contrôlées 0.963 (90874) ; interceptions 0.957 (4263)
+  ballon 8-14 m/s : réceptions visées contrôlées 0.962 (21356) ; interceptions 0.963 (7449)
+  ballon >=14 m/s : réceptions visées contrôlées 0.935 (200) ; interceptions 0.941 (1110)
+après un raté (premier événement en 5 s) : {'adversaire': 304, 'coéquipier': 217, 'libre': 3, 'touche': 1}
+  en Sd : {'adversaire': 20, 'coéquipier': 12, 'libre': 1}
+pertes du journal : 183.1 par match ; passe interceptée 142.8 (0.780)
+gardien (à part) : 52 contacts, contrôlés 0.923
+I1 (Sd) : 0.950 [0.931 ; 0.967] (demi-largeur 0.018) ; issue (règle du contrat, lue par la session) : positive
+puissance : Sd 661, Sf 968 (au moins 300) ; demi-largeur I1 0.018 (au plus 0.05)
+
+=== H2 : défenseur pressé dans ses 35 m ===
+S2s : 42 épisodes (0.42 par match) ; choix {'dribble': 36, 'hook': 2, 'pass': 2, 'clearance': 1, 'take_on': 1}
+S2t : 11317 épisodes (113.17 par match) ; choix {'pass': 9040, 'dribble': 1987, 'clearance': 117, 'take_on': 96, 'hook': 77}
+I2a (S2s, dégagement) : 0.024 [0.000 ; 0.081] (demi-largeur 0.041) ; S2t : 0.014
+I2b (S2s sans dégagement, perte dans son tiers en 5 s) : 0.098 [0.021 ; 0.200] (demi-largeur 0.089) ; S2t : 0.049 [0.044 ; 0.053] (demi-largeur 0.004)
+S2s - S2t (perte) : +0.049 [-0.028 ; +0.146]
+cause (S2s sans dégagement, 41) : Cv 40 (0.976), Cp 1 (0.024), Ce 0
+  parmi les pertes : Cv 1.000
+  écart de valeur choix - dégagement (Cv) : médiane 0.0051, quartiles 0.0038 ; 0.0067
+sensibilité seuil 0.6 : S2s 12 ; I2a 0.000 ; I2b 0.083
+sensibilité seuil 0.8 : S2s 280 ; I2a 0.050 ; I2b 0.083
+par décision (sensibilité) : 14037 décisions S2 ; S2s 62, dégagement 0.016
+S2s : tir adverse en 10 s 0.000 ; buts 0 ; à moins de 10 m d'une touche 0.357 ; postes {'LB': 14, 'DC': 13, 'RB': 8, 'MC': 3, 'AD': 3, 'AG': 1}
+dégagements au pied en épisode, suite : {'adversaire': 131, 'coéquipier': 26}
+issue H2 (règle du contrat, lue par la session) : négative
+puissance : S2s 42, S2t 11317 (au moins 300) ; demi-largeurs I2a 0.041 (au plus 0.075), I2b 0.089 (au plus 0.05)
+
+=== H3 : origine des sorties (lecture seule) ===
+touche : 6.06 par match
+    passe : 3.33 (0.550)
+    contre : 1.18 (0.195)
+    autre : duel d'épaule : 0.54 (0.089)
+    tir : 0.45 (0.074)
+    contrôle raté, réception visée : 0.32 (0.053)
+    tacle : 0.15 (0.025)
+    contrôle raté, autre : 0.04 (0.007)
+    conduite : 0.04 (0.007)
+    contrôle raté, interception : 0.01 (0.002)
+corner : 4.61 par match
+    contre : 2.48 (0.538)
+    gardien : 1.08 (0.234)
+    passe : 0.37 (0.080)
+    autre : duel d'épaule : 0.25 (0.054)
+    tir : 0.21 (0.046)
+    tacle : 0.08 (0.017)
+    contrôle raté, autre : 0.07 (0.015)
+    contrôle raté, réception visée : 0.06 (0.013)
+    contrôle raté, interception : 0.01 (0.002)
+sortie de but : 14.56 par match
+    tir : 12.24 (0.841)
+    passe : 1.44 (0.099)
+    conduite : 0.33 (0.023)
+    dégagement, tête : 0.28 (0.019)
+    autre : duel d'épaule : 0.18 (0.012)
+    contre : 0.06 (0.004)
+    gardien : 0.02 (0.001)
+    contrôle raté, autre : 0.01 (0.001)
+
+témoins : buts 5.97, tirs 35.46 par match
+durée : 15.0 min

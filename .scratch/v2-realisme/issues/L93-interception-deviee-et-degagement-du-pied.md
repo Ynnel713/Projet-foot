@@ -20,7 +20,7 @@
 
 **Bloque :** `L80`.
 
-**Status:** à faire
+**Status:** découpé au lancement (22/12/2026, DEC-223, décision du propriétaire : « Oui, lance L93a avec la partie 3 en dette ») : `L93a` (diagnostic, mesure seule, parties 1 et 2) ; correctifs créés à la reprise seulement sur issue positive (DEC-108) ; partie 3 (Passing ressenti sur la passe en profondeur) : dette D-60, phase 4. Constat du lancement : le dégagement au pied existe depuis le `v2-collectif/L43b` (`decision.foot_clearance_options`), toujours droit devant (`clearance_point`, direction au `L57`) ; le critère de volume (touches, corners) n'est plus une cible (règle d'or) ; statut précédent : à faire
 
 ## Estimation
 
