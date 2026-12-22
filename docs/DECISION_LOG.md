@@ -3213,3 +3213,31 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critères d'arrêt** (H1, au `L192`) : 100 matchs, graines 0 à 99, PC : terme du retard de Teamwork ≤ 0,15 m (base 0,6) ; C2' en baisse d'au moins 0,1 (base 1,04) ; hors-jeu 3 à 5 par match ; batterie sans alerte non prédite ; sinon retrait et retour au propriétaire.
 - **Niveau** : 3 (Fred).
 - **Statut** : validée par le propriétaire le 22/12/2026 (réponse citée : « Clore, dette au L192 » ; libellé de l'option rédigé par Claude : clôturer le L191 avec la correction ; le défaut restant devient une dette portée par le L192, qui testera d'abord le retard de Teamwork à la montée seulement). DEC-234 passe de « conditionnelle en cours » à : borne gardée, C2 et C3 non tenus, relus par DEC-235 et DEC-236.
+
+### DEC-237 — `L148a` : contrat de mesure du diagnostic de la prudence du porteur (Fred, niveau 2)
+- **Date** : 22/12/2026
+- **Ticket** : `v2-realisme/L148a` (phase 2, dérogation DEC-233), parent `L148`
+- **Question** : quels indicateurs, quelle attribution aux quatre causes et quels seuils négatif / positif / ambigu pour le diagnostic, sans code moteur ?
+- **Décision** : option C (description I1 à I4, puis rejeu contrefactuel de chaque décision : c1 garde de la conduite à la perte réalisée, c2 coût de la perte au coût réalisé après la perte, c3a / c3b forme et absence de l'erreur de perception, c4 sans goût du risque) ; seuils : négatif si rapport I1 déf / off ≤ 0,5 pour chaque famille (remonte au propriétaire) ou aucune baisse d'I1 déf d'au moins 20 % ; positif si baisse ≥ 30 % (intervalle au-dessus de 20 %), rapport > 0,7 chez GK ou DC, I1 off à ± 10 % ; ambigu sinon, graines 100 à 199. Mise en œuvre : rejeu exact (état des flux relevé et rétabli) au lieu de la réplique approchée de Fred, même intention, plus strict.
+- **Critère d'arrêt** : réplique qui ne retrouve pas le vrai choix, ou empreintes changées par la sonde : arrêt, niveau 3.
+- **Niveau** : 2 (Fred).
+- **Statut** : validée par le propriétaire le 22/12/2026 (réponse citée : « Seuils de Fred, je valide »).
+
+### DEC-238 — `L148a` : correction d'instrument avant le rejeu corrigé (Fred, niveau 2)
+- **Date** : 22/12/2026 (déclarée à 19:30, avant la série corrigée)
+- **Ticket** : `v2-realisme/L148a`
+- **Question** : les biais de c1 (perte réalisée censurée par le lâché volontaire) et de c2 (table en marches au lieu de la grille lissée) sont-ils réels, et quelle suite ?
+- **Décision** : biais réels ; c1 en Kaplan-Meier par case (gêne × tiers, lâché volontaire = sortie d'observation) ; c2 multiplicatif (grille × réalisé / prévu de la case) devient la variante qui compte, c2 brut et c2-témoin rapportés ; gardien décrit sans voter (critère « > 0,7 » lu sur les DC) ; seuils DEC-237 inchangés ; rejeu sur graines 0 à 99 puis 100 à 199, puis le propriétaire tranche (brut et corrigé).
+- **Critère d'arrêt** : réplique à 100 % et empreintes identiques ; perte Kaplan-Meier au moins égale à la perte brute dans chaque case ; sinon arrêt et retour.
+- **Niveau** : 2 (Fred).
+- **Statut** : critère d'arrêt tenu (réplique 100 %, empreintes identiques, contrôle de la survie tenu dans chaque case, 22/12/2026) ; verdict ambigu tranché par le propriétaire (DEC-239).
+
+### DEC-239 — `L148a` : verdict ambigu après les graines 100 à 199 ; ouverture du `L148b` sur le coût de la perte (Fred, niveau 3)
+- **Date** : 22/12/2026
+- **Ticket** : `v2-realisme/L148a`, enfant `v2-realisme/L148b`
+- **Question** : après un verdict ambigu (rapport I1 déf / off des DC 0,694 puis 0,695, à cheval sur 0,7 ; I1 off des DC sous c2 + 7 %, intervalle au-delà de 10 % sur les graines 100 à 199), ouvrir le correctif ou clore en dette ?
+- **Contexte** : sonde corrigée (DEC-238), réplique 100 %, empreintes identiques ; c2 multiplicatif : baisse d'I1 déf GK 72,8 % puis 76,2 %, DC 47,2 % puis 47,4 % ; c2 brut au-dessus de 30 % aussi ; c1 en sens inverse (perte en conduite surestimée près de son but) ; c3a 5 à 9 %, c4 nul.
+- **Décision** : ouvrir `L148b` sur la cause 2 : le coût de la perte tiré de l'état du jeu (gardien sorti, défenseurs derrière le ballon), partout sur le terrain, sans recalage global de la grille ni règle de zone ou de poste ; c1 en dette D-69, c12 rapporté à chaque mesure ; retraits (passes reculant de 10 m ou plus, retraits sous gêne vers sa surface) en témoins avant et après ; toute constante proposée au propriétaire avant le code.
+- **Critère d'arrêt** (L148b) : baisse d'I1 déf des DC sous 20 %, ou I1 off hors de ± 10 % : arrêt, retour au propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred).
+- **Statut** : validée par le propriétaire le 22/12/2026 (réponse citée : « Ouvre le L148b comme le recommande Fred ») ; relue après la réserve A1 de l'expert à la clôture du `L148a`, acceptée par le propriétaire le 22/12/2026 (« J'accepte ») : la baisse de 47 % des DC vient surtout des passes rendues bon marché loin de son but (coût en partie artefact d'horizon), pas du levier du `L148b` ; celui-ci mesure d'abord « c2 déf seul » et « c2 gardien sorti seul » et revient au propriétaire si la baisse des DC est sous 20 %.
