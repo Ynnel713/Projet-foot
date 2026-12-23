@@ -1,0 +1,24 @@
+matchs 60 | premiers contacts adverses 2852
+  autre geste   Pass               propre=None même joueur ensuite=False : 708
+  contre                           propre=False même joueur ensuite=False : 536
+  récupération  réussie            propre=True même joueur ensuite=True : 515
+  interception  Won                propre=True même joueur ensuite=True : 327
+  autre geste   Clearance          propre=None même joueur ensuite=False : 181
+  interception  Success In Play    propre=False même joueur ensuite=False : 171
+  interception  Lost In Play       propre=False même joueur ensuite=False : 157
+  interception  Lost Out           propre=False même joueur ensuite=False : 124
+  contre                           propre=False même joueur ensuite=True : 51
+  récupération  ratée              propre=False même joueur ensuite=False : 41
+  autre geste   Half End           propre=None même joueur ensuite=True : 21
+  interception  Success Out        propre=False même joueur ensuite=False : 7
+  interception  Lost In Play       propre=False même joueur ensuite=True : 5
+  autre geste   Clearance          propre=None même joueur ensuite=True : 2
+  autre geste   Miscontrol         propre=None même joueur ensuite=False : 1
+  autre geste   Pass               propre=None même joueur ensuite=True : 1
+  interception  Success Out        propre=True même joueur ensuite=True : 1
+  autre geste   Carry              propre=None même joueur ensuite=True : 1
+  récupération  réussie            propre=True même joueur ensuite=False : 1
+  interception  Lost Out           propre=False même joueur ensuite=True : 1
+T_tout (décisif)             n=1937 (32.3 par match) 0.436 [0.414 ; 0.455]
+T interceptions + contres    n=1380 (23.0 par match) 0.238 [0.218 ; 0.258]
+T interceptions seules       n=793 (13.2 par match) 0.414 [0.379 ; 0.448]

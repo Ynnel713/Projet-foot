@@ -1,0 +1,25 @@
+
+ballon 5-45 m/s : {'gardée': 358, 'perdue': 1, 'jouée réussie': 74, 'jouée autre': 29} ; passes près d'un adversaire 579, cassures 119 ; témoin coéquipier 359, taux 0.401 ; déviations nettes 0.0
+  T                        0.997 [0.991 ; 1.000]
+  T sans retrait du bruit  0.749 [0.711 ; 0.786]
+  borne basse              0.744 [0.709 ; 0.778]
+  T sans déviations        0.997
+
+ballon 5-8 m/s : {'gardée': 216, 'perdue': 1, 'jouée réussie': 50, 'jouée autre': 20} ; passes près d'un adversaire 155, cassures 48 ; témoin coéquipier 119, taux 0.655 ; déviations nettes 0.0
+  T                        0.995 [0.985 ; 1.000]
+  T sans retrait du bruit  0.815 [0.769 ; 0.864]
+  borne basse              0.794 [0.748 ; 0.838]
+  T sans déviations        0.995
+
+ballon 8-14 m/s : {'gardée': 125, 'perdue': 0, 'jouée réussie': 24, 'jouée autre': 9} ; passes près d'un adversaire 268, cassures 55 ; témoin coéquipier 146, taux 0.329 ; déviations nettes 0.0
+  T                        1.000 [1.000 ; 1.000]
+  T sans retrait du bruit  0.694 [0.632 ; 0.742]
+  borne basse              0.700 [0.641 ; 0.746]
+  T sans déviations        1.000
+
+ballon 14-45 m/s : {'gardée': 17, 'perdue': 0, 'jouée réussie': 0, 'jouée autre': 0} ; passes près d'un adversaire 156, cassures 16 ; témoin coéquipier 94, taux 0.191 ; déviations nettes 0.0
+  T                        1.000 [0.994 ; 1.000]
+  T sans retrait du bruit  0.515 [0.333 ; 0.667]
+  borne basse              0.515 [0.333 ; 0.667]
+  T sans déviations        1.000
+planche non tracée : No module named 'matplotlib'

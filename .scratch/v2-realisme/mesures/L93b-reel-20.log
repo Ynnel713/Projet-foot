@@ -1,0 +1,48 @@
+1874553 755
+1886347 1527
+1899585 2184
+1925299 3005
+1927964 3940
+1953632 4728
+1959846 5444
+1986691 6142
+1996435 6945
+1996436 7505
+2006229 8277
+2006363 9020
+2007448 9701
+2007721 10452
+2010085 11189
+2011166 11711
+2013725 12375
+2015213 12997
+2016236 13706
+2017461 14270
+
+pass_interception : 1455 hors gardien ; au sol, lisibles : 610 (30.5 par match)
+  ballon <8    tous       n=  408 propre 0.870 [0.843 ; 0.896] gardée 0.674 [0.633 ; 0.713] équipe garde 0.725 [0.674 ; 0.771]
+  ballon <8    course <3  n=  161 propre 0.870 [0.821 ; 0.916] gardée 0.708 [0.650 ; 0.766] équipe garde 0.708 [0.622 ; 0.785]
+  ballon <8    3-5,5      n=  153 propre 0.882 [0.830 ; 0.934] gardée 0.627 [0.545 ; 0.708] équipe garde 0.758 [0.699 ; 0.820]
+  ballon <8    >=5,5      n=   94 propre 0.851 [0.776 ; 0.921] gardée 0.691 [0.606 ; 0.772] équipe garde 0.702 [0.632 ; 0.772]
+  ballon 8-14  tous       n=  158 propre 0.911 [0.863 ; 0.957] gardée 0.703 [0.641 ; 0.764] équipe garde 0.665 [0.603 ; 0.731]
+  ballon 8-14  course <3  n=   64 propre 0.891 [0.807 ; 0.967] gardée 0.688 [0.576 ; 0.800] équipe garde 0.641 [0.525 ; 0.764]
+  ballon 8-14  3-5,5      n=   60 propre 0.917 [0.846 ; 0.979] gardée 0.683 [0.565 ; 0.787] équipe garde 0.667 [0.533 ; 0.793]
+  ballon 8-14  >=5,5      n=   34 propre 0.941 [0.857 ; 1.000] gardée 0.765 [0.629 ; 0.892] équipe garde 0.706 [0.600 ; 0.811]
+  ballon >=14  tous       n=   44 propre 0.955 [0.886 ; 1.000] gardée 0.864 [0.784 ; 0.942] équipe garde 0.795 [0.676 ; 0.905]
+  ballon >=14  course <3  n=   22 propre 0.955 [0.840 ; 1.000] gardée 0.864 [0.727 ; 1.000] équipe garde 0.818 [0.588 ; 0.962]
+  ballon >=14  3-5,5      n=   18 propre 0.944 [0.833 ; 1.000] gardée 0.833 [0.700 ; 0.955] équipe garde 0.722 [0.550 ; 0.889]
+  ballon >=14  >=5,5      n=    4 propre 1.000 [1.000 ; 1.000] gardée 1.000 [1.000 ; 1.000] équipe garde 1.000 [1.000 ; 1.000]
+
+pass_reception : 12045 hors gardien ; au sol, lisibles : 11150 (557.5 par match)
+  ballon <8    tous       n= 6290 propre 0.956 [0.949 ; 0.963] gardée 0.785 [0.773 ; 0.796] équipe garde 0.852 [0.833 ; 0.868]
+  ballon <8    course <3  n= 4619 propre 0.971 [0.965 ; 0.976] gardée 0.811 [0.797 ; 0.826] équipe garde 0.878 [0.862 ; 0.892]
+  ballon <8    3-5,5      n= 1283 propre 0.937 [0.921 ; 0.951] gardée 0.716 [0.693 ; 0.740] équipe garde 0.811 [0.781 ; 0.837]
+  ballon <8    >=5,5      n=  388 propre 0.848 [0.804 ; 0.887] gardée 0.696 [0.648 ; 0.744] équipe garde 0.673 [0.622 ; 0.724]
+  ballon 8-14  tous       n= 4558 propre 0.972 [0.967 ; 0.978] gardée 0.865 [0.853 ; 0.874] équipe garde 0.831 [0.816 ; 0.844]
+  ballon 8-14  course <3  n= 3396 propre 0.976 [0.971 ; 0.981] gardée 0.869 [0.857 ; 0.879] équipe garde 0.856 [0.841 ; 0.871]
+  ballon 8-14  3-5,5      n=  974 propre 0.963 [0.952 ; 0.972] gardée 0.841 [0.820 ; 0.863] équipe garde 0.778 [0.745 ; 0.812]
+  ballon 8-14  >=5,5      n=  188 propre 0.947 [0.917 ; 0.973] gardée 0.910 [0.851 ; 0.952] équipe garde 0.644 [0.569 ; 0.718]
+  ballon >=14  tous       n=  302 propre 0.947 [0.926 ; 0.967] gardée 0.791 [0.757 ; 0.831] équipe garde 0.652 [0.597 ; 0.712]
+  ballon >=14  course <3  n=  170 propre 0.953 [0.915 ; 0.983] gardée 0.747 [0.697 ; 0.797] équipe garde 0.706 [0.628 ; 0.786]
+  ballon >=14  3-5,5      n=   97 propre 0.948 [0.902 ; 0.989] gardée 0.835 [0.768 ; 0.907] équipe garde 0.629 [0.525 ; 0.727]
+  ballon >=14  >=5,5      n=   35 propre 0.914 [0.824 ; 1.000] gardée 0.886 [0.786 ; 0.971] équipe garde 0.457 [0.275 ; 0.677]

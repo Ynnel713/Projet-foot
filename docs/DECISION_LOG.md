@@ -3276,3 +3276,15 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : le défaut vu à l'écran reste visible jusqu'à la porte 2 ; l'écart sans ballon n'a pas de confirmation indépendante.
 - **Niveau** : 3 (Fred).
 - **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Clore avec dettes (Recommandé) » ; libellé de l'option rédigé par Claude).
+
+### DEC-243 — `L93b` : pas de constante sur l'interception, clôture en dette, surnombre de contacts diagnostiqué d'abord (Fred, niveau 3)
+- **Date** : 23/12/2026
+- **Ticket** : `v2-realisme/L93b`
+- **Question** : faut-il rendre le contrôle plus difficile à l'interception, et de combien ?
+- **Contexte** : moteur 95,5 % de contacts adverses contrôlés (128,0 par match, 100 matchs, PC) ; réel 0,436 [0,414 ; 0,455] (StatsBomb, Ligue 1 2015/16, 60 matchs, règle écrite avant lecture), environ 43 contacts par match ; SkillCorner écarté (témoin de bruit en échec, premier chiffre de 74,5 % retiré). Rapporté aux passes au sol : environ 10 % touchées par l'adversaire dans le moteur (dénominateur reconstitué) contre 7,5 % au réel ; au moins la moitié de l'excès en nombre vient du volume de passes, renvoyé à la calibration.
+- **Décision** : aucun code ; dettes D-75 (maîtrise) et D-76 (part des passes touchées), D-76 diagnostiquée avant la porte 2, D-75 seulement après.
+- **Écart à la règle écrite** : elle demandait un correctif calé sur 0,436, donc D = 56 ; écartée par Fred et par le propriétaire.
+- **Alternatives rejetées** : D = 56 (9 % de ballons gardés sous 50 en First Touch, 72 ratés par match, 18 au réel) ; une autre constante choisie après lecture ; un terme d'effort (aucun appui réel) ; un essai immédiat, à refaire après D-76.
+- **Risques** : l'interception trop parfaite reste visible ; l'écart de D-76 (rapport voisin de 1,4, et non 3 comme l'écrivaient l'avis de Fred et la question posée au propriétaire, en nombre par match) dépend de deux annotations différentes.
+- **Niveau** : 3 (Fred).
+- **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Clore », à la question « clore le L93b en dette et créer le ticket de diagnostic avant la porte 2, ou essayer la constante à 56 »). Réserve A1 de l'expert (part des passes, pas nombre par match) acceptée par le propriétaire le 23/12/2026 : « J'accepte ».

@@ -1,0 +1,7 @@
+passes : 13979
+  ballon 5-8 adversaire images    469 passes   238 avec cassure   99 (0.416 ; par image 0.2111)
+  ballon 5-8 loin       images  11606 passes  3180 avec cassure  230 (0.072 ; par image 0.0198)
+  ballon 8-14 adversaire images    543 passes   325 avec cassure   77 (0.237 ; par image 0.1418)
+  ballon 8-14 loin       images  39286 passes  8730 avec cassure  287 (0.033 ; par image 0.0073)
+  ballon 14-45 adversaire images    218 passes   167 avec cassure   18 (0.108 ; par image 0.0826)
+  ballon 14-45 loin       images  20582 passes  4769 avec cassure  119 (0.025 ; par image 0.0058)
