@@ -6,27 +6,16 @@ Créé le 17/12/2026 (DEC-093), lot `methode/VIS-01` (5 h : 1 h de grille, 4 h d
 
 ## Cadence
 
-Un match complet par vingt lots livrés, aux créneaux VIS-02 à VIS-07 :
-
-| Créneau | Moment |
-|---|---|
-| VIS-02 | porte 1 verte (`L142`) |
-| VIS-03 | porte 2 (`L54`) |
-| VIS-04 | porte 3 (`L106`) |
-| VIS-05 | porte 4 (`L144`) |
-| VIS-06 | porte 5 (`L124`) |
-| VIS-07 | fin de la calibration (`L82`) — **porte dure** (DEC-110) : deux matchs complets sur le moteur calibré, grille signée par le propriétaire ; sans elle, la calibration n'est pas déclarée verte |
-
-Le match visionné est tiré sur la révision de la porte, graine notée dans le ticket du créneau (indice et rejeu : section « Mode opératoire »).
-
-Les tickets nés des visionnages VIS-02 à VIS-07 sont pris sur la réserve « correctifs post-VIS-xx » (lot `methode/RESERVE-VIS`, 25 h non allouées, activables seulement sur GO du propriétaire, DEC-111).
+**Remplacée le 24/12/2026 (DEC-259).** Les créneaux `VIS-02` à `VIS-06` sont retirés : le propriétaire ne peut pas regarder les matchs régulièrement. Entre les portes, l'effet à l'écran se lit au tableau de bord (`methode/ECRAN-01`, DEC-258). Les neuf catégories ci-dessous restent la liste de ce que la calibration doit couvrir : à `VIS-07`, chacune a au moins une mesure ou porte la mention « non couverte » acceptée par le propriétaire. `VIS-07` reste une porte dure ; sa formulation est dans sa fiche. Les tickets qui en naissent sont pris sur `methode/RESERVE-VIS` (25 h, sur GO, DEC-111).
 
 ## Mode opératoire (VIS-01, 18/12/2026)
 
+**Depuis le 24/12/2026 (DEC-259)**, ce mode opératoire ne sert plus qu'à un visionnage demandé par le propriétaire ; `VIS-07` suit sa propre fiche (20 paires d'extraits de 12 s, et non deux matchs entiers).
+
 Le match visionné doit être **rejouable et mesurable** : ce que le propriétaire voit à l'écran est le match que Claude mesure ensuite, au tick près. Aucun code nouveau : l'outil d'enregistrement et le rejeu existent (`scripts/record_v2_trace.py`, ticket `v2-ecran-match/00`).
 
-1. **Choix du match (Claude, au créneau)** : indice `k = 700 + n` pour VIS-0n (VIS-02 : 702 ; VIS-07, deuxième match : 717) ; graine `AUDIT_SEED + k` (20 260 923 + k) et affiche du banc (`clubs[2k mod 18]` contre `clubs[2k + 1 mod 18]`, Ligue 1). C'est le match d'indice `k` de `scripts.bench_series` et de `scripts.scenarios` (contrôle du 18/12/2026 : indice 1 enregistré par cet outil, Angers 1-0 Troyes, même score que le banc). Indices hors de la réserve de validation et des séries de référence en cours (graines 0 à 199 des portes) ; d'autres séries passées ont pu les jouer, sans conséquence pour un visionnage, sur lequel rien n'est réglé.
-2. **Enregistrement (Claude)** : `.venv\Scripts\python.exe -m scripts.record_v2_trace vis-0n "<domicile>" "<extérieur>" <graine>` sur la révision de la porte (environ 2 min ; fichier `ui/src/dev/fixtures/vis-0n.json`, hors git ; à VIS-07, deux fichiers : `vis-07a` pour l'indice 707, `vis-07b` pour l'indice 717). Révision, indice, graine et affiche notés dans le ticket du créneau.
+1. **Choix du match (Claude, au créneau)** : indice `k = 700 + n` pour VIS-0n (numéro libre) ; graine `AUDIT_SEED + k` (20 260 923 + k) et affiche du banc (`clubs[2k mod 18]` contre `clubs[2k + 1 mod 18]`, Ligue 1). C'est le match d'indice `k` de `scripts.bench_series` et de `scripts.scenarios` (contrôle du 18/12/2026 : indice 1 enregistré par cet outil, Angers 1-0 Troyes, même score que le banc). Indices hors de la réserve de validation et des séries de référence en cours (graines 0 à 199 des portes) ; d'autres séries passées ont pu les jouer, sans conséquence pour un visionnage, sur lequel rien n'est réglé.
+2. **Enregistrement (Claude)** : `.venv\Scripts\python.exe -m scripts.record_v2_trace vis-0n "<domicile>" "<extérieur>" <graine>` sur la révision de la porte (environ 2 min ; fichier `ui/src/dev/fixtures/vis-0n.json`, hors git). Révision, indice, graine et affiche notés dans le ticket du créneau.
 3. **Visionnage (propriétaire)** : `simulafoot.bat`, puis l'adresse `http://localhost:5173/v2?fixture=vis-0n` ; `&t=<minute>` ouvre à une minute, `&speed=<x>` règle la vitesse, `&paused=1` démarre en pause. Une ligne par item du modèle de compte rendu, avec la minute.
 4. **Mesure (Claude, après)** : chaque item `jaune` ou `rouge` est relu dans la trace du même match (minute, joueurs, événements), puis confronté aux repères ci-dessous avant de créer un ticket.
 
@@ -55,12 +44,7 @@ Mis à jour par Claude à chaque créneau (synthèse de VIS-01). La réserve « 
 
 | Créneau | Porte | Statut | Révision | Indice, graine, affiche | Rouges (dont couverts par une dette) | Tickets créés | Réserve consommée |
 |---|---|---|---|---|---|---|---|
-| VIS-02 | `L142` | en attente de la porte | | 702 | | | |
-| VIS-03 | `L54` | en attente | | 703 | | | |
-| VIS-04 | `L106` | en attente | | 704 | | | |
-| VIS-05 | `L144` | en attente | | 705 | | | |
-| VIS-06 | `L124` | en attente | | 706 | | | |
-| VIS-07 | `L82` (porte dure) | en attente | | 707 et 717 | | | |
+| VIS-07 | `L82` (porte dure) | en attente | | séance en aveugle, voir la fiche | | | |
 
 ## Séquencement
 

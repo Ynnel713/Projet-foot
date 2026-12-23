@@ -1,0 +1,90 @@
+--- a/.claude/skills/valider-ticket-simulafoot/cloture.py
++++ b/.claude/skills/valider-ticket-simulafoot/cloture.py
+@@ -40,8 +40,14 @@
+ VERDICTS_EXPERT = ("APPROVED", "APPROVED_WITH_RESERVATIONS", "REJECTED", "INCONCLUSIVE")
+ SECTIONS = ("Identification", "Analyse du réalisme", "Vérifications", "Anomalies", "Recommandation finale")
+ # Ligne de statut exigée au commit d'un ticket clôturé (la suite de la ligne, réserves ou précisions, est libre).
+-STATUT_LIVRE = re.compile(r"\*\*Status:\*\* livré \(\d{2}/\d{2}/\d{4}\), validé expert \+ QC")
++STATUT_LIVRE = re.compile(r"\*\*Status:\*\* livré \(\d{2}/\d{2}/\d{4}\), validé expert \+ (?:QC|forme)")
++# Revue unique (DEC-260) : sans fichier du moteur ni du dispositif de validation, l'expert et forme.py suffisent.
++QC_OBLIGATOIRE = ("v2engine/", ".claude/")
+ _QC = {"VALIDÉ": "VALIDÉ", "VALIDE": "VALIDÉ", "REFUSÉ": "REFUSÉ", "REFUSE": "REFUSÉ", "BLOQUÉ": "BLOQUÉ", "BLOQUE": "BLOQUÉ"}
++
++
++def revue_unique(fichiers: list[str]) -> bool:
++    return not any(f.replace("\\", "/").startswith(QC_OBLIGATOIRE) for f in fichiers)
+ 
+ 
+ def _git(*args: str) -> str:
+@@ -83,19 +89,21 @@
+     return (verdicts[0] if len(verdicts) == 1 else None), defauts
+ 
+ 
+-def decider(expert: str | None, defauts: list[str], qc: str | None, reserves_acceptees: bool) -> tuple[str, str]:
+-    """Table de clôture : seul APPROVED (ou réserves acceptées par le propriétaire) + QC VALIDÉ donne VALIDÉ."""
++def decider(expert: str | None, defauts: list[str], qc: str | None, reserves_acceptees: bool,
++            unique: bool = False) -> tuple[str, str]:
++    """Table de clôture : seul APPROVED (ou réserves acceptées par le propriétaire) + QC VALIDÉ donne VALIDÉ.
++    `unique` : aucun QC exigé (voir `revue_unique`) ; un QC rendu malgré tout compte comme avant."""
+     if expert == "REJECTED" or qc == "REFUSÉ":
+         return "REFUSÉ", f"expert {expert or 'sans verdict'}, QC {qc or 'absent'}"
+     if defauts:
+         return "BLOQUÉ", "rapport expert inexploitable : " + " ; ".join(defauts)
+-    if qc is None:
++    if qc is None and not unique:
+         return "BLOQUÉ", "verdict du contrôle qualité absent"
+     if expert == "INCONCLUSIVE" or qc == "BLOQUÉ":
+         return "BLOQUÉ", f"expert {expert}, QC {qc}"
+     if expert == "APPROVED_WITH_RESERVATIONS" and not reserves_acceptees:
+         return "BLOQUÉ", "réserves de l'expert non acceptées explicitement par le propriétaire"
+-    return "VALIDÉ", f"expert {expert}{' (réserves acceptées par le propriétaire)' if expert != 'APPROVED' else ''}, QC VALIDÉ"
++    return "VALIDÉ", f"expert {expert}{' (réserves acceptées par le propriétaire)' if expert != 'APPROVED' else ''}, {'QC VALIDÉ' if qc else 'revue unique sans QC'}"
+ 
+ 
+ def controle_forme(ticket: str, base: str, fichiers: list[str]) -> tuple[list[str], list[str]]:
+@@ -202,11 +210,11 @@
+     if manquants:
+         return [f"clôture sans les champs {', '.join(manquants)} (entrée ancienne ou écrite à la main)"]
+     ticket, fichiers = c["ticket"], c["fichiers"]
+-    textes = ("ticket", "base", "empreinte", "rapport", "rapport_sha256", "qc_id", "expert")
++    textes = ("ticket", "base", "empreinte", "rapport", "rapport_sha256", "expert")
+     bien_formee = (all(isinstance(c[k], str) and c[k] for k in textes)
+                    and c["sous_etape"] == f"{ticket}/cloture"
+                    and isinstance(fichiers, list) and fichiers and all(isinstance(f, str) and f for f in fichiers)
+-                   and isinstance(c["reserves_acceptees"], bool))
++                   and isinstance(c["qc_id"], str) and isinstance(c["reserves_acceptees"], bool))
+     if not bien_formee:
+         return ["clôture mal formée (champ vide, type inattendu ou ticket incohérent)"]
+     ids = [e["id"] for e in entrees]
+@@ -214,7 +222,8 @@
+         return ["identifiants dupliqués dans le journal, référence QC ambiguë"]
+     raisons = []
+     qc = qc_courant(entrees[:-1], ticket)
+-    if qc is None or qc["id"] != c["qc_id"] or qc["verdict"] != "VALIDÉ":
++    sans_qc = qc is None and not c["qc_id"] and revue_unique(fichiers)
++    if not sans_qc and (qc is None or qc["id"] != c["qc_id"] or qc["verdict"] != "VALIDÉ"):
+         raisons.append(f"la clôture ne cite pas le dernier contrôle qualité VALIDÉ de {ticket}")
+     try:
+         actuelle = empreinte(c["base"], fichiers)
+@@ -260,6 +269,12 @@
+     assert decider("APPROVED_WITH_RESERVATIONS", ok, "VALIDÉ", False)[0] == "BLOQUÉ"
+     assert decider("APPROVED_WITH_RESERVATIONS", ok, "VALIDÉ", True)[0] == "VALIDÉ"
+     assert decider("APPROVED", ok, None, False)[0] == "BLOQUÉ"
++    assert decider("APPROVED", ok, None, False, unique=True)[0] == "VALIDÉ"
++    assert decider("APPROVED", ok, "REFUSÉ", False, unique=True)[0] == "REFUSÉ"
++    assert decider("REJECTED", ok, None, False, unique=True)[0] == "REFUSÉ"
++    assert decider("APPROVED_WITH_RESERVATIONS", ok, None, False, unique=True)[0] == "BLOQUÉ"
++    assert revue_unique(["scripts/a.py", "docs/b.md"]) and not revue_unique(["scripts/a.py", "v2engine/m.py"])
++    assert not revue_unique([".claude/agents/expert.md"])
+     assert decider(None, ["absent"], "VALIDÉ", True)[0] == "BLOQUÉ"  # rapport absent ≠ accord
+     corps = "".join(f"## {s}\nx\n" for s in SECTIONS)
+     bon = f"Ticket : c/01\nEmpreinte : ab12\nVerdict : APPROVED\n{corps}"
+@@ -326,7 +341,7 @@
+     qc_verdict = qc["verdict"] if qc else None
+     if a.qc and _QC.get(a.qc.upper()) != qc_verdict:
+         defauts.append(f"verdict QC annoncé {a.qc} ≠ dernier verdict journalisé {qc_verdict or 'absent'}")
+-    verdict, raison = decider(expert, defauts, qc_verdict, a.reserves_acceptees)
++    verdict, raison = decider(expert, defauts, qc_verdict, a.reserves_acceptees, revue_unique(a.fichiers))
+     forme, a_verifier = controle_forme(a.ticket, a.base, a.fichiers)
+     for v in a_verifier:
+         print(f"A_VERIFIER:{v}")

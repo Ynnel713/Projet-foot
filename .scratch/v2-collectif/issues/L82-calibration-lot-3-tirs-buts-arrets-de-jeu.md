@@ -13,7 +13,7 @@
 
 **Bloque :** `L83`, `L84`, `L85`, `L86`, `L87`, `L88`, `L89`, `L90`, `L91`, `E09` (`L92` retiré le 17/12/2026, DEC-098).
 
-**Status:** à faire ; **clôture conditionnée à VIS-07** (porte dure, décision du propriétaire du 17/12/2026, DEC-110) : deux matchs complets du moteur calibré regardés et grille signée par le propriétaire avant de déclarer la calibration verte ; un volume encore hors bande lit l'annexe des leviers de `docs/CAL_01_PROTOCOLE.md` (section 7, DEC-109).
+**Status:** à faire ; **clôture conditionnée à VIS-07** (porte dure, DEC-259 du 24/12/2026, remplace DEC-110) : tableau de bord d'effet écran, neuf catégories couvertes et séance en aveugle, formulation dans la fiche `VIS-07` ; un volume encore hors bande lit l'annexe des leviers de `docs/CAL_01_PROTOCOLE.md` (section 7, DEC-109).
 
 ## Estimation
 

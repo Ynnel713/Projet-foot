@@ -10,6 +10,8 @@
 
 **Dettes portées :** D-48 et D-43 (`docs/DETTES.md`) ; D-43 ajoutée le 21/12/2026 (`L23c`, DEC-202, décision du propriétaire : « L187 porte D-43 et D-48 »), avec sa contrainte : toute réduction du rayon de tacle se fait en un seul lot avec la distance d'arrêt du presseur et la zone du tacle glissé ; relit aussi la part « duel non tranché » de D-49 (grappes : 11 782 épisodes de 1 s et plus sur 13 249 sans duel tracé au `L23c`).
 
+**Dette D-82 (DEC-256, DEC-257, 24/12/2026) :** ce lot la porte, avec rendez-vous **bloquant** à la porte 3 (`L106`). Mesure : pressings suivis d'une récupération en 5 s, référence porte 1 (0,2075) sans exception. Effet attendu : un presseur qui arrive vite gêne plus tôt le porteur. Le chiffre n'est jamais réglé pour lui-même (règle d'or) ; s'il ne remonte pas, le propriétaire tranche à la porte 3.
+
 **Ce que fera le joueur :** un défenseur qui fonce sur le joueur en train de contrôler, passer ou décider le gêne davantage qu'un défenseur planté à la même distance, parce qu'il peut l'atteindre plus tôt ; la gêne se lit au temps qu'il faut à l'adversaire pour arriver (élan, Pace, Acceleration, délai de réaction), et non plus à sa seule distance.
 
 ## État du moteur (lu le 20/12/2026, `L23b`)

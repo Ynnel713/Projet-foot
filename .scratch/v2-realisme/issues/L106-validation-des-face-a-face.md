@@ -25,6 +25,8 @@
 
 **Status:** à faire ; **porte 3** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série.
 
+**Ajout du 24/12/2026 (DEC-256 à DEC-258), à reprendre dans le contrat :** dérive cumulée bloquante contre la porte 1 (D-82 comprise, sans exception) ; fidélité aux attributs bloquante (défense et gardien : rouge si un attribut n'a pas d'effet établi dans le bon sens entre 60 et 85 (deux précisions du propriétaire du 24/12/2026 : DEC-257), ou si un attribut déjà visible ne l'est plus) ; tableau de bord d'effet écran rapporté. Règles : `docs/agents/portes.md`, règle commune.
+
 ## Estimation
 
 | Poste | Durée |

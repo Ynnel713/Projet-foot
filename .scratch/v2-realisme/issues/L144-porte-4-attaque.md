@@ -10,6 +10,8 @@
 
 **Blocked by :** porte 3 (`L106`) et tous les lots de la phase 4. **Bloque :** toute la phase 5, porte 5 (`L124`).
 
+**Ajout du 24/12/2026 (DEC-256 à DEC-258), à reprendre dans le contrat :** dérive cumulée bloquante contre la porte 1 ; fidélité aux attributs bloquante (attaque : même critère qu'à la porte 3) ; tableau de bord d'effet écran rapporté. Règles : `docs/agents/portes.md`, règle commune.
+
 ## Estimation
 
 Contrat 40 min ; lecture 40 min ; clôture allégée 40 min. **Total 2 h**, confiance moyenne. Temps machine : environ 45 min.

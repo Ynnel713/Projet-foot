@@ -1639,6 +1639,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 2) ; appliquée.
 
 ### DEC-093 — Revue de la feuille de route (partie 2) : VIS-01, grille de visionnage et cadence (validée par le propriétaire)
+- **Cadence retirée le 24/12/2026 par DEC-259** (`VIS-02` à `VIS-06`) ; la grille reste.
 - **Date** : 17/12/2026
 - **Ticket** : revue de la feuille de route du 17/12/2026, partie 2 (instruments de méthode, aucun code moteur)
 - **Question** : comment rendre le visionnage du propriétaire reproductible ?
@@ -1878,6 +1879,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   - 17/12/2026, décision du propriétaire ; appliquée. Même jour, corrections du tableau demandées par le propriétaire (hors DEC) : porte 5 (`L124`) pour `L62`, `L63`, `L64` ; `L124` attend `L144` et non `L122` ; `E01` non démarrable ; `AUTHORED-RULES` attend `CON-01` (fiche mise à jour) ; `CAL-01` garde « démarrable » avec la note « protocole : lancer le jour de la porte ».
 
 ### DEC-110 — Après la revue de la feuille de route : VIS-07 en porte dure (validée par le propriétaire)
+- **Remplacée le 24/12/2026 par DEC-259** (formulation de la porte dure).
 - **Date** : 17/12/2026
 - **Ticket** : suite de la revue de la feuille de route du 17/12/2026 (après la partie 3 ; aucun code moteur)
 - **Question** : la calibration peut-elle être déclarée verte sans l'œil du propriétaire ?
@@ -3439,3 +3441,75 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : défenseur un peu trop bas, espace devant lui ; 3 m et 30 m sans repère réel.
 - **Critère d'arrêt** : la paire sur une autre action ou une autre grandeur échoue encore au contrôle.
 - **Niveau** : 3. **Statut** : validée par le propriétaire le 23/12/2026 : « Garder les deux (Recommandé) ».
+
+### DEC-256 — Priorité à la qualité du rendu, règle des trois tickets, dérive cumulée bloquante dès la porte 3 (propriétaire)
+- **Date** : 24/12/2026
+- **Ticket** : `projet/audit-methode-24-12-2026` (audit de la méthode du 23/12/2026 ; aucun fichier de `v2engine/`)
+- **Question** : comment empêcher qu'une suite de petites baisses acceptées une par une dégrade le moteur, sans fixer d'objectif de débit ?
+- **Contexte** : la bande de garde compare chaque lot au précédent ; les pressings suivis d'une récupération sont ainsi passés de 0,2075 (porte 1) à 0,1674 (porte 2), − 19,3 %, sans lot rouge. Au moment du GO, la porte 2 était commitée (`4427971d`) mais **rouge et arrêtée** (DEC-254), pas verte : la session a appliqué les huit points parce qu'aucun ne touche au moteur, et l'a dit au propriétaire.
+- **Décision** : (1) qualité du rendu et fidélité aux attributs FM d'abord ; ni plafond de temps, ni objectif de débit. (2) Après trois tickets de suite sans code gardé sur une même question : cause nommée, ou dette avec porteur et rendez-vous ; pas de quatrième. (3) Dès la porte 3, dérive cumulée **bloquante** : 12 lignes de la batterie, bande existante max(± 5 %, ± 1,96·SE appariée), contre une référence fixe, la porte 1 (`236986c`, `L142-cand-banc-100.json`, rejeu `L142-cand-banc-g100-199.json`) ; sortie de bande dans le sens de la dégradation, confirmée sur les graines 100 à 199 : porte bloquée. (4) La référence ne se déplace que si la mesure a changé de contenu ou si la cause est prouvée, par décision **datée avant la série** ; premier déplacement : ballons libres et courses rapides (parts et DC, MDC), référence `L188-apres-100.json` (DEC-214, DEC-215), **provisoire** : ces séries contiennent le défaut de `meeting_point` (DEC-254), la référence est redécidée après le `L195`, avant la série de la porte 3 (réserve A1 de l'expert, 24/12/2026).
+- **Justification** : une référence qui suit le moteur ne voit pas une dérive lente ; la bande existante évite un seuil nouveau sans source.
+- **Alternatives rejetées** : 10 % fixe (sans source) ; plafond de 50 % du temps sans code ; objectif de débit ; accepter la dérive en dette à chaque porte.
+- **Risques** : une vraie amélioration lue comme une dérive ; la date avant la série oblige à le dire avant de voir le chiffre.
+- **Critère d'arrêt** : deux déplacements de référence demandés après avoir vu une série : la règle est revue avec le propriétaire.
+- **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026). Caractère provisoire de la référence `L188` : « Provisoire (Recommandé) » (propriétaire, 24/12/2026).
+
+### DEC-257 — `ATT-02`, lecture unique de la fidélité aux attributs ; fidélité bloquante aux portes 3 et 4 ; D-82 au `L187` (propriétaire)
+- **Date** : 24/12/2026
+- **Ticket** : `projet/audit-methode-24-12-2026` (audit de la méthode du 23/12/2026 ; aucun fichier de `v2engine/`)
+- **Question** : qui porte les attributs qui ne se voient pas, et à quel moment cela bloque-t-il ?
+- **Contexte** : 34 attributs branchés, 16 mesurés entre 20 et 80, 7 entre 60 et 85 dont 3 visibles (Aggression, Tackling, Decisions), 2 à effet faible, 2 sans assez de matchs (`docs/ATTRIBUTS_VISIBLES.md`) ; D-25, D-27 et D-28 sans porteur ferme ; D-28 portée par un visionnage retiré.
+- **Décision** : (1) `methode/ATT-02` porte seul la **lecture** de D-25, D-27 et D-28 : un tableau attribut / effet visible / mesure entre 60 et 85 / cause (mesure absente, trop peu de matchs, saturation, mauvais branchement) / lot correcteur. La **correction** reste au lot qui touche l'attribut : First Touch `L27`, Long Shots `L32`, Vision et Decisions `L157` (D-26 y reste). Passing (sans porteur avant la calibration), Marking et Positioning doivent recevoir un porteur, sinon `ATT-02` est refusé. (2) `ATT-02` est terminé avant la phase 3. (3) **Porte 3** : rouge si un attribut de défense ou de gardien n'a pas d'effet établi dans le bon sens entre 60 et 85, ou si un attribut déjà visible ne l'est plus (seuil de 15 % inchangé). Deux précisions du propriétaire du 24/12/2026 (réserves de l'expert) : pour les trois **tendances** (Rushing Out, Eccentricity, Aggression), un effet visible suffit, sans « bon sens » ; un attribut **non tranché faute de matchs** n'est pas rouge d'office : scène fixe ou 100 autres matchs, puis le propriétaire tranche ; une absence d'effet démontrée reste rouge. **Porte 4** : même critère pour l'attaque. (4) D-82 : porteur `L187`, rendez-vous bloquant à la porte 3, référence porte 1 sans exception ; repère réel à tirer de StatsBomb avant la porte 3 si les définitions concordent.
+- **Justification** : une mesure ne corrige rien et un porteur qui ne touche pas l'attribut non plus ; une lecture « pour information » n'oblige personne.
+- **Alternatives rejetées** : quatre dettes séparées ; `L54c` comme porteur (sous-lot de porte, DEC-140) ; exiger l'attaque dès la porte 3 (rouge d'office, `L27`, `L32` et `L157` viennent après).
+- **Risques** : gestes rares du gardien impossibles à trancher ; cause commune à plusieurs attributs (un seul lot correcteur serait alors proposé).
+- **Critère d'arrêt** : un attribut classé « cause inconnue » à la fin d'`ATT-02` : retour au propriétaire, la phase 3 attend.
+- **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026). Précisions : « Effet visible suffit (Recommandé) » et « Remesurer, puis tu tranches (Recommandé) » (propriétaire, 24/12/2026).
+
+### DEC-258 — Tableau de bord d'effet écran : quatre indicateurs et une information (propriétaire)
+- **Date** : 24/12/2026
+- **Ticket** : `projet/audit-methode-24-12-2026` (audit de la méthode du 23/12/2026 ; aucun fichier de `v2engine/`)
+- **Question** : comment savoir ce qu'un lot change à l'écran, sans visionnage régulier du propriétaire ?
+- **Contexte** : le propriétaire ne peut pas regarder les matchs régulièrement et doute de la fiabilité de l'exercice ; quatre instruments ont déjà été démentis après coup (DEC-182 à DEC-187).
+- **Décision** : lot `methode/ECRAN-01`, construit **avant le prochain lot systémique** (`L195`) : (1) course inutile après une passe ; (2) porteur orienté ou dévié par son adversaire ; (3) attaquant laissé seul (distance, puis réception libre suivie d'un tir) ; (4) hésitation, allers-retours en 2 s sur la trajectoire affichée. Information : « délai de réaction (moteur) », comptée comme effet écran seulement si le retard se voit aussi dans la trajectoire affichée. Lu à chaque lot systémique et à chaque porte. Chaque sonde retrouve d'abord un défaut connu sur l'ancien moteur et passe des cas relus à la main (DEC-185). Extraits de 12 s en aveugle seulement si deux indicateurs se contredisent.
+- **Justification** : mesurer ce que l'œil verrait, avec des sondes déjà écrites et des défauts connus pour les contrôler.
+- **Alternatives rejetées** : visionnage à chaque porte ; temps de réaction présenté comme une mesure d'écran (l'image avance par 0,5 s).
+- **Risques** : un défaut évident à l'écran n'entre dans aucun des quatre indicateurs.
+- **Critère d'arrêt** : une sonde qui ne retrouve pas son défaut connu : elle sort du tableau et le propriétaire est informé.
+- **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026).
+
+### DEC-259 — Visionnages `VIS-02` à `VIS-06` retirés ; `VIS-07` remplacé comme porte dure (remplace DEC-110) (propriétaire)
+- **Date** : 24/12/2026
+- **Ticket** : `projet/audit-methode-24-12-2026` (audit de la méthode du 23/12/2026 ; aucun fichier de `v2engine/`)
+- **Question** : que devient la porte dure finale si les visionnages disparaissent ?
+- **Contexte** : cadence de DEC-093 jamais tenue (`VIS-02` dû depuis la porte 1) ; `VIS-07` était le seul contrôle visuel final.
+- **Décision** : `VIS-02` à `VIS-06` retirés. `VIS-07` garde son nom et devient : « La calibration (`L82`) n'est déclarée verte que si : (a) chaque indicateur validé du tableau de bord d'effet écran est dans l'intervalle des matchs réels quand un repère comparable existe, et sinon non dégradé contre l'instantané de la porte D, sur les graines 0 à 99 puis 100 à 199 ; (b) chacune des neuf catégories de la grille de visionnage a au moins une mesure, ou porte la mention « non couverte » acceptée par le propriétaire ; (c) une séance en aveugle de 16 paires d'extraits de 12 s, moteur calibré contre porte D, tirées au sort, plus 4 paires répétées, ne désigne pas le moteur calibré comme moins crédible 12 fois ou plus sur 16. Lecteur : le propriétaire ou une personne qu'il désigne. Séance nulle si 2 répétitions sur 4 se contredisent : elle est refaite. Un seul point manqué bloque la clôture. Remplace DEC-110. Après deux séances nulles, il n'y en a pas de troisième. Le contrôle visuel est déclaré non concluant et le propriétaire tranche par écrit : accepter la calibration sur (a) et (b), avec cette réserve inscrite en dette, ou la refuser en nommant le défaut. » `RESERVE-VIS` (25 h, sur GO) n'est plus alimentée que par `VIS-07`.
+- **Justification** : deux matchs entiers signés ne se reproduisent pas ; 12 sur 16 est la limite d'un tirage à pile ou face à moins de 5 %.
+- **Alternatives rejetées** : supprimer `VIS-07` sans remplaçant ; visionnage obligatoire à chaque porte.
+- **Risques** : cette porte prouve la proximité au réel sur ce qui est mesuré et l'absence de dégradation visible, pas que le match « passe l'œil d'un connaisseur ».
+- **Critère d'arrêt** : deux séances nulles : décision écrite du propriétaire.
+- **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026).
+
+### DEC-260 — Agents : revue selon le contenu du ticket, script de forme, contrôleur de sonde, deux agents retirés (propriétaire)
+- **Date** : 24/12/2026
+- **Ticket** : `projet/audit-methode-24-12-2026` (audit de la méthode du 23/12/2026 ; aucun fichier de `v2engine/`)
+- **Question** : quelles revues apportent encore quelque chose ?
+- **Contexte** : du 13/12 au 23/12, le contrôle qualité a refusé 5 lots moteur sur 22, dont 4 pour de la pure forme ; `simulafoot-architect` et `simulafoot-reviewer` ne sont plus appelés.
+- **Décision** : (1) `forme.py` contrôle la forme à chaque clôture ; un défaut donne `BLOQUÉ`. (2) Ticket avec code moteur ou dispositif de validation : expert, script et QC réduit aux cas limites du code et aux tests manquants ; QC retiré si, sur 10 lots moteur, il ne trouve aucun défaut confirmé que l'expert ou le script aurait manqué. (3) Autres tickets : expert et script ; **effectif seulement quand le propriétaire aura appliqué lui-même** `.scratch/expert-dispositif/verrou-revue-unique.patch`, le QC reste exigé d'ici là. (4) `simulafoot-test-advisor` devient contrôleur de sonde avant chaque série. (5) `simulafoot-architect` et `simulafoot-reviewer` retirés. (6) Fred écrit un contrat mais ne conclut plus dessus. (7) L'expert reçoit les seuls documents du ticket, sans résumé de la session.
+- **Justification** : la forme se vérifie par script ; le jugement reste aux agents ; la session n'allège pas elle-même le verrou qui la contrôle.
+- **Alternatives rejetées** : retirer le QC partout ; garder deux revues complètes partout.
+- **Risques** : un défaut que seul le second avis aurait vu ; un script ne juge pas le sens d'une constante.
+- **Critère d'arrêt** : compteur des 10 lots moteur tenu dans `docs/agents/validation-tickets.md`.
+- **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026).
+
+### DEC-261 — Calibration à blanc : la réponse avant la phase 5 (propriétaire)
+- **Date** : 24/12/2026
+- **Ticket** : `projet/audit-methode-24-12-2026` (audit de la méthode du 23/12/2026 ; aucun fichier de `v2engine/`)
+- **Question** : peut-on seulement approcher 4,5 puis 2,7 buts par match avec les leviers existants, et les attributs restent-ils visibles ?
+- **Contexte** : environ 6 buts par match (DEC-118) ; le premier contrôle prévu est le go/no-go de `L124`, en fin de phase 5.
+- **Décision** : lot `methode/CAL-BLANC` (environ 3 h) : essais dans une copie jetable du moteur ; rien n'est gardé sauf la réponse écrite. Aucun réglage n'est repris dans `v2engine/`, aucun lot n'est jugé dessus avant `L80` (règle d'or).
+- **Justification** : si aucun levier ne suffit, mieux vaut le savoir avant de construire la suite.
+- **Alternatives rejetées** : attendre `L124` ; garder les réglages trouvés.
+- **Risques** : un moteur encore changeant : la réponse vaut pour la faisabilité, pas pour les valeurs.
+- **Critère d'arrêt** : 3 h dépassées ou 4,5 buts jamais approchés : réponse écrite « non atteint, levier manquant ».
+- **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026).
