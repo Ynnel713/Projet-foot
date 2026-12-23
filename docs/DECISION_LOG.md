@@ -3252,3 +3252,27 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : sur 200 matchs, baisse de la part risquée du gardien dans son tiers sous 20 %, ou coût prévu hors de l'intervalle à 95 % du coût réalisé (gardien hors de sa surface, ou porteur dans sa surface), ou part risquée d'un autre poste hors de ± 10 %, ou réplique sous 100 % ou empreintes différentes : clôture en dette, sans autre variante.
 - **Niveau** : 3 (Fred) : seconde tentative après un critère d'arrêt atteint (DEC-239), nouveau périmètre.
 - **Statut** : validée par le propriétaire le 22/12/2026 (réponse citée : « 1 » ; libellé de l'option rédigé par Claude : « Essai sur le gardien, avec les critères ci-dessus, et centraux en dette ») ; critère d'arrêt atteint le 22/12/2026 (200 matchs, PC, `L148b-geo-200`) : baisse du gardien 37,9 % (tenu), autres postes à - 9,9 % au plus (tenu), mais coût prévu hors de l'intervalle dans les deux cas (0,033 contre 0,091 [0,059 ; 0,138] gardien hors de sa surface ; 0,142 contre 0,080 [0,057 ; 0,111] gardien porteur dans sa surface) ; la loi du tir change de sens selon que le ballon est aux pieds du gardien (environ 1,5) ou 0,3 m devant lui (environ 0,3) ; `L148b` et `L148` clos en dettes D-70, D-71 et D-72, sans autre variante.
+
+### DEC-241 — `L192` : contrat du diagnostic, repère réel SkillCorner, essai de H1 séparé (Fred, niveau 2)
+- **Date** : 23/12/2026 (avant la série)
+- **Ticket** : `v2-realisme/L192` (phase 2, dérogation DEC-233)
+- **Question** : quelles définitions et quels seuils figer pour les attaquants libres et les marqueurs en retard, et H1 (D-68) a-t-elle sa place ici ?
+- **Contexte** : proposition initiale de Claude (part brute de l'xG passant par une réception libre, retard >= 20 % des instants) corrigée par Fred ; H1 à tester ici d'après DEC-236.
+- **Décision** : E1 (part libre à la réception entre 25 et 40 m, moteur moins réel), E2 (part de la qualité des tirs due au caractère libre), E1b (même écart à 25 m ou moins), cinq causes exclusives du retard des marqueurs ; seuils au ticket ; H1 en copie jetable, après A et B, verdict séparé.
+- **Justification** : un repère réel est mesurable (20 matchs SkillCorner déjà sur le PC) ; presque toute attaque traverse la zone, la part brute ne prouve rien.
+- **Alternatives rejetées** : 15 % d'xG brut ; retard >= 20 % (sans repère) ; H1 hors du ticket (contraire à DEC-236).
+- **Risques** : suivi réel partiel (positions estimées hors caméra) ; E2 associatif ; H1 en tension avec DEC-035 et la carte des attributs (Teamwork garde le suivi de la ligne qui recule), ce que DEC-236 ne signalait pas.
+- **Critère d'arrêt** : empreintes changées par la sonde ; pour H1, C2' en baisse de moins de 0,1 ou intervalle contenant 0.
+- **Niveau** : 2 (Fred) ; tout correctif, H1 comprise : 3.
+- **Statut** : contrat appliqué (empreintes 100 sur 100 identiques) ; A négative, B ambiguë (échantillon réel) ; critère d'arrêt de H1 atteint (C2' - 0,041 [- 0,079 ; - 0,004] pour - 0,1 exigé ; une alerte de batterie, tirs + 5,8 %) : H1 rejetée. Suite : DEC-242.
+
+### DEC-242 — `L192` : clôture sans correctif, H1 abandonnée, dettes D-73 et D-74, D-68 à la porte 2 (Fred, niveau 3)
+- **Date** : 23/12/2026
+- **Ticket** : `v2-realisme/L192`
+- **Question** : quelle clôture après A négative, B ambiguë faute de réceptions réelles, et H1 en échec ?
+- **Contexte** : libres à la réception entre 25 et 40 m, moteur 29,7 % contre réel 63,3 % ; sans ballon, 54,9 % contre 41,4 % (ajout après lecture, à confirmer) ; retard des marqueurs sans cause dominante (distance de départ 34,8 %, relais 34,5 %, allure 23,3 % ; sans exclusivité, désignation tardive au plus 50,8 %).
+- **Décision** : clore sans correctif ni série supplémentaire (les graines 100 à 199 prévues au contrat pour B n'ajoutent aucune réception réelle) ; D-73 (marqueurs en retard) et D-74 (attaquants seuls sans ballon) séparées ; D-68 relue à la porte 2, sans hypothèse suivante ; aucun ticket créé (DEC-108).
+- **Alternatives rejetées** : confirmer d'abord l'écart sans ballon dans ce ticket (retarde la phase 2) ; rejouer les graines 100 à 199 ; une seule dette pour les deux défauts (zones et mécanismes différents).
+- **Risques** : le défaut vu à l'écran reste visible jusqu'à la porte 2 ; l'écart sans ballon n'a pas de confirmation indépendante.
+- **Niveau** : 3 (Fred).
+- **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Clore avec dettes (Recommandé) » ; libellé de l'option rédigé par Claude).

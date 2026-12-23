@@ -1,0 +1,64 @@
+100 matchs, 18 processus : environ 14 min
+matchs : 100
+instants (ballon à moins de 25 m) : 44196
+défenseurs devant le ballon, par instant : 2.25
+   rôles (défenseurs devant le ballon, par instant) :
+    replacement : 1.004
+    presseur : 0.404
+    marquage : 0.381
+    repli : 0.169
+    couverture : 0.155
+    zone de surface : 0.064
+    compensation : 0.047
+    tenir sa place : 0.015
+    lecture de passe : 0.006
+    appel : 0.002
+    receveur visé : 0.002
+    ballon libre : 0.001
+    ballon aérien : 0.0
+   part du replacement parmi les défenseurs devant (IC 95 % par match) : (0.445, 0.43, 0.46)
+   causes (défenseurs en replacement devant, part) :
+    R0 situation avec ballon perçue : 0.012
+    R1 place du bloc : 0.228
+    R3 cible décalée (Positioning, ligne de passe) : 0.152
+    R4 en route vers sa cible : 0.608
+      défenseurs, R0 situation avec ballon perçue (IC 95 % par match) : (0.013, 0.011, 0.015)
+      défenseurs, R1 place du bloc (IC 95 % par match) : (0.214, 0.187, 0.241)
+      défenseurs, R3 cible décalée (Positioning, ligne de passe) (IC 95 % par match) : (0.161, 0.148, 0.174)
+      défenseurs, R4 en route vers sa cible (IC 95 % par match) : (0.612, 0.593, 0.632)
+autres devant le ballon, par instant : 5.21
+   rôles (autres devant le ballon, par instant) :
+    replacement : 3.597
+    marquage : 0.593
+    repli : 0.41
+    presseur : 0.233
+    zone de surface : 0.205
+    couverture : 0.121
+    tenir sa place : 0.018
+    appel : 0.014
+    compensation : 0.011
+    lecture de passe : 0.004
+    receveur visé : 0.002
+    ballon libre : 0.001
+    ballon aérien : 0.0
+    porteur : 0.0
+   part du replacement parmi les autres devant (IC 95 % par match) : (0.69, 0.682, 0.697)
+   causes (autres en replacement devant, part) :
+    R0 situation avec ballon perçue : 0.008
+    R1 place du bloc : 0.96
+    R3 cible décalée (Positioning, ligne de passe) : 0.003
+    R4 en route vers sa cible : 0.029
+      autres, R0 situation avec ballon perçue (IC 95 % par match) : (0.009, 0.007, 0.01)
+      autres, R1 place du bloc (IC 95 % par match) : (0.96, 0.957, 0.963)
+      autres, R3 cible décalée (Positioning, ligne de passe) (IC 95 % par match) : (0.003, 0.002, 0.003)
+      autres, R4 en route vers sa cible (IC 95 % par match) : (0.029, 0.026, 0.031)
+défenseurs en replacement devant : avance sur le ballon (m, moyenne) : 4.84
+   dont, par terme (m, moyenne) :
+    R1 place du bloc : 1.47
+    R2 retard de Teamwork : -0.04
+    R3 cible décalée : 0.34
+    R4 en route : 3.07
+défenseurs R4 : allure demandée (part de la vitesse max, médiane) : 0.59
+défenseurs R4 : vitesse (m/s, médiane) / atteignable / distance à la cible (m) / vitesse du porteur : [3.48, 8.89, 4.76, 3.15]
+défenseurs R4 : plus lents que le porteur (part) : 0.448
+durée (min) : 13.2
