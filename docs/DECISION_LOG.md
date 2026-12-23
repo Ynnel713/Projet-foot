@@ -3288,3 +3288,28 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : l'interception trop parfaite reste visible ; l'écart de D-76 (rapport voisin de 1,4, et non 3 comme l'écrivaient l'avis de Fred et la question posée au propriétaire, en nombre par match) dépend de deux annotations différentes.
 - **Niveau** : 3 (Fred).
 - **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Clore », à la question « clore le L93b en dette et créer le ticket de diagnostic avant la porte 2, ou essayer la constante à 56 »). Réserve A1 de l'expert (part des passes, pas nombre par match) acceptée par le propriétaire le 23/12/2026 : « J'accepte ».
+
+### DEC-244 — `L193` : contrat du diagnostic des passes touchées, StatsBomb décide, SkillCorner répartit (Fred, niveau 2)
+- **Date** : 23/12/2026 (avant la série)
+- **Ticket** : `v2-realisme/L193` (phase 2)
+- **Question** : quel contrat de mesure pour décider de D-76 avant la porte 2 ?
+- **Contexte** : les 14 % bruts de SkillCorner sont un artefact (`high_pass` vide pour les 2 551 passes ratées) ; ballon sous 1 m, environ 3,9 % de touches strictes ; StatsBomb 7,5 % ; moteur environ 10 %, dénominateur à remesurer.
+- **Décision** : StatsBomb seul décide de l'excès (borne basse au-dessus de 5 % de T StatsBomb) ; SkillCorner répartit entre une borne stricte et une borne large, tri par la hauteur seule ; classe (f) coupée à 8 m ; une famille à 50 % n'ouvre un correctif que si un mécanisme y porte 50 % ou plus.
+- **Justification** : tri du réel dépendant de l'issue ; familles C1 et C2 à plusieurs causes ; bruit de position du même ordre que les classes.
+- **Alternatives rejetées** : exiger les deux sources ; SkillCorner seul ; définition stricte seule ; graines 100 à 199 en cas d'ambiguïté due au réel.
+- **Risques** : environ 500 touches réelles ; A-League ; partage interne sans repère réel.
+- **Critère d'arrêt** : empreintes changées ou somme inexacte : aucun verdict ; famille retenue seulement à 50 % ou plus, borne basse au-dessus de 30 %, dans tous les cas de sensibilité ; sinon propriétaire, ou dette si aucune famille n'atteint 30 %.
+- **Niveau** : 2 (Fred) ; tout correctif : 3.
+- **Statut** : appliquée au `L193` ; issue : excès non confirmé (DEC-245).
+
+### DEC-245 — `L193` : excès de D-76 non confirmé, clôture sans correction ; proximité du porteur en dette D-77 (Fred, niveau 3)
+- **Date** : 23/12/2026
+- **Ticket** : `v2-realisme/L193`
+- **Question** : que conclure de D-76, et que faire de l'adversaire au contact du passeur ?
+- **Contexte** : E_SB + 2,54 points [+ 2,08 ; + 2,98] (sol), − 0,07 [− 0,67 ; + 0,52] (sol et mi-hauteur) ; après un contrôle, adversaire le plus proche à la passe 1,30 m contre 3,98 m au réel (lecture après coup, passes au sol des deux côtés).
+- **Décision** : clore sans code ; D-76 reformulée et acceptée ; D-77 créée, diagnostic avant `L54`, ticket à son lancement.
+- **Alternatives rejetées** : déclarer l'excès « confirmé au sol » (change la règle après lecture) ; graines 100 à 199 (l'ambiguïté vient du réel) ; fusion dans D-49 ; réglage de la distance d'arrêt du presseur ou du délai de réception avant diagnostic.
+- **Risques** : lecture après coup ; championnat différent (A-League) ; cause non établie.
+- **Critère d'arrêt** : pour D-77, une série ; aucune cause à 30 % : dette jugée à la porte 2.
+- **Niveau** : 3 (Fred).
+- **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Clore, puis mesurer (Recommandé) », contre « Clore, juger à la porte 2 »).
