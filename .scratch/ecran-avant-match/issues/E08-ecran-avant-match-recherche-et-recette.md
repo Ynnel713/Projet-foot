@@ -40,3 +40,9 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 
 ## Comments
 
+- 23/12/2026 (`E07`) : à reprendre à la recette (`AM-10`) : sur l'écran de match, une sélection affiche des caractères illisibles à la
+  place du drapeau (écusson du score et de la composition, `ClubCrest` et `ClubBadge` reçoivent le nom avec son emoji) ; logo de
+  Tottenham presque invisible sur fond sombre. À l'arrivée du champ de recherche (`AM-08`) : lui donner le focus d'ouverture, et Échap
+  vide d'abord le champ (Échap est pris par `onKeyDown` de `TeamPickerDialog`).
+- 23/12/2026 (clôture de l'`E07`, remarques facultatives) : fondu de 0,2 s de `TeamCard` à couper sous `prefers-reduced-motion`
+  (`useReducedMotion`) ; essai avec la préférence du système réellement activée ; tuiles à rendre inertes pendant la sortie de la modale.

@@ -36,16 +36,17 @@ export function loadLineup(name) {
 }
 
 // `home`, `away` : équipes du catalogue (objets de `/api/v2/teams`) ou null ; à l'ouverture, le dernier match lancé,
-// sinon l'affiche par défaut (`initialTeams`, AM-04) ; `picker` : modale ouverte et côté qu'elle remplit ; `lineups` :
-// feuilles de match déjà reçues, par nom d'équipe (formation et couleurs des cartes). Erreurs séparées (remarque A1 de
-// l'expert à AM-03) : `error` pour le catalogue, `lineupError` pour une feuille de match, effacée au choix suivant.
+// sinon l'affiche par défaut (`initialTeams`, AM-04) ; `picker` : modale ouverte, côté qu'elle remplit et numéro de
+// l'ouverture ; `lineups` : feuilles de match déjà reçues, par nom d'équipe (formation et couleurs des cartes). Erreurs
+// séparées (remarque A1 de l'expert à AM-03) : `error` pour le catalogue, `lineupError` pour une feuille de match,
+// effacée au choix suivant.
 export default function useMatchSetup() {
   const [teams, setTeams] = useState(null);
   const [error, setError] = useState(null);
   const [lineupError, setLineupError] = useState(null);
   const [home, setHome] = useState(null);
   const [away, setAway] = useState(null);
-  const [picker, setPicker] = useState({ open: false, side: "home" });
+  const [picker, setPicker] = useState({ open: false, side: "home", opening: 0 });
   const [lineups, setLineups] = useState({});
   const [attempt, setAttempt] = useState(0); // nouvel essai de chargement du catalogue (« Réessayer », AM-05)
 
@@ -87,7 +88,7 @@ export default function useMatchSetup() {
     if (team) requestLineup(team.name);
   }, [requestLineup]);
 
-  const openPicker = useCallback((side) => setPicker({ open: true, side }), []);
+  const openPicker = useCallback((side) => setPicker((prev) => ({ open: true, side, opening: prev.opening + 1 })), []);
   const closePicker = useCallback(() => setPicker((prev) => ({ ...prev, open: false })), []);
   const choose = useCallback(
     (team) => {

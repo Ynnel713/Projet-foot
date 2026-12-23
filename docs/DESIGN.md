@@ -73,6 +73,7 @@ L'avant-match (choix des deux équipes d'un match amical V2) est un moment de «
 | Logo | `am-logo-glow` | Ombre colorée (couleur du club à 45 %, flou 32 px) |
 | Bloc « VS » | `am-glass` | Disque de 96 px (72 px sur mobile) en verre dépoli, « VS » Barlow Condensed 32 px italique |
 | Équipe sans kit connu | `team-fallback` | Halo neutre `#5C6878`, écusson par défaut |
+| Modale de choix d'équipe | `rounded-hero` | Plein écran sur mobile ; à partir de 640 px, 1024 px de large au plus et 85 % de la hauteur, fond noir à 60 % flouté ; mini-cartes `surface-2` de 112 px au moins, contour à la couleur d'interface du club au survol et pour l'équipe actuelle, adversaire à 45 % d'opacité |
 | Durées | `--am-hover-ms`, `--am-dialog-ms`, `--am-roll-ms` | 200 ms (survol), 280 ms (modale), 500 ms (tirage aléatoire), toutes coupées sous `prefers-reduced-motion` |
 
 Le reste de l'application garde les règles ci-dessus (pas de halo, pas d'ombre, rayons 8 et 12 px, bouton principal `accent`).

@@ -16,8 +16,8 @@ const LOGO_SIZE = "!size-28 md:!size-36";
 // Carte d'une équipe de l'écran avant-match (chantier ecran-avant-match, AM-04 ; jetons AM-00, thème `teamTheme`) :
 // logo, côté, nom, formation choisie par le moteur (`/api/v2/lineup`), un seul bouton pour changer d'équipe -- la carte
 // elle-même n'est pas cliquable. Changement d'équipe : logo et nom glissent de 12 px (durée coupée sous
-// prefers-reduced-motion par le `MotionConfig` de l'écran).
-export default function TeamCard({ side, team, lineup, onChange }) {
+// prefers-reduced-motion par le `MotionConfig` de l'écran). `locked` : match en préparation, équipe figée.
+export default function TeamCard({ side, team, lineup, onChange, locked }) {
   const labelId = useId();
   const nameId = useId();
   const name = team.display_name ?? team.name;
@@ -49,10 +49,11 @@ export default function TeamCard({ side, team, lineup, onChange }) {
       <Formation lineup={lineup} />
       <button
         type="button"
+        disabled={locked}
         onClick={() => onChange(side)}
         aria-label={`Changer l'équipe (${SIDE_LABEL[side].toLowerCase()})`}
         style={{ transitionDuration: "var(--am-hover-ms)" }}
-        className="mt-auto min-h-11 rounded-full border border-white/15 px-4 text-data text-gray-100 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="mt-auto min-h-11 rounded-full border border-white/15 px-4 text-data text-gray-100 transition-colors hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         Changer d'équipe
       </button>
