@@ -1,0 +1,49 @@
+mêmes matchs que le banc : buts 100 sur 100 ; duels aériens 100 sur 100 ; tirs, penaltys compris 100 sur 100
+
+== Partie 1 : 1520 duels (15.20 par match) ; arrêts 94 ; sans geste possible 5 ; jugés 1421
+VALIDATION, vrais toucheurs de champ du camp perdant, délai nul (90 % ou plus) : 1.000 [1.000 ; 1.000] (n = 399)
+  les mêmes, délai de réaction compris (sans seuil) : 0.561 [0.508 ; 0.613] (n = 399)
+second ballon au gagnant : 0.711 [0.688 ; 0.735] (n = 1421) (réel 0.450)
+JUGÉ, repris par le gagnant, tous : camp perdant arrivable 0.186 [0.163 ; 0.207] (n = 1011) ; G1 camp gagnant 0.152 [0.128 ; 0.176] (n = 1011) ; G1 - perdant -0.034 [-0.055 ; -0.013] (n = 1011)
+    t1 - 0,1 s 0.169 [0.148 ; 0.189] (n = 1011) ; t1 + 0,1 s 0.206 [0.183 ; 0.229] (n = 1011) ; toute la trajectoire 0.187 [0.164 ; 0.208] (n = 1011) ; G2 toucheur avec délai 0.727 [0.696 ; 0.756] (n = 993)
+JUGÉ, repris par le gagnant, remise : camp perdant arrivable 0.095 [0.072 ; 0.117] (n = 862) ; G1 camp gagnant 0.073 [0.055 ; 0.091] (n = 862) ; G1 - perdant -0.022 [-0.041 ; -0.002] (n = 862)
+    t1 - 0,1 s 0.080 [0.059 ; 0.100] (n = 862) ; t1 + 0,1 s 0.114 [0.089 ; 0.138] (n = 862) ; toute la trajectoire 0.095 [0.072 ; 0.117] (n = 862) ; G2 toucheur avec délai 0.732 [0.702 ; 0.761] (n = 844)
+JUGÉ, repris par le gagnant, dégagement : camp perdant arrivable 0.706 [0.638 ; 0.773] (n = 143) ; G1 camp gagnant 0.601 [0.519 ; 0.683] (n = 143) ; G1 - perdant -0.105 [-0.179 ; -0.032] (n = 143)
+    t1 - 0,1 s 0.678 [0.610 ; 0.750] (n = 143) ; t1 + 0,1 s 0.734 [0.664 ; 0.799] (n = 143) ; toute la trajectoire 0.706 [0.638 ; 0.773] (n = 143) ; G2 toucheur avec délai 0.685 [0.600 ; 0.777] (n = 143)
+JUGÉ, repris par le gagnant, tir : camp perdant arrivable 1.000 [1.000 ; 1.000] (n = 2) ; G1 camp gagnant 1.000 [1.000 ; 1.000] (n = 2) ; G1 - perdant 0.000 [0.000 ; 0.000] (n = 2)
+    t1 - 0,1 s 1.000 [1.000 ; 1.000] (n = 2) ; t1 + 0,1 s 1.000 [1.000 ; 1.000] (n = 2) ; toute la trajectoire 1.000 [1.000 ; 1.000] (n = 2) ; G2 toucheur avec délai 1.000 [1.000 ; 1.000] (n = 2)
+JUGÉ, repris par le gagnant, contrôle : camp perdant arrivable 0.750 [0.250 ; 1.000] (n = 4) ; G1 camp gagnant 0.750 [0.250 ; 1.000] (n = 4) ; G1 - perdant 0.000 [0.000 ; 0.000] (n = 4)
+    t1 - 0,1 s 0.750 [0.250 ; 1.000] (n = 4) ; t1 + 0,1 s 0.750 [0.250 ; 1.000] (n = 4) ; toute la trajectoire 1.000 [1.000 ; 1.000] (n = 4) ; G2 toucheur avec délai 1.000 [1.000 ; 1.000] (n = 4)
+symétrie, repris par le perdant : camp gagnant arrivable 0.395 [0.357 ; 0.434] (n = 410) ; camp perdant hors toucheur 0.378 [0.328 ; 0.427] (n = 410)
+repris par le gagnant, plus proche de P à t0 (m), toucheur compris : gagnant 4.966 [4.697 ; 5.220] (n = 1011) ; perdant 8.958 [8.644 ; 9.278] (n = 1011)
+  arrivables du camp perdant : ont chassé le ballon 0.745 [0.681 ; 0.807] (n = 188)
+geste pass : 9.63 par match ; au gagnant 0.895 [0.876 ; 0.914] (n = 963) ; en 0,2 s ou moins 0.170 [0.147 ; 0.195] (n = 963)
+geste clearance : 3.99 par match ; au gagnant 0.358 [0.316 ; 0.403] (n = 399) ; en 0,2 s ou moins 0.020 [0.007 ; 0.035] (n = 399)
+geste shot : 0.55 par match ; au gagnant 0.036 [0.000 ; 0.088] (n = 55) ; en 0,2 s ou moins 0.782 [0.684 ; 0.877] (n = 55)
+geste contrôle : 0.04 par match ; au gagnant 1.000 [1.000 ; 1.000] (n = 4) ; en 0,2 s ou moins 0.000 [0.000 ; 0.000] (n = 4)
+remise touchée d'abord par le joueur visé : 0.855 [0.833 ; 0.877] (n = 963)
+durée jusqu'au second ballon (s), P10/25/50/75/90, au gagnant : moteur 0.1 / 0.8 / 1.3 / 1.8 / 3.6 ; en 0,2 s ou moins 0.143 [0.123 ; 0.164] (n = 1011)
+durée jusqu'au second ballon (s), P10/25/50/75/90, au perdant : moteur 0.1 / 1.3 / 2.1 / 3.0 / 4.5 ; en 0,2 s ou moins 0.171 [0.133 ; 0.214] (n = 410)
+  réel (60 matchs), au gagnant : 0.8 / 1.2 / 1.6 / 2.1 / 2.8 ; en 0,2 s ou moins 0.007
+  réel (60 matchs), au perdant : 0.5 / 1.1 / 1.6 / 2.2 / 2.9 ; en 0,2 s ou moins 0.062
+
+== Partie 2 : 499 têtes d'un joueur seul sans descente possible ; de son équipe, non visé : 181 ; gestes {'pass': 123, 'clearance': 54, 'shot': 4} ; arrêts 12 dont tirs 4
+JUGÉ, son équipe ensuite, tirs exclus : 0.769 [0.705 ; 0.826] (n = 169) (base 0.952 [0.916 ; 0.981], seuils 0.68 et 0.916)
+  remise : 0.933 [0.893 ; 0.972] (n = 120)
+  dégagement : 0.367 [0.231 ; 0.520] (n = 49)
+  receveur visé : 0.833 [0.697 ; 0.947] (n = 36)
+  ballon adverse : 0.874 [0.833 ; 0.913] (n = 262)
+
+== Partie 3 : 449 laissés descendre, dont sans geste possible 13 ; perdus à l'adversaire 29 (par choix)
+JUGÉ, perdus : prévisibles 0.552 [0.393 ; 0.714] (n = 29) ; non perdus : prévisibles 0.145 [0.113 ; 0.178] (n = 407) ; écart +0.407 [+0.218 ; +0.582]
+part perdue : prévisible 0.213 [0.137 ; 0.291] (n = 75) ; non prévisible 0.036 [0.019 ; 0.053] (n = 361) ; après une tête jouée seul (sans descente possible) 0.167 [0.132 ; 0.204] (n = 467)
+classement des perdus : {'aucun geste possible': 8, 'prévisible': 16, 'hors de portée à la poitrine': 6, 'autre': 7}
+  joueur lancé (5 m/s ou plus), plus vite que le ballon : 72 ; perdus 16 (22.2%) {'aucun geste possible': 6, 'hors de portée à la poitrine': 3, 'autre': 6, 'prévisible': 1}
+  ballon très plongeant (7 m/s ou plus vers le bas) : 331 ; perdus 18 (5.4%) {'prévisible': 13, 'hors de portée à la poitrine': 3, 'autre': 1, 'aucun geste possible': 1}
+  autres : 46 ; perdus 3 (6.5%) {'aucun geste possible': 1, 'prévisible': 2}
+  receveur visé : repris par lui 0.928 [0.895 ; 0.955] (n = 292) ; perdu 0.031 [0.014 ; 0.052] (n = 292)
+  de son équipe, non visé : repris par lui 0.755 [0.619 ; 0.872] (n = 49) ; perdu 0.184 [0.083 ; 0.298] (n = 49)
+  ballon adverse : repris par lui 0.796 [0.724 ; 0.862] (n = 108) ; perdu 0.176 [0.117 ; 0.243] (n = 108)
+  têtes jugées en partie 2 : 1.69 par match
+
+buts 5.41 ; tirs 32.71

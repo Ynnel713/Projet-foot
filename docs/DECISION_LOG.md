@@ -3380,3 +3380,29 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Niveau** : 2
 - **Résultat** : 0 départ nul sur 543 dégagements et 1 805 remises, 0 duel répété, critères du `L57b` tenus (100 matchs, graines 100 à 199, PC), alerte hors-jeu non confirmée et acceptée par le propriétaire (23/12/2026), gardes dans la bande.
 - **Statut** : conditionnelle tenue (23/12/2026, à la clôture du `L57b`)
+
+### DEC-251 — `L57c` : définitions et lectures de la mesure des seconds ballons (Fred, niveau 1)
+- **Date** : 23/12/2026 (avant la série)
+- **Ticket** : `v2-realisme/L57c` (phase 2)
+- **Question** : le contrat permet-il de trancher entre réaction, placement et temps trop court ?
+- **Contexte** : second ballon au gagnant du duel 74,0 % contre 45,0 % au réel ; durée médiane 1,3 s quand le gagnant récupère ; « arrivable » part des places au moment du duel, donc juge la réaction après le duel, pas le placement avant ; après une remise, le camp perdant ne poursuit pas le ballon, après un dégagement si.
+- **Décision** : lieu du second ballon seul jugé contre 30 / 15 (seuils de DEC-249 inchangés), trajectoire entière en témoin ; 30 % ou plus : réaction ou course ; 15 % ou moins : placement avant le duel si le camp gagnant (sans gagnant ni toucheur) est démontré plus souvent arrivable, sinon placement non démontré et remise à diagnostiquer ; lecture par geste ; sonde validée à délai nul (90 % des vrais toucheurs du camp perdant). Partie 2 : ballons de son équipe, joueur non visé, tirs exclus ; 68 % gardé, et zone intermédiaire jusqu'à la base relue (95,2 % [91,6 ; 98,1]), ajoutée par Claude. Partie 3 : 50 / 25 gardés, 30 cas au moins, et adversaire plus souvent prévisible sur les ballons perdus que sur les autres.
+- **Alternatives rejetées** : trajectoire entière contre 30 / 15 (part gonflée) ; validation avec délai (le moteur fait partir le chasseur sans délai) ; part prévisible sans les ballons non perdus (ne montre pas une cause).
+- **Risques** : lieu connu dès le duel (borne haute) ; lieu choisi parce qu'un gagnant y était (lu par la symétrie) ; environ 40 cas en partie 3.
+- **Critère d'arrêt** : une série de 100 matchs, graines 0 à 99 ; intervalle contenant un seuil de la partie 1, zones opposées selon le geste, ou lecture sensible à un pas : propriétaire ; aucune seconde définition après lecture.
+- **Niveau** : 1 (mesure) ; tout correctif ou clôture en dette : 3.
+- **Résultat** : sonde validée (100 %) ; partie 1 entre les seuils, remise et dégagement opposés ; partie 2, perte partielle ; partie 3 non lue (29 cas) ; suite : DEC-252.
+- **Statut** : autorisée (N1), appliquée le 23/12/2026
+
+### DEC-252 — `L57c` : seconds ballons clos sans correction, remise de la tête disputée trop sûre (Fred, niveau 3)
+- **Date** : 23/12/2026 (après la série)
+- **Ticket** : `v2-realisme/L57c` (phase 2)
+- **Question** : corriger la course ou le placement du camp perdant, ou clore en dette ?
+- **Contexte** : 100 matchs, PC, graines 0 à 99 (`L57c-lecture.log`) ; second ballon au gagnant 71,1 % contre 45,0 % au réel ; camp perdant arrivable 18,6 % [16,3 ; 20,7], après une remise 9,5 %, après un dégagement 70,6 % ; camp gagnant hors toucheur moins perdant - 3,4 points [- 5,5 ; - 1,3] ; au gagnant après une remise 89,5 % contre 49,6 %, après un dégagement 35,8 % contre 47,6 %.
+- **Décision** : clore sans code ; aucun modèle de placement ni de poursuite ; dette D-81 (remise de la tête disputée presque toujours réussie), porteur `L56`, relue à la porte 2 (`L54`) sans régler la défense dessus ; D-78 gardée ouverte (perte partielle, 95,2 → 76,9 %, environ 0,3 ballon par match ; partie 3 non lue, 29 cas), relue à la porte 2 ; écart du dégagement noté dans D-80 ; aucun ticket créé (DEC-108).
+- **Hypothèse de D-81** (non prouvée) : la remise de la tête part avec les écarts d'une passe au pied, `tete.S_REF` ramenant sa difficulté médiane à 1 ; concurrentes : le choix du coéquipier le plus libre ; des adversaires trop loin des cibles avant le duel (8,96 m contre 4,97 m ; réserve A1 de l'expert, acceptée par le propriétaire le 23/12/2026 : « Accepter A1 (Recommandé) »), à écarter avant tout correctif.
+- **Alternatives rejetées** : gêne supplémentaire de l'adversaire battu (pression et déséquilibre déjà comptés dans `possession.pass_error_sigmas`, double comptage) ; meilleure poursuite du camp perdant (le dégagement est déjà moins gardé qu'au réel) ; `L58` comme porteur (après la calibration) ; correctif de D-78 (gain non démontré).
+- **Risques** : porte 2 lue avec environ 4 ballons par match rendus trop facilement au gagnant du duel ; placement avant le duel non innocenté ; « passe » de StatsBomb plus large que la remise du moteur.
+- **Critère d'arrêt** : au `L56`, première étape sans série : passes de la tête réelles disputées contre non disputées, par longueur, seuils écrits avant ; cause non séparée : propriétaire, aucun correctif ; 49,6 % n'est jamais une cible.
+- **Niveau** : 3
+- **Statut** : validée par le propriétaire le 23/12/2026 (« Avec le L56 (Recommandé) » pour D-81, « Garder en dette (Recommandé) » pour D-78)
