@@ -22,6 +22,11 @@ que le ballon reçu est dur et la déviation forte (`sensitivity`, dérivée de 
 est multiplié par `S / S_REF` (`possession.header_spread`). `S_REF` 1,90 : médiane de S mesurée sur 1 602 remises (base
 du `L55b`, PC, graines 0 à 99), le niveau moyen de précision ne bouge pas ; validée par le propriétaire le 22/12/2026
 (« Modèle de Fred avec S_ref 1,90, je valide »).
+
+Hauteur de contact (ticket v2-realisme/L55c, DEC-229) : pris du bout du crâne, au sommet de la portée, le ballon ne reçoit
+presque plus le fouet du cou ; `neck_share` va de `NECK_FLOOR` à marge nulle à 1 dès que le ballon passe `NECK_MARGIN_M`
+sous le plafond du joueur (contact au front). Seul le cou s'affaiblit : le rebond du ballon et l'élan du corps restent.
+Validés par le propriétaire le 22/12/2026 (« Tout valider » ; valeurs réelles non trouvées).
 """
 
 from __future__ import annotations
@@ -37,6 +42,8 @@ HEAD_SPEED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 2.5), (99.0, 5.0))
 # direction obtenue et la direction visée
 _STEPS = 720
 S_REF = 1.90
+NECK_MARGIN_M = 0.20
+NECK_FLOOR = 0.3
 _AIM_TOLERANCE_RAD = math.radians(1.0)
 
 
@@ -57,11 +64,18 @@ def sensitivity(ball_velocity: Vec2, out_velocity: Vec2, body_velocity: Vec2) ->
     return abs(-out_velocity.y * kx + out_velocity.x * ky) / (out * out)
 
 
+def neck_share(margin_m: float) -> float:
+    """Part du fouet du cou qui passe dans le ballon, selon la marge (m) entre le plafond du joueur et le bas du ballon au
+    contact (ticket v2-realisme/L55c) : `NECK_FLOOR` à 0, 1 à `NECK_MARGIN_M` ou plus, linéaire."""
+    return NECK_FLOOR + (1.0 - NECK_FLOOR) * min(1.0, max(0.0, margin_m) / NECK_MARGIN_M)
+
+
 def head_speed_mps(player) -> float:
-    """Vitesse de la tête au contact (m/s) selon Heading : 2,5 à 11, 5 à 99, linéaire, bornée."""
+    """Vitesse de la tête au contact (m/s) selon Heading : 2,5 à 11, 5 à 99, linéaire, bornée ; × `player.neck_share`, la
+    part que laisse la hauteur du contact (ticket L55c, posée sur le double de la tête, `decision.header_twin`)."""
     (n0, v0), (n1, v1) = HEAD_SPEED_POINTS
     note = min(max(effective_rating(player, "Heading"), n0), n1)
-    return v0 + (note - n0) / (n1 - n0) * (v1 - v0)
+    return (v0 + (note - n0) / (n1 - n0) * (v1 - v0)) * player.neck_share
 
 
 def strike(ball_velocity: Vec2, normal: Vec2, head_velocity: Vec2) -> Vec2 | None:

@@ -3339,3 +3339,17 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : `L27` mesure d'abord, en une série, la part de l'excès du porteur née pendant la réception (50 % ou plus et borne basse au-dessus de 30 % : correctif ; sous 30 % : aucun ; entre les deux : propriétaire) ; correctif retiré s'il ne réduit pas cet excès d'au moins moitié, par classe de distance, ou s'il sort des bandes ; seuils à confirmer par le propriétaire au lancement.
 - **Niveau** : 3 (Fred).
 - **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Avec le L27 (Recommandé) », contre « Avant la porte 2 »).
+
+### DEC-248 — `L55c` : instant de prise de la tête (front, adversaire, sortie du rayon), tirage du timing et critères de lecture (Fred, niveau 3)
+- **Date** : 23/12/2026 (avant le code)
+- **Ticket** : `v2-realisme/L55c` (phase 2)
+- **Question** : comment appliquer DEC-229 (« seul : au front ; disputé : premier ») et comment juger l'effet de Heading ?
+- **Contexte** : sonde neutre, 3 matchs : marge sous 5 cm pour 10 contacts seuls sur 11 et 26 disputés sur 30 ; `duel_aerien.rival` compte un adversaire qui atteint le ballon après le premier, un petit collé à un grand l'aurait donc empêché d'attendre.
+- **Recommandation de Fred** : prise à max(t1, min(front, premier instant d'un adversaire à son plafond nominal, gardien compris, sortie du rayon)) ; front jamais sous l'épaule ; ballon montant : premier instant ; un tirage par joueur et par vol, vidé au premier contact ; perte bornée par la détente ; plafond effectif commun à l'atteinte, au duel et à la marge ; gagnant à min(z du contact, son plafond effectif) ; mains du gardien et anticipations au plafond nominal ; marge portée par le double de la tête, lue par `tete.head_speed_mps` seul ; tir (`L56`) et dégagement (`L57`) inchangés.
+- **Justification** : force continue selon l'avance réelle sur l'adversaire, sans constante nouvelle ; aucun joueur ne connaît l'erreur de timing d'un autre.
+- **Alternatives rejetées** : marge nulle dès qu'un adversaire est à 1 m ; classement binaire ; plafond effectif du rival ; attente limitée au pas.
+- **Risques** : cumul de Heading (hauteur, force, précision : gagner le duel et viser à ± 3°, environ × 3,2 à 99 contre 11, × 1,5 à 75 contre 45, calcul à la main) ; point d'attaque nominal trop haut pour frapper du front ; glissement des remises vers le tir et le dégagement ; σ_t, M_cou, F0 sans source.
+- **Critère d'arrêt** : A1 à A6 de la fiche (100 matchs PC, graines 0 à 99) ; échec : propriétaire, pas de seconde version.
+- **Précision du critère A5 (23/12/2026, Fred niveau 2, après un essai de 6 matchs, avant la série)** : seul compte le ballon perdu par l'attente elle-même (ni geste choisi, ni duel, ni faute, ni touche d'un autre) ; A5b ajouté (laisser-descendre jamais retouchés, pas de hausse hors bande) ; lecture d'origine à l'essai 5,1 % (6 sur 118), rapportée à côté.
+- **Décision du propriétaire (23/12/2026)** : « Oui, selon son avance (Recommandé) » (attente face à un adversaire plus bas) ; « Oui, sur le cou (Recommandé) » (critère des 45 % lu sur la vitesse du cou, en moyenne sur les marges de 0 à 5 cm).
+- **Statut** : validée par le propriétaire (citations ci-dessus) pour ces deux points ; le reste de niveau 1 ou 2.

@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L191-apres-100.json",
-    "empreinte v2engine": "c89faf4f88072d662862e92a0ff52b16a25c8cb0d55679e7f5b8c559ed4950df",
-    "moteur": "3eefd3f3 + L191 (dernière ligne sans ballon bornée par le ballon, branche claude/v2-realisme-staging)",
+    "fichier": ".scratch/v2-realisme/mesures/L55c-apres-100.json",
+    "empreinte v2engine": "b4b25b947ed67077785d535214a7f93c5f7141151bd1405d04edc8b0a9249916",
+    "moteur": "3554443e + L55c (timing du saut et hauteur de contact de la tête, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "PC",
     "processus": 18,
-    "ticket": "v2-realisme/L191 (ligne défensive derrière le ballon près du but) ; L191-batterie.log : batterie contre L55b-apres-100.json, 0 alerte"
+    "ticket": "v2-realisme/L55c (timing du saut) ; L55c-batterie.log : batterie contre L191-apres-100.json, 0 alerte"
   },
   "dettes": [
     {

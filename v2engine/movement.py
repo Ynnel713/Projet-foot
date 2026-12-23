@@ -359,6 +359,9 @@ class PlayerState:
     # posées au contact perdu (`match._unsettle`), lues par le contrôle et la frappe, effacées par `match.simulate_match`
     off_balance: float = 0.0
     off_balance_until_s: float = 0.0
+    # part du fouet du cou au contact de la tête (ticket v2-realisme/L55c, `tete.neck_share`) : posée seulement sur le
+    # double qui juge et joue la tête (`decision.header_twin`) ; 1 sur le joueur du match
+    neck_share: float = 1.0
     # gardien encore au sol après un plongeon (ticket v2-attributs-restants/L37b) : temps restant (s), posé seulement sur
     # la copie que lisent le tireur et la frappe (`gardien.on_the_ground`) ; 0 sur le joueur du match
     down_s: float = 0.0

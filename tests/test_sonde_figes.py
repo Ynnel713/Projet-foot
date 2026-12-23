@@ -67,8 +67,10 @@ def test_frozen_probe_leaves_the_engine_unchanged_and_counts_like_the_block_prob
     # par le retrait de R5) ; graines 0 à 7 en 45 min : 0, 2, 4, 1, 2, 3, 3, 6 figés, la 7 garde la plus large marge.
     # Graine 11 depuis le v2-realisme/L55b (remise de la tête selon l'état au contact) : la 7 n'a plus de figé en
     # 45 min ; graines 0 à 11 : 1, 0, 1, 0, 0, 1, 2, 0, 3, 1, 1, 3 figés, la 11 a la plus large marge (14 épisodes)
-    result = sonde_figes.play(11, 45.0)
-    assert result["empreinte"] == mesure_recuperations.play(11, 45.0, probe=False)["empreinte"]
+    # Graine 4 depuis le v2-realisme/L55c (timing du saut) : la 11 n'a plus de figé en 45 min ; graines 0 à 17 :
+    # 3, 1, 0, 1, 4, 2, 1, 0, 0, 0, 3, 0, 3, 1, 1, 2, 1, 2 figés, la 4 a la plus large marge
+    result = sonde_figes.play(4, 45.0)
+    assert result["empreinte"] == mesure_recuperations.play(4, 45.0, probe=False)["empreinte"]
     # la sonde du bloc compte en ligne ce que la règle du L119d, rejouée sur les séries, compte après coup
     assert sum(result["figés"].values()) > 0
     assert sum(sonde_figes.counted_now(e) for e in result["épisodes"]) == sum(result["figés"].values())

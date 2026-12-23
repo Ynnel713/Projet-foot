@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import pytest
 
-from v2engine import duel_aerien
+from v2engine import duel_aerien, portee
 from v2engine.ball_state import BallState
 from v2engine.duel import after_contact_delay_s, contact_share
 from v2engine.duel_aerien import (BASCULE, DUEL_MAX, DUEL_MIN, DUEL_RADIUS_M, DUEL_SCALE_M, LANDING_S, PLACEMENT_M,
@@ -72,6 +72,13 @@ def test_win_probability_landmarks_bounds_and_symmetry() -> None:
     assert same == pytest.approx(0.5)
 
 
+@pytest.fixture
+def _perfect_timing(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Sauts sans écart de timing : ces scènes jugent la taille, la détente et le contact ; le timing (Heading, ticket
+    v2-realisme/L55c) est jugé dans `test_v2engine_timing_saut.py`."""
+    monkeypatch.setattr(portee, "timing_sigma_s", lambda player: 0.0)
+
+
 def _ball(z: float = 2.1) -> BallState:
     """Ballon qui arrive à 10 m/s vers +x et commence à descendre, à `z` mètres au-dessus des joueurs (x = 50)."""
     ball = BallState(position=Vec2(49.5, 34.0), velocity=Vec2(10.0, 0.0))
@@ -99,6 +106,7 @@ def _wins(home: PlayerState, away: PlayerState, n: int = 400) -> float:
     return won / n
 
 
+@pytest.mark.usefixtures("_perfect_timing")
 def test_scene_the_taller_wins_four_duels_in_five_and_jumping_reach_reduces_the_gap() -> None:
     tall, short = _p("Grand", "home", 1.95), _p("Petit", "away", 1.70)
     assert _wins(tall, short) == pytest.approx(0.80, abs=0.05)
@@ -133,6 +141,7 @@ def test_offside_flagged_opponent_does_not_contest() -> None:
     assert all(r.loser != "Petit" and r.winner != "Petit" for r in records)
 
 
+@pytest.mark.usefixtures("_perfect_timing")
 def test_landing_jumpers_and_loser_wait_contact_loser_is_unsettled_by_balance() -> None:
     tall = _p("Grand", "home", 1.95, strength=90, balance=20)
     short = _p("Petit", "away", 1.70, strength=20, balance=20)
@@ -175,6 +184,7 @@ def _descending(home: PlayerState, away: PlayerState, seed: int) -> tuple[BallSt
     return ball, duels, challenges
 
 
+@pytest.mark.usefixtures("_perfect_timing")
 def test_scene_the_shorter_defender_contests_at_his_own_reach_instant() -> None:
     """Ticket fusion-sur-main/04b3 (réserve A2 de l'expert au 04b1) : le grand attaquant touche le premier un ballon qui
     descend ; le défenseur plus petit collé à lui l'atteint un rien plus bas pendant le même pas : il le dispute, en

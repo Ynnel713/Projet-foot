@@ -1215,12 +1215,14 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     return replace(chosen, point=point, best=gap < BEST_CHOICE_TOLERANCE, gap=gap, audit=audited(seen_chosen), **tagged)
 
 
-def header_twin(player: PlayerState) -> PlayerState:
+def header_twin(player: PlayerState, neck_share: float = 1.0) -> PlayerState:
     """Double de `player` pour un geste de la tête (ticket v2-realisme/15c1) : notes du geste neutres
     (`HEADER_NEUTRAL_ATTRIBUTES` à `HEADER_NEUTRAL_NOTE`), le reste identique (joueur sans fiche : notes par défaut) ;
-    provisoire, jusqu'aux tickets 15c2-15c4."""
-    return replace(player, attributes={**(player.attributes or {}),
-                                       **{a: HEADER_NEUTRAL_NOTE for a in HEADER_NEUTRAL_ATTRIBUTES}})
+    provisoire, jusqu'aux tickets 15c2-15c4. `neck_share` : part du fouet du cou à cette hauteur de contact
+    (`tete.neck_share`, ticket v2-realisme/L55c)."""
+    return replace(player, neck_share=neck_share,
+                   attributes={**(player.attributes or {}),
+                               **{a: HEADER_NEUTRAL_NOTE for a in HEADER_NEUTRAL_ATTRIBUTES}})
 
 
 def clearance_point(holder: PlayerState) -> Vec2:

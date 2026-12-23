@@ -207,6 +207,9 @@ class BallState:
     # Laisser descendre (ticket v2-realisme/43i) : joueurs de champ qui, seuls sous le ballon dans la tranche de la tête,
     # ne le touchent pas et le contrôlent plus bas, à la poitrine ; vidé au premier contact (joueur ou sol)
     let_drop: set[str] = field(default_factory=set)
+    # Timing du saut (ticket v2-realisme/L55c) : écart (s) tiré une fois par joueur et par vol (`match._draw_timing`),
+    # vidé au premier contact (joueur ou sol)
+    jump_timing: dict[str, float] = field(default_factory=dict)
     box_restart_taker: str | None = None  # tireur d'une touche ou d'un corner, tant qu'il garde le ballon (31b1)
     # Garde derrière le ballon pendant l'attaque de la surface (ticket v2-realisme/31e), par nom, posée à chaque pas par
     # `attaque_surface.select_box_guard`.

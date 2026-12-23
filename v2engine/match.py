@@ -65,7 +65,7 @@ from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine.joueur_libre import audit_decision  # diagnostic du joueur libre (lot v2-realisme/L42a)
 from v2engine import conduite, effet, freinage, gardien, hauteur, portee
-from v2engine.tete import header_max_speed_mps
+from v2engine.tete import NECK_MARGIN_M, header_max_speed_mps, neck_share
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
@@ -976,6 +976,7 @@ def _clear_aerial(ball: BallState) -> None:
     """Fin de la sélection sur ballon aérien (ticket v2-realisme/15a2) : au premier contact, sol ou joueur."""
     ball.aerial_attackers, ball.aerial_from, ball.aerial_contested, ball.aerial_kind = {}, None, False, None
     ball.let_drop = set()  # laisser descendre (ticket v2-realisme/43i) : fini au premier contact
+    ball.jump_timing = {}  # timing des sauts (ticket v2-realisme/L55c) : un tirage par vol
 
 
 def _select_aerial(ball: BallState, players: list[PlayerState], passer: PlayerState, receiver: str | None,
@@ -1590,7 +1591,9 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
     if height.first_contact_s is not None:
         ball.landed = True  # premier contact au sol pendant ce pas (02c)
         _clear_spin(ball)  # effet perdu au premier contact avec le sol (lot v2-realisme/L29)
+        timing = ball.jump_timing  # les contacts de ce pas d'avant l'impact gardent leur tirage (L55c)
         _clear_aerial(ball)  # premier contact : fin de la sélection sur ballon aérien (ticket v2-realisme/15a2)
+        ball.jump_timing = timing
     ball.z, ball.vz = height.z, height.vz
     ball.velocity = ball.velocity * height.horizontal_keep
     ball.mode = AERIEN if hauteur.is_aerial(ball.z) else SOL  # pour l'API seulement ; contacts : plafonds (03a)
@@ -1613,16 +1616,22 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
     # sol, instant d'entrée et ordre de `_ball_contacts` inchangés.
     reachable = []
     for entry, gap, player in _ball_contacts(start, ball.position, dt, players, ball):
-        contact_s = entry * dt
+        contact_s = first_s = entry * dt
         if airborne:
-            contact_s = _reach_instant(z0, vz0, _contact_ceiling(player, ball, in_first_flight), entry * dt,
-                                       _exit_share(start, ball.position, dt, player, _reach_radius(player, ball)) * dt,
-                                       height.first_contact_s)
+            _draw_timing(ball, player, hauteur.step_height(z0, vz0, first_s).z)
+            ceiling = _jump_ceiling(player, ball, in_first_flight)
+            contact_s = first_s = _reach_instant(
+                z0, vz0, ceiling, entry * dt,
+                _exit_share(start, ball.position, dt, player, _reach_radius(player, ball)) * dt, height.first_contact_s)
             if contact_s is None:
                 continue  # le ballon passe au-dessus de lui
-        reachable.append((contact_s, gap, player))
-    reachable.sort(key=lambda hit: (hit[0], hit[1]))  # tri stable : au sol, l'ordre de `_ball_contacts`
-    for contact_s, _, player in reachable:
+            if height.first_contact_s is None or first_s < height.first_contact_s:
+                contact_s = _head_instant(player, ceiling, first_s, ball, players, start, ball.position, dt, z0, vz0, now_s)
+                if contact_s > dt:
+                    continue  # il laisse descendre le ballon jusqu'à son front : tout est rejugé au pas suivant (L55c)
+        reachable.append((contact_s, first_s, gap, player))
+    reachable.sort(key=lambda hit: hit[:3])  # tri stable : au sol, l'ordre de `_ball_contacts`
+    for contact_s, _, _, player in reachable:
         if now_s < ball.offside_out_until.get(player.name, 0.0):
             continue  # écarté de l'action après un coup franc : il recule, il ne joue pas ce ballon
         if now_s < ball.control_ban_until_s.get(player.name, 0.0):
@@ -1640,7 +1649,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             return None
         # tranche touchée ; au plafond exact (instant calculé par `_reach_instant`), l'arrondi peut le laisser un rien
         # au-dessus : ramené au plafond (tête, ou mains du gardien dans sa surface, 03b)
-        z_contact = (min(hauteur.step_height(z0, vz0, contact_s).z, _contact_ceiling(player, ball, in_first_flight))
+        z_contact = (min(hauteur.step_height(z0, vz0, contact_s).z, _jump_ceiling(player, ball, in_first_flight))
                      if airborne else 0.0)
         band = portee.player_band(player, z_contact) if airborne else portee.PIED
         duel = None
@@ -1649,7 +1658,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             excluded = lambda p: _cannot_contest(p, ball, now_s)  # noqa: E731
             # chacun à son propre instant d'atteinte (ticket fusion-sur-main/04b3, réserve A2 de l'expert au 04b1)
             reaches = lambda p, t=contact_s: _reaches_after(p, start, ball.position, dt, z0, vz0, t,
-                                                            height.first_contact_s)
+                                                            height.first_contact_s, ball)
             contester = aerial_rival(player, players, z_contact, excluded, reaches)
             beneath = aerial_under(player, players, z_contact, excluded, reaches) if contester is None else None
             challenged = contester is not None or beneath is not None
@@ -1659,7 +1668,10 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 if _aerial_foul(ball, contact, players, now_s, fouls, aerial_challenges):
                     return None  # coup franc sifflé : le ballon est mort
             if contester is not None:
-                duel = resolve_aerial_duel(player, contester)
+                for p in (player, contester):  # un duel de la tête se saute à deux (L55c)
+                    _draw_timing(ball, p)
+                duel = resolve_aerial_duel(player, contester, ball.jump_timing[player.name],
+                                           ball.jump_timing[contester.name])
                 if aerial_duels is not None:
                     aerial_duels.append(AerialDuelRecord(
                         minute=now_s / 60.0, winner=duel.winner.name, loser=duel.loser.name, team=duel.winner.team,
@@ -1672,14 +1684,16 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 for p in duel.contact_loser:
                     _unsettle(p, ball, now_s)
                 player = duel.winner
-                band = portee.player_band(player, min(z_contact, portee.player_ceiling_m(player)))
+                z_contact = min(z_contact, _effective_ceiling(player, ball))  # le gagnant le joue où il arrive (L55c)
+                band = portee.player_band(player, z_contact)
         # geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : joueur de champ, ballon en l'air touché
         # dans la tranche de la tête ; choisi avant le contact (ticket v2-realisme/43i, option A du propriétaire du
         # 01/12/2026) : plus d'amorti de la tête ; seul sous le ballon, l'amorti devient « laisser descendre » (il ne le
         # touche pas, il le contrôlera plus bas, à la poitrine) ; disputé, gestes de la tête seulement
         headed = airborne and band == portee.TETE and player.poste != "GK"
+        neck = neck_share(_effective_ceiling(player, ball) - z_contact) if headed else 1.0  # force selon la hauteur (L55c)
         gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=not challenged,
-                                 misplaced=ball.keeper_misplaced) \
+                                 misplaced=ball.keeper_misplaced, neck=neck) \
             if headed else None
         if headed and gesture is None:
             ball.let_drop.add(player.name)
@@ -1711,7 +1725,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 target=gesture.target.name if gesture is not None and gesture.target is not None else None,
                 ball_z_m=z_contact, x=player.position.x, y=player.position.y))
         if gesture is not None:
-            _head(ball, player, gesture, players, now_s, fouls, shots, memory, received, z_contact)
+            _head(ball, player, gesture, players, now_s, fouls, shots, memory, received, z_contact, neck)
         elif attempt_control(player, ball.velocity, opponents):
             # jeu à une touche (ticket v2-collectif/31a) : passe au sol qui lui est destinée, joueur de champ ; il décide
             # dès le tick suivant, et contrôle comme avant si son choix n'est pas une passe sans rotation
@@ -1760,6 +1774,8 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         if duel is not None:
             _land(ball, duel, z_contact, now_s)
         break
+    if height.first_contact_s is not None:
+        ball.jump_timing = {}  # le ballon a touché le sol : le vol suivant se saute de nouveau (L55c)
     return None
 
 
@@ -1768,13 +1784,13 @@ _HEADER_GESTURE = {"pass": TETE_REMISE, "shot": TETE_TIR, "clearance": TETE_DEGA
 
 def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float, modes: dict[str, str] | None,
                    memory: PerceptionMemory | None, ball_velocity: Vec2, cushion: bool = True,
-                   misplaced: dict[str, Vec2] | None = None):
+                   misplaced: dict[str, Vec2] | None = None, neck: float = 1.0):
     """Geste choisi au contact de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : options jugées en une
     touche par son double aux notes du geste neutres (`decision.header_twin`, provisoire), sur les adversaires qu'il
     perçoit (08d) ; rend l'action si elle se joue de la tête (tir, passe de première, dégagement), `None` pour
     l'amorti, qui est « laisser descendre » (ticket v2-realisme/43i). `cushion` faux (ballon disputé, 43i) : pas
-    d'amorti, il joue toujours un geste de la tête."""
-    twin = header_twin(player)
+    d'amorti, il joue toujours un geste de la tête. `neck` : part du fouet du cou à cette hauteur de contact (L55c)."""
+    twin = header_twin(player, neck)
     opponent_team = "away" if player.team == "home" else "home"
     keeper = _goalkeeper(opponent_team, players)
     rivals = [p for p in players if p.team != player.team]
@@ -1789,15 +1805,16 @@ def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float
 
 def _head(ball: BallState, player: PlayerState, action, players: list[PlayerState], now_s: float,
           fouls: list[FoulEvent] | None, shots: list[ShotEvent] | None, memory: PerceptionMemory | None,
-          received: str, z_contact: float = 0.0) -> None:
+          received: str, z_contact: float = 0.0, neck: float = 1.0) -> None:
     """Joue le geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c). Remise (ticket v2-realisme/L55a,
     DEC-229) : passe de son double, vitesse plafonnée par le choc tête contre ballon (`tete.header_max_speed_mps`, ballon
     reçu, direction du coéquipier, corps et élan du joueur), départ à la hauteur du contact `z_contact`. Tir, exécution
     provisoire (L56) : trajectoire actuelle d'un tir (`_execute`, son double aux notes du geste neutres). Dégagement : en
     l'air vers `action.point` à la vitesse d'une passe de cette longueur, joueurs qui l'attaquent retenus au départ comme
     pour tout ballon aérien (règle du 15a2 de main, décision du propriétaire du 01/12/2026 : sans receveur visé, origine
-    « dégagement de la tête »). `received` : origine du ballon reçu, pour l'origine d'un tir de la tête (`_shot_origin`)."""
-    twin = header_twin(player)
+    « dégagement de la tête »). `received` : origine du ballon reçu, pour l'origine d'un tir de la tête (`_shot_origin`).
+    `neck` : part du fouet du cou à cette hauteur de contact (`tete.neck_share`, L55c), la même que pour le choix."""
+    twin = header_twin(player, neck)
     incoming = ball.velocity  # ballon reçu, avant le geste (L55a)
     ball.came_from = (player.name, received, player.position)  # origine d'un tir de la tête (réserve A2 de l'expert)
     ball.position, ball.velocity = player.position, Vec2(0.0, 0.0)
@@ -1913,11 +1930,11 @@ def _reach_instant(z0: float, vz0: float, ceiling: float, t_in: float, t_out: fl
 
 
 def _reaches_after(rival: PlayerState, start: Vec2, end: Vec2, dt: float, z0: float, vz0: float, contact_s: float,
-                   ground_s: float | None) -> bool:
+                   ground_s: float | None, ball: BallState) -> bool:
     """L'adversaire `rival` atteint-il le ballon en vol à son propre instant (ticket fusion-sur-main/04b3, réserve A2
     de l'expert au 04b1) : entre le contact du premier atteint (`contact_s`) et la fin du pas, tant que le ballon est
     à `DUEL_RADIUS_M` ou moins de lui (mouvement relatif, comme `_contacts`), le bas du ballon passe-t-il sous son
-    plafond (`portee.player_ceiling_m`, tête en saut) ? Même calcul d'instant que le premier atteint
+    plafond (`_effective_ceiling`, tête en saut avec son timing, ticket L55c) ? Même calcul d'instant que le premier atteint
     (`_reach_instant`), sans constante nouvelle. Un défenseur plus petit collé à un grand qui touche le premier un
     ballon qui descend le dispute ainsi un rien plus bas, au lieu de rester dessous."""
     near = _contacts(start, end, dt, [rival], None, DUEL_RADIUS_M)
@@ -1927,7 +1944,88 @@ def _reaches_after(rival: PlayerState, start: Vec2, end: Vec2, dt: float, z0: fl
     t_out = _exit_share(start, end, dt, rival, DUEL_RADIUS_M) * dt
     if t_in > t_out:
         return False
-    return _reach_instant(z0, vz0, portee.player_ceiling_m(rival), t_in, t_out, ground_s) is not None
+    _draw_timing(ball, rival, hauteur.step_height(z0, vz0, t_in).z)
+    return _reach_instant(z0, vz0, _effective_ceiling(rival, ball), t_in, t_out, ground_s) is not None
+
+
+def _draw_timing(ball: BallState, player: PlayerState, z: float | None = None) -> None:
+    """Tire l'écart de timing du saut de `player` sur ce vol du ballon (ticket v2-realisme/L55c), une seule fois (flux
+    DUEL), si le bas du ballon à `z` dépasse sa portée debout (`z` absent : il saute de toute façon). Pas pour un
+    gardien dans sa surface (mains)."""
+    if player.name in ball.jump_timing or portee.uses_hands(player):
+        return
+    if z is None or z > portee.standing_ceiling_m(player):
+        ball.jump_timing[player.name] = DUEL.gauss(0.0, portee.timing_sigma_s(player))
+
+
+def _effective_ceiling(player: PlayerState, ball: BallState) -> float:
+    """Plafond de `player` avec le timing de son saut sur ce vol (lecture seule ; pas encore tiré : aucun écart)."""
+    return portee.effective_ceiling_m(player, ball.jump_timing.get(player.name, 0.0))
+
+
+def _jump_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool) -> float:
+    """Plafond de contact (`_contact_ceiling`) avec le timing de son saut (ticket v2-realisme/L55c)."""
+    return min(_contact_ceiling(player, ball, in_first_flight), _effective_ceiling(player, ball))
+
+
+def _reach_window(start: Vec2, end: Vec2, dt: float, player: PlayerState, radius: float) -> tuple[float, float] | None:
+    """Instants (s, depuis le début du pas) où le ballon entre dans le rayon `radius` du joueur et en sort, mouvement
+    relatif prolongé au-delà du pas (ticket v2-realisme/L55c) : la réponse ne dépend pas de la fin du pas. `None` s'il
+    n'y entre pas."""
+    r0 = start - (player.position - player.velocity * dt)
+    seg = (end - player.position) - r0
+    a = seg.x * seg.x + seg.y * seg.y
+    c = r0.x * r0.x + r0.y * r0.y - radius * radius
+    if a < 1e-12:
+        return (0.0, math.inf) if c < 0.0 else None
+    half_b = r0.x * seg.x + r0.y * seg.y
+    disc = half_b * half_b - a * c
+    if disc < 0.0:
+        return None
+    t_out = (-half_b + math.sqrt(disc)) / a
+    if t_out < 0.0:
+        return None
+    return max(0.0, (-half_b - math.sqrt(disc)) / a) * dt, t_out * dt
+
+
+def _opponent_instant(player: PlayerState, ball: BallState, players: list[PlayerState], start: Vec2, end: Vec2, dt: float,
+                      z0: float, vz0: float, now_s: float) -> float:
+    """Premier instant où un adversaire de `player` peut jouer ou disputer le ballon en vol (ticket v2-realisme/L55c,
+    DEC-248) : à sa portée (rayon de contact, ou `DUEL_RADIUS_M` pour un joueur de champ) et sous son plafond ordinaire,
+    gardien compris (mains). Son timing à lui n'est pas connu d'avance. Infini si personne."""
+    first = math.inf
+    for p in players:
+        if p.team == player.team or _cannot_contest(p, ball, now_s):
+            continue
+        radius = _reach_radius(p, ball) if p.poste == "GK" else max(_reach_radius(p, ball), DUEL_RADIUS_M)
+        window = _reach_window(start, end, dt, p, radius)
+        if window is None:
+            continue
+        t = portee.first_reachable_s(z0, vz0, portee.player_ceiling_m(p), *window)
+        if t is not None:
+            first = min(first, t)
+    return first
+
+
+def _head_instant(player: PlayerState, ceiling: float, first_s: float, ball: BallState, players: list[PlayerState],
+                  start: Vec2, end: Vec2, dt: float, z0: float, vz0: float, now_s: float) -> float:
+    """Instant où `player` prend le ballon qu'il atteint dès `first_s`, son plafond étant `ceiling` (ticket
+    v2-realisme/L55c, DEC-248) : de la tête, il laisse descendre le ballon jusqu'à son front (`tete.NECK_MARGIN_M` sous
+    son plafond, jamais sous l'épaule), sauf si un adversaire peut le jouer avant ou s'il sort de sa portée. Ballon qui
+    monte, contact plus bas que la tête, gardien : dès qu'il l'atteint. Peut tomber après la fin du pas."""
+    z, vz = hauteur.height_at(z0, vz0, first_s)
+    shoulder = portee.SHOULDER_SHARE * portee.player_height_m(player)
+    front = max(ceiling - NECK_MARGIN_M, shoulder + 1e-6)  # un rien au-dessus : à l'épaule, c'est déjà la poitrine
+    if player.poste == "GK" or vz > 0.0 or z <= front:
+        return first_s
+    window = _reach_window(start, end, dt, player, _reach_radius(player, ball))
+    limits = [_opponent_instant(player, ball, players, start, end, dt, z0, vz0, now_s)]
+    if window is not None:
+        limits.append(window[1])
+    front_s = portee.first_reachable_s(z0, vz0, front, first_s, math.inf)
+    if front_s is not None:
+        limits.append(front_s)
+    return max(first_s, min(limits))
 
 
 def _contact_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool) -> float:
