@@ -15,7 +15,7 @@
 
 **Bloque :** `L58`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (23/12/2026) en `L57a` (ballon laissé descendre), `L57b` (dégagement) et `L57c` (seconds ballons), DEC-249, propriétaire : « Découper en trois (Recommandé) »
 
 ## Estimation
 

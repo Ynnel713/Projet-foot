@@ -181,13 +181,16 @@ def test_tranche_tracee_a_la_reception(monkeypatch) -> None:
                          pass_from=Vec2(40.0, AT.y), z=z, vz=0.0, landed=True)
         match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions)
         assert receptions[-1].band == band
-    # tête (ticket v2-realisme/43i) : plus de contrôle de la tête ; seul, il laisse descendre, aucune réception
+    # tête (ticket v2-realisme/43i) : plus de contrôle de la tête, aucune réception ; à 30 m/s le ballon ne peut pas
+    # descendre à sa poitrine : il le joue de la tête (ticket v2-realisme/L57a)
+    headers = []
     mate = _tall("R", 1.83, 60, team="home")
     ball = BallState(position=Vec2(AT.x - 1.5, AT.y), velocity=Vec2(SPEED, 0.0), last_pass_team="home",
                      pass_from=Vec2(40.0, AT.y), z=1.9, vz=0.0, landed=True)
     count = len(receptions)
-    match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions)
-    assert len(receptions) == count and ball.let_drop == {"R"}
+    match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions, headers=headers)
+    assert len(receptions) == count and not ball.let_drop
+    assert [h.player for h in headers] == ["R"] and player_band(mate, headers[0].ball_z_m) == TETE
 
 
 # --- contres ---
@@ -206,16 +209,17 @@ def test_tir_au_dessus_de_la_tete_du_defenseur_n_est_pas_contre(monkeypatch, aim
 def test_tranche_au_plafond_exact_est_la_tete(monkeypatch) -> None:
     """Ballon qui passe sous le plafond pendant le passage : l'instant calculé tombe sur le plafond, la tranche est la
     tête même si l'arrondi le laisse un rien au-dessus. Depuis le ticket v2-realisme/43i, la tranche tête se voit au
-    geste : seul, il laisse descendre le ballon (aucune réception), au lieu de le contrôler de la tête."""
-    receptions = []
+    geste (aucune réception) ; ballon trop rapide pour descendre à sa poitrine : joué de la tête (v2-realisme/L57a)."""
+    receptions, headers = [], []
     monkeypatch.setattr(match, "attempt_control", lambda *a, **k: True)
     mate = player("R", team="home", x=AT.x, y=AT.y)
     ceiling, entry_s, vz0 = player_ceiling_m(mate), 0.02, -12.0
     z0 = ceiling + 0.08 - vz0 * entry_s + 0.5 * 9.81 * entry_s ** 2
     ball = BallState(position=Vec2(AT.x - CONTROL_RADIUS_M - SPEED * entry_s, AT.y), velocity=Vec2(SPEED, 0.0),
                      last_pass_team="home", pass_from=Vec2(40.0, AT.y), z=z0, vz=vz0)
-    match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions)
-    assert receptions == [] and ball.let_drop == {"R"}  # tranche tête : laisser descendre (43i)
+    match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions, headers=headers)
+    assert receptions == [] and not ball.let_drop
+    assert [h.player for h in headers] == ["R"] and player_band(mate, headers[0].ball_z_m) == TETE
 
 
 def test_la_taille_survit_au_pas_de_deplacement() -> None:

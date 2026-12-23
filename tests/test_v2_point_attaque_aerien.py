@@ -14,7 +14,7 @@ from v2engine.ball_state import BallState
 from v2engine.cerveau import RECEVEUR, Perception, decide
 from v2engine.geometry import Vec2
 from v2engine.hauteur import height_at, step_height, time_to_ground
-from v2engine.match import TICK_SECONDS, _launch_aerial, _step_ball
+from v2engine.match import TICK_SECONDS, _header_choice, _launch_aerial, _step_ball
 from v2engine.movement import time_to_reach_s
 from v2engine.portee import CORPS, PIED, SHOULDER_SHARE, TETE, player_body_ceiling_m, player_ceiling_m, player_height_m
 from tests.scenes import player
@@ -149,6 +149,9 @@ def _contact_band(monkeypatch, name: str, receiver: str | None, landed: bool = F
     """Passe lobée de 40 m vers `receiver` ; le joueur `name` attend au point poitrine du receveur ; rend la tranche
     du contact (moteur au pas)."""
     monkeypatch.setattr("v2engine.match.attempt_control", lambda *a, **k: True)
+    at_head = []  # atteint dans la tranche tête, même s'il le reprend plus bas dans le même pas (v2-realisme/L57a)
+    monkeypatch.setattr("v2engine.match._header_choice",
+                        lambda p, *a, **k: at_head.append(p.name) or _header_choice(p, *a, **k))
     ball = _lofted()
     ball.receiver = receiver
     ball.landed = landed
@@ -160,10 +163,10 @@ def _contact_band(monkeypatch, name: str, receiver: str | None, landed: bool = F
     for _ in range(80):
         _step_ball(ball, TICK_SECONDS, [waiting], elapsed, receptions=receptions)
         elapsed += TICK_SECONDS
+        if at_head:  # ticket v2-realisme/43i : atteint dans la tranche tête ; seul, il le laisse descendre
+            return TETE
         if receptions:
             return receptions[0].band
-        if name in ball.let_drop:  # ticket v2-realisme/43i : atteint dans la tranche tête, seul, il le laisse descendre
-            return TETE
     raise AssertionError("aucun contact")
 
 

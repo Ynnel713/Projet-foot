@@ -3353,3 +3353,17 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Précision du critère A5 (23/12/2026, Fred niveau 2, après un essai de 6 matchs, avant la série)** : seul compte le ballon perdu par l'attente elle-même (ni geste choisi, ni duel, ni faute, ni touche d'un autre) ; A5b ajouté (laisser-descendre jamais retouchés, pas de hausse hors bande) ; lecture d'origine à l'essai 5,1 % (6 sur 118), rapportée à côté.
 - **Décision du propriétaire (23/12/2026)** : « Oui, selon son avance (Recommandé) » (attente face à un adversaire plus bas) ; « Oui, sur le cou (Recommandé) » (critère des 45 % lu sur la vitesse du cou, en moyenne sur les marges de 0 à 5 cm).
 - **Statut** : validée par le propriétaire (citations ci-dessus) pour ces deux points ; le reste de niveau 1 ou 2.
+
+### DEC-249 — `L57` : découpage en trois, ballon laissé descendre seulement si possible, direction du dégagement non corrigée faute de cause (Fred, niveau 3)
+- **Date** : 23/12/2026 (avant le code)
+- **Ticket** : `v2-realisme/L57` (phase 2), découpé en `L57a`, `L57b`, `L57c`
+- **Question** : quel modèle, sans rustine, pour le dégagement, les seconds ballons et le ballon laissé descendre ?
+- **Contexte** : base de 100 matchs, PC (`L57-base-100.log`), et 60 matchs StatsBomb, Ligue 1 2015/16 (`L57-reel-60.log`) : dégagement de la tête parti de l'axe et resté dans l'axe 98,7 % contre 39,5 %, premier toucher à 29,7 m contre 17,1 m, départ du sol à la vitesse d'une passe au pied ; second ballon au gagnant du duel 72,0 % contre 45,0 % ; ballon laissé descendre repris 51,4 %.
+- **Décision** : `L57a` (local) : laisser descendre n'est offert que si le ballon arrive à la poitrine avant de sortir de la portée. `L57b` (systémique) : exécution de la tête (vitesse totale du choc, 45°, hauteur du contact, écart selon Heading seul) et contre au départ du pied (`launch_blocked`). `L57c` : seconds ballons, mesure seule d'abord.
+- **Direction (M2 et M4)** : la grille de danger ne sort pas de l'axe (angle médian 10°, 17 % à plus de 30° contre 67,5 % au réel) ; chance de garder selon les temps d'arrivée non discriminante (31,0 ; 30,8 ; 15,7 %) ; prix de la perte remplacé par l'xG réel à 10 s : tête 37 % et 1,4 m, pied 6 % et - 2,7 m, règle écrite avant (40 % et 2 m) non tenue. Aucun éventail, aucun bonus latéral ; dette D-80.
+- **Alternatives rejetées** : bonus vers l'extérieur (rustine) ; deuxième chasseur (essaim, DEC-213) ; Strength pour la distance (« 3. a) », 22/12/2026) ; lot unique ; touche à prix nul (77 % des dégagements au pied en touche).
+- **Risques** : têtes plus courtes et encore dans l'axe au `L57b`, tirs adverses (témoin à 10 s) ; cumul de Heading.
+- **Leçon** : une part d'arrivées dans l'axe ne juge pas un choix de direction, car elle dépend de la portée ; lire l'angle.
+- **Critère d'arrêt** : contrats des fiches ; échec : propriétaire, pas de seconde version.
+- **Niveau** : 3 (découpage, Heading seul, direction) ; 2 (condition du `L57a`, exécution) ; 1 (mesures).
+- **Statut** : validée par le propriétaire le 23/12/2026 pour le découpage (« Découper en trois (Recommandé) ») et la précision (« Heading seul (Recommandé) ») ; `L57b` sans correction de la direction : à soumettre avant son code.

@@ -8,6 +8,7 @@ D-V04) ; un rendu, pas encore construit, la rejouera ensuite. Une seule fonction
 
 from __future__ import annotations
 
+import bisect
 import math
 import random
 from collections.abc import Callable
@@ -1631,7 +1632,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                     continue  # il laisse descendre le ballon jusqu'à son front : tout est rejugé au pas suivant (L55c)
         reachable.append((contact_s, first_s, gap, player))
     reachable.sort(key=lambda hit: hit[:3])  # tri stable : au sol, l'ordre de `_ball_contacts`
-    for contact_s, _, _, player in reachable:
+    for contact_s, first_s, gap, player in reachable:
         if now_s < ball.offside_out_until.get(player.name, 0.0):
             continue  # écarté de l'action après un coup franc : il recule, il ne joue pas ce ballon
         if now_s < ball.control_ban_until_s.get(player.name, 0.0):
@@ -1689,14 +1690,20 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         # geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : joueur de champ, ballon en l'air touché
         # dans la tranche de la tête ; choisi avant le contact (ticket v2-realisme/43i, option A du propriétaire du
         # 01/12/2026) : plus d'amorti de la tête ; seul sous le ballon, l'amorti devient « laisser descendre » (il ne le
-        # touche pas, il le contrôlera plus bas, à la poitrine) ; disputé, gestes de la tête seulement
+        # touche pas, il le contrôlera plus bas, à la poitrine) ; disputé, ou trop rapide pour descendre à sa poitrine à
+        # sa portée (ticket L57a), gestes de la tête seulement
         headed = airborne and band == portee.TETE and player.poste != "GK"
         neck = neck_share(_effective_ceiling(player, ball) - z_contact) if headed else 1.0  # force selon la hauteur (L55c)
-        gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=not challenged,
+        # laisser descendre : seulement si le ballon arrive à sa poitrine avant de sortir de sa portée (ticket L57a)
+        chest_s = _chest_instant(player, ball, start, ball.position, dt, z0, vz0, contact_s) \
+            if headed and not challenged else None
+        gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=chest_s is not None,
                                  misplaced=ball.keeper_misplaced, neck=neck) \
             if headed else None
         if headed and gesture is None:
             ball.let_drop.add(player.name)
+            if chest_s <= dt:  # à sa poitrine avant la fin du pas : il le prend là, à son tour (ticket L57a)
+                bisect.insort(reachable, (chest_s, first_s, gap, player), key=lambda hit: hit[:3])
             continue  # un autre peut toucher le ballon avant qu'il descende
         last = ball.log.last_event() if ball.log is not None else None
         if last is not None and last.kind in _LOST_BY and last.team != player.team:  # perte de balle (ticket 19b)
@@ -2026,6 +2033,17 @@ def _head_instant(player: PlayerState, ceiling: float, first_s: float, ball: Bal
     if front_s is not None:
         limits.append(front_s)
     return max(first_s, min(limits))
+
+
+def _chest_instant(player: PlayerState, ball: BallState, start: Vec2, end: Vec2, dt: float, z0: float, vz0: float,
+                   contact_s: float) -> float | None:
+    """Instant (s, depuis le début du pas, au-delà du pas compris) où le bas du ballon touché de la tête à `contact_s`
+    passe sous la poitrine de `player` s'il le laisse descendre, `None` s'il sort de sa portée avant (ticket
+    v2-realisme/L57a, dette D-78) : on ne laisse descendre qu'un ballon sous lequel on reste."""
+    window = _reach_window(start, end, dt, player, _reach_radius(player, ball))
+    if window is None or contact_s > window[1]:
+        return None
+    return portee.first_reachable_s(z0, vz0, portee.player_body_ceiling_m(player), contact_s, window[1])
 
 
 def _contact_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool) -> float:

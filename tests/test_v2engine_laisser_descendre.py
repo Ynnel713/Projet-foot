@@ -8,7 +8,7 @@ from collections import Counter
 from dataclasses import replace
 
 from tests.scenes import player, seed_scene
-from v2engine import match, portee
+from v2engine import hauteur, match, portee
 from v2engine.anticipation import receiving_point
 from v2engine.ball_state import BallState
 from v2engine.decision import Action, header_gesture, header_options
@@ -108,3 +108,83 @@ def test_let_drop_ends_at_the_first_contact() -> None:
     ball.let_drop = {"Attaquant"}
     _ground(ball)
     assert ball.let_drop == set()
+
+
+def _alone(speed: float, dt: float = 0.1, z: float = 1.9, vz: float = 0.0, steps: int = 12):
+    """Seul à 20 m du but, ballon qui vient sur lui : (laissé descendre, têtes, réceptions)."""
+    seed_scene(3)
+    attaquant = player("Attaquant", "home", 85.0, 34.0, "BU")
+    mate = player("Appui", "home", 80.0, 40.0, "MC")
+    ball = _ball(85.0 - 0.3 * speed * dt, z, speed, vz)
+    headers: list[HeaderRecord] = []
+    receptions: list[ReceptionEvent] = []
+    dropped = False
+    for i in range(round(steps * 0.1 / dt)):
+        _step_ball(ball, dt, [attaquant, mate], 10.0 + dt * i, headers=headers, receptions=receptions)
+        dropped = dropped or "Attaquant" in ball.let_drop
+        if headers or receptions:
+            break
+    return dropped, headers, receptions
+
+
+def test_ball_too_fast_to_reach_his_chest_is_headed(monkeypatch) -> None:
+    """Ticket L57a : à 9 m/s, le ballon sort de sa portée avant de descendre à sa poitrine : il le joue de la tête au lieu
+    de le laisser filer."""
+    monkeypatch.setattr(match, "attempt_control", lambda *a, **k: True)
+    dropped, headers, receptions = _alone(9.0)
+    assert not dropped and receptions == []
+    assert [h.player for h in headers] == ["Attaquant"] and headers[0].gesture != "amorti"
+
+
+def test_chest_instant_is_exact_and_does_not_depend_on_the_step() -> None:
+    """Ticket L57a : instant de la chute libre jusqu'à la poitrine, `None` si le ballon sort de sa portée avant ; même
+    réponse quel que soit le pas."""
+    attaquant = player("Attaquant", "home", 85.0, 34.0, "BU")
+    chest = portee.player_body_ceiling_m(attaquant)
+    fall = ((1.9 - chest) * 2.0 / 9.81) ** 0.5
+    for speed, expected in ((1.0, True), (9.0, False)):
+        got = []
+        for dt in (0.1, 0.05, 0.02):
+            ball = _ball(85.0, 1.9, speed)
+            got.append(match._chest_instant(attaquant, ball, Vec2(85.0, 34.0), Vec2(85.0 + speed * dt, 34.0), dt, 1.9,
+                                            0.0, 0.0))
+        if expected:
+            assert all(abs(t - fall) < 1e-3 for t in got)
+        else:
+            assert got == [None, None, None]
+
+
+def test_chest_reached_within_the_step_is_taken_in_that_step(monkeypatch) -> None:
+    """Ticket L57a : ballon qui tombe vite et arrive à sa poitrine avant la fin du pas : pris à cet instant, de la poitrine
+    et non de la tête (avant, il sortait de sa portée entre deux pas)."""
+    monkeypatch.setattr(match, "attempt_control", lambda *a, **k: True)
+    monkeypatch.setattr(match, "_header_choice", lambda *a, cushion=True, **k: None if cushion else 1 / 0)
+    _, headers, receptions = _alone(3.0, z=1.9, vz=-8.0, steps=1)
+    assert headers == [] and [r.band for r in receptions] == [portee.CORPS]
+
+
+def test_chest_taken_once_whatever_the_rounding(monkeypatch) -> None:
+    """Ticket L57a (contrôle qualité) : à l'instant calculé, l'arrondi peut laisser le ballon un rien au-dessus de la
+    poitrine ; le joueur n'est jugé qu'une fois de la tête, puis le prend de la poitrine, jamais remis en boucle."""
+    monkeypatch.setattr(match, "attempt_control", lambda *a, **k: True)
+    judged: list[str] = []
+
+    def let_drop(p, *args, cushion=True, **kwargs):
+        assert cushion and p.name not in judged  # une seconde fois : boucle sans fin
+        judged.append(p.name)
+
+    monkeypatch.setattr(match, "_header_choice", let_drop)
+    above = 0
+    for height in (1.65, 1.78, 1.83, 1.97):
+        attaquant = replace(player("Attaquant", "home", 85.0, 34.0, "BU"), height_m=height)
+        chest = portee.player_body_ceiling_m(attaquant)
+        for i in range(60):
+            z, vz = chest + 0.05 + 0.005 * i, -6.0 - 0.07 * i
+            instant = portee.first_reachable_s(z, vz, chest, 0.0, 0.1)
+            above += portee.player_band(attaquant, hauteur.step_height(z, vz, instant).z) == portee.TETE
+            seed_scene(3)
+            judged.clear()
+            receptions: list[ReceptionEvent] = []
+            _step_ball(_ball(84.9, z, 1.0, vz), 0.1, [attaquant], 10.0, receptions=receptions)
+            assert judged == ["Attaquant"] and [r.band for r in receptions] == [portee.CORPS]
+    assert above > 20  # le balayage contient bien des arrondis au-dessus de la poitrine
