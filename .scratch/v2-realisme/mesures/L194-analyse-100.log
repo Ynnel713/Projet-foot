@@ -1,0 +1,125 @@
+Contrôle L193 (attendu 0.912 et 0.368 ; 1,30 et 3,98 m)
+  moteur : à 3 m ou moins 0.912 [0.910 ; 0.914] ; quartiles 0.93 ; 1.30 ; 1.84 m ; passes 104582
+  réel : à 3 m ou moins 0.368 [0.344 ; 0.393] ; quartiles 2.31 ; 3.99 ; 7.14 m ; passes 9976
+
+=== 1. base : moteur 0.9121, réel 0.3680 ; E +0.5441 [+0.5205 ; +0.5691] ; reste +0.00031 ; passes 104582 / 9976 ; passes réelles en case remplacée du moteur 0.223
+  R réception      +0.1347 ; part +0.25 [+0.23 ; +0.26] ; six ordres +0.08 à +0.39 ; taux de la ligne +0.24
+  G garde          +0.0843 ; part +0.15 [+0.14 ; +0.17] ; six ordres +0.08 à +0.28 ; taux de la ligne +0.08
+  A rapprochement  +0.3248 ; part +0.60 [+0.58 ; +0.61] ; six ordres +0.43 à +0.82 ; taux de la ligne +0.69
+  moteur : passes par D0 (lignes) et T (colonnes), puis part à 3 m ou moins
+         0   3056   7156   7217   5002    574    144  |      -  0.94  0.93  0.93  0.94  0.82  0.73
+         0      0   5181   3956   3698    595     96  |      -     -  0.92  0.95  0.96  0.84  0.74
+         0      0   4056   3064   4468   1027    122  |      -     -  0.92  0.95  0.97  0.91  0.76
+         0      0   3823   7971   7713   2888    309  |      -     -  0.88  0.94  0.97  0.92  0.76
+         0      0   2664   7225   7349   2246    222  |      -     -  0.77  0.90  0.98  0.91  0.80
+         0      0   2114   3732   5582   1222    110  |      -     -  0.43  0.68  0.96  0.86  0.76
+  réel : passes par D0 (lignes) et T (colonnes), puis part à 3 m ou moins
+         1     86    126    189    138     60     16  |   1.00  0.99  0.86  0.83  0.73  0.50  0.62
+         1    153    157    132     99     50     20  |   1.00  0.94  0.86  0.81  0.71  0.70  0.50
+         1    240    169    159    116     53     29  |   0.00  0.84  0.87  0.79  0.69  0.70  0.66
+         1    554    368    377    243    105     34  |   0.00  0.49  0.65  0.68  0.66  0.63  0.68
+         2    645    636    544    347    157     44  |   0.00  0.07  0.25  0.43  0.54  0.57  0.52
+         1    625   1003   1104    718    345    128  |   0.00  0.00  0.01  0.07  0.15  0.25  0.27
+
+=== 2. réel décalé de -2 images à la réception : moteur 0.9121, réel 0.3691 ; E +0.5429 [+0.5194 ; +0.5678] ; reste +0.00062 ; passes 104582 / 9904 ; passes réelles en case remplacée du moteur 0.117
+  R réception      +0.1467 ; part +0.27 [+0.26 ; +0.28] ; six ordres +0.09 à +0.43 ; taux de la ligne +0.26
+  G garde          +0.0598 ; part +0.11 [+0.10 ; +0.12] ; six ordres +0.07 à +0.20 ; taux de la ligne +0.07
+  A rapprochement  +0.3359 ; part +0.62 [+0.60 ; +0.63] ; six ordres +0.45 à +0.83 ; taux de la ligne +0.67
+
+=== 2. réel décalé de +2 images à la réception : moteur 0.9121, réel 0.3681 ; E +0.5440 [+0.5203 ; +0.5688] ; reste +0.00033 ; passes 104582 / 10009 ; passes réelles en case remplacée du moteur 0.329
+  R réception      +0.1206 ; part +0.22 [+0.21 ; +0.24] ; six ordres +0.07 à +0.34 ; taux de la ligne +0.21
+  G garde          +0.1165 ; part +0.21 [+0.20 ; +0.23] ; six ordres +0.11 à +0.38 ; taux de la ligne +0.08
+  A rapprochement  +0.3066 ; part +0.56 [+0.55 ; +0.58] ; six ordres +0.39 à +0.80 ; taux de la ligne +0.71
+
+=== 3. réel décalé de -2 images à la passe : moteur 0.9121, réel 0.3124 ; E +0.5996 [+0.5774 ; +0.6207] ; reste +0.00041 ; passes 104582 / 9976 ; passes réelles en case remplacée du moteur 0.331
+  R réception      +0.1373 ; part +0.23 [+0.21 ; +0.24] ; six ordres +0.07 à +0.35 ; taux de la ligne +0.21
+  G garde          +0.1234 ; part +0.21 [+0.19 ; +0.22] ; six ordres +0.10 à +0.38 ; taux de la ligne +0.08
+  A rapprochement  +0.3386 ; part +0.56 [+0.55 ; +0.58] ; six ordres +0.40 à +0.80 ; taux de la ligne +0.71
+
+=== 3. réel décalé de +2 images à la passe : moteur 0.9121, réel 0.4167 ; E +0.4954 [+0.4708 ; +0.5200] ; reste +0.00028 ; passes 104582 / 9976 ; passes réelles en case remplacée du moteur 0.117
+  R réception      +0.1291 ; part +0.26 [+0.25 ; +0.27] ; six ordres +0.09 à +0.42 ; taux de la ligne +0.26
+  G garde          +0.0546 ; part +0.11 [+0.10 ; +0.12] ; six ordres +0.06 à +0.20 ; taux de la ligne +0.07
+  A rapprochement  +0.3114 ; part +0.63 [+0.61 ; +0.65] ; six ordres +0.45 à +0.84 ; taux de la ligne +0.68
+
+=== 4. bruit de 1 m sur le moteur : moteur 0.7708, réel 0.3680 ; E +0.4028 [+0.3789 ; +0.4269] ; reste +0.00031 ; passes 104582 / 9976 ; passes réelles en case remplacée du moteur 0.128
+  R réception      +0.1245 ; part +0.31 [+0.29 ; +0.32] ; six ordres +0.09 à +0.50 ; taux de la ligne +0.30
+  G garde          +0.0603 ; part +0.15 [+0.13 ; +0.17] ; six ordres +0.11 à +0.25 ; taux de la ligne +0.09
+  A rapprochement  +0.2177 ; part +0.54 [+0.52 ; +0.56] ; six ordres +0.36 à +0.77 ; taux de la ligne +0.61
+
+=== 5. réel, plus proche détecté aux deux instants : moteur 0.9121, réel 0.3699 ; E +0.5422 [+0.5179 ; +0.5670] ; reste +0.00029 ; passes 104582 / 9460 ; passes réelles en case remplacée du moteur 0.227
+  R réception      +0.1353 ; part +0.25 [+0.24 ; +0.26] ; six ordres +0.08 à +0.39 ; taux de la ligne +0.24
+  G garde          +0.0857 ; part +0.16 [+0.15 ; +0.17] ; six ordres +0.08 à +0.29 ; taux de la ligne +0.08
+  A rapprochement  +0.3209 ; part +0.59 [+0.58 ; +0.61] ; six ordres +0.42 à +0.81 ; taux de la ligne +0.68
+
+=== 6. réel sans les suites d'arrêt de jeu : moteur 0.9121, réel 0.3747 ; E +0.5374 [+0.5137 ; +0.5631] ; reste +0.00028 ; passes 104582 / 9227 ; passes réelles en case remplacée du moteur 0.224
+  R réception      +0.1303 ; part +0.24 [+0.23 ; +0.26] ; six ordres +0.08 à +0.38 ; taux de la ligne +0.23
+  G garde          +0.0841 ; part +0.16 [+0.15 ; +0.17] ; six ordres +0.08 à +0.28 ; taux de la ligne +0.08
+  A rapprochement  +0.3227 ; part +0.60 [+0.58 ; +0.62] ; six ordres +0.44 à +0.82 ; taux de la ligne +0.69
+
+=== T1. passes au sol, une touche comprise : moteur 0.8227, réel 0.3598 ; E +0.4629 [+0.4407 ; +0.4859] ; reste +0.00030 ; passes 124832 / 12353 ; passes réelles en case remplacée du moteur 0.179
+  R réception      +0.1144 ; part +0.25 [+0.23 ; +0.26] ; six ordres +0.13 à +0.35 ; taux de la ligne +0.24
+  G garde          +0.0760 ; part +0.16 [+0.15 ; +0.18] ; six ordres +0.11 à +0.24 ; taux de la ligne +0.11
+  A rapprochement  +0.2723 ; part +0.59 [+0.57 ; +0.61] ; six ordres +0.45 à +0.75 ; taux de la ligne +0.65
+
+=== T2. toutes les possessions contrôlées : moteur 0.9146, réel 0.4396 ; E +0.4750 [+0.4500 ; +0.5000] ; reste +0.00010 ; passes 114341 / 13889 ; passes réelles en case remplacée du moteur 0.048
+  R réception      +0.1112 ; part +0.23 [+0.22 ; +0.25] ; six ordres +0.07 à +0.38 ; taux de la ligne +0.23
+  G garde          +0.0443 ; part +0.09 [+0.08 ; +0.10] ; six ordres +0.06 à +0.15 ; taux de la ligne +0.07
+  A rapprochement  +0.3194 ; part +0.67 [+0.66 ; +0.69] ; six ordres +0.54 à +0.82 ; taux de la ligne +0.70
+
+=== T3. distance plafonnée à 5 m : moteur 1.5712, réel 3.5965 ; E -2.0253 [-2.1131 ; -1.9372] ; reste -0.00069 ; passes 104582 / 9976 ; passes réelles en case remplacée du moteur 0.223
+  R réception      -0.4824 ; part +0.24 [+0.22 ; +0.25] ; six ordres +0.37 à +0.08 ; taux de la ligne +0.23
+  G garde          -0.2956 ; part +0.15 [+0.14 ; +0.16] ; six ordres +0.28 à +0.07 ; taux de la ligne +0.07
+  A rapprochement  -1.2467 ; part +0.62 [+0.60 ; +0.63] ; six ordres +0.83 à +0.46 ; taux de la ligne +0.70
+
+=== information : réel décalé de -5 images à la réception : moteur 0.9121, réel 0.3696 ; E +0.5425 [+0.5189 ; +0.5676] ; reste +0.00022 ; passes 104582 / 9863 ; passes réelles en case remplacée du moteur 0.001
+  R réception      +0.1572 ; part +0.29 [+0.27 ; +0.30] ; six ordres +0.11 à +0.47 ; taux de la ligne +0.29
+  G garde          +0.0265 ; part +0.05 [+0.04 ; +0.05] ; six ordres +0.04 à +0.08 ; taux de la ligne +0.05
+  A rapprochement  +0.3587 ; part +0.66 [+0.65 ; +0.68] ; six ordres +0.49 à +0.86 ; taux de la ligne +0.66
+
+=== information : réel décalé de +5 images à la réception : moteur 0.9121, réel 0.3681 ; E +0.5440 [+0.5202 ; +0.5688] ; reste -0.00022 ; passes 104582 / 10011 ; passes réelles en case remplacée du moteur 0.458
+  R réception      +0.0957 ; part +0.18 [+0.16 ; +0.19] ; six ordres +0.05 à +0.27 ; taux de la ligne +0.16
+  G garde          +0.1590 ; part +0.29 [+0.28 ; +0.31] ; six ordres +0.15 à +0.49 ; taux de la ligne +0.10
+  A rapprochement  +0.2894 ; part +0.53 [+0.52 ; +0.55] ; six ordres +0.35 à +0.77 ; taux de la ligne +0.74
+
+VERDICT sur les huit cas : A rapprochement
+Témoins, cause la plus grande : T1 A rapprochement ; T2 A rapprochement ; T3 A rapprochement
+
+--- D0 à 3 m ou moins, D0 et T (quartiles)
+  moteur  passes après contrôle    0.351 [0.347 ; 0.354] ; D0 2.21 ; 4.23 ; 6.72 m ; T 1.40 ; 2.00 ; 3.10 s ; n 104582
+  moteur  toutes les réceptions    0.350 [0.347 ; 0.354] ; D0 2.23 ; 4.20 ; 6.71 m ; T 1.20 ; 1.70 ; 3.10 s ; n 134591
+  moteur  en une touche            0.313 [0.306 ; 0.320] ; D0 2.57 ; 4.35 ; 7.04 m ; T 0.10 ; 0.10 ; 0.10 s ; n 20250
+  réel    passes après contrôle    0.123 [0.110 ; 0.137] ; D0 4.64 ; 7.61 ; 11.32 m ; T 1.00 ; 1.50 ; 2.60 s ; n 9976
+  réel    toutes les réceptions    0.210 [0.194 ; 0.228] ; D0 3.37 ; 5.95 ; 9.69 m ; T 0.60 ; 1.20 ; 2.20 s ; n 17486
+  réel    en une touche            0.373 [0.352 ; 0.394] ; D0 2.39 ; 3.68 ; 5.55 m ; T 0.00 ; 0.00 ; 0.00 s ; n 3597
+  condition R : excès toutes réceptions +0.140, passes après contrôle +0.228, rapport 0.62 (0,5 exigé)
+  reçu d'un coéquipier : D0 à 3 m ou moins moteur 0.272 [0.269 ; 0.275], réel 0.146 [0.133 ; 0.161]
+  gagné : D0 à 3 m ou moins moteur 0.744 [0.738 ; 0.750], réel 0.459 [0.443 ; 0.476]
+
+--- condition A : rapprochement pendant la garde (m), pondéré par les cases du moteur
+  cases communes : 0.999 des passes du moteur ; excès dû au défenseur +0.08 m, au porteur +0.90 m
+  moteur brut : défenseur +2.84 m, porteur +1.59 m
+  réel brut : défenseur +3.17 m, porteur +0.65 m
+
+--- condition G : moteur, temps de réception 1.30 ; 1.50 ; 2.80 s ; temps après 0.00 ; 0.10 ; 0.50 s
+
+--- Courbes : possessions contrôlées encore en cours (perdues comprises)
+  moteur  à 2 m ou moins : 0.0 s 0.228 [0.225 ; 0.230] ; 0.5 s 0.393 [0.389 ; 0.396] ; 1.0 s 0.575 [0.570 ; 0.580] ; 2.0 s 0.831 [0.827 ; 0.835] ; 3.0 s 0.889 [0.885 ; 0.893] ; à la passe 0.788 [0.784 ; 0.791]
+  moteur  à 3 m ou moins : 0.0 s 0.358 [0.355 ; 0.361] ; 0.5 s 0.547 [0.543 ; 0.551] ; 1.0 s 0.725 [0.720 ; 0.729] ; 2.0 s 0.931 [0.928 ; 0.934] ; 3.0 s 0.967 [0.964 ; 0.969] ; à la passe 0.912 [0.910 ; 0.914]
+  moteur  à 5 m ou moins : 0.0 s 0.597 [0.594 ; 0.601] ; 0.5 s 0.764 [0.760 ; 0.767] ; 1.0 s 0.882 [0.880 ; 0.885] ; 2.0 s 0.980 [0.979 ; 0.982] ; 3.0 s 0.993 [0.992 ; 0.994] ; à la passe 0.978 [0.977 ; 0.979]
+  réel    à 2 m ou moins : 0.0 s 0.089 [0.080 ; 0.098] ; 0.5 s 0.148 [0.135 ; 0.161] ; 1.0 s 0.184 [0.170 ; 0.201] ; 2.0 s 0.234 [0.212 ; 0.258] ; 3.0 s 0.252 [0.231 ; 0.273] ; à la passe 0.197 [0.180 ; 0.215]
+  réel    à 3 m ou moins : 0.0 s 0.169 [0.153 ; 0.186] ; 0.5 s 0.257 [0.238 ; 0.277] ; 1.0 s 0.303 [0.285 ; 0.325] ; 2.0 s 0.377 [0.351 ; 0.404] ; 3.0 s 0.403 [0.373 ; 0.430] ; à la passe 0.368 [0.344 ; 0.393]
+  réel    à 5 m ou moins : 0.0 s 0.341 [0.315 ; 0.369] ; 0.5 s 0.454 [0.430 ; 0.480] ; 1.0 s 0.510 [0.483 ; 0.538] ; 2.0 s 0.576 [0.548 ; 0.603] ; 3.0 s 0.602 [0.573 ; 0.631] ; à la passe 0.605 [0.575 ; 0.634]
+  moteur, par classe de D0 (0-2, 2-3, 3-4, 4-6, 6-9, 9+) : part en une touche, puis fins de possession
+     29318 une touche 0.115 ; passe au sol 0.905, shot 0.041, perte 0.029, arrêt 0.014, pass 0.009, clearance 0.001
+     17841 une touche 0.166 ; passe au sol 0.924, shot 0.031, perte 0.026, arrêt 0.011, pass 0.007, clearance 0.001
+     16901 une touche 0.172 ; passe au sol 0.925, perte 0.028, shot 0.027, arrêt 0.011, pass 0.008, clearance 0.001
+     28956 une touche 0.147 ; passe au sol 0.931, perte 0.028, shot 0.020, arrêt 0.011, pass 0.008, clearance 0.001
+     25107 une touche 0.158 ; passe au sol 0.943, perte 0.024, pass 0.012, arrêt 0.010, shot 0.010, clearance 0.001
+     16468 une touche 0.169 ; passe au sol 0.944, pass 0.026, perte 0.016, arrêt 0.009, shot 0.004, clearance 0.001
+  réel, par classe de D0 (0-2, 2-3, 3-4, 4-6, 6-9, 9+) : part en une touche, puis fins de possession
+      1879 une touche 0.346 ; passe au sol 0.501, possession_loss 0.200, pass 0.147, shot 0.065, foul_suffered 0.044, clearance 0.040, unknown 0.003
+      1800 une touche 0.383 ; passe au sol 0.588, pass 0.158, possession_loss 0.152, shot 0.040, clearance 0.032, foul_suffered 0.029, unknown 0.001
+      1868 une touche 0.347 ; passe au sol 0.648, pass 0.159, possession_loss 0.118, shot 0.034, clearance 0.024, foul_suffered 0.016, unknown 0.002
+      3283 une touche 0.257 ; passe au sol 0.690, pass 0.161, possession_loss 0.089, shot 0.034, clearance 0.016, foul_suffered 0.009, unknown 0.002
+      3658 une touche 0.136 ; passe au sol 0.748, pass 0.168, possession_loss 0.047, shot 0.021, clearance 0.009, foul_suffered 0.006, unknown 0.002
+      4998 une touche 0.053 ; passe au sol 0.828, pass 0.143, possession_loss 0.020, shot 0.005, foul_suffered 0.002, unknown 0.001, clearance 0.001

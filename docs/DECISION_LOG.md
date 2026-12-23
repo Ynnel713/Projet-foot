@@ -3313,3 +3313,29 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : pour D-77, une série ; aucune cause à 30 % : dette jugée à la porte 2.
 - **Niveau** : 3 (Fred).
 - **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Clore, puis mesurer (Recommandé) », contre « Clore, juger à la porte 2 »).
+
+### DEC-246 — `L194` : contrat du diagnostic de D-77, partage en trois causes et témoins (Fred, niveau 2)
+- **Date** : 23/12/2026 (avant la série)
+- **Ticket** : `v2-realisme/L194` (phase 2)
+- **Question** : le partage réception, garde, rapprochement mesure-t-il ce que demande D-77, sans piège de population ou de définition ?
+- **Contexte** : excès 91,2 % contre 36,8 % après un contrôle (`L193`) ; dans le moteur, aucune décision d'un joueur de champ avant environ 0,69 s après un contrôle (`possession.reception_delay_s`), donc classe de garde « moins de 0,5 s » vide ; part en une touche 16,2 % contre 19,2 %.
+- **Décision** : Shapley à trois facteurs, population de D-77 ; cases à moins de 20 passes remplies par la distance observée au même instant dans les possessions en cours, reste affiché ; possessions du même joueur coupées par sa propre touche fusionnées ; trois témoins (une touche comprise, toutes fins de possession, distance plafonnée à 5 m) et une condition propre à R et à A, qui peuvent seulement renvoyer au propriétaire.
+- **Justification** : le taux de la ligne sous-estimerait la garde et gonflerait le rapprochement ; le seuil de 3 m sature ; la population des passes peut cacher une sélection.
+- **Alternatives rejetées** : quatrième facteur « une touche » (au plus environ 4 % de l'excès) ; toutes les possessions comme population principale ; classes plus larges ; autre seuil que 3 m.
+- **Risques** : A-League, 20 matchs, joueurs hors caméra estimés ; définition de `frame_start` non trouvée ; décomposition, pas preuve de cause.
+- **Critère d'arrêt** : seuils de DEC-245 inchangés (50 %, borne basse 30 %, tous les cas) ; empreintes changées, `L193` non redonné, somme inexacte ou reste au-dessus de 1 point : aucun verdict ; deux causes retenues, meilleure cause entre 30 et 50 %, ou témoin en désaccord : propriétaire ; une seule série.
+- **Niveau** : 2 (Fred) ; tout correctif : 3.
+- **Statut** : appliquée au `L194` ; issue : rapprochement pendant la garde, condition propre non tenue (DEC-247).
+
+### DEC-247 — `L194` : D-77 vient surtout du rapprochement pendant la garde, clôture sans correction, porteur `L27` (Fred, niveau 3)
+- **Date** : 23/12/2026
+- **Ticket** : `v2-realisme/L194` (phase 2)
+- **Question** : que faire de D-77 quand le rapprochement domine mais que sa condition propre (défenseur) n'est pas tenue ?
+- **Contexte** : 100 matchs, PC, empreintes 100 sur 100 ; excès 91,2 % contre 36,8 % ; réception 0,25, garde 0,15, rapprochement 0,60 (0,54 à 0,63 sur huit cas ; trois témoins d'accord) ; excès de rapprochement dû au défenseur + 0,08 m, au porteur + 0,90 m ; après coup, la moyenne du défenseur cache une compensation (négative sous 4 m, positive au-delà) ; pendant sa réception, le porteur vise le but adverse sans lire l'adversaire (`cerveau.py:352-355`).
+- **Décision** : clore sans code ; D-77 reste ouverte, reformulée ; porteur `L27` (ancien ticket `36`), contrôle non orienté compris ; la porte 2 (`L54`) la lit sans régler le pressing dessus ; aucun ticket créé (DEC-108).
+- **Justification** : mécanisme déjà décrit au ticket `36` ; cause probable côté porteur, donc phase 4 ; part née pendant la réception non mesurée.
+- **Alternatives rejetées** : correctif avant la porte 2 (dérogation, cause non confirmée) ; renvoi à D-46 et à la distance d'arrêt (condition non tenue) ; `L11` comme porteur (garde 0,15) ; nouvelle pondération après lecture.
+- **Risques** : défenseur non mis hors de cause (gardes courtes, départs à 4 m et plus) ; défense jugée à la porte 2 face à des porteurs peu réalistes ; A-League, 20 matchs ; cumul possible First Touch, délai et gêne, à diagnostiquer au `L27`.
+- **Critère d'arrêt** : `L27` mesure d'abord, en une série, la part de l'excès du porteur née pendant la réception (50 % ou plus et borne basse au-dessus de 30 % : correctif ; sous 30 % : aucun ; entre les deux : propriétaire) ; correctif retiré s'il ne réduit pas cet excès d'au moins moitié, par classe de distance, ou s'il sort des bandes ; seuils à confirmer par le propriétaire au lancement.
+- **Niveau** : 3 (Fred).
+- **Statut** : validée par le propriétaire le 23/12/2026 (réponse citée : « Avec le L27 (Recommandé) », contre « Avant la porte 2 »).
