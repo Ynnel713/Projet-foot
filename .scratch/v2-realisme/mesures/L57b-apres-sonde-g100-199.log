@@ -1,0 +1,58 @@
+durée : 13.2 min ; moteur C:\simulafoot\v2engine\match.py
+tête, 35 m : 2.54 par match
+  C1 distance au premier toucher, jeu courant (m) 17.077 [15.970 ; 18.111] (n = 243)
+  C2 touché en 0,2 s ou moins (part) 0.008 [0.000 ; 0.023] (n = 243)
+  C3 touché en 0,3 s ou moins (part) 0.008 [0.000 ; 0.023] (n = 243)
+  distance à la retombée ou au toucher (m) 10.652 [10.100 ; 11.165] (n = 254)
+  vitesse horizontale (m/s) 7.095 [6.888 ; 7.308] (n = 254)
+  vitesse totale (m/s) 10.034 [9.742 ; 10.335] (n = 254)
+  hauteur de départ (m) 2.155 [2.133 ; 2.178] (n = 254)
+  ballon reçu (m/s) 9.285 [9.096 ; 9.473] (n = 254)
+  angle de plus de 30° de l'axe (part) 0.055 [0.030 ; 0.083] (n = 254)
+  angle (degrés) 7.683 [6.030 ; 9.557] (n = 254)
+  dans l'axe, départ dans l'axe (part) 0.958 [0.921 ; 0.986] (n = 143)
+  écart vers sa touche (m) -0.531 [-1.040 ; 0.013] (n = 254)
+  repris par son équipe, jeu courant (part) 0.481 [0.420 ; 0.545] (n = 243)
+  sorti (part) 0.043 [0.022 ; 0.070] (n = 254)
+  suivi d'un tir adverse en 10 s (part) 0.055 [0.027 ; 0.085] (n = 254)
+tête, partout : 5.43 par match
+  C1 distance au premier toucher, jeu courant (m) 17.861 [16.827 ; 18.753] (n = 494)
+  C2 touché en 0,2 s ou moins (part) 0.008 [0.002 ; 0.017] (n = 494)
+  C3 touché en 0,3 s ou moins (part) 0.010 [0.002 ; 0.019] (n = 494)
+  distance à la retombée ou au toucher (m) 10.659 [10.283 ; 11.009] (n = 543)
+  vitesse horizontale (m/s) 7.124 [6.968 ; 7.278] (n = 543)
+  vitesse totale (m/s) 10.074 [9.855 ; 10.292] (n = 543)
+  hauteur de départ (m) 2.153 [2.138 ; 2.169] (n = 543)
+  ballon reçu (m/s) 9.283 [9.134 ; 9.436] (n = 543)
+  angle de plus de 30° de l'axe (part) 0.094 [0.072 ; 0.116] (n = 543)
+  angle (degrés) 10.396 [8.923 ; 12.098] (n = 543)
+  dans l'axe, départ dans l'axe (part) 0.910 [0.872 ; 0.943] (n = 244)
+  écart vers sa touche (m) -1.163 [-1.630 ; -0.699] (n = 543)
+  repris par son équipe, jeu courant (part) 0.397 [0.351 ; 0.445] (n = 494)
+  sorti (part) 0.090 [0.068 ; 0.115] (n = 543)
+  suivi d'un tir adverse en 10 s (part) 0.026 [0.013 ; 0.040] (n = 543)
+pied, 35 m : 1.29 par match
+  C1 distance au premier toucher, jeu courant (m) 27.328 [24.653 ; 29.720] (n = 123)
+  C2 touché en 0,2 s ou moins (part) 0.130 [0.064 ; 0.211] (n = 123)
+  C3 touché en 0,3 s ou moins (part) 0.130 [0.064 ; 0.211] (n = 123)
+  distance à la retombée ou au toucher (m) 24.286 [21.942 ; 25.957] (n = 129)
+  vitesse horizontale (m/s) 16.750 [16.750 ; 16.750] (n = 129)
+  vitesse totale (m/s) 20.455 [20.455 ; 20.455] (n = 129)
+  hauteur de départ (m) 0.000 [0.000 ; 0.000] (n = 129)
+  ballon reçu (m/s) 8.452 [7.932 ; 8.862] (n = 129)
+  angle de plus de 30° de l'axe (part) 0.000 [0.000 ; 0.000] (n = 129)
+  angle (degrés) 2.228 [1.272 ; 3.371] (n = 129)
+  dans l'axe, départ dans l'axe (part) 0.976 [0.925 ; 1.000] (n = 42)
+  écart vers sa touche (m) -0.390 [-0.977 ; -0.027] (n = 129)
+  repris par son équipe, jeu courant (part) 0.089 [0.042 ; 0.139] (n = 123)
+  sorti (part) 0.047 [0.014 ; 0.087] (n = 129)
+  suivi d'un tir adverse en 10 s (part) 0.023 [0.000 ; 0.053] (n = 129)
+dégagements suivis d'un tir adverse en 10 s, par match : 0.17
+second ballon au gagnant du duel, jeu courant 0.740 [0.717 ; 0.763] (n = 1500)
+DEC-250 : dégagements de la tête à vitesse nulle 0 sur 543, sous 4.85 m/s 4 ; remises à vitesse nulle 0 sur 1805, sous 4.85 m/s 6
+  remises de dernier recours (plus de 20 m) 1.19 par match, dans sa moitié 0.04, vers son but 0.73
+  aucun geste possible 12 (0.12 par match), après un duel 4, duels répétés sur le même vol 0 ; laissés descendre par choix 5.13 par match
+têtes, dégagement : 5.43 par match
+têtes, remise : 18.05 par match
+têtes, tir : 1.58 par match
+buts 5.75 ; tirs 34.47 ; duels aériens 16.21 ; laissés descendre 5.24

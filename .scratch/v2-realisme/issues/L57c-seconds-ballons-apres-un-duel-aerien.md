@@ -15,6 +15,8 @@
 
 - **Réserve A1 du `L57a`** (acceptée par le propriétaire le 23/12/2026 : « Accepter A1 (Recommandé) ») : têtes jouées par un joueur seul, à la place d'un ballon qu'il ne pouvait pas laisser descendre ; premier toucher suivant, à part pour « de son équipe, pas receveur visé », par geste (remise, dégagement, tir). Repère : au moteur du `L55c`, 68 à 92 % de ces ballons allaient ensuite à un partenaire (126 cas en 100 matchs). Lire aussi les résidus de D-78 (non-receveurs, ballon adverse). Seuil de lecture à écrire avant la série.
 
+- **Réserve A1 du `L57b`** (acceptée par le propriétaire le 23/12/2026 : « Accepter A1 (Recommandé) ») : ballons laissés descendre, part reprise et part perdue pour deux familles, à part (`l57b_drops.py`) : joueur lancé plus vite que le ballon (80 cas en 100 matchs, 18,8 % perdus) et ballon très plongeant (396 cas, 5,8 % perdus). Hypothèse et seuil de lecture à écrire avant la série.
+
 **Classification :** mesure seule ; tout correctif serait systémique. **Critère d'arrêt :** une série.
 
 ## Estimation

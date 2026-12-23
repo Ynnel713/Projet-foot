@@ -1,4 +1,4 @@
-"""Déterminisme : 18 matchs rejoués sans sonde, empreintes comparées au relevé de `l57_sonde.py` donné en argument."""
+"""Déterminisme : 18 matchs rejoués sans sonde, empreintes comparées au relevé de `l57_sonde.py` donné en argument (second argument : première graine, 0 par défaut)."""
 import json
 import random
 import sys
@@ -16,6 +16,7 @@ def play(i):
 
 if __name__ == "__main__":
     ref = {r["match"]: r["empreinte"] for r in json.load(open(sys.argv[1], encoding="utf-8"))["matchs"]}
+    first = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     with ProcessPoolExecutor(18) as pool:
-        got = list(pool.map(play, range(18)))
+        got = list(pool.map(play, range(first, first + 18)))
     print("sans sonde, seconde exécution :", sum(ref[i] == f for i, f in got), "sur 18")

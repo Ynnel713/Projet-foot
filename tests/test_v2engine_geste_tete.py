@@ -18,7 +18,7 @@ from v2engine.decision import (CLEARANCE_DISTANCE_M, CLEARANCE_KEEP_SHARE, HEADE
 from v2engine.geometry import Vec2
 from v2engine.match import DEGAGEMENT_TETE, _step_ball
 from v2engine.movement import PlayerState
-from v2engine.possession import control_probability, pressure
+from v2engine.possession import control_probability, header_clearance_reach, pressure
 from v2engine.trace import (DEGAGEMENT, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, EventLog, HeaderRecord,
                             ShotEvent)
 from tests.scenes import seed_scene
@@ -88,8 +88,9 @@ def test_header_options_filter_ranges_add_clearance_and_cushion_by_control() -> 
     # dégagement dans sa moitié, valeur dans la monnaie commune
     defender = _p("D", "home", 12.0, 34.0)
     [clear] = [o for o in header_options(defender, [], GOAL, None, [defender], Vec2(10.0, 0.0)) if o.kind == "clearance"]
-    point = clearance_point(defender)
-    assert clear.point == point
+    # à la portée que donne le choc, ticket L57b (30 m au pied seulement)
+    point = clearance_point(defender, header_clearance_reach(defender, Vec2(1.0, 0.0), Vec2(10.0, 0.0), 0.0)[1])
+    assert clear.point == point and point.x < 12.0 + CLEARANCE_DISTANCE_M
     assert clear.value == pytest.approx(option_value(defender, None, CLEARANCE_KEEP_SHARE, danger(point, "home"),
                                                      point))
     assert header_gesture(clear) and header_gesture(shot) and not header_gesture(dribble)

@@ -1,0 +1,20 @@
+L57b-base-g100-199.json 100 matchs
+  « aucun geste possible » : 0, dont perdus 0
+  joueur lancé (5 m/s ou plus), plus vite que le ballon : 8 ; repris par lui 100.0% ; perdus à l'adversaire 0 (0.0%) ; ballon déjà rebondi 100%
+  ballon très plongeant (7 m/s ou plus vers le bas) : 363 ; repris par lui 90.1% ; perdus à l'adversaire 11 (3.0%) ; ballon déjà rebondi 1%
+  autres : 38 ; repris par lui 94.7% ; perdus à l'adversaire 2 (5.3%) ; ballon déjà rebondi 13%
+L57b-apres-sonde-g100-199.json 100 matchs
+  « aucun geste possible » : 11, dont perdus 6
+  joueur lancé (5 m/s ou plus), plus vite que le ballon : 80 ; repris par lui 77.5% ; perdus à l'adversaire 15 (18.8%) ; ballon déjà rebondi 99%
+  ballon très plongeant (7 m/s ou plus vers le bas) : 396 ; repris par lui 88.6% ; perdus à l'adversaire 23 (5.8%) ; ballon déjà rebondi 2%
+  autres : 48 ; repris par lui 97.9% ; perdus à l'adversaire 0 (0.0%) ; ballon déjà rebondi 23%
+L57b-base-100.json 100 matchs
+  « aucun geste possible » : 0, dont perdus 0
+  joueur lancé (5 m/s ou plus), plus vite que le ballon : 8 ; repris par lui 100.0% ; perdus à l'adversaire 0 (0.0%) ; ballon déjà rebondi 100%
+  ballon très plongeant (7 m/s ou plus vers le bas) : 360 ; repris par lui 89.4% ; perdus à l'adversaire 18 (5.0%) ; ballon déjà rebondi 1%
+  autres : 30 ; repris par lui 100.0% ; perdus à l'adversaire 0 (0.0%) ; ballon déjà rebondi 7%
+L57b-apres-sonde-100.json 100 matchs
+  « aucun geste possible » : 0, dont perdus 0
+  joueur lancé (5 m/s ou plus), plus vite que le ballon : 64 ; repris par lui 90.6% ; perdus à l'adversaire 6 (9.4%) ; ballon déjà rebondi 100%
+  ballon très plongeant (7 m/s ou plus vers le bas) : 363 ; repris par lui 90.1% ; perdus à l'adversaire 18 (5.0%) ; ballon déjà rebondi 2%
+  autres : 40 ; repris par lui 95.0% ; perdus à l'adversaire 1 (2.5%) ; ballon déjà rebondi 20%

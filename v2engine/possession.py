@@ -13,13 +13,13 @@ from collections.abc import Sequence
 
 from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
-from v2engine import freinage
+from v2engine import freinage, hauteur
 from v2engine.contextes import REMISE_DE_LA_TETE, contextual_rating
 from v2engine.flux import PASSE
 from v2engine.reception import DE_FACE, DE_PROFIL, DOS_AU_JEU
 from v2engine.geometry import Vec2, in_penalty_area
 from v2engine.movement import PlayerState
-from v2engine.tete import S_REF, sensitivity
+from v2engine.tete import S_REF, header_max_speed_mps, sensitivity
 
 PRESSURE_RADIUS_M = 5.0  # gêne maximale au contact, nulle à 5 m (validé, ticket v2-cerveau-joueurs/01)
 BALL_STOPPED_MPS = 0.5  # en dessous, une passe est considérée morte (ballon quasi arrêté)
@@ -280,17 +280,51 @@ def header_spread(passer: PlayerState, target: Vec2, ball_velocity: Vec2, cap_mp
     return sensitivity(ball_velocity, out, passer.velocity) / S_REF
 
 
+def header_clearance_reach(player: PlayerState, direction: Vec2, ball_velocity: Vec2, z0: float) -> tuple[float, float]:
+    """Vitesse totale (m/s) et portée (m) au sol d'un dégagement de la tête vers `direction` (ticket v2-realisme/L57b,
+    DEC-249) : toute la force du choc (`tete.header_max_speed_mps`), à l'angle de portée maximale déjà validé
+    (`hauteur.MAX_LAUNCH_ANGLE_DEG`), depuis la hauteur du contact `z0` ; la distance en découle, traînée seule en vol.
+    Même fonction pour la valeur (`decision.header_options`) et pour l'exécution (`header_clearance_launch`)."""
+    speed = header_max_speed_mps(ball_velocity, direction, player)
+    angle = math.radians(hauteur.MAX_LAUNCH_ANGLE_DEG)
+    flight = hauteur.time_to_ground(z0, speed * math.sin(angle))
+    return speed, freinage.distance_after(speed * math.cos(angle), flight, airborne=True)
+
+
+def header_clearance_launch(player: PlayerState, direction: Vec2, ball_velocity: Vec2, z0: float,
+                            opponents: Sequence[PlayerState]) -> tuple[Vec2, float]:
+    """Vitesse horizontale et vitesse verticale d'un dégagement de la tête vers `direction` (ticket v2-realisme/L57b) :
+    `header_clearance_reach`, plus l'écart d'exécution de la remise de la tête (`pass_error_sigmas`, `header`) lu sur
+    Heading seul (décision du propriétaire du 23/12/2026 : « Heading seul (Recommandé) ») ; difficulté du geste comme
+    `header_spread`, à la vitesse du choc. L'écart de longueur retire de la force, il n'en ajoute jamais au choc (portée
+    comme V²). Tirages sur le flux `PASSE`, bornés comme ceux de la passe."""
+    speed, _ = header_clearance_reach(player, direction, ball_velocity, z0)
+    out = direction.normalized() * speed
+    sigma_angle, sigma_length = pass_error_sigmas(
+        player, player, opponents, header=True, header_note=effective_rating(player, "Heading"),
+        header_spread=sensitivity(ball_velocity, out, player.velocity) / S_REF)
+    turn, stretch = (min(PASS_ERROR_BOUND_SIGMAS * s, max(-PASS_ERROR_BOUND_SIGMAS * s, PASSE.gauss(0.0, s)))
+                     for s in (sigma_angle, sigma_length))
+    out = out * math.sqrt(min(1.0, 1.0 + stretch))
+    cos_a, sin_a = math.cos(turn), math.sin(turn)
+    angle = math.radians(hauteur.MAX_LAUNCH_ANGLE_DEG)
+    return (Vec2(out.x * cos_a - out.y * sin_a, out.x * sin_a + out.y * cos_a) * math.cos(angle),
+            out.length() * math.sin(angle))
+
+
 def pass_error_sigmas(passer: PlayerState, receiver: PlayerState, opponents: Sequence[PlayerState],
                       backheel: bool = False, one_touch: bool = False, lofted: bool = False,
                       cross: bool = False, through: bool = False, header: bool = False,
-                      header_spread: float = 1.0) -> tuple[float, float]:
+                      header_spread: float = 1.0, header_note: float | None = None) -> tuple[float, float]:
     """Écarts-types de la passe (lot v2-realisme/L38a) : direction (rad) et longueur (part de la distance). Note de
     l'exécution, pression sur le passeur (atténuée par Composure) et geste (talonnade, première) ; ni la distance ni le
     marquage du receveur. `header` : remise de la tête (ticket v2-realisme/L55a) : note du contexte « remise de la tête »
     (`header_pass_note`), sans la part de précision du jeu de première (Technique) : la précision de la tête n'est
     calculée qu'une fois ; état au contact (ticket L55b, DEC-230) : geste en déséquilibre, direction et longueur
-    × (1 + `off_balance`), comme la frappe ; difficulté du geste, direction × `header_spread` (`header_spread`)."""
-    note = header_pass_note(passer) if header else execution_note(passer, receiver, backheel, lofted, cross)
+    × (1 + `off_balance`), comme la frappe ; difficulté du geste, direction × `header_spread` (`header_spread`).
+    `header_note` : dégagement de la tête, Heading seul à la place de cette note (ticket L57b, `header_clearance_launch`)."""
+    note = header_note if header_note is not None else header_pass_note(passer) if header \
+        else execution_note(passer, receiver, backheel, lofted, cross)
     factor = 1.0 + PASS_ERROR_PRESSURE_GAIN * pressure(passer, opponents) * composure_factor(passer)
     if backheel:
         factor *= BACKHEEL_ERROR_FACTOR

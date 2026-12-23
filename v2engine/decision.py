@@ -29,7 +29,7 @@ from v2engine.movement import (PlayerState, accel_tau_s, max_speed_mps, reach_in
 from v2engine.off_ball import OPEN_LANE_PROBABILITY
 from v2engine.offside import is_clearly_offside, pass_margin_m, perceived_defence_line, progress
 from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL_MPS, LONG_PASS_M, MAX_PASS_MPS,
-                                  control_probability, header_spread,
+                                  control_probability, header_clearance_reach, header_spread,
                                   keeper_kick_reach_m, max_pass_reach_m,
                                   pass_success_probability, pass_travel_s,
                                   pressure)
@@ -306,15 +306,15 @@ BEST_CHOICE_TOLERANCE = 0.1
 # propriétaire le 24/11/2026 ; aucune source trouvée, ordres de grandeur). Au contact de la tête, un joueur de champ juge
 # ses options en une touche, sans tirage « pense-t-il à jouer de première » (en l'air, on ne peut pas attendre) : passe
 # de la tête (de première, à `HEADER_PASS_RANGE_M` au plus), tir de la tête (à `HEADER_SHOT_RANGE_M` au plus du but),
-# dégagement (dans sa moitié, ballon envoyé à `CLEARANCE_DISTANCE_M` droit devant, loin de son but ; provisoire, vers
-# l'extérieur au ticket 15d ; valeur : son équipe le récupère à l'arrivée avec `CLEARANCE_KEEP_SHARE`), ou amorti
+# dégagement (dans sa moitié, droit devant, à la portée que donne le choc, ticket L57b ; direction : dette D-80 ; valeur :
+# son équipe le récupère à l'arrivée avec `CLEARANCE_KEEP_SHARE` ; `CLEARANCE_DISTANCE_M` : au pied seulement), ou amorti
 # (contrôle, comme avant) quand la meilleure option à ses yeux se joue au pied (conduite, passe après rotation, tir plus
 # loin). Choix : Decisions et Vision, rôles existants. Exécution provisoire neutre : les notes du geste
 # (`HEADER_NEUTRAL_ATTRIBUTES`) valent `HEADER_NEUTRAL_NOTE` dans l'évaluation et l'exécution des gestes de la tête,
 # jusqu'aux tickets 15c2 à 15c4. Remise de la tête (ticket v2-realisme/L55a, DEC-229) : Passing n'est plus neutre, la
 # remise la lit dans son contexte (Heading 0,7, Passing 0,3) et dans le dosage ; Technique reste neutre et ne règle plus
-# la remise (précision du jeu de première retirée pour la tête) ; tir (L56) et dégagement (L57) gardent leurs notes
-# neutres.
+# la remise (précision du jeu de première retirée pour la tête) ; le dégagement lit Heading seul (ticket L57b) ; le tir
+# (L56) garde ses notes neutres.
 HEADER_PASS_RANGE_M = 20.0
 HEADER_SHOT_RANGE_M = 16.0
 CLEARANCE_DISTANCE_M = 30.0
@@ -608,6 +608,8 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
             # remise de la tête (ticket L55a) : plafond du choc vers ce coéquipier
             cap = header_max_speed_mps(header_ball, mate.position - holder.position, holder) \
                 if header_ball is not None and first and not heel else None
+            if cap == 0.0:  # le choc ne peut pas l'envoyer vers lui : pas de remise (ticket L57b, DEC-250)
+                continue
             # difficulté du geste (ticket L55b) : même fonction que l'exécution (`match._head`)
             spread = header_spread(holder, mate.position, header_ball, cap) if cap is not None else 1.0
             option = _pass_option(holder, mate, opponents, seen_full, team, mode, share, held, margin,
@@ -1127,7 +1129,7 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
                   build_up: bool = False, pressed: bool = False, header: bool = False,
                   ball_velocity: Vec2 | None = None, box_runners: dict[str, Vec2] | None = None,
                   cushion: bool = True, beaten: frozenset[str] = frozenset(),
-                  deep_runners: frozenset[str] = frozenset()) -> Action:
+                  deep_runners: frozenset[str] = frozenset(), header_z_m: float = 0.0) -> Action | None:
     """Prend l'option qu'il CROIT la meilleure (ticket 33) : valeur réelle brouillée par sa perception (Decisions,
     Composure sous pression), conduites jugées avec son Anticipation. Deux options proches font hésiter même un très
     bon joueur ; un joueur faible se trompe surtout entre options voisines. `planned` : ticket v2-collectif/14.
@@ -1143,7 +1145,8 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     vitesse du ballon qui arrive, pour la chance de l'amortir. `box_runners` : coureurs de surface et leur point de
     réception (ticket v2-realisme/43g, `evaluate_options`). `cushion` faux (contact de la tête disputé, ticket
     v2-realisme/43i) : pas d'amorti, gestes de la tête seulement (`header_options`). `beaten` : ticket 04r ;
-    `deep_runners` : lot L40a (`evaluate_options`)."""
+    `deep_runners` : lot L40a (`evaluate_options`). `header_z_m` : hauteur du contact de la tête, d'où part un dégagement
+    (ticket v2-realisme/L57b, `header_options`). `None` : contact de la tête sans aucun geste possible (DEC-250)."""
     found: dict = {}  # diagnostic du joueur libre (lot v2-realisme/L42a), sans tirage
     incoming = ball_velocity if ball_velocity is not None else Vec2(0.0, 0.0)
     options = evaluate_options(holder, players, goal, keeper, mode, planned, seen_opponents, one_touch, build_up,
@@ -1155,9 +1158,11 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
         return (found.get("seen", frozenset()), found.get("onside", frozenset()), found.get("candidates", frozenset()),
                 evaluated, seen_chosen)
     if header:
-        options = header_options(holder, options, goal, mode, players, incoming, cushion)
+        options = header_options(holder, options, goal, mode, players, incoming, cushion, header_z_m)
+        if not options:  # ni dégagement, ni remise que le choc permette : il ne touche pas le ballon (DEC-250)
+            return None
     elif not (set_piece or one_touch):  # dégagement au pied, pressé dans sa zone de construction (lot L43b)
-        options = options + foot_clearance_options(holder, players, mode)
+        options = options + foot_clearance_options(holder, players, mode, seen_opponents)
     if set_piece:  # ni conduite, ni passe d'anticipation (lot L40b) : la remise se joue arrêtée
         options = [o for o in options if o.kind not in ("dribble", "take_on", "hook") and not o.anticipation] or options
     # frappe de loin (ticket v2-realisme/18m) : la marge fait partie de la règle de choix, perçue comme réelle ; le
@@ -1225,27 +1230,40 @@ def header_twin(player: PlayerState, neck_share: float = 1.0) -> PlayerState:
                                **{a: HEADER_NEUTRAL_NOTE for a in HEADER_NEUTRAL_ATTRIBUTES}})
 
 
-def clearance_point(holder: PlayerState) -> Vec2:
-    """Point visé d'un dégagement de la tête : `CLEARANCE_DISTANCE_M` droit devant, vers le but adverse, dans le
-    terrain (provisoire, ticket 15d : vers l'extérieur)."""
-    forward = 1.0 if holder.team == "home" else -1.0
-    x = min(max(holder.position.x + forward * CLEARANCE_DISTANCE_M, 0.0), PITCH_LENGTH_M)
+def clearance_direction(holder: PlayerState) -> Vec2:
+    """Direction d'un dégagement, tête et pied : droit devant, vers le but adverse (dette D-80)."""
+    return Vec2(1.0 if holder.team == "home" else -1.0, 0.0)
+
+
+def clearance_point(holder: PlayerState, distance_m: float = CLEARANCE_DISTANCE_M) -> Vec2:
+    """Point visé d'un dégagement : `distance_m` droit devant, vers le but adverse, dans le terrain (direction : dette
+    D-80). Au pied, `CLEARANCE_DISTANCE_M` ; de la tête, la portée que donne le choc (ticket v2-realisme/L57b)."""
+    x = min(max(holder.position.x + clearance_direction(holder).x * distance_m, 0.0), PITCH_LENGTH_M)
     return Vec2(x, holder.position.y)
 
 
-def foot_clearance_options(holder: PlayerState, players: list[PlayerState], mode: str | None) -> list[Action]:
+def foot_clearance_options(holder: PlayerState, players: list[PlayerState], mode: str | None,
+                           seen_opponents: list[PlayerState] | None = None) -> list[Action]:
     """Dégagement au pied (lot v2-collectif/L43b, volet du 24/11/2026 du ticket fusionné `15c`) : un joueur de champ
     pressé (un adversaire à `possession.PRESSURE_RADIUS_M` ou moins) dans sa zone de construction (ses
     `bloc.BUILD_UP_ZONE_M`) peut envoyer le ballon loin devant, sans receveur. Même point et même valeur que le
     dégagement de la tête (`clearance_point`, `CLEARANCE_KEEP_SHARE`) : aucune constante nouvelle. La monnaie commune
-    décide : il l'emporte quand garder le ballon près de son but coûte trop (perte devant sa surface, `loss_cost`)."""
+    décide : il l'emporte quand garder le ballon près de son but coûte trop (perte devant sa surface, `loss_cost`).
+    Contre au départ (ticket v2-realisme/L57b, DEC-249) : même règle et même probabilité que la relance longue
+    (`launch_blocked`, `LAUNCH_BLOCK_PROBABILITY`) ; contré, le ballon est perdu sur place. Valeur réelle sur les vrais
+    adversaires, valeur perçue sur `seen_opponents`."""
     from v2engine.bloc import BUILD_UP_ZONE_M  # import local : bloc importe restart, qui importe ce module
     if holder.poste == "GK" or _from_own_goal(holder.team, holder.position.x) >= BUILD_UP_ZONE_M \
             or pressure(holder, [p for p in players if p.team != holder.team]) == 0.0:
         return []
     point = clearance_point(holder)
-    value = option_value(holder, mode, CLEARANCE_KEEP_SHARE, danger(point, holder.team), point)
-    return [Action("clearance", value, point=point)]
+    clear = option_value(holder, mode, CLEARANCE_KEEP_SHARE, danger(point, holder.team), point)
+
+    def valued(opponents: list[PlayerState]) -> float:
+        block = LAUNCH_BLOCK_PROBABILITY if launch_blocked(holder, point, opponents) else 0.0
+        return (1.0 - block) * clear + block * option_value(holder, mode, 0.0, 0.0, holder.position)
+    return [Action("clearance", valued([p for p in players if p.team != holder.team]), point=point,
+                   seen_value=None if seen_opponents is None else valued(seen_opponents))]
 
 
 def in_own_half(player: PlayerState) -> bool:
@@ -1254,7 +1272,8 @@ def in_own_half(player: PlayerState) -> bool:
 
 
 def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode: str | None,
-                   players: list[PlayerState], ball_velocity: Vec2, cushion: bool = True) -> list[Action]:
+                   players: list[PlayerState], ball_velocity: Vec2, cushion: bool = True,
+                   header_z_m: float = 0.0) -> list[Action]:
     """Options au contact de la tête (ticket v2-realisme/15c1) : le tir à `HEADER_SHOT_RANGE_M` au plus, les passes
     de première à `HEADER_PASS_RANGE_M` au plus deviennent des gestes de la tête ; conduites et passes après rotation
     restent, elles valent l'amorti (contrôle puis jeu au pied) ; un tir plus loin, une passe de première plus longue
@@ -1266,7 +1285,11 @@ def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode:
     faux (ballon disputé) : pas d'amorti ; hors de sa moitié, s'il n'a ni tir ni remise à portée, dernier recours : la
     remise de la tête la moins mauvaise, sans limite de distance (réserve A2 de l'expert : jamais de tir de la tête
     au-delà de `HEADER_SHOT_RANGE_M`) ; le dégagement reste dans sa moitié (un dégagement vers la ligne de but adverse y
-    vaudrait le danger du but : 30 % des têtes d'attaquant au premier passage), sauf filet de sécurité sans aucun geste."""
+    vaudrait le danger du but : 30 % des têtes d'attaquant au premier passage), sauf filet de sécurité sans aucun geste.
+    Dégagement (ticket v2-realisme/L57b) : jugé là où le choc envoie le ballon depuis la hauteur du contact `header_z_m`
+    (`possession.header_clearance_reach`), comme il est joué. Quand le choc ne peut pas envoyer le ballon vers l'avant
+    (vitesse 0, DEC-250), pas de dégagement : le dernier recours est la remise, dans les deux moitiés ; sans remise
+    possible, liste vide (il ne touche pas le ballon)."""
     cushioned = header_cushion(holder, players, mode, ball_velocity)
     kept = []
     for o in options:
@@ -1284,10 +1307,12 @@ def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode:
             o = replace(o, value=cushioned(o.value),
                         seen_value=None if o.seen_value is None else cushioned(o.seen_value))
         kept.append(o)
-    if not cushion and not kept and not in_own_half(holder):  # disputé, ni tir ni remise à portée (43i)
+    speed, reach = header_clearance_reach(holder, clearance_direction(holder), ball_velocity, header_z_m)
+    clears = speed > 0.0  # 0 : direction impossible pour le choc (`tete.header_max_speed_mps`), pas une vitesse (DEC-250)
+    if not cushion and not kept and not (clears and in_own_half(holder)):  # disputé, ni tir ni remise à portée (43i)
         kept = [o for o in options if o.kind == "pass" and o.one_touch and not o.backheel]  # remise seulement (A2)
-    if in_own_half(holder) or (not cushion and not kept):  # disputé sans aucun geste : jamais sans option
-        point = clearance_point(holder)
+    if clears and (in_own_half(holder) or (not cushion and not kept)):  # disputé sans autre geste : il dégage
+        point = clearance_point(holder, reach)
         value = option_value(holder, mode, CLEARANCE_KEEP_SHARE, danger(point, holder.team), point)
         kept.append(Action("clearance", value, point=point))
     return sorted(kept, key=lambda a: a.value, reverse=True)

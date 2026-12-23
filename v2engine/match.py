@@ -49,15 +49,16 @@ from v2engine.perception_memory import MemoryReading, PerceptionMemory
 from v2engine.posture import defender_facing
 from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
-from v2engine.decision import (DECISION_INTERVAL_S, choose_action, dribble_lost, dribble_speed_factor, header_gesture,
-                               header_twin,
+from v2engine.decision import (DECISION_INTERVAL_S, choose_action, clearance_direction, dribble_lost,
+                               dribble_speed_factor, header_gesture, header_twin,
                                long_touch_velocity, thinks_one_touch)
 from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR,
                               DefensiveRoles, line_exit, own_goal)
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
 from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
-                                 header_spread, launch_speed_mps, missed_control_velocity, pass_launch, pass_velocity,
+                                 header_clearance_launch, header_spread, launch_speed_mps, missed_control_velocity,
+                                 pass_launch, pass_velocity,
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
@@ -1698,11 +1699,13 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         chest_s = _chest_instant(player, ball, start, ball.position, dt, z0, vz0, contact_s) \
             if headed and not challenged else None
         gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=chest_s is not None,
-                                 misplaced=ball.keeper_misplaced, neck=neck) \
+                                 misplaced=ball.keeper_misplaced, neck=neck, z_contact=z_contact) \
             if headed else None
         if headed and gesture is None:
             ball.let_drop.add(player.name)
-            if chest_s <= dt:  # à sa poitrine avant la fin du pas : il le prend là, à son tour (ticket L57a)
+            if duel is not None:  # aucun geste possible (L57b, DEC-250) : le duel reste gagné, ses joueurs retombent
+                _land(ball, duel, z_contact, now_s)
+            if chest_s is not None and chest_s <= dt:  # à sa poitrine avant la fin du pas : il le prend là (ticket L57a)
                 bisect.insort(reachable, (chest_s, first_s, gap, player), key=lambda hit: hit[:3])
             continue  # un autre peut toucher le ballon avant qu'il descende
         last = ball.log.last_event() if ball.log is not None else None
@@ -1791,12 +1794,13 @@ _HEADER_GESTURE = {"pass": TETE_REMISE, "shot": TETE_TIR, "clearance": TETE_DEGA
 
 def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float, modes: dict[str, str] | None,
                    memory: PerceptionMemory | None, ball_velocity: Vec2, cushion: bool = True,
-                   misplaced: dict[str, Vec2] | None = None, neck: float = 1.0):
+                   misplaced: dict[str, Vec2] | None = None, neck: float = 1.0, z_contact: float = 0.0):
     """Geste choisi au contact de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : options jugées en une
     touche par son double aux notes du geste neutres (`decision.header_twin`, provisoire), sur les adversaires qu'il
     perçoit (08d) ; rend l'action si elle se joue de la tête (tir, passe de première, dégagement), `None` pour
     l'amorti, qui est « laisser descendre » (ticket v2-realisme/43i). `cushion` faux (ballon disputé, 43i) : pas
-    d'amorti, il joue toujours un geste de la tête. `neck` : part du fouet du cou à cette hauteur de contact (L55c)."""
+    d'amorti, un geste de la tête, ou `None` si le choc n'en permet aucun (L57b, DEC-250). `neck` : part du fouet du cou
+    à cette hauteur de contact (L55c) ; `z_contact` : cette hauteur, d'où partirait un dégagement (L57b)."""
     twin = header_twin(player, neck)
     opponent_team = "away" if player.team == "home" else "home"
     keeper = _goalkeeper(opponent_team, players)
@@ -1805,9 +1809,9 @@ def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float
         if memory is not None else None
     read_keeper = gardien.as_read_by_shooter(keeper, misplaced or {})  # ticket L35c, comme le porteur
     action = choose_action(twin, players, _OPPONENT_GOAL[player.team], read_keeper, (modes or {}).get(player.team), None,
-                           {}, False, seen, one_touch=True, header=True, ball_velocity=ball_velocity,
+                           {}, False, seen, one_touch=True, header=True, ball_velocity=ball_velocity, header_z_m=z_contact,
                            **({} if cushion else {"cushion": False}))  # sans amorti : seulement si disputé (43i)
-    return action if header_gesture(action) else None
+    return action if action is not None and header_gesture(action) else None
 
 
 def _head(ball: BallState, player: PlayerState, action, players: list[PlayerState], now_s: float,
@@ -1816,10 +1820,11 @@ def _head(ball: BallState, player: PlayerState, action, players: list[PlayerStat
     """Joue le geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c). Remise (ticket v2-realisme/L55a,
     DEC-229) : passe de son double, vitesse plafonnée par le choc tête contre ballon (`tete.header_max_speed_mps`, ballon
     reçu, direction du coéquipier, corps et élan du joueur), départ à la hauteur du contact `z_contact`. Tir, exécution
-    provisoire (L56) : trajectoire actuelle d'un tir (`_execute`, son double aux notes du geste neutres). Dégagement : en
-    l'air vers `action.point` à la vitesse d'une passe de cette longueur, joueurs qui l'attaquent retenus au départ comme
-    pour tout ballon aérien (règle du 15a2 de main, décision du propriétaire du 01/12/2026 : sans receveur visé, origine
-    « dégagement de la tête »). `received` : origine du ballon reçu, pour l'origine d'un tir de la tête (`_shot_origin`).
+    provisoire (L56) : trajectoire actuelle d'un tir (`_execute`, son double aux notes du geste neutres). Dégagement
+    (ticket v2-realisme/L57b) : droit devant, toute la force du choc à 45° depuis `z_contact`, écart selon Heading
+    (`possession.header_clearance_launch`), joueurs qui l'attaquent retenus au départ comme pour tout ballon aérien
+    (règle du 15a2 de main, décision du propriétaire du 01/12/2026 : sans receveur visé, origine « dégagement de la
+    tête »). `received` : origine du ballon reçu, pour l'origine d'un tir de la tête (`_shot_origin`).
     `neck` : part du fouet du cou à cette hauteur de contact (`tete.neck_share`, L55c), la même que pour le choix."""
     twin = header_twin(player, neck)
     incoming = ball.velocity  # ballon reçu, avant le geste (L55a)
@@ -1828,7 +1833,10 @@ def _head(ball: BallState, player: PlayerState, action, players: list[PlayerStat
     _ground(ball)
     ball.holder = None
     if action.kind == "clearance":
-        _launch_clearance(ball, player, action.point, players, now_s, fouls, "tête", DEGAGEMENT_TETE)
+        header = header_clearance_launch(twin, clearance_direction(player), incoming, z_contact,
+                                         [p for p in players if p.team != player.team])
+        _launch_clearance(ball, player, action.point, players, now_s, fouls, "tête", DEGAGEMENT_TETE,
+                          header=(*header, z_contact))
         return
     rivals = [p for p in players if p.team != player.team]
     opponent_team = "away" if player.team == "home" else "home"
@@ -1841,16 +1849,22 @@ def _head(ball: BallState, player: PlayerState, action, players: list[PlayerStat
 
 
 def _launch_clearance(ball: BallState, player: PlayerState, point: Vec2, players: list[PlayerState], now_s: float,
-                      fouls: list[FoulEvent] | None, detail: str, origin: str) -> None:
-    """Dégagement (de la tête, ticket v2-realisme/15c1 ; au pied, lot v2-collectif/L43b) : en l'air vers `point` à la
-    vitesse d'une passe de cette longueur, sans receveur visé, joueurs qui l'attaquent retenus au départ comme pour tout
-    ballon aérien ; hors-jeu jugé au départ, comme une passe."""
+                      fouls: list[FoulEvent] | None, detail: str, origin: str,
+                      header: tuple[Vec2, float, float] | None = None) -> None:
+    """Dégagement (de la tête, ticket v2-realisme/15c1 ; au pied, lot v2-collectif/L43b) : en l'air ; au pied, vers
+    `point` à la vitesse d'une passe de cette longueur ; de la tête, `header` : vitesse horizontale, vitesse verticale
+    et hauteur de départ données par le choc (ticket v2-realisme/L57b). Sans receveur visé, joueurs qui
+    l'attaquent retenus au départ comme pour tout ballon aérien ; hors-jeu jugé au départ, comme une passe."""
     _settle_advantage(ball, fouls)
     _log(ball, now_s, DEGAGEMENT, player.team, player.name, detail)
-    distance = player.position.distance_to(point)
-    ball.velocity = (point - player.position).normalized() * launch_speed_mps(distance)
     ball.readers = {}
-    _launch_aerial(ball, distance)
+    if header is not None:
+        ball.velocity, ball.vz, ball.z = header
+        ball.mode, ball.landed = SOL, False
+    else:
+        distance = player.position.distance_to(point)
+        ball.velocity = (point - player.position).normalized() * launch_speed_mps(distance)
+        _launch_aerial(ball, distance)
     ball.last_toucher = ball.released_by = player.name
     ball.hands_release = None
     ball.receiver, ball.last_pass_team = None, player.team

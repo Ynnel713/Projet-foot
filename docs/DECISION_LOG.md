@@ -3366,4 +3366,17 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Leçon** : une part d'arrivées dans l'axe ne juge pas un choix de direction, car elle dépend de la portée ; lire l'angle.
 - **Critère d'arrêt** : contrats des fiches ; échec : propriétaire, pas de seconde version.
 - **Niveau** : 3 (découpage, Heading seul, direction) ; 2 (condition du `L57a`, exécution) ; 1 (mesures).
-- **Statut** : validée par le propriétaire le 23/12/2026 pour le découpage (« Découper en trois (Recommandé) ») et la précision (« Heading seul (Recommandé) ») ; `L57b` sans correction de la direction : à soumettre avant son code.
+- **Statut** : validée par le propriétaire le 23/12/2026 pour le découpage (« Découper en trois (Recommandé) ») et la précision (« Heading seul (Recommandé) ») ; `L57b` sans correction de la direction : validé par le propriétaire le 23/12/2026 (« lance l57b », en réponse à la question posée à la fin du `L57a`).
+
+### DEC-250 — `L57b` : dégagement de la tête impossible vers l'avant (Fred, niveau 2)
+- **Date** : 23/12/2026 (après la première série, avant la série qui fait foi)
+- **Ticket** : `v2-realisme/L57b` (phase 2), anomalie A1 de l'expert (passage 1, `REJECTED`)
+- **Question** : que fait le joueur quand la loi du choc ne peut pas envoyer le ballon vers l'avant ?
+- **Contexte** : 18 dégagements de la tête sur 604 partaient à vitesse nulle (`L57b-nuls.log`) : `tete.header_max_speed_mps` rend 0 pour « direction impossible », lu comme une vitesse ; le plus souvent, le joueur court vers son but plus vite que le ballon. Vitesse non nulle la plus basse : 4,85 m/s.
+- **Décision** : règle du `43i` étendue. Plafond nul : ni dégagement, ni remise vers ce coéquipier. Dégagement impossible : remise de dernier recours, sans limite de distance, dans les deux moitiés. Aucun geste possible : il ne touche pas le ballon ; un duel gagné reste gagné, ses joueurs retombent.
+- **Alternatives rejetées** : ne pas toucher le ballon sans chercher de remise (s'écarte du `43i`) ; déviation vers la direction possible la plus proche (choix de direction, D-80) ; vitesse plancher (rustine).
+- **Risques** : remises longues vers son but ; duel répété par la même paire.
+- **Critère d'arrêt** : 0 départ de la tête à vitesse nulle, 0 duel répété sur un même vol, critères du `L57b` tenus (graines 100 à 199), batterie sans alerte confirmée, gardes dans la bande ; sinon, propriétaire.
+- **Niveau** : 2
+- **Résultat** : 0 départ nul sur 543 dégagements et 1 805 remises, 0 duel répété, critères du `L57b` tenus (100 matchs, graines 100 à 199, PC), alerte hors-jeu non confirmée et acceptée par le propriétaire (23/12/2026), gardes dans la bande.
+- **Statut** : conditionnelle tenue (23/12/2026, à la clôture du `L57b`)
