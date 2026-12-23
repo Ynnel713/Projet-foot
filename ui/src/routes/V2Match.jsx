@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getPersoClubs, getV2Match, startV2Match } from "../api/client";
+import { getV2Match, startV2Match } from "../api/client";
 import MatchScreen from "../components/match/MatchScreen";
-import MatchSetup from "../components/match/MatchSetup";
-import FaceOffSetup from "../components/match/setup/MatchSetup";
+import MatchSetup from "../components/match/setup/MatchSetup";
 import { loadLineup } from "../hooks/useMatchSetup";
 import useMatchPlayback, { SPEED_OPTIONS } from "../hooks/useMatchPlayback";
 import { saveLastMatch } from "../utils/teamCatalog";
@@ -16,15 +15,13 @@ const POLL_MS = 1000;
 // Écran V2 (docs/PRD_PRODUIT.md US-27 à 29, docs/PLAN_V2.md Phase 4) : lance un match isolé, puis
 // rejoue sa trace déjà calculée (voir v2engine/match.py) -- le score n'est révélé qu'au fil des
 // buts horodatés dans la trace, jamais affiché avant que la lecture ne les atteigne (US-29).
-// Assembleur (ticket v2-ecran-match/01) : réglage dans MatchSetup, lecture dans MatchScreen, boucle dans
+// Assembleur (ticket v2-ecran-match/01) : écran avant-match dans setup/MatchSetup, lecture dans MatchScreen, boucle dans
 // useMatchPlayback.
 export default function V2Match() {
   const navigate = useNavigate();
-  const [clubs, setClubs] = useState([]);
-  const [home, setHome] = useState("");
-  const [away, setAway] = useState("");
   const [launching, setLaunching] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(null); // erreur de lancement ; celle du catalogue reste dans `useMatchSetup`
+  const clearError = useCallback(() => setError(null), []);
   const [selected, setSelected] = useState(null); // joueur dont on lit l'intention (ADR 0001)
   const [computed, setComputed] = useState(0); // images déjà calculées, pendant l'attente avant le démarrage
   const [lineups, setLineups] = useState(null); // { home, away } : feuilles de match numérotées
@@ -32,18 +29,6 @@ export default function V2Match() {
   const { begin, receive, setSpeed } = playback;
   const runRef = useRef(0); // numéro du lancement en cours : un lancement périmé ou un démontage arrête sa lecture
   useEffect(() => () => { runRef.current += 1; }, []);
-
-  useEffect(() => {
-    getPersoClubs()
-      .then((list) => {
-        setClubs(list);
-        if (list.length >= 2) {
-          setHome(list[0].name);
-          setAway(list[1].name);
-        }
-      })
-      .catch(() => setError("Impossible de charger les clubs."));
-  }, []);
 
   // Rejeu de développement, absent du build de production (ticket v2-ecran-match/00) :
   // /v2?fixture=<nom>[&t=<minute>][&speed=<x>][&paused=1] rejoue une trace réelle enregistrée, sans l'API.
@@ -72,9 +57,8 @@ export default function V2Match() {
     // `begin` et `setSpeed` sont stables : effet de montage seulement
   }, [begin, setSpeed]);
 
-  // `homeName`, `awayName` : équipes choisies par l'écran de réglage, l'ancien (menus) ou le nouveau (AM-05). Les feuilles
-  // de match passent par le cache de `useMatchSetup` (`loadLineup`) : une feuille déjà demandée par une carte d'équipe
-  // n'est pas redemandée.
+  // `homeName`, `awayName` : équipes choisies par l'écran avant-match. Les feuilles de match passent par le cache de
+  // `useMatchSetup` (`loadLineup`) : une feuille déjà demandée par une carte d'équipe n'est pas redemandée.
   async function handleLaunch(homeName, awayName) {
     if (!homeName || !awayName || homeName === awayName) {
       setError("Choisis deux équipes différentes.");
@@ -122,33 +106,15 @@ export default function V2Match() {
     }
   }
 
-  // Nouvel écran avant-match en aperçu (`/v2?apercu=1`, décision du propriétaire du 03/12/2026) jusqu'à ce que la
-  // modale de choix et le lancement existent (tickets AM-05 à AM-07) ; l'ancien écran reste celui par défaut.
-  if (!playback.trace && new URLSearchParams(window.location.search).get("apercu") === "1") {
+  if (!playback.trace) {
     return (
-      <FaceOffSetup
+      <MatchSetup
         onBack={() => navigate("/")}
         onLaunch={handleLaunch}
         launching={launching}
         progress={computed > 0 ? Math.floor((computed * 100) / START_BUFFER_TICKS) : launching ? 0 : null}
         launchError={error}
-      />
-    );
-  }
-
-  if (!playback.trace) {
-    return (
-      <MatchSetup
-        clubs={clubs}
-        home={home}
-        away={away}
-        onHome={setHome}
-        onAway={setAway}
-        error={error}
-        launching={launching}
-        progress={computed > 0 ? Math.floor((computed * 100) / START_BUFFER_TICKS) : null}
-        onLaunch={() => handleLaunch(home, away)}
-        onBack={() => navigate("/")}
+        onTeamsChange={clearError}
       />
     );
   }

@@ -7,15 +7,16 @@ import { flagUrl } from "../../utils/flags";
 // (public/logos/clubs, voir clubSlug.js), drapeau d'une sélection (flagcdn) ; si l'image manque ou ne charge pas, écusson
 // neutre dessiné (bouclier et initiales) -- jamais d'image cassée : l'image reste invisible tant qu'elle n'a pas chargé.
 // Apparition : fondu et échelle de 0,92 à 1 en `--am-dialog-ms` (280 ms, coupé sous prefers-reduced-motion). `alt` vide :
-// le nom de l'équipe est toujours écrit à côté. `team` : une équipe du catalogue `/api/v2/teams`.
-export default function TeamLogo({ team, size = 96, className = "" }) {
+// le nom de l'équipe est toujours écrit à côté. `team` : une équipe du catalogue `/api/v2/teams` ;
+// `lazy` : image demandée seulement à l'approche de la zone visible (grille de la modale).
+export default function TeamLogo({ team, size = 96, className = "", lazy = false }) {
   const isNation = team.kind === "nation";
   const src = isNation ? flagUrl(team.flag_code, size > 40 ? 160 : 40) : clubLogoUrl(team.name);
-  return <LogoImage key={src ?? team.name} src={src} label={team.display_name ?? team.name} wide={isNation} size={size} className={className} />;
+  return <LogoImage key={src ?? team.name} src={src} label={team.display_name ?? team.name} wide={isNation} size={size} className={className} lazy={lazy} />;
 }
 
 // État de chargement propre à une image : remis à zéro à chaque changement d'équipe (`key` ci-dessus).
-function LogoImage({ src, label, wide, size, className }) {
+function LogoImage({ src, label, wide, size, className, lazy }) {
   const [status, setStatus] = useState(src ? "loading" : "failed");
   const box = { width: size, height: size };
 
@@ -26,6 +27,7 @@ function LogoImage({ src, label, wide, size, className }) {
       <img
         src={src}
         alt=""
+        loading={lazy ? "lazy" : "eager"}
         draggable={false}
         onLoad={() => setStatus("loaded")}
         onError={() => setStatus("failed")}

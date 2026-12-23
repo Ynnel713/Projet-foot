@@ -1,17 +1,17 @@
-import { MotionConfig } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { ArrowLeft, RotateCw } from "lucide-react";
 import useMatchSetup from "../../../hooks/useMatchSetup";
 import { teamTheme } from "../../../utils/teamTheme";
 import SetupActions from "./SetupActions";
 import TeamCard, { TeamCardSkeleton } from "./TeamCard";
 import VsBadge from "./VsBadge";
+import TeamPickerDialog from "./picker/TeamPickerDialog";
 
-// Écran avant-match « face-à-face » de la V2 (chantier ecran-avant-match ; assembleur, AM-04 et AM-05) : deux cartes
-// d'équipe, le « VS », la barre d'actions. En aperçu (`/v2?apercu=1`, décision du propriétaire du 03/12/2026) tant que la
-// modale de choix (AM-06, AM-07) n'existe pas : l'ancien écran reste celui par défaut. Aucun menu déroulant.
-// Le lancement lui-même reste dans `V2Match.jsx` (mêmes appels que l'ancien écran) : `onLaunch(home, away)` reçoit les
-// noms des équipes ; `launching`, `progress` et `launchError` en reviennent.
-export default function MatchSetup({ onBack, onLaunch, launching, progress, launchError }) {
+// Écran avant-match « face-à-face » de la V2 (chantier ecran-avant-match ; assembleur, AM-04, AM-05 et E07) : deux cartes
+// d'équipe, le « VS », la barre d'actions et la modale de choix d'une équipe. Aucun menu déroulant.
+// Le lancement lui-même reste dans `V2Match.jsx` : `onLaunch(home, away)` reçoit les noms des équipes ; `launching`,
+// `progress` et `launchError` en reviennent ; `onTeamsChange` : une équipe vient de changer (efface `launchError`).
+export default function MatchSetup({ onBack, onLaunch, launching, progress, launchError, onTeamsChange }) {
   const setup = useMatchSetup();
   const { home, away, lineups } = setup;
   const ready = Boolean(home && away);
@@ -29,9 +29,6 @@ export default function MatchSetup({ onBack, onLaunch, launching, progress, laun
             <h1 className="font-display text-3xl md:text-4xl font-bold uppercase tracking-wide text-white">Match amical</h1>
             <p className="text-sm text-gray-400">
               Version 2 (bêta) : moteur physique piloté par les attributs réels des joueurs, l'issue émerge de la simulation.
-            </p>
-            <p className="text-caption text-gray-500">
-              Aperçu : le choix d'une équipe précise arrive avec la modale, aux prochaines étapes du chantier.
             </p>
           </header>
 
@@ -56,9 +53,9 @@ export default function MatchSetup({ onBack, onLaunch, launching, progress, laun
               </div>
             ) : ready ? (
               <>
-                <TeamCard side="home" team={home} lineup={lineups[home.name]} onChange={setup.openPicker} />
+                <TeamCard side="home" team={home} lineup={lineups[home.name]} onChange={setup.openPicker} locked={launching} />
                 <VsBadge homeColor={homeColor} awayColor={awayColor} />
-                <TeamCard side="away" team={away} lineup={lineups[away.name]} onChange={setup.openPicker} />
+                <TeamCard side="away" team={away} lineup={lineups[away.name]} onChange={setup.openPicker} locked={launching} />
               </>
             ) : (
               <>
@@ -75,12 +72,31 @@ export default function MatchSetup({ onBack, onLaunch, launching, progress, laun
             launching={launching}
             progress={progress}
             onLaunch={() => onLaunch(home.name, away.name)}
-            onRandom={() => setup.randomize()}
+            onRandom={() => {
+              setup.randomize();
+              onTeamsChange();
+            }}
             homeColor={homeColor}
             awayColor={awayColor}
           />
         </div>
       </div>
+      <AnimatePresence>
+        {setup.picker.open && ready && (
+          <TeamPickerDialog
+            key={setup.picker.opening}
+            side={setup.picker.side}
+            teams={setup.teams}
+            current={setup.picker.side === "home" ? home : away}
+            opponent={setup.picker.side === "home" ? away : home}
+            onChoose={(team) => {
+              setup.choose(team);
+              onTeamsChange();
+            }}
+            onClose={setup.closePicker}
+          />
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }
