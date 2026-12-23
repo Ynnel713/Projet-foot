@@ -117,6 +117,33 @@ def test_gate_0_contract_matches_portes_md() -> None:
         [ligne.nom for ligne in porte.PORTES["A"] if ligne.nom[:2] in ("1.", "5.", "6.")]
 
 
+def test_gate_2_contract_matches_portes_md() -> None:
+    """Porte 2 (ticket v2-realisme/L54a, DEC-253) : 28 tests ; lignes 9, 13 et 15 contre le L188, cumul depuis la porte 1
+    en information sauf la ligne 13 ; hors-jeu contre la porte 1 ; ligne 18, alignement, en hausse."""
+    lignes = porte.PORTES["2"]
+    tested = [ligne for ligne in lignes if not ligne.info]
+    assert len(tested) == 28
+    against = {ligne.nom.split(".")[0] for ligne in tested if ligne.ref == "banc-l188"}
+    assert against == {"9", "13", "15"} and sum(ligne.ref == "banc-l188" for ligne in tested) == 11
+    assert all(ligne.ref.endswith("-ref") for ligne in tested if ligne.ref != "banc-l188")
+    infos = [ligne.nom for ligne in lignes if ligne.info and "cumul" in ligne.nom]
+    assert len(infos) == 10 and not any(nom.startswith("13") for nom in infos)
+    last = next(ligne for ligne in tested if ligne.nom.startswith("18."))
+    assert (last.sens, last.bande) == (HAUSSE, 0.05)
+    assert porte.values({"matchs": [{"match": 7, last.extract: 3.5}]}, last.extract) == {7: 3.5}
+
+
+def test_witness_rule_asks_proof_for_shots_and_a_falling_mean_for_goals() -> None:
+    keys = [k for k, _ in porte.TEMOINS_PORTE_2]
+    base = {k: _noisy(10, 1, 100, 5) for k in keys}
+    def series(shift: float, noise: float) -> dict:
+        return _bench({k: [v + shift + e for v, e in zip(base[k], _centred(noise, 100))] for k in keys})
+    faible = porte.witnesses([(_bench(base), series(-0.1, 2.0))] * 2)  # baisse moyenne, non démontrée
+    assert [r["verdict"] for r in faible] == ["tenue"] + ["DIAGNOSTIC"] * 3 and faible[0]["n"] == 200
+    assert all(r["verdict"] == "tenue" for r in porte.witnesses([(_bench(base), series(-1.0, 1.0))]))
+    assert all(r["verdict"] == "DIAGNOSTIC" for r in porte.witnesses([(_bench(base), series(0.5, 1.0))]))
+
+
 def test_gate_1_contract_matches_portes_md() -> None:
     """Porte 1 (ticket v2-realisme/L142, DEC-153) : 27 tests ; lignes 1 à 15 contre la référence par défaut, sauf la
     ligne 14 contre le L53b ; lignes 16 et 17 (sonde de la ligne) en hausse ; dettes n° 4 et n° 17 en information."""

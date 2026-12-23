@@ -163,7 +163,7 @@ class Probe:
             if self.open is None:
                 self.open = {"t0": now_s, "ev0": events, "fouls0": fouls, "x": at.x, "y": at.y,
                              "equipe0": self.team, "porteur0": ball.holder, "pas": 0, "pas porteur": 0,
-                             "max": 0, "cats": Counter(), "surface": any(in_penalty_area(t, at) for t in ("home", "away"))}
+                             "max": 0, "cats": Counter(), "ii": Counter(), "surface": any(in_penalty_area(t, at) for t in ("home", "away"))}
             ep = self.open
             ep["pas"] += 1
             ep["pas porteur"] += ball.holder is not None
@@ -182,6 +182,8 @@ class Probe:
                 cat = category(self.intent.get(n), at, MELEE_R, pos) if side == "sans ballon" else \
                     "attaque : " + (self.intent[n].role if n in self.intent else "inconnu")
                 ep["cats"][f"{side} | {cat}"] += 1
+                if cat == CATS[1]:  # L54a : pressing attribué, presseur et couverture séparés (descriptif)
+                    ep["ii"]["couverture" if self.intent[n].role == COUVERTURE else self.intent[n].action] += 1
         elif self.open is not None:
             ep, self.open = self.open, None
             kinds = [e.kind for e in self.trace.events[ep["ev0"]:]] if self.trace is not None else []
@@ -197,7 +199,7 @@ class Probe:
                                   "zone": zone(ep["equipe0"], ep["x"]) if ep["equipe0"] else "sans possession",
                                   "part porteur": round(ep["pas porteur"] / ep["pas"], 3), "max": ep["max"],
                                   "duels": sum(1 for k in kinds if k in DUELS), "issue": issue,
-                                  "cats": dict(ep["cats"])})
+                                  "cats": dict(ep["cats"]), "ii": dict(ep["ii"])})
 
 
 def play(i: int) -> dict:

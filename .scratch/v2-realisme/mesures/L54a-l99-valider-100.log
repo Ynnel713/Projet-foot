@@ -1,0 +1,21 @@
+100 matchs ; passes au sol résolues 129624
+part non perdue par groupe (2 m) :
+  groupe 0 : n 115570  0.9297 [0.9280 ; 0.9314]
+  groupe 1 : n 12994  0.6324 [0.6254 ; 0.6399]
+  groupe 2 : n 993  0.4965 [0.4646 ; 0.5288]
+  groupe 3+ : n 67  0.3881 [0.2615 ; 0.5224]
+TÉMOIN décroissance non perdue(0) - non perdue(2+) : +0.4401 [+0.4080 ; +0.4720]  -> OK
+REPRODUCTION lecteurs éligibles : 42396 sur 42396  -> OK
+REPRODUCTION part lue parmi les éligibles 0.3054 (n 138816) ; attendue 0.5527 [0.5503 ; 0.5552]  -> ÉCHEC
+  strate d'avancée 0 tercile de marge 0 : n   1204  premier au contact 0.7458
+  strate d'avancée 0 tercile de marge 1 : n    107  premier au contact 0.5981
+  strate d'avancée 0 tercile de marge 2 : n      0  premier au contact 0.0000
+  strate d'avancée 1 tercile de marge 0 : n    889  premier au contact 0.5399
+  strate d'avancée 1 tercile de marge 1 : n   1310  premier au contact 0.5031
+  strate d'avancée 1 tercile de marge 2 : n    265  premier au contact 0.2906
+  strate d'avancée 2 tercile de marge 0 : n     82  premier au contact 0.4268
+  strate d'avancée 2 tercile de marge 1 : n    758  premier au contact 0.3813
+  strate d'avancée 2 tercile de marge 2 : n   1909  premier au contact 0.1739
+CONTRÔLE POSITIF marge forte - faible (Mantel-Haenszel) : -0.2504 [-0.3119 ; -0.1955]  -> ÉCHEC
+passes reliées à leur décision : 128024 sur 129624 ; lecteurs renseignés 128022
+fichier plat pour L38b-analyse.py controler : .scratch/v2-realisme/mesures/L54a-l99-plat-100.json

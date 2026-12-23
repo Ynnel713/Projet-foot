@@ -1,0 +1,26 @@
+bringing up nodes...
+bringing up nodes...
+
+F.                                                                       [100%]
+================================== FAILURES ===================================
+____________ test_integration_aucun_double_comptage_sur_32_graines ____________
+[gw0] win32 -- Python 3.12.10 C:\simulafoot\.venv\Scripts\python.exe
+
+    @pytest.mark.integration
+    def test_integration_aucun_double_comptage_sur_32_graines():
+        """Contrôle complet (DEC-034), rejoué à chaque porte : graines de scène 0 à 31, décision et résolution."""
+        seeds = INTEGRATION_SEEDS
+        pairs = undeclared_pairs(engine_pairs(seeds)[0], think_quantity, _declared())
+        pairs_r = undeclared_pairs(resolution_double_counts(engine_resolution_effects(seeds), engine_r3(seeds)[0]),
+                                   resolution_quantity, _declared())
+>       assert not pairs and not pairs_r, "Paires d'attributs sur une même grandeur (R1) :\n" + _report(pairs) + \
+            "\n" + _report(pairs_r)
+E       AssertionError: Paires d'attributs sur une même grandeur (R1) :
+E         Anticipation + Pace : 1 cas, par ex. (494, 'Vanderson', 'se replacer', 'target')
+E         
+E       assert (not {frozenset({'Anticipation', 'Pace'}): [(494, 'Vanderson', 'se replacer', 'target')]})
+
+tests\test_attribut_99_contre_11.py:1057: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_attribut_99_contre_11.py::test_integration_aucun_double_comptage_sur_32_graines@attribut_99_contre_11
+1 failed, 1 passed in 1248.43s (0:20:48)

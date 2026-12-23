@@ -19,7 +19,7 @@ Ajouts du 22/12/2026 (DEC-233, dérogation du propriétaire) : `L191`, `L148` (a
 
 **Bloque :** `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire ; **porte 2** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série ; buts, tirs et face-à-face en témoins (règle 4 du `L136`) ; s'ils ne baissent pas, diagnostic avant d'ouvrir la phase 3.
+**Status:** découpé (23/12/2026, DEC-253) en `L54a` (porte 2, en cours), `L54b` (indicateurs collectifs et rapport de match, `10j` et `41`) et `L54c` (niveaux et profils, `40`) ; la phase 3 attend les trois ; statut d'origine : **porte 2** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série ; buts, tirs et face-à-face en témoins (règle 4 du `L136`) ; s'ils ne baissent pas, diagnostic avant d'ouvrir la phase 3.
 
 ## Estimation
 
@@ -67,3 +67,4 @@ Relevé du `L53a` (16/12/2026, DEC-064) : au départ des passes adverses en prof
 - 23/12/2026 : condition de la réserve A2 du `L55c` (acceptée par le propriétaire : « Accepter A2 (Recommandé) ») : la porte 2 lit les duels aériens par match et les tirs par équipe aussi contre `L191-apres-100.json` (14,83 et 16,43), et pas seulement contre la série courante `L55c-apres-100.json` (16,11 et 17,20) ; les deux lignes figurent à son rapport.
 - 23/12/2026 : `L57` découpé en `L57a`, `L57b`, `L57c` (DEC-249) : la porte attend les trois. À lire aussi : buts contre la série du `L191` (+ 13,3 % après le `L57a`, bande ± 13,4 % ; + 1,3 % après le `L57b`, bande ± 11,2 %) ; hors-jeu (`L57b` : - 16,9 % sur les graines 0 à 99, + 0,5 % sur 100 à 199, alerte acceptée par le propriétaire) ; ballons laissés descendre puis perdus (`L57b` : 0,13 → 0,38 par match) ; D-61 (reprise du dégagement au pied) ; dette D-80 (direction du dégagement), porteur à nommer.
 - 23/12/2026 : `L57c` clos sans correction (DEC-252). À lire à la porte : D-81 (porteur `L56`), le gagnant d'un duel aérien garde trop facilement le second ballon par sa remise de la tête (environ 4 ballons par match) : ne pas régler la défense pour compenser ; D-78 (ballon destiné à un coéquipier joué de la tête, environ 0,3 perdu par match) ; placement avant le duel non démontré, pas innocenté.
+- 23/12/2026, Claude (lancement, DEC-253) : découpé en `L54a`, `L54b` et `L54c` (propriétaire : « Trois, phase 3 après les trois (Recommandé) ») ; l'estimation de 4 h 45 ne comptait pas la porte ; `L164c` (oublié, DEC-207) rangé en phase 3 avec le `L187` par dérogation ; contrat de la porte 2 dans `docs/agents/portes.md`.

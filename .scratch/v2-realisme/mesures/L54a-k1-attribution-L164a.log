@@ -1,0 +1,30 @@
+125975 passes résolues ; non perdues 0.8568
+  chance du code, toutes les passes
+    [0.00 ; 0.50[  n   4516  évaluée 0.312  non perdue 0.306 [0.293 ; 0.320]  écart +0.6  ok
+    [0.50 ; 0.70[  n  13194  évaluée 0.616  non perdue 0.618 [0.609 ; 0.626]  écart -0.1  ok
+    [0.70 ; 0.80[  n  14564  évaluée 0.740  non perdue 0.741 [0.734 ; 0.748]  écart -0.1  ok
+    [0.80 ; 0.85[  n   9179  évaluée 0.826  non perdue 0.819 [0.811 ; 0.827]  écart +0.6  ok
+    [0.85 ; 0.90[  n  12727  évaluée 0.882  non perdue 0.878 [0.872 ; 0.884]  écart +0.4  ok
+    [0.90 ; 0.95[  n  21378  évaluée 0.922  non perdue 0.926 [0.922 ; 0.929]  écart -0.3  ok
+    [0.95 ; 1.00[  n  50417  évaluée 0.980  non perdue 0.974 [0.973 ; 0.976]  écart +0.6  HORS
+    toutes  n 125975  évaluée 0.859  non perdue 0.857  écart +0.25 ; tranches hors IC : 1
+  chance du code, passes au sol
+    [0.00 ; 0.50[  n   4516  évaluée 0.312  non perdue 0.306 [0.293 ; 0.320]  écart +0.6  ok
+    [0.50 ; 0.70[  n  13194  évaluée 0.616  non perdue 0.618 [0.609 ; 0.626]  écart -0.1  ok
+    [0.70 ; 0.80[  n  14564  évaluée 0.740  non perdue 0.741 [0.734 ; 0.748]  écart -0.1  ok
+    [0.80 ; 0.85[  n   9179  évaluée 0.826  non perdue 0.819 [0.811 ; 0.827]  écart +0.6  ok
+    [0.85 ; 0.90[  n  12727  évaluée 0.882  non perdue 0.878 [0.872 ; 0.884]  écart +0.4  ok
+    [0.90 ; 0.95[  n  21206  évaluée 0.922  non perdue 0.926 [0.923 ; 0.930]  écart -0.4  HORS
+    [0.95 ; 1.00[  n  49086  évaluée 0.980  non perdue 0.981 [0.980 ; 0.982]  écart -0.1  ok
+    toutes  n 124472  évaluée 0.858  non perdue 0.858  écart -0.03 ; tranches hors IC : 1
+    au sol                           n 124472  non perdue 0.858  reçue 0.799  code 0.858
+    en l'air (gardien, centres)      n   1503  non perdue 0.737  reçue 0.097  code 0.968
+    longs ballons du gardien         n    447  non perdue 0.899  reçue 0.139  code 0.957
+    centres                          n    829  non perdue 0.607  reçue 0.058  code 0.976
+    longues au sol (> 25 m)          n  18475  non perdue 0.801  reçue 0.717  code 0.804
+    toutes longues (> 25 m)          n  19756  non perdue 0.799  reçue 0.677  code 0.814
+    de première                      n  19524  non perdue 0.890  reçue 0.829  code 0.894
+    talonnades                       n    546  non perdue 0.890  reçue 0.850  code 0.874
+    receveur marqué (< 2 m)          n   4645  non perdue 0.758  reçue 0.677  code 0.731
+    courtes (< 10 m)                 n  28387  non perdue 0.891  reçue 0.848  code 0.898
+    10 à 25 m                        n  77832  non perdue 0.859  reçue 0.799  code 0.857

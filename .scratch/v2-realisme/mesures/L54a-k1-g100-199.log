@@ -1,0 +1,30 @@
+130902 passes résolues ; non perdues 0.8937
+  chance du code, toutes les passes
+    [0.00 ; 0.50[  n   4334  évaluée 0.299  non perdue 0.425 [0.411 ; 0.440]  écart -12.7  HORS
+    [0.50 ; 0.70[  n  13088  évaluée 0.617  non perdue 0.682 [0.674 ; 0.690]  écart -6.5  HORS
+    [0.70 ; 0.80[  n  15178  évaluée 0.741  non perdue 0.823 [0.817 ; 0.829]  écart -8.3  HORS
+    [0.80 ; 0.85[  n   9196  évaluée 0.826  non perdue 0.860 [0.853 ; 0.867]  écart -3.5  HORS
+    [0.85 ; 0.90[  n  12903  évaluée 0.882  non perdue 0.913 [0.908 ; 0.918]  écart -3.1  HORS
+    [0.90 ; 0.95[  n  22422  évaluée 0.922  non perdue 0.950 [0.947 ; 0.953]  écart -2.8  HORS
+    [0.95 ; 1.00[  n  53781  évaluée 0.980  non perdue 0.980 [0.979 ; 0.981]  écart -0.0  ok
+    toutes  n 130902  évaluée 0.863  non perdue 0.894  écart -3.08 ; tranches hors IC : 6
+  chance du code, passes au sol
+    [0.00 ; 0.50[  n   4334  évaluée 0.299  non perdue 0.425 [0.411 ; 0.440]  écart -12.7  HORS
+    [0.50 ; 0.70[  n  13088  évaluée 0.617  non perdue 0.682 [0.674 ; 0.690]  écart -6.5  HORS
+    [0.70 ; 0.80[  n  15178  évaluée 0.741  non perdue 0.823 [0.817 ; 0.829]  écart -8.3  HORS
+    [0.80 ; 0.85[  n   9196  évaluée 0.826  non perdue 0.860 [0.853 ; 0.867]  écart -3.5  HORS
+    [0.85 ; 0.90[  n  12903  évaluée 0.882  non perdue 0.913 [0.908 ; 0.918]  écart -3.1  HORS
+    [0.90 ; 0.95[  n  22278  évaluée 0.922  non perdue 0.950 [0.948 ; 0.953]  écart -2.9  HORS
+    [0.95 ; 1.00[  n  52274  évaluée 0.980  non perdue 0.988 [0.987 ; 0.989]  écart -0.8  HORS
+    toutes  n 129251  évaluée 0.862  non perdue 0.896  écart -3.42 ; tranches hors IC : 7
+    au sol                           n 129251  non perdue 0.896  reçue 0.836  code 0.862
+    en l'air (gardien, centres)      n   1651  non perdue 0.729  reçue 0.083  code 0.968
+    longs ballons du gardien         n    425  non perdue 0.882  reçue 0.111  code 0.958
+    centres                          n    993  non perdue 0.619  reçue 0.046  code 0.975
+    longues au sol (> 25 m)          n  19612  non perdue 0.844  reçue 0.757  code 0.809
+    toutes longues (> 25 m)          n  21012  non perdue 0.838  reçue 0.712  code 0.819
+    de première                      n  22375  non perdue 0.923  reçue 0.857  code 0.890
+    talonnades                       n    543  non perdue 0.915  reçue 0.888  code 0.870
+    receveur marqué (< 2 m)          n   4580  non perdue 0.799  reçue 0.704  code 0.734
+    courtes (< 10 m)                 n  26658  non perdue 0.925  reçue 0.884  code 0.901
+    10 à 25 m                        n  83232  non perdue 0.898  reçue 0.837  code 0.862

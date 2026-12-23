@@ -956,6 +956,32 @@ def _lane_read_on_reception(seed: int = 12, run_s: float = 0.5) -> bytes:
     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
 
 
+_DEPTH_SCENE = (  # défense placée, porteur libre loin du couvreur, personne au-delà de la ligne (instant réel simplifié,
+    # graine de scène 24, instant 14 du contrôle complet, ticket v2-realisme/L54a)
+    ("home", "GK", "HGK", 11.0, 34.0), ("home", "LB", "H2", 47.0, 10.0), ("home", "DC", "H3", 29.0, 17.0),
+    ("home", "DC", "H4", 30.0, 39.0), ("home", "RB", "P", 37.0, 60.0), ("home", "MDC", "H6", 39.0, 32.0),
+    ("home", "MC", "A3", 41.0, 44.0), ("home", "MOC", "H8", 54.0, 39.0), ("home", "AG", "H9", 57.0, 24.0),
+    ("home", "AD", "H10", 56.0, 55.0), ("home", "BU", "H11", 65.0, 41.0),
+    ("away", "GK", "AGK", 90.0, 34.0), ("away", "RB", "R", 62.0, 14.0), ("away", "DC", "A3b", 62.0, 28.0),
+    ("away", "DC", "A4", 62.0, 41.0), ("away", "LB", "A5", 62.0, 54.0), ("away", "MDC", "A6", 55.0, 34.0),
+    ("away", "MC", "A7", 53.0, 26.0), ("away", "MC", "A8", 53.0, 45.0), ("away", "AG", "A9", 44.0, 50.0),
+    ("away", "AD", "A10", 44.0, 18.0), ("away", "BU", "A11", 36.0, 38.0))
+
+
+def _depth_cover_in_a_slow_line(seed: int = 1, run_s: float = 0.5) -> bytes:
+    """« R », défenseur le plus loin du ballon, est le couvreur désigné : « P » vient de recevoir le ballon, sans pression ;
+    au pas figé, « R » lit la profondeur ou non (un tirage par couvreur et porteur, recul de `bloc.DEPTH_DROP_M`), et la
+    hauteur de la ligne lit la vitesse de son défenseur le plus lent."""
+    notes = {"H11": {"Pace": 90}, "R": {"Teamwork": 99}}  # attaquant rapide ; « R » suit la ligne sans retard
+    players = [player(name, team=team, x=x, y=y, poste=poste, **notes.get(name, {}))
+               for team, poste, name, x, y in _DEPTH_SCENE]
+    seed_scene(seed)
+    scene = Scene.full(players, holder="A3")
+    run(scene, run_s)
+    scene.ball.holder, scene.ball.position = "P", scene.get("P").position  # passe reçue par « P »
+    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+
+
 # (paire, grandeur) -> (scène, modules du mécanisme par attribut, pour la mutation). Ligne de la carte : Decisions +
 # Work Rate, allure de « se replier » (Q4 du `L138a`) : Decisions juge la menace (`decision.perception_error`, lu par
 # `defense.retreat_urgent`), Work Rate l'allure (`defense.retreat_intensity`, marge d'urgence). Depuis le `L138b`
@@ -975,6 +1001,11 @@ RARE_SCENES = {
     # à suivre la ligne (`bloc.line_lag_s`). Vue au `L138a` et au `L186`, rare dans l'échantillon (un tirage par lecture).
     (frozenset({"Anticipation", "Teamwork"}), "think.cible@tenir sa place"):
         (_lane_read_on_reception, {"Anticipation": ("contextes",), "Teamwork": ("bloc",)}),
+    # Ligne Anticipation + Pace, cible de « se replacer » (ticket v2-realisme/L54a, décision du propriétaire du
+    # 23/12/2026) : Anticipation lit la profondeur (contexte `COUVERTURE_DE_LA_PROFONDEUR`, lu par `contextes`), Pace la
+    # hauteur de la ligne (défenseur le plus lent, `movement.reachable_speed_mps` lu par `bloc`). Un cas sur 32 graines.
+    (frozenset({"Anticipation", "Pace"}), "think.cible@se replacer"):
+        (_depth_cover_in_a_slow_line, {"Anticipation": ("contextes",), "Pace": ("bloc",)}),
 }
 
 
@@ -1026,12 +1057,18 @@ def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
 
 def _neutralized(monkeypatch, attribute: str, modules: tuple[str, ...]) -> None:
     """Mutation : `attribute` lu à la note moyenne dans les modules de son mécanisme ; Taille, champ de la fiche : la
-    taille médiane du poste (`neutral_height_m`)."""
+    taille médiane du poste (`neutral_height_m`) ; Pace, champ dédié : la vitesse atteignable à la note moyenne."""
     import importlib
     if attribute == "Taille":
         for name in modules:
             module = importlib.import_module(f"v2engine.{name}")
             monkeypatch.setattr(module, "player_height_m", lambda p, _m=module: _m.neutral_height_m(p.poste))
+        return
+    if attribute == "Pace":  # champ dédié, lu par la vitesse atteignable
+        for name in modules:
+            module = importlib.import_module(f"v2engine.{name}")
+            monkeypatch.setattr(module, "reachable_speed_mps",
+                                lambda p, _f=module.reachable_speed_mps: _f(replace(p, pace=55.0)))
         return
     for name in modules:
         module = importlib.import_module(f"v2engine.{name}")

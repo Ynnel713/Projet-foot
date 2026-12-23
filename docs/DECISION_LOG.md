@@ -3406,3 +3406,36 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : au `L56`, première étape sans série : passes de la tête réelles disputées contre non disputées, par longueur, seuils écrits avant ; cause non séparée : propriétaire, aucun correctif ; 49,6 % n'est jamais une cible.
 - **Niveau** : 3
 - **Statut** : validée par le propriétaire le 23/12/2026 (« Avec le L56 (Recommandé) » pour D-81, « Garder en dette (Recommandé) » pour D-78)
+
+### DEC-253 — `L54` : découpage, contrat de la porte 2 et rang du `L164c` (Fred, niveau 3 ; propriétaire)
+- **Date** : 23/12/2026 (avant toute série de la porte)
+- **Ticket** : `v2-realisme/L54`, puis `L54a` (phase 2)
+- **Question** : quel découpage, quel contrat, et que faire du `L164c`, lot de la phase 2 (DEC-207) resté sans fiche ?
+- **Décision** : `L54a` (porte), `L54b` (`10j` et `41`), `L54c` (`40`), phase 3 après les trois ; `L164c` en phase 3 juste avant le `L187`, par dérogation valable pour ce seul ticket, la porte 3 relisant les lignes de défense ; 28 tests contre le candidat de la porte 1 (`236986c`), exceptions 9, 13 et 15 contre `L188-apres-100.json` avec cumul en information (dette D-82 créée, dette n° 17 étendue) ; ligne 18, alignement de la dernière ligne ; règle 4 sur 200 graines : baisse démontrée exigée pour les tirs et les face-à-face, écart moyen sous 0 pour les buts.
+- **Justification** : estimation de 4 h 45 sans la porte ; baisses des lignes 9 et 15 attribuées à la lecture des passes devenue juste (DEC-214) ; une vraie baisse des buts de 8 % serait manquée près d'une fois sur deux sur 200 matchs.
+- **Alternatives rejetées** : `L164c` avant la porte (règle 1) ; phase 3 dès la porte verte ; lignes 9 et 15 contre la porte 1 (rouge mécanique sur une cause connue) ; preuve exigée pour les trois témoins.
+- **Risques** : la porte juge une défense que le `L164c` modifiera ; banc du candidat déjà lu en partie, rejeu compris ; ligne 18 sans repère réel.
+- **Critères d'arrêt** : rouge confirmé, DC ou retournements au-delà de + 5 % contre `236986c`, témoin manqué : propriétaire.
+- **Niveau** : 3 (Fred). **Statut** : validée par le propriétaire le 23/12/2026 : « En phase 3, avec le L187 (Recommandé) », « Trois, phase 3 après les trois (Recommandé) », « Les accepter en dettes visibles (Recommandé) », « Preuve pour tirs et face-à-face (Recommandé) », puis « Valider le contrat (Recommandé) ».
+
+### DEC-254 — `L54a` : deux rouges de la porte 2, une cause principale commune, correctif `L195` (Fred, niveau 3 ; propriétaire)
+- **Date** : 23/12/2026 (après le rejeu)
+- **Ticket** : `v2-realisme/L54a` (phase 2)
+- **Question** : accepter en dette les lignes 2 (allers-retours de rôle) et 6 (coulissement), ou corriger avant la porte ?
+- **Contexte** : rouges confirmés sur 200 graines (+ 25,1 % ; − 5,7 %) ; hypothèse de Claude (va-et-vient ancien démasqué par le `L164b`) contredite par Fred sur les relevés (suivis repris après 0,1 s : 90 → 363 par match au `L164b`, durées longues inchangées) ; essai M1, seuils écrits avant : `meeting_point` seul remis à son ancienne loi, ligne 2 à 2,512 (seuil 2,68), ligne 6 à 0,2665 (environ 78 % de l'écart rendu ; reste − 1,3 % [− 2,4 ; − 0,3], non expliqué ; sur cette ligne, l'effet apparaît surtout au `L188`, − 3,7 %, contre − 1,8 % au `L164b`).
+- **Décision** : défaut né au `L164b`, dans `anticipation.meeting_point` ; ticket `L195` (phase 2, systémique) avant la porte ; la porte 2 s'arrête, rouge, et se rejoue sur le nouveau moteur. K1, D-50 et les dettes de niveau 3 se décident à ce moment-là ; aucun recalage de la table avant.
+- **Alternatives rejetées** : dette immédiate (étendre la n° 21 et D-09) ; retour du `L164b` (sa lecture des passes est juste) ; ancienne loi de `meeting_point` (vitesse de pointe immédiate) ; marge ou durée minimale de rôle (rustine).
+- **Risques** : effet du correctif non mesuré ; les références `L188` contiennent le défaut ; une série de porte de plus.
+- **Critère d'arrêt** : celui du `L195` (une seule série, un critère manqué : propriétaire).
+- **Niveau** : 3 (essai M1 : 1). **Statut** : validée par le propriétaire le 23/12/2026 : « Créer le ticket, arrêter là » ; le `L195` n'est pas lancé.
+
+### DEC-255 — `L54a` : paire Anticipation + Pace déclarée pour « se replacer » (Fred, niveau 3 ; propriétaire)
+- **Date** : 23/12/2026
+- **Ticket** : `v2-realisme/L54a` (phase 2)
+- **Question** : le contrôle complet « attribut 99 contre 11 » signale Anticipation + Pace sur la place d'un défenseur (graine 24, instant 14) : double comptage ou deux règles ?
+- **Contexte** : Pace agit par la hauteur de la ligne (défenseur le plus lent ; même effet avec le Pace d'un partenaire, 3,08 m), Anticipation par la couverture de la profondeur (`10c`, 3,00 m) ; les deux reculs s'additionnent contre la même menace, le ballon dans le dos ; le joueur reste 3 m derrière ses partenaires.
+- **Décision** : déclarer la paire dans la carte, pour « se replacer » seulement, avec une scène dédiée (DEC-037) ; aucun code moteur ; cumul relevé au `L54b`.
+- **Alternatives rejetées** : retirer l'un des deux effets ; laisser le contrôle rouge.
+- **Risques** : défenseur un peu trop bas, espace devant lui ; 3 m et 30 m sans repère réel.
+- **Critère d'arrêt** : la paire sur une autre action ou une autre grandeur échoue encore au contrôle.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 23/12/2026 : « Garder les deux (Recommandé) ».

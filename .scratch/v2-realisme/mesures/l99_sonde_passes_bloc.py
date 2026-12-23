@@ -137,6 +137,8 @@ class Probe:
 
         def choose_action(*args, **kwargs):
             action = real(*args, **kwargs)
+            if action is None or kwargs.get("header"):  # L54a : aucun geste possible (L57b), ou choix de la tête (la
+                return action  # chance à la décision n'est lue que pour le pied ; au lancement, elle l'est pour les deux)
             if action.kind != "pass" or action.lofted or action.cross or action.target is None:
                 return action
             bound = signature.bind(*args, **kwargs)
@@ -184,24 +186,26 @@ class Probe:
     # --- lancement (M, E) ------------------------------------------------------------------------------------
     def launch(self, real):
         def pass_launch(passer, target, opponents=(), backheel=False, one_touch=False, lofted=False, cross=False,
-                        arrival_mps=possession.IDEAL_ARRIVAL_MPS, through=False):
+                        arrival_mps=possession.IDEAL_ARRIVAL_MPS, through=False, **head):
+            # `head` (L54a) : remise de la tête (L55a, L55b), plafond du choc et difficulté du geste, passés tels quels
             self.close(False, False, "passe suivante")
             aerial = lofted or cross
             if self.restart:
                 return real(passer, target, opponents, backheel, one_touch, lofted, cross=cross,
-                            arrival_mps=arrival_mps, through=through)
-            cap = possession._speed_cap_mps(passer, lofted)
+                            arrival_mps=arrival_mps, through=through, **head)
+            cap = head["header_cap_mps"] if head else possession._speed_cap_mps(passer, lofted)
             d = passer.position.distance_to(target.position)
             t = possession.pass_travel_s(d, cap, arrival_mps)
             ideal = target.position + target.velocity * (t * possession.dosage_quality(passer, cross))
             sd, sl = possession.pass_error_sigmas(passer, target, opponents, backheel, one_touch, aerial, cross,
-                                                  through)
+                                                  through, **({"header": True, "header_spread": head["header_spread"]}
+                                                              if head else {}))
             chance = possession.pass_success_probability(passer, target, opponents, backheel, one_touch, aerial,
-                                                         cross, arrival_mps, through)
+                                                         cross, arrival_mps, through, **head)
             accuracy = possession.pass_accuracy_probability(passer, target, opponents, backheel, one_touch, aerial,
-                                                           cross, arrival_mps, through)
+                                                           cross, arrival_mps, through, **head)
             velocity, aim = real(passer, target, opponents, backheel, one_touch, lofted, cross=cross,
-                                 arrival_mps=arrival_mps, through=through)
+                                 arrival_mps=arrival_mps, through=through, **head)
             axis = ideal - passer.position
             length = max(1e-9, axis.length())
             ux, uy = axis.x / length, axis.y / length
@@ -249,6 +253,7 @@ class Probe:
             row = {"m": self.i, "d": d, "t": t, "w": possession.receiver_zone_m(d, cap, arrival_mps), "sd": sd,
                    "sl": sl, "lat": -off.x * uy + off.y * ux, "lon": off.x * ux + off.y * uy, "ideal_d": length,
                    "lofted": aerial, "cross": cross, "backheel": backheel, "one_touch": one_touch, "through": through,
+                   "header": bool(head),
                    "gk": passer.poste == "GK",
                    "note": possession.execution_note(passer, target, backheel, aerial, cross),
                    "pressure": possession.pressure(passer, opponents), "chance": chance, "acc": accuracy,

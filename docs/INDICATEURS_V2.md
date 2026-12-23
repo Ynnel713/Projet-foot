@@ -2439,3 +2439,15 @@ Deux changements : 1) une passe au sol (pas en profondeur) vers un receveur plus
 Version finale contre l'avant : option évidente jouée + 1,0 point [0,6 ; 1,4] ; passes réussies, pertes de balle, perdues dans les 5 s, buts : intervalles contenant 0. Le repérage porte l'essentiel du gain ; l'espace devant le receveur, une fois le trajet du ballon compté, ne coûte plus rien et rapporte peu.
 
 Banc de profils Vision 75 / 40, version finale (50 matchs, `L42b-3-profil-vision-75-40-50.json`), écart haut − bas par match : passes de plus de 30 m + 12,3 points [11,6 ; 13,0], changements de côté + 8,5 [8,0 ; 9,0], passes progressives + 10,0 [9,3 ; 10,7], entre les lignes − 9,3 [− 10,8 ; − 7,8], options évidentes ignorées par décision + 0,07 [0,01 ; 0,13] (Vision 75 en voit davantage, et en ignore un peu plus). Cibles du `L42a` non atteintes (30 % d'options jouées, 4 % de passes longues à Vision 46 à 64, écart de 0,15) : reportées au `L43` (décision du propriétaire du 08/12/2026).
+
+## Alignement de la dernière ligne (`L54a`, 23/12/2026)
+
+Sonde `scripts/sonde_alignement_ligne.py`, lecture seule, 100 matchs (graines 0 à 99, PC). Écart en profondeur entre la médiane des défenseurs de métier et le plus reculé d'entre eux, ballon en jeu tenu par un adversaire, relevé toutes les 0,5 s ; ligne 18 de la porte 2 (rouge si hausse hors de + 5 %).
+
+| Indicateur | Porte 1 (`236986c`) | Porte 2 (`256fb3e7`) |
+|---|---|---|
+| Alignement, ballon tenu par l'adversaire à plus de 25 m du but | 2,91 m | 2,83 m |
+| Alignement, ballon à 25 m ou moins du but | 4,51 m | 4,10 m |
+| Passes adverses avec un attaquant gardé en jeu par le plus reculé seul | 25,7 % | 26,4 % |
+
+Aucun repère réel n'est inscrit pour ces trois valeurs : elles servent à la comparaison entre portes.
