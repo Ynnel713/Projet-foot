@@ -2517,3 +2517,21 @@ Sonde `scripts/sonde_derniere_ligne.py`, lecture seule, 100 matchs (graines 0 à
 **Lectures ajoutées après la série, sans décider** : recul 3 s après une avance du ballon, à strates égales : 3,2 m pour 15,9 m de ballon contre 8,7 m pour 18,4 au réel ; en moyennes brutes du moteur, place 4,2 m, joueurs 3,5 m, ballon 14,5 m ; écarts par paire de postes (`L54b2a-ecartements.log`, joueurs du moteur sur 18 matchs de 45 min, sans intervalle ; ballon dans l'axe 48 % des instants contre 16 % au réel) : deux centraux 11,0 m contre 8,6, central-latéral 8,6 contre 9,3, largeur 27,5 contre 27,2, et 28,1 contre 23,0 ballon dans l'axe. Mouvement de la place inconnu (2,2 % des relevés) : - 0,01 m, sans effet sur la troisième ligne.
 
 **Limites** : le retard réel n'est pas partageable, il est retiré de la seule place dans la forme : les autres parts dépassent 100 % ensemble ; places à ne pas comparer à des joueurs (places de deux centraux : 14,9 m ; joueurs : 9,2 m, ballon dans l'axe).
+
+## Coulissement, largeur selon la place du ballon, demi-tours (`L54b2b`, 24/12/2026)
+
+Sondes `scripts/sonde_coulissement.py` et `scripts/suivi_lateral.py` ; relevé `L54b2b-lecture.log` (100 matchs, graines 0 à 99, PC, moteur `9a55a608` ; 20 matchs SkillCorner, 2 Metrica).
+
+| Grandeur | Moteur | Réel (SkillCorner) | Écart |
+|---|---|---|---|
+| Part du déplacement latéral du ballon suivie en 5 s, côté faible, joueurs à l'image | 0,28 | 0,32 | - 14,6 % [- 17,6 ; - 11,8] |
+| idem, positions estimées comprises | 0,28 | 0,30 | - 8,0 % [- 10,7 ; - 5,3] |
+| Côté fort, joueurs à l'image | 0,17 | 0,26 | - 34,4 % [- 36,8 ; - 32,0] |
+| Largeur de l'équipe qui défend, ballon à 25-40 m, défense placée, axe | 34,4 m | 30,3 m | + 4,1 m [3,1 ; 4,9] |
+| idem, demi-couloir | 32,2 m | 32,8 m | - 0,6 m [- 1,6 ; 0,4] |
+| idem, couloir extérieur | 31,5 m | 35,7 m | - 4,2 m [- 4,8 ; - 3,6] |
+| Demi-tours par joueur et par 90 min de ballon en jeu | 754 | 220 (Metrica 110, moteur 729) | + 242 % [229 ; 256] |
+
+- **Côté faible** : le joueur part du côté opposé à celui où le ballon finit ; fenêtres hors arrêts, ballon déplacé de 8 m ou plus, poids du réel. Ce n'est pas la ligne 6 de la porte 2 (côté d'arrivée, arrêts compris : 0,2539 et 0,2252), relevée à part pour le contrôle.
+- **Demi-tour** : 1 m ou plus en ligne droite dans la seconde avant et dans la seconde après, plus de 90°, positions lissées sur 0,5 s ; un seul cas par seconde. Le lissage des fournisseurs avant publication, inconnu, peut effacer de vrais demi-tours.
+- **Déplacement du bloc de l'axe au couloir** : la vraie équipe s'étire (+ 5,4 m), la nôtre se tasse (- 2,9 m).

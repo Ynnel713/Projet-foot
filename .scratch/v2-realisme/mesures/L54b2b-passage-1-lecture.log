@@ -1,0 +1,227 @@
+100 matchs, porte 1 100, réel 20 SkillCorner et 2 Metrica
+contrôle des places : 2871816 cibles recalculées, plus grand écart 0.0 m
+
+1. Coulissement : part du déplacement du ballon suivie (5 s, 8 m ou plus)
+  contrôle, ligne 6 de la porte 2 : 0.2539, côté faible 0.2252 ; porte 1 : 0.2712 et 0.2352
+  côté faible, SkillCorner, à l'image : moteur 0.28 [0.27 ; 0.28], réel 0.32 [0.31 ; 0.34], écart -14.6% [-17.6% ; -11.8%] : ordre de grandeur (cas 1670164 et 133888, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 52%)
+  côté faible, SkillCorner, positions estimées comprises : moteur 0.28 [0.27 ; 0.28], réel 0.30 [0.29 ; 0.31], écart -8.0% [-10.7% ; -5.3%] : ordre de grandeur (cas 1670164 et 235538, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 52%)
+  côté faible, Metrica (contrôle) : moteur 0.28 [0.27 ; 0.28], réel 0.26 [0.23 ; 0.28], écart 7.8% [-2.4% ; 19.9%] : ordre de grandeur (cas 1670164 et 11397, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 52%)
+  côté faible -> ordre de grandeur
+  côté fort, SkillCorner, à l'image : moteur 0.17 [0.17 ; 0.18], réel 0.26 [0.26 ; 0.27], écart -34.4% [-36.8% ; -32.0%] : ÉCART SIGNALÉ, moins que le réel (cas 1786516 et 135568, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 49%)
+  côté fort, SkillCorner, positions estimées comprises : moteur 0.17 [0.17 ; 0.18], réel 0.25 [0.24 ; 0.26], écart -31.1% [-33.3% ; -28.8%] : ÉCART SIGNALÉ, moins que le réel (cas 1786516 et 231832, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 49%)
+  côté fort, Metrica (contrôle) : moteur 0.17 [0.17 ; 0.17], réel 0.23 [0.20 ; 0.27], écart -26.7% [-36.8% ; -12.8%] : non tranché (cas 1786516 et 10523, cases couvertes 100% ; trajet du ballon fait à mi-temps : 47% et 49%)
+  côté fort -> ÉCART SIGNALÉ, moins que le réel
+  deux côtés, SkillCorner, à l'image : moteur 0.23 [0.23 ; 0.23], réel 0.30 [0.29 ; 0.31], écart -22.2% [-24.9% ; -19.7%] : non tranché (cas 3456680 et 269456, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 51%)
+  deux côtés, SkillCorner, positions estimées comprises : moteur 0.23 [0.23 ; 0.23], réel 0.28 [0.27 ; 0.29], écart -17.0% [-19.4% ; -14.6%] : ordre de grandeur (cas 3456680 et 467370, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 51%)
+  deux côtés, Metrica (contrôle) : moteur 0.23 [0.23 ; 0.23], réel 0.25 [0.22 ; 0.27], écart -6.1% [-16.7% ; 7.0%] : ordre de grandeur (cas 3456680 et 21920, cases couvertes 100% ; trajet du ballon fait à mi-temps : 48% et 51%)
+  deux côtés -> non tranché : les lectures réelles se contredisent
+    SkillCorner, ballon 8-12 m, côté faible : 0.355 contre 0.322 (place 0.433) ; 582957 et 18319 cas
+    SkillCorner, ballon 8-12 m, côté fort : 0.214 contre 0.275 (place 0.359) ; 769873 et 37265 cas
+    SkillCorner, ballon 12-20 m, côté faible : 0.313 contre 0.347 (place 0.413) ; 742384 et 35173 cas
+    SkillCorner, ballon 12-20 m, côté fort : 0.187 contre 0.275 (place 0.368) ; 789586 et 52224 cas
+    SkillCorner, ballon 20 m et plus, côté faible : 0.262 contre 0.318 (place 0.385) ; 344823 et 80396 cas
+    SkillCorner, ballon 20 m et plus, côté fort : 0.153 contre 0.256 (place 0.397) ; 227057 et 46079 cas
+    Metrica, ballon 8-12 m, côté faible : 0.355 contre 0.258 (place 0.433) ; 582957 et 1560 cas
+    Metrica, ballon 8-12 m, côté fort : 0.214 contre 0.249 (place 0.359) ; 769873 et 2317 cas
+    Metrica, ballon 12-20 m, côté faible : 0.313 contre 0.263 (place 0.413) ; 742384 et 2918 cas
+    Metrica, ballon 12-20 m, côté fort : 0.187 contre 0.243 (place 0.368) ; 789586 et 3867 cas
+    Metrica, ballon 20 m et plus, côté faible : 0.262 contre 0.254 (place 0.385) ; 344823 et 6919 cas
+    Metrica, ballon 20 m et plus, côté fort : 0.153 contre 0.223 (place 0.397) ; 227057 et 4339 cas
+   Contre la porte 1 (matchs appariés) : suivi = place + rattrapage du retard
+  côté faible : 0.3239 -> 0.3054 ; brut -0.0185 [-0.0210 ; -0.0160] ; à cases égales -0.0180 [-0.0197 ; -0.0162] = place -0.0002 [-0.0008 ; +0.0005] + rattrapage -0.0178 [-0.0198 ; -0.0158] : retard vers la place
+    se replace (cas 477581 et 518483) : brut -0.0028 [-0.0055 ; +0.0000] ; à cases égales : place -0.0006 [-0.0017 ; +0.0005], rattrapage +0.0002 [-0.0015 ; +0.0020]
+    rôle changé (cas 1042597 et 1083651) : brut -0.0233 [-0.0263 ; -0.0204] ; à cases égales : place -0.0005 [-0.0012 ; +0.0001], rattrapage -0.0236 [-0.0261 ; -0.0211]
+    autre rôle (cas 73249 et 68030) : brut -0.0336 [-0.0431 ; -0.0239] ; à cases égales : place -0.0017 [-0.0038 ; +0.0004], rattrapage -0.0299 [-0.0388 ; -0.0207]
+  côté fort : 0.2034 -> 0.1877 ; brut -0.0158 [-0.0183 ; -0.0130] ; à cases égales -0.0150 [-0.0172 ; -0.0126] = place +0.0003 [-0.0002 ; +0.0007] + rattrapage -0.0153 [-0.0176 ; -0.0129]
+    se replace (cas 347164 et 363412) : brut -0.0068 [-0.0099 ; -0.0038] ; à cases égales : place -0.0008 [-0.0017 ; +0.0002], rattrapage -0.0017 [-0.0036 ; +0.0003]
+    rôle changé (cas 1256659 et 1337040) : brut -0.0160 [-0.0190 ; -0.0129] ; à cases égales : place +0.0006 [+0.0002 ; +0.0011], rattrapage -0.0160 [-0.0186 ; -0.0134]
+    autre rôle (cas 87130 et 86064) : brut -0.0348 [-0.0430 ; -0.0261] ; à cases égales : place -0.0007 [-0.0023 ; +0.0010], rattrapage -0.0365 [-0.0448 ; -0.0281]
+  deux côtés : 0.2648 -> 0.2475 ; brut -0.0174 [-0.0193 ; -0.0155] ; à cases égales -0.0165 [-0.0180 ; -0.0151] = place +0.0000 [-0.0002 ; +0.0003] + rattrapage -0.0166 [-0.0180 ; -0.0151]
+    se replace (cas 824745 et 881895) : brut -0.0039 [-0.0061 ; -0.0017] ; à cases égales : place -0.0007 [-0.0013 ; -0.0000], rattrapage -0.0006 [-0.0019 ; +0.0009]
+    rôle changé (cas 2299256 et 2420691) : brut -0.0202 [-0.0223 ; -0.0181] ; à cases égales : place +0.0001 [-0.0003 ; +0.0004], rattrapage -0.0196 [-0.0214 ; -0.0179]
+    autre rôle (cas 160379 et 154094) : brut -0.0367 [-0.0436 ; -0.0295] ; à cases égales : place -0.0011 [-0.0023 ; +0.0001], rattrapage -0.0333 [-0.0402 ; -0.0261]
+
+2. Largeur (m) selon la place du ballon : axe (10 m ou moins), demi-couloir, couloir extérieur
+  largeur de l'équipe (toutes), ballon à 25-40 m, défense placée
+    axe : 34.41 m [34.28 ; 34.54] contre 30.30 m [29.48 ; 31.30] ; écart 4.11 m [3.10 ; 4.93] ; 46493 et 787 instants
+    demi-couloir : 32.19 m [32.04 ; 32.35] contre 32.76 m [31.77 ; 33.73] ; écart -0.58 m [-1.57 ; 0.41] ; 41106 et 1335 instants
+    couloir : 31.49 m [31.33 ; 31.65] contre 35.65 m [35.10 ; 36.24] ; écart -4.16 m [-4.76 ; -3.59] ; 15600 et 3396 instants
+    couloir moins axe : -2.92 m [-3.07 ; -2.76] contre 5.35 m [4.53 ; 6.07] : DÉFAUT RETENU
+      tassement en trop 8.27 m [7.43 ; 9.01] : place dans la forme, moins le réel +11.50 ; rôle « se replacer » -1.97 ; rôle « marquer » -1.37 ; rôle « presser » +0.24 ; rôle « zone de surface » -0.05 ; rôle « compenser » +0.03 ; erreur de Positioning -0.02 ; ligne de passe fermée -0.02 ; rôle « lire une passe » -0.02 ; évitement, battu ou au sol -0.02 ; rôle « couvrir » -0.02 ; rôle « autre » -0.01 ; rôle « se replier » -0.00 ; tête tournée +0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 139.1% [134.9% ; 144.5%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 11.26 m [10.37 ; 12.05]
+  largeur de l'équipe (toutes), ballon à 25-40 m, toutes situations
+    axe : 35.54 m [35.41 ; 35.67] contre 30.92 m [30.33 ; 31.69] ; écart 4.62 m [3.85 ; 5.24] ; 59898 et 941 instants
+    demi-couloir : 33.15 m [32.99 ; 33.34] contre 33.07 m [32.13 ; 34.09] ; écart 0.08 m [-0.95 ; 1.02] ; 49580 et 1600 instants
+    couloir : 32.42 m [32.24 ; 32.62] contre 35.69 m [35.12 ; 36.30] ; écart -3.26 m [-3.89 ; -2.66] ; 18144 et 3799 instants
+    couloir moins axe : -3.12 m [-3.30 ; -2.90] contre 4.77 m [4.15 ; 5.27] : DÉFAUT RETENU
+      tassement en trop 7.88 m [7.26 ; 8.44] : place dans la forme, moins le réel +10.99 ; rôle « se replacer » -1.68 ; rôle « marquer » -1.21 ; rôle « presser » +0.26 ; situation mal perçue -0.21 ; rôle « se replier » -0.17 ; rôle « zone de surface » -0.07 ; rôle « compenser » +0.05 ; rôle « couvrir » -0.02 ; ligne de passe fermée -0.02 ; évitement, battu ou au sol -0.02 ; rôle « lire une passe » -0.01 ; tête tournée +0.00 ; rôle « autre » -0.00 ; erreur de Positioning +0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 139.4% [135.5% ; 144.4%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 10.73 m [10.11 ; 11.30]
+  largeur de l'équipe (toutes), ballon à 40-70 m, défense placée
+    axe : 34.91 m [34.77 ; 35.04] contre 36.31 m [35.54 ; 37.05] ; écart -1.40 m [-2.17 ; -0.63] ; 93468 et 5151 instants
+    demi-couloir : 33.06 m [32.97 ; 33.17] contre 37.00 m [36.18 ; 37.80] ; écart -3.93 m [-4.74 ; -3.10] ; 77095 et 6176 instants
+    couloir : 32.62 m [32.48 ; 32.76] contre 38.25 m [37.57 ; 38.95] ; écart -5.64 m [-6.36 ; -4.94] ; 31813 et 7311 instants
+    couloir moins axe : -2.29 m [-2.45 ; -2.13] contre 1.95 m [1.56 ; 2.35] : DÉFAUT RETENU
+      tassement en trop 4.23 m [3.82 ; 4.67] : place dans la forme, moins le réel +7.74 ; rôle « se replacer » -2.32 ; rôle « marquer » -0.95 ; erreur de Positioning -0.23 ; rôle « couvrir » +0.07 ; rôle « compenser » -0.05 ; rôle « presser » +0.03 ; rôle « autre » -0.02 ; ligne de passe fermée -0.02 ; rôle « lire une passe » -0.01 ; évitement, battu ou au sol -0.01 ; rôle « se replier » -0.00 ; tête tournée +0.00 ; situation mal perçue -0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 182.8% [174.1% ; 193.3%] de l'excès (un tiers exigé) ; avance sur « rôle « couvrir » » 7.67 m [7.25 ; 8.09]
+  largeur de l'équipe (toutes), ballon à 40-70 m, toutes situations
+    axe : 37.26 m [37.14 ; 37.37] contre 36.28 m [35.51 ; 37.04] ; écart 0.98 m [0.22 ; 1.76] ; 160803 et 5493 instants
+    demi-couloir : 35.49 m [35.38 ; 35.60] contre 37.04 m [36.23 ; 37.86] ; écart -1.56 m [-2.39 ; -0.74] ; 124095 et 6597 instants
+    couloir : 34.84 m [34.68 ; 35.01] contre 38.23 m [37.58 ; 38.91] ; écart -3.39 m [-4.10 ; -2.75] ; 46839 et 8055 instants
+    couloir moins axe : -2.42 m [-2.58 ; -2.25] contre 1.95 m [1.55 ; 2.36] : DÉFAUT RETENU
+      tassement en trop 4.37 m [3.92 ; 4.82] : place dans la forme, moins le réel +7.88 ; rôle « se replacer » -2.01 ; rôle « marquer » -0.74 ; situation mal perçue -0.48 ; rôle « se replier » -0.34 ; erreur de Positioning -0.17 ; rôle « presser » +0.13 ; rôle « autre » +0.10 ; rôle « couvrir » +0.06 ; rôle « compenser » -0.04 ; ligne de passe fermée -0.01 ; évitement, battu ou au sol -0.01 ; tête tournée +0.00 ; rôle « lire une passe » -0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 180.3% [171.5% ; 191.4%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 7.75 m [7.33 ; 8.18]
+  largeur de l'équipe (détectés), ballon à 25-40 m, défense placée
+    axe : 34.41 m [34.28 ; 34.54] contre 31.05 m [29.91 ; 32.40] ; écart 3.36 m [2.01 ; 4.50] ; 46493 et 269 instants
+    demi-couloir : 32.19 m [32.04 ; 32.35] contre 31.91 m [30.66 ; 33.07] ; écart 0.27 m [-0.88 ; 1.54] ; 41106 et 468 instants
+    couloir : 31.49 m [31.33 ; 31.65] contre 35.12 m [34.42 ; 35.93] ; écart -3.63 m [-4.45 ; -2.92] ; 15600 et 1030 instants
+    couloir moins axe : -2.92 m [-3.07 ; -2.76] contre 4.08 m [3.09 ; 5.04] : DÉFAUT RETENU
+      tassement en trop 7.00 m [6.00 ; 8.00] : place dans la forme, moins le réel +10.23 ; rôle « se replacer » -1.97 ; rôle « marquer » -1.37 ; rôle « presser » +0.24 ; rôle « zone de surface » -0.05 ; rôle « compenser » +0.03 ; erreur de Positioning -0.02 ; ligne de passe fermée -0.02 ; rôle « lire une passe » -0.02 ; évitement, battu ou au sol -0.02 ; rôle « couvrir » -0.02 ; rôle « autre » -0.01 ; rôle « se replier » -0.00 ; tête tournée +0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 146.2% [139.5% ; 154.4%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 9.99 m [8.94 ; 10.99]
+  largeur de l'équipe (détectés), ballon à 25-40 m, toutes situations
+    axe : 35.54 m [35.41 ; 35.67] contre 31.22 m [30.08 ; 32.53] ; écart 4.32 m [3.01 ; 5.47] ; 59898 et 288 instants
+    demi-couloir : 33.15 m [32.99 ; 33.34] contre 31.82 m [30.60 ; 33.00] ; écart 1.33 m [0.16 ; 2.56] ; 49580 et 498 instants
+    couloir : 32.42 m [32.24 ; 32.62] contre 35.07 m [34.34 ; 35.93] ; écart -2.65 m [-3.52 ; -1.89] ; 18144 et 1070 instants
+    couloir moins axe : -3.12 m [-3.30 ; -2.90] contre 3.85 m [2.96 ; 4.79] : DÉFAUT RETENU
+      tassement en trop 6.96 m [6.06 ; 7.91] : place dans la forme, moins le réel +10.07 ; rôle « se replacer » -1.68 ; rôle « marquer » -1.21 ; rôle « presser » +0.26 ; situation mal perçue -0.21 ; rôle « se replier » -0.17 ; rôle « zone de surface » -0.07 ; rôle « compenser » +0.05 ; rôle « couvrir » -0.02 ; ligne de passe fermée -0.02 ; évitement, battu ou au sol -0.02 ; rôle « lire une passe » -0.01 ; tête tournée +0.00 ; rôle « autre » -0.00 ; erreur de Positioning +0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 144.6% [138.2% ; 152.7%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 9.81 m [8.87 ; 10.78]
+  largeur de l'équipe (détectés), ballon à 40-70 m, défense placée
+    axe : 34.91 m [34.77 ; 35.04] contre 36.34 m [35.26 ; 37.31] ; écart -1.44 m [-2.41 ; -0.35] ; 93468 et 1199 instants
+    demi-couloir : 33.06 m [32.97 ; 33.17] contre 37.11 m [35.69 ; 38.24] ; écart -4.04 m [-5.19 ; -2.64] ; 77095 et 1329 instants
+    couloir : 32.62 m [32.48 ; 32.76] contre 38.23 m [37.49 ; 38.95] ; écart -5.61 m [-6.36 ; -4.86] ; 31813 et 1689 instants
+    couloir moins axe : -2.29 m [-2.45 ; -2.13] contre 1.89 m [1.18 ; 2.53] : DÉFAUT RETENU
+      tassement en trop 4.18 m [3.47 ; 4.85] : place dans la forme, moins le réel +7.68 ; rôle « se replacer » -2.32 ; rôle « marquer » -0.95 ; erreur de Positioning -0.23 ; rôle « couvrir » +0.07 ; rôle « compenser » -0.05 ; rôle « presser » +0.03 ; rôle « autre » -0.02 ; ligne de passe fermée -0.02 ; rôle « lire une passe » -0.01 ; évitement, battu ou au sol -0.01 ; rôle « se replier » -0.00 ; tête tournée +0.00 ; situation mal perçue -0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 183.9% [171.2% ; 202.1%] de l'excès (un tiers exigé) ; avance sur « rôle « couvrir » » 7.61 m [6.91 ; 8.27]
+  largeur de l'équipe (détectés), ballon à 40-70 m, toutes situations
+    axe : 37.26 m [37.14 ; 37.37] contre 36.32 m [35.26 ; 37.26] ; écart 0.93 m [-0.03 ; 2.01] ; 160803 et 1244 instants
+    demi-couloir : 35.49 m [35.38 ; 35.60] contre 37.12 m [35.74 ; 38.26] ; écart -1.63 m [-2.80 ; -0.22] ; 124095 et 1385 instants
+    couloir : 34.84 m [34.68 ; 35.01] contre 38.13 m [37.31 ; 38.86] ; écart -3.28 m [-4.07 ; -2.45] ; 46839 et 1768 instants
+    couloir moins axe : -2.42 m [-2.58 ; -2.25] contre 1.80 m [1.07 ; 2.45] : DÉFAUT RETENU
+      tassement en trop 4.22 m [3.47 ; 4.90] : place dans la forme, moins le réel +7.73 ; rôle « se replacer » -2.01 ; rôle « marquer » -0.74 ; situation mal perçue -0.48 ; rôle « se replier » -0.34 ; erreur de Positioning -0.17 ; rôle « presser » +0.13 ; rôle « autre » +0.10 ; rôle « couvrir » +0.06 ; rôle « compenser » -0.04 ; ligne de passe fermée -0.01 ; évitement, battu ou au sol -0.01 ; tête tournée +0.00 ; rôle « lire une passe » -0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 183.2% [170.6% ; 202.4%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 7.60 m [6.87 ; 8.28]
+  largeur des défenseurs (quatre, cinq ou plus), ballon à 25-40 m, défense placée
+    axe : 27.66 m [27.34 ; 28.01] contre 23.80 m [22.19 ; 25.61] ; écart 3.86 m [1.99 ; 5.52] ; 44021 et 567 instants
+    demi-couloir : 26.35 m [26.08 ; 26.64] contre 26.23 m [24.86 ; 27.71] ; écart 0.12 m [-1.36 ; 1.52] ; 37910 et 849 instants
+    couloir : 26.92 m [26.69 ; 27.18] contre 29.97 m [28.94 ; 31.06] ; écart -3.05 m [-4.16 ; -1.98] ; 14432 et 2393 instants
+    couloir moins axe : -0.74 m [-1.04 ; -0.44] contre 6.17 m [4.54 ; 7.48] : DÉFAUT RETENU
+      tassement en trop 6.91 m [5.27 ; 8.28] : place dans la forme, moins le réel +9.58 ; rôle « marquer » -1.69 ; rôle « se replacer » -1.56 ; rôle « presser » +0.76 ; rôle « couvrir » -0.12 ; rôle « compenser » -0.09 ; erreur de Positioning +0.08 ; ligne de passe fermée -0.05 ; rôle « zone de surface » +0.05 ; rôle « lire une passe » -0.02 ; évitement, battu ou au sol -0.01 ; rôle « autre » -0.01 ; rôle « se replier » -0.00 ; tête tournée -0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 138.7% [131.1% ; 151.7%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 8.83 m [7.18 ; 10.18]
+  largeur des défenseurs (quatre, cinq ou plus), ballon à 25-40 m, toutes situations
+    axe : 28.99 m [28.64 ; 29.34] contre 24.02 m [22.51 ; 25.75] ; écart 4.97 m [3.22 ; 6.49] ; 56482 et 663 instants
+    demi-couloir : 27.34 m [27.08 ; 27.64] contre 26.26 m [24.85 ; 27.83] ; écart 1.09 m [-0.49 ; 2.53] ; 45667 et 1004 instants
+    couloir : 27.86 m [27.60 ; 28.12] contre 30.01 m [29.00 ; 31.10] ; écart -2.15 m [-3.25 ; -1.12] ; 16681 et 2650 instants
+    couloir moins axe : -1.13 m [-1.44 ; -0.83] contre 5.99 m [4.36 ; 7.32] : DÉFAUT RETENU
+      tassement en trop 7.12 m [5.45 ; 8.50] : place dans la forme, moins le réel +9.68 ; rôle « marquer » -1.52 ; rôle « se replacer » -1.40 ; rôle « presser » +0.80 ; situation mal perçue -0.18 ; rôle « couvrir » -0.14 ; rôle « se replier » -0.09 ; erreur de Positioning +0.08 ; rôle « compenser » -0.05 ; ligne de passe fermée -0.04 ; rôle « lire une passe » -0.02 ; évitement, battu ou au sol -0.01 ; rôle « zone de surface » +0.00 ; rôle « autre » -0.00 ; tête tournée -0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 135.9% [128.6% ; 147.7%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 8.87 m [7.19 ; 10.21]
+  largeur des défenseurs (quatre, cinq ou plus), ballon à 40-70 m, défense placée
+    axe : 31.20 m [30.95 ; 31.46] contre 32.35 m [30.67 ; 33.64] ; écart -1.15 m [-2.46 ; 0.54] ; 89966 et 1410 instants
+    demi-couloir : 29.90 m [29.70 ; 30.11] contre 32.79 m [30.86 ; 34.17] ; écart -2.89 m [-4.28 ; -0.97] ; 72580 et 1673 instants
+    couloir : 29.82 m [29.64 ; 30.02] contre 34.01 m [32.79 ; 34.98] ; écart -4.19 m [-5.19 ; -2.96] ; 29109 et 2414 instants
+    couloir moins axe : -1.38 m [-1.57 ; -1.17] contre 1.66 m [0.72 ; 2.70] : DÉFAUT RETENU
+      tassement en trop 3.03 m [2.07 ; 4.09] : place dans la forme, moins le réel +5.32 ; rôle « se replacer » -1.88 ; rôle « marquer » -0.66 ; rôle « couvrir » +0.28 ; rôle « presser » +0.18 ; erreur de Positioning -0.12 ; rôle « compenser » -0.08 ; ligne de passe fermée -0.01 ; évitement, battu ou au sol -0.00 ; rôle « lire une passe » +0.00 ; tête tournée +0.00 ; rôle « se replier » -0.00 ; rôle « autre » -0.00 ; rôle « zone de surface » -0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 175.5% [155.5% ; 212.1%] de l'excès (un tiers exigé) ; avance sur « rôle « couvrir » » 5.05 m [4.11 ; 6.10]
+  largeur des défenseurs (quatre, cinq ou plus), ballon à 40-70 m, toutes situations
+    axe : 33.48 m [33.20 ; 33.76] contre 32.23 m [30.57 ; 33.48] ; écart 1.25 m [-0.01 ; 2.93] ; 153488 et 1545 instants
+    demi-couloir : 32.11 m [31.87 ; 32.34] contre 32.69 m [30.89 ; 34.04] ; écart -0.58 m [-1.95 ; 1.28] ; 116297 et 1815 instants
+    couloir : 31.87 m [31.68 ; 32.06] contre 33.86 m [32.58 ; 34.87] ; écart -1.99 m [-3.03 ; -0.77] ; 42838 et 2657 instants
+    couloir moins axe : -1.61 m [-1.80 ; -1.40] contre 1.63 m [0.75 ; 2.64] : DÉFAUT RETENU
+      tassement en trop 3.24 m [2.33 ; 4.28] : place dans la forme, moins le réel +5.69 ; rôle « se replacer » -1.87 ; rôle « marquer » -0.52 ; situation mal perçue -0.39 ; rôle « presser » +0.23 ; rôle « couvrir » +0.22 ; erreur de Positioning -0.09 ; rôle « autre » +0.08 ; rôle « compenser » -0.07 ; rôle « se replier » -0.05 ; rôle « lire une passe » +0.01 ; ligne de passe fermée -0.01 ; évitement, battu ou au sol -0.00 ; tête tournée +0.00 ; rôle « zone de surface » -0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 175.6% [156.8% ; 207.3%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 5.46 m [4.54 ; 6.47]
+  largeur des défenseurs (quatre), ballon à 25-40 m, défense placée
+    axe : 26.44 m [26.16 ; 26.70] contre 22.63 m [21.21 ; 24.45] ; écart 3.81 m [1.99 ; 5.25] ; 34538 et 453 instants
+    demi-couloir : 25.28 m [25.11 ; 25.44] contre 25.05 m [24.14 ; 26.06] ; écart 0.23 m [-0.79 ; 1.15] ; 28884 et 682 instants
+    couloir : 25.96 m [25.75 ; 26.17] contre 29.06 m [28.26 ; 29.89] ; écart -3.10 m [-3.96 ; -2.30] ; 10276 et 1896 instants
+    couloir moins axe : -0.49 m [-0.79 ; -0.17] contre 6.42 m [4.81 ; 7.72] : DÉFAUT RETENU
+      tassement en trop 6.91 m [5.27 ; 8.22] : place dans la forme, moins le réel +9.87 ; rôle « marquer » -1.83 ; rôle « se replacer » -1.55 ; rôle « presser » +0.67 ; rôle « couvrir » -0.21 ; erreur de Positioning +0.11 ; rôle « compenser » -0.08 ; ligne de passe fermée -0.05 ; rôle « lire une passe » -0.04 ; rôle « zone de surface » +0.03 ; évitement, battu ou au sol -0.01 ; rôle « autre » -0.01 ; rôle « se replier » -0.00 ; tête tournée -0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 142.8% [134.9% ; 158.0%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 9.20 m [7.53 ; 10.48]
+  largeur des défenseurs (quatre), ballon à 25-40 m, toutes situations
+    axe : 27.71 m [27.40 ; 28.01] contre 22.97 m [21.62 ; 24.73] ; écart 4.74 m [2.95 ; 6.10] ; 43941 et 540 instants
+    demi-couloir : 26.30 m [26.08 ; 26.50] contre 25.10 m [24.16 ; 26.13] ; écart 1.20 m [0.12 ; 2.15] ; 34820 et 820 instants
+    couloir : 26.95 m [26.67 ; 27.22] contre 29.10 m [28.30 ; 29.95] ; écart -2.15 m [-3.01 ; -1.34] ; 11933 et 2101 instants
+    couloir moins axe : -0.76 m [-1.10 ; -0.44] contre 6.13 m [4.50 ; 7.39] : DÉFAUT RETENU
+      tassement en trop 6.89 m [5.18 ; 8.23] : place dans la forme, moins le réel +9.78 ; rôle « marquer » -1.65 ; rôle « se replacer » -1.42 ; rôle « presser » +0.73 ; rôle « couvrir » -0.24 ; situation mal perçue -0.21 ; erreur de Positioning +0.12 ; rôle « se replier » -0.08 ; ligne de passe fermée -0.04 ; rôle « compenser » -0.03 ; rôle « lire une passe » -0.03 ; évitement, battu ou au sol -0.02 ; rôle « zone de surface » -0.01 ; rôle « autre » -0.00 ; tête tournée +0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 141.8% [133.4% ; 157.1%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 9.04 m [7.36 ; 10.34]
+  largeur des défenseurs (quatre), ballon à 40-70 m, défense placée
+    axe : 30.49 m [30.20 ; 30.76] contre 30.77 m [29.32 ; 31.93] ; écart -0.28 m [-1.49 ; 1.22] ; 70532 et 1064 instants
+    demi-couloir : 29.11 m [28.90 ; 29.31] contre 30.74 m [29.76 ; 31.65] ; écart -1.63 m [-2.57 ; -0.62] ; 56252 et 1172 instants
+    couloir : 29.05 m [28.85 ; 29.26] contre 32.56 m [31.68 ; 33.30] ; écart -3.51 m [-4.29 ; -2.61] ; 21455 et 1847 instants
+    couloir moins axe : -1.43 m [-1.67 ; -1.19] contre 1.79 m [0.84 ; 2.79] : DÉFAUT RETENU
+      tassement en trop 3.23 m [2.24 ; 4.27] : place dans la forme, moins le réel +5.53 ; rôle « se replacer » -1.85 ; rôle « marquer » -0.70 ; rôle « couvrir » +0.33 ; rôle « presser » +0.15 ; erreur de Positioning -0.11 ; rôle « compenser » -0.10 ; ligne de passe fermée -0.01 ; évitement, battu ou au sol -0.01 ; rôle « lire une passe » -0.00 ; rôle « autre » -0.00 ; tête tournée +0.00 ; rôle « se replier » -0.00 ; rôle « zone de surface » -0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 171.3% [152.6% ; 204.5%] de l'excès (un tiers exigé) ; avance sur « rôle « couvrir » » 5.19 m [4.24 ; 6.24]
+  largeur des défenseurs (quatre), ballon à 40-70 m, toutes situations
+    axe : 32.62 m [32.30 ; 32.94] contre 30.74 m [29.31 ; 31.87] ; écart 1.88 m [0.69 ; 3.36] ; 117936 et 1183 instants
+    demi-couloir : 31.28 m [31.01 ; 31.54] contre 30.66 m [29.66 ; 31.59] ; écart 0.62 m [-0.35 ; 1.63] ; 89351 et 1293 instants
+    couloir : 31.19 m [30.94 ; 31.44] contre 32.52 m [31.59 ; 33.35] ; écart -1.32 m [-2.17 ; -0.38] ; 31945 et 2062 instants
+    couloir moins axe : -1.43 m [-1.66 ; -1.18] contre 1.77 m [0.87 ; 2.76] : DÉFAUT RETENU
+      tassement en trop 3.20 m [2.26 ; 4.23] : place dans la forme, moins le réel +5.75 ; rôle « se replacer » -1.90 ; rôle « marquer » -0.57 ; situation mal perçue -0.40 ; rôle « couvrir » +0.25 ; rôle « presser » +0.20 ; erreur de Positioning -0.08 ; rôle « compenser » -0.08 ; rôle « autre » +0.07 ; rôle « se replier » -0.02 ; ligne de passe fermée -0.00 ; évitement, battu ou au sol -0.00 ; tête tournée +0.00 ; rôle « lire une passe » +0.00 ; rôle « zone de surface » -0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 179.6% [159.1% ; 214.0%] de l'excès (un tiers exigé) ; avance sur « rôle « couvrir » » 5.50 m [4.56 ; 6.49]
+  largeur des défenseurs (cinq ou plus), ballon à 25-40 m, défense placée
+    axe : 32.09 m [31.50 ; 32.68] contre 28.42 m [26.29 ; 30.78] ; écart 3.67 m [1.21 ; 5.87] ; 9483 et 114 instants
+    demi-couloir : 29.77 m [29.27 ; 30.26] contre 31.05 m [27.72 ; 33.35] ; écart -1.28 m [-3.61 ; 2.09] ; 9026 et 167 instants
+    couloir : 29.31 m [28.94 ; 29.63] contre 33.44 m [31.03 ; 34.91] ; écart -4.13 m [-5.64 ; -1.64] ; 4156 et 497 instants
+    couloir moins axe : -2.78 m [-3.21 ; -2.35] contre 5.02 m [2.37 ; 7.71] : DÉFAUT RETENU
+      tassement en trop 7.81 m [5.05 ; 10.53] : place dans la forme, moins le réel +9.21 ; rôle « se replacer » -1.54 ; rôle « marquer » -1.21 ; rôle « presser » +1.05 ; rôle « couvrir » +0.38 ; rôle « compenser » -0.13 ; rôle « zone de surface » +0.07 ; ligne de passe fermée -0.05 ; erreur de Positioning +0.02 ; rôle « lire une passe » +0.01 ; rôle « autre » +0.01 ; tête tournée -0.00 ; évitement, battu ou au sol -0.00 ; rôle « se replier » -0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 118.0% [112.1% ; 129.5%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 8.16 m [5.43 ; 10.93]
+  largeur des défenseurs (cinq ou plus), ballon à 25-40 m, toutes situations
+    axe : 33.44 m [32.81 ; 34.09] contre 28.60 m [26.60 ; 30.75] ; écart 4.84 m [2.58 ; 6.98] ; 12541 et 123 instants
+    demi-couloir : 30.69 m [30.18 ; 31.16] contre 31.43 m [27.81 ; 33.73] ; écart -0.74 m [-3.07 ; 2.91] ; 10847 et 184 instants
+    couloir : 30.14 m [29.73 ; 30.54] contre 33.47 m [31.08 ; 34.90] ; écart -3.34 m [-4.86 ; -0.98] ; 4748 et 549 instants
+    couloir moins axe : -3.31 m [-3.81 ; -2.83] contre 4.87 m [2.35 ; 7.38] : DÉFAUT RETENU
+      tassement en trop 8.18 m [5.62 ; 10.79] : place dans la forme, moins le réel +9.41 ; rôle « se replacer » -1.32 ; rôle « marquer » -1.05 ; rôle « presser » +1.03 ; rôle « couvrir » +0.36 ; rôle « compenser » -0.12 ; situation mal perçue -0.09 ; rôle « se replier » -0.08 ; rôle « zone de surface » +0.05 ; ligne de passe fermée -0.04 ; rôle « lire une passe » +0.02 ; erreur de Positioning +0.00 ; tête tournée -0.00 ; rôle « autre » +0.00 ; évitement, battu ou au sol +0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 115.2% [109.0% ; 125.3%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 8.38 m [5.87 ; 10.99]
+  largeur des défenseurs (cinq ou plus), ballon à 40-70 m, défense placée
+    axe : 33.79 m [33.20 ; 34.32] contre 37.22 m [33.69 ; 39.11] ; écart -3.43 m [-5.42 ; 0.22] ; 19434 et 346 instants
+    demi-couloir : 32.63 m [32.20 ; 33.02] contre 37.60 m [34.04 ; 39.08] ; écart -4.97 m [-6.50 ; -1.43] ; 16328 et 501 instants
+    couloir : 31.98 m [31.71 ; 32.20] contre 38.73 m [36.97 ; 39.74] ; écart -6.75 m [-7.82 ; -4.99] ; 7654 et 567 instants
+    couloir moins axe : -1.81 m [-2.23 ; -1.40] contre 1.51 m [-0.21 ; 3.74] : ni défaut ni clôture : propriétaire
+      tassement en trop 3.31 m [1.58 ; 5.65] : place dans la forme, moins le réel +5.36 ; rôle « se replacer » -1.90 ; rôle « marquer » -0.47 ; rôle « presser » +0.29 ; rôle « couvrir » +0.15 ; erreur de Positioning -0.12 ; ligne de passe fermée -0.03 ; rôle « lire une passe » +0.02 ; rôle « compenser » +0.01 ; rôle « autre » +0.00 ; évitement, battu ou au sol -0.00 ; rôle « se replier » -0.00 ; tête tournée +0.00 ; rôle « zone de surface » +0.00 ; retard de Teamwork +0.00 ; couverture de la profondeur +0.00 ; situation mal perçue +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 161.7% [135.7% ; 231.8%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 5.07 m [3.29 ; 7.41]
+  largeur des défenseurs (cinq ou plus), ballon à 40-70 m, toutes situations
+    axe : 36.31 m [35.71 ; 36.91] contre 37.09 m [33.35 ; 38.92] ; écart -0.77 m [-2.75 ; 3.05] ; 35552 et 362 instants
+    demi-couloir : 34.86 m [34.41 ; 35.27] contre 37.70 m [34.19 ; 39.18] ; écart -2.84 m [-4.37 ; 0.69] ; 26946 et 522 instants
+    couloir : 33.84 m [33.57 ; 34.08] contre 38.51 m [36.62 ; 39.60] ; écart -4.67 m [-5.81 ; -2.75] ; 10893 et 595 instants
+    couloir moins axe : -2.47 m [-3.00 ; -1.94] contre 1.42 m [-0.21 ; 3.90] : ni défaut ni clôture : propriétaire
+      tassement en trop 3.90 m [2.16 ; 6.50] : place dans la forme, moins le réel +5.95 ; rôle « se replacer » -1.78 ; situation mal perçue -0.33 ; rôle « marquer » -0.33 ; rôle « presser » +0.32 ; rôle « couvrir » +0.15 ; rôle « autre » +0.11 ; rôle « se replier » -0.11 ; erreur de Positioning -0.09 ; rôle « lire une passe » +0.03 ; ligne de passe fermée -0.01 ; rôle « compenser » -0.01 ; tête tournée +0.00 ; évitement, battu ou au sol -0.00 ; rôle « zone de surface » +0.00 ; couverture de la profondeur +0.00 ; retard de Teamwork +0.00
+      CAUSE NOMMÉE : place dans la forme, moins le réel, 152.7% [130.1% ; 196.9%] de l'excès (un tiers exigé) ; avance sur « rôle « presser » » 5.63 m [3.93 ; 8.13]
+  Metrica (contrôle), équipe entière, toutes situations
+    ballon à 25-40 m : axe 31.79, couloir 36.19 (305 et 1077 instants)
+    ballon à 40-70 m : axe 36.28, couloir 38.90 (1119 et 1555 instants)
+
+3. Demi-tours par joueur de champ et par 90 min de ballon en jeu, à camp et distance au ballon égaux
+  lissé, tous, SkillCorner : 746.40 [741.12 ; 751.86] contre 220.47 [212.06 ; 229.29] ; écart 238.5% [225.2% ; 251.9%] : ÉCART SIGNALÉ, plus que le réel
+  lissé, tous, Metrica : 718.22 [713.04 ; 723.71] contre 110.40 [110.33 ; 110.85] ; écart 550.5% [544.7% ; 555.4%] : ÉCART SIGNALÉ, plus que le réel
+  lissé, défend, SkillCorner : 757.78 [752.44 ; 763.54] contre 242.19 [233.10 ; 251.15] ; écart 212.9% [201.3% ; 224.8%] : ÉCART SIGNALÉ, plus que le réel
+  lissé, défend, Metrica : 731.27 [725.50 ; 737.29] contre 128.84 [126.88 ; 131.68] ; écart 467.6% [452.4% ; 479.4%] : ÉCART SIGNALÉ, plus que le réel
+  lissé, attaque, SkillCorner : 734.34 [728.83 ; 740.13] contre 197.48 [188.18 ; 207.33] ; écart 271.8% [253.6% ; 290.1%] : ÉCART SIGNALÉ, plus que le réel
+  lissé, attaque, Metrica : 705.12 [699.79 ; 710.85] contre 91.88 [89.92 ; 93.71] ; écart 667.4% [648.6% ; 688.5%] : ÉCART SIGNALÉ, plus que le réel
+    lissé, défend, ballon à 10 m ou moins : moteur 858 (20407 min) ; SkillCorner 465 (1392 min) ; Metrica 367 (97 min)
+    lissé, défend, 10-25 m : moteur 740 (33828 min) ; SkillCorner 192 (2585 min) ; Metrica 129 (264 min)
+    lissé, défend, plus de 25 m : moteur 682 (19669 min) ; SkillCorner 95 (1232 min) ; Metrica 50 (296 min)
+    lissé, attaque, ballon à 10 m ou moins : moteur 889 (16046 min) ; SkillCorner 382 (1354 min) ; Metrica 252 (103 min)
+    lissé, attaque, 10-25 m : moteur 684 (34299 min) ; SkillCorner 163 (2271 min) ; Metrica 94 (248 min)
+    lissé, attaque, plus de 25 m : moteur 660 (25165 min) ; SkillCorner 65 (1293 min) ; Metrica 36 (303 min)
+    lissé, porte 1 : 733.85 [728.03 ; 739.66]
+    lissé, « rôle changé » dans la seconde avant : 44.9% [44.7% ; 45.2%] des demi-tours, 25.6% [25.4% ; 25.7%] du temps
+    lissé, « place retournée » dans la seconde avant : 61.8% [61.5% ; 62.2%] des demi-tours, 45.5% [45.2% ; 45.9%] du temps
+      en plus du hasard, l'autre événement tenu égal (décide) : rôle changé 203.32 [202.09 ; 204.60], 38.7% [37.9% ; 39.5%] de l'excès ; place retournée 180.60 [177.37 ; 183.95], 34.3% [33.6% ; 35.0%] de l'excès
+      CAUSE NOMMÉE : rôle changé, 38.7% [37.9% ; 39.5%] (un tiers exigé), avance 22.71 [19.30 ; 26.16]
+      en plus du hasard, l'autre événement laissé libre : rôle changé 213.09 [211.78 ; 214.42], 40.5% [39.7% ; 41.4%] de l'excès ; place retournée 205.78 [202.48 ; 209.18], 39.1% [38.4% ; 39.9%] de l'excès
+      CAUSE NOMMÉE : rôle changé, 40.5% [39.7% ; 41.4%] (un tiers exigé), avance 7.31 [3.84 ; 10.75]
+  brut, tous, SkillCorner : 766.17 [760.69 ; 771.76] contre 228.22 [219.83 ; 237.00] ; écart 235.7% [222.7% ; 249.1%] : ÉCART SIGNALÉ, plus que le réel
+  brut, tous, Metrica : 738.08 [732.65 ; 743.77] contre 121.48 [120.52 ; 122.76] ; écart 507.6% [498.4% ; 515.7%] : ÉCART SIGNALÉ, plus que le réel
+  brut, défend, SkillCorner : 779.29 [773.76 ; 785.14] contre 248.87 [239.99 ; 257.79] ; écart 213.1% [201.8% ; 224.7%] : ÉCART SIGNALÉ, plus que le réel
+  brut, défend, Metrica : 753.12 [747.13 ; 759.30] contre 140.94 [138.40 ; 144.24] ; écart 434.4% [419.3% ; 447.1%] : ÉCART SIGNALÉ, plus que le réel
+  brut, attaque, SkillCorner : 752.33 [746.69 ; 758.31] contre 206.44 [197.02 ; 216.56] ; écart 264.4% [247.0% ; 282.0%] : ÉCART SIGNALÉ, plus que le réel
+  brut, attaque, Metrica : 722.98 [717.57 ; 728.90] contre 101.93 [101.19 ; 102.56] ; écart 609.3% [601.3% ; 618.6%] : ÉCART SIGNALÉ, plus que le réel
+    brut, défend, ballon à 10 m ou moins : moteur 885 (20454 min) ; SkillCorner 474 (1437 min) ; Metrica 390 (102 min)
+    brut, défend, 10-25 m : moteur 758 (33911 min) ; SkillCorner 199 (2678 min) ; Metrica 143 (274 min)
+    brut, défend, plus de 25 m : moteur 704 (19740 min) ; SkillCorner 101 (1284 min) ; Metrica 56 (306 min)
+    brut, attaque, ballon à 10 m ou moins : moteur 909 (16112 min) ; SkillCorner 397 (1402 min) ; Metrica 276 (108 min)
+    brut, attaque, 10-25 m : moteur 704 (34472 min) ; SkillCorner 171 (2363 min) ; Metrica 106 (258 min)
+    brut, attaque, plus de 25 m : moteur 675 (25406 min) ; SkillCorner 71 (1351 min) ; Metrica 39 (314 min)
+    brut, porte 1 : 753.23 [747.36 ; 759.19]
+    brut, « rôle changé » dans la seconde avant : 44.9% [44.7% ; 45.2%] des demi-tours, 25.6% [25.4% ; 25.8%] du temps
+    brut, « place retournée » dans la seconde avant : 62.1% [61.8% ; 62.5%] des demi-tours, 45.4% [45.1% ; 45.7%] du temps
+      en plus du hasard, l'autre événement tenu égal (décide) : rôle changé 207.13 [205.87 ; 208.46], 38.5% [37.8% ; 39.3%] de l'excès ; place retournée 190.78 [187.47 ; 194.18], 35.5% [34.8% ; 36.2%] de l'excès
+      CAUSE NOMMÉE : rôle changé, 38.5% [37.8% ; 39.3%] (un tiers exigé), avance 16.36 [12.81 ; 20.05]
+      en plus du hasard, l'autre événement laissé libre : rôle changé 217.32 [215.98 ; 218.70], 40.4% [39.6% ; 41.2%] de l'excès ; place retournée 216.05 [212.66 ; 219.58], 40.2% [39.4% ; 41.0%] de l'excès
+      AUCUNE CAUSE NOMMÉE : rôle changé, 40.4% [39.6% ; 41.2%] (un tiers exigé), avance 1.27 [-2.41 ; 4.90]
