@@ -1,0 +1,8 @@
+100 matchs, 20 SkillCorner ; demi-tours par joueur et par 90 min de ballon en jeu
+défend, ballon à 10 m ou moins : excès au réel 393 [377 ; 407] ; rôle changé 284 [281 ; 288], 72% de l'excès ; place retournée 63 [58 ; 67], 16% de l'excès ; rôle moins place 222 [216 ; 227]
+défend, 10-25 m : excès au réel 548 [535 ; 561] ; rôle changé 239 [236 ; 242], 44% de l'excès ; place retournée 160 [156 ; 165], 29% de l'excès ; rôle moins place 79 [73 ; 86]
+défend, plus de 25 m : excès au réel 587 [576 ; 597] ; rôle changé 68 [65 ; 71], 12% de l'excès ; place retournée 244 [237 ; 251], 42% de l'excès ; rôle moins place -176 [-184 ; -167]
+attaque, ballon à 10 m ou moins : excès au réel 507 [486 ; 527] ; rôle changé 471 [466 ; 475], 93% de l'excès ; place retournée 96 [92 ; 101], 19% de l'excès ; rôle moins place 374 [368 ; 380]
+attaque, 10-25 m : excès au réel 521 [511 ; 532] ; rôle changé 89 [85 ; 92], 17% de l'excès ; place retournée 237 [234 ; 241], 46% de l'excès ; rôle moins place -149 [-154 ; -144]
+attaque, plus de 25 m : excès au réel 595 [586 ; 604] ; rôle changé 95 [91 ; 98], 16% de l'excès ; place retournée 276 [268 ; 283], 46% de l'excès ; rôle moins place -181 [-189 ; -173]
+contrôle, moyenne au temps du réel : {'rôle changé': 203.32, 'place retournée': 180.6} (publié : 203,32 et 180,60)

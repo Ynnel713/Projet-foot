@@ -1,0 +1,17 @@
+Essai 1 : écart entre les places des deux centraux moins écart réel des joueurs (m), une case par zone et place du ballon
+  ajustement : 25-40 m, axe 5.72 ; 25-40 m, hors de l'axe 5.77 ; 40-70 m, axe 5.46 ; 40-70 m, hors de l'axe 5.37 ; moyenne des cases 5.58
+  vérification : 25-40 m, axe 5.65 ; 25-40 m, hors de l'axe 5.16 ; 40-70 m, axe 5.03 ; 40-70 m, hors de l'axe 5.15 ; moyenne des cases 5.25
+  20 matchs : 25-40 m, axe 5.69 ; 25-40 m, hors de l'axe 5.54 ; 40-70 m, axe 5.26 ; 40-70 m, hors de l'axe 5.28 ; moyenne des cases 5.44
+Essai 1, règle de Fred (joueurs contre joueurs, moindres carrés sur trois intervalles) : s = (C - L) / 3
+  ajustement : C 3.86, L -0.57, s 1.48 m sur le terrain, 1.61 m dans la table
+  vérification : C 3.53, L -1.28, s 1.60 m sur le terrain, 1.74 m dans la table
+  20 matchs : C 3.73, L -0.87, s 1.53 m sur le terrain, 1.67 m dans la table
+Essai 2 : pente du côté opposé (m par m d'écart du ballon) et rentrée K correspondante, pente = -(0,3 + K x 20 / 34)
+  ajustement, ballon à 25-40 m : pente -0.188 [-0.216 ; -0.155], K -0.19 [-0.25 ; -0.14] (moteur : 0.5)
+  ajustement, ballon à 40-70 m : pente -0.259 [-0.280 ; -0.241], K -0.07 [-0.10 ; -0.03] (moteur : 0.5)
+  vérification, ballon à 25-40 m : pente -0.184 [-0.236 ; -0.143], K -0.20 [-0.27 ; -0.11] (moteur : 0.5)
+  vérification, ballon à 40-70 m : pente -0.270 [-0.302 ; -0.244], K -0.05 [-0.09 ; 0.00] (moteur : 0.5)
+  20 matchs, ballon à 25-40 m : pente -0.186 [-0.214 ; -0.159], K -0.19 [-0.24 ; -0.15] (moteur : 0.5)
+  20 matchs, ballon à 40-70 m : pente -0.268 [-0.287 ; -0.252], K -0.05 [-0.08 ; -0.02] (moteur : 0.5)
+  Metrica, ballon à 25-40 m : pente -0.161 [-0.161 ; -0.156], K -0.24 [-0.24 ; -0.24] (moteur : 0.5)
+  Metrica, ballon à 40-70 m : pente -0.209 [-0.219 ; -0.201], K -0.15 [-0.17 ; -0.14] (moteur : 0.5)
