@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { X } from "lucide-react";
+import { teamLabel } from "../../utils/flags";
 import { holderTeams, matchStats, possessionPrefix } from "../../utils/matchStats";
 
 // Panneau de statistiques (ticket v2-ecran-match/14b, décision du propriétaire du 19/11/2026, spec « Statistiques ») :
@@ -60,11 +61,11 @@ export default function StatsDrawer({ trace, shownS, onClose }) {
     >
       <header className="flex items-center gap-2 px-3 pt-2">
         <span className="min-w-0 flex-1 truncate text-data font-semibold" style={{ color: "var(--team-home-ui)" }}>
-          {trace.home}
+          {teamLabel(trace.home)}
         </span>
         <h2 className="font-display text-sm font-bold uppercase tracking-widest text-gray-200">Stats</h2>
         <span className="min-w-0 flex-1 truncate text-right text-data font-semibold" style={{ color: "var(--team-away-ui)" }}>
-          {trace.away}
+          {teamLabel(trace.away)}
         </span>
         <button
           onClick={onClose}

@@ -1,5 +1,6 @@
 import { memo } from "react";
 import ClubBadge from "../team/ClubBadge";
+import { teamLabel } from "../../utils/flags";
 import { styleTooltip } from "../../utils/playerStyle";
 import { BENCH_TEXT_OPACITY, DENSITIES, EDGE_PX, HEADER_GAP_PX, POSTE_PX, lineupSubtitle } from "../../utils/lineupCards";
 
@@ -117,11 +118,11 @@ function LineupPanel({ lineup, side, density = "complet", stats }) {
         <div className={`flex items-center gap-2 h-7 min-w-0 max-w-full ${mirror ? "flex-row-reverse" : ""}`}>
           <ClubBadge clubName={lineup.club} color={`var(--team-${side})`} size={d.crest} className="text-[10px]" />
           <h2
-            title={lineup.club}
+            title={teamLabel(lineup.club)}
             className="min-w-0 truncate font-display text-lg leading-none font-bold uppercase tracking-wide"
             style={{ color: `var(--team-${side}-ui)` }}
           >
-            {lineup.club}
+            {teamLabel(lineup.club)}
           </h2>
         </div>
         <div

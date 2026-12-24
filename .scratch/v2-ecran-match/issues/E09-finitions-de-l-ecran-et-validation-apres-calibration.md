@@ -37,3 +37,5 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+- 24/12/2026 (`ecran-avant-match/E08`, vu en passant) : à 375 px de large, les boutons de vitesse recouvrent une partie du score dans le
+  bandeau du match. Vu sur ordinateur en fenêtre étroite, à vérifier sur un téléphone.

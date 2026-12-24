@@ -6,7 +6,8 @@ import { flagUrl } from "../../utils/flags";
 // Logo d'une équipe de l'écran avant-match (chantier ecran-avant-match, AM-03) : vrai logo d'un club
 // (public/logos/clubs, voir clubSlug.js), drapeau d'une sélection (flagcdn) ; si l'image manque ou ne charge pas, écusson
 // neutre dessiné (bouclier et initiales) -- jamais d'image cassée : l'image reste invisible tant qu'elle n'a pas chargé.
-// Apparition : fondu et échelle de 0,92 à 1 en `--am-dialog-ms` (280 ms, coupé sous prefers-reduced-motion). `alt` vide :
+// Apparition : fondu et échelle de 0,92 à 1 en `--am-dialog-ms` (280 ms, coupé sous prefers-reduced-motion). Liseré clair
+// autour de la forme (`am-logo-edge`) : un logo sombre reste lisible sur le fond sombre. `alt` vide :
 // le nom de l'équipe est toujours écrit à côté. `team` : une équipe du catalogue `/api/v2/teams` ;
 // `lazy` : image demandée seulement à l'approche de la zone visible (grille de la modale).
 export default function TeamLogo({ team, size = 96, className = "", lazy = false }) {
@@ -32,7 +33,7 @@ function LogoImage({ src, label, wide, size, className, lazy }) {
         onLoad={() => setStatus("loaded")}
         onError={() => setStatus("failed")}
         style={{ transitionDuration: "var(--am-dialog-ms)" }}
-        className={`max-h-full max-w-full object-contain transition-[opacity,transform] ease-out ${
+        className={`am-logo-edge max-h-full max-w-full object-contain transition-[opacity,transform] ease-out ${
           wide ? "rounded-md" : ""
         } ${status === "loaded" ? "opacity-100 scale-100" : "opacity-0 scale-[0.92]"}`}
       />

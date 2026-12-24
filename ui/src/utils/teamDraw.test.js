@@ -1,7 +1,7 @@
-// Tirage « Équipes aléatoires » (ticket ecran-avant-match/05) : `node --test` (script `npm test`).
+// Tirage « Équipes aléatoires » (ticket ecran-avant-match/05) et « Aléatoire » de la modale (E08) : `node --test` (script `npm test`).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { drawTeams } from "./teamDraw.js";
+import { drawPool, drawRoulette, drawTeams } from "./teamDraw.js";
 
 // Générateur reproductible (mulberry32) : même graine, mêmes tirages.
 function seeded(seed) {
@@ -46,4 +46,32 @@ test("type trop petit : l'autre type ; catalogue trop petit : aucun tirage", () 
   assert.deepEqual([draw.home.kind, draw.away.kind], ["club", "club"]);
   assert.equal(drawTeams([team("club", 0), team("nation", 0)], () => 0.1), null);
   assert.equal(drawTeams(null, () => 0.1), null);
+});
+
+test("1 000 tirages dans le filtre : toujours dans le vivier, jamais l'adversaire ni l'équipe actuelle", () => {
+  const rng = seeded(20261224);
+  const shown = CATALOG.slice(0, 20);
+  const pool = drawPool(shown, shown[3], shown[7]);
+  assert.equal(pool.length, 18);
+  const drawn = new Map();
+  for (let k = 0; k < 1000; k += 1) {
+    const steps = drawRoulette(pool, 8, rng);
+    assert.equal(steps.length, 8);
+    for (const [i, t] of steps.entries()) {
+      assert.ok(pool.includes(t));
+      assert.ok(t !== shown[3] && t !== shown[7]);
+      if (i > 0) assert.notEqual(t, steps[i - 1]);
+    }
+    const last = steps.at(-1).name;
+    drawn.set(last, (drawn.get(last) ?? 0) + 1);
+  }
+  assert.equal(drawn.size, 18); // toutes les équipes du vivier sortent
+  for (const n of drawn.values()) assert.ok(n > 25 && n < 95, `sorties : ${n}`); // attendu 56, écart-type ≈ 7
+});
+
+test("vivier d'une seule équipe : cette équipe ; vivier vide : aucun tirage", () => {
+  const [a, b, c] = CATALOG;
+  assert.deepEqual(new Set(drawRoulette(drawPool([a, b, c], a, b), 8)), new Set([c]));
+  assert.equal(drawRoulette(drawPool([a, b], a, b), 8), null);
+  assert.equal(drawPool([a, b, c], a, a).length, 2); // équipe actuelle hors du vivier affiché : rien de plus à retirer
 });

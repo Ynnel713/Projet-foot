@@ -7,6 +7,7 @@ import StatsDrawer from "./StatsDrawer";
 import { FullTimeCard, HalfTimeBanner, TopBanner } from "./MatchBanner";
 import MomentumTimeline from "./MomentumTimeline";
 import V2Pitch from "./V2Pitch";
+import { teamLabel } from "../../utils/flags";
 import { teamColors, teamColorVars } from "../../utils/teamColors";
 import { goalsByPlayer, lineupDensity } from "../../utils/lineupCards";
 import { L, W, clock, halfStart, interpolatedTick, rotated, runningClock, spansOf } from "./trace";
@@ -56,7 +57,7 @@ function LineupSide({ side, lineup, color, stats }) {
   const [drawerRef, drawerDensity] = useColumnDensity(lineup);
   if (!lineup) return null;
   const left = side === "home";
-  const label = `Composition ${left ? "domicile" : "extérieur"} : ${lineup.club}`;
+  const label = `Composition ${left ? "domicile" : "extérieur"} : ${teamLabel(lineup.club)}`;
   const Icon = left === open ? ChevronLeft : ChevronRight;
   return (
     <>
@@ -207,15 +208,15 @@ export default function MatchScreen({ playback, lineups, selected, onSelect, onB
               {goalBannerText(
                 trace.goals[goalBanner],
                 clock(trace, trace.goals[goalBanner].minute).label,
-                trace.goals[goalBanner].team === "home" ? trace.home : trace.away,
+                teamLabel(trace.goals[goalBanner].team === "home" ? trace.home : trace.away),
               )}
             </TopBanner>
           )}
-          {halfBanner && <HalfTimeBanner home={trace.home} away={trace.away} score={score} />}
+          {halfBanner && <HalfTimeBanner home={teamLabel(trace.home)} away={teamLabel(trace.away)} score={score} />}
           {finished && !endClosed && (
             <FullTimeCard
-              home={trace.home}
-              away={trace.away}
+              home={teamLabel(trace.home)}
+              away={teamLabel(trace.away)}
               score={score}
               scorers={scorers}
               onBack={onBack}
