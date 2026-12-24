@@ -1,0 +1,4 @@
+Ligne recalculée à 0,63, positions inchangées, ballon à 25-40 m (métier ; places plus basses de, en m), graines 0 et 1, rejouées le 24/12/2026 (PC)
+commande : python -m scripts.sonde_ligne_reelle jouer 2 --processus 2 ; moyenne de line - still sur les trois tranches
+  match 0 : 1.56
+  match 1 : 0.62

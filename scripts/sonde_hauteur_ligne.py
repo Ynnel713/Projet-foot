@@ -5,7 +5,8 @@ décomposée avec les mêmes termes que le moteur (`bloc.py`, `Bloc.update`) :
 - terme du ballon (hauteur de base plus décalage du bloc avec le ballon) ;
 - terme de pression (± `PRESSURE_STEP_M` selon que le porteur adverse est pressé ou libre ; pendant une passe adverse
   en vol, la lecture du passeur tenue depuis le `L51b`, 0 avant ; 0 sinon : ballon libre ou porteur de l'équipe) ;
-- plafond de l'attaquant le plus avancé (tel que le défenseur le plus bas le perçoit), s'il s'applique.
+- plafond de l'attaquant le plus avancé (tel que le défenseur le plus bas le perçoit), ou du ballon s'il est plus près du
+  but (`BALL_CAP`, borne du ticket v2-realisme/L191, ajoutée ici au L196), s'il s'applique.
 La décomposition est vérifiée contre la ligne du moteur (écarts comptés).
 
 Relevés, équipe sans ballon (porteur adverse, ou ballon en vol ou libre), jeu en cours :
@@ -47,6 +48,12 @@ REVERSAL_MPS, REVERSAL_S = 1.0, 1.0  # retournement : vitesse en longueur au-des
 CHECK_M = 1e-6
 SECONDS_PER_MATCH = 95.0
 PARALLEL_EFFICIENCY = 0.65
+BALL_CAP = "ballon"  # nom du plafond quand c'est le ballon qui borne la ligne (ticket v2-realisme/L191)
+
+
+def ball_term(team: str, ball_x: float) -> float:
+    """Terme du ballon de `Bloc.update` : hauteur de la ligne sans ballon, porteur ni pressé ni libre, sans plafond."""
+    return bloc_module.LINE_HEIGHT_M + (bloc_module._progress(team, ball_x) - bloc_module._CENTER.x) * bloc_module.BLOCK_SHIFT[0]
 
 
 def _sign(team: str) -> float:
@@ -54,7 +61,7 @@ def _sign(team: str) -> float:
 
 
 def components(bloc, team, players, ball, now_s, memory):
-    """(ballon, pression, plafond, plafond appliqué, attaquant le plus avancé, état du porteur), mêmes termes que
+    """(ballon, pression, plafond, plafond appliqué, attaquant le plus avancé ou `BALL_CAP`, état du porteur), mêmes termes que
     `Bloc.update`, ou None si l'équipe n'a pas de ligne."""
     progress = bloc_module._progress
     own = [p for p in players if p.team == team and p.poste != "GK"]
@@ -62,7 +69,7 @@ def components(bloc, team, players, ball, now_s, memory):
     if not own or not rivals:
         return None
     holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
-    base = bloc_module.LINE_HEIGHT_M + (progress(team, ball.position.x) - bloc_module._CENTER.x) * bloc_module.BLOCK_SHIFT[0]
+    base = ball_term(team, ball.position.x)
     press = 0.0
     state = "sans porteur adverse"
     receiver = next((p for p in players if p.name == ball.receiver), None) if ball.receiver else None
@@ -90,7 +97,10 @@ def components(bloc, team, players, ball, now_s, memory):
     slowest = min(reachable_speed_mps(p) for p in own if progress(team, p.home_target.x) <= back + 1.0)
     gain = max(0.0, 1.0 - slowest / reachable_speed_mps(deepest)) * bloc_module.CUSHION_RUN_M
     cap = progress(team, deepest_x) + TRAP_DEPTH_M - gain
-    return base, press, cap, cap < base + press, deepest.name, state
+    name, ball_cap = deepest.name, progress(team, ball.position.x)
+    if ball_cap < cap:  # ticket v2-realisme/L191 : la ligne ne se tient jamais plus loin de son but que le ballon
+        name, cap = BALL_CAP, ball_cap
+    return base, press, cap, cap < base + press, name, state
 
 
 def cause(before, after) -> str:
@@ -101,7 +111,9 @@ def cause(before, after) -> str:
         if b_bind != a_bind:
             return "plafond : s'applique ou cesse"
         if b_name != a_name:
-            return "plafond : autre attaquant"
+            return "plafond : passe de l'attaquant au ballon" if BALL_CAP in (b_name, a_name) else "plafond : autre attaquant"
+        if a_name == BALL_CAP:
+            return "plafond : ballon déplacé"
         return "plafond : même attaquant déplacé"
     if abs(a_press - b_press) >= abs(a_base - b_base):
         if b_state != a_state:

@@ -2482,3 +2482,20 @@ Script `scripts/rapport_defensif.py`, lecture seule, 100 matchs (graines 0 à 99
 **Lecture d'après série, non déclarée** (`L54b1-hauteur-ligne.log`, 18 matchs) : ballon à 30-35 m, ligne à 29,5 m de son but contre 21,1 m au réel ; à 50-55 m, 37,9 contre 34,2 m.
 
 **Limites** : positions estimées hors de l'image (SkillCorner), autres championnats et saisons que le moteur ; une part élevée cache l'écart sur son complément (relances ratées : 10,9 % contre 21,1 %, deux fois moins qu'au réel).
+
+## Hauteur de la ligne près du but (`L196`, 24/12/2026)
+
+Sonde `scripts/sonde_ligne_reelle.py`, lecture seule, 36 matchs (graines 100 à 135, PC, moteur du `L195`) contre 20 matchs SkillCorner et 2 Metrica. Mêmes instants que le rapport défensif du `L54b1` ; écart = moyenne au moteur moins moyenne au réel, trois tranches de 5 m du ballon (25 à 40 m) à poids égal, matchs rééchantillonnés, intervalle à 95 %.
+
+| Indicateur | Moteur moins réel |
+|---|---|
+| Défenseurs de métier, SkillCorner | + 6,09 m [5,39 ; 6,69] |
+| Quatre derniers joueurs, SkillCorner | + 5,38 m [4,68 ; 5,99] |
+| Metrica, deux matchs | + 6,22 et + 6,31 m |
+| Effet de la pression sur la hauteur | + 0,38 m [- 0,14 ; 0,92] (non établi) |
+| Part du ballon suivie, ballon de 10 à 70 m | 0,49 contre 0,63 : - 0,13 [- 0,17 ; - 0,11] |
+| Axe vide devant la surface | 28,6 % contre 2,8 % |
+
+**Essai à blanc** (part du ballon à 0,63, mêmes graines, moteur non modifié) : descente 0,71 m [0,47 ; 0,93], axe vide 0,82 fois la base [0,79 ; 0,86] ; insuffisant, rien n'est codé (DEC-270).
+
+**Limites** : l'axe vide n'est pas celui du `L54b1` (35,4 %) : tranches de ballon à poids égal et autres graines ; place voulue par un joueur réel inobservable ; au-delà de 75 m, les deux sources réelles se contredisent.

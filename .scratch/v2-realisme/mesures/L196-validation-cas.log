@@ -1,0 +1,12 @@
+moteur : 291 instants recalculés, 0 en désaccord
+  t 75.5 s : ballon 32.9 m, défenseurs [13.1, 17.6, 18.1, 20.2], ligne 17.8 ; adversaire du porteur à 0.6 m, pression +1.00 ; ballon 25.4 (35 + 0,5 x (32.9 - 52,5) = 25.2), pression +5.0, ligne 19.3, places 19.3
+  t 294.5 s : ballon 29.1 m, défenseurs [10.6, 17.1, 17.8, 17.9], ligne 17.5 ; adversaire du porteur à 1.2 m, pression +1.00 ; ballon 23.4 (35 + 0,5 x (29.1 - 52,5) = 23.3), pression +5.0, ligne 16.9, places 16.9
+  t 500.9 s : ballon 34.1 m, défenseurs [22.9, 23.2, 24.4, 32.9], ligne 23.8 ; adversaire du porteur à 3.0 m, pression +0.99 ; ballon 26.0 (35 + 0,5 x (34.1 - 52,5) = 25.8), pression +3.7, ligne 25.3, places 25.9
+  t 874.9 s : ballon 33.3 m, défenseurs [21.9, 24.3, 27.0, 32.5], ligne 25.6 ; adversaire du porteur à 1.5 m, pression +1.00 ; ballon 25.5 (35 + 0,5 x (33.3 - 52,5) = 25.4), pression +5.0, ligne 23.6, places 23.6
+  t 1225.1 s : ballon 33.0 m, défenseurs [14.5, 14.8, 20.8, 23.5], ligne 17.8 ; adversaire du porteur à 2.5 m, pression +1.00 ; ballon 24.8 (35 + 0,5 x (33.0 - 52,5) = 25.3), pression +5.0, ligne 17.1, places 17.7
+réel : 124 instants recalculés, 0 en désaccord
+  t 616.3 s : ballon 36.3 m, défenseurs [31.9, 32.5, 38.1, 41.5], ligne 35.3 ; adversaire du porteur à 4.7 m, pression +0.43
+  t 2195.6 s : ballon 37.2 m, défenseurs [18.0, 20.2, 21.3, 26.4], ligne 20.8 ; adversaire du porteur à 1.8 m, pression +1.00
+  t 1215.6 s : ballon 25.8 m, défenseurs [12.5, 13.6, 13.9, 14.0], ligne 13.7 ; adversaire du porteur à 5.4 m, pression +0.20
+  t 1572.7 s : ballon 32.9 m, défenseurs [19.7, 20.4, 21.1, 25.5, 34.5], ligne 21.1 ; adversaire du porteur à 8.0 m, pression -0.67
+  t 2263.7 s : ballon 33.0 m, défenseurs [22.8, 23.1, 25.5, 28.1], ligne 24.3 ; adversaire du porteur à 4.5 m, pression +0.51

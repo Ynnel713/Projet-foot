@@ -27,6 +27,8 @@
 
 **Ajout du 24/12/2026 (DEC-256 à DEC-258), à reprendre dans le contrat :** dérive cumulée bloquante contre la porte 1 (D-82 comprise, sans exception) ; fidélité aux attributs bloquante (défense et gardien : rouge si un attribut n'a pas d'effet établi dans le bon sens entre 60 et 85 (deux précisions du propriétaire du 24/12/2026 : DEC-257), ou si un attribut déjà visible ne l'est plus) ; tableau de bord d'effet écran rapporté. Règles : `docs/agents/portes.md`, règle commune.
 
+**Ligne défensive (DEC-270, 24/12/2026) :** la ligne reste environ 6 m trop haute pendant la phase 3 (D-86) ; aucune valeur du gardien ne se cale sur l'espace derrière elle avant l'essai rejoué au `L27`.
+
 ## Estimation
 
 | Poste | Durée |

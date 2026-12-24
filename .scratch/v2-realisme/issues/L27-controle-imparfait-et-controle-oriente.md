@@ -21,6 +21,8 @@
 
 **Status:** à faire
 
+**À la clôture (DEC-270, 24/12/2026 ; propriétaire : « Chercher le retard d'abord (Recommandé) »)** : D-86 (b), rejouer une seule fois l'essai à blanc du `L196` (`scripts/sonde_ligne_reelle.py jouer --part 0.63`, mêmes seuils, graines neuves), sur accord du propriétaire. Second échec : piste fermée. Avant de le rejouer : assertions à ajouter sur les lignes « règle et plafonds », « 10-25 m », « écart absolu » et « ligne plafonnée » de `compare` (contrôle qualité du `L196`).
+
 ## Estimation
 
 | Ticket | Estimation du ticket |

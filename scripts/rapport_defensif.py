@@ -589,9 +589,10 @@ def assemble(fouls: Counter, offsides: int, passes: list[bool], lost: list[tuple
     return out
 
 
-def play(i: int, duration_minutes: float = 90.0, keep_cases: bool = False) -> dict:
+def play(i: int, duration_minutes: float = 90.0, keep_cases: bool = False, probe: EngineProbe | None = None) -> dict:
+    """Un match du moteur ; `probe` : relevé élargi (`scripts.sonde_ligne_reelle`, ticket v2-realisme/L196)."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
-    probe = EngineProbe()
+    probe = probe or EngineProbe()
     real = match.think, bloc_module.Bloc.update, match.pass_launch, match._play_restart
     match.think, bloc_module.Bloc.update = probe.think(real[0]), probe.bloc_update(real[1])
     match.pass_launch, match._play_restart = probe.launch(real[2]), probe.restart_wrap(real[3])
@@ -639,9 +640,9 @@ def _skillcorner_passes(match_id: str) -> tuple[list[int], dict[int, str]]:
     return numbers, passes
 
 
-def skillcorner(match_id: str) -> dict:
+def skillcorner(match_id: str, reader: Reader | None = None) -> dict:
     pitch = sr.skillcorner_match(match_id)
-    reader = Reader()
+    reader = reader or Reader()
     numbers, passes = _skillcorner_passes(match_id)
     period = None
     for number, frame in zip(numbers, sr.read_skillcorner(match_id), strict=True):
@@ -668,7 +669,7 @@ def skillcorner(match_id: str) -> dict:
     return {"match": match_id, **reader.result(pitch.width_m / 2.0)}
 
 
-def metrica(game: int) -> dict:
+def metrica(game: int, reader: Reader | None = None) -> dict:
     """Contrôle des positions estimées : tous les joueurs sont suivis. Ni postes ni porteur dans la source : équipe au
     ballon lue dans les événements, porteur = son joueur le plus proche du ballon ; les lignes 1 et 2a sont absentes."""
     path = sr.DATA_DIR / "metrica" / f"Sample_Game_{game}" / f"Sample_Game_{game}_RawEventsData.csv"
@@ -680,7 +681,7 @@ def metrica(game: int) -> dict:
     events = [(int(e["Start Frame"]), e["Type"], e["Team"].lower()) for e in csv.DictReader(text.splitlines())]
     starts = [e[0] for e in events]
     set_pieces = [e[0] for e in events if e[1] == "SET PIECE"]
-    reader, keepers, period = Reader(), set(), None
+    reader, keepers, period = reader or Reader(), set(), None
     for n, frame in enumerate(sr.read_metrica(game), start=1):
         if frame.period != period:
             reader.reset()

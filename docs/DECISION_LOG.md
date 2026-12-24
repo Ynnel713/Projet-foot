@@ -3593,3 +3593,25 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : tirs en hausse, hors-jeu en baisse, receveurs encore plus serrés ; phase 3 retardée ; D-57 et D-74 closes trop tôt (le rapport se rejoue à la porte 3).
 - **Critère d'arrêt** (seuils proposés, à valider au lancement) : excès de hauteur sous 2 m en borne haute, dette close ; correctif : hauteur dans ± 20 % du réel à 25-40 m, axe vide divisé par deux, hors-jeu 3 à 5 par match, D-89 sans hausse, batterie et porte 2 sans dégradation confirmée ; sinon retrait et retour au propriétaire, sans seconde version.
 - **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Avant le gardien (Recommandé) », « Valider le rangement (Recommandé) ».
+
+### DEC-269 — `L196` : cause jugée par un essai à blanc, part du ballon 0,50 vers 0,63 (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (après un contrôle technique sur 18 matchs déjà vus, avant toute graine neuve)
+- **Ticket** : `v2-realisme/L196` (phase 2)
+- **Question** : comment établir que la règle de hauteur cause la ligne trop haute près du but, et que changer ?
+- **Contexte** : écart 5,86 m [5,09 ; 6,61] à 25-40 m ; part de la règle 42 ou 56 % selon le dénominateur : critère retiré. Joueurs contre joueurs, ballon de 10 à 70 m : hauteur au centre égale (35,46 contre 35,13 m), part du ballon suivie 0,50 contre 0,63 [0,61 ; 0,66]. Au-delà de 75 m, les deux sources réelles se contredisent (+ 5,6 et - 6,3 m autour de la règle proposée à 90-95 m).
+- **Décision** : essai à blanc à 0,63, graines 100 à 135 ; cause retenue si descente d'au moins 2 m (borne basse) et axe vide au plus 0,67 fois la base (borne haute) ; écartée si descente sous 1,3 m (borne haute) ou axe vide au-dessus de 0,67 (borne basse) ; sinon propriétaire. Correctif : `BLOCK_SHIFT[0]` 0,50 vers 0,63 seul, jugé sur les sept critères de la fiche. Remplace, dans DEC-268, « ± 20 % du réel » (rapporté sans décider) et « axe vide divisé par deux ».
+- **Alternatives rejetées** : part comptable ; pression recalée (écart non établi) ; 35 m abaissés (niveau juste au centre) ; marge, zone ou compensation du retard (rustines).
+- **Risques** : pente lue sur des joueurs, pas sur des consignes ; ligne plus haute ballon loin ; plafonds qui absorbent la baisse ; seuils écrits après avoir vu 18 matchs ; D-86 réduite, non close (environ 3,5 m restants, D-77 et `L54b2`).
+- **Critère d'arrêt** : essai ou un critère du correctif manqué : pas de code ou retrait, retour au propriétaire, aucune autre valeur essayée.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Essayer 0,63 (Recommandé) ».
+
+### DEC-270 — `L196` : essai insuffisant, D-86 gardée en deux parts (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (après l'essai de DEC-269)
+- **Ticket** : `v2-realisme/L196` (phase 2)
+- **Question** : que devient D-86 quand la part du ballon seule ne suffit pas ?
+- **Contexte** : écart 6,09 m [5,39 ; 6,69] ; essai à 0,63, 36 matchs : descente 0,71 m [0,47 ; 0,93], axe vide 0,82 fois la base [0,79 ; 0,86] ; sur 2,54 m demandés, les plafonds reprennent 1,18 m, les joueurs 0,55 m.
+- **Décision** : aucun code. (a) Joueurs au-dessus de leur place (1,63 m) : `L54b2`, deux mesures ajoutées, porte 3. (b) Part du ballon à 0,63 : `L27`, même essai (valeur, seuils) sur graines neuves une fois D-77 traitée, porte 4 ; second échec : fermée. (c) Porteur plus souvent serré (1,46 m) : D-77 (`L27`). (d) Pression et plafonds : pas de part propre, relus avec (b). Aucun ticket créé (DEC-108). Ordre inchangé (`L54b2`, `L54c`, `ATT-02`, phase 3) ; aucune valeur du gardien ne se cale sur l'espace derrière la ligne avant (b).
+- **Alternatives rejetées** : garder 0,63 (critères manqués) ; fermer la piste (écart réel établi) ; autre valeur (balayage) ; plafonds ou pression abaissés (rustine) ; D-77 avancée avant le gardien (ordre des phases).
+- **Risques** : phase 3 jouée avec une ligne environ 6 m trop haute, contre l'intention de DEC-268 ; rien ne démontre que des porteurs moins serrés rendront l'essai concluant ; retard peut-être normal au réel.
+- **Critère d'arrêt** : issues écrites à la fiche du `L54b2` pour (a) ; seuils de DEC-269 inchangés pour (b).
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Chercher le retard d'abord (Recommandé) ».
