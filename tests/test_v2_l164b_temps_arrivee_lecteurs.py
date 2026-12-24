@@ -11,6 +11,7 @@ from v2engine.anticipation import aerial_attack, meeting_point, pass_readers, re
 from v2engine.condition import PlayerCondition, effective_rating
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState, max_speed_mps, time_to_reach_s
+from v2engine.portee import LEG_REACH_M
 
 START = Vec2(0.0, 34.0)
 AIM = Vec2(30.0, 34.0)
@@ -83,8 +84,9 @@ def test_a_running_defender_reads_what_a_standing_one_cannot() -> None:
 
 
 def test_a_standing_receiver_meets_the_ball_further_than_at_top_speed() -> None:
-    """Receveur arrêté à 3 m de la trajectoire : le point de rencontre est atteignable au temps d'arrivée commun, et
-    plus loin que celui de l'ancienne loi (vitesse de pointe dès le premier instant)."""
+    """Receveur arrêté à 3 m de la trajectoire : le ballon y vient à sa portée de contact au temps d'arrivée commun
+    (depuis le `L195` ; avant, il fallait que son centre l'atteigne), et plus loin que celui de l'ancienne loi (vitesse
+    de pointe dès le premier instant)."""
     receiver = _player(45.0, 37.0)
     ball_position, ball_velocity = Vec2(30.0, 34.0), Vec2(15.0, 0.0)
     point = meeting_point(receiver, ball_position, ball_velocity)
@@ -95,7 +97,8 @@ def test_a_standing_receiver_meets_the_ball_further_than_at_top_speed() -> None:
     old = freinage.position_after(ball_position, ball_velocity, t)
     assert point.x > old.x + 0.5
     t_new = freinage.travel_time_s(point.x - ball_position.x, ball_velocity.length())
-    assert time_to_reach_s(receiver, point) <= t_new + 1e-6
+    gap = point - receiver.position
+    assert time_to_reach_s(receiver, point - gap * (LEG_REACH_M / gap.length())) <= t_new + 1e-6
 
 
 def test_aerial_arrival_is_the_common_arrival_time() -> None:

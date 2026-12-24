@@ -3514,3 +3514,26 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : un moteur encore changeant : la réponse vaut pour la faisabilité, pas pour les valeurs.
 - **Critère d'arrêt** : 3 h dépassées ou 4,5 buts jamais approchés : réponse écrite « non atteint, levier manquant ».
 - **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026).
+
+### DEC-262 — `L195` : paire Anticipation + Teamwork déclarée pour « se replacer » (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026
+- **Ticket** : `v2-realisme/L195` (phase 2)
+- **Question** : le test « attribut 99 contre 11 » signale Anticipation + Teamwork sur la place d'un défenseur (graine de scène 2, instant 41) : double comptage ou deux règles ?
+- **Contexte** : `L195-paire.log` : Anticipation par la couverture de la profondeur (`10c`, 3,00 m), Teamwork par le retard à suivre la ligne (3,88 m), effets indépendants ; le moteur d'avant le `L195` donne les mêmes cibles sur le même instant : le cumul n'est pas né au ticket.
+- **Décision** : déclarer la paire dans la carte, pour « se replacer » par ce mécanisme, avec une scène dédiée (DEC-037) ; aucun code moteur ; le retard appliqué au recul de la ligne n'est pas validé par là (D-68) ; cumul à la montée relevé au `L54b`.
+- **Alternatives rejetées** : dette sur l'un des deux effets ; test laissé rouge.
+- **Risques** : à la montée, un défenseur attentif mais peu collectif cumule 3 m et son retard du même côté, et peut couvrir un attaquant hors-jeu (non mesuré).
+- **Critère d'arrêt** : paire sur une action non déclarée ; effet d'un attribut qui dépend de l'autre au rejeu ; scène qui garde la paire quand l'un des deux est neutralisé ; contrôle complet (graines 0 à 31) non vert.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Garder les deux (Recommandé) ».
+
+### DEC-263 — `L195` : correctif gardé malgré la ligne 6 manquée, coulissement en dette D-09 (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (après la série)
+- **Ticket** : `v2-realisme/L195` (phase 2)
+- **Question** : tous les critères tenus sauf le coulissement (ligne 6, 0,2538 pour 0,2575) : garder, diagnostiquer avant de clore, ou retirer ?
+- **Contexte** : ligne 2 3,218 → 2,552, suivis repris après 0,1 s 378,8 → 72,6 par match ; ligne 6 0,2554 → 0,2538, porte 1 0,2711 ; trois alertes de batterie non confirmées sur les graines 100 à 199 ; témoins de la règle 4 tenus sur 200 graines. La prémisse de DEC-254 (une cause commune aux deux rouges) est démentie pour la ligne 6 : le saut supprimé, elle ne bouge pas.
+- **Décision** : garder le correctif, critère inscrit **manqué** ; D-09 étendue, porteur `L54b`, rendez-vous porte 3 ; pas de seconde version. La porte 2 ne se rejoue pas sans une décision datée du propriétaire sur la ligne 6 (rouge presque certain) ; elle n'est pas prise ici.
+- **Alternatives rejetées** : diagnostic avant de clore (`L125` : non attribuable) ; retrait (le va-et-vient revient sans rendre le coulissement).
+- **Risques** : un vrai retard de l'équipe côté faible entre en phase 3 (− 0,0067 [− 0,0090 ; − 0,0043], **né au `L195`** ; réserve A1 de l'expert, propriétaire : « Accepter A1 (Recommandé) ») ; petite hausse des tirs probable (+ 3,6 % sur 200 graines, sous la bande).
+- **Leçon** : un essai qui remet l'ancienne loi dit où naît l'écart, pas quel défaut de cette loi le cause ; chaque ligne visée se vérifie à part.
+- **Critère d'arrêt** : ligne 2 au-dessus de 2,68 au rejeu de la porte, ou témoin manqué : propriétaire.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Garder, retard en dette (Recommandé) ».

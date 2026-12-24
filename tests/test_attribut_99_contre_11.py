@@ -968,11 +968,12 @@ _DEPTH_SCENE = (  # défense placée, porteur libre loin du couvreur, personne a
     ("away", "AD", "A10", 44.0, 18.0), ("away", "BU", "A11", 36.0, 38.0))
 
 
-def _depth_cover_in_a_slow_line(seed: int = 1, run_s: float = 0.5) -> bytes:
+def _depth_cover_in_a_slow_line(seed: int = 1, run_s: float = 0.5, notes_r: dict | None = None) -> bytes:
     """« R », défenseur le plus loin du ballon, est le couvreur désigné : « P » vient de recevoir le ballon, sans pression ;
     au pas figé, « R » lit la profondeur ou non (un tirage par couvreur et porteur, recul de `bloc.DEPTH_DROP_M`), et la
-    hauteur de la ligne lit la vitesse de son défenseur le plus lent."""
-    notes = {"H11": {"Pace": 90}, "R": {"Teamwork": 99}}  # attaquant rapide ; « R » suit la ligne sans retard
+    hauteur de la ligne lit la vitesse de son défenseur le plus lent. `notes_r` : notes de « R » (par défaut, Teamwork 99)."""
+    # attaquant rapide ; « R » suit la ligne sans retard, sauf `notes_r`
+    notes = {"H11": {"Pace": 90}, "R": {"Teamwork": 99} if notes_r is None else notes_r}
     players = [player(name, team=team, x=x, y=y, poste=poste, **notes.get(name, {}))
                for team, poste, name, x, y in _DEPTH_SCENE]
     seed_scene(seed)
@@ -1006,6 +1007,11 @@ RARE_SCENES = {
     # hauteur de la ligne (défenseur le plus lent, `movement.reachable_speed_mps` lu par `bloc`). Un cas sur 32 graines.
     (frozenset({"Anticipation", "Pace"}), "think.cible@se replacer"):
         (_depth_cover_in_a_slow_line, {"Anticipation": ("contextes",), "Pace": ("bloc",)}),
+    # Ligne Anticipation + Teamwork, cible de « se replacer » (ticket v2-realisme/L195, DEC-262, décision du propriétaire
+    # du 24/12/2026) : même couverture de la profondeur, et Teamwork par le retard à suivre la ligne qui bouge
+    # (`bloc.line_lag_s`). Même scène, Teamwork de « R » libre ; graine trouvée après le cas : existence seulement.
+    (frozenset({"Anticipation", "Teamwork"}), "think.cible@se replacer"):
+        (lambda: _depth_cover_in_a_slow_line(notes_r={}), {"Anticipation": ("contextes",), "Teamwork": ("bloc",)}),
 }
 
 

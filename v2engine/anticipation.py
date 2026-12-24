@@ -14,7 +14,7 @@ from v2engine.condition import effective_rating
 from v2engine.flux import PERCEPTION
 from v2engine.geometry import Vec2, clamp_to_pitch
 from v2engine.movement import PlayerState, reaches_by, time_to_reach_s
-from v2engine.portee import first_reachable_s, player_body_ceiling_m, player_ceiling_m
+from v2engine.portee import LEG_REACH_M, first_reachable_s, player_body_ceiling_m, player_ceiling_m
 
 # Constantes produit validées par le propriétaire (24/10/2026), courbe partagée du guide.
 _READ_PASS = (0.40, 0.40, 0.10, 0.80)  # baseline, amplitude, min, max : 99 -> 80 %, 55 -> 40 %, 11 -> 10 %
@@ -92,18 +92,37 @@ def loose_ball_target(player: PlayerState, ball_position: Vec2, ball_velocity: V
     return clamp_to_pitch(ball_position + (stop - ball_position) * loose_ball_lead(effective_rating(player, "Anticipation")))
 
 
+def _in_reach_by(player: PlayerState, point: Vec2, t_s: float) -> bool:
+    """Vrai si `player` a le ballon à portée de jambe (`portee.LEG_REACH_M`) en `point` au plus tard à `t_s` : il y est
+    déjà, ou il arrive à temps au point situé à cette portée du ballon, sur sa ligne (forme de `occasion._arrives_by`)."""
+    to_point = point - player.position
+    distance = to_point.length()
+    if distance <= LEG_REACH_M:
+        return True
+    return reaches_by(player, point - to_point * (LEG_REACH_M / distance), t_s)
+
+
 def meeting_point(player: PlayerState, ball_position: Vec2, ball_velocity: Vec2) -> Vec2:
-    """Point de la trajectoire RÉELLE du ballon (freinée, `freinage.position_after`) que `player` peut
-    atteindre le plus tôt, au temps d'arrivée commun (`movement.time_to_reach_s`, ticket v2-realisme/L164b) -- là où
-    un receveur vient couper le ballon (ticket v2-socle/01). S'il ne peut l'atteindre nulle part en route, son point
-    d'arrêt."""
-    horizon = freinage.time_to_slow(ball_velocity.length(), 0.0)  # jusqu'à l'arrêt réel (ticket v2-realisme/14a2a)
+    """Point de la trajectoire RÉELLE du ballon (freinée, `freinage.position_after`) où le receveur `player` peut le
+    toucher le plus tôt, au temps d'arrivée commun (`movement.time_to_reach_s`, ticket v2-realisme/L164b) -- là où il
+    vient couper le ballon (ticket v2-socle/01). S'il ne peut l'atteindre nulle part en route, son point d'arrêt.
+    Il le touche à sa portée de contact (`_in_reach_by`), et le passage du ballon au plus près de lui est essayé entre
+    deux instants de la grille, comme `match._contacts` : sinon, près de la réception, un ballon qui va le toucher est
+    jugé hors d'atteinte et le point saute plusieurs mètres plus loin (ticket v2-realisme/L195, DEC-254)."""
+    speed = ball_velocity.length()
+    horizon = freinage.time_to_slow(speed, 0.0)  # jusqu'à l'arrêt réel (ticket v2-realisme/14a2a)
+    to_player, direction = player.position - ball_position, ball_velocity.normalized()
+    along = to_player.x * direction.x + to_player.y * direction.y
+    nearest_s = freinage.travel_time_s(along, speed) if along > 0.0 else None  # `None` : déjà passé, ou arrêté avant
     t = 0.0
-    while t < horizon:
-        point = freinage.position_after(ball_position, ball_velocity, t)
-        if reaches_by(player, point, t):  # `time_to_reach_s(player, point) <= t`, élagué (même résultat)
+    while t < horizon or nearest_s is not None:
+        if nearest_s is not None and nearest_s < t:  # passage au plus près, à son rang dans la grille
+            instant, nearest_s = nearest_s, None
+        else:
+            instant, t = t, t + 0.1
+        point = freinage.position_after(ball_position, ball_velocity, instant)
+        if _in_reach_by(player, point, instant):
             return clamp_to_pitch(point)  # borné au terrain (ticket v2-collectif/29)
-        t += 0.1
     return clamp_to_pitch(freinage.stop_position(ball_position, ball_velocity))
 
 

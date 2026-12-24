@@ -42,6 +42,10 @@ from v2engine.geometry import in_penalty_area
 from v2engine.hauteur import GRAVITY_M_S2, height_at
 
 BALL_RADIUS_M = 0.11  # le même que `match.BALL_RADIUS_M` (test)
+# Portée horizontale de la jambe tendue, ballon compris : définie ici (ticket v2-realisme/L195, valeur inchangée) pour
+# que `anticipation`, que lisent `reception` et `possession`, la lise sans boucle d'imports. Source unique du contre d'un
+# tir (`shooting.BLOCK_WIDTH_M`) et, par lui, du receveur et du lecteur d'une passe (`match.RECEIVER_REACH_M`).
+LEG_REACH_M = 1.0
 
 HIP_SHARE = 0.530  # hanche (grand trochanter) / taille, Winter
 SHOULDER_SHARE = 0.818  # épaule / taille, Winter

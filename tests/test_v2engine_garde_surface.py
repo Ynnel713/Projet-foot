@@ -143,7 +143,9 @@ def test_in_a_full_scene_the_guard_holds_and_covers_the_striker_deterministicall
 
     def play() -> tuple[list[tuple[int, int]], list[float], list[str]]:
         scene = Scene.full(_team(), holder="AD", start_s=60.0)
-        seed_scene(4)  # 7 avant le lot v2-realisme/L42b (repérage du joueur libre : flux PERCEPTION décalé ; 4, 5, 9, 11 : 40 pas)
+        # 7 avant le lot v2-realisme/L42b, 4 avant le L195 (point de réception : le centre part plus tôt, 33 pas) ; la garde
+        # tient de même sur les graines 0 à 19, avant comme après ; 9 : 40 pas sur les deux moteurs
+        seed_scene(9)
         counts: list[tuple[int, int]] = []
         gaps: list[float] = []  # cible des deux centraux moins (adversaire le plus avancé - 3 m), à chaque pas
 
