@@ -2,6 +2,8 @@
 
 **Status:** à faire (14/12/2026) ; phase 2 (défense), ajouté à la fin, avant le `L54` (règle 2) ; diagnostic, aucun code moteur ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
 
+**Dette portée :** D-89 (24/12/2026, DEC-268) : tir adverse dans les 10 s d'une perte à 35 m ou moins de son but, bien plus fréquent qu'au réel (`docs/DETTES.md`) ; à la porte 3, le propriétaire dit s'il avance ce ticket.
+
 **Origine :** `L140c` (retrait de la rustine R10, `RETURN_BEHIND_M` du `10m3`), décision du propriétaire du 14/12/2026 : « GO, retire R10 », sur l'avis de Fred (niveau 3). Sans R10, après une perte dans son camp, il y a 0,84 joueur de moins derrière le ballon 5 s plus tard (5,46 → 4,63) et l'adversaire tire 14 % plus souvent dans les 15 s (buts dans le bruit) ; les ailiers et milieux offensifs sprintent nettement moins (course au-dessus de 19,8 km/h AD − 9,5 %, sprints AD − 12 %) : R10 imposait le retour à tout joueur devant le ballon, sans lecture de la menace (100 matchs, PC).
 
 **Questions (couche de la cause à établir, Fred) :**

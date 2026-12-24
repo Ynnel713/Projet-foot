@@ -1,6 +1,6 @@
 # L54b: Indicateurs de défense collective et rapport défensif de match (mesure seule)
 
-**Status:** à faire
+**Status:** découpé (24/12/2026, DEC-267) en `L54b1` (rapport comparé au réel, D-57, D-59, D-74) et `L54b2` (D-09, D-84 (b), D-73, cumuls) ; la phase 3 attend les deux
 
 **Origine :** découpage du `L54` (DEC-253, 23/12/2026) ; reprend les tickets `10j` et `41` (contenu et critères : leurs fiches). Phase 2, après `L54a` ; la phase 3 l'attend.
 

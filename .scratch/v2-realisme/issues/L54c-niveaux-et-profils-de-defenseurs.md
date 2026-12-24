@@ -2,7 +2,7 @@
 
 **Status:** à faire
 
-**Origine :** découpage du `L54` (DEC-253, 23/12/2026) ; reprend le ticket `40` (contenu et critères : sa fiche). Phase 2, après `L54b` ; la phase 3 l'attend.
+**Origine :** découpage du `L54` (DEC-253, 23/12/2026) ; reprend le ticket `40` (contenu et critères : sa fiche). Phase 2, après `L54b1`, `L196` et `L54b2` (DEC-268) ; la phase 3 l'attend.
 
 **En quoi il consiste :** rien ne change dans le jeu. On vérifie qu'un bon défenseur se distingue d'un moyen (placement, lecture, duel, relance) et que quatre profils se reconnaissent à l'écran, chacun avec sa faiblesse : relanceur, stoppeur, défenseur de couverture, latéral défensif.
 
@@ -10,7 +10,7 @@
 
 **Classification :** mesure seule. **Critère d'arrêt :** scènes, jeux de notes et seuils proposés au propriétaire avant le code ; un profil sans signature devient une dette nommée (DEC-108).
 
-**Blocked by :** `L54a`, `L54b`. **Bloque :** phase 3.
+**Blocked by :** `L54a`, `L54b1`, `L196`, `L54b2`. **Bloque :** phase 3.
 
 ## Estimation
 

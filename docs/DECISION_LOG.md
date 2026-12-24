@@ -3570,3 +3570,26 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : retour de la paire en faux « non déclaré » (au plus environ 9 % par contrôle, moteur inchangé) ; chemin possible jamais observé (latéral ou piston qui appelle avant d'avoir perçu la récupération, `bloc.py:639` et `bloc.py:780`) ; effet sur plusieurs pas non mesuré.
 - **Critère d'arrêt** : contrôle complet (graines 0 à 31) non vert après le retrait ; paire revenue ; autre ligne déclarée qui ne tient que par le biais : propriétaire.
 - **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Retirer (Recommandé) ».
+
+### DEC-267 — `L54b` : découpage et contrat de mesure du rapport défensif (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (avant toute mesure du moteur)
+- **Ticket** : `v2-realisme/L54b`, puis `L54b1` et `L54b2` (phase 2)
+- **Question** : quel découpage et quelles définitions pour le rapport défensif et les six dettes ajoutées à la porte 2 ?
+- **Contexte** : estimation de 4 h 45 ; repères réels lus d'abord (20 matchs SkillCorner, 2 Metrica, 1 517 StatsBomb), trois défauts signalés par Fred et corrigés avant la série (positions estimées, lieu des pertes, buts contre son camp).
+- **Décision** : `L54b1`, ce qui se compare au réel (rapport du `10j` et du `41`, D-57, D-59, D-74) ; `L54b2`, mécanismes (D-09, D-84 (b), D-73, cumuls de DEC-255 et DEC-262, part « gardé en jeu par son marqueur ») ; seuils de lecture de la fiche `L54b1` ; trois issues autour de ± 20 % ; D-84 (b) validée sur une scène vue à l'écran (`L131`), pas sur un écart de moyennes ; D-09 par la variation du retard, avec un repère réel.
+- **Alternatives rejetées** : un seul ticket ; rapport d'un côté et toutes les dettes de l'autre ; verdict à deux issues, qui confond accord et manque de données.
+- **Risques** : biais de caméra du suivi réel ; championnats et saisons différents du moteur ; puissance faible sur D-09 ; 20 % sans source.
+- **Critère d'arrêt** : définition inapplicable au réel, ou moins de 30 cas : pas de lecture ; dette sans lecture valide : propriétaire.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Deux tickets (Recommandé) », « Valider les seuils (Recommandé) ».
+
+### DEC-268 — Suites du `L54b1` : hauteur de la ligne près du but avant la phase gardien (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (après la série)
+- **Ticket** : `v2-realisme/L54b1` (phase 2)
+- **Question** : quels écarts du rapport défensif se corrigent avant la phase gardien, lesquels deviennent des dettes ?
+- **Contexte** : ballon à 30-35 m, ligne à 29,5 m contre 21,1 au réel (place demandée 27,9) ; au milieu (50 à 70 m), la place demandée est presque juste, les joueurs restent environ 4 m trop haut ; lecture non déclarée, une source. `CAL-BLANC` (ligne à 28 m partout, 20 matchs) : tirs en hausse, hors-jeu 2,5 ; `10m1` (recul à la perte) dégradé quatre fois.
+- **Décision** : lot `L196` « hauteur de la ligne près du but » en fin de phase 2, avant `L54b2`, par dérogation valable pour ce seul lot : diagnostic sans code moteur (courbe réelle, part de la pression, seconde source Metrica, `sonde_hauteur_ligne.components` remis d'accord avec la borne du `L191`), puis un seul correctif ; valeurs et seuils soumis au propriétaire. Dettes : D-86 (axe vide rattaché, hypothèse testée), D-87 (alignement) et D-88 (trous), lues au `L54b2` ; D-89 (tir après une perte), `L150` ; D-57 et D-74 closes ; D-59 requalifiée, `L190` ; D-04 et D-39 complétées. Ordre : `L196`, `L54b2`, `L54c`, `ATT-02`, phase 3.
+- **Justification** : le placement du gardien, les face-à-face et le recalage unique du risque de passe (DEC-265) dépendent de l'espace derrière la ligne.
+- **Alternatives rejetées** : dans ou après la phase 3 ; pente changée sans diagnostic ; `LINE_HEIGHT_M` abaissée (fausse le milieu) ; marge fixe derrière le ballon (rustine, `L191`).
+- **Risques** : tirs en hausse, hors-jeu en baisse, receveurs encore plus serrés ; phase 3 retardée ; D-57 et D-74 closes trop tôt (le rapport se rejoue à la porte 3).
+- **Critère d'arrêt** (seuils proposés, à valider au lancement) : excès de hauteur sous 2 m en borne haute, dette close ; correctif : hauteur dans ± 20 % du réel à 25-40 m, axe vide divisé par deux, hors-jeu 3 à 5 par match, D-89 sans hausse, batterie et porte 2 sans dégradation confirmée ; sinon retrait et retour au propriétaire, sans seconde version.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Avant le gardien (Recommandé) », « Valider le rangement (Recommandé) ».

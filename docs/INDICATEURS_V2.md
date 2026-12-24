@@ -2451,3 +2451,34 @@ Sonde `scripts/sonde_alignement_ligne.py`, lecture seule, 100 matchs (graines 0 
 | Passes adverses avec un attaquant gardé en jeu par le plus reculé seul | 25,7 % | 26,4 % |
 
 Aucun repère réel n'est inscrit pour ces trois valeurs : elles servent à la comparaison entre portes.
+
+## Rapport défensif comparé au réel (`L54b1`, 24/12/2026)
+
+Script `scripts/rapport_defensif.py`, lecture seule, 100 matchs (graines 0 à 99, PC, moteur du `L195`) ; réel : 20 matchs SkillCorner, 2 Metrica (contrôle), 1 517 StatsBomb (2015/16, quatre championnats). Le même code lit le moteur et le réel.
+
+**Relevé** : toutes les 0,5 s, ballon tenu par un joueur de champ adverse, hors coups de pied arrêtés ; distances au but défendu ; ligne : défenseurs de métier (centraux, latéraux, pistons), quatre au moins. **Issue** : écart relatif, matchs rééchantillonnés, intervalle à 95 % : entièrement au-delà de ± 20 %, écart signalé ; en deçà, ordre de grandeur ; sinon non tranché (convention d'instrument, DEC-267).
+
+| Indicateur | Définition | Moteur | Réel | Écart | Issue |
+|---|---|---|---|---|---|
+| Trou dans la ligne | plus de 18 m en largeur entre deux voisins, ballon à 25-40 m | 17,5 % | 7,2 % | + 142 % [+ 98 ; + 211] | écart signalé |
+| Défenseur en retard | plus de 3 m derrière la médiane, ballon à 25-40 m | 50,0 % | 13,0 % | + 285 % [+ 223 ; + 359] | écart signalé |
+| Attaquant gardé en jeu | par le défenseur le plus reculé seul, au départ d'une passe | 26,7 % | 17,3 % | + 54 % [+ 42 ; + 69] | écart signalé |
+| Attaquant libre dans la surface | en jeu, à plus de 3 m, ballon à 25 m ou moins | 33,8 % | 41,9 % | − 19 % [− 25 ; − 12] | non tranché, fragile |
+| Axe vide | aucun joueur de champ à 16,5-30 m, 11 m de part et d'autre, ballon à 25-40 m | 35,4 % | 3,1 % | × 11 | écart signalé |
+| Largeur | ballon dans l'axe, à 40-70 m | 36,5 m | 36,7 m | − 1 % [− 3 ; + 2] | ordre de grandeur |
+| Fautes près de son but | à 35 m ou moins, surface comprise, part des fautes | 25,8 % | 20,1 % | + 28 % [+ 19 ; + 39] | non tranché |
+| Hors-jeu | sifflés, par match | 4,44 | 4,47 | − 1 % [− 11 ; + 10] | ordre de grandeur |
+| Relances | passes du jeu courant des défenseurs réussies | 89,1 % | 78,9 % | + 13 % [+ 12 ; + 13] | ordre de grandeur |
+| Ballons perdus | dans le jeu, repris à 35 m ou moins de son but, par match | 8,2 | 10,9 | − 25 % [− 30 ; − 19] | non tranché |
+| Tir après une perte | tir adverse dans les 10 s de ces pertes | 36,8 % | 16,7 % | + 120 % [+ 97 ; + 144] | écart signalé |
+| Buts sur coup de pied arrêté | 15 s ou moins, ou penalty, part des buts | 6,9 % | 31,2 % | − 78 % [− 84 ; − 71] | écart signalé |
+| Buts en contre | 15 s ou moins après la reprise du ballon | 26,3 % | 29,5 % | − 11 % [− 23 ; + 1] | non tranché |
+| D-57 | ballon au ras de la ligne : attaquant libre à 3 m dans la zone 9-20 m | 38,1 % | 70,7 % | − 46 % [− 59 ; − 26] | écart signalé (non contrôlé) |
+| D-59 | réception dans l'axe devant la surface, personne à 5 m | 17,2 % | 54,2 % | − 68 % [− 73 ; − 61] | écart signalé (non contrôlé) |
+| D-74 | attaquant sans ballon à 25-40 m, libre à 5 m | 45,6 % | 47,5 % | − 4 % [− 8 ; + 1] | ordre de grandeur |
+
+**Moteur seul** : 0,5 sortie en chaîne de deux centraux et 7,0 avec un latéral par match ; défenseur attiré hors de sa zone sans presser 49 fois par match (92 s) ; attaquant à la limite de la ligne au départ de la passe : 10,1 % des passes de 0 à 0,3 m, 6,1 % de 0,3 à 0,5 m ; buts : 15,5 % en face-à-face, 8,7 % sur passe dans le dos.
+
+**Lecture d'après série, non déclarée** (`L54b1-hauteur-ligne.log`, 18 matchs) : ballon à 30-35 m, ligne à 29,5 m de son but contre 21,1 m au réel ; à 50-55 m, 37,9 contre 34,2 m.
+
+**Limites** : positions estimées hors de l'image (SkillCorner), autres championnats et saisons que le moteur ; une part élevée cache l'écart sur son complément (relances ratées : 10,9 % contre 21,1 %, deux fois moins qu'au réel).
