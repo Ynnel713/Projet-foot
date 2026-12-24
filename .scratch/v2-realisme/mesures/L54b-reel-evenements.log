@@ -1,0 +1,39 @@
+matchs 1517
+but                                  3869    2.550/match
+but apres autre <=15                    9    0.006/match
+but apres corner >15                   56    0.037/match
+but apres coup franc >15              245    0.162/match
+but apres engagement <=15               7    0.005/match
+but apres engagement >15               26    0.017/match
+but apres gardien <=15                 16    0.011/match
+but apres gardien >15                  42    0.028/match
+but apres sortie de but <=15           37    0.024/match
+but apres sortie de but >15           102    0.067/match
+but apres touche <=15                 230    0.152/match
+but apres touche >15                  360    0.237/match
+but coup franc direct                 113    0.074/match
+but cpa <=15                          823    0.543/match
+but penalty                           300    0.198/match
+but recuperation <=15                 680    0.448/match
+but recuperation >15                  823    0.543/match
+carton Red Card                       149    0.098/match
+carton Second Yellow                  200    0.132/match
+carton Yellow Card                   5509    3.632/match
+carton autre Red Card                  47    0.031/match
+carton autre Second Yellow             17    0.011/match
+carton autre Yellow Card             1173    0.773/match
+faute                               45517   30.005/match
+faute 0-35                           8616    5.680/match
+faute 35-70                         24517   16.162/match
+faute 70-105                        11868    7.823/match
+faute surface                         516    0.340/match
+hj ev                                 518    0.341/match
+hj passe                             6257    4.125/match
+m                                    1517    1.000/match
+passe def                          526428  347.019/match
+passe def ok                       415249  273.730/match
+passe def tiers                    180888  119.241/match
+passe def tiers ok                 143079   94.317/match
+perte tiers                         26350   17.370/match
+perte tiers tir10                     872    0.575/match
+passes def reussies 0.7888049267896085 dans son tiers 0.790981159612578 tir 10s 0.03309297912713473 min 0.10592641830444335

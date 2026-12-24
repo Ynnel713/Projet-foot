@@ -1,0 +1,17 @@
+Bruit du réel seul (moteur égal au réel, sans bruit) : écart relatif, intervalle à 95 %
+1     réel 7.2%, autre lecture 9.5% ; cas 312 sur 4317 ; [-18% ; +27%] ordre de grandeur inatteignable
+2a    réel 13.0%, autre lecture 15.5% ; cas 561 sur 4317 ; [-15% ; +18%] 
+2b    réel 17.3%, autre lecture 15.4% ; cas 2714 sur 15663 ; [-7% ; +9%] 
+5     réel 41.9%, autre lecture 34.7% ; cas 2828 sur 6754 ; [-7% ; +8%] 
+6     réel 3.1%, autre lecture 7.3% ; cas 58 sur 1856 ; [-27% ; +48%] ordre de grandeur inatteignable
+7     réel 36.69, autre lecture 36.74 ; cas 443638 sur 12090 ; [-2% ; +2%] 
+8     réel 20.1%, autre lecture — ; cas 9132 sur 45517 ; [-2% ; +2%] 
+9     réel 4.47, autre lecture — ; cas 6775 sur 1517 ; [-3% ; +3%] 
+10a   réel 78.9%, autre lecture — ; cas 415249 sur 526428 ; [-0% ; +0%] 
+10b   réel 10.87, autre lecture — ; cas 16484 sur 1517 ; [-2% ; +2%] 
+10c   réel 16.7%, autre lecture — ; cas 2751 sur 16484 ; [-3% ; +4%] 
+11a   réel 31.2%, autre lecture — ; cas 1209 sur 3869 ; [-5% ; +5%] 
+11b   réel 29.5%, autre lecture — ; cas 1142 sur 3869 ; [-5% ; +5%] 
+D-57  réel 70.7%, autre lecture 83.3% ; cas 65 sur 92 ; [-15% ; +26%] ordre de grandeur inatteignable
+D-59  réel 54.2%, autre lecture 55.0% ; cas 58 sur 107 ; [-15% ; +20%] ordre de grandeur inatteignable
+D-74  réel 47.5%, autre lecture 44.6% ; cas 9727 sur 20467 ; [-3% ; +3%] 

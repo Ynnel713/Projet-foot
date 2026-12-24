@@ -1,0 +1,93 @@
+moteur : 100 matchs ; réel : skillcorner 20, metrica 2, statsbomb 1517
+
+LECTURES PRINCIPALES (écart relatif, intervalle à 95 %)
+1    trou de plus de 18 m entre deux voisins, ballon à 25-40 m : moteur 17.5%, réel 7.2% (positions estimées comprises 9.5%) ; +142% [+98% ; +211%] ; ÉCART SIGNALÉ
+2a   défenseur à plus de 3 m derrière la médiane, ballon à 25-40 m : moteur 50.0%, réel 13.0% (positions estimées comprises 15.5%) ; +285% [+223% ; +359%] ; ÉCART SIGNALÉ
+2b   passes avec un attaquant gardé en jeu par le plus reculé seul : moteur 26.7%, réel 17.3% (tous à l'image 15.4%) ; +54% [+42% ; +69%] ; ÉCART SIGNALÉ
+5    attaquant en jeu dans la surface, libre à 3 m, ballon à 25 m ou moins : moteur 33.8%, réel 41.9% (tous à l'image 34.7%, Metrica 38.9%) ; -19% [-25% ; -12%] ; non tranché, FRAGILE (tous à l'image : ordre de grandeur)
+6    axe devant la surface vide, ballon à 25-40 m : moteur 35.4%, réel 3.1% (positions estimées comprises 7.3%, Metrica 2.9%) ; +1034% [+714% ; +1556%] ; ÉCART SIGNALÉ
+7    largeur (m), ballon dans l'axe, à 40-70 m : moteur 36.49, réel 36.69 (tous à l'image 36.74, Metrica 36.61) ; -1% [-3% ; +2%] ; ordre de grandeur
+8    fautes à 35 m ou moins de son but, surface comprise (part) : moteur 25.8%, réel 20.1% ; +28% [+19% ; +39%] ; non tranché
+9    hors-jeu sifflés par match : moteur 4.44, réel 4.47 ; -1% [-11% ; +10%] ; ordre de grandeur
+10a  passes du jeu courant des défenseurs réussies (part) : moteur 89.1%, réel 78.9% ; +13% [+12% ; +13%] ; ordre de grandeur
+10b  ballons perdus, repris à 35 m ou moins de son but, par match : moteur 8.16, réel 10.87 ; -25% [-30% ; -19%] ; non tranché
+10c  tir adverse en 10 s après ces pertes (part) : moteur 36.8%, réel 16.7% ; +120% [+97% ; +144%] ; ÉCART SIGNALÉ
+11a  buts, origine : coup de pied arrêté (part) : moteur 6.9%, réel 31.2% ; -78% [-84% ; -71%] ; ÉCART SIGNALÉ
+11b  buts, origine : contre (part) : moteur 26.3%, réel 29.5% ; -11% [-23% ; +1%] ; non tranché
+D-57 centre en retrait au lâcher : attaquant de la zone libre à 3 m : moteur 38.1%, réel 70.7% (tous à l'image 83.3%) ; -46% [-59% ; -26%] ; ÉCART SIGNALÉ, autre variante : trop peu de cas
+D-59 réception dans l'axe devant la surface sans défenseur à 5 m : moteur 17.2%, réel 54.2% (tous à l'image 55.0%) ; -68% [-73% ; -61%] ; ÉCART SIGNALÉ, autre variante : trop peu de cas
+D-74 attaquant sans ballon à 25-40 m, libre à 5 m, ballon à 25-40 m : moteur 45.6%, réel 47.5% (tous à l'image 44.6%, Metrica 56.6%) ; -4% [-8% ; +1%] ; ordre de grandeur
+
+INFORMATION
+attaquant dans la surface, hors-jeu compris, libre à 3 m, ballon à 25 m ou moins : moteur 37.1% ; réel 42.2%, tous à l'image 34.8%, Metrica 39.5%
+attaquant dans la surface, hors-jeu compris, libre à 3 m, ballon à 25-40 m : moteur 36.4% ; réel 33.5%, tous à l'image 26.4%, Metrica 35.3%
+attaquant dans la surface, hors-jeu compris, libre à 5 m, ballon à 25 m ou moins : moteur 15.6% ; réel 15.4%, tous à l'image 14.2%, Metrica 12.8%
+attaquant dans la surface, hors-jeu compris, libre à 5 m, ballon à 25-40 m : moteur 14.9% ; réel 11.1%, tous à l'image 6.0%, Metrica 12.5%
+attaquant en jeu dans la surface, libre à 3 m, ballon à 25-40 m : moteur 29.1% ; réel 29.2%, tous à l'image 24.2%, Metrica 25.2%
+attaquant en jeu dans la surface, libre à 5 m, ballon à 25 m ou moins : moteur 12.5% ; réel 15.2%, tous à l'image 14.6%, Metrica 12.1%
+attaquant en jeu dans la surface, libre à 5 m, ballon à 25-40 m : moteur 7.2% ; réel 8.7%, tous à l'image 5.4%, Metrica 7.0%
+attaquant sans ballon à 25-40 m, axe, libre à 5 m, ballon à 25 m ou moins : moteur 59.4% ; réel 65.9%, tous à l'image 46.6%, Metrica 74.1%
+attaquant sans ballon à 25-40 m, axe, libre à 5 m, ballon à 25-40 m : moteur 38.1% ; réel 45.9%, tous à l'image 41.8%, Metrica 52.1%
+attaquant sans ballon à 25-40 m, couloir extérieur, libre à 5 m, ballon à 25 m ou moins : moteur 76.4% ; réel 47.6%, tous à l'image 43.3%, Metrica 70.5%
+attaquant sans ballon à 25-40 m, couloir extérieur, libre à 5 m, ballon à 25-40 m : moteur 82.5% ; réel 51.6%, tous à l'image 51.0%, Metrica 69.3%
+attaquant sans ballon à 25-40 m, libre à 5 m, ballon à 25 m ou moins : moteur 62.8% ; réel 60.3%, tous à l'image 45.2%, Metrica 73.3%
+attiré hors de sa zone, presseur : secondes par match : moteur 2.18
+attiré hors de sa zone, presseur : épisodes par match : moteur 1.25
+attiré hors de sa zone, sans presser : secondes par match : moteur 91.58
+attiré hors de sa zone, sans presser : épisodes par match : moteur 48.98
+axe devant la surface vide, ballon dans la surface : moteur 12.9% ; réel 15.2%, tous à l'image 9.8%, Metrica 21.1%
+axe devant la surface vide, ballon à 25 m ou moins : moteur 6.9% ; réel 10.1%, tous à l'image 5.2%, Metrica 8.7%
+ballons perdus, repris à 40 m ou moins de son but, par match : moteur 14.47 ; réel 16.70
+buts contre son camp par match : moteur 0.00
+buts hors contre son camp par match : moteur 5.62 ; réel 2.55
+buts, moteur seul : face-à-face (part) : moteur 15.5%
+buts, moteur seul : passe dans le dos (part) : moteur 8.7%
+buts, origine : contre, par match : moteur 1.48 ; réel 0.75
+buts, origine : coup de pied arrêté, par match : moteur 0.39 ; réel 0.80
+buts, origine : inclassable (part) : moteur 0.0% ; réel 0.0%
+buts, origine : inclassable, par match : moteur 0.00 ; réel 0.00
+buts, origine : jeu posé (part) : moteur 64.9% ; réel 33.9%
+buts, origine : jeu posé, par match : moteur 3.65 ; réel 0.87
+buts, origine : touche (part) : moteur 1.8% ; réel 5.3%
+buts, origine : touche, par match : moteur 0.10 ; réel 0.14
+centre en retrait : épisodes par match : moteur 2.40 ; réel 3.00, tous à l'image 0.25, Metrica 0.00
+défenseur à plus de 3 m derrière la médiane, ballon à 25 m ou moins : moteur 60.9% ; réel 18.8%, tous à l'image 14.5%, Metrica —
+défenseur à plus de 3 m derrière la médiane, ballon à 40-70 m : moteur 36.3% ; réel 15.5%, tous à l'image 15.7%, Metrica —
+fautes par match : moteur 24.33 ; réel 30.00
+fautes, gravité : excès d'engagement (part) : moteur 0.7%
+fautes, gravité : imprudente (part) : moteur 87.7%
+fautes, gravité : inconsidérée (part) : moteur 11.6%
+fautes, zone : 35 m ou moins, hors surface (part) : moteur 23.0% ; réel 18.9%
+fautes, zone : 35-70 m (part) : moteur 59.8% ; réel 53.9%
+fautes, zone : au-delà de 70 m (part) : moteur 14.4% ; réel 26.1%
+fautes, zone : surface (part) : moteur 2.8% ; réel 1.1%
+largeur (m), ballon dans l'axe, à 25 m ou moins : moteur 35.57 ; réel 29.89, tous à l'image 27.47, Metrica 30.60
+largeur (m), ballon dans l'axe, à 25-40 m : moteur 34.46 ; réel 32.28, tous à l'image 31.60, Metrica 32.45
+largeur (m), ballon dans un couloir extérieur, à 25 m ou moins : moteur 32.78 ; réel 33.47, tous à l'image 32.35, Metrica 34.53
+largeur (m), ballon dans un couloir extérieur, à 25-40 m : moteur 32.42 ; réel 35.69, tous à l'image 35.07, Metrica 36.19
+largeur (m), ballon dans un couloir extérieur, à 40-70 m : moteur 34.84 ; réel 38.23, tous à l'image 38.13, Metrica 38.90
+passes avec un attaquant à la limite, 0 à 0,3 m de la ligne (part) : moteur 10.1%
+passes avec un attaquant à la limite, 0,3 à 0,5 m de la ligne (part) : moteur 6.1%
+passes du jeu courant des défenseurs par match : moteur 454.87 ; réel 347.02
+réception dans l'axe devant la surface sans défenseur à 3 m : moteur 50.3% ; réel 78.5%, tous à l'image 80.0%, Metrica —
+sorties en chaîne, avec un latéral par match : moteur 7.02
+sorties en chaîne, deux centraux par match : moteur 0.53
+sorties, centraux par match : moteur 38.02
+sorties, latéral par match : moteur 99.27
+trou de plus de 18 m entre deux voisins, ballon à 25 m ou moins : moteur 19.1% ; réel 16.4%, tous à l'image 13.5%, Metrica —
+trou de plus de 18 m entre deux voisins, ballon à 40-70 m : moteur 19.7% ; réel 8.2%, tous à l'image 7.8%, Metrica —
+trou de plus de 18 m, ligne à cinq ou plus, ballon à 25 m ou moins : moteur 21.1% ; réel 7.6%, tous à l'image 5.3%, Metrica —
+trou de plus de 18 m, ligne à cinq ou plus, ballon à 25-40 m : moteur 18.8% ; réel 4.3%, tous à l'image 2.8%, Metrica —
+trou de plus de 18 m, ligne à cinq ou plus, ballon à 40-70 m : moteur 16.2% ; réel 3.8%, tous à l'image 2.9%, Metrica —
+trou de plus de 18 m, ligne à quatre, ballon à 25 m ou moins : moteur 18.6% ; réel 18.3%, tous à l'image 15.2%, Metrica —
+trou de plus de 18 m, ligne à quatre, ballon à 25-40 m : moteur 17.1% ; réel 11.0%, tous à l'image 8.3%, Metrica —
+trou de plus de 18 m, ligne à quatre, ballon à 40-70 m : moteur 20.7% ; réel 9.6%, tous à l'image 9.4%, Metrica —
+distance de la ligne à son but (m), ballon à 25 m ou moins, médiane et 90e centile : moteur 17.5 et 25.0 ; réel 13.0 et 19.5
+distance de la ligne à son but (m), ballon à 25-40 m, médiane et 90e centile : moteur 30.0 et 36.0 ; réel 21.0 et 30.0
+distance de la ligne à son but (m), ballon à 40-70 m, médiane et 90e centile : moteur 38.5 et 47.5 ; réel 34.5 et 45.5
+plus grand écart entre voisins (m), ballon à 25 m ou moins, médiane et 90e centile : moteur 14.5 et 19.5 ; réel 12.5 et 19.5
+plus grand écart entre voisins (m), ballon à 25-40 m, médiane et 90e centile : moteur 14.5 et 19.5 ; réel 12.0 et 17.0
+plus grand écart entre voisins (m), ballon à 40-70 m, médiane et 90e centile : moteur 15.5 et 20.0 ; réel 13.0 et 17.5
+retard sur la médiane (m), ballon à 25 m ou moins, médiane et 90e centile : moteur 3.5 et 7.5 ; réel 1.5 et 3.5
+retard sur la médiane (m), ballon à 25-40 m, médiane et 90e centile : moteur 3.0 et 7.0 ; réel 1.0 et 3.5
+retard sur la médiane (m), ballon à 40-70 m, médiane et 90e centile : moteur 2.0 et 6.0 ; réel 1.5 et 4.0
