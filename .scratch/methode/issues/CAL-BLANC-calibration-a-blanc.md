@@ -56,7 +56,7 @@ Séries : 180 matchs pour les neuf leviers, 99 pour la combinaison, 200 pour les
 
 **Prix payé** (écarts démontrés) : passes + 20 par match [+ 4 ; + 36] (+ 1,5 %), face-à-face + 4,1, centres + 0,5 par équipe, part des tirs de près 63 → 74 %, arrêts − 2,5. Passes réussies, corners, fautes, tacles, hors-jeu et penaltys : aucun écart démontré. L'xG n'est pas comparable (les trois leviers changent sa règle).
 
-**3. Les attributs restent-ils visibles ?** Oui pour ceux qui étaient testés (équipe à 85 contre équipe à 60, 20 matchs par attribut) :
+**3. Les attributs restent-ils visibles ?** Cinq attributs testés sur 34 (équipe à 85 contre équipe à 60, 20 matchs par attribut) : Aggression, Tackling et Decisions restent visibles ; Anticipation garde un effet établi mais passe sous le seuil de 15 % ; Finishing est à confirmer. Aucune réponse pour les 29 autres sous ces réglages (`ATT-02` les lit sur le moteur réel, pas sous ces réglages) :
 
 | Attribut | Moteur d'aujourd'hui | Combinaison A | Lecture |
 |---|---|---|---|
@@ -86,4 +86,5 @@ Séries : 180 matchs pour les neuf leviers, 99 pour la combinaison, 200 pour les
 - 24/12/2026, Claude : contrôleur de sonde `SÉRIE POSSIBLE` au second passage (cinq points de critères corrigés avant la série). Relevés gardés au dépôt en version réduite aux grandeurs lues (`cal-blanc-leviers.jsonl`, `cal-blanc-combinaison.jsonl`, `cal-blanc-attributs.jsonl`), même lecture que les relevés complets. Copies de `C:\simulafoot-series\CAL-BLANC` effacées.
 - 24/12/2026, passage 1 : expert `APPROVED_WITH_RESERVATIONS` (A1, conséquence pour `L124` fausse ; A2, « hors de portée » et levier manquant dits établis alors qu'ils sont déduits ; A3, passes sans intervalle ; A4 facultatif) ; contrôle qualité `REFUSÉ` (écart des passes démontré alors que le texte disait le contraire ; lecture du prix non validée, combinaison non reconstructible, préparation interrompue non vue). Tout est corrigé dans le sens demandé, puis relu.
 - 24/12/2026, passage 2 : expert `APPROVED`, réserves A1 à A4 levées ; contrôle qualité `VALIDÉ` ; clôture `VALIDÉ`.
+- 24/12/2026, remarque du propriétaire après livraison : réponse 3 reformulée, « Oui pour ceux qui étaient testés » était trop favorable à Anticipation (+ 15 % → + 10 %, seuil de 15 %) ; aucun chiffre changé, aucun match rejoué. Porteur et rendez-vous de D-83 précisés dans `docs/DETTES.md`.
 - Durée réelle : environ 1 h 15 de travail effectif (estimé 3 h, − 58 %) : leviers réduits à un essai chacun, une seule combinaison possible, lecture d'`ATT-01b` réutilisée. Machine : 28 + 17 + 33 min.

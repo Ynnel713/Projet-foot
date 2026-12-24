@@ -51,6 +51,8 @@ Agility joue déjà dans la rotation (`07f`) et Composure dans le tir : la règl
 
 **Bloque :** `L100a2`, `L100b`, `L80`, `L84`.
 
+**Dette portée :** D-83, occasions trop faciles (`docs/DETTES.md`, `CAL-BLANC`) : 17,0 % des tirs marquent, contre environ 11 % au réel ; cause déduite, non mesurée. Rendez-vous : porte 3 (`L106`).
+
 **Status:** à faire
 
 ## Estimation
@@ -72,6 +74,7 @@ Confiance : moyenne (point délicat : plongeon et gestes contre le gardien sans 
 - [ ] Le gardien n'utilise plus Tackling ni Aggression pour intervenir sur le porteur (test)
 - [ ] En match (100 matchs, PC, avant/après) : les 8 métriques du `L106` ; distribution des issues dans la cible, ni {80 % arrêt, 20 % but} ni {100 % but} ; plus de gardien dépassé de près sans geste ; buts dans le bruit ou écart expliqué
 - [ ] Le gardien qui hésite au face-à-face (un pas puis retour, environ 4 par match) et le gardien en mouvement au tir font partie des issues mesurées ; si la cause est le défenseur qui entre et sort de la zone de gêne, elle se corrige dans ce lot (constat du `L155`, fusionné le 17/12/2026, DEC-085)
+- [ ] D-83 rapportée avant/après, en témoin et jamais en cible (règle d'or) : buts par tir, nombre de tirs, part des tirs de près (16 m), face-à-face par match ; dette relue et son statut écrit dans `docs/DETTES.md`
 - [ ] Déterminisme à graine fixée (deux exécutions, PC) ; suite complète passée
 
 ## Comments

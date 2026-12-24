@@ -8,6 +8,8 @@
 
 **À lire aussi (contrat de la porte 2) :** part des défenseurs qui laissent un attaquant en jeu en le marquant (`L53a` : 397 cas sur 40 matchs, 27,0 %, moteur d'avant le `L163`) ; D-57 ; cumul des deux reculs d'un défenseur lent qui lit la profondeur (Pace par la ligne, Anticipation par la couverture, DEC-255) ; origine des buts, qui tient lieu de diagnostic des buts si leur baisse n'est pas démontrée au `L54a`.
 
+**Dettes portées :** D-09, coulissement latéral en retard, surtout du côté faible (DEC-263 ; ce que la mesure doit départager : `docs/DETTES.md`) ; D-84 (b), joueur qui hésite et repart en arrière dans les 2 s, effet à l'écran sans mesure validée (`docs/DETTES.md`, `ECRAN-01`). Rendez-vous des deux : porte 3 (`L106`).
+
 **Classification :** mesure seule. **Critère d'arrêt :** seuils, zones et repères réels (sourcés ou « non trouvé ») proposés au propriétaire avant le code ; un écart devient une dette nommée, jamais un ticket créé ici (DEC-108).
 
 **Blocked by :** `L54a`. **Bloque :** phase 3.
@@ -20,6 +22,8 @@
 
 - [ ] Critères du `10j` et du `41`, repris et chiffrés au lancement
 - [ ] Indicateurs définis dans `docs/INDICATEURS_V2.md`, rapport publié sur 50 matchs au moins
+- [ ] D-09 : coulissement relu avec la même sonde, côté faible à part, avec le déplacement du ballon et la part du mouvement dirigée vers la place ; statut de la dette écrit dans `docs/DETTES.md`
+- [ ] D-84 (b) : au lancement, avant toute série, choisir un défaut connu et visible à l'image, autre que les allers-retours de rôle corrigés au `L195`, puis vérifier que la sonde le retrouve (DEC-185) ; si oui, mesure rapportée et statut de la dette écrit dans `docs/DETTES.md` ; sinon, retour au propriétaire à la porte 3, sans report automatique
 - [ ] Déterminisme, suite complète, durée réelle relevée
 
 ## Comments
