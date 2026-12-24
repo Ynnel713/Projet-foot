@@ -71,7 +71,7 @@ KEEPER_OPEN_GOAL_MAX = 2.5
 # plus ballon) ; il contre le tir avec la chance `BLOCK_CHANCE` x cette part (le tir vise un point du but au hasard).
 # Chaque défenseur tire sa chance, du plus proche du tireur au plus loin. Même règle pour décider et pour résoudre.
 # Réel : 20 à 28 % des tirs contrés (ordre de grandeur, ticket 28) ; 22,5 % en Bundesliga 2015-16 (189 sur 840).
-BLOCK_WIDTH_M = 1.0
+BLOCK_WIDTH_M = portee.LEG_REACH_M
 BLOCK_CHANCE = 0.6
 # Contre physique (ticket v2-realisme/05c, proposé le 09/11/2026, validé par délégation du propriétaire) : le tir en vol
 # touche un défenseur de champ qui passe à sa portée ; avant `BLOCK_REACTION_S` après la frappe, il n'a pas le temps de

@@ -1,0 +1,13 @@
+matchs : 100
+   empreintes identiques à la référence (L20a-base-100.json) : 100 / 100
+   départs de passe vers un receveur marqué relevés : 409.0 par match
+
+== M2 (critères déclarés)
+   (1) distance marqueur-receveur (m) : 4.30 / 7.17 / 11.53 ; distance de marquage visée 2.09 / 2.92 / 3.72 ; écart 1.47 / 4.38 / 8.64 (médiane 4.38 m, seuil 2 m)
+   (2) titre récent (< 1 s) :  31.9 % [ 31.4 ;  32.5] ; ancienneté (s) 0.60 / 1.40 / 2.50
+   (3) distance au point de marquage (m) : 3.79 / 7.17 / 11.31 ; vitesse vers ce point (m/s) 1.70 / 3.18 / 4.14
+   (4) atteignable, temps de vol réel :   1.6 % [  1.4 ;   1.8] ; temps de vol (s) 0.50 / 0.60 / 0.80
+   marqueur à sa distance (écart <= 1 m) : 20.7 % ; parmi eux atteignable 5.0 %
+   ISSUE M2 (règle de Fred) : manque en amont
+   information, avant-centre : distance 2.71 / 4.88 / 8.78 m ; écart 0.52 / 2.77 / 6.38 ; atteignable 4.9 %
+durée : 12.1 min

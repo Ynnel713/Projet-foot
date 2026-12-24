@@ -1,0 +1,15 @@
+Contrôle, valeurs sans correction (compteurs de la vérification ; compteurs du tableau) :
+  fc8b8e7c : indicateur 3 28.83 % ; 28.83 % | indicateur 1 2100.70 m dont collés 364.20 ; 2100.70 dont 364.20
+  3eefd3f3 : indicateur 3 21.82 % ; 21.82 % | indicateur 1 1521.47 m dont collés 202.34 ; 1521.47 dont 202.34
+  fee27bc2 : indicateur 3 21.39 % ; 21.39 % | indicateur 1 2097.66 m dont collés 508.47 ; 2097.66 dont 508.47
+  fb274824 : indicateur 3 21.50 % ; 21.50 % | indicateur 1 1526.40 m dont collés 204.09 ; 1526.40 dont 204.09
+  depot : indicateur 3 20.94 % ; 20.94 % | indicateur 1 1541.83 m dont collés 196.18 ; 1541.83 dont 196.18
+(a) parts, tous matchs réunis :
+  fc8b8e7c : seuls hors-jeu 34.3 % des seuls ; attaquants hors-jeu 15.7 % | arrivée 16.5 % des mètres, 33.9 % des collés
+  3eefd3f3 : seuls hors-jeu 45.1 % des seuls ; attaquants hors-jeu 16.9 % | arrivée 21.3 % des mètres, 39.6 % des collés
+  fee27bc2 : seuls hors-jeu 44.9 % des seuls ; attaquants hors-jeu 16.8 % | arrivée 18.5 % des mètres, 22.6 % des collés
+  fb274824 : seuls hors-jeu 43.7 % des seuls ; attaquants hors-jeu 16.6 % | arrivée 21.0 % des mètres, 37.2 % des collés
+  depot : seuls hors-jeu 46.4 % des seuls ; attaquants hors-jeu 17.2 % | arrivée 20.8 % des mètres, 36.9 % des collés
+V1 (b) attaquants seuls sans hors-jeu (%) : 22.34 -> 14.24, écart -8.10 [-9.50 ; -6.70], bande ± 1.40, 40 matchs : hors de la bande, baisse ; aujourd'hui 13.44
+V2 (b) mètres sans arrivée : 1709.39 -> 1205.83, écart -503.56 [-566.14 ; -440.97], bande ± 85.47, 40 matchs : hors de la bande, baisse ; aujourd'hui 1221.17
+V2 (c) mètres collés sans arrivée : 393.58 -> 128.24, écart -265.34 [-282.19 ; -248.49], bande ± 19.68, 40 matchs : hors de la bande, baisse ; aujourd'hui 123.71

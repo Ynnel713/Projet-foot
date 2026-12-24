@@ -1,0 +1,28 @@
+instant 41 Mohammed Salisu DC position Vec2(x=69.46479878087283, y=44.51561712290716) ballon Vec2(x=34.86402794003031, y=19.11913530030108) porteur Fredrik Oppegård receveur None
+moteur
+  Anticipation 11 Teamwork 11 : se replacer cible (56.538, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 11 Teamwork 99 : se replacer cible (60.423, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 99 Teamwork 11 : se replacer cible (59.538, 40.055) ; ligne lue None ; profondeur {'away': 'Mohammed Salisu'}
+  Anticipation 99 Teamwork 99 : se replacer cible (63.423, 40.055) ; ligne lue None ; profondeur {'away': 'Mohammed Salisu'}
+lecture de la ligne de passe coupée
+  Anticipation 11 Teamwork 11 : se replacer cible (56.538, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 11 Teamwork 99 : se replacer cible (60.423, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 99 Teamwork 11 : se replacer cible (59.538, 40.055) ; ligne lue None ; profondeur {'away': 'Mohammed Salisu'}
+  Anticipation 99 Teamwork 99 : se replacer cible (63.423, 40.055) ; ligne lue None ; profondeur {'away': 'Mohammed Salisu'}
+lecture de la profondeur coupée
+  Anticipation 11 Teamwork 11 : se replacer cible (56.538, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 11 Teamwork 99 : se replacer cible (60.423, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 99 Teamwork 11 : se replacer cible (56.538, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 99 Teamwork 99 : se replacer cible (60.423, 40.055) ; ligne lue None ; profondeur {}
+retard de Teamwork coupé
+  Anticipation 11 Teamwork 11 : se replacer cible (60.423, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 11 Teamwork 99 : se replacer cible (60.423, 40.055) ; ligne lue None ; profondeur {}
+  Anticipation 99 Teamwork 11 : tenir sa place cible (63.423, 40.055) ; ligne lue None ; profondeur {'away': 'Mohammed Salisu'}
+  Anticipation 99 Teamwork 99 : se replacer cible (63.423, 40.055) ; ligne lue None ; profondeur {'away': 'Mohammed Salisu'}
+
+Même instant figé, rejoué par le moteur d'avant (copie e9fb10c1) :
+moteur C:\simulafoot-series\L195-base\v2engine\anticipation.py correctif L195 : False
+  Anticipation 11 Teamwork 11 : se replacer x = 56.538
+  Anticipation 11 Teamwork 99 : se replacer x = 60.423
+  Anticipation 99 Teamwork 11 : se replacer x = 59.538
+  Anticipation 99 Teamwork 99 : se replacer x = 63.423

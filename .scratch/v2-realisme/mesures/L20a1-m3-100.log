@@ -1,0 +1,10 @@
+matchs : 100 ; réceptions avec contact dans le dos relevées : 3340 (sans vol relevé : 0)
+
+== M3 (critères de Fred)
+   (b) géométrie : regarder le ballon donnerait dos au jeu :  27.7 % [ 26.4 ;  29.0]
+   (a) règle vraie au moins une fois pendant le vol :  62.3 % [ 60.6 ;  64.0] ; au dernier pas :  50.5 % [ 48.8 ;  52.1]
+       parmi les cas à géométrie possible : vraie au dernier pas  52.3 % [ 49.6 ;  55.1]
+   (c) règle vraie et géométrie possible : cap non suivi (ball_facing > 30°)  53.1 % [ 48.3 ;  57.9] ; dos au jeu obtenu  45.5 % [ 41.1 ;  49.8]
+   dos au jeu, tous cas :   9.9 % [  9.0 ;  10.8] ; à géométrie possible :  26.1 % [ 23.4 ;  28.7] ; impossible :   3.7 % [  3.0 ;   4.4]
+   répartition : géométrie possible et règle vraie 14.5 % ; possible et règle fausse 13.2 % ; impossible 72.3 %
+durée : 12.4 min

@@ -1,0 +1,28 @@
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 12.12 ; candidat 12.11 ; écart -0.01259 (-0.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 14.08 ; candidat 14.07 ; écart -0.006836 (-0.0%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.65 ; candidat 32.79 ; écart +0.1347 (+0.4%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.1674 ; candidat 0.1704 ; écart +0.002929 (+1.7%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+5. Couverture du presseur (part)
+  référence 0.5754 ; candidat 0.5747 ; écart -0.0006925 (-0.1%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8854 ; candidat 0.8814 ; écart -0.004082 (-0.5%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 8.42 ; candidat 7.83 ; écart -0.59 (-7.0%) ; bande ± 8.8% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.23 ; candidat 4.17 ; écart -0.06 (-1.4%) ; bande ± 12.6% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.06799 ; candidat 0.06789 ; écart -9.635e-05 (-0.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 5.36 ; candidat 5.49 ; écart +0.13 (+2.4%) ; bande ± 11.5% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 17.89 ; candidat 17.13 ; écart -0.755 (-4.2%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; vert
+12. Gardien : face-à-face par match (témoin)
+  référence 20.58 ; candidat 18.97 ; écart -1.61 (-7.8%) ; bande ± 6.0% ; n = 100 ; alerte si hausse ; baisse rapportée
+
+Alertes : 0

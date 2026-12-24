@@ -29,6 +29,7 @@ $fichiersSurveilles = @(
     ".claude/qc/detection-git.ps1",
     # cloture.py est execute par le verrou ; expert.md fixe les outils (lecture seule) de l'expert.
     ".claude/skills/valider-ticket-simulafoot/cloture.py",
+    ".claude/skills/valider-ticket-simulafoot/forme.py",
     ".claude/agents/expert.md"
 )
 # Exemplaires globaux du poste (~/.claude), qui peuvent l'emporter sur ceux du depot :

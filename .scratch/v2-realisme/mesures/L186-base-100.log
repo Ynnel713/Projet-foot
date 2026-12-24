@@ -1,0 +1,175 @@
+﻿autotest (L184, L184b, L185, L186) :
+   [0.0, 4.0, 7.0] : Init 10.0 s, Rel 2.0 s -> OK
+   [0.0, 6.0] : Init 10.0 s, Rel 0.0 s -> OK
+   [0.0, 1.0, 2.0, 3.0] : Init 5.0 s, Rel 3.0 s -> OK
+   marge, receveur seul à 30 m : +3.48 s -> OK (non atteignable)
+   marge, attaquant à 3 m      : -0.16 s -> OK (atteignable)
+   dos au jeu, défenseur à 2,5 m, 2 s pour décider : couvert=True (orientation 180.0°) -> OK
+   face au jeu, défenseur à 30 m, 2 s pour décider : couvert=False (orientation 0.0°) -> OK
+   dos au jeu, défenseur à 30 m : en difficulté=True -> OK
+   face au jeu, défenseur à 2,5 m, 2 s restantes : en difficulté=True -> OK
+   face au jeu, défenseur à 30 m : en difficulté=False -> OK
+   une touche, défenseur à 1 m : en difficulté=True -> OK
+   une touche, défenseur à 3 m : en difficulté=False -> OK
+   capture au contact : OK
+matchs : 100
+== 0. validité de l'instrument
+   empreintes identiques à la référence (L20a3-sonde-100.json) : 100 / 100
+   lancements classés : 100.00 % (seuil ≥ 99,5 %)
+   fenêtre reconstruite = trigger_until : 99.999 % des pas (seuil ≥ 99,9 %) ; désaccords sur l'état actif au lancement : 2
+   écart max M + Rel + Init - T_act : 0 pas (seuil ≤ 1)
+   mi-temps : objet DefensiveRoles neuf détecté, état de la sonde remis à zéro (aucune relance à travers)
+
+== 1. excès (issue 4, DEC-168 : P ≤ 17 % = pas d'excès)
+   P = T_act / D :  75.9 % [ 75.4 ;  76.4]
+   par équipe et par match : T_act 27.7 min ; D 36.5 min ; fenêtre ouverte (tout état) 33.0 min ; T_act par minute de match 0.271
+   états pendant la fenêtre ouverte : S1 ballon mort 2.2 % ; S2 porteur adverse 56.5 % ; S3 passe adverse en vol 27.3 % ; S4 ballon à l'équipe 9.5 % ; S5 ballon libre 4.5 %
+   S1 avec porteur désigné : 0.00 min par équipe et par match
+
+== 2. partition du temps actif (issue = part ≥ 50 %)
+   temps mort (durée fixe)        7.1 % [  6.9 ;   7.2]  (1.95 min par équipe)
+   relances                      17.3 % [ 17.2 ;  17.5]  (4.80 min par équipe)
+   lancements initiaux           75.6 % [ 75.4 ;  75.8]  (20.91 min par équipe)
+   temps mort par extinction : E1 ballon mort 0.0 % ; E2 ballon à l'équipe 0.0 % ; E3 terrain repris 7.0 % ; E4 fin de transition 0.0 %
+   option A (information, majorant) : prolongation  40.0 % [ 39.5 ;  40.4]
+   lecture littérale de l'issue 3 : T_act dans des épisodes sans relance  45.1 % [ 44.7 ;  45.5]
+
+== 3. par déclencheur
+   contre-pressing         105.1 lancements par équipe et par match ; relances   8.0 % ; part de T_act  27.3 % (Init 26.6, Rel 0.7, M 0.0)
+   contrôle raté            39.3 lancements par équipe et par match ; relances  43.7 % ; part de T_act   2.7 % (Init 2.2, Rel 0.5, M 0.0)
+   passe en retrait        201.8 lancements par équipe et par match ; relances  62.2 % ; part de T_act  41.1 % (Init 27.4, Rel 6.7, M 7.0)
+   réception en reculant   165.0 lancements par équipe et par match ; relances  74.7 % ; part de T_act  28.9 % (Init 19.4, Rel 9.5, M 0.0)
+   total : 511.2 lancements par équipe et par match ; relances 53.7 % ; retrait + recul (information) 15.8
+   épisodes : 236.7 par équipe et par match ; durée médiane 6.8 s, 9e décile 14.4 s, moyenne 8.4 s ; sans relance 45.3 %
+   PPDA (information) : 5.93
+
+== témoins (jamais une cible)
+   buts par match 6.26 ; tirs par match 35.6
+
+
+######## L184b, étape 2a ########
+== 0. validité (suite)
+   lancements mesurés : 366.8 par équipe et par match ; garde observée définie 99.939 % (seuil ≥ 99 %) ; non définis : garde non définie (fin de match) 23, garde non définie (mi-temps) 22
+   temps actif tenu par ces lancements (dernier lancement) : 76.4 % de T_act (information ; le L184 attribuait le temps initial à la classe du premier lancement et les relances à celle de la relance)
+
+== A. atteinte (hypothèse : part non atteignable ≥ 50 % du temps actif ; intervalle par grappes)
+   part non atteignable, temps actif (avec délai de réaction) :  31.2 % [ 30.7 ;  31.8]
+   sensibilité sans délai de réaction                         :  14.8 % [ 14.4 ;  15.1]
+   en nombre de lancements (information)                      :  41.9 % [ 41.3 ;  42.4]
+   passe en retrait       temps actif non atteignable  33.3 % [ 32.7 ;  33.9] ; sans réaction  16.2 % [ 15.8 ;  16.6]
+   réception en reculant  temps actif non atteignable  28.9 % [ 28.2 ;  29.6] ; sans réaction  13.1 % [ 12.6 ;  13.6]
+   ISSUE (règle écrite avant la série) : négatif
+   garde observée : médiane 1.70 s, moyenne 2.07 s ; arrivée du plus rapide (réaction comprise) : médiane 1.60 s ; marge : médiane -0.22 s, 1er décile -2.26 s, 9e décile 1.44 s
+
+== B. orientation (réception en reculant : part des receveurs qui ne sont pas dos au jeu)
+   passe en retrait       pas dos au jeu : lancements  97.6 % [ 97.4 ;  97.7] ; temps actif  97.3 % [ 97.1 ;  97.5]
+   réception en reculant  pas dos au jeu : lancements  79.4 % [ 78.8 ;  80.0] ; temps actif  79.9 % [ 79.3 ;  80.5]
+
+== C. information
+   passes en retrait de 3 m ou plus de l'adversaire : 201.8 par équipe et par match ; part qui déclenche 100.0 % (par construction : même détection que le moteur)
+   tiers haut    (vu de l'équipe qui presse) :  12.0 % des lancements,  13.4 % du temps actif ; non atteignables  39.1 %
+   tiers médian  (vu de l'équipe qui presse) :  75.5 % des lancements,  74.8 % du temps actif ; non atteignables  43.0 %
+   tiers bas     (vu de l'équipe qui presse) :  12.6 % des lancements,  11.8 % du temps actif ; non atteignables  38.2 %
+   récupération pendant la fenêtre, lancements atteignables     :  15.7 % (213.0 par équipe et par match)
+   récupération pendant la fenêtre, lancements non atteignables :  13.6 % (153.6 par équipe et par match)
+   pression au lancement (rayon 5 m) : moyenne 0.192 ; part sous pression > 0 49.2 %
+   temps de décision restant au lancement (ball.next_decision_s - instant) : médiane 0.78 s, moyenne 0.98 s ; corrélation garde / décision 0.53
+   temps de décision calculé à l'avance : oui, à la réception (v2engine/match.py:1720, possession.reception_delay_s, v2engine/possession.py:494 ; orientation, type de réception, pression)
+
+
+######## L185, étape 1 : ballon couvert ########
+== 0. validité (suite)
+   H1 : 31068 secondes au plafond (sous-ensemble du L183) ; état défini 100.000 % (seuil ≥ 99 %) ; passes adverses en vol exclues (domaine, moitié adverse) : 438.7 secondes par match
+   H2 : 366.8 lancements mesurés par équipe et par match ; état défini 100.000 % (seuil ≥ 99 %)
+   plafond limitant reproduit (sous-ensemble du L183, L183b : 79,6 %) :  79.2 % [ 78.6 ;  79.9] (39214 secondes)
+
+== H1 « ballon couvert » (D-36) : au plafond, part des secondes où le ballon est couvert
+   couvert (temps ET orientation)   :   4.9 % [  4.7 ;   5.1]   <- critère déclaré
+   (b) temps OU orientation         :  81.6 % [ 81.0 ;  82.2]
+   (c) sans délai de réaction       :   5.4 % [  5.2 ;   5.7]
+   (a) porteur pressé du bloc       : 100.0 % [100.0 ; 100.0]
+   ISSUE H1 (règle écrite avant la série) : négative
+   information : en réception 89.7 % des secondes (couvert 5.2 %), en conduite 10.3 % (couvert 2.0 %)
+   couvert   : montée requise au-dessus du plafond (m) 4.45 / 8.40 / 12.59 ; espace dans le dos (m) 23.36 / 28.79 / 34.06 ; temps restant (s) 0.68 / 1.78 / 2.39 ; orientation (°) 108.40 / 130.00 / 155.30
+   découvert : montée requise au-dessus du plafond (m) 4.41 / 8.18 / 12.66 ; espace dans le dos (m) 22.34 / 27.23 / 32.17 ; temps restant (s) 0.26 / 0.70 / 1.51 ; orientation (°) 3.40 / 10.00 / 23.00
+   strate défense placée       : couvert   2.8 % [  2.5 ;   3.1]
+   strate transition défensive : couvert   6.6 % [  6.2 ;   7.0]
+   domaine entier de la loi au plafond (information) : couvert   3.7 % [  3.6 ;   3.9]
+
+== H2 « receveur en difficulté » (D-37) : part du temps actif ouverte sur une réception découverte
+   découvert, couvert (temps ET orientation)   :  96.5 % [ 96.4 ;  96.7]   <- critère déclaré
+   découvert, (b) temps OU orientation         :  56.8 % [ 56.4 ;  57.3]
+   découvert, (c) sans délai de réaction       :  96.5 % [ 96.4 ;  96.7]
+   découvert, (a) porteur pressé du bloc       :  79.3 % [ 79.0 ;  79.7]
+   ISSUE H2 (règle écrite avant la série) : positive
+   en nombre de lancements (information) : découvert  96.8 % [ 96.7 ;  96.9]
+   passe en retrait       : découvert  97.4 % [ 97.2 ;  97.6]
+   réception en reculant  : découvert  95.5 % [ 95.2 ;  95.7]
+   lancements initiaux    : découvert  96.7 % [ 96.4 ;  96.9]
+   relances               : découvert  96.5 % [ 96.3 ;  96.6]
+   récupération pendant la fenêtre, lancement couvert   :  13.6 % (11.7 par équipe et par match) ; temps restant (s) 0.00 / 2.12 / 2.73
+   récupération pendant la fenêtre, lancement découvert :  14.9 % (355.2 par équipe et par match) ; temps restant (s) 0.00 / 0.76 / 1.28
+   tiers haut    :  12.0 % des lancements ; découverts  96.2 %
+   tiers médian  :  75.5 % des lancements ; découverts  97.2 %
+   tiers bas     :  12.5 % des lancements ; découverts  94.9 %
+
+== issues croisées (règle écrite avant la série)
+   H1 négative, H2 positive -> H1 négative, H2 positive : correctif du déclencheur seulement ; D-36 remonte au propriétaire (niveau 3)
+
+
+######## L186, base : receveur en difficulté (DEC-188) ########
+== 0. validité de l'instrument
+   lancements retrait / recul : 366.8 par équipe et par match (L185 : 363,8) ; mesurés 100.00 %
+   capture au contact trouvée : 99.91 % des mesurés (le reste : « sans réception »)
+   correspondance trace (ReceptionEvent) : trouvée 100.00 % ; type et aveugle identiques 100.00 % (seuil ≥ 99 %)
+   P (T_act / D face, recompté) :  75.9 % [ 75.4 ;  76.3] ; sonde du L184 :  75.9 % [ 75.4 ;  76.3] (L184 : 75,6 %)
+
+== 1. catégories (part des lancements mesurés, grappes par match)
+   (a) dos seul                         :  13.3 % [ 13.0 ;  13.5] (48.7 par équipe et par match)
+   (b) atteint seul                     :  27.1 % [ 26.8 ;  27.5] (99.6 par équipe et par match)
+   les deux                             :   8.8 % [  8.6 ;   9.0] (32.3 par équipe et par match)
+   aucune (pas en difficulté)           :  50.8 % [ 50.4 ;  51.2] (186.3 par équipe et par match)
+   en difficulté (a OU b)               :  49.2 % [ 48.8 ;  49.6] (180.6 par équipe et par match)
+   une touche                           :  48.5 % [ 47.9 ;  49.1] (177.8 par équipe et par match)
+   déjà à portée                        :   6.5 % [  6.3 ;   6.7] (23.8 par équipe et par match)
+   porteur gardien                      :   3.0 % [  2.9 ;   3.2] (11.1 par équipe et par match)
+   sans réception                       :   0.1 % [  0.1 ;   0.1] (0.3 par équipe et par match)
+   (a) avec kind seul (sensibilité)     :   4.7 % [  4.5 ;   4.8] (17.2 par équipe et par match)
+   en difficulté + 0,1 s (sensibilité)  :  51.4 % [ 51.0 ;  51.9] (188.7 par équipe et par match)
+   passe en retrait       : en difficulté  39.7 % [ 39.2 ;  40.2]
+   réception en reculant  : en difficulté  60.9 % [ 60.2 ;  61.5]
+   une touche en difficulté : 27.3 %
+
+== 2. critère 1 : P et joueurs-secondes de suivi (base) et prédiction mécanique du filtre
+   1a P (points de %)                     : base    75.76 (écart-type 3.14) ; prédit    54.75 ; baisse prédite -21.01 pt ; SE apparié prudent 0.314 ; effet minimal détectable 0.878 ; baisse / EMD = 23.9
+      règle d'ambiguïté : baisse significative inférieure à 10.50 pt (moitié de la prédite)
+   1b suivi (joueurs-s par équipe-match)  : base 12309.18 (écart-type 1429.79) ; prédit  8283.90 ; baisse prédite -4025.28 j-s ; SE apparié prudent 142.979 ; effet minimal détectable 400.341 ; baisse / EMD = 10.1
+      règle d'ambiguïté : baisse significative inférieure à 2012.64 j-s (moitié de la prédite)
+
+== 3. critère 2 : récupération pendant la fenêtre, par lancement (base)
+   tous les lancements retrait / recul :  14.8 % [ 14.5 ;  15.1]
+   lancements gardés par le filtre     :  14.7 % [ 14.3 ;  15.1]
+   lancements refusés par le filtre    :  14.9 % [ 14.6 ;  15.3]
+   puissance (par match) : SE apparié prudent 0.20 points ; effet minimal détectable 0.56 points ; bande DEC-155 = max(± 5 % relatifs = ± 0.74 points, ± 1,96·SE apparié)
+
+== 4. garde : récupérations totales par équipe et par match (base)
+   moyenne 108.7 (écart-type 11.4) ; SE apparié prudent 1.14 ; effet minimal détectable 3.19 ; ± 5 % = ± 5.44
+   récupérations pendant la fenêtre des lancements refusés : 27.8 par équipe et par match (en jeu)
+
+== 5. testabilité (règle de DEC-188, écrite avant la série)
+   part en difficulté 49.2 % ; (a) seule 9736 ; (b) seule 19911 ; baisse prédite de P / EMD 23.9 -> ISSUE : positive (testable) : code, puis série unique
+
+== 6. cas à vérifier à la main (12)
+   [dos au jeu] match 14, défend away, t 2244.7 s, receveur Pavel Sulc (61.31, 36.72) cap (0.775, -0.632) ; kind de face, aveugle True ; trace ['de face', True] ; temps restant 0.0 s ; meilleure arrivée 0.788 s ; une touche True ; classe réception en reculant
+   [dos au jeu] match 90, défend home, t 1268.2 s, receveur Mathys Detourbet (51.57, 13.34) cap (-0.555, 0.832) ; kind de face, aveugle True ; trace ['de face', True] ; temps restant 1.232 s ; meilleure arrivée 1.384 s ; une touche False ; classe réception en reculant
+   [dos au jeu] match 15, défend away, t 1583.6 s, receveur Pierre Lees-Melou (38.24, 38.1) cap (0.653, -0.757) ; kind de face, aveugle True ; trace ['de face', True] ; temps restant 0.0 s ; meilleure arrivée 0.988 s ; une touche True ; classe réception en reculant
+   [atteint] match 56, défend home, t 1115.3 s, receveur Mathis Saka (52.95, 37.4) cap (-0.998, -0.064) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 2.379 s ; meilleure arrivée 1.384 s ; une touche False ; classe passe en retrait
+   [atteint] match 73, défend away, t 5214.6 s, receveur Haris Belkebla (51.22, 24.71) cap (0.985, 0.17) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 2.421 s ; meilleure arrivée 1.184 s ; une touche False ; classe passe en retrait
+   [atteint] match 56, défend away, t 3580.2 s, receveur Noah Cadiou (65.36, 42.06) cap (0.535, -0.845) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 2.731 s ; meilleure arrivée 1.28 s ; une touche False ; classe réception en reculant
+   [ni l'un ni l'autre] match 39, défend away, t 2982.5 s, receveur Romain Perraud (46.94, 2.84) cap (0.881, 0.474) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 0.0 s ; meilleure arrivée 1.119 s ; une touche True ; classe passe en retrait
+   [ni l'un ni l'autre] match 99, défend home, t 4268.0 s, receveur Aleksandr Golovin (37.55, 48.87) cap (-0.659, -0.752) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 0.0 s ; meilleure arrivée 1.583 s ; une touche True ; classe réception en reculant
+   [ni l'un ni l'autre] match 62, défend away, t 3115.3 s, receveur Pathé Mboup (42.22, 20.4) cap (0.977, 0.212) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 1.28 s ; meilleure arrivée 1.954 s ; une touche False ; classe réception en reculant
+   [une touche] match 2, défend away, t 4081.5 s, receveur Arthur Avom (65.66, 20.47) cap (0.946, 0.325) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 0.0 s ; meilleure arrivée 2.003 s ; une touche True ; classe passe en retrait
+   [déjà à portée] match 26, défend away, t 4962.4 s, receveur Bradley Locko (43.52, 20.55) cap (0.593, 0.805) ; kind de face, aveugle False ; trace ['de face', False] ; temps restant 1.764 s ; meilleure arrivée 0.0 s ; une touche False ; classe passe en retrait
+   [sans réception] match 58, défend away, t 3942.6 s, receveur Yasser Larouci (49.82, 27.19) cap (-0.988, -0.156) ; kind None, aveugle None ; trace None ; temps restant 0.0 s ; meilleure arrivée 2.181 s ; une touche False ; classe passe en retrait
+durée : 12.7 min

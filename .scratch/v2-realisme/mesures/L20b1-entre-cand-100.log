@@ -1,0 +1,54 @@
+﻿autotest L20b1 :
+   cible venue de l'axe qui rejoint la ligne porteur -> but : fermé -> OK (fermé)
+   cible sur la ligne décalée de 5 cm côté touche : fermé -> OK (fermé)
+   même cible, signe d'angle : ouvert (sensibilité) -> OK (ouvert)
+   cible côté touche restée côté touche, à plus de 1,5 m du segment : côté (chemin libre) -> OK (côté)
+   cible à 85° de la ligne, à plus de 1,5 m du segment : côté (chemin libre) -> OK (côté)
+   cible derrière le porteur : derrière (chemin libre) -> OK (derrière)
+   chemin libre = côté ou derrière -> OK ((True, True, False))
+   passe vers le but à 20° : vers l'avant -> OK (vers l'avant)
+   passe à 70° : de côté -> OK (de côté)
+   passe à 150° : en retrait -> OK (en retrait)
+   strate : porteur à 25 m -> bande 0, à 40 m -> 1, à 60 m -> 2 -> OK ((0, 1, 2))
+   réplique du point de conduite égale à defense.carry_point -> OK (True)
+   receveur = premier de _lane -> OK (C)
+   standardisation : écart standardisé nul, brut non nul -> OK ((True, True))
+atteignabilité (defense.press_point réel, porteur (40, 60), but (0, 34)) :
+   Aggression  1 (distance d'arrêt 1.60 m) : fermé atteint (approche 90°, conduite (but)) ; côté atteint (approche 70°, conduite (but)) ; derrière atteint (approche 0°, conduite (but))
+   Aggression 50 (distance d'arrêt 1.38 m) : fermé atteint (approche 0°, conduite (but)) ; côté inatteignable ; derrière atteint (approche 0°, passe 0°)
+   Aggression 99 (distance d'arrêt 0.80 m) : fermé atteint (approche 0°, conduite (but)) ; côté inatteignable ; derrière atteint (approche 0°, passe 0°)
+autotest :
+   ancienne H1, intérieur : presseur plus près de l'axe -> OK (True)
+   ancienne H1, extérieur : presseur côté touche -> OK (False)
+   H1, cible tournée vers l'axe depuis l'approche directe : +1 -> OK (1)
+   H1, cible tournée vers la touche : -1 -> OK (-1)
+   H1, sans rotation : 0 -> OK (0)
+   H2, lancé, seul : porteur à 5 m/s vers le but, presseur devant à 3 m -> OK ((True, True))
+   H2, lancé, soutenu : un partenaire à 6 m -> OK ((True, False))
+   H2, non lancé : porteur arrêté -> OK (False)
+   presseur dépassé : porteur plus près du but -> OK (False)
+   H3, même rapprochement (3 m en 1 s) : le défenseur lent sort plus fort que le rapide -> OK (True)
+autotest :
+   A, marqueur déjà au point de contact, vol 0,7 s : atteint -> OK (True)
+   A, marqueur à 3 m du point, lancé dessus à 4,3 m/s, vol 0,7 s : atteint (élan gardé) -> OK (True)
+   B, même marqueur lancé : non atteint (délai à l'arrêt) -> OK (False)
+   A, marqueur à 40 m, vol 0,6 s : non atteint -> OK (False)
+   A, marqueur à 2 m, vol long (3 s) : atteint -> OK (True)
+   B, marqueur au point, vol 0,7 s : aveugle (non atteint) -> OK (False)
+   à sa distance : 3,5 m pour 2,9 m visés -> OK (True)
+   plus à sa distance : 6,2 m pour 2,9 m visés -> OK (False)
+empreintes identiques à L20b1-apres-sonde-100.json : 100 / 100
+
+== série : 100 matchs ; pas du couloir 2191.0 par match ; pas S 366.4 par match (36635)
+   cible chemin libre :   2.3 % [  2.0 ;   2.7] ; position réelle chemin libre :  38.4 % [ 36.9 ;  39.9]
+   cible fermé    :  97.7 % [ 97.3 ;  98.0] ; position réelle fermé :  61.6 % [ 60.1 ;  63.1]
+   cible côté     :   0.0 % [ -0.0 ;   0.1] ; position réelle côté :   8.3 % [  7.7 ;   8.9]
+   cible derrière :   2.3 % [  1.9 ;   2.7] ; position réelle derrière :  30.1 % [ 28.7 ;  31.6]
+   chemin libre côté axe   1.4 % [  1.1 ;   1.7] ; côté touche   1.0 % [  0.7 ;   1.2]
+   sensibilité (signe d'angle) : côté touche  12.2 % [ 11.1 ;  13.3]
+   cible fermée, position chemin libre :  36.0 % [ 34.6 ;  37.5]
+   porteur progresse vers le but :  89.3 % [ 88.4 ;  90.2] ; vers l'axe  70.2 % [ 68.7 ;  71.7]
+   strates (part des pas S) : lancé <30 m 1.2 % ; lancé 30-50 m 64.9 % ; lancé >50 m 20.8 % ; non lancé <30 m 0.7 % ; non lancé 30-50 m 8.8 % ; non lancé >50 m 3.5 %
+   possessions avec pas S : 34.5 par match (3448) ; issue : centre   3.3 % [  2.6 ;   4.0] ; passe de côté  57.8 % [ 55.9 ;  59.7] ; passe vers l'avant  10.2 % [  9.2 ;  11.2] ; passe en retrait  23.7 % [ 22.0 ;  25.4] ; passe, direction inconnue   0.0 % [  0.0 ;   0.0] ; tir   0.3 % [  0.1 ;   0.6] ; perte   4.1 % [  3.5 ;   4.8] ; autre   0.5 % [  0.3 ;   0.8]
+   information : S avec le receveur lu 36.9 % des pas du couloir avec receveur lu ; receveur lu ≠ premier de _lane (pas S)  45.7 % [ 43.4 ;  48.0]
+durée : 12.6 min

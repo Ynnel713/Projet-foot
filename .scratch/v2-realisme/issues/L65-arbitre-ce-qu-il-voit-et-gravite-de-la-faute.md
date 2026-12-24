@@ -15,7 +15,7 @@
 
 **Bloque :** `L68`, `L69`, `L80`, `L84`, `L86`, `L89`, `E06` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** soldé en dette (22/12/2026) : `L65a` clos en mesure seule (DEC-227), dettes D-62 à D-65 ; découpé au lancement (22/12/2026, DEC-225, décision du propriétaire : « Oui, lance L65a ») : `L65a` (arbitre qui décide sur ce qu'il voit, ancien `21a`, `.scratch/v2-realisme/issues/L65a-arbitre-ce-qu-il-voit.md`) ; gravité selon l'action (ancien `21b`) en dette D-62, porteur `L86` ; statut précédent : à faire
 
 ## Estimation
 

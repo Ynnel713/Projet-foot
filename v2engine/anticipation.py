@@ -13,8 +13,8 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.flux import PERCEPTION
 from v2engine.geometry import Vec2, clamp_to_pitch
-from v2engine.movement import PlayerState, max_speed_mps
-from v2engine.portee import first_reachable_s, player_body_ceiling_m, player_ceiling_m
+from v2engine.movement import PlayerState, reaches_by, time_to_reach_s
+from v2engine.portee import LEG_REACH_M, first_reachable_s, player_body_ceiling_m, player_ceiling_m
 
 # Constantes produit validées par le propriétaire (24/10/2026), courbe partagée du guide.
 _READ_PASS = (0.40, 0.40, 0.10, 0.80)  # baseline, amplitude, min, max : 99 -> 80 %, 55 -> 40 %, 11 -> 10 %
@@ -47,25 +47,37 @@ def loose_ball_lead(anticipation: float) -> float:
     return _curve(anticipation, _LOOSE_BALL_LEAD)
 
 
-def pass_readers(start: Vec2, velocity: Vec2, aim: Vec2, opponents: list[PlayerState]) -> dict[str, Vec2]:
-    """Adversaires qui lisent une passe partant de `start` vers `aim` à `velocity`, avec le point de la
-    trajectoire où chacun court la couper. Il faut être dans le couloir (`READING_LANE_M`), pouvoir y être
-    avant le ballon (vitesse de pointe, ballon supposé à vitesse constante -- critère strict), et la lire
-    (tirage piloté par Anticipation)."""
+def reading_point(start: Vec2, velocity: Vec2, aim: Vec2, opponent: PlayerState) -> Vec2 | None:
+    """Point de la passe au sol partant de `start` vers `aim` à `velocity` où `opponent` peut la couper, sans le tirage
+    de lecture : son projeté sur la trajectoire, s'il est dans le couloir (`READING_LANE_M`) et peut y être avant le
+    ballon (critère strict) ; sinon `None`. Joueur : temps d'arrivée commun (`movement.time_to_reach_s`, élan, montée
+    en vitesse, réserves ; sans délai : Anticipation est lue par le tirage, R1) ; ballon : trajectoire freinée au sol
+    (`freinage.travel_time_s`) ; arrêté avant le point, il n'y arrive jamais (ticket v2-realisme/L164b, DEC-210)."""
     path = aim - start
     length = path.length()
     speed = velocity.length()
     if length < 1e-9 or speed < 1e-9:
-        return {}
+        return None
     direction = path * (1.0 / length)
+    rel = opponent.position - start
+    along = min(length, max(0.0, rel.x * direction.x + rel.y * direction.y))
+    point = start + direction * along
+    if opponent.position.distance_to(point) > READING_LANE_M:
+        return None
+    ball_s = freinage.travel_time_s(along, speed)
+    if ball_s is not None and time_to_reach_s(opponent, point) > ball_s:
+        return None
+    return point
+
+
+def pass_readers(start: Vec2, velocity: Vec2, aim: Vec2, opponents: list[PlayerState]) -> dict[str, Vec2]:
+    """Adversaires qui lisent une passe au sol partant de `start` vers `aim` à `velocity`, avec le point de la
+    trajectoire où chacun court la couper : il faut pouvoir la couper à temps (`reading_point`) et la lire (tirage
+    piloté par Anticipation)."""
     readers = {}
     for opponent in opponents:
-        rel = opponent.position - start
-        along = min(length, max(0.0, rel.x * direction.x + rel.y * direction.y))
-        point = start + direction * along
-        if opponent.position.distance_to(point) > READING_LANE_M:
-            continue
-        if opponent.position.distance_to(point) / max_speed_mps(effective_rating(opponent, "Pace")) > along / speed:
+        point = reading_point(start, velocity, aim, opponent)
+        if point is None:
             continue
         if PERCEPTION.random() < read_pass_probability(effective_rating(opponent, "Anticipation")):
             readers[opponent.name] = point
@@ -80,18 +92,37 @@ def loose_ball_target(player: PlayerState, ball_position: Vec2, ball_velocity: V
     return clamp_to_pitch(ball_position + (stop - ball_position) * loose_ball_lead(effective_rating(player, "Anticipation")))
 
 
+def _in_reach_by(player: PlayerState, point: Vec2, t_s: float) -> bool:
+    """Vrai si `player` a le ballon à portée de jambe (`portee.LEG_REACH_M`) en `point` au plus tard à `t_s` : il y est
+    déjà, ou il arrive à temps au point situé à cette portée du ballon, sur sa ligne (forme de `occasion._arrives_by`)."""
+    to_point = point - player.position
+    distance = to_point.length()
+    if distance <= LEG_REACH_M:
+        return True
+    return reaches_by(player, point - to_point * (LEG_REACH_M / distance), t_s)
+
+
 def meeting_point(player: PlayerState, ball_position: Vec2, ball_velocity: Vec2) -> Vec2:
-    """Point de la trajectoire RÉELLE du ballon (freinée, `freinage.position_after`) que `player` peut
-    atteindre le plus tôt, à sa vitesse de pointe -- là où un receveur vient couper le ballon (ticket
-    v2-socle/01). S'il ne peut l'atteindre nulle part en route, son point d'arrêt."""
-    speed = max_speed_mps(effective_rating(player, "Pace"))
-    horizon = freinage.time_to_slow(ball_velocity.length(), 0.0)  # jusqu'à l'arrêt réel (ticket v2-realisme/14a2a)
+    """Point de la trajectoire RÉELLE du ballon (freinée, `freinage.position_after`) où le receveur `player` peut le
+    toucher le plus tôt, au temps d'arrivée commun (`movement.time_to_reach_s`, ticket v2-realisme/L164b) -- là où il
+    vient couper le ballon (ticket v2-socle/01). S'il ne peut l'atteindre nulle part en route, son point d'arrêt.
+    Il le touche à sa portée de contact (`_in_reach_by`), et le passage du ballon au plus près de lui est essayé entre
+    deux instants de la grille, comme `match._contacts` : sinon, près de la réception, un ballon qui va le toucher est
+    jugé hors d'atteinte et le point saute plusieurs mètres plus loin (ticket v2-realisme/L195, DEC-254)."""
+    speed = ball_velocity.length()
+    horizon = freinage.time_to_slow(speed, 0.0)  # jusqu'à l'arrêt réel (ticket v2-realisme/14a2a)
+    to_player, direction = player.position - ball_position, ball_velocity.normalized()
+    along = to_player.x * direction.x + to_player.y * direction.y
+    nearest_s = freinage.travel_time_s(along, speed) if along > 0.0 else None  # `None` : déjà passé, ou arrêté avant
     t = 0.0
-    while t < horizon:
-        point = freinage.position_after(ball_position, ball_velocity, t)
-        if player.position.distance_to(point) <= speed * t:
+    while t < horizon or nearest_s is not None:
+        if nearest_s is not None and nearest_s < t:  # passage au plus près, à son rang dans la grille
+            instant, nearest_s = nearest_s, None
+        else:
+            instant, t = t, t + 0.1
+        point = freinage.position_after(ball_position, ball_velocity, instant)
+        if _in_reach_by(player, point, instant):
             return clamp_to_pitch(point)  # borné au terrain (ticket v2-collectif/29)
-        t += 0.1
     return clamp_to_pitch(freinage.stop_position(ball_position, ball_velocity))
 
 
@@ -105,7 +136,7 @@ ARRIVAL_EPSILON_S = 1e-6
 @dataclass(frozen=True)
 class AerialReach:
     """Point d'attaque aérien de `aerial_attack` : le point, l'instant (s, depuis maintenant) où le bas du ballon y passe
-    sous le plafond, l'instant où le joueur peut y être à sa vitesse de pointe, et s'il y est à temps (`on_time`, marge
+    sous le plafond, l'instant où le joueur peut y être (temps d'arrivée commun, movement.time_to_reach_s, ticket L164b), et s'il y est à temps (`on_time`, marge
     nulle à `ARRIVAL_EPSILON_S` près). Pas à temps nulle part : le point de chute, à l'instant de la chute."""
     point: Vec2
     contact_s: float
@@ -122,14 +153,13 @@ def aerial_attack(player: PlayerState, position: Vec2, velocity: Vec2, z: float,
                   ceiling: float | None = None) -> AerialReach:
     """Point du premier vol d'un ballon en l'air (`z`, `vz`, convention de `hauteur`) où `player` peut le jouer : le
     premier instant où le bas du ballon passe sous `ceiling` (par défaut son plafond, la tête en saut :
-    `portee.player_ceiling_m`) et où il peut être, à sa vitesse de pointe, au plus tard quand le ballon y passe. Horizontal :
+    `portee.player_ceiling_m`) et où il peut être, au temps d'arrivée commun (movement.time_to_reach_s, ticket L164b), au plus tard quand le ballon y passe. Horizontal :
     traînée seule (`freinage.distance_after(..., airborne=True)`, ticket 14a2b) ; vertical : chute libre jusqu'au sol.
     Aucun point atteignable : le point de chute (`on_time` faux). Ticket v2-realisme/15a1 ; marge et instants exposés
     pour la sélection du 15a2 (report `fusion-sur-main/04a2`)."""
     flight = hauteur.time_to_ground(z, vz)
     speed, direction = velocity.length(), velocity.normalized()
     ceiling = player_ceiling_m(player) if ceiling is None else ceiling
-    pace = max_speed_mps(effective_rating(player, "Pace"))
 
     def at(t: float) -> Vec2:
         return position + direction * freinage.distance_after(speed, t, airborne=True)
@@ -141,11 +171,11 @@ def aerial_attack(player: PlayerState, position: Vec2, velocity: Vec2, z: float,
         if hauteur.height_at(z, vz, t)[0] > ceiling:
             continue  # au-dessus de lui : le ballon passe
         point = at(t)
-        arrival = player.position.distance_to(point) / pace
+        arrival = time_to_reach_s(player, point)
         if arrival <= t + ARRIVAL_EPSILON_S:
             return AerialReach(clamp_to_pitch(point), t, arrival, True)  # borné au terrain (ticket v2-collectif/29)
     landing = at(flight)
-    return AerialReach(clamp_to_pitch(landing), flight, player.position.distance_to(landing) / pace, False)
+    return AerialReach(clamp_to_pitch(landing), flight, time_to_reach_s(player, landing), False)
 
 
 def aerial_attack_point(player: PlayerState, position: Vec2, velocity: Vec2, z: float, vz: float,

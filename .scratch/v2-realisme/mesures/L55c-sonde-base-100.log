@@ -1,0 +1,48 @@
+durée : 13.0 min
+empreintes égales à L194-base-100.json : 100 sur 100
+matchs 100 ; buts 5.34 ; tirs 33.07 ; têtes jouées 20.65 ; duels aériens 14.83
+contact seul :
+  marge moyenne (m) : 0.040 [0.030 ; 0.052] (n = 582)
+  en saut (%) : 96.907 [95.357 ; 98.252] (n = 582)
+  marge 0.00-0.05 m (%) : 87.973 [84.960 ; 90.909] (n = 582)
+  marge 0.05-0.10 m (%) : 1.718 [0.712 ; 2.921] (n = 582)
+  marge 0.10-0.20 m (%) : 3.608 [2.230 ; 5.104] (n = 582)
+  marge 0.20-0.40 m (%) : 2.234 [1.113 ; 3.608] (n = 582)
+  marge 0.40-9.00 m (%) : 4.467 [2.896 ; 6.189] (n = 582)
+  part du geste pass (%) : 81.615 [78.676 ; 84.468] (n = 582)
+  part du geste shot (%) : 6.014 [4.125 ; 8.077] (n = 582)
+  part du geste clearance (%) : 12.371 [9.852 ; 15.016] (n = 582)
+contact disputé :
+  marge moyenne (m) : 0.039 [0.033 ; 0.044] (n = 1483)
+  en saut (%) : 98.314 [97.550 ; 98.986] (n = 1483)
+  marge 0.00-0.05 m (%) : 82.266 [80.345 ; 84.122] (n = 1483)
+  marge 0.05-0.10 m (%) : 3.978 [3.054 ; 5.044] (n = 1483)
+  marge 0.10-0.20 m (%) : 8.227 [6.958 ; 9.569] (n = 1483)
+  marge 0.20-0.40 m (%) : 3.439 [2.541 ; 4.376] (n = 1483)
+  marge 0.40-9.00 m (%) : 2.090 [1.336 ; 2.972] (n = 1483)
+  part du geste pass (%) : 64.059 [61.429 ; 66.579] (n = 1483)
+  part du geste shot (%) : 6.204 [4.947 ; 7.500] (n = 1483)
+  part du geste clearance (%) : 29.737 [27.229 ; 32.399] (n = 1483)
+remises, vitesse de départ (m/s) par marge :
+  marge 0.00-0.05 m : 9.503 [9.384 ; 9.611] (n = 1203)
+  marge 0.05-0.10 m : 9.426 [8.917 ; 9.897] (n = 46)
+  marge 0.10-0.20 m : 9.430 [9.011 ; 9.851] (n = 99)
+  marge 0.20-0.40 m : 9.433 [8.876 ; 10.059] (n = 41)
+  marge 0.40-9.00 m : 9.430 [8.831 ; 10.076] (n = 36)
+perte de timing (m) par Heading, duellistes :
+  Heading 0-50 : 0.000 [0.000 ; 0.000] (n = 1285)
+  Heading 51-64 : 0.000 [0.000 ; 0.000] (n = 703)
+  Heading 65-99 : 0.000 [0.000 ; 0.000] (n = 978)
+chance du duel (tirage exclu) et victoires selon l'écart de Heading (vu de chaque duelliste) :
+  écart -99 à -15 : chance (%) : 27.846 [26.525 ; 29.106] (n = 748)
+  écart -99 à -15 : victoires (%) : 27.139 [23.902 ; 30.373] (n = 748)
+  écart -14 à -5 : chance (%) : 40.729 [39.634 ; 41.737] (n = 598)
+  écart -14 à -5 : victoires (%) : 43.478 [39.078 ; 47.634] (n = 598)
+  écart -4 à 4 : chance (%) : 50.000 [50.000 ; 50.000] (n = 274)
+  écart -4 à 4 : victoires (%) : 50.000 [50.000 ; 50.000] (n = 274)
+  écart 5 à 14 : chance (%) : 59.271 [58.263 ; 60.366] (n = 598)
+  écart 5 à 14 : victoires (%) : 56.522 [52.366 ; 60.922] (n = 598)
+  écart 15 à 99 : chance (%) : 72.154 [70.894 ; 73.475] (n = 748)
+  écart 15 à 99 : victoires (%) : 72.861 [69.627 ; 76.098] (n = 748)
+  laisser descendre (43i) : retouché par lui en premier (%) : 48.359 [45.129 ; 51.685] (n = 701)
+  écart absolu de Heading entre duellistes : médiane 15

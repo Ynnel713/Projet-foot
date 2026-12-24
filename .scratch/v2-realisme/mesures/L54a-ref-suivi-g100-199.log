@@ -1,0 +1,199 @@
+100 matchs, 18 processus : environ 14 min
+matchs : 100
+coulissement sur 2 s :
+    sans changement de rôle ni de situation :
+        part : 46%
+        joueur : 0.22
+        place : 0.4
+    avec un changement :
+        part : 54%
+        joueur : 0.13
+        place : 0.38
+    toutes :
+        joueur : 0.18
+        place : 0.39
+    dispersion du suivi entre joueurs d'une fenêtre (écart type) : 0.41
+    suivi selon Anticipation :
+        tiers bas : 0.17
+        tiers moyen : 0.18
+        tiers haut : 0.18
+    côté faible :
+        part : 39%
+        joueur : 0.17
+        place : 0.44
+        distance à la place en fin de fenêtre (m) : 7.44
+    côté ballon :
+        joueur : 0.18
+        place : 0.36
+        distance à la place en fin de fenêtre (m) : 8.47
+coulissement sur 5 s :
+    sans changement de rôle ni de situation :
+        part : 24%
+        joueur : 0.33
+        place : 0.41
+    avec un changement :
+        part : 76%
+        joueur : 0.25
+        place : 0.38
+    toutes :
+        joueur : 0.27
+        place : 0.39
+    dispersion du suivi entre joueurs d'une fenêtre (écart type) : 0.47
+    suivi selon Anticipation :
+        tiers bas : 0.26
+        tiers moyen : 0.28
+        tiers haut : 0.27
+    côté faible :
+        part : 38%
+        joueur : 0.23
+        place : 0.43
+        distance à la place en fin de fenêtre (m) : 6.75
+    côté ballon :
+        joueur : 0.29
+        place : 0.37
+        distance à la place en fin de fenêtre (m) : 8.23
+replacement à 3 m ou plus de sa cible, défense placée :
+    relevés : 1738633
+    vitesse réelle (m/s) : 3.1
+    allure visée (m/s) : 4.52
+    vitesse vers la cible (m/s) : 2.76
+    glissement de la place (m/s) : 3.38
+    par glissement de la place :
+        0 à 1 m/s :
+            relevés : 418598
+            vitesse réelle (m/s) : 3.45
+            allure visée (m/s) : 4.48
+            vitesse vers la cible (m/s) : 3.27
+            glissement de la place (m/s) : 0.26
+        1 à 2 m/s :
+            relevés : 308234
+            vitesse réelle (m/s) : 3.12
+            allure visée (m/s) : 4.61
+            vitesse vers la cible (m/s) : 2.71
+            glissement de la place (m/s) : 1.5
+        2 à 3 m/s :
+            relevés : 263016
+            vitesse réelle (m/s) : 3.05
+            allure visée (m/s) : 4.53
+            vitesse vers la cible (m/s) : 2.64
+            glissement de la place (m/s) : 2.49
+        3 à 4 m/s :
+            relevés : 222524
+            vitesse réelle (m/s) : 3.02
+            allure visée (m/s) : 4.5
+            vitesse vers la cible (m/s) : 2.65
+            glissement de la place (m/s) : 3.47
+        4 m/s et plus :
+            relevés : 526261
+            vitesse réelle (m/s) : 2.87
+            allure visée (m/s) : 4.51
+            vitesse vers la cible (m/s) : 2.48
+            glissement de la place (m/s) : 7.36
+    par temps depuis le début du rôle :
+        0 à 0.5 s :
+            relevés : 209914
+            vitesse réelle (m/s) : 2.44
+            allure visée (m/s) : 4.6
+            vitesse vers la cible (m/s) : 0.61
+            glissement de la place (m/s) : 3.53
+        0.5 à 1 s :
+            relevés : 234415
+            vitesse réelle (m/s) : 2.48
+            allure visée (m/s) : 4.56
+            vitesse vers la cible (m/s) : 2.22
+            glissement de la place (m/s) : 3.35
+        1 à 2 s :
+            relevés : 340374
+            vitesse réelle (m/s) : 3.13
+            allure visée (m/s) : 4.58
+            vitesse vers la cible (m/s) : 3.03
+            glissement de la place (m/s) : 2.95
+        2 s et plus :
+            relevés : 953705
+            vitesse réelle (m/s) : 3.39
+            allure visée (m/s) : 4.48
+            vitesse vers la cible (m/s) : 3.27
+            glissement de la place (m/s) : 3.5
+replacement à 3 m ou plus de sa cible, transition défensive :
+    relevés : 582833
+    vitesse réelle (m/s) : 2.95
+    allure visée (m/s) : 4.27
+    vitesse vers la cible (m/s) : 2.7
+    glissement de la place (m/s) : 4.15
+    par glissement de la place :
+        0 à 1 m/s :
+            relevés : 83330
+            vitesse réelle (m/s) : 3.0
+            allure visée (m/s) : 4.33
+            vitesse vers la cible (m/s) : 2.83
+            glissement de la place (m/s) : 0.5
+        1 à 2 m/s :
+            relevés : 110475
+            vitesse réelle (m/s) : 3.04
+            allure visée (m/s) : 4.32
+            vitesse vers la cible (m/s) : 2.81
+            glissement de la place (m/s) : 1.47
+        2 à 3 m/s :
+            relevés : 80903
+            vitesse réelle (m/s) : 2.98
+            allure visée (m/s) : 4.24
+            vitesse vers la cible (m/s) : 2.73
+            glissement de la place (m/s) : 2.49
+        3 à 4 m/s :
+            relevés : 72182
+            vitesse réelle (m/s) : 2.92
+            allure visée (m/s) : 4.21
+            vitesse vers la cible (m/s) : 2.66
+            glissement de la place (m/s) : 3.48
+        4 m/s et plus :
+            relevés : 235943
+            vitesse réelle (m/s) : 2.88
+            allure visée (m/s) : 4.25
+            vitesse vers la cible (m/s) : 2.6
+            glissement de la place (m/s) : 7.47
+    par temps depuis le début du rôle :
+        0 à 0.5 s :
+            relevés : 65842
+            vitesse réelle (m/s) : 2.95
+            allure visée (m/s) : 4.33
+            vitesse vers la cible (m/s) : 1.67
+            glissement de la place (m/s) : 4.68
+        0.5 à 1 s :
+            relevés : 102188
+            vitesse réelle (m/s) : 2.43
+            allure visée (m/s) : 4.3
+            vitesse vers la cible (m/s) : 2.24
+            glissement de la place (m/s) : 3.32
+        1 à 2 s :
+            relevés : 138768
+            vitesse réelle (m/s) : 2.94
+            allure visée (m/s) : 4.28
+            vitesse vers la cible (m/s) : 2.84
+            glissement de la place (m/s) : 3.46
+        2 s et plus :
+            relevés : 276035
+            vitesse réelle (m/s) : 3.14
+            allure visée (m/s) : 4.23
+            vitesse vers la cible (m/s) : 3.04
+            glissement de la place (m/s) : 4.67
+sans ballon, par joueur et par minute :
+    arrêts : 4.91
+    départs : 5.37
+    changements de sens latéral : 5.7
+montée en vitesse après un départ en replacement :
+    après 1 s :
+        relevés : 186496
+        vitesse (m/s) : 1.9
+        allure visée (m/s) : 4.41
+    après 2 s :
+        relevés : 166998
+        vitesse (m/s) : 1.85
+        allure visée (m/s) : 4.4
+avance sur sa place dans le sens du glissement (replacement) :
+    relevés : 3742557
+    moyenne (m) : -2.95
+    part à plus de 1 m devant : 14.2%
+    part à plus de 2 m devant : 10.3%
+    90e centile (m) : 2.11
+pas au-delà de la vitesse atteignable : 45 sur 121764140
+durée (min) : 13.9

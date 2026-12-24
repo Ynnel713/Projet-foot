@@ -1,0 +1,22 @@
+100 matchs, 18 processus : environ 14 min
+matchs : 100
+instants (ballon à moins de 25 m) : 42945
+1. ligne prévue devant le ballon (part, IC 95 % par match) : (0.69, 0.671, 0.71)
+   parts des instants ligne devant :
+    plafond (attaquant le plus avancé + TRAP_DEPTH_M - gain) : 0.753
+    plancher de 5 m : 0.001
+    pression (ballon seul derrière) : 0.227
+    terme du ballon seul devant : 0.019
+   écart ligne - ballon quand devant (m, moyenne) : 2.89
+   pression moyenne (m) quand devant : 4.73
+   terme du ballon seul devant le ballon (part des instants ligne devant) : 0.571
+   ballon + pression devant le ballon (part des instants ligne devant) : 1.0
+   plafond actif (part des instants) : 0.796
+   ligne derrière le ballon mais défenseur le plus bas devant (part des instants) : 0.014
+2. joueurs de champ derrière le ballon (moyenne, IC 95 % par match) : (2.418, 2.345, 2.492)
+   0 ou 1 joueur derrière (part des instants) : 0.345
+tirs à moins de 30 m : 3450
+3. tirs à moins de 30 m avec 0 ou 1 défenseur devant le but (part, IC 95 % par match) : (0.476, 0.46, 0.493)
+   même part, tous tirs regroupés : 0.474
+témoins : buts, tirs, hors-jeu par match : [5.49, 34.5, 4.17]
+durée (min) : 13.1

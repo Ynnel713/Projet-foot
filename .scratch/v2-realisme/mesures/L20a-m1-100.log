@@ -1,0 +1,14 @@
+matchs : 100
+   empreintes identiques à la référence (L20a-base-100.json) : 100 / 100
+   vols : 1290.5 par match ; vers un receveur marqué : 412.3 par match (31.9 %)
+
+== M1 : marqueur jamais presseur du receveur pendant le vol :  81.4 % [ 80.9 ;  81.8]   <- critère déclaré
+   ISSUE M1 (règle de Fred, contre 50 %) : cause amont confirmée
+
+== information
+   côté but au départ       :  238.4 par match ; jamais presseur 81.9 % ; atteignable 1.1 % ; atteignable et jamais presseur 0.6 %
+   côté passeur au départ   :  173.9 par match ; jamais presseur 80.7 % ; atteignable 0.2 % ; atteignable et jamais presseur 0.1 %
+   marqueur presseur : atteignable 2.0 % (en retard sinon)
+   rôles tenus par le marqueur pendant le vol (part des vols où il les tient) : aucun 45.6 % ; marquage 35.7 % ; presseur 18.6 % ; couverture 10.1 % ; zone de surface 0.4 % ; compensation 0.2 %
+   passe reçue par le receveur visé : 81.3 %
+durée : 12.0 min

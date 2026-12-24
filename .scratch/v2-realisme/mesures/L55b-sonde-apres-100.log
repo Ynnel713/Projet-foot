@@ -1,0 +1,52 @@
+durée : 14.6 min
+matchs : 100
+remises de la tête : 1435 (14.35 par match)
+z de départ nul : 0.0 % ; z de départ = z du contact ± 0,05 m : 100.0 % (1435 appariés) ; z du contact médian 2.31 m
+plafond relevé : 1435 remises ; au-dessus du plafond : 0
+vitesse reçue médiane 9.42 m/s ; vitesse de départ médiane 9.67 m/s ; corrélation départ / reçue 0.111 ; pente 0.192
+  déviation 0-30° : 19 (1.3 %) ; départ médian 8.44 m/s ; reçue médiane 8.70 ; pente 0.181
+  déviation 30-150° : 980 (68.3 %) ; départ médian 9.82 m/s ; reçue médiane 9.51 ; pente 0.258
+  déviation 150-180° : 436 (30.4 %) ; départ médian 9.33 m/s ; reçue médiane 9.28 ; pente -0.034
+angle départ / corps : médiane 49.8° ; au-delà de 90° 11.1 % ; vitesse du corps médiane 0.70 m/s
+issue visé : 88.9 % [87.2 ; 90.6]
+issue coéquipier : 2.4 % [1.6 ; 3.1]
+issue adversaire : 6.5 % [5.3 ; 7.8]
+issue arrêt de jeu : 2.2 % [1.5 ; 3.0]
+issue aucun : 0.0 % [0.0 ; 0.0]
+par Heading :
+  Heading 0-50 : 492 remises ; écart au visé médian 10.85° ; départ médian 9.50 m/s ; au visé 86.0 % [82.9 ; 88.9]
+  Heading 51-64 : 291 remises ; écart au visé médian 9.74° ; départ médian 9.62 m/s ; au visé 86.9 % [83.3 ; 90.3]
+  Heading 65-99 : 652 remises ; écart au visé médian 8.86° ; départ médian 9.82 m/s ; au visé 92.0 % [89.8 ; 94.1]
+témoins par match : buts 5.49 ; tirs 34.50 ; têtes 20.98 ; têtes : dégagement 5.11 ; têtes : remise 14.35 ; têtes : tir 1.52
+par état au contact :
+  seul : 361 ; écart au visé médian 9.66° (moyen 11.67°) ; au visé 92.2 % [89.5 ; 94.9] ; écart tiré |direction| médian 2.74° (RMS 4.17°) ; sigma appliqué moyen 4.05°
+  dessous : 79 ; écart au visé médian 8.82° (moyen 10.95°) ; au visé 89.9 % [83.1 ; 95.8] ; écart tiré |direction| médian 3.02° (RMS 4.56°) ; sigma appliqué moyen 4.38°
+  disputé gagné au corps : 604 ; écart au visé médian 9.89° (moyen 11.77°) ; au visé 90.2 % [87.6 ; 92.6] ; écart tiré |direction| médian 2.78° (RMS 4.73°) ; sigma appliqué moyen 4.42°
+  disputé perdu au corps : 0
+  déséquilibré : 391 ; écart au visé médian 9.40° (moyen 11.90°) ; au visé 83.6 % [80.0 ; 87.2] ; écart tiré |direction| médian 4.16° (RMS 5.92°) ; sigma appliqué moyen 5.48°
+  pénalité de déséquilibre au contact : médiane 0.103
+  pénalité Balance des perdants au corps : médiane 0.104
+M1 : sensibilité S (loi du choc) :
+  toutes : 1435 ; médiane 1.893 ; p05 1.57 ; p95 2.46 ; p99 2.61 ; max 3.31
+  seul : médiane 1.860 ; p95 2.35
+  dessous : médiane 1.849 ; p95 2.35
+  disputé gagné au corps : médiane 1.903 ; p95 2.47
+  déséquilibré : médiane 1.912 ; p95 2.49
+M2 : duels aériens 1538 ; gagnant qui laisse descendre 0 (0.00 %)
+  remises perdu au corps : 332 ; plafond ralenti sous la vitesse jouée : 17 (5.1 %)
+par vitesse reçue (seul) :
+  0-8 m/s : 31 ; écart au visé médian 8.04° (moyen 11.67°) ; au visé 90.3 % [80.8 ; 100.0] ; écart tiré |direction| médian 2.71° (RMS 3.13°) ; sigma appliqué moyen 3.97°
+  8-12 m/s : 318 ; écart au visé médian 9.82° (moyen 11.85°) ; au visé 92.5 % [89.6 ; 95.2] ; écart tiré |direction| médian 2.76° (RMS 4.27°) ; sigma appliqué moyen 4.06°
+  12-16 m/s : 5 ; écart au visé médian 7.52° (moyen 7.61°) ; au visé 80.0 % [33.3 ; 100.0] ; écart tiré |direction| médian 0.95° (RMS 1.91°) ; sigma appliqué moyen 3.90°
+  16-99 m/s : 7 ; écart au visé médian 5.31° (moyen 6.57°) ; au visé 100.0 % [100.0 ; 100.0] ; écart tiré |direction| médian 2.34° (RMS 4.68°) ; sigma appliqué moyen 4.26°
+par déviation (seul) :
+  0-60° : 20 ; écart au visé médian 8.50° (moyen 10.83°) ; au visé 85.0 % [68.2 ; 100.0] ; écart tiré |direction| médian 1.46° (RMS 3.00°) ; sigma appliqué moyen 3.86°
+  60-90° : 48 ; écart au visé médian 11.06° (moyen 15.28°) ; au visé 87.5 % [76.9 ; 96.2] ; écart tiré |direction| médian 3.11° (RMS 4.07°) ; sigma appliqué moyen 3.99°
+  90-120° : 87 ; écart au visé médian 13.71° (moyen 14.30°) ; au visé 95.4 % [90.8 ; 98.9] ; écart tiré |direction| médian 3.00° (RMS 4.56°) ; sigma appliqué moyen 4.14°
+  120-150° : 95 ; écart au visé médian 9.80° (moyen 10.79°) ; au visé 94.7 % [90.4 ; 98.8] ; écart tiré |direction| médian 2.88° (RMS 4.14°) ; sigma appliqué moyen 3.99°
+  150-180° : 111 ; écart au visé médian 7.11° (moyen 8.96°) ; au visé 91.0 % [86.0 ; 95.9] ; écart tiré |direction| médian 2.71° (RMS 4.11°) ; sigma appliqué moyen 4.09°
+par angle départ / corps (seul) :
+  0-30° : 107 ; écart au visé médian 7.21° (moyen 8.64°) ; au visé 93.5 % [88.8 ; 97.6] ; écart tiré |direction| médian 2.42° (RMS 4.01°) ; sigma appliqué moyen 4.07°
+  30-60° : 122 ; écart au visé médian 10.16° (moyen 10.94°) ; au visé 91.0 % [85.3 ; 95.8] ; écart tiré |direction| médian 2.98° (RMS 4.48°) ; sigma appliqué moyen 4.09°
+  60-90° : 98 ; écart au visé médian 12.16° (moyen 11.99°) ; au visé 98.0 % [94.9 ; 100.0] ; écart tiré |direction| médian 2.75° (RMS 3.82°) ; sigma appliqué moyen 4.06°
+  90-180° : 34 ; écart au visé médian 17.47° (moyen 22.94°) ; au visé 76.5 % [61.5 ; 90.0] ; écart tiré |direction| médian 2.56° (RMS 4.47°) ; sigma appliqué moyen 3.83°

@@ -25,6 +25,8 @@
 
 **Status:** à faire ; **porte 3** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série.
 
+**Ajout du 24/12/2026 (DEC-256 à DEC-258), à reprendre dans le contrat :** dérive cumulée bloquante contre la porte 1 (D-82 comprise, sans exception) ; fidélité aux attributs bloquante (défense et gardien : rouge si un attribut n'a pas d'effet établi dans le bon sens entre 60 et 85 (deux précisions du propriétaire du 24/12/2026 : DEC-257), ou si un attribut déjà visible ne l'est plus) ; tableau de bord d'effet écran rapporté. Règles : `docs/agents/portes.md`, règle commune.
+
 ## Estimation
 
 | Poste | Durée |
@@ -45,3 +47,4 @@ Confiance : moyenne. Temps machine à part : séries de 100 matchs avant/après.
 
 ## Comments
 - 14/12/2026, Décisions du propriétaire sur le `L139b` : **Q8** (« GO pour Q8 ») : Eccentricity gardée, le départ anticipé reste une tendance (K2 tenu : − 0,50 % puis − 0,25 % de chance de but entre 25 et 99) ; à mesurer à cette porte : les sorties inattendues (`whim`, `gardien.py`), non mesurées au `L139b`. **Q3** : la définition du face-à-face (`L147`) est tranchée avant cette porte ; One on Ones agit aujourd'hui sur 35 % des tirs.
+- 24/12/2026, Claude : à la porte 3, remesurer D-68 (défenseurs devant le ballon près de leur but, C2') sur le moteur courant, même sonde ; ses chiffres datent d'avant le `L195` (réserve A1 de l'expert au `L54a`, acceptée par le propriétaire le 24/12/2026).

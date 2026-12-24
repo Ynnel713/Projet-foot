@@ -1,0 +1,316 @@
+diff --git a/tests/test_v2engine_pressing.py b/tests/test_v2engine_pressing.py
+index 93cebe28..0c80097d 100644
+--- a/tests/test_v2engine_pressing.py
++++ b/tests/test_v2engine_pressing.py
+@@ -9,12 +9,15 @@ from scenes import Scene, run
+ from scripts.v2_indicators import open_options
+ from v2engine import cerveau
+ from v2engine.ball_state import BallState
++from v2engine.anticipation import reaction_delay_s
+ from v2engine.defense import (BACKWARD_PASS_M, MARQUAGE, PRESS_BURST_S, PRESSEUR, SHADOW_M, DefensiveRoles,
+-                              follow_probability,
+-                              good_lane_probability, press_intensity, press_point, press_rest_s, stop_distance_m)
++                              arrival_time_s, follow_probability, good_lane_probability, in_difficulty, press_intensity,
++                              press_point, press_rest_s, stop_distance_m)
++from v2engine.duel import TACKLE_RADIUS_M
+ from v2engine.geometry import Vec2
+ from v2engine.match import _step_player
+ from v2engine.movement import PlayerState
++from v2engine.reception import DE_FACE, DOS_AU_JEU
+ 
+ 
+ def _p(name: str, team: str = "home", x: float = 50.0, y: float = 34.0, poste: str = "MC", **attributes: int) -> PlayerState:
+@@ -72,14 +75,53 @@ def _scene(teamwork: int) -> list[PlayerState]:
+             _p("C", x=28, y=34)]
+ 
+ 
+-def _back_pass(defense: DefensiveRoles, players: list[PlayerState]) -> BallState:
+-    """« Ancien », plus avancé (l'extérieur attaque vers x = 0), donne en retrait à H."""
++def _back_pass(defense: DefensiveRoles, players: list[PlayerState], kind: str = DOS_AU_JEU,
++               decision_s: float = 0.0) -> BallState:
++    """« Ancien », plus avancé (l'extérieur attaque vers x = 0), donne en retrait à H, qui la reçoit `kind` (dos au jeu
++    par défaut : receveur en difficulté, ticket v2-realisme/L186) et décide à `decision_s`."""
+     ball = BallState(position=players[1].position, velocity=Vec2(0.0, 0.0), holder="Ancien")
+     defense.update(players, ball, None, 0.0)
+     ball.holder, ball.position = "H", players[0].position
++    ball.received, ball.next_decision_s = ("H", kind), decision_s
+     return ball
+ 
+ 
++def _pressed_after_back_pass(kind: str, decision_s: float, presser_x: float, stale: bool = False) -> bool:
++    """Passe en retrait vers H (x = 40, attaque vers x = 0) ; P, seul défenseur proche, à `presser_x`."""
++    players = _scene(99)
++    players[4] = _p("P", x=presser_x, y=34)
++    defense = DefensiveRoles()
++    ball = _back_pass(defense, players, kind, decision_s)
++    if stale:  # type gardé d'une ancienne réception d'un autre joueur
++        ball.received = ("Ancien", DOS_AU_JEU)
++    defense.update(players, ball, None, 0.1)
++    return defense.trigger_until.get("home", 0.0) > 0.1
++
++
++def test_team_press_on_back_pass_only_when_the_receiver_is_in_difficulty() -> None:
++    # ticket v2-realisme/L186 (DEC-188) : scènes du contrat ; défenseurs de la scène (D1, D2, C) à plus de 12 m de H
++    assert _pressed_after_back_pass(DOS_AU_JEU, 0.8, presser_x=70.0)  # dos au jeu, défenseur à 30 m
++    assert _pressed_after_back_pass(DE_FACE, 2.0, presser_x=42.5)  # face au jeu, défenseur à 2,5 m, 2 s pour jouer
++    assert not _pressed_after_back_pass(DE_FACE, 2.0, presser_x=70.0)  # face au jeu, personne à temps
++    assert _pressed_after_back_pass(DE_FACE, 0.0, presser_x=41.0)  # une touche, défenseur à 1 m (déjà à portée)
++    assert not _pressed_after_back_pass(DE_FACE, 0.0, presser_x=43.0)  # une touche, défenseur à 3 m
++    assert not _pressed_after_back_pass(DE_FACE, 2.0, presser_x=70.0, stale=True)  # type d'un autre joueur : ignoré
++
++
++def test_receiver_in_difficulty_reads_anticipation_and_the_receiver_decision_time() -> None:
++    # attribut 99 contre 11 : le défenseur qui lit vite (Anticipation) atteint le receveur dans un temps où celui qui lit
++    # lentement n'y arrive pas ; le même défenseur n'y arrive pas si le receveur joue plus vite
++    holder = _p("H", team="away", x=40, y=34)
++    ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
++    ball.received = ("H", DE_FACE)
++    fast, slow = _p("P", x=45, y=34, Anticipation=99), _p("P", x=45, y=34, Anticipation=11)
++    window = (arrival_time_s(fast, Vec2(40 + TACKLE_RADIUS_M, 34)) + reaction_delay_s(fast)
++              + arrival_time_s(slow, Vec2(40 + TACKLE_RADIUS_M, 34)) + reaction_delay_s(slow)) / 2.0
++    ball.next_decision_s = window
++    assert in_difficulty(holder, ball, [holder, fast], 0.0) and not in_difficulty(holder, ball, [holder, slow], 0.0)
++    assert not in_difficulty(holder, ball, [holder, fast], window)  # il joue tout de suite : personne à temps
++
++
+ def test_back_pass_triggers_a_team_press_followed_by_teamwork() -> None:
+     random.seed(3)
+     players = _scene(99)
+diff --git a/v2engine/ball_state.py b/v2engine/ball_state.py
+index ec8740a2..57086fa4 100644
+--- a/v2engine/ball_state.py
++++ b/v2engine/ball_state.py
+@@ -105,6 +105,10 @@ class BallState:
+     # orienté tiré à la réception (31b), vitesse du ballon reçu, type de réception au contact (v2-realisme/07d)). Posé à
+     # la réception d'une passe au sol qui lui est destinée, lu à sa décision du tick suivant, puis effacé.
+     one_touch: tuple[str, float, bool, Vec2, str] | None = None
++    # Type de réception au contact (ticket v2-realisme/L186, DEC-188) : (receveur, type qui règle la durée du contrôle :
++    # dos au jeu s'il contrôle à l'aveugle). Posé au contrôle réussi, effacé à toute autre prise du ballon (remise en
++    # jeu, gardien, duel gagné) ; lu par le déclencheur du pressing d'équipe (receveur en difficulté).
++    received: tuple[str, str] | None = None
+     # Appelants choisis (ticket v2-realisme/02g) : nom -> (instant du choix, dernier instant où il l'était encore). Sert
+     # au délai avant l'appel (Off the Ball) et à la stabilité du choix : un appelant garde sa place tant qu'il reste
+     # éligible, sans nouveau délai (`cerveau.CALLER_MEMORY_S`).
+diff --git a/v2engine/defense.py b/v2engine/defense.py
+index ba7e2aec..9f127c71 100644
+--- a/v2engine/defense.py
++++ b/v2engine/defense.py
+@@ -134,12 +134,14 @@ from typing import TYPE_CHECKING
+ from v2engine.anticipation import reaction_delay_s, receiving_point
+ from v2engine.attributes import success_probability
+ from v2engine.condition import effective_rating
++from v2engine.duel import TACKLE_RADIUS_M
+ from v2engine.ball_state import BallState
+ from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
+ from v2engine.flux import DEFENSE
+ from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+ from v2engine.movement import PlayerState, max_speed_mps, time_to_reach_s
+ from v2engine.possession import MISS_RETRY_S
++from v2engine.reception import DOS_AU_JEU
+ from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+ 
+ if TYPE_CHECKING:
+@@ -262,6 +264,30 @@ def arrival_time_s(player: PlayerState, point: Vec2) -> float:
+     return time_to_reach_s(player, point)
+ 
+ 
++def in_difficulty(holder: PlayerState, ball: BallState, players: list[PlayerState], now_s: float) -> bool:
++    """Receveur en difficulté (ticket v2-realisme/L186, DEC-188) : (a) il a reçu dos au jeu, type qui règle la durée de
++    son contrôle (contrôle à l'aveugle compris), lu au contact (`ball.received`) ; ou (b) un joueur de champ adverse
++    peut l'atteindre avant qu'il ait contrôlé et joué : temps d'arrivée commun jusqu'au point à portée de tacle
++    (`duel.TACKLE_RADIUS_M`) sur la droite qui les joint, délai de réaction (Anticipation) compté en temps mort comme
++    dans les autres choix de la défense (`_keep`, couverture), au plus le temps de décision qui lui reste
++    (`ball.next_decision_s` : temps de contrôle et de lecture, First Touch et Decisions ; nul s'il joue en une touche).
++    Déjà à portée : atteint. Aucune constante propre."""
++    if ball.received is not None and ball.received[0] == holder.name and ball.received[1] == DOS_AU_JEU:
++        return True
++    remaining = max(0.0, ball.next_decision_s - now_s)
++    for p in players:
++        if p.team == holder.team or p.poste == "GK":
++            continue
++        offset = p.position - holder.position
++        distance = offset.length()
++        if distance <= TACKLE_RADIUS_M:
++            return True
++        point = holder.position + offset * (TACKLE_RADIUS_M / distance)
++        if arrival_time_s(p, point) + reaction_delay_s(p) <= remaining:
++            return True
++    return False
++
++
+ def marking_distance_m(player: PlayerState) -> float:
+     baseline, amplitude, low, high = _MARKING_M
+     return low + high - success_probability(effective_rating(player, "Marking"), baseline=baseline,
+@@ -533,8 +559,9 @@ class DefensiveRoles:
+ 
+     def _watch_triggers(self, players: list[PlayerState], ball: BallState, holder: PlayerState | None,
+                         now_s: float, situations: dict[str, str] | None = None) -> None:
+-        """Déclencheurs du pressing d'équipe : passe en retrait, réception en reculant vers son but, contrôle raté ;
+-        avec `situations`, perte dans le jeu (contre-pressing, ticket v2-collectif/10)."""
++        """Déclencheurs du pressing d'équipe : passe en retrait, réception en reculant vers son but, sur un receveur en
++        difficulté (`in_difficulty`, ticket v2-realisme/L186) ; contrôle raté ; avec `situations`, perte dans le jeu
++        (contre-pressing, ticket v2-collectif/10)."""
+         self.seen_misses = {m for m in self.seen_misses if m[1] > now_s}  # échus : oubliés (A4 de l'expert, passage 2)
+         for name, until in ball.control_ban_until_s.items():
+             if until > now_s and (name, until) not in self.seen_misses:
+@@ -555,7 +582,7 @@ class DefensiveRoles:
+         if previous is None or previous[0] == holder.name or previous[1] != holder.team:
+             return
+         backward = holder.velocity.x * (1.0 if goal.x > holder.position.x else -1.0) > BACKWARD_MPS
+-        if progress < previous[2] - BACKWARD_PASS_M or backward:
++        if (progress < previous[2] - BACKWARD_PASS_M or backward) and in_difficulty(holder, ball, players, now_s):
+             self.start_team_press("away" if holder.team == "home" else "home", players, now_s)
+ 
+     def _lane(self, presser: PlayerState, holder: PlayerState, players: list[PlayerState],
+diff --git a/v2engine/duel.py b/v2engine/duel.py
+index bdff0c14..28cf2832 100644
+--- a/v2engine/duel.py
++++ b/v2engine/duel.py
+@@ -18,6 +18,12 @@ from v2engine.geometry import Vec2, in_penalty_area
+ from v2engine.movement import PlayerState, turn_rate_rad_s
+ from v2engine.possession import deflect
+ 
++# Distance de contact direct (Phase 3) : en dessous, un adversaire du porteur peut tenter un tacle (voir
++# `should_attempt_tackle`) -- plus large que `match.CONTROL_RADIUS_M` (contact entre deux joueurs, pas entre un joueur
++# et le ballon seul). Définie ici (ticket v2-realisme/L186) pour être partagée sans import circulaire : `match` la
++# réexporte, `defense` la lit (receveur atteint avant d'avoir contrôlé et joué).
++TACKLE_RADIUS_M = 1.5
++
+ # Taux de BASE (tentatives par seconde de contact) auquel un adversaire à portée tente un tacle
+ # plutôt que d'éviter le contact (guide, Aggression : "NOTE HAUTE : tacles plus tôt... NOTE BASSE :
+ # évite le contact"). Taux par seconde, pas par tick (v2-socle/06, validé le 25/10/2026) : cible
+diff --git a/v2engine/match.py b/v2engine/match.py
+index 0e547974..d0a81ec3 100644
+--- a/v2engine/match.py
++++ b/v2engine/match.py
+@@ -30,7 +30,7 @@ from v2engine.consignes import team_instructions
+ from v2engine.danger import danger
+ from v2engine.evitement import avoid_teammates
+ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDER_PUSH_M, SHOULDER_PUSH_STEPS,
+-                           after_contact_delay_s,
++                           TACKLE_RADIUS_M, after_contact_delay_s,
+                            after_contact_speed_loss, contact_share, loose_touch_probability, off_balance_penalty,
+                            OFF_BALANCE_S, foul_severity, resolve_shoulder_duel, resolve_tackle,
+                            shoulder_contact, should_attempt_tackle, defensive_urgency, tackle_attempt_factor,
+@@ -107,10 +107,8 @@ PLAYER_RADIUS_M = 0.3
+ # Distance de contact ballon-joueur (Phase 2) : somme des deux rayons -- en dessous, un joueur
+ # peut tenter de contrôler le ballon (voir `possession.attempt_control`).
+ CONTROL_RADIUS_M = BALL_RADIUS_M + PLAYER_RADIUS_M
+-# Distance de contact direct (Phase 3) : en dessous, un adversaire du porteur peut tenter un
+-# tacle (voir `duel.should_attempt_tackle`) -- plus large que CONTROL_RADIUS_M (contact entre
+-# deux joueurs, pas entre un joueur et le ballon seul).
+-TACKLE_RADIUS_M = 1.5
++# Distance de contact direct (Phase 3) : `duel.TACKLE_RADIUS_M` (1,5 m), importée et réexportée ici (ticket
++# v2-realisme/L186).
+ # Portée du receveur visé d'une passe (ticket v2-realisme/18i, validé par le propriétaire le 12/11/2026) : il attend le
+ # ballon et tend la jambe, comme le défenseur qui contre un tir (`shooting.BLOCK_WIDTH_M`, jambe tendue plus ballon,
+ # même valeur reprise). Avec `CONTROL_RADIUS_M`, le ballon lui passait à côté (0,5 à 0,85 m) dans 8,6 % des passes
+@@ -369,7 +367,7 @@ def _award_offside_free_kick(ball: BallState, offender: PlayerState, players: li
+     where = ball.position  # lieu de la faute, à quelques dizaines de centimètres du fautif
+     taker = min(defenders, key=lambda p: p.position.distance_to(where))
+     ball.position = taker.position
+-    ball.holder = taker.name
++    ball.holder, ball.received = taker.name, None  # pas une réception (ticket v2-realisme/L186)
+     ball.receiving = True
+     ball.engaged, ball.engaged_holder = set(), taker.name
+     ball.next_decision_s = now_s + reception_delay_s(taker, [p for p in players if p.team == offender.team])
+@@ -754,7 +752,7 @@ def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec
+     le ballon repart de ce point, libre."""
+     if outcome == HELD:
+         keeper.position = clamp_to_pitch(at)
+-        ball.holder = keeper.name
++        ball.holder, ball.received = keeper.name, None  # pas une réception (ticket v2-realisme/L186)
+         keeper.in_hands = True  # capté : ballon en main (ticket v2-attributs-restants/03c2)
+         ball.next_decision_s = now_s + reception_delay_s(keeper, [p for p in players if p.team == shooter_team])
+         ball.receiving = True
+@@ -832,7 +830,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
+          start=r.kind == KICKOFF)
+     opponents = [p for p in players if p.team != taker.team]
+     if target is None:  # personne à servir : il garde le ballon et joue
+-        ball.holder = taker.name
++        ball.holder, ball.received = taker.name, None  # pas une réception (ticket v2-realisme/L186)
+         ball.receiving = True
+         ball.next_decision_s = now_s + reception_delay_s(taker, opponents)
+         return
+@@ -917,7 +915,7 @@ def _ball_won_at_contact(ball: BallState, winner: PlayerState, holder: PlayerSta
+         _unsettle(holder, ball, now_s)  # contact subi (12c) : il dispute le ballon libre après son délai
+         return
+     _log(ball, now_s, PERTE, holder.team, holder.name, lost_by, winner.name, seen=_seen_by(memory, holder, winner, now_s))
+-    ball.holder = winner.name
++    ball.holder, ball.received = winner.name, None  # pas une réception (ticket v2-realisme/L186)
+     ball.hesitation.pop(winner.name, None)  # il a le ballon : il joue, il n'attend plus
+     # nouveau porteur : contrôle et lève la tête avant de décider (v2-socle/06)
+     ball.next_decision_s = now_s + reception_delay_s(winner, [p for p in players if p.team != winner.team])
+@@ -1711,6 +1709,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
+             player.in_hands = player.poste == "GK" and ball.last_pass_team != player.team \
+                 and in_penalty_area("away" if player.team == "home" else "home", player.position)
+             ball.holder = player.name
++            ball.received = (player.name, timed_kind)  # type au contact, lu par le pressing d'équipe (L186, DEC-188)
+             ball.came_from = (player.name, received, player.position)
+             ball.hesitation.pop(player.name, None)  # il a le ballon : il joue, il n'attend plus
+             ball.position = player.position
+diff --git a/tests/test_v2engine_reception_gardee.py b/tests/test_v2engine_reception_gardee.py
+new file mode 100644
+index 00000000..32270611
+--- /dev/null
++++ b/tests/test_v2engine_reception_gardee.py
+@@ -0,0 +1,59 @@
++"""Type de réception gardé au contact (ticket v2-realisme/L186, DEC-188) : `BallState.received` est posé au contrôle
++réussi avec le type qui règle la durée du contrôle (dos au jeu s'il contrôle à l'aveugle), et effacé à toute autre prise
++du ballon (coup franc, arrêt capté du gardien, duel gagné) : le déclencheur du pressing d'équipe ne lit jamais le type
++d'une ancienne réception."""
++
++from __future__ import annotations
++
++import v2engine.match as match
++from tests.scenes import player
++from v2engine.ball_state import BallState
++from v2engine.geometry import Vec2
++from v2engine.match import _award_offside_free_kick, _keeper_save
++from v2engine.reception import DOS_AU_JEU
++from v2engine.shooting import HELD
++from v2engine.trace import EventLog
++
++DT = 0.1
++
++
++def _stale(ball: BallState, name: str) -> BallState:
++    ball.received = (name, DOS_AU_JEU)
++    return ball
++
++
++def test_a_successful_control_keeps_the_type_that_sets_the_control_time(monkeypatch) -> None:
++    monkeypatch.setattr(match, "attempt_control", lambda *a, **k: True)
++    receptions = []
++    mate = player("R", team="home", x=60.0, y=34.0)
++    ball = BallState(position=Vec2(58.5, 34.0), velocity=Vec2(30.0, 0.0), last_pass_team="home",
++                     pass_from=Vec2(40.0, 34.0), landed=True)
++    match._step_loose_ball(ball, DT, [mate], 0.0, None, None, None, None, None, None, receptions)
++    event = receptions[-1]
++    assert ball.holder == "R"
++    assert ball.received == ("R", DOS_AU_JEU if event.blind else event.kind)
++
++
++def test_an_offside_free_kick_clears_the_kept_type() -> None:
++    offender = player("A1", team="home", x=80.0, y=34.0, poste="BU")
++    defender = player("DL", team="away", x=80.5, y=34.0, poste="DC")
++    ball = _stale(BallState(position=Vec2(80.0, 34.0), velocity=Vec2(0.0, 0.0)), "DL")
++    _award_offside_free_kick(ball, offender, [offender, defender], 10.0)
++    assert ball.holder == "DL" and ball.received is None
++
++
++def test_a_caught_shot_clears_the_kept_type() -> None:
++    keeper = player("G", team="home", x=5.0, y=34.0, poste="GK")
++    rival = player("A", team="away", x=20.0, y=34.0, poste="BU")
++    ball = _stale(BallState(position=Vec2(6.0, 34.0), velocity=Vec2(-10.0, 0.0)), "G")
++    _keeper_save(ball, keeper, HELD, Vec2(20.0, 34.0), Vec2(0.0, 34.0), "away", [keeper, rival], 10.0, Vec2(5.0, 34.0))
++    assert ball.holder == "G" and ball.received is None
++
++
++def test_a_ball_won_in_a_duel_clears_the_kept_type() -> None:
++    holder = player("P", team="home", x=50.0, y=34.0)
++    taker = player("T", team="away", x=48.0, y=34.0)
++    ball = _stale(BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="P"), "T")
++    ball.log = EventLog([])
++    match._ball_won_at_contact(ball, taker, holder, [holder, taker], 1.0, None, True, "contournement", "contournement")
++    assert ball.holder == "T" and ball.received is None

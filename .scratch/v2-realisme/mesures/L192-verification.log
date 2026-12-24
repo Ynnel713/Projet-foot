@@ -1,0 +1,3 @@
+match 0 : receptions 588, tirs suivis 25, ecarts 1 ; instants marques 565 / 565, en retard 191 / 191
+match 1 : receptions 573, tirs suivis 51, ecarts 1 ; instants marques 1978 / 1978, en retard 558 / 558
+Les deux ecarts sont les passes d'engagement (t = 1,4 s et 1532,6 s, a 67 et 89 m du but) : le controle ne connait pas leur lanceur, la sonde oui (regle des remises).

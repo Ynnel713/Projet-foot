@@ -1,0 +1,4 @@
+﻿matchs appariés : 100
+C1 lecteurs par passe au sol : base 0.5973 (124472 passes) -> après 0.3305 (126758 passes) ; baisse 44.7% [43.9% ; 45.5%] ; fourchette 35 à 55 % : TENU
+C2 D-21 non perdue (g2 = 1) : base 0.5853 (n 13168) -> après 0.6323 [0.6239 ; 0.6405] (n 13116) ; écart +0.0470 [+0.0351 ; +0.0588] ; exclut 0,585 : oui ; borne basse au-delà de 0,801 : non
+rapport DEC-210 : appels du couloir 429694, ballon arrêté avant le point 32 (0.01%) ; seuil de dette 2 % : en deçà

@@ -7,6 +7,7 @@
                                         verdict de clôture VALIDÉ / REFUSÉ / BLOQUÉ, journalisé ici même (une ligne
                                         `<ID>/cloture` dans .claude/qc/journal.jsonl) ; code 0 si VALIDÉ. Le verdict
                                         QC est lu dans le journal (dernière entrée `<ID>`), --qc doit lui correspondre.
+                                        Un défaut du contrôle de forme (forme.py, DEC-260) bloque la clôture.
   verrou                                appelé par .claude/qc/verrou-commit.ps1 : code 0 seulement si la dernière
                                         entrée du journal est une clôture VALIDÉ encore vraie et si le fichier ticket
                                         indexé porte le statut « livré » (voir `verrou` et `raison_statut`).
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -94,6 +96,14 @@ def decider(expert: str | None, defauts: list[str], qc: str | None, reserves_acc
     if expert == "APPROVED_WITH_RESERVATIONS" and not reserves_acceptees:
         return "BLOQUÉ", "réserves de l'expert non acceptées explicitement par le propriétaire"
     return "VALIDÉ", f"expert {expert}{' (réserves acceptées par le propriétaire)' if expert != 'APPROVED' else ''}, QC VALIDÉ"
+
+
+def controle_forme(ticket: str, base: str, fichiers: list[str]) -> tuple[list[str], list[str]]:
+    """Défauts et points à vérifier de forme.py, chargé par son chemin (Python est lancé en mode isolé)."""
+    spec = importlib.util.spec_from_file_location("forme", Path(__file__).with_name("forme.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.controler(ticket, base, fichiers)
 
 
 def lire_journal() -> list[dict]:
@@ -317,6 +327,13 @@ def main() -> int:
     if a.qc and _QC.get(a.qc.upper()) != qc_verdict:
         defauts.append(f"verdict QC annoncé {a.qc} ≠ dernier verdict journalisé {qc_verdict or 'absent'}")
     verdict, raison = decider(expert, defauts, qc_verdict, a.reserves_acceptees)
+    forme, a_verifier = controle_forme(a.ticket, a.base, a.fichiers)
+    for v in a_verifier:
+        print(f"A_VERIFIER:{v}")
+    for d in forme:
+        print(f"DEFAUT:{d}")
+    if forme and verdict == "VALIDÉ":
+        verdict, raison = "BLOQUÉ", "contrôle de forme : " + " ; ".join(forme)
     journaliser({
         "id": str(uuid.uuid4()), "sous_etape": f"{a.ticket}/cloture",
         "horodatage": datetime.now(timezone.utc).isoformat(), "verdict": verdict,

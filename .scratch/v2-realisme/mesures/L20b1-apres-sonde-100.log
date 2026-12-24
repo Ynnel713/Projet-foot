@@ -1,0 +1,62 @@
+﻿autotest :
+   ancienne H1, intérieur : presseur plus près de l'axe -> OK (True)
+   ancienne H1, extérieur : presseur côté touche -> OK (False)
+   H1, cible tournée vers l'axe depuis l'approche directe : +1 -> OK (1)
+   H1, cible tournée vers la touche : -1 -> OK (-1)
+   H1, sans rotation : 0 -> OK (0)
+   H2, lancé, seul : porteur à 5 m/s vers le but, presseur devant à 3 m -> OK ((True, True))
+   H2, lancé, soutenu : un partenaire à 6 m -> OK ((True, False))
+   H2, non lancé : porteur arrêté -> OK (False)
+   presseur dépassé : porteur plus près du but -> OK (False)
+   H3, même rapprochement (3 m en 1 s) : le défenseur lent sort plus fort que le rapide -> OK (True)
+autotest :
+   A, marqueur déjà au point de contact, vol 0,7 s : atteint -> OK (True)
+   A, marqueur à 3 m du point, lancé dessus à 4,3 m/s, vol 0,7 s : atteint (élan gardé) -> OK (True)
+   B, même marqueur lancé : non atteint (délai à l'arrêt) -> OK (False)
+   A, marqueur à 40 m, vol 0,6 s : non atteint -> OK (False)
+   A, marqueur à 2 m, vol long (3 s) : atteint -> OK (True)
+   B, marqueur au point, vol 0,7 s : aveugle (non atteint) -> OK (False)
+   à sa distance : 3,5 m pour 2,9 m visés -> OK (True)
+   plus à sa distance : 6,2 m pour 2,9 m visés -> OK (False)
+matchs : 100 (H1 à H3 : graines 0 à 99, 100 ; H4 : toutes)
+== 0. validité de l'instrument
+   réceptions visées appariées : 100.0 % (104923)
+
+== H1 (critère déclaré) : porteur dans un couloir latéral, presseur à 3 m ou moins ; cible plus à l'intérieur que l'approche directe, moins plus à l'extérieur
+   pas : 2191.0 par match ; contraste : -17.1 [-18.2 ; -16.0] points   <- critère (contre + 5 points)
+   ISSUE H1 : positive  (positive = fermer l'intérieur absent)
+   information : intérieur  41.4 % [ 40.9 ;  42.0] ; extérieur  58.6 % [ 58.0 ;  59.1] ; presseur plus près de l'axe (ancienne H1)  74.8 % [ 74.2 ;  75.4]
+   information, par épisode (17436) : plutôt intérieur 36.4 % ; plutôt extérieur 60.7 %
+   étape 0 du L20b1 (origine de la ligne fermée) :
+      passe   :  63.1 % des pas ; contraste -17.1 [-18.4 ; -15.8] points ; part des pas en extérieur  58.6 % [ 57.9 ;  59.2]
+      tir     :  36.9 % des pas ; contraste -17.1 [-19.0 ; -15.2] points ; part des pas en extérieur  58.5 % [ 57.6 ;  59.5]
+      aucune  :   0.0 % des pas ; contraste — ; part des pas en extérieur —
+   critère 2 du L20b1 : porteur vers l'axe, cible intérieure moins extérieure : +3.1 [+2.1 ; +4.0] points (matchs : 100)
+   critère 3 du L20b1 : changements du côté fermé par épisode : 0.640 ± 0.012 (épisodes 17436 ; base 0,706 ± 0,013)
+   information, cible intérieure : porteur vers l'axe (> 0,5 m/s) 72.2 % ; vers la touche 9.8 %
+   information, cible extérieure : porteur vers l'axe (> 0,5 m/s) 69.0 % ; vers la touche 14.3 %
+
+== H2 (critère déclaré) : porteur lancé, presseur devant à 5 m ou moins ; à portée de tacle dans la seconde, sans soutien moins avec soutien
+   épisodes : sans soutien 61.9, avec soutien 494.3 par match ; à portée dans 1 s : sans  86.4 % [ 85.6 ;  87.2], avec  87.4 % [ 87.1 ;  87.8]
+   contraste : -1.0 [-1.9 ; -0.1] points   <- critère (contre - 5 points)
+   ISSUE H2 : positive  (positive = temporiser absent ; négative = il temporise déjà sans soutien)
+   information, sans soutien : à portée pendant l'épisode  87.4 % [ 86.6 ;  88.3] ; dépassé  25.0 % [ 23.9 ;  26.1] ; part du temps à reculer en gardant 1,5 à 3 m   8.7 % [  8.3 ;   9.1] ; tir dans les 10 s   2.8 % [  2.2 ;   3.3]
+   information, avec soutien : à portée pendant l'épisode  88.3 % [ 88.0 ;  88.6] ; dépassé  12.3 % [ 11.9 ;  12.7] ; part du temps à reculer en gardant 1,5 à 3 m  10.8 % [ 10.6 ;  11.0] ; tir dans les 10 s   6.0 % [  5.5 ;   6.4]
+
+== H3 (critère déclaré) : réception visée ; rapprochement de l'adversaire le plus proche / sa vitesse max, dos au jeu moins de face, tranches 2-4, 4-6, 6-8 m à poids égal
+   2-4 m : dos au jeu 0.062 (568) ; de face 0.125 ; différence -0.063
+   4-6 m : dos au jeu 0.155 (124) ; de face 0.270 ; différence -0.115
+   6-8 m : dos au jeu 0.204 (42) ; de face 0.404 ; différence -0.200
+   différence moyenne (part de la vitesse max) : -0.126 [-0.166 ; -0.086]   <- critère (contre 0)
+   ISSUE H3 : positive  (positive = sortir fort absent)
+   information, 2-4 m, à portée dans la seconde : dos au jeu  61.2 % [ 57.5 ;  64.9] ; de face  61.8 % [ 61.1 ;  62.5]
+   information, 4-6 m, à portée dans la seconde : dos au jeu  29.6 % [ 22.4 ;  36.8] ; de face  50.1 % [ 49.4 ;  50.7]
+   information, 6-8 m, à portée dans la seconde : dos au jeu  13.3 % [  4.1 ;  22.6] ; de face  28.0 % [ 27.1 ;  28.8]
+
+== H4 (critère déclaré, graines 0 à 199) : cas atteignables du L20a3 avec passe reçue ; ancien marqueur presseur au dernier pas avant la réception
+   cas : 126 ; ancien marqueur presseur au dernier pas :  38.9 % [ 28.9 ;  48.9]   <- critère (contre 50 %)
+   ISSUE H4 : négative  (positive = l'ancien marqueur presse déjà ; négative = un autre presseur)
+   information : au moins un pas  38.9 % [ 28.9 ;  48.9] ; majorité des pas  38.1 % [ 28.0 ;  48.1]
+   information, ancien marqueur presseur : au contact à la réception  20.4 % [  8.8 ;  32.0]
+   information, autre presseur : au contact à la réception  23.4 % [ 13.9 ;  32.9]
+durée : 12.7 min

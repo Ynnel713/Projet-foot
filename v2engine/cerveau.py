@@ -169,6 +169,18 @@ def designate_chasers(ball: BallState, players: list[PlayerState]) -> dict[str, 
     return chasers
 
 
+def pass_holder(player: PlayerState, ball: BallState, defense: DefensiveRoles | None) -> PlayerState | None:
+    """Pendant une passe ADVERSE en vol qui a un receveur, le porteur sur lequel la défense de `player` est organisée :
+    le receveur à son point de réception, tel que `defense.update` l'a construit (`pressed_holder`, source unique,
+    réserve A2 du ticket 09) ; sinon None. Le ballon n'est pas libre : personne ne le poursuit sans l'avoir lu (ticket
+    v2-realisme/L188, DEC-213) ; il le redevient au contact (`match.py`, receveur effacé) ou s'il meurt."""
+    if defense is None or ball.holder is not None or ball.receiver is None \
+            or ball.last_pass_team in (None, player.team):
+        return None
+    holder = defense.pressed_holder
+    return holder if holder is not None and holder.team != player.team else None
+
+
 def nearest_field_player(player: PlayerState, ball: BallState, players: list[PlayerState]) -> bool:
     """Sur un ballon libre, le chasseur désigné de son équipe (ticket 11g) : celui de `designate_chasers` (11l), lu dans
     `ball.chasers` ; hors de la boucle du match (scènes), le premier arrivé au ballon, sans maintien. Le gardien n'en
@@ -283,15 +295,16 @@ def interpret(player: PlayerState, ball: BallState, seen: Perception, runs_enabl
         return _runs_or_holds(player, ball, players, situation, runs, now_s)
     if seen.read_point is not None:
         return LECTURE
-    # passe adverse en vol : il garde le rôle attribué comme si le receveur avait le ballon (réserve A2, ticket 09)
-    if defense is not None and ball.holder is None and ball.receiver is not None and player.poste != "GK" \
-            and ball.last_pass_team not in (None, player.team) and player.name in defense.assignments:
-        return defense.assignments[player.name].role
-    if defense is not None and seen.holder is not None and seen.holder.team != player.team and player.poste != "GK":
+    # passe adverse en vol : le receveur, à son point de réception, tient lieu de porteur (réserve A2, ticket 09) ; avec
+    # ou sans rôle attribué, le joueur suit la même branche que si le receveur avait le ballon, au lieu de poursuivre la
+    # passe comme un ballon libre (ticket v2-realisme/L188, DEC-213)
+    opponent = seen.holder if seen.holder is not None else pass_holder(player, ball, defense)
+    if defense is not None and opponent is not None and opponent.team != player.team and player.poste != "GK":
         assigned = defense.assignments.get(player.name)
         if assigned is not None:
             return assigned.role
-        if (seen.ball_distance < CHASE_RADIUS_M and not defense.resting(player, now_s)  # il souffle (ticket 08)
+        distance = seen.ball_distance if seen.holder is not None else player.position.distance_to(opponent.position)
+        if (distance < CHASE_RADIUS_M and not defense.resting(player, now_s)  # il souffle (ticket 08)
                 and defense.leaves_the_bloc(player, now_s)):
             return PRESSEUR
         return REPLACEMENT
@@ -599,16 +612,22 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         return make(role, "presser", assigned.target, assigned.intensity, mate=assigned.mate,
                     reason="presse le porteur adverse", distance_m=seen.ball_distance,
                     target_velocity=assigned.target_velocity)
-    if defense is not None and seen.holder is not None and assigned is None and player.poste != "GK":
-        pressed = any(a.role == PRESSEUR and a.mate == seen.holder.name for a in defense.assignments.values())
+    # porteur vu, ou pendant une passe adverse en vol le receveur à son point de réception (ticket v2-realisme/L188)
+    opponent = seen.holder if seen.holder is not None else pass_holder(player, ball, defense)
+    if defense is not None and opponent is not None and assigned is None and player.poste != "GK":
+        pressed = any(a.role == PRESSEUR and a.mate == opponent.name for a in defense.assignments.values())
         if pressed:  # un seul presseur sur le porteur (ticket 11g) : il couvre derrière le presseur affecté
-            behind = own_goal(player.team) - seen.holder.position  # borné au but et au terrain (réserve A3)
-            cover = seen.holder.position if behind.length() < 1e-9 else clamp_to_pitch(
-                seen.holder.position + behind.normalized() * min(COVER_BEHIND_PRESSER_M, behind.length()))
-            return make(role, "couvrir", cover, mate=seen.holder.name,
+            behind = own_goal(player.team) - opponent.position  # borné au but et au terrain (réserve A3)
+            cover = opponent.position if behind.length() < 1e-9 else clamp_to_pitch(
+                opponent.position + behind.normalized() * min(COVER_BEHIND_PRESSER_M, behind.length()))
+            return make(role, "couvrir", cover, mate=opponent.name,
                         reason="quitte le bloc, couvre derrière le presseur", distance_m=seen.ball_distance,
-                        target_velocity=seen.holder.velocity)
+                        target_velocity=opponent.velocity)
         why = "quitte le bloc pour aller au ballon"  # indiscipline (Teamwork, ticket v2-collectif/07)
+        if seen.holder is None:  # passe adverse en vol : il va au receveur, à son point de réception, pas au ballon
+            return make(role, "aller au ballon", opponent.position, mate=opponent.name,
+                        reason="quitte le bloc, va au receveur de la passe adverse",
+                        distance_m=player.position.distance_to(opponent.position), target_velocity=opponent.velocity)
     else:
         why = "presse le porteur adverse" if seen.holder is not None else "va au porteur"
     moving = seen.holder.velocity if seen.holder is not None else Vec2(0.0, 0.0)

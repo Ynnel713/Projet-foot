@@ -1,6 +1,6 @@
 # VIS-02: Visionnage au créneau de la porte 1 (`L142`)
 
-**Status:** à faire (17/12/2026) ; créneau vide, à remplir au moment du visionnage ; section « Outillage et méthode » (DEC-093).
+**Status:** **retiré le 24/12/2026** (DEC-259, décision du propriétaire) ; jamais joué ; remplacé par le tableau de bord d'effet écran (`ECRAN-01`, DEC-258) ; section « Outillage et méthode » (DEC-093).
 
 **Quand :** une fois `L142` livré (porte 1). Un match complet, tiré sur la révision de la porte (graine notée ici).
 

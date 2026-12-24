@@ -1,0 +1,126 @@
+{
+ "duree_s": 11.3,
+ "total_octets": 90874136,
+ "fichiers": [
+  {
+   "id": "2017461",
+   "octets": 3957366,
+   "sha256": "d4ce943cd9b912cfcf1f6d2744c9f4ecd6db4d5f7bcd6152b946e2f5ba308878",
+   "source": "raw"
+  },
+  {
+   "id": "2016236",
+   "octets": 4542962,
+   "sha256": "425274b44a124ec5e81ff8f2819cebd22702065d0f4e4f8070306db9ae97590a",
+   "source": "raw"
+  },
+  {
+   "id": "2015213",
+   "octets": 4417152,
+   "sha256": "1452564da8278500f4672152a27e361d3f5f1b9d741493e598e5bf7729a88811",
+   "source": "raw"
+  },
+  {
+   "id": "2013725",
+   "octets": 4508257,
+   "sha256": "20bd127c17768d70dade9a76b43c1201c2c5e10f6c89d420847250136270ad83",
+   "source": "raw"
+  },
+  {
+   "id": "2011166",
+   "octets": 3846412,
+   "sha256": "7c2827cea8135395b77f70592c59721189da3b6c9abc94688884c073c3233a18",
+   "source": "raw"
+  },
+  {
+   "id": "2010085",
+   "octets": 4484006,
+   "sha256": "792b2ac103e314835b4e7d5a213b67093497c4a8a3756dfae3ec66b059de6ee3",
+   "source": "raw"
+  },
+  {
+   "id": "2007721",
+   "octets": 4653039,
+   "sha256": "c102f35837a9e50f642bd3378f9303ccd4d9a40d07717a12423966c3fb66fe36",
+   "source": "raw"
+  },
+  {
+   "id": "2007448",
+   "octets": 4146729,
+   "sha256": "076e7a85949a1aca485bf202823a2b04b6d5eb20212faac1e51d346c6f4ac2a7",
+   "source": "raw"
+  },
+  {
+   "id": "2006363",
+   "octets": 4794999,
+   "sha256": "430d5f840723c4c667b907e161716265b5ae4b87b4466a4883d3b95b5b5e5a58",
+   "source": "raw"
+  },
+  {
+   "id": "2006229",
+   "octets": 4778846,
+   "sha256": "6308c15890803ed5cd44e8bc2fbb1844cce20bd59d63b154aec82977af8c6588",
+   "source": "raw"
+  },
+  {
+   "id": "1996435",
+   "octets": 4964532,
+   "sha256": "379e5bbd90df47d2358a2bfc5b741f7626b934db780ff33d3337a8b1d5efc87c",
+   "source": "raw"
+  },
+  {
+   "id": "1996436",
+   "octets": 3760511,
+   "sha256": "94e7d7cc23ace6fd3eda12fb869eb2a0fef49402d7d72b7fb8155b4b2588da2d",
+   "source": "raw"
+  },
+  {
+   "id": "1986691",
+   "octets": 4290910,
+   "sha256": "c2f7102092970368cc487353d6e93e06522f8d3f184326cced63fa167ca0d9f5",
+   "source": "raw"
+  },
+  {
+   "id": "1959846",
+   "octets": 4499680,
+   "sha256": "aa3d08a927a84f2b42d976cc10401e9efc52468744e0a7a86cb0d3dc2e288058",
+   "source": "raw"
+  },
+  {
+   "id": "1953632",
+   "octets": 4643533,
+   "sha256": "d1f676ebb182da585da128fc80d468e27fb676e254abc47531daf920d977e51f",
+   "source": "raw"
+  },
+  {
+   "id": "1927964",
+   "octets": 5509112,
+   "sha256": "638747f76b43690974f95958952dfe62c9e50d64648f9456f43f66d5d91201f3",
+   "source": "raw"
+  },
+  {
+   "id": "1925299",
+   "octets": 5043601,
+   "sha256": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3",
+   "source": "raw"
+  },
+  {
+   "id": "1899585",
+   "octets": 4375032,
+   "sha256": "14c62ffc99aa5fd62998c238036873509a9d82ced44354697a1db4251424d557",
+   "source": "raw"
+  },
+  {
+   "id": "1886347",
+   "octets": 4918599,
+   "sha256": "b21368b9b94eb8f83032fe14a2a8da88ab7eda048b4f8078c06d0e6955d12bfb",
+   "source": "raw"
+  },
+  {
+   "id": "1874553",
+   "octets": 4738858,
+   "sha256": "92507490abbbeec7697227581c864cfb0a96c29b214dd63dcaa48929bb6c6408",
+   "source": "raw"
+  }
+ ]
+}

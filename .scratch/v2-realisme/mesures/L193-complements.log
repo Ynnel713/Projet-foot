@@ -1,0 +1,15 @@
+Lectures après coup, sans valeur de verdict
+moteur : 124830 passes ; ligne (a) jouée 0.237, offerte 0.446, rapport 0.53 ; adversaire le plus proche médiane 1.41 m ; à moins de 1 m 0.254, 1.5 m 0.545, 2 m 0.693, 3 m 0.823, 5 m 0.918 ; adversaire à 3 m ou moins : jouée 0.287, offerte 0.539
+réel   : 12388 passes ; ligne (a) jouée 0.101, offerte 0.161, rapport 0.63 ; adversaire le plus proche médiane 3.97 m ; à moins de 1 m 0.038, 1.5 m 0.102, 2 m 0.186, 3 m 0.360, 5 m 0.616 ; adversaire à 3 m ou moins : jouée 0.273, offerte 0.435
+  (0, 10) moteur part (a) 0.216
+  (0, 10) réel   part (a) 0.172
+  (10, 25) moteur part (a) 0.236
+  (10, 25) réel   part (a) 0.076
+  (25, 99) moteur part (a) 0.274
+  (25, 99) réel   part (a) 0.079
+moteur, 12690 touchées : lecteur 0.501 ; permises par la seule portée de 1,0 m 0.413 ; à moins de 3 m du passeur 0.312 (0.0317 des passes) ; de celles-ci : lecteur 0.325, instant médian 0.11 s, adversaire à 3 m ou moins du passeur au départ 0.817
+  chance vraie de réussite au départ de ces passes : quartiles 0.22 ; 0.57 ; 0.73 ; sous 0,5 0.432
+  passes jouées avec chance 0-0.4 : 0.021, touchées 0.684
+  passes jouées avec chance 0.4-0.6 : 0.059, touchées 0.405
+  passes jouées avec chance 0.6-0.8 : 0.173, touchées 0.196
+  passes jouées avec chance 0.8-1.01 : 0.747, touchées 0.039

@@ -136,12 +136,20 @@ LIRE_L_INTENTION = Contexte("lire l'intention du passeur", PERCEPTION,
                             (("Anticipation", 0.4), ("Off the Ball", 0.4), ("Teamwork", 0.2)), "v2-collectif/L40b",
                             "entente.intention_note")
 
+# Remise de la tête (ticket v2-realisme/L55a, DEC-229) : précision d'une passe jouée de la tête vers un coéquipier : la
+# qualité du geste de la tête (Heading) et le sens de la passe (Passing) (`possession.header_pass_note`) ; le dosage dans
+# la course reste à Passing seul (`possession.dosage_quality`, autre effet). Poids proposés au lot
+# v2-attributs-contextes/L14 (0,6 / 0,4), fixés par le propriétaire le 22/12/2026 (« 2. b) je vois plus passing comme la
+# passe au pied mais 30% me semblent correct ») ; source : non trouvé.
+REMISE_DE_LA_TETE = Contexte("remise de la tête", EXECUTION, (("Heading", 0.7), ("Passing", 0.3)), "v2-realisme/L55a",
+                             "possession.header_pass_note")
+
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
                                                   CHOIX_DEFENSIF, LIRE_LE_GESTE,
                                                   GOUT_DU_RISQUE, COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE,
                                                   GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, TIMING_DE_LA_PROFONDEUR,
-                                                  LIRE_L_INTENTION)})
+                                                  LIRE_L_INTENTION, REMISE_DE_LA_TETE)})
 
 
 def contextual_rating(player, contexte: Contexte | str) -> float:

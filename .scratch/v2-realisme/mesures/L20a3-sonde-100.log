@@ -1,0 +1,38 @@
+﻿autotest :
+   A, marqueur déjà au point de contact, vol 0,7 s : atteint -> OK (True)
+   A, marqueur à 3 m du point, lancé dessus à 4,3 m/s, vol 0,7 s : atteint (élan gardé) -> OK (True)
+   B, même marqueur lancé : non atteint (délai à l'arrêt) -> OK (False)
+   A, marqueur à 40 m, vol 0,6 s : non atteint -> OK (False)
+   A, marqueur à 2 m, vol long (3 s) : atteint -> OK (True)
+   B, marqueur au point, vol 0,7 s : aveugle (non atteint) -> OK (False)
+   à sa distance : 3,5 m pour 2,9 m visés -> OK (True)
+   plus à sa distance : 6,2 m pour 2,9 m visés -> OK (False)
+matchs : 100
+== 0. validité de l'instrument
+   empreintes identiques à la référence (L20a2-sonde-100.json) : 100 / 100
+   départs de passe vers un receveur marqué : 413.1 par match (41309)
+   marqueur à sa distance au départ (écart <= 1 m) :  20.6 % [ 20.0 ;  21.2] (8503 départs ; M2 20,7 %)
+   reproduction de M2 : atteinte modèle B parmi eux   5.2 % [  4.6 ;   5.9] (M2 5,0 %) ; tous départs   1.7 % [  1.5 ;   1.9] (M2 1,6 %)
+
+== C0 (critère déclaré) : marqueur à sa distance au départ, contact côté but avant le ballon, modèle A
+   atteinte :   7.9 % [  7.2 ;   8.6]   <- critère déclaré (seuil 5 %)
+   ISSUE C0 (règle écrite avant la série) : positive (conception tenable : contrat de l'étape 2, Fred puis propriétaire)
+   information : tous départs, modèle A   3.0 % [  2.8 ;   3.2] ; vol (s) 0.50 / 0.70 / 0.80 ; côté but au départ parmi eux  61.3 % [ 60.1 ;  62.6]
+
+== Q2 (critère déclaré) : passe reçue, marqueur à sa distance au départ ; encore à sa distance au contact
+   départs à sa distance et passe reçue par le receveur visé : 5772
+   encore à sa distance à la réception :  77.7 % [ 76.2 ;  79.2]   <- critère déclaré (contre 50 %)
+   ISSUE Q2 (règle écrite avant la série) : positive (le marqueur tenu le reste pendant le vol ; pour les départs où il n'est pas à sa distance, l'écart existait déjà au départ)
+
+== information (jamais lue pour les règles)
+   à sa distance au départ      : distance à la réception 1.72 / 2.59 / 3.73 m (départ 1.95 / 2.75 / 3.59) ; variation médiane -0.17 m ; encore à sa distance  77.7 % [ 76.2 ;  79.2] ; au contact  19.4 % [ 18.5 ;  20.3] ; côté but  51.0 % [ 49.4 ;  52.6]
+   pas à sa distance au départ  : distance à la réception 4.42 / 7.19 / 11.39 m (départ 6.22 / 8.94 / 13.09) ; variation médiane -1.70 m ; encore à sa distance  18.6 % [ 18.0 ;  19.2] ; au contact   2.7 % [  2.5 ;   2.9] ; côté but  57.1 % [ 56.4 ;  57.9]
+   tous                         : distance à la réception 3.46 / 6.12 / 10.36 m (départ 4.75 / 7.74 / 11.97) ; variation médiane -1.35 m ; encore à sa distance  28.8 % [ 28.0 ;  29.7] ; au contact   5.6 % [  5.3 ;   5.8] ; côté but  56.1 % [ 55.4 ;  56.8]
+   décomposition de la variation pendant le vol (à sa distance, médianes) : receveur +1.15 m ; marqueur -1.25 m ; receveur qui l'éloigne de plus de 1 m 52.9 % ; marqueur qui s'éloigne de plus de 1 m 4.1 %
+   témoin sans passe (Fred) : fenêtre de même durée avant le départ, marqueur à sa distance au début (5384) :  86.4 % [ 85.4 ;  87.4]  (à comparer à Q2)
+   à sa distance, premier porteur : non reçue  30.3 % [ 29.3 ;  31.4] ; coupée par le marqueur  13.0 % [ 12.2 ;  13.8] ; par un autre adversaire  15.6 % [ 14.7 ;  16.5]
+   distance de marquage relue à la réception moins celle du départ : 0.00 / 0.00 / 0.00 m
+   passes reçues par le receveur visé : 80.7 % des départs
+   à sa distance et contact atteignable (A) : 1.1 par match ; au contact à la réception 25.9 %
+   avant-centre à sa distance : 20.3 par match ; atteinte A 13.3 %
+durée : 12.3 min

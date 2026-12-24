@@ -1,0 +1,669 @@
+autotest (géométrie et scène) :
+  OK
+empreintes : 100 bf037a90bfe7, 101 13ffc0cbb473, 102 08a1476e150c, 103 91b71d47d68e, 104 87292d79ca00, 105 13bc22c94421, 106 e1623922629c, 107 4f27e2624208, 108 e8dc3d366ca6, 109 ced0bd664bca
+
+== A, Z tenue : 235 pas, 10 premiers
+match 100 t=1968.9 strate=A ép=4 Z=True Z'=True pen=3.41 ligne=0 zones=False att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 99.25, 15.13]
+     ATT MC   ( 65.93, 19.68) 
+     ATT BU   ( 99.25, 15.13) 
+     ATT MC   ( 63.64, 34.84) 
+     ATT AG   ( 69.25, 15.25) 
+     ATT DC   ( 46.92, 19.80) 
+     ATT RB   ( 54.93, 46.24) 
+     ATT DC   ( 49.78, 40.26) 
+     ATT MOC  ( 77.93, 27.82) 
+     ATT AD   ( 71.39, 49.73) 
+     ATT LB   ( 47.59,  9.01) 
+     DEF MC   ( 81.63, 36.30) 
+     DEF MC   ( 72.22, 18.02) 
+     DEF AD   ( 63.68,  8.74) 
+     DEF BU   ( 64.61, 30.30) 
+     DEF AG   ( 54.24, 44.70) 
+     DEF DC   ( 94.19, 37.41) 
+     DEF LB   ( 90.75, 40.61) 
+     DEF DC   ( 98.78, 21.06) couverture
+     DEF MDC  ( 79.01, 29.47) 
+     DEF RB   ( 93.46, 17.90) presseur
+match 100 t=1969.0 strate=A ép=4 Z=True Z'=True pen=3.504 ligne=1 zones=False att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 99.67, 14.72]
+     ATT MC   ( 65.93, 19.60) 
+     ATT BU   ( 99.67, 14.72) 
+     ATT MC   ( 63.64, 34.76) 
+     ATT AG   ( 69.62, 15.22) 
+     ATT DC   ( 47.18, 19.74) 
+     ATT RB   ( 55.01, 46.10) 
+     ATT DC   ( 49.99, 40.42) 
+     ATT MOC  ( 78.37, 27.87) 
+     ATT AD   ( 71.80, 49.62) 
+     ATT LB   ( 47.92,  8.96) 
+     DEF MC   ( 81.85, 36.12) 
+     DEF MC   ( 72.52, 17.91) 
+     DEF AD   ( 63.83,  8.70) 
+     DEF BU   ( 64.92, 30.23) 
+     DEF AG   ( 54.66, 44.76) 
+     DEF DC   ( 94.49, 37.47) 
+     DEF LB   ( 91.19, 40.50) 
+     DEF DC   ( 99.09, 20.88) couverture
+     DEF MDC  ( 79.30, 29.33) 
+     DEF RB   ( 94.03, 17.71) presseur
+match 100 t=1969.1 strate=A ép=4 Z=True Z'=True pen=3.619 ligne=1 zones=False att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 100.11, 14.29]
+     ATT MC   ( 65.93, 19.51) 
+     ATT BU   (100.11, 14.29) 
+     ATT MC   ( 63.63, 34.66) 
+     ATT AG   ( 69.99, 15.20) 
+     ATT DC   ( 47.46, 19.67) 
+     ATT RB   ( 55.03, 45.99) 
+     ATT DC   ( 50.19, 40.51) 
+     ATT MOC  ( 78.80, 27.93) 
+     ATT AD   ( 72.20, 49.50) 
+     ATT LB   ( 48.25,  8.90) 
+     DEF MC   ( 82.01, 35.99) 
+     DEF MC   ( 72.84, 17.79) 
+     DEF AD   ( 63.98,  8.67) 
+     DEF BU   ( 65.23, 30.15) 
+     DEF AG   ( 55.09, 44.81) 
+     DEF DC   ( 94.78, 37.53) 
+     DEF LB   ( 91.62, 40.40) 
+     DEF DC   ( 99.40, 20.67) couverture
+     DEF MDC  ( 79.59, 29.20) 
+     DEF RB   ( 94.59, 17.50) presseur
+match 100 t=1969.2 strate=A ép=4 Z=True Z'=True pen=3.755 ligne=1 zones=False att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 100.56, 13.86]
+     ATT MC   ( 65.93, 19.41) 
+     ATT BU   (100.56, 13.86) 
+     ATT MC   ( 63.63, 34.56) 
+     ATT AG   ( 70.35, 15.17) 
+     ATT DC   ( 47.75, 19.60) 
+     ATT RB   ( 55.03, 45.90) 
+     ATT DC   ( 50.39, 40.53) 
+     ATT MOC  ( 79.24, 27.99) 
+     ATT AD   ( 72.61, 49.37) 
+     ATT LB   ( 48.57,  8.83) 
+     DEF MC   ( 82.11, 35.90) 
+     DEF MC   ( 73.17, 17.66) 
+     DEF AD   ( 64.15,  8.64) 
+     DEF BU   ( 65.54, 30.06) 
+     DEF AG   ( 55.51, 44.85) 
+     DEF DC   ( 95.08, 37.59) 
+     DEF LB   ( 92.06, 40.29) 
+     DEF DC   ( 99.70, 20.42) couverture
+     DEF MDC  ( 79.88, 29.07) 
+     DEF RB   ( 95.15, 17.27) presseur
+match 101 t=1920.5 strate=A ép=3 Z=True Z'=False pen=9.313 ligne=2 zones=False att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.67, 22.18]
+     DEF DC   (  2.22, 27.63) couverture
+     DEF MC   ( 26.76, 19.71) 
+     DEF AG   ( 28.09, 11.72) 
+     DEF LB   (  4.64, 20.92) presseur
+     DEF AD   ( 30.18, 47.63) 
+     DEF BU   ( 40.86, 27.84) 
+     DEF MOC  ( 29.87, 28.36) 
+     DEF RB   ( 15.41, 44.84) 
+     DEF DC   ( 19.97, 31.49) marquage
+     DEF MC   ( 28.68, 38.09) 
+     ATT AD   ( 21.83, 12.95) 
+     ATT AG   ( 21.01, 47.96) 
+     ATT DC   ( 47.77, 38.97) 
+     ATT BU   (  4.67, 22.18) 
+     ATT MC   ( 37.79, 38.96) 
+     ATT MC   ( 37.51, 22.69) 
+     ATT DC   ( 47.78, 22.73) 
+     ATT LB   ( 50.00, 51.90) 
+     ATT RB   ( 41.22,  5.92) 
+     ATT MOC  ( 22.91, 30.83) 
+match 101 t=1920.6 strate=A ép=3 Z=True Z'=False pen=9.405 ligne=2 zones=False att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.64, 22.0]
+     DEF DC   (  2.26, 27.65) couverture
+     DEF MC   ( 26.22, 19.58) 
+     DEF AG   ( 27.71, 11.83) 
+     DEF LB   (  4.74, 21.08) presseur
+     DEF AD   ( 29.72, 47.62) 
+     DEF BU   ( 40.54, 27.84) 
+     DEF MOC  ( 29.36, 28.46) 
+     DEF RB   ( 15.03, 44.86) 
+     DEF DC   ( 19.98, 31.22) marquage
+     DEF MC   ( 28.17, 37.97) 
+     ATT AD   ( 21.83, 12.95) 
+     ATT AG   ( 20.89, 47.84) 
+     ATT DC   ( 47.77, 38.97) 
+     ATT BU   (  4.64, 22.00) 
+     ATT MC   ( 37.79, 38.96) 
+     ATT MC   ( 37.51, 22.69) 
+     ATT DC   ( 47.78, 22.73) 
+     ATT LB   ( 50.00, 51.90) 
+     ATT RB   ( 41.22,  5.92) 
+     ATT MOC  ( 22.90, 30.83) 
+match 101 t=1921.4 strate=A ép=3 Z=True Z'=False pen=9.446 ligne=1 zones=False att=0/0 coupe=True libres=6 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.36, 19.29]
+     DEF DC   (  2.75, 27.39) couverture
+     DEF MC   ( 21.86, 18.74) 
+     DEF AG   ( 26.83, 11.78) 
+     DEF LB   (  6.00, 20.51) presseur
+     DEF AD   ( 25.87, 47.23) marquage
+     DEF BU   ( 40.14, 27.30) 
+     DEF MOC  ( 26.97, 29.40) 
+     DEF RB   ( 11.92, 44.87) 
+     DEF DC   ( 19.92, 30.90) marquage
+     DEF MC   ( 24.10, 37.03) 
+     ATT AD   ( 21.83, 12.72) 
+     ATT AG   ( 19.31, 46.27) 
+     ATT DC   ( 47.76, 38.78) 
+     ATT BU   (  4.36, 19.29) 
+     ATT MC   ( 37.79, 38.73) 
+     ATT MC   ( 37.51, 22.50) 
+     ATT DC   ( 47.75, 22.50) 
+     ATT LB   ( 50.00, 51.72) 
+     ATT RB   ( 41.21,  5.76) 
+     ATT MOC  ( 21.65, 31.16) 
+match 101 t=1921.5 strate=A ép=3 Z=True Z'=False pen=9.331 ligne=1 zones=False att=0/0 coupe=True libres=6 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.32, 18.83]
+     DEF DC   (  2.82, 27.24) couverture
+     DEF MC   ( 21.31, 18.63) 
+     DEF AG   ( 26.87, 11.69) 
+     DEF LB   (  6.08, 20.25) presseur
+     DEF AD   ( 25.39, 47.14) marquage
+     DEF BU   ( 40.20, 27.23) 
+     DEF MOC  ( 26.96, 29.39) 
+     DEF RB   ( 11.53, 44.84) 
+     DEF DC   ( 19.82, 30.96) marquage
+     DEF MC   ( 23.60, 36.90) 
+     ATT AD   ( 21.83, 12.64) 
+     ATT AG   ( 19.06, 46.01) 
+     ATT DC   ( 47.75, 38.71) 
+     ATT BU   (  4.32, 18.83) 
+     ATT MC   ( 37.79, 38.64) 
+     ATT MC   ( 37.51, 22.42) 
+     ATT DC   ( 47.75, 22.42) 
+     ATT LB   ( 50.00, 51.65) 
+     ATT RB   ( 41.21,  5.70) 
+     ATT MOC  ( 21.40, 31.23) 
+match 101 t=1921.6 strate=A ép=3 Z=True Z'=False pen=9.197 ligne=1 zones=False att=0/0 coupe=True libres=6 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.28, 18.35]
+     DEF DC   (  2.87, 27.06) couverture
+     DEF MC   ( 20.76, 18.52) 
+     DEF AG   ( 26.93, 11.58) 
+     DEF LB   (  6.14, 19.95) presseur
+     DEF AD   ( 24.90, 47.04) marquage
+     DEF BU   ( 40.25, 27.14) 
+     DEF MOC  ( 26.97, 29.35) 
+     DEF RB   ( 11.13, 44.78) 
+     DEF DC   ( 19.70, 31.03) marquage
+     DEF MC   ( 23.09, 36.76) 
+     ATT AD   ( 21.83, 12.54) 
+     ATT AG   ( 18.79, 45.75) 
+     ATT DC   ( 47.75, 38.62) 
+     ATT BU   (  4.28, 18.35) 
+     ATT MC   ( 37.79, 38.54) 
+     ATT MC   ( 37.51, 22.33) 
+     ATT DC   ( 47.75, 22.32) 
+     ATT LB   ( 50.00, 51.56) 
+     ATT RB   ( 41.21,  5.62) 
+     ATT MOC  ( 21.12, 31.31) 
+match 101 t=1921.7 strate=A ép=3 Z=True Z'=False pen=9.046 ligne=1 zones=False att=0/0 coupe=True libres=6 lâcher=True
+   porteur ['Casper Tengstedt', 'away', 4.24, 17.89]
+     DEF DC   (  2.93, 26.85) couverture
+     DEF MC   ( 20.22, 18.41) 
+     DEF AG   ( 26.99, 11.46) 
+     DEF LB   (  6.17, 19.60) presseur
+     DEF AD   ( 24.41, 46.93) marquage
+     DEF BU   ( 40.31, 27.04) 
+     DEF MOC  ( 26.99, 29.30) 
+     DEF RB   ( 10.73, 44.71) 
+     DEF DC   ( 19.57, 31.10) marquage
+     DEF MC   ( 22.60, 36.60) 
+     ATT AD   ( 21.83, 12.43) 
+     ATT AG   ( 18.52, 45.48) 
+     ATT DC   ( 47.75, 38.52) 
+     ATT BU   (  4.24, 17.89) 
+     ATT MC   ( 37.79, 38.42) 
+     ATT MC   ( 37.51, 22.22) 
+     ATT DC   ( 47.74, 22.21) 
+     ATT LB   ( 50.00, 51.45) 
+     ATT RB   ( 41.21,  5.52) 
+     ATT MOC  ( 20.83, 31.38) 
+
+== A, Z vide : 49 pas, 10 premiers
+match 101 t=1919.6 strate=A ép=3 Z=False Z'=False pen=11.035 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 5.33, 21.86]
+     DEF DC   (  3.11, 25.45) couverture
+     DEF MC   ( 31.45, 21.21) 
+     DEF AG   ( 32.75, 11.47) 
+     DEF LB   (  5.52, 20.14) presseur
+     DEF AD   ( 33.99, 47.90) 
+     DEF BU   ( 45.47, 28.15) 
+     DEF MOC  ( 34.43, 28.00) marquage
+     DEF RB   ( 18.81, 44.69) 
+     DEF DC   ( 22.03, 34.28) 
+     DEF MC   ( 33.19, 39.34) 
+     ATT AD   ( 21.84, 12.68) 
+     ATT AG   ( 21.92, 48.20) 
+     ATT DC   ( 47.74, 38.71) 
+     ATT BU   (  5.33, 21.86) 
+     ATT MC   ( 37.79, 38.70) 
+     ATT MC   ( 37.51, 22.44) 
+     ATT DC   ( 47.74, 22.44) 
+     ATT LB   ( 50.00, 51.67) 
+     ATT RB   ( 41.23,  5.69) 
+     ATT MOC  ( 22.89, 30.64) 
+match 101 t=1919.7 strate=A ép=3 Z=False Z'=False pen=10.696 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 5.17, 22.1]
+     DEF DC   (  2.94, 25.73) couverture
+     DEF MC   ( 30.95, 20.99) 
+     DEF AG   ( 32.23, 11.46) 
+     DEF LB   (  5.31, 20.03) presseur
+     DEF AD   ( 33.61, 47.85) 
+     DEF BU   ( 44.93, 28.08) 
+     DEF MOC  ( 33.93, 28.02) marquage
+     DEF RB   ( 18.43, 44.70) 
+     DEF DC   ( 21.70, 34.02) 
+     DEF MC   ( 32.70, 39.19) 
+     ATT AD   ( 21.84, 12.71) 
+     ATT AG   ( 21.64, 48.18) 
+     ATT DC   ( 47.76, 38.72) 
+     ATT BU   (  5.17, 22.10) 
+     ATT MC   ( 37.79, 38.72) 
+     ATT MC   ( 37.51, 22.46) 
+     ATT DC   ( 47.75, 22.46) 
+     ATT LB   ( 50.00, 51.68) 
+     ATT RB   ( 41.23,  5.71) 
+     ATT MOC  ( 22.90, 30.70) 
+match 101 t=1919.8 strate=A ép=3 Z=False Z'=False pen=10.359 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 5.05, 22.3]
+     DEF DC   (  2.78, 26.02) couverture
+     DEF MC   ( 30.44, 20.80) 
+     DEF AG   ( 31.71, 11.46) 
+     DEF LB   (  5.14, 19.99) presseur
+     DEF AD   ( 33.22, 47.81) 
+     DEF BU   ( 44.40, 28.02) 
+     DEF MOC  ( 33.42, 28.05) 
+     DEF RB   ( 18.06, 44.72) 
+     DEF DC   ( 21.36, 33.77) marquage
+     DEF MC   ( 32.20, 39.04) 
+     ATT AD   ( 21.84, 12.74) 
+     ATT AG   ( 21.44, 48.18) 
+     ATT DC   ( 47.78, 38.75) 
+     ATT BU   (  5.05, 22.30) 
+     ATT MC   ( 37.79, 38.75) 
+     ATT MC   ( 37.51, 22.49) 
+     ATT DC   ( 47.78, 22.49) 
+     ATT LB   ( 50.00, 51.70) 
+     ATT RB   ( 41.23,  5.73) 
+     ATT MOC  ( 22.91, 30.76) 
+match 101 t=1919.9 strate=A ép=3 Z=False Z'=False pen=10.052 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.96, 22.46]
+     DEF DC   (  2.62, 26.31) couverture
+     DEF MC   ( 29.92, 20.62) 
+     DEF AG   ( 31.18, 11.46) 
+     DEF LB   (  4.98, 20.02) presseur
+     DEF AD   ( 32.81, 47.77) 
+     DEF BU   ( 43.86, 27.96) 
+     DEF MOC  ( 32.91, 28.09) 
+     DEF RB   ( 17.68, 44.73) 
+     DEF DC   ( 21.04, 33.49) marquage
+     DEF MC   ( 31.70, 38.90) 
+     ATT AD   ( 21.83, 12.78) 
+     ATT AG   ( 21.31, 48.19) 
+     ATT DC   ( 47.81, 38.78) 
+     ATT BU   (  4.96, 22.46) 
+     ATT MC   ( 37.79, 38.78) 
+     ATT MC   ( 37.51, 22.52) 
+     ATT DC   ( 47.81, 22.53) 
+     ATT LB   ( 50.00, 51.73) 
+     ATT RB   ( 41.23,  5.76) 
+     ATT MOC  ( 22.91, 30.81) 
+match 101 t=1920.0 strate=A ép=3 Z=False Z'=False pen=9.78 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.88, 22.54]
+     DEF DC   (  2.46, 26.60) couverture
+     DEF MC   ( 29.40, 20.44) 
+     DEF AG   ( 30.65, 11.48) 
+     DEF LB   (  4.86, 20.10) presseur
+     DEF AD   ( 32.40, 47.74) 
+     DEF BU   ( 43.32, 27.90) 
+     DEF MOC  ( 32.41, 28.12) 
+     DEF RB   ( 17.30, 44.75) 
+     DEF DC   ( 20.75, 33.19) marquage
+     DEF MC   ( 31.20, 38.75) 
+     ATT AD   ( 21.83, 12.83) 
+     ATT AG   ( 21.25, 48.19) 
+     ATT DC   ( 47.83, 38.82) 
+     ATT BU   (  4.88, 22.54) 
+     ATT MC   ( 37.79, 38.82) 
+     ATT MC   ( 37.51, 22.56) 
+     ATT DC   ( 47.83, 22.57) 
+     ATT LB   ( 50.00, 51.75) 
+     ATT RB   ( 41.22,  5.80) 
+     ATT MOC  ( 22.91, 30.83) 
+match 101 t=1920.1 strate=A ép=3 Z=False Z'=False pen=9.547 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.83, 22.56]
+     DEF DC   (  2.33, 26.90) couverture
+     DEF MC   ( 28.88, 20.28) 
+     DEF AG   ( 30.12, 11.49) 
+     DEF LB   (  4.76, 20.23) presseur
+     DEF AD   ( 31.97, 47.71) 
+     DEF BU   ( 42.78, 27.86) 
+     DEF MOC  ( 31.90, 28.16) 
+     DEF RB   ( 16.93, 44.77) 
+     DEF DC   ( 20.48, 32.87) marquage
+     DEF MC   ( 30.69, 38.62) 
+     ATT AD   ( 21.83, 12.88) 
+     ATT AG   ( 21.25, 48.19) 
+     ATT DC   ( 47.83, 38.87) 
+     ATT BU   (  4.83, 22.56) 
+     ATT MC   ( 37.79, 38.86) 
+     ATT MC   ( 37.51, 22.59) 
+     ATT DC   ( 47.85, 22.62) 
+     ATT LB   ( 50.00, 51.79) 
+     ATT RB   ( 41.22,  5.83) 
+     ATT MOC  ( 22.91, 30.83) 
+match 101 t=1920.2 strate=A ép=3 Z=False Z'=False pen=9.38 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.78, 22.52]
+     DEF DC   (  2.25, 27.17) couverture
+     DEF MC   ( 28.36, 20.12) 
+     DEF AG   ( 29.59, 11.52) 
+     DEF LB   (  4.69, 20.38) presseur
+     DEF AD   ( 31.53, 47.69) 
+     DEF BU   ( 42.25, 27.81) 
+     DEF MOC  ( 31.39, 28.20) 
+     DEF RB   ( 16.55, 44.79) 
+     DEF DC   ( 20.26, 32.51) marquage
+     DEF MC   ( 30.19, 38.48) 
+     ATT AD   ( 21.83, 12.93) 
+     ATT AG   ( 21.23, 48.18) 
+     ATT DC   ( 47.80, 38.92) 
+     ATT BU   (  4.78, 22.52) 
+     ATT MC   ( 37.79, 38.90) 
+     ATT MC   ( 37.51, 22.64) 
+     ATT DC   ( 47.84, 22.67) 
+     ATT LB   ( 50.00, 51.82) 
+     ATT RB   ( 41.22,  5.87) 
+     ATT MOC  ( 22.91, 30.83) 
+match 101 t=1920.3 strate=A ép=3 Z=False Z'=False pen=9.286 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.74, 22.44]
+     DEF DC   (  2.21, 27.39) couverture
+     DEF MC   ( 27.83, 19.98) 
+     DEF AG   ( 29.05, 11.55) 
+     DEF LB   (  4.64, 20.55) presseur
+     DEF AD   ( 31.09, 47.67) 
+     DEF BU   ( 41.73, 27.81) 
+     DEF MOC  ( 30.88, 28.25) 
+     DEF RB   ( 16.17, 44.81) 
+     DEF DC   ( 20.10, 32.16) marquage
+     DEF MC   ( 29.69, 38.35) 
+     ATT AD   ( 21.83, 12.95) 
+     ATT AG   ( 21.19, 48.13) 
+     ATT DC   ( 47.78, 38.96) 
+     ATT BU   (  4.74, 22.44) 
+     ATT MC   ( 37.79, 38.94) 
+     ATT MC   ( 37.51, 22.67) 
+     ATT DC   ( 47.80, 22.71) 
+     ATT LB   ( 50.00, 51.85) 
+     ATT RB   ( 41.22,  5.91) 
+     ATT MOC  ( 22.91, 30.83) 
+match 101 t=1920.4 strate=A ép=3 Z=False Z'=False pen=9.267 ligne=2 zones=False att=0/0 coupe=False libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.7, 22.32]
+     DEF DC   (  2.20, 27.54) couverture
+     DEF MC   ( 27.29, 19.84) 
+     DEF AG   ( 28.54, 11.62) 
+     DEF LB   (  4.62, 20.74) presseur
+     DEF AD   ( 30.64, 47.65) 
+     DEF BU   ( 41.26, 27.83) 
+     DEF MOC  ( 30.37, 28.30) 
+     DEF RB   ( 15.79, 44.82) 
+     DEF DC   ( 20.00, 31.81) marquage
+     DEF MC   ( 29.18, 38.22) 
+     ATT AD   ( 21.83, 12.95) 
+     ATT AG   ( 21.11, 48.06) 
+     ATT DC   ( 47.77, 38.97) 
+     ATT BU   (  4.70, 22.32) 
+     ATT MC   ( 37.79, 38.96) 
+     ATT MC   ( 37.51, 22.69) 
+     ATT DC   ( 47.78, 22.73) 
+     ATT LB   ( 50.00, 51.88) 
+     ATT RB   ( 41.22,  5.92) 
+     ATT MOC  ( 22.91, 30.83) 
+match 101 t=1920.7 strate=A ép=3 Z=False Z'=False pen=9.517 ligne=2 zones=False att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Casper Tengstedt', 'away', 4.61, 21.77]
+     DEF DC   (  2.29, 27.62) couverture
+     DEF MC   ( 25.68, 19.47) 
+     DEF AG   ( 27.39, 11.93) 
+     DEF LB   (  4.88, 21.19) presseur
+     DEF AD   ( 29.25, 47.60) 
+     DEF BU   ( 40.29, 27.83) 
+     DEF MOC  ( 28.87, 28.58) 
+     DEF RB   ( 14.65, 44.87) 
+     DEF DC   ( 20.03, 31.00) marquage
+     DEF MC   ( 27.66, 37.85) 
+     ATT AD   ( 21.83, 12.95) 
+     ATT AG   ( 20.75, 47.70) 
+     ATT DC   ( 47.77, 38.97) 
+     ATT BU   (  4.61, 21.77) 
+     ATT MC   ( 37.79, 38.96) 
+     ATT MC   ( 37.51, 22.69) 
+     ATT DC   ( 47.78, 22.73) 
+     ATT LB   ( 50.00, 51.90) 
+     ATT RB   ( 41.22,  5.92) 
+     ATT MOC  ( 22.84, 30.85) 
+
+== B : 30 pas, 10 premiers
+match 100 t=1969.3 strate=B ép=4 Z=True Z'=True pen=3.905 ligne=1 zones=False att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 101.02, 13.42]
+     ATT MC   ( 65.93, 19.31) 
+     ATT BU   (101.02, 13.42) 
+     ATT MC   ( 63.63, 34.45) 
+     ATT AG   ( 70.72, 15.15) 
+     ATT DC   ( 48.06, 19.54) 
+     ATT RB   ( 55.02, 45.80) 
+     ATT DC   ( 50.58, 40.50) 
+     ATT MOC  ( 79.68, 28.05) 
+     ATT AD   ( 73.02, 49.23) 
+     ATT LB   ( 48.89,  8.75) 
+     DEF MC   ( 82.16, 35.86) 
+     DEF MC   ( 73.50, 17.50) 
+     DEF AD   ( 64.32,  8.61) 
+     DEF BU   ( 65.86, 29.97) 
+     DEF AG   ( 55.93, 44.88) 
+     DEF DC   ( 95.39, 37.65) 
+     DEF LB   ( 92.50, 40.17) 
+     DEF DC   (100.00, 20.13) couverture
+     DEF MDC  ( 80.17, 28.93) 
+     DEF RB   ( 95.70, 17.03) presseur
+match 100 t=1969.4 strate=B ép=4 Z=True Z'=True pen=4.061 ligne=1 zones=True att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 101.49, 12.98]
+     ATT MC   ( 65.93, 19.19) 
+     ATT BU   (101.49, 12.98) 
+     ATT MC   ( 63.63, 34.34) 
+     ATT AG   ( 71.09, 15.12) 
+     ATT DC   ( 48.38, 19.47) 
+     ATT RB   ( 55.02, 45.70) 
+     ATT DC   ( 50.76, 40.44) 
+     ATT MOC  ( 80.14, 28.12) 
+     ATT AD   ( 73.45, 49.08) 
+     ATT LB   ( 49.21,  8.66) 
+     DEF MC   ( 82.22, 35.84) zone de surface
+     DEF MC   ( 73.84, 17.34) 
+     DEF AD   ( 64.50,  8.58) 
+     DEF BU   ( 66.19, 29.87) 
+     DEF AG   ( 56.36, 44.91) 
+     DEF DC   ( 95.71, 37.68) zone de surface
+     DEF LB   ( 92.92, 40.02) zone de surface
+     DEF DC   (100.29, 19.81) couverture
+     DEF MDC  ( 80.49, 28.80) zone de surface
+     DEF RB   ( 96.25, 16.78) presseur
+match 100 t=1969.5 strate=B ép=4 Z=True Z'=True pen=4.219 ligne=1 zones=True att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 101.98, 12.53]
+     ATT MC   ( 65.93, 19.07) 
+     ATT BU   (101.98, 12.53) 
+     ATT MC   ( 63.63, 34.21) 
+     ATT AG   ( 71.46, 15.08) 
+     ATT DC   ( 48.71, 19.40) 
+     ATT RB   ( 55.01, 45.59) 
+     ATT DC   ( 50.94, 40.34) 
+     ATT MOC  ( 80.63, 28.17) 
+     ATT AD   ( 73.92, 48.91) 
+     ATT LB   ( 49.53,  8.56) 
+     DEF MC   ( 82.34, 35.82) zone de surface
+     DEF MC   ( 74.19, 17.15) 
+     DEF AD   ( 64.70,  8.55) 
+     DEF BU   ( 66.52, 29.77) 
+     DEF AG   ( 56.79, 44.92) 
+     DEF DC   ( 96.07, 37.68) zone de surface
+     DEF LB   ( 93.32, 39.82) zone de surface
+     DEF DC   (100.58, 19.46) couverture
+     DEF MDC  ( 80.88, 28.71) zone de surface
+     DEF RB   ( 96.79, 16.51) presseur
+match 100 t=1969.6 strate=B ép=4 Z=True Z'=True pen=4.389 ligne=1 zones=True att=0/0 coupe=True libres=8 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 102.47, 12.08]
+     ATT MC   ( 65.93, 18.94) 
+     ATT BU   (102.47, 12.08) 
+     ATT MC   ( 63.63, 34.07) 
+     ATT AG   ( 71.83, 15.04) 
+     ATT DC   ( 49.05, 19.33) 
+     ATT RB   ( 55.00, 45.48) 
+     ATT DC   ( 51.13, 40.22) 
+     ATT MOC  ( 81.12, 28.18) 
+     ATT AD   ( 74.41, 48.73) 
+     ATT LB   ( 49.85,  8.46) 
+     DEF MC   ( 82.52, 35.81) zone de surface
+     DEF MC   ( 74.55, 16.96) 
+     DEF AD   ( 64.90,  8.51) 
+     DEF BU   ( 66.85, 29.66) 
+     DEF AG   ( 57.21, 44.92) 
+     DEF DC   ( 96.47, 37.63) zone de surface
+     DEF LB   ( 93.68, 39.58) zone de surface
+     DEF DC   (100.87, 19.09) couverture
+     DEF MDC  ( 81.27, 28.76) zone de surface
+     DEF RB   ( 97.33, 16.22) presseur
+match 100 t=1969.7 strate=B ép=4 Z=True Z'=True pen=4.577 ligne=1 zones=True att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 102.97, 11.62]
+     ATT MC   ( 65.93, 18.80) 
+     ATT BU   (102.97, 11.62) 
+     ATT MC   ( 63.64, 33.92) 
+     ATT AG   ( 72.20, 14.99) 
+     ATT DC   ( 49.41, 19.25) 
+     ATT RB   ( 55.00, 45.36) 
+     ATT DC   ( 51.31, 40.07) 
+     ATT MOC  ( 81.64, 28.19) 
+     ATT AD   ( 74.93, 48.53) 
+     ATT LB   ( 50.16,  8.35) 
+     DEF MC   ( 82.75, 35.79) zone de surface
+     DEF MC   ( 74.91, 16.78) zone de surface
+     DEF AD   ( 65.12,  8.47) 
+     DEF BU   ( 67.20, 29.54) 
+     DEF AG   ( 57.64, 44.91) 
+     DEF DC   ( 96.89, 37.55) zone de surface
+     DEF LB   ( 94.02, 39.28) zone de surface
+     DEF DC   (101.15, 18.68) couverture
+     DEF MDC  ( 81.69, 28.79) marquage
+     DEF RB   ( 97.85, 15.93) presseur
+match 100 t=1969.8 strate=B ép=4 Z=True Z'=True pen=4.79 ligne=1 zones=True att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 103.48, 11.17]
+     ATT MC   ( 65.93, 18.65) 
+     ATT BU   (103.48, 11.17) 
+     ATT MC   ( 63.64, 33.77) 
+     ATT AG   ( 72.56, 14.95) 
+     ATT DC   ( 49.77, 19.18) 
+     ATT RB   ( 54.99, 45.24) 
+     ATT DC   ( 51.50, 39.89) 
+     ATT MOC  ( 82.19, 28.22) 
+     ATT AD   ( 75.48, 48.32) 
+     ATT LB   ( 50.47,  8.24) 
+     DEF MC   ( 83.04, 35.78) zone de surface
+     DEF MC   ( 75.29, 16.66) zone de surface
+     DEF AD   ( 65.34,  8.43) 
+     DEF BU   ( 67.55, 29.42) 
+     DEF AG   ( 58.07, 44.90) 
+     DEF DC   ( 97.34, 37.43) zone de surface
+     DEF LB   ( 94.32, 38.94) zone de surface
+     DEF DC   (101.43, 18.25) couverture
+     DEF MDC  ( 82.13, 28.83) marquage
+     DEF RB   ( 98.38, 15.61) presseur
+match 100 t=1969.9 strate=B ép=4 Z=True Z'=True pen=4.596 ligne=1 zones=True att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 103.99, 10.7]
+     ATT MC   ( 65.93, 18.50) 
+     ATT BU   (103.99, 10.70) 
+     ATT MC   ( 63.64, 33.61) 
+     ATT AG   ( 72.93, 14.90) 
+     ATT DC   ( 50.14, 19.10) 
+     ATT RB   ( 54.99, 45.11) 
+     ATT DC   ( 51.69, 39.70) 
+     ATT MOC  ( 82.76, 28.26) 
+     ATT AD   ( 76.06, 48.10) 
+     ATT LB   ( 50.78,  8.12) 
+     DEF MC   ( 83.37, 35.76) zone de surface
+     DEF MC   ( 75.68, 16.59) zone de surface
+     DEF AD   ( 65.58,  8.39) 
+     DEF BU   ( 67.91, 29.30) 
+     DEF AG   ( 58.49, 44.88) 
+     DEF DC   ( 97.81, 37.29) zone de surface
+     DEF LB   ( 94.58, 38.56) zone de surface
+     DEF DC   (101.71, 17.79) couverture
+     DEF MDC  ( 82.58, 28.87) marquage
+     DEF RB   ( 98.89, 15.29) presseur
+match 100 t=1970.0 strate=B ép=4 Z=True Z'=True pen=4.224 ligne=2 zones=True att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 104.52, 10.24]
+     ATT MC   ( 65.93, 18.34) 
+     ATT BU   (104.52, 10.24) 
+     ATT MC   ( 63.64, 33.45) 
+     ATT AG   ( 73.30, 14.84) 
+     ATT DC   ( 50.52, 19.02) 
+     ATT RB   ( 54.99, 44.98) 
+     ATT DC   ( 51.88, 39.48) 
+     ATT MOC  ( 83.35, 28.30) 
+     ATT AD   ( 76.65, 47.86) 
+     ATT LB   ( 51.09,  8.00) 
+     DEF MC   ( 83.74, 35.75) zone de surface
+     DEF MC   ( 76.09, 16.58) zone de surface
+     DEF AD   ( 65.83,  8.35) 
+     DEF BU   ( 68.28, 29.17) 
+     DEF AG   ( 58.92, 44.85) 
+     DEF DC   ( 98.30, 37.11) zone de surface
+     DEF LB   ( 94.82, 38.14) zone de surface
+     DEF DC   (102.00, 17.32) couverture
+     DEF MDC  ( 83.05, 28.90) marquage
+     DEF RB   ( 99.40, 14.96) presseur
+match 100 t=1970.1 strate=B ép=4 Z=True Z'=True pen=3.84 ligne=2 zones=True att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 105.0, 9.77]
+     ATT MC   ( 65.93, 18.19) 
+     ATT BU   (105.00,  9.77) 
+     ATT MC   ( 63.65, 33.29) 
+     ATT AG   ( 73.66, 14.79) 
+     ATT DC   ( 50.91, 18.94) 
+     ATT RB   ( 54.98, 44.85) 
+     ATT DC   ( 52.08, 39.25) 
+     ATT MOC  ( 83.97, 28.35) 
+     ATT AD   ( 77.26, 47.62) 
+     ATT LB   ( 51.40,  7.86) 
+     DEF MC   ( 84.15, 35.74) zone de surface
+     DEF MC   ( 76.51, 16.62) zone de surface
+     DEF AD   ( 66.10,  8.31) 
+     DEF BU   ( 68.64, 29.05) 
+     DEF AG   ( 59.34, 44.82) 
+     DEF DC   ( 98.81, 36.91) zone de surface
+     DEF LB   ( 95.02, 37.70) zone de surface
+     DEF DC   (102.28, 16.82) couverture
+     DEF MDC  ( 83.54, 28.94) marquage
+     DEF RB   ( 99.91, 14.61) presseur
+match 100 t=1970.2 strate=B ép=4 Z=True Z'=True pen=3.451 ligne=3 zones=True att=0/0 coupe=True libres=7 lâcher=False
+   porteur ['Amine El Ouazzani', 'home', 105.0, 9.3]
+     ATT MC   ( 65.93, 18.03) 
+     ATT BU   (105.00,  9.30) 
+     ATT MC   ( 63.65, 33.13) 
+     ATT AG   ( 74.03, 14.73) 
+     ATT DC   ( 51.31, 18.86) 
+     ATT RB   ( 54.98, 44.71) 
+     ATT DC   ( 52.29, 39.01) 
+     ATT MOC  ( 84.60, 28.40) 
+     ATT AD   ( 77.90, 47.37) 
+     ATT LB   ( 51.70,  7.72) 
+     DEF MC   ( 84.60, 35.72) zone de surface
+     DEF MC   ( 76.95, 16.70) zone de surface
+     DEF AD   ( 66.37,  8.26) 
+     DEF BU   ( 68.97, 28.94) 
+     DEF AG   ( 59.77, 44.77) 
+     DEF DC   ( 99.32, 36.69) zone de surface
+     DEF LB   ( 95.19, 37.24) zone de surface
+     DEF DC   (102.57, 16.31) couverture
+     DEF MDC  ( 84.04, 28.97) marquage
+     DEF RB   (100.41, 14.26) presseur

@@ -1,30 +1,34 @@
 ﻿{
     ".claude/agents/controle-qualite.md":  {
-                                               "maj":  "2026-12-17T21:14:20.9122479Z",
-                                               "sha256":  "119B8BE1BEC1CF7B0FF2DA02E88155B2F50DEF960A6BEF039C41FE09230AB0A8"
+                                               "maj":  "2026-12-23T23:39:02.1262593Z",
+                                               "sha256":  "7F4556879EBDAEE8769CD736EE3838333A04416909325E3E826E45FA8F5432E9"
                                            },
     ".claude/skills/valider-etape/SKILL.md":  {
-                                                  "maj":  "2026-12-17T21:14:20.9141699Z",
+                                                  "maj":  "2026-12-23T23:39:02.1312579Z",
                                                   "sha256":  "909CD40E2E8DB73018117AFB4ABB0FC415569CE2C77F47A85F94DFC13EFDA2CD"
                                               },
     ".claude/qc/append.ps1":  {
-                                  "maj":  "2026-12-17T21:14:20.9141699Z",
+                                  "maj":  "2026-12-23T23:39:02.1322594Z",
                                   "sha256":  "94414469463A3B4F92AE33A6831D16972712DB715DFCB8DCB3C3E50EAEC5D967"
                               },
     ".claude/qc/verrou-commit.ps1":  {
-                                         "maj":  "2026-12-17T21:14:20.9141699Z",
+                                         "maj":  "2026-12-23T23:39:02.1322594Z",
                                          "sha256":  "4B39CB11FE493A63A696064C41A19326DFB877F61593789151ECBBC31AA26AAF"
                                      },
     ".claude/qc/detection-git.ps1":  {
-                                         "maj":  "2026-12-17T21:14:20.9141699Z",
+                                         "maj":  "2026-12-23T23:39:02.1332592Z",
                                          "sha256":  "D9C12A219BE577323D94E525B5CF322D0E6E06530B0F56D53ED1A660C9AA2AD0"
                                      },
     ".claude/skills/valider-ticket-simulafoot/cloture.py":  {
-                                                                "maj":  "2026-12-17T21:14:20.9141699Z",
-                                                                "sha256":  "BD7F420F5E60343B5F6B5265D96043B590D7042C9625883B623FDC1C060AD4E2"
+                                                                "maj":  "2026-12-23T23:39:02.1342593Z",
+                                                                "sha256":  "BB72E7C64CCA4B2263FA8CA9F84F5124992CAA9516B843629D4B1EA20039A0E7"
                                                             },
+    ".claude/skills/valider-ticket-simulafoot/forme.py":  {
+                                                              "maj":  "2026-12-23T23:39:02.1352595Z",
+                                                              "sha256":  "560D358561F0C0386C1A9FE6CF517F007E5EC7901DA8A429F811E953077B3938"
+                                                          },
     ".claude/agents/expert.md":  {
-                                     "maj":  "2026-12-17T21:14:20.9141699Z",
-                                     "sha256":  "8B5DAD79303D2D9CA791E87604019A3B22CD9DE97076A56C1BB312FCC45FE6EB"
+                                     "maj":  "2026-12-23T23:39:02.1371005Z",
+                                     "sha256":  "D1746CDC2D28A85ACB4821E1D3EC22B183B0BD7C3EFE1DB68AF61F9FC2CA9B26"
                                  }
 }

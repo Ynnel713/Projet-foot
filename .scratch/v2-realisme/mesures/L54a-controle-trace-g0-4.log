@@ -1,0 +1,425 @@
+5 matchs, 5 processus : environ 4 min
+matchs : 5
+minutes-joueur sans ballon : 4975
+changements de rôle, par cause (part, par joueur et par minute) :
+    ballon : tenu : 30.2% (4.52/min)
+    ballon : passe : 25.2% (3.77/min)
+    attribution : suivi du pressing d'équipe, receveur (non) suivi par l'équipe, hors des 25 m : 13.3% (1.98/min)
+    ballon : libre : 4.5% (0.67/min)
+    situation perçue changée : 3.1% (0.46/min)
+    attribution : marquage perdu : 2.9% (0.43/min)
+    attribution : marquage gagné : 2.8% (0.42/min)
+    attribution : marquage, attaquant entré ou sorti des 25 m : 1.8% (0.28/min)
+    règle locale : replacement → repli : 1.7% (0.25/min)
+    règle locale : repli → replacement : 1.6% (0.24/min)
+    règle locale : ballon libre → replacement : 1.4% (0.22/min)
+    attribution : couverture gagné : 1.4% (0.21/min)
+    attribution : presseur gagné : 1.1% (0.17/min)
+    attribution : presseur perdu : 1.0% (0.15/min)
+    attribution : compensation gagné : 0.9% (0.14/min)
+    attribution : compensation perdu : 0.8% (0.13/min)
+    ballon : arrêté : 0.8% (0.12/min)
+    attribution : zone de surface gagné : 0.8% (0.11/min)
+    attribution : couverture perdu : 0.7% (0.11/min)
+    règle locale : replacement → marquage : 0.6% (0.09/min)
+    règle locale : replacement → presseur : 0.4% (0.07/min)
+    règle locale : marquage → replacement : 0.4% (0.06/min)
+    règle locale : replacement → tenir sa place : 0.4% (0.06/min)
+    règle locale : replacement → ballon libre : 0.2% (0.03/min)
+    règle locale : ballon libre → repli : 0.2% (0.03/min)
+    règle locale : presseur → replacement : 0.2% (0.03/min)
+    attribution : zone de surface perdu : 0.1% (0.02/min)
+    règle locale : replacement → appel : 0.1% (0.02/min)
+    règle locale : repli → marquage : 0.1% (0.02/min)
+    règle locale : marquage → repli : 0.1% (0.01/min)
+    règle locale : lecture de passe → marquage : 0.1% (0.01/min)
+    règle locale : lecture de passe → replacement : 0.1% (0.01/min)
+    règle locale : marquage → presseur : 0.1% (0.01/min)
+    règle locale : repli → presseur : 0.1% (0.01/min)
+    règle locale : tenir sa place → appel : 0.1% (0.01/min)
+    règle locale : marquage → couverture : 0.1% (0.01/min)
+    règle locale : replacement → couverture : 0.1% (0.01/min)
+    règle locale : lecture de passe → presseur : 0.0% (0.01/min)
+    règle locale : presseur → marquage : 0.0% (0.01/min)
+    règle locale : repli → appel : 0.0% (0.00/min)
+    règle locale : replacement → compensation : 0.0% (0.00/min)
+    règle locale : replacement → receveur visé : 0.0% (0.00/min)
+    règle locale : hors-jeu → presseur : 0.0% (0.00/min)
+    règle locale : repli → ballon libre : 0.0% (0.00/min)
+    règle locale : compensation → replacement : 0.0% (0.00/min)
+    règle locale : presseur → repli : 0.0% (0.00/min)
+    règle locale : presseur → couverture : 0.0% (0.00/min)
+    règle locale : appel → tenir sa place : 0.0% (0.00/min)
+    règle locale : lecture de passe → couverture : 0.0% (0.00/min)
+    règle locale : couverture → presseur : 0.0% (0.00/min)
+    règle locale : repli → tenir sa place : 0.0% (0.00/min)
+    règle locale : couverture → marquage : 0.0% (0.00/min)
+    règle locale : lecture de passe → tenir sa place : 0.0% (0.00/min)
+    règle locale : ballon libre → marquage : 0.0% (0.00/min)
+    règle locale : replacement → zone de surface : 0.0% (0.00/min)
+    règle locale : zone de surface → marquage : 0.0% (0.00/min)
+    règle locale : couverture → replacement : 0.0% (0.00/min)
+    règle locale : lecture de passe → ballon libre : 0.0% (0.00/min)
+    règle locale : ballon libre → presseur : 0.0% (0.00/min)
+    règle locale : lecture de passe → repli : 0.0% (0.00/min)
+    règle locale : zone de surface → replacement : 0.0% (0.00/min)
+    règle locale : marquage → zone de surface : 0.0% (0.00/min)
+    règle locale : remise en jeu → tenir sa place : 0.0% (0.00/min)
+    règle locale : ballon aérien → ballon libre : 0.0% (0.00/min)
+    règle locale : couverture → repli : 0.0% (0.00/min)
+    règle locale : presseur → tenir sa place : 0.0% (0.00/min)
+    règle locale : ballon aérien → replacement : 0.0% (0.00/min)
+    règle locale : repli → receveur visé : 0.0% (0.00/min)
+    règle locale : replacement → ballon aérien : 0.0% (0.00/min)
+    règle locale : hors-jeu → replacement : 0.0% (0.00/min)
+    règle locale : compensation → marquage : 0.0% (0.00/min)
+    règle locale : repli → couverture : 0.0% (0.00/min)
+    attribution : marquage, autre adversaire : 0.0% (0.00/min)
+    attribution : presseur, autre adversaire : 0.0% (0.00/min)
+    règle locale : replacement → lecture de passe : 0.0% (0.00/min)
+    règle locale : presseur → porteur : 0.0% (0.00/min)
+    règle locale : lecture de passe → receveur visé : 0.0% (0.00/min)
+    règle locale : repli → zone de surface : 0.0% (0.00/min)
+    règle locale : hors-jeu → ballon libre : 0.0% (0.00/min)
+    règle locale : ballon libre → receveur visé : 0.0% (0.00/min)
+    règle locale : hors-jeu → repli : 0.0% (0.00/min)
+    règle locale : tenir sa place → garde derrière le ballon : 0.0% (0.00/min)
+    règle locale : presseur → appel : 0.0% (0.00/min)
+    règle locale : replacement → porteur : 0.0% (0.00/min)
+    règle locale : ballon libre → couverture : 0.0% (0.00/min)
+    règle locale : replacement → attaque de la surface : 0.0% (0.00/min)
+    règle locale : zone de surface → compensation : 0.0% (0.00/min)
+    règle locale : zone de surface → repli : 0.0% (0.00/min)
+    règle locale : receveur visé → presseur : 0.0% (0.00/min)
+    règle locale : appel → replacement : 0.0% (0.00/min)
+    règle locale : repli → lecture de passe : 0.0% (0.00/min)
+    règle locale : lecture de passe → appel : 0.0% (0.00/min)
+    règle locale : replacement → remise en jeu : 0.0% (0.00/min)
+    règle locale : compensation → presseur : 0.0% (0.00/min)
+    règle locale : lecture de passe → garde derrière le ballon : 0.0% (0.00/min)
+    règle locale : replacement → garde derrière le ballon : 0.0% (0.00/min)
+    règle locale : presseur → zone de surface : 0.0% (0.00/min)
+    règle locale : marquage → tenir sa place : 0.0% (0.00/min)
+    règle locale : repli → compensation : 0.0% (0.00/min)
+allers-retours en 2 s, par cause :
+    attribution : suivi du pressing d'équipe, receveur (non) suivi par l'équipe, hors des 25 m : 25.2% (0.75/min)
+    ballon : tenu : 24.4% (0.72/min)
+    ballon : passe : 21.9% (0.65/min)
+    attribution : marquage gagné : 4.7% (0.14/min)
+    attribution : marquage perdu : 4.4% (0.13/min)
+    attribution : marquage, attaquant entré ou sorti des 25 m : 2.5% (0.07/min)
+    ballon : libre : 2.3% (0.07/min)
+    attribution : compensation perdu : 1.8% (0.05/min)
+    situation perçue changée : 1.7% (0.05/min)
+    règle locale : repli → replacement : 1.6% (0.05/min)
+    règle locale : replacement → repli : 1.3% (0.04/min)
+    règle locale : ballon libre → replacement : 1.1% (0.03/min)
+    attribution : couverture perdu : 1.0% (0.03/min)
+    règle locale : marquage → replacement : 0.9% (0.03/min)
+    règle locale : replacement → marquage : 0.8% (0.02/min)
+    attribution : compensation gagné : 0.8% (0.02/min)
+    attribution : presseur perdu : 0.6% (0.02/min)
+    attribution : presseur gagné : 0.5% (0.01/min)
+    attribution : couverture gagné : 0.5% (0.01/min)
+    règle locale : presseur → replacement : 0.4% (0.01/min)
+    attribution : zone de surface perdu : 0.2% (0.01/min)
+    règle locale : replacement → presseur : 0.2% (0.01/min)
+    attribution : zone de surface gagné : 0.2% (0.00/min)
+    règle locale : lecture de passe → replacement : 0.1% (0.00/min)
+    règle locale : lecture de passe → marquage : 0.1% (0.00/min)
+    règle locale : marquage → repli : 0.1% (0.00/min)
+    règle locale : repli → marquage : 0.1% (0.00/min)
+    règle locale : replacement → couverture : 0.1% (0.00/min)
+    règle locale : presseur → repli : 0.1% (0.00/min)
+    règle locale : ballon libre → repli : 0.1% (0.00/min)
+    règle locale : compensation → replacement : 0.0% (0.00/min)
+    règle locale : marquage → presseur : 0.0% (0.00/min)
+    règle locale : couverture → replacement : 0.0% (0.00/min)
+    règle locale : couverture → marquage : 0.0% (0.00/min)
+    règle locale : ballon libre → marquage : 0.0% (0.00/min)
+    règle locale : presseur → marquage : 0.0% (0.00/min)
+    règle locale : zone de surface → marquage : 0.0% (0.00/min)
+    règle locale : replacement → compensation : 0.0% (0.00/min)
+    règle locale : lecture de passe → presseur : 0.0% (0.00/min)
+    règle locale : repli → presseur : 0.0% (0.00/min)
+    règle locale : marquage → zone de surface : 0.0% (0.00/min)
+    règle locale : lecture de passe → couverture : 0.0% (0.00/min)
+    règle locale : lecture de passe → repli : 0.0% (0.00/min)
+    règle locale : zone de surface → replacement : 0.0% (0.00/min)
+    attribution : marquage, autre adversaire : 0.0% (0.00/min)
+    règle locale : replacement → ballon libre : 0.0% (0.00/min)
+    règle locale : zone de surface → repli : 0.0% (0.00/min)
+    règle locale : appel → replacement : 0.0% (0.00/min)
+    règle locale : marquage → couverture : 0.0% (0.00/min)
+    règle locale : ballon libre → presseur : 0.0% (0.00/min)
+    règle locale : couverture → presseur : 0.0% (0.00/min)
+    règle locale : tenir sa place → appel : 0.0% (0.00/min)
+    règle locale : appel → tenir sa place : 0.0% (0.00/min)
+    règle locale : ballon libre → couverture : 0.0% (0.00/min)
+    règle locale : repli → couverture : 0.0% (0.00/min)
+    règle locale : couverture → repli : 0.0% (0.00/min)
+sauts de cible de plus de 1 m en un pas, même rôle, par cause :
+    place : hauteur de ligne (se replacer) : 18.3% (3.21/min)
+    cible attribuée déplacée (marquage) : 13.1% (2.30/min)
+    place : hauteur de ligne (tenir sa place) : 11.2% (1.96/min)
+    cible attribuée déplacée (presseur) : 8.9% (1.55/min)
+    autre (se replacer) : 7.4% (1.30/min)
+    action : tenir sa place → se replacer : 6.8% (1.18/min)
+    place : hauteur de ligne (se replier) : 5.4% (0.95/min)
+    action : se replacer → tenir sa place : 3.9% (0.68/min)
+    autre (tenir sa place) : 3.6% (0.63/min)
+    cible attribuée déplacée (couverture) : 3.4% (0.60/min)
+    ballon : passe : 3.4% (0.60/min)
+    place déplacée par le ballon (se replacer) : 2.9% (0.51/min)
+    ballon : tenu : 2.0% (0.35/min)
+    nouveau tirage de l'erreur de Positioning : 1.8% (0.32/min)
+    autre (aller au ballon) : 1.7% (0.29/min)
+    place déplacée par le ballon (tenir sa place) : 1.3% (0.23/min)
+    autre (se replier) : 1.2% (0.22/min)
+    autre (compenser) : 0.9% (0.15/min)
+    ballon : libre : 0.7% (0.12/min)
+    place déplacée par le ballon (se replier) : 0.6% (0.11/min)
+    situation perçue changée : 0.4% (0.07/min)
+    place déplacée par le ballon (aller au ballon) : 0.3% (0.05/min)
+    autre (tenir sa zone) : 0.3% (0.04/min)
+    place : hauteur de ligne (aller au ballon) : 0.2% (0.03/min)
+    place : hauteur de ligne (compenser) : 0.2% (0.03/min)
+    ballon : arrêté : 0.1% (0.01/min)
+    autre (se démarquer) : 0.0% (0.01/min)
+    autre (venir au ballon) : 0.0% (0.00/min)
+    place déplacée par le ballon (compenser) : 0.0% (0.00/min)
+    action : contrôler → se retourner : 0.0% (0.00/min)
+    place : hauteur de ligne (se démarquer) : 0.0% (0.00/min)
+    action : contrôler → conduire : 0.0% (0.00/min)
+    place : hauteur de ligne (tenir sa zone) : 0.0% (0.00/min)
+    action : attaquer le ballon → laisser descendre le ballon : 0.0% (0.00/min)
+    action : couvrir → se replacer : 0.0% (0.00/min)
+    autre (couper la passe) : 0.0% (0.00/min)
+    place déplacée par le ballon (tenir sa zone) : 0.0% (0.00/min)
+arrêts, par ce qui les précède :
+    arrivé à sa cible : 36.5% (1.84/min)
+    tenir sa place : 32.6% (1.65/min)
+    changement de rôle récent : 21.8% (1.10/min)
+    saut de cible récent : 5.6% (0.28/min)
+    autre : 3.6% (0.18/min)
+arrêts, par rôle et action :
+    replacement|se replacer : 39.2% (1.98/min)
+    replacement|tenir sa place : 31.6% (1.60/min)
+    marquage|marquer : 10.8% (0.55/min)
+    presseur|presser : 4.0% (0.20/min)
+    repli|se replier : 4.0% (0.20/min)
+    lecture de passe|couper la passe : 2.7% (0.14/min)
+    couverture|couvrir : 2.2% (0.11/min)
+    tenir sa place|se replacer : 1.0% (0.05/min)
+    tenir sa place|tenir sa place : 1.0% (0.05/min)
+    compensation|compenser : 0.9% (0.04/min)
+    appel|se démarquer : 0.8% (0.04/min)
+    porteur|contrôler : 0.8% (0.04/min)
+    ballon libre|aller au ballon : 0.5% (0.03/min)
+    zone de surface|tenir sa zone : 0.3% (0.01/min)
+    presseur|couvrir : 0.2% (0.01/min)
+    remise en jeu|aller tirer la remise : 0.0% (0.00/min)
+    attaque de la surface|attaquer la surface : 0.0% (0.00/min)
+    garde derrière le ballon|couvrir : 0.0% (0.00/min)
+    garde derrière le ballon|se replacer : 0.0% (0.00/min)
+    ballon aérien|attaquer le ballon : 0.0% (0.00/min)
+    garde derrière le ballon|tenir sa place : 0.0% (0.00/min)
+changements de rôle les plus fréquents (cause | rôle quitté | rôle pris) :
+    attribution : suivi du pressing d'équipe, receveur (non) suivi par l'équipe, hors des 25 m|marquage|replacement : 4644
+    ballon : passe|replacement|marquage : 3007
+    attribution : suivi du pressing d'équipe, receveur (non) suivi par l'équipe, hors des 25 m|replacement|marquage : 2817
+    ballon : passe|replacement|tenir sa place : 2680
+    ballon : tenu|replacement|marquage : 2625
+    ballon : tenu|marquage|replacement : 2560
+    ballon : passe|marquage|replacement : 1762
+    situation perçue changée|repli|replacement : 1733
+    ballon : tenu|presseur|marquage : 1699
+    ballon : tenu|marquage|presseur : 1425
+    ballon : tenu|replacement|presseur : 1361
+    ballon : tenu|replacement|lecture de passe : 1336
+    ballon : libre|replacement|tenir sa place : 1300
+    règle locale : replacement → repli|replacement|repli : 1234
+    attribution : marquage gagné|replacement|marquage : 1218
+A1 : pas-attaquant dans les 25 m : 58043
+A1 : pas-receveur suivi (pressing d'équipe, hors des 25 m) : 346163
+A1 : sans marqueur, par raison (part des pas-attaquant dans les 25 m) :
+A1 : bascules marqué / non marqué (attaquant resté dans les 25 m), par raison :
+A1 : attaquant lâché, raison | rôle pris par l'ancien marqueur :
+A1 : périodes sans marqueur (raison du premier pas | durée) :
+A1 : sans marqueur, poste de l'attaquant | raison :
+A1 : sans marqueur, phase du ballon | raison :
+A1 : suivi du pressing d'équipe, receveur lâché ou repris, par raison :
+    repris|nouveau : 31.4% (9790)
+    lâché|receveur sorti du rayon de suivi (FOLLOW_M) : 29.0% (9031)
+    repris|après lâcher : 18.6% (5788)
+    lâché|pressing d'équipe terminé : 7.9% (2446)
+    lâché|devenu porteur ou receveur : 6.1% (1897)
+    lâché|aucun suiveur disponible (autre rôle, réservé, pas de suiveur) : 4.1% (1262)
+    lâché|pas d'attribution à ce pas (ballon libre ou passe adverse) : 2.2% (680)
+    lâché|entré dans les 25 m (marquage) : 0.5% (157)
+    lâché|suiveurs écartés par la règle du central : 0.3% (89)
+A1 : suivi lâché, raison | rôle pris par l'ancien suiveur :
+    receveur sorti du rayon de suivi (FOLLOW_M)|aucun rôle attribué : 42.2% (6572)
+    pressing d'équipe terminé|aucun rôle attribué : 15.5% (2416)
+    receveur sorti du rayon de suivi (FOLLOW_M)|marquage : 13.4% (2079)
+    aucun suiveur disponible (autre rôle, réservé, pas de suiveur)|aucun rôle attribué : 7.2% (1123)
+    devenu porteur ou receveur|aucun rôle attribué : 4.8% (740)
+    devenu porteur ou receveur|marquage : 4.4% (681)
+    pas d'attribution à ce pas (ballon libre ou passe adverse)|aucun rôle attribué : 4.4% (680)
+    devenu porteur ou receveur|presseur : 2.2% (335)
+    receveur sorti du rayon de suivi (FOLLOW_M)|presseur : 1.6% (251)
+    devenu porteur ou receveur|couverture : 0.9% (137)
+    receveur sorti du rayon de suivi (FOLLOW_M)|couverture : 0.8% (117)
+    entré dans les 25 m (marquage)|marquage : 0.7% (110)
+    aucun suiveur disponible (autre rôle, réservé, pas de suiveur)|marquage : 0.4% (67)
+    aucun suiveur disponible (autre rôle, réservé, pas de suiveur)|couverture : 0.3% (47)
+    entré dans les 25 m (marquage)|aucun rôle attribué : 0.3% (42)
+    suiveurs écartés par la règle du central|marquage : 0.2% (32)
+A1 : suivi repris après un lâcher, durée du lâcher :
+    plus de 10 pas : 67.9% (3932)
+    4 à 10 pas : 17.7% (1023)
+    2 à 3 pas : 7.3% (425)
+    1 pas : 7.0% (408)
+A1 : suivi lâché, phase du ballon | raison :
+    passe|receveur sorti du rayon de suivi (FOLLOW_M) : 40.2% (6263)
+    tenu|receveur sorti du rayon de suivi (FOLLOW_M) : 17.8% (2768)
+    passe|devenu porteur ou receveur : 11.7% (1818)
+    passe|pressing d'équipe terminé : 8.0% (1238)
+    tenu|pressing d'équipe terminé : 7.8% (1208)
+    tenu|aucun suiveur disponible (autre rôle, réservé, pas de suiveur) : 7.5% (1170)
+    libre|pas d'attribution à ce pas (ballon libre ou passe adverse) : 3.5% (544)
+    arrêté|pas d'attribution à ce pas (ballon libre ou passe adverse) : 0.9% (133)
+    tenu|entré dans les 25 m (marquage) : 0.7% (115)
+    passe|aucun suiveur disponible (autre rôle, réservé, pas de suiveur) : 0.6% (92)
+    tenu|devenu porteur ou receveur : 0.5% (79)
+    tenu|suiveurs écartés par la règle du central : 0.3% (49)
+    passe|entré dans les 25 m (marquage) : 0.3% (42)
+    passe|suiveurs écartés par la règle du central : 0.3% (40)
+    tenu|pas d'attribution à ce pas (ballon libre ou passe adverse) : 0.0% (3)
+L113 : lâcher au rayon (centre du moteur), cause | dépassement comparé à la marge du titulaire :
+    centre du rayon déplacé (passe, nouveau porteur)|dans la marge du titulaire : 62.2% (5619)
+    receveur sorti du rayon|dans la marge du titulaire : 20.2% (1820)
+    centre du rayon déplacé (passe, nouveau porteur)|au-delà de la marge : 17.3% (1562)
+    receveur sorti du rayon|au-delà de la marge : 0.3% (30)
+L113 : lâcher au rayon, cause | dépassement du rayon :
+    centre du rayon déplacé (passe, nouveau porteur)|≤ 1 m : 40.8% (3686)
+    receveur sorti du rayon|≤ 1 m : 19.6% (1771)
+    centre du rayon déplacé (passe, nouveau porteur)|plus de 5 m : 19.4% (1752)
+    centre du rayon déplacé (passe, nouveau porteur)|2,5 à 5 m : 11.0% (994)
+    centre du rayon déplacé (passe, nouveau porteur)|1 à 2,5 m : 8.3% (749)
+    receveur sorti du rayon|1 à 2,5 m : 0.4% (39)
+    receveur sorti du rayon|plus de 5 m : 0.3% (30)
+    receveur sorti du rayon|2,5 à 5 m : 0.1% (10)
+invariants par rôle (équipe | rôle), discontinuité hors mouvement légitime :
+    défense|replacement : 3113 min-joueur ; par minute : rôle quitté 8.35, allers-retours 2.48, arrêts 5.72, cible ≥ 2 m/s 176.72 (29.8% des pas), cible ≥ 5 m/s 44.66 (7.5% des pas), cible ≥ 10 m/s 15.35 (2.6% des pas)
+    possession|tenir sa place : 2395 min-joueur ; par minute : rôle quitté 7.51, allers-retours 1.49, arrêts 5.66, cible ≥ 2 m/s 165.59 (27.9% des pas), cible ≥ 5 m/s 31.87 (5.4% des pas), cible ≥ 10 m/s 0.71 (0.1% des pas)
+    possession|replacement : 1235 min-joueur ; par minute : rôle quitté 3.94, allers-retours 0.14, arrêts 3.40, cible ≥ 2 m/s 26.82 (4.5% des pas), cible ≥ 5 m/s 7.40 (1.2% des pas), cible ≥ 10 m/s 2.12 (0.4% des pas)
+    possession|appel : 691 min-joueur ; par minute : rôle quitté 11.82, allers-retours 2.97, arrêts 4.90, cible ≥ 2 m/s 0.00 (0.0% des pas), cible ≥ 5 m/s 0.00 (0.0% des pas), cible ≥ 10 m/s 0.00 (0.0% des pas)
+    défense|marquage : 651 min-joueur ; par minute : rôle quitté 30.17, allers-retours 7.09, arrêts 4.19, cible ≥ 2 m/s 106.79 (18.7% des pas), cible ≥ 5 m/s 25.94 (4.5% des pas), cible ≥ 10 m/s 15.58 (2.7% des pas)
+    défense|presseur : 378 min-joueur ; par minute : rôle quitté 21.95, allers-retours 1.77, arrêts 2.81, cible ≥ 2 m/s 226.76 (39.0% des pas), cible ≥ 5 m/s 115.68 (19.9% des pas), cible ≥ 10 m/s 45.56 (7.8% des pas)
+    défense|repli : 291 min-joueur ; par minute : rôle quitté 23.50, allers-retours 3.36, arrêts 3.46, cible ≥ 2 m/s 299.15 (51.0% des pas), cible ≥ 5 m/s 92.85 (15.8% des pas), cible ≥ 10 m/s 20.99 (3.6% des pas)
+    défense|couverture : 195 min-joueur ; par minute : rôle quitté 25.51, allers-retours 1.63, arrêts 2.81, cible ≥ 2 m/s 238.26 (41.4% des pas), cible ≥ 5 m/s 122.53 (21.3% des pas), cible ≥ 10 m/s 39.53 (6.9% des pas)
+    possession|receveur visé : 132 min-joueur ; par minute : rôle quitté 4.08, allers-retours 0.11, arrêts 4.32, cible ≥ 2 m/s 0.00 (0.0% des pas), cible ≥ 5 m/s 0.00 (0.0% des pas), cible ≥ 10 m/s 0.00 (0.0% des pas)
+    possession|garde derrière le ballon : 107 min-joueur ; par minute : rôle quitté 16.33, allers-retours 1.64, arrêts 8.52, cible ≥ 2 m/s 186.15 (32.1% des pas), cible ≥ 5 m/s 50.92 (8.8% des pas), cible ≥ 10 m/s 11.41 (2.0% des pas)
+équipe en possession hors porteur : changements de rôle les plus fréquents :
+    possession|tenir sa place|appel : 6317
+    possession|porteur|tenir sa place : 5812
+    possession|tenir sa place|replacement : 4792
+    possession|appel|tenir sa place : 4590
+    possession|tenir sa place|receveur visé : 3982
+    possession|replacement|tenir sa place : 3720
+    possession|tenir sa place|garde derrière le ballon : 2065
+    possession|appel|receveur visé : 1688
+    possession|garde derrière le ballon|tenir sa place : 1229
+    possession|appel|replacement : 1030
+    possession|appel|attaque de la surface : 809
+    possession|attaque de la surface|tenir sa place : 718
+    possession|tenir sa place|attaque de la surface : 704
+L118a : cause « ballon », paires les plus fréquentes (sous-cause | départ ou retour | rôle quitté | rôle pris) :
+    changement de porteur|départ|replacement|tenir sa place : 0.794/min
+    fin de passe|départ|replacement|marquage : 0.550/min
+    début de passe|départ|replacement|marquage : 0.481/min
+    début de passe|départ|marquage|replacement : 0.337/min
+    début de passe|départ|presseur|marquage : 0.330/min
+    début de passe|départ|marquage|presseur : 0.282/min
+    début de passe|départ|replacement|presseur : 0.270/min
+    début de passe|départ|replacement|lecture de passe : 0.265/min
+    fin de passe|départ|marquage|replacement : 0.249/min
+    changement de porteur|départ|replacement|appel : 0.248/min
+    changement de porteur|départ|marquage|tenir sa place : 0.211/min
+    début de passe|départ|marquage|lecture de passe : 0.208/min
+    début de passe|départ|presseur|ballon libre : 0.190/min
+    début de passe|départ|replacement|couverture : 0.171/min
+    début de passe|départ|couverture|replacement : 0.167/min
+    début de passe|départ|couverture|marquage : 0.162/min
+    début de passe|départ|presseur|couverture : 0.147/min
+    début de passe|départ|marquage|couverture : 0.139/min
+    fin de passe|départ|lecture de passe|marquage : 0.123/min
+    changement de porteur|départ|marquage|replacement : 0.118/min
+    début de passe|départ|presseur|replacement : 0.117/min
+    fin de passe|départ|lecture de passe|replacement : 0.116/min
+    fin de passe|départ|repli|marquage : 0.112/min
+    changement de porteur|départ|lecture de passe|porteur : 0.103/min
+    changement de porteur|départ|couverture|tenir sa place : 0.092/min
+    changement de porteur|départ|marquage|appel : 0.084/min
+    changement de porteur|départ|presseur|tenir sa place : 0.081/min
+    début de passe|départ|couverture|presseur : 0.079/min
+    début de passe|retour|marquage|replacement : 0.079/min
+    fin de passe|départ|lecture de passe|presseur : 0.076/min
+L118a : événements du ballon par match :
+    début de passe : 1237.4
+    fin de passe (réception) : 1016.0
+    interception : 191.4
+    arrêt de jeu : 100.4
+    ballon devenu libre (porteur dépossédé) : 59.2
+    ballon devenu libre (passe manquée) : 55.2
+    ballon libre repris par l'équipe : 45.8
+    ballon libre repris par l'adversaire : 42.2
+    tacle ou duel : 6.8
+    autre : 1.6
+L118a : changements de rôle de cause « ballon », par sous-cause :
+    début de passe : 46.7% (4.23/min ; 28.3% de tous) ; va-et-vient au délai de réaction 11.1% (départs repris 5.4%, retours 5.7%) ; à 2 s 34.4% ; délai moyen 0.63 s
+    changement de porteur : 29.4% (2.67/min ; 17.9% de tous) ; va-et-vient au délai de réaction 3.7% (départs repris 1.5%, retours 2.2%) ; à 2 s 10.6% ; délai moyen 0.62 s
+    fin de passe : 20.5% (1.86/min ; 12.4% de tous) ; va-et-vient au délai de réaction 18.0% (départs repris 9.2%, retours 8.8%) ; à 2 s 54.0% ; délai moyen 0.63 s
+    arrêt de jeu : 3.4% (0.31/min ; 2.1% de tous) ; va-et-vient au délai de réaction 7.7% (départs repris 3.4%, retours 4.3%) ; à 2 s 19.1% ; délai moyen 0.64 s
+L118a : changements de rôle de cause « ballon », par événement :
+    début de passe : 46.7% (4.23/min ; 28.3% de tous) ; va-et-vient au délai de réaction 11.1% (départs repris 5.4%, retours 5.7%) ; à 2 s 34.4% ; délai moyen 0.63 s
+    fin de passe (réception) : 20.5% (1.86/min ; 12.4% de tous) ; va-et-vient au délai de réaction 18.0% (départs repris 9.2%, retours 8.8%) ; à 2 s 54.0% ; délai moyen 0.63 s
+    interception : 18.0% (1.64/min ; 11.0% de tous) ; va-et-vient au délai de réaction 0.3% (départs repris 0.2%, retours 0.1%) ; à 2 s 0.7% ; délai moyen 0.63 s
+    ballon libre repris par l'adversaire : 4.4% (0.40/min ; 2.7% de tous) ; va-et-vient au délai de réaction 0.7% (départs repris 0.6%, retours 0.1%) ; à 2 s 1.1% ; délai moyen 0.62 s
+    arrêt de jeu : 3.4% (0.31/min ; 2.1% de tous) ; va-et-vient au délai de réaction 7.7% (départs repris 3.4%, retours 4.3%) ; à 2 s 19.1% ; délai moyen 0.64 s
+    ballon devenu libre (porteur dépossédé) : 2.4% (0.22/min ; 1.5% de tous) ; va-et-vient au délai de réaction 14.9% (départs repris 8.4%, retours 6.4%) ; à 2 s 35.9% ; délai moyen 0.63 s
+    ballon devenu libre (passe manquée) : 2.4% (0.22/min ; 1.4% de tous) ; va-et-vient au délai de réaction 12.0% (départs repris 1.6%, retours 10.4%) ; à 2 s 40.2% ; délai moyen 0.61 s
+    ballon libre repris par l'équipe : 2.1% (0.19/min ; 1.3% de tous) ; va-et-vient au délai de réaction 16.7% (départs repris 6.5%, retours 10.2%) ; à 2 s 53.7% ; délai moyen 0.61 s
+    autre : 0.1% (0.01/min ; 0.1% de tous) ; va-et-vient au délai de réaction 0.0% (départs repris 0.0%, retours 0.0%) ; à 2 s 10.0% ; délai moyen 0.64 s
+L118a : tous les changements de rôle au pas d'un événement, par sous-cause :
+    aucun événement : 38.1% (5.70/min ; 38.1% de tous) ; va-et-vient au délai de réaction 25.3% (départs repris 12.9%, retours 12.4%) ; à 2 s 54.7% ; délai moyen 0.63 s
+    début de passe : 28.5% (4.26/min ; 28.5% de tous) ; va-et-vient au délai de réaction 11.0% (départs repris 5.4%, retours 5.6%) ; à 2 s 34.3% ; délai moyen 0.63 s
+    changement de porteur : 18.8% (2.80/min ; 18.8% de tous) ; va-et-vient au délai de réaction 3.5% (départs repris 1.4%, retours 2.1%) ; à 2 s 10.2% ; délai moyen 0.62 s
+    fin de passe : 12.5% (1.87/min ; 12.5% de tous) ; va-et-vient au délai de réaction 18.0% (départs repris 9.2%, retours 8.8%) ; à 2 s 53.9% ; délai moyen 0.63 s
+    arrêt de jeu : 2.1% (0.32/min ; 2.1% de tous) ; va-et-vient au délai de réaction 7.7% (départs repris 3.4%, retours 4.3%) ; à 2 s 18.9% ; délai moyen 0.64 s
+L118a : tous les changements de rôle, à la perte (5 s) ou jeu installé, par sous-cause :
+    jeu installé | aucun événement : 31.4% (4.69/min ; 31.4% de tous) ; va-et-vient au délai de réaction 25.5% (départs repris 13.0%, retours 12.5%) ; à 2 s 55.6% ; délai moyen 0.63 s
+    jeu installé | début de passe : 23.0% (3.44/min ; 23.0% de tous) ; va-et-vient au délai de réaction 11.0% (départs repris 5.2%, retours 5.9%) ; à 2 s 35.1% ; délai moyen 0.63 s
+    à la perte | changement de porteur : 15.1% (2.25/min ; 15.1% de tous) ; va-et-vient au délai de réaction 0.9% (départs repris 0.4%, retours 0.5%) ; à 2 s 2.3% ; délai moyen 0.62 s
+    jeu installé | fin de passe : 9.6% (1.44/min ; 9.6% de tous) ; va-et-vient au délai de réaction 18.5% (départs repris 9.1%, retours 9.4%) ; à 2 s 56.7% ; délai moyen 0.63 s
+    à la perte | aucun événement : 6.7% (1.01/min ; 6.7% de tous) ; va-et-vient au délai de réaction 24.5% (départs repris 12.2%, retours 12.3%) ; à 2 s 50.9% ; délai moyen 0.63 s
+    à la perte | début de passe : 5.5% (0.82/min ; 5.5% de tous) ; va-et-vient au délai de réaction 11.0% (départs repris 6.3%, retours 4.7%) ; à 2 s 31.0% ; délai moyen 0.62 s
+    jeu installé | changement de porteur : 3.7% (0.55/min ; 3.7% de tous) ; va-et-vient au délai de réaction 14.0% (départs repris 5.5%, retours 8.5%) ; à 2 s 42.4% ; délai moyen 0.62 s
+    à la perte | fin de passe : 2.9% (0.43/min ; 2.9% de tous) ; va-et-vient au délai de réaction 16.2% (départs repris 9.3%, retours 6.9%) ; à 2 s 44.4% ; délai moyen 0.63 s
+    jeu installé | arrêt de jeu : 1.8% (0.26/min ; 1.8% de tous) ; va-et-vient au délai de réaction 7.4% (départs repris 3.7%, retours 3.7%) ; à 2 s 20.2% ; délai moyen 0.64 s
+    à la perte | arrêt de jeu : 0.3% (0.05/min ; 0.3% de tous) ; va-et-vient au délai de réaction 8.8% (départs repris 1.9%, retours 6.9%) ; à 2 s 12.7% ; délai moyen 0.65 s
+placement effectif : distance joueur - référence du bloc, rôle replacement (m) :
+    relevés : 374868
+    moyenne : 5.283
+    Positioning moins de 50 : 6.395
+    Positioning 50 à 69 : 5.046
+    Positioning 70 et plus : 4.284
+écart cible-place en replacement (m) :
+    relevés : 246626
+    moyenne : 3.41
+    erreur de Positioning (norme moyenne) : 2.26
+    part avec point tenu : 0.0%
+    moyenne sans point tenu : 3.41
+    moyenne avec point tenu : 0.0
+durée (min) : 2.6

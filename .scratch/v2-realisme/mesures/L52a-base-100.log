@@ -1,0 +1,52 @@
+autotest (géométrie et scène) :
+  OK
+matchs : 100
+empreintes identiques à L188-l99-sonde-100.json : 100/100
+contrôle de recalcul des zones : pas contrôlés 2744329, zone hors recalcul 0, zone en A hors marge 0
+
+strate A : 184 épisodes finis par un lâcher (1.84 par match), 2 autres fins, 3101 pas
+  I1 Z vide au lâcher : 0.098 [0.061 ; 0.133] (demi-largeur 0.036)
+  Z' vide au lâcher (sensibilité) : 0.098 [0.059 ; 0.138]
+  Z vide, part de tous les pas S : 0.052
+  zones du 10f actives, part des pas : 0.031
+  I4 défenseurs libres au lâcher : médiane 6.0, moyenne 6.16, part à 0 : 0.000
+  I1b attaquant dans Z au lâcher : 0.717 ; libre à 3 m : 0.326 ; dont Z vide : 0.027
+  I1c ligne porteur -> point de penalty coupée au lâcher : 0.804
+  défenseur le plus proche du point de penalty au lâcher (m) : médiane 3.58
+  I2 défenseurs à 6 m ou moins de la ligne : moyenne 2.73
+  tenants de Z au lâcher (poste/rôle) : MC/sans rôle 46, MDC/marquage 40, MDC/sans rôle 40, MC/marquage 34, DC/marquage 29, DC/sans rôle 27, MOC/marquage 19, LB/marquage 13
+  I3 réceptions après un pas S : 89 ; dans Z : 25 (0.25 par match)
+     dans Z sans défenseur à 3 m : 0.240 ; tir en 3 s : 0.560 ; buts : 3
+
+strate A0 : 597 épisodes finis par un lâcher (5.97 par match), 5 autres fins, 10653 pas
+  I1 Z vide au lâcher : 0.095 [0.071 ; 0.120] (demi-largeur 0.025)
+  Z' vide au lâcher (sensibilité) : 0.114 [0.087 ; 0.142]
+  Z vide, part de tous les pas S : 0.082
+  zones du 10f actives, part des pas : 0.000
+  I4 défenseurs libres au lâcher : médiane 6.0, moyenne 6.46, part à 0 : 0.000
+  I1b attaquant dans Z au lâcher : 0.503 ; libre à 3 m : 0.226 ; dont Z vide : 0.035
+  I1c ligne porteur -> point de penalty coupée au lâcher : 0.817
+  défenseur le plus proche du point de penalty au lâcher (m) : médiane 4.65
+  I2 défenseurs à 6 m ou moins de la ligne : moyenne 2.75
+  tenants de Z au lâcher (poste/rôle) : MC/sans rôle 222, MDC/sans rôle 151, DC/sans rôle 114, MDC/marquage 96, DC/marquage 84, MC/marquage 79, MOC/marquage 38, RB/marquage 36
+  I3 réceptions après un pas S : 119 ; dans Z : 35 (0.35 par match)
+     dans Z sans défenseur à 3 m : 0.229 ; tir en 3 s : 0.400 ; buts : 0
+
+strate B : 28 épisodes finis par un lâcher (0.28 par match), 5 autres fins, 215 pas
+  I1 Z vide au lâcher : 0.071 [0.000 ; 0.167] (demi-largeur 0.083)
+  Z' vide au lâcher (sensibilité) : 0.000 [0.000 ; 0.000]
+  Z vide, part de tous les pas S : 0.028
+  zones du 10f actives, part des pas : 0.940
+  I4 défenseurs libres au lâcher : médiane 6.0, moyenne 5.93, part à 0 : 0.000
+  I1b attaquant dans Z au lâcher : 0.750 ; libre à 3 m : 0.286 ; dont Z vide : 0.071
+  I1c ligne porteur -> point de penalty coupée au lâcher : 0.893
+  défenseur le plus proche du point de penalty au lâcher (m) : médiane 1.90
+  I2 défenseurs à 6 m ou moins de la ligne : moyenne 2.97
+  tenants de Z au lâcher (poste/rôle) : MDC/zone de surface 10, DC/marquage 6, MC/zone de surface 5, MC/marquage 5, AD/zone de surface 5, DC/zone de surface 4, MDC/marquage 4, AG/zone de surface 3
+  I3 réceptions après un pas S : 13 ; dans Z : 3 (0.03 par match)
+     dans Z sans défenseur à 3 m : 0.000 ; tir en 3 s : 0.000 ; buts : 0
+
+A - B (Z vide au lâcher) : +0.026 [-0.080 ; +0.119] ; I4 médian en A : 6.0
+issue (règle du contrat, lue par la session) : négative
+témoins : buts 5.97, tirs 35.46 par match
+durée : 15.1 min

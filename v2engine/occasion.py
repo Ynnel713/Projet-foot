@@ -18,11 +18,10 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from v2engine import freinage, hauteur, portee
-from v2engine.condition import effective_rating
 from v2engine.ball_state import BallState
 from v2engine.cerveau import OPPONENT_GOAL
 from v2engine.geometry import Vec2
-from v2engine.movement import PlayerState, max_speed_mps
+from v2engine.movement import PlayerState, reaches_by, time_to_reach_s
 from v2engine.offside import offside_at_pass
 from v2engine.possession import BALL_STOPPED_MPS, pass_success_probability
 from v2engine.shooting import FLYING, SHOOTING_RANGE_M, occasion_quality
@@ -56,8 +55,23 @@ def _ball_path(ball: BallState) -> list[tuple[float, float, Vec2]]:
 
 
 def _arrival_s(player: PlayerState, point: Vec2) -> float:
-    """Temps pour toucher le ballon en `point`, à sa vitesse max, sans temps de réaction (`anticipation.meeting_point`)."""
-    return max(0.0, player.position.distance_to(point) - TOUCH_M) / max_speed_mps(effective_rating(player, "Pace"))
+    """Temps pour toucher le ballon en `point` : temps d'arrivée commun (`movement.time_to_reach_s`, sans délai, comme
+    `anticipation.meeting_point`) jusqu'au point à `TOUCH_M` du ballon sur sa ligne ; 0 s'il en est déjà à portée
+    (ticket v2-realisme/L164b)."""
+    to_point = point - player.position
+    distance = to_point.length()
+    if distance <= TOUCH_M:
+        return 0.0
+    return time_to_reach_s(player, point - to_point * (TOUCH_M / distance))
+
+
+def _arrives_by(player: PlayerState, point: Vec2, t_s: float) -> bool:
+    """`_arrival_s(player, point) <= t_s`, même résultat, élagué par la borne inférieure de `movement.reaches_by`."""
+    to_point = point - player.position
+    distance = to_point.length()
+    if distance <= TOUCH_M:
+        return t_s >= 0.0
+    return reaches_by(player, point - to_point * (TOUCH_M / distance), t_s)
 
 
 def reach_probability(player: PlayerState, ball: BallState, opponents: list[PlayerState]) -> tuple[float, Vec2 | None]:
@@ -76,7 +90,7 @@ def reach_probability(player: PlayerState, ball: BallState, opponents: list[Play
         point = path[0][1]
         late = _arrival_s(player, point) - min((_arrival_s(o, point) for o in opponents), default=math.inf)
     else:
-        cut = next((t for t, point in path if any(_arrival_s(o, point) <= t for o in opponents)), path[-1][0])
+        cut = next((t for t, point in path if any(_arrives_by(o, point, t) for o in opponents)), path[-1][0])
         lates = [(_arrival_s(player, point) - t, point) for t, point in path if t <= cut]
         late, point = next(((lt, pt) for lt, pt in lates if lt <= 0.0), min(lates, key=lambda e: e[0]))
     return (1.0 if late <= 0.0 else math.exp(-late / REACH_LATE_S)), point

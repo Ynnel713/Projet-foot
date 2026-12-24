@@ -20,9 +20,11 @@ Un ticket n'est **validé** que si l'expert rend `APPROVED` (ou `APPROVED_WITH_R
 - `EMPREINTE` : `python -I S empreinte --base BASE FICHIERS`.
 - `SCRATCH/<NN>-tests.txt` : sortie de la suite complète (PC : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` ; cloud : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider`, machine indiquée) sur l'état actuel (compte passés / ignorés / désélectionnés), et des mesures déjà faites pour le ticket.
 
+- Forme : `python -I .claude/skills/valider-ticket-simulafoot/forme.py --ticket <id> --base BASE FICHIERS`. Corrige les défauts avant la revue (ils bloqueraient la clôture) ; joins les points `A_VERIFIER` au fichier de tests.
+
 ## 3. Revue experte (contexte indépendant)
 
-Lance le sous-agent `expert` avec l'outil Agent (`subagent_type: "expert"`, jamais `fork`), avec **uniquement** : identifiant et chemin du ticket, BASE, FICHIERS, chemin du diff, EMPREINTE, chemin du fichier de tests, et la consigne « Revue de clôture, rapport au format imposé ». Ni l'historique de la conversation, ni ton avis sur le code.
+Lance le sous-agent `expert` avec l'outil Agent (`subagent_type: "expert"`, jamais `fork`), avec **uniquement** : identifiant et chemin du ticket, BASE, FICHIERS, chemin du diff, EMPREINTE, chemin du fichier de tests, et la consigne « Revue de clôture, rapport au format imposé ». Ni l'historique de la conversation, ni ton avis sur le code, ni résumé de la session : les relevés bruts parlent seuls (DEC-260).
 
 Quand le résultat revient :
 - S'il contient `DEMANDE DE VÉRIFICATIONS` : traite chaque demande (étape 4), puis renvoie les résultats au même agent (SendMessage vers son identifiant) ; si la reprise est impossible, relance un `expert` neuf avec le dossier + la demande + les résultats.
@@ -41,7 +43,7 @@ Une commande qui écrit dans le dépôt par conception, ou qu'on ne peut pas lan
 
 ## 5. Contrôle qualité existant
 
-Appelle le skill `valider-etape` (outil Skill), sous-étape = identifiant du ticket, sur le même diff, avec les critères d'acceptation du ticket. Ne lui transmets pas le rapport de l'expert : les deux revues restent indépendantes. Note son verdict (`VALIDÉ` / `REFUSÉ` / `BLOQUÉ`) ; il le journalise lui-même.
+Appelle le skill `valider-etape` (outil Skill), sous-étape = identifiant du ticket, sur le même diff, avec les critères d'acceptation du ticket. Périmètre depuis DEC-260 : cas limites du code et tests manquants. Ne lui transmets pas le rapport de l'expert : les deux revues restent indépendantes. Note son verdict (`VALIDÉ` / `REFUSÉ` / `BLOQUÉ`) ; il le journalise lui-même.
 
 ## 6. Décision de clôture
 

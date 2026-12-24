@@ -1,0 +1,15 @@
+﻿  autotest : OK
+matchs : 100
+empreintes identiques à L188-l99-sonde-100.json : 100/100
+passes vers un receveur dans la moitié adverse : 66746 (667.5 par match)
+B1 situations serrées (|e| <= 1.0 m) : 4524 (45.24 par match)
+B2 vitesse vers le but : médiane 0.12 m/s ; >= 3 m/s 10.9 % ; >= 5,5 m/s 2.1 %
+B3 tranchées par la tolérance (0 < e <= 0,3) : 18.9 % [17.7 ; 20.1]
+    signalées aujourd'hui (contrôle : e > 0,3) : 10.4 % [9.4 ; 11.4] ; écart à la règle recalculée : 0
+B4 L = 0.08 s (décisif) : décision changée 21.0 % [19.7 ; 22.3] ; drapeau à tort 5.8 % [5.1 ; 6.5] ; hors-jeu non signalé 4.0 % [3.5 ; 4.7]
+B4 L = 0.05 s : décision changée 20.1 % [18.8 ; 21.4] ; drapeau à tort 3.6 % [3.1 ; 4.2] ; hors-jeu non signalé 2.5 % [2.0 ; 3.0]
+B4 L = 0.10 s : décision changée 21.2 % [19.9 ; 22.5] ; drapeau à tort 6.8 % [6.1 ; 7.4] ; hors-jeu non signalé 5.2 % [4.5 ; 5.9]
+B4 L = 0.15 s : décision changée 23.4 % [22.1 ; 24.7] ; drapeau à tort 9.6 % [8.8 ; 10.4] ; hors-jeu non signalé 7.3 % [6.6 ; 8.1]
+témoins par match : buts 5.97 ; tirs 35.46 ; hors-jeu 4.56
+issue : POSITIVE
+durée : 14.8 min

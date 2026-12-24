@@ -1,0 +1,7 @@
+secondes par match {'avant-1': 178.8, 'apres-1': 180.9, 'avant-2': 181.5, 'apres-2': 181.6} avant 180.1 après 181.3 : +0.6% ; entre passages du même moteur +1.5%, +0.4%
+L195, graines 0 à 17, égal au banc : True (3917 clés communes)
+buts trace = banc : ['buts par match'] 100
+banc, clés buts : ['buts après un ballon gagné : délai origine-but (s)', 'buts après un ballon gagné : délai origine-but médian (s)', 'buts après un ballon gagné, par match', 'buts dans la surface (part)', "buts de l'adversaire dans les 15 s d'une perte, par match", "buts de l'adversaire dans les 15 s d'une perte, perte dans son tiers défensif, par match", "buts de l'adversaire dans les 15 s d'une perte, perte dans son tiers médian, par match", "buts de l'adversaire dans les 15 s d'une perte, perte dans son tiers offensif, par match"]
+n° 18 (ballons libres) 125.3 -> 125.1 -0.2% bande 5.0% ok
+n° 22 / D-41 (course rapide DC) 385.6 -> 381.7 -1.0% bande 5.0% ok
+n° 4 et 17, MDC (course rapide MDC) 661.8 -> 675.6 +2.1% bande 5.0% ok

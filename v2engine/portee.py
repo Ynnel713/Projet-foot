@@ -23,6 +23,14 @@ suit les tranches de champ (Lois du jeu, loi 12). Les tranches de champ (`field_
 le poste ; la tranche « mains » (`keeper_hands_ceiling`) n'est lue que par l'aiguillage `player_ceiling_m` /
 `player_band`, le seul endroit où le poste et la surface comptent. Un seul modèle de portée pour les deux chemins où le
 gardien joue le ballon : tir en vol (`match._keeper_reaches`) et ballon libre (`match._step_loose_ball`).
+
+Timing du saut (ticket v2-realisme/L55c, DEC-229, DEC-248) : au passage du ballon, le sauteur n'est pas exactement au
+sommet de sa parabole ; un écart de `Δt` lui coûte `½·g·Δt²`, au plus toute sa détente (il reste sur ses pieds).
+`Δt ~ N(0, σ_t)`, un tirage par joueur et par vol du ballon (`match._draw_timing`), `σ_t` de 0,15 s (Heading 11) à 0,03 s
+(Heading 99), linéaire, validé par le propriétaire le 22/12/2026 (« Tout valider » ; valeur réelle non trouvée). Seul
+endroit où la perte se calcule : l'atteinte, le duel aérien et la marge de force de la tête lisent la même. Les mains du
+gardien dans sa surface n'en ont pas (Aerial Reach, ticket v2-attributs-restants/03a) ; les plans des joueurs non plus :
+personne ne connaît d'avance son erreur ni celle d'un autre.
 """
 
 from __future__ import annotations
@@ -34,6 +42,10 @@ from v2engine.geometry import in_penalty_area
 from v2engine.hauteur import GRAVITY_M_S2, height_at
 
 BALL_RADIUS_M = 0.11  # le même que `match.BALL_RADIUS_M` (test)
+# Portée horizontale de la jambe tendue, ballon compris : définie ici (ticket v2-realisme/L195, valeur inchangée) pour
+# que `anticipation`, que lisent `reception` et `possession`, la lise sans boucle d'imports. Source unique du contre d'un
+# tir (`shooting.BLOCK_WIDTH_M`) et, par lui, du receveur et du lecteur d'une passe (`match.RECEIVER_REACH_M`).
+LEG_REACH_M = 1.0
 
 HIP_SHARE = 0.530  # hanche (grand trochanter) / taille, Winter
 SHOULDER_SHARE = 0.818  # épaule / taille, Winter
@@ -41,6 +53,7 @@ SHOULDER_SHARE = 0.818  # épaule / taille, Winter
 HANDS_SHARE = SHOULDER_SHARE + 0.186 + 0.146 + 0.108
 JUMP_MIN_M = 0.35  # détente à Jumping Reach 1
 JUMP_MAX_M = 0.75  # détente à Jumping Reach 99
+TIMING_SIGMA_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.15), (99.0, 0.03))  # écart-type (s) selon Heading, L55c
 
 PIED, CORPS, TETE, MAINS = "pied", "corps", "tête", "mains"
 
@@ -126,6 +139,31 @@ def player_ceiling_m(player) -> float:
     return field_ceiling_m(player_height_m(player), player_jump_m(player))
 
 
+def timing_sigma_s(player) -> float:
+    """Écart-type (s) du timing de son saut, selon Heading (ticket v2-realisme/L55c), linéaire, borné."""
+    (n0, s0), (n1, s1) = TIMING_SIGMA_POINTS
+    note = min(max(effective_rating(player, "Heading"), n0), n1)
+    return s0 + (note - n0) / (n1 - n0) * (s1 - s0)
+
+
+def timing_loss_m(timing_s: float) -> float:
+    """Hauteur (m) perdue à `timing_s` secondes du sommet du saut : `½·g·Δt²`."""
+    return 0.5 * GRAVITY_M_S2 * timing_s * timing_s
+
+
+def standing_ceiling_m(player) -> float:
+    """Plus haut bas de ballon qu'il touche de la tête sans sauter."""
+    return field_ceiling_m(player_height_m(player), 0.0)
+
+
+def effective_ceiling_m(player, timing_s: float) -> float:
+    """Plafond de jeu du joueur avec l'écart de timing `timing_s` de son saut (ticket v2-realisme/L55c), jamais sous sa
+    portée debout ; mains du gardien dans sa surface : plafond ordinaire (`player_ceiling_m`)."""
+    if uses_hands(player):
+        return player_ceiling_m(player)
+    return field_ceiling_m(player_height_m(player), max(0.0, player_jump_m(player) - timing_loss_m(timing_s)))
+
+
 def player_body_ceiling_m(player) -> float:
     """Plus haut bas de ballon que le joueur contrôle du corps (poitrine, sous l'épaule : 0,818 × taille), ticket
     v2-realisme/15a1 : là où le receveur que personne ne conteste va chercher un ballon aérien (décision du propriétaire du
@@ -156,6 +194,6 @@ def first_reachable_s(z0: float, vz0: float, ceiling: float, t_in: float, t_out:
     return t_down if t_in <= t_down <= t_out else None
 
 
-__all__ = ["CORPS", "MAINS", "PIED", "TETE", "field_band", "field_ceiling_m", "first_reachable_s", "jump_m",
+__all__ = ["CORPS", "MAINS", "PIED", "TETE", "effective_ceiling_m", "field_band", "field_ceiling_m", "first_reachable_s", "jump_m",
            "keeper_band", "keeper_hands_ceiling", "neutral_height_m", "neutral_keeper_ceiling_m", "player_band", "player_body_ceiling_m", "player_ceiling_m", "player_height_m",
-           "player_jump_m", "uses_hands"]
+           "player_jump_m", "standing_ceiling_m", "timing_loss_m", "timing_sigma_s", "uses_hands"]

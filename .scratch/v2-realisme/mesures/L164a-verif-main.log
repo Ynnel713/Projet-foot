@@ -1,0 +1,12 @@
+ 1 Cameron Archer         d= 7.51 m vitesse= 0.3 (éloign. 0.3, lat. 0.0) vmax=9.81 | ballon  0.00 s | V0  0.77 s -> non | tts  1.58 s (intégration 1 ms  1.58) -> non | réf 1.6 s | lecteur False
+ 2 Romain Faivre          d= 4.43 m vitesse= 3.8 (éloign. 0.0, lat. 1.9) vmax=9.07 | ballon  0.11 s | V0  0.49 s -> non | tts  0.87 s (intégration 1 ms  0.88) -> non | réf 0.87 s | lecteur False
+ 3 Cameron Archer         d= 0.74 m vitesse= 3.1 (éloign. 3.0, lat. 0.8) vmax=9.81 | ballon  0.00 s | V0  0.08 s -> non | tts  0.42 s (intégration 1 ms  0.43) -> non | réf 1.03 s | lecteur False
+ 4 Lamine Camara          d= 0.57 m vitesse= 3.3 (éloign. 1.4, lat. 3.0) vmax=8.70 | ballon  0.19 s | V0  0.06 s -> éligible | tts  0.41 s (intégration 1 ms  0.41) -> non | réf 0.7 s | lecteur True
+ 5 Aleksandr Golovin      d= 4.17 m vitesse= 3.7 (éloign. 0.0, lat. 2.2) vmax=8.70 | ballon  0.98 s | V0  0.48 s -> éligible | tts  0.89 s (intégration 1 ms  0.89) -> éligible | réf 0.89 s | lecteur False
+ 6 Mathys Detourbet       d= 3.60 m vitesse= 4.0 (éloign. 0.0, lat. 0.9) vmax=8.63 | ballon  0.20 s | V0  0.42 s -> non | tts  0.70 s (intégration 1 ms  0.71) -> non | réf 0.7 s | lecteur False
+ 7 Romain Faivre          d= 1.12 m vitesse= 3.4 (éloign. 3.1, lat. 1.4) vmax=9.07 | ballon  0.00 s | V0  0.12 s -> non | tts  0.57 s (intégration 1 ms  0.57) -> non | réf 1.18 s | lecteur False
+ 8 Cameron Archer         d= 0.60 m vitesse= 6.0 (éloign. 0.0, lat. 5.6) vmax=9.81 | ballon  0.00 s | V0  0.06 s -> non | tts  0.21 s (intégration 1 ms  0.21) -> non | réf 0.23 s | lecteur False
+ 9 Danny Namaso           d= 7.40 m vitesse= 3.2 (éloign. 0.0, lat. 1.0) vmax=9.18 | ballon  0.81 s | V0  0.81 s -> éligible | tts  1.33 s (intégration 1 ms  1.33) -> non | réf 1.33 s | lecteur True
+10 Assane Dioussé         d= 2.23 m vitesse= 0.9 (éloign. 0.8, lat. 0.3) vmax=8.70 | ballon  0.00 s | V0  0.26 s -> non | tts  0.87 s (intégration 1 ms  0.87) -> non | réf 0.99 s | lecteur False
+
+décalage latéral au franchissement du plan, appels de lecture du match 0 (15 min) : n=877 ; médiane 1.04 m ; 90e centile 2.71 m ; part au-delà de 1 m 51.4%

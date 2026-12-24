@@ -1,0 +1,12 @@
+2. Allers-retours en 2 s, défense replacement, par minute ; 36 matchs
+  ref 2.552 -> cand 3.138 ; +23.0% [+19.2% ; +26.7%]
+  ref 2.552 -> m1 2.512 ; -1.6% [-4.2% ; +1.1%]
+  cand 3.138 -> m1 2.512 ; -19.9% [-23.2% ; -16.7%]
+  VERDICT M1 : défaut confirmé
+  suivis repris après, par match, ref {'1 pas': 90.1, 'plus de 10 pas': 808.9, '2 à 3 pas': 92.2, '4 à 10 pas': 203.1}
+  suivis repris après, par match, cand {'2 à 3 pas': 181.3, '4 à 10 pas': 206.8, '1 pas': 367.5, 'plus de 10 pas': 820.8}
+  suivis repris après, par match, m1 {'1 pas': 91.4, '4 à 10 pas': 207.0, '2 à 3 pas': 95.8, 'plus de 10 pas': 830.9}
+6. Coulissement sur 5 s (part suivie par le joueur) ; 36 matchs
+  ref 0.2701 -> cand 0.2541 ; -5.9% [-6.9% ; -5.0%]
+  ref 0.2701 -> m1 0.2665 ; -1.3% [-2.4% ; -0.3%]
+  cand 0.2541 -> m1 0.2665 ; +4.9% [+4.0% ; +5.8%]

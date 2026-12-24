@@ -14,7 +14,10 @@ from __future__ import annotations
 
 import math
 
+from v2engine import freinage
+from v2engine.anticipation import reaction_delay_s
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2
+from v2engine.movement import PlayerState, time_to_reach_s
 
 DE_FACE, DE_PROFIL, DOS_AU_JEU = "de face", "de profil", "dos au jeu"
 FACE_MAX_DEG = 60.0
@@ -79,3 +82,40 @@ def open_facing(position: Vec2, ball_position: Vec2, team: str, current: Vec2) -
         side = 1.0 if cross >= 0.0 else -1.0
     angle = ball_a + side * cone
     return Vec2(math.cos(angle), math.sin(angle))
+
+
+def pinned_from_behind(receiver: PlayerState, point: Vec2, opponents: list[PlayerState], remaining_s: float,
+                       contact_m: float, reacted_s: float = 0.0) -> bool:
+    """Receveur pris dans le dos (ticket v2-realisme/L20a1, conception de Fred, décisions du propriétaire du 19/12/2026) :
+    un adversaire de champ de `opponents` (tels que le receveur les perçoit), du côté du but qu'il attaque par rapport à
+    `point`, peut se trouver à `contact_m` de `point` dans les `remaining_s` secondes : déjà à cette distance, ou temps
+    d'arrivée commun (`movement.time_to_reach_s`) jusqu'au point à `contact_m` sur sa ligne vers `point`, délai de réaction
+    (`anticipation.reaction_delay_s`) compris, diminué de `reacted_s`, le temps écoulé depuis le départ de la passe (il
+    réagit une fois, à la passe qu'il voit partir). Pendant le vol, il ne s'ouvre pas vers le but. `contact_m` : portée du
+    contact (`match.TACKLE_RADIUS_M`, 1,5 m) : point d'arrivée de la course du défenseur, pas un déclencheur ; paramètre de
+    loi non sourcé, à calibrer (CAL-01), au registre des constantes."""
+    goal = attacking_goal(receiver.team)
+    gx, gy = goal.x - point.x, goal.y - point.y
+    for other in opponents:
+        if other.poste == "GK":
+            continue
+        dx, dy = other.position.x - point.x, other.position.y - point.y
+        if dx * gx + dy * gy <= 0.0:
+            continue
+        distance = math.hypot(dx, dy)
+        if distance <= contact_m:
+            return True
+        if remaining_s <= 0.0:
+            continue
+        spot = Vec2(point.x + dx / distance * contact_m, point.y + dy / distance * contact_m)
+        if max(0.0, reaction_delay_s(other) - reacted_s) + time_to_reach_s(other, spot) <= remaining_s:
+            return True
+    return False
+
+
+def flight_time_s(ball_position: Vec2, ball_velocity: Vec2, point: Vec2, airborne: bool) -> float:
+    """Temps de vol réel du ballon jusqu'à `point` (`freinage.travel_time_s`) ; jusqu'à son arrêt s'il s'arrête avant
+    (ticket v2-realisme/L20a1)."""
+    speed = ball_velocity.length()
+    flight = freinage.travel_time_s(ball_position.distance_to(point), speed, airborne=airborne)
+    return flight if flight is not None else freinage.time_to_slow(speed, 0.0)

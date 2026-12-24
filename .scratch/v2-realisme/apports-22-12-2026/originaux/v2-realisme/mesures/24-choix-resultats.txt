@@ -1,0 +1,21 @@
+decisions 7047 valeur perdue totale 12.69 par equipe et 90 min 2.72
+  dribble -> passe retrait     n= 260 part de la valeur perdue 28%
+  dribble -> passe laterale    n= 394 part de la valeur perdue 24%
+  pass -> dribble              n= 212 part de la valeur perdue 8%
+  shot -> dribble              n=  22 part de la valeur perdue 7%
+  dribble -> passe avant       n= 149 part de la valeur perdue 7%
+  pass -> passe laterale       n= 155 part de la valeur perdue 6%
+  pass -> passe retrait        n=  92 part de la valeur perdue 5%
+  shot -> passe laterale       n=   6 part de la valeur perdue 4%
+  shot -> passe retrait        n=   5 part de la valeur perdue 3%
+  dribble -> shot              n=  29 part de la valeur perdue 3%
+  zone 0-35 7% de la perte, 21% des decisions
+  zone 35-70 49% de la perte, 59% des decisions
+  zone 70-105 44% de la perte, 20% des decisions
+par Decisions : bon choix (<10 % perdu) ; erreur grossiere (>50 % perdu) ; perte moyenne / meilleure valeur
+  0-55: n=695 joueurs 23 | 72% | 14% | 19.0% | erreur 0.57
+  55-65: n=1804 joueurs 44 | 77% | 12% | 16.0% | erreur 0.47
+  65-72: n=2331 joueurs 58 | 76% | 8% | 12.7% | erreur 0.42
+  72-80: n=1767 joueurs 23 | 84% | 6% | 7.5% | erreur 0.36
+  80-100: n=450 joueurs 4 | 89% | 3% | 3.7% | erreur 0.30
+Decisions des joueurs: min 32 q10 50 med 65.0 q90 76 max 82

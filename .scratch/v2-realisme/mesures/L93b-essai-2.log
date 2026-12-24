@@ -1,0 +1,14 @@
+autotest (règles et scènes) :
+  scène H2 : pression 0.68, meilleure passe 0.359, dégagement présent
+  scène H1 : chance de contrôle 6 m/s 0.970, 20 m/s 0.942
+  OK
+matchs : 2
+Traceback (most recent call last):
+  File "C:\simulafoot\.scratch\v2-realisme\mesures\l93b_sonde.py", line 63, in <module>
+    S.main(sys.argv[1:])
+  File "C:\simulafoot\.scratch\v2-realisme\mesures\l93a_sonde.py", line 652, in main
+    analyse(results, args.empreintes)
+  File "C:\simulafoot\.scratch\v2-realisme\mesures\l93a_sonde.py", line 395, in analyse
+    ref = {m["match"]: m["empreinte"] for m in (d["matchs"] if isinstance(d, dict) else d)}
+           ~^^^^^^^^^
+TypeError: 'int' object is not subscriptable

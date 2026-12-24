@@ -1,0 +1,8 @@
+porte 1 -> moteur du L195, graines 0 a 199
+fautes par match : 24.71 -> 24.37 ; -0.34 [-1.05 ; +0.368] ; p = 0.346 ; n = 200
+grosses occasions, issue : ballon mort : penalty (part) moins de 10 graines appariées (0)
+grosses occasions, origine : penalty (part) : 0.008662 -> 0.006949 ; -0.00171 [-0.00505 ; +0.00162] ; p = 0.314 ; n = 11
+penaltys par match : 0.285 -> 0.19 ; -0.095 [-0.191 ; +0.000857] ; p = 0.0521 ; n = 200
+tacles dans sa surface : fautes (penalties), par match : 0.47 -> 0.545 ; +0.075 [-0.07 ; +0.22] ; p = 0.311 ; n = 200
+tacles par match : 45.77 -> 47.84 ; +2.08 [+1.21 ; +2.95] ; p = 2.7e-06 ; n = 200
+tirs, origine : penalty (part) : 0.007829 -> 0.005825 ; -0.002 [-0.00478 ; +0.00077] ; p = 0.157 ; n = 200

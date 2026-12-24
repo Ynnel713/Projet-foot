@@ -1,0 +1,10 @@
+Témoins de la règle 4 (porte 2) ; un seul « DIAGNOSTIC » suffit à l'ouvrir avant la phase 3.
+
+buts par match
+  référence 5.97 ; écart -0.455 [-0.915 ; +0.00493] (-7.6%) ; n = 200 ; exigé : écart moyen sous 0 ; tenue
+tirs par équipe
+  référence 18.57 ; écart -1.33 [-1.86 ; -0.804] (-7.2%) ; n = 200 ; exigé : baisse démontrée ; tenue
+face-à-face : tirs par match
+  référence 3.645 ; écart -0.655 [-1.02 ; -0.288] (-18.0%) ; n = 200 ; exigé : baisse démontrée ; tenue
+gardien : face-à-face par match
+  référence 21.85 ; écart -3.27 [-4.27 ; -2.27] (-15.0%) ; n = 200 ; exigé : baisse démontrée ; tenue

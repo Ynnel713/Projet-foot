@@ -162,6 +162,8 @@ def _hook(collector: Collector, clock: dict[str, float], plans: bool = True,
 
     def choose_action(*args, **kwargs):
         action = real["choose_action"](*args, **kwargs)
+        if action is None:  # contact de la tête sans aucun geste possible (v2-realisme/L57b, DEC-250) : pas un choix
+            return None
         if not plans:  # sans suite transmise, aucun plan n'est lu ni relancé (ticket 14 désactivé)
             action = replace(action, follow=None)
         collector.on_choice(action.kind, action.follow, action.plan)

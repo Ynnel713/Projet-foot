@@ -1,0 +1,19 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_integration_paires_et_acceptations_servent_encore ____________
+
+    @pytest.mark.integration
+    def test_integration_paires_et_acceptations_servent_encore():
+        """Une acceptation provisoire qu'aucun cas des 32 graines n'emploie fait échouer ; une ligne de la table aussi, sauf
+        si sa scène dédiée la montre (ligne rare, DEC-037)."""
+        unused = unused_declarations(INTEGRATION_SEEDS)
+>       assert not unused, "Paires déclarées qui ne servent plus :\n" + "\n".join(unused)
+E       AssertionError: Paires déclarées qui ne servent plus :
+E         | Decisions + Work Rate | `think.allure` | `se replacer`, `tenir sa place` (`defense.retreat_urgent`, defense.py:338 ; `defense.replacement_intensity`, defense.py:293) | D : choix et moment du sprint, fautifs s'il juge mal la menace (`decision.perception_error`) ; WR : l'allure | `L108b` | propriétaire, 13/12/2026 (Q4 du `L138a` : « Oui, voulue. Decisions = choix/timing fautif, Work Rate = vitesse. ») ; « tenir sa place » ajouté au `L138c` (même fonction, DEC-040 ; propriétaire, 14/12/2026) |
+E         | Off the Ball + Pace | `think.cible` | `se démarquer` (cerveau.py:462 ; chemin : `defense.DefensiveRoles._leaves_uncovered`, defense.py:840, qui lit `arrival_time_s` de l'attaquant) | Pace : seulement par la défense adverse, qui lit la vitesse de l'attaquant comme une menace pour décider si un central peut sortir sans laisser son trou ; les marquages qui en découlent déplacent l'appel, jamais une lecture de Pace par le joueur lui-même ; OtB : l'espace choisi | trace M1 du `L163` (`.scratch/v2-realisme/mesures/L163-trace-M1.log`, graine 26, instant 19) ; chemin antérieur au `L163` | propriétaire, 17/12/2026 (`L163` : « go pour déclarer ») |
+E       assert not ['| Decisions + Work Rate | `think.allure` | `se replacer`, `tenir sa place` (`defense.retreat_urgent`, defense.py:338...og`, graine 26, instant 19) ; chemin antérieur au `L163` | propriétaire, 17/12/2026 (`L163` : « go pour déclarer ») |']
+
+tests\test_attribut_99_contre_11.py:1123: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_attribut_99_contre_11.py::test_integration_paires_et_acceptations_servent_encore
+1 failed, 1 passed, 27 deselected in 1523.10s (0:25:23)

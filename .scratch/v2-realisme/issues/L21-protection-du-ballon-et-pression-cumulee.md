@@ -15,6 +15,8 @@
 
 **Bloque :** `L24`, `L26`, `L66`, `L76`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
+**Dette portée :** D-84 (a), porteur obligé de changer de direction par son adversaire, effet à l'écran sans mesure validée (`docs/DETTES.md`, `ECRAN-01`). Rendez-vous : porte 4 (`L144`).
+
 **Status:** à faire
 
 ## Estimation
@@ -32,6 +34,7 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 - [ ] Critères d'acceptation de chaque ticket fusionné, repris et chiffrés au lancement (seuils posés avant le code)
 - [ ] Une série avant/après par changement de comportement du moteur, sur la même machine
 - [ ] Diff de code moteur du lot : 400 lignes au plus, sinon découpage annoncé au propriétaire
+- [ ] D-84 (a) : au lancement, avant toute série, choisir un défaut connu et visible à l'image, puis vérifier que la sonde le retrouve (DEC-185) ; si oui, mesure rapportée avant/après et statut de la dette écrit dans `docs/DETTES.md` ; sinon, retour au propriétaire à la porte 4, sans report automatique
 - [ ] Suite complète passée, compte comparé à l'attendu
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 

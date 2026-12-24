@@ -1,0 +1,9 @@
+table L1, cas coéquipier premier : repris par son équipe 31.0 % (n = 42)
+table L1, cas les deux à temps : repris par son équipe 30.8 % (n = 305)
+table L1, cas adversaire premier : repris par son équipe 15.7 % (n = 140)
+tête, 35 m (n = 265)
+  L0 (0,4) : dans l'axe 63.6 % (n = 151) ; écart vers sa touche 1.6 m ; touche 0.0 % ; distance 11.3 m ; angle médian 10° ; plus de 30° 17 % ; vers l'arrière 2 % ; cas [111, 58, 96]
+  L1 (table) : dans l'axe 64.2 % (n = 151) ; écart vers sa touche 1.4 m ; touche 0.0 % ; distance 11.2 m ; angle médian 15° ; plus de 30° 24 % ; vers l'arrière 1 % ; cas [178, 73, 14]
+pied, 35 m (n = 176)
+  L0 (0,4) : dans l'axe 69.2 % (n = 78) ; écart vers sa touche 0.2 m ; touche 0.6 % ; distance 30.0 m ; angle médian 5° ; plus de 30° 4 % ; vers l'arrière 1 % ; cas [1, 152, 22]
+  L1 (table) : dans l'axe 62.8 % (n = 78) ; écart vers sa touche 0.0 m ; touche 1.1 % ; distance 30.0 m ; angle médian 8° ; plus de 30° 8 % ; vers l'arrière 0 % ; cas [6, 168, 0]

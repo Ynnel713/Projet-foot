@@ -1,0 +1,33 @@
+Lecture après coup, sans valeur de verdict. Moyennes par classe de D0 : n ; T (s) ; déplacement du porteur, du défenseur (m) ; rapprochement dû au défenseur, au porteur (m) ; part des porteurs qui s'éloignent (< - 0,25 m), se rapprochent (> + 0,25 m)
+  moteur 0-2   23149 ; 1.86 ; 3.86 ; 4.15 ; 0.39 ; 0.22 ; 0.36 ; 0.43
+  moteur 2-3   13526 ; 2.14 ; 4.76 ; 5.43 ; 1.31 ; 0.80 ; 0.23 ; 0.61
+  moteur 3-4   12737 ; 2.36 ; 5.40 ; 6.49 ; 2.04 ; 1.20 ; 0.18 ; 0.68
+  moteur 4-6   22704 ; 2.59 ; 6.11 ; 7.55 ; 2.97 ; 1.78 ; 0.15 ; 0.74
+  moteur 6-9   19706 ; 2.64 ; 6.30 ; 8.22 ; 4.34 ; 2.49 ; 0.12 ; 0.81
+  moteur 9+    12760 ; 2.66 ; 6.10 ; 9.51 ; 7.16 ; 3.61 ; 0.06 ; 0.90
+  moteur D0 4 m et plus, T 0.5-1.0 s : aucune
+  moteur D0 4 m et plus, T 1.0-1.5 s :   8601 ; 1.39 ; 2.77 ; 5.64 ; 4.51 ; 1.09 ; 0.19 ; 0.71
+  moteur D0 4 m et plus, T 1.5-2.5 s :  18928 ; 1.73 ; 3.56 ; 6.57 ; 4.64 ; 1.58 ; 0.14 ; 0.78
+  moteur D0 4 m et plus, T 2.5-4.0 s :  20644 ; 3.20 ; 7.84 ; 9.22 ; 4.24 ; 3.39 ; 0.07 ; 0.86
+  réel   0-2     616 ; 2.26 ; 7.55 ; 6.99 ; 1.18 ; 0.38 ; 0.53 ; 0.32
+  réel   2-3     612 ; 2.04 ; 6.91 ; 6.97 ; 1.80 ; 0.29 ; 0.52 ; 0.34
+  réel   3-4     767 ; 1.95 ; 5.98 ; 6.45 ; 2.30 ; 0.39 ; 0.49 ; 0.37
+  réel   4-6    1682 ; 1.81 ; 5.06 ; 6.12 ; 2.80 ; 0.33 ; 0.45 ; 0.37
+  réel   6-9    2375 ; 1.85 ; 4.77 ; 6.68 ; 3.61 ; 0.36 ; 0.42 ; 0.41
+  réel   9+     3924 ; 2.17 ; 4.84 ; 6.89 ; 3.76 ; 1.12 ; 0.29 ; 0.55
+  réel   D0 4 m et plus, T 0.5-1.0 s :   1824 ; 0.74 ; 1.15 ; 2.87 ; 2.28 ; -0.13 ; 0.39 ; 0.27
+  réel   D0 4 m et plus, T 1.0-1.5 s :   2007 ; 1.18 ; 2.45 ; 4.60 ; 3.27 ; -0.11 ; 0.45 ; 0.38
+  réel   D0 4 m et plus, T 1.5-2.5 s :   2025 ; 1.89 ; 4.50 ; 6.77 ; 4.03 ; 0.29 ; 0.38 ; 0.49
+  réel   D0 4 m et plus, T 2.5-4.0 s :   1308 ; 3.09 ; 8.07 ; 9.75 ; 4.39 ; 1.82 ; 0.28 ; 0.65
+
+Relecture à la main : 5 possessions de chaque côté (graine fixe)
+  moteur D0 1.55 T 2.3 D1 1.46 ; porteur [42.93, 47.83] -> [36.96, 45.17] ; adversaire [41.39, 47.99] -> [35.64, 45.79] ; défenseur -1.11, porteur +1.20 ; relevés toutes les 0,5 s [1.54, 1.31, 1.38, 1.13, 1.15]
+  moteur D0 1.59 T 1.1 D1 1.30 ; porteur [44.37, 19.24] -> [42.96, 18.92] ; adversaire [43.89, 20.76] -> [41.76, 19.43] ; défenseur -0.13, porteur +0.42 ; relevés toutes les 0,5 s [1.59, 1.03, 1.25]
+  moteur D0 1.67 T 2.5 D1 1.97 ; porteur [72.7, 23.5] -> [77.43, 26.02] ; adversaire [74.29, 22.04] -> [75.84, 27.19] ; défenseur +0.20, porteur -0.02 ; relevés toutes les 0,5 s [1.67, 1.09, 0.91, 1.55, 1.39]
+  moteur D0 8.66 T 1.4 D1 4.65 ; porteur [38.92, 35.28] -> [35.82, 34.2] ; adversaire [37.15, 22.78] -> [36.27, 29.57] ; défenseur +6.59, porteur +1.39 ; relevés toutes les 0,5 s [8.65, 7.69, 6.46]
+  moteur D0 4.55 T 1.5 D1 0.65 ; porteur [53.01, 51.86] -> [54.93, 51.79] ; adversaire [57.74, 55.96] -> [55.42, 51.37] ; défenseur +4.09, porteur +1.52 ; relevés toutes les 0,5 s [4.55, 3.77, 1.71]
+  réel D0 6.19 T 5.2 D1 3.22 ; porteur [26.13, 28.11] -> [50.73, 24.86] ; adversaire [17.25, 28.0] -> [47.52, 24.67] ; défenseur +8.81, porteur -3.15 ; relevés toutes les 0,5 s [6.19, 7.85, 9.37, 10.02, 10.5, 10.41, 9.41, 8.02, 6.39, 4.65, 3.53]
+  réel D0 2.70 T 1.3 D1 0.95 ; porteur [12.54, 31.57] -> [15.72, 32.95] ; adversaire [10.3, 30.07] -> [16.25, 32.16] ; défenseur +2.06, porteur -0.32 ; relevés toutes les 0,5 s [2.7, 1.78, 0.96]
+  réel D0 8.28 T 3.4 D1 3.13 ; porteur [-4.02, 32.31] -> [-3.7, 27.79] ; adversaire [3.64, 29.16] -> [-0.59, 28.11] ; défenseur +3.60, porteur +1.56 ; relevés toutes les 0,5 s [8.28, 6.59, 5.21, 4.12, 3.39, 3.06, 3.02]
+  réel D0 3.83 T 0.9 D1 1.48 ; porteur [-11.61, -18.83] -> [-13.12, -20.57] ; adversaire [-11.36, -15.01] -> [-12.0, -19.61] ; défenseur +3.66, porteur -1.30 ; relevés toutes les 0,5 s [3.83, 2.28]
+  réel D0 3.27 T 1.0 D1 2.08 ; porteur [13.86, -29.72] -> [6.85, -29.55] ; adversaire [5.68, -25.24] -> [5.09, -28.45] ; défenseur +1.43, porteur +5.82 ; relevés toutes les 0,5 s [3.27, 3.57, 2.08]

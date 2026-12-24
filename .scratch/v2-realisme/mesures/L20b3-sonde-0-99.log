@@ -1,0 +1,92 @@
+autotest L20b3 : 21 contrôles verts
+autotest L20b2 :
+   case : d0 = 1,5 m (déjà à portée) hors strates -> OK (None)
+   case : d0 = 2,5 m dans ]1,5 ; 2,5] -> OK ((0, 0))
+   case : v0 = 5 m/s dans [5 ; 7[ -> OK ((1, 1))
+   case : v0 = 12 m/s dans [7 ; inf[ -> OK ((2, 2))
+   case : d0 = 5,2 m hors strates -> OK (None)
+   approche : presseur qui monte vers le porteur -> OK (True)
+   approche : presseur qui recule vers son but -> OK (False)
+   approche : presseur arrêté compté « ne monte pas » -> OK (False)
+   approche : pas d'approche (None) compté « ne monte pas » -> OK (False)
+   approche : coupure au premier pas à portée (moyenne de [+2, +1] puis plus rien) -> OK (1.5)
+   but de référence du test -> OK (0.0)
+   standardisé : (50 x -20 + 50 x 0) / 100 = -10 points -> OK (-0.1)
+   cases retenues : 2 (la case de 10 épisodes seuls est écartée) -> OK (2)
+   part des seuls stratifiés écartés : 10 / 110 -> OK (0.090909)
+   épisodes seuls retenus : 100 -> OK (100)
+   ouvertures dans la surface exclues : 40 seuls retenus sur 80, + 100 points -> OK ((1.0, 40))
+   règle : intervalle au-dessus de - 5 points = confirmé -> OK (confirmé)
+   règle : intervalle sous - 5 points = non confirmé -> OK (non confirmé)
+   règle : intervalle à cheval = ambiguë -> OK (ambiguë)
+   règle : moins de 1 000 seuls = ambiguë (puissance) -> OK (ambiguë (puissance))
+   M1, V : deux épisodes « seul qui monte » avant la même récupération comptent une fois -> OK (2)
+   M1, A : intervalle de V entièrement sous la bande -> A fausse -> OK (False)
+   M1, A : intervalle qui touche la bande -> A vraie -> OK (True)
+   M1, B : soutenus disjoints en dessous -> B vraie -> OK (True)
+   M1, B : intervalles chevauchants -> B fausse -> OK (False)
+   M1, règle : A et B -> pas de code -> OK (A et B)
+   M1, règle : A sans B -> le code commence -> OK (le code commence)
+   M1, récupération : fenêtre ]t0 ; t0 + 10 s], autre équipe que le porteur -> OK ([1, 2])
+   M1, ballon mort efface le dernier porteur -> OK ([['away', 3.0], ['home', 4.0]])
+autotest L20b1 :
+   (base : defense.carry_point absent, réplique vérifiée sur le candidat)
+   cible venue de l'axe qui rejoint la ligne porteur -> but : fermé -> OK (fermé)
+   cible sur la ligne décalée de 5 cm côté touche : fermé -> OK (fermé)
+   même cible, signe d'angle : ouvert (sensibilité) -> OK (ouvert)
+   cible côté touche restée côté touche, à plus de 1,5 m du segment : côté (chemin libre) -> OK (côté)
+   cible à 85° de la ligne, à plus de 1,5 m du segment : côté (chemin libre) -> OK (côté)
+   cible derrière le porteur : derrière (chemin libre) -> OK (derrière)
+   chemin libre = côté ou derrière -> OK ((True, True, False))
+   passe vers le but à 20° : vers l'avant -> OK (vers l'avant)
+   passe à 70° : de côté -> OK (de côté)
+   passe à 150° : en retrait -> OK (en retrait)
+   strate : porteur à 25 m -> bande 0, à 40 m -> 1, à 60 m -> 2 -> OK ((0, 1, 2))
+   receveur = premier de _lane -> OK (C)
+   standardisation : écart standardisé nul, brut non nul -> OK ((True, True))
+atteignabilité (defense.press_point réel, porteur (40, 60), but (0, 34)) :
+   Aggression  1 (distance d'arrêt 1.60 m) : fermé atteint (approche 90°, conduite (but)) ; côté atteint (approche 70°, conduite (but)) ; derrière atteint (approche 0°, conduite (but))
+   Aggression 50 (distance d'arrêt 1.38 m) : fermé atteint (approche 0°, conduite (but)) ; côté inatteignable ; derrière atteint (approche 0°, passe 0°)
+   Aggression 99 (distance d'arrêt 0.80 m) : fermé atteint (approche 0°, conduite (but)) ; côté inatteignable ; derrière atteint (approche 0°, passe 0°)
+autotest :
+   ancienne H1, intérieur : presseur plus près de l'axe -> OK (True)
+   ancienne H1, extérieur : presseur côté touche -> OK (False)
+   H1, cible tournée vers l'axe depuis l'approche directe : +1 -> OK (1)
+   H1, cible tournée vers la touche : -1 -> OK (-1)
+   H1, sans rotation : 0 -> OK (0)
+   H2, lancé, seul : porteur à 5 m/s vers le but, presseur devant à 3 m -> OK ((True, True))
+   H2, lancé, soutenu : un partenaire à 6 m -> OK ((True, False))
+   H2, non lancé : porteur arrêté -> OK (False)
+   presseur dépassé : porteur plus près du but -> OK (False)
+   H3, même rapprochement (3 m en 1 s) : le défenseur lent sort plus fort que le rapide -> OK (True)
+empreintes identiques à L188-l99-sonde-100.json : 100 / 100
+
+H-D45 : 28758 départs avec écart > 2 m (287.6 par match)
+   C1       12.0 % [11.5 % ; 12.4 %]
+   C2       9.8 % [9.4 % ; 10.2 %]
+   C3       31.8 % [31.3 % ; 32.4 %]
+   C4       3.0 % [2.7 % ; 3.2 %]
+   C5a      43.4 % [42.8 % ; 44.1 %]
+   C5b      0.0 % [0.0 % ; 0.0 %]
+   indéfini 0.0 % [0.0 % ; 0.0 %]
+   C2+C4    12.7 % [12.3 % ; 13.2 %]
+   verdict : négative (None)
+
+H-D46 : 4450 épisodes ]5 ; 10] m (1203 seuls, 3247 soutenus) ; strates d0 ('terciles', 6.228, 8.254), v0 ('terciles', 3.04, 3.278) ; écartés 0.0 % ; seuls retenus 1203
+   dépassé brut : seul 37.9 %, soutenu 31.7 %
+   contraste standardisé seul − soutenu : +7.9 [+4.5 ; +11.5] points ; verdict : positive
+   information seul : rapprochement 1re seconde (médiane) 4.52 m/s ; distance minimale 0.88 m ; à portée de tacle 66.0 % ; durée 1.6 s ; tir dans les 10 s 5.0 %
+   information soutenu : rapprochement 1re seconde (médiane) 3.18 m/s ; distance minimale 2.02 m ; à portée de tacle 43.6 % ; durée 1.1 s ; tir dans les 10 s 8.5 %
+
+H-D47 : 43775 pas S (18710 « fermé » en position réelle, 25065 « libre ») ; écartés 0.0 % ; plus petite case retenue 95 pas
+   progression (S2) fermé − libre, standardisée : -0.8 [-1.2 ; -0.4] points ; verdict : ambiguë
+   pertes fermé − libre, standardisées : -0.5 [-1.6 ; +0.6] points
+
+H3 : 45422 réceptions entre 2 et 8 m (2677 dos au jeu) ; écart à la distance d'arrêt ('terciles', 2.686, 4.371), vitesse ('terciles', 2.165, 3.897) ; réceptions dos au jeu par strate [1541, 692, 444, 1149, 789, 739, 761, 328, 1588] ; écartées 0.0 %
+   rapprochement / vmax dos − face : brut -0.113 [-0.123 ; -0.104], standardisé -0.029 [-0.034 ; -0.023] ; verdict : défaut
+   information rôle presseur : 30641 réceptions, dont 1588 dos au jeu
+   information rôle marquage : 6069 réceptions, dont 328 dos au jeu
+   information rôle autre : 8712 réceptions, dont 761 dos au jeu
+
+H4 (information, population du L20b) : 529 cas ; ancien marqueur presseur au dernier pas 41.0 % [36.9 % ; 45.4 %]
+durée : 16.2 min

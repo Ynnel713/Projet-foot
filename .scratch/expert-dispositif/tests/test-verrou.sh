@@ -7,7 +7,7 @@ SRC="$(cd "$(dirname "$0")/../../.." && pwd)"
 R="$1/depot"
 rm -rf "$R"; mkdir -p "$R/.claude/qc" "$R/.claude/skills/valider-ticket-simulafoot" "$R/.claude/skills/valider-etape" "$R/.claude/agents" "$R/v2engine" "$R/docs" "$R/.scratch/t/issues"
 cp "$SRC"/.claude/qc/*.ps1 "$R/.claude/qc/"
-cp "$SRC/.claude/skills/valider-ticket-simulafoot/cloture.py" "$R/.claude/skills/valider-ticket-simulafoot/"
+cp "$SRC/.claude/skills/valider-ticket-simulafoot/"{cloture,forme}.py "$R/.claude/skills/valider-ticket-simulafoot/"
 cp "$SRC/.claude/agents/expert.md" "$R/.claude/agents/"
 cp "$SRC/.claude/agents/controle-qualite.md" "$R/.claude/agents/"
 cp "$SRC/.claude/skills/valider-etape/SKILL.md" "$R/.claude/skills/valider-etape/"
@@ -15,7 +15,8 @@ cd "$R" || exit 1
 G() { git -c user.name=t -c user.email=t@t -c core.autocrlf=false "$@"; }
 G init -q; echo "v = 1" > v2engine/x.py; echo "w = 1" > v2engine/y.py; echo doc > docs/a.md
 TK=".scratch/t/issues/01-essai.md"  # fichier du ticket t/01, statut vérifié au commit (ticket expert-dispositif/07)
-printf '# 01\n\n**Status:** implémenté (18/11/2026) — en attente de /valider-ticket-simulafoot\n' > "$TK"
+CONTRAT="**Classification :** local. **Critère d'arrêt :** essai.\n\n## Estimation\n\n1 h\n"  # lignes exigées par forme.py
+printf "# 01\n\n**Status:** implémenté (18/11/2026) — en attente de /valider-ticket-simulafoot\n\n$CONTRAT" > "$TK"
 G add -A; G commit -qm base; BASE=$(git rev-parse HEAD)
 powershell -NoProfile -ExecutionPolicy Bypass -File .claude/qc/integrite.ps1 -Action MettreAJour > /dev/null
 CL=".claude/skills/valider-ticket-simulafoot/cloture.py"
@@ -41,7 +42,7 @@ reset() {  # état de départ : x.py modifié et indexé, journal avec une entr�
   echo "v = 2" > v2engine/x.py; G add v2engine/x.py
 }
 livre() {  # statut « livré » écrit et indexé (suite de ligne facultative en $1)
-  printf '# 01\n\n**Status:** livré (18/11/2026), validé expert + QC%s\n' "${1:-}" > "$TK"; G add "$TK"
+  printf "# 01\n\n**Status:** livré (18/11/2026), validé expert + QC%s\n\n$CONTRAT" "${1:-}" > "$TK"; G add "$TK"
 }
 nominal() { reset; qc t/01 VALIDÉ ok; rapport APPROVED; decision; livre; }
 check() {  # check <nom> <code attendu> <code obtenu>
@@ -134,6 +135,27 @@ nominal; livre " (réserve A1 acceptée par le propriétaire)";            check
 reset; qc fusion/x VALIDÉ ok; rapport APPROVED fusion/x
 python -I "$CL" decision --ticket fusion/x --rapport "$RAP" --base "$BASE" v2engine/x.py > /dev/null
                                                                         check "I44 clôture hors chantier (aucun .scratch/fusion/issues)" 0 "$(lock)"
+
+# Contrôle de forme (DEC-260) : un défaut bloque la clôture même avec deux verdicts favorables.
+reset; echo "SEUIL_M = 3.0" >> v2engine/x.py; G add v2engine/x.py; qc t/01 VALIDÉ ok;
+rapport APPROVED; decision; livre;                                      check "I45 constante nouvelle hors registre (forme)" 2 "$(lock)"
+nominal; echo "# x" >> .claude/skills/valider-ticket-simulafoot/forme.py; check "I46 forme.py modifié (intégrité)" 2 "$(lock)"
+
+# Revue unique (DEC-260) : le QC n'est plus exigé sans fichier du moteur ni du dispositif de validation.
+# Scénarios joués seulement si le correctif verrou-revue-unique.patch est appliqué à cloture.py.
+if grep -q "def revue_unique" "$CL"; then
+unique() {  # unique <verdict expert> : ticket qui ne touche que scripts/s.py
+  G reset -q --hard "$BASE"; G clean -qfd -e .claude; rm -f "$J"; qc "autre/09" "VALIDÉ" "historique"
+  mkdir -p scripts; echo "s = 1" > scripts/s.py; G add scripts/s.py; [ -n "${2:-}" ] && qc t/01 "$2" essai
+  FICHIERS="scripts/s.py" rapport "$1"; python -I "$CL" decision --ticket t/01 --rapport "$RAP" --base "$BASE" scripts/s.py > /dev/null; livre
+}
+unique APPROVED;                                                        check "I47 sans moteur, expert seul" 0 "$(lock)"
+unique REJECTED;                                                        check "I48 sans moteur, expert REJECTED" 2 "$(lock)"
+unique APPROVED REFUSÉ;                                                 check "I49 sans moteur, QC rendu et REFUSÉ" 2 "$(lock)"
+unique APPROVED; echo "v = 9" > v2engine/x.py; G add v2engine/x.py;     check "I50 revue unique, fichier du moteur ajouté à l'index" 2 "$(lock)"
+else
+  echo "NON EXÉCUTÉS I47-I50 : revue unique non activée (verrou-revue-unique.patch)."
+fi
 
 echo "---- $PASS réussis, $FAIL échoués"
 [ "$FAIL" = 0 ]

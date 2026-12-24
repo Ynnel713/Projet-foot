@@ -15,7 +15,7 @@
 
 **Bloque :** `L58`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (23/12/2026) en `L57a` (ballon laissé descendre), `L57b` (dégagement) et `L57c` (seconds ballons), DEC-249, propriétaire : « Découper en trois (Recommandé) »
 
 ## Estimation
 
@@ -37,3 +37,7 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+- 22/12/2026 : porteur de la dette D-61 (`docs/DETTES.md`), décision du propriétaire (« Oui, L57 porte D-61 ») après le `L93a` : un défenseur pressé dans ses 35 m dégage dans 1,4 % des situations ; le dégagement au pied est repris par son équipe dans 17 % des cas contre 40 % supposé (`CLEARANCE_KEEP_SHARE`) ; il vise toujours 30 m droit devant (`decision.clearance_point`, partagé tête et pied), jamais la touche. À relire au lancement du `L57`, avec une mesure de base d'abord.
+- 23/12/2026 : porteur de la dette D-78 (`docs/DETTES.md`, ballon laissé descendre et perdu environ une fois sur deux), décision du propriétaire à la fin du `L55c` (« Dette au L57 (Recommandé) »).
+- 23/12/2026 : condition de la réserve A1 du `L55c` (acceptée par le propriétaire : « Accepter A1 (Recommandé) ») : lire à part, à situation comparable, les ballons laissés descendre nés d'une attente du front (67 sur 92 jamais retouchés, contre 329 sur 611 pour les autres), puissance déclarée avant la série.
+- 23/12/2026 : `L57a`, `L57b` et `L57c` terminés ; D-61, D-78, D-80 et D-81 relues à la porte 2 (`L54`).

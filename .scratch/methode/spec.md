@@ -16,6 +16,9 @@ Instruments qui transforment l'œil du connaisseur en mesure : aucun code moteur
 | SCE-01 | 5 h | `docs/SCE_01_SCENARIOS.md` | aucun | DEC-092 |
 | VIS-01 | 5 h | `docs/GRILLE_VISIONNAGE.md` | aucun | DEC-093 |
 | POOL-01 | 3 h | `docs/POOL_01_PROTOCOLE.md` | L142 | DEC-096 |
-| VIS-02 à VIS-07 | 0 h | créneaux de visionnage ; VIS-07 porte dure, deux matchs, grille signée (DEC-110) | L142, L54, L106, L144, L124, candidat de L82 | DEC-093, DEC-110 |
+| ECRAN-01 | 3 h | `.scratch/methode/issues/ECRAN-01-tableau-de-bord-effet-ecran.md` | aucun ; avant le prochain lot systémique (`L195`) | DEC-258 |
+| ATT-02 | 7 h | `.scratch/methode/issues/ATT-02-fidelite-aux-attributs.md` | porte 2 verte ; terminé avant la phase 3 | DEC-257 |
+| CAL-BLANC | 3 h | `.scratch/methode/issues/CAL-BLANC-calibration-a-blanc.md` | aucun ; copie jetable | DEC-261 |
+| VIS-07 | 2 h 30 | porte dure de la calibration (VIS-02 à VIS-06 retirés) | candidat de L82, ECRAN-01 | DEC-259 (remplace DEC-110) |
 | RESERVE-VIS | 25 h (non allouées) | réserve « correctifs post-VIS-xx » | GO du propriétaire | DEC-111 |
 | Batterie de non-dégradation et gardes des dettes | dans `L173` (étapes A et B) | `docs/agents/portes.md`, section « Batterie de non-dégradation et gardes des dettes » | `L142` | DEC-155 |

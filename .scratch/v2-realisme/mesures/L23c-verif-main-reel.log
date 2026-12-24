@@ -1,0 +1,19 @@
+épisodes 82
+== période 1 t 136.6 durée 0.4 s
+   (1, 136.6, 'away', None, [(1.05, '14736', 'home', True), (1.18, '795505', 'away', True), (1.88, '965685', 'home', True)])
+   (1, 136.7, 'away', None, [(1.12, '795505', 'away', True), (1.2, '14736', 'home', True), (1.67, '965685', 'home', True)])
+   (1, 136.8, 'away', None, [(1.09, '795505', 'away', True), (1.46, '14736', 'home', True), (1.46, '965685', 'home', True)])
+   (1, 136.9, 'away', None, [(1.09, '795505', 'away', True), (1.25, '965685', 'home', True), (1.77, '14736', 'home', True)])
+== période 1 t 1113.8 durée 0.6 s
+   (1, 1113.8, 'home', None, [(1.07, '50983', 'away', True), (1.12, '965685', 'home', True), (1.75, '50978', 'away', True)])
+   (1, 1113.9, 'home', None, [(1.26, '50978', 'away', True), (1.3, '965685', 'home', True), (1.32, '50983', 'away', True)])
+   (1, 1114.0, 'home', None, [(0.87, '50978', 'away', True), (1.36, '965685', 'home', True), (1.47, '50983', 'away', True)])
+   (1, 1114.1, 'home', None, [(0.6, '50978', 'away', True), (1.45, '965685', 'home', True), (1.62, '50983', 'away', True)])
+   (1, 1114.2, 'home', None, [(0.57, '50978', 'away', True), (1.48, '965685', 'home', True), (1.69, '50983', 'away', True)])
+   (1, 1114.3, 'away', None, [(0.52, '50978', 'away', True), (1.45, '965685', 'home', True), (1.69, '50983', 'away', True)])
+== période 1 t 2493.9 durée 0.1 s
+   (1, 2493.9, 'away', None, [(1.54, '50951', 'home', True), (1.54, '735574', 'away', True), (1.92, '50978', 'away', True)])
+== période 2 t 200.7 durée 0.1 s
+   (2, 200.7, 'away', None, [(1.16, '965685', 'home', True), (1.58, '795505', 'away', True), (1.84, '133498', 'home', True)])
+== période 2 t 1388.7 durée 0.1 s
+   (2, 1388.7, 'home', None, [(1.49, '23418', 'home', True), (1.56, '735573', 'away', True), (1.83, '133498', 'home', True)])

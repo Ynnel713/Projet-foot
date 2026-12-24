@@ -15,7 +15,7 @@
 
 **Bloque :** `L21`, `L24`, `L26`, `L54`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé (19/12/2026) en `L20a` (marquage du receveur dos au but, ancien `10l`) puis `L20b` (cadrage en un contre un, ancien `10o`), décision du propriétaire du 19/12/2026 : « GO découpage L20a puis L20b, lancer L20a »
 
 ## Estimation
 

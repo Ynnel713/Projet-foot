@@ -1,0 +1,19 @@
+Ablations du L195 (24/12/2026, PC, copie de travail ; tests des L195 et L164b, test des huit directions compris)
+
+== code du ticket
+61 passed in 2.55s
+
+== sans la portée de contact
+<         if _in_reach_by(player, point, instant):
+>         if reaches_by(player, point, instant):
+19 failed, 42 passed in 0.98s
+
+== sans le passage au plus près
+<     nearest_s = freinage.travel_time_s(along, speed) if along > 0.0 else None  # `None` : déjà passé, ou arrêté avant
+>     nearest_s = freinage.travel_time_s(along, speed) if False else None
+16 failed, 45 passed in 1.28s
+
+== projection fausse (ballon supposé aller vers +x)
+<     along = to_player.x * direction.x + to_player.y * direction.y
+>     along = to_player.x
+7 failed, 54 passed in 1.55s

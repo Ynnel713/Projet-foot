@@ -1,0 +1,173 @@
+Moteur 2b83ca6b, 6 extraits de 20 min (affiches 7 a 12, graines 20260930 a 20260935), autre poste que le PC.
+base instants ballon<25 m 521 | ligne prevue devant le ballon 61 % par extrait [45, 58, 68, 71, 64, 70] | defenseurs derriere 2.8 | tirs <30 m 48 dont <=1 defenseur 56 % | buts 1 | attaquants 25-40 m marques 18 % libres 5 m+ 55 %
+ligne instants ballon<25 m 612 | ligne prevue devant le ballon 8 % par extrait [10, 4, 16, 18, 4, 3] | defenseurs derriere 3.9 | tirs <30 m 37 dont <=1 defenseur 41 % | buts 0 | attaquants 25-40 m marques 18 % libres 5 m+ 55 %
+Counter({'replacement': 36332, 'marquage': 13180, 'presseur': 7688, 'repli': 5766, 'couverture': 3924, 'tenir sa place': 2262, 'compensation': 1211, 'appel': 598, 'zone de surface': 466, 'receveur visé': 293, 'garde derrière le ballon': 146, 'lecture de passe': 108, 'attaque de la surface': 88, 'porteur': 29, 'ballon libre': 24, 'hors-jeu': 21, 'ballon aérien': 4})
+GK 49 duree moy 3.3 s | >6 s 0 % | avance mediane 5.5 m
+DC 138 duree moy 1.8 s | >6 s 0 % | avance mediane 2.8 m
+Lat 55 duree moy 2.1 s | >6 s 0 % | avance mediane 3.2 m
+decisions non rattachees 4
+base marqueurs, attaquant a 25 m ou moins : n 1683 | a 5 m ou plus 30 % par extrait [30, 28, 41, 30, 30, 25] | mediane 3.3 m
+ligne marqueurs, attaquant a 25 m ou moins : n 2653 | a 5 m ou plus 22 % par extrait [25, 24, 21, 22, 22, 13] | mediane 2.9 m
+== base deux equipes : 7214 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   521            1456            3326            1911
+presseur (m)                                                               1.2             1.3             1.5             2.0
+% porteur a 5 m+ libre                                                     4.8             3.6            12.5            21.0
+attaquants a 40 m du but                                                   3.1             3.1             2.2             0.6
+% attaquants libres 5 m+                                                  44.9            45.9            58.0            70.4
+% instants 1+ attaquant libre 8 m+                                        53.0            52.2            46.0            20.0
+% attaquants sans defenseur cote but a 5 m                                55.1            58.9            73.6            87.5
+% instants attaquant derriere toute la defense                            15.4            37.2            52.0            30.2
+plus grand ecart lateral entre 2 defenseurs (m)                           14.9            15.1            15.2            15.6
+ligne cassee : profondeur (m)                                              8.6             8.3             8.2             7.2
+% ligne cassee 10 m+                                                      38.6            35.8            39.7            39.5
+  meme ligne, places prevues : profondeur                                  1.9             1.9             1.7             1.7
+  meme ligne, places prevues : ecart lateral                              14.8            15.1            14.9            14.9
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                26.9            11.3             1.0             0.4
+ballon : defenseurs derriere                                               2.8             4.3             6.4             8.1
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 29, 'presseur': 23, 'marquage': 19, 'couverture': 19, 'repli': 5, 'zone de surface': 4}
+('1 ballon <25 m', 'lat') {'replacement': 47, 'marquage': 21, 'presseur': 11, 'couverture': 10, 'repli': 6, 'zone de surface': 2}
+('2 25-40 m', 'DC') {'replacement': 42, 'marquage': 20, 'presseur': 14, 'couverture': 13, 'zone de surface': 5, 'compensation': 4}
+('2 25-40 m', 'lat') {'replacement': 49, 'marquage': 15, 'couverture': 12, 'presseur': 10, 'repli': 9, 'zone de surface': 2}
+('3 40-60 m', 'DC') {'replacement': 70, 'marquage': 12, 'compensation': 7, 'couverture': 4, 'tenir sa place': 4, 'presseur': 3}
+('3 40-60 m', 'lat') {'replacement': 65, 'marquage': 14, 'couverture': 7, 'repli': 4, 'tenir sa place': 4, 'presseur': 4}
+('4 >60 m', 'DC') {'replacement': 83, 'tenir sa place': 7, 'compensation': 7, 'garde derrière le ballon': 2, 'marquage': 1, 'presseur': 0}
+('4 >60 m', 'lat') {'replacement': 80, 'tenir sa place': 10, 'marquage': 7, 'presseur': 2, 'compensation': 1, 'repli': 1}
+   ('1 ballon <25 m', 'couverture') 11.5 m ; 10 m+ : 57 % n 331
+   ('1 ballon <25 m', 'marquage') 6.6 m ; 10 m+ : 25 % n 442
+   ('1 ballon <25 m', 'presseur') 7.6 m ; 10 m+ : 36 % n 400
+   ('1 ballon <25 m', 'replacement') 3.4 m ; 10 m+ : 10 % n 829
+   ('1 ballon <25 m', 'repli') 3.5 m ; 10 m+ : 33 % n 119
+   ('2 25-40 m', 'compensation') 7.7 m ; 10 m+ : 21 % n 189
+   ('2 25-40 m', 'couverture') 8.2 m ; 10 m+ : 39 % n 793
+   ('2 25-40 m', 'marquage') 6.4 m ; 10 m+ : 25 % n 1103
+   ('2 25-40 m', 'presseur') 7.3 m ; 10 m+ : 25 % n 745
+   ('2 25-40 m', 'replacement') 2.9 m ; 10 m+ : 8 % n 2811
+   ('2 25-40 m', 'repli') 5.7 m ; 10 m+ : 33 % n 321
+   ('2 25-40 m', 'zone de surface') 5.4 m ; 10 m+ : 18 % n 220
+   ('3 40-60 m', 'compensation') 6.7 m ; 10 m+ : 20 % n 598
+   ('3 40-60 m', 'couverture') 9.8 m ; 10 m+ : 48 % n 769
+   ('3 40-60 m', 'marquage') 6.8 m ; 10 m+ : 31 % n 1780
+   ('3 40-60 m', 'presseur') 11.4 m ; 10 m+ : 60 % n 491
+   ('3 40-60 m', 'replacement') 3.2 m ; 10 m+ : 8 % n 9535
+   ('3 40-60 m', 'repli') 12.9 m ; 10 m+ : 67 % n 322
+   ('3 40-60 m', 'tenir sa place') 7.7 m ; 10 m+ : 34 % n 537
+   ('4 >60 m', 'compensation') 5.4 m ; 10 m+ : 15 % n 336
+   ('4 >60 m', 'marquage') 12.2 m ; 10 m+ : 59 % n 280
+   ('4 >60 m', 'presseur') 18.3 m ; 10 m+ : 91 % n 81
+   ('4 >60 m', 'replacement') 3.5 m ; 10 m+ : 14 % n 6528
+   ('4 >60 m', 'tenir sa place') 7.5 m ; 10 m+ : 35 % n 664
+sans role, 1 ballon <25 m n 2152 | attaquant libre a 12 m : 27 % | dont immobile (<1,5 m/s) : 23 %
+sans role, 2 25-40 m n 4657 | attaquant libre a 12 m : 34 % | dont immobile (<1,5 m/s) : 25 %
+sans role, 3 40-60 m n 10848 | attaquant libre a 12 m : 38 % | dont immobile (<1,5 m/s) : 24 %
+sans role, 4 >60 m n 3379 | attaquant libre a 12 m : 25 % | dont immobile (<1,5 m/s) : 19 %
+-- tirs 48 xG 9.9 | defenseur le plus proche, mediane 1.4 m | tireur a 4 m+ libre 12 % | 0 defenseur devant le but 33 % | <=1 56 %
+== ligne deux equipes : 7374 instants
+                                                                1 ballon <25 m       2 25-40 m       3 40-60 m         4 >60 m
+instants                                                                   612            1518            3031            2213
+presseur (m)                                                               1.3             1.4             1.6             1.9
+% porteur a 5 m+ libre                                                     4.2             7.6            14.2            20.5
+attaquants a 40 m du but                                                   3.0             3.3             2.2             0.6
+% attaquants libres 5 m+                                                  39.5            43.8            52.8            62.1
+% instants 1+ attaquant libre 8 m+                                        49.3            56.6            40.2            16.8
+% attaquants sans defenseur cote but a 5 m                                48.3            55.6            65.1            73.0
+% instants attaquant derriere toute la defense                             8.3            28.1            30.1            17.4
+plus grand ecart lateral entre 2 defenseurs (m)                           14.4            14.7            15.3            16.0
+ligne cassee : profondeur (m)                                              8.0             8.1             8.1             7.0
+% ligne cassee 10 m+                                                      33.7            36.4            38.7            37.4
+  meme ligne, places prevues : profondeur                                  2.2             1.8             1.6             1.8
+  meme ligne, places prevues : ecart lateral                              14.9            14.9            14.8            14.9
+% axe vide (aucun DC a 12 m de l'axe, entre ballon et but)                17.8             5.5             1.5             0.1
+ballon : defenseurs derriere                                               3.9             5.4             6.9             8.2
+-- roles des centraux et lateraux, % du temps, et distance mediane a la place prevue
+('1 ballon <25 m', 'DC') {'replacement': 34, 'marquage': 21, 'couverture': 18, 'presseur': 13, 'zone de surface': 7, 'compensation': 4}
+('1 ballon <25 m', 'lat') {'replacement': 44, 'marquage': 17, 'couverture': 12, 'presseur': 11, 'repli': 6, 'compensation': 5}
+('2 25-40 m', 'DC') {'replacement': 45, 'marquage': 24, 'presseur': 9, 'couverture': 9, 'zone de surface': 6, 'compensation': 4}
+('2 25-40 m', 'lat') {'replacement': 49, 'marquage': 18, 'couverture': 14, 'presseur': 6, 'repli': 5, 'compensation': 4}
+('3 40-60 m', 'DC') {'replacement': 71, 'marquage': 12, 'compensation': 8, 'couverture': 3, 'tenir sa place': 3, 'presseur': 3}
+('3 40-60 m', 'lat') {'replacement': 66, 'marquage': 15, 'couverture': 6, 'repli': 4, 'presseur': 3, 'tenir sa place': 3}
+('4 >60 m', 'DC') {'replacement': 83, 'tenir sa place': 6, 'compensation': 6, 'garde derrière le ballon': 2, 'marquage': 1, 'presseur': 1}
+('4 >60 m', 'lat') {'replacement': 79, 'tenir sa place': 9, 'marquage': 7, 'presseur': 2, 'compensation': 1, 'repli': 1}
+   ('1 ballon <25 m', 'compensation') 7.7 m ; 10 m+ : 35 % n 121
+   ('1 ballon <25 m', 'couverture') 9.2 m ; 10 m+ : 43 % n 414
+   ('1 ballon <25 m', 'marquage') 7.1 m ; 10 m+ : 27 % n 503
+   ('1 ballon <25 m', 'presseur') 9.0 m ; 10 m+ : 39 % n 314
+   ('1 ballon <25 m', 'replacement') 4.4 m ; 10 m+ : 17 % n 1016
+   ('1 ballon <25 m', 'repli') 9.3 m ; 10 m+ : 42 % n 100
+   ('1 ballon <25 m', 'zone de surface') 5.1 m ; 10 m+ : 16 % n 143
+   ('2 25-40 m', 'compensation') 7.9 m ; 10 m+ : 25 % n 260
+   ('2 25-40 m', 'couverture') 9.8 m ; 10 m+ : 48 % n 731
+   ('2 25-40 m', 'marquage') 6.1 m ; 10 m+ : 24 % n 1384
+   ('2 25-40 m', 'presseur') 10.1 m ; 10 m+ : 50 % n 509
+   ('2 25-40 m', 'replacement') 3.7 m ; 10 m+ : 12 % n 3051
+   ('2 25-40 m', 'repli') 11.1 m ; 10 m+ : 56 % n 197
+   ('2 25-40 m', 'zone de surface') 5.6 m ; 10 m+ : 19 % n 268
+   ('3 40-60 m', 'compensation') 6.6 m ; 10 m+ : 18 % n 696
+   ('3 40-60 m', 'couverture') 9.5 m ; 10 m+ : 47 % n 545
+   ('3 40-60 m', 'marquage') 6.8 m ; 10 m+ : 35 % n 1724
+   ('3 40-60 m', 'presseur') 11.7 m ; 10 m+ : 63 % n 381
+   ('3 40-60 m', 'replacement') 2.8 m ; 10 m+ : 9 % n 8868
+   ('3 40-60 m', 'repli') 14.7 m ; 10 m+ : 79 % n 229
+   ('3 40-60 m', 'tenir sa place') 8.1 m ; 10 m+ : 38 % n 370
+   ('4 >60 m', 'compensation') 6.5 m ; 10 m+ : 19 % n 365
+   ('4 >60 m', 'garde derrière le ballon') 4.4 m ; 10 m+ : 11 % n 123
+   ('4 >60 m', 'marquage') 15.1 m ; 10 m+ : 62 % n 367
+   ('4 >60 m', 'presseur') 20.0 m ; 10 m+ : 98 % n 93
+   ('4 >60 m', 'replacement') 3.5 m ; 10 m+ : 14 % n 7560
+   ('4 >60 m', 'tenir sa place') 7.7 m ; 10 m+ : 36 % n 714
+sans role, 1 ballon <25 m n 2616 | attaquant libre a 12 m : 24 % | dont immobile (<1,5 m/s) : 14 %
+sans role, 2 25-40 m n 5364 | attaquant libre a 12 m : 31 % | dont immobile (<1,5 m/s) : 16 %
+sans role, 3 40-60 m n 10898 | attaquant libre a 12 m : 35 % | dont immobile (<1,5 m/s) : 23 %
+sans role, 4 >60 m n 4494 | attaquant libre a 12 m : 22 % | dont immobile (<1,5 m/s) : 18 %
+-- tirs 37 xG 6.3 | defenseur le plus proche, mediane 1.2 m | tireur a 4 m+ libre 5 % | 0 defenseur devant le but 14 % | <=1 41 %
+decisions 3134, passes 1980, passes reculant de 10 m et plus 27.6%
+haut (70 m+): decisions 679, possessions 355, passes 319, retrait>=10 m 144 (45% des passes, 41% des possessions), dont >=15 m de long 127
+   le retrait etait la meilleure option reelle 10% ; quasi equivalente (<10 % perdu) 10% ; valeur perdue mediane 43% ; >50 % perdu 40% ; meilleure option etait {'dribble': 104, 'pass': 37, 'shot': 3}
+   vers MDC/DC/GK 40% ; options 12.9 ; Decisions med 65 (toutes 65) ; gene moy 0.69 (toutes 0.67) ; erreur moy 0.44
+haut et bonne situation (valeur >= 0.026): decisions 340, possessions 201, passes 155, retrait>=10 m 61 (39% des passes, 30% des possessions), dont >=15 m de long 56
+   le retrait etait la meilleure option reelle 11% ; quasi equivalente (<10 % perdu) 13% ; valeur perdue mediane 44% ; >50 % perdu 44% ; meilleure option etait {'pass': 24, 'dribble': 34, 'shot': 3}
+   vers MDC/DC/GK 30% ; options 13.4 ; Decisions med 65 (toutes 65) ; gene moy 0.66 (toutes 0.64) ; erreur moy 0.43
+surface/abords (85 m+): decisions 152, possessions 80, passes 45, retrait>=10 m 22 (49% des passes, 28% des possessions), dont >=15 m de long 19
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 9% ; valeur perdue mediane 70% ; >50 % perdu 68% ; meilleure option etait {'dribble': 17, 'pass': 4, 'shot': 1}
+   vers MDC/DC/GK 14% ; options 12.4 ; Decisions med 59 (toutes 65) ; gene moy 0.70 (toutes 0.70) ; erreur moy 0.47
+  bonne situation, Decisions 0-60: decisions 77, possessions 46, passes 36, retrait>=10 m 15 (42% des passes, 33% des possessions), dont >=15 m de long 11
+   le retrait etait la meilleure option reelle 13% ; quasi equivalente (<10 % perdu) 20% ; valeur perdue mediane 86% ; >50 % perdu 53% ; meilleure option etait {'pass': 5, 'dribble': 9, 'shot': 1}
+   vers MDC/DC/GK 20% ; options 11.3 ; Decisions med 55 (toutes 55) ; gene moy 0.67 (toutes 0.64) ; erreur moy 0.52
+  bonne situation, Decisions 60-75: decisions 234, possessions 140, passes 112, retrait>=10 m 44 (39% des passes, 31% des possessions), dont >=15 m de long 43
+   le retrait etait la meilleure option reelle 11% ; quasi equivalente (<10 % perdu) 11% ; valeur perdue mediane 42% ; >50 % perdu 39% ; meilleure option etait {'dribble': 23, 'pass': 19, 'shot': 2}
+   vers MDC/DC/GK 34% ; options 14.0 ; Decisions med 66 (toutes 66) ; gene moy 0.67 (toutes 0.65) ; erreur moy 0.41
+  bonne situation, Decisions 75-100: decisions 29, possessions 15, passes 7, retrait>=10 m 2 (29% des passes, 13% des possessions), dont >=15 m de long 2
+   le retrait etait la meilleure option reelle 0% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 52% ; >50 % perdu 100% ; meilleure option etait {'dribble': 2}
+   vers MDC/DC/GK 0% ; options 15.0 ; Decisions med 80 (toutes 81) ; gene moy 0.53 (toutes 0.59) ; erreur moy 0.28
+  bonne situation, gene 0-0.4: decisions 58, possessions 52, passes 22, retrait>=10 m 7 (32% des passes, 13% des possessions), dont >=15 m de long 6
+   le retrait etait la meilleure option reelle 14% ; quasi equivalente (<10 % perdu) 0% ; valeur perdue mediane 31% ; >50 % perdu 29% ; meilleure option etait {'dribble': 3, 'shot': 1, 'pass': 3}
+   vers MDC/DC/GK 29% ; options 12.0 ; Decisions med 66 (toutes 66) ; gene moy 0.11 (toutes 0.18) ; erreur moy 0.34
+  bonne situation, gene 0.4-0.7: decisions 86, possessions 65, passes 34, retrait>=10 m 17 (50% des passes, 26% des possessions), dont >=15 m de long 16
+   le retrait etait la meilleure option reelle 6% ; quasi equivalente (<10 % perdu) 12% ; valeur perdue mediane 52% ; >50 % perdu 53% ; meilleure option etait {'dribble': 9, 'pass': 7, 'shot': 1}
+   vers MDC/DC/GK 24% ; options 13.5 ; Decisions med 67 (toutes 66) ; gene moy 0.59 (toutes 0.59) ; erreur moy 0.39
+  bonne situation, gene 0.7-1.01: decisions 196, possessions 141, passes 99, retrait>=10 m 37 (37% des passes, 26% des possessions), dont >=15 m de long 34
+   le retrait etait la meilleure option reelle 14% ; quasi equivalente (<10 % perdu) 16% ; valeur perdue mediane 42% ; >50 % perdu 43% ; meilleure option etait {'pass': 14, 'dribble': 22, 'shot': 1}
+   vers MDC/DC/GK 32% ; options 13.5 ; Decisions med 63 (toutes 65) ; gene moy 0.80 (toutes 0.80) ; erreur moy 0.47
+bonne situation
+   actuel retraits mauvais 15.8% des possessions, 26% des passes ; bon choix 62%
+   sans retraits mauvais 0.0% des possessions, 0% des passes ; bon choix 100%
+   garde retraits mauvais 12.6% des possessions, 23% des passes ; bon choix 66%
+   propre retraits mauvais 6.7% des possessions, 12% des passes ; bon choix 75%
+   reduite retraits mauvais 4.4% des possessions, 9% des passes ; bon choix 83%
+tout le terrain
+   actuel retraits mauvais 7.6% des possessions, 10% des passes ; bon choix 62%
+   sans retraits mauvais 0.0% des possessions, 0% des passes ; bon choix 100%
+   garde retraits mauvais 6.2% des possessions, 9% des passes ; bon choix 65%
+   propre retraits mauvais 3.8% des possessions, 5% des passes ; bon choix 71%
+   reduite retraits mauvais 2.1% des possessions, 3% des passes ; bon choix 80%
+--- hors conduite
+haut 70+ n=144 ; retrait meilleure passe/tir 26%, a moins de 10 % 38%, valeur perdue mediane 20%, >30 % perdu 40%
+   cibles [('MC', 43), ('DC', 36), ('MDC', 21), ('RB', 21), ('LB', 14), ('AG', 4), ('MOC', 2), ('AD', 2), ('BU', 1)] auteurs [('MOC', 35), ('BU', 32), ('AG', 29), ('AD', 19), ('MC', 14), ('MDC', 7)]
+   recul median 18.1 m, longueur mediane 21.3 m ; une option passe/tir valant 2x mieux existait 22%
+   retraits disponibles par decision 3.7 sur 12.2 options ; decisions par possession 1.9 ; plan tenu 4 mode Counter({'None': 144})
+bonne situation n=61 ; retrait meilleure passe/tir 25%, a moins de 10 % 36%, valeur perdue mediane 26%, >30 % perdu 46%
+   cibles [('MC', 20), ('DC', 12), ('RB', 11), ('LB', 7), ('MDC', 6), ('AD', 2), ('AG', 1), ('BU', 1), ('MOC', 1)] auteurs [('MOC', 16), ('AG', 16), ('AD', 9), ('MC', 8), ('BU', 7), ('MDC', 3)]
+   recul median 19.0 m, longueur mediane 22.9 m ; une option passe/tir valant 2x mieux existait 28%
+   retraits disponibles par decision 3.6 sur 12.3 options ; decisions par possession 1.7 ; plan tenu 3 mode Counter({'None': 61})
+sans conduite possible, retrait perdant >30 %, par decision, bonne situation: {'actuel': '12.9%', 'propre': '5.9%', 'reduite': '3.1%'}

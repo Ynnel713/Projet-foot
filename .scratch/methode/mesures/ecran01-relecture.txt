@@ -1,0 +1,275 @@
+# Indicateur 1 (fee27bc2)
+
+## fee27bc2-0.json t=537.0 s, joueur 1 (home), relevé [537.0, 34.6, 37.0, 5.2, 38.8]
+      536.0 joueur (100.6, 38.2)  2.4 m/s | ballon ( 76.8, 19.3) à 30.4 m | porteur adversaire à 30.0 m | adversaire le plus proche ( 94.7, 31.6) à  8.8 m
+      536.5 joueur ( 98.9, 37.8)  3.5 m/s | ballon ( 74.9, 18.6) à 30.7 m | porteur - | adversaire le plus proche ( 93.8, 30.3) à  9.1 m
+  >   537.0 joueur ( 96.7, 37.2)  4.5 m/s | ballon ( 69.9, 15.3) à 34.6 m | porteur - | adversaire le plus proche ( 92.7, 29.0) à  9.1 m
+      537.5 joueur ( 94.3, 36.3)  5.2 m/s | ballon ( 65.8, 12.6) à 37.0 m | porteur - | adversaire le plus proche ( 87.7, 31.0) à  8.5 m
+      538.0 joueur ( 91.6, 35.2)  5.7 m/s | ballon ( 62.3, 10.3) à 38.4 m | porteur - | adversaire le plus proche ( 85.9, 30.8) à  7.2 m
+      538.5 joueur ( 88.8, 34.0)  6.1 m/s | ballon ( 62.4, 14.7) à 32.8 m | porteur - | adversaire le plus proche ( 84.1, 30.5) à  5.9 m
+      539.0 joueur ( 86.0, 32.8)  6.2 m/s | ballon ( 63.5, 21.4) à 25.2 m | porteur - | adversaire le plus proche ( 82.2, 30.3) à  4.5 m
+
+## fee27bc2-0.json t=1666.0 s, joueur 18 (away), relevé [1666.0, 10.4, 11.7, 4.7, 12.2]
+     1665.0 joueur ( 36.9, 37.1)  2.3 m/s | ballon ( 38.8, 31.8) à  5.7 m | porteur - | adversaire le plus proche ( 33.7, 37.4) à  3.2 m
+     1665.5 joueur ( 36.6, 36.0)  2.3 m/s | ballon ( 41.1, 28.8) à  8.5 m | porteur - | adversaire le plus proche ( 33.2, 36.5) à  3.4 m
+  >  1666.0 joueur ( 37.3, 34.9)  2.6 m/s | ballon ( 46.3, 29.7) à 10.4 m | porteur - | adversaire le plus proche ( 33.0, 35.3) à  4.3 m
+     1666.5 joueur ( 39.5, 34.1)  4.7 m/s | ballon ( 50.6, 30.5) à 11.7 m | porteur - | adversaire le plus proche ( 43.8, 38.4) à  6.1 m
+     1667.0 joueur ( 42.3, 33.6)  5.7 m/s | ballon ( 53.5, 30.5) à 11.6 m | porteur - | adversaire le plus proche ( 45.3, 38.1) à  5.4 m
+     1667.5 joueur ( 43.7, 33.8)  2.8 m/s | ballon ( 53.2, 23.8) à 13.8 m | porteur - | adversaire le plus proche ( 46.9, 38.0) à  5.3 m
+     1668.0 joueur ( 43.5, 33.8)  0.5 m/s | ballon ( 52.9, 18.3) à 18.2 m | porteur - | adversaire le plus proche ( 48.6, 37.9) à  6.5 m
+
+## fee27bc2-0.json t=2666.5 s, joueur 2 (home), relevé [2666.5, 7.5, 8.1, 6.9, 8.1]
+     2665.5 joueur ( 73.5, 42.9)  1.8 m/s | ballon ( 75.3, 42.4) à  1.8 m | porteur - | adversaire le plus proche ( 73.3, 37.9) à  5.0 m
+     2666.0 joueur ( 75.2, 42.5)  3.5 m/s | ballon ( 80.9, 41.9) à  5.7 m | porteur - | adversaire le plus proche ( 73.6, 37.9) à  4.9 m
+  >  2666.5 joueur ( 78.0, 42.1)  5.6 m/s | ballon ( 85.5, 41.6) à  7.5 m | porteur - | adversaire le plus proche ( 74.4, 37.8) à  5.6 m
+     2667.0 joueur ( 81.4, 41.7)  6.9 m/s | ballon ( 89.5, 41.5) à  8.1 m | porteur adversaire à 8.1 m | adversaire le plus proche ( 75.6, 37.7) à  7.1 m
+     2667.5 joueur ( 84.4, 41.1)  5.9 m/s | ballon ( 88.1, 41.5) à  3.8 m | porteur adversaire à 4.2 m | adversaire le plus proche ( 77.1, 37.6) à  8.1 m
+     2668.0 joueur ( 86.6, 40.8)  4.6 m/s | ballon ( 88.1, 41.5) à  1.6 m | porteur adversaire à 2.0 m | adversaire le plus proche ( 78.7, 37.5) à  8.6 m
+     2668.5 joueur ( 87.3, 40.7)  1.3 m/s | ballon ( 88.1, 41.5) à  1.1 m | porteur adversaire à 1.4 m | adversaire le plus proche ( 80.4, 37.4) à  7.7 m
+
+## fee27bc2-0.json t=3907.5 s, joueur 2 (home), relevé [3907.5, 11.2, 12.9, 4.4, 13.6]
+     3906.5 joueur ( 76.7, 56.2)  2.7 m/s | ballon ( 73.2, 52.9) à  4.8 m | porteur - | adversaire le plus proche ( 76.4, 58.6) à  2.4 m
+     3907.0 joueur ( 75.4, 55.0)  3.5 m/s | ballon ( 69.9, 48.4) à  8.6 m | porteur - | adversaire le plus proche ( 75.8, 59.4) à  4.4 m
+  >  3907.5 joueur ( 74.2, 53.4)  4.0 m/s | ballon ( 67.1, 44.7) à 11.2 m | porteur - | adversaire le plus proche ( 75.1, 60.3) à  6.9 m
+     3908.0 joueur ( 72.9, 51.6)  4.4 m/s | ballon ( 64.8, 41.6) à 12.9 m | porteur - | adversaire le plus proche ( 74.1, 61.1) à  9.6 m
+     3908.5 joueur ( 71.6, 49.7)  4.7 m/s | ballon ( 62.8, 39.0) à 13.8 m | porteur - | adversaire le plus proche ( 74.8, 40.5) à  9.7 m
+     3909.0 joueur ( 70.2, 47.7)  4.8 m/s | ballon ( 61.1, 36.8) à 14.2 m | porteur - | adversaire le plus proche ( 73.3, 39.6) à  8.6 m
+     3909.5 joueur ( 69.1, 45.6)  4.7 m/s | ballon ( 59.6, 35.3) à 14.1 m | porteur adversaire à 13.7 m | adversaire le plus proche ( 71.8, 38.6) à  7.5 m
+
+## fee27bc2-0.json t=4954.0 s, joueur 0 (home), relevé [4954.0, 9.5, 11.2, 5.9, 11.2]
+     4953.0 joueur ( 60.2, 45.5)  2.9 m/s | ballon ( 57.4, 48.8) à  4.3 m | porteur - | adversaire le plus proche ( 61.8, 48.2) à  3.1 m
+     4953.5 joueur ( 59.1, 46.7)  3.3 m/s | ballon ( 52.0, 49.2) à  7.5 m | porteur - | adversaire le plus proche ( 55.9, 47.0) à  3.2 m
+  >  4954.0 joueur ( 56.9, 47.7)  4.7 m/s | ballon ( 47.6, 49.6) à  9.5 m | porteur - | adversaire le plus proche ( 54.5, 47.7) à  2.4 m
+     4954.5 joueur ( 54.1, 48.4)  5.9 m/s | ballon ( 43.0, 49.8) à 11.1 m | porteur adversaire à 11.1 m | adversaire le plus proche ( 53.0, 48.1) à  1.1 m
+     4955.0 joueur ( 50.8, 48.9)  6.6 m/s | ballon ( 42.9, 49.2) à  7.9 m | porteur adversaire à 7.6 m | adversaire le plus proche ( 51.3, 48.2) à  0.9 m
+     4955.5 joueur ( 47.2, 49.1)  7.1 m/s | ballon ( 42.2, 48.9) à  5.0 m | porteur adversaire à 4.6 m | adversaire le plus proche ( 49.5, 48.0) à  2.5 m
+     4956.0 joueur ( 43.5, 48.7)  7.4 m/s | ballon ( 41.8, 47.9) à  1.9 m | porteur - | adversaire le plus proche ( 41.7, 48.7) à  1.9 m
+
+## fee27bc2-1.json t=464.0 s, joueur 18 (away), relevé [464.0, 12.7, 12.7, 4.8, 11.3]
+      463.0 joueur ( 53.8, 27.8)  4.2 m/s | ballon ( 63.4, 33.2) à 11.0 m | porteur - | adversaire le plus proche ( 47.2, 28.8) à  6.6 m
+      463.5 joueur ( 56.0, 28.2)  4.5 m/s | ballon ( 67.0, 33.3) à 12.1 m | porteur - | adversaire le plus proche ( 48.8, 27.7) à  7.2 m
+  >   464.0 joueur ( 58.3, 28.7)  4.7 m/s | ballon ( 70.1, 33.4) à 12.7 m | porteur - | adversaire le plus proche ( 50.5, 26.8) à  8.0 m
+      464.5 joueur ( 60.6, 29.2)  4.8 m/s | ballon ( 72.6, 33.4) à 12.7 m | porteur - | adversaire le plus proche ( 52.3, 26.0) à  8.9 m
+      465.0 joueur ( 63.0, 29.6)  4.9 m/s | ballon ( 74.8, 33.5) à 12.3 m | porteur - | adversaire le plus proche ( 54.2, 25.4) à  9.8 m
+      465.5 joueur ( 65.5, 30.1)  5.0 m/s | ballon ( 76.3, 33.6) à 11.3 m | porteur adversaire à 11.0 m | adversaire le plus proche ( 56.1, 25.0) à 10.6 m
+      466.0 joueur ( 68.0, 30.3)  5.0 m/s | ballon ( 78.1, 33.6) à 10.7 m | porteur adversaire à 10.3 m | adversaire le plus proche ( 77.7, 33.6) à 10.3 m
+
+## fee27bc2-1.json t=1685.0 s, joueur 12 (away), relevé [1685.0, 10.8, 14.3, 4.4, 18.8]
+     1684.0 joueur ( 76.8, 10.8)  2.8 m/s | ballon ( 61.6, 17.1) à 16.5 m | porteur adversaire à 16.9 m | adversaire le plus proche ( 72.3, 15.2) à  6.3 m
+     1684.5 joueur ( 75.2, 11.6)  3.7 m/s | ballon ( 62.8, 17.2) à 13.6 m | porteur adversaire à 13.9 m | adversaire le plus proche ( 70.7, 15.8) à  6.1 m
+  >  1685.0 joueur ( 73.6, 13.0)  4.1 m/s | ballon ( 63.7, 17.4) à 10.8 m | porteur - | adversaire le plus proche ( 69.0, 16.4) à  5.8 m
+     1685.5 joueur ( 72.3, 14.7)  4.4 m/s | ballon ( 60.8, 23.1) à 14.3 m | porteur - | adversaire le plus proche ( 67.2, 17.0) à  5.6 m
+     1686.0 joueur ( 70.8, 16.5)  4.7 m/s | ballon ( 58.4, 27.9) à 16.8 m | porteur - | adversaire le plus proche ( 65.4, 17.8) à  5.5 m
+     1686.5 joueur ( 69.1, 18.4)  5.0 m/s | ballon ( 56.4, 31.8) à 18.5 m | porteur - | adversaire le plus proche ( 63.6, 18.6) à  5.5 m
+     1687.0 joueur ( 67.3, 20.3)  5.2 m/s | ballon ( 56.9, 31.9) à 15.6 m | porteur adversaire à 16.0 m | adversaire le plus proche ( 61.8, 19.5) à  5.5 m
+
+## fee27bc2-1.json t=2530.0 s, joueur 15 (away), relevé [2530.0, 39.6, 40.1, 5.6, 40.1]
+     2529.0 joueur ( 33.3, 53.3)  5.5 m/s | ballon ( 64.0, 26.1) à 41.0 m | porteur adversaire à 40.7 m | adversaire le plus proche ( 38.4, 50.4) à  5.9 m
+     2529.5 joueur ( 35.9, 52.3)  5.6 m/s | ballon ( 64.9, 25.3) à 39.6 m | porteur - | adversaire le plus proche ( 40.4, 50.1) à  5.0 m
+  >  2530.0 joueur ( 38.2, 50.8)  5.5 m/s | ballon ( 64.1, 20.8) à 39.6 m | porteur - | adversaire le plus proche ( 42.4, 49.7) à  4.3 m
+     2530.5 joueur ( 39.8, 48.5)  5.6 m/s | ballon ( 64.1, 16.6) à 40.1 m | porteur adversaire à 40.1 m | adversaire le plus proche ( 44.1, 48.6) à  4.3 m
+     2531.0 joueur ( 40.6, 45.8)  5.6 m/s | ballon ( 65.2, 17.6) à 37.5 m | porteur adversaire à 37.4 m | adversaire le plus proche ( 45.5, 47.3) à  5.1 m
+     2531.5 joueur ( 40.9, 43.3)  5.0 m/s | ballon ( 66.3, 18.3) à 35.7 m | porteur adversaire à 35.6 m | adversaire le plus proche ( 46.4, 47.1) à  6.6 m
+     2532.0 joueur ( 41.5, 42.1)  2.6 m/s | ballon ( 67.6, 18.3) à 35.3 m | porteur adversaire à 34.9 m | adversaire le plus proche ( 46.9, 47.2) à  7.4 m
+
+## fee27bc2-1.json t=3875.5 s, joueur 6 (home), relevé [3875.5, 12.2, 14.9, 4.4, 16.1]
+     3874.5 joueur (  9.4, 54.9)  1.7 m/s | ballon ( 12.1, 55.5) à  2.7 m | porteur - | adversaire le plus proche ( 10.6, 55.3) à  1.2 m
+     3875.0 joueur ( 10.9, 54.5)  2.9 m/s | ballon ( 19.0, 56.5) à  8.3 m | porteur - | adversaire le plus proche ( 10.7, 55.7) à  1.2 m
+  >  3875.5 joueur ( 12.8, 54.3)  3.8 m/s | ballon ( 24.6, 57.2) à 12.2 m | porteur - | adversaire le plus proche ( 10.5, 56.4) à  3.1 m
+     3876.0 joueur ( 14.9, 54.0)  4.4 m/s | ballon ( 29.3, 57.8) à 14.9 m | porteur - | adversaire le plus proche ( 10.0, 57.6) à  6.1 m
+     3876.5 joueur ( 17.3, 53.9)  4.7 m/s | ballon ( 29.7, 58.0) à 13.1 m | porteur adversaire à 13.5 m | adversaire le plus proche ( 15.9, 44.7) à  9.3 m
+     3877.0 joueur ( 19.7, 53.8)  4.8 m/s | ballon ( 28.6, 57.6) à  9.7 m | porteur adversaire à 10.1 m | adversaire le plus proche ( 15.5, 45.3) à  9.4 m
+     3877.5 joueur ( 21.2, 53.0)  3.4 m/s | ballon ( 27.4, 56.9) à  7.3 m | porteur adversaire à 7.7 m | adversaire le plus proche ( 27.8, 57.1) à  7.7 m
+
+## fee27bc2-1.json t=5284.0 s, joueur 16 (away), relevé [5284.0, 13.2, 16.2, 6.3, 17.0]
+     5283.0 joueur ( 81.9, 64.3)  1.6 m/s | ballon ( 83.5, 62.7) à  2.3 m | porteur - | adversaire le plus proche ( 82.7, 65.9) à  1.8 m
+     5283.5 joueur ( 82.8, 63.0)  3.2 m/s | ballon ( 87.0, 55.4) à  8.7 m | porteur - | adversaire le plus proche ( 84.3, 66.1) à  3.4 m
+  >  5284.0 joueur ( 84.1, 60.8)  5.1 m/s | ballon ( 90.0, 48.9) à 13.3 m | porteur - | adversaire le plus proche ( 85.9, 65.9) à  5.4 m
+     5284.5 joueur ( 85.6, 58.0)  6.3 m/s | ballon ( 92.5, 43.4) à 16.2 m | porteur - | adversaire le plus proche ( 87.5, 65.4) à  7.7 m
+     5285.0 joueur ( 87.1, 55.0)  6.8 m/s | ballon ( 94.8, 38.6) à 18.1 m | porteur - | adversaire le plus proche ( 88.9, 64.7) à  9.8 m
+     5285.5 joueur ( 88.0, 52.7)  4.9 m/s | ballon ( 95.7, 37.6) à 17.0 m | porteur adversaire à 16.6 m | adversaire le plus proche ( 90.1, 63.7) à 11.2 m
+     5286.0 joueur ( 88.8, 50.5)  4.6 m/s | ballon ( 96.2, 38.0) à 14.5 m | porteur adversaire à 14.3 m | adversaire le plus proche ( 91.4, 62.7) à 12.4 m
+
+# Indicateur 3a (fc8b8e7)
+
+## fc8b8e7c-0.json t=832.0 s, joueur 2 (home), relevé [832.0, 23.9, 5.2]
+      831.0 joueur ( 84.2, 40.5)  3.5 m/s | ballon ( 58.7, 48.9) à 26.9 m | porteur partenaire à 26.9 m | adversaire le plus proche ( 82.4, 36.2) à  4.6 m
+      831.5 joueur ( 84.0, 41.9)  2.9 m/s | ballon ( 59.6, 49.4) à 25.5 m | porteur - | adversaire le plus proche ( 82.8, 37.4) à  4.7 m
+  >   832.0 joueur ( 82.8, 42.7)  2.8 m/s | ballon ( 59.9, 50.0) à 24.1 m | porteur - | adversaire le plus proche ( 82.8, 37.4) à  5.2 m
+      832.5 joueur ( 81.0, 42.9)  3.5 m/s | ballon ( 60.1, 50.5) à 22.3 m | porteur - | adversaire le plus proche ( 82.8, 37.4) à  5.8 m
+      833.0 joueur ( 79.0, 42.9)  4.1 m/s | ballon ( 60.2, 50.8) à 20.4 m | porteur - | adversaire le plus proche ( 82.8, 37.4) à  6.7 m
+      833.5 joueur ( 77.0, 42.7)  4.0 m/s | ballon ( 60.2, 51.1) à 18.8 m | porteur partenaire à 18.8 m | adversaire le plus proche ( 82.7, 37.6) à  7.7 m
+      834.0 joueur ( 75.2, 42.8)  3.6 m/s | ballon ( 60.7, 50.8) à 16.6 m | porteur partenaire à 16.6 m | adversaire le plus proche ( 82.1, 38.1) à  8.3 m
+
+## fc8b8e7c-0.json t=1646.5 s, joueur 18 (away), relevé [1646.5, 23.7, 6.8]
+     1645.5 joueur ( 24.4, 34.0)  6.0 m/s | ballon ( 59.6, 33.4) à 35.2 m | porteur - | adversaire le plus proche ( 30.2, 34.0) à  5.8 m
+     1646.0 joueur ( 23.2, 34.3)  2.6 m/s | ballon ( 57.1, 32.4) à 34.0 m | porteur - | adversaire le plus proche ( 31.0, 34.0) à  7.8 m
+  >  1646.5 joueur ( 23.7, 34.3)  1.0 m/s | ballon ( 55.2, 31.7) à 31.6 m | porteur - | adversaire le plus proche ( 30.5, 34.0) à  6.8 m
+     1647.0 joueur ( 25.7, 34.0)  3.9 m/s | ballon ( 53.0, 31.3) à 27.5 m | porteur adversaire à 27.5 m | adversaire le plus proche ( 29.3, 34.1) à  3.7 m
+     1647.5 joueur ( 28.2, 33.6)  5.2 m/s | ballon ( 51.5, 30.5) à 23.5 m | porteur adversaire à 23.5 m | adversaire le plus proche ( 27.8, 34.0) à  0.6 m
+     1648.0 joueur ( 30.5, 33.2)  4.7 m/s | ballon ( 51.5, 30.2) à 21.2 m | porteur adversaire à 21.2 m | adversaire le plus proche ( 26.3, 33.9) à  4.3 m
+     1648.5 joueur ( 32.8, 32.8)  4.7 m/s | ballon ( 52.2, 29.9) à 19.6 m | porteur adversaire à 19.6 m | adversaire le plus proche ( 33.4, 26.5) à  6.3 m
+
+## fc8b8e7c-0.json t=2653.5 s, joueur 18 (away), relevé [2653.5, 23.5, 18.3]
+     2652.5 joueur ( 10.6, 55.9)  5.7 m/s | ballon ( 32.4, 43.3) à 25.2 m | porteur - | adversaire le plus proche ( 25.2, 46.0) à 17.6 m
+     2653.0 joueur ( 12.4, 54.2)  5.0 m/s | ballon ( 33.2, 43.0) à 23.6 m | porteur - | adversaire le plus proche ( 27.4, 45.2) à 17.5 m
+  >  2653.5 joueur ( 14.1, 52.8)  4.3 m/s | ballon ( 33.9, 43.0) à 22.1 m | porteur partenaire à 22.1 m | adversaire le plus proche ( 30.2, 44.2) à 18.3 m
+     2654.0 joueur ( 15.9, 51.2)  4.8 m/s | ballon ( 34.6, 42.4) à 20.7 m | porteur partenaire à 20.7 m | adversaire le plus proche ( 32.0, 43.4) à 18.0 m
+     2654.5 joueur ( 17.7, 49.4)  5.2 m/s | ballon ( 34.1, 42.1) à 17.9 m | porteur partenaire à 17.9 m | adversaire le plus proche ( 32.2, 43.1) à 15.8 m
+     2655.0 joueur ( 19.6, 47.4)  5.6 m/s | ballon ( 31.2, 42.9) à 12.4 m | porteur adversaire à 12.4 m | adversaire le plus proche ( 31.2, 42.9) à 12.4 m
+     2655.5 joueur ( 22.2, 45.7)  6.2 m/s | ballon ( 31.1, 42.9) à  9.3 m | porteur adversaire à 9.3 m | adversaire le plus proche ( 30.0, 40.8) à  9.2 m
+
+## fc8b8e7c-0.json t=3453.5 s, joueur 1 (home), relevé [3453.5, 23.7, 6.5]
+     3452.5 joueur ( 83.4, 27.5)  4.0 m/s | ballon ( 95.4, 20.3) à 14.0 m | porteur adversaire à 14.0 m | adversaire le plus proche ( 82.6, 23.5) à  4.1 m
+     3453.0 joueur ( 83.7, 25.9)  3.2 m/s | ballon ( 93.7, 20.9) à 11.2 m | porteur partenaire à 11.2 m | adversaire le plus proche ( 81.3, 21.5) à  5.1 m
+  >  3453.5 joueur ( 82.9, 25.4)  1.9 m/s | ballon ( 93.9, 21.6) à 11.6 m | porteur partenaire à 11.6 m | adversaire le plus proche ( 80.4, 19.4) à  6.5 m
+     3454.0 joueur ( 81.8, 25.3)  2.2 m/s | ballon ( 94.4, 22.4) à 12.9 m | porteur - | adversaire le plus proche ( 80.4, 18.7) à  6.8 m
+     3454.5 joueur ( 81.0, 25.8)  1.9 m/s | ballon (101.8, 33.8) à 22.2 m | porteur - | adversaire le plus proche ( 80.9, 19.5) à  6.3 m
+     3455.0 joueur ( 80.1, 26.7)  2.7 m/s | ballon ( 99.5, 43.2) à 25.5 m | porteur - | adversaire le plus proche ( 81.5, 21.4) à  5.5 m | MORT
+     3455.5 joueur ( 79.0, 27.9)  3.2 m/s | ballon ( 99.5, 43.2) à 25.5 m | porteur - | adversaire le plus proche ( 82.3, 23.5) à  5.5 m | MORT
+
+## fc8b8e7c-0.json t=5551.5 s, joueur 2 (home), relevé [5551.5, 24.0, 6.5]
+     5550.5 joueur ( 80.0, 39.9)  4.1 m/s | ballon ( 71.7, 50.1) à 13.2 m | porteur - | adversaire le plus proche ( 78.0, 32.7) à  7.6 m
+     5551.0 joueur ( 81.7, 40.0)  3.3 m/s | ballon ( 77.2, 45.0) à  6.7 m | porteur - | adversaire le plus proche ( 76.8, 32.7) à  8.9 m
+  >  5551.5 joueur ( 82.0, 41.0)  2.0 m/s | ballon ( 81.5, 41.0) à  0.5 m | porteur - | adversaire le plus proche ( 87.7, 44.1) à  6.5 m
+     5552.0 joueur ( 82.1, 41.4)  0.7 m/s | ballon ( 82.1, 41.4) à  0.0 m | porteur lui | adversaire le plus proche ( 85.9, 42.9) à  4.1 m
+     5552.5 joueur ( 82.7, 41.3)  1.3 m/s | ballon ( 82.7, 41.3) à  0.0 m | porteur lui | adversaire le plus proche ( 83.7, 42.1) à  1.2 m
+     5553.0 joueur ( 83.6, 41.2)  1.8 m/s | ballon ( 83.6, 41.2) à  0.0 m | porteur lui | adversaire le plus proche ( 82.7, 41.7) à  1.1 m
+     5553.5 joueur ( 84.7, 40.9)  2.2 m/s | ballon ( 84.7, 40.9) à  0.0 m | porteur lui | adversaire le plus proche ( 83.1, 41.4) à  1.6 m
+
+## fc8b8e7c-1.json t=468.0 s, joueur 14 (away), relevé [468.0, 12.6, 7.7]
+      467.0 joueur ( 14.8, 37.8)  3.6 m/s | ballon ( 18.3, 42.0) à  5.5 m | porteur adversaire à 5.5 m | adversaire le plus proche ( 17.7, 42.6) à  5.6 m
+      467.5 joueur ( 13.3, 38.0)  3.0 m/s | ballon ( 19.4, 41.9) à  7.2 m | porteur partenaire à 7.2 m | adversaire le plus proche ( 17.7, 42.6) à  6.4 m
+  >   468.0 joueur ( 12.3, 37.0)  2.9 m/s | ballon ( 18.7, 41.8) à  8.0 m | porteur partenaire à 8.0 m | adversaire le plus proche ( 17.7, 42.5) à  7.7 m
+      468.5 joueur ( 12.6, 35.8)  2.5 m/s | ballon ( 17.7, 41.4) à  7.5 m | porteur - | adversaire le plus proche ( 17.3, 30.1) à  7.4 m
+      469.0 joueur ( 12.7, 35.0)  1.7 m/s | ballon (  4.3, 39.3) à  9.5 m | porteur - | adversaire le plus proche ( 15.3, 30.7) à  5.0 m
+      469.5 joueur ( 11.8, 34.5)  2.0 m/s | ballon (  5.5, 43.2) à 10.7 m | porteur - | adversaire le plus proche ( 13.2, 31.4) à  3.4 m | MORT
+      470.0 joueur ( 12.1, 34.4)  0.6 m/s | ballon (  5.5, 43.2) à 10.9 m | porteur - | adversaire le plus proche ( 12.9, 31.7) à  2.9 m | MORT
+
+## fc8b8e7c-1.json t=2460.5 s, joueur 1 (home), relevé [2460.5, 22.7, 13.1]
+     2459.5 joueur ( 79.3, 32.8)  7.4 m/s | ballon ( 45.4, 27.1) à 34.4 m | porteur partenaire à 34.4 m | adversaire le plus proche ( 71.5, 38.1) à  9.4 m
+     2460.0 joueur ( 81.7, 32.1)  5.1 m/s | ballon ( 46.8, 27.3) à 35.3 m | porteur partenaire à 35.3 m | adversaire le plus proche ( 70.4, 37.7) à 12.7 m
+  >  2460.5 joueur ( 82.4, 31.5)  1.8 m/s | ballon ( 43.1, 29.6) à 39.4 m | porteur - | adversaire le plus proche ( 70.6, 37.1) à 13.1 m
+     2461.0 joueur ( 81.5, 31.2)  2.0 m/s | ballon ( 39.2, 31.9) à 42.3 m | porteur - | adversaire le plus proche ( 71.3, 36.5) à 11.4 m
+     2461.5 joueur ( 79.4, 31.1)  4.2 m/s | ballon ( 36.1, 33.6) à 43.3 m | porteur - | adversaire le plus proche ( 72.3, 35.8) à  8.5 m
+     2462.0 joueur ( 76.5, 31.1)  5.7 m/s | ballon ( 36.3, 33.7) à 40.3 m | porteur partenaire à 40.3 m | adversaire le plus proche ( 73.7, 35.7) à  5.3 m
+     2462.5 joueur ( 73.3, 31.4)  6.4 m/s | ballon ( 37.5, 33.6) à 35.9 m | porteur partenaire à 35.9 m | adversaire le plus proche ( 75.2, 36.2) à  5.2 m
+
+## fc8b8e7c-1.json t=3219.5 s, joueur 14 (away), relevé [3219.5, 23.9, 8.9]
+     3218.5 joueur ( 30.6, 33.1)  7.4 m/s | ballon ( 62.6, 29.3) à 32.2 m | porteur - | adversaire le plus proche ( 26.5, 27.0) à  7.4 m
+     3219.0 joueur ( 26.8, 33.2)  7.6 m/s | ballon ( 62.0, 23.8) à 36.5 m | porteur - | adversaire le plus proche ( 28.3, 26.9) à  6.5 m
+  >  3219.5 joueur ( 23.9, 33.4)  5.8 m/s | ballon ( 62.2, 22.7) à 39.8 m | porteur partenaire à 39.8 m | adversaire le plus proche ( 30.4, 39.4) à  8.9 m
+     3220.0 joueur ( 22.7, 33.3)  2.4 m/s | ballon ( 61.8, 23.2) à 40.3 m | porteur partenaire à 40.3 m | adversaire le plus proche ( 31.0, 38.8) à  9.9 m
+     3220.5 joueur ( 23.1, 32.9)  1.0 m/s | ballon ( 60.8, 23.7) à 38.8 m | porteur partenaire à 38.8 m | adversaire le plus proche ( 30.4, 38.0) à  9.0 m
+     3221.0 joueur ( 24.3, 32.4)  2.7 m/s | ballon ( 59.6, 24.1) à 36.2 m | porteur partenaire à 36.2 m | adversaire le plus proche ( 29.4, 37.0) à  6.9 m
+     3221.5 joueur ( 26.2, 31.8)  3.9 m/s | ballon ( 58.3, 24.5) à 32.9 m | porteur partenaire à 32.9 m | adversaire le plus proche ( 28.4, 36.1) à  4.8 m
+
+## fc8b8e7c-1.json t=3933.5 s, joueur 1 (home), relevé [3933.5, 24.0, 6.2]
+     3932.5 joueur ( 76.6, 43.4)  4.2 m/s | ballon ( 55.8, 55.3) à 24.0 m | porteur partenaire à 24.0 m | adversaire le plus proche ( 87.4, 47.6) à 11.6 m
+     3933.0 joueur ( 79.4, 43.0)  5.5 m/s | ballon ( 56.4, 54.7) à 25.8 m | porteur - | adversaire le plus proche ( 86.9, 47.5) à  8.8 m
+  >  3933.5 joueur ( 82.5, 42.2)  6.4 m/s | ballon ( 60.7, 50.6) à 23.3 m | porteur - | adversaire le plus proche ( 85.8, 47.5) à  6.2 m
+     3934.0 joueur ( 85.2, 41.1)  6.1 m/s | ballon ( 64.1, 47.4) à 22.1 m | porteur - | adversaire le plus proche ( 84.7, 47.0) à  5.9 m
+     3934.5 joueur ( 86.5, 39.4)  4.1 m/s | ballon ( 66.7, 44.9) à 20.5 m | porteur - | adversaire le plus proche ( 83.6, 35.0) à  5.2 m
+     3935.0 joueur ( 86.0, 37.9)  3.1 m/s | ballon ( 68.7, 43.0) à 18.0 m | porteur - | adversaire le plus proche ( 84.6, 35.5) à  2.7 m
+     3935.5 joueur ( 84.6, 37.0)  3.4 m/s | ballon ( 70.3, 41.5) à 15.0 m | porteur - | adversaire le plus proche ( 85.8, 35.9) à  1.6 m
+
+## fc8b8e7c-1.json t=4538.0 s, joueur 1 (home), relevé [4538.0, 23.1, 7.4]
+     4537.0 joueur ( 88.6, 18.4)  2.4 m/s | ballon ( 81.7, 21.4) à  7.5 m | porteur adversaire à 7.5 m | adversaire le plus proche ( 81.7, 21.4) à  7.5 m
+     4537.5 joueur ( 88.9, 17.6)  1.8 m/s | ballon ( 80.3, 21.8) à  9.5 m | porteur adversaire à 9.5 m | adversaire le plus proche ( 93.5, 12.5) à  6.9 m
+  >  4538.0 joueur ( 88.5, 17.9)  1.0 m/s | ballon ( 78.8, 21.7) à 10.4 m | porteur partenaire à 10.4 m | adversaire le plus proche ( 93.5, 12.5) à  7.4 m
+     4538.5 joueur ( 87.7, 19.0)  2.8 m/s | ballon ( 79.3, 21.8) à  8.8 m | porteur partenaire à 8.8 m | adversaire le plus proche ( 93.5, 12.6) à  8.7 m
+     4539.0 joueur ( 86.6, 20.7)  3.9 m/s | ballon ( 80.1, 22.2) à  6.6 m | porteur - | adversaire le plus proche ( 86.6, 29.6) à  8.9 m
+     4539.5 joueur ( 85.1, 22.3)  4.4 m/s | ballon ( 83.5, 22.2) à  1.6 m | porteur - | adversaire le plus proche ( 86.6, 28.4) à  6.3 m
+     4540.0 joueur ( 84.0, 22.9)  2.5 m/s | ballon ( 84.0, 22.9) à  0.0 m | porteur lui | adversaire le plus proche ( 80.1, 21.7) à  4.1 m
+
+# Indicateur 2 (moteur d'aujourd'hui)
+
+## depot-0.json t=1737.0 s, joueur 1 (home), relevé [1737.0, 1.7, 32, False]
+     1736.0 joueur ( 62.1, 51.2)  4.4 m/s | ballon ( 62.5, 51.1) à  0.4 m | porteur lui | adversaire le plus proche ( 61.6, 51.4) à  0.6 m
+     1736.5 joueur ( 64.0, 50.4)  4.1 m/s | ballon ( 64.4, 50.2) à  0.4 m | porteur lui | adversaire le plus proche ( 64.0, 51.0) à  0.6 m
+  >  1737.0 joueur ( 65.7, 49.7)  3.6 m/s | ballon ( 66.1, 49.6) à  0.4 m | porteur lui | adversaire le plus proche ( 66.5, 50.1) à  0.9 m
+     1737.5 joueur ( 67.4, 49.1)  3.6 m/s | ballon ( 67.5, 49.2) à  0.1 m | porteur lui | adversaire le plus proche ( 68.2, 48.8) à  0.9 m
+     1738.0 joueur ( 69.0, 49.4)  3.3 m/s | ballon ( 69.4, 49.5) à  0.4 m | porteur lui | adversaire le plus proche ( 69.6, 48.4) à  1.2 m
+     1738.5 joueur ( 69.7, 49.3)  1.5 m/s | ballon ( 64.2, 50.4) à  5.7 m | porteur - | adversaire le plus proche ( 70.5, 48.7) à  1.0 m
+     1739.0 joueur ( 69.8, 48.8)  1.1 m/s | ballon ( 58.9, 51.4) à 11.3 m | porteur - | adversaire le plus proche ( 70.3, 49.4) à  0.8 m
+
+## depot-0.json t=2910.0 s, joueur 12 (away), relevé [2910.0, 0.6, 81, False]
+     2909.0 joueur ( 41.6, 40.0)  3.0 m/s | ballon ( 41.2, 40.0) à  0.4 m | porteur lui | adversaire le plus proche ( 40.2, 39.8) à  1.5 m
+     2909.5 joueur ( 40.1, 39.9)  3.2 m/s | ballon ( 39.7, 39.8) à  0.4 m | porteur lui | adversaire le plus proche ( 38.9, 39.6) à  1.2 m
+  >  2910.0 joueur ( 38.5, 39.7)  3.1 m/s | ballon ( 38.1, 39.7) à  0.4 m | porteur lui | adversaire le plus proche ( 38.0, 39.4) à  0.6 m
+     2910.5 joueur ( 37.5, 39.3)  2.2 m/s | ballon ( 37.8, 39.6) à  0.5 m | porteur lui | adversaire le plus proche ( 36.8, 39.1) à  0.7 m
+     2911.0 joueur ( 37.4, 38.1)  2.4 m/s | ballon ( 37.8, 37.8) à  0.5 m | porteur lui | adversaire le plus proche ( 35.7, 38.9) à  1.9 m
+     2911.5 joueur ( 37.5, 36.9)  2.5 m/s | ballon ( 38.8, 39.4) à  2.9 m | porteur - | adversaire le plus proche ( 34.7, 38.4) à  3.2 m
+     2912.0 joueur ( 38.3, 36.8)  1.5 m/s | ballon ( 39.8, 42.1) à  5.5 m | porteur partenaire à 5.5 m | adversaire le plus proche ( 35.1, 37.7) à  3.3 m
+
+## depot-0.json t=4306.0 s, joueur 19 (away), relevé [4306.0, 0.7, 82, False]
+     4305.0 joueur ( 61.5, 47.1)  2.9 m/s | ballon ( 61.1, 47.0) à  0.4 m | porteur lui | adversaire le plus proche ( 62.4, 46.5) à  1.1 m
+     4305.5 joueur ( 60.0, 46.7)  3.1 m/s | ballon ( 59.6, 46.6) à  0.4 m | porteur lui | adversaire le plus proche ( 61.1, 45.8) à  1.4 m
+  >  4306.0 joueur ( 58.4, 46.3)  3.3 m/s | ballon ( 58.0, 46.2) à  0.4 m | porteur lui | adversaire le plus proche ( 57.8, 46.4) à  0.7 m
+     4306.5 joueur ( 57.2, 46.0)  2.4 m/s | ballon ( 57.4, 45.9) à  0.2 m | porteur lui | adversaire le plus proche ( 56.7, 46.2) à  0.6 m
+     4307.0 joueur ( 57.0, 46.7)  1.6 m/s | ballon ( 57.3, 47.0) à  0.5 m | porteur lui | adversaire le plus proche ( 56.5, 45.9) à  1.0 m
+     4307.5 joueur ( 56.9, 48.0)  2.5 m/s | ballon ( 56.4, 46.2) à  1.8 m | porteur adversaire à 1.8 m | adversaire le plus proche ( 56.4, 46.2) à  1.8 m
+     4308.0 joueur ( 57.3, 49.1)  2.5 m/s | ballon ( 57.0, 46.3) à  2.8 m | porteur adversaire à 2.9 m | adversaire le plus proche ( 56.6, 46.3) à  2.9 m
+
+## depot-0.json t=4873.5 s, joueur 9 (home), relevé [4873.5, 2.5, 35, False]
+     4872.5 joueur ( 60.6, 29.1)  2.8 m/s | ballon ( 61.0, 29.2) à  0.4 m | porteur lui | adversaire le plus proche ( 63.2, 30.9) à  3.1 m
+     4873.0 joueur ( 62.1, 29.3)  2.9 m/s | ballon ( 62.5, 29.4) à  0.4 m | porteur lui | adversaire le plus proche ( 64.5, 29.9) à  2.5 m
+  >  4873.5 joueur ( 63.6, 29.5)  3.0 m/s | ballon ( 64.0, 29.5) à  0.4 m | porteur lui | adversaire le plus proche ( 65.9, 30.2) à  2.5 m
+     4874.0 joueur ( 65.1, 29.2)  3.2 m/s | ballon ( 64.7, 28.5) à  0.8 m | porteur lui | adversaire le plus proche ( 66.4, 30.5) à  1.9 m
+     4874.5 joueur ( 66.9, 28.2)  3.9 m/s | ballon ( 67.0, 27.6) à  0.7 m | porteur lui | adversaire le plus proche ( 66.9, 29.8) à  1.5 m
+     4875.0 joueur ( 68.8, 27.1)  4.6 m/s | ballon ( 69.2, 26.3) à  0.9 m | porteur lui | adversaire le plus proche ( 67.3, 28.4) à  2.0 m
+     4875.5 joueur ( 71.0, 25.6)  5.2 m/s | ballon ( 71.4, 24.9) à  0.8 m | porteur lui | adversaire le plus proche ( 67.9, 26.6) à  3.3 m
+
+## depot-0.json t=5846.5 s, joueur 8 (home), relevé [5846.5, 1.4, 37, False]
+     5845.5 joueur ( 46.2, 54.0)  3.2 m/s | ballon ( 46.6, 54.0) à  0.4 m | porteur lui | adversaire le plus proche ( 46.6, 53.3) à  0.9 m
+     5846.0 joueur ( 47.8, 53.8)  3.2 m/s | ballon ( 48.2, 53.7) à  0.4 m | porteur lui | adversaire le plus proche ( 48.9, 53.0) à  1.4 m
+  >  5846.5 joueur ( 49.4, 53.5)  3.2 m/s | ballon ( 49.4, 53.9) à  0.4 m | porteur lui | adversaire le plus proche ( 50.5, 52.7) à  1.4 m
+     5847.0 joueur ( 51.0, 54.1)  3.4 m/s | ballon ( 51.0, 55.0) à  0.9 m | porteur lui | adversaire le plus proche ( 52.1, 53.0) à  1.6 m
+     5847.5 joueur ( 52.9, 55.1)  4.3 m/s | ballon ( 53.4, 56.0) à  1.1 m | porteur lui | adversaire le plus proche ( 52.8, 53.2) à  1.8 m
+     5848.0 joueur ( 55.0, 56.4)  5.0 m/s | ballon ( 55.7, 57.3) à  1.1 m | porteur lui | adversaire le plus proche ( 54.4, 56.4) à  0.6 m
+     5848.5 joueur ( 57.2, 57.7)  5.1 m/s | ballon ( 57.3, 56.7) à  1.0 m | porteur - | adversaire le plus proche ( 56.5, 56.1) à  1.8 m
+
+## depot-1.json t=1483.0 s, joueur 8 (home), relevé [1483.0, 0.6, 37, False]
+     1482.0 joueur ( 73.8, 32.1)  3.1 m/s | ballon ( 74.2, 32.1) à  0.4 m | porteur lui | adversaire le plus proche ( 74.1, 32.9) à  0.8 m
+     1482.5 joueur ( 75.5, 32.1)  3.3 m/s | ballon ( 75.9, 32.1) à  0.4 m | porteur lui | adversaire le plus proche ( 75.9, 32.7) à  0.7 m
+  >  1483.0 joueur ( 77.1, 32.2)  3.3 m/s | ballon ( 77.5, 32.2) à  0.4 m | porteur lui | adversaire le plus proche ( 77.7, 32.5) à  0.6 m
+     1483.5 joueur ( 78.8, 32.2)  3.3 m/s | ballon ( 78.9, 32.3) à  0.1 m | porteur lui | adversaire le plus proche ( 79.7, 32.3) à  0.9 m
+     1484.0 joueur ( 79.8, 31.5)  2.6 m/s | ballon ( 78.8, 31.8) à  1.0 m | porteur lui | adversaire le plus proche ( 81.7, 32.1) à  1.9 m
+     1484.5 joueur ( 79.8, 31.2)  0.6 m/s | ballon ( 78.8, 31.8) à  1.1 m | porteur lui | adversaire le plus proche ( 79.9, 32.7) à  1.5 m
+     1485.0 joueur ( 79.5, 31.2)  0.6 m/s | ballon ( 80.1, 29.8) à  1.6 m | porteur - | adversaire le plus proche ( 81.1, 31.8) à  1.7 m
+
+## depot-1.json t=2019.0 s, joueur 1 (home), relevé [2019.0, 3.2, 81, False]
+     2018.0 joueur ( 81.5, 29.9)  3.1 m/s | ballon ( 81.7, 30.3) à  0.5 m | porteur lui | adversaire le plus proche ( 79.4, 31.0) à  2.4 m
+     2018.5 joueur ( 83.2, 30.9)  4.0 m/s | ballon ( 83.2, 30.7) à  0.2 m | porteur lui | adversaire le plus proche ( 82.4, 32.2) à  1.5 m
+  >  2019.0 joueur ( 85.4, 31.5)  4.6 m/s | ballon ( 85.5, 30.3) à  1.2 m | porteur lui | adversaire le plus proche ( 85.7, 33.1) à  1.7 m
+     2019.5 joueur ( 87.4, 31.1)  4.0 m/s | ballon ( 86.1, 30.2) à  1.6 m | porteur lui | adversaire le plus proche ( 89.0, 32.8) à  2.3 m
+     2020.0 joueur ( 87.8, 30.3)  1.8 m/s | ballon ( 86.2, 30.1) à  1.5 m | porteur lui | adversaire le plus proche ( 91.2, 31.6) à  3.6 m
+     2020.5 joueur ( 87.1, 29.7)  1.9 m/s | ballon ( 86.2, 30.1) à  1.0 m | porteur lui | adversaire le plus proche ( 91.7, 30.2) à  4.7 m
+     2021.0 joueur ( 87.0, 29.5)  0.4 m/s | ballon ( 90.2, 29.7) à  3.3 m | porteur - | adversaire le plus proche ( 91.3, 28.9) à  4.4 m
+
+## depot-1.json t=3688.5 s, joueur 15 (away), relevé [3688.5, 1.4, 0, True]
+     3687.5 joueur ( 22.3, 52.1)  3.0 m/s | ballon ( 22.0, 51.8) à  0.4 m | porteur lui | adversaire le plus proche ( 21.9, 51.0) à  1.1 m
+     3688.0 joueur ( 21.1, 51.1)  3.1 m/s | ballon ( 20.8, 50.8) à  0.4 m | porteur lui | adversaire le plus proche ( 20.6, 49.8) à  1.3 m
+  >  3688.5 joueur ( 19.9, 50.0)  3.2 m/s | ballon ( 19.6, 49.8) à  0.4 m | porteur lui | adversaire le plus proche ( 19.1, 48.9) à  1.4 m
+     3689.0 joueur ( 18.6, 49.0)  3.2 m/s | ballon ( 18.3, 48.8) à  0.4 m | porteur lui | adversaire le plus proche ( 17.9, 48.2) à  1.1 m
+     3689.5 joueur ( 18.1, 48.6)  1.3 m/s | ballon ( 18.5, 48.4) à  0.4 m | porteur lui | adversaire le plus proche ( 17.3, 48.7) à  0.8 m
+     3690.0 joueur ( 18.1, 48.7)  0.2 m/s | ballon ( 23.4, 49.8) à  5.4 m | porteur - | adversaire le plus proche ( 16.8, 49.4) à  1.4 m
+     3690.5 joueur ( 17.8, 49.1)  1.0 m/s | ballon ( 31.1, 51.6) à 13.6 m | porteur - | adversaire le plus proche ( 16.0, 49.4) à  1.8 m
+
+## depot-1.json t=4556.0 s, joueur 10 (home), relevé [4556.0, 1.7, 44, False]
+     4555.0 joueur ( 36.6, 13.7)  2.8 m/s | ballon ( 37.0, 13.8) à  0.4 m | porteur lui | adversaire le plus proche ( 34.8, 14.3) à  1.9 m
+     4555.5 joueur ( 38.0, 14.2)  3.0 m/s | ballon ( 38.4, 14.3) à  0.4 m | porteur lui | adversaire le plus proche ( 36.2, 14.3) à  1.8 m
+  >  4556.0 joueur ( 39.5, 14.6)  3.1 m/s | ballon ( 39.9, 14.8) à  0.4 m | porteur lui | adversaire le plus proche ( 38.0, 14.4) à  1.5 m
+     4556.5 joueur ( 41.0, 14.5)  3.0 m/s | ballon ( 40.6, 13.7) à  0.9 m | porteur lui | adversaire le plus proche ( 40.8, 15.6) à  1.1 m
+     4557.0 joueur ( 42.6, 13.7)  3.7 m/s | ballon ( 42.9, 12.9) à  0.8 m | porteur lui | adversaire le plus proche ( 41.7, 15.2) à  1.8 m
+     4557.5 joueur ( 44.6, 12.6)  4.5 m/s | ballon ( 45.0, 11.8) à  0.9 m | porteur lui | adversaire le plus proche ( 43.4, 14.5) à  2.2 m
+     4558.0 joueur ( 46.6, 11.2)  5.0 m/s | ballon ( 46.7, 10.2) à  1.0 m | porteur lui | adversaire le plus proche ( 45.8, 13.4) à  2.4 m
+
+## depot-1.json t=5568.5 s, joueur 18 (away), relevé [5568.5, 4.0, 38, True]
+     5567.5 joueur ( 49.0, 21.4)  3.4 m/s | ballon ( 48.6, 21.4) à  0.4 m | porteur lui | adversaire le plus proche ( 48.2, 29.5) à  8.1 m
+     5568.0 joueur ( 47.6, 21.5)  2.9 m/s | ballon ( 47.2, 21.6) à  0.4 m | porteur lui | adversaire le plus proche ( 47.6, 27.5) à  5.9 m
+  >  5568.5 joueur ( 46.1, 21.8)  3.1 m/s | ballon ( 45.7, 21.8) à  0.4 m | porteur lui | adversaire le plus proche ( 46.5, 25.2) à  3.5 m
+     5569.0 joueur ( 44.7, 22.2)  2.9 m/s | ballon ( 45.1, 22.2) à  0.4 m | porteur lui | adversaire le plus proche ( 44.9, 23.2) à  1.0 m
+     5569.5 joueur ( 44.4, 22.6)  0.9 m/s | ballon ( 45.3, 23.3) à  1.2 m | porteur lui | adversaire le plus proche ( 43.0, 22.8) à  1.4 m
+     5570.0 joueur ( 44.7, 23.4)  1.7 m/s | ballon ( 44.7, 23.4) à  0.0 m | porteur - | adversaire le plus proche ( 42.3, 23.5) à  2.4 m
+     5570.5 joueur ( 45.3, 23.8)  1.5 m/s | ballon ( 50.0, 19.0) à  6.8 m | porteur - | adversaire le plus proche ( 42.8, 24.5) à  2.7 m

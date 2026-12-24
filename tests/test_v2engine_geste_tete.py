@@ -18,7 +18,7 @@ from v2engine.decision import (CLEARANCE_DISTANCE_M, CLEARANCE_KEEP_SHARE, HEADE
 from v2engine.geometry import Vec2
 from v2engine.match import DEGAGEMENT_TETE, _step_ball
 from v2engine.movement import PlayerState
-from v2engine.possession import control_probability, pressure
+from v2engine.possession import control_probability, header_clearance_reach, pressure
 from v2engine.trace import (DEGAGEMENT, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, EventLog, HeaderRecord,
                             ShotEvent)
 from tests.scenes import seed_scene
@@ -39,7 +39,8 @@ def test_constants_validated_by_the_owner() -> None:
     assert (HEADER_PASS_RANGE_M, HEADER_SHOT_RANGE_M, CLEARANCE_DISTANCE_M, CLEARANCE_KEEP_SHARE) == (20.0, 16.0, 30.0,
                                                                                                         0.4)
     assert HEADER_NEUTRAL_NOTE == 50
-    assert set(HEADER_NEUTRAL_ATTRIBUTES) == {"Passing", "Technique", "Crossing", "Finishing", "Long Shots"}
+    # Passing n'est plus neutre depuis le ticket v2-realisme/L55a (DEC-229) : la remise de la tête la lit (contexte et dosage)
+    assert set(HEADER_NEUTRAL_ATTRIBUTES) == {"Technique", "Crossing", "Finishing", "Long Shots"}
 
 
 def test_header_twin_neutralises_only_the_gesture_notes() -> None:
@@ -48,7 +49,8 @@ def test_header_twin_neutralises_only_the_gesture_notes() -> None:
     assert all(twin.attributes[a] == 50 for a in HEADER_NEUTRAL_ATTRIBUTES)
     for a in ("Decisions", "Vision", "First Touch", "Heading"):
         assert twin.attributes[a] == player.attributes[a]
-    assert player.attributes["Passing"] == 95  # l'original ne change pas
+    assert twin.attributes["Passing"] == 95  # lu par la remise de la tête (L55a)
+    assert player.attributes["Finishing"] == 10  # l'original ne change pas
     bare = replace(player, attributes=None)  # joueur sans fiche (scènes synthétiques) : notes par défaut
     assert all(header_twin(bare).attributes[a] == 50 for a in HEADER_NEUTRAL_ATTRIBUTES)
 
@@ -86,8 +88,9 @@ def test_header_options_filter_ranges_add_clearance_and_cushion_by_control() -> 
     # dégagement dans sa moitié, valeur dans la monnaie commune
     defender = _p("D", "home", 12.0, 34.0)
     [clear] = [o for o in header_options(defender, [], GOAL, None, [defender], Vec2(10.0, 0.0)) if o.kind == "clearance"]
-    point = clearance_point(defender)
-    assert clear.point == point
+    # à la portée que donne le choc, ticket L57b (30 m au pied seulement)
+    point = clearance_point(defender, header_clearance_reach(defender, Vec2(1.0, 0.0), Vec2(10.0, 0.0), 0.0)[1])
+    assert clear.point == point and point.x < 12.0 + CLEARANCE_DISTANCE_M
     assert clear.value == pytest.approx(option_value(defender, None, CLEARANCE_KEEP_SHARE, danger(point, "home"),
                                                      point))
     assert header_gesture(clear) and header_gesture(shot) and not header_gesture(dribble)

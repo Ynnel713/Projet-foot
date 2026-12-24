@@ -95,9 +95,9 @@ def test_the_carte_is_read_with_its_announced_attributes() -> None:
     assert len(STATES) >= 50
     assert {"Pace", "Dribbling", "Finishing", "Balance", "Reflexes", "One on Ones", "Handling", "Jumping Reach",
             "Taille", "Rushing Out (Tendency)", "Eccentricity",
-            "Kicking", "Throwing", "Crossing"} <= set(ANNOUNCED)  # Crossing : centre (ticket
-    # v2-attributs-restants/01)
-    assert {"Natural Fitness", "Heading"}.isdisjoint(ANNOUNCED)
+            "Kicking", "Throwing", "Crossing", "Heading"} <= set(ANNOUNCED)  # Crossing : centre (ticket
+    # v2-attributs-restants/01) ; Heading : remise de la tête (ticket v2-realisme/L55a)
+    assert {"Natural Fitness"}.isdisjoint(ANNOUNCED)
 
 
 def test_every_attribute_announced_with_effect_is_read_by_the_engine() -> None:
@@ -226,6 +226,9 @@ PLANS = {
     "Jumping Reach": Plan(mini_match, 120.0, 10),
     "Taille": Plan(mini_match, 120.0, 10),
     "Crossing": Plan(centre, 4.0, 100),  # centre : précision tirée au départ (ticket v2-attributs-restants/01)
+    # remise de la tête (ticket v2-realisme/L55a) : n'agit qu'au contact de la tête (plafond du choc, note de la remise,
+    # choix du geste) ; scène du centre, première divergence à la graine 3, pas 20 (PC, 22/12/2026)
+    "Heading": Plan(centre, 4.0, 100),
 }
 
 

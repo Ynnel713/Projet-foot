@@ -1,0 +1,32 @@
+diff --git a/v2engine/anticipation.py b/v2engine/anticipation.py
+index b335695f..a7d31ab6 100644
+--- a/v2engine/anticipation.py
++++ b/v2engine/anticipation.py
+@@ -13,7 +13,7 @@ from v2engine.attributes import success_probability
+ from v2engine.condition import effective_rating
+ from v2engine.flux import PERCEPTION
+ from v2engine.geometry import Vec2, clamp_to_pitch
+-from v2engine.movement import PlayerState, reaches_by, time_to_reach_s
++from v2engine.movement import PlayerState, max_speed_mps, reaches_by, time_to_reach_s
+ from v2engine.portee import first_reachable_s, player_body_ceiling_m, player_ceiling_m
+ 
+ # Constantes produit validées par le propriétaire (24/10/2026), courbe partagée du guide.
+@@ -94,14 +94,14 @@ def loose_ball_target(player: PlayerState, ball_position: Vec2, ball_velocity: V
+ 
+ def meeting_point(player: PlayerState, ball_position: Vec2, ball_velocity: Vec2) -> Vec2:
+     """Point de la trajectoire RÉELLE du ballon (freinée, `freinage.position_after`) que `player` peut
+-    atteindre le plus tôt, au temps d'arrivée commun (`movement.time_to_reach_s`, ticket v2-realisme/L164b) -- là où
+-    un receveur vient couper le ballon (ticket v2-socle/01). S'il ne peut l'atteindre nulle part en route, son point
+-    d'arrêt."""
++    atteindre le plus tôt, à sa vitesse de pointe -- là où un receveur vient couper le ballon (ticket
++    v2-socle/01). S'il ne peut l'atteindre nulle part en route, son point d'arrêt."""
++    speed = max_speed_mps(effective_rating(player, "Pace"))
+     horizon = freinage.time_to_slow(ball_velocity.length(), 0.0)  # jusqu'à l'arrêt réel (ticket v2-realisme/14a2a)
+     t = 0.0
+     while t < horizon:
+         point = freinage.position_after(ball_position, ball_velocity, t)
+-        if reaches_by(player, point, t):  # `time_to_reach_s(player, point) <= t`, élagué (même résultat)
++        if player.position.distance_to(point) <= speed * t:
+             return clamp_to_pitch(point)  # borné au terrain (ticket v2-collectif/29)
+         t += 0.1
+     return clamp_to_pitch(freinage.stop_position(ball_position, ball_velocity))

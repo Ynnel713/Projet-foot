@@ -1,0 +1,58 @@
+autotest (géométrie et scène) :
+  OK
+matchs : 100
+empreintes identiques à L188-l99-sonde-100.json : 100/100
+contrôle de recalcul : appels contrôlés 4455156, compensations réelles 695054, écarts du clone 0, tirages absents 0, places contrôlées 15217419, places hors recalcul 0
+réceptions dans Zaxe' exclues : sans instantané de passe 213, passeur non retrouvé 344, coup de pied arrêté ou remise 57
+
+réceptions retenues dans Zaxe : 4016 (40.16 par match) ; dans Zaxe' : 6260
+
+strate S1 : 379 réceptions (3.79 par match)
+  I1 libre à 5 m : 0.193 [0.152 ; 0.235] (demi-largeur 0.042)
+  I1 à 3 m : 0.501 ; I1 dans Zaxe' : 0.232 [0.199 ; 0.264]
+  Zaxe vide : 0.024
+  place du MDC sorti vide : 0.636
+  défenseur le plus proche (m) : médiane 3.01 ; postes : DC 203, MDC 61, RB 41, LB 25, MC 22, AD 14
+  nombre de MDC : 1 175, 2 204
+  tir du receveur en 3 s : 0.127 ; buts : 5
+  rôle du MDC sorti : sans rôle 218, marquage 68, presseur 54, sans rôle, sorti du bloc 19, couverture 11, lecteur 9
+  deux MDC sortis : 45
+  cause des 73 réceptions I1 (au départ de la passe) :
+    C1 : 0 (0.000)
+    C2 : 0 (0.000)
+    C3 : 13 (0.178)
+    C4 : 60 (0.822)
+    C4, clauses : place pas plus près du but que le ballon 47, place déjà tenue 12, place au-delà de la moitié 1
+    menace retenue = receveur : 13
+    sensibilité, classement au pas où le trou s'ouvre : C1 2, C2 3, C3 25, C4 43, absent 0
+
+strate S0 : 583 réceptions (5.83 par match)
+  I1 libre à 5 m : 0.151 [0.123 ; 0.180] (demi-largeur 0.028)
+  I1 à 3 m : 0.491 ; I1 dans Zaxe' : 0.208 [0.183 ; 0.233]
+  Zaxe vide : 0.022
+  défenseur le plus proche (m) : médiane 2.97 ; postes : DC 314, MDC 74, MC 71, RB 56, LB 34, AG 11
+  nombre de MDC : 1 489, 2 94
+  tir du receveur en 3 s : 0.148 ; buts : 8
+
+strate Sint : 1404 réceptions (14.04 par match)
+  I1 libre à 5 m : 0.172 [0.153 ; 0.191] (demi-largeur 0.019)
+  I1 à 3 m : 0.504 ; I1 dans Zaxe' : 0.226 [0.207 ; 0.243]
+  Zaxe vide : 0.024
+  défenseur le plus proche (m) : médiane 3.02 ; postes : DC 661, MDC 297, MC 123, RB 117, LB 91, AD 37
+  nombre de MDC : 1 934, 2 470
+  tir du receveur en 3 s : 0.146 ; buts : 26
+
+strate sans MDC : 1650 réceptions (16.50 par match)
+  I1 libre à 5 m : 0.187 [0.168 ; 0.206] (demi-largeur 0.019)
+  I1 à 3 m : 0.502 ; I1 dans Zaxe' : 0.240 [0.224 ; 0.256]
+  Zaxe vide : 0.019
+  défenseur le plus proche (m) : médiane 3.01 ; postes : DC 777, MC 502, RB 114, MOC 101, LB 90, AG 32
+  nombre de MDC : 0 1650
+  tir du receveur en 3 s : 0.121 ; buts : 16
+entrées sans ballon dans Zaxe en S1 : 6443 (64.43 par match), libres à 5 m : 0.496
+entrées sans ballon dans Zaxe en S0 : 10659 (106.59 par match), libres à 5 m : 0.382
+
+S1 - S0 (I1) : +0.042 [-0.008 ; +0.093] ; C1 : 0.000 ; réceptions S1 379, S0 583
+issue (règle du contrat, lue par la session) : négative
+témoins : buts 5.97, tirs 35.46 par match
+durée : 15.6 min

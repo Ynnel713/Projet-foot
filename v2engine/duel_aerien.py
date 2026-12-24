@@ -19,7 +19,8 @@ en pourcentage de duels gagnés : non trouvé.
 
 Pas de double comptage (`docs/CARTE_ATTRIBUTS_V2.md`, décision du propriétaire du 30/11/2026 : « Règle de la
 branche ») : la hauteur effective reprend la taille et la détente de `portee`, celles qui disent qui peut atteindre le
-ballon, sans bonus en plus ; Strength n'entre que par la part du contact du 11b ; Balance joue après le contact (12c,
+ballon, sans bonus en plus ; Heading n'entre que par le timing du saut (`portee.timing_loss_m`, ticket
+v2-realisme/L55c, DEC-229 : la même perte que pour l'atteinte, « Tout valider », propriétaire, 22/12/2026) ; Strength n'entre que par la part du contact du 11b ; Balance joue après le contact (12c,
 dans `match`). Aucun `hash()`, aucune horloge : seul tirage, le gagnant, sur le flux `DUEL`."""
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ from v2engine.duel import box_prudence, contact_share, foul_probability, tackle_
 from v2engine.flux import DUEL
 from v2engine.geometry import in_penalty_area
 from v2engine.movement import PlayerState
-from v2engine.portee import player_ceiling_m, player_height_m, player_jump_m, uses_hands
+from v2engine.portee import player_ceiling_m, player_height_m, player_jump_m, timing_loss_m, uses_hands
 
 DUEL_RADIUS_M = 1.0
 RUN_UP_MPS = 3.0
@@ -51,19 +52,21 @@ def has_run_up(player: PlayerState) -> bool:
     return math.hypot(player.velocity.x, player.velocity.y) >= RUN_UP_MPS
 
 
-def effective_height_m(player: PlayerState, share: float) -> float:
+def effective_height_m(player: PlayerState, share: float, timing_s: float = 0.0) -> float:
     """Hauteur effective dans le duel : taille + détente (réduite sans élan) + placement au contact, `share` étant la
-    part du contact que `player` gagne (0,25 à 0,75)."""
+    part du contact que `player` gagne (0,25 à 0,75) ; `timing_s` : écart de timing de son saut (ticket L55c), qui
+    lui coûte au plus toute sa détente."""
     jump = player_jump_m(player) * (1.0 if has_run_up(player) else STANDING_JUMP_SHARE)
     placement = PLACEMENT_M * max(-1.0, min(1.0, (share - 0.5) / _SHARE_SPAN))
-    return player_height_m(player) + jump + placement
+    return player_height_m(player) + max(0.0, jump - timing_loss_m(timing_s)) + placement
 
 
-def win_probability(a: PlayerState, b: PlayerState) -> float:
+def win_probability(a: PlayerState, b: PlayerState, timing_a_s: float = 0.0, timing_b_s: float = 0.0) -> float:
     """Chance que `a` gagne le duel aérien face à `b` : courbe en S de l'écart des hauteurs effectives, bornée à
-    [`DUEL_MIN`, `DUEL_MAX`]. Symétrique : `win_probability(b, a) = 1 - win_probability(a, b)`."""
+    [`DUEL_MIN`, `DUEL_MAX`]. Symétrique : `win_probability(b, a) = 1 - win_probability(a, b)`. Écarts de timing de leurs
+    sauts : ticket L55c."""
     share = contact_share(a, b)
-    gap = effective_height_m(a, share) - effective_height_m(b, 1.0 - share)
+    gap = effective_height_m(a, share, timing_a_s) - effective_height_m(b, 1.0 - share, timing_b_s)
     return min(DUEL_MAX, max(DUEL_MIN, 1.0 / (1.0 + math.exp(-gap / DUEL_SCALE_M))))
 
 
@@ -95,9 +98,9 @@ class AerialDuelResult:
     contact_loser: tuple[PlayerState, ...]  # perdant(s) du contact (Strength ; égalité : les deux), pour le 12c
 
 
-def resolve(a: PlayerState, b: PlayerState) -> AerialDuelResult:
+def resolve(a: PlayerState, b: PlayerState, timing_a_s: float = 0.0, timing_b_s: float = 0.0) -> AerialDuelResult:
     """Tire le gagnant (flux DUEL) ; rend aussi le ou les perdants du contact au sens du 12c (part au plus 0,5)."""
-    p_a = win_probability(a, b)
+    p_a = win_probability(a, b, timing_a_s, timing_b_s)
     a_wins = DUEL.random() < p_a
     share = contact_share(a, b)
     contact_loser = tuple(p for p, s in ((a, share), (b, 1.0 - share)) if s <= 0.5)

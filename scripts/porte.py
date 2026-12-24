@@ -15,6 +15,9 @@ Usage (racine du dépôt) :
   porte 0 (ticket v2-realisme/L141) : mêmes rôles, plus banc-l140b=... banc-l140c=...
   porte 1 (ticket v2-realisme/L142) : banc, trace, suivi, bloc (réf. et cand.), ligne-ref=... ligne-cand=...
       banc-l53b=... banc-l117=... banc-l133=...
+  porte 2 (ticket v2-realisme/L54a) : banc, trace, suivi, bloc, ligne (réf. et cand.), banc-l188=...
+      alignement-ref=... alignement-cand=...
+  témoins de la règle 4 à la porte 2 : temoins ref1=REF.json cand1=CAND.json ref2=... cand2=... (deux séries réunies)
   batterie de non-dégradation (DEC-155, ticket v2-realisme/L173) : batterie banc-ref=REF.json banc-cand=CAND.json
 """
 
@@ -184,7 +187,79 @@ def _porte_1() -> tuple[Ligne, ...]:
 
 
 PORTE_1 = _porte_1()
-PORTES = {"A": PORTE_A, "0": PORTE_0, "1": PORTE_1}
+
+
+# Porte 2, défense (ticket v2-realisme/L54a, DEC-253) : lignes de la porte 1 contre son candidat (`236986c`). Exceptions
+# écrites avant la série : lignes 9 et 15 (baisses du `L164b` et du `L188`, acceptées en dettes par le propriétaire le
+# 23/12/2026) et ligne 13 (contenu changé au `L188`, DEC-215) contre `L188-apres-100.json` ; écart contre la porte 1 en
+# information, sauf la ligne 13 (plus comparable). Ligne 18 : alignement de la dernière ligne (`sonde_alignement_ligne`).
+# Ligne 6 en lecture seule au rejeu (DEC-264, propriétaire, 24/12/2026) : famille de 27 tests
+def _porte_2() -> tuple[Ligne, ...]:
+    lignes = []
+    for ligne in PORTE_1:
+        if ligne.info:
+            continue
+        if ligne.nom.startswith("14."):
+            lignes.append(replace(ligne, nom="14. Hors-jeu par match", ref="banc-ref"))
+        elif ligne.nom.startswith("6."):
+            lignes.append(replace(ligne, nom="6 (info, DEC-264, dette D-09)." + ligne.nom[2:], info=True))
+        elif ligne.nom.startswith(("9.", "13.", "15.")):
+            lignes.append(replace(ligne, nom=ligne.nom + " (référence : L188)", ref="banc-l188"))
+            if not ligne.nom.startswith("13."):
+                numero, reste = ligne.nom.split(".", 1)
+                lignes.append(replace(ligne, nom=f"{numero} (info, cumul depuis la porte 1).{reste}", info=True))
+        else:
+            lignes.append(ligne)
+    lignes.append(Ligne("18. Alignement de la dernière ligne : médiane des défenseurs moins le plus reculé (m)",
+                        "alignement-ref", "alignement-cand", "écart d'alignement (m)", HAUSSE))
+    lignes.append(Ligne("18 (info). Alignement, ballon à 25 m ou moins du but (m)", "alignement-ref", "alignement-cand",
+                        "écart d'alignement, ballon à 25 m ou moins (m)", HAUSSE, info=True))
+    lignes.append(Ligne("18 (info). Passes avec un attaquant gardé en jeu par le plus reculé seul (part)",
+                        "alignement-ref", "alignement-cand", _kept_onside, HAUSSE, info=True))
+    return tuple(lignes)
+
+
+def _kept_onside(m: dict) -> float | None:
+    return m["passes avec attaquant gardé en jeu par le plus reculé seul"] / m["passes"] if m["passes"] else None
+
+
+PORTE_2 = _porte_2()
+PORTES = {"A": PORTE_A, "0": PORTE_0, "1": PORTE_1, "2": PORTE_2}
+
+# Règle 4 du `L136` à la porte 2 (décision du propriétaire du 23/12/2026 : « Preuve pour tirs et face-à-face ») : deux
+# séries réunies, chacune appariée par graine à sa référence. Baisse démontrée = intervalle à 95 % entièrement sous 0 ;
+# exigée pour les tirs et les deux mesures de face-à-face ; buts : écart moyen sous 0
+TEMOINS_PORTE_2 = (("buts par match", False), ("tirs par équipe", True), ("face-à-face : tirs par match", True),
+                   ("gardien : face-à-face par match", True))
+
+
+def witnesses(series: list[tuple[dict, dict]]) -> list[dict]:
+    rows = []
+    for cle, exigee in TEMOINS_PORTE_2:
+        diffs, refs = [], []
+        for ref, cand in series:
+            same_matches(ref, cand)
+            a, b = values(ref, cle), values(cand, cle)
+            for g in sorted(set(a) & set(b)):
+                diffs.append(b[g] - a[g])
+                refs.append(a[g])
+        s = summary(diffs)
+        low, high = s["ic95"]
+        tenue = high < 0.0 if exigee else s["moyenne"] < 0.0
+        rows.append({"clé": cle, "référence": statistics.fmean(refs), "écart": s["moyenne"], "ic95": (low, high),
+                     "n": s["n"], "règle": "baisse démontrée" if exigee else "écart moyen sous 0",
+                     "verdict": "tenue" if tenue else "DIAGNOSTIC"})
+    return rows
+
+
+def render_witnesses(rows: list[dict]) -> str:
+    out = ["Témoins de la règle 4 (porte 2) ; un seul « DIAGNOSTIC » suffit à l'ouvrir avant la phase 3.", ""]
+    for r in rows:
+        ref, (low, high) = r["référence"], r["ic95"]
+        out.append(f"{r['clé']}\n  référence {ref:.4g} ; écart {r['écart']:+.4g} [{low:+.3g} ; {high:+.3g}] "
+                   f"({r['écart'] / ref:+.1%}) ; n = {r['n']} ; exigé : {r['règle']} ; {r['verdict']}")
+    return "\n".join(out)
+
 
 # Batterie de non-dégradation (DEC-155, 19/12/2026, ticket v2-realisme/L173 ; contrat : docs/agents/portes.md, section
 # « Batterie de non-dégradation et gardes des dettes ») : 12 clés du banc figées, rapportées dans toute série d'un lot
@@ -301,6 +376,8 @@ def _load(path: str) -> dict:
 def values(doc: dict, extract: str | Callable[[dict], float | None]) -> dict[int, float]:
     """Valeur par graine : clé du banc (`par match`, alignée sur `matchs`) ou fonction d'un match de sonde."""
     if isinstance(extract, str):
+        if "par match" not in doc:  # relevé de sonde : clé de chaque match
+            return {m["match"]: m[extract] for m in doc["matchs"] if m[extract] is not None}
         return {g: v for g, v in zip(doc["matchs"], doc["par match"][extract]) if v is not None}
     out = {}
     for m in doc["matchs"]:
@@ -383,6 +460,10 @@ def main(argv: list[str]) -> None:
         if missing:
             raise SystemExit(f"relevés manquants : {', '.join(sorted(missing))}")
         print(render_battery(battery(_load(paths["banc-ref"]), _load(paths["banc-cand"]))))
+        return
+    if porte == "temoins":
+        numeros = sorted(role[4:] for role in paths if role.startswith("cand"))
+        print(render_witnesses(witnesses([(_load(paths[f"ref{n}"]), _load(paths[f"cand{n}"])) for n in numeros])))
         return
     lignes = PORTES[porte]
     needed = {r for ligne in lignes for r in (ligne.ref, ligne.cand)}
