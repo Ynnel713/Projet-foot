@@ -1,0 +1,29 @@
+base : 4.95 buts, tirs par équipe 15.9, cadrés 0.33, xG 4.92, passes 1348, réussies 0.866, centres par équipe 4.8, corners 4.0, face-à-face 16.3, fautes 22.8, tacles 44.1
+moins 2 buts : 2.96 buts [2.12 ; 3.79], écart -1.99 [-2.00 ; -1.99] | 4.5 : établie ; 2.7 : non atteinte | tirs par équipe 15.9, cadrés 0.33, xG 4.92, passes 1348, réussies 0.866, centres par équipe 4.8, corners 4.0, face-à-face 16.3, fautes 22.8, tacles 44.1
+copie : 4.95 buts [4.11 ; 5.79], écart +0.00 [+0.00 ; +0.00] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 15.9, cadrés 0.33, xG 4.92, passes 1348, réussies 0.866, centres par équipe 4.8, corners 4.0, face-à-face 16.3, fautes 22.8, tacles 44.1
+base : 5.56 buts, tirs par équipe 16.4, cadrés 0.37, xG 4.97, passes 1338, réussies 0.870, centres par équipe 4.6, corners 4.1, face-à-face 18.1, fautes 24.1, tacles 46.7
+moins 2 buts : 3.56 buts [3.00 ; 4.12], écart -1.99 [-2.00 ; -1.99] | 4.5 : établie ; 2.7 : non atteinte | tirs par équipe 16.4, cadrés 0.37, xG 4.97, passes 1338, réussies 0.870, centres par équipe 4.6, corners 4.1, face-à-face 18.1, fautes 24.1, tacles 46.7
+copie : 5.56 buts [5.00 ; 6.12], écart +0.00 [+0.00 ; +0.00] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 16.4, cadrés 0.37, xG 4.97, passes 1338, réussies 0.870, centres par équipe 4.6, corners 4.1, face-à-face 18.1, fautes 24.1, tacles 46.7
+ATT-01b relu (tableau 3, lecture A2 attendue : Aggression [+9,0 ; +19,2], Tackling [+0,6 ; +5,2], Decisions [-0,092 ; -0,076]) :
+Aggression, att01b : 85 22.6, 60 8.5, écart +14.1 [+9.03 ; +19.2], +91% : visible
+Decisions, att01b : 85 0.125, 60 0.209, écart -0.0838 [-0.092 ; -0.0755], -50% : visible
+Tackling, att01b : 85 5.3, 60 2.4, écart +2.9 [+0.602 ; +5.2], +75% : visible
+
+Copie « base » contre série existante L57b-apres2-100.json, indice 1 : buts 5 = 5 ; tirs par équipe 21,0 = 21,0 ; passes 1360 = 1360 ; part au-dessus de 19,8 km/h 0,0555080 = 0,0555080.
+Les neuf copies modifiées diffèrent de la base par un seul fichier, une seule ligne ; chaque levier change le match d'indice 1.
+
+Ajouts (Anticipation, hors-jeu) :
+copie : 5.56 buts [5.00 ; 6.12], écart +0.00 [+0.00 ; +0.00] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 16.4, cadrés 0.37, xG 4.97, passes 1338, réussies 0.870, centres par équipe 4.6, corners 4.1, face-à-face 18.1, fautes 24.1, tacles 46.7, hors-jeu 4.0
+Anticipation, att01b : 85 95.5, 60 83.8, écart +11.7 [+6.35 ; +17.1], +13% : effet établi
+
+Ajouts du 24/12/2026 après la revue (mode prix, préparation) :
+copie : buts par match : 5.557 -> 5.557, écart +0.000 [+0.000 ; +0.000], 79 matchs
+copie : passes par match : 1338.316 -> 1338.316, écart +0.000 [+0.000 ; +0.000], 79 matchs
+copie : buts par tir, tous matchs réunis : 0.170 -> 0.170
+copie : lignes à écart nul 16 sur 16
+moins 2 buts : buts par match : 5.557 -> 3.557, écart -2.000 [-2.000 ; -2.000], 79 matchs
+moins 2 buts : passes par match : 1338.316 -> 1358.316, écart +20.000 [+20.000 ; +20.000], 79 matchs
+moins 2 buts : buts par tir, tous matchs réunis : 0.170 -> 0.109
+moins 2 buts : lignes à écart nul 14 sur 16
+préparation interrompue : copie « x » prête : False
+copie A : 3 lignes changées dans shooting.py

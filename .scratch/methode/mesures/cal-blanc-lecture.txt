@@ -1,0 +1,55 @@
+Leviers seuls, graines 1 à 20 :
+base : 4.95 buts, tirs par équipe 15.9, cadrés 0.33, xG 4.92, passes 1348, réussies 0.866, centres par équipe 4.8, corners 4.0, face-à-face 16.3, fautes 22.8, tacles 44.1, hors-jeu 4.4
+gene : 4.60 buts [3.62 ; 5.58], écart -0.35 [-1.59 ; +0.89] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 15.9, cadrés 0.33, xG 4.77, passes 1341, réussies 0.870, centres par équipe 4.6, corners 3.6, face-à-face 20.4, fautes 22.6, tacles 44.2, hors-jeu 3.5
+dispersion : 4.60 buts [3.61 ; 5.59], écart -0.35 [-1.46 ; +0.76] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 15.0, cadrés 0.31, xG 4.70, passes 1333, réussies 0.867, centres par équipe 5.0, corners 3.9, face-à-face 19.6, fautes 23.6, tacles 41.1, hors-jeu 5.2
+contre : 4.65 buts [3.32 ; 5.98], écart -0.30 [-1.77 ; +1.17] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 15.7, cadrés 0.35, xG 4.39, passes 1348, réussies 0.868, centres par équipe 4.9, corners 4.8, face-à-face 20.2, fautes 23.6, tacles 43.4, hors-jeu 4.2
+marquage : 5.00 buts [3.89 ; 6.11], écart +0.05 [-0.99 ; +1.09] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 16.5, cadrés 0.35, xG 4.70, passes 1332, réussies 0.870, centres par équipe 4.4, corners 4.2, face-à-face 16.8, fautes 22.8, tacles 44.5, hors-jeu 5.0
+conduite : 5.05 buts [3.98 ; 6.12], écart +0.10 [-1.05 ; +1.25] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 16.4, cadrés 0.36, xG 4.99, passes 1401, réussies 0.868, centres par équipe 4.5, corners 3.7, face-à-face 16.4, fautes 22.5, tacles 42.5, hors-jeu 3.8
+appels : 5.25 buts [4.17 ; 6.33], écart +0.30 [-0.70 ; +1.30] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 17.7, cadrés 0.37, xG 5.24, passes 1338, réussies 0.866, centres par équipe 4.5, corners 5.2, face-à-face 18.6, fautes 22.9, tacles 43.6, hors-jeu 4.5
+lecture : 5.35 buts [4.24 ; 6.46], écart +0.40 [-0.69 ; +1.49] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 17.6, cadrés 0.39, xG 5.23, passes 1351, réussies 0.862, centres par équipe 4.9, corners 4.6, face-à-face 19.7, fautes 22.1, tacles 43.5, hors-jeu 6.0
+gardien : 5.65 buts [4.34 ; 6.96], écart +0.70 [-0.48 ; +1.88] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 15.7, cadrés 0.39, xG 4.87, passes 1345, réussies 0.864, centres par équipe 4.8, corners 4.4, face-à-face 21.2, fautes 24.0, tacles 46.0, hors-jeu 4.0
+ligne : 6.35 buts [5.04 ; 7.66], écart +1.40 [-0.22 ; +3.02] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 19.4, cadrés 0.36, xG 6.01, passes 1346, réussies 0.871, centres par équipe 5.7, corners 5.2, face-à-face 19.6, fautes 22.6, tacles 41.6, hors-jeu 2.5
+
+Combinaison A, graines 1 à 20 :
+base : 4.95 buts, tirs par équipe 15.9, cadrés 0.33, xG 4.92, passes 1348, réussies 0.866, centres par équipe 4.8, corners 4.0, face-à-face 16.3, fautes 22.8, tacles 44.1, hors-jeu 4.4
+A : 4.70 buts [3.88 ; 5.52], écart -0.25 [-1.36 ; +0.86] | 4.5 : non atteinte ; 2.7 : non atteinte | tirs par équipe 13.6, cadrés 0.30, xG 3.76, passes 1358, réussies 0.866, centres par équipe 4.8, corners 3.4, face-à-face 22.4, fautes 23.6, tacles 43.8, hors-jeu 4.5
+
+Combinaison A, rejeu, graines 21 à 99 :
+base : 5.56 buts, tirs par équipe 16.4, cadrés 0.37, xG 4.97, passes 1338, réussies 0.870, centres par équipe 4.6, corners 4.1, face-à-face 18.1, fautes 24.1, tacles 46.7, hors-jeu 4.0
+A : 4.35 buts [3.78 ; 4.93], écart -1.20 [-1.90 ; -0.50] | 4.5 : atteinte ; 2.7 : non atteinte | tirs par équipe 12.9, cadrés 0.32, xG 3.76, passes 1358, réussies 0.868, centres par équipe 5.1, corners 3.9, face-à-face 22.1, fautes 24.6, tacles 46.9, hors-jeu 4.0
+
+Prix payé, graines 21 à 99 :
+buts par match : 5.557 -> 4.354, écart -1.203 [-1.900 ; -0.505], 79 matchs
+passes par match : 1338.316 -> 1358.190, écart +19.873 [+4.230 ; +35.517], 79 matchs
+xG neutre par match : 4.972 -> 3.755, écart -1.217 [-1.509 ; -0.924], 79 matchs
+tirs par équipe : 16.380 -> 12.943, écart -3.437 [-4.176 ; -2.697], 79 matchs
+tirs cadrés (part) : 0.368 -> 0.317, écart -0.052 [-0.079 ; -0.024], 79 matchs
+conversion des tirs (part) : 0.166 -> 0.158, écart -0.009 [-0.031 ; +0.013], 79 matchs
+arrêts par match : 6.633 -> 4.165, écart -2.468 [-3.180 ; -1.757], 79 matchs
+part des tirs de près (16 m) : 0.630 -> 0.739, écart +0.109 [+0.081 ; +0.138], 79 matchs
+gardien : face-à-face par match : 18.063 -> 22.139, écart +4.076 [+2.810 ; +5.341], 79 matchs
+centres par équipe : 4.576 -> 5.114, écart +0.538 [+0.080 ; +0.995], 79 matchs
+corners par match : 4.139 -> 3.899, écart -0.241 [-0.853 ; +0.372], 79 matchs
+passes réussies (part) : 0.870 -> 0.868, écart -0.002 [-0.005 ; +0.001], 79 matchs
+fautes par match : 24.114 -> 24.595, écart +0.481 [-0.665 ; +1.627], 79 matchs
+tacles par match : 46.696 -> 46.911, écart +0.215 [-1.162 ; +1.593], 79 matchs
+hors-jeu par match : 4.025 -> 3.975, écart -0.051 [-0.736 ; +0.635], 79 matchs
+penaltys par match : 0.278 -> 0.367, écart +0.089 [-0.108 ; +0.286], 79 matchs
+buts par tir, tous matchs réunis : 0.170 -> 0.168
+
+Attributs, 85 contre 60, indices 602 à 621 :
+Aggression, A : 85 23.4, 60 9.45, écart +14 [+10.7 ; +17.3], +85% : visible
+Aggression, base : 85 22.4, 60 9.45, écart +12.9 [+9.04 ; +16.9], +81% : visible
+Anticipation, A : 85 78.7, 60 71.5, écart +7.25 [+3.6 ; +10.9], +10% : effet établi
+Anticipation, base : 85 76.7, 60 65.7, écart +11 [+7.76 ; +14.2], +15% : visible
+Decisions, A : 85 0.117, 60 0.212, écart -0.0948 [-0.102 ; -0.0876], -58% : visible
+Decisions, base : 85 0.121, 60 0.212, écart -0.091 [-0.0989 ; -0.083], -55% : visible
+Finishing, A : 85 1.35, 60 0.985, écart +0.363 [+0.0698 ; +0.656], +31% : visible
+Finishing, base : 85 1.2, 60 1.1, écart +0.102 [-0.382 ; +0.586], +9% : non établi
+Tackling, A : 85 8.55, 60 3.9, écart +4.65 [+3.24 ; +6.06], +75% : visible
+Tackling, base : 85 8.8, 60 3.65, écart +5.15 [+2.91 ; +7.39], +83% : visible
+Aggression, effet dans A moins effet dans base : +1.05 [-4.39 ; +6.49]
+Anticipation, effet dans A moins effet dans base : -3.75 [-9.32 ; +1.82]
+Decisions, effet dans A moins effet dans base : -0.00383 [-0.011 ; +0.00335]
+Finishing, effet dans A moins effet dans base : +0.261 [-0.366 ; +0.888]
+Tackling, effet dans A moins effet dans base : -0.5 [-3.05 ; +2.05]
