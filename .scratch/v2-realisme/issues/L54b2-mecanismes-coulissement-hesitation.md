@@ -1,6 +1,6 @@
 # L54b2: Coulissement, hésitation, marqueurs en retard, cumuls de reculs (mesure seule)
 
-**Status:** à faire
+**Status:** découpé (24/12/2026, DEC-271 ; propriétaire : « Deux tickets (Recommandé) ») : [`L54b2a`](L54b2a-derniere-ligne-retards-et-trous.md), puis [`L54b2b`](L54b2b-coulissement-et-hesitation.md). Fiche gardée pour l'historique ; les règles en vigueur sont dans les deux fiches.
 
 **Origine :** découpage du `L54b` (DEC-267, 24/12/2026 ; propriétaire : « Deux tickets (Recommandé) »). Phase 2, après `L54b1` ; la phase 3 l'attend.
 

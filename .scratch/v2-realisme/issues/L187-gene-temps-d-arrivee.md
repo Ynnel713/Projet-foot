@@ -6,7 +6,7 @@
 
 **Classification :** systémique (une mesure partagée par plusieurs couches : contrôle, délai de réception, erreur de passe, décisions, remises en jeu, perception) ; fusion après la porte de sa phase.
 
-**Blocked by :** porte 2 (`L54a`) verte, `L196`, `L54b2`, `L54c` (DEC-268) ; `L164c` (même grandeur, phase 3, DEC-253, 23/12/2026).
+**Blocked by :** porte 2 (`L54a`) verte, `L196`, `L54b2a`, `L54b2b`, lots D-88 et D-87 (DEC-272), `L54c` (DEC-268) ; `L164c` (même grandeur, phase 3, DEC-253, 23/12/2026).
 
 **Dettes portées :** D-48 et D-43 (`docs/DETTES.md`) ; D-43 ajoutée le 21/12/2026 (`L23c`, DEC-202, décision du propriétaire : « L187 porte D-43 et D-48 »), avec sa contrainte : toute réduction du rayon de tacle se fait en un seul lot avec la distance d'arrêt du presseur et la zone du tacle glissé ; relit aussi la part « duel non tranché » de D-49 (grappes : 11 782 épisodes de 1 s et plus sur 13 249 sans duel tracé au `L23c`).
 
