@@ -1,0 +1,8 @@
+retard exces (moteur 18 matchs + reel) +-0.26 m ; mecanismes, a 100 matchs, +-0.09 m au plus
+trou exces (moteur 18 matchs + reel) +-0.43 m ; mecanismes, a 100 matchs, +-0.07 m au plus
+place qui descend, a 100 matchs : +-0.013 m
+rythme skillcorner métier [2293, 1222] ecart +-2.0 points (18 matchs moteur)
+rythme skillcorner métier, tous vus [2293, 780] ecart +-1.9 points (18 matchs moteur)
+rythme metrica quatre derniers [2293, 211] ecart +-3.8 points (18 matchs moteur)
+mouvements atteints {'inconnu': 17863.0, 'descend': 174383.0, 'monte': 88490.0, 'stable': 48838.0}
+controle 189992 0.0

@@ -10,7 +10,7 @@
 
 **Classification :** mesure seule. **Critère d'arrêt :** scènes, jeux de notes et seuils proposés au propriétaire avant le code ; un profil sans signature devient une dette nommée (DEC-108).
 
-**Blocked by :** `L54a`, `L54b1`, `L196`, `L54b2`. **Bloque :** phase 3.
+**Blocked by :** `L54a`, `L54b1`, `L196`, `L54b2a`, `L54b2b`, lots D-88 et D-87 (DEC-272). **Bloque :** phase 3.
 
 ## Estimation
 

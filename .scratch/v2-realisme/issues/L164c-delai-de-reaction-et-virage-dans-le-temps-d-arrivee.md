@@ -12,7 +12,7 @@
 
 **Classification :** systémique ; fusion après la porte de sa phase (`L106`). **Critère d'arrêt :** à écrire au contrat, avant le code ; instrument non validé : pas de série, retour au propriétaire.
 
-**Blocked by :** porte 2 verte, `L196`, `L54b2`, `L54c` (DEC-268), `ATT-02`. **Bloque :** `L187` (même grandeur), solde de D-41, porte 3 (`L106`), qui relit les lignes de défense de la porte 2.
+**Blocked by :** porte 2 verte, `L196`, `L54b2a`, `L54b2b`, lots D-88 et D-87 (DEC-272), `L54c` (DEC-268), `ATT-02`. **Bloque :** `L187` (même grandeur), solde de D-41, porte 3 (`L106`), qui relit les lignes de défense de la porte 2.
 
 ## Estimation
 

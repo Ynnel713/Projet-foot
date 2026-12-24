@@ -1,0 +1,115 @@
+moteur : 100 matchs ; réel : SkillCorner 20, Metrica 2 (rythme seulement)
+contrôle : 1051326 cibles recalculées, plus grand écart 0.000000 m
+
+1. RETARD DU PLUS RECULÉ SUR LA MÉDIANE (D-87), ballon à 25-40 m (lecture principale)
+  moteur 3.58 m (118830 instants), réel 1.67 m (4317) ; excès 1.91 m [1.75 ; 2.07]
+    rôle « marquer » : 1.18 m [1.11 ; 1.26], part 61.8% [57.4% ; 67.0%] (cible du rôle +1.30, en route -0.12)
+    rôle « se replacer » : 0.56 m [0.53 ; 0.58], part 29.3% [27.0% ; 32.1%] (cible du rôle +0.00, en route +0.56)
+    rôle « couvrir » : 0.47 m [0.45 ; 0.49], part 24.7% [22.5% ; 27.1%] (cible du rôle +0.46, en route +0.01)
+    erreur de Positioning : 0.39 m [0.35 ; 0.42], part 20.2% [17.7% ; 23.1%]
+    rôle « presser » : 0.32 m [0.31 ; 0.34], part 16.9% [15.5% ; 18.6%] (cible du rôle +0.29, en route +0.03)
+    rôle « zone de surface » : 0.24 m [0.22 ; 0.27], part 12.7% [11.1% ; 14.4%] (cible du rôle +0.37, en route -0.13)
+    rôle « se replier » : 0.07 m [0.06 ; 0.08], part 3.8% [3.3% ; 4.4%] (cible du rôle +0.00, en route +0.07)
+    rôle « compenser » : 0.03 m [0.02 ; 0.05], part 1.7% [1.0% ; 2.5%] (cible du rôle +0.02, en route +0.01)
+    rôle « lire une passe » : 0.03 m [0.03 ; 0.03], part 1.6% [1.4% ; 1.8%] (cible du rôle +0.04, en route -0.01)
+    rôle « autre » : 0.03 m [0.02 ; 0.03], part 1.4% [1.1% ; 1.7%] (cible du rôle +0.01, en route +0.02)
+    retard de Teamwork : 0.03 m [0.02 ; 0.03], part 1.3% [0.8% ; 1.9%]
+    situation mal perçue : 0.03 m [0.02 ; 0.03], part 1.3% [0.9% ; 1.8%]
+    ligne de passe fermée : 0.02 m [0.02 ; 0.02], part 1.1% [1.0% ; 1.3%]
+    couverture de la profondeur : 0.01 m [0.01 ; 0.02], part 0.7% [0.5% ; 0.8%]
+    évitement, battu ou au sol : 0.01 m [0.00 ; 0.01], part 0.3% [0.2% ; 0.4%]
+    place dans la forme, moins le réel : -1.51 m [-1.64 ; -1.38], part -79.1% [-93.7% ; -67.3%]
+  CAUSE NOMMÉE : rôle « marquer », 61.8% [57.4% ; 67.0%] de l'excès (un tiers exigé) ; avance sur « rôle « se replacer » » 0.62 m [0.55 ; 0.70]
+    ligne à quatre : excès 1.53 m ; rôle « marquer » 1.04, rôle « se replacer » 0.54, rôle « couvrir » 0.47
+    ligne à cinq ou plus : excès 3.13 m ; rôle « marquer » 1.61, rôle « se replacer » 0.63, rôle « couvrir » 0.47
+
+1. RETARD DU PLUS RECULÉ SUR LA MÉDIANE (D-87), ballon à 40-70 m
+  moteur 2.85 m (312623 instants), réel 1.84 m (6017) ; excès 1.01 m [0.81 ; 1.17]
+    rôle « se replacer » : 0.85 m [0.82 ; 0.88], part 83.9% [72.1% ; 104.0%] (cible du rôle +0.00, en route +0.85)
+    erreur de Positioning : 0.63 m [0.59 ; 0.68], part 62.8% [53.0% ; 78.6%]
+    rôle « marquer » : 0.46 m [0.44 ; 0.48], part 45.2% [38.8% ; 56.5%] (cible du rôle +0.68, en route -0.22)
+    rôle « couvrir » : 0.16 m [0.15 ; 0.17], part 15.5% [13.1% ; 19.8%] (cible du rôle +0.13, en route +0.02)
+    rôle « presser » : 0.13 m [0.12 ; 0.13], part 12.5% [10.6% ; 15.7%] (cible du rôle +0.14, en route -0.02)
+    rôle « compenser » : 0.12 m [0.08 ; 0.16], part 11.8% [8.2% ; 16.3%] (cible du rôle +0.13, en route -0.01)
+    situation mal perçue : 0.10 m [0.08 ; 0.12], part 9.9% [7.7% ; 13.1%]
+    rôle « autre » : 0.09 m [0.08 ; 0.09], part 8.5% [7.2% ; 10.6%] (cible du rôle +0.06, en route +0.03)
+    rôle « se replier » : 0.05 m [0.05 ; 0.06], part 5.2% [4.3% ; 6.6%] (cible du rôle +0.00, en route +0.05)
+    retard de Teamwork : 0.05 m [0.04 ; 0.06], part 4.7% [3.7% ; 6.1%]
+    rôle « lire une passe » : 0.02 m [0.02 ; 0.02], part 2.2% [1.8% ; 2.8%] (cible du rôle +0.03, en route -0.00)
+    couverture de la profondeur : 0.02 m [0.02 ; 0.03], part 2.1% [1.6% ; 2.8%]
+    ligne de passe fermée : 0.01 m [0.01 ; 0.01], part 0.8% [0.7% ; 1.1%]
+    place dans la forme, moins le réel : -1.67 m [-1.87 ; -1.52], part -165.7% [-229.4% ; -130.6%]
+  CAUSE NOMMÉE : rôle « se replacer », 83.9% [72.1% ; 104.0%] de l'excès (un tiers exigé) ; avance sur « erreur de Positioning » 0.21 m [0.15 ; 0.27]
+    ligne à quatre : excès 0.69 m ; rôle « se replacer » 0.88, erreur de Positioning 0.66, rôle « marquer » 0.44
+    ligne à cinq ou plus : excès 2.04 m ; rôle « se replacer » 0.74, rôle « compenser » 0.59, erreur de Positioning 0.55
+
+2. PLUS GRAND ÉCART ENTRE VOISINS (D-88), ballon à 25-40 m (lecture principale)
+  moteur 14.71 m (118830 instants), réel 12.46 m (4317) ; excès 2.24 m [1.89 ; 2.60]
+    place dans la forme, moins le réel : 1.47 m [1.09 ; 1.83], part 65.7% [56.9% ; 72.2%]
+    rôle « marquer » : 0.43 m [0.38 ; 0.50], part 19.3% [15.8% ; 24.1%] (cible du rôle -0.05, en route +0.48)
+    rôle « se replacer » : 0.21 m [0.18 ; 0.24], part 9.3% [7.5% ; 11.8%] (cible du rôle +0.00, en route +0.21)
+    erreur de Positioning : 0.13 m [0.11 ; 0.15], part 5.8% [4.6% ; 7.4%]
+    situation mal perçue : 0.12 m [0.11 ; 0.13], part 5.2% [4.4% ; 6.2%]
+    rôle « compenser » : 0.10 m [0.07 ; 0.13], part 4.6% [3.2% ; 6.3%] (cible du rôle +0.08, en route +0.02)
+    rôle « se replier » : 0.08 m [0.07 ; 0.10], part 3.7% [3.0% ; 4.7%] (cible du rôle +0.00, en route +0.08)
+    rôle « zone de surface » : 0.06 m [0.04 ; 0.07], part 2.5% [1.7% ; 3.5%] (cible du rôle -0.08, en route +0.14)
+    rôle « autre » : 0.01 m [-0.00 ; 0.01], part 0.2% [-0.0% ; 0.5%] (cible du rôle +0.01, en route -0.01)
+    ligne de passe fermée : -0.01 m [-0.01 ; -0.00], part -0.2% [-0.4% ; -0.1%]
+    rôle « lire une passe » : -0.01 m [-0.01 ; -0.00], part -0.4% [-0.6% ; -0.2%] (cible du rôle -0.01, en route -0.00)
+    évitement, battu ou au sol : -0.01 m [-0.01 ; -0.01], part -0.4% [-0.6% ; -0.3%]
+    rôle « presser » : -0.07 m [-0.10 ; -0.03], part -3.0% [-4.8% ; -1.5%] (cible du rôle -0.05, en route -0.02)
+    rôle « couvrir » : -0.27 m [-0.34 ; -0.21], part -12.2% [-15.9% ; -8.9%] (cible du rôle -0.26, en route -0.02)
+  CAUSE NOMMÉE : place dans la forme, moins le réel, 65.7% [56.9% ; 72.2%] de l'excès (un tiers exigé) ; avance sur « rôle « marquer » » 1.04 m [0.64 ; 1.42]
+    ligne à quatre : excès 1.95 m ; place dans la forme, moins le réel 1.23, rôle « marquer » 0.43, rôle « se replacer » 0.23
+    ligne à cinq ou plus : excès 3.35 m ; place dans la forme, moins le réel 2.40, rôle « marquer » 0.43, rôle « se replacer » 0.14
+
+2. PLUS GRAND ÉCART ENTRE VOISINS (D-88), ballon à 40-70 m
+  moteur 15.79 m (312623 instants), réel 13.47 m (6017) ; excès 2.32 m [2.03 ; 2.69]
+    place dans la forme, moins le réel : 0.96 m [0.67 ; 1.31], part 41.3% [32.5% ; 49.3%]
+    rôle « se replacer » : 0.52 m [0.49 ; 0.56], part 22.5% [19.5% ; 25.7%] (cible du rôle +0.00, en route +0.52)
+    rôle « compenser » : 0.31 m [0.28 ; 0.35], part 13.5% [11.3% ; 15.7%] (cible du rôle +0.40, en route -0.09)
+    situation mal perçue : 0.31 m [0.28 ; 0.33], part 13.2% [11.4% ; 15.2%]
+    erreur de Positioning : 0.21 m [0.18 ; 0.24], part 9.1% [7.3% ; 11.1%]
+    rôle « se replier » : 0.07 m [0.06 ; 0.09], part 3.1% [2.5% ; 3.8%] (cible du rôle +0.00, en route +0.07)
+    rôle « autre » : 0.05 m [0.05 ; 0.06], part 2.3% [2.0% ; 2.7%] (cible du rôle +0.03, en route +0.02)
+    rôle « marquer » : 0.03 m [0.00 ; 0.06], part 1.4% [0.1% ; 2.7%] (cible du rôle -0.40, en route +0.44)
+    rôle « presser » : -0.03 m [-0.05 ; -0.02], part -1.4% [-2.1% ; -0.7%] (cible du rôle -0.03, en route +0.00)
+    rôle « couvrir » : -0.11 m [-0.13 ; -0.09], part -4.8% [-5.8% ; -3.9%] (cible du rôle -0.14, en route +0.03)
+  AUCUNE CAUSE NOMMÉE : place dans la forme, moins le réel, 41.3% [32.5% ; 49.3%] de l'excès (un tiers exigé) ; avance sur « rôle « se replacer » » 0.43 m [0.14 ; 0.79]
+    ligne à quatre : excès 2.14 m ; place dans la forme, moins le réel 0.65, rôle « se replacer » 0.58, situation mal perçue 0.35
+    ligne à cinq ou plus : excès 2.88 m ; place dans la forme, moins le réel 1.91, rôle « se replacer » 0.32, rôle « compenser » 0.23
+
+indicateur du L54b1, défenseur à plus de 3 m derrière la médiane, ballon à 25-40 m : moteur 50.0%, réel 13.0%
+
+3. ÉCART À SA PLACE, en moyenne par défenseur (D-86 (a))
+  ballon à 25-40 m, écart : 1.60 m [1.53 ; 1.67] ; rejoint une place qui descend : 0.75 m [0.74 ; 0.77] ; 0.8 m exigés : non tenue
+    se replacer, descend +0.62 ; presser, descend +0.30 ; marquer, descend +0.22 ; couvrir, descend +0.15 ; se replier, descend +0.13 ; se replacer, stable +0.06 ; presser, monte +0.06 ; presser, stable +0.05
+  ballon à 25-40 m, en route : 1.45 m [1.40 ; 1.49] ; rejoint une place qui descend : 0.72 m [0.71 ; 0.74]
+    se replacer, descend +0.60 ; zone de surface, descend +0.22 ; couvrir, descend +0.15 ; marquer, descend +0.14 ; se replier, descend +0.12 ; zone de surface, monte +0.06 ; se replacer, stable +0.06 ; zone de surface, stable +0.05
+  ballon à 40-70 m, écart : 2.67 m [2.57 ; 2.76] ; rejoint une place qui descend : 1.21 m [1.18 ; 1.24]
+    se replacer, descend +1.07 ; marquer, descend +0.45 ; presser, descend +0.19 ; couvrir, descend +0.17 ; se replier, descend +0.14 ; marquer, monte +0.13 ; se replacer, stable +0.12 ; compenser, descend +0.09
+  ballon à 40-70 m, en route : 1.03 m [0.98 ; 1.09] ; rejoint une place qui descend : 1.19 m [1.16 ; 1.22]
+    se replacer, descend +1.06 ; marquer, monte -0.15 ; se replier, descend +0.13 ; se replacer, stable +0.12 ; marquer, descend -0.10 ; se replacer, inconnu -0.07 ; marquer, stable -0.06 ; compenser, descend +0.06
+
+4. RYTHME DU RECUL : part du recul à 3 s déjà faite (moyenne des parts à 1 s et 2 s)
+  SkillCorner, métier : 12867 cas moteur, 1222 réels ; part du réel couverte 100%
+    défenseurs : moteur 35.6% [34.8% ; 36.4%], réel 45.4% [44.7% ; 46.1%], écart -9.8% [-10.8% ; -8.7%] ; à 1 et 2 s 21% et 51% contre 28% et 63% ; à 3 s 3.2 m contre 8.7 m
+    ballon : moteur 66.4% [66.0% ; 66.7%], réel 58.1% [57.4% ; 58.8%], écart 8.3% [7.4% ; 9.1%] ; à 1 et 2 s 47% et 86% contre 40% et 76% ; à 3 s 15.9 m contre 18.4 m
+  SkillCorner, métier, tous vus : 12867 cas moteur, 780 réels ; part du réel couverte 99%
+    défenseurs : moteur 35.9% [35.2% ; 36.7%], réel 45.9% [45.1% ; 46.7%], écart -10.0% [-11.1% ; -8.9%] ; à 1 et 2 s 21% et 51% contre 28% et 63% ; à 3 s 3.3 m contre 9.0 m
+    ballon : moteur 66.4% [66.0% ; 66.8%], réel 57.5% [56.2% ; 58.8%], écart 8.9% [7.6% ; 10.2%] ; à 1 et 2 s 47% et 86% contre 40% et 75% ; à 3 s 15.6 m contre 18.1 m
+  SkillCorner, quatre derniers : 12867 cas moteur, 862 réels ; part du réel couverte 99%
+    défenseurs : moteur 35.9% [35.1% ; 36.7%], réel 46.5% [45.6% ; 47.4%], écart -10.6% [-11.8% ; -9.4%] ; à 1 et 2 s 21% et 50% contre 29% et 64% ; à 3 s 3.0 m contre 9.3 m
+    ballon : moteur 66.3% [65.9% ; 66.7%], réel 57.2% [56.1% ; 58.3%], écart 9.1% [8.0% ; 10.3%] ; à 1 et 2 s 47% et 86% contre 40% et 75% ; à 3 s 15.5 m contre 18.1 m
+  Metrica, quatre derniers : 12867 cas moteur, 211 réels ; part du réel couverte 88%
+    défenseurs : moteur 33.0% [31.2% ; 34.5%], réel 43.4% [43.0% ; 43.8%], écart -10.5% [-12.3% ; -8.8%] ; à 1 et 2 s 20% et 45% contre 25% et 62% ; à 3 s 1.9 m contre 6.1 m
+    ballon : moteur 67.7% [67.2% ; 68.1%], réel 60.2% [59.0% ; 61.5%], écart 7.5% [5.8% ; 9.0%] ; à 1 et 2 s 48% et 87% contre 41% et 79% ; à 3 s 14.0 m contre 15.9 m
+
+5. DESCRIPTIF
+  après une avance du ballon (12867 cas du moteur), à 1, 2 et 3 s : ballon 6.9, 12.5, 14.5 m ; place 1.1, 3.1, 4.2 m ; joueurs 0.7, 1.8, 3.5 m ; joueur au-dessus de sa place de 2.5 m au départ, 3.3 m à 3 s
+  ballon à 25-40 m, trou de plus de 18 m (20818) : un des deux voisins hors de sa place (presse, marque, couvre…) 87.6%
+  ballon à 25-40 m, 18 m ou moins (98012) : un des deux voisins hors de sa place (presse, marque, couvre…) 82.6%
+  ballon à 25-40 m, couvreur (2573 instants) : retard de Teamwork du même côté 26.3%, recul cumulé 4.9 m ; ligne abaissée par sa vitesse 0.0%, 0.0 m en moyenne
+  ballon à 40-70 m, trou de plus de 18 m (61461) : un des deux voisins hors de sa place (presse, marque, couvre…) 61.4%
+  ballon à 40-70 m, 18 m ou moins (251162) : un des deux voisins hors de sa place (presse, marque, couvre…) 43.3%
+  ballon à 40-70 m, couvreur (14495 instants) : retard de Teamwork du même côté 26.0%, recul cumulé 4.9 m ; ligne abaissée par sa vitesse 0.0%, 0.0 m en moyenne

@@ -3615,3 +3615,26 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : phase 3 jouée avec une ligne environ 6 m trop haute, contre l'intention de DEC-268 ; rien ne démontre que des porteurs moins serrés rendront l'essai concluant ; retard peut-être normal au réel.
 - **Critère d'arrêt** : issues écrites à la fiche du `L54b2` pour (a) ; seuils de DEC-269 inchangés pour (b).
 - **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Chercher le retard d'abord (Recommandé) ».
+
+### DEC-271 — `L54b2` : découpage et règle pour nommer une cause (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (avant toute série)
+- **Ticket** : `v2-realisme/L54b2`, puis `L54b2a` et `L54b2b` (phase 2)
+- **Question** : quel découpage, et comment attribuer le retard et les trous de la dernière ligne à une cause ?
+- **Contexte** : 3 h 50 pour sept lectures ; retard sur la médiane, ballon à 25-40 m, 3,0 m contre 1,0 au réel (médianes) ; seuil de l'indicateur égal au recul du couvreur (3 m) ; `L196` : une cause calculée à positions inchangées perd l'essentiel de son effet en jeu.
+- **Décision** : `L54b2a`, dernière ligne (D-86 (a), D-87, D-88, cumuls de DEC-255 et DEC-262, marqueur) ; `L54b2b`, glissement et hésitation (D-09, D-39, D-84 (b), D-73) ; les deux avant la phase 3. Partage exact en mètres ; cause nommée si sa borne basse atteint un tiers de l'excès au réel et si elle dépasse la suivante (différence appariée excluant 0) ; une seule ablation à blanc, sur le terme dominant de D-87 (36 matchs), confirmée au même tiers. D-86 (a) : 0,8 m, et rythme du recul (part déjà faite à 1 et 2 s) au lieu du recul brut, qui confondrait la pente et le retard (modifie DEC-270).
+- **Alternatives rejetées** : un seul ticket ; « sans lui / lui seul » comme règle (seuil égal au recul du couvreur, termes qui se compensent) ; aucun essai avant le lot correcteur ; essai sur chaque terme.
+- **Risques** : un tiers sans repère réel ; marquage et course non coupables à blanc ; puissance limitée par 20 matchs réels.
+- **Critère d'arrêt** : règle non remplie, ou ablation entre les deux : propriétaire à la porte 3 ; aucun quatrième diagnostic sur la hauteur de la ligne (DEC-256).
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Deux tickets (Recommandé) », « Un tiers (Recommandé) », « 0,8 m et plus lents (Recommandé) », « Oui, un seul essai (Recommandé) ».
+
+### DEC-272 — `L54b2a` : causes nommées et rang des corrections de la dernière ligne (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (après la série)
+- **Ticket** : `v2-realisme/L54b2a` (phase 2)
+- **Question** : quels lots corrigent le défenseur qui traîne et les trous entre voisins, et quand ?
+- **Contexte** : ballon à 25-40 m. D-87 : rôle « marquer » 1,18 m, 61,8 % de l'excès [57,4 ; 67,0] ; ligne 0,71 m plus basse (essai du `L196`), retard inchangé (- 0,01 m [- 0,07 ; 0,06]). D-88 : place dans la forme 1,47 m, 65,7 % [56,9 ; 72,2] ; joueurs contre joueurs, lignes à deux centraux, tout ballon : centraux 11,0 m contre 8,6, central-latéral 8,6 contre 9,3, largeur 27,5 contre 27,2 ; ballon dans l'axe, largeur 28,1 contre 23,0. D-86 (a) : 0,75 m [0,74 ; 0,77], sous 0,8.
+- **Décision** : D-88, lot « écart entre centraux sans ballon », créé à la clôture du `L54b2b`, essai à blanc d'abord ; largeur ballon dans l'axe lue avec D-39 au `L54b2b`. D-87, lot « cible du marqueur », créé à la suite, repère réel d'abord (le vrai défenseur suit-il l'attaquant derrière la ligne, ou la tient-il ?). Les deux avant la phase 3, par dérogation valable pour ces deux lots ; un échec ne la bloque pas. D-86 (a) fermée ; lenteur à 40-70 m transmise à D-09. Ordre : `L54b2b`, lot D-88, lot D-87, `L54c`, `ATT-02`, phase 3.
+- **Alternatives rejetées** : resserrer toute la ligne (premier avis de Fred, retiré : il comparait des places à des joueurs ; largeur juste en moyenne) ; D-87 au `L27` (premier avis, retiré : lien avec la hauteur non confirmé) ; marqueur borné à la ligne (rustine) ; les deux après le gardien ; rouvrir D-86 (a) pour 5 cm.
+- **Risques** : trou déplacé entre central et latéral ; effet absorbé par les joueurs (`L196`) ; attaquant lâché trop tôt ; phase 3 retardée de deux lots.
+- **Critère d'arrêt** : D-88 : essai sur 36 matchs sous 0,75 m de baisse du plus grand écart (borne basse), ou garde rompue : aucun code, pas de second jeu de valeurs ; D-87 : pas de loi tirée du réel ou d'un attribut : dette à la porte 3. Seuils à valider par le propriétaire au lancement de chaque lot.
+- **Précision (réserve A1 de l'expert, 24/12/2026 ; propriétaire : « Accepter la réserve (Recommandé) »)** : la largeur n'est « juste » qu'en moyenne : trop large de 5 m ballon dans l'axe, trop étroite d'environ 1 m hors de l'axe. L'essai du lot D-88 lit séparément central-central et central-latéral, ballon dans l'axe et hors de l'axe, à composition égale.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Avant le gardien (Recommandé) » (centraux), « Avant le gardien (Recommandé) » (marqueur).

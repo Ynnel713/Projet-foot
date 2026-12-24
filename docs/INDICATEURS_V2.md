@@ -2499,3 +2499,21 @@ Sonde `scripts/sonde_ligne_reelle.py`, lecture seule, 36 matchs (graines 100 à 
 **Essai à blanc** (part du ballon à 0,63, mêmes graines, moteur non modifié) : descente 0,71 m [0,47 ; 0,93], axe vide 0,82 fois la base [0,79 ; 0,86] ; insuffisant, rien n'est codé (DEC-270).
 
 **Limites** : l'axe vide n'est pas celui du `L54b1` (35,4 %) : tranches de ballon à poids égal et autres graines ; place voulue par un joueur réel inobservable ; au-delà de 75 m, les deux sources réelles se contredisent.
+
+## Dernière ligne : défenseur qui traîne, trous, recul (`L54b2a`, 24/12/2026)
+
+Sonde `scripts/sonde_derniere_ligne.py`, lecture seule, 100 matchs (graines 0 à 99, PC, moteur du `L195`) contre 20 matchs SkillCorner et 2 Metrica ; instants du `L54b1`, quatre défenseurs de métier au moins. Position de chaque défenseur partagée exactement en termes (cibles recalculées : 1,05 million, écart 0,0 m). Intervalles à 95 %, matchs rééchantillonnés.
+
+| Ballon à 25-40 m | Moteur | Réel | Cause principale (m, part de l'excès) |
+| --- | --- | --- | --- |
+| Retard du plus reculé sur la médiane | 3,58 m | 1,67 m | marquer, 1,18 (61,8 % [57,4 ; 67,0]) |
+| Plus grand écart entre voisins | 14,71 m | 12,46 m | place dans la forme, 1,47 (65,7 % [56,9 ; 72,2]) |
+| Écart à la place, « il la rejoint, elle descend » | 0,75 m [0,74 ; 0,77] | sans objet | sous le seuil de 0,8 m |
+| Part du recul à 3 s déjà faite (moyenne à 1 et 2 s) | 35,6 % | 45,4 % | écart - 9,8 points [- 10,8 ; - 8,7] ; Metrica - 10,5 |
+| Même part, pour le ballon | 66,4 % | 58,1 % | + 8,3 points [7,4 ; 9,1] : notre ballon avance plus tôt, l'écart des défenseurs n'est pas à eux seuls |
+
+**À 40-70 m** (sans décider) : retard 2,85 contre 1,84 m, course vers la place 0,85 m, Positioning 0,63 ; écart entre voisins 15,79 contre 13,47 m, aucune cause nommée.
+
+**Lectures ajoutées après la série, sans décider** : recul 3 s après une avance du ballon, à strates égales : 3,2 m pour 15,9 m de ballon contre 8,7 m pour 18,4 au réel ; en moyennes brutes du moteur, place 4,2 m, joueurs 3,5 m, ballon 14,5 m ; écarts par paire de postes (`L54b2a-ecartements.log`, joueurs du moteur sur 18 matchs de 45 min, sans intervalle ; ballon dans l'axe 48 % des instants contre 16 % au réel) : deux centraux 11,0 m contre 8,6, central-latéral 8,6 contre 9,3, largeur 27,5 contre 27,2, et 28,1 contre 23,0 ballon dans l'axe. Mouvement de la place inconnu (2,2 % des relevés) : - 0,01 m, sans effet sur la troisième ligne.
+
+**Limites** : le retard réel n'est pas partageable, il est retiré de la seule place dans la forme : les autres parts dépassent 100 % ensemble ; places à ne pas comparer à des joueurs (places de deux centraux : 14,9 m ; joueurs : 9,2 m, ballon dans l'axe).
