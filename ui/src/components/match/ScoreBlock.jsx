@@ -1,5 +1,6 @@
 import { memo } from "react";
 import ClubCrest from "./ClubCrest";
+import { teamLabel } from "../../utils/flags";
 import { hudName, scorerText } from "../../utils/matchHud";
 
 // Identité du match (ticket v2-ecran-match/08, constantes validées par le propriétaire le 19/11/2026) : écusson, nom,
@@ -10,10 +11,10 @@ const SMALL = "max-[959.98px]:text-[16px] [@media(max-height:499.98px)]:text-[16
 function ClubName({ club, align }) {
   return (
     <span
-      title={club}
+      title={teamLabel(club)}
       className={`min-w-0 flex-1 truncate font-display font-bold uppercase tracking-[0.04em] text-[20px] leading-none text-white ${SMALL} ${align}`}
     >
-      {club}
+      {teamLabel(club)}
     </span>
   );
 }
@@ -65,7 +66,7 @@ export default function ScoreBlock({ home, away, score, scorers }) {
   return (
     <div
       className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2.5 max-[959.98px]:gap-x-1.5"
-      aria-label={`${home} ${score.home}, ${away} ${score.away}`}
+      aria-label={`${teamLabel(home)} ${score.home}, ${teamLabel(away)} ${score.away}`}
     >
       <div className="flex min-w-0 flex-1 items-center justify-end gap-2.5 max-[959.98px]:gap-1.5">
         <ClubName club={home} align="text-right" />

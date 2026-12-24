@@ -70,13 +70,13 @@ L'avant-match (choix des deux équipes d'un match amical V2) est un moment de «
 | Bouton « LANCER LE MATCH » | `kickoff`, `kickoff-ink`, `rounded-cta` | Fond ivoire `#F2EFE6`, texte `#0B0F14` (16,7:1), Barlow Condensed 20 px gras, majuscules, interlettrage 0,18 em (0,12 em sur mobile), hauteur 56 px, rayon 16 px, jamais sur deux lignes ; au survol, liseré aux couleurs des deux équipes et élévation de 2 px. Sur mobile, pleine largeur au-dessus du tirage aléatoire. |
 | Carte d'équipe | `rounded-hero`, `am-halo`, `am-stripe` | Rayon 24 px, bordure blanche à 10 %, halo radial de la couleur du club à 35 %, filet de 4 px en haut (principale vers secondaire) |
 | Couleur du halo | `uiColor` (`utils/teamColors.js`) | Variante d'interface de la couleur principale : un club sombre reste visible (PSG `#293657` → `#737DA3`) |
-| Logo | `am-logo-glow` | Ombre colorée (couleur du club à 45 %, flou 32 px) |
+| Logo | `am-logo-glow`, `am-logo-edge` | Ombre colorée (couleur du club à 45 %, flou 32 px) ; liseré clair de 1 px (blanc à 35 %) autour de la forme de chaque logo, pour qu'un logo sombre reste lisible (Tottenham) ; ce liseré, seul, vaut aussi pour l'écusson de l'écran de match et de la page club (`ClubBadge`, E08) |
 | Bloc « VS » | `am-glass` | Disque de 96 px (72 px sur mobile) en verre dépoli, « VS » Barlow Condensed 32 px italique |
 | Équipe sans kit connu | `team-fallback` | Halo neutre `#5C6878`, écusson par défaut |
-| Modale de choix d'équipe | `rounded-hero` | Plein écran sur mobile ; à partir de 640 px, 1024 px de large au plus et 85 % de la hauteur, fond noir à 60 % flouté ; mini-cartes `surface-2` de 112 px au moins, contour à la couleur d'interface du club au survol et pour l'équipe actuelle, adversaire à 45 % d'opacité |
+| Modale de choix d'équipe | `rounded-hero` | Plein écran sur mobile ; à partir de 640 px, 1024 px de large au plus et 85 % de la hauteur, fond noir à 60 % flouté ; mini-cartes `surface-2` de 112 px au moins, contour à la couleur d'interface du club au survol et pour l'équipe actuelle, adversaire à 45 % d'opacité ; recherche : groupes atténués à 50 %, groupe écrit sur chaque mini-carte ; tirage : 8 mini-cartes éclairées tour à tour (contour ivoire de 2 px) |
 | Durées | `--am-hover-ms`, `--am-dialog-ms`, `--am-roll-ms` | 200 ms (survol), 280 ms (modale), 500 ms (tirage aléatoire), toutes coupées sous `prefers-reduced-motion` |
 
-Le reste de l'application garde les règles ci-dessus (pas de halo, pas d'ombre, rayons 8 et 12 px, bouton principal `accent`).
+Le reste de l'application garde les règles ci-dessus (pas de halo, pas d'ombre, rayons 8 et 12 px, bouton principal `accent`) ; seule exception, le liseré `am-logo-edge` autour des logos de club (`ClubBadge`, écran de match et page club, E08) : c'est un contour, pas une ombre d'ambiance.
 
 ## Decisions Log
 | Date | Décision | Rationale |

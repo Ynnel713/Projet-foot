@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, BarChart3 } from "lucide-react";
 import ScoreBlock from "./ScoreBlock";
 import SpeedControls from "./SpeedControls";
+import { teamLabel } from "../../utils/flags";
 
 // HUD supérieur de l'écran Match (ticket v2-ecran-match/08, constantes et décisions du propriétaire du 19/11/2026) :
 // identité du match (`ScoreBlock`), puis minute (Barlow Condensed 600, 24 px ; 18 px sous 960 px de large ou 500 px de
@@ -80,7 +81,7 @@ export default function MatchHud({ trace, score, scorers, time, badge, offside, 
           </span>
           {offside && (
             <span className="min-w-0 truncate text-caption font-semibold text-gold">
-              ⚑ Hors-jeu — {offside.player} ({offside.team === "home" ? trace.home : trace.away})
+              ⚑ Hors-jeu — {offside.player} ({teamLabel(offside.team === "home" ? trace.home : trace.away)})
             </span>
           )}
         </div>

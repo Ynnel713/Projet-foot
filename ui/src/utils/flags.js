@@ -60,6 +60,11 @@ export function parseFlaggedName(name) {
   return code ? { code, label: match[2] } : { code: null, label: name };
 }
 
+// Nom affiché d'une équipe, sans l'emoji drapeau d'une sélection (illisible sous Windows) ; nom de club inchangé.
+export function teamLabel(name) {
+  return parseFlaggedName(name).label;
+}
+
 // `width` : largeur de l'image servie par flagcdn (40 par défaut, pour les petites puces ; 160 pour un grand logo,
 // écran avant-match AM-03). flagcdn ne sert que certaines largeurs (20, 40, 80, 160, 320...).
 export function flagUrl(code, width = 40) {

@@ -130,6 +130,12 @@
 @utility am-logo-glow {
   filter: drop-shadow(0 12px 32px color-mix(in oklab, var(--c1-ui, var(--color-team-fallback)) 45%, transparent));
 }
+/* Liseré clair de 1 px, blanc à 35 %, autour de la forme d'un logo (décision du propriétaire du 24/12/2026, E08) : même
+   règle pour tous, sans elle un logo bleu nuit (Tottenham) disparaît sur le fond. */
+@utility am-logo-edge {
+  filter: drop-shadow(1px 0 0 rgb(255 255 255 / 0.35)) drop-shadow(-1px 0 0 rgb(255 255 255 / 0.35))
+    drop-shadow(0 1px 0 rgb(255 255 255 / 0.35)) drop-shadow(0 -1px 0 rgb(255 255 255 / 0.35));
+}
 @utility am-glass {
   background-color: rgb(255 255 255 / 0.06);
   border: 1px solid rgb(255 255 255 / 0.15);

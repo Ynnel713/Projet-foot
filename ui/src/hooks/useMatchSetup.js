@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getV2Lineup, getV2Teams } from "../api/client";
 import { initialTeams, readLastMatch } from "../utils/teamCatalog";
 import { drawTeams } from "../utils/teamDraw";
+import { teamLabel } from "../utils/flags";
 
 // État de l'écran avant-match (chantier ecran-avant-match, AM-03) : catalogue des équipes, équipes choisies, modale de
 // choix, feuilles de match. Branché sur l'écran aux tickets 04 à 07.
@@ -55,7 +56,7 @@ export default function useMatchSetup() {
   const requestLineup = useCallback((name) => {
     loadLineup(name)
       .then((lineup) => setLineups((prev) => (prev[name] ? prev : { ...prev, [name]: lineup })))
-      .catch(() => setLineupError(`Impossible de charger la composition de ${name}.`));
+      .catch(() => setLineupError(`Impossible de charger la composition de ${teamLabel(name)}.`));
   }, []);
 
   useEffect(() => {

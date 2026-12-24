@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import TeamLogo from "../../common/TeamLogo";
 import { teamTheme } from "../../../utils/teamTheme";
 
@@ -15,12 +15,13 @@ const LOGO_SIZE = "!size-28 md:!size-36";
 
 // Carte d'une équipe de l'écran avant-match (chantier ecran-avant-match, AM-04 ; jetons AM-00, thème `teamTheme`) :
 // logo, côté, nom, formation choisie par le moteur (`/api/v2/lineup`), un seul bouton pour changer d'équipe -- la carte
-// elle-même n'est pas cliquable. Changement d'équipe : logo et nom glissent de 12 px (durée coupée sous
-// prefers-reduced-motion par le `MotionConfig` de l'écran). `locked` : match en préparation, équipe figée.
+// elle-même n'est pas cliquable. Changement d'équipe : logo et nom glissent de 12 px en 0,2 s
+// (changement immédiat, fondu compris, sous prefers-reduced-motion). `locked` : match en préparation, équipe figée.
 export default function TeamCard({ side, team, lineup, onChange, locked }) {
   const labelId = useId();
   const nameId = useId();
   const name = team.display_name ?? team.name;
+  const reducedMotion = useReducedMotion();
   return (
     <article aria-labelledby={`${labelId} ${nameId}`} style={teamTheme(team)} className={CARD}>
       <div aria-hidden="true" className="am-stripe absolute inset-x-0 top-0 h-1" />
@@ -30,7 +31,7 @@ export default function TeamCard({ side, team, lineup, onChange, locked }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
+          transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
           className="flex flex-col items-center gap-3 w-full min-w-0"
         >
           <TeamLogo team={team} size={144} className={`am-logo-glow ${LOGO_SIZE}`} />
