@@ -11,6 +11,8 @@
 
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
+**Dettes portées (porte 2, 24/12/2026, DEC-265) :** D-56 (sortir plus fort sur un receveur dos au jeu) ; D-66 (passe au pied en déséquilibre), à confirmer au lancement.
+
 **Blocked by :** `L18`, `L20`, `L21`, `L22` (dépendances des tickets fusionnés, ramenées aux lots).
 
 **Bloque :** `L26`, `L76`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).

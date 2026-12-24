@@ -1421,7 +1421,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Constat en passant** : `anticipation.aerial_attack` rejette par un arrondi (4e-16 m) l'instant exact où le ballon repasse sous le plafond ; le point tombe sur la grille de 0,1 s (défaut existant, hors du `L163`, à ranger dans un ticket).
 - **Niveau** : 3 (Fred)
 - **Statut** : validée par le propriétaire
-- **Historique** : 17/12/2026, proposée par Fred (niveau 3) ; propriétaire : « GO, lance la trace M1 et la scène M2 », puis « go pour déclarer ».
+- **Historique** : 17/12/2026, proposée par Fred (niveau 3) ; propriétaire : « GO, lance la trace M1 et la scène M2 », puis « go pour déclarer ». **Rectifiée le 24/12/2026 par DEC-266** : la ligne Off the Ball + Pace est retirée (décalage de tirages, pas un mécanisme) ; la partie Jumping Reach + Taille reste valable.
 
 ### DEC-078 — `L08c` : sonde rejouée après le `L163` ; pas de gradient de fatigue sur les courses (C1 intenable) ; règle DEC-074 gardée, fatigue en témoin, diagnostic de l'engagement à part (`L168`) (validée par le propriétaire)
 - **Date** : 17/12/2026
@@ -3537,3 +3537,36 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Leçon** : un essai qui remet l'ancienne loi dit où naît l'écart, pas quel défaut de cette loi le cause ; chaque ligne visée se vérifie à part.
 - **Critère d'arrêt** : ligne 2 au-dessus de 2,68 au rejeu de la porte, ou témoin manqué : propriétaire.
 - **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Garder, retard en dette (Recommandé) ».
+
+### DEC-264 — Porte 2 rejouée : coulissement (ligne 6) mesuré sans bloquer (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (avant la série du rejeu)
+- **Ticket** : `v2-realisme/L54a` (phase 2)
+- **Question** : la ligne 6, à 0,2538 après le `L195` (− 6,4 % de la porte 1, bande ± 5 %), doit-elle bloquer la porte 2 ?
+- **Décision** : non ; lecture seule, hors de la famille testée (27 tests), écart contre `236986c` rapporté. Le `L195` ne devient pas sa référence. Les autres lignes gardent leurs seuils.
+- **Alternative rejetée** : ligne bloquante, phase 3 en attente d'une cause que le `L125` n'a pas établie.
+- **Risques** : une équipe un peu lente à coulisser entre dans la phase du gardien.
+- **Critère d'arrêt** : D-09 mesurée au `L54b`, relue à la porte 3 ; exception valable pour ce seul rejeu.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Oui, sans bloquer ».
+
+### DEC-265 — `L54a` : décisions de niveau 3 de la porte 2 rejouée (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (après le tableau, avant le verdict de la porte)
+- **Ticket** : `v2-realisme/L54a` (phase 2)
+- **Question** : que deviennent K1 et D-50, le pressing (DEC-200), les grappes (D-49) et les dettes relues à la porte 2 ?
+- **Contexte** : moteur du `L195` ; 27 lignes vertes, aucune alerte ; K1 non tenue (− 3,60 points, 7 tranches, deux séries) ; temps en grappe 7,95 → 7,61 % depuis le `L23c`, mais 6,59 → 7,61 % au `L195`, non mesuré à sa clôture (réel 0,56 à 1,30 %).
+- **Décision** : (1) table du risque de passe recalée une seule fois, après `L164c` et `L187`, avant la série de la porte 3 ; D-50 fondue avec K1 ; valeurs soumises au propriétaire avant le code. (2) Pressing actuel gardé : D-35, D-36, D-37 acceptées, D-34 et D-38 suivent ; `L174` gardé ; D-82 reste bloquante à la porte 3. (3) D-49 : `L187` (presseur, couvreur, duel), `L149` (marquage), `L27` (attaque) ; rendez-vous porte 3. (4) D-47, D-68 acceptées ; D-23 acceptée jusqu'après la calibration, rouverte si `ATT-02` la met en cause ; D-22 `L164c` ; D-46 `L187` ; D-56, D-66 `L24` ; D-57, D-59, D-73, D-74 lues au `L54b` ; D-61, D-80 un lot « dégagement » en phase 4 ; D-75 `L27` ; D-78 `L56`. (5) `CHASE_RADIUS_M` au registre, `inconnu`, avec D-17 ; tolérance de calcul permise seulement si un test prouve un résultat identique au calcul exact.
+- **Avis de Fred retirés ou corrigés** : D-49 « déjà tranchée », D-50 dette distincte, D-25 et D-27 au `L54c` (`ATT-02` les porte, DEC-257), rendez-vous sans porteur, D-68 « garder ».
+- **Alternatives rejetées** : recaler tout de suite (à refaire après deux lots) ; monter la ligne (aucun repère réel) ; diagnostic des grappes avant la phase 3 (aucune hypothèse actionnable) ; tout au `L149` (16 % des joueurs en trop).
+- **Risques** : passeurs un peu trop prudents et paquets autour du ballon visibles pendant la phase 3 ; `L187` et `L54b` chargés.
+- **Critère d'arrêt** : K1 au plus 1 tranche et 1 point après le recalage, sur d'autres graines que l'ajustement ; grappes au-dessus de 7,99 % à la porte 3, confirmées sur les graines 100 à 199 ; couverture du presseur hors de sa bande, ou D-82 non remontée : propriétaire.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Fin de phase 3 (Recommandé) », « Garder (Recommandé) », « L187, puis porte 3 (Recommandé) », « Tout valider (Recommandé) ».
+
+### DEC-266 — `L54a` : ligne Off the Ball + Pace retirée des paires déclarées, DEC-077 rectifiée, dette D-85 sur la sonde du contrôle (Fred, niveau 3 ; propriétaire)
+- **Date** : 24/12/2026 (après le premier contrôle complet, rouge, et avant le verdict de la porte)
+- **Ticket** : `v2-realisme/L54a` (phase 2)
+- **Question** : que faire de la ligne Off the Ball + Pace (« se démarquer », `think.cible`), qu'aucun cas des graines 0 à 31 n'emploie et qu'aucune scène honnête ne montre ?
+- **Contexte** : tirages attribués à chaque joueur, 200 jeux (`L54a2-pace-tirages.log`) : Pace change la cible 0 fois dans les trois cas connus, dont celui du `L163` ; Off the Ball 182, 197 et 191 fois ; témoin positif (Anticipation + Pace) 200 sur 200. Sur 1 000 graines (`L54a2-recherche-paires.log`) : 2 cas conditionnels, sonde sans conclusion. L'appel ne lit pas les rôles défensifs ; ceux-ci changent le nombre de tirages pris dans le flux « placement » (`bloc.placement_error`), que `off_ball.depth_run` lit ensuite.
+- **Décision** : ligne retirée de la carte, note datée ; DEC-077 rectifiée sur ce point (sa trace s'arrêtait aux affectations). Dette D-85 sur la sonde de DEC-067, porteur `methode/ATT-02`, rendez-vous à sa clôture, avant la phase 3. Aucun code moteur, aucun seuil de porte changé, aucune graine changée.
+- **Alternatives rejetées** : scène dédiée (elle montrerait un décalage de tirages) ; retrait sans dette (d'autres lignes peuvent tenir par le même biais, nombre non mesuré).
+- **Risques** : retour de la paire en faux « non déclaré » (au plus environ 9 % par contrôle, moteur inchangé) ; chemin possible jamais observé (latéral ou piston qui appelle avant d'avoir perçu la récupération, `bloc.py:639` et `bloc.py:780`) ; effet sur plusieurs pas non mesuré.
+- **Critère d'arrêt** : contrôle complet (graines 0 à 31) non vert après le retrait ; paire revenue ; autre ligne déclarée qui ne tient que par le biais : propriétaire.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 24/12/2026 : « Retirer (Recommandé) ».

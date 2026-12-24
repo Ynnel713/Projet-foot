@@ -992,6 +992,12 @@ RARE_SCENES = {
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
         (lambda: _retreat_after_loss(80.0, 55.0, -3.0, 1.0),
          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
+    # Même paire, allure de « se replacer » (Q4 du `L138a`) : même jugement de la menace, allure du replacement
+    # (`defense.replacement_intensity`). Non tirée par les graines 0 à 31 au rejeu de la porte 2 (ticket v2-realisme/L54a,
+    # moteur du `L195`), vue sur les graines 81 et 119 ; réglages de la scène trouvés après le cas : existence seulement.
+    (frozenset({"Decisions", "Work Rate"}), "think.allure@se replacer"):
+        (lambda: _retreat_after_loss(80.0, 55.0, 0.0, 0.3),
+         {"Decisions": ("decision",), "Work Rate": ("defense",)}),
     # Ligne Jumping Reach + Taille, cible de « venir au ballon » (Q5 du `L138a`) : rare depuis le `L163` (échantillon des
     # graines 0 à 31 régénéré par le moteur testé ; `anticipation.receiving_point` inchangé). Taille neutralisée : taille
     # médiane du poste (`portee.player_height_m`).

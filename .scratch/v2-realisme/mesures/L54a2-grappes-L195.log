@@ -1,0 +1,6 @@
+temps en grappe, réel 0,56 à 1,30 % (L23c)
+temps en grappe (% des pas en jeu) : 6.590 -> 7.613 ; écart +1.023 [+0.896 ; +1.150] (+15.5%) ; n = 100
+(ii) pressing attribué, pas-joueurs pour 100 pas en jeu : 3.251 -> 3.702 ; écart +0.451 [+0.365 ; +0.537] (+13.9%) ; n = 100
+autres joueurs, pas-joueurs pour 100 pas en jeu : 4.246 -> 5.091 ; écart +0.845 [+0.736 ; +0.954] (+19.9%) ; n = 100
+verdict D-49 : (ii) ne baisse pas de façon démontrée
+(ii) au candidat, description : presser 53.9%, couverture 32.9%, couvrir 13.2% (n = 170649)

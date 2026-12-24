@@ -1,0 +1,58 @@
+100 matchs ; passes au sol résolues 127060
+
+=== Comptage g2 ===
+  groupe 0  part jouée 0.8846 (n 112402)  évaluée 0.8938  non perdue 0.9279  E_mod -0.0341 [-0.0359 ; -0.0322]  coupe prévue 0.0894 observée 0.0670
+  groupe 1  part jouée 0.1068 (n 13567)  évaluée 0.5906  non perdue 0.6410  E_mod -0.0505 [-0.0585 ; -0.0424]  coupe prévue 0.3960 observée 0.3533
+  groupe 2  part jouée 0.0080 (n 1012)  évaluée 0.4006  non perdue 0.4417  E_mod -0.0411 [-0.0722 ; -0.0111]  coupe prévue 0.5893 observée 0.5494
+  groupe 3+ part jouée 0.0006 (n 79)  évaluée 0.3035  non perdue 0.4051  E_mod -0.1016 [-0.2169 ; +0.0091]  coupe prévue 0.6892 observée 0.5949
+  PIVOT M  E_mod(2+) - E_mod(0) : -0.0113 [-0.0423 ; +0.0201]
+
+=== Comptage g4 ===
+  groupe 0  part jouée 0.6863 (n 87198)  évaluée 0.9208  non perdue 0.9527  E_mod -0.0319 [-0.0335 ; -0.0302]  coupe prévue 0.0624 observée 0.0429
+  groupe 1  part jouée 0.2603 (n 33071)  évaluée 0.7439  non perdue 0.7860  E_mod -0.0422 [-0.0463 ; -0.0381]  coupe prévue 0.2405 observée 0.2077
+  groupe 2  part jouée 0.0454 (n 5766)  évaluée 0.6075  non perdue 0.6642  E_mod -0.0567 [-0.0677 ; -0.0451]  coupe prévue 0.3777 observée 0.3260
+  groupe 3+ part jouée 0.0081 (n 1025)  évaluée 0.4969  non perdue 0.5649  E_mod -0.0680 [-0.0957 ; -0.0368]  coupe prévue 0.4899 observée 0.4234
+  PIVOT M  E_mod(2+) - E_mod(0) : -0.0265 [-0.0370 ; -0.0154]
+
+=== Comptage g2_aim ===
+  groupe 0  part jouée 0.8572 (n 108916)  évaluée 0.8873  non perdue 0.9323  E_mod -0.0450 [-0.0467 ; -0.0433]  coupe prévue 0.0961 observée 0.0625
+  groupe 1  part jouée 0.1291 (n 16400)  évaluée 0.6883  non perdue 0.6705  E_mod +0.0178 [+0.0096 ; +0.0263]  coupe prévue 0.2965 observée 0.3245
+  groupe 2  part jouée 0.0122 (n 1551)  évaluée 0.5652  non perdue 0.5442  E_mod +0.0210 [-0.0027 ; +0.0437]  coupe prévue 0.4214 observée 0.4520
+  groupe 3+ part jouée 0.0015 (n 193)  évaluée 0.5245  non perdue 0.4819  E_mod +0.0427 [-0.0251 ; +0.1061]  coupe prévue 0.4641 observée 0.5026
+  PIVOT M  E_mod(2+) - E_mod(0) : +0.0684 [+0.0464 ; +0.0901]
+  2+ porte n   529  E_mod -0.0563 [-0.0958 ; -0.0123]
+  2+ file  n   562  E_mod -0.0353 [-0.0776 ; +0.0055]
+
+--- strate longueur ---
+  10-25  n  80135  part 2+ 0.0081  PIVOT M -0.0088 [-0.0444 ; +0.0281]
+  <10    n  27663  part 2+ 0.0029  PIVOT M +0.0761 [-0.0266 ; +0.1756]
+  >25    n  19262  part 2+ 0.0187  PIVOT M -0.0375 [-0.0917 ; +0.0165]
+
+--- strate densité (terciles 2, 4) ---
+  bas    n  16721  part 2+ 0.0019  PIVOT M -0.2152 [-0.3853 ; -0.0378]
+  haut   n  44319  part 2+ 0.0127  PIVOT M +0.0135 [-0.0284 ; +0.0563]
+  moyen  n  66020  part 2+ 0.0076  PIVOT M -0.0199 [-0.0645 ; +0.0224]
+
+=== P (perception, groupe à la décision) ===
+  groupe 0 n 111574  E_perc +0.0073 [+0.0070 ; +0.0077]
+  groupe 1 n 12841  E_perc +0.1207 [+0.1179 ; +0.1236]
+  groupe 2 n 930  E_perc +0.1775 [+0.1647 ; +0.1903]
+  groupe 3 n 84  E_perc +0.1579 [+0.1058 ; +0.2146]
+  PIVOT P  E_perc(2+) - E_perc(0) : +0.1685 [+0.1555 ; +0.1810]
+
+=== E (exécution, adversaires comptés à 2 m, éligibles à la lecture) ===
+  strate 0 : lecteurs n 1391 premier 0.7318 ; non-lecteurs n 3817 premier 0.1577
+  strate 1 : lecteurs n 2594 premier 0.4776 ; non-lecteurs n 2684 premier 0.1759
+  strate 2 : lecteurs n 2819 premier 0.2235 ; non-lecteurs n 2459 premier 0.1558
+  lecteurs - non-lecteurs (Mantel-Haenszel) : +0.2936 [+0.2803 ; +0.3071]
+  groupe 0  Δ_exec +0.0000 [+0.0000 ; +0.0000]  part non perdue avec au moins un éligible non lecteur 0.0000
+  groupe 1  Δ_exec +0.1515 [+0.1472 ; +0.1558]  part non perdue avec au moins un éligible non lecteur 0.4226
+  groupe 2  Δ_exec +0.1880 [+0.1721 ; +0.2035]  part non perdue avec au moins un éligible non lecteur 0.4002
+  groupe 3  Δ_exec +0.2196 [+0.1489 ; +0.2902]  part non perdue avec au moins un éligible non lecteur 0.3797
+  PIVOT E  Δ_exec(2+) - Δ_exec(0-1) : +0.1740 [+0.1574 ; +0.1893]
+
+=== C (choix, groupe à la décision) ===
+  0-1 n 124415  décalage réel 0.4712  décalage vu 0.4468  meilleur choix 0.4919  coéquipier libre non vu 0.4504
+  2+  n 1014  décalage réel 0.9201  décalage vu 0.7771  meilleur choix 0.0335  coéquipier libre non vu 0.3955
+  PIVOT C  décalage réel 2+ - 0-1 : +0.4489 [+0.4339 ; +0.4634]
+           décalage vu   2+ - 0-1 : +0.3303 [+0.3039 ; +0.3553]

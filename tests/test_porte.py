@@ -118,11 +118,12 @@ def test_gate_0_contract_matches_portes_md() -> None:
 
 
 def test_gate_2_contract_matches_portes_md() -> None:
-    """Porte 2 (ticket v2-realisme/L54a, DEC-253) : 28 tests ; lignes 9, 13 et 15 contre le L188, cumul depuis la porte 1
-    en information sauf la ligne 13 ; hors-jeu contre la porte 1 ; ligne 18, alignement, en hausse."""
+    """Porte 2 (ticket v2-realisme/L54a, DEC-253) : 27 tests ; lignes 9, 13 et 15 contre le L188, cumul depuis la porte 1
+    en information sauf la ligne 13 ; hors-jeu contre la porte 1 ; ligne 18, alignement, en hausse ; ligne 6 en lecture seule (DEC-264)."""
     lignes = porte.PORTES["2"]
     tested = [ligne for ligne in lignes if not ligne.info]
-    assert len(tested) == 28
+    assert len(tested) == 27
+    assert [ligne.info for ligne in lignes if ligne.nom.startswith("6")] == [True]
     against = {ligne.nom.split(".")[0] for ligne in tested if ligne.ref == "banc-l188"}
     assert against == {"9", "13", "15"} and sum(ligne.ref == "banc-l188" for ligne in tested) == 11
     assert all(ligne.ref.endswith("-ref") for ligne in tested if ligne.ref != "banc-l188")

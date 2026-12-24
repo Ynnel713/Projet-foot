@@ -10,6 +10,8 @@
 
 **Dettes portées :** D-09, coulissement latéral en retard, surtout du côté faible (DEC-263 ; ce que la mesure doit départager : `docs/DETTES.md`) ; D-84 (b), joueur qui hésite et repart en arrière dans les 2 s, effet à l'écran sans mesure validée (`docs/DETTES.md`, `ECRAN-01`). Rendez-vous des deux : porte 3 (`L106`).
 
+**Ajoutées à la porte 2 (24/12/2026, DEC-265), lecture seule, rendez-vous porte 3 :** D-57 et D-59 (attaquant libre dans et devant la surface), D-73 et D-74 (marqueurs en retard, attaquants seuls entre 25 et 40 m : compter d'abord les cas réels). Découpage à examiner au lancement si l'estimation dépasse 4 h.
+
 **Classification :** mesure seule. **Critère d'arrêt :** seuils, zones et repères réels (sourcés ou « non trouvé ») proposés au propriétaire avant le code ; un écart devient une dette nommée, jamais un ticket créé ici (DEC-108).
 
 **Blocked by :** `L54a`. **Bloque :** phase 3.
@@ -27,3 +29,4 @@
 - [ ] Déterminisme, suite complète, durée réelle relevée
 
 ## Comments
+- 24/12/2026, Claude : **avant tout usage de D-73 et D-74**, remesurer leur base sur le moteur courant ; leurs chiffres datent d'avant le `L195`, qui a changé la réception des passes au sol (réserve A1 de l'expert au `L54a`, propriétaire : « Accepter A1 (Recommandé) »).

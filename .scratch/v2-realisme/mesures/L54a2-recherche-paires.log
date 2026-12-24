@@ -1,0 +1,13 @@
+Recherche hors échantillon des deux lignes non employées, moteur du L195, PC, 24/12/2026 (graine, verdict, paire, instant, joueur, action, grandeur)
+== passe 1, les deux paires, graines 0 à 159
+(10, 'conditionnel', 'Decisions + Work Rate', 10, 'Danny Namaso', 'se replier', 'intensity')
+(51, 'conditionnel', 'Decisions + Work Rate', 7, 'Takumi Minamino', 'se replier', 'intensity')
+(81, 'confirme', 'Decisions + Work Rate', 4, 'Sinaly Diomandé', 'se replacer', 'intensity')
+(104, 'conditionnel', 'Decisions + Work Rate', 17, 'Assane Dioussé', 'se replier', 'intensity')
+(119, 'confirme', 'Decisions + Work Rate', 8, 'Assane Dioussé', 'se replacer', 'intensity')
+(132, 'conditionnel', 'Decisions + Work Rate', 11, 'Assane Dioussé', 'se replier', 'intensity')
+fin
+== passe 2, Off the Ball + Pace, graines 160 à 999
+(272, 'conditionnel', 'Off the Ball + Pace', 14, 'Danny Namaso', 'se démarquer', 'target')
+(626, 'conditionnel', 'Off the Ball + Pace', 18, 'Cameron Archer', 'se démarquer', 'target')
+fin

@@ -192,7 +192,8 @@ PORTE_1 = _porte_1()
 # Porte 2, défense (ticket v2-realisme/L54a, DEC-253) : lignes de la porte 1 contre son candidat (`236986c`). Exceptions
 # écrites avant la série : lignes 9 et 15 (baisses du `L164b` et du `L188`, acceptées en dettes par le propriétaire le
 # 23/12/2026) et ligne 13 (contenu changé au `L188`, DEC-215) contre `L188-apres-100.json` ; écart contre la porte 1 en
-# information, sauf la ligne 13 (plus comparable). Ligne 18 : alignement de la dernière ligne (`sonde_alignement_ligne`)
+# information, sauf la ligne 13 (plus comparable). Ligne 18 : alignement de la dernière ligne (`sonde_alignement_ligne`).
+# Ligne 6 en lecture seule au rejeu (DEC-264, propriétaire, 24/12/2026) : famille de 27 tests
 def _porte_2() -> tuple[Ligne, ...]:
     lignes = []
     for ligne in PORTE_1:
@@ -200,6 +201,8 @@ def _porte_2() -> tuple[Ligne, ...]:
             continue
         if ligne.nom.startswith("14."):
             lignes.append(replace(ligne, nom="14. Hors-jeu par match", ref="banc-ref"))
+        elif ligne.nom.startswith("6."):
+            lignes.append(replace(ligne, nom="6 (info, DEC-264, dette D-09)." + ligne.nom[2:], info=True))
         elif ligne.nom.startswith(("9.", "13.", "15.")):
             lignes.append(replace(ligne, nom=ligne.nom + " (référence : L188)", ref="banc-l188"))
             if not ligne.nom.startswith("13."):

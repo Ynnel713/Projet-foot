@@ -1,0 +1,21 @@
+100 matchs ; passes au sol résolues 127562
+part non perdue par groupe (2 m) :
+  groupe 0 : n 112853  0.9280 [0.9266 ; 0.9295]
+  groupe 1 : n 13601  0.6404 [0.6328 ; 0.6487]
+  groupe 2 : n 1036  0.4884 [0.4600 ; 0.5173]
+  groupe 3+ : n 72  0.3194 [0.2073 ; 0.4384]
+TÉMOIN décroissance non perdue(0) - non perdue(2+) : +0.4506 [+0.4228 ; +0.4793]  -> OK
+REPRODUCTION lecteurs éligibles : 42084 sur 42084  -> OK
+REPRODUCTION part lue parmi les éligibles 0.3040 (n 138444) ; attendue 0.5496 [0.5472 ; 0.5521]  -> ÉCHEC
+  strate d'avancée 0 tercile de marge 0 : n   1311  premier au contact 0.7285
+  strate d'avancée 0 tercile de marge 1 : n    130  premier au contact 0.7000
+  strate d'avancée 0 tercile de marge 2 : n      0  premier au contact 0.0000
+  strate d'avancée 1 tercile de marge 0 : n    854  premier au contact 0.5738
+  strate d'avancée 1 tercile de marge 1 : n   1383  premier au contact 0.4758
+  strate d'avancée 1 tercile de marge 2 : n    293  premier au contact 0.2491
+  strate d'avancée 2 tercile de marge 0 : n     88  premier au contact 0.4432
+  strate d'avancée 2 tercile de marge 1 : n    739  premier au contact 0.3478
+  strate d'avancée 2 tercile de marge 2 : n   1958  premier au contact 0.1619
+CONTRÔLE POSITIF marge forte - faible (Mantel-Haenszel) : -0.3126 [-0.3625 ; -0.2636]  -> ÉCHEC
+passes reliées à leur décision : 125809 sur 127562 ; lecteurs renseignés 125807
+fichier plat pour L38b-analyse.py controler : C:\Users\olivi\AppData\Local\Temp\plat-g100-199.json

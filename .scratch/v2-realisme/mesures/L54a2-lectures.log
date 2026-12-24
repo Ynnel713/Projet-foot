@@ -1,0 +1,46 @@
+L54a2-cand-bloc-100.json contre L195-trace-100.json : 100 sur 100
+L54a2-cand-ligne-100.json contre L195-trace-100.json : 100 sur 100
+L54a2-cand-alignement-100.json contre L195-trace-100.json : 100 sur 100
+L54a2-cand-grappes-100.json contre L195-trace-100.json : 100 sur 100
+
+contre le L191, graines 0 à 99
+  tirs par équipe : 16.43 -> 17.52 ; +1.09 [+0.389 ; +1.8] (+6.7%) ; p = 0.00236 ; n = 100
+  buts par match : 5.34 -> 5.62 ; +0.28 [-0.36 ; +0.92] (+5.2%) ; p = 0.391 ; n = 100
+  face-à-face : tirs par match : 3.08 -> 3.04 ; -0.04 [-0.556 ; +0.476] (-1.3%) ; p = 0.879 ; n = 100
+  duels aériens par match : 14.83 -> 14.99 ; +0.16 [-1.03 ; +1.35] (+1.1%) ; p = 0.793 ; n = 100
+
+contre la porte 1, graines 0 à 199
+  hors-jeu par match : 4.6 -> 4.435 ; -0.165 [-0.581 ; +0.251] (-3.6%) ; p = 0.437 ; n = 200
+  tirs de l'adversaire dans les 15 s d'une perte, par match : 10.32 -> 8.02 ; -2.31 [-2.89 ; -1.72] (-22.3%) ; p = 1.53e-14 ; n = 200
+  tirs par équipe : 17.85 -> 17.24 ; -0.613 [-1.19 ; -0.0396] (-3.4%) ; p = 0.0361 ; n = 200
+  buts par match : 5.805 -> 5.515 ; -0.29 [-0.758 ; +0.178] (-5.0%) ; p = 0.225 ; n = 200
+  gardien : face-à-face par match : 21.14 -> 18.58 ; -2.56 [-3.6 ; -1.52] (-12.1%) ; p = 1.46e-06 ; n = 200
+
+plus petit écart vu huit fois sur dix (test seul à 95 %, Holm non compté), en % de la référence
+  1. Changements de rôle par match : 1.5 %
+  2. Allers-retours en 2 s, défense replacement, par minute : 2.6 %
+  3a. Arrêts, défense replacement, par minute : 1.1 %
+  3b. Arrêts, possession tenir sa place, par minute : 1.1 %
+  4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon : 1.1 %
+  5. Joueurs figés par match : 17.3 %
+  7. Compacité autour du ballon (m) : 1.0 %
+  8a. Distance défense-milieu sans ballon (m) : 0.4 %
+  8b. Distance milieu-attaque sans ballon (m) : 0.5 %
+  9. Pressings suivis d'une récupération en 5 s (part) (référence : L188) : 3.3 %
+  10. Couverture du presseur (part) : 0.9 %
+  11. Buts en transition par match : 30.5 %
+  12. Buts sur second ballon par match (seuil absolu 0,05) : 91.4 %
+  13. Ballons libres disputés par match (référence : L188) : 3.5 %
+  14. Hors-jeu par match : 19.0 %
+  15. Course au-dessus de 19,8 km/h, AD (m par joueur) (référence : L188) : 3.5 %
+  15. Course au-dessus de 19,8 km/h, AG (m par joueur) (référence : L188) : 3.4 %
+  15. Course au-dessus de 19,8 km/h, BU (m par joueur) (référence : L188) : 2.5 %
+  15. Course au-dessus de 19,8 km/h, DC (m par joueur) (référence : L188) : 4.4 %
+  15. Course au-dessus de 19,8 km/h, LB (m par joueur) (référence : L188) : 5.2 %
+  15. Course au-dessus de 19,8 km/h, MC (m par joueur) (référence : L188) : 4.0 %
+  15. Course au-dessus de 19,8 km/h, MDC (m par joueur) (référence : L188) : 5.0 %
+  15. Course au-dessus de 19,8 km/h, MOC (m par joueur) (référence : L188) : 3.8 %
+  15. Course au-dessus de 19,8 km/h, RB (m par joueur) (référence : L188) : 4.4 %
+  16. Retournements en profondeur de la dernière ligne, par joueur et par minute : 1.1 %
+  17. Sauts de la ligne sans ballon (plus de 0,5 m en un pas), par minute d'équipe : 1.4 %
+  18. Alignement de la dernière ligne : médiane des défenseurs moins le plus recul : 1.1 %

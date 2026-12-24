@@ -8,6 +8,8 @@
 
 **Dettes portées :** D-44 et D-54 (`docs/DETTES.md`), avec leurs conditions : instrument indépendant de la loi de pilotage de la sonde et de tout rayon d'arrêt, validé sur des cas faits à la main avant sa série ; cas « départ arrêté, 5 et 10 m » avec sa source. `decision.py` reste au `L165` (DEC-076).
 
+**Ajoutée à la porte 2 (24/12/2026, DEC-265) :** D-22 (toute l'équipe part au pressing au même instant). Ce lot rejoue la sonde des grappes (`l23c_sonde_melees.py`) contre `L54a2-cand-grappes-100.json` (7,61 %, D-49).
+
 **Classification :** systémique ; fusion après la porte de sa phase (`L106`). **Critère d'arrêt :** à écrire au contrat, avant le code ; instrument non validé : pas de série, retour au propriétaire.
 
 **Blocked by :** porte 2 verte, `L54b`, `L54c`. **Bloque :** `L187` (même grandeur), solde de D-41, porte 3 (`L106`), qui relit les lignes de défense de la porte 2.

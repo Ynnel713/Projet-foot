@@ -2,7 +2,8 @@ r"""Porte 2 (`v2-realisme/L54a`), rejeu sur les graines 100 à 199 des lignes ro
 avant la lecture (contrat, `docs/agents/portes.md`) : chaque ligne seule à 95 %, rouge confirmé si significatif et hors de
 sa bande (ou de son seuil absolu) dans le mauvais sens ; 200 graines en contexte. Lecture de relevés seulement.
 Usage (racine) : .venv\Scripts\python.exe .scratch\v2-realisme\mesures\L54a-rejeu.py "14." "15. Course ... DC " [role=relevé]
-(`role=relevé` : relevé des graines 100 à 199 d'une sonde, par exemple trace-ref=... trace-cand=...)"""
+(`role=relevé` : relevé des graines 100 à 199 d'une sonde, par exemple trace-ref=... trace-cand=... ; `A:role=relevé` :
+relevé des graines 0 à 99 d'un autre candidat, ajouté pour le rejeu de la porte du 24/12/2026)"""
 import json, os, sys
 sys.path.insert(0, os.getcwd())
 from scripts.porte import PORTES, paired, p_value, values, wrong_side
@@ -17,7 +18,8 @@ A = {"banc-ref": "L142-cand-banc-100.json", "banc-l188": "L188-apres-100.json", 
 B = {"banc-ref": "L142-cand-banc-g100-199.json", "banc-l188": "L188-apres-rejeu-100-199.json",
      "banc-cand": "L57b-apres2-g100-199.json"}
 names = [a for a in sys.argv[1:] if "=" not in a]
-B.update(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+A.update(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("A:"))
+B.update(a.split("=", 1) for a in sys.argv[1:] if "=" in a and not a.startswith("A:"))
 docs = {}
 
 

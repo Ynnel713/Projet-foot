@@ -13,6 +13,8 @@
 
 **Dette D-77 portée par ce lot** (`L194`, DEC-247, décision du propriétaire du 23/12/2026 : « Avec le L27 (Recommandé) ») : après un contrôle, l'adversaire est à 3 m ou moins du passeur dans 91,2 % des passes contre 36,8 % au réel, l'excès naît surtout pendant la garde (0,60) ; le porteur y contribue en moyenne plus que le défenseur, qui n'est pas hors de cause ; cause non prouvée. **Puissance à déclarer avant la première série** (réserve A1 de l'expert au `L194`) : cas réels disponibles comptés d'abord, effet attendu comparé à l'incertitude, intervalle sur la part du porteur. À reprendre au lancement : le contrôle **non orienté** est compris (le ticket `36` le laissait inchangé) ; première étape, une série avant tout code (part de l'excès née pendant la réception ; règle et critère d'arrêt : DEC-247, seuils à confirmer par le propriétaire) ; la nouvelle direction remplace la cible « but adverse » de `cerveau.decide`, sans couche de plus ; cumul de First Touch, du délai de réception et de la gêne à diagnostiquer (R1).
 
+**Ajoutées à la porte 2 (24/12/2026, DEC-265) :** D-75 (interceptions presque toujours maîtrisées, après D-76) ; part attaquante de D-49 (coéquipiers du porteur collés au ballon), lue avec D-77.
+
 **Blocked by :** `L17` (dépendances des tickets fusionnés, ramenées aux lots).
 
 **Bloque :** `L28`, `L31`, `L77`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
@@ -39,3 +41,4 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+- 24/12/2026, Claude : **avant tout usage de D-75 et D-77**, remesurer leur base sur le moteur courant ; leurs chiffres datent d'avant le `L195`, qui a changé la réception des passes au sol (réserve A1 de l'expert au `L54a`, propriétaire : « Accepter A1 (Recommandé) »).

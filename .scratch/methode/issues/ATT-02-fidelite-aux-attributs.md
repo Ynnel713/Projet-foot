@@ -35,7 +35,9 @@
 - [ ] Un lot correcteur et un effet visible écrits pour chacun ; Passing, Marking et Positioning compris
 - [ ] Sondes validées (DEC-185) et relues par le contrôleur de sonde (DEC-260) avant chaque série
 - [ ] D-25, D-27 et D-28 mises à jour dans `docs/DETTES.md`
+- [ ] D-85 : lignes de la table « Paires déclarées » employées seulement par des sondes sans conclusion comptées ; sonde corrigée (test seul), cas négatifs conservés
 
 ## Comments
 
 - 24/12/2026, Claude : créé (DEC-257).
+- 24/12/2026, Claude : dette D-85 ajoutée (sonde du contrôle « attribut 99 contre 11 », DEC-266) ; à prévoir en sous-lot au découpage, estimation à compléter au lancement.
