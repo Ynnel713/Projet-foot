@@ -1,0 +1,17 @@
+
+Match 1: images 145006 (97 min), ballon en jeu 61%, 22 joueurs 100.0%, événements 1745
+[('PASS', 799), ('RECOVERY', 278), ('BALL LOST', 257), ('CHALLENGE', 233), ('SET PIECE', 77), ('BALL OUT', 51), ('SHOT', 24), ('FAULT RECEIVED', 22), ('CARD', 4)]
+adversaire le plus proche à la passe : n 799 manquants 0 médiane 4.11 m ; 3 m ou moins 35.0%
+
+Match 2: images 141156 (94 min), ballon en jeu 59%, 22 joueurs 100.0%, événements 1935
+[('PASS', 964), ('CHALLENGE', 311), ('RECOVERY', 248), ('BALL LOST', 233), ('SET PIECE', 80), ('BALL OUT', 49), ('SHOT', 24), ('FAULT RECEIVED', 20), ('CARD', 6)]
+adversaire le plus proche à la passe : n 964 manquants 0 médiane 4.07 m ; 3 m ou moins 35.5%
+meta ['<FrameRate>25', '<FieldSize>\n          ', '<Width>105', '<Height>68'] postes ['Position']
+joueurs 35 plages [(1, 69661, 22), (69662, 89697, 22), (89698, 93452, 22), (93453, 93835, 22), (93836, 94657, 22), (94658, 98472, 22), (98473, 102811, 22), (102812, 110298, 22), (110299, 120212, 22), (120213, 129831, 22), (129832, 143761, 22)]
+
+Match 3: images 143761 (96 min), ballon en jeu 68%, 22 joueurs 100.0%, événements 3620
+[('CARRY', 1395), ('PASS', 1121), ('CHALLENGE', 335), ('RECOVERY', 294), ('BALL LOST', 288), ('SET PIECE', 90), ('BALL OUT', 64), ('SHOT', 20), ('FAULT RECEIVED', 12), ('CARD', 1)]
+adversaire le plus proche à la passe : n 1121 manquants 0 médiane 4.31 m ; 3 m ou moins 33.2%
+
+Trois matchs, passes réussies : n 2884, médiane 4.16 m ; 3 m ou moins 34.5%
+Avec les passes interceptées : n 3304, médiane 4.06 m ; 3 m ou moins 35.8%
