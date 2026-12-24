@@ -1,0 +1,49 @@
+Contrôles d'ECRAN-01 (24/12/2026, PC).
+
+Neutralité et bon moteur importé (ecran01_neutralite.py ; 15 minutes de jeu, match d'indice 3, avec et sans la sonde) ; colonnes : moteur, score, tirs sans la sonde, tirs avec, passes arrivées, course inutile (m), porteur, allers-retours :
+OK  3eefd3f3 [0, 0] 3 3 153 258 {'gêné': 36, 'gêné, dévié': 6, 'gêné, ballon quitté': 44, 'seul': 40, 'seul, dévié': 7, 'seul, ballon quitté': 38} 19
+OK  9416403c [0, 0] 10 10 134 249 {'gêné': 49, 'gêné, dévié': 11, 'gêné, ballon quitté': 54, 'seul': 44, 'seul, dévié': 10, 'seul, ballon quitté': 49} 21
+OK  aveugle [0, 0] 5 5 164 182 {'gêné': 39, 'gêné, dévié': 8, 'gêné, ballon quitté': 52, 'seul': 49, 'seul, dévié': 11, 'seul, ballon quitté': 40} 22
+OK  fb274824 [2, 0] 6 6 165 196 {'gêné': 21, 'gêné, dévié': 4, 'gêné, ballon quitté': 48, 'seul': 57, 'seul, dévié': 14, 'seul, ballon quitté': 38} 22
+OK  fc8b8e7c [0, 0] 3 3 105 249 {'gêné': 14, 'gêné, dévié': 5, 'gêné, ballon quitté': 30, 'seul': 71, 'seul, dévié': 15, 'seul, ballon quitté': 42} 19
+OK  fee27bc2 [1, 1] 7 7 182 379 {'gêné': 21, 'gêné, dévié': 4, 'gêné, ballon quitté': 44, 'seul': 45, 'seul, dévié': 6, 'seul, ballon quitté': 52} 24
+OK  simulafoot [0, 0] 5 5 171 234 {'gêné': 24, 'gêné, dévié': 3, 'gêné, ballon quitté': 55, 'seul': 35, 'seul, dévié': 9, 'seul, ballon quitté': 53} 11
+
+Moteur d'aujourd'hui contre le banc L57b-apres2-100.json, graines 0 à 99 (score de la sonde ; buts du banc) :
+0:3;3 1:5;5 2:2;2 3:4;4 4:5;5 5:3;3 6:8;8 7:2;2 8:6;6 9:6;6 10:4;4 11:6;6 12:7;7 13:7;7 14:5;5 15:8;8 16:4;4 17:4;4 18:3;3 19:4;4 20:6;6 21:3;3 22:10;10 23:6;6 24:7;7 25:8;8 26:8;8 27:5;5 28:5;5 29:4;4 30:10;10 31:5;5 32:5;5 33:9;9 34:2;2 35:6;6 36:2;2 37:5;5 38:3;3 39:5;5 40:9;9 41:5;5 42:3;3 43:3;3 44:5;5 45:2;2 46:10;10 47:3;3 48:4;4 49:9;9 50:5;5 51:6;6 52:5;5 53:8;8 54:4;4 55:8;8 56:6;6 57:3;3 58:6;6 59:5;5 60:10;10 61:4;4 62:5;5 63:6;6 64:5;5 65:6;6 66:9;9 67:8;8 68:1;1 69:6;6 70:2;2 71:3;3 72:4;4 73:7;7 74:6;6 75:4;4 76:7;7 77:8;8 78:8;8 79:2;2 80:7;7 81:3;3 82:9;9 83:4;4 84:10;10 85:7;7 86:5;5 87:8;8 88:1;1 89:8;8 90:2;2 91:12;12 92:6;6 93:6;6 94:3;3 95:4;4 96:5;5 97:3;3 98:6;6 99:2;2
+égaux : 100 sur 100
+
+Script réduit contre sonde validée (score, course inutile, dont collés, passes arrivées, seuls, attaquants, réceptions puis tir, tirs) :
+0 égal [[0, 3], 1384.5, 179.7, 1248, 436, 1901, 3, 23]
+1 égal [[3, 2], 1333.0, 184.8, 1142, 926, 3673, 7, 42]
+2 égal [[2, 0], 1582.5, 232.1, 1117, 723, 3055, 3, 24]
+3 égal [[3, 1], 1464.3, 217.0, 1098, 621, 2922, 6, 30]
+4 égal [[1, 4], 1386.0, 182.1, 1069, 552, 2960, 7, 36]
+5 égal [[1, 2], 1627.8, 255.4, 1064, 777, 4239, 6, 30]
+6 égal [[1, 7], 2021.8, 237.4, 1116, 787, 3973, 10, 41]
+7 égal [[0, 2], 1674.3, 182.1, 1188, 330, 1961, 5, 27]
+8 égal [[2, 4], 1298.4, 162.4, 1076, 690, 3396, 5, 30]
+9 égal [[2, 4], 1528.9, 154.3, 1184, 358, 1873, 4, 23]
+10 égal [[3, 1], 1160.8, 186.1, 1086, 1198, 4342, 2, 36]
+11 égal [[4, 2], 1585.8, 165.2, 1192, 679, 2743, 4, 23]
+12 égal [[4, 3], 1265.9, 175.3, 1097, 658, 3118, 8, 41]
+13 égal [[1, 6], 1586.6, 222.4, 1047, 583, 3521, 9, 46]
+14 égal [[1, 4], 1772.3, 208.3, 1103, 713, 4466, 4, 33]
+15 égal [[3, 5], 1795.8, 230.2, 1109, 708, 3534, 5, 35]
+16 égal [[2, 2], 1465.1, 170.0, 1136, 367, 2005, 3, 25]
+17 égal [[1, 3], 1385.4, 184.8, 1149, 663, 2929, 6, 27]
+
+Moteur d'aujourd'hui lu par la sonde complète, 100 matchs :
+100 matchs, moteur C:\simulafoot
+1. Course inutile après une passe (m par match) : 1545.40 ± 43.22
+2. Porteur dévié par son adversaire (écart, points) : -2.22 ± 0.92
+3a. Attaquant seul à 25 m du but ou moins (part, %) : 20.82 ± 0.58
+info. 3b. Réception libre puis tir en 5 s (par match) : 5.62 ± 0.54
+4. Allers-retours en 2 s (par joueur et par heure de jeu) : 4.64 ± 0.17
+info. Délai de réaction, moteur (s) : 0.37 ± 0.01
+info. Délai de réaction, affiché (s) : 0.05 ± 0.01
+info. Course inutile partie à 2 m ou moins du ballon (m par match) : 199.10 ± 7.15
+info. Porteur dévié, défenseur devant (%) : 15.27 ± 0.60
+info. Porteur dévié, personne devant (%) : 17.49 ± 0.68
+info. Ballon quitté dans la seconde, défenseur devant (%) : 61.55 ± 0.58
+info. Passes arrivées : 1116.27 ± 11.11

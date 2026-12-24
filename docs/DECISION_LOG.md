@@ -3477,6 +3477,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : un défaut évident à l'écran n'entre dans aucun des quatre indicateurs.
 - **Critère d'arrêt** : une sonde qui ne retrouve pas son défaut connu : elle sort du tableau et le propriétaire est informé.
 - **Niveau** : propriétaire. **Statut** : validée par le propriétaire : « validé sur les huit points, une fois la porte 2 clôturée et commitée » (propriétaire, 23/12/2026), puis « La porte 2 est clôturée tu peux y aller » (23/12/2026).
+- **Suite** (24/12/2026, `ECRAN-01`) : critère d'arrêt appliqué. Gardés : (1) et (3). Sortis, défaut connu non retrouvé : (2) et (4), dette D-84. L'information (délai de réaction) est sortie pour une autre raison : 0,37 s, hors de la fourchette écrite de 0,4 à 1,0 s ; hors de D-84.
 
 ### DEC-259 — Visionnages `VIS-02` à `VIS-06` retirés ; `VIS-07` remplacé comme porte dure (remplace DEC-110) (propriétaire)
 - **Date** : 24/12/2026
