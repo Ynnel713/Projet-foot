@@ -1,0 +1,54 @@
+moteur : 36 matchs ; réel : SkillCorner 20, Metrica 2
+
+1. HAUTEUR DE LA LIGNE, ballon à 25-40 m : moteur moins réel (moyennes, trois tranches de 5 m à poids égal)
+  métier : 6.09 m [5.39 ; 6.69]
+  quatre derniers : 5.38 m [4.68 ; 5.99]
+  métier, positions estimées comprises : 6.27 m [5.64 ; 6.81]
+  métier, possession de 5 s ou plus : 6.27 m [5.53 ; 6.89]
+  quatre derniers, contre Metrica : 6.28 m ; par match : 6.22 m, 6.31 m
+
+2. PARTAGE DE L'ÉCART (métier, SkillCorner)
+  règle du ballon, contre joueurs réels à pression neutre : 3.59 m [3.08 ; 4.00], part 59.0% [53.9% ; 64.1%]
+  force de la règle de pression : 2.76 m [2.40 ; 3.15], part 45.3% [37.5% ; 55.9%]
+  plafonds (attaquant, ballon) et plancher : -3.75 m [-4.20 ; -3.38], part -61.6% [-76.1% ; -51.7%]
+  porteur plus souvent pressé qu'au réel (situations) : 1.46 m [1.11 ; 1.84], part 24.0% [18.7% ; 29.5%]
+  place des défenseurs par rapport à la ligne : 0.28 m [0.22 ; 0.35], part 4.6% [3.5% ; 5.9%]
+  situation mal perçue : 0.11 m [0.10 ; 0.13], part 1.9% [1.5% ; 2.3%]
+  joueurs par rapport à leur place : 1.63 m [1.52 ; 1.75], part 26.8% [24.0% ; 30.9%]
+  écart à pression égale (sans les situations) : 4.63 m [4.02 ; 5.15]
+  règle et plafonds, borne basse (joueurs réels exactement à leur place) : 2.60 m [1.97 ; 3.15], part de l'écart à pression égale 56.2% [48.5% ; 61.4%], de l'écart total 42.7% [35.3% ; 49.0%]
+  règle et plafonds, borne haute (joueurs réels aussi loin de leur place que les nôtres) : 4.63 m [4.02 ; 5.15]
+
+3. EFFET DE LA PRESSION SUR LA LIGNE, à distance de ballon égale (m entre neutre et pressé)
+  ballon à 10-25 m : réel 0.29 m [-0.16 ; 0.73] (métier), -0.04 m [-0.58 ; 0.44] (quatre derniers), Metrica 0.57 m ; joueurs du moteur -0.52 m [-1.20 ; 0.16], moins réel -0.81 m [-1.61 ; 0.01] ; pression moyenne (− 1 libre, 1 pressé) réel 0.42, moteur 0.89
+  ballon à 25-40 m : réel 2.00 m [1.54 ; 2.42] (métier), 1.93 m [1.50 ; 2.35] (quatre derniers), Metrica 0.91 m ; joueurs du moteur 2.38 m [2.07 ; 2.68], moins réel 0.38 m [-0.14 ; 0.92] ; pression moyenne (− 1 libre, 1 pressé) réel 0.13, moteur 0.86
+  ballon à 40-70 m : réel 4.27 m [3.87 ; 4.62] (métier), 4.35 m [3.94 ; 4.71] (quatre derniers), Metrica 2.99 m ; joueurs du moteur 3.09 m [2.96 ; 3.23], moins réel -1.18 m [-1.55 ; -0.73] ; pression moyenne (− 1 libre, 1 pressé) réel -0.21, moteur 0.72
+  ballon à 70-95 m : réel 6.53 m [3.86 ; 10.24] (métier), 5.51 m [3.74 ; 7.94] (quatre derniers), Metrica 4.10 m ; joueurs du moteur 1.81 m [1.53 ; 2.08], moins réel -4.72 m [-8.46 ; -2.02] ; pression moyenne (− 1 libre, 1 pressé) réel -0.42, moteur 0.66
+
+4. RÈGLE RÉELLE, porteur ni pressé ni libre : hauteur = H + part x (ballon - 52,5)
+  H 35.13 m [34.43 ; 36.17] ; part 0.63 [0.61 ; 0.66] ; plus grand écart d'une tranche 1.43 m
+  M1, joueurs du moteur lus pareil : H 35.55 m [35.06 ; 35.97] ; part 0.49 [0.48 ; 0.51] ; part, moteur moins réel -0.13 [-0.17 ; -0.11] ; H, moteur moins réel 0.42 m [-0.68 ; 1.26]
+
+5. PAR TRANCHE DE BALLON (moyennes, m)
+  10-15 m : réel  11.7 (neutre  11.6, droite  10.1, 703 instants), quatre derniers  11.7, Metrica  10.7 (186) ; moteur  14.2 (quatre derniers  12.9), terme du ballon  15.3, pression +4.5, ligne  12.6, places  13.2
+  15-20 m : réel  13.9 (neutre  13.8, droite  13.2, 964 instants), quatre derniers  14.0, Metrica  13.3 (290) ; moteur  17.9 (quatre derniers  16.8), terme du ballon  17.7, pression +4.4, ligne  16.7, places  17.2
+  20-25 m : réel  16.4 (neutre  16.3, droite  16.4, 1225 instants), quatre derniers  16.6, Metrica  15.7 (413) ; moteur  21.5 (quatre derniers  20.5), terme du ballon  20.2, pression +4.5, ligne  20.3, places  20.8
+  25-30 m : réel  18.7 (neutre  18.3, droite  19.4, 1379 instants), quatre derniers  18.9, Metrica  18.4 (498) ; moteur  24.7 (quatre derniers  23.9), terme du ballon  22.7, pression +4.5, ligne  23.4, places  23.8
+  30-35 m : réel  22.0 (neutre  21.7, droite  22.6, 1398 instants), quatre derniers  22.1, Metrica  20.8 (607) ; moteur  28.0 (quatre derniers  27.4), terme du ballon  25.2, pression +4.5, ligne  26.0, places  26.2
+  35-40 m : réel  24.8 (neutre  24.7, droite  25.7, 1486 instants), quatre derniers  24.9, Metrica  24.0 (701) ; moteur  31.1 (quatre derniers  30.7), terme du ballon  27.6, pression +4.4, ligne  28.3, places  28.5
+  40-45 m : réel  28.4 (neutre  28.4, droite  28.9, 1314 instants), quatre derniers  28.4, Metrica  26.7 (737) ; moteur  33.5 (quatre derniers  33.3), terme du ballon  30.1, pression +4.4, ligne  30.3, places  30.5
+  45-50 m : réel  31.6 (neutre  31.9, droite  32.0, 1265 instants), quatre derniers  31.6, Metrica  29.7 (654) ; moteur  35.6 (quatre derniers  35.5), terme du ballon  32.6, pression +4.2, ligne  32.5, places  32.6
+  50-55 m : réel  34.9 (neutre  35.6, droite  35.0, 1098 instants), quatre derniers  34.9, Metrica  32.0 (732) ; moteur  37.5 (quatre derniers  37.4), terme du ballon  35.1, pression +4.0, ligne  34.7, places  34.9
+  55-60 m : réel  37.5 (neutre  38.4, droite  38.3, 926 instants), quatre derniers  37.8, Metrica  35.1 (743) ; moteur  39.6 (quatre derniers  39.6), terme du ballon  37.5, pression +3.9, ligne  37.1, places  37.2
+  60-65 m : réel  41.0 (neutre  42.3, droite  41.3, 738 instants), quatre derniers  41.1, Metrica  39.3 (700) ; moteur  42.2 (quatre derniers  42.2), terme du ballon  40.0, pression +3.7, ligne  39.8, places  39.9
+  65-70 m : réel  42.3 (neutre  44.3, droite  44.4, 622 instants), quatre derniers  42.1, Metrica  42.5 (551) ; moteur  45.0 (quatre derniers  45.0), terme du ballon  42.5, pression +3.7, ligne  42.5, places  42.6
+  70-75 m : réel  44.9 (neutre  48.1, droite  47.5, 329 instants), quatre derniers  45.0, Metrica  45.1 (467) ; moteur  47.9 (quatre derniers  48.0), terme du ballon  45.0, pression +3.7, ligne  45.0, places  45.2
+  75-80 m : réel  49.3 (neutre  52.4, droite  50.7, 148 instants), quatre derniers  48.8, Metrica  48.4 (367) ; moteur  50.5 (quatre derniers  50.5), terme du ballon  47.5, pression +3.6, ligne  47.7, places  47.9
+  80-85 m : réel  54.9 (neutre  57.3, droite  53.5, 77 instants), quatre derniers  52.0, Metrica  51.3 (282) ; moteur  52.8 (quatre derniers  52.8), terme du ballon  50.0, pression +3.5, ligne  50.3, places  50.5
+  85-90 m : réel  58.0 (neutre  60.0, droite  56.6, 28 instants), quatre derniers  55.0, Metrica  51.9 (264) ; moteur  55.2 (quatre derniers  55.2), terme du ballon  52.5, pression +3.4, ligne  53.4, places  53.5
+  90-95 m : réel  63.0 (neutre  66.0, droite  60.4, 21 instants), quatre derniers  54.5, Metrica  53.0 (197) ; moteur  56.7 (quatre derniers  56.8), terme du ballon  54.9, pression +3.6, ligne  56.3, places  56.4
+
+  ligne plafonnée, ballon à 25-40 m : 59% des instants, dont par le ballon 5% ; ligne recalculée à 0.63, positions inchangées : 1.30 m plus bas
+
+6. AXE DEVANT LA SURFACE VIDE, ballon à 25-40 m (tranches à poids égal)
+  moteur 28.6% [27.2% ; 30.0%] ; avec les hauteurs de ligne réelles 6.6% [5.5% ; 7.9%] ; rapport 0.23 [0.19 ; 0.27] ; réel 2.8% [2.0% ; 3.7%] ; part du réel couverte 100.0%

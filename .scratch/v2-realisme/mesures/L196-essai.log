@@ -1,0 +1,27 @@
+part du ballon essayée : None -> 0.63 (None : le moteur tel quel)
+36 matchs appariés
+
+DESCENTE des défenseurs, ballon à 25-40 m : 0.71 m [0.47 ; 0.93]
+AXE VIDE, ballon à 25-40 m : 28.6% [27.1% ; 30.0%] -> 23.6% [22.5% ; 24.4%] ; après / avant 0.82 [0.79 ; 0.86]
+
+règle et plafonds, moins le réel (places), 25-40 m : 2.60 m [1.97 ; 3.15] -> 1.25 m [0.70 ; 1.74] ; différence -1.35 m [-1.52 ; -1.17]
+moteur moins réel, 25-40 m : 6.09 m [5.39 ; 6.69] -> 5.38 m [4.70 ; 5.97] ; différence -0.71 m [-0.93 ; -0.47]
+moteur moins réel, 10-25 m : 3.85 m [3.37 ; 4.33] -> 3.23 m [2.76 ; 3.70] ; différence -0.62 m [-0.79 ; -0.44]
+écart absolu moyen au réel, 10-70 m : 3.96 m [3.16 ; 4.65] -> 3.68 m [2.81 ; 4.36] ; différence -0.28 m [-0.42 ; -0.16]
+
+PARTAGE de l'écart, ballon à 25-40 m ; ligne plafonnée 59% -> 43% des instants
+  règle du ballon, contre joueurs réels à pression neutre : 3.59 m [3.08 ; 4.00] -> 1.06 m [0.54 ; 1.46] ; différence -2.54 m [-2.55 ; -2.53]
+  force de la règle de pression : 2.76 m [2.40 ; 3.15] -> 2.77 m [2.41 ; 3.16] ; différence 0.01 m [-0.01 ; 0.03]
+  plafonds (attaquant, ballon) et plancher : -3.75 m [-4.20 ; -3.38] -> -2.58 m [-2.95 ; -2.27] ; différence 1.18 m [1.01 ; 1.36]
+  porteur plus souvent pressé qu'au réel (situations) : 1.46 m [1.11 ; 1.84] -> 1.47 m [1.11 ; 1.84] ; différence 0.01 m [-0.01 ; 0.03]
+  place des défenseurs par rapport à la ligne : 0.28 m [0.22 ; 0.35] -> 0.32 m [0.26 ; 0.39] ; différence 0.04 m [0.02 ; 0.06]
+  situation mal perçue : 0.11 m [0.10 ; 0.13] -> 0.16 m [0.14 ; 0.18] ; différence 0.04 m [0.03 ; 0.06]
+  joueurs par rapport à leur place : 1.63 m [1.52 ; 1.75] -> 2.19 m [2.08 ; 2.31] ; différence 0.55 m [0.45 ; 0.65]
+
+ligne par tranche de ballon, avant -> après (réel) : 10-15 m 14.2 -> 13.7 (11.7) ; 15-20 m 17.9 -> 17.3 (13.9) ; 20-25 m 21.5 -> 20.8 (16.4) ; 25-30 m 24.7 -> 24.1 (18.7) ; 30-35 m 28.0 -> 27.2 (22.0) ; 35-40 m 31.1 -> 30.4 (24.8) ; 40-45 m 33.5 -> 32.9 (28.4) ; 45-50 m 35.6 -> 35.4 (31.6) ; 50-55 m 37.5 -> 37.5 (34.9) ; 55-60 m 39.6 -> 39.8 (37.5) ; 60-65 m 42.2 -> 42.8 (41.0) ; 65-70 m 45.0 -> 45.6 (42.3) ; 70-75 m 47.9 -> 48.7 (44.9) ; 75-80 m 50.5 -> 51.2 (49.3) ; 80-85 m 52.8 -> 53.4 (54.9) ; 85-90 m 55.2 -> 55.6 (58.0) ; 90-95 m 56.7 -> 56.8 (63.0)
+
+hors-jeu sifflés par match : 4.778 -> 4.278 ; différence -0.50 [-1.33 ; 0.31]
+tirs par match : 33.583 -> 34.389 ; différence 0.81 [-1.44 ; 3.03]
+buts par match : 5.667 -> 5.139 ; différence -0.53 [-1.39 ; 0.36]
+tir adverse en 10 s après ces pertes (part) : 0.305 -> 0.352 ; différence 0.05 [-0.03 ; 0.13]
+ballons perdus, repris à 35 m ou moins de son but, par match : 8.278 -> 8.361 ; différence 0.08 [-1.14 ; 1.42]
