@@ -2555,3 +2555,18 @@ Sonde `scripts/sonde_profils.py` (contrat : DEC-277). Tous les centraux, ou tous
 | Axe libre (sans vote) | réceptions adverses à 20,16 m ou moins de l'axe, à 35 m ou moins du but, sans central ni latéral à 3 m ou moins ; un milieu proche n'est pas vu | 0,71 |
 
 Comparaison : écart / moyenne des deux bras, graines rééchantillonnées ensemble, intervalle par affiche à côté. `scripts/mesure_duels.py` ne se lit plus depuis le tacle glissé (`L19`, 07/12/2026) : il ferme toutes les confrontations à chaque pas.
+
+## Fidélité aux attributs, défense (`ATT-02a`, 25/12/2026)
+
+Sonde `scripts/sonde_fidelite.py` (contrat : DEC-278) ; niveaux au pilote, vraies notes, 36 matchs, PC. Verdicts : `docs/ATTRIBUTS_VISIBLES.md`, tableau 5. Seuils d'instrument, jamais des cibles.
+
+| Indicateur | Définition | Vraies notes |
+|---|---|---|
+| Duels gagnés, équipe | duels gagnés / duels disputés (définition du `L54c`), dix joueurs de champ | 30,8 % |
+| Distance de marquage | marqueur côté but à son attaquant, celui-ci à 25 m ou moins du but ; suiveurs du pressing écartés | 4,16 m |
+| Distance à la place, équipe | à `Bloc.reference`, défense placée | 5,00 m |
+| Retard du plus reculé | défenseur le plus reculé sur la médiane de la ligne, ballon à plus de 25 m du but | 2,90 m |
+| Passes coupées ; lues | premier toucher d'un joueur de champ sur une passe adverse, pour 100 ; dont le joueur l'avait lue (`ball.readers`) | 10,6 ; 5,0 |
+| Vitesse du presseur | presseur désigné, à plus de 3 m du porteur | 4,53 m/s |
+| Départs du bloc | intentions « quitte le bloc », deux à moins d'une seconde n'en font qu'une, par 30 min de ballon adverse | 153 |
+| Fautes | sifflées ou laissées à l'avantage, par 30 min de ballon adverse | 17,4 |

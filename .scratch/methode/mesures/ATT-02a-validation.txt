@@ -1,0 +1,160 @@
+graine 11, Marking, FC Lorient - FC Toulouse, score [4, 2]
+cas : {'presseur': 1854, 'tacle raté': 14, 'départ': 352, 'marquage': 1582, 'coupée': 118, 'geste arrêté': 11, 'faute': 17, 'éliminé': 20, 'tacle gagné': 12, 'couloir': 16, 'pressé gardé': 864, 'pressé perdu': 219, 'ligne': 142, 'avant': 40}
+marqueurs, joueur x pas : {'marqueurs': 86239, 'côté but': 12911, 'suiveurs du pressing': 73328}
+(1.4, 'presseur', 'Mohamed Bamba', 'Mathis Saka', 1.6) | trace : 3.3 m/s, à 19.8 m du porteur
+(1.9, 'presseur', 'Mohamed Bamba', 'Mathis Saka', 3.86) | trace : 5.3 m/s, à 13.4 m du porteur
+(2.4, 'presseur', 'Mohamed Bamba', 'Mathis Saka', 5.52) | trace : 5.3 m/s, à 13.4 m du porteur
+(2.9, 'presseur', 'Mohamed Bamba', 'Mathis Saka', 5.09) | trace : 6.1 m/s, à 5.1 m du porteur
+(26.2, 'tacle raté', 'Noah Cadiou', 'Cristian Cásseres Jr.') | trace : à 2.1 m du porteur
+(38.3, 'départ', 'Noah Cadiou', 'Mathis Saka') | trace : à 12.8 m du porteur, puis 13.4 m une seconde après
+(45.4, 'marquage', 'Jean-Victor Makengo', 'Aron Dønnum', 5.21) | trace : 3.6 m, attaquant à 25 m du but, défenseur à 26
+(45.4, 'marquage', 'Isaak Touré', 'Mathis Saka', 3.14) | trace : 3.1 m, attaquant à 25 m du but, défenseur à 28
+(45.9, 'marquage', 'Isaak Touré', 'Mathis Saka', 2.77) | trace : 2.5 m, attaquant à 23 m du but, défenseur à 26
+(46.4, 'marquage', 'Jean-Victor Makengo', 'Casper Tengstedt', 8.47) | trace : 9.4 m, attaquant à 25 m du but, défenseur à 26
+(63.1, 'départ', 'Mohamed Bamba', 'Cristian Cásseres Jr.') | trace : à 12.1 m du porteur, puis 5.0 m une seconde après
+(65.6, 'départ', 'Mohamed Bamba', 'Thomas Jørgensen') | trace : à 12.7 m du porteur, puis 7.0 m une seconde après
+(74.3, 'départ', 'Noah Cadiou', 'Yann Gboho') | trace : à 13.5 m du porteur, puis 9.4 m une seconde après
+(459.5, 'faute', 'Arthur Avom', 'Mathis Saka') | trace : à 1.3 m du porteur
+(512.0, 'éliminé', 'Mathis Saka', 'Arthur Avom') | trace : à 1.3 m du porteur
+(729.1, 'tacle gagné', 'Théo Le Bris', 'Rasmus Nicolaisen') | trace : à 0.6 m du porteur
+(788.5, 'éliminé', 'Isak Jensen', 'Rafik Messali') | trace : à 2.9 m du porteur
+(853.8, 'faute', 'Mohamed Bamba', 'Christ Tapé') | trace : à 1.0 m du porteur
+(969.0, 'faute', 'Mohamed Bamba', 'Rafik Messali') | trace : à 1.3 m du porteur
+(1121.6, 'faute', 'Mohamed Bamba', 'Mark McKenzie') | trace : à 0.6 m du porteur
+(1436.5, 'tacle raté', 'Casper Tengstedt', 'Yvon Mvogo') | trace : à 1.1 m du porteur
+(1509.7, 'tacle raté', 'Aron Dønnum', 'Arsène Kouassi') | trace : à 1.2 m du porteur
+(1563.3, 'tacle gagné', 'Théo Le Bris', 'Rasmus Nicolaisen') | trace : à 0.8 m du porteur
+(1886.8, 'éliminé', 'Casper Tengstedt', 'Montassar Talbi') | trace : à 1.7 m du porteur
+(2185.8, 'tacle raté', 'Thomas Jørgensen', 'Arsène Kouassi') | trace : à 0.8 m du porteur
+(2731.5, 'tacle gagné', 'Mohamed Bamba', 'Guillaume Restes') | trace : à 0.7 m du porteur
+(2997.4, 'tacle gagné', 'Jean-Victor Makengo', 'Thomas Jørgensen') | trace : à 1.8 m du porteur
+(3350.7, 'éliminé', 'Aron Dønnum', 'Arsène Kouassi') | trace : à 0.7 m du porteur
+accords : {'presseur': 1854, 'presseur, vitesse à 2,5 m/s près': 1700, 'presseur, le plus proche du porteur': 1012, 'départ': 352, 'départ, plus près une seconde après': 311, 'marquage': 1582, 'marquage, écart à 1,5 m près': 1512, 'marquage, attaquant à 27 m du but au plus': 1581}
+passes au journal 1256, au sol relevées 1232, avec au moins un lecteur 286, lecteurs par passe au sol 0.26
+rangs relevés tous des passes : True
+fautes au journal du match 19 ; sonde 19.0
+  part des duels disputés gagnés : 0.350 (n 14, d 40) / 0.265 (n 9, d 34)
+  distance à l'attaquant marqué (m), à 25 m ou moins du but : 3.982 (n 3329, d 836) / 4.464 (n 3330, d 746)
+  distance à la place demandée (m), défense placée : 4.796 (n 63190, d 13176) / 5.314 (n 57239, d 10772)
+  retard du défenseur le plus reculé (m), ballon à plus de 25 m : 2.411 (n 7003, d 2905) / 2.838 (n 6931, d 2442)
+  passes adverses coupées, pour 100 : 9.050 (n 60, d 663) / 10.158 (n 58, d 571)
+  vitesse du presseur désigné à plus de 3 m du porteur (m/s) : 4.557 (n 4503, d 988) / 4.669 (n 4044, d 866)
+  départs du bloc vers le ballon, par 30 min de ballon adverse : 176.281 (n 137, d 1399) / 315.867 (n 215, d 1225)
+  fautes, par 30 min de ballon adverse : 14.154 (n 11, d 1399) / 11.753 (n 8, d 1225)
+  passes coupées par un joueur qui les a lues, pour 100 : 3.771 (n 25, d 663) / 5.079 (n 29, d 571)
+  passes au sol coupées sans les avoir lues, pour 100 : 4.977 (n 33, d 663) / 4.553 (n 26, d 571)
+  passes en l'air coupées, pour 100 : 0.302 (n 2, d 663) / 0.525 (n 3, d 571)
+  passes coupées, ballon à 40-70 m, pour 100 : 8.060 (n 32, d 397) / 9.118 (n 31, d 340)
+  tacles gagnés par tacle tenté : 0.333 (n 9, d 27) / 0.188 (n 3, d 16)
+  distance à l'attaquant demandée au marqueur (m) : 1.403 (n 1173, d 836) / 2.633 (n 1964, d 746)
+  erreur de placement portée (m), défense placée : 2.238 (n 29484, d 13176) / 2.766 (n 29791, d 10772)
+  passes adverses lues par un joueur de champ au moins, pour 100 : 23.529 (n 156, d 663) / 21.716 (n 124, d 571)
+  allure demandée au presseur (part de sa vitesse maximale) : 0.860 (n 849, d 988) / 0.880 (n 762, d 866)
+  fautes par tacle tenté : 0.407 (n 11, d 27) / 0.375 (n 6, d 16)
+graine 12, Teamwork, LOSC Lille - Le Havre AC, score [4, 2]
+cas : {'presseur': 2003, 'départ': 236, 'geste arrêté': 11, 'coupée': 131, 'faute': 19, 'marquage': 1210, 'tacle gagné': 10, 'tacle raté': 11, 'éliminé': 27, 'couloir': 19, 'pressé gardé': 895, 'pressé perdu': 228, 'ligne': 124, 'avant': 42}
+marqueurs, joueur x pas : {'marqueurs': 85563, 'côté but': 10238, 'suiveurs du pressing': 75325}
+(2.6, 'presseur', 'Rayan Fofana', 'Alexsandro', 7.42) | trace : 7.9 m/s, à 24.5 m du porteur
+(3.1, 'presseur', 'Rayan Fofana', 'Alexsandro', 7.73) | trace : 7.9 m/s, à 24.5 m du porteur
+(3.6, 'presseur', 'Rayan Fofana', 'Alexsandro', 7.92) | trace : 6.9 m/s, à 14.6 m du porteur
+(5.4, 'presseur', 'Rayan Fofana', 'Tanguy Nianzou', 6.85) | trace : 6.4 m/s, à 12.1 m du porteur
+(30.6, 'départ', 'Rayan Fofana', 'Tiago Santos') | trace : à 8.1 m du porteur, puis 7.7 m une seconde après
+(32.7, 'départ', 'Rayan Fofana', 'Tiago Santos') | trace : à 10.1 m du porteur, puis 6.6 m une seconde après
+(36.0, 'départ', 'Ayumu Seko', 'Dilane Bakwa') | trace : à 13.0 m du porteur, puis 6.9 m une seconde après
+(48.2, 'faute', 'Rassoul Ndiaye', 'Dilane Bakwa') | trace : à 0.7 m du porteur
+(93.6, 'départ', 'Vincent Sasso', "Ngal'ayel Mukau") | trace : à 13.5 m du porteur, puis 7.7 m une seconde après
+(150.4, 'marquage', 'Alexsandro', 'Rayan Fofana', 2.3) | trace : 2.1 m, attaquant à 24 m du but, défenseur à 26
+(150.9, 'marquage', 'Alexsandro', 'Rayan Fofana', 1.16) | trace : 0.9 m, attaquant à 24 m du but, défenseur à 24
+(151.4, 'marquage', 'Alexsandro', 'Rayan Fofana', 1.06) | trace : 0.9 m, attaquant à 24 m du but, défenseur à 24
+(155.6, 'marquage', 'Tanguy Nianzou', 'Josh Maja', 5.45) | trace : 3.4 m, attaquant à 25 m du but, défenseur à 28
+(163.6, 'faute', 'Tanguy Nianzou', 'Felix Mambimbi') | trace : à 0.9 m du porteur
+(166.9, 'faute', 'Tanguy Nianzou', 'Felix Mambimbi') | trace : à 0.6 m du porteur
+(478.2, 'faute', 'Enzo Koffi', 'Dilane Bakwa') | trace : à 1.0 m du porteur
+(750.0, 'tacle gagné', 'Amir Richardson', 'Osame Sahraoui') | trace : à 1.0 m du porteur
+(814.2, 'tacle gagné', 'Junior Mwanga', "Ngal'ayel Mukau") | trace : à 2.0 m du porteur
+(880.0, 'tacle raté', 'Hákon Arnar Haraldsson', 'Junior Mwanga') | trace : à 1.0 m du porteur
+(913.8, 'tacle gagné', 'Rassoul Ndiaye', 'Dilane Bakwa') | trace : à 1.0 m du porteur
+(955.1, 'éliminé', 'Dilane Bakwa', 'Enzo Koffi') | trace : à 1.1 m du porteur
+(979.9, 'éliminé', 'Rayan Fofana', "Ngal'ayel Mukau") | trace : à 0.9 m du porteur
+(1017.7, 'tacle raté', 'Osame Sahraoui', 'Amir Richardson') | trace : à 1.9 m du porteur
+(1130.3, 'éliminé', 'Enzo Koffi', 'Dilane Bakwa') | trace : à 0.7 m du porteur
+(1239.9, 'tacle gagné', 'Alexsandro', 'Amir Richardson') | trace : à 0.8 m du porteur
+(1245.2, 'tacle raté', 'Rayan Fofana', "Ngal'ayel Mukau") | trace : à 1.4 m du porteur
+(1311.7, 'éliminé', 'Osame Sahraoui', 'Amir Richardson') | trace : à 1.0 m du porteur
+(1907.6, 'tacle raté', 'Amir Richardson', 'Alexsandro') | trace : à 1.2 m du porteur
+accords : {'presseur': 2003, 'presseur, vitesse à 2,5 m/s près': 1838, 'presseur, le plus proche du porteur': 1049, 'départ': 236, 'départ, plus près une seconde après': 215, 'marquage': 1210, 'marquage, écart à 1,5 m près': 1133, 'marquage, attaquant à 27 m du but au plus': 1210}
+passes au journal 1296, au sol relevées 1256, avec au moins un lecteur 367, lecteurs par passe au sol 0.34
+rangs relevés tous des passes : True
+fautes au journal du match 20 ; sonde 20.0
+  part des duels disputés gagnés : 0.273 (n 9, d 33) / 0.267 (n 12, d 45)
+  distance à l'attaquant marqué (m), à 25 m ou moins du but : 4.037 (n 2224, d 551) / 4.796 (n 3161, d 659)
+  distance à la place demandée (m), défense placée : 4.659 (n 59905, d 12859) / 5.588 (n 59493, d 10647)
+  retard du défenseur le plus reculé (m), ballon à plus de 25 m : 2.486 (n 7100, d 2856) / 3.365 (n 9102, d 2705)
+  passes adverses coupées, pour 100 : 11.643 (n 73, d 627) / 8.951 (n 58, d 648)
+  vitesse du presseur désigné à plus de 3 m du porteur (m/s) : 4.504 (n 4414, d 980) / 4.475 (n 4578, d 1023)
+  départs du bloc vers le ballon, par 30 min de ballon adverse : 0.000 (n 0, d 1361) / 315.789 (n 236, d 1345)
+  fautes, par 30 min de ballon adverse : 11.904 (n 9, d 1361) / 14.719 (n 11, d 1345)
+  passes coupées par un joueur qui les a lues, pour 100 : 6.858 (n 43, d 627) / 3.395 (n 22, d 648)
+  passes au sol coupées sans les avoir lues, pour 100 : 4.147 (n 26, d 627) / 4.784 (n 31, d 648)
+  passes en l'air coupées, pour 100 : 0.638 (n 4, d 627) / 0.772 (n 5, d 648)
+  passes coupées, ballon à 40-70 m, pour 100 : 8.815 (n 32, d 363) / 5.128 (n 18, d 351)
+  tacles gagnés par tacle tenté : 0.235 (n 4, d 17) / 0.261 (n 6, d 23)
+  distance à l'attaquant demandée au marqueur (m) : 2.064 (n 1137, d 551) / 2.617 (n 1725, d 659)
+  erreur de placement portée (m), défense placée : 2.258 (n 29029, d 12859) / 2.555 (n 27207, d 10647)
+  passes adverses lues par un joueur de champ au moins, pour 100 : 32.376 (n 203, d 627) / 24.228 (n 157, d 648)
+  allure demandée au presseur (part de sa vitesse maximale) : 0.878 (n 861, d 980) / 0.821 (n 840, d 1023)
+  fautes par tacle tenté : 0.471 (n 8, d 17) / 0.478 (n 11, d 23)
+graine 3, vraies, LOSC Lille - Le Havre AC, score [3, 1]
+cas : {'presseur': 1930, 'coupée': 133, 'marquage': 1428, 'départ': 192, 'faute': 24, 'tacle raté': 8, 'couloir': 10, 'geste arrêté': 15, 'éliminé': 35, 'tacle gagné': 11, 'pressé perdu': 242, 'pressé gardé': 821, 'avant': 39, 'ligne': 109}
+marqueurs, joueur x pas : {'marqueurs': 83474, 'côté but': 11264, 'suiveurs du pressing': 72210}
+empreinte égale à sonde_profils : True ; compteurs différents : [] ; clés ['away|centraux', 'away|latéraux']
+(1.0, 'presseur', 'Ayase Ueda', 'Rayan Fofana', 5.43) | trace : 5.7 m/s, à 11.9 m du porteur
+(1.5, 'presseur', 'Ayase Ueda', 'Rayan Fofana', 6.5) | trace : 5.7 m/s, à 11.9 m du porteur
+(2.0, 'presseur', 'Ayase Ueda', 'Rayan Fofana', 3.48) | trace : 0.4 m/s, à 3.4 m du porteur
+(5.4, 'presseur', 'Osame Sahraoui', 'Amir Richardson', 6.61) | trace : 5.8 m/s, à 7.3 m du porteur
+(15.6, 'marquage', 'Vincent Sasso', 'Osame Sahraoui', 17.99) | trace : 16.3 m, attaquant à 22 m du but, défenseur à 34
+(16.1, 'marquage', 'Vincent Sasso', 'Osame Sahraoui', 15.81) | trace : 16.3 m, attaquant à 22 m du but, défenseur à 34
+(16.6, 'marquage', 'Vincent Sasso', 'Osame Sahraoui', 12.97) | trace : 10.4 m, attaquant à 24 m du but, défenseur à 31
+(17.1, 'marquage', 'Vincent Sasso', 'Osame Sahraoui', 9.7) | trace : 10.4 m, attaquant à 24 m du but, défenseur à 31
+(45.0, 'départ', 'Ayase Ueda', 'Enzo Koffi') | trace : à 8.8 m du porteur, puis 7.9 m une seconde après
+(53.0, 'départ', 'Osame Sahraoui', 'Fodé Doucouré') | trace : à 12.0 m du porteur, puis 7.0 m une seconde après
+(55.8, 'faute', 'Benjamin André', 'Amir Richardson') | trace : à 0.6 m du porteur
+(70.8, 'faute', 'Hákon Arnar Haraldsson', 'Rassoul Ndiaye') | trace : à 1.2 m du porteur
+(87.5, 'départ', 'Enzo Koffi', 'Ayase Ueda') | trace : à 9.1 m du porteur, puis 11.8 m une seconde après
+(171.9, 'départ', 'Enzo Koffi', 'Hákon Arnar Haraldsson') | trace : à 13.4 m du porteur, puis 11.9 m une seconde après
+(250.4, 'tacle raté', 'Junior Mwanga', "Ngal'ayel Mukau") | trace : à 0.7 m du porteur
+(318.3, 'faute', 'Dilane Bakwa', 'Ayumu Seko') | trace : à 3.0 m du porteur
+(423.1, 'faute', 'Amir Richardson', 'Benjamin André') | trace : à 1.1 m du porteur
+(656.2, 'éliminé', 'Rassoul Ndiaye', 'Dilane Bakwa') | trace : à 0.6 m du porteur
+(674.2, 'éliminé', 'Osame Sahraoui', 'Fodé Doucouré') | trace : à 0.9 m du porteur
+(674.7, 'éliminé', 'Osame Sahraoui', 'Fodé Doucouré') | trace : à 1.7 m du porteur
+(713.9, 'éliminé', 'Osame Sahraoui', 'Fodé Doucouré') | trace : à 0.7 m du porteur
+(966.5, 'tacle gagné', "Ngal'ayel Mukau", 'Rassoul Ndiaye') | trace : à 0.8 m du porteur
+(1261.7, 'tacle raté', 'Ayase Ueda', 'Ayumu Seko') | trace : à 1.8 m du porteur
+(1272.4, 'tacle gagné', 'Tanguy Nianzou', 'Josh Maja') | trace : à 2.1 m du porteur
+(2147.7, 'tacle gagné', "Ngal'ayel Mukau", 'Felix Mambimbi') | trace : à 0.7 m du porteur
+(2439.0, 'tacle raté', 'Hákon Arnar Haraldsson', 'Vincent Sasso') | trace : à 1.1 m du porteur
+(2502.1, 'tacle gagné', 'Amir Richardson', 'Osame Sahraoui') | trace : à 1.0 m du porteur
+(3430.1, 'tacle raté', 'Hákon Arnar Haraldsson', 'Junior Mwanga') | trace : à 1.6 m du porteur
+accords : {'presseur': 1930, 'presseur, vitesse à 2,5 m/s près': 1764, 'presseur, le plus proche du porteur': 948, 'marquage': 1428, 'marquage, écart à 1,5 m près': 1355, 'marquage, attaquant à 27 m du but au plus': 1428, 'départ': 192, 'départ, plus près une seconde après': 169}
+passes au journal 1248, au sol relevées 1217, avec au moins un lecteur 322, lecteurs par passe au sol 0.31
+rangs relevés tous des passes : True
+fautes au journal du match 24 ; sonde 24.0
+  part des duels disputés gagnés : 0.274 (n 17, d 62) / 0.290 (n 9, d 31)
+  distance à l'attaquant marqué (m), à 25 m ou moins du but : 4.207 (n 3698, d 879) / 4.439 (n 2437, d 549)
+  distance à la place demandée (m), défense placée : 4.751 (n 68833, d 14488) / 5.568 (n 39638, d 7119)
+  retard du défenseur le plus reculé (m), ballon à plus de 25 m : 2.719 (n 8819, d 3243) / 3.462 (n 7358, d 2125)
+  passes adverses coupées, pour 100 : 10.000 (n 71, d 710) / 12.062 (n 62, d 514)
+  vitesse du presseur désigné à plus de 3 m du porteur (m/s) : 4.443 (n 5118, d 1152) / 4.507 (n 3507, d 778)
+  départs du bloc vers le ballon, par 30 min de ballon adverse : 60.512 (n 52, d 1547) / 241.356 (n 140, d 1044)
+  fautes, par 30 min de ballon adverse : 20.946 (n 18, d 1547) / 10.344 (n 6, d 1044)
+  passes coupées par un joueur qui les a lues, pour 100 : 6.479 (n 46, d 710) / 3.891 (n 20, d 514)
+  passes au sol coupées sans les avoir lues, pour 100 : 3.099 (n 22, d 710) / 7.588 (n 39, d 514)
+  passes en l'air coupées, pour 100 : 0.423 (n 3, d 710) / 0.584 (n 3, d 514)
+  passes coupées, ballon à 40-70 m, pour 100 : 8.150 (n 37, d 454) / 11.371 (n 34, d 299)
+  tacles gagnés par tacle tenté : 0.258 (n 8, d 31) / 0.250 (n 3, d 12)
+  distance à l'attaquant demandée au marqueur (m) : 2.235 (n 1965, d 879) / 2.613 (n 1434, d 549)
+  erreur de placement portée (m), défense placée : 2.275 (n 32967, d 14488) / 2.537 (n 18063, d 7119)
+  passes adverses lues par un joueur de champ au moins, pour 100 : 26.761 (n 190, d 710) / 25.292 (n 130, d 514)
+  allure demandée au presseur (part de sa vitesse maximale) : 0.867 (n 998, d 1152) / 0.829 (n 645, d 778)
+  fautes par tacle tenté : 0.581 (n 18, d 31) / 0.500 (n 6, d 12)

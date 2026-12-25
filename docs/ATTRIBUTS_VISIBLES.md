@@ -119,6 +119,20 @@ Lecture A3 (Anticipation en interceptions par passe adverse) : +12,6 %, IC A2 [+
 
 **Lecture :** le critère du ticket est rempli : deux attributs (Aggression, Decisions) restent visibles à 10 points d'écart entre deux équipes entières. Tackling est non concluant faute de puissance (prévu avant la série : demi-IC relatif attendu 58 %), pas absent. Anticipation est `invisible` au seuil de 15 % sur la métrique déclarée (interceptions brutes) ; son effet est établi dans le bon sens, mais la lecture par passe adverse (A3, plus juste puisque l'équipe à 70 fait moins de passes) n'établit pas qu'il reste sous 15 %. Les écarts mesurés sont compatibles avec une croissance proportionnelle à la note entre 60 et 85 (10/25 de l'écart 60 → 85), mais la série (10 matchs, affiches différentes d'ATT-01b) ne distingue pas une loi linéaire d'une courbe en S (réserve A1 de l'expert, acceptée par le propriétaire le 18/12/2026) : seule une série sur des affiches communes à plusieurs niveaux pourrait trancher la forme de la loi. Ce sont des mesures d'équipe entière ; l'écart entre deux joueurs isolés sera plus faible. Sens du résultat, déclaré avant la série : positif → clôture, résultat versé à la lecture de SCURVE-01 par le propriétaire ; aucun ticket, aucun correctif, aucune dette nouvelle.
 
+## Tableau 5 — défense, plage réelle 60 → 85 (ATT-02a, 25/12/2026)
+
+Contrat : DEC-278, fiche `.scratch/methode/issues/ATT-02a-fidelite-defense.md`. Dix joueurs de champ à 85 contre dix à 60 dans le même match, un attribut à la fois, rôles inversés ; 864 matchs, PC ; `scripts/sonde_fidelite.py`, `ATT-02a-lecture.log`. Écart / moyenne des deux équipes, intervalle à 95 % par affiche. Remplace, pour ces sept attributs, les lectures des tableaux 1 et 3 ; la porte 3 rejoue celui-ci.
+
+| Attribut | Mesure | 85 | 60 | Écart [IC 95 %] | 60 → 85 | Plafonne dès |
+|---|---|---|---|---|---|---|
+| Tackling | part des duels disputés gagnés | 0,536 | 0,367 | +37,4 % [+32,2 ; +42,6] | **visible** | 98 |
+| Marking | distance à l'attaquant marqué, à 25 m ou moins du but (m) | 3,77 | 4,40 | −15,4 % [−17,7 ; −13,2] | **visible** (au ras du seuil) | 98 |
+| Positioning | distance à la place demandée (m) ; retard du plus reculé −25,1 % | 4,22 | 4,99 | −16,6 % [−17,6 ; −15,5] | **visible** | 79 |
+| Teamwork | départs du bloc vers le ballon, par 30 min de ballon adverse | 0 | 329 | −200 % | **visible** | 79 |
+| Aggression (tendance) | fautes, par 30 min de ballon adverse | 34,3 | 13,4 | +87,8 % [+83,0 ; +92,4] | **visible** | 95 |
+| Anticipation | passes adverses coupées, pour 100 ; coupes lues +65,5 % | 11,2 | 10,4 | +7,3 % [+4,6 ; +10,1] | établi, peu visible (D-90) | 95 |
+| Work Rate | vitesse du presseur à plus de 3 m du porteur (m/s) | 4,71 | 4,27 | +9,8 % [+9,4 ; +10,3] | établi, peu visible (D-92) | 80 |
+
 ## Suite
 
 Pas de correctif dans ATT-01 (juste-à-temps, DEC-108 : des dettes, aucun ticket créé).

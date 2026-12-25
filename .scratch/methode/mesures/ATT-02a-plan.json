@@ -1,0 +1,51 @@
+{
+ "Tackling": {
+  "graines": 54,
+  "absence": true,
+  "détectable": 0.12000149261911489,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Marking": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.054562941745195076,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Positioning": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.046235684960879236,
+  "absence directe": true,
+  "détectable direct": 0.10134306131389463
+ },
+ "Anticipation": {
+  "graines": 54,
+  "absence": true,
+  "détectable": 0.04779461858722507,
+  "absence directe": true,
+  "détectable direct": 0.1277726489767315
+ },
+ "Work Rate": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.015832239527142612,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Teamwork": {
+  "graines": 108,
+  "absence": false,
+  "détectable": 0.1821792827249423,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Aggression": {
+  "graines": 108,
+  "absence": true,
+  "détectable": 0.0990330694675624,
+  "absence directe": false,
+  "détectable direct": null
+ }
+}
