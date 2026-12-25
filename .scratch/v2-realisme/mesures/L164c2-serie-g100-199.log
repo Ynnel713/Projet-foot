@@ -1,0 +1,9 @@
+100 matchs en 896 s ; empreintes identiques 100 sur 100
+  presseur           44024 appels par match, relevés    39.5
+  couvreur           25017 appels par match, relevés    37.8
+  sortie couverte    595547 appels par match, relevés    34.6
+  compensation       65009 appels par match, relevés    42.8
+  chasseur           37654 appels par match, relevés    39.0
+  dans le dos        14269 appels par match, relevés    37.7
+  lecteur             4284 appels par match, relevés    37.4
+  gardien              648 appels par match, relevés    37.7

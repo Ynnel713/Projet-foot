@@ -974,6 +974,26 @@ def _cross_to_receiver(top_m: float) -> bytes:
     ball.holder, ball.position, ball.velocity, ball.receiver = None, scene.get("C").position, Vec2(15.0, 0.0), "R"
     ball.last_pass_team, ball.last_toucher, ball.set_piece_cross = "home", "C", True
     ball.z, ball.vz, ball.landed = top_m, 0.0, False
+    # « R » arrêté (ticket v2-realisme/L164c2) : lancé de côté, il compte désormais son freinage et n'est plus à temps nulle part
+    scene.players = [replace(p, velocity=Vec2(0.0, 0.0)) if p.name == "R" else p for p in scene.players]
+    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+
+
+def _pass_to_a_receiver_running_away(run_mps: float, ball_mps: float) -> bytes:
+    """Passe au sol vers le receveur « R », lancé à contresens (il s'éloigne du ballon, ticket v2-realisme/L164c2) : il
+    freine (Agility), relance (Acceleration) et court (Pace) avant de rejoindre le ballon ; le point où il le rejoint
+    (`anticipation.receiving_point`, temps d'arrivée commun) se déplace avec chacun."""
+    home = [player("GK", poste="GK", x=4, y=34), player("DC1", x=25, y=28), player("C", x=40, y=34, poste="MC"),
+            player("R", x=62.0, y=34, poste="BU")]
+    away = [player("D1", team="away", x=70, y=10), player("AGK", team="away", poste="GK", x=100, y=34)]
+    seed_scene(0)
+    scene = Scene.full(home + away, holder="C")
+    run(scene, 1.0)
+    ball, receiver = scene.ball, scene.get("R")
+    ball.holder, ball.position, ball.receiver = None, scene.get("C").position, "R"
+    towards = (receiver.position - ball.position).normalized()
+    ball.velocity, ball.last_pass_team, ball.last_toucher = towards * ball_mps, "home", "C"
+    scene.players = [replace(p, velocity=towards * run_mps) if p.name == "R" else p for p in scene.players]
     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
 
 
@@ -1068,6 +1088,14 @@ RARE_SCENES = {
     # (`bloc.line_lag_s`). Même scène, Teamwork de « R » libre ; graine trouvée après le cas : existence seulement.
     (frozenset({"Anticipation", "Teamwork"}), "think.cible@se replacer"):
         (lambda: _depth_cover_in_a_slow_line(notes_r={}), {"Anticipation": ("contextes",), "Teamwork": ("bloc",)}),
+    # Lignes Agility + Pace et Acceleration + Agility, cible de « venir au ballon » (ticket v2-realisme/L164c2, DEC-286,
+    # décision du propriétaire du 25/12/2026) : le receveur lancé à contresens de sa passe freine, relance, puis court,
+    # par le seul temps d'arrivée commun (`movement.time_to_reach_s`). Deux cas chacune sur 32 graines ; la paire
+    # se voit de 3 à 6 m/s d'élan et de 9 à 13 m/s de ballon.
+    (frozenset({"Agility", "Pace"}), "think.cible@venir au ballon"):
+        (lambda: _pass_to_a_receiver_running_away(4.0, 11.0), {"Agility": ("movement",), "Pace": ("movement",)}),
+    (frozenset({"Acceleration", "Agility"}), "think.cible@venir au ballon"):
+        (lambda: _pass_to_a_receiver_running_away(4.0, 11.0), {"Agility": ("movement",), "Acceleration": ("movement",)}),
 }
 
 
@@ -1119,7 +1147,8 @@ def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
 
 def _neutralized(monkeypatch, attribute: str, modules: tuple[str, ...]) -> None:
     """Mutation : `attribute` lu à la note moyenne dans les modules de son mécanisme ; Taille, champ de la fiche : la
-    taille médiane du poste (`neutral_height_m`) ; Pace, champ dédié : la vitesse atteignable à la note moyenne."""
+    taille médiane du poste (`neutral_height_m`) ; Pace et Acceleration, champs dédiés : la vitesse atteignable et la montée
+    en vitesse à la note moyenne."""
     import importlib
     if attribute == "Taille":
         for name in modules:
@@ -1131,6 +1160,11 @@ def _neutralized(monkeypatch, attribute: str, modules: tuple[str, ...]) -> None:
             module = importlib.import_module(f"v2engine.{name}")
             monkeypatch.setattr(module, "reachable_speed_mps",
                                 lambda p, _f=module.reachable_speed_mps: _f(replace(p, pace=55.0)))
+        return
+    if attribute == "Acceleration":  # champ dédié, lu par la montée en vitesse
+        for name in modules:
+            module = importlib.import_module(f"v2engine.{name}")
+            monkeypatch.setattr(module, "accel_tau_s", lambda rating, _f=module.accel_tau_s: _f(55.0))
         return
     for name in modules:
         module = importlib.import_module(f"v2engine.{name}")
@@ -1526,8 +1560,10 @@ def test_note_d_un_contexte_commun_figee_a_11_pour_le_joueur_suivi():
 
 def test_faux_effet_connu_ecarte():
     """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
-    défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte."""
-    blob, case = scene_instants(272)[14], ("Danny Namaso", "Off the Ball", "Pace", "target")
+    défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
+    renouvelé au ticket v2-realisme/L164c2 (le moteur engendre la scène ; avant : graine 272, instant 14) : première graine
+    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux."""
+    blob, case = scene_instants(934)[5], ("Takumi Minamino", "Off the Ball", "Pace", "target")
     assert classify(cumulated(blob, *case), False) == "conditionnel"
     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 

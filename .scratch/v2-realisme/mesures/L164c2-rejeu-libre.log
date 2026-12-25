@@ -1,0 +1,8 @@
+moteur avant -> après (100 matchs)
+  à contresens (C2)                 8.85 % ->  6.09 %  écart -2.76 points [-3.02 ; -2.49]  (-31 %)
+  nouveau chasseur à contresens    26.37 % -> 20.30 %  écart -6.07 points [-6.80 ; -5.33]  (-23 %)
+  s'éloigne vraiment du ballon     33.47 % -> 32.98 %  écart -0.49 points [-0.99 ; +0.01]  (-1 %)
+  relais par désignation            0.51 % ->  0.71 %  écart +0.20 points [+0.15 ; +0.24]  (+38 %)
+  désignations   par match  3656.4 ->  3607.9  (-1.3 % ± 2.9), bande ± 5.0 % : dans la bande
+  prises         par match   251.4 ->   259.3  (+3.1 % ± 2.3), bande ± 5.0 % : dans la bande
+  relais         par match    18.7 ->    25.5  (+36.5 % ± 10.0), bande ± 10.0 % : HORS

@@ -55,6 +55,15 @@ def test_debt_stays_in_its_band(dette: str) -> None:
         f"bande ± {row['bande']:.1%} ; le statut de la dette se décide et s'écrit (DEC-155)")
 
 
+@pytest.mark.parametrize("dette", [d["dette"] for d in _registre()["dettes"] if "plafond" in d])
+def test_debt_stays_under_its_ceiling(dette: str) -> None:
+    """Plafond fixe contre la porte 1 (DEC-287) : une référence déplacée ne laisse pas la dette monter de lot en lot."""
+    registre = _registre()
+    entry = next(d for d in registre["dettes"] if d["dette"] == dette)
+    values = [v for v in _doc(registre["série courante"]["fichier"])["par match"][entry["clé"]] if v is not None]
+    assert sum(values) / len(values) <= entry["plafond"], f"{dette} : diagnostic des sorties du central, propriétaire"
+
+
 def test_guard_turns_red_on_a_series_with_dc_ten_percent_higher() -> None:  # critère d'arrêt de l'outillage
     registre = _registre()
     ref_path = registre["dettes"][1]["référence"]

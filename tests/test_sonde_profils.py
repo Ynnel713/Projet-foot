@@ -119,7 +119,8 @@ def test_gestes_et_passes_coupees_retrouves_dans_le_journal(monkeypatch):
         kept["trace"] = real(*args, **kwargs)
         return kept["trace"]
     monkeypatch.setattr(match, "simulate_match", simulate)
-    out = sp.play(3, None, duration_minutes=12.0, keep_cases=True)
+    # graine renouvelée au ticket v2-realisme/L164c2 (le moteur engendre le match ; avant : 3) : 3 gestes, 6 passes coupées
+    out = sp.play(15, None, duration_minutes=12.0, keep_cases=True)
     events = kept["trace"].events
     backs = {p.name for t in kept["trace"].ticks[:1] for p in t.players if p.poste in sp.GROUP}
     gestures = [e for e in events if e.kind in (CONTOURNEMENT, CROCHET) and e.other in backs]

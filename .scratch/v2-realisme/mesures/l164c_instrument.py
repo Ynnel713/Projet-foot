@@ -158,22 +158,45 @@ def law_brake_s(state, point: Vec2) -> float:
 
 def law_disk_s(state, point: Vec2) -> float:
     """Loi A : premier instant où le point entre dans le disque atteignable (centre x + v·g, rayon vmax·(T − g),
-    g = τ·(1 − e^(−T/τ))). Égale à `time_to_reach_s` si l'élan est nul ou droit vers le point."""
-    vmax, tau, to_point = reachable_speed_mps(state), accel_tau_s(state.acceleration), point - state.position
-
-    def short(t: float) -> float:
-        g = tau * (1.0 - math.exp(-t / tau))
-        return math.hypot(to_point.x - state.velocity.x * g, to_point.y - state.velocity.y * g) - vmax * (t - g)
-    if to_point.length() < 1e-9:
+    g = τ·(1 − e^(−T/τ))). Égale à `time_to_reach_s` si l'élan est nul ou droit vers le point. Sans pas fixe (réserve A1
+    du `L164c1`, corrigée au `L164c2`) : voir `first_pass_s`."""
+    to_point = point - state.position
+    length = to_point.length()
+    if length < 1e-9:
         return 0.0
-    high = 0.05
-    while short(high) > 0.0:
-        high += 0.05
-    low = high - 0.05
-    for _ in range(40):
-        middle = 0.5 * (low + high)
-        low, high = (middle, high) if short(middle) > 0.0 else (low, middle)
-    return high
+    v = state.velocity
+    return first_pass_s((v.x * to_point.x + v.y * to_point.y) / length, abs(v.x * to_point.y - v.y * to_point.x) / length,
+                        length, reachable_speed_mps(state), accel_tau_s(state.acceleration))
+
+
+def first_pass_s(along: float, side: float, length: float, vmax: float, tau: float) -> float:
+    """Premier passage exact. Le temps d'une course droite dans une direction fixe minore le temps de la loi A (écart au
+    point projeté sur cette direction) et lui est tangent si la direction va du centre du disque au point : on part de la
+    course droite vers le point, puis on refait la direction, sans jamais dépasser le premier passage."""
+    t = _straight_s(along, vmax, tau, length)
+    while side > 0.0:
+        g = tau * (1.0 - math.exp(-t / tau))
+        x, y = length - along * g, side * g
+        gap = math.hypot(x, y)
+        if gap <= vmax * (t - g):
+            break
+        after = _straight_s((along * x - side * y) / gap, vmax, tau, length * x / gap)
+        if after - t < 1e-12:  # précision de Newton
+            break
+        t = after
+    return t
+
+
+def _straight_s(v0: float, vmax: float, tau: float, distance: float) -> float:
+    """`movement.time_to_cover_s`, vitesse de départ et distance négatives comprises."""
+    t = distance / vmax + tau * (1.0 - v0 / vmax) if v0 <= vmax else distance / v0
+    for _ in range(50):
+        decay = math.exp(-t / tau)
+        step = (vmax * t - (vmax - v0) * tau * (1.0 - decay) - distance) / (vmax - (vmax - v0) * decay)
+        t -= step
+        if abs(step) < 1e-12:
+            break
+    return t
 
 
 # --- autotest : cas faits à la main ------------------------------------------------------------------------------------

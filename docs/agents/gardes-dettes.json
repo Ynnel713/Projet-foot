@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L195-banc-100.json",
-    "empreinte v2engine": "93222707b6e059d7c59d5e03904c43d3a757625bd7f9ad1ea52806566000fdc1",
-    "moteur": "e9fb10c1 + L195 (point de réception à la portée de contact, branche claude/v2-realisme-staging)",
+    "fichier": ".scratch/v2-realisme/mesures/L164c2-banc-100.json",
+    "empreinte v2engine": "92aec83491e2afb6fadad5a6a9f668fa5bef7af2444d57e6cfc3b263f7d47d13",
+    "moteur": "5190307a + L164c2 (freinage de l'élan contraire dans le temps d'arrivée commun, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "PC",
     "processus": 18,
-    "ticket": "v2-realisme/L195 (point de réception) ; L195-batterie.log : batterie contre L57b-apres2-100.json, 3 alertes (tirs, tirs après une perte, face-à-face) ; rejeu sur les graines 100 à 199 : L195-rejeu-batterie.log, 0 alerte"
+    "ticket": "v2-realisme/L164c2 (loi du virage) ; L164c2-batterie.log : batterie contre L195-banc-100.json, 1 alerte (récupérations après pressing), confirmée sur les graines 100 à 199 (L164c2-rejeu-batterie.log, avec tirs par équipe + 5,0 %)"
   },
   "dettes": [
     {
@@ -22,12 +22,13 @@
     {
       "dette": "n° 22 / D-41 (course rapide DC)",
       "clé": "distance au-dessus de 19,8 km/h par joueur (m) : DC",
-      "référence": ".scratch/v2-realisme/mesures/L188-apres-100.json",
-      "moteur": "fee27bc2 + L188",
+      "référence": ".scratch/v2-realisme/mesures/L164c2-banc-100.json",
+      "plafond": 435.0,
+      "moteur": "5190307a + L164c2",
       "graines": "0 à 99",
       "machine": "PC",
-      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée au L188 (dérive cumulée due au L164b : 414,5 -> 385,7 contre L142-cand-banc-100.json ; effet du seul L188 - 2,3 %, rejeu + 1,1 %, dans la bande) ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; solde de D-41 proposé à la porte 2, après le L164c",
-      "référence précédente": ".scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)"
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée au L188 (dérive cumulée due au L164b : 414,5 -> 385,7 contre L142-cand-banc-100.json ; effet du seul L188 - 2,3 %, rejeu + 1,1 %, dans la bande) ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; solde de D-41 proposé à la porte 2, après le L164c ; ré-acceptée au L164c2 (385,6 -> 420,8, + 9,1 % ; + 10,3 % contre le L195, + 11,6 % au rejeu 100 à 199 ; + 1,5 % contre la porte 1), cause non établie, cherchée au L164d ; plafond 435 m (porte 1 + 5 %, seuil déjà écrit dans portes.md) ; DEC-287, propriétaire le 25/12/2026 : « Accepter, chercher ensuite (Recommandé) »",
+      "référence précédente": ".scratch/v2-realisme/mesures/L188-apres-100.json (moteur fee27bc2 + L188) ; avant : .scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)"
     },
     {
       "dette": "n° 4 et 17, MDC (course rapide MDC)",

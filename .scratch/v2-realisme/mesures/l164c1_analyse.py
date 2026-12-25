@@ -31,7 +31,7 @@ GAPS = ("sortie couverte", "compensation")
 LAWS_BEFORE = 50  # lois A et B lues sur les graines 0 à 49 seulement (50 à 99 réservées au jugement, contrat)
 RADII_M = (0.3, 0.41, 0.6)  # contrôle de D-54
 BOUND_S = 0.03  # la loi A minore l'instrument à 0,02 s près (1 500 situations) ; dépassée par 26 joueurs sur 30 700 en match,
-# 0,061 s au plus hors d'un cas (réserve A1 de l'expert), sans effet sur une décision comptée
+# 0,061 s au plus hors de deux cas (réserve A1 de l'expert), sans effet sur une décision comptée
 SHARE, GAP_S = 0.02, 0.2  # seuils du contrat
 DRAWS = 2000
 PRESS_SHARE, MOVED_M, NEAR_M = 0.2, 1.0, 15.0  # D-22 : seuils du contrat (DEC-284)

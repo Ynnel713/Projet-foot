@@ -10,11 +10,11 @@ import math
 import pytest
 
 from v2engine import decision
-from v2engine.condition import PlayerCondition
+from v2engine.condition import PlayerCondition, effective_rating
 from v2engine.defense import arrival_time_s
 from v2engine.geometry import Vec2
-from v2engine.movement import (PlayerState, accel_tau_s, distance_covered_m, max_speed_mps, reachable_speed_mps,
-                               time_to_cover_s, time_to_reach_s)
+from v2engine.movement import (PlayerState, accel_tau_s, decel_max_mps2, distance_covered_m, max_speed_mps,
+                               reachable_speed_mps, time_to_cover_s, time_to_reach_s)
 
 
 def _p(x: float = 50.0, y: float = 34.0, vx: float = 0.0, vy: float = 0.0, pace: int = 60, acceleration: int = 60,
@@ -46,11 +46,14 @@ def test_longer_runs_take_longer() -> None:
     assert times == sorted(times) and len(set(times)) == len(times)
 
 
-def test_momentum_toward_the_point_helps_and_running_away_does_not() -> None:
+def test_momentum_toward_the_point_helps_and_running_away_costs_the_braking() -> None:
     point = Vec2(60.0, 34.0)
     standing = time_to_reach_s(_p(), point)
     assert time_to_reach_s(_p(vx=5.0), point) < standing
-    assert time_to_reach_s(_p(vx=-5.0), point) == standing  # élan opposé : compté nul, comme `reach_in_m`
+    # élan opposé (L164c2) : le freinage, puis la distance perdue pendant ce temps ; avant, compté nul
+    brake_s = 5.0 / decel_max_mps2(effective_rating(_p(), "Agility"))
+    back = time_to_reach_s(_p(), Vec2(60.0 + 0.5 * 5.0 * brake_s, 34.0))
+    assert time_to_reach_s(_p(vx=-5.0), point) == pytest.approx(brake_s + back, abs=1e-9)
 
 
 def test_energy_and_acceleration_shorten_the_run() -> None:

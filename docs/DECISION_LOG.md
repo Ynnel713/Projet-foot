@@ -3806,3 +3806,28 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : récupérations en baisse avec la loi B ; départ groupé visible pendant la phase 3 ; hausse réelle des relais jamais établie.
 - **Critère d'arrêt** : loi B hors critères sur les graines 50 à 99 : retrait, D-54 en dette ; batterie hors bande : propriétaire. Futur essai de D-22 : délai compté depuis l'ouverture, jamais relancé, série séparée, récupérations hors bande : retrait.
 - **Niveau** : 3 (Fred), confiance moyenne. **Statut** : (1) application de DEC-283 ; (2) à (4) validées par le propriétaire le 25/12/2026 : « Fermer (Recommandé) », « Garder la règle (Recommandé) », « Début de l'attaque (Recommandé) » (pressing), « Début de l'attaque (Recommandé) » (marqueur).
+
+### DEC-286 — `L164c2` : Agility avec Pace et avec Acceleration dans le temps d'arrivée, paires voulues (Fred, niveau 3 ; propriétaire)
+- **Date** : 25/12/2026 (avant la série)
+- **Ticket** : `v2-realisme/L164c2` (phase 3, systémique)
+- **Question** : Agility + Pace et Agility + Acceleration sur le temps d'arrivée commun : double comptage ou paires voulues ?
+- **Contexte** : contrôle « attribut 99 contre 11 », 30 cas par paire sur `movement.time_to_reach_s` et `defense.arrival_time_s` ; loi B (DEC-283, DEC-285) ; R1, R5.
+- **Décision** : quatre lignes dans la table « Paires déclarées », pour ces deux fonctions seulement. Agility : freiner l'élan contraire ; Acceleration : montée en vitesse ; Pace : vitesse atteignable.
+- **Justification** : phases successives, aucune seconde comptée deux fois ; même freinage à la décision et à l'exécution ; l'estimation règle le choix du joueur, pas sa vitesse.
+- **Alternatives rejetées** : `CUMULS_HORS_REGISTRE` (exempte la paire dans toutes les fonctions) ; freinage à note moyenne (erreur remise, loi jugée modifiée).
+- **Risques** : agile envoyé trop souvent si l'estimation crédite Agility plus que la course ; nouvelles paires sur la décision, visibles seulement aux graines 0 à 31.
+- **Critère d'arrêt** : avant la série, joueurs à élan contraire des graines 0 à 49, Agility 11 contre 99 : médiane de (écart estimé − écart exécuté par l'instrument) d'au plus + 0,02 s (M1, `l164c2_m1.py`) ; sinon arrêt et propriétaire, sans coefficient. Toute autre paire avec Agility : propriétaire.
+- **Niveau** : 3 (Fred), confiance moyenne (élevée sur la formule). **Statut** : validée par le propriétaire le 25/12/2026 : « Oui, la garder (Recommandé) ».
+- **Complément** (25/12/2026, contrôle complet, 32 graines) : Agility + Pace et Acceleration + Agility aussi sur `think.cible`, action « venir au ballon » (cas 505 et 630) : le point de rencontre du receveur (`anticipation.receiving_point`) lit le même temps d'arrivée. Même grandeur, sans autre lecture d'attribut : deux lignes déclarées pour cette seule action, une scène avec mutation par ligne. M1 ne couvre pas le receveur. Toute autre action ou grandeur avec Agility : propriétaire. Validé par le propriétaire le 25/12/2026 : « Oui, le garder (Recommandé) ».
+
+### DEC-287 — `L164c2` : loi B gardée, alertes en dettes, cible en mouvement dans un ticket séparé (Fred, niveau 3 ; propriétaire)
+- **Date** : 25/12/2026 (après la série 0 à 99 et le rejeu 100 à 199)
+- **Ticket** : `v2-realisme/L164c2` (phase 3, systémique)
+- **Question** : C1, C2 et C3 tenus, deux alertes C4 confirmées (relais, D-82), puis une garde hors bande (D-41) : que fait-on ?
+- **Contexte** : relais du presseur 305 -> 366 par match (graines 100 à 199), dont 0,8 -> 64,2 au contact ; dans 71 % de ces cas le délogé ne s'éloigne pas vraiment, vitesse du porteur comprise. Relais du chasseur + 27,9 %, puis + 36,5 %. Récupérations après pressing − 9,0 %, puis − 7,8 % (− 25,0 % contre la porte 1).
+- **Décision** : (1) loi B gardée sur la branche, fusion après la porte 3. (2) Relais en dette D-98 ; D-82 mise à jour, porteur `L187` inchangé, toujours bloquante. (3) Ticket `L164d` « rejoindre une cible en mouvement », avant le `L187` (dérogation à la règle 2 des phases), presseur et couvreur ; chasseur en dette, cause non mesurée. (4) Origine de D-82 mesurée à l'étape 1 du `L187`. (5) D-41 (course rapide des centraux) sort de sa bande : 385,6 -> 420,8 m contre `L188-apres-100.json` (+ 9,1 %), + 10,3 % contre le `L195`, + 11,6 % au rejeu, + 1,5 % contre la porte 1 ; cause non établie. Ré-acceptée au niveau du `L164c2`, non soldée ; plafond de + 5 % contre la porte 1 (435 m), au-delà : diagnostic des sorties du central ; course rapide des centraux ventilée par rôle à l'étape 1 du `L164d`, relue à la porte 3.
+- **Justification** : la loi est juste vers un point fixe, l'erreur est chez les appelants ; un changement par série ; le `L187` lira ce même temps d'arrivée.
+- **Alternatives rejetées** : étendre le `L164c2` (série unique au contrat) ; retirer la loi B ; accepter les relais sans suite ; vitesse relative dans la loi (vitesse de pointe comptée par rapport au sol) ; garde D-41 laissée rouge ; diagnostic des centraux avant la clôture (seuil écrit non atteint).
+- **Risques** : gain plafonné à environ 45 relais sur 64, total encore au bord de la bande ; choix instable si le porteur zigzague ; D-82 probablement non résolue, cause non établie.
+- **Critère d'arrêt** (du `L164d`) : à blanc, borne basse de la part nette de relais évités ≥ 50 %, sinon pas de code ; en série, relais au contact et hausse des reprises réduits d'au moins moitié, C1 à C3 du `L164c2` non dégradés ; sinon retrait, propriétaire, sans seconde version.
+- **Niveau** : 3 (Fred), confiance moyenne. **Statut** : validée par le propriétaire le 25/12/2026 : (1) à (4) « Garder, corriger ensuite (Recommandé) » ; (5) « Accepter, chercher ensuite (Recommandé) ».

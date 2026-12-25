@@ -1,0 +1,8 @@
+2166 joueurs à élan contraire (graines 0 à 49), 0 non résolus
+  gain estimé, Agility 99 contre 11    médiane +0.108 s, p10 +0.058, p90 +0.203
+  gain réel                            médiane +0.158 s, p10 +0.076, p90 +0.262
+  estimé moins réel                    médiane -0.029 s, p10 -0.094, p90 -0.007
+  erreur signée (réel moins estimé), Agility <= 60  n  817  médiane +0.022 s
+  erreur signée (réel moins estimé), milieu         n  870  médiane +0.017 s
+  erreur signée (réel moins estimé), Agility > 70   n  479  médiane +0.012 s
+M1 TENU (-0.029 s, limite + 0.02 s)

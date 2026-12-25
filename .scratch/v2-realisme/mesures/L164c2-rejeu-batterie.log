@@ -1,0 +1,28 @@
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.73 ; candidat 11.99 ; écart +0.2541 (+2.2%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.95 ; candidat 13.99 ; écart +0.04201 (+0.3%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.67 ; candidat 32.14 ; écart -0.5322 (-1.6%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.1706 ; candidat 0.1572 ; écart -0.01334 (-7.8%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; alerte
+5. Couverture du presseur (part)
+  référence 0.6069 ; candidat 0.5999 ; écart -0.007009 (-1.2%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.885 ; candidat 0.8789 ; écart -0.006149 (-0.7%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 7.64 ; candidat 7.6 ; écart -0.04 (-0.5%) ; bande ± 10.6% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.43 ; candidat 4.5 ; écart +0.07 (+1.6%) ; bande ± 11.5% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.06617 ; candidat 0.06728 ; écart +0.001106 (+1.7%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 5.41 ; candidat 5.96 ; écart +0.55 (+10.2%) ; bande ± 11.5% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 16.95 ; candidat 17.8 ; écart +0.855 (+5.0%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; alerte
+12. Gardien : face-à-face par match (témoin)
+  référence 18.24 ; candidat 18.16 ; écart -0.08 (-0.4%) ; bande ± 8.4% ; n = 100 ; alerte si hausse ; vert
+
+Alertes : 2

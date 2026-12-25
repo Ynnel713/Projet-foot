@@ -1,0 +1,26 @@
+tout près du point : 1944 cas, dépassement au plus 7.2e-12 ; fenêtres plus courtes que le balayage : 0
+graines 50 à 99 : 50 matchs, 15278 décisions, 5 non résolues
+arrêté ou lancé droit : 394 joueurs, écart à la loi actuelle au plus 0.00006 s
+  tous           n  9072  loi B |e| médiane 0.024, p90 0.124   (actuelle 0.133, 0.621)
+  Agility <= 60  n  3531  loi B |e| médiane 0.026, p90 0.128   (actuelle 0.134, 0.617)
+  milieu         n  3549  loi B |e| médiane 0.023, p90 0.115   (actuelle 0.131, 0.606)
+  Agility > 70   n  1992  loi B |e| médiane 0.021, p90 0.145   (actuelle 0.136, 0.657)
+  couvreur        n  1902  désaccords  21 ->   6 (-71 %)
+  lecteur         n  1916  désaccords  79 ->  12 (-85 %)
+  gardien         n  1645  désaccords  26 ->  17 (-35 %)
+  chasseur        n  1914  désaccords  97 ->  29 (-70 %)
+  presseur        n  1071  désaccords  23 ->  13 (-43 %)
+  dans le dos     n  1837  désaccords  22 ->   5 (-77 %)
+  compensation    n  2260  désaccords  44 ->  11 (-75 %)
+  sortie couverte n  1824  désaccords  26 ->   3 (-88 %)
+  ENSEMBLE        n 14369  désaccords 338 ->  96 (-72 %)
+élan de côté et contraire : n 1428, erreur signée médiane +0.011 s, p10 -0.079, p90 +0.070 (négatif : loi trop pessimiste)
+loi B trop pessimiste de plus de 0,1 s : 108 joueurs sur 13484, au pire -0.71 s, dont élan de côté et contraire 107
+TENU   premier passage tout près du point
+TENU   arrêté ou lancé droit, 0,02 s
+TENU   erreur, tous
+TENU   erreur, Agility <= 60
+TENU   erreur, milieu
+TENU   erreur, Agility > 70
+TENU   désaccords réduits d'au moins moitié, ensemble
+LOI B : TENUE

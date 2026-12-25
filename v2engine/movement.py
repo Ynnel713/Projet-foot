@@ -246,9 +246,15 @@ def time_to_cover_s(v0: float, vmax: float, tau: float, distance: float) -> floa
     `distance_covered_m` (ticket v2-realisme/L163, DEC-076). Méthode de Newton, monotone : la distance couverte croît
     avec le temps, convexe si v0 <= vmax (départ du majorant d / vmax + τ·(1 − v0 / vmax)), concave sinon (départ du
     minorant d / v0). Remplace la bissection de `decision` (même résultat à moins d'une microseconde, plus rapide)."""
-    if distance <= 0.0:
-        return 0.0
-    t = distance / vmax + tau * (1.0 - v0 / vmax) if v0 <= vmax else distance / v0
+    return _straight_run_s(v0, vmax, tau, distance) if distance > 0.0 else 0.0
+
+
+def _straight_run_s(v0: float, vmax: float, tau: float, distance: float, start_s: float | None = None) -> float:
+    """`time_to_cover_s` sans sa garde : vitesse de départ et distance négatives comprises (`first_pass_s`). `start_s` :
+    instant connu avant l'arrivée, d'où partir (plus court) ; ignoré si le joueur recule encore à cet instant."""
+    t = start_s
+    if t is None or v0 < 0.0 and vmax <= (vmax - v0) * math.exp(-t / tau):
+        t = distance / vmax + tau * (1.0 - v0 / vmax) if v0 <= vmax else distance / v0
     for _ in range(50):
         decay = math.exp(-t / tau)
         gap = vmax * t - (vmax - v0) * tau * (1.0 - decay) - distance
@@ -259,19 +265,59 @@ def time_to_cover_s(v0: float, vmax: float, tau: float, distance: float) -> floa
     return t
 
 
+def first_pass_s(along: float, side: float, length: float, vmax: float, tau: float) -> float:
+    """Premier instant où un joueur peut passer par un point situé à `length`, depuis un élan de `along` vers ce point et
+    de `side` (>= 0) de côté, avec la montée en vitesse du moteur (ticket v2-realisme/L164c2) : le point entre dans le
+    disque atteignable, de centre v·g et de rayon vmax·(T − g), g = τ·(1 − e^(−T/τ)). Le temps d'une course droite dans une direction fixe
+    minore cet instant tant que le point est devant dans cette direction, et lui est tangent si elle va du centre du
+    disque au point : on part d'une direction approchée (celle de l'arrivée d'une course droite), puis on la refait, sans
+    jamais dépasser le premier passage (une fenêtre très courte près du point n'est pas sautée). Élan nul de côté : la
+    course droite."""
+    if side <= 0.0:
+        return _straight_run_s(along, vmax, tau, length)
+    t = length / vmax + tau * (1.0 - along / vmax) if along <= vmax else length / along
+    gain = tau * (1.0 - math.exp(-t / tau))
+    x, y = length - along * gain, side * gain
+    if x > 0.0:
+        gap = math.sqrt(x * x + y * y)
+        t = _straight_run_s((along * x - side * y) / gap, vmax, tau, length * x / gap)
+    else:  # il a déjà passé le point à cet instant : la ligne droite vers le point
+        t = _straight_run_s(along, vmax, tau, length)
+    while True:
+        gain = tau * (1.0 - math.exp(-t / tau))
+        x, y = length - along * gain, side * gain
+        gap = math.sqrt(x * x + y * y)
+        if gap - vmax * (t - gain) < 1e-12:  # précision de Newton, comme `time_to_cover_s`
+            break
+        after = _straight_run_s((along * x - side * y) / gap, vmax, tau, length * x / gap, t)
+        if after - t < 1e-12:
+            break
+        t = after
+    return t
+
+
 def time_to_reach_s(state: PlayerState, point: Vec2, delay_s: float = 0.0) -> float:
-    """Temps (s) pour que `state` atteigne `point` (ticket v2-realisme/L163, DEC-076) : pendant `delay_s` (délai choisi
-    par l'appelant, 0 par défaut) il garde sa vitesse ; puis il court droit au point depuis sa vitesse dans cette
-    direction (nulle s'il s'en éloigne), avec la montée en vitesse de `step` (τ selon Acceleration) vers la vitesse
-    qu'il peut atteindre à cet instant (`reachable_speed_mps` : Pace, réserve d'énergie, réserve rapide). Distance
-    nulle : `delay_s`."""
-    start = state.position + state.velocity * delay_s if delay_s > 0.0 else state.position
-    to_point = point - start
-    length = to_point.length()
+    """Temps (s) pour que `state` passe par `point` (tickets v2-realisme/L163, DEC-076, et L164c2) : pendant `delay_s`
+    (délai choisi par l'appelant, 0 par défaut) il garde sa vitesse ; puis il freine la part de son élan contraire au
+    point (`decel_max_mps2`, Agility : temps et chemin comptés), et court au point depuis l'élan qui lui reste, de côté
+    compris (`first_pass_s`), avec la montée en vitesse de `step` (τ selon Acceleration) vers la vitesse qu'il peut
+    atteindre à cet instant (`reachable_speed_mps` : Pace, réserve d'énergie, réserve rapide). Distance nulle :
+    `delay_s`."""
+    velocity = state.velocity
+    start = state.position + velocity * delay_s if delay_s > 0.0 else state.position
+    x, y = point.x - start.x, point.y - start.y
+    length = math.hypot(x, y)
     if length < 1e-9:
         return delay_s
-    v0 = max(0.0, (state.velocity.x * to_point.x + state.velocity.y * to_point.y) / length)
-    return delay_s + time_to_cover_s(v0, reachable_speed_mps(state), accel_tau_s(state.acceleration), length)
+    along = (velocity.x * x + velocity.y * y) / length
+    side = abs(velocity.x * y - velocity.y * x) / length
+    if along < 0.0:  # freiné d'abord : il recule encore et glisse de côté pendant ce temps
+        brake_s = -along / decel_max_mps2(effective_rating(state, "Agility"))
+        ahead, drift = length - 0.5 * along * brake_s, side * brake_s
+        length = math.hypot(ahead, drift)
+        along, side = -side * drift / length, side * ahead / length
+        delay_s += brake_s
+    return delay_s + first_pass_s(along, side, length, reachable_speed_mps(state), accel_tau_s(state.acceleration))
 
 
 REACH_BOUND_TOLERANCE = 1e-9  # tolérance de calcul (précision de Newton, 1e-12), pas une constante produit

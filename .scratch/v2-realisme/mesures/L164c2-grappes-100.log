@@ -1,0 +1,33 @@
+durée : 14.1 min
+== moteur : 100 matchs
+   part du temps en jeu en mêlée (R = 1.5 m) : 3.51 % [3.43 ; 3.58]
+   part du temps en jeu en mêlée (R = 2.0 m) : 7.24 % [7.11 ; 7.35]
+   part du temps en jeu en mêlée (R = 2.5 m) : 11.86 % [11.68 ; 12.02]
+   épisodes (2 m) : 47474 (474.7 par match) ; durée médiane 0.5 s, 90e centile 1.6 s, max 9.4 s ; en surface 6.3 %
+   issues : conservé 47.8 %, ballon parti (passe) 31.0 %, ballon libre 14.5 %, changement d'équipe 3.6 %, ballon parti (tir) 1.2 %, arrêt (faute) 0.9 %, ballon parti (dégagement) 0.8 %, arrêt (autre) 0.2 %
+   duels tracés par épisode : 0.06 ; épisodes de 1 s et plus : 11974, dont sans duel 10915
+   part du temps avec porteur pendant la mêlée : 0.725
+   joueurs au-delà des deux premiers (pas-joueurs, 382221) :
+      sans ballon | (ii) pressing attribué : 43.2 %
+      avec ballon | attaque : tenir sa place : 18.7 %
+      sans ballon | (iv) marqueur, homme hors du rayon : 12.7 %
+      avec ballon | attaque : appel : 9.4 %
+      sans ballon | (vi) replacement qui traverse : 6.7 %
+      sans ballon | (iii) marqueur, homme dans le rayon : 2.5 %
+      sans ballon | autre : lecture de passe : 0.8 %
+      sans ballon | (i) ballon ou porteur : 0.8 %
+      sans ballon | autre : repli : 0.7 %
+      avec ballon | attaque : receveur visé : 0.6 %
+      avec ballon | attaque : replacement : 0.6 %
+      avec ballon | attaque : attaque de la surface : 0.5 %
+      avec ballon | attaque : ballon libre : 0.5 %
+      sans ballon | (v) replacement, place dans le rayon : 0.4 %
+== Q-A : défenseurs par échantillon, par zone vue de l'équipe qui défend
+   tiers défensif, 10 m (n = 99010) : témoin : équipe avec ballon 1.72 ; (ii) pressing attribué 1.54 ; (iii) marqueur, homme dans le rayon 0.39 ; (v) replacement, place dans le rayon 0.35 ; (vi) replacement qui traverse 0.28 ; (iv) marqueur, homme hors du rayon 0.17 ; autre : lecture de passe 0.08 ; (i) ballon ou porteur 0.07 ; autre : tenir sa place 0.04 ; autre : repli 0.03 ; autre : zone de surface 0.03
+   tiers défensif, 15 m (n = 99010) : témoin : équipe avec ballon 2.69 ; (ii) pressing attribué 1.73 ; (v) replacement, place dans le rayon 1.04 ; (iii) marqueur, homme dans le rayon 0.91 ; (vi) replacement qui traverse 0.34 ; autre : lecture de passe 0.12 ; autre : repli 0.08 ; (i) ballon ou porteur 0.08 ; (iv) marqueur, homme hors du rayon 0.07 ; autre : tenir sa place 0.07 ; autre : zone de surface 0.07 ; autre : compensation 0.04 ; autre : receveur visé 0.03
+   tiers médian, 10 m (n = 296979) : témoin : équipe avec ballon 2.19 ; (ii) pressing attribué 1.30 ; (iii) marqueur, homme dans le rayon 0.49 ; (iv) marqueur, homme hors du rayon 0.30 ; (vi) replacement qui traverse 0.27 ; (v) replacement, place dans le rayon 0.19 ; autre : repli 0.07 ; autre : lecture de passe 0.06 ; (i) ballon ou porteur 0.03 ; autre : tenir sa place 0.03
+   tiers médian, 15 m (n = 296979) : témoin : équipe avec ballon 3.70 ; (ii) pressing attribué 1.50 ; (iii) marqueur, homme dans le rayon 1.28 ; (v) replacement, place dans le rayon 0.74 ; (vi) replacement qui traverse 0.43 ; autre : repli 0.16 ; autre : lecture de passe 0.08 ; (iv) marqueur, homme hors du rayon 0.06 ; autre : tenir sa place 0.05 ; autre : compensation 0.05 ; (i) ballon ou porteur 0.03
+   tiers offensif, 10 m (n = 62114) : témoin : équipe avec ballon 2.06 ; (ii) pressing attribué 0.78 ; (iii) marqueur, homme dans le rayon 0.32 ; (iv) marqueur, homme hors du rayon 0.19 ; (vi) replacement qui traverse 0.16 ; (v) replacement, place dans le rayon 0.06 ; autre : repli 0.06 ; autre : tenir sa place 0.04 ; autre : receveur visé 0.03 ; (i) ballon ou porteur 0.02
+   tiers offensif, 15 m (n = 62114) : témoin : équipe avec ballon 3.32 ; (ii) pressing attribué 0.89 ; (iii) marqueur, homme dans le rayon 0.78 ; (vi) replacement qui traverse 0.31 ; (v) replacement, place dans le rayon 0.23 ; autre : repli 0.12 ; autre : tenir sa place 0.07 ; autre : receveur visé 0.03 ; autre : appel 0.03 ; (iv) marqueur, homme hors du rayon 0.03 ; (i) ballon ou porteur 0.03 ; autre : lecture de passe 0.02
+== contrôle : joueurs de champ à moins de 10 / 15 / 20 m (sonde) : 4.7305 / 7.6183 / 10.7081
+== témoin (L23b) : en mêlée, disputés 33.05 % (n = 16391), non disputés 19.75 % (n = 6399) ; écart 13.3 pt [12.13 ; 14.46] -> instrument valide

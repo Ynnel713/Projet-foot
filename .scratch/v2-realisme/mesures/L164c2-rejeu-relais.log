@@ -1,0 +1,13 @@
+relais réels du presseur, par match (100 matchs)
+  relais du presseur                         305.4 ->   366.2  (+60.8 ± 6.6 ; +20 %), HORS
+    sur repos                                152.5 ->   136.6  (-15.9 ± 3.2 ; -10 %), HORS
+    lit la passe                               0.0 ->     0.0  (+0.0 ± 0.0 ; +0 %), dans la bande
+    plus candidat (couverture)                25.4 ->    27.9  (+2.5 ± 1.7 ; +10 %), HORS
+    passe en vol                              45.7 ->    56.2  (+10.5 ± 2.2 ; +23 %), HORS
+    au pied, délogé s'éloigne du porteur       8.2 ->    69.5  (+61.3 ± 2.6 ; +751 %), HORS
+      dont à 2 m ou moins                      0.8 ->    64.2  (+63.4 ± 2.4 ; +8023 %), HORS
+      dont à 2 m, écart réel de moins de 1 m/s     0.5 ->    45.3  (+44.8 ± 1.9 ; +9141 %), HORS
+      dont à plus de 5 m                       6.0 ->     3.1  (-2.8 ± 0.6 ; -47 %), HORS
+    au pied, délogé ne s'éloigne pas          73.7 ->    76.0  (+2.3 ± 2.5 ; +3 %), dans la bande
+    (dont) nouveau plus loin de 3 m ou plus     0.0 ->    26.3  (+26.3 ± 1.5 ; +262700 %), HORS
+  reprises en 2 s ou moins                     6.3 ->    23.6  (+17.3 ± 1.3 ; +273 %), HORS

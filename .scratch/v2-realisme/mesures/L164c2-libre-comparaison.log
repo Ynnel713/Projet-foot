@@ -1,0 +1,18 @@
+base : 100 matchs ; désignations par match 37099, dont passe en vol 89.8 % ; ballon libre 3781, prises 256.0, relais 18.1
+à contresens selon la distance au ballon (situations copiées)
+    0 à 1 m : 340 sur 1409 (24.1 %)
+    1 à 2 m : 353 sur 2046 (17.3 %)
+    2 à 5 m : 134 sur 3268 (4.1 %)
+    5 à 1000000000 m : 15 sur 2360 (0.6 %)
+à contresens selon la distance au ballon (situations copiées)
+    0 à 1 m : 276 sur 1345 (20.5 %)
+    1 à 2 m : 190 sur 1872 (10.1 %)
+    2 à 5 m : 67 sur 2880 (2.3 %)
+    5 à 1000000000 m : 11 sur 2470 (0.4 %)
+moteur avant -> après (100 matchs)
+  à contresens (C2)                 9.00 % ->  6.08 %  écart -2.92 points [-3.27 ; -2.58]  (-32 %)
+  nouveau chasseur à contresens    26.54 % -> 20.82 %  écart -5.72 points [-6.46 ; -4.97]  (-22 %)
+  s'éloigne vraiment du ballon     33.22 % -> 32.42 %  écart -0.79 points [-1.41 ; -0.19]  (-2 %)
+  désignations   par match  3781.4 ->  3579.2  (-5.3 % ± 2.6), bande ± 5.0 % : HORS
+  prises         par match   256.0 ->   255.0  (-0.4 % ± 2.2), bande ± 5.0 % : dans la bande
+  relais         par match    18.1 ->    23.2  (+27.9 % ± 8.9), bande ± 8.9 % : HORS
