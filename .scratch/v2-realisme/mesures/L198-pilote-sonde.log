@@ -1,0 +1,37 @@
+18 matchs, graines 0 à 17
+Étape 0 : retard du plus reculé, gain à positions inchangées ; instants où un attaquant en jeu passerait hors-jeu
+  ballon à 25-40 m, tous les marqueurs : retard 3.54 m [3.32 ; 3.78]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.51 m [0.33 ; 0.69] ; hors-jeu 18.0% [14.6% ; 21.2%]
+    (b) marqueur derrière la ligne, aligné : gain 0.49 m [0.29 ; 0.67] ; hors-jeu 18.6% [15.1% ; 21.9%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.35 m [0.23 ; 0.47] ; hors-jeu 16.3% [13.1% ; 19.5%]
+    tous les marqueurs alignés : gain 0.88 m [0.73 ; 1.02] ; hors-jeu 18.1% [14.9% ; 21.2%]
+    tous les marqueurs visant la profondeur de leur place : gain -0.08 m [-0.24 ; 0.09] ; hors-jeu 14.2% [11.5% ; 16.9%]
+  ballon à 25-40 m, marqueurs côté but seuls : retard 3.54 m [3.32 ; 3.78]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.51 m [0.35 ; 0.67] ; hors-jeu 16.2% [13.1% ; 19.4%]
+    (b) marqueur derrière la ligne, aligné : gain 0.51 m [0.33 ; 0.67] ; hors-jeu 16.6% [13.3% ; 19.9%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.36 m [0.24 ; 0.49] ; hors-jeu 15.6% [12.5% ; 18.7%]
+    tous les marqueurs alignés : gain 0.56 m [0.38 ; 0.73] ; hors-jeu 16.3% [13.2% ; 19.4%]
+    tous les marqueurs visant la profondeur de leur place : gain 0.35 m [0.23 ; 0.48] ; hors-jeu 15.4% [12.4% ; 18.5%]
+    le plus reculé : se replacer 41% ; marquer 33% ; couvrir 15% ; zone de surface 5% ; compenser 4%
+    règle (0.80 m) : AUCUN ESSAI (point 1 bis)
+  ballon à 40-70 m, tous les marqueurs : retard 2.73 m [2.53 ; 2.92]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.05 m [-0.01 ; 0.10] ; hors-jeu 3.5% [2.7% ; 4.3%]
+    (b) marqueur derrière la ligne, aligné : gain 0.01 m [-0.05 ; 0.07] ; hors-jeu 3.9% [3.0% ; 4.8%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.05 m [0.02 ; 0.08] ; hors-jeu 2.7% [1.9% ; 3.6%]
+    tous les marqueurs alignés : gain 0.40 m [0.34 ; 0.46] ; hors-jeu 3.8% [3.0% ; 4.6%]
+    tous les marqueurs visant la profondeur de leur place : gain -1.08 m [-1.25 ; -0.92] ; hors-jeu 2.1% [1.4% ; 2.9%]
+  ballon à 40-70 m, marqueurs côté but seuls : retard 2.73 m [2.53 ; 2.92]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.05 m [0.00 ; 0.10] ; hors-jeu 2.8% [2.0% ; 3.7%]
+    (b) marqueur derrière la ligne, aligné : gain 0.05 m [0.00 ; 0.10] ; hors-jeu 2.9% [2.1% ; 3.8%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.05 m [0.02 ; 0.08] ; hors-jeu 2.6% [1.8% ; 3.5%]
+    tous les marqueurs alignés : gain 0.06 m [0.01 ; 0.11] ; hors-jeu 2.9% [2.0% ; 3.7%]
+    tous les marqueurs visant la profondeur de leur place : gain 0.05 m [0.02 ; 0.08] ; hors-jeu 2.5% [1.7% ; 3.4%]
+    le plus reculé : se replacer 79% ; marquer 8% ; compenser 7% ; autre 4%
+Étalonnage, ballon à 25-40 m, x de -8 à 0 m, cases communes à poids égal
+  attaquant à 25 m ou moins, écart en largeur 3 m : pas de lecture (moins de 30 cas), 735 et 108 couples
+  attaquant à 25 m ou moins, écart en largeur 5 m : pas de lecture (moins de 30 cas), 797 et 124 couples
+    règle : NE SÉPARE PAS (intervalle de l'écart au-dessus de 0 exigé)
+  attaquant à 25 m ou moins, écart en largeur 7 m : pas de lecture (moins de 30 cas), 818 et 132 couples
+  attaquant plus loin (pressing), écart en largeur 3 m : il marque -0.83 m [-1.44 ; -0.37] (244 couples) ; il rejoint sa place -0.93 m [-1.35 ; -0.50] (593) ; écart -0.10 m [-0.80 ; 0.75] ; cases communes 72% des couples
+  attaquant plus loin (pressing), écart en largeur 5 m : il marque -0.87 m [-1.40 ; -0.44] (282 couples) ; il rejoint sa place -0.96 m [-1.31 ; -0.60] (876) ; écart -0.09 m [-0.67 ; 0.59] ; cases communes 72% des couples
+  attaquant plus loin (pressing), écart en largeur 7 m : il marque -0.90 m [-1.40 ; -0.47] (294 couples) ; il rejoint sa place -0.98 m [-1.43 ; -0.57] (1052) ; écart -0.08 m [-0.71 ; 0.60] ; cases communes 71% des couples

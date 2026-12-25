@@ -1,0 +1,6 @@
+empreinte : 36 matchs identiques sur 36 (graines 36 à 71)
+partage : 26 matchs identiques sur 36 (graines 36 à 71)
+sommes : 36 matchs identiques sur 36 (graines 36 à 71)
+partage, plus grand écart sur une somme : 4.61e+01
+clés de partage différentes : ['cumul|25-40 m|couvreur, ligne abaissée|m', 'cumul|25-40 m|couvreur, ligne abaissée|n', 'cumul|40-70 m|couvreur, ligne abaissée|m', 'cumul|40-70 m|couvreur, ligne abaissée|n']
+matchs avec un écart de valeur : [40, 49, 58, 67] ; matchs où seule une clé de valeur nulle s'ajoute : [41, 44, 47, 56, 65, 71]
