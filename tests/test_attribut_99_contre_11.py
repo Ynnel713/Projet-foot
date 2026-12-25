@@ -35,13 +35,14 @@ deux attributs sont figés pour le joueur suivi ; une paire n'est confirmée que
 Limites de ces sondes : un attribut lu directement et aussi par un contexte commun sur une même grandeur n'est plus
 signalé comme paire (double lecture d'un seul attribut, hors de la portée d'un test par paires ; exemple du `L53b1` :
 Positioning, erreur de placement et lecture de la ligne de passe, « tenir sa place ») ; un attribut qui fait prendre un
-tirage de plus à un autre joueur rend la sonde inconcluante (règle prudente) : le rejeu brut décide, et un pur décalage
-du hasard dans ce sens reste signalé (faux positif possible, jamais un double comptage caché).
+tirage de plus à un joueur lui donne une valeur propre, sur `PROBE_GAMES` jeux, verdict le plus sévère (ticket
+methode/ATT-02d, dette D-85) ; un tirage sans joueur rend la sonde inconcluante (règle prudente) : le rejeu brut décide.
 """
 
 from __future__ import annotations
 
 import ast
+import hashlib
 import math
 import pathlib
 import pickle
@@ -508,8 +509,7 @@ def cumulated(blob: bytes, name: str, a: str, b: str, field: str):
 
 
 class _Inconclusive(Exception):
-    """La sonde ne conclut pas : tirage sans joueur, joueur qui demande une valeur qu'il n'a pas reçue au profil 11/11,
-    ou nombre d'appels d'un contexte figé différent (règle prudente, comme la réserve A3 de `pinned_places`)."""
+    """La sonde ne conclut pas : tirage sans joueur dans les cadres d'appel (règle prudente, rejeu brut)."""
 
 
 def _draw_owner():
@@ -530,22 +530,27 @@ def _draw_owner():
 class _Probe:
     """Sondes de méthode du `confirmed` (ticket v2-realisme/L53b2, DEC-067), sur les seuls cas candidats.
     M1 : chaque tirage des flux (`flux.STREAMS`) est rangé, au profil 11/11, sous (flux, consommateur) ; aux autres
-    profils, chaque consommateur reçoit ses valeurs dans l'ordre, le flux étant quand même consommé : un attribut qui ne
-    change que le nombre de tirages pris par d'autres joueurs ne déplace plus la grandeur du joueur suivi.
+    profils, chaque consommateur reçoit ses valeurs dans l'ordre : un attribut qui ne
+    change que le nombre de tirages pris par d'autres joueurs ne déplace plus la grandeur du joueur suivi. Un consommateur
+    qui demande plus de valeurs qu'au profil 11/11 reçoit les siennes, tirées de sha256(jeu, flux, consommateur, rang)
+    (`own` les compte ; ticket methode/ATT-02d, dette D-85). `gauss` est servi en un appel, par son écart réduit : la
+    seconde valeur que le générateur garde ne passe plus d'un joueur à l'autre.
     M2 : les notes des contextes du registre qui contiennent les deux attributs sont figées, pour le joueur suivi, à leur
-    valeur du profil 11/11, appel par appel : seul reste ce que chaque attribut fait hors de la combinaison déclarée."""
+    valeur du profil 11/11 : seul reste ce que chaque attribut fait hors de la combinaison déclarée."""
 
-    def __init__(self, name: str, shared: set[str]):
-        self.name, self.shared = name, shared
+    def __init__(self, name: str, shared: set[str], pair: tuple[str, str], game: int = 0):
+        self.name, self.shared, self.pair, self.game = name, shared, pair, game
         self.mode = "record"
+        self.own = 0
+        self.neighbours = False  # valeur propre dont seul un voisin des cadres d'appel a changé ?
+        self.inside_gauss = False
         self.draws: dict[tuple, list] = {}
-        self.notes: dict[str, list[float]] = {}
         self.cursor: dict = {}
         self.originals: list[tuple[object, str, object]] = []
 
     def install(self) -> None:
         for stream, rng in flux.STREAMS.items():
-            for method in ("random", "getrandbits"):
+            for method in ("random", "getrandbits", "gauss"):
                 original = getattr(type(rng), method).__get__(rng)
                 self.originals.append((rng, method, None))
                 setattr(rng, method, self._served(stream, method, original))
@@ -567,57 +572,103 @@ class _Probe:
         self.mode = mode
         self.cursor = {}
 
-    def _next(self, key, recorded: dict, live):
+    def _next(self, key: tuple, live):
         if self.mode == "record":
             value = live()
-            recorded.setdefault(key, []).append(value)
+            self.draws.setdefault(key, []).append(value)
             return value
-        values = recorded.get(key, [])
+        values = self.draws.get(key, [])
         rank = self.cursor.get(key, 0)
-        if rank >= len(values):
-            raise _Inconclusive(key)
         self.cursor[key] = rank + 1
-        return values[rank]
+        if rank < len(values):
+            return values[rank]
+        self.own += 1
+        stream, method, args, owner = key
+        # clé d'attribution : tous les joueurs du cadre, voisins compris (avis de Fred, ATT-02d, point d)
+        self.neighbours |= any(k[:2] == key[:2] and k[3][:3] == owner[:3] and set(k[3][3]) & set(owner[3])
+                               for k in self.draws if k[3] != owner)
+        seed = hashlib.sha256(repr((self.game, stream, method, owner, rank)).encode()).digest()
+        return getattr(random.Random(int.from_bytes(seed[:8], "big")), method)(*args)
 
     def _served(self, stream: str, method: str, original):
+        def standard():
+            self.inside_gauss = True  # `Random.gauss` appelle `random` : ces appels internes ne sont pas des tirages
+            try:
+                return original(0.0, 1.0)
+            finally:
+                self.inside_gauss = False
+
         def served(*args):
+            if self.inside_gauss:
+                return original(*args)
             owner = _draw_owner()
             if owner is None:
                 raise _Inconclusive((stream, "tirage sans joueur"))
-            value = self._next((stream, method, args, owner), self.draws, lambda: original(*args))
-            if self.mode != "record":
-                original(*args)  # le flux est consommé comme dans le moteur
-            return value
+            if method == "gauss":  # écart réduit : la moyenne et l'écart-type restent ceux de l'appel
+                mean, sigma = args
+                return mean + self._next((stream, method, (0.0, 1.0), owner), standard) * sigma
+            return self._next((stream, method, args, owner), lambda: original(*args))
         return served
 
     def _noted(self, original):
         def noted(player, contexte, *args, **kwargs):
             label = contexte if isinstance(contexte, str) else contexte.nom
-            if player.name != self.name or label not in self.shared:
-                return original(player, contexte, *args, **kwargs)
-            return self._next(("contexte", label), self.notes, lambda: original(player, contexte, *args, **kwargs))
+            if player.name == self.name and label in self.shared:
+                for attribute in self.pair:
+                    player = _with([player], self.name, attribute, _value(attribute, False))[0]
+            return original(player, contexte, *args, **kwargs)
         return noted
 
 
-PROBE_STATS = {"sondés": 0, "inconcluants": 0}  # rapport du contrôle (taux de sondes inconcluantes, sans seuil)
+PROBE_GAMES = 20  # jeux de valeurs propres rejoués quand une valeur manque au profil 11/11 (réglage du contrôle)
+SEVERITY = ("écarté", "conditionnel", "confirmé")
+PROBE_STATS = {"sondés": 0, "inconcluants": 0, "valeurs propres": 0}  # rapport du contrôle (sans seuil)
 
 
-def probed_cumulated(blob: bytes, name: str, a: str, b: str, field: str):
-    """`cumulated` sous les sondes M1 et M2 (DEC-067) ; None si la sonde ne conclut pas."""
+def _probed(blob: bytes, name: str, a: str, b: str, field: str, game: int = 0) -> tuple[dict | None, _Probe]:
+    """(`cumulated` sous les sondes M1 et M2, ou None si la sonde ne conclut pas ; la sonde, pour ses compteurs)."""
     index = CONTINUOUS.index(field)
     shared = {c.nom for c in contextes.CONTEXTES.values() if {a, b} <= {attribute for attribute, _ in c.poids}}
-    probe = _Probe(name, shared)
+    probe = _Probe(name, shared, (a, b), game)
     probe.install()
     try:
         effect = {}
         for ha, hb in ((False, False), (True, False), (False, True), (True, True)):
             probe.start("record" if (ha, hb) == (False, False) else "serve")
             effect[(ha, hb)] = _outcome(replay(blob, name, ((a, _value(a, ha)), (b, _value(b, hb)))), False).values[index]
-        return effect
+        return effect, probe
     except _Inconclusive:
-        return None
+        return None, probe
     finally:
         probe.uninstall()
+
+
+def probed_cumulated(blob: bytes, name: str, a: str, b: str, field: str):
+    """`cumulated` sous les sondes M1 et M2 (DEC-067) ; None si la sonde ne conclut pas."""
+    return _probed(blob, name, a, b, field)[0]
+
+
+def probed_games(blob: bytes, name: str, a: str, b: str, field: str) -> list[str]:
+    """Classement jeu par jeu sous les sondes ; vide si elles ne concluent pas. Un seul jeu si le profil 11/11 fournit
+    toutes les valeurs ; `PROBE_GAMES` sinon, où seules les valeurs manquantes changent (un effet présent dans moins de
+    14 % des jeux environ peut encore échapper à 20 jeux)."""
+    effect, probe = _probed(blob, name, a, b, field)
+    if effect is None:
+        return []
+    games = [classify(effect, True)]
+    if probe.own:
+        others = [_probed(blob, name, a, b, field, game)[0] for game in range(1, PROBE_GAMES)]
+        if None in others:
+            return []
+        games += [classify(other, True) for other in others]
+    return games
+
+
+def probed_verdict(blob: bytes, name: str, a: str, b: str, field: str) -> str | None:
+    """Le plus sévère des jeux de `probed_games` ; None si la sonde ne conclut pas."""
+    games = probed_games(blob, name, a, b, field)
+    PROBE_STATS["valeurs propres"] += len(games) > 1
+    return max(games, key=SEVERITY.index) if games else None
 
 
 def classify(effect: dict, probed: bool) -> str:
@@ -645,12 +696,11 @@ def confirmed(pairs: dict, frozen: tuple[bytes, ...]) -> tuple[dict, dict]:
         a, b = sorted(key)
         for case in cases:
             index, name, _, field = case
-            effect = probed_cumulated(frozen[index], name, a, b, field)
+            verdict = probed_verdict(frozen[index], name, a, b, field)
             PROBE_STATS["sondés"] += 1
-            if effect is None:
+            if verdict is None:
                 PROBE_STATS["inconcluants"] += 1
-            verdict = classify(*((effect, True) if effect is not None else
-                                 (cumulated(frozen[index], name, a, b, field), False)))
+                verdict = classify(cumulated(frozen[index], name, a, b, field), False)
             if verdict != "écarté":
                 (kept if verdict == "confirmé" else conditional).setdefault(key, []).append(case)
     return kept, conditional
@@ -1226,15 +1276,17 @@ def test_sonde_garde_un_double_comptage_hors_du_contexte_partage(monkeypatch):
     assert effect is not None and classify(effect, True) == "confirmé"
 
 
-def _extra_draw_for_another_player(monkeypatch, name: str, attribute: str, owned: bool = True) -> None:
+def _extra_draw_for_another_player(monkeypatch, name: str, attribute: str, owned: bool = True,
+                                   at_high: bool = False) -> None:
     """Mutation : au début du pas collectif, un tirage du flux placement de plus tant que `attribute` du joueur `name`
     n'est pas à 99 (comme au `L53b1` : la vitesse de l'attaquant dispense un adversaire de compenser, son tirage
-    disparaît), pris par un autre joueur (`Bloc._draw_error`, consommateur attribué) ou, `owned` faux, sans joueur."""
+    disparaît), pris par un autre joueur (`Bloc._draw_error`, consommateur attribué) ou, `owned` faux, sans joueur.
+    `at_high` : l'inverse, un tirage de plus seulement quand `attribute` est à 99 (valeur absente du profil 11/11)."""
     original = Bloc.update
 
     def update(self, players, *args, **kwargs):
         subject = next(p for p in players if p.name == name)
-        if _with([subject], name, attribute, HIGH)[0] != subject:
+        if (_with([subject], name, attribute, HIGH)[0] == subject) == at_high:
             other = next(p for p in players if p.name != name and p.poste != "GK")
             Bloc._draw_error(other) if owned else flux.PLACEMENT.random()
         return original(self, players, *args, **kwargs)
@@ -1276,6 +1328,208 @@ def test_sonde_inconcluante_garde_le_rejeu_brut(monkeypatch):
     before = PROBE_STATS["inconcluants"]
     kept, _ = confirmed({frozenset(pair): [(index, name, "se replacer", "target")]}, frozen)
     assert frozenset(pair) in kept and PROBE_STATS["inconcluants"] == before + 1
+
+
+def _late_shift_case(frozen, install) -> tuple[int, str]:
+    """Un instant où Acceleration n'agit pas sous la sonde, et où la mutation `install` la fait passer pour un effet au
+    rejeu brut (paire avec Positioning, cible)."""
+    pair = ("Acceleration", "Positioning")
+
+    def shifted_only(blob, n):
+        if "confirmé" in (probed_games(blob, n, *pair, "target") or ["confirmé"]):
+            return False
+        with pytest.MonkeyPatch.context() as patch:
+            install(patch, n)
+            return classify(cumulated(blob, n, *pair, "target"), False) == "confirmé"
+    return _first_case(frozen, shifted_only)
+
+
+def test_sonde_ecarte_un_decalage_absent_du_profil_bas(monkeypatch):
+    """N5 (dette D-85) : miroir de N3, un autre joueur prend un tirage de plus seulement quand Acceleration est à 99 : il
+    demande une valeur absente du profil 11/11. Le rejeu brut voit une paire, la sonde conclut et l'écarte."""
+    frozen, pair = instants(), ("Acceleration", "Positioning")
+
+    def install(patch, n):
+        _extra_draw_for_another_player(patch, n, "Acceleration", at_high=True)
+    index, name = _late_shift_case(frozen, install)
+    install(monkeypatch, name)
+    assert classify(cumulated(frozen[index], name, *pair, "target"), False) == "confirmé"  # le faux positif brut
+    games = probed_games(frozen[index], name, *pair, "target")
+    assert len(games) == PROBE_GAMES and "confirmé" not in games
+    before = PROBE_STATS["inconcluants"]
+    kept, conditional = confirmed({frozenset(pair): [(index, name, "se replacer", "target")]}, frozen)
+    assert not kept and not conditional and PROBE_STATS["inconcluants"] == before
+
+
+def test_sonde_garde_un_vrai_double_comptage_malgre_un_decalage(monkeypatch):
+    """N6 : N5 et le vrai double comptage de N1 ensemble : la paire reste confirmée, dans tous les jeux."""
+    frozen, pair = instants(), ("Acceleration", "Positioning")
+    _error_scaled_by(monkeypatch, "Acceleration")
+    index, name = _first_case(frozen, lambda blob, n: probed_games(blob, n, *pair, "target") == ["confirmé"])
+    _extra_draw_for_another_player(monkeypatch, name, "Acceleration", at_high=True)
+    assert probed_games(frozen[index], name, *pair, "target") == ["confirmé"] * PROBE_GAMES
+
+
+def test_sonde_ecarte_un_decalage_par_un_gauss(monkeypatch):
+    """N7 : le tirage de plus d'un autre joueur est un `gauss` : écarté ; et le profil 11/11 sous sonde est, au bit près,
+    celui du rejeu brut, dans tous les instants de l'échantillon."""
+    from v2engine import bloc
+    frozen, pair = instants(), ("Acceleration", "Positioning")
+    error = bloc.positioning_error_m
+
+    def install(patch, n):
+        original = Bloc.update
+
+        def update(self, players, *args, **kwargs):
+            subject = next(p for p in players if p.name == n)
+            if _with([subject], n, "Acceleration", HIGH)[0] == subject:
+                other = next(p for p in players if p.name != n and p.poste != "GK")
+                bloc.positioning_error_m = lambda p: error(p) + 0.0 * flux.PLACEMENT.gauss(1.0, 2.0)
+                try:
+                    Bloc._draw_error(other)
+                finally:
+                    bloc.positioning_error_m = error
+            return original(self, players, *args, **kwargs)
+        patch.setattr(Bloc, "update", update)
+    index, name = _late_shift_case(frozen, install)
+    with monkeypatch.context() as patch:
+        install(patch, name)
+        games = probed_games(frozen[index], name, *pair, "target")
+        assert len(games) == PROBE_GAMES and "confirmé" not in games
+    for blob in frozen:
+        for player_ in pickle.loads(blob)[0].players:
+            raw = _outcome(replay(blob, player_.name, tuple((a, LOW) for a in pair)), False).values[0]
+            effect = probed_cumulated(blob, player_.name, *pair, "target")
+            assert effect is not None and effect[(False, False)] == raw
+
+
+def test_gauss_servi_sans_partage_entre_joueurs(monkeypatch):
+    """La seconde valeur que `Random.gauss` garde ne passe pas d'un joueur à l'autre : un `gauss` de plus d'un voisin ne
+    change pas l'écart réduit du joueur suivi, qui garde la moyenne et l'écart-type de chaque appel."""
+    owner = {"name": "J"}
+    monkeypatch.setattr(sys.modules[__name__], "_draw_owner", lambda: ("m.py", 1, "f", (owner["name"],)))
+    flux.PERCEPTION.seed(5)
+    probe = _Probe("J", set(), ("Pace", "Vision"))
+    probe.install()
+    try:
+        probe.start("record")
+        recorded = [flux.PERCEPTION.gauss(0.0, 1.0) for _ in range(2)]
+        assert set(probe.draws) == {("perception", "gauss", (0.0, 1.0), ("m.py", 1, "f", ("J",)))}  # rien d'interne
+        probe.start("serve")
+        owner["name"] = "voisin"
+        flux.PERCEPTION.gauss(0.0, 1.0)
+        owner["name"] = "J"
+        assert [flux.PERCEPTION.gauss(3.0, 2.0) for _ in range(2)] == [3.0 + z * 2.0 for z in recorded]
+        assert probe.own == 1
+    finally:
+        probe.uninstall()
+    flux.PERCEPTION.seed(5)
+    assert [flux.PERCEPTION.gauss(0.0, 1.0) for _ in range(2)] == recorded  # au bit près
+
+
+def _served_probe(monkeypatch, game: int = 0) -> tuple[_Probe, dict]:
+    """Une sonde posée, dont l'appelant choisit le consommateur (`owner["names"]`) ; à retirer par `uninstall`."""
+    owner = {"names": ("J",)}
+    monkeypatch.setattr(sys.modules[__name__], "_draw_owner", lambda: ("m.py", 1, "f", owner["names"]))
+    probe = _Probe("J", set(), ("Pace", "Vision"), game)
+    probe.install()
+    return probe, owner
+
+
+def test_valeur_propre_change_avec_le_jeu_et_pas_avec_le_profil(monkeypatch):
+    """Une valeur absente du profil 11/11 : la même dans tous les profils d'un jeu, une autre dans chaque jeu ; la valeur
+    reçue au profil 11/11, elle, ne change jamais."""
+    own = []
+    for game in range(PROBE_GAMES):
+        flux.PLACEMENT.seed(3)
+        probe, _ = _served_probe(monkeypatch, game)
+        try:
+            probe.start("record")
+            received = flux.PLACEMENT.random()
+            profiles = []
+            for _profile in range(2):
+                probe.start("serve")
+                profiles.append((flux.PLACEMENT.random(), flux.PLACEMENT.random(), flux.PLACEMENT.random()))
+        finally:
+            probe.uninstall()
+        assert profiles[0] == profiles[1] and profiles[0][0] == received and profiles[0][1] != profiles[0][2]
+        own.append(profiles[0][1])
+    assert len(set(own)) == PROBE_GAMES
+
+
+def test_voisin_signale_seulement_si_le_joueur_avait_un_autre_voisin(monkeypatch):
+    """`neighbours` : la valeur manque parce qu'un voisin du cadre d'appel a changé, pas parce que le joueur tire plus."""
+    for names, flagged in ((("J",), False), (("K",), False), (("J", "K"), True)):
+        probe, owner = _served_probe(monkeypatch)
+        try:
+            probe.start("record")
+            flux.PLACEMENT.random()
+            probe.start("serve")
+            flux.PLACEMENT.random()
+            assert probe.own == 0 and not probe.neighbours
+            owner["names"] = names
+            flux.PLACEMENT.random()
+            assert probe.own == 1 and probe.neighbours is flagged, names
+        finally:
+            probe.uninstall()
+
+
+def test_verdict_le_plus_severe_des_jeux(monkeypatch):
+    """`probed_verdict` : le plus sévère des `PROBE_GAMES` jeux, chacun joué avec son numéro ; un seul jeu si aucune
+    valeur propre n'a servi ; aucun verdict si un des jeux ne conclut pas."""
+    def effect(verdict):
+        a, b, both = {"écarté": (0, 2, 2), "conditionnel": (0, 2, 5), "confirmé": (1, 2, 3)}[verdict]
+        return {(False, False): 0, (True, False): a, (False, True): b, (True, True): both}
+    played = []
+
+    def verdict_of(games: dict, own: int = 1):
+        played.clear()
+
+        def probed(blob, name, a, b, field, game=0):
+            played.append(game)
+            probe = _Probe("J", set(), ("Pace", "Vision"), game)
+            probe.own = own
+            verdict = games.get(game, "écarté")
+            return (None if verdict is None else effect(verdict)), probe
+        monkeypatch.setattr(sys.modules[__name__], "_probed", probed)
+        return probed_verdict(b"", "J", "Pace", "Vision", "target")
+    assert verdict_of({}) == "écarté" and played == list(range(PROBE_GAMES))
+    assert verdict_of({7: "conditionnel"}) == "conditionnel"
+    assert verdict_of({7: "conditionnel", 12: "confirmé"}) == "confirmé"
+    assert verdict_of({12: "confirmé"}, own=0) == "écarté" and played == [0]
+    assert verdict_of({5: None, 12: "confirmé"}) is None
+    assert verdict_of({0: None}) is None and played == [0]
+
+
+def test_note_d_un_contexte_commun_figee_a_11_pour_le_joueur_suivi():
+    """M2 : sous la sonde, la note d'un contexte commun aux deux attributs reste celle du profil 11/11 pour le joueur
+    suivi ; celle d'un autre joueur, ou d'un contexte non partagé, suit ses attributs."""
+    context = next(c for c in contextes.CONTEXTES.values() if len(c.poids) > 1)
+    pair = tuple(attribute for attribute, _ in context.poids[:2])
+
+    def rated(name, value):
+        subject = player(name)
+        for attribute in pair:
+            subject = _with([subject], name, attribute, value)[0]
+        return subject
+    low, high = contextes.contextual_rating(rated("J", LOW), context), contextes.contextual_rating(rated("J", HIGH), context)
+    assert low != high
+    for shared, expected in (({context.nom}, low), (set(), high)):
+        probe = _Probe("J", shared, pair)
+        probe.install()
+        try:
+            assert contextes.contextual_rating(rated("J", HIGH), context) == expected
+            assert contextes.contextual_rating(rated("K", HIGH), context) == high
+        finally:
+            probe.uninstall()
+
+
+def test_faux_effet_connu_ecarte():
+    """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
+    défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte."""
+    blob, case = scene_instants(272)[14], ("Danny Namaso", "Off the Ball", "Pace", "target")
+    assert classify(cumulated(blob, *case), False) == "conditionnel"
+    assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 
 
 def test_classement_des_profils_sondes():

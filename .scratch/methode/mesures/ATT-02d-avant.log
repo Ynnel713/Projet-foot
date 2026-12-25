@@ -1,0 +1,29 @@
+graines 0-31 : 2792 cas candidats, 16 sans conclusion ; raisons {None: 2776, 'tirage en plus': 16}
+verdicts {'confirmé': 2490, 'conditionnel': 171, 'écarté': 131} ; parmi les sans conclusion {'conditionnel': 4, 'confirmé': 12}
+fonctions de résolution qui tirent au hasard : aucune
+faux effet connu, Off the Ball + Pace (272, 14, 'Danny Namaso') : brut conditionnel, contrôle conditionnel -/- (tirage en plus), indépendant {'écarté': 40}
+faux effet connu, Off the Ball + Pace (626, 18, 'Cameron Archer') : brut conditionnel, contrôle conditionnel -/- (tirage en plus), indépendant {'écarté': 40}
+                           Aggression + Anticipation | think.cible | presser : {'graines concluant': 12, 'retenus par le contrôle indépendant': 12}
+                           Anticipation + Pace | think.cible | se replacer : {'scène concluant': 1, 'retenus par le contrôle indépendant': 1}
+                           Anticipation + Teamwork | think.cible | se replacer : {'graines concluant': 1, 'retenus par le contrôle indépendant': 2, 'scène sans conclusion': 1}
+                           Anticipation + Teamwork | think.cible | tenir sa place : {'scène concluant': 1, 'retenus par le contrôle indépendant': 1}
+                           Anticipation + Work Rate | think.allure | se replacer, tenir sa place : {'graines concluant': 82, 'retenus par le contrôle indépendant': 82}
+                           Anticipation + Work Rate | think.allure | se replier : {'graines concluant': 2, 'retenus par le contrôle indépendant': 2}
+                           Decisions + Work Rate | think.allure | se replacer, tenir sa place : {'scène concluant': 1, 'retenus par le contrôle indépendant': 1}
+                           Decisions + Work Rate | think.allure | se replier : {'graines concluant': 1, 'retenus par le contrôle indépendant': 2, 'scène concluant': 1}
+                           Jumping Reach + Taille | think.cible | venir au ballon : {'graines concluant': 1, 'retenus par le contrôle indépendant': 2, 'scène concluant': 1}
+                           Off the Ball + Teamwork | think.cible | se démarquer : {'graines concluant': 37, 'retenus par le contrôle indépendant': 39, 'graines sans conclusion': 2}
+                           Pace + Positioning | think.cible | compenser : {'graines concluant': 9, 'retenus par le contrôle indépendant': 11, 'graines sans conclusion': 2}
+                           Pace + Positioning | think.cible | repasser derrière le ballon, se replacer, se replier, tenir sa place : {'graines concluant': 244, 'retenus par le contrôle indépendant': 248, 'graines sans conclusion': 4}
+                           Pace + Teamwork | think.cible | se replacer, tenir sa place : {'graines concluant': 105, 'retenus par le contrôle indépendant': 109, 'graines sans conclusion': 4}
+                           Positioning + Rushing Out (Tendency) | think.cible | se replacer : {'graines concluant': 938, 'retenus par le contrôle indépendant': 938}
+                           Positioning + Teamwork | think.cible | L140c, se replacer, se replier, tenir sa place : {'graines concluant': 1209, 'retenus par le contrôle indépendant': 1213, 'graines sans conclusion': 4}
+lignes de la décision : 15 sur 21 de la table ; {'preuve concluante': 15}
+contrôle indépendant, 40 jeux : 5 désaccords sur 2798
+     2  Aggression + Anticipation | think.cible@presser | concluant : contrôle conditionnel, indépendant confirmé
+     1  Off the Ball + Teamwork | think.cible@se démarquer | concluant : contrôle conditionnel, indépendant confirmé
+     1  Pace + Positioning | think.cible@se replacer | concluant : contrôle conditionnel, indépendant confirmé
+     1  Pace + Positioning | think.cible@tenir sa place | concluant : contrôle conditionnel, indépendant confirmé
+paires confirmées non déclarées : aucune
+contrôle indépendant non jugé (tirage sans joueur) : 0
+durée 167 s
