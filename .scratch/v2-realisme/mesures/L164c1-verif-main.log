@@ -1,0 +1,11 @@
+OK    match 57 t 1230.1 sortie couverte, 5.1 m, côté 2.2, contraire 0.0 : loi 1.37, instrument 1.48 ; second calcul : passe à 0.6 cm à 1.47 s ; 0,1 s plus tôt, encore à 0.52 m
+OK    match 61 t 3886.8 presseur, 6.5 m, côté 3.4, contraire 0.0 : loi 1.59, instrument 1.76 ; second calcul : passe à 0.4 cm à 1.76 s ; 0,1 s plus tôt, encore à 0.62 m
+OK    match 97 t 2271.0 chasseur, 7.2 m, côté 3.8, contraire 0.0 : loi 1.21, instrument 1.43 ; second calcul : passe à 0.5 cm à 1.43 s ; 0,1 s plus tôt, encore à 0.56 m
+OK    match 24 t 4154.7 presseur, 3.1 m, côté 4.5, contraire 0.0 : loi 0.84, instrument 1.33 ; second calcul : passe à 0.1 cm à 1.33 s ; 0,1 s plus tôt, encore à 0.42 m
+OK    match 48 t 4632.2 presseur, 1.1 m, côté 2.5, contraire 2.1 : loi 0.60, instrument 1.19 ; second calcul : passe à 0.5 cm à 1.18 s ; 0,1 s plus tôt, encore à 0.36 m
+OK    match 38 t 3705.1 gardien, 23.6 m, côté 1.6, contraire 2.3 : loi 3.85, instrument 4.23 ; second calcul : passe à 1.2 cm à 4.22 s ; 0,1 s plus tôt, encore à 0.77 m
+OK    match 54 t 3083.5 compensation, 14.5 m, côté 2.7, contraire 2.3 : loi 2.84, instrument 3.32 ; second calcul : passe à 1.8 cm à 3.32 s ; 0,1 s plus tôt, encore à 0.74 m
+OK    match 49 t 2282.4 chasseur, 7.0 m, côté 1.6, contraire 2.1 : loi 1.64, instrument 2.02 ; second calcul : passe à 1.5 cm à 2.02 s ; 0,1 s plus tôt, encore à 0.64 m
+OK    match 71 t 5270.9 couvreur, 12.3 m, côté 0.3, contraire 0.0 : loi 2.02, instrument 2.02 ; second calcul : passe à 0.4 cm à 2.02 s ; 0,1 s plus tôt, encore à 0.72 m
+OK    match 20 t 1412.4 chasseur, 1.3 m, côté 0.2, contraire 0.0 : loi 0.30, instrument 0.30 ; second calcul : passe à 0.2 cm à 0.30 s ; 0,1 s plus tôt, encore à 0.46 m
+10 cas sur 10 confirmés

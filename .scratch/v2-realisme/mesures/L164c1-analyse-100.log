@@ -1,0 +1,55 @@
+jugé en 393 s
+100 matchs, 30711 décisions, non résolues 7, rayon non résolu 22
+contrôle : décision du moteur retrouvée 22597 sur 22597
+
+D-54 : décisions changées par l'instrument (cap libre)
+  presseur        n  2133 sur 3956 (sur toutes : 1.3 %)    2.3 % [1.7 ; 3.1]  erreur médiane +0.85 s  rayons 2.3 / 2.3 / 2.2 % (n 2132)  reste A 1.4 %, B 0.9 %  AMBIGUË
+  couvreur        n  3808 sur 3808 (sur toutes : 1.2 %)    1.2 % [0.8 ; 1.5]  erreur médiane +0.44 s  rayons 1.1 / 1.1 / 1.2 % (n 3808)  reste A 0.5 %, B 0.4 %  NÉGATIVE
+  sortie couverte n  3615 sur 3615 (sur toutes : 1.4 %)    1.4 % [1.0 ; 1.7]  erreur médiane +0.04 s  rayons 1.4 / 1.4 / 1.4 % (n 3614)  reste A 0.6 %, B 0.3 %  NÉGATIVE
+  compensation    n  4499 sur 4499 (sur toutes : 1.7 %)    1.7 % [1.4 ; 2.1]  erreur médiane +0.05 s  rayons 1.7 / 1.7 / 1.7 % (n 4494)  reste A 0.5 %, B 0.3 %  AMBIGUË
+  chasseur        n  3840 sur 3840 (sur toutes : 5.1 %)    5.1 % [4.3 ; 5.8]  erreur médiane +0.38 s  rayons 4.9 / 4.9 / 4.6 % (n 3837)  reste A 2.0 %, B 1.7 %  POSITIVE
+  dans le dos     n  3680 sur 3680 (sur toutes : 1.4 %)    1.4 % [1.0 ; 1.8]  erreur médiane +0.35 s  rayons 1.8 / 1.8 / 1.9 % (n 3680)  reste A 0.1 %, B 0.1 %  NÉGATIVE
+  lecteur         n  3821 sur 3821 (sur toutes : 4.0 %)    4.0 % [3.3 ; 4.6]  erreur médiane +0.60 s  rayons 4.7 / 5.1 / 5.9 % (n 3821)  reste A 0.9 %, B 0.6 %  POSITIVE
+  gardien         n  3485 sur 3485 (sur toutes : 1.8 %)    1.8 % [1.4 ; 2.3]  erreur médiane +0.07 s  rayons 1.7 / 1.7 / 1.7 % (n 3473)  reste A 0.8 %, B 0.5 %  AMBIGUË
+  issue D-54 : POSITIVE
+
+information : élan de côté ou contraire > 1 m/s 67.2 % des joueurs en jeu ; erreur médiane de la loi actuelle +0.134 s ; lois sur les graines 0 à 49 :
+  tous           actuelle: médiane +0.135, |e| 0.135 / p90 0.609  A: médiane +0.045, |e| 0.045 / p90 0.185  B: médiane +0.020, |e| 0.024 / p90 0.126
+  Agility <= 60  actuelle: médiane +0.133, |e| 0.133 / p90 0.589  A: médiane +0.048, |e| 0.048 / p90 0.180  B: médiane +0.024, |e| 0.027 / p90 0.125
+  milieu         actuelle: médiane +0.135, |e| 0.135 / p90 0.601  A: médiane +0.043, |e| 0.043 / p90 0.176  B: médiane +0.019, |e| 0.022 / p90 0.119
+  Agility > 70   actuelle: médiane +0.143, |e| 0.143 / p90 0.668  A: médiane +0.043, |e| 0.043 / p90 0.215  B: médiane +0.017, |e| 0.022 / p90 0.142
+
+cap du corps : coût d'au moins 0,2 s pour   1.8 % [1.6 ; 2.0] des joueurs retenus -> rien
+
+D-44 : délai en gardant l'élan
+  sortie couverte   0.6 % [0.4 ; 0.9]  NÉGATIVE
+  compensation     0.6 % [0.4 ; 0.9]  NÉGATIVE
+  dans le dos      1.7 % [1.3 ; 2.1]  AMBIGUË
+  presseur       contrôle 4416268 sur 4418441 ; relais par match 313.0 -> 461.2 (+47.3 % [+45.9 ; +48.8], majorant) ; reprises 6.7 -> 54.5 (+709.1 %)  titulaire réel délogé 131.0 par match (information)  NON CONCLU à blanc : L117 gardée, propriétaire
+  couvreur       contrôle 2520989 sur 2520989 ; relais par match 228.0 -> 322.7 (+41.6 % [+39.7 ; +43.6], majorant) ; reprises 9.4 -> 36.0 (+283.1 %)  titulaire réel délogé 104.0 par match (information)  NON CONCLU à blanc : L117 gardée, propriétaire
+  chasseur       contrôle 3709902 sur 3709902 ; relais par match 2290.7 -> 2563.1 (+11.9 % [+11.6 ; +12.2], majorant) ; reprises 8.5 -> 29.3 (+244.3 %)  titulaire réel délogé 1349.3 par match (information)  NON CONCLU à blanc : L117 gardée, propriétaire
+
+D-22 : 293 pressings ouverts par match hors contre-pressing, suivis jusqu'au bout 29317 sur 29323 ; au moins deux partenaires partis ensemble avant leur délai et déplacés d'au moins 1 m  10.8 % [9.8 ; 11.8]
+  partis avant leur délai  n  63404  déplacés 26.0 %, écart médian 0.67 m
+  témoins à 15 m ou moins  n  43612  déplacés 18.5 %, écart médian 0.46 m
+  différence   7.5 % [6.6 ; 8.4]  -> NON CONCLU : seuil hors d'atteinte pour les délais courts, propriétaire
+D-22, information : au moins deux départs au même pas, à tout moment de l'épisode  73.2 % [72.4 ; 74.1] ; suiveurs partis avant leur délai 63418 sur 146334
+D-22, information : au moins deux départs au même pas avant leur délai, déplacés ou non  61.0 % [60.0 ; 62.0] ; avance médiane de ceux partis avant 0.52 s [0.51 ; 0.53]
+
+base écran : prises de rôle suivies d'un demi-tour dans la seconde
+  compensation      228 prises par match, demi-tour 19.8 %
+  couverture        940 prises par match, demi-tour 29.8 %
+  marquage         3731 prises par match, demi-tour 29.7 %
+  presseur         1442 prises par match, demi-tour 33.9 %
+
+cas à relire
+  match 0 t 129.7 chasseur Assane Dioussé : 2.4 m, côté 3.9, contraire 1.6, loi 0.92, instrument 1.50, B 1.55, change True
+  match 0 t 5042.7 lecteur Eric Dier : 3.2 m, côté 4.0, contraire 0.5, loi 1.14, instrument 1.61, B 1.56, change True
+  match 1 t 2277.8 chasseur Amine El Ouazzani : 17.6 m, côté 2.3, contraire 0.3, loi 2.95, instrument 3.06, B 3.01, change True
+  match 0 t 4034.2 presseur Axel Tuanzebe : 8.1 m, côté 1.3, contraire 6.2, loi 1.82, instrument 3.07, B 3.05, change True
+  match 1 t 577.4 chasseur Hugo Picard : 2.6 m, côté 0.0, contraire 2.2, loi 0.94, instrument 1.37, B 1.31, change True
+  match 1 t 1195.7 presseur Mouhamed Diop : 2.9 m, côté 4.3, contraire 3.5, loi 1.00, instrument 2.06, B 2.20, change True
+  match 0 t 37.3 compensation Assane Dioussé : 28.3 m, côté 0.6, contraire 0.0, loi 4.19, instrument 4.19, B 4.19, change False
+  match 0 t 144.9 presseur Danny Namaso : 1.1 m, côté 0.3, contraire 0.0, loi 0.32, instrument 0.33, B 0.33, change False
+  match 0 t 192.6 sortie couverte Vanderson : 5.1 m, côté 0.6, contraire 0.0, loi 1.24, instrument 1.25, B 1.25, change False
+  match 0 t 128.3 sortie couverte Sinaly Diomandé : 14.3 m, côté 2.1, contraire 2.0, loi 2.67, instrument 3.05, B 3.03, change False
