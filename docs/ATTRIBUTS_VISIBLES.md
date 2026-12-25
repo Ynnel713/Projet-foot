@@ -121,7 +121,7 @@ Lecture A3 (Anticipation en interceptions par passe adverse) : +12,6 %, IC A2 [+
 
 ## Tableau 5 — défense, plage réelle 60 → 85 (ATT-02a, 25/12/2026)
 
-Contrat : DEC-278, fiche `.scratch/methode/issues/ATT-02a-fidelite-defense.md`. Dix joueurs de champ à 85 contre dix à 60 dans le même match, un attribut à la fois, rôles inversés ; 864 matchs, PC ; `scripts/sonde_fidelite.py`, `ATT-02a-lecture.log`. Écart / moyenne des deux équipes, intervalle à 95 % par affiche. Remplace, pour ces sept attributs, les lectures des tableaux 1 et 3 ; la porte 3 rejoue celui-ci.
+Contrat : DEC-278, fiche `.scratch/methode/issues/ATT-02a-fidelite-defense.md`. Dix joueurs de champ à 85 contre dix à 60 dans le même match, un attribut à la fois, rôles inversés ; 864 matchs, PC ; `scripts/sonde_fidelite.py`, `ATT-02a-lecture.log`. Écart / moyenne des deux équipes, intervalle à 95 % par affiche. Remplace, pour ces sept attributs, les lectures des tableaux 1 et 3 ; la porte 3 rejoue celui-ci. **Lire les écarts** : (85 − 60) / moyenne des deux ; 53,6 contre 36,7 fait + 37,4 % ici, et + 46 % par rapport à 60. Toute l'équipe change de note : entre deux joueurs isolés, l'écart sera plus discret.
 
 | Attribut | Mesure | 85 | 60 | Écart [IC 95 %] | 60 → 85 | Plafonne dès |
 |---|---|---|---|---|---|---|
@@ -132,6 +132,20 @@ Contrat : DEC-278, fiche `.scratch/methode/issues/ATT-02a-fidelite-defense.md`. 
 | Aggression (tendance) | fautes, par 30 min de ballon adverse | 34,3 | 13,4 | +87,8 % [+83,0 ; +92,4] | **visible** | 95 |
 | Anticipation | passes adverses coupées, pour 100 ; coupes lues +65,5 % | 11,2 | 10,4 | +7,3 % [+4,6 ; +10,1] | établi, peu visible (D-90) | 95 |
 | Work Rate | vitesse du presseur à plus de 3 m du porteur (m/s) | 4,71 | 4,27 | +9,8 % [+9,4 ; +10,3] | établi, peu visible (D-92) | 80 |
+
+## Tableau 6 — gardien, plage réelle 60 → 85 (ATT-02b, 25/12/2026)
+
+Contrat : DEC-278 et DEC-279, fiche `.scratch/methode/issues/ATT-02b-fidelite-gardien.md`. Gestes réels de 108 matchs rejoués avec la note à 60 puis à 85, même situation et mêmes tirages, PC ; `scripts/sonde_gardien.py`, `ATT-02b-lecture.log`. Écart / moyenne des deux notes, intervalle à 95 % par match. Remplace, pour ces attributs, la lecture du tableau 1. Le rejeu ne voit pas ce que l'adversaire ferait d'un autre gardien.
+
+| Attribut | Mesure | 85 | 60 | Écart [IC 95 %] | 60 → 85 | Plafonne dès |
+|---|---|---|---|---|---|---|
+| Reflexes | part des tirs cadrés arrêtés | 0,629 | 0,547 | +13,9 % [+11,5 ; +16,5] | établi sur le même tir, juste sous le seuil ; non retrouvé en match, +3,1 % [−6,4 ; +12,8] (D-95) | 99 |
+| One on Ones | part des face-à-face cadrés arrêtés | 0,529 | 0,424 | +22,0 % [+13,0 ; +32,2] | **visible** | 98 |
+| Handling | part des arrêts captés | 0,660 | 0,528 | +22,3 % [+22,0 ; +22,7] | **visible** | 99 |
+| Kicking | détour du receveur du long ballon (m) ; longs ballons gardés non tranchés | 2,90 | 4,01 | −32,1 % [−34,0 ; −30,2] | établi, non tranché en match (D-96) | 99 |
+| Throwing | détour du partenaire (m) ; relances gardées en match, sens inverse | 3,08 | 3,29 | −6,8 % [−8,4 ; −5,1] | **suspendu** (D-94) | 99 |
+| Rushing Out (tendance) | part des ballons libres où il gagne la course | 0,102 | 0,072 | +33,6 % [+29,0 ; +38,5] | **visible** | 90 |
+| Eccentricity (tendance) | part des tirs non masqués où il part avant le ballon | 0,202 | 0,129 | +44,1 % [+39,2 ; +49,5] | **visible** | 99 |
 
 ## Suite
 

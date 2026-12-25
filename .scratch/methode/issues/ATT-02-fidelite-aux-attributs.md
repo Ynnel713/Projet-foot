@@ -1,6 +1,6 @@
 # ATT-02: Fidélité aux attributs, lecture unique entre 60 et 85
 
-**Status:** en cours (25/12/2026), quatre sous-lots (DEC-278) : `ATT-02a` défense (**livré** le 25/12/2026), `ATT-02b` gardien (sonde prête), `ATT-02c` attaque et physique, `ATT-02d` D-85 ; **terminé avant la phase 3** (DEC-257) ; section « Outillage et méthode ».
+**Status:** en cours (25/12/2026), quatre sous-lots (DEC-278) : `ATT-02a` défense (**livré** le 25/12/2026), `ATT-02b` gardien (**livré** le 25/12/2026, Throwing suspendu, D-94), `ATT-02c` attaque et physique, `ATT-02d` D-85 ; **terminé avant la phase 3** (DEC-257) ; section « Outillage et méthode ».
 
 **What to build :** un seul tableau pour les 35 attributs branchés (34 au 24/12/2026 ; Heading, branché au `L55a`, ajouté à la liste de la porte 4 par DEC-278) : attribut, effet visible à l'écran, mesure entre 60 et 85, cause, lot correcteur. Il réunit les dettes D-25 (18 attributs jamais mesurés), D-27 (8 attributs sans effet établi) et D-28 (4 attributs peu visibles entre 60 et 85). Aucun code moteur.
 
@@ -46,3 +46,4 @@
 - 24/12/2026, Claude : dette D-85 ajoutée (sonde du contrôle « attribut 99 contre 11 », DEC-266) ; à prévoir en sous-lot au découpage, estimation à compléter au lancement.
 - 25/12/2026, Claude : lancé ; découpage et contrat de Fred (DEC-278), appliqués sous la délégation du propriétaire du même jour ; fiche `ATT-02a` créée. Estimation : 02a 1 h 45, 02b 1 h 45, 02c 2 h 30, 02d 1 h, soit 7 h.
 - 25/12/2026, Claude : `ATT-02a` lue : cinq attributs visibles, Anticipation et Work Rate établis mais peu visibles ; Marking et Positioning ont un porteur ; D-92 et D-93 créées ; D-90 : décision du propriétaire, reprise en phase 4 (`L27`).
+- 25/12/2026, Claude : `ATT-02b` lue : quatre attributs visibles, Reflexes établi juste sous le seuil (D-95), Kicking non tranché en match (D-96), Throwing suspendu (D-94), décision reportée par le propriétaire : « Gardons cela pour plus tard » (25/12/2026, à la question : « Veux-tu que je rejoue 216 matchs où seul Throwing change ? ») ; à lui reposer avant l'ouverture de la phase 3.

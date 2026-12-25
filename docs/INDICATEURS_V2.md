@@ -2570,3 +2570,9 @@ Sonde `scripts/sonde_fidelite.py` (contrat : DEC-278) ; niveaux au pilote, vraie
 | Vitesse du presseur | presseur désigné, à plus de 3 m du porteur | 4,53 m/s |
 | Départs du bloc | intentions « quitte le bloc », deux à moins d'une seconde n'en font qu'une, par 30 min de ballon adverse | 153 |
 | Fautes | sifflées ou laissées à l'avantage, par 30 min de ballon adverse | 17,4 |
+
+## Fidélité aux attributs, gardien (`ATT-02b`, 25/12/2026)
+
+Rejeu des gestes réels du gardien avec sa note à 60 puis à 85 (`scripts/sonde_gardien.py`, 108 matchs, graines 2900 à 3007), contrôle en match sans vote (108 matchs, graines 3010 à 3063, sept notes ensemble) ; PC. Rejeu à la vraie note identique au match sur 1 429 tirs, 1 889 relances et 7 218 ballons libres. Définitions et formules : fiche `ATT-02b` ; valeurs : `docs/ATTRIBUTS_VISIBLES.md`, tableau 6. Visibles : One on Ones, Handling, Rushing Out, Eccentricity ; Reflexes établi sur le même tir, juste sous le seuil, non retrouvé en match (+ 3,1 % [− 6,4 ; + 12,8] ; 595 tirs cadrés subis à 85, 741 à 60) ; Kicking non tranché en match ; Throwing suspendu (DEC-279).
+
+Face-à-face contre le réel, lecture seule : la règle du moteur (`shooting.one_on_one`) appliquée à 1 517 vrais matchs (StatsBomb, 2015/16) donne 1,65 tir par match, dont 1,02 cadré ; moteur 3,04 (série du `L54a2`) et 1,6 (pilote d'`ATT-02b`). Part des tirs cadrés 12 % contre 13 % : le surplus suit celui des tirs (`mesures/ATT-02b-face-a-face-reel.txt`). Jamais une cible avant `L80`.
