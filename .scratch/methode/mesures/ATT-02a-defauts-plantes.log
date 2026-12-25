@@ -1,0 +1,10 @@
+sans défaut : 52 passed in 62.07s (0:01:02)
+play ne transmet pas l'attribut -> détecté : test_play_regle_l_attribut_et_l_equipe_demandes
+play inverse l'équipe -> détecté : test_play_regle_l_attribut_et_l_equipe_demandes, test_lecture_et_marquage_atteints_dans_un_vrai_match
+lecture jamais enregistrée -> détecté : test_lecture_et_marquage_atteints_dans_un_vrai_match
+place perçue jamais enregistrée -> détecté : test_commandes_pilote_plan_serie_et_lecture, test_lecture_et_marquage_atteints_dans_un_vrai_match
+tacle gagné : tout duel gagné -> détecté : test_tacles_gagnes_comptes_a_part
+couloir toujours à 25 m -> détecté : test_couloir_au_dela_de_25_m_du_but[24.0-0]
+sens du compteur forcé -> détecté : test_compteur_d_une_formule_decroissante
+extension sans indicateur direct -> détecté : test_l_extension_garde_l_exigence_de_l_indicateur_direct
+indicateur direct inverse ignoré -> détecté : test_cause_dans_l_ordre_du_contrat, test_l_extension_garde_l_exigence_de_l_indicateur_direct

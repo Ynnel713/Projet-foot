@@ -1,0 +1,11 @@
+compteurs : tacles gagnés par tacle tenté 0.309 ; distance à l'attaquant demandée au marqueur (m) 2.242 ; erreur de placement portée (m), défense placée 2.145 ; passes adverses lues par un joueur de champ au moins, pour 100 26.751 ; allure demandée au presseur (part de sa vitesse maximale) 0.839 ; départs du bloc vers le ballon, par 30 min de ballon adverse 153.473 ; fautes par tacle tenté 0.445
+Tackling | part des duels disputés gagnés : 0.308 ; 41.4 par équipe et par match ; écart détectable 14.7% (36), 12.0% (54), 8.5% (108) -> 54 graines, absence démontrable : oui
+Marking | distance à l'attaquant marqué (m), à 25 m ou moins du but : 4.164 ; 823.4 par équipe et par match ; écart détectable 5.5% (36), 4.5% (54), 3.2% (108) -> 36 graines, absence démontrable : oui
+Positioning | distance à la place demandée (m), défense placée : 5.003 ; 11102.9 par équipe et par match ; écart détectable 4.6% (36), 3.8% (54), 2.7% (108) -> 36 graines, absence démontrable : oui
+Positioning | retard du défenseur le plus reculé (m), ballon à plus de 25 m : 2.898 ; 2674.1 par équipe et par match ; écart détectable 10.1% (36), 8.3% (54), 5.9% (108) (direct), absence démontrable : oui
+Anticipation | passes adverses coupées, pour 100 : 10.611 ; 65.9 par équipe et par match ; écart détectable 5.9% (36), 4.8% (54), 3.4% (108) -> 54 graines, absence démontrable : oui
+Anticipation | passes coupées par un joueur qui les a lues, pour 100 : 5.018 ; 31.2 par équipe et par match ; écart détectable 15.6% (36), 12.8% (54), 9.0% (108) (direct), absence démontrable : oui
+Work Rate | vitesse du presseur désigné à plus de 3 m du porteur (m/s) : 4.532 ; 963.1 par équipe et par match ; écart détectable 1.6% (36), 1.3% (54), 0.9% (108) -> 36 graines, absence démontrable : oui
+Teamwork | départs du bloc vers le ballon, par 30 min de ballon adverse : 153.473 ; 112.2 par équipe et par match ; écart détectable 31.6% (36), 25.8% (54), 18.2% (108) -> 108 graines, absence démontrable : non
+Aggression | fautes, par 30 min de ballon adverse : 17.435 ; 12.8 par équipe et par match ; écart détectable 17.2% (36), 14.0% (54), 9.9% (108) -> 108 graines, absence démontrable : oui
+total 864 matchs
