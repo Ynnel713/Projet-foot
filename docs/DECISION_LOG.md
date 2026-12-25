@@ -3769,3 +3769,40 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : le verdict tient à un ballon : sans les 3 relances jouées au pied à 60 (trop loin pour son bras, une perdue), − 1,8 % [− 4,55 ; + 0,86], la règle dirait « reste suspendu » ; elles restent comptées, définition fixée avant la série ; petite baisse non exclue (borne au-dessus du seuil 156 fois sur 200 autres tirages du même calcul ; deux séries additionnées, 38 pertes sur 631 contre 23 sur 634, p d'environ 0,05, sans vote et biaisé : la première série a déclenché la seconde) ; `L77` passe après la calibration, alors que le contrat d'`ATT-02b` voulait un lot de phase 3.
 - **Critère d'arrêt** : pas de troisième série sur ce moteur ; porte 3 : détour au rejeu établi dans le bon sens, sinon `portes.md`, fidélité aux attributs ; aucune courbe relevée pour atteindre 15 %.
 - **Niveau** : 3, non bloquant. **Statut** : (1) règle appliquée ; (2) et (3) proposées, à soumettre au propriétaire au `L106`.
+
+### DEC-283 — `L164c` : diagnostic, puis loi du virage, puis délai de réaction (Fred, niveau 3 ; propriétaire)
+- **Date** : 25/12/2026 (avant tout code et toute série)
+- **Ticket** : `v2-realisme/L164c` (phase 3, systémique)
+- **Question** : quel découpage, quelle loi du virage et quel périmètre pour le délai unique ?
+- **Contexte** : D-54, D-44, D-22 ; DEC-207 à DEC-209, DEC-253, DEC-265 ; tension entre le `L117` (délai comme avance à battre, « GO option 1, accepte la règle B », 11/12/2026) et DEC-207 (élan gardé pendant le délai, `_keep` et chasseur compris).
+- **Décision** : `L164c1` en mesure seule ; puis `L164c2` (loi du virage : loi B, freinage selon Agility, visée ; loi A si elle suffit) ; puis `L164c3` (délai ; D-22 en patch et série séparés) ; chacun créé seulement si le précédent le justifie. Cap du corps hors de la loi, mesuré à part. `_keep` et chasseur changés seulement si les relais n'augmentent pas de plus de 5 %. Contre-pressing hors de D-22 (délai déjà appliqué par la situation perçue). Reprise de cible du marqueur : proposée en dette, à trancher au `L164c3`.
+- **Justification** : un changement de comportement par série ; l'effet du délai dépend de la loi ; la loi A laisse 0,3 à 0,4 s d'erreur sur les cas forts.
+- **Alternatives rejetées** : loi et délai ensemble (échec inattribuable) ; lot unique (code avant diagnostic) ; simuler `step` dans le moteur (coût).
+- **Risques** : joueur agile avantagé deux fois si la loi pénalise plus que `step` ; chasseur qui oscille ; récupérations en baisse (D-82) ; forme latérale de la loi B introuvable.
+- **Critère d'arrêt** : règles et issues de la fiche `L164c1`, écrites avant la série ; aucun coefficient ajusté ; échec du `L164c2` : D-54 en dette, sans quatrième ticket (DEC-256).
+- **Niveau** : 3 (Fred), confiance moyenne. **Statut** : validée par le propriétaire le 25/12/2026 : « Trois étapes (Recommandé) ».
+
+### DEC-284 — `L164c1` : critère du pressing d'équipe et lecture des relais, amendés avant la série (Fred, niveau 2)
+- **Date** : 25/12/2026 (**avant** la série ; après les essais techniques des graines 200 à 217)
+- **Ticket** : `v2-realisme/L164c1` (mesure seule)
+- **Question** : comment juger « ils partent tous au même pas » (D-22) sans critère vrai par construction, et que vaut une hausse de relais mesurée à blanc (D-44) ?
+- **Contexte** : contrôle de sonde `À CORRIGER` : l'avance des seuls joueurs partis avant leur délai est positive par définition ; à blanc, le titulaire délogé revient au pas suivant et gonfle les relais.
+- **Décision** : (1) D-22 positive si au moins 20 % des pressings (borne basse) voient deux partenaires partir ensemble avant leur délai et s'écarter chacun d'au moins 1 m de leur élan, et si les partis s'écartent plus souvent que les partenaires proches qui ne suivent pas (borne basse de la différence au-dessus de 0). (2) Relais : majorant probable ; borne haute d'au plus 5 % : DEC-207 essayable au `L164c3` ; sinon « non conclu », `L117` gardée, propriétaire. (3) Une famille de D-54 positive seulement sur les vrais choix ne crée pas seule le `L164c2`.
+- **Justification** : le critère peut échouer, et il porte sur ce qui se voit.
+- **Alternatives rejetées** : avance médiane de tous les suiveurs (compte des joueurs entrés après avoir eu le temps de réagir) ; avance des seuls partis avant leur délai (toujours positive).
+- **Amendement** (25/12/2026, avant la série, second contrôle de sonde) : 1 m est hors d'atteinte pour un délai de 0,4 à 0,5 s (un tiers des partis) ; une part sous 20 % ou une différence nulle se lit « non conclu, question au propriétaire », et non « négative ». Seuil et calcul inchangés ; valeur déjà vue à deux essais (9,3 % et 10,4 %).
+- **Risques** : la première lecture était négative, celle-ci peut être positive : le renversement est montré au propriétaire avant tout patch.
+- **Critère d'arrêt** : aucune autre lecture après la série.
+- **Niveau** : 2 (Fred), confiance moyenne. **Statut** : appliquée (25/12/2026) ; D-22 non conclue, relais non conclus, propriétaire saisi (DEC-285).
+
+### DEC-285 — `L164c1` : loi du virage B ; sort du délai de réaction et du départ groupé (Fred, niveau 3 ; propriétaire)
+- **Date** : 25/12/2026 (avis de Fred après la série 0 à 99 et **avant** la lecture du rejeu ; décision du propriétaire après)
+- **Ticket** : `v2-realisme/L164c1` (mesure seule)
+- **Question** : quelles suites pour D-54, D-44 et D-22 ?
+- **Contexte** : virage : chasseur 5,1 % [4,3 ; 5,8] et lecteur 4,0 % [3,3 ; 4,6] de décisions changées ; loi B 0,024 s d'erreur médiane et 0,126 s au 90e centile, loi A deux critères manqués. Délai : 0,6 %, 0,6 % et 1,7 % [1,3 ; 2,1], puis 1,3 % [0,9 ; 1,7] au rejeu (négatif) ; relais non conclus. Départ groupé 10,8 % [9,8 ; 11,8], non conclu.
+- **Décision** : (1) `L164c2` créé, loi B seule, sans coefficient. (2) Pas de `L164c3` : D-44 acceptée pour les estimations de la défense ; `decision.py` reste au `L165`. (3) Règle du `L117` gardée pour presseur, couvreur et chasseur ; remplace DEC-207 sur ce seul point. (4) D-22 et reprise de cible du marqueur ouvertes, porteur « aller au bout de sa course » (premier rang de la phase 4), sans nouveau diagnostic.
+- **Justification** : règles écrites avant la série ; un changement par série ; D-82 bloquante à la porte 3, et un départ différé réduirait probablement le pressing.
+- **Alternatives rejetées** : loi A ; élan gardé dans les relais ; D-22 acceptée, ou essayée en phase 3.
+- **Risques** : récupérations en baisse avec la loi B ; départ groupé visible pendant la phase 3 ; hausse réelle des relais jamais établie.
+- **Critère d'arrêt** : loi B hors critères sur les graines 50 à 99 : retrait, D-54 en dette ; batterie hors bande : propriétaire. Futur essai de D-22 : délai compté depuis l'ouverture, jamais relancé, série séparée, récupérations hors bande : retrait.
+- **Niveau** : 3 (Fred), confiance moyenne. **Statut** : (1) application de DEC-283 ; (2) à (4) validées par le propriétaire le 25/12/2026 : « Fermer (Recommandé) », « Garder la règle (Recommandé) », « Début de l'attaque (Recommandé) » (pressing), « Début de l'attaque (Recommandé) » (marqueur).

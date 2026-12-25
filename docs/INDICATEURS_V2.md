@@ -2580,3 +2580,7 @@ Face-à-face contre le réel, lecture seule : la règle du moteur (`shooting.one
 ## Fidélité aux attributs, Throwing seul en match (`ATT-02e`, 25/12/2026)
 
 216 matchs (108 graines, 3220 à 3327, deux sens), PC, `scripts/sonde_gardien.py lancer` ; seule la note de Throwing des deux gardiens change. Relances à la main encore à l'équipe 5 s après : 94,7 % à 85 (22 pertes sur 418), 96,3 % à 60 (16 sur 428), − 1,6 % [− 4,3 ; + 1,1]. Suspension levée par la règle écrite avant la série, à 0,1 point du seuil (DEC-282) ; une petite baisse n'est pas exclue, et la série ne montre pas que Throwing aide. Partenaire à 12,6 et 12,7 m, son adversaire le plus proche à 10,0 et 9,7 m : l'hypothèse du partenaire plus risqué n'est pas appuyée.
+
+## Coût du virage dans les choix de la défense (`L164c1`, 25/12/2026)
+
+100 matchs, graines 0 à 99, PC, 30 711 décisions rejugées par un temps d'arrivée exact (`l164c_instrument.py`). Décisions changées : chasseur de ballon libre 5,1 % [4,3 ; 5,8], lecteur de passe 4,0 % [3,3 ; 4,6], presseur (vrais choix) 2,3 % [1,7 ; 3,1], autres familles de 1,2 à 1,8 %. Demi-tour dans la seconde après une prise de rôle : presseur 33,5 %, couverture 29,7 %, marquage 29,6 %, compensation 19,6 % (base du `L164c2`). DEC-285.

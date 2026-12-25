@@ -1,6 +1,6 @@
 # L164c: Délai de réaction unique et coût du virage dans le temps d'arrivée
 
-**Status:** à faire ; phase 3 (gardien), juste avant le `L187`, par dérogation du propriétaire (23/12/2026, valable pour ce seul ticket : « En phase 3, avec le L187 (Recommandé) », DEC-253)
+**Status:** découpé (25/12/2026, DEC-283) : `L164c1` diagnostic, mesure seule (fait), puis `L164c2` (loi du virage, créé) ; `L164c3` (délai de réaction) non créé (DEC-285) ; phase 3 (gardien), juste avant le `L187`, par dérogation du propriétaire (23/12/2026, valable pour ce seul ticket : « En phase 3, avec le L187 (Recommandé) », DEC-253)
 
 **Origine :** découpage du `L164` (DEC-207) ; annoncé à la clôture du `L164b`, resté sans fiche jusqu'au 23/12/2026 (relevé de Fred au lancement du `L54`).
 
@@ -26,3 +26,6 @@
 - [ ] Série avant/après, suite complète, durée réelle relevée
 
 ## Comments
+
+- 25/12/2026, Claude : lancé sur « Go l164c » ; découpage en trois, avis de Fred (niveau 3) et décision du propriétaire : « Trois étapes (Recommandé) » (DEC-283).
+- 25/12/2026, Claude : `L164c1` : virage positif, `L164c2` créé avec la loi B. Délai de réaction : D-44 acceptée pour les estimations de la défense, règle du `L117` gardée, D-22 et reprise de cible du marqueur au lot « aller au bout de sa course » (phase 4) ; `L164c3` non créé (décisions du propriétaire, DEC-285). Le `L164c` se clôt avec le `L164c2`.
