@@ -1,0 +1,12 @@
+3567
+tel quel: 3.54  gain +0.00
+aligné tous: 2.67  gain +0.88
+place tous: 3.62  gain -0.08
+place, attaquant derrière la ligne: 3.25  gain +0.29
+place, cible reculée (terme<0): 3.20  gain +0.35
+aligné, attaquant derrière la ligne: 3.03  gain +0.51
+aligné, terme<0: 3.01  gain +0.53
+place exacte ligne des places?: 0.00  gain +3.54
+plus reculé: [('se replacer', 0.408), ('marquer', 0.327), ('couvrir', 0.146), ('zone de surface', 0.047), ('compenser', 0.038), ('presser', 0.017), ('autre', 0.01), ('se replier', 0.005), ('lire une passe', 0.003)]
+marqueurs dans la ligne: [(0, 0.33), (1, 0.37), (2, 0.23), (3, 0.06), (4, 0.0)]
+terme rôle (cible-place) quantiles [-5.7 -4.1 -0.8  4.2 10.4]  y marqueurs [-7.4 -4.1 -0.8  3.   7.9] 3685
