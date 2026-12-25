@@ -143,7 +143,7 @@ Contrat : DEC-278 et DEC-279, fiche `.scratch/methode/issues/ATT-02b-fidelite-ga
 | One on Ones | part des face-à-face cadrés arrêtés | 0,529 | 0,424 | +22,0 % [+13,0 ; +32,2] | **visible** | 98 |
 | Handling | part des arrêts captés | 0,660 | 0,528 | +22,3 % [+22,0 ; +22,7] | **visible** | 99 |
 | Kicking | détour du receveur du long ballon (m) ; longs ballons gardés non tranchés | 2,90 | 4,01 | −32,1 % [−34,0 ; −30,2] | établi, non tranché en match (D-96) | 99 |
-| Throwing | détour du partenaire (m) ; relances gardées en match, sens inverse | 3,08 | 3,29 | −6,8 % [−8,4 ; −5,1] | **suspendu** (D-94) | 99 |
+| Throwing | détour du partenaire (m) | 3,08 | 3,29 | −6,8 % [−8,4 ; −5,1] | établi, peu visible, sur la même relance ; non retrouvé en match, Throwing seul : relances gardées −1,6 % [−4,3 ; +1,1], suspension levée à 0,1 point du seuil (`ATT-02e`, DEC-282, D-97) | 99 |
 | Rushing Out (tendance) | part des ballons libres où il gagne la course | 0,102 | 0,072 | +33,6 % [+29,0 ; +38,5] | **visible** | 90 |
 | Eccentricity (tendance) | part des tirs non masqués où il part avant le ballon | 0,202 | 0,129 | +44,1 % [+39,2 ; +49,5] | **visible** | 99 |
 

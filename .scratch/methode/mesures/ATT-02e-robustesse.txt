@@ -1,0 +1,5 @@
+Lu après le verdict, sans vote (ATT-02e)
+compte du contrat : 22 pertes sur 418 à 85, 16 sur 428 à 60 ; écart -0.0160 [-0.0429 ; 0.0114] ; SUSPENSION LEVÉE : le verdict du rejeu revient
+sans les relances jouées au pied : 22 pertes sur 418 à 85, 15 sur 425 à 60 ; écart -0.0181 [-0.0455 ; 0.0086] ; RESTE SUSPENDU : question à la porte 3, pas de troisième série
+relances jouées au pied (graine, distance, gardée) : [(3236, 31.5, True), (3272, 35.4, True), (3276, 35.5, False)]
+borne basse sur 200 autres tirages du même calcul : -0.0456 à -0.0417, médiane -0.0436 ; au-dessus du seuil -0.044 : 156 fois sur 200

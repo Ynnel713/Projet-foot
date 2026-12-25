@@ -12,7 +12,9 @@ Usage (PC) :
   pilote ou série : .venv\Scripts\python.exe -m scripts.sonde_gardien rejeu 108 --debut 2900 --processus 18 --json r.json
   plan, depuis le pilote : .venv\Scripts\python.exe -m scripts.sonde_gardien plan pilote.json --json plan.json
   contrôle : .venv\Scripts\python.exe -m scripts.sonde_gardien controle 54 --debut 3010 --processus 18 --json c.json
-  lecture : .venv\Scripts\python.exe -m scripts.sonde_gardien lire --plan plan.json --rejeu r.json --controle c.json [--extension e.json]"""
+  lecture : .venv\Scripts\python.exe -m scripts.sonde_gardien lire --plan plan.json --rejeu r.json --controle c.json [--extension e.json]
+  Throwing seul (ATT-02e, DEC-279) : .venv\Scripts\python.exe -m scripts.sonde_gardien lancer 108 --debut 3220 --processus 18 --json l.json
+  sa lecture : .venv\Scripts\python.exe -m scripts.sonde_gardien lire-lancer l.json"""
 
 from __future__ import annotations
 
@@ -69,6 +71,10 @@ CONTROLS = {
     RUSH: (0, "ballons libres ou passes adverses à sa portée où il gagne la course, part"), ECC: (0, "tirs non masqués où il part avant le ballon, part"),
 }
 DIRECT = (KICKING, THROWING)
+# Throwing seul en match (ATT-02e) : borne basse au-dessus de laquelle la suspension est levée, écart vu au contrôle d'ATT-02b
+THROW_SEEDS, THROW_FLOOR = 108, -0.044
+THROW_INVERSE, THROW_LIFTED, THROW_OPEN = "INVERSE CONFIRMÉ : propriétaire", "SUSPENSION LEVÉE : le verdict du rejeu revient", \
+    "RESTE SUSPENDU : question à la porte 3, pas de troisième série"
 
 
 # --- loi des formules -------------------------------------------------------------------------------------------------
@@ -141,6 +147,7 @@ class KeeperProbe:
         self.saves: list = []
         self.races: dict[str, dict] = {}  # gardien -> ballon libre en cours
         self.balls: list[dict] = []  # relances suivies : longs ballons et ballons lancés
+        self.throws: list[dict] = []  # ballons lancés, suivis ou non jusqu'au bout
         self.cases: list[tuple] = []
 
     def judge(self, attribute: str, low: float, high: float, what=None) -> None:
@@ -284,6 +291,10 @@ class KeeperProbe:
         self.judge(STRIKE[kind], *strikes, target.name)
         self.judge(RUN[kind], *runs, target.name)
         self.balls.append({"genre": kind, "équipe": passer.team, "gardien": passer.name, "à": self.now_s})
+        if kind == THROWING:  # sans vote : le partenaire choisi est-il plus loin, ou plus serré ?
+            self.throws.append(self.balls[-1])
+            self.balls[-1].update(distance=distance, main=possession.keeper_throw(passer, target, lofted),
+                                  adversaire=min((o.position.distance_to(target.position) for o in args[0]), default=None))
 
     def _close(self, name: str) -> None:
         loose = self.races.pop(name, None)
@@ -307,8 +318,10 @@ class KeeperProbe:
             if now_s <= follow["à"] or not follow["parti"]:
                 still.append(follow)
             elif owner is not None and owner != follow["équipe"]:
+                follow["gardé"] = False
                 self.play(follow["équipe"], follow["genre"], False)
             elif follow["genre"] == KICKING and owner is not None or now_s - follow["à"] >= KEPT_S and follow["genre"] == THROWING:
+                follow["gardé"] = True
                 self.play(follow["équipe"], follow["genre"], True)
             else:
                 still.append(follow)
@@ -320,10 +333,11 @@ class KeeperProbe:
 
 
 def play(i: int, mode: str = "rejeu", high: str | None = None, duration_minutes: float = 90.0, probe: bool = True, keep_cases: bool = False) -> dict:
-    """`rejeu` : vraies notes, Rushing Out à 60 ; `controle` : gardien de `high` tout à 85, l'autre tout à 60."""
+    """`rejeu` : vraies notes, Rushing Out à 60 ; `controle` : gardien de `high` tout à 85, l'autre tout à 60 ;
+    `lancer` : seul Throwing est posé, 85 chez le gardien de `high`, 60 chez l'autre."""
     clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), KeeperProbe()
     notes = {t: {RUSH: LOW} for t in ("home", "away")} if mode == "rejeu" else {
-        t: dict.fromkeys(MEASURES, HIGH if t == high else LOW) for t in ("home", "away")}
+        t: dict.fromkeys((THROWING,) if mode == "lancer" else MEASURES, HIGH if t == high else LOW) for t in ("home", "away")}
     restore = collector.install() if probe else (lambda: None)
     real_build = match._build_players
     match._build_players = force_wrap(real_build, notes)
@@ -341,6 +355,8 @@ def play(i: int, mode: str = "rejeu", high: str | None = None, duration_minutes:
         out["rejeu"] = {a: dict(c) for a, c in collector.replay.items()}
         out["joué"] = {t: {a: dict(collector.played[(t, a)]) for a in MEASURES} for t in ("home", "away")}
         out["contrôles"] = dict(collector.checks)
+        if mode == "lancer":
+            out["lancers"] = [{k: f.get(k) for k in ("équipe", "à", "distance", "main", "adversaire", "gardé")} for f in collector.throws]
         if keep_cases:
             out["cas"] = collector.cases
     return out
@@ -376,9 +392,9 @@ def replay_table(rows: list[dict], attribute: str) -> np.ndarray:
     return np.array([[c.get("haut", 0.0), c.get("gestes", 0), c.get("bas", 0.0), c.get("gestes", 0)] for c in cells], dtype=float)
 
 
-def control_table(rows: list[dict], attribute: str) -> np.ndarray:
+def control_table(rows: list[dict], attribute: str, mode: str = "controle") -> np.ndarray:
     played = Counter((r["graine"], r["haute"]) for r in rows)
-    assert {r["mode"] for r in rows} == {"controle"} and max(played.values()) == 1, "un même match lu deux fois, ou pas un contrôle"
+    assert {r["mode"] for r in rows} == {mode} and max(played.values()) == 1, "un même match lu deux fois, ou pas un contrôle"
     assert all((s, sp._other(t)) in played for s, t in played), "une affiche sans ses deux sens"
     seeds = sorted({r["graine"] for r in rows})
     out = np.zeros((len(seeds), 4))
@@ -497,6 +513,36 @@ def report(rows: list[dict], control: list[dict], chosen: dict[str, dict], more:
     return "\n".join(out)
 
 
+def throw_verdict(low: float, high: float) -> str:
+    """Règle de DEC-279, écrite avant la série : intervalle de l'écart relatif des relances à la main gardées 5 s."""
+    if high < 0.0:
+        return THROW_INVERSE
+    return THROW_LIFTED if low > THROW_FLOOR else THROW_OPEN  # une borne non calculable (nan) laisse la suspension
+
+
+def throw_report(rows: list[dict]) -> str:
+    table = control_table(rows, THROWING, "lancer")
+    assert len(table) == THROW_SEEDS, "série incomplète"
+    checks = Counter()
+    for r in rows:
+        checks.update(r["contrôles"])
+    assert checks["relances du match"] == checks["relances du match, même ballon"], "la sonde ne redonne pas les relances du match : arrêt"
+    kept = gap(table)
+
+    def mean(values: list[float]) -> float:
+        return statistics.fmean(values) if values else math.nan
+    out = [f"{len(rows)} matchs, {len(table)} graines ({min(r['graine'] for r in rows)} à {max(r['graine'] for r in rows)}), seul Throwing change ; {checks['relances du match']:.0f} relances, même ballon que le match partout",
+           _line(CONTROLS[THROWING][1], kept), f"  => {throw_verdict(*kept['ic'])}", "\nSans vote :"]
+    for note in (HIGH, LOW):
+        side = [f for r in rows for f in r["lancers"] if (f["équipe"] == r["haute"]) == (note == HIGH)]
+        judged, near = [f for f in side if f["gardé"] is not None], [f["adversaire"] for f in side if f["adversaire"] is not None]
+        goals = statistics.fmean(r["score"][(r["haute"] == "home") != (note == HIGH)] for r in rows)
+        out.append(f"  à {note} : {len(side)} relances, {len(judged)} jugées, {sum(not f['gardé'] for f in judged)} perdues, "
+                   f"{sum(not f['main'] for f in side)} jouées au pied ; partenaire à {mean([f['distance'] for f in side]):.1f} m, "
+                   f"adversaire le plus proche de lui à {mean(near):.1f} m ; buts de l'équipe {goals:.2f}")
+    return "\n".join(out)
+
+
 def _run(work: list[tuple], workers: int, path: str, minutes: float) -> None:
     workers = max(1, min(workers, len(work)))
     print(f"{len(work)} matchs, {workers} processus : environ "
@@ -519,14 +565,16 @@ def _load(path: str | None) -> list[dict]:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="action", required=True)
-    _, replay, sizing, control, reading = (sub.add_parser(n) for n in ("loi", "rejeu", "plan", "controle", "lire"))
+    _, replay, sizing, control, reading, throwing, throw_reading = (
+        sub.add_parser(n) for n in ("loi", "rejeu", "plan", "controle", "lire", "lancer", "lire-lancer"))
+    throw_reading.add_argument("fichier")
     sizing.add_argument("fichier")
-    for p in (replay, control):
+    for p in (replay, control, throwing):
         p.add_argument("graines", type=int)
         p.add_argument("--debut", type=int, required=True)
         p.add_argument("--processus", type=int, default=1)
         p.add_argument("--minutes", type=float, default=90.0)
-    for p in (replay, sizing, control):
+    for p in (replay, sizing, control, throwing):
         p.add_argument("--json", required=True)
     for name in ("--plan", "--rejeu", "--controle"):
         reading.add_argument(name, required=True)
@@ -547,10 +595,12 @@ def main(argv: list[str] | None = None) -> None:
     elif args.action == "lire":
         with open(args.plan, encoding="utf-8") as f:
             print(report(_load(args.rejeu), _load(args.controle), json.load(f), _load(args.extension)))
+    elif args.action == "lire-lancer":
+        print(throw_report(_load(args.fichier)))
     else:
         check_series(args.debut, args.graines)
         seeds = range(args.debut, args.debut + args.graines)
-        _run([(i, "rejeu") for i in seeds] if args.action == "rejeu" else [(i, "controle", side) for i in seeds for side in ("home", "away")],
+        _run([(i, "rejeu") for i in seeds] if args.action == "rejeu" else [(i, args.action, side) for i in seeds for side in ("home", "away")],
              args.processus, args.json, args.minutes)
 
 
