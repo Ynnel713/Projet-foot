@@ -1,0 +1,6 @@
+Défauts plantés un par un dans une copie de scripts/sonde_profils.py (hors dépôt), tests de la sonde relancés (PC, 25/12/2026).
+Sans défaut : tests verts. Chaque défaut ci-dessous : au moins un test en échec.
+Passage 2 : fiche du club modifiée ; couloir tenu à 4 m ; passe vers l'avant non reçue comptée ; ligne cassée non reçue comptée ;
+  presseur compté dans la distance à la place ; remise coupée comptée ; remise comptée comme passe ; garde à 10 % ; axe libre inversé.
+Passage 3 (test_duels_plantes_un_par_un) : enveloppe des tacles non posée ; faute jamais comptée ; duel gagné malgré la faute ;
+  duel gagné inversé ; zone 40-70 m inversée ; zone 40-70 m absente ; geste inversé ; crochet non posé.
