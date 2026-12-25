@@ -1,6 +1,6 @@
 # ATT-02: Fidélité aux attributs, lecture unique entre 60 et 85
 
-**Status:** en cours (25/12/2026), quatre sous-lots (DEC-278) : `ATT-02a` défense (**livré** le 25/12/2026), `ATT-02b` gardien (**livré** le 25/12/2026, Throwing suspendu, D-94), `ATT-02c` attaque et physique (**déplacé au début de la phase 4**, DEC-280), `ATT-02d` D-85 (**livré** le 25/12/2026, aucune ligne ne tombe) ; section « Outillage et méthode ».
+**Status:** en cours (25/12/2026), cinq sous-lots (DEC-278, DEC-282) : `ATT-02a` défense (**livré** le 25/12/2026), `ATT-02b` gardien (**livré** le 25/12/2026, Throwing suspendu, D-94), `ATT-02e` Throwing seul (**livré** le 25/12/2026, suspension levée de justesse, D-97), `ATT-02c` attaque et physique (**déplacé au début de la phase 4**, DEC-280), `ATT-02d` D-85 (**livré** le 25/12/2026, aucune ligne ne tombe) ; section « Outillage et méthode ».
 
 **What to build :** un seul tableau pour les 35 attributs branchés (34 au 24/12/2026 ; Heading, branché au `L55a`, ajouté à la liste de la porte 4 par DEC-278) : attribut, effet visible à l'écran, mesure entre 60 et 85, cause, lot correcteur. Il réunit les dettes D-25 (18 attributs jamais mesurés), D-27 (8 attributs sans effet établi) et D-28 (4 attributs peu visibles entre 60 et 85). Aucun code moteur.
 
@@ -25,7 +25,7 @@
 
 **Sert à :** la porte 3 (`L106`, défense et gardien) et la porte 4 (`L144`, attaque), qui rejouent ce tableau comme critère bloquant.
 
-**Blocked by :** porte 2 verte (`L54a`). **Bloque :** la phase 3, pour `ATT-02a`, `ATT-02b`, `ATT-02d` et la réponse du propriétaire sur Throwing (D-94) ; la phase 4, pour `ATT-02c` (DEC-280).
+**Blocked by :** porte 2 verte (`L54a`). **Bloque :** la phase 3, pour `ATT-02a`, `ATT-02b`, `ATT-02d` et Throwing (D-94, tranché par l'`ATT-02e`) ; la phase 4, pour `ATT-02c` (DEC-280).
 
 ## Estimation
 
@@ -49,3 +49,4 @@
 - 25/12/2026, Claude : `ATT-02b` lue : quatre attributs visibles, Reflexes établi juste sous le seuil (D-95), Kicking non tranché en match (D-96), Throwing suspendu (D-94), décision reportée par le propriétaire : « Gardons cela pour plus tard » (25/12/2026, à la question : « Veux-tu que je rejoue 216 matchs où seul Throwing change ? ») ; à lui reposer avant l'ouverture de la phase 3.
 - 25/12/2026, Claude : `ATT-02c` déplacé au début de la phase 4, décision du propriétaire : « Oui, déplace-le » (25/12/2026, à la question : « Veux-tu que je déplace `ATT-02c` au début de la phase 4 et que la phase 3 puisse s'ouvrir sans lui ? ») (DEC-280) ; la phase 3 peut s'ouvrir sans lui.
 - 25/12/2026, Claude : `ATT-02d` lue : 16 cas sans conclusion sur 2 792, 0 ligne sur 15 tenue seulement par eux ; sonde corrigée, D-85 soldée (DEC-281). Avant la phase 3, il ne reste que la réponse du propriétaire sur Throwing (D-94).
+- 25/12/2026, Claude : `ATT-02e`, lancé par le propriétaire (« Oui, rejoue ») : Throwing seul, 216 matchs, relances gardées − 1,6 % [− 4,3 ; + 1,1] ; suspension levée par la règle de DEC-279, D-94 soldée, D-97 ouverte (DEC-282). `ATT-02a`, `ATT-02b`, `ATT-02d` et Throwing réglés : rien de ce chantier ne bloque plus la phase 3.

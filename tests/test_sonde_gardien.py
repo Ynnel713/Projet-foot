@@ -32,7 +32,7 @@ def half(mode="rejeu", high=None, probe=True):
 
 # --- notes et neutralité ----------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("mode, high", [("rejeu", None), ("controle", "away")])
+@pytest.mark.parametrize("mode, high", [("rejeu", None), ("controle", "away"), ("lancer", "away"), ("lancer", "home")])
 def test_seul_le_gardien_est_regle(monkeypatch, mode, high):
     seen, real = {}, match._build_players
 
@@ -58,7 +58,8 @@ def test_seul_le_gardien_est_regle(monkeypatch, mode, high):
             if after.poste != "GK":
                 assert after == before
                 continue
-            notes = {sg.RUSH: 60} if mode == "rejeu" else dict.fromkeys(sg.MEASURES, 85 if team == high else 60)
+            names = {"rejeu": (), "controle": sg.MEASURES, "lancer": (sg.THROWING,)}[mode]
+            notes = {sg.RUSH: 60} if mode == "rejeu" else dict.fromkeys(names, 85 if team == high else 60)
             assert after.attributes == {**before.attributes, **notes}
 
 
@@ -377,6 +378,58 @@ def test_rejeu_infidele_ou_graines_communes_arretent_la_lecture():
         sg.replay_table(control, sg.REFLEXES)
 
 
+# --- Throwing seul (ATT-02e, DEC-279) -----------------------------------------------------------------------------------
+
+def test_regle_de_throwing_seul():
+    assert sg.throw_verdict(-0.08, -0.001) == sg.THROW_INVERSE == sg.throw_verdict(-0.03, -0.001)  # sous 0 d'abord
+    assert sg.throw_verdict(-0.043, 0.0) == sg.THROW_LIFTED == sg.throw_verdict(0.01, 0.05)
+    assert sg.throw_verdict(-0.044, 0.01) == sg.THROW_OPEN == sg.throw_verdict(-0.09, 0.02) == sg.throw_verdict(math.nan, math.nan)
+
+
+def _throws(lost_high, lost_low, seeds=108, start=3220, **checks):
+    """Deux relances par gardien et par match ; `lost_*` : numéros des matchs où l'une des deux est perdue."""
+    rows = []
+    for i in range(start, start + seeds):
+        for high in ("home", "away"):
+            throws, played = [], {}
+            for t in ("home", "away"):
+                lost = i - start in (lost_high if t == high else lost_low)
+                played[t] = {sg.THROWING: {"oui": 2 - lost, "gestes": 2}}
+                throws += [{"équipe": t, "à": 1.0, "distance": 20.0 if t == high else 10.0, "main": True, "adversaire": 5.0, "gardé": k or not lost}
+                           for k in (False, True)]
+                throws.append({**throws[-1], "main": t == high, "gardé": None})  # fin du match avant 5 s : ni gardée, ni perdue
+            rows.append({"graine": i, "mode": "lancer", "haute": high, "joué": played, "score": [2, 1] if high == "home" else [1, 2],
+                         "lancers": throws, "contrôles": {"relances du match": 5, "relances du match, même ballon": 5, **checks}})
+    return rows
+
+
+def test_lecture_de_throwing_seul():
+    worse, same, better = (sg.throw_report(_throws(*k)) for k in ((range(30), ()), (range(5), range(5, 10)), ((), range(30))))
+    assert sg.THROW_INVERSE in worse and sg.THROW_LIFTED in same and sg.THROW_LIFTED in better
+    assert "à 85 : 648 relances, 432 jugées, 60 perdues, 0 jouées au pied ; partenaire à 20.0 m" in worse and "(3220 à 3327)" in worse
+    assert "à 60 : 648 relances, 432 jugées, 0 perdues, 216 jouées au pied ; partenaire à 10.0 m" in worse
+    first, second = worse.splitlines()[-2:]
+    assert first.startswith("  à 85") and first.endswith("buts de l'équipe 2.00")
+    assert second.startswith("  à 60") and second.endswith("buts de l'équipe 1.00")
+    with pytest.raises(AssertionError, match="incomplète"):
+        sg.throw_report(_throws((), (), seeds=107))
+    with pytest.raises(AssertionError, match="deux sens"):
+        sg.throw_report(_throws((), ())[:-1])
+    with pytest.raises(AssertionError, match="ne redonne pas"):
+        sg.throw_report(_throws((), (), **{"relances du match, même ballon": 4}))
+    with pytest.raises(AssertionError, match="pas un contrôle"):
+        sg.throw_report([{**r, "mode": "controle"} for r in _throws((), ())])
+
+
+def test_throwing_seul_ne_change_pas_le_match_et_compte_chaque_lancer():
+    row, bare = (sg.play(7, "lancer", "home", duration_minutes=30.0, probe=probe) for probe in (True, False))
+    assert row["empreinte"] == bare["empreinte"] and row["lancers"]
+    for team in ("home", "away"):
+        judged = [f["gardé"] for f in row["lancers"] if f["équipe"] == team and f["gardé"] is not None]
+        cell = row["joué"][team][sg.THROWING]
+        assert (sum(judged), len(judged)) == (cell.get("oui", 0), cell.get("gestes", 0))
+
+
 def test_ecart_et_intervalle():
     table = np.array([[6.0, 10.0, 4.0, 10.0]] * 20)
     got = sg.gap(table)
@@ -429,3 +482,7 @@ def test_commandes(tmp_path, capsys, monkeypatch):
     capsys.readouterr()
     sg.main(["lire", "--plan", paths["plan"], "--rejeu", paths["r"], "--controle", paths["c"]])
     assert "même issue que le match partout" in capsys.readouterr().out
+    monkeypatch.setattr(sg, "THROW_SEEDS", 1)
+    sg.main(["lancer", "1", "--debut", "3400", "--processus", "2", "--minutes", "30", "--json", paths["c"]])
+    sg.main(["lire-lancer", paths["c"]])
+    assert "seul Throwing change" in capsys.readouterr().out
