@@ -21,6 +21,16 @@
 
 **Critère de refus :** distribution {80 % arrêt, 20 % but} ou {100 % but} : le lot mesuré est refusé.
 
+## À écrire au contrat de la porte 3 avant sa série (reports d'`ATT-02a`, 25/12/2026)
+
+Fidélité aux attributs de défense, sonde `scripts/sonde_fidelite.py` rejouée sur le candidat (`docs/agents/portes.md`, règle commune, DEC-257). À régler avant la série :
+
+- **Marking au ras du seuil** : - 15,4 % [- 17,7 ; - 13,2] pour 15 % exigés. « Déjà visible, ne l'est plus » peut devenir rouge par simple bruit : écrire la règle qui l'évite. Même règle pour **One on Ones** (+ 22,0 % [+ 13,0 ; + 32,2], borne basse sous 15 %).
+- **Sens inverse avec une formule saturée** : la table des causes répond « saturation », le critère d'arrêt demande de revenir au propriétaire ; le second doit l'emporter.
+- **Mesure sans aucun geste** : la sonde affiche « extension à jouer » alors qu'aucune n'est demandée ; corriger le libellé.
+- **Gardien (`ATT-02b`, DEC-279)**, sonde `scripts/sonde_gardien.py` : contrôle en match **attribut par attribut**, et non les sept notes ensemble ; relever aussi les tirs cadrés subis, en témoin et jamais en cible (Reflexes non retrouvé en match, D-95).
+- **Question au propriétaire, Kicking (D-96)** : le long ballon du bon gardien oblige l'attaquant à se détourner d'un tiers de moins, mais on ne voit pas son équipe garder plus de ballons ; cela suffit-il ?
+
 **Blocked by :** `L100a1`, `L100a2`, `L100b`, `L100c`, `L101`, `L33` (livré), `L37b`, `L65` ; `L155` fusionné dans `L100a1` le 17/12/2026 (DEC-085). Pas le `L68` ni le `L100d` (après la calibration, remesure à part). Audit du 18/12/2026 (DEC-134) : `L56` (tête au but et tête du gardien, phase 3) ajouté ; le `L100a2` ne bloque plus depuis la décision du propriétaire du 09/12/2026 (après la calibration ; le `L106` mesure sans faute du gardien jusqu'à lui) et le `L37b` est livré : prérequis ouverts selon le tableau, `L56`, `L65`, `L100a1`, `L100b`, `L100c`, `L101`.
 
 **Status:** à faire ; **porte 3** de l'ordre unique (`L136`, 13/12/2026) : contrat écrit dans `docs/agents/portes.md` et validé par le propriétaire avant sa série.

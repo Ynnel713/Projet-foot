@@ -1,0 +1,44 @@
+{
+ "Reflexes": {
+  "absence": true,
+  "détectable": 0.03600728538370048,
+  "gestes": 13.222222222222221,
+  "détectable au contrôle": 0.12908510006094331
+ },
+ "One on Ones": {
+  "absence": false,
+  "détectable": 0.15886904863145607,
+  "gestes": 1.6111111111111112,
+  "détectable au contrôle": 0.6216521641402997
+ },
+ "Handling": {
+  "absence": true,
+  "détectable": 0.0014526955476027999,
+  "gestes": 7.361111111111111,
+  "détectable au contrôle": 0.17006075498124307
+ },
+ "Kicking": {
+  "absence": true,
+  "détectable": 0.02333517997763694,
+  "gestes": 14.13888888888889,
+  "détectable au contrôle": 0.15392019305214355
+ },
+ "Throwing": {
+  "absence": true,
+  "détectable": 0.02361211860234349,
+  "gestes": 3.8055555555555554,
+  "détectable au contrôle": 0.06178433158960456
+ },
+ "Rushing Out (Tendency)": {
+  "absence": true,
+  "détectable": 0.05856490753830408,
+  "gestes": 64.75,
+  "détectable au contrôle": 0.21389921717303573
+ },
+ "Eccentricity": {
+  "absence": true,
+  "détectable": 0.09541446126613862,
+  "gestes": 29.02777777777778,
+  "détectable au contrôle": 0.41963562391700654
+ }
+}
