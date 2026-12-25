@@ -1,0 +1,82 @@
+Cas relevés, graine 3, 15 min, bras stoppeur à domicile (instant s, issue, défenseur, porteur ou passeur)
+(10.6, 'coupée', 'Enzo Koffi', "Ngal'ayel Mukau")
+(39.1, 'coupée', 'Vincent Sasso', 'Ayase Ueda')
+(304.1, 'tacle raté', 'Vincent Sasso', 'Ayase Ueda')
+(344.8, 'coupée', 'Ayumu Seko', 'Ayase Ueda')
+(357.9, 'coupée', 'Vincent Sasso', "Ngal'ayel Mukau")
+(461.1, 'coupée', 'Fodé Doucouré', 'Osame Sahraoui')
+(498.2, 'geste arrêté', 'Fodé Doucouré', 'Osame Sahraoui')
+(858.2, 'coupée', 'Enzo Koffi', 'Hákon Arnar Haraldsson')
+
+graine 5, vraies, Olympique Lyon - Olympique Marseille, score [6, 6]
+issues : {'coupée': 32, 'tacle gagné': 5, 'couloir': 14, 'tacle raté': 2, 'faute': 5, 'éliminé': 2, 'geste arrêté': 1, 'pressé gardé': 289, 'pressé perdu': 67, 'ligne': 66, 'avant': 25}
+empreinte égale à diagnostic_entonnoir : True ; lignes cassées et reçues, base 66 sonde 66
+(645.0, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 18.1) | trace : 18.1 m, receveur en (25, 10), LB
+(684.5, 'couloir', 'Emerson', 'Ernest Nuamah', 2.8) | trace : 4.0 m, receveur en (100, 54), LB
+(2229.7, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 12.9) | trace : 10.8 m, receveur en (30, 13), LB
+(2749.8, 'couloir', 'Zachary Athekame', 'Emerson', 24.1) | trace : 23.7 m, receveur en (32, 57), RB
+(10.3, 'pressé gardé', 'Clinton Mata', 'Dominik Greif', -17.4) | trace : adversaire à 0.9 m, ballon adverse dans les 5 s : False
+(26.5, 'pressé gardé', 'Zachary Athekame', 'Mads Bidstrup', 4.7) | trace : adversaire à 2.6 m, ballon adverse dans les 5 s : False
+(37.6, 'pressé gardé', 'Clinton Mata', 'Pavel Sulc', 9.1) | trace : adversaire à 1.8 m, ballon adverse dans les 5 s : False
+(43.5, 'pressé gardé', 'Clinton Mata', 'Moussa Niakhaté', -9.7) | trace : adversaire à 5.4 m, ballon adverse dans les 5 s : False
+(60.6, 'pressé perdu', 'Moussa Niakhaté', 'Mads Bidstrup', -3.1) | trace : adversaire à 1.1 m, ballon adverse dans les 5 s : True
+(153.6, 'pressé perdu', 'Nicolás Tagliafico', 'Moussa Niakhaté', -3.8) | trace : adversaire à 1.2 m, ballon adverse dans les 5 s : True
+(156.0, 'pressé perdu', 'Moussa Niakhaté', None, 0.0) | trace : adversaire à 1.7 m, ballon adverse dans les 5 s : True
+(380.3, 'pressé perdu', 'Zachary Athekame', 'Ernest Nuamah', 6.2) | trace : adversaire à 1.3 m, ballon adverse dans les 5 s : True
+(18.4, 'ligne', 'Clinton Mata', 'Keito Nakamura', 41.7) | trace : receveur 42.2 m devant, 8 adversaires entre les deux
+(48.1, 'avant', 'Clinton Mata', 'Mads Bidstrup', 13.4) | trace : receveur 13.5 m devant, 2 adversaires entre les deux
+(164.2, 'ligne', 'Nayef Aguerd', 'Pierre-Emile Højbjerg', 13.1) | trace : receveur 13.4 m devant, 4 adversaires entre les deux
+(174.1, 'ligne', 'Moussa Niakhaté', 'Pavel Sulc', 14.8) | trace : receveur 14.6 m devant, 4 adversaires entre les deux
+(184.2, 'ligne', 'Clinton Mata', 'Mads Bidstrup', 11.1) | trace : receveur 12.8 m devant, 6 adversaires entre les deux
+(650.5, 'avant', 'Clinton Mata', 'Keito Nakamura', 14.8) | trace : receveur 17.1 m devant, 2 adversaires entre les deux
+(923.2, 'avant', 'Clinton Mata', 'Mads Bidstrup', 13.8) | trace : receveur 14.0 m devant, 2 adversaires entre les deux
+(1206.6, 'avant', 'CJ Egan-Riley', 'Emerson', 11.7) | trace : receveur 9.4 m devant, 0 adversaires entre les deux
+accords : {'couloir, écart à 1,5 m près': 9, 'couloir': 14, 'pertes, même issue': 356, 'pertes': 356}
+
+graine 5, stoppeur, Olympique Lyon - Olympique Marseille, score [2, 6]
+issues : {'couloir': 18, 'coupée': 33, 'tacle gagné': 10, 'éliminé': 3, 'faute': 5, 'geste arrêté': 3, 'tacle raté': 2, 'pressé gardé': 285, 'pressé perdu': 57, 'ligne': 63, 'avant': 23}
+(19.8, 'couloir', 'Emerson', 'Ernest Nuamah', 5.2) | trace : 4.4 m, receveur en (79, 56), LB
+(375.0, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 12.5) | trace : 12.5 m, receveur en (20, 9), LB
+(567.5, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 0.9) | trace : 0.6 m, receveur en (27, 6), LB
+(717.0, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 6.7) | trace : 6.7 m, receveur en (21, 10), LB
+(13.4, 'pressé gardé', 'Moussa Niakhaté', 'Ernest Nuamah', 34.4) | trace : adversaire à 2.3 m, ballon adverse dans les 5 s : False
+(33.2, 'pressé gardé', 'CJ Egan-Riley', 'Nayef Aguerd', -4.4) | trace : adversaire à 1.3 m, ballon adverse dans les 5 s : False
+(37.4, 'pressé gardé', 'Nayef Aguerd', 'CJ Egan-Riley', -6.9) | trace : adversaire à 1.1 m, ballon adverse dans les 5 s : False
+(40.7, 'pressé gardé', 'CJ Egan-Riley', None, 0.0) | trace : adversaire à 1.1 m, ballon adverse dans les 5 s : False
+(109.5, 'pressé perdu', 'Nicolás Tagliafico', 'Clinton Mata', -13.8) | trace : adversaire à 0.9 m, ballon adverse dans les 5 s : True
+(355.1, 'pressé perdu', 'Nicolás Tagliafico', 'Keito Nakamura', 16.2) | trace : adversaire à 3.3 m, ballon adverse dans les 5 s : True
+(501.0, 'pressé perdu', 'CJ Egan-Riley', 'Geoffrey Kondogbia', -10.4) | trace : adversaire à 0.7 m, ballon adverse dans les 5 s : True
+(516.4, 'pressé perdu', 'Emerson', 'Pierre-Emile Højbjerg', -8.2) | trace : adversaire à 0.9 m, ballon adverse dans les 5 s : True
+(99.5, 'ligne', 'Nicolás Tagliafico', 'Pavel Sulc', 23.5) | trace : receveur 24.4 m devant, 3 adversaires entre les deux
+(234.1, 'ligne', 'Moussa Niakhaté', 'Keito Nakamura', 29.3) | trace : receveur 15.9 m devant, 4 adversaires entre les deux
+(289.3, 'ligne', 'Emerson', 'Timothy Weah', 20.0) | trace : receveur 19.4 m devant, 4 adversaires entre les deux
+(355.1, 'ligne', 'Nicolás Tagliafico', 'Keito Nakamura', 16.2) | trace : receveur 16.3 m devant, 3 adversaires entre les deux
+(453.3, 'avant', 'Derek Cornelius', 'Pierre-Emile Højbjerg', 10.8) | trace : receveur 10.8 m devant, 1 adversaires entre les deux
+(571.3, 'avant', 'Moussa Niakhaté', 'Pavel Sulc', 11.5) | trace : receveur 12.8 m devant, 1 adversaires entre les deux
+(616.5, 'avant', 'Moussa Niakhaté', 'Keito Nakamura', 16.5) | trace : receveur 20.3 m devant, 2 adversaires entre les deux
+(875.8, 'avant', 'Clinton Mata', 'Mads Bidstrup', 15.8) | trace : receveur 15.8 m devant, 2 adversaires entre les deux
+accords : {'couloir, écart à 1,5 m près': 13, 'couloir': 18, 'pertes, même issue': 341, 'pertes': 342}
+
+graine 5, latéral défensif, Olympique Lyon - Olympique Marseille, score [1, 0]
+issues : {'éliminé': 3, 'coupée': 39, 'faute': 7, 'couloir': 13, 'geste arrêté': 4, 'tacle gagné': 4, 'tacle raté': 2, 'pressé gardé': 277, 'pressé perdu': 69, 'ligne': 69, 'avant': 25}
+(1776.6, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 18.6) | trace : 18.0 m, receveur en (21, 11), LB
+(1788.2, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 10.6) | trace : 11.0 m, receveur en (30, 13), LB
+(2692.1, 'couloir', 'Nicolás Tagliafico', 'Timothy Weah', 2.2) | trace : 2.7 m, receveur en (14, 13), LB
+(2806.2, 'couloir', 'Zachary Athekame', 'Igor Paixão', 9.6) | trace : 9.8 m, receveur en (6, 62), RB
+(47.3, 'pressé gardé', 'Moussa Niakhaté', 'Clinton Mata', 1.3) | trace : adversaire à 1.1 m, ballon adverse dans les 5 s : False
+(50.0, 'pressé gardé', 'Clinton Mata', 'Dominik Greif', -14.8) | trace : adversaire à 1.0 m, ballon adverse dans les 5 s : False
+(90.3, 'pressé gardé', 'Nicolás Tagliafico', 'Moussa Niakhaté', -10.4) | trace : adversaire à 1.1 m, ballon adverse dans les 5 s : False
+(91.9, 'pressé gardé', 'Nicolás Tagliafico', None, 0.0) | trace : adversaire à 0.6 m, ballon adverse dans les 5 s : False
+(164.0, 'pressé perdu', 'Emerson', 'Geoffrey Kondogbia', -5.7) | trace : adversaire à 1.7 m, ballon adverse dans les 5 s : True
+(172.8, 'pressé perdu', 'Derek Cornelius', 'Timothy Weah', 3.2) | trace : adversaire à 2.6 m, ballon adverse dans les 5 s : True
+(249.2, 'pressé perdu', 'Zachary Athekame', 'Corentin Tolisso', -7.9) | trace : adversaire à 1.7 m, ballon adverse dans les 5 s : True
+(319.8, 'pressé perdu', 'CJ Egan-Riley', 'Pierre-Emile Højbjerg', 11.8) | trace : adversaire à 1.6 m, ballon adverse dans les 5 s : True
+(92.4, 'ligne', 'Nicolás Tagliafico', 'Pavel Sulc', 12.7) | trace : receveur 13.0 m devant, 5 adversaires entre les deux
+(220.6, 'ligne', 'Clinton Mata', 'Pavel Sulc', 18.5) | trace : receveur 18.4 m devant, 4 adversaires entre les deux
+(238.6, 'ligne', 'Clinton Mata', 'Mads Bidstrup', 11.5) | trace : receveur 10.6 m devant, 4 adversaires entre les deux
+(341.4, 'avant', 'Clinton Mata', 'Pavel Sulc', 11.7) | trace : receveur 12.4 m devant, 2 adversaires entre les deux
+(406.5, 'ligne', 'Derek Cornelius', 'Himad Abdelli', 12.2) | trace : receveur 15.0 m devant, 6 adversaires entre les deux
+(490.2, 'avant', 'Nayef Aguerd', 'Himad Abdelli', 13.3) | trace : receveur 14.2 m devant, 3 adversaires entre les deux
+(837.6, 'avant', 'Derek Cornelius', 'Timothy Weah', 14.1) | trace : receveur 13.6 m devant, 3 adversaires entre les deux
+(878.7, 'avant', 'Zachary Athekame', 'Mads Bidstrup', 10.3) | trace : receveur 9.1 m devant, 2 adversaires entre les deux
+accords : {'couloir, écart à 1,5 m près': 11, 'couloir': 13, 'pertes, même issue': 346, 'pertes': 346}

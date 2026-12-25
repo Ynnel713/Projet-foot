@@ -21,6 +21,8 @@
 - **À nommer, sinon `ATT-02` est refusé** : Passing (aucun porteur avant la calibration, `L77` étant reporté) ; Marking et Positioning des défenseurs. Un sous-lot de porte ne porte pas de dette (DEC-140) ; chaque porteur écrit l'attribut et l'effet visible qu'il change.
 - **Hypothèse actionnable (DEC-108)** : cause « branchement » ou « saturation » : correction inscrite au lot correcteur ; « trop peu de matchs » : série dimensionnée ou scène fixe ; « mesure absente » : métrique écrite ici ; cause commune à plusieurs attributs : un seul lot correcteur proposé au propriétaire.
 
+- **Dettes à lire du `L54c`** (25/12/2026, DEC-277) : **D-90**, lecture du jeu : Anticipation et Positioning chacun seul ; coupes des joueurs présents dans `ball.readers` séparées des autres, ce partage chiffré au lancement ; D-86 non exclue. **D-91**, latéral défensif : Marking et Passing des latéraux. À surveiller : Positioning rapproche le défenseur de sa place demandée, pas de l'adversaire dans l'axe ; tant que D-86 à D-88 sont ouvertes, mieux tenir une place mal choisie peut ne rien apporter à l'écran.
+
 **Sert à :** la porte 3 (`L106`, défense et gardien) et la porte 4 (`L144`, attaque), qui rejouent ce tableau comme critère bloquant.
 
 **Blocked by :** porte 2 verte (`L54a`). **Bloque :** toute la phase 3.
@@ -35,6 +37,7 @@
 - [ ] Un lot correcteur et un effet visible écrits pour chacun ; Passing, Marking et Positioning compris
 - [ ] Sondes validées (DEC-185) et relues par le contrôleur de sonde (DEC-260) avant chaque série
 - [ ] D-25, D-27 et D-28 mises à jour dans `docs/DETTES.md`
+- [ ] D-90 et D-91 : cause et lot correcteur nommés, partage des coupes lues et non lues chiffré
 - [ ] D-85 : lignes de la table « Paires déclarées » employées seulement par des sondes sans conclusion comptées ; sonde corrigée (test seul), cas négatifs conservés
 
 ## Comments

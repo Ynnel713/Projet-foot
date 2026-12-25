@@ -2535,3 +2535,23 @@ Sondes `scripts/sonde_coulissement.py` et `scripts/suivi_lateral.py` ; relevé `
 - **Côté faible** : le joueur part du côté opposé à celui où le ballon finit ; fenêtres hors arrêts, ballon déplacé de 8 m ou plus, poids du réel. Ce n'est pas la ligne 6 de la porte 2 (côté d'arrivée, arrêts compris : 0,2539 et 0,2252), relevée à part pour le contrôle.
 - **Demi-tour** : 1 m ou plus en ligne droite dans la seconde avant et dans la seconde après, plus de 90°, positions lissées sur 0,5 s ; un seul cas par seconde. Le lissage des fournisseurs avant publication, inconnu, peut effacer de vrais demi-tours.
 - **Déplacement du bloc de l'axe au couloir** : la vraie équipe s'étire (+ 5,4 m), la nôtre se tasse (- 2,9 m).
+
+## Niveaux et profils de défenseurs (`L54c`, 25/12/2026)
+
+Sonde `scripts/sonde_profils.py` (contrat : DEC-277). Tous les centraux, ou tous les latéraux, d'une équipe reçoivent les notes d'un niveau ou d'un profil après la composition ; les autres défenseurs des deux équipes sont à la médiane de leur poste. Notes : dixième centile, médiane et neuvième décile des titulaires de Ligue 1. Seuils d'instrument, jamais des cibles.
+
+| Indicateur | Définition | Bras neutre (PC, 36 matchs) |
+|---|---|---|
+| Tacles tentés | debout ou glissés, par 30 min de ballon tenu par un joueur de champ adverse | 5,2 |
+| Duels gagnés | tacle gagné (ballon contré compris), contournement ou crochet arrêté, même unité | 3,1 |
+| Fautes par tacle | tacles sifflés / tacles tentés | 0,55 |
+| Part des duels gagnés | duels gagnés / duels disputés (tacle tenté, contournement ou crochet subi) | 0,43 |
+| Passes coupées | premier toucher d'un défenseur sur une passe adverse, remises exclues, pour 100 passes adverses | 1,9 |
+| Passes qui cassent une ligne | 10 m gagnés, 3 adversaires dépassés, reçues, pour 100 passes du groupe | 13,9 |
+| Passes vers l'avant | 10 m gagnés ou plus, reçues, pour 100 passes du groupe | 18,4 |
+| Pertes sous pression | conduites avec un adversaire à 3 m ou moins, ballon perdu par l'équipe en 5 s | 0,17 |
+| Distance à la place | à `Bloc.reference`, défense placée, joueurs qui tiennent ou rejoignent leur place (proxy) | 3,7 m |
+| Couloir tenu | réceptions adverses dans le couloir du latéral, à 35 m ou moins du but, lui à 3 m ou moins | 0,15 |
+| Axe libre (sans vote) | réceptions adverses à 20,16 m ou moins de l'axe, à 35 m ou moins du but, sans central ni latéral à 3 m ou moins ; un milieu proche n'est pas vu | 0,71 |
+
+Comparaison : écart / moyenne des deux bras, graines rééchantillonnées ensemble, intervalle par affiche à côté. `scripts/mesure_duels.py` ne se lit plus depuis le tacle glissé (`L19`, 07/12/2026) : il ferme toutes les confrontations à chaque pas.

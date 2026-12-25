@@ -1,5 +1,8 @@
 r"""Duel du porteur face au défenseur (V2, ticket v2-realisme/57d), moteur inchangé.
 
+NE PLUS LIRE ses relevés postérieurs au 07/12/2026 : depuis le tacle glissé (`v2-realisme/L19`), le second appel de
+`best_placed_tackler` par pas ferme toutes les confrontations ouvertes. Duels : `scripts/sonde_profils.py` (`L54c`).
+
 Confrontation : une paire (porteur, défenseur de champ) à moins de `match.TACKLE_RADIUS_M` sur des pas consécutifs du
 même porteur, lue dans `match.best_placed_tackler` (défenseurs que le moteur considère pour le tacle). Issue, au premier
 événement décisif : dépossédé par tacle, faute, tacle raté (le porteur passe), dépossédé en conduite (le défenseur
