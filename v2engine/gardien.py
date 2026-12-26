@@ -15,15 +15,13 @@ from dataclasses import dataclass, replace
 
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 
-from v2engine import freinage
-from v2engine.anticipation import loose_ball_target, receiving_point
+from v2engine.anticipation import ball_track, first_touch, reaction_delay_s, receiving_point
 from v2engine.ball_state import BallState
 from v2engine.condition import effective_rating
-from v2engine.defense import arrival_time_s
 from v2engine.flux import CAPRICE
 from v2engine.flux import PLACEMENT as FLUX_PLACEMENT
 from v2engine.geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2
-from v2engine.movement import PlayerState
+from v2engine.movement import PlayerState, decel_max_mps2, reachable_speed_mps, time_to_reach_s
 from v2engine.shooting import ONE_ON_ONE_RANGE_M, one_on_one
 
 # Placement sur la bissectrice (ticket v2-realisme/03b ; chiffres réels non trouvés, ordres de grandeur, constantes
@@ -45,10 +43,10 @@ LINE_RATIO = 0.4
 DEPTH_LINE_MAX_M = 16.0
 
 # Sortie sur un ballon libre (ticket v2-realisme/03d ; chiffres réels non trouvés, ordres de grandeur, constantes
-# proposées par Claude et validées par délégation du propriétaire le 07/11/2026) : sur un ballon libre à sa portée, le
-# gardien compare son temps d'arrivée au point où il va (`loose_ball_target`) à celui de l'adversaire de champ le plus
-# rapide (`defense.arrival_time_s`) ; il sort s'il arrive au moins `RUSH_MARGIN_S` avant, et si ce point est à
-# `RUSH_MAX_FROM_GOAL_M` ou moins de son but ; sinon il reste en placement.
+# proposées par Claude et validées par délégation du propriétaire le 07/11/2026) : le gardien sort s'il touche le ballon
+# libre, sur son vrai vol, au moins `RUSH_MARGIN_S` avant tout adversaire de champ, et avant tout partenaire, à
+# `RUSH_MAX_FROM_GOAL_M` ou moins de son but ; sinon il reste en placement (`race`). Jugé au premier contact de chacun
+# depuis le ticket v2-realisme/L101 (règle validée par le propriétaire le 26/12/2026) ; avant, au point visé.
 RUSH_MARGIN_S = 0.5
 RUSH_MAX_FROM_GOAL_M = 35.0
 
@@ -221,11 +219,11 @@ def whim_probability(note: float = ECCENTRICITY_REFERENCE_NOTE) -> float:
 def whim_window(player: PlayerState, course: "Race") -> bool:
     """Vrai si le ballon libre que la course `course` refuse au gardien `player` reste jouable pour un coup de tête : il
     n'arrive pas plus de `WHIM_LATE_S` après l'adversaire, à moins de `WHIM_EXTRA_M` au-delà de sa distance maximale.
-    Ticket 03m (lot L35) : jugé aussi au point de contact de chacun (`Race.contact_lead_s`), un 50/50 sur la trajectoire."""
-    if course.rush:
+    Jugé au premier contact de chacun (ticket L101) ; un ballon qu'un partenaire touche avant lui n'est pas disputé."""
+    if course.rush or course.mate_first or math.isinf(course.keeper_s):
         return False
     reach_m = rush_max_from_goal_m(rushing_out(player)) + WHIM_EXTRA_M
-    return (course.keeper_s <= course.rival_s + WHIM_LATE_S and course.contact_lead_s >= -WHIM_LATE_S
+    return (course.keeper_s <= course.rival_s + WHIM_LATE_S
             and course.point.distance_to(own_goal(player.team)) <= reach_m)
 
 
@@ -267,8 +265,8 @@ def face_intensity(holder_gap_m: float) -> float:
 
 def state(player: PlayerState, ball: BallState, is_receiver: bool, has_read: bool, loose_in_reach: bool,
           one_on_one: bool = False) -> str:
-    """État du gardien : `loose_in_reach` vaut vrai si le ballon est libre et à sa portée (à moins de CHASE_RADIUS_M, ou
-    s'il est le plus proche de son équipe, règle du cerveau pour tout joueur) ; `one_on_one` : un adversaire est seul face
+    """État du gardien : `loose_in_reach` vaut vrai si le ballon est libre et qu'il sort le prendre (`race`, ou une
+    sortie inattendue, `whim`) ; `one_on_one` : un adversaire est seul face
     à lui avec le ballon (`face_to_face`)."""
     if player.name == ball.holder:
         return RELANCE
@@ -281,77 +279,67 @@ def state(player: PlayerState, ball: BallState, is_receiver: bool, has_read: boo
 
 @dataclass(frozen=True)
 class Race:
-    """Course au ballon libre : `rush` vaut vrai si le gardien sort ; temps d'arrivée du gardien et de l'adversaire de champ
-    le plus rapide (`inf` s'il n'y en a pas) au point visé `point` (lecture du ticket 03d, gardée pour la trace et le banc).
-    `cut` (ticket v2-realisme/03m, lot L35) : l'adversaire qui toucherait le ballon avant le gardien (ou sans lui laisser
-    sa marge), chacun jugé à son propre point de contact (`contact`) ; `None` sinon. `contact_lead_s` : avance du gardien
-    au contact sur le premier adversaire de champ (s, négative s'il touche le ballon après lui ; `inf` si personne ou si
-    le ballon n'est ni gagnable ni dans la fenêtre d'une sortie inattendue), lue par `whim_window`."""
+    """Course au ballon libre, chacun jugé à son premier contact possible sur le vrai vol (ticket v2-realisme/L101) : `rush`
+    vaut vrai si le gardien sort ; `keeper_s` l'instant où il touche le ballon (`inf` : jamais dans sa zone) et `point` cet
+    endroit, où il court ; `rival_s` l'instant de l'adversaire de champ le plus rapide, `inf` si aucun n'y est avant lui ou
+    dans sa marge ; `mate_first` : un partenaire de champ le touche avant lui. `passing` : le ballon passe au point sans
+    lui laisser le temps de s'y arrêter, il y court sans freiner."""
     rush: bool
     keeper_s: float
     rival_s: float
     point: Vec2
-    cut: "Cut | None" = None
-    contact_lead_s: float = math.inf
+    mate_first: bool = False
+    passing: bool = False
 
 
-@dataclass(frozen=True)
-class Cut:
-    """Interception de l'adversaire sur la trajectoire (ticket 03m) : son point de contact `point`, l'instant où il y touche
-    le ballon `rival_s`, et l'instant où le gardien toucherait le ballon à son propre point de contact `keeper_s`."""
-    point: Vec2
-    rival_s: float
-    keeper_s: float
+def has_read_pass(player: PlayerState, ball: BallState, now_s: float) -> bool:
+    """Le gardien peut-il juger ce ballon libre (ticket v2-realisme/L101) ? Une passe adverse, une fois son temps de réaction
+    écoulé depuis qu'il l'a vue partir (`anticipation.reaction_delay_s`, Anticipation) ; un ballon sans passeur (rebond,
+    contrôle raté, déviation) : aussitôt. Anticipation ne règle ici que ce moment, jamais l'endroit où il court."""
+    if ball.holder is not None or ball.released_by is None or ball.last_pass_team == player.team:
+        ball.keeper_reads.pop(player.name, None)
+        return True
+    seen = ball.keeper_reads.get(player.name)
+    if seen is None or seen[0] != ball.released_by:
+        seen = ball.keeper_reads[player.name] = (ball.released_by, now_s)
+    return now_s - seen[1] >= reaction_delay_s(player) - 1e-9
 
 
-_CONTACT_STEP_S = 0.1  # pas d'échantillonnage de la trajectoire, celui de `anticipation.meeting_point` (pas une constante produit)
-
-
-def contact(player: PlayerState, ball: BallState) -> tuple[Vec2, float]:
-    """Point où `player` toucherait le premier le ballon libre `ball` (ticket 03m) : le premier point de sa trajectoire réelle
-    (freinée) qu'il atteint à temps (`defense.arrival_time_s`, montée en vitesse comprise), et l'instant où le ballon y
-    passe ; s'il n'en atteint aucun en route, le point d'arrêt et son temps d'arrivée."""
-    horizon = freinage.time_to_slow(ball.velocity.length(), 0.0)
-    t = 0.0
-    while t < horizon:
-        point = freinage.position_after(ball.position, ball.velocity, t)
-        if arrival_time_s(player, point) <= t:
-            return point, t
-        t += _CONTACT_STEP_S
-    stop = freinage.stop_position(ball.position, ball.velocity)
-    return stop, arrival_time_s(player, stop)
-
-
-def race(player: PlayerState, ball: BallState, players: list[PlayerState], engaged: bool = False) -> Race:
-    """Course du gardien `player` sur le ballon libre `ball` contre les adversaires de champ de `players` ; marge et
-    distance maximale selon son Rushing Out (ticket 03b3a). Ticket 03m : la course de 03d (temps au point visé par le
-    gardien) ne suffit plus ; chacun est aussi jugé là où il toucherait le ballon (`contact`) : un ballon en mouvement est
-    souvent pris plus tôt, sur sa trajectoire, par l'attaquant qui vient à sa rencontre. Le gardien ne sort que s'il le
-    touche avant tout adversaire de champ, avec sa marge. Cette règle retire des sorties, n'en ajoute aucune.
-    `engaged` (ticket L35b) : il est déjà sorti sur ce ballon ; il poursuit tant qu'aucun adversaire ne touche le ballon
-    plus de `ABANDON_LEAD_S` avant lui et que le point reste jouable, sans plus exiger sa marge."""
-    point = loose_ball_target(player, ball.position, ball.velocity)
-    keeper_s = arrival_time_s(player, point)
-    rivals = [p for p in players if p.team != player.team and p.poste != "GK"]
-    rival_s = min((arrival_time_s(p, point) for p in rivals), default=math.inf)
-    note = rushing_out(player)  # ticket 03b3a : le libéro sort avec moins d'avance, et plus loin
-    margin = rush_margin_s(note)
-    close_enough = point.distance_to(own_goal(player.team)) <= rush_max_from_goal_m(note)
-    rush = close_enough and keeper_s + margin <= rival_s
-    cut, lead = None, math.inf
-    playable = point.distance_to(own_goal(player.team)) <= rush_max_from_goal_m(note) + WHIM_EXTRA_M
-    if playable and (engaged or keeper_s <= rival_s + WHIM_LATE_S):  # course accordée, engagée, ou sortie inattendue possible
-        mine = contact(player, ball)[1]  # ticket 03m : un adversaire touche-t-il le ballon avant lui, sur la trajectoire ?
-        for rival in rivals:
-            where, when = contact(rival, ball)
-            lead = min(lead, when - mine)
-            beaten = when < mine - ABANDON_LEAD_S if engaged else rush and mine + margin > when  # L35b : hystérésis
-            if beaten and (cut is None or when < cut.rival_s):
-                cut = Cut(where, when, mine)
-        rush = (engaged or rush) and cut is None
-    elif engaged:  # le point est sorti de sa portée : il renonce
-        rush = False
-    return Race(rush, keeper_s, rival_s, point, cut, lead)
+def race(player: PlayerState, ball: BallState, players: list[PlayerState], engaged: bool = False,
+         rival_lead_s: float = 0.0, now_s: float = math.inf) -> Race:
+    """Course du gardien `player` sur le ballon libre `ball` (ticket v2-realisme/L101, une seule règle pour tous les ballons
+    libres) : il sort s'il touche le ballon avant tout adversaire de champ, avec sa marge (`rush_margin_s`), et avant tout
+    partenaire, à sa distance maximale de son but au plus (`rush_max_from_goal_m`, Rushing Out). Remplace la course au point
+    visé (03d) et la coupe au contact (03m), qui le faisaient reculer sur un ballon qu'il prenait le premier.
+    `engaged` (ticket L35b) : déjà sorti sur ce ballon, il poursuit tant qu'aucun adversaire ne le touche plus de
+    `ABANDON_LEAD_S` avant lui et que le point reste jouable, sans plus exiger sa marge. `rival_lead_s` (banc) : cherche
+    l'adversaire jusqu'à cette avance du gardien, sans effet sur la décision. `now_s` : instant du match ; un joueur à terre
+    ou qui vient de rater son contrôle ne touche pas encore le ballon (`anticipation.first_touch`)."""
+    note = rushing_out(player)
+    margin, cap, goal = rush_margin_s(note), rush_max_from_goal_m(note), own_goal(player.team)
+    track = ball_track(ball)
+    near = any(place.distance_to(goal) <= cap + WHIM_EXTRA_M for _, place, _ in track.points)  # sinon, rien à chercher
+    mine = first_touch(player, ball, track, now_s=now_s) if near else None
+    if mine is None or mine[1].distance_to(goal) > cap + WHIM_EXTRA_M:
+        return Race(False, math.inf, math.inf, track.points[-1][1] if mine is None else mine[1])
+    keeper_s, point = mine
+    rival_s = math.inf
+    for rival in players:
+        if rival.team != player.team and rival.poste != "GK":
+            hit = first_touch(rival, ball, track, min(rival_s, keeper_s + max(margin, rival_lead_s)), now_s)
+            rival_s = hit[0] if hit is not None else rival_s
+    mate_first = not engaged and any(
+        (hit := first_touch(mate, ball, track, keeper_s, now_s)) is not None and hit[0] < keeper_s
+        for mate in players if mate.team == player.team and mate.poste != "GK")
+    if engaged:
+        rush = rival_s >= keeper_s - ABANDON_LEAD_S
+    else:
+        rush = point.distance_to(goal) <= cap and keeper_s + margin <= rival_s and not mate_first
+    # il passe sans freiner si le ballon y est avant qu'il ait pu s'y arrêter ; ballon arrêté : il s'y arrête
+    stop_s = reachable_speed_mps(player) / (2.0 * decel_max_mps2(effective_rating(player, "Agility")))
+    waits = track.stops and keeper_s >= track.points[-1][0]
+    passing = not waits and keeper_s < time_to_reach_s(player, point) + stop_s
+    return Race(rush, keeper_s, rival_s, point, mate_first, passing)
 
 
 def own_goal(team: str) -> Vec2:

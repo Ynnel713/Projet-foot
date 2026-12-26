@@ -1,0 +1,5 @@
+graines 0 et 1, d'un bloc et réparties, identiques : True
+graines 32 ; paires confirmées 11 ; cas 2461
+PASSÉ test_integration_aucun_double_comptage_sur_32_graines
+PASSÉ test_integration_paires_et_acceptations_servent_encore
+durée 200 s

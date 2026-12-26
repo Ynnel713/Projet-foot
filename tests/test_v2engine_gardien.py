@@ -166,7 +166,7 @@ def test_the_rival_goalkeeper_does_not_count_as_a_rival_and_the_race_is_mirrored
     assert gardien.race(away, mirror_ball, [away, player("A", "home", PITCH_LENGTH_M - 35.0, 34.0, "BU")]).rush is False
 
 
-# --- Course jugée sur le point de contact de chacun (ticket v2-realisme/03m, lot L35) ---------------------------------
+# --- Course jugée au premier contact de chacun (tickets v2-realisme/03m et L101) ----------------------------------------
 def _rolling(rival_x: float):
     """Ballon qui roule à 6 m/s depuis (10, 34) vers un attaquant arrêté en (`rival_x`, 34) ; gardien en (4, 34)."""
     keeper = _keeper(x=4.0)
@@ -176,34 +176,25 @@ def _rolling(rival_x: float):
 def test_an_attacker_who_meets_the_rolling_ball_first_keeps_the_keeper_home_although_he_is_nearer_its_aimed_point() -> None:
     keeper, ball, players = _rolling(38.0)
     course = gardien.race(keeper, ball, players)
-    assert course.keeper_s + gardien.rush_margin_s() <= course.rival_s  # la course de 03d au point visé la lui donnait
-    assert not course.rush and course.cut is not None
-    assert course.cut.point.x < course.point.x + 10.0 and course.cut.rival_s < course.cut.keeper_s + gardien.rush_margin_s()
+    assert not course.rush and course.rival_s < course.keeper_s + gardien.rush_margin_s()
     stays = cerveau.think(keeper, ball, players, 1.0, {})
-    assert stays.reason.startswith("placement") and "coupe la trajectoire avant lui" in stays.reason
+    assert stays.reason.startswith("placement") and "l'adversaire arrive avant lui" in stays.reason
 
 
-def test_a_still_ball_gives_the_same_race_as_before_and_no_cut() -> None:
+def test_a_still_ball_is_reached_at_the_contact_distance() -> None:
     keeper, ball, players = _loose_ball(Vec2(25.0, 34.0), rival_x=55.0)
     course = gardien.race(keeper, ball, players)
-    assert course.rush and course.cut is None
-    assert gardien.contact(keeper, ball) == (ball.position, course.keeper_s)
+    assert course.rush and course.point == ball.position
+    from v2engine.movement import time_to_reach_s
+    from v2engine.portee import CONTROL_RADIUS_M
+    assert course.keeper_s == pytest.approx(time_to_reach_s(keeper, Vec2(25.0 - CONTROL_RADIUS_M, 34.0)), abs=1e-3)
 
 
 def test_a_ball_rolling_to_the_keeper_with_the_attacker_behind_it_is_still_his() -> None:
     keeper = _keeper(x=5.0)
     ball = BallState(position=Vec2(25.0, 34.0), velocity=Vec2(-5.0, 0.0))
     players = [keeper, player("A", "away", 45.0, 34.0, "BU")]
-    course = gardien.race(keeper, ball, players)
-    assert course.rush and course.cut is None
-
-
-def test_the_contact_point_is_on_the_ball_path_and_reached_in_time() -> None:
-    keeper, ball, players = _rolling(38.0)
-    where, when = gardien.contact(players[1], ball)
-    assert abs(where.y - 34.0) < 1e-9 and 10.0 < where.x < 38.0
-    from v2engine.defense import arrival_time_s
-    assert arrival_time_s(players[1], where) <= when
+    assert gardien.race(keeper, ball, players).rush
 
 
 def test_the_keeper_does_not_chase_a_pass_of_his_own_team_but_chases_the_same_ball_when_it_is_loose() -> None:
@@ -369,11 +360,12 @@ def test_reference_scenes_replayed_give_the_traced_state_and_the_aimed_depth() -
 
 
 def test_with_a_defender_nearer_to_the_loose_ball_the_keeper_stays_and_the_defender_goes() -> None:
-    # réserve A1 du 03d : ballon à 18 m du gardien, défenseur à 15 m du ballon, attaquant à 30 m. Le gardien gagnerait la
-    # course, mais le défenseur est plus proche : le filtre de portée le laisse en placement et le défenseur y va.
+    # réserve A1 du 03d : ballon à 18 m du gardien, défenseur à 15 m du ballon, attaquant à 30 m. Le gardien serait avant
+    # l'attaquant, mais le défenseur touche le ballon avant lui (ticket L101) : il le lui laisse et le défenseur y va.
     defender, attacker = player("D", "home", 8.0, 34.0, "DC"), player("A", "away", 53.0, 34.0, "BU")
     keeper_out, ball, players = _replay([defender, attacker], Vec2(23.0, 34.0))
-    assert gardien.race(players[0], ball, players).rush  # il gagnerait la course
+    course = gardien.race(players[0], ball, players)
+    assert course.mate_first and gardien.race(players[0], ball, [players[0], attacker]).rush
     assert keeper_out.reason.startswith("placement")
     mate_out = cerveau.think(defender, ball, players, 1.0, {})
     assert mate_out.target.distance_to(ball.position) < 3.0  # le défenseur va au ballon
@@ -393,7 +385,7 @@ def test_a_high_line_is_honoured_in_the_face_to_face_depth() -> None:
 def _shot_in_flight(**flags):
     """Tir adverse à côté du but de l'équipe du gardien, ballon à 25 m, gardien le plus proche et seul sur le ballon."""
     keeper, ball, players = _loose_ball(Vec2(25.0, 34.0), rival_x=None)
-    ball.velocity, ball.released_by, ball.last_pass_team = Vec2(-20.0, 3.0), "A", "away"
+    ball.velocity, ball.last_pass_team = Vec2(-20.0, 3.0), "away"  # un tir n'a pas de passeur (`match`, `released_by` vidé)
     for name, value in flags.items():
         setattr(ball, name, value)
     return keeper, ball, players
@@ -417,7 +409,7 @@ def test_a_deflected_ball_stays_a_loose_ball_for_the_keeper() -> None:
 
 def test_the_shot_in_flight_rule_is_mirrored_for_the_away_team() -> None:
     away = player("G", "away", PITCH_LENGTH_M - 5.0, 34.0, "GK")
-    ball = BallState(position=Vec2(PITCH_LENGTH_M - 25.0, 34.0), velocity=Vec2(20.0, 3.0), released_by="H", last_pass_team="home")
+    ball = BallState(position=Vec2(PITCH_LENGTH_M - 25.0, 34.0), velocity=Vec2(20.0, 3.0), last_pass_team="home")
     assert cerveau.think(away, ball, [away], 1.0, {}).reason.startswith("sortie")
     ball.shot_wide = True
     assert cerveau.think(away, ball, [away], 1.0, {}).reason.startswith("placement")
@@ -495,11 +487,10 @@ def test_an_unexpected_rush_is_no_gamble_when_the_attacker_meets_the_rolling_bal
     ball = BallState(position=Vec2(10.0, 34.0), velocity=Vec2(7.0, 0.0))
     players = [keeper, player("A", "away", 30.0, 34.0, "BU")]
     course = gardien.race(keeper, ball, players)
-    assert not course.rush and course.keeper_s <= course.rival_s + gardien.WHIM_LATE_S  # un 50/50 au point visé (03b3b)
-    assert course.contact_lead_s < -gardien.WHIM_LATE_S and not gardien.whim_window(keeper, course)  # perdu au contact
+    assert not course.rush and course.rival_s < course.keeper_s - gardien.WHIM_LATE_S  # perdu au premier contact
+    assert not gardien.whim_window(keeper, course)
     keeper, still, players = _loose_ball(Vec2(25.0, 34.0), rival_x=45.0)  # ballon arrêté : la fenêtre de 03b3b est inchangée
-    course = gardien.race(keeper, still, players)
-    assert course.contact_lead_s == pytest.approx(course.rival_s - course.keeper_s)
+    assert gardien.whim_window(keeper, gardien.race(keeper, still, players))
 
 
 def test_a_shooter_arms_when_in_range_and_not_moving_away_from_goal() -> None:

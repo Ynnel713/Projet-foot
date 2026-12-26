@@ -1,0 +1,16 @@
+100 matchs en 962 s, moteur C:\simulafoot-series\L101-base
+écartés de B, ballon sorti avant lui : 0
+
+Population B : 40 ballons en 100 matchs
+  H1, la question vient trop tard                       70.0 % [53.2 ; 84.4] : COMPTE
+  H2a, jugée au point visé (avance ou distance)         75.0 % [59.6 ; 87.5] : COMPTE
+  H2b, un adversaire coupe (au contact)                  0.0 % [0.0 ; 0.0] : NÉGLIGEABLE
+  H2c, refus dû au seul passeur                         25.0 % [12.5 ; 39.1] : AMBIGUË
+  course accordée d'emblée                               0.0 % [0.0 ; 0.0]
+  encore gagnable après son temps de réaction           57.5 % [42.9 ; 71.1]
+  ne part jamais au ballon                              82.5 % [69.2 ; 93.8]
+  recule d'au moins 1 m                                 87.5 % [76.3 ; 96.9]
+  l'adversaire prend le ballon                          75.0 % [60.5 ; 87.9]
+question posée : 30 sur 40, après 2.0 s (médiane) ; ballon prenable à 2.5 s
+recul médian 9.3 m ; avance médiane 1.4 s ; point à 23.7 m du but ; hors de la surface 75 %
+les deux à la fois, question trop tard et course refusée au départ : 70 %

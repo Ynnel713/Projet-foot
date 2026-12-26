@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L164d-banc-100.json",
-    "empreinte v2engine": "3970f88bf61ff5948d11bac95d498210bcd641625caacc6ad87ce0467f00e4b0",
-    "moteur": "6d52f4a0 + L164d (presseur en place comparé à son remplaçant jusqu'au porteur en mouvement, branche claude/v2-realisme-staging)",
+    "fichier": ".scratch/v2-realisme/mesures/L101-banc-100.json",
+    "empreinte v2engine": "74a85b369686b3f7eb94c48cf03dd1e2b1905418867387af31aeb24630885670",
+    "moteur": "7a8a327b + L101 (le gardien sort s'il touchera le ballon le premier, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "PC",
     "processus": 18,
-    "ticket": "v2-realisme/L164d (cible en mouvement) ; L164d-batterie.log : batterie contre L164c2-banc-100.json, 0 alerte"
+    "ticket": "v2-realisme/L101 (sortie du gardien) ; L101-batterie.log : batterie contre L164d-banc-100.json, 0 alerte"
   },
   "dettes": [
     {

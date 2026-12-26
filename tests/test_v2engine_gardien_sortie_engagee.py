@@ -23,10 +23,10 @@ def test_an_engaged_keeper_keeps_going_when_his_lead_drops_under_the_margin_but_
     keeper, ball, players = _scene(small)
     assert not gardien.race(keeper, ball, players).rush  # pour partir, il lui faut sa marge
     kept = gardien.race(keeper, ball, players, engaged=True)
-    assert kept.rush and kept.cut is None  # déjà parti : il continue
+    assert kept.rush  # déjà parti : il continue
     keeper, ball, players = _scene(-gardien.ABANDON_LEAD_S - 0.2)
     beaten = gardien.race(keeper, ball, players, engaged=True)
-    assert not beaten.rush and beaten.cut is not None and beaten.cut.rival_s < beaten.cut.keeper_s - gardien.ABANDON_LEAD_S
+    assert not beaten.rush and beaten.rival_s < beaten.keeper_s - gardien.ABANDON_LEAD_S
 
 
 def test_a_slight_deficit_within_the_abandon_threshold_does_not_stop_an_engaged_keeper() -> None:
@@ -50,7 +50,7 @@ def test_the_brain_keeps_the_rush_across_a_fluctuation_and_turns_back_only_when_
     assert cerveau.think(keeper, ball, players, 1.1, {}).reason.startswith("sortie")  # pas de demi-tour
     rival.position = Vec2(rival.position.x - 0.8 * speed, 34.0)  # il arrive 0,6 s avant le gardien : battu
     back = cerveau.think(keeper, ball, players, 1.2, {})
-    assert back.reason.startswith("placement") and "coupe la trajectoire avant lui" in back.reason
+    assert back.reason.startswith("placement") and "l'adversaire arrive avant lui" in back.reason
     assert "G" not in ball.keeper_rushes
     rival.position = Vec2(rival.position.x + 0.8 * speed, 34.0)  # retour à 0,2 s d'avance : renoncé, il ne repart pas
     assert cerveau.think(keeper, ball, players, 1.3, {}).reason.startswith("placement")

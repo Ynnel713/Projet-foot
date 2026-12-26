@@ -223,6 +223,7 @@ def test_keeper_coming_out_has_priority_with_the_real_brain(monkeypatch) -> None
     defender = replace(player("D", "home", 9.0, 34.5, "DC"), velocity=Vec2(-3.0, 0.0))
     scene = Scene.full([keeper, defender, player("A", "away", 40.0, 34.0, "BU")], ball_at=Vec2(12.0, 34.0))
     scene.ball.velocity = Vec2(-4.0, 0.0)
+    scene.ball.keeper_rushes.add("G")  # déjà sorti ; pour partir, il laisserait le ballon au défenseur, plus près (L101)
     keeper_now = replace(scene.players[0], velocity=Vec2(3.0, 0.0))
     scene.players[0] = keeper_now
     for p in scene.players:

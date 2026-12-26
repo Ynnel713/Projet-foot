@@ -1,0 +1,14 @@
+écartés de B, ballon sorti avant lui : 0
+
+Population B : 47 ballons en 100 matchs
+  H1, la question vient trop tard                       70.2 % [55.3 ; 83.6] : COMPTE
+  H2a, jugée au point visé (avance ou distance)         72.3 % [57.5 ; 84.7] : COMPTE
+  H2b, un adversaire coupe (au contact)                  0.0 % [0.0 ; 0.0] : NÉGLIGEABLE
+  H2c, refus dû au seul passeur                         27.7 % [15.8 ; 41.3] : COMPTE
+  course accordée d'emblée                               0.0 % [0.0 ; 0.0]
+  ne part jamais au ballon                              80.9 % [68.1 ; 91.8]
+  recule d'au moins 1 m                                 89.4 % [80.0 ; 97.6]
+  l'adversaire prend le ballon                          74.5 % [62.2 ; 85.2]
+question posée : 37 sur 47, après 1.9 s (médiane) ; ballon prenable à 2.5 s
+recul médian 9.2 m ; avance médiane 1.2 s ; point à 23.8 m du but ; hors de la surface 77 %
+les deux à la fois, question trop tard et course refusée au départ : 70 %

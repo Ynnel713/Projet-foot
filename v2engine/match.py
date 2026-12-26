@@ -106,10 +106,8 @@ DRIBBLE_ORIGIN_M = 5.0
 DEEP_ORIGIN_M = 10.0
 
 BALL_RADIUS_M = 0.11
-PLAYER_RADIUS_M = 0.3
-# Distance de contact ballon-joueur (Phase 2) : somme des deux rayons -- en dessous, un joueur
-# peut tenter de contrôler le ballon (voir `possession.attempt_control`).
-CONTROL_RADIUS_M = BALL_RADIUS_M + PLAYER_RADIUS_M
+PLAYER_RADIUS_M = portee.PLAYER_RADIUS_M
+CONTROL_RADIUS_M = portee.CONTROL_RADIUS_M  # distance de contact ballon-joueur (Phase 2), définie dans `portee` (ticket L101)
 # Distance de contact direct (Phase 3) : en dessous, un adversaire du porteur peut tenter un
 # tacle (voir `duel.should_attempt_tackle`) -- plus large que CONTROL_RADIUS_M (contact entre
 # deux joueurs, pas entre un joueur et le ballon seul).
@@ -1634,12 +1632,8 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         reachable.append((contact_s, first_s, gap, player))
     reachable.sort(key=lambda hit: hit[:3])  # tri stable : au sol, l'ordre de `_ball_contacts`
     for contact_s, first_s, gap, player in reachable:
-        if now_s < ball.offside_out_until.get(player.name, 0.0):
-            continue  # écarté de l'action après un coup franc : il recule, il ne joue pas ce ballon
-        if now_s < ball.control_ban_until_s.get(player.name, 0.0):
-            continue  # il vient de rater son contrôle : le ballon lui échappe
-        if now_s < ball.unsettled_until_s.get(player.name, 0.0):
-            continue  # déséquilibré après un contact perdu (ticket v2-realisme/12c) : il ne joue pas ce ballon
+        if now_s < portee.can_touch_from_s(player, ball):
+            continue  # écarté après un coup franc, contrôle raté, déséquilibré (12c) ou à terre : il ne joue pas ce ballon
         if player.name in ball.offside_watch:
             # Il touche le ballon en position de hors-jeu : coup franc indirect, même si le contrôle échoue
             # (« s'il le touche, c'est sifflé, point barre », directive du 28/10/2026).
@@ -1903,9 +1897,7 @@ def _cannot_contest(player: PlayerState, ball: BallState, now_s: float) -> bool:
     le toucherait pas : passeur du ballon, écarté de l'action, contrôle raté, déséquilibré, signalé hors-jeu à la passe
     (il ne joue pas ce ballon)."""
     return (player.name == ball.released_by or player.name in ball.offside_watch
-            or now_s < ball.offside_out_until.get(player.name, 0.0)
-            or now_s < ball.control_ban_until_s.get(player.name, 0.0)
-            or now_s < ball.unsettled_until_s.get(player.name, 0.0))
+            or now_s < portee.can_touch_from_s(player, ball))
 
 
 def _land(ball: BallState, duel: AerialDuelResult, z: float, now_s: float) -> None:
@@ -2076,11 +2068,7 @@ def _contact_ceiling(player: PlayerState, ball: BallState, in_first_flight: bool
 
 def _reach_radius(player: PlayerState, ball: BallState) -> float:
     """Rayon de contact de `player` avec le ballon en jeu (même règle que `_ball_contacts`)."""
-    if player.name == ball.receiver:
-        return RECEIVER_REACH_M
-    if player.name in ball.readers:
-        return READER_REACH_M
-    return CONTROL_RADIUS_M
+    return portee.reach_radius_m(player, ball)
 
 
 def _exit_share(start: Vec2, end: Vec2, dt: float, player: PlayerState, radius: float) -> float:

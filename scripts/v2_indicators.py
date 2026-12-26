@@ -26,7 +26,7 @@ from v2engine.condition import effective_rating
 from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, after_contact_delay_s, after_contact_speed_loss,
                            tackle_approach_angle_deg)
 from v2engine.decision import DECISION_INTERVAL_S, dribble_loss_probability
-from v2engine.defense import PRESSEUR, arrival_time_s, high_attackers
+from v2engine.defense import PRESSEUR, high_attackers
 from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE, FACE_RANGE_M, FACE_STOPPED_MPS, PLACEMENT,
                               RELANCE, SORTIE, bisector_direction, bisector_point, face_depth, face_to_face, own_goal, race)
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
@@ -977,7 +977,7 @@ class Collector:
             self.stats["gardien : sortie, point visé à son but (m)"].add(intention.target.distance_to(own_goal(keeper.team)))
             self.count["gardien : sorties hors de sa surface"] += not in_penalty_area(opponent, intention.target)
             if ball is not None and players is not None:  # ticket v2-realisme/03g : un adversaire arrive-t-il aussi ?
-                lead = race(keeper, ball, players)
+                lead = race(keeper, ball, players, rival_lead_s=LEAD_CAP_S)  # au premier contact depuis le L101
                 self.keeper_disputed[keeper.name] = lead.rival_s - lead.keeper_s <= DISPUTED_WINDOW_S
                 self.count["gardien : sorties disputées"] += self.keeper_disputed[keeper.name]
                 self.count["gardien : sorties très disputées"] += lead.rival_s - lead.keeper_s <= TIGHT_WINDOW_S
@@ -1220,18 +1220,20 @@ class Collector:
     def _masked_race(self, keeper: PlayerState, ball, players, state: str) -> None:
         """Ticket v2-realisme/03g (réserve A1 du 03d) : ballon libre (pas une passe de son équipe) que le gardien gagnerait
         face aux adversaires mais qu'il laisse parce qu'il est à `CHASE_RADIUS_M` ou plus et que ce n'est pas le plus
-        proche de son équipe (filtre de portée). Épisodes ; `coéquipier` : le plus proche de son équipe arrive avant
-        l'adversaire le plus rapide (le filtre a raison), `battu` : il arrive après (course perdue pour l'équipe)."""
+        proche de son équipe (filtre de portée). Compté par épisodes, `coéquipier` ou `battu`.
+        Depuis le ticket L101, ce filtre n'existe plus. `coéquipier` : il laisse le ballon au partenaire qui le touche avant
+        lui ; `battu` : il gagnerait, mais n'a pas encore lu la passe.
+        Avant : `coéquipier` : le plus proche de son équipe arrive avant l'adversaire le plus rapide (le filtre a raison) ;
+        `battu` : il arrive après (course perdue pour l'équipe)."""
         own_pass = ball.receiver is not None and ball.last_pass_team == keeper.team
         outside = (ball.holder is None and not own_pass and state.startswith(PLACEMENT)
                    and keeper.position.distance_to(ball.position) >= CHASE_RADIUS_M
                    and not nearest_of_team(keeper, ball, players))
         kind = None
         if outside:
-            lead = race(keeper, ball, players)
-            if lead.rush:
-                mates = [arrival_time_s(p, lead.point) for p in players if p.team == keeper.team and p is not keeper]
-                kind = "coéquipier" if min(mates, default=math.inf) <= lead.rival_s else "battu"
+            lead = race(keeper, ball, players, rival_lead_s=LEAD_CAP_S)
+            if lead.rush or lead.mate_first and lead.keeper_s <= lead.rival_s:
+                kind = "coéquipier" if lead.mate_first else "battu"
         if kind is not None and self.keeper_masked.get(keeper.name) != kind:
             self.count["gardien : course gagnante masquée, " + kind] += 1
         free = self._free_ball(ball) if kind is not None else None

@@ -220,8 +220,8 @@ class KeeperProbe:
                 self.checks["relances du match, même ballon"] += again == result
             return result
 
-        def raced(player, ball, players, engaged=False):
-            result = race(player, ball, players, engaged)
+        def raced(player, ball, players, engaged=False, **more):  # `more` : l'instant du match (v2-realisme/L101)
+            result = race(player, ball, players, engaged, **more)
             loose = self.races.get(player.name)
             if loose is None or self.now_s - loose["vu"] > EPISODE_GAP_S:
                 self._close(player.name)
@@ -229,7 +229,7 @@ class KeeperProbe:
             loose["vu"] = self.now_s
             loose["réel"] |= result.rush
             for note in (LOW, HIGH):  # une fois la course gagnée, la suite dépend de sa sortie : seule la première compte
-                loose[note] = loose[note] or race(with_note(player, RUSH, note), ball, players).rush
+                loose[note] = loose[note] or race(with_note(player, RUSH, note), ball, players, **more).rush
             return result
 
         for name, wrapped in zip(names, (keeper_profile, keeper_lean_odds, keeper_reaction, keeper_reach_m, keeper_reaches, save_outcome, pass_launch)):

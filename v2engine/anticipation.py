@@ -6,15 +6,18 @@ ballon va s'arrêter plutôt que sa position actuelle. L'interception elle-même
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import math
+from dataclasses import dataclass, replace
 
 from v2engine import freinage, hauteur
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.flux import PERCEPTION
-from v2engine.geometry import Vec2, clamp_to_pitch
-from v2engine.movement import PlayerState, reaches_by, time_to_reach_s
-from v2engine.portee import LEG_REACH_M, first_reachable_s, player_body_ceiling_m, player_ceiling_m
+from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+from v2engine.movement import (PlayerState, can_be_at, first_within_s, reachable_speed_mps, reaches_by,
+                               time_to_reach_s)
+from v2engine.portee import (CONTROL_RADIUS_M, LEG_REACH_M, can_touch_from_s, first_reachable_s, player_body_ceiling_m, player_ceiling_m,
+                             reach_radius_m)
 
 # Constantes produit validées par le propriétaire (24/10/2026), courbe partagée du guide.
 _READ_PASS = (0.40, 0.40, 0.10, 0.80)  # baseline, amplitude, min, max : 99 -> 80 %, 55 -> 40 %, 11 -> 10 %
@@ -124,6 +127,88 @@ def meeting_point(player: PlayerState, ball_position: Vec2, ball_velocity: Vec2)
         if _in_reach_by(player, point, instant):
             return clamp_to_pitch(point)  # borné au terrain (ticket v2-collectif/29)
     return clamp_to_pitch(freinage.stop_position(ball_position, ball_velocity))
+
+
+# Premier contact sur le vrai vol du ballon (ticket v2-realisme/L101) : calcul seulement, pas des constantes produit.
+TRACK_STEP_S = 0.1  # pas du moteur
+TRACK_HORIZON_S = 10.0
+
+
+@dataclass(frozen=True)
+class BallTrack:
+    """Vol prévu d'un ballon libre : (instant, place, hauteur du bas) à chaque pas, jusqu'à l'arrêt, la sortie du terrain ou
+    `TRACK_HORIZON_S` ; `stops` : il s'arrête sur le terrain, au dernier point."""
+    points: list[tuple[float, Vec2, float]]
+    stops: bool
+
+
+def ball_track(ball) -> BallTrack:
+    """Vol de `ball` si personne ne le touche, avec les lois du moteur (freinage, chute, rebonds), sans l'effet (`effet`)."""
+    place, velocity, z, vz, t = ball.position, ball.velocity, ball.z, ball.vz, 0.0
+    points = [(t, place, z)]
+    while velocity.length() > 0.0 or z > 0.0 or vz > 0.0:
+        if t >= TRACK_HORIZON_S:
+            return BallTrack(points, False)
+        place = place + velocity * TRACK_STEP_S
+        if not (0.0 <= place.x <= PITCH_LENGTH_M and 0.0 <= place.y <= PITCH_WIDTH_M):
+            return BallTrack(points, False)
+        velocity = freinage.step_velocity(velocity, TRACK_STEP_S, z > 0.0 or vz > 0.0)
+        height = hauteur.step_height(z, vz, TRACK_STEP_S)
+        z, vz, velocity, t = height.z, height.vz, velocity * height.horizontal_keep, t + TRACK_STEP_S
+        points.append((t, place, z))
+    return BallTrack(points, True)
+
+
+def first_touch(player: PlayerState, ball, track: BallTrack, until_s: float = math.inf,
+                now_s: float = math.inf) -> tuple[float, Vec2] | None:
+    """Premier instant, `until_s` au plus, où `player` peut toucher le ballon sur son vol `track`, et la place du ballon :
+    à sa portée de contact (`portee.reach_radius_m`) à cet instant, lancé ou non (`movement.first_within_s`), à une hauteur
+    qu'il atteint là (`portee.player_ceiling_m`) ; ballon arrêté, dès qu'il l'atteint. Le passeur ne compte qu'une fois sa
+    passe sortie de sa portée, comme `match._contacts`. `None` : personne ne l'attend, il n'y est jamais à temps. `now_s` :
+    instant du match ; il ne touche rien avant de le pouvoir (`portee.can_touch_from_s`), et à terre il ne court qu'une fois
+    relevé (`BallState.down_until_s`) ; par défaut, rien ne l'en empêche."""
+    down_s = max(0.0, ball.down_until_s.get(player.name, 0.0) - now_s)
+    from_s = max(down_s, can_touch_from_s(player, ball) - now_s)
+    if down_s > 0.0:
+        player = replace(player, velocity=Vec2(0.0, 0.0))
+    radius = reach_radius_m(player, ball)
+    top_mps = max(player.velocity.length(), reachable_speed_mps(player))
+    leaving = player.name == ball.released_by
+    before = None
+    for t, place, z in track.points:
+        if leaving:
+            leaving = player.position.distance_to(place) < CONTROL_RADIUS_M
+        elif before is None:
+            if from_s <= 0.0 and player.position.distance_to(place) <= radius and z <= player_ceiling_m(player, place):
+                return t, place
+        elif t > from_s:
+            t0, start, z0 = before
+            if t0 > until_s:
+                return None
+            if t0 < from_s:  # il ne peut le toucher que sur la fin du pas
+                share = (from_s - t0) / (t - t0)
+                t0, start, z0 = from_s, start + (place - start) * share, z0 + share * (z - z0)
+            segment = place - start
+            if player.position.distance_to(place) <= t * top_mps + radius + segment.length():  # sinon hors d'atteinte
+                hit_s = first_within_s(player, start, place, t0 - down_s, t - down_s, radius)
+                hit_s = None if hit_s is None else hit_s + down_s
+                for when in () if hit_s is None else (hit_s, t):  # trop haut au premier instant : le ballon a pu descendre
+                    share = (when - t0) / (t - t0)
+                    where = start + segment * share
+                    if z0 + share * (z - z0) <= player_ceiling_m(player, where) \
+                            and (when == hit_s or can_be_at(player, where, when - down_s, radius)):
+                        return (when, where) if when <= until_s else None
+        before = (t, place, z)
+    if not track.stops:
+        return None
+    t, place, _ = track.points[-1]
+    t = max(t, from_s, down_s + (player.position.distance_to(place) - radius) / top_mps)  # jamais avant
+    while t <= until_s:
+        hit_s = first_within_s(player, place, place, t - down_s, t - down_s + TRACK_STEP_S, radius)
+        if hit_s is not None:
+            return (hit_s + down_s, place) if hit_s + down_s <= until_s else None
+        t += TRACK_STEP_S
+    return None
 
 
 # Point d'attaque d'un ballon aérien (ticket v2-realisme/15a1). Constantes validées au ticket 15a (27/11/2026) : marge

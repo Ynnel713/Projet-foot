@@ -3918,3 +3918,37 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : instrument refusé, moteur sous le réel ou issue ambiguë (fiche `L106`) : référence porte 1 gardée, propriétaire, sans correctif.
 - **Complété après la revue de l'expert** (26/12/2026, A1, A2) : trois issues au lieu de deux, puissance avant la mesure, candidat mesuré après la décision du propriétaire, même définition des deux côtés ; D-82 portée par le `L27`, la porte 3 restant son rendez-vous bloquant (DEC-140 : jamais une porte pour seul porteur).
 - **Niveau** : 3 (Fred), confiance élevée sur le refus, moyenne sur la suite. **Statut** : points 1 à 3 appliqués le 26/12/2026 sous la délégation du propriétaire du même jour (texte cité à DEC-290) ; point 4 en attente de lui.
+
+### DEC-295 — `L101` : le gardien sort s'il touchera le ballon le premier (propriétaire, sur conception de Fred)
+- **Date** : 26/12/2026
+- **Ticket** : `v2-realisme/L101` (phase 3, systémique)
+- **Question** : sur un ballon en profondeur, quand le gardien sort-il, et la correction de sa course couvre-t-elle aussi les moments où il ne peut pas toucher le ballon ?
+- **Contexte** : ancien moteur, 11 % des ballons prenables pris par le gardien, 57,5 % [42,9 ; 71,1] encore gagnables après son temps de réaction (étape 0, 100 matchs). M1 : 9 demi-tours sur 10 dus au calcul ; course droit vers le point sans compenser l'élan de côté, 211 ballons touchés normalement sur 400 contre 400 avec l'élan compensé.
+- **Décision** : (1) une seule règle pour tout ballon libre : il sort s'il touchera le ballon, sur son vrai vol, avant tout adversaire (marge de Rushing Out) et tout partenaire, une fois la passe lue (Anticipation). (2) Il court dans la direction que suppose son temps d'arrivée (`movement.way_to`). (3) Personne n'est crédité d'un contact avant de pouvoir toucher le ballon (`portee.can_touch_from_s`, commune au contact et à la course). Aucune constante nouvelle.
+- **Citations du propriétaire (26/12/2026)** : (1) « Oui, applique la règle avec le temps de réaction » ; (2) « Oui, corrige ce défaut avant l'essai » ; (3) « Oui, corrige aussi ».
+- **Alternatives rejetées** : relever le seuil d'abandon de 0,3 s, durée minimale de sortie, garde des demi-tours élargie (rustines, Fred) ; direction seule et dette pour (3).
+- **Risques** : gardien passif sur un ballon qu'il vient de relâcher ; gardien qui ne se trompe presque jamais (erreur de jugement : question du propriétaire, après la règle de base).
+- **Critère d'arrêt** : critères K1 à K3 et gardes G1 à G4 de la fiche, lus selon DEC-296 ; un critère manqué ou une garde confirmée, règle retirée, pas de seconde version.
+- **Niveau** : 3. **Statut** : validée par le propriétaire ; codée ; gardée par DEC-297.
+
+### DEC-296 — `L101` : règles de lecture des mesures (propriétaire, sur avis de Fred)
+- **Date** : 26/12/2026 (après 18 matchs de contrôle, avant l'essai court)
+- **Ticket** : `v2-realisme/L101`
+- **Question** : quelles sorties perdues juger, que faire d'un résultat incertain, quand arrêter l'essai court ?
+- **Contexte** : l'ancien moteur compte beaucoup de sorties d'un instant, invisibles à l'écran ; moins d'une sortie perdue par match, + 25 % est à la portée du hasard.
+- **Décision** : (a) garde G1 sur les sorties d'au moins 1 m courues, compte brut à côté ; (b) K1 à K3 tenus, manqués ou incertains selon tout l'intervalle ; incertain : règle retirée sauf décision du propriétaire au vu des chiffres, aucun match ajouté sans son accord ; (c) essai court (50 matchs) arrêté si les sorties perdues dépassent la bande DEC-155 ou si la part de ballons gardés ne monte pas ; le passer ne valide rien.
+- **Citations du propriétaire** : « Au moins 1 m (Recommandé) » ; « Retirer, sauf votre avis (Recommandé) » ; « Au-delà du hasard (Recommandé) ».
+- **Risques** : règles écrites après 18 matchs déjà lus ; défaut possible sur les très petits déplacements (compte brut) ; bonne règle retirée faute de preuves.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 26/12/2026.
+
+### DEC-297 — `L101` : règle gardée malgré un critère incertain (propriétaire, sur avis de Fred)
+- **Date** : 26/12/2026 (après la série de 200 matchs et la batterie)
+- **Ticket** : `v2-realisme/L101`
+- **Question** : K1 et K3 tenus, K2 incertain (DEC-296 b) : garder ou retirer la règle ?
+- **Contexte** : graines 2 500 à 2 699. K1 6,8 -> 58,6 % (+ 51,8 [+ 40,6 ; + 62,9], seuil + 10) ; K3 86,6 % [78,0 ; 94,3], seuil 50 ; K2 90,9 -> 72,7 % (- 18,2 [- 27,8 ; - 8,6], seuil - 15) ; G1 à G4 tenues, batterie 12 sur 12 au vert, `ECRAN-01` dans la bande ; ballons relâchés repris par l'adversaire 1,86 -> 2,08 par match, + 0,22 [- 0,05 ; + 0,47], dans la bande de peu.
+- **Décision** : règle gardée, sans retouche ni match ajouté. Recul d'avant la lecture de la passe : D-103. Hausse possible des ballons relâchés repris : relue à la porte 3. Fusion après la porte 3 (`L106`).
+- **Citation du propriétaire** : « Garder (Recommandé) ».
+- **Justification** : la baisse du recul est établie, sa taille ne l'est pas ; puissance de K2 annoncée limitée avant la série (environ 0,75 même avec une règle parfaite) ; sur les ballons encore gagnables, recul après lecture 96 -> 22 %, mesure annoncée sans seuil.
+- **Alternatives rejetées** : retrait (règle par défaut) ; matchs ajoutés ; correction du recul dans ce ticket (seconde version).
+- **Risques** : l'avis vient de l'auteur du contrat ; le gardien calcule presque sans erreur, quel que soit son niveau (0,13 sortie perdue par match, sans repère réel) : limite connue, erreur de jugement à traiter à part, sans compter Anticipation deux fois.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 26/12/2026.

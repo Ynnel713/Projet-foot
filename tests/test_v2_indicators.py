@@ -820,10 +820,10 @@ def test_a_rush_is_disputed_when_an_attacker_arrives_within_the_window_and_won_w
         return c
 
     near = _p("K", "home", 5.0, 34.0, poste="GK")
-    lead_close, lead_far = race(near, _loose(25.0), [near, _p("A", "away", 45.0, 34.0)]), race(
-        near, _loose(25.0), [near, _p("A", "away", 95.0, 34.0)])
+    lead_close, lead_far = (race(near, _loose(25.0), [near, _p("A", "away", x, 34.0)], rival_lead_s=ind.LEAD_CAP_S)
+                            for x in (45.0, 95.0))
     assert lead_close.rival_s - lead_close.keeper_s <= ind.DISPUTED_WINDOW_S < lead_far.rival_s - lead_far.keeper_s
-    assert arrival_time_s(near, Vec2(25.0, 34.0)) == lead_close.keeper_s
+    assert 0.0 < arrival_time_s(near, Vec2(25.0, 34.0)) - lead_close.keeper_s < 0.1  # à sa portée de contact (L101)
     disputed, free = episode(45.0, end=True), episode(95.0, end=False)
     assert disputed.count["gardien : sorties"] == 1 and disputed.count["gardien : sorties disputées"] == 1
     assert disputed.count["gardien : sorties disputées gagnées"] == 1  # un épisode, gagné à la relance
@@ -839,7 +839,6 @@ def test_a_rush_is_disputed_when_an_attacker_arrives_within_the_window_and_won_w
 def test_a_winning_race_left_to_a_teammate_is_counted_by_the_teammate_outcome() -> None:
     from dataclasses import replace
     from v2engine.cerveau import Intention
-    from v2engine.defense import arrival_time_s
     from v2engine.gardien import race
 
     def left(mate: PlayerState, ball) -> ind.Collector:
@@ -854,8 +853,8 @@ def test_a_winning_race_left_to_a_teammate_is_counted_by_the_teammate_outcome() 
     fast_mate = _p("D", "home", 5.5, 34.0, poste="DC")  # à 17,5 m du ballon, juste plus proche que le gardien
     slow_mate = replace(fast_mate, pace=1, acceleration=1)  # le gardien gagne la course, ce défenseur lent la perdrait
     keeper, rival = _p("K", "home", 5.0, 34.0, poste="GK"), _p("A", "away", 47.0, 34.0, poste="BU")
-    lead = race(keeper, ball, [keeper, fast_mate, rival])
-    assert lead.rush and arrival_time_s(fast_mate, lead.point) <= lead.rival_s < arrival_time_s(slow_mate, lead.point)
+    assert race(keeper, ball, [keeper, fast_mate, rival]).mate_first  # ticket L101 : il le lui laisse
+    assert race(keeper, ball, [keeper, slow_mate, rival]).rush
     assert left(fast_mate, ball).count["gardien : course gagnante masquée, coéquipier"] == 1
     assert left(fast_mate, ball).count["gardien : course gagnante masquée, battu"] == 0
     assert left(slow_mate, ball).count["gardien : course gagnante masquée, battu"] == 1

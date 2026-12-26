@@ -1,0 +1,19 @@
+
+match 5, 33.33 min, Dominik Greif, dernier Amine Gouiri : issue personne (None), 0.31 m courus
+  ne trouve plus de contact ; repart ensuite : False ; avance inf -> None s
+    {'t': 0.0, 'état': 'sortie', 'raison': 'ballon libre, il va le prendre (il arrive en 0.0 s, aucun adversaire a', 'lui': 0.0, 'adv': None, 'adversaire': None, 'à': None, 'point': (1.1, 32.4), 'gardien': (0.9, 32.3), 'ballon': (1.1, 32.4, 0.0), 'vb': 5.9, 'écart': 0.2, 'toucheur': 'Amine Gouiri', 'privé': 0.0}
+    {'t': 0.1, 'état': 'placement', 'raison': 'le ballon ne passe pas à sa portée, il garde sa place', 'lui': inf, 'adv': None, 'adversaire': None, 'à': None, 'point': (0.5, 32.6), 'gardien': (0.9, 32.3), 'ballon': (0.5, 32.6, 0.0), 'vb': 5.7, 'écart': 0.5, 'toucheur': 'Amine Gouiri', 'privé': 0.1}
+
+match 14, 38.52 min, Jeffrey de Lange, dernier Loïs Openda : issue adversaire (Loïs Openda), 5.05 m courus
+  saut du calcul ; repart ensuite : False ; avance 1.0 -> -0.43000000000000005 s
+    {'t': 0.0, 'état': 'sortie', 'raison': 'ballon libre, il va le prendre (il arrive en 0.0 s, aucun adversaire a', 'lui': 0.0, 'adv': 1.09, 'adversaire': 'Loïs Openda', 'à': 0.8, 'point': (79.6, 31.5), 'gardien': (80.0, 31.5), 'ballon': (79.6, 31.5, 0.0), 'vb': 4.2, 'écart': 0.4, 'toucheur': 'Loïs Openda', 'privé': 0.2}
+    {'t': 0.1, 'état': 'sortie', 'raison': 'ballon libre, il va le prendre (il arrive en 0.0 s, aucun adversaire a', 'lui': 0.0, 'adv': 1.0, 'adversaire': 'Loïs Openda', 'à': 1.2, 'point': (80.1, 31.4), 'gardien': (80.0, 31.5), 'ballon': (80.1, 31.4, 0.0), 'vb': 4.0, 'écart': 0.1, 'toucheur': 'Loïs Openda', 'privé': 0.1}
+    {'t': 0.2, 'état': 'placement', 'raison': "l'adversaire arrive avant lui (0.9 s contre 1.3 s), il garde sa place", 'lui': 1.34, 'adv': 0.91, 'adversaire': 'Loïs Openda', 'à': 1.5, 'point': (84.4, 30.7), 'gardien': (80.0, 31.5), 'ballon': (80.5, 31.4, 0.0), 'vb': 3.9, 'écart': 0.5, 'toucheur': 'Loïs Openda', 'privé': 0.0}
+    {'t': 0.3, 'état': 'placement', 'raison': 'un partenaire arrive avant lui, il garde sa place', 'lui': 1.24, 'adv': 0.83, 'adversaire': 'Loïs Openda', 'à': 1.7, 'point': (84.4, 30.7), 'gardien': (80.0, 31.5), 'ballon': (80.8, 31.3, 0.0), 'vb': 3.7, 'écart': 0.9, 'toucheur': 'Loïs Openda', 'privé': 0.0}
+
+match 16, 84.18 min, Robin Risser, dernier Conrad Harder : issue adversaire (Conrad Harder), 17.46 m courus
+  saut du calcul ; repart ensuite : False ; avance 1.84 -> -0.8299999999999998 s
+    {'t': 0.0, 'état': 'sortie', 'raison': 'ballon libre, il va le prendre (il arrive en 0.0 s, aucun adversaire a', 'lui': 0.0, 'adv': 1.94, 'adversaire': 'Conrad Harder', 'à': 1.0, 'point': (16.9, 19.8), 'gardien': (16.5, 19.8), 'ballon': (16.9, 19.8, 0.0), 'vb': 7.1, 'écart': 0.4, 'toucheur': 'Conrad Harder', 'privé': 0.2}
+    {'t': 0.1, 'état': 'sortie', 'raison': 'ballon libre, il va le prendre (il arrive en 0.0 s, aucun adversaire a', 'lui': 0.0, 'adv': 1.84, 'adversaire': 'Conrad Harder', 'à': 1.5, 'point': (16.2, 19.6), 'gardien': (16.5, 19.8), 'ballon': (16.2, 19.6, 0.0), 'vb': 6.9, 'écart': 0.3, 'toucheur': 'Conrad Harder', 'privé': 0.1}
+    {'t': 0.2, 'état': 'placement', 'raison': "l'adversaire arrive avant lui (1.7 s contre 2.6 s), il garde sa place", 'lui': 2.57, 'adv': 1.74, 'adversaire': 'Conrad Harder', 'à': 1.9, 'point': (4.4, 17.5), 'gardien': (16.6, 19.7), 'ballon': (15.5, 19.5, 0.0), 'vb': 6.7, 'écart': 1.1, 'toucheur': 'Conrad Harder', 'privé': 0.0}
+    {'t': 0.3, 'état': 'placement', 'raison': "l'adversaire arrive avant lui (1.8 s contre 2.3 s), il garde sa place", 'lui': 2.32, 'adv': 1.84, 'adversaire': 'Conrad Harder', 'à': 2.2, 'point': (4.8, 17.5), 'gardien': (16.5, 19.7), 'ballon': (14.9, 19.4, 0.0), 'vb': 6.4, 'écart': 1.7, 'toucheur': 'Conrad Harder', 'privé': 0.2}

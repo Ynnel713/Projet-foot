@@ -46,6 +46,11 @@ BALL_RADIUS_M = 0.11  # le même que `match.BALL_RADIUS_M` (test)
 # que `anticipation`, que lisent `reception` et `possession`, la lise sans boucle d'imports. Source unique du contre d'un
 # tir (`shooting.BLOCK_WIDTH_M`) et, par lui, du receveur et du lecteur d'une passe (`match.RECEIVER_REACH_M`).
 LEG_REACH_M = 1.0
+PLAYER_RADIUS_M = 0.3
+# Distance de contact ballon-joueur (Phase 2) : somme des deux rayons -- en dessous, un joueur
+# peut tenter de contrôler le ballon (voir `possession.attempt_control`). Définie ici depuis le ticket v2-realisme/L101,
+# valeurs inchangées : le contact (`match`) et la course du gardien (`gardien.race`) lisent la même portée (`reach_radius_m`).
+CONTROL_RADIUS_M = BALL_RADIUS_M + PLAYER_RADIUS_M
 
 HIP_SHARE = 0.530  # hanche (grand trochanter) / taille, Winter
 SHOULDER_SHARE = 0.818  # épaule / taille, Winter
@@ -116,9 +121,25 @@ def neutral_keeper_ceiling_m() -> float:
     return keeper_hands_ceiling(neutral_height_m("GK"), jump_m(NEUTRAL_JUMPING_REACH))
 
 
-def uses_hands(player) -> bool:
-    """Aiguillage du ticket 03b : gardien dans sa propre surface (celle que l'adversaire attaque)."""
-    return player.poste == "GK" and in_penalty_area("away" if player.team == "home" else "home", player.position)
+def uses_hands(player, place=None) -> bool:
+    """Aiguillage du ticket 03b : gardien dans sa propre surface (celle que l'adversaire attaque), à sa position ou, si
+    elle est donnée, à la place `place` où il jouerait le ballon (ticket v2-realisme/L101)."""
+    return player.poste == "GK" and in_penalty_area("away" if player.team == "home" else "home",
+                                                    player.position if place is None else place)
+
+
+def reach_radius_m(player, ball) -> float:
+    """Rayon de contact de `player` avec le ballon en jeu `ball` : jambe tendue pour le receveur visé et les défenseurs qui
+    ont lu la passe (`LEG_REACH_M`, tickets 18i et 18j), `CONTROL_RADIUS_M` pour les autres."""
+    return LEG_REACH_M if player.name == ball.receiver or player.name in ball.readers else CONTROL_RADIUS_M
+
+
+def can_touch_from_s(player, ball) -> float:
+    """Instant (s de match) à partir duquel `player` peut toucher le ballon : pas avant, s'il est écarté de l'action après un
+    coup franc, s'il vient de rater son contrôle, ou s'il est déséquilibré ou à terre. Une seule règle pour le contact
+    (`match`) et pour la course du gardien (ticket v2-realisme/L101)."""
+    return max(ball.offside_out_until.get(player.name, 0.0), ball.control_ban_until_s.get(player.name, 0.0),
+               ball.unsettled_until_s.get(player.name, 0.0))
 
 
 def player_jump_m(player) -> float:
@@ -131,10 +152,10 @@ def player_height_m(player) -> float:
     return player.height_m if player.height_m is not None else neutral_height_m(player.poste)
 
 
-def player_ceiling_m(player) -> float:
+def player_ceiling_m(player, place=None) -> float:
     """Plafond de jeu du joueur à sa taille et à sa détente : mains du gardien dans sa surface (`keeper_hands_ceiling`),
-    sinon tête en saut (`field_ceiling_m`). Seul aiguillage entre les deux (03b)."""
-    if uses_hands(player):
+    sinon tête en saut (`field_ceiling_m`). Seul aiguillage entre les deux (03b) ; `place` : là où il jouerait le ballon."""
+    if uses_hands(player, place):
         return keeper_hands_ceiling(player_height_m(player), player_jump_m(player))
     return field_ceiling_m(player_height_m(player), player_jump_m(player))
 
@@ -194,6 +215,6 @@ def first_reachable_s(z0: float, vz0: float, ceiling: float, t_in: float, t_out:
     return t_down if t_in <= t_down <= t_out else None
 
 
-__all__ = ["CORPS", "MAINS", "PIED", "TETE", "effective_ceiling_m", "field_band", "field_ceiling_m", "first_reachable_s", "jump_m",
+__all__ = ["CONTROL_RADIUS_M", "CORPS", "MAINS", "PIED", "PLAYER_RADIUS_M", "TETE", "can_touch_from_s", "effective_ceiling_m", "field_band", "field_ceiling_m", "first_reachable_s", "jump_m",
            "keeper_band", "keeper_hands_ceiling", "neutral_height_m", "neutral_keeper_ceiling_m", "player_band", "player_body_ceiling_m", "player_ceiling_m", "player_height_m",
-           "player_jump_m", "standing_ceiling_m", "timing_loss_m", "timing_sigma_s", "uses_hands"]
+           "player_jump_m", "reach_radius_m", "standing_ceiling_m", "timing_loss_m", "timing_sigma_s", "uses_hands"]

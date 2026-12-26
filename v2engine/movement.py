@@ -363,10 +363,42 @@ def _gap_m(state: PlayerState, point: Vec2, t_s: float) -> float:
     return math.hypot(length - along * gain, side * gain) - top_mps * (t_s - gain)
 
 
-def can_be_at(state: PlayerState, point: Vec2, t_s: float) -> bool:
+def can_be_at(state: PlayerState, point: Vec2, t_s: float, reach_m: float = 0.0) -> bool:
     """`state` peut-il être en `point` À l'instant `t_s` (ticket v2-realisme/L164d) ? Y être passé avant ne suffit pas : un
-    joueur lancé ne peut pas s'y arrêter pour attendre."""
-    return _gap_m(state, point, t_s) <= REACH_BOUND_TOLERANCE
+    joueur lancé ne peut pas s'y arrêter pour attendre. `reach_m` : l'avoir à cette distance suffit (ticket L101)."""
+    return _gap_m(state, point, t_s) <= reach_m + REACH_BOUND_TOLERANCE
+
+
+def way_to(state: PlayerState, point: Vec2, t_s: float) -> Vec2:
+    """Chemin (m) que `state` doit encore ajouter à son élan pour être en `point` à l'instant `t_s` (ticket v2-realisme/L101) :
+    la direction où courir. Même modèle que `can_be_at`, qui compte cette compensation ; courir droit vers le point, lancé de
+    côté, le ferait dériver et passer à côté."""
+    tau = accel_tau_s(state.acceleration)
+    return point - state.position - state.velocity * (tau * (1.0 - math.exp(-t_s / tau)))
+
+
+def first_within_s(state: PlayerState, start: Vec2, end: Vec2, t0: float, t1: float, reach_m: float) -> float | None:
+    """Premier instant, de `t0` à `t1`, où `state` peut avoir à `reach_m` de lui une cible qui va droit de `start` à `end`
+    (ticket v2-realisme/L101) ; `None` : jamais. Même modèle que `can_be_at` : lancé vers la cible, il la touche au passage,
+    sans avoir à s'arrêter sur un point. Une cible qui le croise entre les deux est retrouvée comme dans `time_to_meet_s`."""
+    span = t1 - t0
+
+    def gap(t: float) -> float:
+        return _gap_m(state, start + (end - start) * ((t - t0) / span), t) - reach_m
+    before = gap(t0)
+    if before <= REACH_BOUND_TOLERANCE:
+        return t0
+    after, low, high = gap(t1), t0, t1
+    if after > REACH_BOUND_TOLERANCE:
+        closing_m = start.distance_to(end) + 2.0 * max(state.velocity.length(), reachable_speed_mps(state)) * span
+        crossing = _crossing(gap, t0, t1) if min(before, after) < closing_m else None
+        if crossing is None:
+            return None
+        low, high = crossing
+    for _ in range(12):  # à moins de 1e-4 s près
+        middle = 0.5 * (low + high)
+        low, high = (low, middle) if gap(middle) <= REACH_BOUND_TOLERANCE else (middle, high)
+    return high
 
 
 def time_to_meet_s(state: PlayerState, place: Vec2, velocity: Vec2) -> float:

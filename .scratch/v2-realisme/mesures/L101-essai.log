@@ -1,0 +1,44 @@
+6ad7acfdb751fe86
+31635560c87e5e0e6648b49de5aca2ef5c81bf9b26f395a66987ce3f6533bd9f *-
+19f375978b5853601aa61a317153d02997e87bd55b218100107714ed26bc893e *-
+50 matchs en 467 s, moteur C:\simulafoot-series\L101-base
+50 matchs en 487 s, moteur C:\simulafoot-series\L101-apres
+avant : ['C:\\simulafoot-series\\L101-base'] ; après : ['C:\\simulafoot-series\\L101-apres'] ; matchs d'un seul côté, écartés : 0
+50 matchs appariés ; ballons B : [33, 21]
+  K1, B gardé par le gardien (%)                             0.00 ->  71.43 [52.63 ; 88.24] ; écart +71.43 [+52.63 ; +88.24]
+    B touché le premier par le gardien (%)                   0.00 ->  80.95 [65.38 ; 95.00] ; écart +80.95 [+65.38 ; +95.00]
+  K2, B, il recule d'au moins 1 m (%)                       96.97 ->  71.43 [50.00 ; 90.00] ; écart -25.54 [-47.62 ; -5.88]
+    B gagnable après le délai : il recule ensuite (%)       96.15 ->  25.00 [6.25 ; 47.06] ; écart -71.15 [-91.67 ; -50.00]
+  K3, B, parti, il garde le ballon (%)                       0.00 ->  83.33 [65.00 ; 100.00] ; écart +83.33 [+65.00 ; +100.00]
+  contrôle, B encore gagnable après le délai : il part (%)  34.62 -> 100.00 [100.00 ; 100.00] ; écart +65.38 [+42.31 ; +88.00]
+  B, l'adversaire prend le ballon (%)                       78.79 ->  19.05 [5.00 ; 34.62] ; écart -59.74 [-80.24 ; -39.02]
+  B, tir adverse dans les 5 s (%)                           36.36 ->   9.52 [0.00 ; 25.00] ; écart -26.84 [-42.86 ; -9.33]
+  B, but adverse dans les 15 s (%)                          15.15 ->   0.00 [0.00 ; 0.00] ; écart -15.15 [-28.12 ; -4.00]
+  sorties (par match)                                        6.48 ->   4.04 [3.30 ; 4.76] ; écart -2.44 [-3.70 ; -1.22]
+  sorties, ballon touché le premier (par match)              1.48 ->   3.68 [3.04 ; 4.30] ; écart +2.20 [+1.52 ; +2.86]
+  sorties, ballon gardé (par match)                          1.48 ->   3.56 [2.96 ; 4.18] ; écart +2.08 [+1.44 ; +2.72]
+  sorties, touché puis perdu (par match)                     0.00 ->   0.12 [0.04 ; 0.22] ; écart +0.12 [+0.04 ; +0.22]
+  sorties d'au moins 1 m (par match)                         4.10 ->   3.64 [2.94 ; 4.34] ; écart -0.46 [-1.30 ; +0.38]
+  G1, perdues, sorties d'au moins 1 m (par match)            1.26 ->   0.14 [0.04 ; 0.26] ; écart -1.12 [-1.40 ; -0.86] ; bande 0.28 : tenue
+  G1, suivies d'un tir adverse (5 s), au moins 1 m (par match)   0.80 ->   0.26 [0.14 ; 0.40] ; écart -0.54 [-0.80 ; -0.28] ; bande 0.26 : tenue
+  G1, suivies d'un but adverse (15 s), au moins 1 m (par match)   0.30 ->   0.10 [0.02 ; 0.18] ; écart -0.20 [-0.36 ; -0.04] ; bande 0.16 : tenue
+  compte brut, sorties perdues (adversaire premier) (par match)   2.88 ->   0.14 [0.04 ; 0.26] ; écart -2.74 [-3.42 ; -2.14] ; bande 0.64 : tenue
+    dont battu à moins de 2 m du ballon (par match)          0.24 ->   0.00 [0.00 ; 0.00] ; écart -0.24 [-0.40 ; -0.10]
+  compte brut, suivies d'un tir adverse (5 s) (par match)    1.68 ->   0.26 [0.14 ; 0.40] ; écart -1.42 [-1.84 ; -1.02] ; bande 0.42 : tenue
+  compte brut, suivies d'un but adverse (15 s) (par match)   0.46 ->   0.10 [0.02 ; 0.18] ; écart -0.36 [-0.54 ; -0.20] ; bande 0.17 : tenue
+  sorties laissées au partenaire (par match)                 1.00 ->   0.10 [0.02 ; 0.18] ; écart -0.90 [-1.20 ; -0.62]
+  partenaire à moins de 2 m à la fin (par match)             0.96 ->   0.24 [0.10 ; 0.40] ; écart -0.72 [-1.00 ; -0.44]
+  G3, demi-tours (par match)                                 0.28 ->   0.06 [0.00 ; 0.16] ; écart -0.22 [-0.42 ; -0.02] ; bande 0.20 : tenue
+  demi-tours après sa propre touche (par match)              0.02 ->   0.14 [0.04 ; 0.26] ; écart +0.12 [+0.00 ; +0.26]
+  sorties finies hors de la surface (par match)              0.72 ->   1.38 [0.98 ; 1.80] ; écart +0.66 [+0.12 ; +1.22]
+  ballons gagnables hors B, gardés (%)                       5.19 ->  17.28 [9.68 ; 26.47] ; écart +12.09 [+2.93 ; +22.68]
+  départs par lecture de passe (par match)                   2.08 ->   2.32 [1.86 ; 2.92] ; écart +0.24 [-0.22 ; +0.72]
+  ballons touchés sans être tenus (par match)                5.36 ->   5.64 [4.80 ; 6.50] ; écart +0.28 [-0.66 ; +1.20]
+    repris par l'adversaire (par match)                      1.54 ->   2.12 [1.66 ; 2.60] ; écart +0.58 [+0.08 ; +1.10] ; bande 0.52 : ALERTE
+    il recule d'au moins 1 m (par match)                     3.04 ->   3.32 [2.64 ; 4.00] ; écart +0.28 [-0.46 ; +1.00] ; bande 0.73 : tenue
+    il sort dessus (par match)                               1.52 ->   1.22 [0.86 ; 1.58] ; écart -0.30 [-0.68 ; +0.06] ; bande 0.38 : tenue
+    tir adverse dans les 5 s (par match)                     0.76 ->   1.14 [0.80 ; 1.52] ; écart +0.38 [-0.02 ; +0.80] ; bande 0.41 : tenue
+    but adverse dans les 15 s (par match)                    0.36 ->   0.52 [0.30 ; 0.78] ; écart +0.16 [-0.10 ; +0.42] ; bande 0.26 : tenue
+  tirs des deux équipes (par match)                         34.68 ->  34.38 [32.14 ; 36.62] ; écart -0.30 [-2.42 ; +1.82]
+  buts des deux équipes (par match)                          5.92 ->   5.36 [4.70 ; 6.04] ; écart -0.56 [-1.46 ; +0.34]
+  nouveau moteur, pas de sortie décidés sur un contact qu'il ne peut pas encore faire : 0

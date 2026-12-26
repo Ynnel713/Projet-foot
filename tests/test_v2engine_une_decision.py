@@ -52,11 +52,12 @@ def test_keeper_who_does_not_come_out_does_not_take_the_loose_ball_from_the_defe
 
 
 def test_keeper_coming_out_leaves_a_single_field_chaser() -> None:
-    """Gardien qui sort (attaquant loin) : il va au ballon ; un seul joueur de champ de son équipe est désigné."""
+    """Gardien qui sort (attaquant loin, défenseurs plus loin du ballon que lui : `v2-realisme/L101`, il laisse le ballon au
+    partenaire qui y est avant lui) : il va au ballon ; un seul joueur de champ de son équipe est désigné."""
     from tests.scenes import Scene
 
     keeper = player("G", "home", 4.0, 34.0, "GK")
-    d1, d2 = player("D1", "home", 18.0, 30.0, "DC"), player("D2", "home", 20.0, 38.0, "DC")
+    d1, d2 = player("D1", "home", 24.0, 30.0, "DC"), player("D2", "home", 26.0, 38.0, "DC")
     scene = Scene.full([keeper, d1, d2, player("A", "away", 40.0, 34.0, "BU")], ball_at=Vec2(12.0, 34.0))
     intentions = {p.name: cerveau.think(p, scene.ball, scene.players, 1.0, None, None, scene.bloc, scene.defense,
                                         scene.transition) for p in scene.players}

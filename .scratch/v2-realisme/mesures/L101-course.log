@@ -1,0 +1,8 @@
+ballons au sol
+droit au point (moteur)    {'touché après un saut': 118, 'perdu': 21, 'touché': 161} ; retard médian 0.07 s, 95e centile 5.19 s
+élan compensé              {'touché': 300} ; retard médian 0.04 s, 95e centile 0.11 s
+arrêt au point             {'touché': 175, 'touché après un saut': 105, 'perdu': 20} ; retard médian 0.23 s, 95e centile 3.36 s
+ballons en l'air
+droit au point (moteur)    {'touché après un saut': 103, 'perdu': 46, 'touché': 151} ; retard médian 0.08 s, 95e centile 5.17 s
+élan compensé              {'touché': 297, 'perdu': 2, 'touché après un saut': 1} ; retard médian 0.03 s, 95e centile 0.11 s
+arrêt au point             {'touché': 162, 'perdu': 35, 'touché après un saut': 103} ; retard médian 0.21 s, 95e centile 3.82 s

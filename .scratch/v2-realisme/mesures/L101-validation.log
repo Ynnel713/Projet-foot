@@ -1,0 +1,79 @@
+44 épisodes ; écart entre le vol prévu et le vol réel (m) : médiane 0.0, 90e centile 0.0, maximum 0.0
+pris par le gardien : 5 ; instant réel moins premier instant possible (s) : médiane 0.10, minimum -0.00
+contrôle du premier contact, toutes passes à portée du gardien : {'touché': 20248, "plus de 0,2 s avant l'instant prévu": 227}
+  match 4, 32.5 min, Nicolas Kocik : ballon à toucher à 2.8 s, à 34 m du but, course 16.2 m, avance 0.5 s, B True, jugée au point visé (avance ou distance), question None ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 48} ; issue adversaire, Mohamed Amoura, après 4.8 s
+  match 4, 68.1 min, Nicolas Kocik : ballon à toucher à 3.0 s, à 31 m du but, course 17.6 m, avance 0.6 s, B True, jugée au point visé (avance ou distance), question None ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 40} ; issue adversaire, Sofiane Diop, après 4.0 s
+  match 5, 63.2 min, Jeffrey de Lange : ballon à toucher à 2.8 s, à 22 m du but, course 13.9 m, avance 1.3 s, B True, jugée au point visé (avance ou distance), question [2.3, False] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 23, 'placement avance au point visé sous sa marge': 22} ; issue adversaire, Keito Nakamura, après 4.5 s
+  match 8, 99.4 min, Egil Selvik : ballon à toucher à 1.2 s, à 15 m du but, course 5.3 m, avance 0.4 s, B True, jugée au point visé (avance ou distance), question [0.4, False] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 4, 'placement avance au point visé sous sa marge': 14} ; issue adversaire, Estéban Lepaul, après 1.8 s
+  match 9, 54.0 min, Paul Nardi : ballon à toucher à 2.5 s, à 31 m du but, course 14.4 m, avance 0.4 s, B True, jugée au point visé (avance ou distance), question [3.3, False] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 33, 'placement avance au point visé sous sa marge': 2} ; issue adversaire, Takumi Minamino, après 3.5 s
+  match 11, 65.2 min, Guillaume Restes : ballon à toucher à 2.7 s, à 21 m du but, course 14.7 m, avance 2.1 s, B True, refus dû au seul passeur, question [1.7, True] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 17, 'placement avance au point visé sous sa marge': 34} ; issue adversaire, Théo Le Bris, après 5.1 s
+  match 12, 67.7 min, Berke Özer : ballon à toucher à 4.4 s, à 27 m du but, course 22.9 m, avance 1.1 s, B True, jugée au point visé (avance ou distance), question [2.4, False] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 24, 'placement avance au point visé sous sa marge': 36} ; issue adversaire, Felix Mambimbi, après 6.0 s
+  match 13, 50.4 min, Nicolas Kocik : ballon à toucher à 4.4 s, à 29 m du but, course 30.5 m, avance 0.7 s, B True, jugée au point visé (avance ou distance), question [4.0, False] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 40, 'placement avance au point visé sous sa marge': 14} ; issue adversaire, Sofiane Diop, après 5.4 s
+  match 13, 97.1 min, Nicolas Kocik : ballon à toucher à 2.4 s, à 31 m du but, course 13.2 m, avance 2.1 s, B True, jugée au point visé (avance ou distance), question [4.2, False] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 42, 'placement avance au point visé sous sa marge': 7} ; issue adversaire, Gauthier Hein, après 4.9 s
+  match 16, 31.1 min, Robin Risser : ballon à toucher à 2.4 s, à 2 m du but, course 8.7 m, avance 9.0 s, B True, jugée au point visé (avance ou distance), question [0.7, True] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 7, 'placement un adversaire coupe avant lui (avec sa marge)': 1, 'placement avance au point visé sous sa marge': 16} ; issue gardien, Robin Risser, après 2.4 s
+  match 17, 101.5 min, Egil Selvik : ballon à toucher à 1.9 s, à 21 m du but, course 6.1 m, avance 1.5 s, B True, refus dû au seul passeur, question [1.3, True] ; {'placement ballon jugé hors de portée (plus de 15 m, un partenaire plus près)': 13, 'sortie': 39} ; issue gardien, Egil Selvik, après 5.2 s
+18 matchs ; passes adverses suivies 1336 par match ; gagnables par le gardien au départ 2.4 par match
+
+tous : 2.44 par match
+  issue : adversaire 66 % ; partenaire 23 % ; gardien 11 %
+  il part au ballon : jamais 82 %, dès le départ 2 %, après 1.3 s (médiane des autres)
+  recul d'au moins 1 m vers son but avant la fin : 93 % ; médiane 4.7 m
+  au départ de la passe, la course du moteur sans la condition des 15 m : jugée au point visé (avance ou distance) 80 % ; refus dû au seul passeur 14 % ; un adversaire coupe (au contact) 7 %
+  au départ de la passe, cause du moteur : ballon jugé hors de portée (plus de 15 m, un partenaire plus près) 75 % ; avance au point visé sous sa marge 16 % ; un adversaire coupe avant lui (avec sa marge) 7 % ; il part 2 %
+    pas sans partir :   49 %  placement, ballon jugé hors de portée (plus de 15 m, un partenaire plus près)
+    pas sans partir :   48 %  placement, avance au point visé sous sa marge
+    pas sans partir :    3 %  placement, un adversaire coupe avant lui (avec sa marge)
+  médianes : avance 0.3 s, course 5.3 m, point à 14.6 m du but, temps 2.1 s, ballon haut 36 %
+
+A. il doit courir (point à plus de 5 m de lui) : 1.33 par match
+  issue : adversaire 71 % ; partenaire 21 % ; gardien 8 %
+  il part au ballon : jamais 92 %, dès le départ 0 %, après 1.5 s (médiane des autres)
+  recul d'au moins 1 m vers son but avant la fin : 100 % ; médiane 6.5 m
+  au départ de la passe, la course du moteur sans la condition des 15 m : jugée au point visé (avance ou distance) 79 % ; refus dû au seul passeur 12 % ; un adversaire coupe (au contact) 8 %
+  au départ de la passe, cause du moteur : ballon jugé hors de portée (plus de 15 m, un partenaire plus près) 100 %
+    pas sans partir :   60 %  placement, ballon jugé hors de portée (plus de 15 m, un partenaire plus près)
+    pas sans partir :   37 %  placement, avance au point visé sous sa marge
+    pas sans partir :    3 %  placement, un adversaire coupe avant lui (avec sa marge)
+  médianes : avance 0.4 s, course 10.1 m, point à 17.1 m du but, temps 2.5 s, ballon haut 42 %
+
+B. parmi A, avance d'au moins sa marge et point à sa portée : il devrait sortir : 0.61 par match
+  issue : adversaire 82 % ; gardien 18 %
+  il part au ballon : jamais 91 %, dès le départ 0 %, après 1.3 s (médiane des autres)
+  recul d'au moins 1 m vers son but avant la fin : 100 % ; médiane 6.7 m
+  au départ de la passe, la course du moteur sans la condition des 15 m : jugée au point visé (avance ou distance) 82 % ; refus dû au seul passeur 18 %
+  au départ de la passe, cause du moteur : ballon jugé hors de portée (plus de 15 m, un partenaire plus près) 100 %
+    pas sans partir :   67 %  placement, ballon jugé hors de portée (plus de 15 m, un partenaire plus près)
+    pas sans partir :   33 %  placement, avance au point visé sous sa marge
+    pas sans partir :    0 %  placement, un adversaire coupe avant lui (avec sa marge)
+  médianes : avance 1.1 s, course 14.4 m, point à 26.5 m du but, temps 2.7 s, ballon haut 9 %
+
+B, hors de la surface : 0.39 par match
+  issue : adversaire 86 % ; gardien 14 %
+  il part au ballon : jamais 86 %, dès le départ 0 %, après 1.3 s (médiane des autres)
+  recul d'au moins 1 m vers son but avant la fin : 100 % ; médiane 7.4 m
+  au départ de la passe, la course du moteur sans la condition des 15 m : jugée au point visé (avance ou distance) 86 % ; refus dû au seul passeur 14 %
+  au départ de la passe, cause du moteur : ballon jugé hors de portée (plus de 15 m, un partenaire plus près) 100 %
+    pas sans partir :   80 %  placement, ballon jugé hors de portée (plus de 15 m, un partenaire plus près)
+    pas sans partir :   20 %  placement, avance au point visé sous sa marge
+  médianes : avance 0.7 s, course 16.2 m, point à 30.8 m du but, temps 2.8 s, ballon haut 0 %
+
+A sans B : course trop serrée ou trop loin : 0.72 par match
+  issue : adversaire 62 % ; partenaire 38 %
+  il part au ballon : jamais 92 %, dès le départ 0 %, après 1.7 s (médiane des autres)
+  recul d'au moins 1 m vers son but avant la fin : 100 % ; médiane 6.3 m
+  au départ de la passe, la course du moteur sans la condition des 15 m : jugée au point visé (avance ou distance) 77 % ; un adversaire coupe (au contact) 15 % ; refus dû au seul passeur 8 %
+  au départ de la passe, cause du moteur : ballon jugé hors de portée (plus de 15 m, un partenaire plus près) 100 %
+    pas sans partir :   51 %  placement, ballon jugé hors de portée (plus de 15 m, un partenaire plus près)
+    pas sans partir :   43 %  placement, avance au point visé sous sa marge
+    pas sans partir :    6 %  placement, un adversaire coupe avant lui (avec sa marge)
+  médianes : avance 0.1 s, course 8.7 m, point à 13.0 m du but, temps 2.3 s, ballon haut 69 %
+
+Population B : 11 ballons en 18 matchs
+  H1, la question vient trop tard                       72.7 % [37.5 ; 100.0] : COMPTE
+  H2a, jugée au point visé (avance ou distance)         81.8 % [50.0 ; 100.0] : COMPTE
+  H2b, un adversaire coupe (au contact)                  0.0 % [0.0 ; 0.0] : NÉGLIGEABLE
+  H2c, refus dû au seul passeur                         18.2 % [0.0 ; 45.5] : AMBIGUË
+  course accordée d'emblée                               0.0 % [0.0 ; 0.0]
+  ne part jamais au ballon                              90.9 % [66.7 ; 100.0]
+  recule d'au moins 1 m                                100.0 % [100.0 ; 100.0]
+  l'adversaire prend le ballon                          81.8 % [54.5 ; 100.0]

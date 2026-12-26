@@ -192,9 +192,9 @@ def test_tacles_d_un_match_recomptes_sous_la_sonde(monkeypatch):
                          (key, "tacles 40-70"): int(40.0 < depth <= 70.0)})
         return result
     monkeypatch.setattr(match, "resolve_tackle", recorder)
-    # graine 9 depuis le v2-realisme/L164d : la 3 n'a plus de tacle entre 40 et 70 m en 12 min (parties changées) ; graines
-    # 0 à 16, la 9 a la plus large marge (2 tacles, tous entre 40 et 70 m, 1 faute, 1 gagné)
-    out = sp.play(9, None, duration_minutes=12.0, keep_cases=True)
+    # graine 4 depuis le v2-realisme/L101 : la 9 n'a plus de tacle gagné en 12 min (parties changées) ; seule des graines 0 à
+    # 16 à montrer les trois cas (2 tacles, 1 faute, 1 gagné, 1 entre 40 et 70 m)
+    out = sp.play(4, None, duration_minutes=12.0, keep_cases=True)
     for key, cell in out["cellules"].items():
         assert [cell.get(k, 0) for k in ("tacles", "fautes", "tacles 40-70")] == [
             seen[(key, k)] for k in ("tacles", "fautes", "tacles 40-70")], key
