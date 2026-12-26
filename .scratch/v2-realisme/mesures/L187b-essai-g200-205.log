@@ -1,0 +1,34 @@
+6 matchs appariés
+contrôle  contraste d'élan -7.4 % -> +12.9 %, net +22.0 [+9.4 ; +39.9] ; seuil 7.0 : TENU
+          gêne moyenne 0.2858 -> 0.4527 (+58.4 % ± 3.3)
+          issue moyenne 0.0397 -> 0.0428 (+7.9 % ± 3.0)
+passe     contraste d'élan +0.9 % -> +17.4 %, net +16.4 [+15.7 ; +17.3] ; seuil 8.1 : TENU
+          gêne moyenne 0.6078 -> 0.6101 (+0.4 % ± 1.5)
+          issue moyenne 0.0667 -> 0.0673 (+0.8 % ± 0.7)
+conduite  contraste d'élan +5.1 % -> +56.7 %, net +49.1 [+37.5 ; +62.1]
+          gêne moyenne 0.7109 -> 0.6366 (-10.4 % ± 2.9)
+          issue moyenne 0.0242 -> 0.0221 (-8.7 % ± 4.6)
+délai     contraste d'élan -2.0 % -> -19.4 %, net -17.8 [-20.5 ; -14.6]
+          gêne moyenne 0.3068 -> 0.4690 (+52.9 % ± 2.7)
+          issue moyenne 1.9206 -> 1.7467 (-9.1 % ± 1.5)
+contrôles ratés, part tirée         0.0395 ->    0.0436 (+10.4 % ± 9.2)
+passes en une touche, part          0.1724 ->    0.1966 (+14.0 % ± 7.5)
+passes par match                 1316.3333 -> 1349.6667 (+2.5 % ± 2.4)
+contrôles par match              1370.0000 -> 1412.5000 (+3.1 % ± 2.7)
+pas de conduite par match        3370.0000 -> 3940.8333 (+16.9 % ± 8.2)
+gêne du porteur qui conduit         0.6935 ->    0.5586 (-19.5 % ± 3.8)
+réussite des passes au pied, avant : 88.5 % ; adversaire qui se rapproche vite moins lentement +0.5 points [-0.4 ; +1.6], 3125 passes comparées (vrais matchs : -1.1 [-2.9 ; +1.0], 85.8 %)
+réussite des passes au pied, après : 87.9 % ; adversaire qui se rapproche vite moins lentement -2.0 points [-4.4 ; -0.1], 3197 passes comparées (vrais matchs : -1.1 [-2.9 ; +1.0], 85.8 %)
+vitesse réelle du porteur, inversions d'au moins 0.5 m/s par minute de conduite : 17.71 -> 18.19 (+0.48 ± 1.62, +2.7 %) ; bande ± 1.62 : dans la bande
+  dont dans les 0.5 s qui suivent un franchissement de 1 m : 7.22 -> 7.20 (-0.02 ± 1.42) ; part après 40 %
+essai (hausse au-delà de + 5 % dont l'intervalle exclut 0) : SÉRIE
+
+étape 1 seule, graines 0 à 5 :
+6 matchs en 163 s, moteur C:\simulafoot-series\L187b-etape1
+empreintes identiques 6 sur 6
+moteur du L164d sous la sonde, graines 0 à 5 puis 200 à 205 :
+6 matchs en 145 s, moteur C:\simulafoot-series\L187-base
+empreintes identiques 6 sur 6
+6 matchs en 124 s, moteur C:\simulafoot-series\L187-base
+moteur modifié :
+6 matchs en 150 s, moteur C:\simulafoot-series\L187b

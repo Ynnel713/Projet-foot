@@ -1,0 +1,34 @@
+L187b : gardes des dettes, témoins et classe de gêne 0 à 0,1 ; moteur du L164d contre moteur modifié, appariés par graine (PC). Plafond des centraux 435 m, bande haute des milieux défensifs 714,8 m, DEC-289 au rejeu 731,0 m.
+
+Graines 0 à 99 (L164d-banc-100.json, L187b-banc-100.json)
+  distance au-dessus de 19,8 km/h par joueur (m) : DC : 428,25 -> 447,64 (appariés 100 : 19,39 ± 10,41) ; à 0,1 près 428,2 -> 447,6
+  distance au-dessus de 19,8 km/h par joueur (m) : MDC : 697,64 -> 731,40 (appariés 78 : 33,76 ± 24,93) ; à 0,1 près 697,6 -> 731,4
+  gardien : face-à-face par match : 17,82 -> 20,52 (appariés 100 : 2,70 ± 1,44) ; à 0,1 près 17,8 -> 20,5
+  face-à-face : tirs par match : 2,82 -> 3,68 (appariés 100 : 0,86 ± 0,46) ; à 0,1 près 2,8 -> 3,7
+  ballon libre : épisodes disputés par match : 122,70 -> 130,22 (appariés 100 : 7,52 ± 3,10) ; à 0,1 près 122,7 -> 130,2
+  conduites à gêne de 0 à 0,1, avant : 27,2 par match ; risque évalué 0,50 % ; perte réelle 0,59 %
+  conduites à gêne de 0 à 0,1, après : 100,3 par match ; risque évalué 0,54 % ; perte réelle 1,74 %
+
+Graines 100 à 199 (L164d-banc-g100-199.json, L187b-banc-g100-199.json)
+  distance au-dessus de 19,8 km/h par joueur (m) : DC : 418,78 -> 444,32 (appariés 100 : 25,54 ± 10,60) ; à 0,1 près 418,8 -> 444,3
+  distance au-dessus de 19,8 km/h par joueur (m) : MDC : 702,24 -> 717,61 (appariés 78 : 15,38 ± 22,84) ; à 0,1 près 702,2 -> 717,6
+  gardien : face-à-face par match : 17,53 -> 21,50 (appariés 100 : 3,97 ± 1,41) ; à 0,1 près 17,5 -> 21,5
+  face-à-face : tirs par match : 2,92 -> 3,93 (appariés 100 : 1,01 ± 0,49) ; à 0,1 près 2,9 -> 3,9
+  ballon libre : épisodes disputés par match : 123,43 -> 128,25 (appariés 100 : 4,82 ± 3,07) ; à 0,1 près 123,4 -> 128,2
+  conduites à gêne de 0 à 0,1, avant : 25,8 par match ; risque évalué 0,54 % ; perte réelle 0,54 %
+  conduites à gêne de 0 à 0,1, après : 102,7 par match ; risque évalué 0,54 % ; perte réelle 1,62 %
+L142-cand-banc-100 : face-à-face 20,59 par match
+L142-cand-banc-g100-199 : face-à-face 21,69 par match
+L195-banc-100 : face-à-face 18,92 par match
+L195-banc-g100-199 : face-à-face 18,24 par match
+
+Volumes de la classe de gêne 0 à 0,1 (réserve A1 de l'expert) : intervalles par match x perte réelle
+  L164d-banc-100 : 0,16 perte par match dans cette classe
+  L187b-banc-100 : 1,74 perte par match dans cette classe
+  L164d-banc-g100-199 : 0,14 perte par match dans cette classe
+  L187b-banc-g100-199 : 1,66 perte par match dans cette classe
+  L164d-banc-100 : 178,5 s de calcul par match
+  L187b-banc-100 : 188,2 s de calcul par match
+  L164d-banc-g100-199 : 177,3 s de calcul par match
+  L187b-banc-g100-199 : 187,6 s de calcul par match
+  sha256 abrégé de v2engine/ de la copie modifiée, relevé avant et après chaque série : d5fb9f0253403c0c (relu le 26/12/2026 sur la copie avant sa suppression)

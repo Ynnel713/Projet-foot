@@ -1,0 +1,28 @@
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.92 ; candidat 12.04 ; écart +0.1261 (+1.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.99 ; candidat 14 ; écart +0.006112 (+0.0%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.42 ; candidat 32.62 ; écart +0.2002 (+0.6%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.1588 ; candidat 0.1629 ; écart +0.004061 (+2.6%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+5. Couverture du presseur (part)
+  référence 0.5981 ; candidat 0.5816 ; écart -0.01648 (-2.8%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8828 ; candidat 0.879 ; écart -0.003839 (-0.4%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 7.46 ; candidat 8.77 ; écart +1.31 (+17.6%) ; bande ± 10.6% ; n = 100 ; alerte si hausse ; alerte
+8. Hors-jeu par match
+  référence 4.38 ; candidat 4.62 ; écart +0.24 (+5.5%) ; bande ± 13.9% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.0679 ; candidat 0.0701 ; écart +0.0022 (+3.2%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 5.5 ; candidat 5.45 ; écart -0.05 (-0.9%) ; bande ± 12.8% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 17.28 ; candidat 17.55 ; écart +0.27 (+1.6%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; vert
+12. Gardien : face-à-face par match (témoin)
+  référence 17.82 ; candidat 20.52 ; écart +2.7 (+15.2%) ; bande ± 8.1% ; n = 100 ; alerte si hausse ; alerte
+
+Alertes : 2

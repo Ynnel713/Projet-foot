@@ -1,0 +1,455 @@
+diff --git a/scripts/v2_indicators.py b/scripts/v2_indicators.py
+index 8f6eaa49..e437d1f5 100644
+--- a/scripts/v2_indicators.py
++++ b/scripts/v2_indicators.py
+@@ -35,7 +35,7 @@ from v2engine.movement import PlayerState, max_speed_mps
+ from v2engine.offside import offside_at_pass, offside_line
+ from ligue1sim.pitch_geometry import GOAL_WIDTH_M
+ from v2engine import couloirs, freinage
+-from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_probability, pressure
++from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_probability, PRESSURE_RADIUS_M, pressure
+ from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
+ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block_probability, occasion_quality, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
+                                shooting_note)
+@@ -1009,7 +1009,9 @@ class Collector:
+         (0 : aucun adversaire à 5 m ; 1 : au contact). `duration_s` : durée tirée (lot v2-realisme/L17 : l'intervalle
+         s'allonge quand il attend de rejoindre le ballon poussé devant lui)."""
+         gene = pressure(holder, opponents)
+-        classes = ["conduite"] + (["conduite libre"] if gene < 0.1 else []) + (["conduite serrée"] if gene >= 0.5 else [])
++        # classes en distance, comme avant le v2-realisme/L187b (4,5 m et 2,5 m) : même définition d'une série à l'autre
++        near = min((holder.position.distance_to(o.position) for o in opponents), default=PRESSURE_RADIUS_M) / PRESSURE_RADIUS_M
++        classes = ["conduite"] + (["conduite libre"] if 1.0 - near < 0.1 else []) + (["conduite serrée"] if 1.0 - near >= 0.5 else [])
+         for name in classes:
+             self.count[name + " : intervalles"] += 1
+             self.count[name + " : pertes"] += bool(lost)
+diff --git a/tests/test_sonde_ligne_reelle.py b/tests/test_sonde_ligne_reelle.py
+index f0fe42a6..f96cf90a 100644
+--- a/tests/test_sonde_ligne_reelle.py
++++ b/tests/test_sonde_ligne_reelle.py
+@@ -109,8 +109,8 @@ def test_a_carrier_pressed_more_often_is_a_situation_and_not_the_rule() -> None:
+ 
+ def test_the_blank_trial_lowers_the_line_near_goal_and_gives_the_engine_back() -> None:
+     before = s.bloc_module.BLOCK_SHIFT
+-    trial = s.play(0, 3.0, follow=0.7)
+-    assert s.bloc_module.BLOCK_SHIFT == before and trial["empreinte"] != s.play(0, 3.0)["empreinte"]
++    trial = s.play(2, 3.0, follow=0.7)  # graine 2 : des cases jamais plafonnées, qu'il faut plus bas (graine 0 n'en a plus au L187b)
++    assert s.bloc_module.BLOCK_SHIFT == before and trial["empreinte"] != s.play(2, 3.0)["empreinte"]
+     cells = [{f: c[i] / c[0] for f, i in s.F.items()} for k, c in trial["lignes"].items() if k.startswith(f"{s.CRAFT_ALL}|") and c[0]]
+     far = [c for c in cells if abs(c["b"] - 52.5) > 15.0]  # loin du centre, 0,5 et 0,7 diffèrent d'au moins 3 m
+     assert far and all(c["base"] == pytest.approx(35.0 + 0.7 * (c["b"] - 52.5), abs=0.6) for c in far)
+diff --git a/tests/test_sonde_profils.py b/tests/test_sonde_profils.py
+index 629851d7..382a338d 100644
+--- a/tests/test_sonde_profils.py
++++ b/tests/test_sonde_profils.py
+@@ -119,8 +119,8 @@ def test_gestes_et_passes_coupees_retrouves_dans_le_journal(monkeypatch):
+         kept["trace"] = real(*args, **kwargs)
+         return kept["trace"]
+     monkeypatch.setattr(match, "simulate_match", simulate)
+-    # graine renouvelée au ticket v2-realisme/L164c2 (le moteur engendre le match ; avant : 3) : 3 gestes, 6 passes coupées
+-    out = sp.play(15, None, duration_minutes=12.0, keep_cases=True)
++    # graine renouvelée au ticket v2-realisme/L187b (le moteur engendre le match ; avant : 15) : 3 gestes, 11 passes coupées
++    out = sp.play(4, None, duration_minutes=12.0, keep_cases=True)
+     events = kept["trace"].events
+     backs = {p.name for t in kept["trace"].ticks[:1] for p in t.players if p.poste in sp.GROUP}
+     gestures = [e for e in events if e.kind in (CONTOURNEMENT, CROCHET) and e.other in backs]
+@@ -192,9 +192,9 @@ def test_tacles_d_un_match_recomptes_sous_la_sonde(monkeypatch):
+                          (key, "tacles 40-70"): int(40.0 < depth <= 70.0)})
+         return result
+     monkeypatch.setattr(match, "resolve_tackle", recorder)
+-    # graine 9 depuis le v2-realisme/L164d : la 3 n'a plus de tacle entre 40 et 70 m en 12 min (parties changées) ; graines
+-    # 0 à 16, la 9 a la plus large marge (2 tacles, tous entre 40 et 70 m, 1 faute, 1 gagné)
+-    out = sp.play(9, None, duration_minutes=12.0, keep_cases=True)
++    # graine 12 depuis le v2-realisme/L187b : la 9 n'a plus de tacle entre 40 et 70 m en 12 min (parties changées) ; graines
++    # 0 à 16, la 12 a la plus large marge (3 tacles, dont 2 entre 40 et 70 m, 1 gagné)
++    out = sp.play(12, None, duration_minutes=12.0, keep_cases=True)
+     for key, cell in out["cellules"].items():
+         assert [cell.get(k, 0) for k in ("tacles", "fautes", "tacles 40-70")] == [
+             seen[(key, k)] for k in ("tacles", "fautes", "tacles 40-70")], key
+diff --git a/tests/test_tableau_ecran.py b/tests/test_tableau_ecran.py
+index 0218a507..1568964f 100644
+--- a/tests/test_tableau_ecran.py
++++ b/tests/test_tableau_ecran.py
+@@ -206,12 +206,12 @@ def test_a_real_match_keeps_its_score_and_marks_the_break():
+     from ligue1sim.season import CLUBS_PATH
+     from v2engine.match import simulate_match
+     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
+-    random.seed(t.AUDIT_SEED)
+-    plain = simulate_match(clubs[0], clubs[1], tick_seconds=t.STEP_S, duration_minutes=6.0)
++    random.seed(t.AUDIT_SEED + 1)  # graine 1 : la 0 n'a plus de tir en 6 min depuis le v2-realisme/L187b
++    plain = simulate_match(clubs[2], clubs[3], tick_seconds=t.STEP_S, duration_minutes=6.0)
+     films = []
+     real_read, t.read = t.read, lambda f: films.append(f) or real_read(f)
+     try:
+-        played = t.play(0, duration_minutes=6.0)
++        played = t.play(1, duration_minutes=6.0)
+     finally:
+         t.read = real_read
+     assert played["score"] == [plain.home_goals, plain.away_goals]
+diff --git a/tests/test_v2_l187b_gene.py b/tests/test_v2_l187b_gene.py
+new file mode 100644
+index 00000000..5ad1d01b
+--- /dev/null
++++ b/tests/test_v2_l187b_gene.py
+@@ -0,0 +1,145 @@
++"""Ticket v2-realisme/L187b (DEC-290) : la gêne se lit au temps d'arrivée de l'adversaire, pas à sa distance. À distance
++égale, un adversaire lancé vers le joueur gêne plus qu'un adversaire planté, et un adversaire qui s'éloigne gêne moins."""
++
++from __future__ import annotations
++
++import math
++import random
++
++import pytest
++
++from v2engine import possession
++from v2engine.geometry import Vec2
++from v2engine.movement import PlayerState, body_rated, own_body, time_to_meet_s, time_to_reach_s
++from v2engine.portee import LEG_REACH_M
++from v2engine.possession import PRESSURE_RADIUS_M, pressure
++
++
++def _player(x: float = 50.0, y: float = 34.0, velocity=(0.0, 0.0), team: str = "home", **notes) -> PlayerState:
++    notes = {"Pace": 60, "Acceleration": 60, "Agility": 60, "Stamina": 60, **notes}
++    return PlayerState(name=team, team=team, poste="DC", position=Vec2(x, y), velocity=Vec2(*velocity), pace=notes["Pace"],
++                       acceleration=notes["Acceleration"], stamina=60, home_target=Vec2(x, y), attributes=notes)
++
++
++def _rival(distance: float, closing: float = 0.0, side: float = 0.0, **notes) -> PlayerState:
++    """Adversaire à `distance` devant le joueur ; `closing` : vitesse vers lui ; `side` : de côté."""
++    return _player(50.0 + distance, velocity=(-closing, side), team="away", **notes)
++
++
++def _by_distance(distance: float) -> float:
++    return max(0.0, 1.0 - distance / PRESSURE_RADIUS_M)
++
++
++@pytest.mark.parametrize("distance", [0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 4.9, 5.0, 6.0, 12.0])
++def test_planted_opponent_keeps_the_distance_law(distance: float) -> None:
++    assert pressure(_player(), [_rival(distance)]) == pytest.approx(_by_distance(distance), abs=0.01)
++
++
++@pytest.mark.parametrize("distance", [2.0, 3.0, 4.0])
++def test_run_of_the_opponent_changes_the_pressure(distance: float) -> None:
++    toward, planted, away = (pressure(_player(), [_rival(distance, v)]) for v in (6.0, 0.0, -4.0))
++    assert toward > planted + 0.1 and away < planted - 0.1
++
++
++@pytest.mark.parametrize("distance", [2.0, 3.0, 4.0])
++def test_run_of_the_player_changes_the_pressure(distance: float) -> None:
++    coming, still, leaving = (pressure(_player(velocity=(v, 0.0)), [_rival(distance)]) for v in (5.0, 0.0, -5.0))
++    assert coming > still + 0.05 and leaving < still - 0.05
++
++
++def test_within_reach_only_the_distance_counts() -> None:
++    for distance in (0.2, 0.7, LEG_REACH_M):
++        for closing in (-8.0, 0.0, 8.0):
++            assert pressure(_player(velocity=(3.0, 2.0)), [_rival(distance, closing)]) == pytest.approx(_by_distance(distance))
++
++
++def test_crossing_the_reach_makes_no_jump() -> None:
++    for closing in (0.0, 7.0):
++        inside, outside = (pressure(_player(), [_rival(LEG_REACH_M + e, closing)]) for e in (-1e-6, 1e-6))
++        assert outside == pytest.approx(inside, abs=1e-3)
++
++
++def test_known_jump_when_the_opponent_is_past_the_reach() -> None:
++    """Saut connu et accepté (réserve A2 de l'expert, `L187a`) : à portée de jambe il gêne ; juste au-delà, s'il s'éloigne ou
++    si le joueur vient de le dépasser, presque plus."""
++    assert pressure(_player(), [_rival(1.0, -3.0)]) == pytest.approx(0.8)
++    assert pressure(_player(), [_rival(1.01, -3.0)]) == pytest.approx(0.36, abs=0.02)
++    assert pressure(_player(), [_rival(1.01, -5.0)]) == 0.0
++    assert pressure(_player(velocity=(-5.0, 0.0)), [_rival(1.0)]) == pytest.approx(0.8)
++    assert pressure(_player(velocity=(-5.0, 0.0)), [_rival(1.01)]) < 0.1
++
++
++def test_almost_still_player_is_pressed_like_a_still_one() -> None:
++    for distance in (1.5, 3.0, 4.5):
++        for closing in (0.0, 5.0, -3.0):
++            still, almost = (pressure(_player(velocity=(v, 0.0)), [_rival(distance, closing)]) for v in (0.0, 1e-6))
++            assert almost == pytest.approx(still, abs=1e-3)
++
++
++def test_far_or_missing_opponents_do_not_press() -> None:
++    assert pressure(_player(), []) == 0.0
++    assert pressure(_player(), [_rival(30.0, 9.0)]) == 0.0
++    assert pressure(_player(velocity=(-8.0, 0.0)), [_rival(4.0)]) == 0.0  # il s'enfuit
++
++
++def test_most_pressing_opponent_counts_whatever_the_order() -> None:
++    planted, launched = _rival(3.0), _rival(4.0, 8.0)
++    alone = [pressure(_player(), [o]) for o in (planted, launched)]
++    assert alone[1] > alone[0]  # plus loin, mais lancé
++    assert pressure(_player(), [planted, launched]) == pytest.approx(max(alone)) == pressure(_player(), [launched, planted])
++
++
++def test_notes_of_the_opponent_are_not_read_again() -> None:
++    slow, fast = (pressure(_player(), [_rival(3.0, 4.0, Pace=n, Acceleration=n, Agility=n)]) for n in (11, 99))
++    assert slow == fast
++
++
++def test_pressure_is_the_law_written_in_dec_290() -> None:
++    """Contre un balayage direct : premier instant où le corps de référence est à portée de jambe."""
++    rng, body = random.Random(187), body_rated(55.0)
++    for _ in range(60):
++        player = _player(velocity=(rng.uniform(-6, 6), rng.uniform(-6, 6)))
++        rival = _player(50.0 + rng.uniform(-6, 6), 34.0 + rng.uniform(-6, 6), (rng.uniform(-6, 6), rng.uniform(-6, 6)), "away")
++        distance = player.position.distance_to(rival.position)
++        if distance <= LEG_REACH_M:
++            continue
++        t = time_to_meet_s(rival, player.position, player.velocity, LEG_REACH_M, body)
++        covered = body.top_mps * (t - body.tau_s * (1.0 - math.exp(-t / body.tau_s)))
++        assert pressure(player, [rival]) == pytest.approx(_by_distance(LEG_REACH_M + covered), abs=1e-6)
++
++
++def test_meeting_with_a_reach_a_body_and_a_limit() -> None:
++    rng = random.Random(7)
++    for _ in range(40):
++        runner = _player(velocity=(rng.uniform(-6, 6), rng.uniform(-6, 6)))
++        place, run = Vec2(50.0 + rng.uniform(-9, 9), 34.0 + rng.uniform(-9, 9)), Vec2(rng.uniform(-6, 6), rng.uniform(-6, 6))
++        full = time_to_meet_s(runner, place, run)
++        assert time_to_meet_s(runner, place, run, body=own_body(runner)) == full
++        near = time_to_meet_s(runner, place, run, 1.0)
++        assert near <= full
++        assert time_to_meet_s(runner, place, run, 1.0, limit_s=near + 1e-6) == near
++        if near > 1e-3:
++            assert time_to_meet_s(runner, place, run, 1.0, limit_s=near * 0.99) == math.inf
++    assert time_to_meet_s(_player(), Vec2(60.0, 34.0), Vec2(0.0, 0.0)) == time_to_reach_s(_player(), Vec2(60.0, 34.0))
++
++
++def test_horizon_is_where_the_pressure_ends() -> None:
++    assert LEG_REACH_M + possession._covered_from_rest_m(possession._PRESSURE_HORIZON_S) == pytest.approx(PRESSURE_RADIUS_M)
++
++
++def test_last_scene_is_remembered_by_value() -> None:
++    """Deux scènes différentes, avec les mêmes objets modifiés sur place : la gêne est refaite."""
++    player, rival = _player(), _rival(3.0)
++    first = pressure(player, [rival])
++    rival.position = Vec2(52.0, 34.0)
++    assert pressure(player, [rival]) == pytest.approx(_by_distance(2.0), abs=0.01) != first
++    player.velocity = Vec2(-6.0, 0.0)
++    assert pressure(player, [rival]) < 0.3
++
++
++def test_skipping_hopeless_opponents_changes_nothing() -> None:
++    rng = random.Random(11)
++    for _ in range(300):
++        player = _player(velocity=(rng.uniform(-7, 7), rng.uniform(-5, 5)))
++        rivals = [_player(50.0 + rng.gauss(0, 7), 34.0 + rng.gauss(0, 7), (rng.uniform(-9, 9), rng.uniform(-5, 5)), "away") for _ in range(6)]
++        assert pressure(player, rivals) == pytest.approx(max(pressure(player, [r]) for r in rivals), abs=1e-9)
+diff --git a/v2engine/match.py b/v2engine/match.py
+index ffb263a1..4d86ed54 100644
+--- a/v2engine/match.py
++++ b/v2engine/match.py
+@@ -1288,6 +1288,7 @@ def _record_decision(decisions: list[DecisionRecord] | None, memory: PerceptionM
+                                     getattr(action, "backheel", False),
+                                     len(unseen(holder, rivals)), len(unseen(holder, rivals, PRESSURE_RADIUS_M)),
+                                     seen_back.age_mean_s, seen_back.error_mean_m, seen_back.error_max_m,
++                                    # adversaires à 5 m : un compte pour le journal, en distance, pas la gêne
+                                     seen_back.stale, sum(near.position.distance_to(holder.position) <= PRESSURE_RADIUS_M
+                                                          for near in rivals),
+                                     getattr(action, "one_touch", False), getattr(action, "lofted", False),
+diff --git a/v2engine/movement.py b/v2engine/movement.py
+index 54f0770d..8a8231a8 100644
+--- a/v2engine/movement.py
++++ b/v2engine/movement.py
+@@ -8,6 +8,7 @@ from __future__ import annotations
+ import math
+ from dataclasses import dataclass
+ from functools import lru_cache
++from typing import NamedTuple
+ 
+ from v2engine.condition import PlayerCondition, effective_rating
+ from v2engine.geometry import Vec2, clamp_to_pitch
+@@ -340,25 +341,41 @@ def reaches_by(state: PlayerState, point: Vec2, t_s: float) -> bool:
+ MEETING_STEP_S = 0.1  # pas de recherche de `time_to_meet_s`, celui du moteur ; calcul seulement : un passage plus bref est retrouvé
+ 
+ 
+-def _gap_m(state: PlayerState, point: Vec2, t_s: float) -> float:
+-    """Distance (m) qui manque à `state` pour être en `point` à l'instant `t_s` ; 0 ou moins : il peut y être. Même modèle que
+-    `time_to_reach_s` (élan contraire freiné, puis disque atteignable)."""
+-    velocity = state.velocity
+-    x, y = point.x - state.position.x, point.y - state.position.y
++class Body(NamedTuple):
++    """Ce qu'un corps peut faire en course (ticket v2-realisme/L187b) : vitesse de pointe, montée en vitesse, freinage."""
++
++    top_mps: float
++    tau_s: float
++    decel_mps2: float
++
++
++def own_body(state: PlayerState) -> Body:
++    """Le corps de `state` à cet instant."""
++    return Body(reachable_speed_mps(state), accel_tau_s(state.acceleration), decel_max_mps2(effective_rating(state, "Agility")))
++
++
++def body_rated(note: float) -> Body:
++    """Corps frais d'une même note en Pace, Acceleration et Agility ; ne lit aucun joueur."""
++    return Body(max_speed_mps(note), accel_tau_s(note), decel_max_mps2(note))
++
++
++def _gap_m(position: Vec2, velocity: Vec2, body: Body, point: Vec2, t_s: float) -> float:
++    """Distance (m) qui manque à `body`, parti de `position` à `velocity`, pour être en `point` à l'instant `t_s` ; 0 ou
++    moins : il peut y être. Même modèle que `time_to_reach_s` (élan contraire freiné, puis disque atteignable)."""
++    top_mps, tau, decel = body
++    x, y = point.x - position.x, point.y - position.y
+     length = math.hypot(x, y)
+     if length < 1e-9:  # sur le point : tout son élan l'en éloigne, il doit s'arrêter et revenir
+         along, side = -velocity.length(), 0.0
+     else:
+         along, side = (velocity.x * x + velocity.y * y) / length, abs(velocity.x * y - velocity.y * x) / length
+-    top_mps = reachable_speed_mps(state)
+     if along < 0.0:
+-        brake_s = -along / decel_max_mps2(effective_rating(state, "Agility"))
++        brake_s = -along / decel
+         ahead, drift = length - 0.5 * along * brake_s, side * brake_s
+         length, t_s = math.hypot(ahead, drift), t_s - brake_s
+         if t_s < 0.0:  # il freine encore : le temps de freinage qui reste compte aussi (continu à la fin du freinage)
+             return length - top_mps * t_s
+         along, side = -side * drift / length, side * ahead / length
+-    tau = accel_tau_s(state.acceleration)
+     gain = tau * (1.0 - math.exp(-t_s / tau))
+     return math.hypot(length - along * gain, side * gain) - top_mps * (t_s - gain)
+ 
+@@ -366,22 +383,28 @@ def _gap_m(state: PlayerState, point: Vec2, t_s: float) -> float:
+ def can_be_at(state: PlayerState, point: Vec2, t_s: float) -> bool:
+     """`state` peut-il être en `point` À l'instant `t_s` (ticket v2-realisme/L164d) ? Y être passé avant ne suffit pas : un
+     joueur lancé ne peut pas s'y arrêter pour attendre."""
+-    return _gap_m(state, point, t_s) <= REACH_BOUND_TOLERANCE
++    return _gap_m(state.position, state.velocity, own_body(state), point, t_s) <= REACH_BOUND_TOLERANCE
+ 
+ 
+-def time_to_meet_s(state: PlayerState, place: Vec2, velocity: Vec2) -> float:
++def time_to_meet_s(state: PlayerState, place: Vec2, velocity: Vec2, reach_m: float = 0.0, body: Body | None = None,
++                   limit_s: float = math.inf) -> float:
+     """Temps (s) pour que `state` rejoigne une cible en mouvement (ticket v2-realisme/L164d, DEC-288) : premier instant T où
+     il peut être (`can_be_at`) là où elle sera, `place + velocity × T` bornée au terrain (toujours une réponse, même face
+     à une cible plus rapide). Recherche pas à pas ; entre deux pas, la cible peut croiser le joueur puis lui échapper : si
+-    l'écart passe par un creux, on cherche son fond. Cible immobile : `time_to_reach_s`."""
++    l'écart passe par un creux, on cherche son fond. Cible immobile : `time_to_reach_s`.
++    Ticket v2-realisme/L187b : `reach_m`, il suffit d'en être à cette distance ; `body`, le corps qui court à la place du sien
++    (même départ, même élan) ; `limit_s`, instant au-delà duquel la réponse ne sert plus : infini."""
+     speed = velocity.length()
+-    if speed < 1e-9:
++    if speed < 1e-9 and reach_m <= 0.0 and body is None:
+         return time_to_reach_s(state, place)
++    start, momentum, runner = state.position, state.velocity, body or own_body(state)
+ 
+     def gap(t: float) -> float:
+-        return _gap_m(state, clamp_to_pitch(place + velocity * t), t)
+-    ceiling = max(state.velocity.length(), reachable_speed_mps(state))
+-    low = state.position.distance_to(place) / (ceiling + speed)  # jamais avant
++        return _gap_m(start, momentum, runner, clamp_to_pitch(place + velocity * t), t) - reach_m
++    ceiling = max(momentum.length(), runner.top_mps)
++    low = max(0.0, start.distance_to(place) - reach_m) / (ceiling + speed)  # jamais avant
++    if low > limit_s:
++        return math.inf
+     before = gap(low)
+     if before <= REACH_BOUND_TOLERANCE:
+         return low
+@@ -395,6 +418,8 @@ def time_to_meet_s(state: PlayerState, place: Vec2, velocity: Vec2) -> float:
+             if crossing is not None:
+                 low, high = crossing
+                 break
++        if high > limit_s:
++            return math.inf
+         low, before = high, after
+     for _ in range(20):  # à 1e-7 s près
+         middle = 0.5 * (low + high)
+@@ -402,7 +427,7 @@ def time_to_meet_s(state: PlayerState, place: Vec2, velocity: Vec2) -> float:
+             high = middle
+         else:
+             low = middle
+-    return high
++    return high if high <= limit_s else math.inf
+ 
+ 
+ def _crossing(gap, low: float, high: float) -> tuple[float, float] | None:
+diff --git a/v2engine/possession.py b/v2engine/possession.py
+index 909a4582..cae9eb23 100644
+--- a/v2engine/possession.py
++++ b/v2engine/possession.py
+@@ -18,10 +18,11 @@ from v2engine.contextes import REMISE_DE_LA_TETE, contextual_rating
+ from v2engine.flux import PASSE
+ from v2engine.reception import DE_FACE, DE_PROFIL, DOS_AU_JEU
+ from v2engine.geometry import Vec2, in_penalty_area
+-from v2engine.movement import PlayerState
++from v2engine.movement import PlayerState, body_rated, distance_covered_m, time_to_meet_s
++from v2engine.portee import LEG_REACH_M
+ from v2engine.tete import S_REF, header_max_speed_mps, sensitivity
+ 
+-PRESSURE_RADIUS_M = 5.0  # gêne maximale au contact, nulle à 5 m (validé, ticket v2-cerveau-joueurs/01)
++PRESSURE_RADIUS_M = 5.0  # gêne maximale au contact, nulle à 5 m (validé, ticket v2-cerveau-joueurs/01) ; voir `pressure`
+ BALL_STOPPED_MPS = 0.5  # en dessous, une passe est considérée morte (ballon quasi arrêté)
+ 
+ # --- Constantes validées par le propriétaire (25/10/2026, ticket v2-socle/04) ---------------------------------
+@@ -149,12 +150,67 @@ BACKHEEL_MAX_M = 10.0
+ _ONE_TOUCH_PRECISION_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.85), (55.0, 0.93), (99.0, 0.98))
+ 
+ 
++def _covered_from_rest_m(duration_s: float) -> float:
++    """Ce que le corps de référence couvre en `duration_s`, parti arrêté."""
++    return distance_covered_m(0.0, _PRESSURE_BODY.top_mps, _PRESSURE_BODY.tau_s, duration_s)
++
++
++def _pressure_horizon_s() -> float:
++    """Temps au bout duquel un adversaire ne gêne plus : celui du corps de référence, parti arrêté à `PRESSURE_RADIUS_M`,
++    pour arriver à portée de jambe."""
++    low, high = 0.0, 60.0
++    for _ in range(60):
++        middle = 0.5 * (low + high)
++        low, high = (middle, high) if _covered_from_rest_m(middle) < PRESSURE_RADIUS_M - LEG_REACH_M else (low, middle)
++    return high
++
++
++# Corps de référence de la gêne (ticket v2-realisme/L187b, DEC-290) : le même pour tous, milieu des courbes de course. Ce
++# que vaut l'adversaire (Pace, Acceleration, Agility) est déjà dans sa course ; le relire ici le compterait deux fois.
++_PRESSURE_BODY = body_rated(55.0)
++_PRESSURE_HORIZON_S = _pressure_horizon_s()
++
++
+ def pressure(player: PlayerState, opponents: Sequence[PlayerState]) -> float:
+-    """Gêne subie par `player` (0 à 1) : 1 au contact de l'adversaire le plus proche, 0 à `PRESSURE_RADIUS_M`."""
++    """Gêne subie par `player` (0 à 1) : 1 au contact de l'adversaire le plus gênant, 0 à `PRESSURE_RADIUS_M`. La distance
++    se lit au temps d'arrivée (ticket v2-realisme/L187b, DEC-290) : au-delà de `portee.LEG_REACH_M`, temps que mettrait un
++    corps de référence, parti de la place et de l'élan de l'adversaire, pour arriver à portée de jambe du joueur qui
++    bouge ; puis distance d'où il mettrait ce temps en partant arrêté. Adversaire arrêté devant un joueur arrêté : la
++    distance réelle. Le tir a sa propre gêne (`shooting.shot_pressure`)."""
+     if not opponents:
+         return 0.0
+-    nearest = min(player.position.distance_to(o.position) for o in opponents)
+-    return max(0.0, 1.0 - nearest / PRESSURE_RADIUS_M)
++    seen = (player.position, player.velocity, *[(o.position, o.velocity) for o in opponents])
++    known, value = _LAST_PRESSURE[0]
++    if known != seen:  # même scène, même gêne : une décision la relit pour chaque receveur
++        value = _pressure(player.position, player.velocity, opponents)
++        _LAST_PRESSURE[0] = seen, value
++    return value
++
++
++_LAST_PRESSURE: list[tuple] = [(None, 0.0)]  # dernière scène et sa gêne : calcul seulement, jamais un état de jeu
++
++
++def _pressure(place: Vec2, run: Vec2, opponents: Sequence[PlayerState]) -> float:
++    """Calcul de `pressure` : du plus proche au plus loin, en écartant ceux qui ne peuvent pas faire mieux que le meilleur."""
++    ranked = sorted(((place.distance_to(o.position), o) for o in opponents), key=lambda pair: pair[0])
++    if ranked[0][0] <= LEG_REACH_M:
++        return 1.0 - ranked[0][0] / PRESSURE_RADIUS_M
++    best_s, speed, (top_mps, tau_s, _) = _PRESSURE_HORIZON_S, run.length(), _PRESSURE_BODY
++    fastest = max(top_mps, *(o.velocity.length() for o in opponents)) + speed
++    for distance, opponent in ranked:
++        if distance - LEG_REACH_M >= fastest * best_s:  # ni lui, ni les suivants, plus loin
++            break
++        momentum = opponent.velocity.length()
++        # déjà lancé plus vite que ce corps : il garde sa vitesse
++        body = _PRESSURE_BODY if momentum <= top_mps else _PRESSURE_BODY._replace(top_mps=momentum)
++        gap = opponent.position - place
++        coming = max(0.0, (run.x * gap.x + run.y * gap.y) / distance)  # le joueur vient vers lui
++        # sinon, même en courant droit sur lui, il arrive trop tard
++        if distance - LEG_REACH_M < distance_covered_m(momentum, body.top_mps, tau_s, best_s) + coming * best_s:
++            best_s = min(best_s, time_to_meet_s(opponent, place, run, LEG_REACH_M, body, best_s))
++    if best_s >= _PRESSURE_HORIZON_S:
++        return 0.0
++    return max(0.0, 1.0 - (LEG_REACH_M + _covered_from_rest_m(best_s)) / PRESSURE_RADIUS_M)
+ 
+ 
+ def composure_factor(player: PlayerState) -> float:

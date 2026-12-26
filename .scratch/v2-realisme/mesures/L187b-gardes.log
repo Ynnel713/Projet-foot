@@ -1,0 +1,10 @@
+relais, moteur modifié : empreintes identiques à la sonde du L187b 100 sur 100
+grappes, moteur modifié : empreintes identiques à la sonde du L187b 100 sur 100
+G2 relais au contact : 5.48 -> 5.15 (-0.33 ± 0.66, -6.0 %), bande ± 0.66, 100 matchs : TENU
+G2 reprises en 2 s ou moins : 19.96 -> 20.75 (+0.79 ± 1.44, +4.0 %), bande ± 1.44, 100 matchs : TENU
+G3 temps en grappe à 2 m, moyenne des parts par match (%) : 7.12 -> 6.37 (-0.75 ± 0.11, -10.5 %), bande ± 0.36, 100 matchs : TENU
+  information, relais du presseur : 315.16 -> 301.25 (-13.91 ± 5.27, -4.4 %), bande ± 15.76, 100 matchs : TENU
+  information, relais hors contact (information) : 309.68 -> 296.10 (-13.58 ± 5.30, -4.4 %), bande ± 15.48, 100 matchs : TENU
+  information, relais du couvreur : 222.63 -> 226.56 (+3.93 ± 4.35, +1.8 %), bande ± 11.13, 100 matchs : TENU
+  information, presseur dépassé, partenaire mieux placé (% pas) : 2.47 -> 2.51 (+0.04 ± 0.08, +1.5 %), bande ± 0.12, 100 matchs : TENU
+  information, course rapide des centraux (m) : 428.23 -> 447.63 (+19.41 ± 10.41, +4.5 %), bande ± 21.41, 100 matchs : TENU

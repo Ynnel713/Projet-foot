@@ -1,0 +1,26 @@
+100 matchs appariés
+contrôle  contraste d'élan -5.3 % -> +9.2 %, net +15.4 [+12.8 ; +18.0] ; seuil 7.0 : TENU
+          issue tirée, sans décision : -11.1 % -> +4.9 %, net +17.9 [+3.4 ; +33.4]
+          gêne moyenne 0.2863 -> 0.4390 (+53.3 % ± 0.9)
+          issue moyenne 0.0386 -> 0.0405 (+4.8 % ± 0.9)
+passe     contraste d'élan +0.2 % -> +16.9 %, net +16.7 [+16.2 ; +17.2] ; seuil 8.1 : TENU
+          issue tirée, sans décision : +7.9 % -> +11.5 %, net +3.4 [+1.5 ; +5.4]
+          gêne moyenne 0.6102 -> 0.6080 (-0.4 % ± 0.4)
+          issue moyenne 0.0675 -> 0.0675 (+0.0 % ± 0.2)
+conduite  contraste d'élan +0.8 % -> +60.9 %, net +59.7 [+56.1 ; +63.1]
+          gêne moyenne 0.7056 -> 0.6398 (-9.3 % ± 0.4)
+          issue moyenne 0.0259 -> 0.0238 (-8.2 % ± 1.0)
+délai     contraste d'élan -1.1 % -> -20.3 %, net -19.4 [-20.3 ; -18.4]
+          gêne moyenne 0.3064 -> 0.4547 (+48.4 % ± 0.9)
+          issue moyenne 1.9248 -> 1.7627 (-8.4 % ± 0.4)
+contrôles ratés, part tirée         0.0388 ->    0.0400 (+3.1 % ± 3.0)
+passes en une touche, part          0.1654 ->    0.1927 (+16.5 % ± 1.4)
+passes par match                 1309.3100 -> 1384.0200 (+5.7 % ± 1.0)
+contrôles par match              1366.5300 -> 1440.2600 (+5.4 % ± 1.1)
+pas de conduite par match        3531.7900 -> 3850.7900 (+9.0 % ± 2.1)
+gêne du porteur qui conduit         0.6852 ->    0.5661 (-17.4 % ± 0.8)
+réussite des passes au pied, avant : 88.3 % ; adversaire qui se rapproche vite moins lentement -1.5 points [-2.0 ; -0.9], 53086 passes comparées (vrais matchs : -1.1 [-2.9 ; +1.0], 85.8 %)
+réussite des passes au pied, après : 88.3 % ; adversaire qui se rapproche vite moins lentement -1.4 points [-2.0 ; -0.8], 55442 passes comparées (vrais matchs : -1.1 [-2.9 ; +1.0], 85.8 %)
+vitesse réelle du porteur, inversions d'au moins 0.5 m/s par minute de conduite : 16.95 -> 17.18 (+0.23 ± 0.49, +1.4 %) ; bande ± 0.85 : dans la bande
+  dont dans les 0.5 s qui suivent un franchissement de 1 m : 6.88 -> 6.75 (-0.13 ± 0.27) ; part après 39 %
+essai (hausse au-delà de + 5 % dont l'intervalle exclut 0) : SÉRIE
