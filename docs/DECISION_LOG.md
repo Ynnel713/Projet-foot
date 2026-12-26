@@ -3995,3 +3995,9 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Décision** : « Fais en sorte que je puisse continuer tous les chantiers après ce ticket dans le cloud. Je ne pourrais plus utiliser le pc pour ca ». Environnement `projet-foot`, branche `claude/v2-realisme-staging`, guide `docs/agents/poste-cloud.md`. Remplace le poste PC du 01/12/2026. Critères, tailles de série et contrôles inchangés ; les séries avant/après se jouent toutes deux dans le cloud.
 - **Non vérifié à cette date** : aucune session cloud n'a été ouverte sur cet état ; le contrôle de départ du guide le fait à la première.
 - **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-302 — le tableau des tickets restants passe sur GitHub (propriétaire, 27/12/2026)
+- **Ticket** : `projet/tableau-tickets` (clôture hors chantier, aucun code moteur)
+- **Contexte** : le développement passe en session cloud (DEC-301), qui ne voit pas les fichiers restés sur le PC ; le tableau doit être mis à jour à chaque fin de ticket. Le dépôt est public : le propriétaire en a été prévenu dans la question.
+- **Décision** : « Oui, mets le tableau Excel sur GitHub ». `tickets-restants-2026.xlsx` est suivi par Git, mis à jour avant la revue de chaque clôture et inscrit dans `FICHIERS`. Remplace la mention « hors git » des décisions antérieures. Le nom du propriétaire a été retiré des propriétés du fichier ; aucune cellule n'a changé.
+- **Statut** : validée par le propriétaire le 27/12/2026.

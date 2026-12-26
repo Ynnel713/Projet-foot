@@ -85,16 +85,32 @@ Règle inchangée : **ne jamais commiter `data/externe` ni ces logos** (dépôt 
 
 ## Tableau des tickets restants
 
-`CLAUDE.md`, « Terminer une tâche », point 7, demande de mettre à jour `tickets-restants-2026.xlsx` à la fin de chaque ticket. À jour au 27/12/2026, après le `L201`.
-- **Fichier présent dans le dépôt** (seulement si le propriétaire l'a décidé ; il est « hors git » jusque-là) : le mettre à jour **avant la revue** (openpyxl, sans toucher aux formules ni aux styles) et l'inscrire dans `FICHIERS`, sinon le verrou refuse le commit (« fichiers indexés non revus »).
-- **Fichier absent** : il n'est que sur le PC. Ne pas le recréer ; écrire dans le rapport de fin de ticket les lignes à changer (lot livré, lots ajoutés, élément de l'onglet « Fait ») et l'annoncer au propriétaire. L'ordre des tickets se lit dans `docs/NEXT_ACTIONS.md` et la fiche `L136`.
+`tickets-restants-2026.xlsx`, à la racine, est suivi par Git depuis le 27/12/2026 (DEC-302, décision du propriétaire). **Il est public** : aucune donnée personnelle, ni dans les cellules ni dans les propriétés du fichier. Contenu à jour au 27/12/2026, après le `L201`.
+- Ce qu'il faut y changer à la fin de chaque ticket : `CLAUDE.md`, « Terminer une tâche », point 7.
+- Le modifier avec `openpyxl` (`uv run python`), sans toucher aux formules ni aux styles, puis le rouvrir pour contrôler les cellules changées. S'il a été ouvert dans Excel, vider `wb.properties.lastModifiedBy` : Excel y écrit le nom de l'utilisateur.
+- **Avant la revue de clôture**, et l'inscrire dans `FICHIERS` : sinon le verrou refuse le commit (« fichiers indexés non revus »). Une modification après la revue la rouvre.
+- « Commit source » de la Synthèse : le dernier commit avant celui du ticket, suivi du ticket livré (exemple : « eb8a7961 + `L100a1` »).
+- Git ne montre pas les cellules d'un classeur : joindre au dossier de l'expert et du contrôle qualité la liste des cellules changées, obtenue par la commande ci-dessous.
+- Fichier binaire : Git ne fusionne pas deux versions. Une seule session à la fois le modifie ; en cas de conflit, garder une version et y reporter les lignes de l'autre.
+- Si le propriétaire veut le lire : le lui envoyer dans la session, ou il le télécharge depuis GitHub (branche de travail) et l'ouvre dans Excel, qui recalcule les totaux ; un simple aperçu peut les montrer vides.
+
+```bash
+git show HEAD:tickets-restants-2026.xlsx > /tmp/avant.xlsx
+uv run python - /tmp/avant.xlsx tickets-restants-2026.xlsx <<'EOF'
+import sys, openpyxl
+a, b = ({(w.title, c.coordinate): c.value for w in openpyxl.load_workbook(p) for r in w for c in r} for p in sys.argv[1:])
+for k in sorted(a.keys() | b.keys()):
+    if a.get(k) != b.get(k):
+        print(k, "|", a.get(k), "->", b.get(k))
+EOF
+```
 
 ## Verrou et sauvegarde
 
 - `git add` et `git commit` dans deux appels séparés ; commit juste après la clôture `VALIDÉ`, push juste après.
 - Le verrou bloque aussi `git push` tant que la dernière clôture n'est pas prouvée, et le rapport de l'expert vit dans le dossier temporaire de la session qui l'a produit. Une session neuve ne peut donc pousser qu'après sa propre clôture. Une fusion dans `main` (toujours sur GO) se fait dans la session de la clôture, ou après la suivante.
 - Un travail non poussé n'existe que dans la session cloud : reprendre **la même session** jusqu'à la clôture du ticket, préférer des tickets courts, ne pas supprimer une session qui a un ticket en cours.
-- `FICHIERS` d'une clôture = code (`v2engine`, `tests`, `scripts`, `api`, `ui`), `.claude/` (hors journal) et `CLAUDE.md` s'ils changent, et `tickets-restants-2026.xlsx` s'il est suivi ; jamais `docs/` ni `.scratch/`.
+- `FICHIERS` d'une clôture = code (`v2engine`, `tests`, `scripts`, `api`, `ui`), `.claude/` (hors journal) et `CLAUDE.md` s'ils changent, et `tickets-restants-2026.xlsx`, mis à jour à chaque ticket ; jamais `docs/` ni `.scratch/`.
 
 ## Consignes du propriétaire (reprises de la mémoire locale du PC)
 
