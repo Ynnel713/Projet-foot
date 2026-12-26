@@ -1,0 +1,29 @@
+12 matchs ; vrais départs par match : 4.42
+exclus, par match : caprice 0.17 ; déjà dehors 0.58 ; instants en intervention 11.83 ; vrais départs lus en intervention 0.33
+par match           battu  battu 0,3      hardi    renonce      perdu     decale     pareil
+40@0.13             0.073      0.056      0.279      0.162      0.113      0.040      4.215
+55@0.13             0.055      0.046      0.244      0.130      0.093      0.040      4.247
+70@0.13             0.033      0.030      0.195      0.097      0.075      0.040      4.280
+85@0.13             0.009      0.009      0.120      0.060      0.055      0.038      4.318
+sienne@0.13         0.052      0.044      0.223      0.128      0.092      0.037      4.252
+40@0.22             0.165      0.089      0.408      0.316      0.215      0.044      4.057
+55@0.22             0.134      0.081      0.370      0.259      0.177      0.042      4.116
+70@0.22             0.092      0.065      0.311      0.191      0.132      0.040      4.185
+85@0.22             0.041      0.036      0.215      0.110      0.082      0.040      4.267
+sienne@0.22         0.123      0.079      0.345      0.246      0.168      0.040      4.130
+nulle               0.000      0.000      0.000      0.000      0.000      0.000      4.417
+  à 55, passe adverse  vrais départs 1.92 ; battu 0.046 ; battu 0,3 0.039 ; hardi 0.108 ; renonce 0.104 ; perdu 0.083
+  à 55, relâché        vrais départs 1.67 ; battu 0.000 ; battu 0,3 0.000 ; hardi 0.108 ; renonce 0.015 ; perdu 0.011
+  à 55, autre          vrais départs 0.83 ; battu 0.008 ; battu 0,3 0.007 ; hardi 0.027 ; renonce 0.012 ; perdu 0.000
+k(55) = 0.13
+  C1 sorties changées / vrais départs                              9.7 % [5.9 ; 14.0] seuil >= 5.0 : TENU
+  C2 battus de 0,3 s ou moins / battus                            84.0 % [0.0 ; 96.7] seuil >= 50.0 : incertain
+  C3 renoncements / (battus + renoncements)                       70.4 % [37.7 ; 98.7] seuil >= 20.0 : TENU
+  C3 strict, ballon perdu / (battus + perdus)                     63.1 % [20.0 ; 98.2] seuil >= 20.0 : TENU
+  C4 erreurs à 85 / erreurs à 40                                  29.7 % [9.0 ; 51.1] seuil <= 60.0 : TENU
+k(55) = 0.22  (donné à côté, jamais pour choisir)
+  C1 sorties changées / vrais départs                             17.3 % [12.4 ; 22.3] seuil >= 5.0 : TENU
+  C2 battus de 0,3 s ou moins / battus                            60.2 % [14.0 ; 78.4] seuil >= 50.0 : incertain
+  C3 renoncements / (battus + renoncements)                       65.9 % [40.9 ; 90.2] seuil >= 20.0 : TENU
+  C3 strict, ballon perdu / (battus + perdus)                     56.9 % [28.8 ; 85.7] seuil >= 20.0 : TENU
+  C4 erreurs à 85 / erreurs à 40                                  31.4 % [19.6 ; 44.2] seuil <= 60.0 : TENU

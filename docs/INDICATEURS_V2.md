@@ -2604,3 +2604,7 @@ PC, moteur du `L164d` contre moteur modifié, graines 0 à 99 puis 100 à 199 (c
 ## Lecteur de passe à portée de jambe, essai sans code (`L199`, 26/12/2026)
 
 PC, 100 matchs, graines 2 300 à 2 399, moteur du `L164d` contre une copie. Passes au sol touchées d'abord par un adversaire de champ : 9,27 % [9,08 ; 9,44] -> 24,31 % [23,67 ; 24,89] ; par distance au départ, base : 0 à 0,5 m 5,6 par match, 0,5 à 1 m 8,3, 1 à 3 m 20,8, 3 à 10 m 38,3, au-delà 40,4. Règle refusée (DEC-294). Sonde : `.scratch/v2-realisme/mesures/l199_sonde.py`.
+
+## Ballon tenu qui franchit une ligne (`L201`, 26/12/2026)
+
+PC, 200 matchs par moteur, graines 4 200 à 4 399, moteur du `L101` contre moteur modifié. Ballon tenu resté dehors 0,5 s ou plus 3,73 -> 0 par match ; buts 5,50 -> 6,43, dont 1,58 **balle au pied** (événement « but », détail « balle au pied », sans tir) ; touches 7,9 -> 9,0, corners 4,3 -> 3,7, sorties de but 13,4 -> 14,5. À savoir pour comparer avec une série antérieure : un but balle au pied n'est pas un tir (« buts par tir » se lit avec et sans) ; « occasions franches refusées » compte les entrées dans le but (39 -> 63 %) ; les tirs et les buts venus après un ballon déjà sorti (0,72 but par match) n'existent plus. Sonde : `.scratch/v2-realisme/mesures/l201_avant_apres.py`.

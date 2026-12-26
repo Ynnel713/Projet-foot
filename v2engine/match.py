@@ -40,7 +40,7 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
                            TAKE_ON_BEATEN_S, tackle_deflection)
 from v2engine.flux import ARBITRAGE, DUEL, LECTURE, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
-from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
+from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, exit_point, in_penalty_area
 from v2engine.attaque_surface import BoxAttacker, reception_spots, select_box_attackers, select_box_guard
 from v2engine.movement import FACING_RUN_SPEED_MPS, PlayerState, max_speed_mps, step
 from v2engine.cerveau import (BALLON_LIBRE, GOAL_CENTER_Y, OPPONENT_GOAL, RECEVEUR, Intention, designate_chasers,
@@ -73,7 +73,7 @@ from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECK
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
 from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial_rival, under as aerial_under
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
-                              award, exit_point, foul_restart, is_aerial, kickoff, restart_target)
+                              award, foul_restart, is_aerial, kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
                                WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
                                KEEPER_DIVE, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
@@ -641,6 +641,34 @@ def _ball_out(ball: BallState, line: str, point: Vec2, players: list[PlayerState
     _clear_offside(ball)
 
 
+def _goal(ball: BallState, team: str, point: Vec2, players: list[PlayerState], now_s: float,
+          fouls: list[FoulEvent] | None, detail: str | None = None) -> str:
+    """But de `team`, ballon entré en `point` : tracé, avantage acquis, ballon posé pour l'engagement. Rend `team`."""
+    _log(ball, now_s, BUT, team, ball.last_toucher, detail)
+    _settle_advantage(ball, fouls)
+    ball.position, ball.velocity = point, Vec2(0.0, 0.0)
+    _ground(ball)  # ballon mort, posé pour l'engagement (02a2)
+    ball.restart = kickoff("away" if team == "home" else "home", players, now_s)
+    return team
+
+
+def _carried_out(ball: BallState, holder: PlayerState, line: str, point: Vec2, players: list[PlayerState], now_s: float,
+                 fouls: list[FoulEvent] | None) -> str | None:
+    """Ballon emmené hors du terrain par son porteur (ticket v2-realisme/L201) : entre les poteaux, but (contre son camp
+    compris) ; ailleurs, touche, corner ou sortie de but, comme un ballon libre (`_ball_out`). Contre son camp
+    pendant l'avantage de son équipe : on revient à la faute, comme pour une sortie. Rend l'équipe qui marque."""
+    ball.holder, ball.touch, ball.dribble, ball.pending, ball.receiving = None, None, None, None, False
+    if line == "but" and abs(point.y - GOAL_CENTER_Y) < GOAL_WIDTH_M / 2.0:
+        team = "home" if point.x > PITCH_LENGTH_M / 2.0 else "away"
+        if team == holder.team or ball.advantage is None or ball.advantage[0].team == holder.team:
+            ball.receiver, ball.readers, ball.plan = None, {}, None
+            ball.pass_from, ball.rebound, ball.shot_wide = None, False, False
+            _clear_offside(ball)
+            return _goal(ball, team, point, players, now_s, fouls, "balle au pied")
+    _ball_out(ball, line, point, players, now_s, fouls)
+    return None
+
+
 # Poteaux et barre (lot v2-collectif/L33, ticket 35c ; constantes proposées le 07/12/2026, validées par délégation du
 # propriétaire). Montants ronds de `POST_RADIUS_M` de rayon (Loi 1 : poteaux et barre de 12 cm au plus, même largeur que
 # la ligne), axe des poteaux sur la ligne de but à `GOAL_WIDTH_M` / 2 + rayon du centre, axe de la barre à
@@ -859,40 +887,58 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
         ball.readers = pass_readers(taker.position, ball.velocity, target.position, opponents)
 
 
-def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> None:
+def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> tuple[str, Vec2] | None:
     """Ballon tenu (lot v2-realisme/L17) : dans les mains du gardien, ou au point du tireur d'un coup franc, à sa
     position, comme avant ; au pied (contact, dans le sens de sa course) quand il contrôle ou se retourne ; en conduite,
     sur la trajectoire de la touche en cours (`conduite.ball_at`, en coordonnées terrain depuis le `L17b`). Une touche
     part, du ballon vers le point de sa conduite, quand il l'a rejoint : au contact, ou à portée de pied
     (`RECEIVER_REACH_M`) passé son temps ou arrivé à sa hauteur (il court plus vite que la touche : il le rejoue plus
-    tôt) ; sinon le ballon roule jusqu'à ce qu'il le rejoigne."""
+    tôt) ; sinon le ballon roule jusqu'à ce qu'il le rejoigne. Rend la ligne franchie et le point de sortie si le ballon,
+    qui roule ou devant un joueur en course, quitte le terrain pendant le pas (`exit_point`, ticket v2-realisme/L201) ;
+    devant un joueur presque arrêté (`conduite.runs`), il suit son corps, qui pivote : il reste sur la ligne, en jeu."""
+    before = ball.position
     if any(name != holder.name for name in ball.loose_touch):  # touche lâchée d'un autre porteur : oubliée (06)
         ball.loose_touch = {name: until for name, until in ball.loose_touch.items() if name == holder.name}
     if holder.in_hands or (ball.set_piece is not None and ball.set_piece.taker == holder.name):
         ball.position, ball.touch = holder.position, None
-        return
-    foot = clamp_to_pitch(holder.position + conduite.heading(holder) * CONTROL_RADIUS_M)
+        return None
+
+    def crossed(raw: Vec2) -> tuple[str, Vec2] | None:
+        out = exit_point(before, raw)
+        if out is not None:
+            ball.position = out[1]
+        return out
+    ahead = holder.position + conduite.heading(holder) * CONTROL_RADIUS_M
+    foot = clamp_to_pitch(ahead)
     if ball.receiving or (ball.pending is not None and ball.pending[0] == holder.name):
         ball.position, ball.touch = foot, None  # il contrôle ou se retourne : ballon au pied
-        return
+        return crossed(ahead) if conduite.runs(holder) else None
     touch = ball.touch if ball.touch is not None and ball.touch.carrier == holder.name else None
     start = foot
     if touch is not None:
-        at = clamp_to_pitch(conduite.ball_at(touch, now_s))
+        at = conduite.ball_at(touch, now_s)
+        out = crossed(at)
+        if out is not None:
+            return out
         gap = holder.position.distance_to(at)
         later = now_s > touch.start_s + 1e-9  # pas la touche de ce pas-ci
         caught = later and ((gap <= RECEIVER_REACH_M and (conduite.touch_due(touch, now_s) or not conduite.behind_ball(
             touch, holder.position, at))) or gap <= CONTROL_RADIUS_M)
         if not caught:
             ball.position = at
-            return
+            return None
         start = at
+    elif conduite.runs(holder):
+        out = crossed(ahead)
+        if out is not None:
+            return out
     toward = ball.dribble[1] if ball.dribble is not None and ball.dribble[0] == holder.name \
         else _OPPONENT_GOAL[holder.team]
     loose = ball.loose_touch.pop(holder.name, 0.0) > now_s  # touche lâchée après un contact perdu (06)
     ball.touch = conduite.new_touch(holder, now_s, start, toward, CONTROL_RADIUS_M,
                                     conduite.LOOSE_TOUCH_STRETCH if loose else 1.0)
     ball.position = start
+    return None
 
 
 def _ball_won_at_contact(ball: BallState, winner: PlayerState, holder: PlayerState, players: list[PlayerState],
@@ -1064,7 +1110,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             ball.holder = None  # détenteur introuvable (ne devrait pas arriver hors test) -- ballon relâché
             return None
         before = ball.position
-        _place_at_foot(ball, holder, now_s)  # devant lui, sur la trajectoire de la touche en cours (lot L17)
+        out = _place_at_foot(ball, holder, now_s)  # devant lui, sur la trajectoire de la touche en cours (lot L17)
         _ground(ball)  # ballon tenu : au sol (ticket v2-hauteur-ballon/02a1)
         taker = _touch_intercepted(ball, holder, players, before, dt, now_s)
         if taker is not None:  # touche trop longue : l'adversaire atteint le ballon avant lui (ticket 04f, lot L17b)
@@ -1076,6 +1122,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         ball.last_toucher = holder.name
         ball.released_by = None  # ballon tenu : plus de passe en cours (sa passe, s'il en fait une, le redéfinit)
         ball.hands_release = None
+        if out is not None:  # il a emmené le ballon hors du terrain (ticket v2-realisme/L201)
+            return _carried_out(ball, holder, *out, players, now_s, fouls)
 
         if ball.engaged_holder != holder.name:  # nouveau porteur : nouvelles confrontations
             ball.engaged, ball.engaged_holder = set(), holder.name
@@ -1563,12 +1611,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         if shots is not None and rank >= 0:
             shots[rank] = replace(shots[rank], outcome="but" if scored else OVER if between else WIDE, line_z_m=line_z)
         if scored:
-            _log(ball, now_s, BUT, team, ball.last_toucher)
-            _settle_advantage(ball, fouls)
-            ball.position, ball.velocity = point, Vec2(0.0, 0.0)
-            _ground(ball)  # ballon mort, posé pour l'engagement (02a2)
-            ball.restart = kickoff("away" if team == "home" else "home", players, now_s)
-            return team
+            return _goal(ball, team, point, players, now_s, fouls)
     if out is not None:  # ballon sorti (ticket v2-collectif/29) : mort, remise en jeu pour l'adversaire du dernier toucheur
         _ball_out(ball, *out, players, now_s, fouls)
         return None

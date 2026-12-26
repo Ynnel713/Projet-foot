@@ -1,0 +1,20 @@
+erreur de la sonde = `perception_error` du moteur ; k : {11: 0.397, 40: 0.152, 55: 0.13, 70: 0.103, 85: 0.067}
+attaquant à 6 m du ballon : gardien 2.35 s, attaquant 1.49 s, vrai départ False ; à 55 : {}
+attaquant à 7 m du ballon : gardien 2.35 s, attaquant 1.64 s, vrai départ False ; à 55 : {}
+attaquant à 8 m du ballon : gardien 2.35 s, attaquant 1.79 s, vrai départ False ; à 55 : {}
+attaquant à 9 m du ballon : gardien 2.35 s, attaquant 1.94 s, vrai départ False ; à 55 : {}
+attaquant à 10 m du ballon : gardien 2.35 s, attaquant 2.08 s, vrai départ False ; à 55 : {'battu': 0.01, 'battu 0,3': 0.01}
+attaquant à 11 m du ballon : gardien 2.35 s, attaquant 2.21 s, vrai départ False ; à 55 : {'battu': 0.025, 'battu 0,3': 0.025}
+attaquant à 12 m du ballon : gardien 2.35 s, attaquant 2.35 s, vrai départ False ; à 55 : {'hardi': 0.07}
+attaquant à 13 m du ballon : gardien 2.35 s, attaquant 2.48 s, vrai départ False ; à 55 : {'hardi': 0.145}
+attaquant à 14 m du ballon : gardien 2.35 s, attaquant 2.61 s, vrai départ False ; à 55 : {'hardi': 0.25}
+attaquant à 15 m du ballon : gardien 2.35 s, attaquant 2.74 s, vrai départ False ; à 55 : {'hardi': 0.38}
+attaquant à 16 m du ballon : gardien 2.35 s, attaquant 2.87 s, vrai départ True ; à 55 : {'renonce': 0.48, 'pareil': 0.52}
+attaquant à 17 m du ballon : gardien 2.35 s, attaquant 2.99 s, vrai départ True ; à 55 : {'renonce': 0.355, 'pareil': 0.645}
+attaquant à 18 m du ballon : gardien 2.35 s, attaquant 3.12 s, vrai départ True ; à 55 : {'renonce': 0.245, 'pareil': 0.755}
+attaquant à 19 m du ballon : gardien 2.35 s, attaquant 3.24 s, vrai départ True ; à 55 : {'renonce': 0.16, 'pareil': 0.84}
+attaquant à 20 m du ballon : gardien 2.35 s, attaquant 3.36 s, vrai départ True ; à 55 : {'renonce': 0.1, 'pareil': 0.9}
+attaquant à 21 m du ballon : gardien 2.35 s, attaquant 3.48 s, vrai départ True ; à 55 : {'renonce': 0.06, 'pareil': 0.94}
+décisions de la sonde = recalcul tirage par tirage, 16 scènes x 11 profils x 200 tirages
+plusieurs pas : le vrai touche à 2.6 s ; l'ombre, restée, y serait en 2.35 s contre 0.40 s à l'attaquant ; {'renonce': 0.48, 'perdu': 0.48, 'pareil': 0.52}
+caprice exclu, intervention ignorée

@@ -68,23 +68,6 @@ def _defends_low_x(team: str) -> bool:
     return team == "home"  # convention du moteur : domicile défend x=0 (D-V03)
 
 
-def exit_point(start: Vec2, end: Vec2) -> tuple[str, Vec2] | None:
-    """Ligne franchie entre `start` (dans le terrain) et `end` : ("touche" ou "but", point de sortie), ou None."""
-    if 0.0 <= end.x <= PITCH_LENGTH_M and 0.0 <= end.y <= PITCH_WIDTH_M:
-        return None
-    d = end - start
-    crossings = []
-    if end.x < 0.0 or end.x > PITCH_LENGTH_M:
-        bound = 0.0 if end.x < 0.0 else PITCH_LENGTH_M
-        crossings.append(((bound - start.x) / d.x, "but"))
-    if end.y < 0.0 or end.y > PITCH_WIDTH_M:
-        bound = 0.0 if end.y < 0.0 else PITCH_WIDTH_M
-        crossings.append(((bound - start.y) / d.y, "touche"))
-    t, line = min(crossings)
-    p = start + d * max(0.0, min(1.0, t))
-    return line, Vec2(min(max(p.x, 0.0), PITCH_LENGTH_M), min(max(p.y, 0.0), PITCH_WIDTH_M))
-
-
 def _taker(kind: str, team: str, spot: Vec2, players: list[PlayerState]) -> PlayerState | None:
     """Preneur, par proximité et rôle : gardien sur une sortie de but ; touche : le plus proche, un latéral à distance
     à peu près égale (même tranche de 5 m) ; corner : le joueur offensif le plus proche (ni gardien ni défenseur

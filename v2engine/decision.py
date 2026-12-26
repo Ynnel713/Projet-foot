@@ -22,8 +22,8 @@ from v2engine.entente import read_probability, understanding_note
 from v2engine.duel import hook_point, hook_probability, take_on_defender, take_on_point, take_on_probability
 from v2engine import freinage
 from v2engine.flux import DECISION, DUEL, PERCEPTION
-from ligue1sim.pitch_geometry import PENALTY_AREA_WIDTH_M
-from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
+from ligue1sim.pitch_geometry import GOAL_WIDTH_M, PENALTY_AREA_WIDTH_M
+from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, exit_point, in_penalty_area
 from v2engine.movement import (PlayerState, accel_tau_s, max_speed_mps, reach_in_m, time_to_cover_s,
                                turn_rate_rad_s)
 from v2engine.off_ball import OPEN_LANE_PROBABILITY
@@ -990,19 +990,53 @@ def free_point(holder: PlayerState, opponents: list[PlayerState], heading: Vec2,
     return reached
 
 
+def goal_entry(holder: PlayerState, opponents: list[PlayerState], heading: Vec2, projection: float,
+               speed_factor: float, reached: Vec2 | None) -> tuple[Vec2, float] | None:
+    """Entrée dans le but balle au pied dans la direction `heading` (ticket v2-realisme/L201) : le point qu'il vise,
+    derrière la ligne, et le temps pour la franchir, si le chemin est libre jusqu'à elle. `reached` : son dernier point
+    libre (`free_point`) ; la ligne vient au pas suivant, entre les poteaux, et il la franchit avant tout adversaire,
+    gardien compris, avec la même marge. `None` sinon."""
+    start = holder.position if reached is None else reached
+    beyond = start + heading * DRIBBLE_STEP_M
+    if holder.position.distance_to(beyond) > DRIBBLE_REACH_M + 1e-6:  # au-delà de ce qu'il envisage (`free_point`)
+        return None
+    out = exit_point(start, beyond)
+    if out is None or out[0] != "but" or abs(out[1].y - PITCH_WIDTH_M / 2.0) >= GOAL_WIDTH_M / 2.0:
+        return None
+    run_s = holder.position.distance_to(out[1]) / (max_speed_mps(effective_rating(holder, "Pace")) * speed_factor)
+    if any(arrival_s(o, out[1], projection) < run_s + DRIBBLE_MARGIN_S for o in opponents):
+        return None
+    return beyond, run_s
+
+
 def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
                     projection: float) -> list[Action]:
     """Une conduite par direction (`DRIBBLE_DIRECTIONS_DEG`). Sans espace libre dans une direction, il y va quand
-    même au duel, sans gain (valeur de garder le ballon sur place). Toujours cinq options, dans le même ordre."""
+    même au duel, sans gain (valeur de garder le ballon sur place). Toujours cinq options, dans le même ordre.
+    Près d'une ligne (ticket v2-realisme/L201), aucune constante : chemin libre jusque dans le but, un but vaut 1, comme
+    au tir (`shot_value`), s'il garde le ballon jusqu'à la ligne ; premier pas hors du terrain, à côté du but, ballon
+    perdu là où il sort."""
     forward = 1.0 if holder.team == "home" else -1.0
     keep = keep_ball_probability(holder, gene)
     speed_factor = dribble_speed_factor(holder, gene)
+    _, loss_weight = _TRANSITION_WEIGHTS[mode]
     options = []
     for angle in DRIBBLE_DIRECTIONS_DEG:
         rad = math.radians(angle)
-        heading = Vec2(forward * math.cos(rad), math.sin(rad))
+        # sur le côté : exactement parallèle à la ligne de but (cos(90°) vaut 6e-17, assez pour « sortir » en x = 0, L201)
+        heading = Vec2(forward * math.cos(rad) if abs(angle) < 90.0 else 0.0, math.sin(rad))
         reached = free_point(holder, opponents, heading, projection, speed_factor)
+        entry = goal_entry(holder, opponents, heading, projection, speed_factor, reached)
+        if entry is not None:
+            lost = dribble_loss_probability(holder, gene, entry[1])
+            options.append(Action("dribble", (1.0 - lost) - lost * loss_weight * loss_cost(holder.position, holder.team),
+                                  point=entry[0]))
+            continue
         point = reached or holder.position + heading * DRIBBLE_STEP_M
+        out = exit_point(holder.position, point)
+        if out is not None and (out[0] == "touche" or abs(out[1].y - PITCH_WIDTH_M / 2.0) >= GOAL_WIDTH_M / 2.0):
+            options.append(Action("dribble", -loss_weight * loss_cost(out[1], holder.team), point=point))
+            continue
         end = reached or holder.position
         gained = danger(end, holder.team)
         value = (option_value(holder, mode, keep, gained, holder.position)

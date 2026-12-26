@@ -1,0 +1,37 @@
+200 matchs appariés ; C:\simulafoot-series\L201-base -> C:\simulafoot
+  K1, resté dehors 0,5 s ou plus (par match)                        4.09 ->    0.00 ; écart -4.09 [-4.50 ; -3.71] ; bande 0.39 
+  K2, reprises justes 943, fausses 4, retour à la faute 4 ; mains du gardien ou coup franc 0
+  taux par 90 min de jeu exposé (aucune sortie encore dans l'action)
+  K3 A, entrées dans le but en conduite                             0.85 ->    1.34 ; écart +0.48 [+0.27 ; +0.70] ; bande 0.22 au-delà de la bande
+       dont choisies                                                0.00 ->    0.61 ; écart +0.61 [+0.50 ; +0.73] ; bande 0.12 
+       dont non choisies                                            0.85 ->    0.72 ; écart -0.13 [-0.32 ; +0.05] ; bande 0.19 
+       entrées en contrôle ou rotation                              0.59 ->    0.64 ; écart +0.04 [-0.12 ; +0.22] ; bande 0.17 
+  K3 C, entrées en conduite, gardien passif à portée (%)           78.83 ->   69.00 ; écart -9.84 [-17.32 ; -2.16] ; bande 7.64 
+       nouveau moteur seul : [63.4 ; 74.5], seuil 50
+       nouveau moteur, choisies : 74 sur 105
+       nouveau moteur, non choisies : 84 sur 124
+  K4a, sorties visées dehors, hors du but                           1.37 ->    0.27 ; écart -1.10 [-1.30 ; -0.90] ; bande 0.20 tenu
+  K4b, sorties hors du but                                          4.45 ->    3.43 ; écart -1.03 [-1.42 ; -0.62] ; bande 0.40 tenue
+  K3 B, 134 choix d'entrer avec tir possible (sur 134) : marqués 86.6 %, tir abandonné 38.2 %, écart +48.3 points, tirs abandonnés sans aucune chance 40 [+40.1 ; +56.2]
+  par match
+  K5, tirs à 16 m ou moins                                         21.43 ->   19.55 ; écart -1.88 [-2.70 ; -1.08] ; bande 1.07 hors bande
+  tirs                                                             34.58 ->   32.55 ; écart -2.03 [-2.97 ; -1.11] ; bande 1.73 hors bande
+  buts                                                              5.70 ->    6.76 ; écart +1.07 [+0.62 ; +1.50] ; bande 0.44 
+  buts entrés balle au pied                                         0.00 ->    1.82 ; écart +1.82 [+1.61 ; +2.02] ; bande 0.20 
+  autres buts                                                       5.70 ->    4.95 ; écart -0.75 [-1.14 ; -0.36] ; bande 0.39 baisse attendue, compatible
+  autres buts par tir (%), D-83                                    16.47 ->   15.19 ; écart -1.28 [-2.38 ; -0.19] ; bande 1.09 baisse attendue, compatible
+       chance de but des tirs abandonnés pour entrer, par match : 0.26
+  buts par tir (%), entrées comptées comme des tirs                16.47 ->   19.69 ; écart +3.21 [+2.03 ; +4.39] ; bande 1.17 
+  gardien qui entre dans son but balle au pied                      0.07 ->    0.09 ; écart +0.01 [-0.04 ; +0.07] ; bande 0.05 
+  autres buts contre son camp balle au pied                         0.03 ->    0.04 ; écart +0.01 [-0.01 ; +0.04] ; bande 0.03 
+  ballon libre entré entre les poteaux, pas compté but              1.40 ->    0.97 ; écart -0.43 [-0.62 ; -0.25] ; bande 0.19 
+  pertes                                                          171.75 ->  172.16 ; écart +0.41 [-2.16 ; +2.87] ; bande 8.59 tenue
+  sorties, premières de l'action                                    4.83 ->    4.75 ; écart -0.08 [-0.50 ; +0.34] ; bande 0.42 
+  temps exposé (min)                                               72.23 ->   77.06 ; écart +4.84 [+4.24 ; +5.41] ; bande 3.61 
+  temps de jeu (min)                                               77.12 ->   77.06 ; écart -0.05 [-0.52 ; +0.41] ; bande 3.86 
+  remise en jeu : corner                                            4.27 ->    4.19 ; écart -0.08 [-0.44 ; +0.30] ; bande 0.36 
+  remise en jeu : coup franc                                       18.21 ->   17.84 ; écart -0.37 [-0.92 ; +0.19] ; bande 0.91 
+  remise en jeu : engagement                                        7.58 ->    8.70 ; écart +1.12 [+0.67 ; +1.56] ; bande 0.44 
+  remise en jeu : penalty                                           0.24 ->    0.24 ; écart +0.00 [-0.09 ; +0.09] ; bande 0.09 
+  remise en jeu : sortie de but                                    13.79 ->   13.85 ; écart +0.06 [-0.52 ; +0.62] ; bande 0.69 
+  remise en jeu : touche                                            7.61 ->    8.96 ; écart +1.36 [+0.80 ; +1.90] ; bande 0.54 

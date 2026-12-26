@@ -53,7 +53,64 @@ Agility joue déjà dans la rotation (`07f`) et Composure dans le tir : la règl
 
 **Dette portée :** D-83, occasions trop faciles (`docs/DETTES.md`, `CAL-BLANC`) : 17,0 % des tirs marquent, contre environ 11 % au réel ; cause déduite, non mesurée. Rendez-vous : porte 3 (`L106`).
 
-**Status:** à faire
+**Status:** en cours, état des lieux avant tout code (26/12/2026) ; propriétaire, 26/12/2026 : « Oui, commence par le plongeon dans les pieds » (DEC-298)
+
+**Contrat :** classification **systémique** (le gardien entre dans le duel, les gestes de l'attaquant changent) ; fusion après la porte 3 (`L106`). Critère d'arrêt : à écrire avec la règle, avant le code. **Constantes ci-dessus : proposées, à revalider par le propriétaire avant le code** (figées le 08/12/2026, avant le `L101`, le `L153` et le `L37b`) ; la durée au sol est désormais celle du `L37b` (`gardien.ground_time_s`).
+
+## État des lieux avant le code (jeu inchangé, sonde `l100a1_base.py`)
+
+Le diagnostic du `L100` date du 09/12/2026 ; la définition du face-à-face (`L153`), la sortie (`L101`) et la course ont changé depuis. 100 matchs, graines 3 500 à 3 599 (3 000 à 3 105 déjà prises par `ATT-02b`), PC, 18 processus, environ 16 min, un seul passage. Seules les réponses ci-dessous servent à décider ; le reste est la base « avant » du ticket.
+
+| Question | Mesure | Ce qu'on fera |
+|---|---|---|
+| **Q1** le défaut existe-t-il toujours ? | gardien traversé à moins de 3 m sans geste contre lui, par match, **avant** tout passage par la ligne de but ; à côté : toutes les traversées, et celles sans aucun porteur collé à la ligne | tout l'intervalle au-dessus de 1 : la règle se prépare ; tout en dessous : retour au propriétaire avant toute règle ; entre les deux : au propriétaire, avec les chiffres |
+| **Q2** peut-il attendre que le ballon quitte le pied (question de Fred, DEC-298) ? | engagements attendus « ballon hors du pied, tout porteur », par match | tout au-dessus de 1 : déclencheur possible, à étudier ; tout en dessous : trop rare pour déclencher seul, la distance reste le déclencheur ; entre les deux : Fred |
+| **Q3** la règle vaut-elle seulement en face-à-face « seul » ? | part des porteurs venus à 4 m ou moins sans aucun instant de face-à-face pendant leur possession | tout au-dessus de 25 % : la limiter au face-à-face laisserait le défaut, question posée à Fred ; tout en dessous : face-à-face seul ; entre les deux : Fred |
+| **Q4** pourquoi hésite-t-il (`L155`) ? | fin des passages d'un seul pas dans l'état « face-à-face », par cause | part « défenseur » (deux causes ensemble) des passages d'un seul pas : tout au-dessus de 50 %, elle se traite avec la règle ; tout en dessous, dette ; entre les deux, Fred |
+
+- **Engagements attendus** : somme du taux écrit au ticket (0 à 4,0 m, 6 par seconde à 2,5 m et moins), gardien moyen, jeu qui ne réagit pas. C'est un ordre de grandeur haut : après un plongeon, la possession finirait.
+- **Témoins** (D-83) : tirs, tirs à 16 m ou moins, buts. Jamais des cibles.
+- **Gardien traversé** : le porteur, vu devant ou à hauteur du gardien, passe plus près de la ligne que lui (0,5 m), dans le cadre ou plus près que lui du centre du but. Un porteur déjà derrière lui à la prise du ballon (dont des sorties perdues) est compté à part.
+- **Contrôle de sonde, premier passage : À CORRIGER** (26/12/2026) : l'ancien compte (profondeur seule) prenait pour « traversé » des porteurs qui longent la ligne de but ou déjà derrière lui, 7 cas sur 19 relus ; graines prises ; Q4 sans intervalle. Corrigé avant la série.
+- **Deuxième passage : À CORRIGER**, sur Q1 seulement : elle se décidait sans aucun porteur collé à la ligne, et écartait 8 traversées bien réelles où il se colle **après**. Désormais seules sont écartées celles où il était déjà passé par la ligne (3 sur 19). **Choix fait après avoir vu l'essai, et il change le verdict probable** ; sa raison est l'ordre des faits, pas le chiffre ; le seuil de 1 ne bouge pas. Les trois comptes sont montrés au propriétaire.
+- **Défaut du moteur trouvé par le contrôle, hors de la règle du plongeon** : le ballon tenu et le joueur sont arrêtés au bord du terrain (`geometry.clamp_to_pitch`, `match._place_at_foot`). Un attaquant qui passe le gardien et entre dans le but balle au pied ne marque pas et ne sort pas : il reste sur la ligne. Jusqu'à 38 s (graine 9 311, Gouiri). Compté par la sonde : possessions d'au moins 0,5 s et secondes à 0,1 m ou moins de la ligne. Le plongeon ne le corrigerait pas et le cacherait en partie. À soumettre au propriétaire avec le résultat.
+- **Essai de l'outil rejoué** (12 matchs, graines 9 300 à 9 311, `L100a1-pilote.log`, exclu) : Q1 1,33 (16 cas), toutes les traversées 1,58 (19), sans aucun collé 0,67 (8), ancien compte 2,92 (2,6 au `L100`) ; Q2 0,63 [0,35 ; 0,92] ; Q3 53 % [40 ; 64] ; Q4 78 % [68 ; 89] ; porteurs collés 2,50 par match [1,83 ; 3,33]. Passages d'un seul pas 3,08 par match et 17,6 % (3,75 et 17,2 % au `L153`). Empreintes égales avec et sans sonde, 6 sur 6 (`L100a1-neutre.log`). Seuils écrits après cet essai, choisis sur ce qui se voit à l'écran ; ils n'ont pas bougé quand la définition de Q1 a changé.
+- **Puissance** à 100 matchs (demi-largeurs de l'essai divisées par 2,9) : Q1 ± 0,23 ; Q2 ± 0,1 ; Q3 ± 4 points ; Q4 ± 4 points.
+- **À savoir** : une touche trop longue interceptée ferme la possession, Q2 est un peu sous-estimée. Q3 est prudente : un seul instant de face-à-face, même loin du gardien, classe la possession « en face-à-face ». Q1 à Q4 ne valident aucune constante.
+- **Limites** : 9 affiches différentes ; le jeu ne réagit pas ; « geste » = contournement ou crochet visant le gardien (exclu aujourd'hui, donc toujours 0).
+
+### Résultat (26/12/2026, 100 matchs, graines 3 500 à 3 599, PC, `L100a1-base.log`, sonde acceptée au troisième passage)
+
+| Question | Résultat | Suite |
+|---|---|---|
+| **Q1** gardien traversé, sans geste | 1,93 par match [1,66 ; 2,20] ; toutes les traversées 2,11 ; sans aucun collé 1,11 [0,90 ; 1,34] | tout au-dessus de 1 : la règle se prépare. Le compte sans aucun collé, lui, serait « entre les deux » |
+| **Q2** ballon hors du pied | 0,87 engagement par match [0,71 ; 1,05] | entre les deux, de peu : Fred |
+| **Q3** jamais en face-à-face, à 4 m ou moins | 48,0 % [43,8 ; 51,9] | tout au-dessus de 25 % : Fred |
+| **Q4** hésitation due à un défenseur | 61,1 % [55,9 ; 66,0] de 3,32 passages d'un seul pas par match | tout au-dessus de 50 % : se traite avec la règle |
+
+- Engagements attendus, taux du ticket, jeu qui ne réagit pas : 2,57 par match en face-à-face seul, 6,78 pour tout porteur (homme) ; 6,94 à la distance du ballon.
+- Porteur à 4 m ou moins : 8,17 par match, 14,7 s ; un défenseur à moins de 2 m de lui les trois quarts du temps.
+- Face-à-face francs : 6,56 par match, 20,1 % de buts.
+- **Porteur collé à la ligne de but** : 2,24 possessions par match [1,89 ; 2,61], 5,6 s par match ; durée médiane 1,8 s, plus longue 11,6 s ; 1,02 par match finissent à 3,7 m ou moins du centre du but. 82 des 193 traversées finissent ainsi.
+- Témoins (D-83) : 34,2 tirs, 21,1 à 16 m ou moins, 5,66 buts, 16,6 % de buts par tir.
+
+## Avis de Fred après l'état des lieux (26/12/2026, niveau 3, chaque point à soumettre au propriétaire)
+
+**A. Ligne de but d'abord, dans un ticket à part** (confiance élevée). Systémique par la cause (`geometry.clamp_to_pitch`, touches comprises), fusion après la porte 3 ; Q1 et la base sont à remesurer ensuite.
+- Règle proposée : ballon tenu qui franchit la ligne entre les poteaux : but ; ailleurs, touche, corner ou sortie de but, comme une passe. Aucune constante. Le porteur paie dans son choix le vrai prix d'une conduite dehors (`decision.dribble_options` vise aujourd'hui dehors sans rien risquer).
+- Avant le code, jeu inchangé : franchissements par match et par ligne, « ballon poussé » séparé de « ballon posé au pied » (un receveur arrêté au bord ne doit pas sortir le ballon). Beaucoup de « posés » : retour à Fred.
+- Hausse des buts écrite avant la série, comptée à part, jamais compensée ailleurs ; D-83 lue sur les buts par tir.
+
+**B. Plongeon.**
+- **Déclencheur** : le gardien plonge dès que le ballon passe à sa portée (réaction, plongeon et portée existants), une seule tentative par confrontation. Le ballon hors du pied n'est pas une condition.
+- **Qui** : tout porteur adverse, seul ou non ; il laisse faire un défenseur qui toucherait le ballon avant lui.
+- **Hésitation** : réglée en partie seulement ; sans baisse établie, dette, pas de seconde version.
+- **Constantes du 08/12/2026 : toutes retirées**, remplacées par des grandeurs du moteur : temps d'arrivée, portée, courbe et suite du tacle, temps au sol du `L37b`, Handling pour la prise.
+- **Issue** : One on Ones contre Dribbling, seuls. One on Ones sort de la portée du plongeon (déjà lu dans la portée debout) ; Agility sort de l'issue (trois effets cumulés) et garde la vitesse du plongeon et le temps au sol ; Reflexes par la réaction. Rushing Out, Decisions, Positioning, Aerial Reach, Composure : hors du plongeon.
+- **Découpage** : (1) ligne de but ; (2) `L100a1`, plongeon et fin du tacle du gardien ; (3) gestes de l'attaquant contre le gardien, sa propre série, avant la porte 3.
+- **Avant le code** : règle jouée en ombre, 100 matchs, après le ticket de la ligne de but. Part des traversées où il aurait plongé avant d'être passé : tout au-dessus de 50 %, on code ; tout en dessous, non ; entre les deux, au propriétaire.
+- **Après le code** : traversées sans plongeon ni geste sous 1 par match ; aucune issue au-dessus de 80 % ; One on Ones 85 gagne plus de plongeons que 60 ; gains du `L101`, batterie et `ECRAN-01` gardés. Un critère manqué : retrait.
+- Non vérifié : affichage à l'écran d'un plongeon hors tir et d'un gardien au sol.
 
 ## Estimation
 
@@ -79,3 +136,4 @@ Confiance : moyenne (point délicat : plongeon et gestes contre le gardien sans 
 
 ## Comments
 
+**Reçu du `L201` (26/12/2026, DEC-299 et DEC-300)** : base à remesurer sur le moteur du `L201`. À montrer : baisse établie de la part des entrées en conduite où le ballon passe à portée d'un gardien debout sans geste (73,3 % [68,0 ; 78,9], `L201-serie3-200.log`). `decision.goal_entry` ignore l'allonge du gardien : le choix de l'attaquant et le plongeon devront lire la même loi. Le `L201` ne fusionne pas dans `main` sans ce ticket.

@@ -81,6 +81,11 @@ def touch_length_m(speed_mps: float, dribbling: float, turn_deg: float) -> float
     return (TOUCH_BASE_M + TOUCH_PER_MPS_S * speed_mps) * _lerp(dribbling, _TOUCH_DRIBBLING) * turn
 
 
+def runs(carrier: PlayerState) -> bool:
+    """Il court : son ballon suit sa course (`heading`) ; à peine en mouvement, il suit l'orientation de son corps."""
+    return carrier.velocity.length() >= _HEADING_MPS
+
+
 def heading(carrier: PlayerState) -> Vec2:
     """Sens dans lequel le ballon est devant le porteur : celui de sa course, ou de son corps quand il court à peine."""
     speed = carrier.velocity.length()

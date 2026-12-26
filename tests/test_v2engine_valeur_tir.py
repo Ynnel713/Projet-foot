@@ -65,7 +65,11 @@ def test_long_low_chance_shot_loses_to_safe_possession() -> None:
 
 
 def test_close_shot_facing_goal_still_wins() -> None:
+    """Gardien devant son but (ticket v2-realisme/L201) : sans lui, entrer dans le but vide balle au pied vaut mieux."""
     holder = player("H", x=97.0)
-    players = [holder, player("M", x=80.0, y=20.0), player("D", "away", x=90.0, y=50.0)]
+    empty = [holder, player("M", x=80.0, y=20.0), player("D", "away", x=90.0, y=50.0)]
+    players = [*empty, player("K", "away", x=103.0, poste="GK")]
     shot, other = _options(holder, players)
     assert shot.value > other.value
+    shot, other = _options(holder, empty)
+    assert other.kind == "dribble" and other.point.x > GOAL.x and other.value > shot.value

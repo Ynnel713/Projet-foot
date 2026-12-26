@@ -8,7 +8,7 @@ from dataclasses import FrozenInstanceError
 
 from ligue1sim.pitch_geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M
 
-__all__ = ["PITCH_LENGTH_M", "PITCH_WIDTH_M", "Vec2", "clamp_to_pitch", "in_penalty_area"]
+__all__ = ["PITCH_LENGTH_M", "PITCH_WIDTH_M", "Vec2", "clamp_to_pitch", "exit_point", "in_penalty_area"]
 
 
 class Vec2:
@@ -71,8 +71,8 @@ _SET_Y = Vec2.y.__set__
 
 
 def clamp_to_pitch(position: Vec2) -> Vec2:
-    """Empêche un joueur ou le ballon de sortir du rectangle du terrain -- simplification
-    volontaire de la Phase 1 (pas de sortie en touche/remise en jeu modélisée).
+    """Ramène un point dans le rectangle du terrain : un joueur n'en sort pas (simplification de la Phase 1). Le ballon,
+    libre ou tenu, en sort et se juge par `exit_point` (tickets v2-collectif/29 et v2-realisme/L201).
     Chemin chaud (ticket acceleration-v2/01a) : comparaisons qui rendent exactement `min(max(v, 0.0), borne)` (même
     choix d'opérande, NaN et zéro signé compris) ; le point déjà dans le terrain est rendu tel quel (`Vec2` immuable)."""
     x, y = position.x, position.y
@@ -83,6 +83,27 @@ def clamp_to_pitch(position: Vec2) -> Vec2:
     if cx is x and cy is y and position.__class__ is Vec2:
         return position
     return Vec2(cx, cy)
+
+
+def exit_point(start: Vec2, end: Vec2) -> tuple[str, Vec2] | None:
+    """Ligne franchie entre `start` (dans le terrain) et `end` : ("touche" ou "but", point de sortie), ou None. Le point
+    est exactement sur la ligne franchie : un arrondi à côté de 0 donnait la remise au mauvais camp (`restart.award`,
+    ticket v2-realisme/L201)."""
+    if 0.0 <= end.x <= PITCH_LENGTH_M and 0.0 <= end.y <= PITCH_WIDTH_M:
+        return None
+    d = end - start
+    crossings = []
+    if end.x < 0.0 or end.x > PITCH_LENGTH_M:
+        bound = 0.0 if end.x < 0.0 else PITCH_LENGTH_M
+        crossings.append(((bound - start.x) / d.x, "but", bound))
+    if end.y < 0.0 or end.y > PITCH_WIDTH_M:
+        bound = 0.0 if end.y < 0.0 else PITCH_WIDTH_M
+        crossings.append(((bound - start.y) / d.y, "touche", bound))
+    t, line, bound = min(crossings)
+    p = start + d * max(0.0, min(1.0, t))
+    if line == "but":
+        return line, Vec2(bound, min(max(p.y, 0.0), PITCH_WIDTH_M))
+    return line, Vec2(min(max(p.x, 0.0), PITCH_LENGTH_M), bound)
 
 
 def in_penalty_area(team: str, position: Vec2) -> bool:

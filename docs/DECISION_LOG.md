@@ -3952,3 +3952,39 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : retrait (règle par défaut) ; matchs ajoutés ; correction du recul dans ce ticket (seconde version).
 - **Risques** : l'avis vient de l'auteur du contrat ; le gardien calcule presque sans erreur, quel que soit son niveau (0,13 sortie perdue par match, sans repère réel) : limite connue, erreur de jugement à traiter à part, sans compter Anticipation deux fois.
 - **Niveau** : 3. **Statut** : validée par le propriétaire le 26/12/2026.
+
+### DEC-298 — `L200` : erreur de jugement du gardien reportée après le `L100a1` (propriétaire, sur avis de Fred)
+- **Date** : 26/12/2026 (après M1, 100 matchs, graines 2 800 à 2 899)
+- **Ticket** : `v2-realisme/L200` ; concerne `L100a1`, `L100a2`
+- **Question** : les quatre critères de M1 sont tenus ; faut-il coder l'erreur de jugement maintenant ?
+- **Contexte** : attribut Decisions choisi par le propriétaire (« Decisions, lance la mesure sur 100 matchs »). À k = 0,13 et Decisions 55 : attaquant qui devance de justesse 0,025 par match (un match sur 40), renoncement à tort 0,200 (un sur 5), sortie plus hardie mais gagnée 0,357 (un sur 3).
+- **Décision** : pas de code maintenant. `L100a1` d'abord, puis reprise du `L200` avant la porte 3, M1 rejouée si le moteur a changé. k = 0,13 non validé. Attribut Decisions gardé.
+- **Citation du propriétaire** : « Oui, commence par le plongeon dans les pieds ».
+- **Justification** : la scène demandée (devancé de justesse, contact) vient du face-à-face avec un porteur, pas de la course au ballon libre ; codée maintenant, la règle donnerait surtout un gardien qui reste à tort.
+- **Alternatives rejetées** : coder maintenant ; monter k pour voir la scène (réglage de volume) ; abandonner.
+- **Risques** : gardien trop parfait sur les ballons libres jusqu'à la reprise.
+- **Non couvert** : avancer la faute du gardien (`L100a2`, après la calibration depuis le 09/12/2026) reste à décider par le propriétaire.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 26/12/2026.
+
+### DEC-299 — `L201` : un ballon tenu franchit les lignes comme un ballon libre (propriétaire, sur avis de Fred)
+- **Date** : 26/12/2026 (après le comptage, 100 matchs, graines 3 600 à 3 699)
+- **Ticket** : `v2-realisme/L201`
+- **Question** : que devient le ballon qu'un joueur conduit hors du terrain ? Le moteur le bornait à la ligne (simplification de la Phase 1) : ballon au pied, le joueur restait contre un mur.
+- **Décision** : même jugement que le ballon libre (`geometry.exit_point`, déplacé de `restart` et posé exactement sur la ligne) ; entre les poteaux, but, contre son camp compris ; ailleurs, touche, corner ou sortie de but. L'adversaire qui touche le ballon dans le même pas annule la sortie ou le but, sans prendre encore le ballon : celui-ci est jugé sorti au pas suivant (D-108) ; ballon en main et coup franc exclus ; joueur presque arrêté : le ballon reste sur la ligne. Le porteur le sait : sortir se paie comme une perte, entrer entre les poteaux par un chemin libre vaut un but (`decision.goal_entry`). Aucune constante, aucun attribut de plus.
+- **Citation du propriétaire** : « Oui, corrige d'abord le mur de la ligne de but ». L'extension aux touches vient de l'avis de Fred et du périmètre de la fiche (même cause, même fonction) ; aucune question à part ne lui a été posée sur elles.
+- **Alternatives rejetées** : marge ou frein devant la ligne (rustine) ; juger seulement la ligne de but.
+- **Risques** : plus de buts tant que le gardien ne plonge pas (DEC-300).
+- **Niveau** : 3. **Statut** : codée, mesurée (K1, K2 et K4 tenus).
+
+### DEC-300 — `L201` : buts en plus gardés jusqu'au plongeon, fusion liée au `L100a1` (propriétaire)
+- **Date** : 26/12/2026 (essai de 18 matchs, puis séries de 200 matchs par moteur, graines 4 000 à 4 199 et 4 200 à 4 399)
+- **Ticket** : `v2-realisme/L201` ; concerne `L100a1`, `L100c`, `L106`
+- **Contexte** : moteur livré : + 0,93 but par match [+ 0,52 ; + 1,36], dont 1,58 balle au pied (+ 0,88 et 1,47 montrés au propriétaire, avant une correction d'arrondi) ; dans 73 % des entrées en conduite, le ballon passe à portée d'un gardien debout sans geste de sa part (K3 « non tenu, cause gardien passif »).
+- **Décisions** :
+  1. Hausse gardée dans la version de travail : « Oui, garde ces buts jusqu'au plongeon ». Le `L201` ne fusionne pas dans `main` sans le `L100a1`, qui devra montrer une baisse établie de cette part ; s'il échoue, retour au propriétaire.
+  2. But d'un joueur qui entre en contrôlant le ballon, sans l'avoir choisi : « Oui, accepte ces buts pour l'instant » (D-105, porteur proposé `L100c`, à confirmer).
+  3. Gardien qui entre dans son but en contrôlant le ballon, un but tous les 12 à 13 matchs : « Oui, accepte ces buts pour l'instant » (D-106, à corriger avec les contrôles de balle ; pas d'exception pour le gardien).
+  4. Tirs à 16 m ou moins, 21,1 -> 19,6 par match, hors de leur bande : « Oui, accepte cette baisse des tirs proches ». L'ancien moteur laissait tirer après un ballon déjà sorti ; sans ces tirs, le taux par 90 min exposées ne bouge pas (22,9 -> 23,0).
+  5. Buts par tir hors entrées (D-83), 16,07 -> 14,82 % sur le moteur livré, hors de la bande et dans la baisse prévue par Fred avant la série : « Oui, accepte cette petite baisse de réussite des tirs ».
+- **Alternatives rejetées** : règle propre au gardien qui contrôle (rustine) ; compenser les buts ailleurs.
+- **Niveau** : 3 (avis de Fred sur les trois). **Statut** : validée par le propriétaire le 26/12/2026.

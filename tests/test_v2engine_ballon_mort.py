@@ -5,15 +5,17 @@ from __future__ import annotations
 
 import random
 
+import pytest
+
 from v2engine.anticipation import loose_ball_target, meeting_point
 from v2engine.ball_state import BallState
 from v2engine.cerveau import think
-from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2
+from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, exit_point
 from v2engine.match import _step_ball
 from v2engine.movement import PlayerState
 from v2engine.portee import player_ceiling_m
 from v2engine.restart import (AERIEN, CORNER, DEAD_S, GOAL_KICK, KICKOFF, LONG_RESTART_M, RESTART_DISTANCE_M,
-                              THROW_IN, Restart, award, exit_point, kickoff, place, restart_target)
+                              THROW_IN, Restart, award, kickoff, place, restart_target)
 from v2engine.trace import RestartEvent
 
 DT = 0.1
@@ -36,6 +38,29 @@ def test_exit_point_names_the_line_crossed() -> None:
     assert exit_point(Vec2(50, 1), Vec2(51, -1)) == ("touche", Vec2(50.5, 0.0))
     assert exit_point(Vec2(104, 30), Vec2(106, 30))[0] == "but"
     assert exit_point(Vec2(50, 30), Vec2(51, 31)) is None
+
+
+@pytest.mark.parametrize("start, end, line, x, y", [
+    (Vec2(0.5949845242345586, 32.0), Vec2(-0.5317948172867739, 32.0), "but", 0.0, None),
+    (Vec2(PITCH_LENGTH_M - 0.5949845242345586, 32.0), Vec2(PITCH_LENGTH_M + 0.5317948172867739, 32.0), "but", PITCH_LENGTH_M, None),
+    (Vec2(50.0, 0.5949845242345586), Vec2(50.0, -0.5317948172867739), "touche", None, 0.0),
+    (Vec2(50.0, PITCH_WIDTH_M - 0.5949845242345586), Vec2(50.0, PITCH_WIDTH_M + 0.5317948172867739), "touche", None, PITCH_WIDTH_M),
+])
+def test_exit_point_is_exactly_on_the_line(start: Vec2, end: Vec2, line: str, x: float | None, y: float | None) -> None:
+    """Un arrondi (1e-16 au lieu de 0) donnait la remise au mauvais camp (ticket v2-realisme/L201)."""
+    crossed, point = exit_point(start, end)
+    assert crossed == line
+    assert x is None or point.x == x
+    assert y is None or point.y == y
+
+
+@pytest.mark.parametrize("last_team, kind, team", [("away", GOAL_KICK, "home"), ("home", CORNER, "away")])
+def test_rounded_exit_over_the_low_goal_line_goes_to_the_right_team(last_team: str, kind: str, team: str) -> None:
+    line, point = exit_point(Vec2(0.5949845242345586, 20.0), Vec2(-0.5317948172867739, 20.0))
+    players = [_p("H", 10, 20), _p("A", 10, 21, "away")]
+    toucher = players[0] if last_team == "home" else players[1]
+    restart = award(line, point, toucher, players, 0.0)
+    assert (restart.kind, restart.team) == (kind, team)
 
 
 def test_side_line_gives_a_throw_in_to_the_last_toucher_opponent() -> None:
