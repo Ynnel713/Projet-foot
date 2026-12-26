@@ -1,0 +1,5 @@
+C2  chasseur à contresens, ballon libre      6.084 % -> 6.138 %  écart +0.054 [-0.197 ; +0.297], bande ± 0.304 (5 %), hausse : TENU  (100 matchs)
+C2  lecteurs à contresens, tous les appels   2.069 % -> 2.06 %  écart -0.00928 [-0.0645 ; +0.0476], bande ± 0.103 (5 %), hausse : TENU  (100 matchs)
+    lecteurs admis (information)             14.13 % -> 14.11 %  écart -0.0234 [-0.154 ; +0.106], bande ± 0.706 (5 %), deux sens : TENU  (100 matchs)
+C3  lecteurs par passe au sol                0.2627 -> 0.2632  écart +0.000525 [-0.00318 ; +0.00447], bande ± 0.0131 (5 %), deux sens : TENU  (100 matchs)
+C3  D-21, passes frôlées non perdues         69.65 % -> 69.69 %  écart +0.0376 [-1.02 ; +1.12], bande ± 3.48 (5 %), démontrée : TENU  (100 matchs)

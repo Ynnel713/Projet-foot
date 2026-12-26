@@ -337,6 +337,102 @@ def reaches_by(state: PlayerState, point: Vec2, t_s: float) -> bool:
     return time_to_reach_s(state, point) <= t_s
 
 
+MEETING_STEP_S = 0.1  # pas de recherche de `time_to_meet_s`, celui du moteur ; calcul seulement : un passage plus bref est retrouvé
+
+
+def _gap_m(state: PlayerState, point: Vec2, t_s: float) -> float:
+    """Distance (m) qui manque à `state` pour être en `point` à l'instant `t_s` ; 0 ou moins : il peut y être. Même modèle que
+    `time_to_reach_s` (élan contraire freiné, puis disque atteignable)."""
+    velocity = state.velocity
+    x, y = point.x - state.position.x, point.y - state.position.y
+    length = math.hypot(x, y)
+    if length < 1e-9:  # sur le point : tout son élan l'en éloigne, il doit s'arrêter et revenir
+        along, side = -velocity.length(), 0.0
+    else:
+        along, side = (velocity.x * x + velocity.y * y) / length, abs(velocity.x * y - velocity.y * x) / length
+    top_mps = reachable_speed_mps(state)
+    if along < 0.0:
+        brake_s = -along / decel_max_mps2(effective_rating(state, "Agility"))
+        ahead, drift = length - 0.5 * along * brake_s, side * brake_s
+        length, t_s = math.hypot(ahead, drift), t_s - brake_s
+        if t_s < 0.0:  # il freine encore : le temps de freinage qui reste compte aussi (continu à la fin du freinage)
+            return length - top_mps * t_s
+        along, side = -side * drift / length, side * ahead / length
+    tau = accel_tau_s(state.acceleration)
+    gain = tau * (1.0 - math.exp(-t_s / tau))
+    return math.hypot(length - along * gain, side * gain) - top_mps * (t_s - gain)
+
+
+def can_be_at(state: PlayerState, point: Vec2, t_s: float) -> bool:
+    """`state` peut-il être en `point` À l'instant `t_s` (ticket v2-realisme/L164d) ? Y être passé avant ne suffit pas : un
+    joueur lancé ne peut pas s'y arrêter pour attendre."""
+    return _gap_m(state, point, t_s) <= REACH_BOUND_TOLERANCE
+
+
+def time_to_meet_s(state: PlayerState, place: Vec2, velocity: Vec2) -> float:
+    """Temps (s) pour que `state` rejoigne une cible en mouvement (ticket v2-realisme/L164d, DEC-288) : premier instant T où
+    il peut être (`can_be_at`) là où elle sera, `place + velocity × T` bornée au terrain (toujours une réponse, même face
+    à une cible plus rapide). Recherche pas à pas ; entre deux pas, la cible peut croiser le joueur puis lui échapper : si
+    l'écart passe par un creux, on cherche son fond. Cible immobile : `time_to_reach_s`."""
+    speed = velocity.length()
+    if speed < 1e-9:
+        return time_to_reach_s(state, place)
+
+    def gap(t: float) -> float:
+        return _gap_m(state, clamp_to_pitch(place + velocity * t), t)
+    ceiling = max(state.velocity.length(), reachable_speed_mps(state))
+    low = state.position.distance_to(place) / (ceiling + speed)  # jamais avant
+    before = gap(low)
+    if before <= REACH_BOUND_TOLERANCE:
+        return low
+    while True:
+        high = low + MEETING_STEP_S
+        after = gap(high)
+        if after <= REACH_BOUND_TOLERANCE:
+            break
+        if min(before, after) < (ceiling + speed) * MEETING_STEP_S:  # assez près pour se croiser entre les deux
+            crossing = _crossing(gap, low, high)
+            if crossing is not None:
+                low, high = crossing
+                break
+        low, before = high, after
+    for _ in range(20):  # à 1e-7 s près
+        middle = 0.5 * (low + high)
+        if gap(middle) <= REACH_BOUND_TOLERANCE:
+            high = middle
+        else:
+            low = middle
+    return high
+
+
+def _crossing(gap, low: float, high: float) -> tuple[float, float] | None:
+    """Premier passage de `gap` à 0 entre `low` et `high`, par dixièmes d'intervalle : (instant où il est encore positif,
+    instant où il ne l'est plus) ; `None` sans passage. Un creux entre deux dixièmes est fouillé (section dorée)."""
+    times = [low + (high - low) * k / 10.0 for k in range(11)]
+    gaps = [gap(t) for t in times]
+    ratio = 0.5 * (math.sqrt(5.0) - 1.0)
+    for k in range(1, 11):
+        if gaps[k] <= REACH_BOUND_TOLERANCE:
+            return times[k - 1], times[k]
+        if k == 10 or gaps[k] > gaps[k - 1] or gaps[k] > gaps[k + 1]:
+            continue
+        start, end = times[k - 1], times[k + 1]  # creux autour de `times[k]`
+        a, b = end - ratio * (end - start), start + ratio * (end - start)
+        at_a, at_b = gap(a), gap(b)
+        for _ in range(12):
+            if min(at_a, at_b) <= REACH_BOUND_TOLERANCE:
+                return times[k - 1], a if at_a <= REACH_BOUND_TOLERANCE else b
+            if at_a < at_b:
+                end, b, at_b = b, a, at_a
+                a = end - ratio * (end - start)
+                at_a = gap(a)
+            else:
+                start, a, at_a = a, b, at_b
+                b = start + ratio * (end - start)
+                at_b = gap(b)
+    return None
+
+
 def reachable_speed_mps(state: PlayerState) -> float:
     """Vitesse max que `state` peut atteindre à cet instant (ticket v2-realisme/L08a) : sa vitesse de pointe (Pace)
     réduite par sa réserve d'énergie (12e), plafonnée par sa réserve rapide (12f). Même valeur que le plafond de `step`

@@ -41,6 +41,8 @@ from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, Defe
                               own_goal)
 from v2engine.geometry import Vec2  # noqa: E402
 from v2engine.movement import time_to_reach_s  # noqa: E402
+
+time_to_meet_s = getattr(movement, "time_to_meet_s", None)  # presseur seul, depuis le `L164d` ; absent d'un moteur d'avant
 from v2engine.portee import LEG_REACH_M  # noqa: E402
 
 FAMILIES = ("presseur", "couvreur", "sortie couverte", "compensation", "chasseur", "dans le dos", "lecteur", "gardien")
@@ -68,28 +70,35 @@ def kept_momentum_s(player, point: Vec2, delay: float, law=time_to_reach_s) -> f
 
 
 class Shadow:
-    """Règle du titulaire (`L117`) rejouée à blanc à chaque pas, sous un modèle du délai."""
+    """Règle du titulaire (`L117`) rejouée à blanc à chaque pas, sous un modèle du délai. `speed` (`L164d`) : vitesse du porteur
+    pressé, lue par le seul modèle « actuelle » ; « élan gardé » reste au point fixe (information du `L164c1`)."""
 
-    def __init__(self, delayed):
-        self.delayed, self.holder, self.history = delayed, {}, {}
+    def __init__(self, delayed, meets=False):
+        self.delayed, self.meets, self.holder, self.history = delayed, meets, {}, {}
         self.calls = self.changes = self.returns = self.same = self.ousted = 0
         self.ousting = set()
 
-    def one_step(self, key, held: str | None, free, point: Vec2, best, real: str) -> None:
+    def holds(self, kept, best, point: Vec2, speed) -> bool:
+        if self.meets and speed is not None:
+            return time_to_meet_s(kept, point, speed) <= time_to_meet_s(best, point, speed) + reaction_delay_s(best)
+        return time_to_reach_s(kept, point) <= self.delayed(best, point)
+
+    def one_step(self, key, held: str | None, free, point: Vec2, best, real: str, speed=None) -> None:
         """Le modèle délogerait-il le titulaire RÉEL là où le moteur le garde ? Une suite de pas compte une fois."""
         kept = next((p for p in free if p.name == held), None)
         out = kept is not None and real == held and best.name != held \
-            and time_to_reach_s(kept, point) > self.delayed(best, point)
+            and not self.holds(kept, best, point, speed)
         self.ousted += out and key not in self.ousting
         (self.ousting.add if out else self.ousting.discard)(key)
 
-    def step(self, key, held: str | None, free, point: Vec2, best, now_s: float, real: str) -> None:
-        self.one_step(key, held, free, point, best, real)
+    def step(self, key, held: str | None, free, point: Vec2, best, now_s: float, real: str,
+             speed=None) -> None:
+        self.one_step(key, held, free, point, best, real, speed)
         known = held is not None
         name = self.holder.get(key) if known else None
         incumbent = next((p for p in free if p.name == name), None)
         chosen = best
-        if incumbent is not None and time_to_reach_s(incumbent, point) <= self.delayed(best, point):
+        if incumbent is not None and self.holds(incumbent, best, point, speed):
             chosen = incumbent
         self.calls += 1
         self.same += chosen.name == real
@@ -104,7 +113,7 @@ class Shadow:
 
 
 def shadows() -> dict:
-    return {"actuelle": Shadow(lambda p, at: time_to_reach_s(p, at) + reaction_delay_s(p)),
+    return {"actuelle": Shadow(lambda p, at: time_to_reach_s(p, at) + reaction_delay_s(p), meets=True),
             "élan gardé": Shadow(lambda p, at: kept_momentum_s(p, at, reaction_delay_s(p)))}
 
 
@@ -115,6 +124,7 @@ class Probe:
         self.now_s, self.ball, self.gap = 0.0, None, None
         self.presses, self.press = [], {}  # D-22 : épisodes, épisode en cours par équipe
         self.roles, self.turning, self.turns, self.period = {}, [], Counter(), None
+        self.pool = ()  # noms du dernier groupe où le candidat au pressing est choisi
 
     def sample(self, family: str) -> bool:
         self.calls[family] += 1
@@ -123,17 +133,28 @@ class Probe:
     def keep(self, family: str, **record) -> None:
         self.kept.append({"famille": family, "t": self.now_s, "ballon": self.ball, **record})
 
+    def press_pool(self, real):
+        def _press_pool(*args):
+            out = real(*args)
+            self.pool = {p.name for p in out}
+            return out
+        return staticmethod(_press_pool)
+
     # presseur, couvreur -----------------------------------------------------------------------------------------------
     def keep_role(self, real):
-        def _keep(roles, previous, role, mate, free, point, best):
-            out = real(roles, previous, role, mate, free, point, best)
+        def _keep(roles, previous, role, mate, free, point, best, *speed):
+            out = real(roles, previous, role, mate, free, point, best, *speed)
+            run = speed[0] if speed else None
             family = {PRESSEUR: "presseur", COUVERTURE: "couvreur"}.get(role)
             if family is not None:
                 held = previous.get((role, mate))
                 for shadow in self.shadow[family].values():
-                    shadow.step((id(roles), role, mate), held, free, point, best, self.now_s, out.name)
+                    shadow.step((id(roles), role, mate), held, free, point, best, self.now_s, out.name, run)
                 if self.sample(family):
-                    self.keep(family, joueurs=[copy.copy(p) for p in free], point=point, titulaire=held, retenu=out.name)
+                    self.keep(family, joueurs=[copy.copy(p) for p in free], point=point, titulaire=held, retenu=out.name,
+                              # titulaire hors zone : gardé possible, mais jamais candidat (`DefensiveRoles.update`)
+                              **({"hors": held} if role == PRESSEUR and held not in self.pool else {}),
+                              **({} if run is None else {"vitesse": run}))
             return out
         return _keep
 
@@ -150,8 +171,8 @@ class Probe:
         return wrapped
 
     def arrival(self, real):
-        def arrival_time_s(player, point):
-            out = real(player, point)
+        def arrival_time_s(player, point, *velocity):
+            out = real(player, point, *velocity)
             gap = self.gap
             if gap is not None:
                 if player.team != gap["équipe"]:
@@ -306,7 +327,8 @@ class Probe:
 
 
 def patches(probe: Probe) -> list:
-    return [(DefensiveRoles, "_keep", probe.keep_role(DefensiveRoles._keep)),
+    return [(DefensiveRoles, "_press_pool", probe.press_pool(DefensiveRoles._press_pool)),
+            (DefensiveRoles, "_keep", probe.keep_role(DefensiveRoles._keep)),
             (DefensiveRoles, "_leaves_uncovered", probe.gap_test(DefensiveRoles._leaves_uncovered, "sortie couverte")),
             (DefensiveRoles, "_compensate", probe.gap_test(DefensiveRoles._compensate, "compensation")),
             (DefensiveRoles, "start_team_press", probe.team_press(DefensiveRoles.start_team_press)),

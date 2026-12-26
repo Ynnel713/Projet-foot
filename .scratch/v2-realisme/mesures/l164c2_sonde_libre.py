@@ -134,7 +134,7 @@ def read(paths: list[str]) -> None:
     print(f"base : {n} matchs ; désignations par match {(total['désignations'] + total['désignations, passe en vol']) / n:.0f}, dont "
           f"passe en vol {100 * total['désignations, passe en vol'] / (total['désignations'] + total['désignations, passe en vol']):.1f} % ; "
           f"ballon libre {total['désignations'] / n:.0f}, prises {total['prises'] / n:.1f}, relais {total['relais'] / n:.1f}")
-    for games in series:
+    for games in (g for g in series if all("décisions" in m for m in g.values())):  # absentes des séries du `L164d`
         print("à contresens selon la distance au ballon (situations copiées)")
         by_distance(games)
     if len(series) > 1:

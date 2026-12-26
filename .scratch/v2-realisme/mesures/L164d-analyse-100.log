@@ -1,0 +1,44 @@
+jugé en 390 s
+100 matchs, 30683 décisions, non résolues 11, rayon non résolu 44
+contrôle : décision du moteur retrouvée 22911 sur 22911
+
+D-54 : décisions changées par l'instrument (cap libre)
+  presseur        n  2126 sur 3945 (sur toutes : 0.0 %)    0.0 % [0.0 ; 0.1]  erreur médiane +0.38 s  rayons 0.0 / 0.0 / 0.0 % (n 2126)  reste A 0.1 %, B 0.1 %  NÉGATIVE
+  couvreur        n  3784 sur 3784 (sur toutes : 0.3 %)    0.3 % [0.1 ; 0.5]  erreur médiane +0.06 s  rayons 0.2 / 0.2 / 0.2 % (n 3782)  reste A 0.3 %, B 0.3 %  NÉGATIVE
+  sortie couverte n  3487 sur 3487 (sur toutes : 0.2 %)    0.2 % [0.1 ; 0.4]  erreur médiane +0.05 s  rayons 0.3 / 0.3 / 0.3 % (n 3485)  reste A 0.5 %, B 0.2 %  NÉGATIVE
+  compensation    n  4285 sur 4285 (sur toutes : 0.3 %)    0.3 % [0.1 ; 0.4]  erreur médiane +0.00 s  rayons 0.3 / 0.3 / 0.3 % (n 4279)  reste A 0.5 %, B 0.2 %  NÉGATIVE
+  chasseur        n  3899 sur 3899 (sur toutes : 1.6 %)    1.6 % [1.2 ; 2.1]  erreur médiane +0.08 s  rayons 1.4 / 1.3 / 1.4 % (n 3896)  reste A 1.9 %, B 1.3 %  AMBIGUË
+  dans le dos     n  3779 sur 3779 (sur toutes : 0.3 %)    0.3 % [0.2 ; 0.5]  erreur médiane +0.08 s  rayons 0.5 / 0.3 / 0.5 % (n 3779)  reste A 0.4 %, B 0.4 %  NÉGATIVE
+  lecteur         n  3737 sur 3737 (sur toutes : 0.7 %)    0.7 % [0.5 ; 0.9]  erreur médiane +0.09 s  rayons 1.0 / 0.9 / 1.0 % (n 3736)  reste A 1.4 %, B 0.6 %  NÉGATIVE
+  gardien         n  3756 sur 3756 (sur toutes : 0.7 %)    0.7 % [0.4 ; 1.0]  erreur médiane +0.01 s  rayons 0.6 / 0.6 / 0.6 % (n 3728)  reste A 0.8 %, B 0.5 %  NÉGATIVE
+  issue D-54 : AMBIGUË
+
+information : élan de côté ou contraire > 1 m/s 66.2 % des joueurs en jeu ; erreur médiane de la loi actuelle +0.020 s ; lois sur les graines 0 à 49 :
+  tous           actuelle: médiane +0.020, |e| 0.024 / p90 0.118  A: médiane +0.044, |e| 0.044 / p90 0.183  B: médiane +0.020, |e| 0.024 / p90 0.118
+  Agility <= 60  actuelle: médiane +0.023, |e| 0.026 / p90 0.122  A: médiane +0.049, |e| 0.049 / p90 0.180  B: médiane +0.023, |e| 0.026 / p90 0.122
+  milieu         actuelle: médiane +0.019, |e| 0.022 / p90 0.110  A: médiane +0.041, |e| 0.041 / p90 0.171  B: médiane +0.019, |e| 0.022 / p90 0.110
+  Agility > 70   actuelle: médiane +0.017, |e| 0.022 / p90 0.129  A: médiane +0.042, |e| 0.043 / p90 0.201  B: médiane +0.017, |e| 0.022 / p90 0.129
+
+cap du corps : coût d'au moins 0,2 s pour   1.7 % [1.5 ; 1.9] des joueurs retenus -> rien
+  regard sur le ballon non résolu (hors du calcul) : 2 joueurs
+
+D-44 : délai en gardant l'élan
+  sortie couverte   0.6 % [0.4 ; 0.9]  NÉGATIVE
+  compensation     0.7 % [0.5 ; 1.0]  NÉGATIVE
+  dans le dos      1.4 % [1.1 ; 1.8]  NÉGATIVE
+  presseur       contrôle 4407482 sur 4408568 ; relais par match 321.3 -> 547.4 (+70.4 % [+68.8 ; +72.0], majorant) ; reprises 20.6 -> 95.8 (+364.2 %)  titulaire réel délogé 210.0 par match (information)  NON CONCLU à blanc : L117 gardée, propriétaire
+  couvreur       contrôle 2501426 sur 2501426 ; relais par match 222.6 -> 317.5 (+42.6 % [+40.8 ; +44.5], majorant) ; reprises 13.1 -> 44.1 (+236.9 %)  titulaire réel délogé 101.8 par match (information)  NON CONCLU à blanc : L117 gardée, propriétaire
+  chasseur       contrôle 3769146 sur 3769146 ; relais par match 2345.7 -> 2564.7 (+9.3 % [+9.0 ; +9.7], majorant) ; reprises 9.8 -> 34.7 (+252.6 %)  titulaire réel délogé 1225.6 par match (information)  NON CONCLU à blanc : L117 gardée, propriétaire
+
+D-22 : 297 pressings ouverts par match hors contre-pressing, suivis jusqu'au bout 29729 sur 29740 ; au moins deux partenaires partis ensemble avant leur délai et déplacés d'au moins 1 m  10.8 % [9.8 ; 11.7]
+  partis avant leur délai  n  63867  déplacés 26.2 %, écart médian 0.67 m
+  témoins à 15 m ou moins  n  43328  déplacés 18.3 %, écart médian 0.45 m
+  différence   7.9 % [7.1 ; 8.6]  -> NON CONCLU : seuil hors d'atteinte pour les délais courts, propriétaire
+D-22, information : au moins deux départs au même pas, à tout moment de l'épisode  73.4 % [72.5 ; 74.4] ; suiveurs partis avant leur délai 63882 sur 149580
+D-22, information : au moins deux départs au même pas avant leur délai, déplacés ou non  61.1 % [60.0 ; 62.1] ; avance médiane de ceux partis avant 0.52 s [0.51 ; 0.53]
+
+base écran : prises de rôle suivies d'un demi-tour dans la seconde
+  compensation      287 prises par match, demi-tour 13.1 %, arrêt 0.0 %
+  couverture        916 prises par match, demi-tour 23.4 %, arrêt 0.0 %
+  marquage         3811 prises par match, demi-tour 29.8 %, arrêt 0.0 %
+  presseur         1398 prises par match, demi-tour 28.1 %, arrêt 0.1 %

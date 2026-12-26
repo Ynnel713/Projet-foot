@@ -21,7 +21,7 @@ import time  # noqa: E402
 from collections import Counter  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402
 
-from l164c1_sonde import FAMILIES, kept_momentum_s  # noqa: E402
+from l164c1_sonde import FAMILIES, kept_momentum_s, time_to_meet_s  # noqa: E402
 from v2engine.anticipation import reaction_delay_s  # noqa: E402
 from v2engine.condition import effective_rating  # noqa: E402
 from v2engine.movement import time_to_reach_s  # noqa: E402
@@ -85,9 +85,14 @@ def decide(d: dict, law, floor=None, delayed=None):
     delayed = delayed or (lambda p, at, delay: delay + law(p, at))
     family = d["famille"]
     if family in ("presseur", "couvreur", "chasseur"):
-        best_s, best = fastest(d["joueurs"], d["point"], law, floor)
+        best_s, best = fastest([p for p in d["joueurs"] if p.name != d.get("hors")], d["point"], law, floor)
         held = next((p for p in d["joueurs"] if p.name == d["titulaire"]), None)
-        if held is not None and held is not best and by(law, held, d["point"], best_s + reaction_delay_s(best), floor):
+        if held is not None and held is not best and d.get("vitesse") is not None:
+            # presseur depuis le `L164d` : titulaire et candidat comparés à leur temps de rencontre, loi du moteur dans tous
+            # les cas (l'instrument ne sait pas viser une cible en mouvement) ; seul le choix du candidat est donc jugé
+            if time_to_meet_s(held, d["point"], d["vitesse"]) <= time_to_meet_s(best, d["point"], d["vitesse"]) + reaction_delay_s(best):
+                best = held
+        elif held is not None and held is not best and by(law, held, d["point"], best_s + reaction_delay_s(best), floor):
             best = held
         return best.name, best, d["point"]
     if family in GAPS:

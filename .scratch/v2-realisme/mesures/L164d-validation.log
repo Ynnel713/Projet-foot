@@ -1,0 +1,7 @@
+400 situations, grille de 0,1 s contre 0,002 s : écart de plus de 0,01 s dans 0, pire 0.00 s ; cible immobile : 0.0e+00 s
+  rencontre                  moins la vraie course : médiane -0.25 s, 10e et 90e centiles -1.38 et -0.02 s (120 situations)
+  point fixe (aujourd'hui)   moins la vraie course : médiane -1.64 s, 10e et 90e centiles -5.81 et +0.75 s (120 situations)
+  recule devant le porteur   rencontre 0.45 s ; vraie course 0.50 s ; point fixe (aujourd'hui) 1.78 s
+  court avec lui             rencontre 0.62 s ; vraie course 0.70 s ; point fixe (aujourd'hui) 2.31 s
+  vraiment dépassé           rencontre 6.92 s ; vraie course 7.00 s ; point fixe (aujourd'hui) 0.82 s
+  porteur face à lui         rencontre 1.10 s ; vraie course 1.10 s ; point fixe (aujourd'hui) 2.13 s

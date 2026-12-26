@@ -1,0 +1,15 @@
+moteur avant -> après (100 matchs)
+  lecteur à contresens (C2)           2.16 % ->  2.22 %  écart +0.06 points [-0.57 ; +0.77]  (+3 %)
+    parmi les seuls admis            15.76 % -> 14.95 %  écart -0.80 points [-5.31 ; +3.59]  (-5 %)
+  lecteurs admis                     13.69 % -> 14.82 %  écart +1.13 points [-0.47 ; +2.70]  (+8 %)
+  chasseur, passes en vol comprises   7.94 % ->  7.49 %  écart -0.46 points [-1.59 ; +0.73]  (-6 %)
+  presseur relais par match : 379.4 -> 321.3 (-15.3 % ± 1.7), bande ± 5.0 % : HORS
+  presseur reprises par match : 26.0 -> 20.6 (-20.5 % ± 5.5), bande ± 5.5 % : HORS
+  couvreur relais par match : 221.9 -> 222.6 (+0.3 % ± 2.3), bande ± 5.0 % : dans la bande
+  couvreur reprises par match : 13.0 -> 13.1 (+0.5 % ± 8.5), bande ± 8.5 % : dans la bande
+  chasseur relais par match : 2350.2 -> 2345.7 (-0.2 % ± 1.2), bande ± 5.0 % : dans la bande
+  chasseur reprises par match : 10.5 -> 9.8 (-6.2 % ± 10.2), bande ± 10.2 % : dans la bande
+  demi-tour dans la seconde, compensation : 13.6 % -> 13.1 % (± 0.6 par match)
+  demi-tour dans la seconde, couverture : 23.6 % -> 23.4 % (± 0.4 par match)
+  demi-tour dans la seconde, marquage : 29.9 % -> 29.8 % (± 0.2 par match)
+  demi-tour dans la seconde, presseur : 28.0 % -> 28.1 % (± 0.3 par match)

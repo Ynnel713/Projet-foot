@@ -37,10 +37,10 @@ def play(i: int) -> dict:
     changes, last, compared = [], {}, set()  # last : équipe -> (porteur, presseur) ; compared : joueurs comparés à ce pas
     real, real_keep = DefensiveRoles.update, DefensiveRoles._keep
 
-    def _keep(self, previous, role, mate, free, point, best):
+    def _keep(self, previous, role, mate, free, point, best, *speed):
         if role == PRESSEUR:
             compared.update(p.name for p in free)
-        return real_keep(self, previous, role, mate, free, point, best)
+        return real_keep(self, previous, role, mate, free, point, best, *speed)
 
     def update(self, players, ball, bloc, now_s, situations=None, memory=None):
         compared.clear()

@@ -1,0 +1,69 @@
+par match, 100 matchs, graines 0 à 99
+  relais du presseur                             369.7 ->   315.2  (-54.6 ± 6.6)
+    sur repos                                    139.5 ->   152.7  (+13.2 ± 3.2)
+    lit la passe                                   0.0 ->     0.0  (+0.0 ± 0.0)
+    plus candidat (couverture)                    27.5 ->    27.1  (-0.4 ± 1.4)
+    passe en vol                                  55.8 ->    55.2  (-0.6 ± 2.4)
+    au pied, délogé s'éloigne du porteur          69.8 ->    12.8  (-57.0 ± 2.6)
+      dont à 2 m ou moins                         64.0 ->     5.5  (-58.5 ± 2.4)
+      dont à 2 m, écart réel de moins de 1 m/s    45.7 ->     1.2  (-44.5 ± 2.0)
+      dont à plus de 5 m                           3.1 ->     3.6  (+0.5 ± 0.5)
+    au pied, délogé ne s'éloigne pas              77.2 ->    67.3  (-9.9 ± 3.0)
+    (dont) nouveau plus loin de 3 m ou plus       25.9 ->     8.8  (-17.1 ± 1.4)
+  reprises en 2 s ou moins                        24.1 ->    20.0  (-4.1 ± 1.4)
+  relais hors contact (information)              305.7 ->   309.7  (+4.0 ± 5.8)
+  relais du couvreur                             221.9 ->   222.6  (+0.7 ± 5.2)
+  presseur qui s'éloigne vraiment (% des pas)      9.5 ->     9.5  (-0.0 ± 0.1)
+  presseur dépassé, partenaire mieux placé (% pas)     3.0 ->     2.5  (-0.5 ± 0.1)
+  course rapide des centraux (m)                 420.8 ->   428.2  (+7.4 ± 9.3)
+K1  au contact, après moins la moitié d'avant : -26.5 ± 1.2 : TENU
+K2  reprises en 2 s ou moins : -4.14, bande ± 1.36 : TENU
+G1  presseur qui s'éloigne vraiment (% des pas) : -0.04, bande ± 0.48 : TENU
+G2  relais du couvreur : +0.70, bande ± 11.10 : TENU
+G2  relais du presseur : -54.57, bande ± 18.49 : TENU
+G3  presseur dépassé, partenaire mieux placé (% pas) : -0.52, bande ± 0.15 : TENU
+(information)  relais hors contact (information) : +3.98, bande ± 15.29 : TENU
+
+== sans les graines 0 à 5
+par match, 94 matchs, graines 6 à 99
+  relais du presseur                             370.2 ->   314.7  (-55.5 ± 6.9)
+    sur repos                                    139.4 ->   152.4  (+13.0 ± 3.3)
+    lit la passe                                   0.0 ->     0.0  (+0.0 ± 0.0)
+    plus candidat (couverture)                    27.4 ->    26.9  (-0.5 ± 1.5)
+    passe en vol                                  56.0 ->    55.1  (-0.9 ± 2.4)
+    au pied, délogé s'éloigne du porteur          69.7 ->    12.6  (-57.1 ± 2.7)
+      dont à 2 m ou moins                         63.9 ->     5.4  (-58.5 ± 2.4)
+      dont à 2 m, écart réel de moins de 1 m/s    45.6 ->     1.2  (-44.4 ± 2.1)
+      dont à plus de 5 m                           3.1 ->     3.4  (+0.3 ± 0.5)
+    au pied, délogé ne s'éloigne pas              77.7 ->    67.6  (-10.1 ± 3.1)
+    (dont) nouveau plus loin de 3 m ou plus       26.0 ->     8.7  (-17.2 ± 1.4)
+  reprises en 2 s ou moins                        24.1 ->    19.9  (-4.1 ± 1.4)
+  relais hors contact (information)              306.3 ->   309.3  (+3.0 ± 6.0)
+  relais du couvreur                             222.6 ->   223.0  (+0.4 ± 5.4)
+  presseur qui s'éloigne vraiment (% des pas)      9.5 ->     9.5  (-0.0 ± 0.1)
+  presseur dépassé, partenaire mieux placé (% pas)     3.0 ->     2.5  (-0.5 ± 0.1)
+  course rapide des centraux (m)                 424.4 ->   432.0  (+7.6 ± 9.4)
+K1  au contact, après moins la moitié d'avant : -26.5 ± 1.2 : TENU
+K2  reprises en 2 s ou moins : -4.14, bande ± 1.39 : TENU
+G1  presseur qui s'éloigne vraiment (% des pas) : -0.02, bande ± 0.48 : TENU
+G2  relais du couvreur : +0.40, bande ± 11.13 : TENU
+G2  relais du presseur : -55.47, bande ± 18.51 : TENU
+G3  presseur dépassé, partenaire mieux placé (% pas) : -0.54, bande ± 0.15 : TENU
+(information)  relais hors contact (information) : +3.01, bande ± 15.31 : TENU
+
+C2  chasseur à contresens, ballon libre      6.084 % -> 6.138 %  écart +0.054 [-0.197 ; +0.297], bande ± 0.304 (5 %), hausse : TENU  (100 matchs)
+C2  lecteurs à contresens, tous les appels   2.069 % -> 2.06 %  écart -0.00928 [-0.0645 ; +0.0476], bande ± 0.103 (5 %), hausse : TENU  (100 matchs)
+    lecteurs admis (information)             14.13 % -> 14.11 %  écart -0.0234 [-0.154 ; +0.106], bande ± 0.706 (5 %), deux sens : TENU  (100 matchs)
+
+reprises en 2 s ou moins, par match (100 matchs), écart -4.1
+  départ : au contact                3.5 ->   0.1  ( -3.5 ± 0.5),  +84 % de l'écart
+  départ : autre, ballon tenu        4.1 ->   1.4  ( -2.6 ± 0.5),  +63 % de l'écart
+  départ : passe en vol             11.3 ->  13.2  ( +1.9 ± 1.0),  -45 % de l'écart
+  départ : plus candidat             5.2 ->   5.2  ( +0.1 ± 0.7),   -2 % de l'écart
+  départ ou retour au contact        5.5 ->   0.3  ( -5.2 ± 0.6), +125 % de l'écart
+  reprises                          24.1 ->  20.0  ( -4.1 ± 1.4), +100 % de l'écart
+  retour : au contact                3.3 ->   0.2  ( -3.0 ± 0.4),  +74 % de l'écart
+  retour : autre, ballon tenu        7.3 ->   7.6  ( +0.3 ± 0.7),   -7 % de l'écart
+  retour : passe en vol              8.6 ->   8.5  ( -0.1 ± 0.9),   +3 % de l'écart
+  retour : plus candidat             3.5 ->   3.4  ( -0.1 ± 0.5),   +2 % de l'écart
+  retour : repos                     1.5 ->   0.3  ( -1.1 ± 0.3),  +28 % de l'écart

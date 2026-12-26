@@ -35,6 +35,9 @@ def main() -> None:
     verdict = shares[-1][2]
     for rows in series:  # information : population du chasseur (passes en vol) à part ; mélange des familles figé à la base
         print("  sans le chasseur ", pct(interval([r for r in rows if r["famille"] != "chasseur"], lambda r: r["change"], rng)))
+    for rows in series:  # `L164d`, K3 : le presseur (cible en mouvement) sort du verdict, sept familles
+        seven = interval([r for r in rows if r["famille"] != "presseur"], lambda r: r["change"], rng)
+        print("  sans le presseur ", pct(seven), "K3/C1", "TENU" if seven[2] <= LIMIT else "MANQUÉ")
     if len(series) > 1:
         weights = Counter(r["famille"] for r in series[0])
         fixed = sum(n * statistics.mean(r["change"] for r in series[1] if r["famille"] == f) for f, n in weights.items())

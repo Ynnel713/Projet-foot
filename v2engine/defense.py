@@ -138,7 +138,7 @@ from v2engine.ball_state import BallState
 from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
 from v2engine.flux import DEFENSE
 from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
-from v2engine.movement import PlayerState, max_speed_mps, time_to_reach_s
+from v2engine.movement import PlayerState, max_speed_mps, time_to_meet_s
 from v2engine.possession import MISS_RETRY_S
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
 
@@ -254,12 +254,13 @@ def box_zone_spots(ball: Vec2, goal: Vec2, held: frozenset[str] = frozenset()) -
     return spots
 
 
-def arrival_time_s(player: PlayerState, point: Vec2) -> float:
+def arrival_time_s(player: PlayerState, point: Vec2, velocity: Vec2 = Vec2(0.0, 0.0)) -> float:
     """Temps pour rejoindre `point` : le temps d'arrivée commun (`movement.time_to_reach_s`, ticket v2-realisme/L163,
     DEC-076) : depuis sa vitesse vers le point, montée en vitesse exacte vers la vitesse qu'il peut atteindre à cet
     instant (Pace réduite par sa réserve d'énergie et plafonnée par sa réserve rapide, ticket v2-realisme/L08a). Avant
-    le L163 : distance / vitesse atteignable + τ entier, un départ arrêté compté même à distance nulle."""
-    return time_to_reach_s(player, point)
+    le L163 : distance / vitesse atteignable + τ entier, un départ arrêté compté même à distance nulle. `velocity` : vitesse de la
+    cible, à rejoindre là où elle sera (`movement.time_to_meet_s`, ticket v2-realisme/L164d) ; nulle, le même temps."""
+    return time_to_meet_s(player, point, velocity)
 
 
 def marking_distance_m(player: PlayerState) -> float:
@@ -597,13 +598,14 @@ class DefensiveRoles:
                 and arrival_time_s(p, holder.position) <= limit] or fresh
 
     def _keep(self, previous: dict[tuple[str, str], str], role: str, mate: str, free: list[PlayerState], point: Vec2,
-              best: PlayerState) -> PlayerState:
+              best: PlayerState, velocity: Vec2 = Vec2(0.0, 0.0)) -> PlayerState:
         """`best`, sauf si le titulaire du rôle pour `mate` est encore libre et que `best` n'arrive pas avant lui, son
         propre délai de réaction compris (ticket v2-realisme/L117 : le titulaire est engagé, celui qui le déloge doit
-        d'abord s'en rendre compte ; Anticipation, à la place d'une marge fixe de 0,3 s)."""
+        d'abord s'en rendre compte ; Anticipation, à la place d'une marge fixe de 0,3 s). `velocity` : vitesse du porteur
+        pressé (ticket v2-realisme/L164d, DEC-288) : celui qui recule devant un porteur lancé n'est pas en retard sur lui."""
         incumbent = next((p for p in free if p.name == previous.get((role, mate))), None)
         if incumbent is not None and \
-                arrival_time_s(incumbent, point) <= arrival_time_s(best, point) + reaction_delay_s(best):
+                arrival_time_s(incumbent, point, velocity) <= arrival_time_s(best, point, velocity) + reaction_delay_s(best):
             best = incumbent
         self.holders[(role, mate)] = best.name
         return best
@@ -662,7 +664,7 @@ class DefensiveRoles:
         # d'une zone faisait changer le presseur puis revenir dans la seconde (21,6 % des relais, 1,9 % avant 10a)
         incumbent = [p for p in fresh if p.name == previous.get((PRESSEUR, holder.name)) and p not in pool
                      and p.name not in uncovered]
-        presser = self._keep(previous, PRESSEUR, holder.name, pool + incumbent, holder.position, best)
+        presser = self._keep(previous, PRESSEUR, holder.name, pool + incumbent, holder.position, best, holder.velocity)
         start = self.burst.get(presser.name)
         if start is None or start[0] != holder.name:
             self.burst[presser.name] = (holder.name, now_s)

@@ -1,0 +1,48 @@
+== aucune -> titulaire-presseur (graines 0 à 5, avec G3)
+par match, 6 matchs, graines 0 à 5
+  relais du presseur                             362.2 ->   324.2  (-38.0 ± 20.5)
+    sur repos                                    141.2 ->   158.3  (+17.2 ± 9.1)
+    lit la passe                                   0.0 ->     0.0  (+0.0 ± 0.0)
+    plus candidat (couverture)                    28.2 ->    29.7  (+1.5 ± 5.8)
+    passe en vol                                  52.8 ->    56.0  (+3.2 ± 12.1)
+    au pied, délogé s'éloigne du porteur          70.7 ->    13.7  (-57.0 ± 12.7)
+      dont à 2 m ou moins                         65.8 ->     5.3  (-60.5 ± 12.3)
+      dont à 2 m, écart réel de moins de 1 m/s    47.2 ->     1.2  (-46.0 ± 10.9)
+      dont à plus de 5 m                           3.0 ->     5.0  (+2.0 ± 1.6)
+    au pied, délogé ne s'éloigne pas              69.3 ->    66.5  (-2.8 ± 9.9)
+    (dont) nouveau plus loin de 3 m ou plus       24.8 ->    10.0  (-14.8 ± 6.9)
+  reprises en 2 s ou moins                        24.8 ->    21.3  (-3.5 ± 9.1)
+  relais du couvreur                             211.5 ->   224.7  (+13.2 ± 17.7)
+  presseur qui s'éloigne vraiment (% des pas)      9.7 ->     9.4  (-0.3 ± 0.4)
+  presseur dépassé, partenaire mieux placé (% pas)     2.7 ->     2.5  (-0.2 ± 0.4)
+  course rapide des centraux (m)                 364.6 ->   353.3  (-11.3 ± 41.2)
+K1  au contact, après moins la moitié d'avant : -27.6 ± 5.6 : TENU
+K2  reprises en 2 s ou moins : -3.50, bande ± 9.09 : TENU
+G1  presseur qui s'éloigne vraiment (% des pas) : -0.33, bande ± 0.49 : TENU
+G2  relais du couvreur : +13.17, bande ± 17.73 : TENU
+G2  relais du presseur : -38.00, bande ± 20.54 : TENU
+G3  presseur dépassé, partenaire mieux placé (% pas) : -0.21, bande ± 0.41 : TENU
+== aucune -> toujours (graines 0 à 5, avec G3)
+par match, 6 matchs, graines 0 à 5
+  relais du presseur                             362.2 ->   193.3  (-168.8 ± 21.1)
+    sur repos                                    141.2 ->   167.7  (+26.5 ± 16.1)
+    lit la passe                                   0.0 ->     0.0  (+0.0 ± 0.0)
+    plus candidat (couverture)                    28.2 ->    25.7  (-2.5 ± 7.3)
+    passe en vol                                  52.8 ->     0.0  (-52.8 ± 6.4)
+    au pied, délogé s'éloigne du porteur          70.7 ->     0.0  (-70.7 ± 14.4)
+      dont à 2 m ou moins                         65.8 ->     0.0  (-65.8 ± 13.5)
+      dont à 2 m, écart réel de moins de 1 m/s    47.2 ->     0.0  (-47.2 ± 11.5)
+      dont à plus de 5 m                           3.0 ->     0.0  (-3.0 ± 0.7)
+    au pied, délogé ne s'éloigne pas              69.3 ->     0.0  (-69.3 ± 16.4)
+    (dont) nouveau plus loin de 3 m ou plus       24.8 ->     0.0  (-24.8 ± 8.2)
+  reprises en 2 s ou moins                        24.8 ->     0.2  (-24.7 ± 8.5)
+  relais du couvreur                             211.5 ->   202.5  (-9.0 ± 10.6)
+  presseur qui s'éloigne vraiment (% des pas)      9.7 ->     9.8  (+0.1 ± 0.3)
+  presseur dépassé, partenaire mieux placé (% pas)     2.7 ->     3.6  (+0.9 ± 0.5)
+  course rapide des centraux (m)                 364.6 ->   369.2  (+4.6 ± 38.0)
+K1  au contact, après moins la moitié d'avant : -32.9 ± 6.7 : TENU
+K2  reprises en 2 s ou moins : -24.67, bande ± 8.49 : TENU
+G1  presseur qui s'éloigne vraiment (% des pas) : +0.06, bande ± 0.49 : TENU
+G2  relais du couvreur : -9.00, bande ± 10.63 : TENU
+G2  relais du presseur : -168.83, bande ± 21.13 : TENU
+G3  presseur dépassé, partenaire mieux placé (% pas) : +0.88, bande ± 0.46 : MANQUÉ

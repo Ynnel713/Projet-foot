@@ -1,0 +1,26 @@
+== L195 -> L164c2, graines 100 à 199
+reprises en 2 s ou moins, par match (100 matchs), écart +17.3
+  départ : au contact                0.0 ->   3.5  ( +3.5 ± 0.5),  +20 % de l'écart
+  départ : autre, ballon tenu        0.9 ->   4.0  ( +3.1 ± 0.5),  +18 % de l'écart
+  départ : passe en vol              1.1 ->  11.5  (+10.4 ± 0.7),  +60 % de l'écart
+  départ : plus candidat             4.4 ->   4.6  ( +0.2 ± 0.6),   +1 % de l'écart
+  départ ou retour au contact        0.0 ->   5.3  ( +5.3 ± 0.6),  +31 % de l'écart
+  reprises                           6.3 ->  23.6  (+17.3 ± 1.3), +100 % de l'écart
+  retour : au contact                0.0 ->   3.2  ( +3.2 ± 0.4),  +18 % de l'écart
+  retour : autre, ballon tenu        3.8 ->   7.0  ( +3.2 ± 0.7),  +18 % de l'écart
+  retour : passe en vol              0.7 ->   8.7  ( +8.0 ± 0.7),  +46 % de l'écart
+  retour : plus candidat             1.8 ->   3.3  ( +1.5 ± 0.4),   +9 % de l'écart
+  retour : repos                     0.1 ->   1.5  ( +1.4 ± 0.3),   +8 % de l'écart
+== moteur actuel -> titulaire-presseur, graines 0 à 5
+reprises en 2 s ou moins, par match (6 matchs), écart -3.5
+  départ : au contact                5.0 ->   0.0  ( -5.0 ± 3.3), +143 % de l'écart
+  départ : autre, ballon tenu        2.7 ->   1.2  ( -1.5 ± 2.2),  +43 % de l'écart
+  départ : passe en vol             10.2 ->  15.2  ( +5.0 ± 3.8), -143 % de l'écart
+  départ : plus candidat             7.0 ->   5.0  ( -2.0 ± 3.4),  +57 % de l'écart
+  départ ou retour au contact        6.5 ->   0.2  ( -6.3 ± 3.7), +181 % de l'écart
+  reprises                          24.8 ->  21.3  ( -3.5 ± 9.1), +100 % de l'écart
+  retour : au contact                4.0 ->   0.2  ( -3.8 ± 1.9), +110 % de l'écart
+  retour : autre, ballon tenu        6.3 ->   7.2  ( +0.8 ± 3.6),  -24 % de l'écart
+  retour : passe en vol              8.2 ->  10.0  ( +1.8 ± 2.9),  -52 % de l'écart
+  retour : plus candidat             4.0 ->   3.7  ( -0.3 ± 2.4),  +10 % de l'écart
+  retour : repos                     2.3 ->   0.3  ( -2.0 ± 2.0),  +57 % de l'écart
