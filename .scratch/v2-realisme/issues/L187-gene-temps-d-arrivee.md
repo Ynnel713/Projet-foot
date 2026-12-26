@@ -1,6 +1,6 @@
 # L187: Gêne = temps d'arrivée
 
-**Status:** à faire (ne démarre pas avant la porte 2 verte)
+**Status:** découpé le 26/12/2026 (DEC-290) : [`L187a`](L187a-gene-temps-d-arrivee-mesure.md) (mesure seule, positive) puis [`L187b`](L187b-gene-temps-d-arrivee-code.md) (code) ; cette fiche garde le cadrage d'origine
 
 **Origine :** lot créé le 20/12/2026 par décision du propriétaire (DEC-200), suite du `L23b` (DEC-199, dette D-48) : « Crée un lot systémique « gêne = temps d'arrivée » (numéro libre), porteur de la dette « la gêne ignore la vitesse d'approche », phase 3 (ou après L54 — rang selon le classeur), vague 1. Contenu : une seule définition de la gêne (distance → temps d'arrivée), scènes de test, test de légitimité avant code, aucun seuil fixe. Il ne démarre pas avant la porte 2 verte. » Phase 3, rangé en fin de phase avant sa porte `L106` (règle 2 de l'ordre unique des phases), vague 1.
 

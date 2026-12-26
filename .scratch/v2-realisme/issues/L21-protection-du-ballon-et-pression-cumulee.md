@@ -15,7 +15,7 @@
 
 **Bloque :** `L24`, `L26`, `L66`, `L76`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Dette portée :** D-84 (a), porteur obligé de changer de direction par son adversaire, effet à l'écran sans mesure validée (`docs/DETTES.md`, `ECRAN-01`). Rendez-vous : porte 4 (`L144`).
+**Dette portée :** D-84 (a), porteur obligé de changer de direction par son adversaire, effet à l'écran sans mesure validée (`docs/DETTES.md`, `ECRAN-01`). Rendez-vous : porte 4 (`L144`). **D-43** (rayon du tacle debout sans source), confiée le 26/12/2026 (DEC-292) : au lancement, chercher d'abord la distance de départ d'un tacle debout ou la durée du pas d'appel ; trouvée, rayon, distance d'arrêt du presseur et zone du tacle glissé en un seul lot, à part des deux changements du lot ; sinon, retour au propriétaire à la porte 4.
 
 **Status:** à faire
 

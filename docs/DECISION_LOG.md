@@ -3856,3 +3856,38 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : cause non établie ; environ 5 % de fausse alerte au prochain lot ; le test ne connaît pas l'alerte non confirmée (D-101).
 - **Critère d'arrêt** : plus de 714,8 m sur 0 à 99 et plus de 731,0 m sur 100 à 199 : ventilation par rôle, propriétaire, pas de nouvelle référence.
 - **Niveau** : 3 (Fred), confiance moyenne. **Statut** : appliquée le 26/12/2026 sous la délégation du propriétaire du même jour : « Je valide systématiquement les recommandations des experts donc ne me sollicite pas tant que je ne reprends pas le contrôle » ; à lui signaler à son retour.
+
+### DEC-290 — `L187` : loi de la gêne en temps d'arrivée, découpage en mesure puis code (Fred, niveau 3 ; délégation du propriétaire)
+- **Date** : 26/12/2026 (avant toute mesure)
+- **Ticket** : `v2-realisme/L187`, découpé en `L187a` (mesure seule) et `L187b` (code, si M1 est positive)
+- **Question** : quelle définition unique de la gêne lit l'élan de l'adversaire, et comment la juger ?
+- **Décision** : gêne = max(0 ; 1 − distance équivalente / 5 m), forme et rayon inchangés. À 1 m ou moins, la distance réelle ; au-delà, 1 m plus ce qu'un corps de référence (note 55) couvrirait, parti arrêté, dans le temps qu'il lui faut pour arriver à 1 m du joueur en mouvement. Ni délai de réaction ni capacité propre. Tir hors de la loi. Récupération des causes de D-82 (M2) et lecture des vrais matchs (M3) au même ticket.
+- **Justification** : un adversaire planté garde exactement sa gêne d'aujourd'hui ; aucun nombre nouveau ; la vitesse propre de l'adversaire compte déjà dans sa course.
+- **Alternatives rejetées** : capacités réelles de l'adversaire dans la gêne (double comptage) ; seuil fixe en secondes (nombre sans origine) ; tir inclus d'office (loi calée au ticket 28a).
+- **Risques** : gêne moyenne changée par usage ; porteur dont l'allure varie davantage ; D-43 (rayon de tacle) n'est pas portée par cette loi, autre porteur à désigner.
+- **Critère d'arrêt** : issues de la fiche `L187a`.
+- **Niveau** : 3 (Fred). **Statut** : appliquée le 26/12/2026 sous la délégation du propriétaire du même jour : « Finis ce ticket puis enchaine automatiquement sur les tickets suivants logiques. Je valide systématiquement les recommandations des experts donc ne me sollicite pas tant que je ne reprends pas le contrôle » ; à lui signaler à son retour.
+
+### DEC-291 — `L187a` : critères amendés après le pilote, lecteur de passe après le `L187b` (Fred, niveau 3 ; délégation du propriétaire)
+- **Date** : 26/12/2026 (après le pilote des graines 200 à 205, avant la série 0 à 99)
+- **Ticket** : `v2-realisme/L187a` (mesure seule)
+- **Question** : contraste brut ou net, sort du critère d'allure, niveau de gêne au contrôle, suite de M2 ?
+- **Contexte** : contraste d'élan non nul sous la loi actuelle (− 7,4 % au contrôle) ; inversions 11,2 -> 18,9 par minute à 0,1 de gêne ; gêne au contrôle + 57 % ; récupérations par lecteur − 21,5 ± 9,5 par match, en partie compensées. Chiffres de M2 pris avant une correction de sonde (causes anciennes attribuées à tort, trouvées par le contrôleur) ; refaits sur les graines 0 à 5 : − 18,3 ± 5,3.
+- **Décision** : (1) le net décide, le brut contraire rend ambigu. (2) Critère d'arrêt sur l'allure levé, remplacé par une garde du `L187b` sur la vitesse réelle, 0,5 m/s, moteur modifié. (3) Loi gardée au contrôle, sous le test M1 bis. (4) Lecteur admis à portée de jambe (`anticipation._in_reach_by`), correctif séparé après le `L187b`, avant le recalage du risque de passe, porté par D-82 jusqu'à sa reprise. (5) K1 et K2 du `L187b` lus sur les chances calculées, plus sur les issues tirées.
+- **Justification** : mêmes situations sous deux lois ; une boucle ouverte ne dit rien d'une oscillation ; une seule définition de la gêne ; même contact à 1 m que le receveur depuis le `L195`.
+- **Alternatives rejetées** : décider sur le brut (composition) ; seuil de 0,1 de gêne (0,1 m/s, invisible) ; gêne propre au receveur (deux définitions) ; lecteur avant le `L187b` (prédiction de M1 périmée) ou dans le `L187b` (deux causes, une série).
+- **Risques** : critère levé après un résultat vu ; receveur trop pressé si son élan est mal supposé ; trop de passes coupées ; D-82 probablement encore sous la porte 1.
+- **Critère d'arrêt** : issues de M1, M1 bis et M2 écrites avant la série ; aucune autre lecture après elle.
+- **Niveau** : 3 (Fred), confiance moyenne. **Statut** : appliquée le 26/12/2026 sous la délégation du propriétaire du même jour : « Finis ce ticket puis enchaine automatiquement sur les tickets suivants logiques. Je valide systématiquement les recommandations des experts donc ne me sollicite pas tant que je ne reprends pas le contrôle » ; à lui signaler à son retour.
+
+### DEC-292 — `L187a` : porteur de D-43, lecteur à portée de jambe à diagnostiquer, conditions du `L187b` (Fred, niveau 3 ; délégation du propriétaire)
+- **Date** : 26/12/2026 (après la série 0 à 99 du `L187a`, avant le code du `L187b`)
+- **Ticket** : `v2-realisme/L187a` ; concerne `L187b`, `L21`, D-43, D-48, D-82
+- **Question** : qui porte D-43, que vaut la règle « ballon à portée de jambe », et comment coder la gêne ?
+- **Contexte** : M1 et M2 positives, M1 bis « loi gardée » ; admis à la lecture 770, 607 et 1 162 par match selon la loi (d'avant le `L164c2`, actuelle, actuelle à portée de jambe) ; allure demandée, inversions à 0,5 de gêne 0,86 -> 3,43 par minute.
+- **Décision** : (1) D-43 portée par `L21`, rendez-vous porte 4. (2) La règle à portée de jambe n'est pas validée telle quelle : partage des 555 admis en plus et essai sans code d'abord, dans le ticket porté par D-82. (3) `L187b` : `time_to_meet_s` généralisée (portée, corps de référence), empreintes identiques avant d'y brancher la gêne. (4) Essai d'allure du porteur, moteur modifié, bloquant avant la série. (5) Tir hors de la loi : 6,5 % des tirs sans pression mais gênés avec la gêne en temps, contre 7,3 % aujourd'hui.
+- **Justification** : protection du ballon et portée du tacle posent la même question ; 51 % d'admis de plus que l'ancienne loi dépasse la cause mesurée ; un changement par série.
+- **Alternatives rejetées** : D-43 à la porte 3 seule (DEC-140) ; coder la portée de jambe telle quelle (trop de passes coupées probable) ; seconde formule du temps de rencontre.
+- **Risques** : extrapolation grossière sur D-82 et D-76 ; allure du porteur instable ; D-82 encore sous la porte 1 à la porte 3.
+- **Critère d'arrêt** : essai d'allure hors critère, pas de série, propriétaire ; D-76 au-dessus de 10,8 % à l'essai du lecteur, pas de code.
+- **Niveau** : 3 (Fred), confiance moyenne. Révise le point 4 de DEC-291 (la règle n'est plus tenue pour acquise). **Statut** : appliquée le 26/12/2026 sous la délégation du propriétaire du même jour (texte cité à DEC-290) ; à lui signaler à son retour.
