@@ -1,0 +1,124 @@
+diff --git a/.scratch/v2-realisme/issues/L134-zone-morte-sur-cible-mobile.md b/.scratch/v2-realisme/issues/L134-zone-morte-sur-cible-mobile.md
+index 2aebf3f..b0b6129 100644
+--- a/.scratch/v2-realisme/issues/L134-zone-morte-sur-cible-mobile.md
++++ b/.scratch/v2-realisme/issues/L134-zone-morte-sur-cible-mobile.md
+@@ -1,6 +1,6 @@
+ # L134: Zone morte d'arrivée sur une cible mobile (DEC-027, sorti du `L132`) : contrat à écrire
+ 
+-**Status:** à faire (13/12/2026) ; contrat à écrire et à soumettre au propriétaire avant tout code.
++**Status:** en cours (13/12/2026) ; contrat validé par le propriétaire le 13/12/2026 (« oui, lance »).
+ 
+ **Origine :** `L132` (13/12/2026), décision du propriétaire après l'arrêt de l'option (a) : « Ticket séparé (Recommandé) » (DEC-028). Choix A de DEC-027 (12/12/2026) : « A : suivre la cible (Recommandé) ». **Classification : systémique** (cause dans `movement.step`, code commun à tous les rôles qui passent une `target_velocity` : presseur, marquage, couverture, soutien) ; attend la porte A.
+ 
+@@ -16,4 +16,44 @@
+ - **Témoin des virages lents (DEC-032, propriétaire, 13/12/2026)** : la sonde M1 du `L135` (`mesures/L135-virages-joueur.py`) entre au contrat, déclarée avant la série, avec ses trois définitions (règle du `L135` : fenêtre mobile comparée à la précédente fenêtre mobile, fenêtres lentes ignorées ; fenêtres consécutives à 0,5 m/s ; à 1 m/s). Marquage des causes en mesure seule, au relevé « avant » (10 matchs) : à chaque virage lent, joueur à 1 m ou moins de sa cible, cible qui bouge, zone morte de 0,1 m, évitement d'un coéquipier actif, changement de rôle dans les 0,5 s précédentes, place qui a changé de sens dans les 2 s précédentes (réserve A1 de l'expert du `L135`, acceptée par le propriétaire : lien de 42 % contre environ 18 % au hasard à 1 s). Contrôle à l'écran de 5 virages lents tirés au hasard dans la série « avant » (graine et minute données par la sonde). **Garde** : virages lents (définition déclarée) + 5 % au plus, sinon arrêt et retour au propriétaire ; ces chiffres sont des témoins, jamais une cible du `L134`. Coût : 30 à 45 min de plus.
+ - Mesure : sonde `mesures/L132-contact.py`, `bench_series --comparer --criteres`, porte A, graines 0 à 99, PC ; alerte rejouée sur 100 à 199.
+ 
++## Contrat proposé (13/12/2026, à valider par le propriétaire avant tout code)
++
++**Classification :** systémique (cause dans `movement.step`, partagée par tous les rôles qui passent une `target_velocity`). Avec l'ordre des phases (`L136`, « thème » se lit « phase »), la fusion attend la **porte 0** (`L141`).
++
++**Critère d'arrêt :** une garde franchie (ci-dessous), ou l'effet attendu absent (aucune baisse des arrêts du presseur) : arrêt, pas de réglage, retour au propriétaire.
++
++**Origine de `ARRIVAL_DEADZONE_M = 0,1`** : tolérance numérique, pas un repère de football. Elle précède le `v2-collectif/25` (constat C-01 : « vitesse max jusqu'à 0,1 m ») ; ce ticket l'a gardée telle quelle (« On garde la zone morte actuelle de 0,1 m », point 3) et son expert avait signalé le défaut traité ici en réserve facultative A3 (« zone morte et cible mobile, à-coup léger »), restée sans ticket jusqu'au `L132`. La valeur ne change pas.
++
++**Changement :** le diff `mesures/L132-zone-morte.diff`, seul (sans l'option (a)). Aucune constante nouvelle, aucun attribut nouveau lu : la vitesse visée dans la zone reste plafonnée par Pace, fatigue et cap (07b), comme hors de la zone.
++
++**Critère déclaré (testé seul, `--criteres`)** : arrêts à moins de 1 m de leur cible du **presseur** (sonde `L132-contact.py`), en baisse d'au moins 10 % (le `L132`, série combinée, donnait − 27 à − 29 %). Marquage et couverture : rapportés, sens attendu à la baisse, sans seuil.
++
++**Gardes (bandes, graines 0 à 99, PC)** :
++- duels, tacles, fautes : ± 5 % ;
++- porte A, lignes 1 à 15 : vertes ;
++- volumes (distances, sprints) : ± 5 % ;
++- 3b (retour) : inchangée ;
++- **virages lents** (M1 du `L135`, trois définitions : fenêtre mobile contre la précédente, fenêtres lentes ignorées ; fenêtres consécutives à 0,5 m/s ; à 1 m/s) : + 5 % au plus pour chacune, sinon arrêt et retour au propriétaire.
++Alerte : rejouée sur les graines 100 à 199, puis le propriétaire tranche.
++
++**Témoins (jamais une cible)** : buts, tirs, face-à-face du gardien.
++
++**Marquage des causes (mesure seule, relevé « avant », 10 matchs)** : à chaque virage lent, drapeaux non exclusifs : joueur à 1 m ou moins de sa cible ; cible qui bouge ; dans la zone morte de 0,1 m ; évitement d'un coéquipier actif ; changement de rôle dans les 0,5 s précédentes ; place qui a changé de sens dans les 2 s précédentes. Même relevé « après ». Contrôle à l'écran de 5 virages lents tirés au hasard dans la série « avant » (graine et minute données par la sonde). Les chiffres alimentent la relecture de la dette n° 13 à `L141`.
++
++**Tests** : `test_arrived_on_a_moving_target_he_runs_at_its_speed` (cible mobile : à sa vitesse ; immobile : il s'arrête) ; scène du porteur figé corrigée dans `test_v2engine_tacle_glisse.py` ; suite complète au compte attendu ; déterminisme : deux exécutions, mêmes empreintes ; registre des couches (`docs/REGISTRE_COUCHES_V2.md`) mis à jour pour « arrivée sur une cible mobile ».
++
++## Estimation
++
++Contrat 30 min ; code et tests 30 ; sonde de marquage des causes 45 ; lecture des séries et contrôle à l'écran 50 ; documentation, registre, tableau 35 ; clôture complète (code moteur) 80. **Total 4 h 30**, confiance moyenne (hypothèses : diff du `L132` repris tel quel ; sonde M1 réutilisable en y ajoutant les drapeaux). Au-dessus du seuil de 4 h : découpage examiné et écarté, le marquage des causes et la garde des virages forment un seul contrat (DEC-032) et partagent les mêmes séries. Temps machine, hors total : séries avant et après 100 matchs (environ 10 min chacune), sonde de contact et M1 (environ 15 min), porte A (environ 45 min), suite complète (environ 4 min) ; rejeu 100 à 199 si alerte (environ 25 min).
++
+ ## Comments
++- 13/12/2026, **résultats** (PC, graines 0 à 99 ; avant = relevés du moteur `main`, inchangé depuis `df42ca3` (`L133`) : banc `L133-apres-100`, traces `L130-main-trace-100` (sonde corrigée), suivi et bloc `L133-apres-*-100`, contact `L132-avant-contact-100` ; après = `L134-apres-*-100`, `L134-apres-contact-100`) :
++  - **Critère déclaré atteint** : presseur, arrêts à moins de 1 m − 28,4 % (107,8 → 77,2 par match, IC95 ± 2,6) ; marquage − 20,3 % ; couverture − 23,7 % (`mesures/L134-comparaison-contact.log`). 3b : + 0,7 %, non significatif.
++  - **Porte A** : 25 lignes vertes sur 25, 0 rouge, 0 alerte (`mesures/L134-porte-a.log`).
++  - **Gardes du banc** (`mesures/L134-gardes-banc.log`, `L134-comparaison.log`, critères `L134-criteres.txt`) : toutes dans ± 5 % sauf deux lignes hors bande **non significatives** (tacles gagnés + 5,6 %, IC95 ± 8 % ; sprints des MDC − 5,1 %, IC95 ± 6 %).
++  - **Virages lents** (sonde `mesures/L134-virages-causes.py`, 10 matchs, empreintes « avant » 10/10 identiques au `L135`) : + 0,4 % / + 1,6 % / + 1,5 % selon les trois définitions, garde tenue (`L134-causes-comparaison.log`). Marquage des causes (« avant », `L134-causes-avant-lecture.log`) : zone morte dans 2,2 % des virages contre 18,8 % du temps (le `L134` ne pouvait presque rien y changer) ; cible qui bouge 80 % (68 % au hasard), place retournée 42 % (25 %), rôle changé 37 % (20 %), près de sa cible 39 % (42 %), évitement 2 % (3 %). Dette n° 13 : 340 virages consécutifs à 0,5 m/s par 90 min (seuil 204) et « cible qui bouge » au-dessus de la moitié : condition de diagnostic du `L141` remplie (à lire contre son repère au hasard de 68 %). Tirage des 5 cas à regarder : `L134-tirage.log` (contrôle à l'écran pas encore fait).
++  - **Témoins** : buts 6,44 → 6,19 (− 3,9 %), tirs par équipe 19,59 → 19,30, face-à-face 61,4 → 59,8.
++  - **Déterminisme** (PC) : deux passages de la sonde des causes sur les 10 matchs « après », empreintes 10/10 identiques (`mesures/L134-determinisme.log`).
++  - **Suite complète** (PC, en parallèle, 4 min 36) : 4 466 passés, 5 ignorés, **1 échec** : `test_attribut_99_contre_11.py::test_aucun_double_comptage_aux_frontieres_de_la_decision` (`L138`).
++- 13/12/2026, **diagnostic de l'échec** (script hors dépôt, mêmes fonctions du test, seule la graine de la scène varie) : sur le moteur `main` (avant `L134`), le test échoue déjà aux graines de scène 6, 7 et 8, avec les mêmes familles de paires (Positioning + Teamwork, cible de « se replier » ; Teamwork + Work Rate, allure de « se replier », « repasser derrière le ballon », « tenir sa place » ; cas isolés). Il ne passait que par l'échantillon de la graine 5 (20 instants d'un mini-match). Le `L134` ne lit aucun attribut de plus : il change la trajectoire, donc l'échantillon.
++- 13/12/2026, **avis de Fred, niveau 3** : `L134` en pause, non clos, code figé, mesures acquises ; ouvrir en tête de phase 0 un `L138a` (mesure seule, sur `main`) : échantillon fixé par une règle (graines de scène 0 à K − 1, K par saturation), contrôle `main` contre `main` + `L134`, classement de chaque paire (contexte du registre mal filtré par le test / même mécanisme qu'une paire déclarée, à déclarer par le propriétaire / vrai double comptage, à corriger dans un ticket de phase 0 avant le `L141`) ; suspecte en priorité : Teamwork + Work Rate sur une allure de retour (reliquat possible du `L126`, après le `L128`). Rejette : déclarer tout de suite les paires vues, changer la graine du test (rustine), les accepter provisoirement sans diagnostic. Question soumise au propriétaire le 13/12/2026.
+diff --git a/docs/REGISTRE_COUCHES_V2.md b/docs/REGISTRE_COUCHES_V2.md
+index f4d3aea..3a4e3cf 100644
+--- a/docs/REGISTRE_COUCHES_V2.md
++++ b/docs/REGISTRE_COUCHES_V2.md
+@@ -54,7 +54,7 @@ Ils modifient la consigne de n'importe quel rôle, à des moments précis, sans
+ | `match._step_player` | cible dans le prolongement de sa course, allure gardée ; ou freinage sur place | battu (`BEATEN_RUN_M`) ; au sol après un glissé raté | v2-realisme/04r, 04j |
+ | `evitement.avoid_teammates` | cible infléchie ou allure réduite, côté tenu | coéquipier sur sa route ; le prioritaire passe (porteur, receveur, gardien qui sort, chasseur du ballon libre) | v2-realisme/11f, 15a2 |
+ 
+-Pour mémoire, hors du test : `cerveau.think` rend aussi l'intention précédente telle quelle (tête tournée, 08e ; perte pas encore perçue, 10), sans la modifier ; `movement.step` exécute la consigne (Pace, Acceleration, Agility, fatigue).
++Pour mémoire, hors du test : `cerveau.think` rend aussi l'intention précédente telle quelle (tête tournée, 08e ; perte pas encore perçue, 10), sans la modifier ; `movement.step` exécute la consigne (Pace, Acceleration, Agility, fatigue) ; arrivé à moins de 0,1 m d'une cible qui bouge, il vise la vitesse de cette cible reçue avec la consigne, plafonnée comme hors de la zone, au lieu de s'arrêter (v2-realisme/L134, DEC-027) : exécution de la consigne, aucune décision ni lecture d'attribut nouvelle.
+ 
+ ## 4. Sites sans rôle lisible, résolus
+ 
+diff --git a/tests/test_v2engine_movement.py b/tests/test_v2engine_movement.py
+index ff123b8..b7779f3 100644
+--- a/tests/test_v2engine_movement.py
++++ b/tests/test_v2engine_movement.py
+@@ -186,3 +186,12 @@ def test_each_acceleration_costs_its_speed_gain() -> None:
+     assert _cost(3.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M)
+     assert _cost(6.0, dt=0.1, gain=1.0) == pytest.approx(ACCELERATION_COST_M + FAST_RUN_COST * 4.0 * 0.1)
+     assert _cost(3.0, dt=0.1, gain=-1.0) == pytest.approx(0.0)
++
++
++def test_arrived_on_a_moving_target_he_runs_at_its_speed() -> None:  # ticket v2-realisme/L134 (DEC-027)
++    moving = _player_state(position=Vec2(50.0, 30.0))
++    moving.velocity, moving.facing = Vec2(1.5, 0.0), Vec2(1.0, 0.0)
++    after = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0, Vec2(1.5, 0.0))
++    assert abs(after.velocity.x - 1.5) < 1e-9 and abs(after.velocity.y) < 1e-9  # à sa vitesse, sans freiner
++    still = step(moving, 0.1, Vec2(50.05, 30.0), 0.0, 1.0)  # cible immobile : il s'arrête, comme avant
++    assert still.velocity.length() < moving.velocity.length()
+diff --git a/tests/test_v2engine_tacle_glisse.py b/tests/test_v2engine_tacle_glisse.py
+index da5ad2b..c8676dc 100644
+--- a/tests/test_v2engine_tacle_glisse.py
++++ b/tests/test_v2engine_tacle_glisse.py
+@@ -93,6 +93,10 @@ def _run_m(down: bool) -> tuple[float, float]:
+     seed_streams(0)
+     for step in range(15):
+         defender = _step_player(defender, ball, 0.1, (10.0 + 0.1 * step) / 60.0, [holder, defender])
++        # le porteur file vraiment à sa vitesse, ballon au pied (ticket v2-realisme/L134 : arrivé sur une cible qui
++        # bouge, le défenseur va à sa vitesse ; un porteur figé à 6 m/s déclarés le laissait en attente devant lui)
++        holder = replace(holder, position=holder.position + holder.velocity * 0.1)
++        ball.position = ball.position + holder.velocity * 0.1
+     return defender.position.distance_to(start), defender.velocity.length()
+ 
+ 
+diff --git a/v2engine/movement.py b/v2engine/movement.py
+index 2e21fae..68e4f1b 100644
+--- a/v2engine/movement.py
++++ b/v2engine/movement.py
+@@ -365,12 +365,15 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
+         room = max(0.0, distance - 0.5 * closing * dt)
+         stopping_speed = math.sqrt(half_step * half_step + 2.0 * decel * room) - half_step
+         desired_velocity = target_velocity + to_target * (stopping_speed / distance)
++    else:
++        # arrivé sur une cible qui bouge, il va à sa vitesse au lieu de s'arrêter (ticket v2-realisme/L134, DEC-027) ;
++        # cible immobile : vitesse nulle, comme avant
++        desired_velocity = target_velocity
++    if desired_velocity.x or desired_velocity.y:
+         # de face, de côté ou à reculons (ticket 07b) : selon le cap du début du pas
+         capped_speed = effective_max_speed * direction_speed_factor(state.facing, desired_velocity)
+         if desired_velocity.length() > capped_speed:
+             desired_velocity = desired_velocity.normalized() * capped_speed
+-    else:
+-        desired_velocity = Vec2(0.0, 0.0)
+ 
+     # Montée en vitesse : forme exacte en pas discret (indépendante de `dt`). Si elle ferait ralentir (baisse
+     # d'intensité, arrivée, changement de direction), le joueur freine à `decel` (Agility, 12a) vers la vitesse visée.

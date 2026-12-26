@@ -101,13 +101,13 @@ Le diagnostic du `L100` date du 09/12/2026 ; la définition du face-à-face (`L1
 - Avant le code, jeu inchangé : franchissements par match et par ligne, « ballon poussé » séparé de « ballon posé au pied » (un receveur arrêté au bord ne doit pas sortir le ballon). Beaucoup de « posés » : retour à Fred.
 - Hausse des buts écrite avant la série, comptée à part, jamais compensée ailleurs ; D-83 lue sur les buts par tir.
 
-**B. Plongeon.**
-- **Déclencheur** : le gardien plonge dès que le ballon passe à sa portée (réaction, plongeon et portée existants), une seule tentative par confrontation. Le ballon hors du pied n'est pas une condition.
-- **Qui** : tout porteur adverse, seul ou non ; il laisse faire un défenseur qui toucherait le ballon avant lui.
-- **Hésitation** : réglée en partie seulement ; sans baisse établie, dette, pas de seconde version.
-- **Constantes du 08/12/2026 : toutes retirées**, remplacées par des grandeurs du moteur : temps d'arrivée, portée, courbe et suite du tacle, temps au sol du `L37b`, Handling pour la prise.
-- **Issue** : One on Ones contre Dribbling, seuls. One on Ones sort de la portée du plongeon (déjà lu dans la portée debout) ; Agility sort de l'issue (trois effets cumulés) et garde la vitesse du plongeon et le temps au sol ; Reflexes par la réaction. Rushing Out, Decisions, Positioning, Aerial Reach, Composure : hors du plongeon.
-- **Découpage** : (1) ligne de but ; (2) `L100a1`, plongeon et fin du tacle du gardien ; (3) gestes de l'attaquant contre le gardien, sa propre série, avant la porte 3.
+**B. Plongeon.** Points B1 à B6 à soumettre au propriétaire, un par un ; les puces suivantes sont les critères d'avant et d'après le code.
+- B1. **Déclencheur** : le gardien plonge dès que le ballon passe à sa portée (réaction, plongeon et portée existants), une seule tentative par confrontation. Le ballon hors du pied n'est pas une condition.
+- B2. **Qui** : tout porteur adverse, seul ou non ; il laisse faire un défenseur qui toucherait le ballon avant lui.
+- B3. **Hésitation** : réglée en partie seulement ; sans baisse établie, dette, pas de seconde version.
+- B4. **Constantes du 08/12/2026 : toutes retirées**, remplacées par des grandeurs du moteur : temps d'arrivée, portée, courbe et suite du tacle, temps au sol du `L37b`, Handling pour la prise.
+- B5. **Issue** : One on Ones contre Dribbling, seuls. One on Ones sort de la portée du plongeon (déjà lu dans la portée debout) ; Agility sort de l'issue (trois effets cumulés) et garde la vitesse du plongeon et le temps au sol ; Reflexes par la réaction. Rushing Out, Decisions, Positioning, Aerial Reach, Composure : hors du plongeon.
+- B6. **Découpage** : (1) ligne de but ; (2) `L100a1`, plongeon et fin du tacle du gardien ; (3) gestes de l'attaquant contre le gardien, sa propre série, avant la porte 3.
 - **Avant le code** : règle jouée en ombre, 100 matchs, après le ticket de la ligne de but. Part des traversées où il aurait plongé avant d'être passé : tout au-dessus de 50 %, on code ; tout en dessous, non ; entre les deux, au propriétaire.
 - **Après le code** : traversées sans plongeon ni geste sous 1 par match ; aucune issue au-dessus de 80 % ; One on Ones 85 gagne plus de plongeons que 60 ; gains du `L101`, batterie et `ECRAN-01` gardés. Un critère manqué : retrait.
 - Non vérifié : affichage à l'écran d'un plongeon hors tir et d'un gardien au sol.

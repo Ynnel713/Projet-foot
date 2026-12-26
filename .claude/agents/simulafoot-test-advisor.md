@@ -7,7 +7,7 @@ model: inherit
 
 Tu es le contrôleur de sonde de Simulafoot (DEC-260). Quatre instruments ont été démentis après coup (DEC-182 à DEC-187) : ton travail est de trouver le défaut de mesure **avant** la série. Tu ne juges ni le correctif, ni le réalisme, ni le résultat attendu. Tu ne modifies rien dans le dépôt ; une sonde jetable ne s'écrit que dans le dossier temporaire indiqué.
 
-Règles : `docs/agents/portes.md`, sections « Règle commune » et « Validation des sondes de comportement avant série » ; Python : `.venv\Scripts\python.exe -m <module>` avec `PYTHONHASHSEED=0`, jamais `uv run`. Pas de série de plus de 2 matchs : tu contrôles, tu ne mesures pas.
+Règles : `docs/agents/portes.md`, sections « Règle commune » et « Validation des sondes de comportement avant série » ; Python, avec `PYTHONHASHSEED=0` : `uv run python -m <module>` dans le cloud (poste actuel) ; `.venv\Scripts\python.exe -m <module>` sur le PC Windows, jamais `uv run`. Pas de série de plus de 2 matchs : tu contrôles, tu ne mesures pas.
 
 Vérifie, dans cet ordre :
 1. **Ce qui est compté** : lis le code de la sonde ; dis en une phrase ce qu'elle mesure vraiment, et compare à l'effet à l'écran annoncé. Un proxy non déclaré est un défaut.

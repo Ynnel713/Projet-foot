@@ -3988,3 +3988,10 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
   5. Buts par tir hors entrées (D-83), 16,07 -> 14,82 % sur le moteur livré, hors de la bande et dans la baisse prévue par Fred avant la série : « Oui, accepte cette petite baisse de réussite des tirs ».
 - **Alternatives rejetées** : règle propre au gardien qui contrôle (rustine) ; compenser les buts ailleurs.
 - **Niveau** : 3 (avis de Fred sur les trois). **Statut** : validée par le propriétaire le 26/12/2026.
+
+### DEC-301 — le développement passe en session cloud (propriétaire, 27/12/2026)
+- **Ticket** : `projet/reprise-cloud` (clôture hors chantier, aucun code moteur)
+- **Contexte** : le propriétaire ne pourra plus utiliser le PC pour développer.
+- **Décision** : « Fais en sorte que je puisse continuer tous les chantiers après ce ticket dans le cloud. Je ne pourrais plus utiliser le pc pour ca ». Environnement `projet-foot`, branche `claude/v2-realisme-staging`, guide `docs/agents/poste-cloud.md`. Remplace le poste PC du 01/12/2026. Critères, tailles de série et contrôles inchangés ; les séries avant/après se jouent toutes deux dans le cloud.
+- **Non vérifié à cette date** : aucune session cloud n'a été ouverte sur cet état ; le contrôle de départ du guide le fait à la première.
+- **Statut** : validée par le propriétaire le 27/12/2026.

@@ -6,6 +6,7 @@ Une porte dit si le moteur est en état de passer au thème suivant. Décision d
 
 ## Règle commune (toutes les portes)
 
+- **Machine (DEC-301, 27/12/2026)** : le développement se fait en session cloud. Dans cette règle commune, « PC » et les commandes du PC se lisent « cloud » pour toute série nouvelle (équivalents, nombre de processus et liste des références à rejouer : `docs/agents/poste-cloud.md`). Les deux côtés d'une comparaison se jouent sur la même machine. Rejouer la **même révision, mêmes graines** sur l'autre machine n'est pas un déplacement de référence ; le changement de machine s'écrit quand même par une DEC datée avant la série. Seuils et bandes inchangés.
 - **Seuils écrits ici avant la série**, jamais après. 100 matchs, graines 0 à 99, PC ; tests **appariés par graine** (écart candidat − référence, approximation normale, `bench_series.summary` et `p_value`).
 - **Famille** : toutes les lignes testées d'une porte (une ligne par poste pour la charge) ; **correction de Holm à 0,05** dans la famille.
 - **Rouge** : significatif après Holm **et** hors de la bande de la ligne dans le mauvais sens. Bande par défaut : **5 % de la référence** (règle d'or du `L115`). Une ligne peut porter un seuil absolu à la place de la bande (voir sa ligne).

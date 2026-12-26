@@ -1,5 +1,7 @@
 # Poste PC du propriétaire : poste de développement
 
+**Du 01/12/2026 au 27/12/2026.** Depuis le 27/12/2026, le développement se fait en session cloud : `docs/agents/poste-cloud.md` (DEC-301). Aucune série ne se joue plus sur le PC. Ce fichier garde les règles de méthode des séries et des sondes, et sert si le propriétaire rouvre ce poste.
+
 **Depuis le 01/12/2026** (décision du propriétaire), tout le développement se fait en local sur ce PC, avec Claude Code (application de bureau) ouvert sur `C:\simulafoot`. Les sessions cloud ne servent plus. Jusqu'au 30/11/2026, le PC ne faisait que des séries de matchs en renfort du cloud ; ce mode est décrit en fin de fichier, pour mémoire.
 
 ## Le poste

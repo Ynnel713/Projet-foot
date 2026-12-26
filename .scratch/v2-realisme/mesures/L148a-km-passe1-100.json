@@ -1,0 +1,321 @@
+{
+ "matchs": 100,
+ "I1 part des décisions risquées": {
+  "GK": {
+   "déf": "27.5 % [25.5 % ; 29.8 %] (40.8 décisions par match)",
+   "méd": "0.0 % [0.0 % ; 0.0 %] (0.0 décisions par match)",
+   "off": "n/a (0.0 décisions par match)",
+   "rapport déf / off (méd pour GK)": "n/a"
+  },
+  "DC": {
+   "déf": "23.1 % [21.4 % ; 24.9 %] (62.4 décisions par match)",
+   "méd": "32.3 % [31.0 % ; 33.6 %] (254.0 décisions par match)",
+   "off": "33.3 % [27.6 % ; 39.7 %] (4.8 décisions par match)",
+   "rapport déf / off (méd pour GK)": "0.694 [0.582 ; 0.835]"
+  },
+  "LAT": {
+   "déf": "26.2 % [24.1 % ; 28.1 %] (32.5 décisions par match)",
+   "méd": "40.1 % [39.2 % ; 40.9 %] (203.2 décisions par match)",
+   "off": "36.4 % [33.9 % ; 38.8 %] (32.3 décisions par match)",
+   "rapport déf / off (méd pour GK)": "0.721 [0.647 ; 0.799]"
+  },
+  "MIL": {
+   "déf": "17.9 % [16.6 % ; 19.3 %] (42.3 décisions par match)",
+   "méd": "29.2 % [28.4 % ; 29.9 %] (428.9 décisions par match)",
+   "off": "39.1 % [37.7 % ; 40.5 %] (125.1 décisions par match)",
+   "rapport déf / off (méd pour GK)": "0.457 [0.419 ; 0.499]"
+  },
+  "ATT": {
+   "déf": "31.3 % [27.8 % ; 34.6 %] (9.5 décisions par match)",
+   "méd": "45.5 % [44.7 % ; 46.4 %] (226.6 décisions par match)",
+   "off": "51.7 % [50.7 % ; 52.7 %] (292.8 décisions par match)",
+   "rapport déf / off (méd pour GK)": "0.606 [0.541 ; 0.667]"
+  }
+ },
+ "gardien (descriptif, sans vote)": {
+  "I1 dans sa surface": "22.5 % [18.9 % ; 26.2 %]",
+  "I1 hors de sa surface": "30.0 % [27.6 % ; 32.5 %]",
+  "décisions hors de sa surface par match": 27.5,
+  "I1 gardien / I1 DC, tiers défensif": "1.193 [1.070 ; 1.311]"
+ },
+ "I2 passe au moins égale à l'option risquée choisie": {
+  "GK": {
+   "déf": "28.8 % [25.2 % ; 32.4 %]",
+   "méd": "n/a",
+   "off": "n/a"
+  },
+  "DC": {
+   "déf": "41.7 % [37.6 % ; 46.0 %]",
+   "méd": "46.2 % [44.1 % ; 48.2 %]",
+   "off": "41.1 % [32.6 % ; 51.8 %]"
+  },
+  "LAT": {
+   "déf": "46.0 % [41.5 % ; 50.9 %]",
+   "méd": "37.2 % [35.7 % ; 38.6 %]",
+   "off": "26.9 % [23.5 % ; 30.3 %]"
+  },
+  "MIL": {
+   "déf": "64.7 % [60.3 % ; 68.8 %]",
+   "méd": "47.0 % [45.5 % ; 48.6 %]",
+   "off": "20.2 % [18.5 % ; 22.2 %]"
+  },
+  "ATT": {
+   "déf": "41.3 % [34.9 % ; 48.5 %]",
+   "méd": "20.6 % [19.7 % ; 21.6 %]",
+   "off": "9.3 % [8.6 % ; 10.0 %]"
+  }
+ },
+ "I3 perte des conduites, prévue / réalisée": {
+  "libre|déf": "n 333 : prévue 1.9 %, réalisée 0.0 %",
+  "libre|méd": "n 1049 : prévue 1.6 %, réalisée 1.9 %",
+  "libre|off": "n 432 : prévue 1.3 %, réalisée 2.1 %",
+  "faible|déf": "n 262 : prévue 4.4 %, réalisée 2.7 %",
+  "faible|méd": "n 1661 : prévue 3.8 %, réalisée 4.7 %",
+  "faible|off": "n 815 : prévue 3.3 %, réalisée 5.3 %",
+  "forte|déf": "n 3667 : prévue 13.8 %, réalisée 3.8 %",
+  "forte|méd": "n 34400 : prévue 12.0 %, réalisée 5.4 %",
+  "forte|off": "n 19169 : prévue 9.7 %, réalisée 7.3 %"
+ },
+ "I4 coût de la perte, prévu / réalisé": {
+  "déf|gardien|0": "n 289 : coût prévu 0.080, but 15 s 0.076, tir 15 s 0.208",
+  "déf|gardien|1": "n 150 : coût prévu 0.054, but 15 s 0.053, tir 15 s 0.267",
+  "déf|gardien|2+": "n 670 : coût prévu 0.030, but 15 s 0.033, tir 15 s 0.199",
+  "déf|sans gardien|0": "n 93 : coût prévu 0.050, but 15 s 0.129, tir 15 s 0.323",
+  "déf|sans gardien|1": "n 1 : coût prévu 0.034, but 15 s 0.000, tir 15 s 0.000",
+  "déf|sans gardien|2+": "n 2 : coût prévu 0.023, but 15 s 0.000, tir 15 s 0.500",
+  "méd|gardien|0": "n 10 : coût prévu 0.019, but 15 s 0.000, tir 15 s 0.100",
+  "méd|gardien|1": "n 79 : coût prévu 0.019, but 15 s 0.013, tir 15 s 0.089",
+  "méd|gardien|2+": "n 9413 : coût prévu 0.015, but 15 s 0.005, tir 15 s 0.040",
+  "méd|sans gardien|2+": "n 1133 : coût prévu 0.013, but 15 s 0.004, tir 15 s 0.022",
+  "off|gardien|2+": "n 5380 : coût prévu 0.010, but 15 s 0.001, tir 15 s 0.006",
+  "off|sans gardien|2+": "n 1123 : coût prévu 0.010, but 15 s 0.001, tir 15 s 0.004"
+ },
+ "témoins": {
+  "passes reculant de 10 m ou plus, part des passes": "27.5%",
+  "retraits à contre-sens (10 m+, sans gêne, passe vers l'avant au moins égale), part des passes": "0.2%",
+  "buts encaissés dans les 15 s après une perte en conduite ou geste (total), par famille": {
+   "GK": 15,
+   "DC": 8,
+   "LAT": 1,
+   "MIL": 1,
+   "ATT": 2
+  }
+ },
+ "empreintes": [
+  "b8abade767e2416544093055fc2c73d3303f71764d48ede89ddf2b36c0fa7b70",
+  "7ab731177f2bd90bcab49d90b84b33819272d25e841d183d23965c2ec096839f",
+  "23c30eb8561b413b56e92203776eb8c70169951c74e162573561b7aafae0c3aa",
+  "0091b60225fb10db43abe0a609f652b8dbb6c74c6637fdd36e95cbf408ee6cd3",
+  "1d1fdee5e824e3d73a6f11c60f5830d2a0ae3de700d7fce540a5e7081bf4d67c",
+  "e578402693c1e6f05014fdd1bfe30e20e3b3104611e539f96fe36b8388f675a6",
+  "02a467e4d3b55222ecbfe66fde34ec12813c471569340138fe09d42261e926bb",
+  "522eae62b28372367221690a5554dd2ff579f2683b9d2436c0dff6a091e8ab3a",
+  "fd3e1aeb5ad525765cdbdde668c533ef4514fbabe96d64cde29d714562c5aa7f",
+  "07b6d006bd3767c996f7ed85e9abfc195cedf16b51bf1f71550a7cb232993006",
+  "3a96b6d57db472a63914b57fd7c4b8849226397a1bc673907a35b6ceac6197af",
+  "21f8bc3fce7b5b762a677b4bd4fb531f2611d404f8c353e2503a8d533c17d75d",
+  "bbb9faaf23ee8e68c582d730bdc511a8eb25fc083ac19e6b86bc9b6c96869172",
+  "1dff5c4b3f02dd2e724357be27597c5f5e7ca97c827e4f285f4d2e6428733356",
+  "f23ecc093019f0be7d22cca371d3e5e0298fb5648aebd53d446661893bae166d",
+  "c3a94d6112dce24c53faf6ad2b7841812f5fe482dd2cf44c0b9c59cd34086c3e",
+  "8ee529000c42982da092ea0c99fd1f1279885abc3d134bdbb4f030e815239f7e",
+  "473323900922563c9ac39d0119962fd46ac81b02e5d30dec64334b2a5ffd1d56",
+  "4f206a5f72bde69074a612b96d1463bb566487f29b6a6a30714c768db419a56c",
+  "dd431b257fa18de62fae8a4dc8d5f59dbbc38668a6a88015ae162f185710d395",
+  "a833d52d53b2515d09cb6ce45efdff873a0fa5c7fdcce26cbcbd5c2e6357aed0",
+  "3d245bc03acc00e71c5922094b1db4f2fbb18e80e7a20aabeef64b850205306e",
+  "6a0c7a90483841a1919cca2187ead5275c0650be57fb1555a73dc17311f18323",
+  "b8170508a7c130f073482694404390a1484696b576f8dff7e339c8887618926b",
+  "b47eb286dcfac26ad422e0affd79e36b686d1e42713178653ba8167c038bbee9",
+  "6fa5d1ede8207f92daa0e7b363ab6060bfb953a0af0c3dc83aa0467d8ffa0f02",
+  "9211d1c0c9a6a38c5563b797838f71ad6abf60f7609146669bbe6c98b88bdaa7",
+  "a618511c94f2b3fa7cb0d4ee400274ba5fcd4e581249c255a54109716d0e09b4",
+  "8dcf406e25836828242da54dcf2b1c20c170c4ee3cb63b74208af9d5d858f2ac",
+  "940bfd394b9b37f638de0028daa3e724e9c08640501549fe40768afc5d0a16ad",
+  "768ffd42b3aebf74a1f1abfa44821d53c879bc05798599cba40836cfa658ff4f",
+  "bf861327ba526dd8ff41a0e49214f5c7a02cf6728ae372a90a190c2214a696a0",
+  "9217410bae9f41dab0b53de486b5cea348b26cb0de83f5914a3438de81f99a4d",
+  "782582f6fb6fabb42079bb548f1524c2a1ecc59146ebbaa5a5704dd7e7de1aa7",
+  "a17e79435b64c3550d754b0008c2a4bbf7620da89114f665d6fcd0fb3635a95b",
+  "98277cdbc4c0d487d61c2d89bfba84b6a0b2bb5f99f32d35559ef2f0aac333f4",
+  "8e0b517aae59adb91962253d311539a52f88e8e106be5e4343669dc5fa9abab9",
+  "2f7798bbcf52411d6937b45bd043652cf59ca5eb259817a58d3d1fc52df5bc4e",
+  "50c96f1bb9089795a1de6263d1458df7a7aad73f23642975d7c211aaf3c2aa76",
+  "dd3e51f970033a985ab3d1325e59c86675dc52aa6fabf5096026682ae1f59f08",
+  "e98aac9a737b0a5853a140b7dc44eb646820df9b006c5b85ed71712485364932",
+  "a275e294c9a6a6169a86a702eb12be406d77e793ef3bb02703e899a965e60c3a",
+  "a0f1d2a6c40dcd989b332d360535ae3f920f9e6dd29466ff9283da0d86688c36",
+  "edbfba79d1667e577071064dd530a1a0d84b0d362a3486881c9a5be0e904f899",
+  "430e3169a81f845f36adf2a691cb65e391e3a1ef0ebdc2ddd38b2cd9af2b00c1",
+  "908a71c691fa91102e09999d41d2b9fabf6e8a88c8f6b9dffa779495da5f22a8",
+  "dc4a5ed2f12839effba165ffa37f09c28bb8531b8c5318c0872d482f2816bc63",
+  "ba41e67e8ada4a52b83a401223d5b4c6a69ba582e1942601080dae8864a2fb4e",
+  "b409dca3c6e2b259dfd1afb6a3f7906aabf4618f2fb68cafc9def7c6fbfb847b",
+  "3139059015425af7622ece0fdd8540081179f34839c8f1e4778376eb895a448e",
+  "fb05926d6760147b88ec4dd5baf96036d0e81f1e418006970edb4274055f89b1",
+  "f922928e53ce6d2f6571cbb270bbc3355c3215ebd2c50e8fda310b7d2d5614e4",
+  "5a3b018e48af8ce17471b5a88ed566dcf36e157d8c450120dd24060337b509f2",
+  "a22044e1211934106783a03257b8eaad7fd15681b5c817453c99c16f47851260",
+  "d78e3ba0a9d5b1a9f753984340e510b9f9b92097814837e50cf5479e52b8e65f",
+  "30a6659542c48fc1a2359a47ad1203c8f351ac49ef89ca1c234087d52a13b20e",
+  "1c0e11dadb73bbc57882a1602722b9b02026de02e311edccd77e5ea55ac97a5e",
+  "fe798a5e50a86587e6f4e9d4e776a52f63c0250e38cbde1158ccc10e4ef35486",
+  "9739c414aa9fc20cca2f0910f8350ef14001000e5fab8e1eff9c1206b86b008c",
+  "fa0f0cb1f6b582966f4625651ae01ab9a073c79aaac3b95c80a444dce1dcbe74",
+  "19b807cf7d976b16fa6d6dabcfe30c858ee0e3f252970c90ffae078b601f378e",
+  "ad3d8a79ac6b5d220847db4acf1daa75cd5d81c27d3b2be27dd29ac0f70a0fba",
+  "9da055190c89d4aa5bc82ba305348a540ea9d8384f8d8c863c7fb36923134b08",
+  "c07ed9b8f580808578323f1090109a88fcacb5a2a121f5ffdd4e3994c84ee0f5",
+  "0518b5e02c2752c9327005c7cd5f71d263a29333dc10cc9046210c58894404cf",
+  "579b9e29277a21e00a8949bddd9e812df76242aa9c66e870890970ce93135323",
+  "f2b267f50dc0988ab44ddcc5d2c3876ad2b3706338ce26f6f238dfdcdedfa2be",
+  "09456729754259624033ad5586a2ebcfbf1371fb1711d6d7dd09544f859212b8",
+  "c51420923356654f782febee303650e15a73b862b8f5350bcba02ba1976f25b2",
+  "0657b8ffdd5b8a7832a6e46f942df3bc6bef5f0aab57ad3fd181028d7e640a2e",
+  "0afc607121aa403814ecc78a9d817f5d7db2b61010f8e058617ef176fdff6062",
+  "e944f54ee91b01eed57e81dfd969138887534da5a93083c266cb1744f5573597",
+  "7bf3b7794965ec90b074b74b778c1d41874ad6b5718ffcdc41748065261c049c",
+  "88a8c1ec9bc864f7ff09242bd2706ff73a8d66305eb077853cd00a399675478b",
+  "3df6d4d6714d6ecb6344676e7e717acb22a50a1122a18feee0c30aa8d800973e",
+  "c7d6b107a89aa9ee66e50fd8e245f41ca552023dd8a928bc9a4fe83d24b1feb3",
+  "f16344f8b8eeb36fed84465a3b4f21ad2084155e6a5d706e7818e9cd90defc7e",
+  "cce03e69a0e51a4d287b1e12442b5c03975863a96f4fa81764cf0187f1430d52",
+  "c9fbc84d3f4fbee86a49db1fc16d9dd6266e69c2ea37c877a55ca1282d363589",
+  "526dfca14066d99cea02a073628417c13508ee347aef19dd221e3eb3e48b7180",
+  "daeacc36437fef59ad32d6ab63014a527b5eac5a496dc0e62d8170bcbfa7c439",
+  "1cfb8049ab2c23f57b99498b4dbffbeda69a191d3cde27ae16206abc6fc1e6a4",
+  "5262290d8a9901fa18a414b4ef0063557c3a08c583b674467378d2ced9c54fbb",
+  "5eabd8ec02bde4b2c03bde31a4ff9a944e1758bb7e6b3ce7ada5dcd74706b436",
+  "63b96cb55f7f5b27a5dac61f7967b6e3afa725f1124c13a00536a8f33e9bae7e",
+  "a962801bdb056d4b493c800feb730fdb860de4b698500c92d42670c2d44a7e25",
+  "4ae28dacae5a9a67d369e6a55b9119b33c633be4bf0c6909b5ab75dbf60d4202",
+  "4ae537af7d022e07ade9b0e4263f4e3a5d841cf772ebbf3619e0e5a0937cfb32",
+  "87c3b7be4517f3bff55a68b09cccae11b8713ea334f9d4e8b25b8f01e8c3a0c9",
+  "1aecd7d39729f7a12fa22a027b722c731646331e6c69917e6142b7fbf88baadb",
+  "746cfac4518c7309a4e003bc59384f005f7a2d4904ce9c9c76dcb564ac98df14",
+  "580bf7186cc8e86a1b79898b6b6e1c7a4ece8265ff9b507691d5ffd646d6093e",
+  "a5ffc7c3af17bfe40eb66cf190fc65e4e6a216d2cdbcd17b7d08b39c4a829a23",
+  "573de62a3faa9280bc96514b2abab187e4cdb4e4ffee15caa7217cad63d77a09",
+  "01a37acb564a4d4421b79c400da80aee795bdb24f8269c53998b58350f88e51b",
+  "921b2865f345f8290d4d5edbfb723eb5ff2e6e6dff405300e7869a7237d2c1e6",
+  "25e1b15694132f6664bb159668683c34b09d034594718273bf7770c8e01cc09f",
+  "08ab7f58d1852cf76bd3d87b38d1988ca284e43a7c7733dc6d07b56ff57501ba",
+  "a632a214360c6bc4c9be52fe43d0efa6e8a47170d946692d404e702e42a80c8e",
+  "35cb65c6cff3c163f1bb736df54d7f1c3db02414a523214dbf4ee37515b3172d"
+ ],
+ "tables": {
+  "ratio de perte": {
+   "libre|déf": 0.0,
+   "libre|méd": 2.666220297477287,
+   "libre|off": 2.6083498467413517,
+   "faible|déf": 1.9663714255905818,
+   "faible|méd": 2.445079149041654,
+   "faible|off": 2.2572638000493574,
+   "forte|déf": 0.6072846203833324,
+   "forte|méd": 0.8926656158952816,
+   "forte|off": 1.2135136004399054
+  },
+  "ratio de perte brut": {
+   "libre|déf": 0.0,
+   "libre|méd": 1.1996891698355958,
+   "libre|off": 1.6288919872793512,
+   "faible|déf": 0.602537241408361,
+   "faible|méd": 1.2212252956801473,
+   "faible|off": 1.6207202407784382,
+   "forte|déf": 0.2746168007108925,
+   "forte|méd": 0.4525978651422077,
+   "forte|off": 0.7527649362051142
+  },
+  "contrôle de la survie": {
+   "libre|déf": {
+    "prévue": 0.0185,
+    "brute": 0.0,
+    "Kaplan-Meier": 0.0,
+    "contrôle tenu": true
+   },
+   "libre|méd": {
+    "prévue": 0.0159,
+    "brute": 0.0191,
+    "Kaplan-Meier": 0.0424,
+    "contrôle tenu": true
+   },
+   "libre|off": {
+    "prévue": 0.0128,
+    "brute": 0.0208,
+    "Kaplan-Meier": 0.0334,
+    "contrôle tenu": true
+   },
+   "faible|déf": {
+    "prévue": 0.0443,
+    "brute": 0.0267,
+    "Kaplan-Meier": 0.0872,
+    "contrôle tenu": true
+   },
+   "faible|méd": {
+    "prévue": 0.0385,
+    "brute": 0.047,
+    "Kaplan-Meier": 0.094,
+    "contrôle tenu": true
+   },
+   "faible|off": {
+    "prévue": 0.0326,
+    "brute": 0.0528,
+    "Kaplan-Meier": 0.0735,
+    "contrôle tenu": true
+   },
+   "forte|déf": {
+    "prévue": 0.138,
+    "brute": 0.0379,
+    "Kaplan-Meier": 0.0838,
+    "contrôle tenu": true
+   },
+   "forte|méd": {
+    "prévue": 0.12,
+    "brute": 0.0543,
+    "Kaplan-Meier": 0.1072,
+    "contrôle tenu": true
+   },
+   "forte|off": {
+    "prévue": 0.0967,
+    "brute": 0.0728,
+    "Kaplan-Meier": 0.1174,
+    "contrôle tenu": true
+   }
+  },
+  "coût réalisé": {
+   "déf|gardien|tous": 0.046889089269612265,
+   "déf|gardien|0": 0.07612456747404844,
+   "déf|gardien|1": 0.05333333333333334,
+   "déf|gardien|2+": 0.03283582089552239,
+   "déf|sans gardien|tous": 0.125,
+   "déf|sans gardien|0": 0.12903225806451613,
+   "méd|gardien|tous": 0.005156809092822564,
+   "méd|gardien|1": 0.012658227848101266,
+   "méd|gardien|2+": 0.005099330712843939,
+   "méd|sans gardien|tous": 0.00353045013239188,
+   "méd|sans gardien|2+": 0.00353045013239188,
+   "off|gardien|tous": 0.0009293680297397769,
+   "off|gardien|2+": 0.0009293680297397769,
+   "off|sans gardien|tous": 0.0008904719501335708,
+   "off|sans gardien|2+": 0.0008904719501335708
+  },
+  "facteur de coût": {
+   "déf|gardien|tous": 1.016831431599239,
+   "déf|gardien|0": 0.9558362096453422,
+   "déf|gardien|1": 0.9788042189914063,
+   "déf|gardien|2+": 1.1027834639636753,
+   "déf|sans gardien|tous": 2.552543189114086,
+   "déf|sans gardien|0": 2.596475720286203,
+   "méd|gardien|tous": 0.3448440179458001,
+   "méd|gardien|1": 0.6832419502032892,
+   "méd|gardien|2+": 0.34179509115002504,
+   "méd|sans gardien|tous": 0.26497990355087575,
+   "méd|sans gardien|2+": 0.26497990355087575,
+   "off|gardien|tous": 0.08901482029175391,
+   "off|gardien|2+": 0.08901482029175391,
+   "off|sans gardien|tous": 0.08552870402948072,
+   "off|sans gardien|2+": 0.08552870402948072
+  }
+ },
+ "durée (min)": 18.4
+}
