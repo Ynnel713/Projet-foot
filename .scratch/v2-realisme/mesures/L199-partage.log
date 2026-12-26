@@ -1,0 +1,12 @@
+100 matchs ; par match : admis par le moteur 608 ; admis, corps sur la ligne 608 ; admis, à portée de jambe 1163 ; admis par le corps, refusés par la jambe 5 ; lecteurs 332
+admis en plus : 560 par match ; gardiens 0 %
+  déjà à 1 m de la ligne                      80.0 % [79.6 ; 80.4], 448 par match
+  coupe à moins de 3 m du passeur             75.7 % [75.3 ; 76.2], 424 par match
+  les deux (hypothèse)                        74.8 % [74.3 ; 75.2], 419 par match
+  derrière ou à côté du passeur (avancée 0)   46.8 % [46.1 ; 47.5], 262 par match
+  ballon passé en moins de 0,3 s              75.9 % [75.5 ; 76.3], 425 par match
+  à plus de 1 m de la ligne                   20.0 % [19.6 ; 20.4], 112 par match
+  à 1 m, coupe à 3 m ou plus du passeur        5.2 % [5.0 ; 5.4], 29 par match
+  distance du passeur à la coupe (m)         10e 0.00 25e 0.00 50e 0.15 75e 2.70 90e 11.16
+  écart à la ligne (m)                       10e 0.57 25e 0.64 50e 0.80 75e 0.97 90e 4.59
+  temps de passage (s)                       10e 0.00 25e 0.00 50e 0.01 75e 0.26 90e 1.15

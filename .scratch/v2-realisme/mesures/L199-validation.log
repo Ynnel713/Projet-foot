@@ -1,0 +1,36 @@
+6 matchs en 139 s, moteur C:\simulafoot-series\L199-base
+empreintes identiques 6 sur 6
+6 matchs en 134 s, moteur C:\simulafoot-series\L199
+6 matchs ; par match : admis par le moteur 598 ; admis, corps sur la ligne 598 ; admis, à portée de jambe 1156 ; admis par le corps, refusés par la jambe 5 ; lecteurs 302
+admis en plus : 563 par match ; gardiens 0 %
+  déjà à 1 m de la ligne                      79.2 % [78.1 ; 80.1], 446 par match
+  coupe à moins de 3 m du passeur             73.8 % [72.9 ; 74.8], 416 par match
+  les deux (hypothèse)                        72.9 % [71.9 ; 73.8], 410 par match
+  derrière ou à côté du passeur (avancée 0)   44.5 % [42.6 ; 46.7], 251 par match
+  ballon passé en moins de 0,3 s              74.3 % [73.5 ; 75.1], 418 par match
+  à plus de 1 m de la ligne                   20.8 % [19.9 ; 21.9], 117 par match
+  à 1 m, coupe à 3 m ou plus du passeur        6.3 % [5.4 ; 7.5], 36 par match
+  distance du passeur à la coupe (m)         10e 0.00 25e 0.00 50e 0.25 75e 3.54 90e 11.69
+  écart à la ligne (m)                       10e 0.55 25e 0.63 50e 0.80 75e 0.97 90e 4.68
+  temps de passage (s)                       10e 0.00 25e 0.00 50e 0.02 75e 0.35 90e 1.19
+par match, 6 matchs appariés
+  admis par le moteur                               598.2 ->   1161.0  (+562.8 ± 60.6)
+  lecteurs                                          302.0 ->    595.7  (+293.7 ± 51.4)
+  pressings                                         852.0 ->    938.8  (+86.8 ± 37.7)
+  récupérations en 5 s                              141.0 ->    307.7  (+166.7 ± 37.2)
+    par lecteur                                      29.5 ->    222.5  (+193.0 ± 37.7)
+    par autre passe                                  74.8 ->     49.2  (-25.7 ± 8.6)
+    par tacle                                        12.5 ->     11.3  (-1.2 ± 2.4)
+    par contrôle raté                                 6.7 ->      5.7  (-1.0 ± 2.5)
+    par reste                                        17.5 ->     19.0  (+1.5 ± 2.8)
+  part des pressings suivis d'une récupération, avant : 0.1655
+  part des pressings suivis d'une récupération, après : 0.3277
+  passes au sol du jeu courant                     1248.3 ->   1282.8  (+34.5 ± 46.5)
+    touchées d'abord par un adversaire de champ     123.3 ->    302.0  (+178.7 ± 43.8)
+      à 0-0.5 m du départ                             5.8 ->    193.3  (+187.5 ± 39.8)
+      à 0.5-1 m du départ                             8.8 ->     11.5  (+2.7 ± 4.4)
+      à 1-3 m du départ                              22.2 ->     24.2  (+2.0 ± 2.7)
+      à 3-10 m du départ                             42.8 ->     35.5  (-7.3 ± 5.6)
+      à 10-inf m du départ                           43.7 ->     37.5  (-6.2 ± 3.7)
+T, passes au sol touchées d'abord par un adversaire : 9.88 % [9.11 ; 10.57] -> 23.54 % [20.99 ; 26.55] ; limite 10.8
+essai : récupérations par lecteur +193.0 ± 37.7 par match : NÉGATIF

@@ -2600,3 +2600,7 @@ PC, 100 matchs (graines 0 à 99), issues calculées par les lois du moteur, à j
 ## Gêne en temps d'arrivée codée puis retirée (`L187b`, 26/12/2026)
 
 PC, moteur du `L164d` contre moteur modifié, graines 0 à 99 puis 100 à 199 (code retiré, DEC-293). Écarts calculés par la loi (non constatés sur les tirages de la passe : + 2,3 puis + 3,4 %) : hausse nette de l'écart de direction de la passe devant un adversaire lancé + 17,1 % puis + 16,7 ; contrôle raté + 16,3 % puis + 15,4. Face-à-face par match 17,82 -> 20,52, puis 17,53 -> 21,50 ; tirs adverses dans les 15 s d'une perte 7,46 -> 8,77, puis 7,21 -> 8,89 ; course rapide par central 428,2 -> 447,6 m, puis 418,8 -> 444,3 ; inversions d'allure du porteur 16,0 -> 17,1 par minute, puis 17,0 -> 17,2 ; grappes 7,12 -> 6,37 % (graines 0 à 99). Conduites à gêne de 0 à 0,1 : 27 -> 100 par match, perte réelle 0,59 -> 1,74 % pour 0,54 % évalués.
+
+## Lecteur de passe à portée de jambe, essai sans code (`L199`, 26/12/2026)
+
+PC, 100 matchs, graines 2 300 à 2 399, moteur du `L164d` contre une copie. Passes au sol touchées d'abord par un adversaire de champ : 9,27 % [9,08 ; 9,44] -> 24,31 % [23,67 ; 24,89] ; par distance au départ, base : 0 à 0,5 m 5,6 par match, 0,5 à 1 m 8,3, 1 à 3 m 20,8, 3 à 10 m 38,3, au-delà 40,4. Règle refusée (DEC-294). Sonde : `.scratch/v2-realisme/mesures/l199_sonde.py`.
