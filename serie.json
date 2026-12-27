@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "essai",
+   "ref": "",
+   "debut": 0,
+   "n": 8,
+   "commande": "-c \"open(r'{sortie}/{debut}.txt','w').write('{debut},'*9000); open(r'{sortie}/moteur.txt','w').write('m')\"",
+   "reunir": ""
+  }
+ ]
+}

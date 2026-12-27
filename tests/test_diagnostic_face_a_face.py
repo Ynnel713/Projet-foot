@@ -2,9 +2,11 @@
 événements et des joueurs synthétiques (aucun match joué)."""
 
 from scripts.diagnostic_face_a_face import Episode, FaceDiagnostic, band
+from v2engine import match
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
-from v2engine.trace import ARRET, BUT, CONTOURNEMENT, FAUTE, PASSE, PERTE, TIR, TraceEvent
+from v2engine.shooting import FUMBLED, HELD, PARRIED
+from v2engine.trace import ARRET, BUT, CONTOURNEMENT, FAUTE, PASSE, PERTE, PLONGEON, TIR, TraceEvent
 
 
 def _player(name, team, x, y=34.0, poste="BU"):
@@ -48,6 +50,19 @@ def test_issue_ball_taken_by_keeper_or_defender():
     ep.last_event = 1
     assert diag._issue(ep, [_event(0, PERTE, "att", other="gk")])[0] == "ballon pris par le gardien"
     assert diag._issue(ep, [_event(0, PERTE, "att", other="dc")])[0] == "ballon pris par un défenseur"
+
+
+def test_issue_keeper_dive():
+    """Plongeon gagné : ballon pris par le gardien ; raté : l'issue est ce qui suit ; contre un autre porteur : ignoré."""
+    diag, ep = FaceDiagnostic(), _episode()
+    ep.last_event = 2
+    shot = [_event(1, TIR, "att", detail="en vol"), _event(2, BUT, "att")]
+    for outcome in (HELD, PARRIED, FUMBLED):
+        won = _event(0, PLONGEON, "gk", other="att", detail=outcome, team="away")
+        assert diag._issue(ep, [won, *shot]) == ("ballon pris par le gardien", PLONGEON)
+    missed = _event(0, PLONGEON, "gk", other="att", detail=match.DIVE_MISSED, team="away")
+    assert diag._issue(ep, [missed, *shot]) == ("tir : but", BUT)
+    assert diag._issue(ep, [_event(0, PLONGEON, "gk", other="mate", detail=HELD, team="away"), *shot]) == ("tir : but", BUT)
 
 
 def test_issue_foul_and_pass():

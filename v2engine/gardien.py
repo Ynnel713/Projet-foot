@@ -431,13 +431,18 @@ def approach_anchor(player: PlayerState, ball: BallState, players: list[PlayerSt
     return ball.position + (reception - ball.position) * APPROACH_SHARE
 
 
+def not_leaving_goal(player: PlayerState, holder: PlayerState) -> bool:
+    """Vrai si le porteur `holder` ne s'éloigne pas du but du gardien `player` (immobile compris)."""
+    to_goal = own_goal(player.team) - holder.position
+    return holder.velocity.x * to_goal.x + holder.velocity.y * to_goal.y >= 0.0
+
+
 def shooter_arms(player: PlayerState, holder: PlayerState | None) -> bool:
     """Vrai si `holder` est un porteur adverse de champ qui arme face au gardien `player` (ticket 03n) : à `SET_RANGE_M`
     ou moins de son but, sans s'en éloigner."""
     if holder is None or holder.team == player.team or holder.poste == "GK":
         return False
-    to_goal = own_goal(player.team) - holder.position
-    return to_goal.length() <= SET_RANGE_M and holder.velocity.x * to_goal.x + holder.velocity.y * to_goal.y >= 0.0
+    return (own_goal(player.team) - holder.position).length() <= SET_RANGE_M and not_leaving_goal(player, holder)
 
 
 def sets_for_the_shot(player: PlayerState, holder: PlayerState | None, target: Vec2) -> bool:

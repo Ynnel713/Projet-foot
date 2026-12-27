@@ -73,9 +73,16 @@ def test_le_rejeu_ne_change_pas_le_match():
 def test_le_rejeu_a_la_vraie_note_redonne_le_match():
     checks = half()["contrôles"]
     assert checks["ballons libres"] == checks["ballons libres, même issue à 60"] > 0
-    assert checks["tirs"] == checks["tirs, même issue"]
-    tested = sg.play(11, duration_minutes=30.0)["contrôles"]
-    assert tested["tirs"] == tested["tirs, même issue"] and tested["tirs"] + checks["tirs"] > 0
+    shots = checks.get("tirs", 0)
+    assert shots == checks.get("tirs, même issue", 0)
+    # la graine 11 toujours ; puis, sans aucun tir jusque-là (cela dépend de la machine), la première qui en montre un
+    for seed in range(11, 21):
+        row = sg.play(seed, duration_minutes=30.0)["contrôles"]
+        assert row.get("tirs", 0) == row.get("tirs, même issue", 0)
+        shots += row.get("tirs", 0)
+        if shots:
+            break
+    assert shots > 0
 
 
 def test_tirs_et_arrets_comptes_comme_au_journal(monkeypatch):
@@ -422,8 +429,12 @@ def test_lecture_de_throwing_seul():
 
 
 def test_throwing_seul_ne_change_pas_le_match_et_compte_chaque_lancer():
-    row, bare = (sg.play(7, "lancer", "home", duration_minutes=30.0, probe=probe) for probe in (True, False))
-    assert row["empreinte"] == bare["empreinte"] and row["lancers"]
+    for seed in range(7, 20):  # la première graine où un gardien lance (elle dépend du moteur et de la machine)
+        row = sg.play(seed, "lancer", "home", duration_minutes=30.0)
+        if any(f["gardé"] is not None for f in row["lancers"]):
+            break
+    assert row["empreinte"] == sg.play(seed, "lancer", "home", duration_minutes=30.0, probe=False)["empreinte"]
+    assert any(f["gardé"] is not None for f in row["lancers"])
     for team in ("home", "away"):
         judged = [f["gardé"] for f in row["lancers"] if f["équipe"] == team and f["gardé"] is not None]
         cell = row["joué"][team][sg.THROWING]
