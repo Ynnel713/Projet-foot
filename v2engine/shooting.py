@@ -17,6 +17,7 @@ from ligue1sim.pitch_geometry import GOAL_HEIGHT_M, GOAL_WIDTH_M
 
 from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
+from v2engine.contextes import CHOIX_DU_COTE, contextual_rating
 from v2engine import freinage, hauteur, portee
 from v2engine.flux import TIR
 from v2engine.geometry import Vec2, in_penalty_area
@@ -189,8 +190,7 @@ def occasion_quality(player: PlayerState, goal: Vec2, keeper: PlayerState | None
     formule analytique et le cône. `mates` : ses coéquipiers, qui peuvent masquer le tir au gardien (ticket 05k)."""
     # but et contre se jugent ensemble, écart par écart : un défenseur dans l'axe contre surtout des tirs qui allaient au
     # but, un défenseur devant le gardien surtout des tirs que le gardien aurait arrêtés
-    kept, (_, _, goal_unblocked), _ = _aimed(player, goal, keeper, opponents, mates)
-    return kept * goal_unblocked
+    return _aimed(player, goal, keeper, opponents, mates)[2]
 
 
 def shot_outcome_shares(player: PlayerState, goal: Vec2, keeper: PlayerState | None,
@@ -198,8 +198,8 @@ def shot_outcome_shares(player: PlayerState, goal: Vec2, keeper: PlayerState | N
     """(chance de but, chance d'être contré) d'un tir depuis sa position, avec les lois de la résolution physique (un seul
     calcul de `_flight_shares`) : la chance de but est `occasion_quality`, la chance de contre `physical_block_probability`
     (ticket v2-realisme/18k, valeur du tir manqué dans la décision)."""
-    kept, (_, blocked, goal_unblocked), _ = _aimed(player, goal, keeper, opponents, mates)
-    return kept * goal_unblocked, kept * blocked
+    _, blocked, goal_unblocked = _aimed(player, goal, keeper, opponents, mates)
+    return goal_unblocked, blocked
 
 
 def attempt_shot(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponents: list[PlayerState]) -> bool:
@@ -254,9 +254,9 @@ SHOT_ERROR_SIGMA_RAD = 0.18
 SHOT_AIM_HEIGHT_M = 1.0  # visée à 1 m du sol (coins bas, ballon rasant ; hauteur de visée réelle non trouvée)
 SHOT_ERROR_PRESSURE_GAIN = 1.0
 SHANK_SHARE = 0.04
-# Visée (ticket v2-realisme/05l, recommandation retenue par délégation du propriétaire, 22/11/2026) : le tireur vise le
-# centre du but ou un point à `AIM_INSIDE_POST_M` à l'intérieur d'un poteau (1,16 m du centre), celui qui lui donne la
-# meilleure chance (`_aimed`). Sans elle, un tireur précis tirait sur le gardien : avec le plongeon du 05l, Finishing 95
+# Visée (ticket v2-realisme/05l, recommandation retenue par délégation du propriétaire, 22/11/2026) : le tireur vise un
+# point à `AIM_INSIDE_POST_M` à l'intérieur d'un poteau (1,16 m du centre) ; côté choisi par `aim_shares` depuis le
+# ticket v2-realisme/L100c. Sans elle, un tireur précis tirait sur le gardien : avec le plongeon du 05l, Finishing 95
 # valait moins que 60 face au but. Grille sur 596 tirs de 20 matchs (distance au poteau 1 ; 1,5 ; 2 ; 2,5 ; 3,66 m x
 # plongeon 3 à 6 m/s) : visée au ras du poteau (1 m), le tireur choisit parfaitement son côté et le gardien n'arrête que
 # 51 % des cadrés dans la surface même à 6 m/s (repère environ 60 %) ; centre seul, la note cesse de compter dans 2 à 3
@@ -653,12 +653,31 @@ def aim_angles(shooter: PlayerState, goal: Vec2) -> tuple[float, float]:
     return tuple(_relative(shooter.position, axis, Vec2(goal.x, goal.y + side * inner)) for side in (-1.0, 1.0))
 
 
-def _aimed(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponents: list[PlayerState],
-           mates: list[PlayerState] = ()) -> tuple[float, tuple[float, float, float], tuple[float, float]]:
-    """Visée (ticket v2-realisme/05l) : un côté du but tiré à pile ou face au départ du tir (`draw_shot_error`), le
-    tireur ne lit pas le gardien (la lecture du tireur par le gardien vient au 03l). Rend l'espérance sur les deux côtés,
-    dévissés compris, avec les lois de la résolution : (1, parts de `_flight_shares` pondérées par la part non dévissée,
-    les deux visées). Même loi à l'évaluation (décision, xG) et au départ du tir."""
+def aim_note(shooter: PlayerState) -> float:
+    """Note qui règle l'erreur du tireur sur le côté à viser (ticket v2-realisme/L100c, DEC-310) : au pied dans la surface,
+    contexte « choix du côté du tir » (Decisions 0,7, Finishing 0,3) ; de loin et de la tête, Decisions seule."""
+    if in_penalty_area(shooter.team, shooter.position) and not shooter.with_head:
+        return contextual_rating(shooter, CHOIX_DU_COTE)
+    return effective_rating(shooter, "Decisions")
+
+
+def aim_shares(shooter: PlayerState, chances: tuple[float, float]) -> tuple[float, float]:
+    """Chance de viser chacun des deux côtés du but (`aim_angles`), selon la chance de but `chances` qu'il y a
+    (ticket v2-realisme/L100c) : il juge chaque côté avec l'erreur de toutes ses décisions
+    (`decision.error_at`, à la note `aim_note` ; sans gêne : la pression pèse déjà sur la précision du tir) et vise celui
+    qu'il croit le meilleur. Deux erreurs indépendantes d'écart-type σ : Φ(écart / (√2 σ)). Côtés égaux : une chance sur
+    deux. Seule loi du côté visé, pour la décision, l'xG et le départ du tir."""
+    from v2engine.decision import error_at  # import local : decision dépend de shooting
+
+    sigma = error_at(aim_note(shooter)) * max(*chances, 1e-3)  # plancher : celui de `decision.choose_action`
+    first = _STANDARD_NORMAL.cdf((chances[0] - chances[1]) / (math.sqrt(2.0) * sigma))
+    return first, 1.0 - first
+
+
+def _aim_sides(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponents: list[PlayerState],
+               mates: list[PlayerState] = ()) -> list[tuple[float, float, float]]:
+    """Pour chacune des deux visées (`aim_angles`), parts de `_flight_shares` pondérées par la part non dévissée, départ
+    anticipé du gardien compris (ticket 03l), avec les lois de la résolution."""
     aims = aim_angles(shooter, goal)
     per_aim = _flight_shares(shooter, goal, keeper, opponents, aims, mates)
     # départ anticipé du gardien (ticket 03l) : sans départ, bon côté, contre-pied, pondérés par leurs chances
@@ -671,12 +690,18 @@ def _aimed(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponen
                  _flight_shares(shooter, goal, keeper, opponents, aims, mates, -1))
         per_aim = [tuple(sum(w * case[i][k] for w, case in zip(weights, cases)) for k in range(3))
                    for i in range(len(aims))]
-    mean = [0.0, 0.0, 0.0]
-    for aim, shares in zip(aims, per_aim):
-        kept = 1.0 - _shank_share(shooter, goal, opponents, aim)
-        for i in range(3):
-            mean[i] += 0.5 * kept * shares[i]
-    return 1.0, (mean[0], mean[1], mean[2]), aims
+    kept = [1.0 - _shank_share(shooter, goal, opponents, aim) for aim in aims]
+    return [(k * shares[0], k * shares[1], k * shares[2]) for k, shares in zip(kept, per_aim)]
+
+
+def _aimed(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponents: list[PlayerState],
+           mates: list[PlayerState] = ()) -> tuple[float, float, float]:
+    """Visée (tickets v2-realisme/05l et L100c) : espérance sur les deux côtés, chacun à sa chance d'être visé
+    (`aim_shares`), dévissés compris : (chance de but sans les contres, chance d'être contré, chance de but et de ne pas
+    être contré). Même loi à l'évaluation (décision, xG) et au départ du tir (`draw_shot_error`)."""
+    sides = _aim_sides(shooter, goal, keeper, opponents, mates)
+    first, second = aim_shares(shooter, (sides[0][2], sides[1][2]))
+    return tuple(first * a + second * b for a, b in zip(*sides))
 
 
 def _height_at_s(error: float, sigma: float, to_line: float, elapsed: float) -> float:
@@ -880,15 +905,15 @@ def physical_shot_chance(shooter: PlayerState, goal: Vec2, keeper: PlayerState |
     Quelques `erf`, aucune constante nouvelle.
     Approximation : largeur et hauteur supposées indépendantes, comme au 35b. Toute modification de la résolution
     (gardien, cadrage, contre, vitesse du tir) se reporte ici ; contrôle : `scripts/shot_calibration.py`."""
-    kept, (goal_share, _, _), _ = _aimed(shooter, goal, keeper, opponents, mates)
-    return kept * goal_share
+    return _aimed(shooter, goal, keeper, opponents, mates)[0]
 
 
-def physical_block_probability(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]) -> float:
-    """Chance que le tir soit contré, avec les lois du contre physique (ticket v2-realisme/05e, `_flight_shares`). Le
+def physical_block_probability(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState],
+                               keeper: PlayerState | None = None) -> float:
+    """Chance que le tir soit contré, avec les lois du contre physique (ticket v2-realisme/05e, `_flight_shares`) ;
+    `keeper` : le côté visé dépend de sa place (ticket v2-realisme/L100c). Le
     cône `block_probability` (tir visant un point du but au hasard) reste la règle du gardien (`gardien.py`)."""
-    kept, (_, blocked, _), _ = _aimed(shooter, goal, None, opponents)
-    return kept * blocked
+    return _aimed(shooter, goal, keeper, opponents)[1]
 
 
 # xG (ticket v2-realisme/06a, proposé le 09/11/2026, validé par délégation du propriétaire ; décision D-V12). xG neutre :
@@ -936,15 +961,18 @@ def post_shot_xg(gap_m: float, elapsed_s: float, toward_mps: float = 0.0) -> flo
 
 
 def draw_shot_error(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState],
-                    keeper: PlayerState | None = None) -> tuple[float, float] | None:
+                    keeper: PlayerState | None = None, mates: list[PlayerState] = ()) -> tuple[float, float] | None:
     """Tir en vol (ticket v2-realisme/05a) : écarts d'angle tirés au départ, en largeur (rad, autour de l'axe vers le centre
     du but) et en hauteur (rad, autour de la visée à `SHOT_AIM_HEIGHT_M`) ; `None` pour un tir dévissé. Mêmes lois que
     `classify_unscored` (35b), sans tirage du but : l'issue se lit sur la ligne. Dévissé : `SHANK_SHARE` x (écart
     relatif)² des tirs hors du cadre, soit la même part des tirs ratés qu'au 35b. Depuis le ticket v2-realisme/05l,
-    l'écart en largeur se tire autour d'un côté du but tiré au sort (`aim_angles`), plus autour du centre du but ;
-    `keeper` est gardé pour la signature (le tireur ne lit pas le gardien)."""
+    l'écart en largeur se tire autour d'un côté du but (`aim_angles`), plus autour du centre du but ; depuis le ticket
+    v2-realisme/L100c, ce côté se choisit d'après la place du gardien `keeper`, des adversaires et des coéquipiers
+    `mates` (`aim_shares`), avec les mêmes tirages."""
     sigma = shot_error_sigma(shooter, goal, opponents)
-    aim = aim_angles(shooter, goal)[0 if TIR.random() < 0.5 else 1]  # côté tiré au sort (ticket v2-realisme/05l)
+    sides = _aim_sides(shooter, goal, keeper, opponents, mates)
+    first, _ = aim_shares(shooter, (sides[0][2], sides[1][2]))
+    aim = aim_angles(shooter, goal)[0 if TIR.random() < first else 1]
     if TIR.random() < _shank_share(shooter, goal, opponents, aim):
         return None
     return aim + TIR.gauss(0.0, sigma), TIR.gauss(0.0, sigma)

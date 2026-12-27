@@ -1259,10 +1259,9 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         opponent_team = "away" if holder.team == "home" else "home"
         goal = _OPPONENT_GOAL[holder.team]
         keeper = _goalkeeper(opponent_team, players)
-        # ticket L35c : il décide en lisant le gardien à sa place, sans son erreur de placement ; la frappe se joue sur la vraie
-        read_keeper = gardien.as_read_by_shooter(keeper, ball.keeper_misplaced)
-        # ticket L37b : il voit le gardien encore au sol après un plongeon (même loi qu'à la frappe)
-        read_keeper = gardien.on_the_ground(read_keeper, ball.down_until_s, now_s)
+        # il lit le gardien où il est vraiment (ticket L100c), et encore au sol après un plongeon (ticket L37b) : même
+        # loi qu'à la frappe
+        read_keeper = gardien.on_the_ground(keeper, ball.down_until_s, now_s)
         rivals = [p for p in players if p.team != holder.team]
         pending, ball.pending = ball.pending, None
         if pending is not None and pending[0] == holder.name and now_s <= pending[2] + DECISION_INTERVAL_S:
@@ -1484,16 +1483,17 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         opponents = [p for p in players if p.team != holder.team]
         mates = [p for p in players if p.team == holder.team and p.name != holder.name]  # écrans possibles (05k)
         shot_at = holder.position
+        grounded = gardien.on_the_ground(keeper, ball.down_until_s, now_s)  # encore au sol (ticket L37b)
 
         def record(outcome: str) -> None:  # tir tracé avec son issue (ticket v2-collectif/28b)
             if shots is not None:
                 shots.append(ShotEvent(now_s / 60.0, holder.team, holder.name, shot_at.x, shot_at.y,
-                                       occasion_quality(holder, goal, keeper, opponents, mates), outcome,
+                                       occasion_quality(holder, goal, grounded, opponents, mates), outcome,
                                        _shot_origin(ball, holder, set_piece),
-                                       xg=neutral_xg(holder, goal, keeper, opponents, mates),
+                                       xg=neutral_xg(holder, goal, grounded, opponents, mates),
                                        post_shot_xg=0.0 if outcome == SHANKED else None))
             _log(ball, now_s, TIR_EVENT, holder.team, holder.name, outcome)
-        error = draw_shot_error(holder, goal, opponents, keeper)  # côté visé au sort, sans lire le gardien (ticket 05l)
+        error = draw_shot_error(holder, goal, opponents, grounded, mates)  # côté choisi d'après le gardien (L100c)
         if error is None:
             record(SHANKED)  # dévissé (ticket v2-collectif/35b)
             _shank(ball, holder, goal, now_s)
@@ -1507,7 +1507,6 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         heading = Vec2(axis.x * c - axis.y * s, axis.x * s + axis.y * c)
         ball.holder = None
         ball.velocity = heading * SHOT_SPEED_MPS
-        grounded = gardien.on_the_ground(keeper, ball.down_until_s, now_s)  # encore au sol (ticket L37b)
         flight = ShotFlight(holder.team, shot_at, math.tan(error[1]), len(shots) - 1 if shots is not None else -1,
                             shot_probability(holder, goal, grounded, opponents))
         # Point d'arrivée sur la ligne et passage au plus près du gardien (ticket v2-realisme/05b) : il ne va que sur
@@ -1806,7 +1805,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         chest_s = _chest_instant(player, ball, start, ball.position, dt, z0, vz0, contact_s) \
             if headed and not challenged else None
         gesture = _header_choice(player, players, now_s, modes, memory, ball.velocity, cushion=chest_s is not None,
-                                 misplaced=ball.keeper_misplaced, neck=neck, z_contact=z_contact) \
+                                 down_until_s=ball.down_until_s, neck=neck, z_contact=z_contact) \
             if headed else None
         if headed and gesture is None:
             ball.let_drop.add(player.name)
@@ -1901,7 +1900,7 @@ _HEADER_GESTURE = {"pass": TETE_REMISE, "shot": TETE_TIR, "clearance": TETE_DEGA
 
 def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float, modes: dict[str, str] | None,
                    memory: PerceptionMemory | None, ball_velocity: Vec2, cushion: bool = True,
-                   misplaced: dict[str, Vec2] | None = None, neck: float = 1.0, z_contact: float = 0.0):
+                   down_until_s: dict[str, float] | None = None, neck: float = 1.0, z_contact: float = 0.0):
     """Geste choisi au contact de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c) : options jugées en une
     touche par son double aux notes du geste neutres (`decision.header_twin`, provisoire), sur les adversaires qu'il
     perçoit (08d) ; rend l'action si elle se joue de la tête (tir, passe de première, dégagement), `None` pour
@@ -1914,7 +1913,7 @@ def _header_choice(player: PlayerState, players: list[PlayerState], now_s: float
     rivals = [p for p in players if p.team != player.team]
     seen = memory.perceived_opponents(player, rivals, now_s, keeper.name if keeper else None) \
         if memory is not None else None
-    read_keeper = gardien.as_read_by_shooter(keeper, misplaced or {})  # ticket L35c, comme le porteur
+    read_keeper = gardien.on_the_ground(keeper, down_until_s or {}, now_s)  # comme le porteur (tickets L37b, L100c)
     action = choose_action(twin, players, _OPPONENT_GOAL[player.team], read_keeper, (modes or {}).get(player.team), None,
                            {}, False, seen, one_touch=True, header=True, ball_velocity=ball_velocity, header_z_m=z_contact,
                            **({} if cushion else {"cushion": False}))  # sans amorti : seulement si disputé (43i)

@@ -1,0 +1,21 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "L100c-rejeu-avant",
+   "ref": "b2f5be7fccd491631372adfcbacb16350faaeb52",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/L100c-rejeu-avant"
+  },
+  {
+   "nom": "L100c-rejeu-apres",
+   "ref": "",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/L100c-rejeu-apres"
+  }
+ ]
+}
