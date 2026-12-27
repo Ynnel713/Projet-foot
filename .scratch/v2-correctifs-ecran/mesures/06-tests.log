@@ -1,0 +1,11 @@
+# Nouveau test sur le trace.js d'avant (73e0f906), puis sur celui du ticket (cloud, 27/12/2026)
+## avant
+not ok 1 - avec la piste, le ballon garde sa ligne de tir et passe par les points du moteur
+  error: '0.52 s : 0.14 m hors de la ligne'
+not ok 2 - avec la piste, ni saut ni retour en arrière jusqu'au fond du but
+  error: '0.80 s : 2.32 m'
+ok 3 - sans piste, ou avant qu'elle arrive en direct, le repli mène le ballon au centre du but
+## après
+ok 1 - avec la piste, le ballon garde sa ligne de tir et passe par les points du moteur
+ok 2 - avec la piste, ni saut ni retour en arrière jusqu'au fond du but
+ok 3 - sans piste, ou avant qu'elle arrive en direct, le repli mène le ballon au centre du but

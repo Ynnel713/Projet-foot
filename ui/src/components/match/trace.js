@@ -53,19 +53,17 @@ export function interpolatedTick(trace, seconds) {
   if (own) {
     return { minute, players, ball: { x: own.x, y: own.y, z: own.z, holder: null, mode: a.ball.mode, dead: !own.moving } };
   }
-  // but entre les deux images, trace sans piste du ballon : le ballon entre dans le but au lieu de glisser vers le
-  // rond central
-  const scored = goalBall(a, b, minute, trace.goals, dims.pitch_length_m, dims.pitch_width_m);
   // mode (« sol » / « aérien ») et ballon mort : ceux de l'image de départ (ticket v2-hauteur-ballon/01)
   const state = { mode: a.ball.mode, dead: a.ball.dead };
   // hauteur entre deux images (ticket v2-hauteur-ballon/02b1) : linéaire, 0 pour une trace qui n'en porte pas
   const z = Math.max(0, mix(a.ball.z ?? 0, b.ball.z ?? 0));
-  if (scored) {
-    // ballon qui entre dans le but : hauteur lue dans la piste (0,1 s) plutôt qu'entre les images (0,5 s), pour qu'il
-    // passe sous la barre à sa vraie hauteur (ticket v2-hauteur-ballon/02b2, remarque A1 de l'expert au 02b1)
-    const fine = ballFromTrack(trace.ball_track, minute, half);
-    return { minute, players, ball: { ...scored, z: fine ? fine.z : z, holder: null, ...state } };
-  }
+  // but entre les deux images, sans piste du ballon à cet instant : le ballon entre dans le but au lieu de glisser vers
+  // le rond central. Avec la piste, il la suit jusqu'au relais de `deadBallAt` (ticket v2-correctifs-ecran/06) : la
+  // ligne droite vers le centre du but l'écartait de son vrai trajet avant plus d'un but sur deux
+  const scored = ballFromTrack(trace.ball_track, minute, half)
+    ? null
+    : goalBall(a, b, minute, trace.goals, dims.pitch_length_m, dims.pitch_width_m);
+  if (scored) return { minute, players, ball: { ...scored, z, holder: null, ...state } };
   const linear = { x: mix(a.ball.x, b.ball.x), y: mix(a.ball.y, b.ball.y), z };
   const ball = displayBall(trace.ball_track, minute, half, players, linear, a.ball.holder);
   return { minute, players, ball: { ...ball, ...state } };

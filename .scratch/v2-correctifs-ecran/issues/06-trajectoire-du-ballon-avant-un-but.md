@@ -4,7 +4,7 @@
 
 **Demande du propriétaire (27/12/2026) :** « j'ai vu quelques petites incohérences dans certaines frappes, celles ci sont parfois déviées sans contact avec des joueurs, leur trajectoire est bizarre . Est ce normal ? » ; accord du même jour : « Oui, crée le ticket et corrige après le L100c ».
 
-**Status:** à faire
+**Status:** livré (27/12/2026), validé expert + QC
 
 **Blocked by:** `v2-realisme/L100c` (ordre demandé par le propriétaire).
 
@@ -45,3 +45,24 @@ Quand la piste couvre l'instant, le ballon la suit jusqu'au relais du ticket 05,
 Confiance : élevée. Temps machine à part : 4 matchs, environ 6 min ; suite complète, environ 24 à 30 min.
 
 **Mesure :** `06_trace.py GRAINE DOSSIER` (un match, `PYTHONHASHSEED=0`), puis `node --import ./.scratch/v2-correctifs-ecran/mesures/06_chargeur.mjs .scratch/v2-correctifs-ecran/mesures/06_buts.mjs DOSSIER`.
+
+## Comments
+
+- **27/12/2026, implémentation.** `interpolatedTick` n'appelle plus `goalBall` que si la piste ne couvre pas l'instant (trace sans piste, ou direct en avance sur elle). Moteur, trace et API inchangés.
+- **Mesure, mêmes 4 matchs, 26 buts** (`mesures/06-avant.log`, `mesures/06-apres.log`) :
+
+| Critère | Avant | Après | Lecture |
+|---|---|---|---|
+| 1. Écart à la piste avant le relais | plus de 0,5 m sur 14 buts, 2,60 m au plus | 0,01 m au plus | tenu |
+| 2. Pas affiché sur 0,02 s, du relais à la suite (dernière colonne du relevé) | non relevé à part (2,82 m au plus toutes phases) | 0,74 m au plus, soit la vitesse d'un tir à 30 m/s (0,60 m) plus l'irrégularité de la courbe ci-dessous | tenu |
+| 3. Trace sans piste | centre du but | identique | tenu (test) |
+| 4. Hauteur, passage sous la barre | piste | piste | tenu (tests existants et nouveau) |
+| 5. Tests, build, lint | 145 tests | 148 tests passés, build passé, lint 0 erreur (5 avertissements connus) | tenu |
+
+- Après correction, le plus grand pas de tout le relevé (1,40 m et 1,38 m, deux buts) n'est plus au but mais au départ du ballon : voir la dette D-117.
+- **Trois tests** (`ui/src/components/match/trace.test.js`, ajouté à `npm test`) sur la vraie fonction d'affichage : ligne de tir et points du moteur respectés, ni saut ni retour en arrière, repli inchangé. Les deux premiers échouent sur le code d'avant (`mesures/06-tests.log` ; 0,14 m hors de la ligne dès le début du tir ; saut de 2,32 m), le troisième passe sur les deux.
+- **Vu en chemin, non traité** : (a) quand le ballon quitte le pied, il saute de 0,38 m en médiane, plus de 0,5 m dans 12 % des 5 554 départs (`mesures/06-depart.log`) : dette **D-117** ; (b) entre deux points du moteur, la courbe du ticket 04b peut avancer ou retarder le ballon le long de sa ligne (0,42 m au plus dans la scène de test), sans l'en écarter : même dette.
+- **À vérifier à l'écran** : les frappes qui finissent au fond doivent aller tout droit (ou suivre leur courbe) jusqu'au filet, sans virage dans les derniers mètres.
+- **Durée** : estimée 1 h, réelle environ 40 min (− 33 %) : cause déjà trouvée au diagnostic. Machine : suite complète.
+- **27/12/2026, revue, passage 1** : contrôle qualité `VALIDÉ` (non bloquant : but de l'équipe à l'extérieur et ballon porté dans le but sans test propre ; retour en arrière vérifié sur la scène de test et par le calcul, pas relevé sur les 26 buts). Expert `APPROVED_WITH_RESERVATIONS`, aucune réserve de fond, deux de rédaction, corrigées : A1, les plus grands sauts au départ du ballon sont maintenant dans `mesures/06-depart.log` avec leur minute (23,76 et 15,78 m à 50,000, début de la 2e période) ; A2, commentaire de `ui/src/utils/v2Spline.js` mis à jour. A3 et A4 (facultatives) faites : D-117 complétée, citée dans `v2-modele-de-frappe/01`.
+- **27/12/2026, expert, passage 2 : `APPROVED`**, réserves levées. Clôture `VALIDÉ`.

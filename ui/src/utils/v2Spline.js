@@ -97,7 +97,7 @@ export function ballFromTrack(track, minute, half) {
 // Écart du ballon tenu à son porteur (lot v2-realisme/L17) : nul pour une trace qui n'en porte pas.
 const leadOf = (p) => ({ x: p?.lx ?? 0, y: p?.ly ?? 0 });
 
-// Ballon affiché à `minute` (hors but entre deux images, réglé par `v2GoalBall.js`) : tenu, il suit la position
+// Ballon affiché à `minute` (hors but sans piste à cet instant, réglé par `v2GoalBall.js`) : tenu, il suit la position
 // affichée de son porteur, décalé de son écart au porteur dans la piste (devant lui en conduite, lot v2-realisme/L17 ;
 // jamais de décalage dû au lissage entre le joueur et son ballon) ; libre, la piste fine ; sans piste qui couvre
 // l'instant, `fallback` (interpolation des images, comme avant le 04b) et le porteur `fallbackHolder`. Hauteur `z` :

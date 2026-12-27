@@ -792,3 +792,4 @@ Résultat identique au bit près (empreintes de 4 matchs, `measure_v2` avec et s
 - **5. Pièges** : aimants (perte sans duel ni contact tracé : le tirage de dépossession du `04a` est mesuré au `42`), retournement systématique (`04s`, mesuré au `42`), invincibilité physique (`04t`, mesuré au `42`).
 - **Ordre proposé** : `11w` → `11v` ; `04i` → `04t` ; `04i`, `10p`, `04r` → `04s` → `04n` ; validation `42`. Les tickets qui changent le jeu (`04s`, `04t`, `11v`, `11w`) sont ajoutés aux « Blocked by » du `v2-collectif/22a`.
 
+**`v2-correctifs-ecran/06` (27/12/2026, demande du propriétaire)** : à l'écran seulement, le ballon suit sa vraie trajectoire jusqu'à la ligne avant un but (avant : ramené vers le centre du but dans la dernière demi-seconde, plus de 0,5 m d'écart sur 14 buts sur 26 ; après : 0,01 m au plus). Moteur et trace inchangés. Dette D-117 : petit saut du ballon quand il quitte le pied.

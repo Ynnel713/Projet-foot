@@ -12,6 +12,7 @@
 3. Table situation → pied → geste → résultat, avec l'attribut unique de chaque effet et les cumuls à éviter. Avis de Fred.
 4. Pied fort inconnu (61 % des joueurs) : options et effet de chacune, question au propriétaire.
 5. Ce que `L30`, `L31`, `L32`, `L83` et `L84` doivent lire de cette table ; ordre confirmé ou corrigé.
+6. Dette D-117 (petit saut du ballon à l'écran quand il quitte le pied) : part de chaque cause (place du porteur affichée, écart au pied, départ du ballon dans le moteur), et lot qui la corrige.
 
 **Hypothèse et suites (écrites avant le lancement) :** une part notable des tirs et des passes est jouée dans une position où l'élan, l'angle ou le pied changerait nettement la frappe.
 - **Positif** : contrat du premier lot, sur l'effet le plus fréquent.
