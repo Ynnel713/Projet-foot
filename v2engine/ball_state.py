@@ -121,10 +121,8 @@ class BallState:
     # Passe adverse vue par le gardien (ticket v2-realisme/L101) : gardien -> (passeur, instant où il l'a vue partir) ; il la
     # juge une fois son temps de réaction écoulé (`gardien.has_read_pass`). Retirée quand la passe est finie.
     keeper_reads: dict[str, tuple[str, float]] = field(default_factory=dict)
-    # Justesse du placement (ticket v2-realisme/L35c, Positioning) : gardien -> (erreur, prochain tirage) ; et l'erreur
-    # appliquée à sa place visée (états `placement` et `face-à-face`, L100b) au tick courant, que le porteur ne lit pas (`gardien.as_read_by_shooter`).
+    # Justesse du placement (ticket v2-realisme/L35c, Positioning) : gardien -> (erreur, prochain tirage).
     keeper_errors: dict[str, tuple[Vec2, float]] = field(default_factory=dict)
-    keeper_misplaced: dict[str, Vec2] = field(default_factory=dict)
     # Tir qui finira au fond (tirage déjà fait au départ) : équipe du tireur tant que le ballon est en route vers le but.
     # Le but ne compte qu'à l'arrivée du ballon sur la ligne, jamais au départ du tir.
     shot_for: str | None = None

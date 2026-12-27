@@ -144,12 +144,18 @@ LIRE_L_INTENTION = Contexte("lire l'intention du passeur", PERCEPTION,
 REMISE_DE_LA_TETE = Contexte("remise de la tête", EXECUTION, (("Heading", 0.7), ("Passing", 0.3)), "v2-realisme/L55a",
                              "possession.header_pass_note")
 
+# Choix du côté visé au tir (ticket v2-realisme/L100c, DEC-310) : au pied dans la surface, le tireur se trompe d'autant
+# moins de côté qu'il décide bien (Decisions) et qu'il est bon finisseur (Finishing) (`shooting.aim_note`). Poids proposés
+# par Fred, validés par le propriétaire le 27/12/2026 (« Oui, la finition compte pour 30 % ») ; source : non trouvé.
+CHOIX_DU_COTE = Contexte("choix du côté du tir", DECISION, (("Decisions", 0.7), ("Finishing", 0.3)), "v2-realisme/L100c",
+                         "shooting.aim_note")
+
 # Lecture seule : un contexte ne s'ajoute qu'ici, par une déclaration revue (réserve A1 de l'expert, ticket 01).
 CONTEXTES = MappingProxyType({c.nom: c for c in (PORTEUR_TETE_HAUTE, IDEE_DE_PREMIERE, LECTURE_DU_PRESSING,
                                                   CHOIX_DEFENSIF, LIRE_LE_GESTE,
                                                   GOUT_DU_RISQUE, COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE,
                                                   GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, TIMING_DE_LA_PROFONDEUR,
-                                                  LIRE_L_INTENTION, REMISE_DE_LA_TETE)})
+                                                  LIRE_L_INTENTION, REMISE_DE_LA_TETE, CHOIX_DU_COTE)})
 
 
 def contextual_rating(player, contexte: Contexte | str) -> float:

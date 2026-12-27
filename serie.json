@@ -1,0 +1,29 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "L100c-avant",
+   "ref": "b2f5be7fccd491631372adfcbacb16350faaeb52",
+   "debut": 6200,
+   "n": 300,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100c_apres.py jouer {debut} {n} {sortie}",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100c_apres.py reunir {debut} {n} {entree} {sortie}/L100c-avant"
+  },
+  {
+   "nom": "L100c-apres",
+   "ref": "",
+   "debut": 6200,
+   "n": 300,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100c_apres.py jouer {debut} {n} {sortie}",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100c_apres.py reunir {debut} {n} {entree} {sortie}/L100c-apres"
+  },
+  {
+   "nom": "L100c-lot",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/L100c"
+  }
+ ]
+}
