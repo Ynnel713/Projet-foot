@@ -1,0 +1,11 @@
+gardien décalé (m), Decisions : chance côté 0, côté 1, part visée du côté 0
+  +0.0 m, 70 : 0.245, 0.245, 0.500
+  +0.5 m, 70 : 0.296, 0.214, 0.754
+  +1.0 m, 11 : 0.358, 0.213, 0.603
+  +1.0 m, 60 : 0.358, 0.213, 0.804
+  +1.0 m, 70 : 0.358, 0.213, 0.843
+  +1.0 m, 85 : 0.358, 0.213, 0.939
+  +2.0 m, 70 : 0.481, 0.317, 0.801
+  -1.0 m, 70 : 0.213, 0.358, 0.157
+(b) par le vrai choix du moteur : {'geste': 'dribble', 'gain': 0.4451354400207206, 'ombre': [0.640625, 0.65625]}
+lectures POSITIF, NÉGATIF et AMBIGU atteintes ; possessions et enchaînement : bons

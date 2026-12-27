@@ -1,0 +1,14 @@
+9242 tirs au pied, 300 matchs ; plus grand écart avec la part relevée par la sonde : 0.0073
+poids de Finishing | bon côté, tirs à côtés inégaux | buts attendus en plus par match | bon côté, Decisions 60 -> 85 | bon côté, note de tir 60 -> 85
+0.0 | 0.936 | 0.572 | 0.893 -> 0.978 | 0.936 -> 0.936
+0.3 | 0.937 | 0.571 | 0.906 -> 0.966 | 0.922 -> 0.948
+0.5 | 0.937 | 0.571 | 0.914 -> 0.957 | 0.914 -> 0.957
+0.7 | 0.937 | 0.571 | 0.923 -> 0.949 | 0.905 -> 0.966
+par écart entre les deux côtés : tirs par match, part du bon côté (Decisions seule), buts attendus en plus par match
+0.00 à 0.02 | 15.15 | 0.592 | 0.014
+0.02 à 0.05 | 6.79 | 0.729 | 0.052
+0.05 à 0.10 | 4.64 | 0.809 | 0.102
+0.10 à 0.15 | 1.82 | 0.869 | 0.082
+0.15 à 0.30 | 1.62 | 0.920 | 0.142
+0.30 à 1.00 | 0.79 | 0.970 | 0.179
+notes moyennes des tireurs : {'Decisions': 71.3, 'Finishing': 68.4, 'Long Shots': 61.0, 'Composure': 67.5}

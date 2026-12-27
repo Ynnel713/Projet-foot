@@ -4074,3 +4074,37 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Complément du 27/12/2026, avant la série** (Fred, niveau 1, après le contrôle de sonde) : critère 4 réécrit, le correctif ne retire pas 15 % ou plus de l'effet de One on Ones sur la chance de but ; intervalle à cheval : propriétaire. L'ancienne mesure baissait quand le gardien arrêtait mieux.
 - **Résultat** (300 matchs par moteur, cloud) : critères 1 à 5 tenus, tirs et buts dans la bande ; chance de but au tir en face-à-face 0,292 → 0,242 ; correctif gardé.
 - **Statut** : validée par le propriétaire le 27/12/2026 ; complément de niveau 1.
+
+### DEC-309 — Chantier « modèle de frappe », tirs et passes, en phase 4 (propriétaire, 27/12/2026)
+
+- **Décision** : « Oui, crée le chantier modèle de frappe en phase 4 ». Demandes d'origine, même jour : « Concernant les frappes il faut prendre en compte la course d'élan, l'angle etc en prenant en compte le pied fort des joueurs, les mouvements, trajectoires de frappes etc tout ceci doit être coherent » ; « Ça vaut pour les passes aussi ».
+- **Contenu** : `.scratch/v2-modele-de-frappe/spec.md` ; un ticket créé (`01`, cadrage sans code moteur), puis `L30`, `L31`, `L32`, `L83` (partie pied) et `L84`.
+- **Dérogation à l'ordre du `L136`** (règle 3) : `L31`, `L83` (partie pied) et `L84` passent d'après la calibration à la phase 4, avant la porte 4. Les postes naturels (`L83`, `04b`) et le lob (`L100d`) ne bougent pas.
+- **Raison** : calibrer les buts sur un seul type de frappe obligerait à recommencer après.
+- **Risques** : la calibration arrive plus tard ; tous les tirs et toutes les passes changent, donc un lot et une série par effet ; double comptage de Finishing, Long Shots, Passing et Technique, à écarter au `01`.
+- **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-310 — `L100c` : le tireur choisit son côté, avec erreur, pour tous les tirs (propriétaire, 27/12/2026)
+
+- **Date** : 27/12/2026 (question 1 avant le code ; question 2 avant la série)
+- **Ticket** : `v2-realisme/L100c` ; concerne D-114, DEC-308 (point 4), `L106`
+- **Question** : quelle loi pour le côté visé, pour quels tirs, avec quelles notes ?
+- **Décision** : le tireur vise plus souvent le côté où sa chance de but est la meilleure, avec l'erreur de ses autres décisions (Φ(écart / (√2 σ))), pour tous les tirs ; il lit la vraie place du gardien. Au pied dans la surface, l'erreur lit Decisions 0,7 et Finishing 0,3 ; de loin et de la tête, Decisions seule.
+- **Citations du propriétaire** : « Oui, code la règle du côté visé pour tous les tirs. » (hausse annoncée de 0,6 à 0,9 but par match jusqu'à la calibration) ; « Oui, la finition compte pour 30 % ». Demande d'origine : « Une bonne finition devrait améliorer la pertinence du choix final ».
+- **Justification** : 1,45 cas par match [1,30 ; 1,60] (300 matchs, cloud), surtout hors du face-à-face ; sans la règle, la porte 3 jugerait le gardien contre des tireurs qui visent au hasard.
+- **Alternatives rejetées** (Fred, niveau 3) : face-à-face seul (exception par cas, rustine) ; côté sans la décision de tirer (deux lois pour un tir) ; report en phase 4 ; Long Shots hors de la surface.
+- **Revient sur** : le point 4 de la DEC-308 (le porteur ne voyait pas l'erreur de placement).
+- **Risques** : buts en hausse ; D-83 aggravée ; cumul de Finishing (précision, envie de tirer, côté) ; poids sans repère réel.
+- **Critère d'arrêt** : critères 1 à 5 de la fiche ; hausse des buts entièrement au-dessus de + 1,0 : arrêt et diagnostic.
+- **Résultat** : critères 1 à 5 tenus ; alerte sur les tirs (+ 9 %, de loin) acceptée jusqu'à la calibration : « Oui, j'accepte la hausse des tirs, clôture le L100c » (27/12/2026) ; alerte sur les tirs dans les 15 s d'une perte (6,90 → 8,01 par match, 200 matchs) acceptée : « Oui, j'accepte ce tir de plus, relu à la porte 3 » (27/12/2026).
+- **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-311 — Duel de l'attaquant avec le gardien avant la porte 3 (propriétaire, 27/12/2026)
+
+- **Décision** : « Oui, fais le duel avec le gardien avant la porte 3 ». Le lot `v2-realisme/L100e` (dribble ou feinte contre le gardien, plongeon pris en compte dans le choix) entre en phase 3 et bloque le `L106`.
+- **Origine** : réserve A2 de l'expert au `L100c` ; confirme le point B6 de la DEC-303 (« avant la porte 3 »).
+- **Raison** : la porte 3 jugerait sinon le gardien contre un attaquant qui ne le dribble jamais et ignore son plongeon (D-110).
+- **Conséquence** : les anciens critères du `L100c` sur la feinte passent au `L100e`.
+- **Hors de la décision** : loi du duel et constantes, à soumettre avant code ; « fixer le gardien » et « frapper tôt », proposés en phase 4 après diagnostic, à soumettre.
+- **Risque** : porte 3 retardée d'un lot pour des situations peu fréquentes (environ deux tirs en face-à-face par match).
+- **Statut** : validée par le propriétaire le 27/12/2026.

@@ -137,6 +137,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 2 | `L100a1` | face-à-face : engagement du gardien |
 | 3 | `L100b` | face-à-face : fermeture d'angle |
 | 4 | `L100c` | face-à-face : options de l'attaquant (le face-à-face est traité d'un bloc) |
+| 4b | `L100e` (créé le 27/12/2026, DEC-311) | face-à-face : duel de l'attaquant avec le gardien (même motif que la ligne 4 : le face-à-face est traité d'un bloc) |
 | 5 | `L56` | tête au but et tête du gardien |
 | 5a | `L155` (créé le 15/12/2026) | diagnostic : gardien qui hésite au face-à-face et gardien en mouvement au tir (DEC-052, décision du propriétaire) ; règle 2 |
 | 6 | `L106` | **porte 3** : validation des face-à-face |
@@ -164,8 +165,12 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 17 | `L24` | se retourner au contact et jeu dos au but |
 | 18 | `L26` | ballon échappé et validation des duels |
 | 19 | `L25` | feinte et changement de rythme |
+| 19b | `v2-modele-de-frappe/01` (créé le 27/12/2026) | cadrage du modèle de frappe, tirs et passes (DEC-309) |
 | 20 | `L30` | tir de première intention |
+| 20b | `L31` | volée et passe selon l'arrivée du ballon ; avancé le 27/12/2026 (DEC-309, dérogation) |
 | 21 | `L32` | puissance de frappe et course du tireur |
+| 21b | `L83`, partie pied (`04a`) | pied fort et pied faible ; avancé le 27/12/2026 (DEC-309, dérogation) ; les postes naturels (`04b`) restent après la calibration |
+| 21c | `L84` | frappe placée, forte, enroulée, piqué ; avancé le 27/12/2026 (DEC-309, dérogation) |
 | 22 | `L77` | passe en course et validation de la technique |
 | 23 | `L39` | centres : erreur continue et variété |
 | 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) ; reporté le 17/12/2026 (DEC-082), remis à cette place et complété le 27/12/2026 (DEC-307) |
@@ -193,7 +198,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 
 ### Après la calibration (hors des six phases, décision du propriétaire du 09/12/2026)
 
-Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Synthèse ») : « les lots du moteur d'importance 3 (L06, L100a2, L102, L31, L34, L62, L63, L64, L67, L68, L69, L71, L74, L76, L79) passent après la calibration ; les lots du moteur qui les attendaient ne les attendent plus (L106 mesure les face-à-face sans faute du gardien jusqu'au L100a2, comme sans lob jusqu'au L100d ; L49, L75 et L77 sans volée, coup franc centré ni gestes techniques) ». `L100d` (lob du gardien) est rangé avec eux dans le tableau, comme la citation l'indique. Ces 16 lots, et les lots d'après la calibration existants (`L83` à `L92`), suivent `L82` ; ils ne sont dans aucune phase et ne démarrent pas avant (règle 1).
+Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Synthèse ») : « les lots du moteur d'importance 3 (L06, L100a2, L102, L31, L34, L62, L63, L64, L67, L68, L69, L71, L74, L76, L79) passent après la calibration ; les lots du moteur qui les attendaient ne les attendent plus (L106 mesure les face-à-face sans faute du gardien jusqu'au L100a2, comme sans lob jusqu'au L100d ; L49, L75 et L77 sans volée, coup franc centré ni gestes techniques) ». `L100d` (lob du gardien) est rangé avec eux dans le tableau, comme la citation l'indique. Ces 16 lots, et les lots d'après la calibration existants (`L83` à `L92`), suivent `L82` ; ils ne sont dans aucune phase et ne démarrent pas avant (règle 1). Exceptions du 27/12/2026 (DEC-309) : `L31`, `L83` (partie pied) et `L84` passent en phase 4.
 
 **Dépendances levées par cette décision**, que les fiches citent encore : `L106` → `L100a2`, `L100d`, `L68` ; `L49` → `L31` ; `L77` → `L31`, `L76` ; `L75` → `L64` ; `L80` → `L79`. La porte 3 (`L106`) mesure les face-à-face sans faute du gardien ni lob ; la porte 4 (`L144`) mesure la technique sans volée ni gestes techniques.
 
@@ -243,3 +248,4 @@ Lots du moteur d'importance 3, repoussés après la calibration (tableau, « Syn
 - 17/12/2026 (session du `L08c`) : `L163` créé et rangé devant le lot `L08b-d` (règle 2 : il bloque le `L08c`, suspendu), décision du propriétaire « GO, pause du L08c et correction du temps d'arrivée d'abord » (DEC-075).
 - 17/12/2026 (session du `L163`) : `L164` ajouté en fin de phase 2, avant `L54`, et `L165` en fin de phase 4, avant `L144` (règle 2), décision du propriétaire « GO, calcul unique pour la défense et le gardien d'abord » (DEC-076).
 - 17/12/2026 (clôture du `L163`) : `L166` ajouté en fin de phase 1, avant `L142` (règle 2, réserve A1 acceptée : « GO, j'accepte la réserve A1, clôture le L163 ») ; `L167` ajouté en fin de phase 4, avant `L144` (règle 2, A4 de l'expert).
+- 27/12/2026 (session du `L100c`) : chantier `v2-modele-de-frappe` créé, `01` rangé en phase 4 après `L25` ; `L31`, `L83` (partie pied) et `L84` avancés d'après la calibration à la phase 4, dérogation du propriétaire : « Oui, crée le chantier modèle de frappe en phase 4 » (DEC-309).

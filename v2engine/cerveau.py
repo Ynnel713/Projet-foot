@@ -639,13 +639,10 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
 def _keeper_course(player: PlayerState, ball: BallState, holder: PlayerState | None, now_s: float,
                    place: Vec2) -> tuple[Vec2, float]:
     """Cible et allure du gardien vers sa place `place`, en placement comme en face-à-face (tickets L35c, 03n, L100b) :
-    justesse selon Positioning, erreur gardée tant que le porteur arme, dans sa surface, que le porteur ne lit pas
-    (`BallState.keeper_misplaced`) ; pleine allure, puis petits pas près de sa place quand le porteur arme."""
+    justesse selon Positioning, erreur gardée tant que le porteur arme, dans sa surface ; pleine allure, puis petits pas près de sa place quand le porteur arme."""
     error = gardien.placement_error(player, holder, now_s, ball.keeper_errors)
     if error.length() > 0.0:
-        misplaced = gardien.in_area(player.team, place + error)
-        ball.keeper_misplaced[player.name] = misplaced - place
-        place = misplaced
+        place = gardien.in_area(player.team, place + error)
     return place, gardien.SET_INTENSITY if gardien.sets_for_the_shot(player, holder, place) else 1.0
 
 
@@ -656,7 +653,6 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
     générale correspondante (porteur, receveur visé, passe lue) ; sur un ballon libre, sa propre course (`gardien.race`). Il ne presse plus et ne vient plus en soutien."""
     # ticket 03d : la passe de son équipe en vol n'est pas un ballon libre pour lui (son receveur va la prendre)
     own_pass = ball.receiver is not None and ball.last_pass_team == player.team
-    ball.keeper_misplaced.pop(player.name, None)  # ticket L35c : erreur lue en états `placement` et `face-à-face` (L100b)
     # ticket 03k : un tir en vol (qui entre ou à côté) ne peut pas être pris, le gardien garde sa place pour l'arrêt.
     # Ticket L101 : il se pose la question sur tout ballon libre, où qu'il soit, une fois la passe adverse lue (Anticipation)
     seen_pass = gardien.has_read_pass(player, ball, minute * 60.0)

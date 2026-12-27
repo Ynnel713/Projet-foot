@@ -1,0 +1,5 @@
+ancien moteur, 4 matchs : 110 tirs et 1 tirs ignorés seul face au gardien, identiques dans les deux sondes
+avant fe2e6d66f1d7dc84, après e4d0bf4948f0d48e ; témoins sans sonde égaux : 4 et 4
+4 matchs par moteur ; tirs 110 -> 142 ; à côtés inégaux 6 -> 12
+CRITÈRES D'ARRÊT
+  3. chance selon la part prévue contre qualité inscrite par le moteur, plus grand écart : 0.0e+00 et 0.0e+00  => TENU

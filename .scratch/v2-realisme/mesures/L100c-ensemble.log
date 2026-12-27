@@ -1,0 +1,8 @@
+buts par match   300 matchs       n=300   6.05 ->   5.98 ; écart -0.07 [-0.45 ; +0.32]
+buts par match   graines 0-99     n=100   5.60 ->   5.91 ; écart +0.31 [-0.32 ; +0.94]
+buts par match   graines 100-199  n=100   5.53 ->   6.54 ; écart +1.01 [+0.26 ; +1.76]
+buts par match   ensemble         n=500   5.85 ->   6.08 ; écart +0.22 [-0.08 ; +0.53]
+tirs par équipe  300 matchs       n=300  16.18 ->  17.64 ; écart +1.46 [+1.01 ; +1.91]
+tirs par équipe  graines 0-99     n=100  15.96 ->  17.43 ; écart +1.47 [+0.80 ; +2.14]
+tirs par équipe  graines 100-199  n=100  16.27 ->  18.03 ; écart +1.76 [+1.11 ; +2.41]
+tirs par équipe  ensemble         n=500  16.15 ->  17.67 ; écart +1.52 [+1.20 ; +1.85]

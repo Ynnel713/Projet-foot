@@ -1,0 +1,35 @@
+avant fe2e6d66f1d7dc84, après e4d0bf4948f0d48e ; témoins sans sonde égaux : 8 et 8
+300 matchs par moteur ; tirs 9705 -> 10581 ; à côtés inégaux 800 -> 842
+CRITÈRES D'ARRÊT
+  3. chance selon la part prévue contre qualité inscrite par le moteur, plus grand écart : 0.0e+00 et 0.0e+00  => TENU
+  1. côtés inégaux : part visée du bon côté                                   0.489 [0.452 ; 0.524] ->   0.954 [0.938 ; 0.968] ; écart +0.465 [+0.427 ; +0.503]  => TENU
+  1. part visée moins part prévue par la loi, mêmes tirs                    +0.0126 [-0.0022 ; +0.0269]  => TENU
+  1. mêmes tirs, bon côté : Decisions 85 moins 60                           +0.0564 [+0.0543 ; +0.0584]  => TENU
+  2. ballons partis du côté nettement moins bon, par match                    1.347 [1.213 ; 1.483] ->   0.617 [0.527 ; 0.707] ; écart -0.730 [-0.887 ; -0.583]  => TENU
+  4. Finishing 85 moins 60, chance de but par le côté                       +0.0021 [+0.0020 ; +0.0021]
+  4. Finishing 85 moins 60, chance de but par la précision                  +0.0287 [+0.0281 ; +0.0293]
+  4.   côté moins précision                                                 -0.0266 [-0.0272 ; -0.0261]  => TENU
+  4. One on Ones du gardien 60 moins 85, chance de but (face-à-face)          0.050 [0.046 ; 0.056] ->   0.052 [0.047 ; 0.057] ; écart +0.002 [-0.005 ; +0.009]  => TENU
+  4. Positioning du gardien 60 moins 85, chance de but                        0.002 [0.002 ; 0.003] ->   0.009 [0.009 ; 0.010] ; écart +0.007 [+0.006 ; +0.008]  => TENU
+  5. passages d'un seul pas, par match                                        0.737 [0.640 ; 0.830] ->   0.603 [0.510 ; 0.703] ; écart -0.133 [-0.267 ; +0.007]  => TENU
+GARDE (6) : bande max(5 % ; 1,96 SE appariée), hausse annoncée
+  6. tirs par équipe      16.175 -> 17.635, écart +1.460 [+1.015 ; +1.905], bande 0.809  => ALERTE
+  6. buts par match       6.047 -> 5.980, écart -0.067 [-0.451 ; +0.317], bande 0.384  => dans la bande
+TÉMOINS, sans verdict
+  part des cadrés arrêtés                                                     0.580 [0.564 ; 0.595] ->   0.579 [0.564 ; 0.595] ; écart -0.001 [-0.021 ; +0.020]
+  buts par tir                                                                0.149 [0.142 ; 0.157] ->   0.145 [0.138 ; 0.152] ; écart -0.004 [-0.014 ; +0.005]
+  tirs en face-à-face par match                                               2.117 [1.943 ; 2.290] ->   2.043 [1.873 ; 2.210] ; écart -0.073 [-0.300 ; +0.143]
+  part des décisions en face-à-face qui sont un tir                           0.344 [0.323 ; 0.366] ->   0.383 [0.359 ; 0.407] ; écart +0.039 [+0.009 ; +0.069]
+  décisions seul face au gardien, tir ignoré valant 0,15 de plus, par match   0.330 [0.263 ; 0.400] ->   0.143 [0.103 ; 0.187] ; écart -0.187 [-0.263 ; -0.110]
+  ballons partis du côté nettement moins bon, seul face au gardien            0.173 [0.127 ; 0.220] ->   0.080 [0.050 ; 0.113] ; écart -0.093 [-0.147 ; -0.040]
+  tirs à côtés inégaux par match                                              2.667 [2.453 ; 2.883] ->   2.807 [2.603 ; 3.017] ; écart +0.140 [-0.123 ; +0.403]
+  part de tirs hors de la surface                                             0.316 [0.300 ; 0.332] ->   0.379 [0.364 ; 0.394] ; écart +0.063 [+0.050 ; +0.076]
+  issue « au-dessus », par match                                              4.677 [4.417 ; 4.930] ->   5.303 [5.013 ; 5.590] ; écart +0.627 [+0.297 ; +0.967]
+  issue « but », par match                                                    4.830 [4.560 ; 5.107] ->   5.113 [4.833 ; 5.397] ; écart +0.283 [-0.057 ; +0.620]
+  issue « capté », par match                                                  3.490 [3.297 ; 3.687] ->   3.987 [3.753 ; 4.213] ; écart +0.497 [+0.220 ; +0.773]
+  issue « claqué », par match                                                 0.997 [0.890 ; 1.107] ->   1.010 [0.897 ; 1.127] ; écart +0.013 [-0.133 ; +0.157]
+  issue « contré », par match                                                 7.467 [7.120 ; 7.810] ->   7.287 [6.953 ; 7.640] ; écart -0.180 [-0.613 ; +0.263]
+  issue « dévissé », par match                                                0.830 [0.727 ; 0.943] ->   0.950 [0.840 ; 1.067] ; écart +0.120 [-0.020 ; +0.253]
+  issue « en vol », par match                                                 0.013 [0.003 ; 0.027] ->   0.003 [0.000 ; 0.010] ; écart -0.010 [-0.027 ; +0.003]
+  issue « repoussé », par match                                               2.183 [2.023 ; 2.350] ->   2.047 [1.900 ; 2.207] ; écart -0.137 [-0.343 ; +0.073]
+  issue « à côté », par match                                                 7.863 [7.470 ; 8.273] ->   9.570 [9.153 ; 9.980] ; écart +1.707 [+1.280 ; +2.130]

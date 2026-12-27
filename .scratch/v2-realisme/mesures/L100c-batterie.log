@@ -1,0 +1,28 @@
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.89 ; candidat 11.95 ; écart +0.06046 (+0.5%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.97 ; candidat 13.95 ; écart -0.02016 (-0.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.78 ; candidat 32.58 ; écart -0.1951 (-0.6%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.1582 ; candidat 0.1599 ; écart +0.00171 (+1.1%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+5. Couverture du presseur (part)
+  référence 0.5946 ; candidat 0.5947 ; écart +0.0001475 (+0.0%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8811 ; candidat 0.8869 ; écart +0.005851 (+0.7%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 7.03 ; candidat 8 ; écart +0.97 (+13.8%) ; bande ± 11.4% ; n = 100 ; alerte si hausse ; alerte
+8. Hors-jeu par match
+  référence 4.19 ; candidat 4.28 ; écart +0.09 (+2.1%) ; bande ± 11.6% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.06598 ; candidat 0.06591 ; écart -7.479e-05 (-0.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 5.6 ; candidat 5.91 ; écart +0.31 (+5.5%) ; bande ± 11.2% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 15.96 ; candidat 17.43 ; écart +1.47 (+9.2%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; alerte
+12. Gardien : face-à-face par match (témoin)
+  référence 15.82 ; candidat 14.62 ; écart -1.2 (-7.6%) ; bande ± 6.5% ; n = 100 ; alerte si hausse ; baisse rapportée
+
+Alertes : 2

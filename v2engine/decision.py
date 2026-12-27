@@ -1142,12 +1142,17 @@ def _curve(note: float, shape: tuple[float, float]) -> float:
     return success_probability(note, baseline=baseline, amplitude=amplitude, min_prob=0.0, max_prob=2.0)
 
 
+def error_at(note: float) -> float:
+    """Écart-type de l'erreur de jugement à la note `note`, en part de la meilleure valeur réelle (`_ERROR_POINTS`)."""
+    note = min(max(note, _ERROR_POINTS[0][0]), _ERROR_POINTS[-1][0])
+    (n0, e0), (n1, e1) = next(pair for pair in zip(_ERROR_POINTS, _ERROR_POINTS[1:]) if note <= pair[1][0])
+    return e0 + (note - n0) / (n1 - n0) * (e1 - e0)
+
+
 def perception_error(holder: PlayerState, gene: float) -> float:
     """Écart-type de l'erreur de perception, en part de la meilleure valeur réelle : Decisions, puis Composure sous
     pression seulement (ticket 33)."""
-    note = min(max(effective_rating(holder, "Decisions"), _ERROR_POINTS[0][0]), _ERROR_POINTS[-1][0])
-    (n0, e0), (n1, e1) = next(pair for pair in zip(_ERROR_POINTS, _ERROR_POINTS[1:]) if note <= pair[1][0])
-    error = e0 + (note - n0) / (n1 - n0) * (e1 - e0)
+    error = error_at(effective_rating(holder, "Decisions"))
     return error * (1.0 + gene * _curve(effective_rating(holder, "Composure"), _COMPOSURE_K))
 
 
@@ -1259,7 +1264,7 @@ def header_twin(player: PlayerState, neck_share: float = 1.0) -> PlayerState:
     (`HEADER_NEUTRAL_ATTRIBUTES` à `HEADER_NEUTRAL_NOTE`), le reste identique (joueur sans fiche : notes par défaut) ;
     provisoire, jusqu'aux tickets 15c2-15c4. `neck_share` : part du fouet du cou à cette hauteur de contact
     (`tete.neck_share`, ticket v2-realisme/L55c)."""
-    return replace(player, neck_share=neck_share,
+    return replace(player, neck_share=neck_share, with_head=True,
                    attributes={**(player.attributes or {}),
                                **{a: HEADER_NEUTRAL_NOTE for a in HEADER_NEUTRAL_ATTRIBUTES}})
 

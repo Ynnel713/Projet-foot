@@ -132,8 +132,7 @@ SET_INTENSITY = FACE_CREEP_INTENSITY
 # `KEEPER_ERROR_AT_REFERENCE_M` à la note `KEEPER_ERROR_REFERENCE_NOTE`, − `KEEPER_ERROR_SLOPE_M` par point, bornée
 # (11 / 55 / 99 : 0,95 / 0,55 / 0,15 m) ; distance uniforme de 0 au double, direction au hasard, gardée
 # `KEEPER_ERROR_REDRAW_S` et tant que le porteur adverse arme (`shooter_arms`), place toujours dans la surface. Sans
-# notes : aucune erreur. Le tireur décide sans la voir (`as_read_by_shooter`) : il lit la place du gardien, pas un
-# écart de moins d'un mètre ; la frappe, elle, se joue sur sa vraie place.
+# notes : aucune erreur. Le tireur lit la vraie place du gardien, erreur comprise (ticket v2-realisme/L100c).
 KEEPER_ERROR_REFERENCE_NOTE = 60.0
 KEEPER_ERROR_AT_REFERENCE_M = 0.5
 KEEPER_ERROR_SLOPE_M = 0.01
@@ -474,13 +473,3 @@ def in_area(team: str, point: Vec2) -> Vec2:
     depth = min(max((point.x - goal.x) * inward, 0.0), PENALTY_AREA_DEPTH_M)
     side = min(max(point.y - goal.y, -PENALTY_AREA_WIDTH_M / 2.0), PENALTY_AREA_WIDTH_M / 2.0)
     return Vec2(goal.x + inward * depth, goal.y + side)
-
-
-def as_read_by_shooter(keeper: PlayerState | None, misplaced: dict[str, Vec2]) -> PlayerState | None:
-    """Le gardien tel que le porteur le lit pour décider (ticket L35c) : à sa place sans son erreur de placement
-    (`misplaced`, erreur appliquée au tick en état `placement` ou `face-à-face`, ticket L100b) ; simplification : il ne
-    voit pas l'écart. Hors de ces états, ou sans erreur : le vrai gardien. La résolution de la frappe garde sa vraie place."""
-    if keeper is None or keeper.name not in misplaced:
-        return keeper
-    error = misplaced[keeper.name]
-    return replace(keeper, position=keeper.position - error)

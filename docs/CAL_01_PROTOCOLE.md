@@ -96,7 +96,7 @@ Ajoutée le 17/12/2026 sur décision du propriétaire, vérifiée et complétée
 |---|---|---|---|
 | Tirs par équipe | `L157` | vérifié | tirs en plus de l'option (A) : changements d'avis sans baisse de chance (18,3 %) |
 | | `L148` (clos sans correction le 22/12/2026, dette D-70) | vérifié | moins de décisions risquées du porteur sous pression |
-| | `L100c`, `L25` | vérifié | l'attaquant choisit entre tir, feinte, passe ; feinte de frappe |
+| | `L100c`, `L25` | vérifié | le tireur choisit son côté, avec erreur (`L100c`, tous les tirs : tirs de loin en hausse) ; feinte de frappe |
 | | `L20` | vérifié | cadrage en un contre un : reculer, orienter vers l'extérieur, attendre le soutien |
 | Tirs cadrés | `L32` | vérifié | puissance selon Long Shots ; effets sur la difficulté et la part de tirs non cadrés (35b) |
 | | `L30` | vérifié | difficulté de frappe selon l'arrivée du ballon : risque de tir non cadré accru |

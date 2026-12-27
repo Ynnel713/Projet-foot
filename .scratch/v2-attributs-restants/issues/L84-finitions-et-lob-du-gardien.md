@@ -44,3 +44,7 @@ L'intervention du gardien dans les pieds du porteur et le dribble du gardien (po
 ### Découpage du `L100` (09/12/2026)
 
 Réserve A1 de l'expert à la clôture `projet/decoupage-L100` (lob prévu à la fois ici et au `L100d`), acceptée par le propriétaire : « Oui, et retirer le lob du L84 ». **Le lob par-dessus le gardien quitte ce lot pour le `L100d`** (avec le penchant « Likes To Lob Keeper ») ; le dribble du gardien et l'intervention dans les pieds sont au `L100a1` (avec « Likes To Round Keeper »). **Restent ici : le piqué et les finitions placée, puissante, enroulée.** Le point 10 du `10b` ci-dessus (lob, dribble du gardien) est donc entièrement reporté ailleurs.
+
+### Modèle de frappe (27/12/2026, DEC-309)
+
+Lot rattaché au chantier `v2-modele-de-frappe` (`.scratch/v2-modele-de-frappe/spec.md`), phase 4, après son ticket `01`, décision du propriétaire : « Oui, crée le chantier modèle de frappe en phase 4 ». Lot avancé : sa dépendance au `L82` est levée ; le lob reste au `L100d`.

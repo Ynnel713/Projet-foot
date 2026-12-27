@@ -37,3 +37,6 @@ Confiance : faible. Estimation à reprendre au lancement (analyse, développemen
 
 ## Comments
 
+### Modèle de frappe (27/12/2026, DEC-309)
+
+Lot rattaché au chantier `v2-modele-de-frappe` (`.scratch/v2-modele-de-frappe/spec.md`), phase 4, après son ticket `01`, décision du propriétaire : « Oui, crée le chantier modèle de frappe en phase 4 ». Seule la partie pied (`04a`) est avancée, sa dépendance au `L82` est levée ; les postes naturels (`04b`) restent après la calibration.

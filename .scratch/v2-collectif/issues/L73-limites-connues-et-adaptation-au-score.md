@@ -37,3 +37,10 @@ Confiance : faible. Estimation à reprendre au lancement (analyse, développemen
 
 ## Comments
 
+## Question du propriétaire sur Determination (27/12/2026), à instruire à l'ouverture du lot
+
+« comment comptes tu modéliser l'attribut détermination ? Je constate que les grands attaquants ont de bonnes notes en détermination »
+
+- Relevé de `data/joueurs.xlsx` : Determination moyenne des 896 joueurs de poste BU, 62,3 sous 60 de Finishing, 64,3 de 60 à 69, 67,1 de 70 à 79, 73,5 à 80 et plus ; corrélation 0,22.
+- Règle R3 : l'attribut n'agit que dans sa condition ; pas de bonus direct au tir (il doublerait Finishing).
+- Piste de Claude, non validée : ajouter la condition « après une occasion manquée » pour un attaquant (il continue ses appels et retente), et la course au second ballon.

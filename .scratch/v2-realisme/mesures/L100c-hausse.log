@@ -1,0 +1,9 @@
+tirs hors de la surface, par match                10.220 ->  13.353 ; écart +3.133 [+2.623 ; +3.643]
+tirs dans la surface, par match                   22.130 ->  21.917 ; écart -0.213 [-0.957 ; +0.513]
+buts attendus des tirs, par match                  4.603 ->   5.205 ; écart +0.603 [+0.423 ; +0.785]
+buts sur tir, par match                            4.830 ->   5.113 ; écart +0.283 [-0.067 ; +0.637]
+buts balle au pied, sans tir, par match            1.217 ->   0.867 ; écart -0.350 [-0.510 ; -0.190]
+avant : qualité moyenne d'un tir dans la surface : 0.1808 (6639 tirs)
+avant : qualité moyenne d'un tir hors de la surface : 0.0588 (3066 tirs)
+apres : qualité moyenne d'un tir dans la surface : 0.2024 (6575 tirs)
+apres : qualité moyenne d'un tir hors de la surface : 0.0576 (4006 tirs)
