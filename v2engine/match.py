@@ -18,9 +18,10 @@ from ligue1sim.clubs import Club
 from ligue1sim.lineup import Lineup, pick_best_formation
 from ligue1sim.pitch_geometry import GOAL_HEIGHT_M, GOAL_WIDTH_M
 
+from v2engine.attributes import duel_probability
 from v2engine.condition import effective_rating, intrinsic_rating
 from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTRE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, FAUTE, HORS_JEU, PASSE, PERTE,
-                            REMISE, TACLE_CONTRE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE,
+                            PLONGEON, REMISE, TACLE_CONTRE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE,
                             EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
 from v2engine.anticipation import pass_readers, reaction_delay_s, receiving_point
@@ -80,7 +81,7 @@ from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HEL
                                keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_toward_mps,
                                lean_side_y,
                                line_height_m, neutral_xg, occasion_quality, one_on_one, parry_velocity, post_shot_xg,
-                               save_outcome, screen_delay_s, screens_between, shank_velocity, shot_error_sigma,
+                               save_outcome, save_shares, screen_delay_s, screens_between, shank_velocity, shot_error_sigma,
                                shot_probability)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
@@ -942,14 +943,15 @@ def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> tuple[
 
 
 def _ball_won_at_contact(ball: BallState, winner: PlayerState, holder: PlayerState, players: list[PlayerState],
-                         now_s: float, memory: PerceptionMemory | None, clean: bool, lost_by: str, blocked_by: str,
+                         now_s: float, memory: PerceptionMemory | None, clean: bool, lost_by: str, blocked_by: str | None,
                          sliding: bool = False) -> None:
     """Le défenseur `winner` gagne le ballon au contact du porteur `holder` : tacle gagné (ticket v2-realisme/11u) ou
     contournement et crochet ratés (ticket v2-realisme/L151, DEC-049), seul calcul du ballon pris au contact (DEC-045).
     `clean` : il le maîtrise (perte tracée `lost_by`) ; sinon le ballon est contré sur sa jambe, libre (tracé
-    `blocked_by`, déviation du 11u). `sliding` : tacle glissé, il reste au sol après un ballon contré (04j)."""
+    `blocked_by`, déviation du 11u ; `None` : déjà tracé par l'appelant, plongeon du gardien, L100a1). `sliding` : tacle glissé, il reste au sol après un ballon contré (04j)."""
     if not clean:
-        _log(ball, now_s, TACLE_CONTRE, holder.team, holder.name, blocked_by, winner.name)
+        if blocked_by is not None:
+            _log(ball, now_s, TACLE_CONTRE, holder.team, holder.name, blocked_by, winner.name)
         # ballon en conduite : la vitesse de sa touche en cours, sinon celle du porteur (`ball.velocity` d'un ballon tenu
         # est nulle ; réserve A2 de l'expert du 11u)
         carried = conduite.ball_velocity(ball.touch, now_s) if ball.touch is not None else holder.velocity
@@ -992,6 +994,70 @@ def _touch_intercepted(ball: BallState, holder: PlayerState, players: list[Playe
     if not hits or hits[0][2].name == holder.name:
         return None
     return hits[0][2]
+
+
+# Plongeon du gardien dans les pieds (ticket v2-realisme/L100a1, DEC-303) : aucune constante produit ; portée, chance, prise
+# et temps au sol sont ceux de l'arrêt et du duel. Précision du calcul : contact cherché sur 5 points du pas (0,02 s).
+_DIVE_SAMPLES = 5
+DIVE_MISSED = "raté"
+
+
+def _dive_contact(ball: BallState, holder: PlayerState, keeper: PlayerState, start: Vec2, dt: float,
+                  now_s: float) -> Vec2 | None:
+    """Où le gardien `keeper` atteint le ballon tenu par `holder` pendant le pas (de `start` à sa position) : premier point
+    à sa portée d'arrêt (`shooting.keeper_reach_m`, élan nul), le temps écoulé courant depuis la touche en cours ou depuis
+    qu'il peut rejouer le ballon, le plus tardif ; sans touche (contrôle, rotation) : portée debout. `None` : hors de
+    portée, gardien au sol ou écarté (`portee.can_touch_from_s`), ou porteur qui s'éloigne du but."""
+    able_s = portee.can_touch_from_s(keeper, ball)
+    if able_s > now_s or not gardien.not_leaving_goal(keeper, holder):
+        return None
+    reaction, standing, dive = keeper_profile(keeper, False)
+    touch = ball.touch if ball.touch is not None and ball.touch.carrier == holder.name else None
+    since_s = now_s if touch is None else max(touch.start_s, able_s)
+    for k in range(_DIVE_SAMPLES + 1):
+        share = k / _DIVE_SAMPLES
+        at = start + (ball.position - start) * share
+        elapsed = max(0.0, now_s - dt * (1.0 - share) - since_s)
+        if keeper.position.distance_to(at) <= keeper_reach_m(elapsed, 0.0, reaction, standing, dive):
+            return at
+    return None
+
+
+def _keeper_dive(ball: BallState, holder: PlayerState, players: list[PlayerState], start: Vec2, dt: float, now_s: float,
+                 memory: PerceptionMemory | None) -> str | None:
+    """Plongeon du gardien dans les pieds du porteur (ticket v2-realisme/L100a1, DEC-303), seul geste du gardien sur un
+    ballon tenu : dès que le ballon est à sa portée (`_dive_contact`), One on Ones contre Dribbling
+    (`attributes.duel_probability`). Gagné, mains permises : capté selon Handling (part du tir facile, `save_shares`),
+    parfois relâché (`fumbles`) ; sinon repoussé, comme un ballon contré. Au sol ensuite (`_keeper_down`), sauf capté ;
+    raté, le porteur garde le ballon. Rend l'issue, `None` s'il ne plonge pas."""
+    if holder.poste == "GK" or holder.in_hands or (ball.set_piece is not None and ball.set_piece.taker == holder.name):
+        return None
+    keeper = _goalkeeper("away" if holder.team == "home" else "home", players)
+    at = _dive_contact(ball, holder, keeper, start, dt, now_s) if keeper is not None else None
+    if at is None:
+        return None
+    if DUEL.random() >= duel_probability(effective_rating(keeper, "One on Ones"), effective_rating(holder, "Dribbling")):
+        _log(ball, now_s, PLONGEON, keeper.team, keeper.name, DIVE_MISSED, holder.name)
+        _keeper_down(ball, keeper, now_s)
+        return DIVE_MISSED
+    ball.position = at
+    goal = gardien.own_goal(keeper.team)
+    handling = keeper_handling(keeper)
+    if portee.uses_hands(keeper, at) and TIR.random() < save_shares(0.0, at, goal, handling)[0]:
+        outcome = FUMBLED if fumbles(handling) else HELD
+        _log(ball, now_s, PLONGEON, keeper.team, keeper.name, outcome, holder.name)
+        ball.touch, ball.dribble, ball.pending, ball.receiving = None, None, None, False
+        ball.hesitation.pop(keeper.name, None)
+        _clear_offside(ball)  # joué par le gardien : la passe signalée est terminée
+        # ballon relâché : seul le sens du terrain est lu (`fumble_velocity`), donné par le but adverse
+        _keeper_save(ball, keeper, outcome, _OPPONENT_GOAL[keeper.team], goal, holder.team, players, now_s, at)
+    else:
+        outcome = PARRIED
+        _log(ball, now_s, PLONGEON, keeper.team, keeper.name, outcome, holder.name)
+        _ball_won_at_contact(ball, keeper, holder, players, now_s, memory, False, PLONGEON, None)
+    if outcome != HELD:
+        _keeper_down(ball, keeper, now_s)
+    return outcome
 
 
 def _ground(ball: BallState) -> None:
@@ -1122,6 +1188,9 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         ball.last_toucher = holder.name
         ball.released_by = None  # ballon tenu : plus de passe en cours (sa passe, s'il en fait une, le redéfinit)
         ball.hands_release = None
+        dive = _keeper_dive(ball, holder, players, before, dt, now_s, memory)  # avant la ligne et le tacle (L100a1)
+        if dive is not None and (dive != DIVE_MISSED or out is None):
+            return None
         if out is not None:  # il a emmené le ballon hors du terrain (ticket v2-realisme/L201)
             return _carried_out(ball, holder, *out, players, now_s, fouls)
 
@@ -1132,7 +1201,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         ball.engaged = {n for n in ball.engaged if ball.tackle_ban_until_s.get(n, 0.0) > now_s
                         and any(p.name == n and p.position.distance_to(holder.position) < CONFRONTATION_END_M for p in players)}
         candidates = [p for p in players
-                      if p.name not in ball.engaged and ball.tackle_ban_until_s.get(p.name, 0.0) <= now_s
+                      if p.poste != "GK"  # le gardien plonge, il ne tacle pas (`_keeper_dive`, L100a1)
+                      and p.name not in ball.engaged and ball.tackle_ban_until_s.get(p.name, 0.0) <= now_s
                       and ball.offside_out_until.get(p.name, 0.0) <= now_s
                       and ball.unsettled_until_s.get(p.name, 0.0) <= now_s]  # déséquilibré : pas de tacle (12c)  # le fautif recule, il ne défend pas
         challenger = best_placed_tackler(holder, candidates, TACKLE_RADIUS_M)  # le mieux placé tente (11p)

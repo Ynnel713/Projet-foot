@@ -43,6 +43,20 @@ def test_tackle_pass_goal_is_a_recovery() -> None:
     assert (vc.goal_origin(log.events, goal).family, vc.goal_origin(log.events, goal).detail) == (vc.RECUPERATION, "tacle")
 
 
+def test_a_keeper_dive_gives_the_ball_only_when_it_wins_it() -> None:
+    """Plongeon dans les pieds (ticket v2-realisme/L100a1) : gagné, il donne le ballon à son équipe ; raté, l'attaque
+    du porteur continue."""
+    log = EventLog([])
+    _kickoff(log)
+    log.add(2.0, "plongeon", "home", "G", "capté", "L")
+    log.add(2.2, "passe", "home", "G", other="B")
+    log.add(2.4, "plongeon", "away", "G2", "raté", "B")
+    log.add(2.45, "tir", "home", "B", "but")
+    origin = vc.goal_origin(log.events, _goal(log, 2.46))
+    assert (origin.family, origin.detail) == (vc.RECUPERATION, "plongeon")
+    assert round(origin.delay_s, 1) == 27.6
+
+
 def test_missed_control_shot_goal_is_an_error_and_a_long_touch_too() -> None:
     log = EventLog([])
     _kickoff(log)

@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "temoin",
+   "ref": "",
+   "debut": 0,
+   "n": 8,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/temoin"
+  }
+ ]
+}
