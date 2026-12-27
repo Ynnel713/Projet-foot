@@ -1,0 +1,48 @@
+# Séries de matchs réparties sur les machines gratuites de GitHub (docs/agents/poste-cloud.md, « Séries sur GitHub »).
+# Lancé seulement par l'envoi d'une branche `mesure/…`, préparée par `scripts/serie_github.py` ; lit `serie.json` à la racine.
+name: Séries
+on:
+  push:
+    branches: ["mesure/**"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      lots: ${{ steps.lots.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: lots
+        run: python3 scripts/serie_github.py lots >> "$GITHUB_OUTPUT"
+  jouer:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: ${{ fromJSON(needs.plan.outputs.lots) }}
+    env:
+      LOT: ${{ toJSON(matrix.lot) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: outils
+      - uses: actions/checkout@v4
+        if: matrix.lot.ref != ''
+        with:
+          ref: ${{ matrix.lot.ref }}
+          path: moteur
+      - name: Installer
+        run: |
+          pip install --quiet --break-system-packages uv==0.11.32
+          cd outils && uv sync --quiet --frozen --no-dev --python /usr/bin/python3 && .venv/bin/python -V
+      - name: Jouer
+        run: outils/.venv/bin/python outils/scripts/serie_github.py lot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.lot.nom }}-${{ matrix.lot.debut }}
+          path: sortie
+          if-no-files-found: error
+          retention-days: 14

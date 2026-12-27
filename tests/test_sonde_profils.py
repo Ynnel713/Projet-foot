@@ -119,19 +119,23 @@ def test_gestes_et_passes_coupees_retrouves_dans_le_journal(monkeypatch):
         kept["trace"] = real(*args, **kwargs)
         return kept["trace"]
     monkeypatch.setattr(match, "simulate_match", simulate)
-    # graine renouvelée au ticket v2-realisme/L164c2 (le moteur engendre le match ; avant : 3) : 3 gestes, 6 passes coupées
-    out = sp.play(15, None, duration_minutes=12.0, keep_cases=True)
-    events = kept["trace"].events
-    backs = {p.name for t in kept["trace"].ticks[:1] for p in t.players if p.poste in sp.GROUP}
-    gestures = [e for e in events if e.kind in (CONTOURNEMENT, CROCHET) and e.other in backs]
-    assert gestures
-    assert Counter(c[1] for c in out["cas"] if c[1] in ("éliminé", "geste arrêté")) == Counter(
-        "éliminé" if e.detail.startswith("réussi") else "geste arrêté" for e in gestures)
-    cut = [e for e in events if e.kind == PERTE and e.detail == "passe interceptée" and e.other in backs
-           and not sp.ProfileProbe._from_restart(e, events)]
-    assert len(cut) == sum(c[1] == "coupée" for c in out["cas"]) == sum(c.get("coupées", 0) for c in out["cellules"].values()) > 0
-    fouls = [f for f in kept["trace"].fouls if f.player in backs]
-    assert sum(c.get("fautes", 0) for c in out["cellules"].values()) <= len(fouls) + 1  # une faute hors tacle existe aussi
+    # l'événement cherché dépend du moteur et de la machine : la première graine qui montre un geste et une passe coupée,
+    # chaque match essayé étant vérifié
+    for seed in range(15, 35):
+        out = sp.play(seed, None, duration_minutes=12.0, keep_cases=True)
+        events = kept["trace"].events
+        backs = {p.name for t in kept["trace"].ticks[:1] for p in t.players if p.poste in sp.GROUP}
+        gestures = [e for e in events if e.kind in (CONTOURNEMENT, CROCHET) and e.other in backs]
+        assert Counter(c[1] for c in out["cas"] if c[1] in ("éliminé", "geste arrêté")) == Counter(
+            "éliminé" if e.detail.startswith("réussi") else "geste arrêté" for e in gestures)
+        cut = [e for e in events if e.kind == PERTE and e.detail == "passe interceptée" and e.other in backs
+               and not sp.ProfileProbe._from_restart(e, events)]
+        assert len(cut) == sum(c[1] == "coupée" for c in out["cas"]) == sum(c.get("coupées", 0) for c in out["cellules"].values())
+        fouls = [f for f in kept["trace"].fouls if f.player in backs]
+        assert sum(c.get("fautes", 0) for c in out["cellules"].values()) <= len(fouls) + 1  # une faute hors tacle existe aussi
+        if gestures and cut:
+            break
+    assert gestures and cut
 
 
 def test_duels_plantes_un_par_un(monkeypatch):
@@ -192,14 +196,18 @@ def test_tacles_d_un_match_recomptes_sous_la_sonde(monkeypatch):
                          (key, "tacles 40-70"): int(40.0 < depth <= 70.0)})
         return result
     monkeypatch.setattr(match, "resolve_tackle", recorder)
-    # graine 4 depuis le v2-realisme/L101 : la 9 n'a plus de tacle gagné en 12 min (parties changées) ; seule des graines 0 à
-    # 16 à montrer les trois cas (2 tacles, 1 faute, 1 gagné, 1 entre 40 et 70 m)
-    out = sp.play(4, None, duration_minutes=12.0, keep_cases=True)
-    for key, cell in out["cellules"].items():
-        assert [cell.get(k, 0) for k in ("tacles", "fautes", "tacles 40-70")] == [
-            seen[(key, k)] for k in ("tacles", "fautes", "tacles 40-70")], key
-    assert sum(c[1] == "tacle gagné" for c in out["cas"]) == sum(v for (_, k), v in seen.items() if k == "gagnés")
-    assert all(sum(v for (_, k), v in seen.items() if k == kind) for kind in ("tacles", "gagnés", "tacles 40-70"))  # pas à vide
+    # la graine qui montre les trois cas dépend du moteur et de la machine : la première, chaque match essayé étant vérifié
+    for seed in range(4, 24):
+        seen.clear()
+        out = sp.play(seed, None, duration_minutes=12.0, keep_cases=True)
+        for key, cell in out["cellules"].items():
+            assert [cell.get(k, 0) for k in ("tacles", "fautes", "tacles 40-70")] == [
+                seen[(key, k)] for k in ("tacles", "fautes", "tacles 40-70")], key
+        assert sum(c[1] == "tacle gagné" for c in out["cas"]) == sum(v for (_, k), v in seen.items() if k == "gagnés")
+        shown = all(sum(v for (_, k), v in seen.items() if k == kind) for kind in ("tacles", "gagnés", "tacles 40-70"))
+        if shown:
+            break
+    assert shown  # pas à vide
 
 
 def test_duels_coherents():

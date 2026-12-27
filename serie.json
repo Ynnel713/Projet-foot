@@ -1,0 +1,19 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "c-apres",
+   "ref": "",
+   "debut": 0,
+   "n": 8,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4"
+  },
+  {
+   "nom": "d-l188",
+   "ref": "fb274824b5e3ed704c2a0b46de3ad846ce8528c8",
+   "debut": 0,
+   "n": 4,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4 --banc-seul"
+  }
+ ]
+}
