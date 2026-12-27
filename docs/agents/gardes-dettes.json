@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L100a1-banc-100.json",
-    "empreinte v2engine": "3ef2a32aca0b7703fd3d4bf80cb6aaad32dff585a377cf94d601f92c886ff395",
-    "moteur": "fea2bd84 + L100a1 (plongeon du gardien dans les pieds, branche claude/v2-realisme-staging)",
+    "fichier": ".scratch/v2-realisme/mesures/L100b-banc-100.json",
+    "empreinte v2engine": "fe2e6d66f1d7dc8446906c0e344f76edd6cd95775e90d34529c0bd14bb5a7366",
+    "moteur": "af7e5581 + L100b (gardien qui court à sa place en face-à-face, branche claude/v2-realisme-staging)",
     "graines": "0 à 99",
     "machine": "cloud",
     "processus": 4,
-    "ticket": "v2-realisme/L100a1 ; L100a1-batterie.log : batterie contre fea2bd84 joué sur GitHub (matchs identiques au poste cloud, DEC-305), 0 alerte, buts 7,03 -> 5,78 ; L100a1-gardes.log"
+    "ticket": "v2-realisme/L100b ; joué sur GitHub (DEC-305) ; L100b-batterie.log : batterie contre L100a1-banc-100.json (moteur d'avant, cloud) ; L100b-gardes.log"
   },
   "dettes": [
     {

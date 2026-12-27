@@ -1,0 +1,46 @@
+avant 3ef2a32aca0b7703, après fe2e6d66f1d7dc84 ; témoins sans sonde égaux : 8 et 8
+300 matchs par moteur ; tirs en face-à-face 661 -> 623 ; pas lus 13614 -> 13656
+CRITÈRES D'ARRÊT
+  1. vitesse du gardien loin de sa place (m/s)                              1.709 [1.662 ; 1.755] ->   3.154 [3.065 ; 3.245] ; écart +1.445 [+1.351 ; +1.537]  => TENU
+  2. gardien arrêté au tir (part)                                           0.950 [0.933 ; 0.966] ->   0.673 [0.634 ; 0.711] ; écart -0.278 [-0.318 ; -0.238]  => TENU
+     dont hors gardiens au sol                                              0.950 [0.932 ; 0.966] ->   0.665 [0.626 ; 0.704] ; écart -0.285 [-0.326 ; -0.245]
+  3. pente de Positioning                                                   0.351 [0.064 ; 0.609] ->   0.776 [0.549 ; 1.007] ; écart +0.425 [+0.090 ; +0.771]  => TENU
+   One on Ones, contrôle : arrêts ou profils non retrouvés 0 et 0 sur 361 et 344 tirs jugés
+  4. E, chance de but en plus contre un gardien à 60 au lieu de 85          0.040 [0.037 ; 0.045] ->   0.049 [0.044 ; 0.054] ; écart +0.008 [+0.002 ; +0.015]
+  4. R, E après / E avant - 1 : +0.202 [+0.040 ; +0.391], seuil -0.15  => TENU
+  5. passages d'un seul pas, par match                                      0.710 [0.610 ; 0.813] ->   0.693 [0.600 ; 0.787] ; écart -0.017 [-0.140 ; +0.113]  => TENU
+GARDE (6) : bande max(5 % ; 1,96 SE appariée), hausse seule
+  6. tirs par équipe      16.035 -> 15.938, écart -0.097, bande 0.802  => dans la bande
+  6. buts par match       5.900 -> 5.983, écart +0.083, bande 0.338  => dans la bande
+TÉMOINS, sans verdict
+  T1 tirs en face-à-face par match                                          2.203 [2.040 ; 2.370] ->   2.077 [1.913 ; 2.243] ; écart -0.127 [-0.337 ; +0.073]
+  base : tireur au but (m) [14,4 ± 0,7]                                    14.344 [13.917 ; 14.795] ->  14.428 [14.029 ; 14.840] ; écart +0.084 [-0.464 ; +0.667]
+  base : gardien à sa ligne au tir (m) [5,4 ± 0,6]                          5.417 [5.096 ; 5.750] ->   4.963 [4.655 ; 5.303] ; écart -0.454 [-0.915 ; +0.035]
+  T1 part des décisions en face-à-face qui sont un tir                      0.380 [0.360 ; 0.401] ->   0.345 [0.323 ; 0.366] ; écart -0.035 [-0.064 ; -0.007]
+  T2 écart entre place lue et vraie place (m)                               0.058 [0.050 ; 0.067] ->   0.458 [0.440 ; 0.477] ; écart +0.400 [+0.380 ; +0.420]
+  T2 décisions, gardien à plus de 1,5 m de sa place (part)                  0.385 [0.358 ; 0.413] ->   0.365 [0.338 ; 0.392] ; écart -0.020 [-0.059 ; +0.015]
+  T3 vitesse vers sa place (m/s)                                            1.296 [1.241 ; 1.348] ->   2.602 [2.497 ; 2.703] ; écart +1.306 [+1.196 ; +1.414]
+  T4 écart à la profondeur visée au tir (m)                                 2.251 [1.957 ; 2.547] ->   1.753 [1.489 ; 2.043] ; écart -0.499 [-0.887 ; -0.080]
+  T5 tirs avec gardien dépassé, par match                                   0.227 [0.170 ; 0.287] ->   0.120 [0.080 ; 0.160] ; écart -0.107 [-0.173 ; -0.040]
+  T5 au-dessus, gardien dépassé, par match                                  0.053 [0.030 ; 0.080] ->   0.013 [0.003 ; 0.027] ; écart -0.040 [-0.070 ; -0.010]
+     au-dessus, tous tirs en face-à-face, par match                         0.387 [0.313 ; 0.463] ->   0.343 [0.283 ; 0.403] ; écart -0.043 [-0.143 ; +0.053]
+  T5 but, gardien dépassé, par match                                        0.143 [0.100 ; 0.193] ->   0.067 [0.037 ; 0.097] ; écart -0.077 [-0.133 ; -0.023]
+     but, tous tirs en face-à-face, par match                               0.623 [0.537 ; 0.713] ->   0.517 [0.433 ; 0.603] ; écart -0.107 [-0.223 ; +0.010]
+  T5 capté, gardien dépassé, par match                                      0.000 [0.000 ; 0.000] ->   0.003 [0.000 ; 0.010] ; écart +0.003 [+0.000 ; +0.010]
+     capté, tous tirs en face-à-face, par match                             0.307 [0.250 ; 0.363] ->   0.323 [0.260 ; 0.397] ; écart +0.017 [-0.067 ; +0.100]
+  T5 claqué, gardien dépassé, par match                                     0.000 [0.000 ; 0.000] ->   0.000 [0.000 ; 0.000] ; écart +0.000 [+0.000 ; +0.000]
+     claqué, tous tirs en face-à-face, par match                            0.080 [0.050 ; 0.113] ->   0.087 [0.053 ; 0.123] ; écart +0.007 [-0.033 ; +0.043]
+  T5 contré, gardien dépassé, par match                                     0.000 [0.000 ; 0.000] ->   0.010 [0.000 ; 0.023] ; écart +0.010 [+0.000 ; +0.023]
+     contré, tous tirs en face-à-face, par match                            0.070 [0.040 ; 0.103] ->   0.023 [0.007 ; 0.043] ; écart -0.047 [-0.083 ; -0.010]
+  T5 dévissé, gardien dépassé, par match                                    0.000 [0.000 ; 0.000] ->   0.000 [0.000 ; 0.000] ; écart +0.000 [+0.000 ; +0.000]
+     dévissé, tous tirs en face-à-face, par match                           0.020 [0.007 ; 0.037] ->   0.040 [0.020 ; 0.063] ; écart +0.020 [-0.007 ; +0.050]
+  T5 repoussé, gardien dépassé, par match                                   0.007 [0.000 ; 0.017] ->   0.003 [0.000 ; 0.010] ; écart -0.003 [-0.010 ; +0.000]
+     repoussé, tous tirs en face-à-face, par match                          0.170 [0.123 ; 0.220] ->   0.213 [0.163 ; 0.267] ; écart +0.043 [-0.020 ; +0.110]
+  T5 à côté, gardien dépassé, par match                                     0.023 [0.007 ; 0.040] ->   0.023 [0.007 ; 0.043] ; écart +0.000 [-0.023 ; +0.023]
+     à côté, tous tirs en face-à-face, par match                            0.547 [0.457 ; 0.637] ->   0.530 [0.450 ; 0.613] ; écart -0.017 [-0.130 ; +0.093]
+  T6 bascules d'allure par épisode                                          0.142 [0.131 ; 0.152] ->   0.329 [0.315 ; 0.343] ; écart +0.187 [+0.170 ; +0.205]
+  épisodes de face-à-face par match                                        16.087 [15.423 ; 16.757] ->  16.460 [15.813 ; 17.110] ; écart +0.373 [-0.320 ; +1.057]
+  chance de but au tir, à la vraie place                                    0.292 [0.274 ; 0.309] ->   0.242 [0.228 ; 0.258] ; écart -0.049 [-0.072 ; -0.027]
+  One on Ones 60, part arrêtée des tirs jugés                               0.446 [0.397 ; 0.497] ->   0.520 [0.468 ; 0.572] ; écart +0.074 [+0.003 ; +0.147]
+  One on Ones 85, part arrêtée des tirs jugés                               0.501 [0.449 ; 0.554] ->   0.602 [0.550 ; 0.652] ; écart +0.100 [+0.027 ; +0.176]
+  part arrêtée des tirs jugés en face-à-face                                0.463 [0.410 ; 0.514] ->   0.544 [0.493 ; 0.595] ; écart +0.081 [+0.007 ; +0.157]

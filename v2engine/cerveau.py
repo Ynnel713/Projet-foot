@@ -636,6 +636,19 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                 target_velocity=moving)
 
 
+def _keeper_course(player: PlayerState, ball: BallState, holder: PlayerState | None, now_s: float,
+                   place: Vec2) -> tuple[Vec2, float]:
+    """Cible et allure du gardien vers sa place `place`, en placement comme en face-à-face (tickets L35c, 03n, L100b) :
+    justesse selon Positioning, erreur gardée tant que le porteur arme, dans sa surface, que le porteur ne lit pas
+    (`BallState.keeper_misplaced`) ; pleine allure, puis petits pas près de sa place quand le porteur arme."""
+    error = gardien.placement_error(player, holder, now_s, ball.keeper_errors)
+    if error.length() > 0.0:
+        misplaced = gardien.in_area(player.team, place + error)
+        ball.keeper_misplaced[player.name] = misplaced - place
+        place = misplaced
+    return place, gardien.SET_INTENSITY if gardien.sets_for_the_shot(player, holder, place) else 1.0
+
+
 def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: list[PlayerState], minute: float,
             runs: dict | None, situation: str | None, bloc: Bloc | None, defense: DefensiveRoles | None,
             transition: TransitionPlay | None) -> Intention:
@@ -643,7 +656,7 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
     générale correspondante (porteur, receveur visé, passe lue) ; sur un ballon libre, sa propre course (`gardien.race`). Il ne presse plus et ne vient plus en soutien."""
     # ticket 03d : la passe de son équipe en vol n'est pas un ballon libre pour lui (son receveur va la prendre)
     own_pass = ball.receiver is not None and ball.last_pass_team == player.team
-    ball.keeper_misplaced.pop(player.name, None)  # ticket L35c : erreur de placement lue seulement en état `placement`
+    ball.keeper_misplaced.pop(player.name, None)  # ticket L35c : erreur lue en états `placement` et `face-à-face` (L100b)
     # ticket 03k : un tir en vol (qui entre ou à côté) ne peut pas être pris, le gardien garde sa place pour l'arrêt.
     # Ticket L101 : il se pose la question sur tout ballon libre, où qu'il soit, une fois la passe adverse lue (Anticipation)
     seen_pass = gardien.has_read_pass(player, ball, minute * 60.0)
@@ -671,13 +684,13 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
         return Intention(GARDIEN, "se replacer", flight.keeper_from,
                          reason=f"{PLACEMENT} : tir en vol : il reste sur ses appuis de la frappe, l'arrêt se joue sur sa portée",
                          situation=situation)
-    if state == FACE_A_FACE:  # il avance sur la bissectrice, à petits pas dès que l'attaquant est à portée de tir
-        gap = ball.position.distance_to(player.position)
+    if state == FACE_A_FACE:  # ticket L100b : place plus sortie, mais même allure et même justesse qu'en placement
         depth = gardien.face_depth(ball.position.distance_to(gardien.own_goal(player.team)))
-        why = "il avance sur la bissectrice pour fermer l'angle" + (
-            ", à petits pas : l'attaquant est à portée de tir" if gap <= gardien.FACE_SET_DISTANCE_M else "")
-        return Intention(GARDIEN, "fermer l'angle", gardien.bisector_point(player, ball.position, line, depth),
-                         gardien.face_intensity(gap), reason=f"{FACE_A_FACE} : {why}", situation=situation)
+        place, intensity = _keeper_course(player, ball, seen.holder, minute * 60.0,
+                                          gardien.bisector_point(player, ball.position, line, depth))
+        why = "il va sur la bissectrice fermer l'angle" + (
+            ", sur ses appuis : le porteur arme" if intensity < 1.0 else "")
+        return Intention(GARDIEN, "fermer l'angle", place, intensity, reason=f"{FACE_A_FACE} : {why}", situation=situation)
     if inner is None and state != SORTIE:  # PLACEMENT
         why = "il se place sur la bissectrice ballon-poteaux"
         if ball.shot_in_flight:
@@ -696,15 +709,8 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
         if anchor is not None and not engaged:  # déjà sorti : la raison garde la course qu'il abandonne
             why = "passe vers un receveur en position de tir : il prend déjà la bissectrice du point de réception"
         place = gardien.placement(player, ball.position if anchor is None else anchor, line)
-        # ticket L35c : justesse selon Positioning, erreur gardée tant que le porteur arme, place dans la surface
-        error = gardien.placement_error(player, seen.holder, minute * 60.0, ball.keeper_errors)
-        if error.length() > 0.0:
-            misplaced = gardien.in_area(player.team, place + error)
-            ball.keeper_misplaced[player.name] = misplaced - place
-            place = misplaced
-        intensity = 1.0
-        if gardien.sets_for_the_shot(player, seen.holder, place):
-            intensity = gardien.SET_INTENSITY
+        place, intensity = _keeper_course(player, ball, seen.holder, minute * 60.0, place)
+        if intensity < 1.0:
             why += ", sur ses appuis : le porteur arme"
         return Intention(GARDIEN, "se replacer", place, intensity, reason=f"{PLACEMENT} : {why}", situation=situation)
     if state == SORTIE:  # il court là où il touchera le ballon (ticket L101) ; décision tracée avec les temps d'arrivée

@@ -4059,3 +4059,18 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : environ 8 h de plus avant la calibration ; les autres lots de la DEC-082 ne changent pas de statut.
 - **Non décidé** : phase 4 proposée au propriétaire par la session d'origine, sa réponse ne la nomme pas ; faute du gardien en sortie aérienne (`21c7`), question à part.
 - **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-308 — `L100b` : en face-à-face, le gardien court à sa place, avec son erreur de Positioning, que le tireur ne voit pas (propriétaire, 27/12/2026)
+- **Date** : 27/12/2026 (avant le code et la série)
+- **Ticket** : `v2-realisme/L100b` ; concerne `L100c`, `L106`
+- **Question** : (1) coder l'allure du placement en face-à-face ; (2) y garder l'erreur de Positioning, alors que la règle écrite avant M1 disait « ambigu : aucun code » ; (3) rattacher « fermer l'angle » à Positioning ou à One on Ones ; (4) le porteur voit-il l'erreur de placement (Fred, niveau 3) ?
+- **Contexte** : M2 (300 matchs, jeu inchangé) : chance de but par tir suivi 0,285 → 0,233 en ombre, avec les deux effets ensemble ; gardien arrêté au tir 97 → 68 %. Le côté visé est tiré au sort, sans lire le gardien.
+- **Décision** : (1) oui ; (2) oui, par exception écrite à la règle de Q2 ; (3) Positioning, One on Ones reste au duel ; (4) non, même lecture qu'en placement, la frappe se joue sur la vraie place. Lecture de la série : gardien arrêté au tir, intervalle entier au-dessus de 50 % ; hausse des tirs ou des buts hors bande : alerte, rejeu, puis propriétaire, sans retrait d'office ; baisse rapportée seulement.
+- **Citations du propriétaire** : « oui aux trois, ouvre la session dans projet-foot » (points 1 à 3) ; « non, et j'accepte les trois précisions. Par contre si l'attaquant ignore un but ouvert ce sera un défaut a corriger dans une optique de réalisme poussé » (point 4 et lecture).
+- **Justification** : lecture continue entre placement et face-à-face ; Positioning compté une fois ; lire la vraie place ferait tirer plus, sans viser le côté ouvert.
+- **Alternatives rejetées** : porteur qui lit la vraie place ; lecture selon un attribut du tireur ; masquer seulement la part réalisée de l'erreur.
+- **Risques** : attaquant qui ignore un gardien visiblement décalé (dette D-114, à corriger) ; place fictive lue quand le gardien est en route ; gain flatté par le gardien dépassé (D-115).
+- **Critère d'arrêt** : un des critères 1 à 5 de la fiche manqué : retrait, sans seconde version.
+- **Complément du 27/12/2026, avant la série** (Fred, niveau 1, après le contrôle de sonde) : critère 4 réécrit, le correctif ne retire pas 15 % ou plus de l'effet de One on Ones sur la chance de but ; intervalle à cheval : propriétaire. L'ancienne mesure baissait quand le gardien arrêtait mieux.
+- **Résultat** (300 matchs par moteur, cloud) : critères 1 à 5 tenus, tirs et buts dans la bande ; chance de but au tir en face-à-face 0,292 → 0,242 ; correctif gardé.
+- **Statut** : validée par le propriétaire le 27/12/2026 ; complément de niveau 1.

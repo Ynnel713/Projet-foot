@@ -97,15 +97,13 @@ WHIM_EXTRA_M = 8.0
 # 07/11/2026) : un adversaire de champ porte le ballon à `FACE_RANGE_M` ou moins de son but, sans coéquipier du gardien
 # (hors lui) sur la ligne de tir (`shooting.block_probability` nulle). Le gardien avance sur la bissectrice à
 # `FACE_ADVANCE_SHARE` de la distance du porteur à son but (plafond `FACE_DEPTH_MAX_M`), jamais moins que son placement
-# normal, à `FACE_INTENSITY` de sa vitesse max tant que le porteur est à plus de `FACE_SET_DISTANCE_M` de lui ; à moins, il
-# ne fait plus que de petits pas (`FACE_CREEP_INTENSITY` de sa vitesse max, environ 1 m/s), prêt à s'arrêter : un tir part de 12 à 17 m du but, à 7 à 12 m du
-# gardien (scène du 07/11/2026), donc une distance d'arrêt de 8 m arriverait après le tir. Seuil de contrôle du banc :
+# normal. Allure et justesse : celles du placement (ticket v2-realisme/L100b, propriétaire, 27/12/2026) : il court tant qu'il
+# est loin de sa place, puis petits pas (`FACE_CREEP_INTENSITY` de sa vitesse max, environ 1 m/s) quand le porteur arme ;
+# avant, il marchait dès que le porteur était à 16 m ou moins de lui, même loin de sa place. Seuil de contrôle du banc :
 # arrêté = sous `FACE_STOPPED_MPS` au moment du tir.
 FACE_RANGE_M = ONE_ON_ONE_RANGE_M  # défini dans `shooting` depuis le ticket v2-attributs-restants/03b1 (arrêt)
 FACE_ADVANCE_SHARE = 0.25
 FACE_DEPTH_MAX_M = 6.0
-FACE_INTENSITY = 0.6
-FACE_SET_DISTANCE_M = 16.0
 FACE_CREEP_INTENSITY = 0.12
 FACE_STOPPED_MPS = 1.5
 
@@ -255,12 +253,6 @@ def face_to_face(keeper: PlayerState, holder: PlayerState | None, players: list[
 def face_depth(holder_distance_m: float) -> float:
     """Distance à sa ligne (m) où le gardien se met face à un porteur seul à `holder_distance_m` de son but."""
     return min(FACE_DEPTH_MAX_M, FACE_ADVANCE_SHARE * holder_distance_m)
-
-
-def face_intensity(holder_gap_m: float) -> float:
-    """Part de sa vitesse max à laquelle le gardien avance en face-à-face : `FACE_INTENSITY` tant que le porteur est à plus de
-    `FACE_SET_DISTANCE_M` de lui, ensuite de quoi il ne fait plus que de petits pas (`FACE_CREEP_INTENSITY`)."""
-    return FACE_INTENSITY if holder_gap_m > FACE_SET_DISTANCE_M else FACE_CREEP_INTENSITY
 
 
 def state(player: PlayerState, ball: BallState, is_receiver: bool, has_read: bool, loose_in_reach: bool,
@@ -486,8 +478,8 @@ def in_area(team: str, point: Vec2) -> Vec2:
 
 def as_read_by_shooter(keeper: PlayerState | None, misplaced: dict[str, Vec2]) -> PlayerState | None:
     """Le gardien tel que le porteur le lit pour décider (ticket L35c) : à sa place sans son erreur de placement
-    (`misplaced`, erreur appliquée au tick en état `placement`) ; il ne voit pas un écart de moins d'un mètre. Hors
-    placement, ou sans erreur : le vrai gardien. La résolution de la frappe garde sa vraie place."""
+    (`misplaced`, erreur appliquée au tick en état `placement` ou `face-à-face`, ticket L100b) ; simplification : il ne
+    voit pas l'écart. Hors de ces états, ou sans erreur : le vrai gardien. La résolution de la frappe garde sa vraie place."""
     if keeper is None or keeper.name not in misplaced:
         return keeper
     error = misplaced[keeper.name]

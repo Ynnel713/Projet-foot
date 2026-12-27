@@ -80,7 +80,7 @@ Ajoutée le 17/12/2026 sur décision du propriétaire, vérifiée et complétée
 | | `L157` | vérifié | l'option (A) du `L156` donnait + 10,9 % de tirs par équipe ; diagnostic des tirs en plus, puis redécision |
 | | `L39` | vérifié | centre contré par le premier défenseur, centre trop près du gardien : erreur continue du centre |
 | | `L70` | vérifié | la fatigue élargit la dispersion du geste : « la frappe ratée devient plus fréquente » (frappe de loin, centre long) |
-| | ajouts : `L32`, `L30` ; `L100a1`, `L100b`, `L100c` ; `L62`, `L63`, `L64` | vérifié | part de tirs non cadrés (`L32` : 35b ; `L30` : arrivée du ballon) ; conversion du face-à-face (gardien qui s'engage, ferme l'angle ; options de l'attaquant) ; coups de pied arrêtés, avancés avant la calibration parce qu'ils produisent des buts (DEC-099) |
+| | ajouts : `L32`, `L30` ; `L100a1`, `L100b`, `L100c` ; `L62`, `L63`, `L64` | vérifié | part de tirs non cadrés (`L32` : 35b ; `L30` : arrivée du ballon) ; conversion du face-à-face (gardien qui s'engage, court à sa place ; options de l'attaquant) ; coups de pied arrêtés, avancés avant la calibration parce qu'ils produisent des buts (DEC-099) |
 | Centres par équipe | `L39` | vérifié, **en partie** | la fiche porte l'**exécution** du centre (écart, hauteur, variété), pas la décision de centrer : elle change ce que donne un centre, peu leur nombre |
 | | `L48` | vérifié | dédoublement du latéral (course qui amène au centre) |
 | | `L10`, `SJ06`, `SJ08` | non vérifié | consigne de largeur ; latéral piston ; ailier classique |
@@ -101,7 +101,7 @@ Ajoutée le 17/12/2026 sur décision du propriétaire, vérifiée et complétée
 | Tirs cadrés | `L32` | vérifié | puissance selon Long Shots ; effets sur la difficulté et la part de tirs non cadrés (35b) |
 | | `L30` | vérifié | difficulté de frappe selon l'arrivée du ballon : risque de tir non cadré accru |
 | | `L70` | vérifié | dispersion de la frappe avec la fatigue |
-| | `L100b`, `L56` | vérifié | volume de blocage du gardien ; tir de la tête |
+| | `L100b`, `L56` | vérifié | gardien qui court à sa place en face-à-face (volume de blocage et hauteur en dette, D-116) ; tir de la tête |
 | Passes (2 équipes) | `L11` | vérifié | tempo du porteur : délai après contrôle, garder le ballon plutôt qu'une passe forcée |
 | | `L21`, `L24` | vérifié | protéger le ballon, conserver dos au but au lieu de passer |
 | | `L27` | vérifié | contrôle imparfait : plus de ballons perdus au contrôle, donc des possessions plus courtes |

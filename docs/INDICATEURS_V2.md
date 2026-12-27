@@ -2608,3 +2608,7 @@ PC, 100 matchs, graines 2 300 à 2 399, moteur du `L164d` contre une copie. Pass
 ## Ballon tenu qui franchit une ligne (`L201`, 26/12/2026)
 
 PC, 200 matchs par moteur, graines 4 200 à 4 399, moteur du `L101` contre moteur modifié. Ballon tenu resté dehors 0,5 s ou plus 3,73 -> 0 par match ; buts 5,50 -> 6,43, dont 1,58 **balle au pied** (événement « but », détail « balle au pied », sans tir) ; touches 7,9 -> 9,0, corners 4,3 -> 3,7, sorties de but 13,4 -> 14,5. À savoir pour comparer avec une série antérieure : un but balle au pied n'est pas un tir (« buts par tir » se lit avec et sans) ; « occasions franches refusées » compte les entrées dans le but (39 -> 63 %) ; les tirs et les buts venus après un ballon déjà sorti (0,72 but par match) n'existent plus. Sonde : `.scratch/v2-realisme/mesures/l201_avant_apres.py`.
+
+## Gardien loin de sa place en face-à-face (`L100b`, 27/12/2026)
+
+Cloud (GitHub), 300 matchs par moteur, graines 5 600 à 5 899. Vitesse du gardien debout à plus de 1,5 m de sa place, en face-à-face : 1,71 -> 3,15 m/s ; arrêté (moins de 1,5 m/s) au tir 95 -> 67 % ; chance de but au tir en face-à-face 0,292 -> 0,242 (- 0,049 [- 0,072 ; - 0,027]) ; tirs par équipe 16,0 -> 15,9, buts 5,90 -> 5,98 (dans la bande). À savoir pour comparer avec une série antérieure : la part de gardiens arrêtés au tir (`03e`) baisse par construction ; le porteur en face-à-face lit le gardien sans son erreur de placement. Sonde : `.scratch/v2-realisme/mesures/l100b_apres.py`.

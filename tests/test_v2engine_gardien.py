@@ -321,12 +321,29 @@ def test_the_face_to_face_run_is_deterministic() -> None:
     assert logs[0] == logs[1]
 
 
-def test_the_keeper_runs_while_the_attacker_is_far_then_creeps_below_the_stop_threshold() -> None:
-    assert gardien.face_intensity(gardien.FACE_SET_DISTANCE_M + 1.0) == gardien.FACE_INTENSITY
-    creeping = gardien.face_intensity(gardien.FACE_SET_DISTANCE_M)
-    assert 0.0 < creeping < gardien.FACE_INTENSITY
+def test_the_keeper_runs_to_his_place_in_face_to_face_then_creeps_below_the_stop_threshold() -> None:
+    # ticket L100b : gardien à 9 m de sa ligne, porteur seul à 14 m (à moins de 16 m de lui, avant : petits pas)
+    attacker = player("A", "away", 14.0, 34.0, "BU")
+    ball = BallState(position=attacker.position, velocity=Vec2(0.0, 0.0), holder="A")
+    far = player("G", "home", 9.0, 34.0, "GK")
+    out = cerveau.think(far, ball, [far, attacker], 1.0, {})
+    assert out.reason.startswith("face-à-face") and out.intensity == 1.0
+    assert out.target.x == pytest.approx(gardien.face_depth(14.0), abs=0.05)  # profondeur visée inchangée
+    near = player("G", "home", out.target.x + gardien.SET_RADIUS_M - 0.1, 34.0, "GK")
+    set_ = cerveau.think(near, ball, [near, attacker], 1.0, {})
+    assert set_.reason.startswith("face-à-face") and set_.intensity == gardien.SET_INTENSITY
     for pace in (10, 60, 99):  # quel que soit le gardien, les petits pas restent sous le seuil d'arrêt
-        assert creeping * movement.max_speed_mps(pace) < gardien.FACE_STOPPED_MPS
+        assert gardien.SET_INTENSITY * movement.max_speed_mps(pace) < gardien.FACE_STOPPED_MPS
+
+
+def test_a_misplaced_keeper_covers_ground_in_front_of_a_lone_attacker() -> None:
+    # même scène, jouée une seconde : il revient vraiment vers sa place (à petits pas : environ 1 m)
+    keeper, attacker = player("G", "home", 9.0, 34.0, "GK"), player("A", "away", 20.0, 34.0, "BU")
+    ball = BallState(position=attacker.position, velocity=Vec2(0.0, 0.0), holder="A")
+    for _ in range(10):
+        out = cerveau.think(keeper, ball, [keeper, attacker], 1.0, {})
+        keeper = movement.step(keeper, 0.1, out.target, 1.0, out.intensity)
+    assert 9.0 - keeper.position.x > 1.5
 
 
 # --- Scènes de référence et réserves des clôtures (ticket v2-realisme/03g) -----------------------------------------------
@@ -561,9 +578,50 @@ def test_the_shooter_reads_the_keeper_at_his_place_without_the_error_and_the_mis
     read = gardien.as_read_by_shooter(standing, ball.keeper_misplaced)
     assert read.position.distance_to(ideal) < 1e-9 and standing.position.distance_to(ideal) > 0.0
     assert gardien.as_read_by_shooter(standing, {}) is standing and gardien.as_read_by_shooter(None, {}) is None
-    # hors placement (face-à-face), l'erreur n'est plus lue
+    # hors placement et face-à-face (tir en vol), l'erreur n'est plus lue
+    ball = BallState(position=Vec2(12.0, 34.0), velocity=Vec2(-25.0, 0.0), holder="G")
+    ball.keeper_misplaced["G"] = Vec2(0.5, 0.0)
+    out = cerveau.think(keeper, ball, [keeper, player("A", "away", 95.0, 34.0, "BU")], 1.0, {})
+    assert out.reason.startswith("relance") and "G" not in ball.keeper_misplaced
+
+
+def test_in_face_to_face_the_shooter_does_not_read_the_misplacement_but_the_shot_is_played_on_it() -> None:
+    # ticket L100b, réponse du propriétaire du 27/12/2026 (« non ») : même lecture qu'en placement, même erreur
+    seed_scene(11)
+    keeper = player("G", "home", 5.0, 34.0, "GK", Positioning=11)
     attacker = player("A", "away", 16.0, 34.0, "BU")
     ball = BallState(position=attacker.position, velocity=Vec2(0.0, 0.0), holder="A")
-    ball.keeper_misplaced["G"] = Vec2(0.5, 0.0)  # erreur lue au tick précédent, en placement
     out = cerveau.think(keeper, ball, [keeper, attacker], 1.0, {})
-    assert out.reason.startswith("face-à-face") and "G" not in ball.keeper_misplaced
+    assert out.reason.startswith("face-à-face")
+    ideal = gardien.bisector_point(keeper, ball.position, None, gardien.face_depth(16.0))
+    error = ball.keeper_misplaced["G"]
+    assert error.length() > 0.0 and (out.target - error).distance_to(ideal) < 1e-9
+    standing = replace(keeper, position=out.target)
+    read = gardien.as_read_by_shooter(standing, ball.keeper_misplaced)
+    assert read.position.distance_to(ideal) < 1e-9  # il décide sur la place sans erreur
+    chance = lambda k: shooting.physical_shot_chance(attacker, gardien.own_goal("home"), k, [k], [])  # noqa: E731
+    assert chance(standing) != pytest.approx(chance(read), abs=1e-6)  # la frappe se joue sur la vraie
+    # un défenseur entre dans sa ligne de tir : placement, même erreur, la lecture ne saute pas de sa valeur
+    defender = player("D", "home", 10.0, 34.0, "DC")
+    again = cerveau.think(keeper, ball, [keeper, attacker, defender], 1.0, {})
+    assert again.reason.startswith("placement")
+    assert ball.keeper_misplaced["G"].distance_to(error) < 1e-9
+
+
+def _face_misplacement(note: int, draws: int = 200) -> float:
+    seed_scene(20261227)
+    keeper, attacker = player("G", "home", 5.0, 34.0, "GK", Positioning=note), player("A", "away", 16.0, 34.0, "BU")
+    gaps = []
+    for _ in range(draws):
+        ball = BallState(position=attacker.position, velocity=Vec2(0.0, 0.0), holder="A")
+        out = cerveau.think(keeper, ball, [keeper, attacker], 1.0, {})
+        gaps.append(out.target.distance_to(gardien.bisector_point(keeper, ball.position, None, gardien.face_depth(16.0))))
+    return sum(gaps) / len(gaps)
+
+
+def test_ab_in_face_to_face_a_keeper_rated_99_strays_less_than_one_rated_11_and_none_without_ratings() -> None:
+    assert _face_misplacement(99) == pytest.approx(0.15, abs=0.05)
+    assert _face_misplacement(11) == pytest.approx(0.95, abs=0.15)
+    keeper, attacker, players, ball = _one_on_one()  # sans notes : aucune erreur
+    cerveau.think(keeper, ball, players, 1.0, {})
+    assert "G" not in ball.keeper_misplaced
