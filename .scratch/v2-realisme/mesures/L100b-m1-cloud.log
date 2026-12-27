@@ -1,0 +1,30 @@
+moteur 3ef2a32aca0b7703 ; graines 5000 à 5299
+empreintes égales avec et sans sonde : 8 sur 8
+300 matchs ; tirs 32.42 par match ; en face-à-face 659 en tout, dont 625 avec le gardien déjà en face-à-face
+Durées (s)
+  épisodes par match                                                         16.340 [15.693 ; 17.033]
+  durée moyenne d'un épisode                                                  0.597 [0.580 ; 0.613]
+  durée d'un épisode : médiane 0.40 ; plus de 1 s : 16 %
+  du premier instant au tir, moyenne (0 si non suivi)                         1.088 [0.950 ; 1.262]
+  du premier instant au tir : médiane 0.80 ; plus de 1 s : 40 %
+Q1 PLACE
+  tirs en face-à-face par match [base 2,01]                                   2.197 [2.023 ; 2.370]
+  CAS UTILES par match                                                        1.217 [1.100 ; 1.340]  -> RETOUR À FRED ET AU PROPRIÉTAIRE
+  profondeur au tir moins profondeur du face-à-face, signée (m)               1.841 [1.541 ; 2.146]
+  tirs précédés d'une coupure du face-à-face : 42
+  tireur au but (m) [base 14,5]                                              14.433 [14.038 ; 14.820]
+  écart à la profondeur du face-à-face, valeur absolue (m) [base 2,0]         2.195 [1.903 ; 2.494]
+  gardien à sa ligne (m) [base 5,3]                                           5.446 [5.131 ; 5.779]
+  chance de but, place réelle                                                 0.288 [0.273 ; 0.304]
+  chance de but, meilleure place atteignable (réelle si meilleure)            0.118 [0.107 ; 0.130]
+  cas utiles : 365 ; plus sorti que la vraie place 149 ; à moins de 2 m du tireur 108 ; gain médian 0.204
+Q2 POSITIONING, part de l'erreur de côté encore là au tir
+  tirs lus : 659 en face-à-face, 7553 autres (témoin)
+  PENTE, tirs en face-à-face                                                  0.540 [0.262 ; 0.804]  -> AUCUN CODE, DETTE
+  dont gardien en face-à-face sans coupure depuis 0,5 s ou plus : 406 tirs
+  pente, ces tirs-là (description)                                            0.332 [-0.055 ; 0.718]
+  pente, autres tirs à 25 m ou moins (témoin)                                 0.896 [0.835 ; 0.956]
+Q3 HAUTEUR, arrêts en plongeon avec le ballon au-dessus de l'épaule
+  tous tirs, par match                                                        0.887 [0.783 ; 1.000]  -> SIGNALÉE EN TÊTE À LA PORTE 3
+  en face-à-face, par match                                                   0.057 [0.033 ; 0.083]
+  arrêts par match                                                            6.510 [6.197 ; 6.820]

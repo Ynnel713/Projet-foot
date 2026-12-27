@@ -1,0 +1,11 @@
+Q2 : pente retrouvée pour une erreur gardée à 100, 50 et 0 %
+tireur à 14 m, 0.3 s : vraie place 4,0 m 0.215 ; meilleure à 4.0 m (déplacement 0.0 m) 0.215 ; rejoué au moteur, passe à 0.00 m
+tireur à 14 m, 0.6 s : vraie place 4,0 m 0.215 ; meilleure à 3.0 m (déplacement 1.0 m) 0.196 ; rejoué au moteur, passe à 0.45 m
+tireur à 14 m, 1.2 s : vraie place 4,0 m 0.215 ; meilleure à 0.5 m (déplacement 3.5 m) 0.155 ; rejoué au moteur, passe à 0.50 m
+tireur à 16 m, 0.6 s : vraie place 4,0 m 0.133 ; meilleure à 3.0 m (déplacement 1.0 m) 0.119 ; rejoué au moteur, passe à 0.45 m
+tireur à 8 m, 0.6 s : vraie place 4,0 m 0.185 ; meilleure à 5.0 m (déplacement 1.0 m) 0.066 ; rejoué au moteur, passe à 0.45 m
+épisodes de 0,5 et 0,3 s, tir à 0,9 s du premier instant et 0,2 s de la reprise, tir pressé écarté, changement de porteur : justes
+coupure d'un pas : fenêtre 0,9 s dans les deux cas, chance 0.215 -> 0.173
+plongeon haut : arrêt « plongeon », ballon à 1.70 m, épaule à 1.55 m, compté : True
+plongeon bas : arrêt « plongeon », ballon à 0.45 m, épaule à 1.55 m, compté : False
+haut, sur lui : arrêt « pas », ballon à 1.70 m, épaule à 1.55 m, compté : False

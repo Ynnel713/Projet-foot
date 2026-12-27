@@ -1,0 +1,36 @@
+moteur 3ef2a32aca0b7703 ; graines 5300 à 5599 ; 300 matchs
+empreintes égales avec et sans sonde : 8 sur 8
+CONTRÔLE : ombre de la loi actuelle contre la vraie place
+  fenêtres à 0,1 m ou moins : 97.4 % de 4832  -> ADMIS
+  tirs à 0,1 m ou moins : 98.6 % de 624  -> ADMIS
+  chance de but, ombre actuelle moins vrai gardien, par tir suivi                 0.000 [0.000 ; 0.000]
+  chance de but des tirs non suivis (52 tirs)                                     0.273 [0.212 ; 0.339]
+  tirs en face-à-face par match [base 2,20]                                       2.253 [2.077 ; 2.433]
+  tirs suivis par l'ombre, par match                                              2.080 [1.913 ; 2.250]
+  tireur au but (m) [base 14,4]                                                  14.272 [13.857 ; 14.689]
+  gardien à sa ligne (m) [base 5,4]                                               5.518 [5.170 ; 5.882]
+ORIGINE du gardien trop sorti
+  tirs concernés par match [base 0,68]                                            0.707 [0.613 ; 0.807]
+  part : au sol                                                                   0.198 [0.145 ; 0.251]  -> M2c DÉCIDE
+  part : avait le ballon                                                          0.377 [0.308 ; 0.450]
+  part : ballon mort ou autre                                                     0.028 [0.009 ; 0.053]
+  part : placement en retard                                                      0.321 [0.257 ; 0.385]
+  part : sortie                                                                   0.005 [0.000 ; 0.015]
+  part : à sa place demandée, visée changée                                       0.071 [0.039 ; 0.107]
+  part encore au sol au moment du tir                                             0.075 [0.042 ; 0.109]
+  part déjà dépassé                                                               0.311 [0.254 ; 0.373]
+OMBRE DE LA LOI
+  fenêtres de face-à-face par match                                              16.107 [15.453 ; 16.780]
+  V, fenêtres dont la place finale change de 1 m ou plus, par match               1.643 [1.497 ; 1.790]
+     part des fenêtres                                                            0.102 [0.093 ; 0.111]
+     tirs dont la place change de 1 m ou plus, par match                          0.423 [0.347 ; 0.510]
+  chance de but, loi actuelle (ombre)                                             0.285 [0.269 ; 0.302]
+  chance de but, loi proposée (ombre)                                             0.233 [0.220 ; 0.248]
+  G, proposée moins actuelle, par tir suivi                                      -0.052 [-0.064 ; -0.040]
+  LECTURE : ON CODE (accord du propriétaire d'abord)
+     G, trop sorti, devant le tireur (description, 141 tirs)                     -0.093 [-0.119 ; -0.068]
+     G, trop sorti, dépassé (description, 64 tirs)                               -0.224 [-0.300 ; -0.155]
+     G, les autres (description, 419 tirs)                                       -0.011 [-0.018 ; -0.006]
+  gardien arrêté au tir (moins de 1,5 m/s), loi actuelle                          0.970 [0.955 ; 0.982]
+  gardien arrêté au tir, loi proposée                                             0.679 [0.640 ; 0.715]
+  gardien à sa ligne au tir, loi proposée (m)                                     5.121 [4.802 ; 5.442]
