@@ -22,8 +22,9 @@ import random
 from collections import Counter
 from dataclasses import dataclass
 
+from v2engine.match import DIVE_MISSED
 from v2engine.restart import CORNER, FREE_KICK, GOAL_KICK, KICKOFF, PENALTY, THROW_IN
-from v2engine.trace import (ARRET, BUT, CONTRE, CONTROLE_RATE, FAUTE, HORS_JEU, PERTE, REMISE, TOUCHE_LONGUE,
+from v2engine.trace import (ARRET, BUT, CONTRE, CONTROLE_RATE, FAUTE, HORS_JEU, PERTE, PLONGEON, REMISE, TOUCHE_LONGUE,
                             TraceEvent, chain)
 
 SET_PIECE_WINDOW_S = 15.0
@@ -60,6 +61,8 @@ def _gives_ball(e: TraceEvent, events: list[TraceEvent], team: str) -> tuple[str
         return RECUPERATION, {"passe interceptée": "interception"}.get(e.detail or "", e.detail or "perte")
     if e.kind in (ARRET, CONTRE) and e.team == team:  # tir adverse arrêté ou contré par l'équipe qui marquera
         return RECUPERATION, "arrêt" if e.kind == ARRET else "contre"
+    if e.kind == PLONGEON and e.team == team and e.detail != DIVE_MISSED:  # ballon pris ou touché par son gardien
+        return RECUPERATION, PLONGEON
     return None
 
 
@@ -70,7 +73,7 @@ def _breaks(e: TraceEvent, team: str) -> bool:
         return e.kind in (PERTE, HORS_JEU)
     if e.team is None:
         return False
-    if e.kind in (ARRET, CONTRE, BUT):
+    if e.kind in (ARRET, CONTRE, BUT, PLONGEON):
         return False  # le ballon reste à disputer (rebond) ; un but adverse est précédé de son engagement
     if e.kind == FAUTE:
         return e.detail != "avantage"  # faute sifflée : la remise qui suit donne le ballon

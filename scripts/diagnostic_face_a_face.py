@@ -28,7 +28,7 @@ from ligue1sim.season import CLUBS_PATH
 
 import v2engine.match as match
 from v2engine.gardien import face_to_face, own_goal
-from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, FAUTE, PASSE, PERTE, REMISE, TACLE_CONTRE, TIR, TOUCHE_LONGUE
+from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, FAUTE, PASSE, PERTE, PLONGEON, REMISE, TACLE_CONTRE, TIR, TOUCHE_LONGUE
 
 from scripts.graines_validation import check_series
 
@@ -149,6 +149,8 @@ class FaceDiagnostic:
                 return ("tir : but" if goal else "tir : sans but"), (after.kind if after is not None else e.detail)
             if e.kind == FAUTE and e.other == ep.holder:
                 return ("faute du gardien" if e.player == ep.keeper else "faute d'un défenseur"), e.detail
+            if e.kind == PLONGEON and e.other == ep.holder and e.detail != match.DIVE_MISSED:  # dans ses pieds (v2-realisme/L100a1)
+                return "ballon pris par le gardien", e.kind
             if e.kind in (PERTE, TOUCHE_LONGUE, TACLE_CONTRE) and e.player == ep.holder and e.other is not None:
                 return ("ballon pris par le gardien" if e.other == ep.keeper else "ballon pris par un défenseur"), e.kind
             if e.kind in (PASSE, REMISE) and e.player == ep.holder:
