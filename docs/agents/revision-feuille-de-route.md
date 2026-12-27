@@ -99,7 +99,7 @@ Abréviations des chantiers : `R` v2-realisme, `C` v2-collectif, `AR` v2-attribu
 | L55 | Physique de la tête et remise de la tête | `R/15c2`, `R/15c4` | vitesse et direction après une tête ; passe de la tête | 2 | 3 h 40 | faible | — |
 | L56 | Tête au but et tête du gardien | `R/15c3`, `R/15c1b` | tir de la tête ; gardien hors de sa surface | 2 | 2 h 25 | faible | L55 |
 | L57 | Dégagement de la tête et seconds ballons | `R/15d`, `R/15e` | dégagement défensif ; seconds ballons après un duel aérien | 2 | 2 h 55 | moyenne | L22, L23, L55 |
-| L58 | Gardien dans les airs et validation du jeu aérien | `AR/03a`, `R/15f` | sorties sur centres, capter ou boxer ; validation (mesure) | 1 | 2 h 55 | faible | L37, L39, L55, L56, L57 |
+| L58 | Gardien dans les airs et validation du jeu aérien | `AR/03a`, `R/15f` | sorties sur centres, moment de la sortie, capter, boxer ou dévier, lutte en l'air ; validation (mesure) ; phase 4, avant la porte 4 (DEC-307, 27/12/2026) | plusieurs | environ 8 h, à découper | faible | L37, L39, L55, L56, L57 |
 | L59 | Tireurs désignés et touche ordinaire | `R/16j`, `R/16k` | table des tireurs (sans effet seul) ; appels, marquage et remise rapide | 1 | 2 h 55 | élevée | — |
 | L60 | Corner : placement offensif et défense | `R/16a`, `R/16b` | placement offensif ; zone, individuelle ou mixte | 2 | 3 h 25 | moyenne | L01 |
 | L61 | Corner : appels, écrans et exécution | `R/16c`, `R/16d` | appels et écrans ; exécution (Corners) | 2 | 3 h 30 | moyenne | L29, L39, L59, L60 |

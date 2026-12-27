@@ -5,7 +5,9 @@
 2. **`L200`** (gardien qui juge mal son avance) : clos sans code le 27/12/2026, dette D-112 (DEC-306).
 3. **`L100b`** (fermeture d'angle, volume du gardien) : lancé par le propriétaire le 27/12/2026 (« classe le L200 en dette et lance le L100b ») ; constantes et avis de niveau 3 à lui soumettre. Puis, sur son accord, `L100c`, `L56` (ordre du `L136`), et la porte 3 (`L106`), références rejouées dans le cloud avant (`docs/agents/poste-cloud.md`).
 
-Questions promises au propriétaire, une par une, plus tard : avancer ou non la faute du gardien (`L100a2`, rangé après la calibration : dérogation écrite nécessaire) ; rouvrir la faute du gardien sans carton (`21c2`) ; le rouge attend `L86` ; porteurs de D-103 (non traitée par le `L100a1`), D-104, D-105, D-106 et D-109 (proposé `L100c`), D-111, D-112 (proposé `L100a2`), D-107 et D-108 (question groupée à la porte 3).
+**Phase 4** : le `L58` (sorties aériennes du gardien) y revient, périmètre complété (propriétaire, 27/12/2026, DEC-307) ; non lancé.
+
+Questions promises au propriétaire, une par une, plus tard : la faute du gardien en sortie aérienne (`21c7`, lot retiré) ; avancer ou non la faute du gardien (`L100a2`, rangé après la calibration : dérogation écrite nécessaire) ; rouvrir la faute du gardien sans carton (`21c2`) ; le rouge attend `L86` ; porteurs de D-103 (non traitée par le `L100a1`), D-104, D-105, D-106 et D-109 (proposé `L100c`), D-111, D-112 et D-113 (proposé `L100a2`), D-107 et D-108 (question groupée à la porte 3).
 
 Décision du propriétaire du 17/12/2026 (DEC-107), à la fin de la revue de la feuille de route (parties 1 à 3). Claude Code enchaîne dans cet ordre sans redemander ; chaque lot garde sa clôture (expert + contrôle qualité) et la règle des délégations de `CLAUDE.md`.
 

@@ -168,7 +168,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 21 | `L32` | puissance de frappe et course du tireur |
 | 22 | `L77` | passe en course et validation de la technique |
 | 23 | `L39` | centres : erreur continue et variété |
-| 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) |
+| 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) ; reporté le 17/12/2026 (DEC-082), remis à cette place et complété le 27/12/2026 (DEC-307) |
 | 25 | `L16` | solde de la liste de transition, partie 1 (à découper au lancement) |
 | 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) ; avancé en phase 2 le 22/12/2026, après `L191` (DEC-233, dérogation) |
 | 25c | `L157` (créé le 15/12/2026) | redécision après la rotation sur ce qu'il voit, clés de jugement continues (repli (B) du `L156`, DEC-056 et DEC-057 ; règle 2) |

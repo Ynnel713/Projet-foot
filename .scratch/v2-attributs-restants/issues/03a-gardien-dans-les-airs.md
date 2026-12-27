@@ -12,6 +12,8 @@
 
 **Status:** fusionné dans `L58` (04/12/2026, `.scratch/v2-attributs-restants/issues/L58-gardien-dans-les-airs-et-validation-du-jeu-aerien.md`, décision du propriétaire du 04/12/2026 (« GO » sur `docs/agents/revision-feuille-de-route.md`)) ; statut précédent : à faire (constantes à proposer avant le code)
 
+**Périmètre complété le 27/12/2026** (DEC-307) : moment de la sortie, sorties manquées, déviation, lutte avec l'attaquant, rôle d'Anticipation ; détail et tableau dans la fiche du `L58`.
+
 **Point de vigilance :** Punching est une **tendance**, pas une qualité (`docs/TRD_V2.md`) : elle change le style, jamais le niveau.
 
 ## Acceptance criteria

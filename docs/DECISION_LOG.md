@@ -1493,6 +1493,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Statut** : validée par le propriétaire le 17/12/2026 : « Reportés après calibration le 17/12/2026 : L149, L150, L155, L166, L72, L41, L49, L17c, L26, L77, L58, L16, L13, SJ09–SJ12. Motif : diagnostic sans hypothèse actionnable, ou ticket sans impact sur les volumes de base, ou style attaquant non prioritaire. »
 - **Historique** :
   - 17/12/2026, décision du propriétaire (revue de la feuille de route, partie 1) ; appliquée (`L155` fusionné, voir DEC-085).
+  - 27/12/2026 : le `L58` seul est remis avant la calibration (DEC-307).
 
 ### DEC-083 — Revue de la feuille de route (partie 1) : un ticket par lot pour `L08b-d`, `L54`, `L59`, `L60`, `L62`, `L64` (validée par le propriétaire)
 - **Date** : 17/12/2026
@@ -4045,4 +4046,16 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Citation du propriétaire** : « classe le L200 en dette et lance le L100b ».
 - **Alternatives rejetées** : coder avec k = 0,13 (conseil de Claude dans la session du ticket ; la session d'origine conseillait la dette) ; monter k pour voir la scène (réglage de volume, DEC-298).
 - **Risques** : gardien trop parfait sur les ballons libres jusqu'à la reprise ; Decisions du gardien sans effet sur ses sorties.
+- **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-307 — `L58` (gardien dans les airs) complété et remis avant la calibration, en phase 4 (propriétaire, 27/12/2026)
+- **Date** : 27/12/2026
+- **Ticket** : `v2-attributs-restants/L58` ; concerne `L144`, `L78`, `L80` ; modifie la DEC-082 pour ce seul lot
+- **Question** : le lot reporté après la calibration couvre-t-il les sorties aériennes voulues par le propriétaire, et faut-il le remettre avant ?
+- **Contexte** : le moteur n'a ni décision de sortie propre au centre (la course générale `gardien.race` s'y applique, fréquence non mesurée depuis le `L101`), ni ballon boxé, ni lutte en l'air du gardien ; la fiche ne prévoyait ni le moment de la sortie, ni la déviation, ni cette lutte.
+- **Décision** : périmètre complété (moment de la sortie et sorties manquées, déviation du bout des doigts, lutte avec l'attaquant, rôle d'Anticipation à préciser) ; lot rendu à sa place d'origine du `L136` (phase 4, rang 24, après `L39` et `L56`, avant la porte 4). Estimation revue à environ 8 h, à découper au lancement. Aucun code, aucun lancement.
+- **Citation du propriétaire** (session d'origine) : « oui, complète le L58 et remets-le avant la calibration ».
+- **Alternatives rejetées** : le garder après la calibration (elle réglerait les buts sans gardien qui boxe, dévie ou lutte sur les centres, puis serait à refaire).
+- **Risques** : environ 8 h de plus avant la calibration ; les autres lots de la DEC-082 ne changent pas de statut.
+- **Non décidé** : phase 4 proposée au propriétaire par la session d'origine, sa réponse ne la nomme pas ; faute du gardien en sortie aérienne (`21c7`), question à part.
 - **Statut** : validée par le propriétaire le 27/12/2026.
