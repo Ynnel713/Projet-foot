@@ -1,0 +1,37 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "temoin",
+   "ref": "",
+   "debut": 0,
+   "n": 8,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/temoin"
+  },
+  {
+   "nom": "avant",
+   "ref": "fea2bd84c98b2f382bd2f29daca6fea1353aeafb",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/avant"
+  },
+  {
+   "nom": "l188",
+   "ref": "fb274824b5e3ed704c2a0b46de3ad846ce8528c8",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4 --banc-seul",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/l188 --banc-seul"
+  },
+  {
+   "nom": "l164c2",
+   "ref": "6d52f4a0afcdf74727d24b33f11a0e3b62c3f570",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4 --banc-seul",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/l164c2 --banc-seul"
+  }
+ ]
+}
