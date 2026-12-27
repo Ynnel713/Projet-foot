@@ -157,5 +157,28 @@ else
   echo "NON EXÉCUTÉS I47-I50 : revue unique non activée (verrou-revue-unique.patch)."
 fi
 
+# Séries de mesure (propriétaire, 27/12/2026) : envoi sur mesure/… permis sans clôture, sous une seule forme exacte.
+if grep -q "refs/heads/mesure/" .claude/qc/verrou-commit.ps1; then
+H=$(printf 'a%.0s' $(seq 40)); OK="git push origin $H:refs/heads/mesure/L100a1"
+reset;                                                                  check "M1 envoi d'une mesure sans clôture" 0 "$(lock "$OK")"
+n=2; while IFS= read -r c; do reset;                                    check "M$n bloqué : ${c//$H/<sha>}" 2 "$(lock "$c")"; n=$((n+1)); done <<EOF
+git push origin $H:refs/heads/main
+git push origin $H:refs/heads/claude/v2-realisme-staging
+git push origin $H:refs/heads/mesure
+git push -f origin $H:refs/heads/mesure/a
+git push origin +$H:refs/heads/mesure/a
+git push origin HEAD:refs/heads/mesure/a
+git push origin $H:refs/heads/mesure/a main
+git push origin $H:refs/heads/mesure/a $H:refs/heads/main
+git push autre $H:refs/heads/mesure/a
+$OK && git push origin main
+$OK; git commit -m essai
+$OK\\ngit push origin main
+git -C . push origin $H:refs/heads/mesure/a
+git commit -m $H:refs/heads/mesure/a
+EOF
+reset; echo "# x" >> .claude/qc/append.ps1;                             check "M$n socle modifié (intégrité) : envoi bloqué" 2 "$(lock "$OK")"
+fi
+
 echo "---- $PASS réussis, $FAIL échoués"
 [ "$FAIL" = 0 ]

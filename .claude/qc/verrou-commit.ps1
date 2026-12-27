@@ -64,6 +64,12 @@ try {
     & $integriteScript -Action Verifier *> $null
     if ($LASTEXITCODE -ne 0) { Bloquer "controle d'integrite non conforme ou indetermine (code $LASTEXITCODE)" }
 
+    # Exception (proprietaire, 27/12/2026) : envoyer une serie de mesure sur une branche mesure/... sans cloture.
+    # La commande ENTIERE doit etre exactement celle-ci : un seul commit designe, jamais une autre branche, ni -f, ni suite.
+    $textesGit = @(Get-ValeursTexteRecursif $evenement.tool_input | Where-Object { Test-CommandeGit $_ })
+    $hors = @($textesGit | Where-Object { $_ -cnotmatch '\Agit push origin [0-9a-f]{40}:refs/heads/mesure/[A-Za-z0-9._-]+\z' })
+    if ($textesGit.Count -gt 0 -and $hors.Count -eq 0) { exit 0 }
+
     $clotureScript = Join-Path $PSScriptRoot "..\skills\valider-ticket-simulafoot\cloture.py"
     if (-not (Test-Path $clotureScript)) { Bloquer "cloture.py introuvable, cloture du ticket inverifiable" }
 

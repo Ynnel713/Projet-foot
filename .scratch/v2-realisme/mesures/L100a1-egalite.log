@@ -1,0 +1,6 @@
+Égalité GitHub / poste cloud, moteur ccf049bb25c479fe, graines 0 à 7 (hors temps de calcul et nom de dossier)
+banc [True, True, True, True, True, True, True, True] 8 matchs
+ecran [True, True, True, True, True, True, True, True] 8 matchs
+l101 [True, True, True, True, True, True, True, True] 8 matchs
+Empreintes l101 : ['237672a92fbe', 'b4ad0b46e694', '71017ebdde8f', '24ecfe2f1416', 'bc6a82518d25', '64fae660b937', 'd836b891089d', '413ec3f9d97c']
+Validation de la sonde (4 matchs, graines 9 300 à 9 303, L100a1-ombre-validation.jsonl) : 16 premiers plongeons attendus sur 16 réels, même instant et même porteur ; 20 plongeons en tout

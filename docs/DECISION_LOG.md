@@ -4001,3 +4001,37 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Contexte** : le développement passe en session cloud (DEC-301), qui ne voit pas les fichiers restés sur le PC ; le tableau doit être mis à jour à chaque fin de ticket. Le dépôt est public : le propriétaire en a été prévenu dans la question.
 - **Décision** : « Oui, mets le tableau Excel sur GitHub ». `tickets-restants-2026.xlsx` est suivi par Git, mis à jour avant la revue de chaque clôture et inscrit dans `FICHIERS`. Remplace la mention « hors git » des décisions antérieures. Le nom du propriétaire a été retiré des propriétés du fichier ; aucune cellule n'a changé.
 - **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-303 — `L100a1` : règle du plongeon dans les pieds, fixée avant l'ombre (Fred, niveau 3 ; délégation du propriétaire)
+- **Date** : 27/12/2026 (avant l'ombre et la base du cloud)
+- **Ticket** : `v2-realisme/L100a1` ; concerne `L100a2`, `L201`, `L106`
+- **Question** : quelle règle complète jouer en ombre, puis coder ?
+- **Contexte** : B1 à B6 (26/12/2026), DEC-300. B1, B2, B4 et B5 corrigés par Fred après lecture du code.
+- **Décision** : contact dès que le ballon tenu est à portée du gardien, temps compté depuis la touche ou son relevé ; pas si le porteur s'éloigne du but ; One on Ones contre Dribbling, 0,50 à notes égales ; prise par Handling dans la surface (part captée du tir facile), sinon repoussé ; au sol sauf capté ; il retente une fois relevé ; il ne tacle plus ; choix du porteur inchangé.
+- **Justification** : lois existantes, aucune constante neuve, une seule couche pour le gardien face au porteur.
+- **Alternatives rejetées** : `ball.engaged` et 3 m ; temps d'arrivée du défenseur ; facteurs d'approche du tacle ; `parry_velocity`.
+- **Risques** : Dribbling en trois étapes (touche, perte, duel) ; prise reprise du tir sans repère réel ; attaquant qui ignore encore le plongeon.
+- **Critère d'arrêt** : ombre T et E (seuil 50 %), T entre les deux : propriétaire ; critères d'après code de la fiche, un manqué : retrait.
+- **Niveau** : 3 (Fred), confiance moyenne. **Statut** : validée par le propriétaire le 27/12/2026, règle présentée en mots simples : « Je valide la règle » (d'abord appliquée sous une délégation transmise par une autre session, citée dans la fiche).
+
+### DEC-304 — Gardes des dettes : références rejouées dans le cloud, mêmes révisions, mêmes graines
+- **Date** : 27/12/2026 (avant les séries)
+- **Ticket** : `v2-realisme/L100a1` ; concerne `L106`
+- **Question** : les trois gardes de dettes se comparent à des séries du PC ; que lire pour une série du cloud ?
+- **Décision** : rejouer dans le cloud les deux références, graines 0 à 99, sur leurs révisions livrées : `fb274824` (`L188`, ballons libres) et `6d52f4a0` (`L164c2`, courses rapides DC et MDC). Bandes et plafond inchangés ; les dettes ne changent pas de statut.
+- **Justification** : application de `docs/agents/poste-cloud.md` (« toute comparaison avant/après joue les deux séries dans le cloud ») ; ce n'est pas un déplacement de référence, la révision et les graines restent les mêmes.
+- **Alternatives rejetées** : comparer au PC ; prendre le moteur d'avant le ticket pour référence (remettrait les dettes à zéro).
+- **Risques** : le plafond de 435 m (DC) vient du PC ; s'il est franchi dans le cloud, le dire avec cette réserve.
+- **Critère d'arrêt** : une garde sortie de sa bande : propriétaire, comme avant.
+- **Statut** : application d'une règle écrite, aucune décision nouvelle du propriétaire.
+
+### DEC-305 — Séries de matchs sur GitHub Actions, exception du verrou pour les branches `mesure/…` (propriétaire, 27/12/2026)
+- **Date** : 27/12/2026
+- **Ticket** : `v2-realisme/L100a1` (outillage) ; concerne toutes les séries
+- **Question** : dans le cloud, 100 matchs prennent environ 1 h 50 ; propriétaire : « Plus de 7h par ticket n'est juste plus possible ».
+- **Décision** : les séries se jouent sur les machines gratuites de GitHub (dépôt public, 20 travaux à la fois). Le verrou laisse passer sans clôture une seule forme de commande, `git push origin <commit>:refs/heads/mesure/<nom>`, entière et seule ; journal et intégrité restent contrôlés ; `main`, la branche de travail et tout `git commit` restent fermés.
+- **Justification** : propriétaire, 27/12/2026 : « Oui, mets en place les séries sur GitHub Actions », puis, la modification exacte montrée : « Oui, applique l'exception et envoie l'essai ». Mesuré : 308 matchs en 34 min ; 8 matchs identiques à ceux du poste.
+- **Alternatives rejetées** : raccourcir les séries (preuve plus faible) ; PyPy ou Python 3.14 (gain de 15 à 30 %, essai approximatif) ; ouvrir le réseau du poste à l'hébergeur des fichiers de GitHub (le journal suffit).
+- **Risques** : le code essayé est public avant validation ; une machine de GitHub peut se bloquer (un cas sur 128 lots, relancé) ; une image ou une version qui change peut changer un match (8 matchs témoins).
+- **Critère d'arrêt** : un match témoin différent : la série ne se compare qu'à une série de GitHub, et le propriétaire est prévenu.
+- **Statut** : validée par le propriétaire (citations ci-dessus).

@@ -1,0 +1,12 @@
+après le L100a1
+   n° 18 (ballons libres) {'référence': 126.17, 'candidat': 122.07, 'écart': -4.1, 'bande': 0.05, 'n': 100, 'hors bande': False}
+   n° 22 / D-41 (course rapide DC) {'référence': 422.6479, 'candidat': 410.6039, 'écart': -12.044, 'bande': 0.05, 'n': 100, 'hors bande': False}
+   n° 4 et 17, MDC (course rapide MDC) {'référence': 694.1896, 'candidat': 688.4786, 'écart': -5.711, 'bande': 0.05, 'n': 78, 'hors bande': False}
+avant, fea2bd84
+   n° 18 (ballons libres) {'référence': 126.17, 'candidat': 122.27, 'écart': -3.9, 'bande': 0.05, 'n': 100, 'hors bande': False}
+   n° 22 / D-41 (course rapide DC) {'référence': 422.6479, 'candidat': 410.0185, 'écart': -12.6295, 'bande': 0.05, 'n': 100, 'hors bande': False}
+   n° 4 et 17, MDC (course rapide MDC) {'référence': 694.1896, 'candidat': 691.6338, 'écart': -2.5557, 'bande': 0.05, 'n': 78, 'hors bande': False}
+après contre fea2bd84
+   n° 18 (ballons libres) {'référence': 122.27, 'candidat': 122.07, 'écart': -0.2, 'bande': 0.05, 'n': 100, 'hors bande': False}
+   n° 22 / D-41 (course rapide DC) {'référence': 410.0185, 'candidat': 410.6039, 'écart': 0.5854, 'bande': 0.05, 'n': 100, 'hors bande': False}
+   n° 4 et 17, MDC (course rapide MDC) {'référence': 691.6338, 'candidat': 688.4786, 'écart': -3.1553, 'bande': 0.05, 'n': 78, 'hors bande': False}

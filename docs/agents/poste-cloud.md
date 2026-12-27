@@ -51,9 +51,23 @@ Les fiches et les scripts citent les commandes du PC : les traduire avec ce tabl
 ## Travail machine
 
 - **Processus** : `nproc`, sans dépasser le nombre de matchs. La limite de 18 vaut pour le PC seulement.
-- **Séries** : lots de 25 matchs avec `--debut` (le processus principal garde toutes les valeurs : `bench_series 100` d'un bloc a été tué par manque de mémoire le 30/11/2026), puis réunion des listes « par match ».
-- **Durée** : la mesurer sur 4 matchs avant d'annoncer une série, et l'annoncer. Repère du 30/11/2026, avec un moteur plus léger : 54 min les 100 matchs sur 4 cœurs (4 lots de 25), contre 10 min sur le PC. Suite complète : prévoir un délai d'environ 75 min la première fois (8 min à 18 processus sur le PC).
+- **Séries de plus de 10 matchs : sur GitHub** (section « Séries sur GitHub »), jamais sur le poste seul. Sur le poste : lots de 25 matchs avec `--debut` (le processus principal garde toutes les valeurs : `bench_series 100` d'un bloc a été tué par manque de mémoire le 30/11/2026), puis réunion des listes « par match ».
+- **Durée** : la mesurer sur 4 matchs avant d'annoncer une série, et l'annoncer. Repère du 30/11/2026, avec un moteur plus léger : 54 min les 100 matchs sur 4 cœurs (4 lots de 25), contre 10 min sur le PC. **Mesuré le 27/12/2026** (4 cœurs) : un match, 260 s de calcul, moteur et trois relevés ensemble ; 100 matchs, environ 1 h 50 ; 8 matchs du banc, 482 et 445 s, valeurs identiques, 1,63 Go ; suite complète 23 min 37 ; contrôle « 99 contre 11 » sur 32 graines, 14 min 26. Une tâche de fond s'arrête à 2 h : au-delà, reprise ou GitHub.
+- **Dossier de lancement** : toujours la racine du moteur. Lancé d'ailleurs, le moteur ne trouve ni les entraîneurs ni les compositions, ne le dit pas, et joue un autre match.
 - Un seul travail lourd à la fois ; code figé pendant qu'il tourne ; critères, tailles de série et contrôles inchangés. Une série trop longue se découpe, elle ne se raccourcit pas.
+
+## Séries sur GitHub
+
+Décision du propriétaire du 27/12/2026 (« Plus de 7h par ticket n'est juste plus possible » ; « Oui, mets en place les séries sur GitHub Actions » ; « Oui, applique l'exception et envoie l'essai »). Dépôt public : machines standard gratuites, 20 travaux à la fois. **Mesuré** : 300 matchs (trois moteurs) en 34 min, contre environ 5 h ici.
+
+1. Écrire `serie.json` (hors du dépôt ; format et exemple de champs : `scripts/serie_github.py`). `ref` vide : le code présent ; sinon une ancienne révision, jouée avec les outils présents.
+2. `uv run python scripts/serie_github.py preparer NOM serie.json --avec <sondes>` : liste les fichiers, puis affiche la commande d'envoi. **Relire la liste : tout y devient public.** Le script fabrique un commit à part (`git commit-tree`), sans toucher à la branche ni à l'index.
+3. Lancer la commande affichée, seule, telle quelle. C'est la seule forme d'envoi que le verrou laisse passer sans clôture (`refs/heads/mesure/…`, un commit désigné) ; `main`, la branche de travail et tout `git commit` restent fermés.
+4. `… etat NOM`, puis `… recuperer NOM DOSSIER`. Le résultat revient par le journal du travail « reunir », avec empreinte ; un journal coupé, un fichier manquant, ou deux contenus différents sous un même nom, est refusé : le réseau du poste n'atteint pas l'hébergeur des fichiers de GitHub.
+
+- **Égalité vérifiée** : 8 matchs du même moteur (`L100a1`, graines 0 à 7), trois relevés identiques sur GitHub et sur le poste. À refaire si l'image `ubuntu-24.04`, Python ou une dépendance change : joindre 8 matchs déjà joués à la série.
+- Règles inchangées : critères et contrôle de sonde avant l'envoi, tailles de série, rejeu 100 à 199, avant et après sur les mêmes graines. Une branche `mesure/…` ne se fusionne jamais ; elle garde le code exact d'une série.
+- Moins de séries, à mesure égale : tous les relevés d'un ticket sur les mêmes matchs ; l'« après » d'un ticket sert d'« avant » au suivant si le moteur n'a pas changé (empreinte vérifiée).
 
 ## Références : Linux contre Windows
 
@@ -109,7 +123,7 @@ EOF
 
 - `git add` et `git commit` dans deux appels séparés ; commit juste après la clôture `VALIDÉ`, push juste après.
 - Le verrou bloque aussi `git push` tant que la dernière clôture n'est pas prouvée, et le rapport de l'expert vit dans le dossier temporaire de la session qui l'a produit. Une session neuve ne peut donc pousser qu'après sa propre clôture. Une fusion dans `main` (toujours sur GO) se fait dans la session de la clôture, ou après la suivante.
-- Un travail non poussé n'existe que dans la session cloud : reprendre **la même session** jusqu'à la clôture du ticket, préférer des tickets courts, ne pas supprimer une session qui a un ticket en cours.
+- Un travail non poussé n'existe que dans la session cloud (le code envoyé sur `mesure/…` en est une copie partielle) : reprendre **la même session** jusqu'à la clôture du ticket, préférer des tickets courts, ne pas supprimer une session qui a un ticket en cours.
 - `FICHIERS` d'une clôture = code (`v2engine`, `tests`, `scripts`, `api`, `ui`), `.claude/` (hors journal) et `CLAUDE.md` s'ils changent, et `tickets-restants-2026.xlsx`, mis à jour à chaque ticket ; jamais `docs/` ni `.scratch/`.
 
 ## Consignes du propriétaire (reprises de la mémoire locale du PC)
