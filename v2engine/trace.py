@@ -392,6 +392,10 @@ TACLE_GLISSE = "tacle glissé"
 # tacle gagné, ballon contré, libre (ticket v2-realisme/11u, lot L22) : `player` le porteur, `other` le tacleur ;
 # `detail` « debout » ou « glissé ». Le ballon n'a pas encore changé d'équipe : l'événement suivant le dit.
 TACLE_CONTRE = "tacle contré"
+# plongeon du gardien dans les pieds (ticket v2-realisme/L100a1, DEC-303) : `player` le gardien, `other` le porteur ;
+# `detail` « raté », « repoussé », « relâché » ou « capté » (`shooting`, mêmes issues qu'un arrêt). Repoussé ou relâché,
+# le ballon n'a pas encore changé d'équipe.
+PLONGEON = "plongeon"
 
 
 @dataclass(frozen=True)
