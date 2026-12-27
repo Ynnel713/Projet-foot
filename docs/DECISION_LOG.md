@@ -4035,3 +4035,14 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : le code essayé est public avant validation ; une machine de GitHub peut se bloquer (un cas sur 128 lots, relancé) ; une image ou une version qui change peut changer un match (8 matchs témoins).
 - **Critère d'arrêt** : un match témoin différent : la série ne se compare qu'à une série de GitHub, et le propriétaire est prévenu.
 - **Statut** : validée par le propriétaire (citations ci-dessus).
+
+### DEC-306 — `L200` : erreur de jugement du gardien classée en dette, sans code (propriétaire, 27/12/2026)
+- **Date** : 27/12/2026 (après le rejeu de M1, 100 matchs, graines 2 800 à 2 899, moteur `164def07`, cloud)
+- **Ticket** : `v2-realisme/L200` ; concerne `L100a2`, `L106`
+- **Question** : coder l'erreur avec k = 0,13 (sans unité, environ 13 % du temps restant, soit 0,13 s pour un ballon attendu dans une seconde) à Decisions 55, ou la classer en dette ?
+- **Contexte** : quatre critères de M1 tenus. À 55, par match : devancé de justesse 0,030 (un match sur 33), reste à tort 0,190 (un sur 5), sort de plus et arrive premier 0,315 (un sur 3). k vient d'une étude sans gardien, confiance faible (Fred).
+- **Décision** : dette D-112, aucun code ; k = 0,13 n'est pas validé. Remplace la reprise avant la porte 3 prévue par la DEC-298.
+- **Citation du propriétaire** : « classe le L200 en dette et lance le L100b ».
+- **Alternatives rejetées** : coder avec k = 0,13 (conseil de Claude dans la session du ticket ; la session d'origine conseillait la dette) ; monter k pour voir la scène (réglage de volume, DEC-298).
+- **Risques** : gardien trop parfait sur les ballons libres jusqu'à la reprise ; Decisions du gardien sans effet sur ses sorties.
+- **Statut** : validée par le propriétaire le 27/12/2026.

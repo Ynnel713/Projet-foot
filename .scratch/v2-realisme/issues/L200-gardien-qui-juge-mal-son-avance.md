@@ -1,6 +1,6 @@
 # L200: Gardien qui juge mal s'il arrivera le premier
 
-**Status:** suspendu (26/12/2026), à reprendre après le `L100a1` et avant la porte 3 (DEC-298) ; mesure M1 faite, aucun code ; propriétaire, 26/12/2026 : « Oui, commence par le plongeon dans les pieds »
+**Status:** livré (27/12/2026), validé expert + QC ; clos sans code, question en dette D-112 (DEC-306)
 
 **Origine :** second changement annoncé au `L101`. Propriétaire, 26/12/2026 : « Il y a aussi les fameux cas où le gardien sort mais l'attaquant le devancé d'extrême justesse puis s'empale sur le gardien ce qui provoque un penalty ou coup franc plus rouge » ; « Donc le gardien peut mal apprécier sa capacité à arriver en avance » ; « Son anticipation doit jouer ». Préparation demandée le 26/12/2026 (« Oui », à « Est-ce que je prépare maintenant cette erreur de jugement ? »).
 
@@ -100,6 +100,41 @@ Par match, sur 3,69 vrais départs (4,15 au `L101`, autres graines ; exclus : ca
 - **Correction de Claude, vérifiée** : le `L100a2` est rangé après la calibration depuis le 09/12/2026 (`L136`, `docs/PLAN_V2.md`, tableau) et attend le `L65`. L'avancer demande une dérogation écrite du propriétaire (règle 3). Position de Claude : `L100a1`, puis reprise du `L200` avant la porte 3 ; l'avance de la faute se demande à part.
 - k = 0,13 n'est pas validé.
 
+## Rejeu de M1 dans le cloud (27/12/2026), écrit avant la série
+
+Le moteur a changé depuis M1 (`L201`, `L100a1`) ; `gardien.race`, que lit la sonde, n'a pas changé. La sonde `l200_sonde.py` est celle de M1, à l'octet près (`a6796a2161146fe7`) ; `l200_rejeu.py` ne fait que répartir les matchs et comparer les empreintes avec et sans sonde sur 8 matchs.
+
+- **Série** : 100 matchs, graines 2 800 à 2 899, k = 0,13, GitHub.
+- **Critères C1 à C4 et leur lecture : inchangés.** Tous tenus : k est soumis au propriétaire, avec les nombres par match ci-dessous ; un manqué : pas de code, dette ; un incertain sans manqué : au propriétaire.
+- **Donné avec le verdict, sans seuil** : à 55, par match, battus de justesse, renoncements à tort et sorties hardies, à côté de ceux de M1 (0,025, 0,200 et 0,357). M1 et ce rejeu ne viennent pas de la même machine : leur écart ne prouve rien sur le moteur.
+- **Neutralité** : moins de 8 empreintes égales sur 8, série nulle.
+- **Contrôle de sonde (27/12/2026) : SÉRIE POSSIBLE**, avec trois précisions, écrites avant l'envoi :
+  - « battu » et « perdu » veulent dire **devancé** : le gardien peut maintenant plonger ensuite dans les pieds (`L100a1`), ce que la sonde ne simule pas ;
+  - l'origine « relâché » contient maintenant les ballons repoussés ou relâchés par un plongeon ; C1 se lit avec la répartition par origine ;
+  - les graines 2 800 et 2 801 ont servi à l'essai technique de la répartition (2 empreintes égales sur 2), critères déjà figés.
+- **Avant de lire C1 à C4** : 8 empreintes égales sur 8 ; graines 2 800 et 2 801 identiques entre GitHub et le poste ; environ 3,7 vrais départs par match attendus (4,04 au `L101` rejoué sur ce moteur, moins 0,30 caprice), un écart net se diagnostique d'abord.
+
+### Résultat du rejeu (27/12/2026, `L200-m1-cloud.log`) : quatre critères tenus, k à soumettre au propriétaire
+
+Contrôles d'abord : 8 empreintes égales sur 8 ; graines 2 800 et 2 801 identiques entre GitHub et le poste ; 3,63 vrais départs par match (3,7 attendus).
+
+| Critère, k = 0,13 | Résultat | Seuil | Lecture |
+|---|---|---|---|
+| **C1** sorties changées, à 55 | 14,9 % [12,8 ; 17,3] | 5 % au moins | tenu |
+| **C2** battus de 0,3 s ou moins | 79,6 % [67,8 ; 88,2] | 50 % au moins | tenu |
+| **C3** renoncements parmi les erreurs | 83,6 % [77,0 ; 88,9] ; strict 76,8 % [67,1 ; 84,2] | 20 % au moins | tenu |
+| **C4** erreurs à 85 / à 40 | 39,0 % [31,9 ; 45,4] | 60 % au plus | tenu |
+
+Par match, à 40 / 55 / 85 : devancé de justesse 0,042 / 0,030 / 0,003 ; renonce à tort 0,220 / 0,190 / 0,104 ; sortie hardie, premier 0,361 / 0,315 / 0,160. La scène demandée reste très rare (environ un match sur 33 à 55), comme annoncé.
+
+À savoir : « vrais départs lus en intervention » 0,24 par match (0,02 dans M1) ; ce compteur additionne des instants, pas des départs : 24 instants dans 4 matchs sur 100. Au pire (24 ballons retirés du numérateur de C1 et ajoutés à son dénominateur), C1 vaudrait environ 7,8 %, encore au-dessus de 5 % ; effet sur C2, C3 et C4 non borné. La décision n'en dépend pas.
+
+### Clôture sans code (27/12/2026, DEC-306)
+
+- **Décision du propriétaire** : « classe le L200 en dette et lance le L100b » (écrit dans la session d'origine, vérifié dans sa transcription). Position de Claude ici : valider k = 0,13, effet discret ; la session d'origine conseillait la dette.
+- **Dette D-112** : le gardien juge presque sans erreur s'il touchera le ballon le premier, quel que soit son niveau.
+- **À la reprise** : la règle, la sonde et les critères de retrait de cette fiche restent valables ; M1 est à rejouer si le moteur a changé ; k reste à valider par le propriétaire ; monter k pour voir la scène reste exclu (DEC-298).
+
 ## Après le code (200 matchs, contre le `L101`)
 
 Retrait si : ballons B gardés en baisse établie de plus de 10 points ; sorties perdues d'au moins 1 m dont la borne haute dépasse 0,6 par match (1,21 avant le `L101`, 0,13 après) ; demi-tours plus nombreux que la moitié des départs à tort ; batterie hors bande confirmée au rejeu.
@@ -118,14 +153,21 @@ Faute du gardien (`21c2`, à rouvrir par le propriétaire), carton rouge (`L86`,
 | Intégration, lecture et clôture | 50 min |
 | **Total** | **2 h 30** |
 
+**Réel** : environ 50 min le 27/12/2026 (rejeu, lecture, dette et clôture), pour 1 h 30 sans développement ni tests ; la préparation et la première M1 du 26/12 n'ont pas été relevées. Machine : 100 matchs sur GitHub, environ 30 min.
+
 Confiance : moyenne (M1 peut arrêter le ticket après 40 min). Temps machine à part : M1 environ 20 min, série de 200 matchs par moteur environ 1 h, banc et écran 35 min, suite 8 min.
 
 ## Acceptance criteria
 
-- [ ] Attribut et constante validés par le propriétaire avant le code
-- [ ] M1 tenue, critères figés avant
-- [ ] Erreur tirée une fois par ballon, dans les deux sens, qui fond à l'approche (scènes)
-- [ ] Série de 200 matchs : aucune condition de retrait
-- [ ] Déterminisme à graine fixée (deux exécutions, PC) ; suite complète passée ; contrôle « 99 contre 11 »
+- [x] Attribut validé (Decisions) ; constante k = 0,13 **non validée**, donc aucun code
+- [x] M1 tenue, critères figés avant, sur les deux moteurs (PC le 26/12, cloud le 27/12/2026)
+- [x] Sans objet, aucun code (DEC-306) : erreur tirée une fois par ballon, dans les deux sens, qui fond à l'approche (scènes)
+- [x] Sans objet, aucun code : série de 200 matchs : aucune condition de retrait
+- [x] Sans objet, aucun fichier de `v2engine/`, `scripts/` ou `tests/` modifié : déterminisme à graine fixée ; suite complète passée ; contrôle « 99 contre 11 »
 
 ## Comments
+
+- 27/12/2026 : rejeu de M1 dans le cloud (contrôle de sonde : SÉRIE POSSIBLE), quatre critères tenus ; DEC-306, dette D-112.
+- 27/12/2026, passage 1 : expert APPROVED_WITH_RESERVATIONS. A1 (rédaction : unité de k dans la DEC-306) corrigée ; A2 (24 instants) et A3 (le porteur proposé ne traite pas le jugement de la course) facultatives, reportées ici et dans la fiche `L106`.
+- 27/12/2026, passage 2 : expert APPROVED ; QC VALIDÉ (remarque : la borne de C1 à 14,0 % oubliait le numérateur ; corrigée, 7,8 % au pire).
+- 27/12/2026, passage 3 : expert APPROVED, clôture VALIDÉ. À la reprise, compter les ballons touchés par une intervention plutôt que les instants.
