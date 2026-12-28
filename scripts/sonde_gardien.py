@@ -14,7 +14,10 @@ Usage (PC) :
   contrôle : .venv\Scripts\python.exe -m scripts.sonde_gardien controle 54 --debut 3010 --processus 18 --json c.json
   lecture : .venv\Scripts\python.exe -m scripts.sonde_gardien lire --plan plan.json --rejeu r.json --controle c.json [--extension e.json]
   Throwing seul (ATT-02e, DEC-279) : .venv\Scripts\python.exe -m scripts.sonde_gardien lancer 108 --debut 3220 --processus 18 --json l.json
-  sa lecture : .venv\Scripts\python.exe -m scripts.sonde_gardien lire-lancer l.json"""
+  sa lecture : .venv\Scripts\python.exe -m scripts.sonde_gardien lire-lancer l.json
+  porte 3 (L106, contrat, partie E) : un attribut seul en match, puis lecture par la règle E
+    python -m scripts.sonde_gardien seul 54 --attribut Reflexes --debut N --processus 4 --json s.json
+    python -m scripts.sonde_gardien lire-porte --plan plan.json --rejeu r.json --seul s.json ... [--extension e.json]"""
 
 from __future__ import annotations
 
@@ -52,6 +55,10 @@ MATCHES, EXTENSION, CONTROL_SEEDS = 108, 108, 54
 STRIKE = {KICKING: "frappe du long ballon", THROWING: "geste du lancer"}
 RUN = {KICKING: "long ballon, course du receveur", THROWING: "lancer, course du receveur"}
 DRAWS = 4000
+# porte 3 (`L106`, DEC-323) : visibles à l'`ATT-02b` ; attributs opposés seuls en match, sans verdict ; matchs rejoués et extension
+SEEN = (FACE, HANDLING, RUSH, ECC)
+ALONE = (REFLEXES, FACE)
+GATE_MATCHES = 216
 
 # attribut -> (sens ; 0 : tendance, mesure rejouée, facteur)
 MEASURES = {
@@ -334,10 +341,11 @@ class KeeperProbe:
 
 def play(i: int, mode: str = "rejeu", high: str | None = None, duration_minutes: float = 90.0, probe: bool = True, keep_cases: bool = False) -> dict:
     """`rejeu` : vraies notes, Rushing Out à 60 ; `controle` : gardien de `high` tout à 85, l'autre tout à 60 ;
-    `lancer` : seul Throwing est posé, 85 chez le gardien de `high`, 60 chez l'autre."""
+    `lancer` : seul Throwing est posé, 85 chez le gardien de `high`, 60 chez l'autre ; tout nom d'attribut fait de même pour lui."""
     clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), KeeperProbe()
     notes = {t: {RUSH: LOW} for t in ("home", "away")} if mode == "rejeu" else {
-        t: dict.fromkeys((THROWING,) if mode == "lancer" else MEASURES, HIGH if t == high else LOW) for t in ("home", "away")}
+        t: dict.fromkeys((THROWING,) if mode == "lancer" else (mode,) if mode in MEASURES else MEASURES, HIGH if t == high else LOW)
+        for t in ("home", "away")}
     restore = collector.install() if probe else (lambda: None)
     real_build = match._build_players
     match._build_players = force_wrap(real_build, notes)
@@ -435,6 +443,35 @@ def plan(rows: list[dict]) -> dict[str, dict]:
         out[a] = {"absence": bool(seen <= sf.ABSENCE), "détectable": seen, "gestes": float(replay_table(rows, a)[:, 1].sum()) / len(rows),
                   "détectable au contrôle": control_detectable(rows, a)}
     return out
+
+
+def gate_report(rows: list[dict], alone: list[dict], chosen: dict[str, dict], more: list[dict] = ()) -> str:
+    """Porte 3 : la règle E sur le rejeu ; Reflexes et One on Ones opposés seuls en match, rapportés sans verdict."""
+    seeds = [{r["graine"] for r in part} for part in (rows, alone, more)]
+    assert not (seeds[0] & seeds[1] or seeds[0] & seeds[2] or seeds[1] & seeds[2]), "graines communes entre rejeu, contrôle et extension"
+    assert len(rows) == GATE_MATCHES and len(more) in (0, GATE_MATCHES), "série incomplète"
+    checks, both = Counter(), [*rows, *more]
+    for r in both:
+        checks.update(r["contrôles"])
+    assert checks["tirs"] == checks["tirs, même issue"] and checks["ballons libres"] == checks["ballons libres, même issue à 60"] \
+        and checks["relances du match"] == checks["relances du match, même ballon"], "le rejeu à la vraie note ne redonne pas le match : arrêt"
+    out = [f"{len(rows)} matchs rejoués, extension {len(more)}, {len(alone)} matchs un attribut à la fois ; même issue que le match partout"]
+    for a, (sense, label, _) in MEASURES.items():
+        found = gap(replay_table(rows, a))
+        held = sf.gate(found, sense, a in SEEN, chosen[a]["absence"])
+        out += [f"\n{a.upper()}", _line(label, found), f"  porte 3, règle E (une série) : {held}"]
+        if more and held == sf.EXTEND:  # un attribut déjà tranché n'est pas rejugé sur l'extension
+            found = gap(replay_table(both, a))
+            out += [_line("deux séries, " + label, found), "  porte 3, règle E (deux séries réunies) : " + sf.gate(found, sense, a in SEEN, chosen[a]["absence"], None, True)]
+        if a in ALONE:
+            mine = [r for r in alone if r["mode"] == a]
+            assert len(mine) == 2 * CONTROL_SEEDS, f"{a} : contrôle incomplet"
+            out.append(_line("seul en match, sans verdict, " + CONTROLS[a][1], gap(control_table(mine, a, a))))
+            faced = [[r["joué"][t][REFLEXES].get("gestes", 0) for r in mine for t in ("home", "away") if (t == r["haute"]) == top] for top in (True, False)]
+            conceded = [[r["score"][t == "home"] for r in mine for t in ("home", "away") if (t == r["haute"]) == top] for top in (True, False)]
+            out.append(f"  seul en match, témoins (jamais une cible) : tirs cadrés subis par match, {statistics.fmean(faced[0]):.2f} à 85, "
+                       f"{statistics.fmean(faced[1]):.2f} à 60 ; buts encaissés {statistics.fmean(conceded[0]):.2f} et {statistics.fmean(conceded[1]):.2f}")
+    return "\n".join(out)
 
 
 def cause(result: str, law_gap: float, changed: int) -> str:
@@ -565,16 +602,21 @@ def _load(path: str | None) -> list[dict]:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="action", required=True)
-    _, replay, sizing, control, reading, throwing, throw_reading = (
-        sub.add_parser(n) for n in ("loi", "rejeu", "plan", "controle", "lire", "lancer", "lire-lancer"))
+    _, replay, sizing, control, reading, throwing, throw_reading, single, gating = (
+        sub.add_parser(n) for n in ("loi", "rejeu", "plan", "controle", "lire", "lancer", "lire-lancer", "seul", "lire-porte"))
+    single.add_argument("--attribut", choices=ALONE, required=True)
+    gating.add_argument("--plan", required=True)
+    gating.add_argument("--rejeu", required=True)
+    gating.add_argument("--seul", nargs="+", required=True)
+    gating.add_argument("--extension")
     throw_reading.add_argument("fichier")
     sizing.add_argument("fichier")
-    for p in (replay, control, throwing):
+    for p in (replay, control, throwing, single):
         p.add_argument("graines", type=int)
         p.add_argument("--debut", type=int, required=True)
         p.add_argument("--processus", type=int, default=1)
         p.add_argument("--minutes", type=float, default=90.0)
-    for p in (replay, sizing, control, throwing):
+    for p in (replay, sizing, control, throwing, single):
         p.add_argument("--json", required=True)
     for name in ("--plan", "--rejeu", "--controle"):
         reading.add_argument(name, required=True)
@@ -595,12 +637,15 @@ def main(argv: list[str] | None = None) -> None:
     elif args.action == "lire":
         with open(args.plan, encoding="utf-8") as f:
             print(report(_load(args.rejeu), _load(args.controle), json.load(f), _load(args.extension)))
+    elif args.action == "lire-porte":
+        with open(args.plan, encoding="utf-8") as f:
+            print(gate_report(_load(args.rejeu), [r for path in args.seul for r in _load(path)], json.load(f), _load(args.extension)))
     elif args.action == "lire-lancer":
         print(throw_report(_load(args.fichier)))
     else:
         check_series(args.debut, args.graines)
         seeds = range(args.debut, args.debut + args.graines)
-        _run([(i, "rejeu") for i in seeds] if args.action == "rejeu" else [(i, args.action, side) for i in seeds for side in ("home", "away")],
+        _run([(i, "rejeu") for i in seeds] if args.action == "rejeu" else [(i, args.attribut if args.action == "seul" else args.action, side) for i in seeds for side in ("home", "away")],
              args.processus, args.json, args.minutes)
 
 

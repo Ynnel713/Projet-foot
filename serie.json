@@ -1,0 +1,53 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "attr-l164c2",
+   "ref": "6d52f4a0afcdf74727d24b33f11a0e3b62c3f570",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-attr-l164c2 --sondes trace"
+  },
+  {
+   "nom": "attr-l164d",
+   "ref": "7a8a327b3950b159c0aaf5c3b0d8a02b0d100be3",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-attr-l164d --sondes trace"
+  },
+  {
+   "nom": "attr-l101",
+   "ref": "91ae86f3ae2f40eef43c2eb5f54df50eb0fdd5af",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-attr-l101 --sondes trace"
+  },
+  {
+   "nom": "attr-l100a1",
+   "ref": "164def07962be39d4348339c30329580ef55c9cd",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-attr-l100a1 --sondes trace"
+  },
+  {
+   "nom": "attr-ref",
+   "ref": "d26dc1aaa1b71ea05ddabeec2aa606366e23b592",
+   "debut": 0,
+   "n": 40,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-attr-ref --sondes trace"
+  },
+  {
+   "nom": "attr-cand",
+   "ref": "",
+   "debut": 0,
+   "n": 40,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-attr-cand --sondes trace"
+  }
+ ]
+}
