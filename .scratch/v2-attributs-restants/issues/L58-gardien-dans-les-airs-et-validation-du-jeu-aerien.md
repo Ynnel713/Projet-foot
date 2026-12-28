@@ -24,6 +24,17 @@
 
 À trancher au lancement, pas avant : l'attribut de chaque ligne et le double comptage (Fred), puis les constantes (propriétaire). Une seule décision de sortie : Command of Area se branche dans `gardien.race`, ou la remplace sur les centres, jamais à côté. Base à mesurer d'abord : sorties et prises du gardien sur centre avec le moteur du moment. La faute du gardien en sortie aérienne (`21c7`) n'est pas dans ce lot : question posée à part au propriétaire.
 
+**Dettes reçues (28/12/2026, DEC-317 et DEC-318)** : D-78 (ballon laissé descendre et perdu), D-81 (remise de la tête presque toujours réussie), D-123 (contre à hauteur de tête : jambe d'un mètre, 26,8 % de têtes contrées contre 10,2 au réel). La tête au but (D-122) passe avant ce lot.
+
+**Première partie proposée, « arrêt du gardien sur tir » (28/12/2026, DEC-319, dette D-125 ; rangement en attente de la réponse du propriétaire)**. Demandes du propriétaire, mot pour mot :
+
+- « Pense aux diversités des têtes, qui partent en hauteur, tête piquée avec rebond ou pas, croisée, décroisée, cadrée, non cadrée, poteau, barre, claquette gardien qui met en corner, gardien qui bloque, qui repousse, etc tout doit être possible »
+- « D'ailleurs les réactions des gardiens par rapport aux rebond sont particulières dans la réalité, c'est piegeux et certains se font surprendre »
+- « Les poteaux, barres, rebonds, le fait que le gardien soit surpris (repousse plutôt que bloque par exemple) doivent avoir des fréquences réaliste »
+- « Inclu également les arrêts du pied du gardien car parfois c'est la meilleure solution, pareil toujours a fréquence réaliste »
+
+Après le `L32` (puissance de frappe) et la reprise de la tête. Principe, critères F1 à F7 et scène du rebond : DEC-319. À corriger aussi, la prise des mains : captés 56,6 % des arrêts [54,5 ; 58,7] sur le moteur actuel (`L100c-comparaison.log`, 300 matchs, cloud), 54 % au plus au réel des mains seules. Repères : `../../v2-realisme/mesures/L56-arrets-du-pied.log`, `L56-frequences-reel.log`. L'estimation du lot (environ 8 h) est à refaire au découpage.
+
 **Changements de comportement du moteur :** plusieurs depuis le 27/12/2026 (1 à l'origine). Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
 **Blocked by :** `L37`, `L39`, `L55`, `L56`, `L57` (dépendances des tickets fusionnés, ramenées aux lots).

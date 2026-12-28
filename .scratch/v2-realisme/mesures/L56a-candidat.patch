@@ -1,0 +1,914 @@
+diff -ruN a/tests/test_v2engine_contextes.py b/tests/test_v2engine_contextes.py
+--- a/tests/test_v2engine_contextes.py	2026-12-28 05:17:21.560433488 +0000
++++ b/tests/test_v2engine_contextes.py	2026-12-28 05:17:21.612185748 +0000
+@@ -39,7 +39,10 @@
+                               "couverture de la profondeur", "placement sur une ligne de passe",
+                               "garder le ballon après un contact", "geste en déséquilibre",
+                               "timing de la passe en profondeur", "lire l'intention du passeur", "remise de la tête",
+-                              "choix du côté du tir"}
++                              "choix du côté du tir", "tête au but"}
++    # ticket v2-realisme/L56a, poids de la DEC-317, appliqués par délégation du propriétaire (DEC-312)
++    assert contextes.TETE_AU_BUT.poids == (("Heading", 0.7), ("Finishing", 0.3))
++    assert contextes.TETE_AU_BUT.temps == contextes.EXECUTION
+     # ticket v2-realisme/L100c, poids validés par le propriétaire le 27/12/2026 (DEC-310)
+     assert contextes.CHOIX_DU_COTE.poids == (("Decisions", 0.7), ("Finishing", 0.3))
+     assert contextes.CHOIX_DU_COTE.temps == contextes.DECISION
+diff -ruN a/tests/test_v2engine_geste_tete.py b/tests/test_v2engine_geste_tete.py
+--- a/tests/test_v2engine_geste_tete.py	2026-12-28 05:17:21.562658039 +0000
++++ b/tests/test_v2engine_geste_tete.py	2026-12-28 05:17:21.614434615 +0000
+@@ -40,7 +40,8 @@
+                                                                                                         0.4)
+     assert HEADER_NEUTRAL_NOTE == 50
+     # Passing n'est plus neutre depuis le ticket v2-realisme/L55a (DEC-229) : la remise de la tête la lit (contexte et dosage)
+-    assert set(HEADER_NEUTRAL_ATTRIBUTES) == {"Technique", "Crossing", "Finishing", "Long Shots"}
++    # ni Finishing depuis le ticket v2-realisme/L56a (DEC-317) : le tir de la tête la lit (contexte « tête au but »)
++    assert set(HEADER_NEUTRAL_ATTRIBUTES) == {"Technique", "Crossing", "Long Shots"}
+ 
+ 
+ def test_header_twin_neutralises_only_the_gesture_notes() -> None:
+diff -ruN a/tests/test_v2engine_tete_au_but.py b/tests/test_v2engine_tete_au_but.py
+--- a/tests/test_v2engine_tete_au_but.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tests/test_v2engine_tete_au_but.py	2026-12-28 05:17:21.618937080 +0000
+@@ -0,0 +1,169 @@
++"""Tête au but (ticket v2-realisme/L56a, DEC-317) : le tir de la tête part de la hauteur du contact, avec la force que le
++choc permet ; sa précision lit le contexte « tête au but » (Heading 0,7, Finishing 0,3)."""
++
++from __future__ import annotations
++
++import math
++from dataclasses import replace
++
++import pytest
++
++from v2engine import decision, freinage, hauteur, match, possession, shooting
++from v2engine.ball_state import BallState
++from v2engine.contextes import TETE_AU_BUT
++from v2engine.decision import evaluate_options, header_twin
++from v2engine.flux import seed_streams
++from v2engine.geometry import Vec2
++from v2engine.match import TICK_SECONDS
++from v2engine.movement import PlayerState
++from v2engine.shooting import FOOT_LAUNCH, SHOT_AIM_HEIGHT_M, launch_to, shot_error_sigma, shot_launch, shooting_note
++from v2engine.tete import S_REF, flight_speed_mps, header_max_speed_mps, sensitivity
++
++GOAL = Vec2(105.0, 34.0)
++CROSS = Vec2(-3.0, 14.0)  # ballon qui vient du côté, comme sur un centre
++
++
++def _p(name: str = "A", x: float = 97.0, y: float = 34.0, team: str = "home", poste: str = "BU", **notes: int) -> PlayerState:
++    return PlayerState(name=name, team=team, poste=poste, position=Vec2(x, y), velocity=Vec2(0.0, 0.0), pace=60,
++                       acceleration=60, stamina=60, home_target=Vec2(x, y), facing=Vec2(1.0 if team == "home" else -1.0, 0.0),
++                       attributes={k.replace("_", " "): v for k, v in notes.items()})
++
++
++def _head(player: PlayerState, ball: Vec2 = CROSS, z: float = 2.0) -> PlayerState:
++    return header_twin(player, 1.0, ball, z)
++
++
++@pytest.mark.parametrize("force,distance,rise", [(17.0, 8.0, -1.0), (13.0, 12.0, -1.3), (20.0, 5.0, 1.0), (15.0, 14.0, 0.3)])
++def test_flight_speed_uses_the_whole_force_and_no_more(force: float, distance: float, rise: float) -> None:
++    speed, reached = flight_speed_mps(force, distance, rise)
++    flight = freinage.travel_time_s(distance, speed, airborne=True)
++    climb = rise / flight + 0.5 * hauteur.GRAVITY_M_S2 * flight
++    assert reached
++    assert math.hypot(speed, climb) == pytest.approx(force, rel=1e-6)
++
++
++def test_flight_speed_says_when_the_force_is_too_weak() -> None:
++    assert flight_speed_mps(5.0, 12.0, 1.0)[1] is False
++    assert flight_speed_mps(0.0, 12.0, 1.0) == (0.0, False)
++
++
++def test_foot_shot_keeps_its_launch() -> None:
++    assert shot_launch(_p(), GOAL) is FOOT_LAUNCH
++    assert FOOT_LAUNCH == (possession.MAX_PASS_MPS, possession.MAX_PASS_MPS, 0.0, 1.0)
++
++
++def test_header_launch_reads_the_shock_and_the_contact_height() -> None:
++    shooter = _head(_p(Heading=60))
++    launch = shot_launch(shooter, GOAL)
++    offset = GOAL - shooter.position
++    force = header_max_speed_mps(CROSS, offset, shooter)
++    assert launch.force_mps == force and launch.z0_m == 2.0
++    assert launch.speed_mps < force < possession.MAX_PASS_MPS  # une part de la force porte le ballon en hauteur
++    assert launch.spread == pytest.approx(sensitivity(CROSS, offset.normalized() * force, shooter.velocity) / S_REF)
++
++
++def test_header_shot_needs_a_shock_strong_enough() -> None:
++    lent = _head(_p(x=89.0, Heading=20), Vec2(0.0, 0.0))
++    lent = replace(lent, neck_share=0.1)
++    assert shot_launch(lent, GOAL) is None
++    assert shooting.occasion_quality(lent, GOAL, None, []) == 0.0
++    assert "shot" not in {a.kind for a in evaluate_options(lent, [lent], GOAL, None)}
++    assert "shot" in {a.kind for a in evaluate_options(_p(x=89.0, Heading=20), [_p(x=89.0)], GOAL, None)}  # au pied
++
++
++@pytest.mark.parametrize("at_line", [0.0, 0.8, 2.0, 2.6])
++def test_header_flight_crosses_the_line_at_the_height_it_was_given(at_line: float) -> None:
++    launch = shot_launch(_head(_p(Heading=60)), GOAL)
++    speed, rise, height = launch_to(launch, at_line, 8.0)
++    assert height == at_line
++    assert math.hypot(speed, rise) <= launch.force_mps * 1.01  # temps de vol par pas du moteur contre temps continu
++    flight = freinage.stepped_travel_time_s(8.0, speed, TICK_SECONDS, airborne=True)
++    assert hauteur.height_at(launch.z0_m, rise, flight)[0] == pytest.approx(at_line, abs=1e-6)
++
++
++def test_higher_header_is_slower_and_out_of_reach_height_falls_short() -> None:
++    launch = shot_launch(_head(_p(Heading=60)), GOAL)
++    assert launch_to(launch, 2.3, 8.0)[0] < launch_to(launch, 0.5, 8.0)[0]
++    weak = launch._replace(force_mps=6.0)
++    speed, rise, height = launch_to(weak, 4.0, 8.0)
++    assert height < 4.0 and math.hypot(speed, rise) <= 6.0 + 1e-9
++
++
++def test_header_precision_reads_heading_and_finishing_in_and_out_of_the_box() -> None:
++    assert dict(TETE_AU_BUT.poids) == {"Heading": 0.7, "Finishing": 0.3}
++    for x in (97.0, 86.0):  # dans la surface, puis dehors : Long Shots n'est jamais lu de la tête
++        note = lambda **k: shooting_note(_head(_p(x=x, **{"Heading": 60, "Finishing": 60, "Long_Shots": 60, **k})))
++        assert note(Heading=80) - note() == pytest.approx(14.0)
++        assert note(Finishing=80) - note() == pytest.approx(6.0)
++        assert note(Long_Shots=90) == note()
++    foot = lambda **k: shooting_note(_p(**{"Heading": 60, "Finishing": 60, **k}))
++    assert foot(Heading=90) == foot()  # au pied, Heading ne compte pas
++
++
++def test_better_header_is_more_precise_and_stronger() -> None:
++    weak, strong = (_head(_p(Heading=h, Finishing=60)) for h in (40, 85))
++    assert shot_error_sigma(strong, GOAL, []) < shot_error_sigma(weak, GOAL, [])
++    assert shot_launch(strong, GOAL).force_mps > shot_launch(weak, GOAL).force_mps
++    keeper = _p("K", 103.5, 34.0, "away", "GK")
++    assert shooting.occasion_quality(strong, GOAL, keeper, [keeper]) > shooting.occasion_quality(weak, GOAL, keeper, [keeper])
++
++
++def test_header_shot_pays_no_rotation(monkeypatch: pytest.MonkeyPatch) -> None:
++    """La tête ne se tourne pas avant de frapper : le choc porte déjà son orientation (pas de double compte)."""
++    def value(player: PlayerState) -> float:
++        rival = _p("D", player.position.x - 2.0, 34.0, "away")
++        return next(a.value for a in evaluate_options(player, [player, rival], GOAL, None) if a.kind == "shot")
++
++    foot = _p(Heading=60, Finishing=60)
++    head = _head(foot)
++    before = value(head), value(foot)
++    monkeypatch.setattr(decision, "rotation_delay_s", lambda *a, **k: 1.0)
++    assert value(head) == before[0]
++    assert value(foot) < before[1]
++
++
++def test_clearance_length_error_never_breaks_the_root(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Point C : un tirage extrême de longueur (moins de - 100 %) donne une vitesse nulle, pas une erreur."""
++    monkeypatch.setattr(possession, "pass_error_sigmas", lambda *a, **k: (0.0, 1.0))
++    monkeypatch.setattr(possession.PASSE, "gauss", lambda mu, sigma: -10.0 * sigma)
++    out, rise = possession.header_clearance_launch(_p(Heading=60), Vec2(1.0, 0.0), CROSS, 2.0, [])
++    assert out.length() == 0.0 and rise == 0.0
++
++
++def _chances(shooter: PlayerState, keeper: PlayerState, opponents: list[PlayerState]) -> tuple[float, float, float]:
++    return shooting._header_shares(_head(shooter), GOAL, keeper, [keeper, *opponents], (0.0,), [], 0)[0]
++
++
++def test_a_defender_blocks_where_he_runs_not_where_he_stands() -> None:
++    """Le ballon de la tête met plus d'une demi-seconde : un défenseur qui sort de sa route ne le contre plus, un autre qui y
++    entre le contre."""
++    shooter, keeper = _p(x=94.0, Heading=70), _p("K", x=104.0, team="away", poste="GK")
++    standing, beside = _p("D", x=99.0, team="away", poste="DC"), _p("E", x=99.0, y=31.0, team="away", poste="DC")
++    leaving, arriving = replace(standing, velocity=Vec2(0.0, 6.0)), replace(beside, velocity=Vec2(0.0, 6.0))
++    blocked = {n: _chances(shooter, keeper, [d])[1] for n, d in
++               (("sur place", standing), ("part", leaving), ("à côté", beside), ("arrive", arriving))}
++    assert blocked["part"] < blocked["sur place"]
++    assert blocked["à côté"] < blocked["arrive"]
++
++
++def test_header_chance_is_what_the_match_plays() -> None:
++    """La chance jugée (`occasion_quality`) est la part de buts des tirs joués par le match, défenseurs et gardien en mouvement."""
++    keeper = replace(_p("K", x=102.5, y=34.8, team="away", poste="GK", Reflexes=70), velocity=Vec2(0.5, -2.0))
++    defender = replace(_p("D", x=100.0, y=32.0, team="away", poste="DC"), velocity=Vec2(2.0, 1.5))
++    shooter = _p(x=98.0, y=36.0, Heading=80, Finishing=60)
++    judged = shooting.occasion_quality(_head(shooter), GOAL, keeper, [keeper, defender], [])
++    shots, goals = 1200, 0
++    for k in range(shots):
++        seed_streams(k)
++        players = [replace(p) for p in (shooter, keeper, defender)]
++        ball, events, scored = BallState(position=shooter.position, velocity=CROSS), [], None
++        match._head(ball, players[0], decision.Action("shot", 1.0), players, 0.0, None, events, None, "centre", 2.0, 1.0)
++        for tick in range(1, 100):
++            if ball.shot_flight is None or scored is not None:
++                break
++            for p in players:
++                p.position = p.position + p.velocity * TICK_SECONDS
++            scored = match._step_ball(ball, TICK_SECONDS, players, tick * TICK_SECONDS, shots=events)
++        goals += scored is not None
++    assert 0.05 < judged < 0.95
++    assert goals / shots == pytest.approx(judged, abs=0.045)  # trois écarts-types du hasard des tirs
+diff -ruN a/v2engine/ball_state.py b/v2engine/ball_state.py
+--- a/v2engine/ball_state.py	2026-12-28 05:17:21.525546627 +0000
++++ b/v2engine/ball_state.py	2026-12-28 05:17:21.537666866 +0000
+@@ -9,6 +9,7 @@
+ from typing import TYPE_CHECKING
+ 
+ from v2engine.geometry import Vec2
++from v2engine.possession import MAX_PASS_MPS
+ 
+ if TYPE_CHECKING:
+     from v2engine.attaque_surface import BoxAttacker, BoxGuard, BoxTrigger
+@@ -37,6 +38,7 @@
+     keeper_profile: tuple[float, float, float] | None = None  # réaction (s), portée debout (m), plongeon (m/s) : 03b1, 03d
+     screens: tuple[Vec2, ...] = ()  # joueurs qui lui masquent le tir à la frappe (ticket v2-realisme/05k)
+     keeper_read: bool | None = None  # parti tôt (03l) : du bon côté (True), à contre-pied (False) ; None : il attend
++    speed_mps: float = MAX_PASS_MPS  # vitesse horizontale au départ : celle du choc pour une tête (ticket v2-realisme/L56a)
+     tried: set[str] = field(default_factory=set)  # défenseurs qui ont déjà tenté de contrer ce tir (ticket 05c)
+ 
+ 
+diff -ruN a/v2engine/contextes.py b/v2engine/contextes.py
+--- a/v2engine/contextes.py	2026-12-28 05:17:21.526461421 +0000
++++ b/v2engine/contextes.py	2026-12-28 05:17:21.538346272 +0000
+@@ -144,6 +144,14 @@
+ REMISE_DE_LA_TETE = Contexte("remise de la tête", EXECUTION, (("Heading", 0.7), ("Passing", 0.3)), "v2-realisme/L55a",
+                              "possession.header_pass_note")
+ 
++# Tête au but (ticket v2-realisme/L56a, DEC-317) : précision d'un tir de la tête, dans la surface comme dehors : la qualité
++# du geste de la tête (Heading) et le sens du but (Finishing) (`shooting.shooting_note`), à la place de Finishing ou Long
++# Shots, qui restent au pied. Poids proposés au lot v2-attributs-contextes/L14, repris par la remarque du propriétaire du
++# 22/12/2026 (« finishing devrait avoir un % je pense ») et par Fred ; appliqués par délégation du propriétaire (DEC-312) ;
++# source : non trouvé.
++TETE_AU_BUT = Contexte("tête au but", EXECUTION, (("Heading", 0.7), ("Finishing", 0.3)), "v2-realisme/L56a",
++                       "shooting.shooting_note")
++
+ # Choix du côté visé au tir (ticket v2-realisme/L100c, DEC-310) : au pied dans la surface, le tireur se trompe d'autant
+ # moins de côté qu'il décide bien (Decisions) et qu'il est bon finisseur (Finishing) (`shooting.aim_note`). Poids proposés
+ # par Fred, validés par le propriétaire le 27/12/2026 (« Oui, la finition compte pour 30 % ») ; source : non trouvé.
+@@ -155,7 +163,7 @@
+                                                   CHOIX_DEFENSIF, LIRE_LE_GESTE,
+                                                   GOUT_DU_RISQUE, COUVERTURE_DE_LA_PROFONDEUR, LIGNE_DE_PASSE,
+                                                   GARDER_LE_BALLON, GESTE_EN_DESEQUILIBRE, TIMING_DE_LA_PROFONDEUR,
+-                                                  LIRE_L_INTENTION, REMISE_DE_LA_TETE, CHOIX_DU_COTE)})
++                                                  LIRE_L_INTENTION, REMISE_DE_LA_TETE, TETE_AU_BUT, CHOIX_DU_COTE)})
+ 
+ 
+ def contextual_rating(player, contexte: Contexte | str) -> float:
+diff -ruN a/v2engine/decision.py b/v2engine/decision.py
+--- a/v2engine/decision.py	2026-12-28 05:17:21.526862502 +0000
++++ b/v2engine/decision.py	2026-12-28 05:17:21.538612128 +0000
+@@ -33,7 +33,7 @@
+                                   keeper_kick_reach_m, max_pass_reach_m,
+                                   pass_success_probability, pass_travel_s,
+                                   pressure)
+-from v2engine.shooting import SHOOTING_RANGE_M, shot_outcome_shares
++from v2engine.shooting import SHOOTING_RANGE_M, shot_launch, shot_outcome_shares
+ from v2engine.tete import header_max_speed_mps
+ 
+ # Constantes produit validées par le propriétaire (24/10/2026).
+@@ -314,12 +314,12 @@
+ # jusqu'aux tickets 15c2 à 15c4. Remise de la tête (ticket v2-realisme/L55a, DEC-229) : Passing n'est plus neutre, la
+ # remise la lit dans son contexte (Heading 0,7, Passing 0,3) et dans le dosage ; Technique reste neutre et ne règle plus
+ # la remise (précision du jeu de première retirée pour la tête) ; le dégagement lit Heading seul (ticket L57b) ; le tir
+-# (L56) garde ses notes neutres.
++# lit le contexte « tête au but » (Heading 0,7, Finishing 0,3 ; ticket L56a, DEC-317).
+ HEADER_PASS_RANGE_M = 20.0
+ HEADER_SHOT_RANGE_M = 16.0
+ CLEARANCE_DISTANCE_M = 30.0
+ CLEARANCE_KEEP_SHARE = 0.4
+-HEADER_NEUTRAL_ATTRIBUTES = ("Technique", "Crossing", "Finishing", "Long Shots")
++HEADER_NEUTRAL_ATTRIBUTES = ("Technique", "Crossing", "Long Shots")
+ HEADER_NEUTRAL_NOTE = 50
+ # Choix en deux temps (revue de l'expert, A4, 04/11/2026). 1) La direction de conduite : son erreur sur chaque
+ # direction est tirée une fois pendant sa possession et gardée (il se fait une idée de l'espace et s'y tient ; tirée
+@@ -578,11 +578,12 @@
+     if not one_touch:  # contournement d'un défenseur à portée (ticket v2-realisme/04g, lot L18)
+         options += take_on_options(holder, opponents, gene, mode, seen_opponents, beaten)
+         options += hook_options(holder, opponents, gene, mode, seen_opponents, beaten)  # crochet (04h, lot L19)
+-    if holder_to_goal <= SHOOTING_RANGE_M:
++    if holder_to_goal <= SHOOTING_RANGE_M and shot_launch(holder, goal) is not None:  # tête trop faible : pas de tir (L56a)
+         # qualité de l'occasion (ticket 28a) : chance de but, contres compris (même loi qu'à la résolution) ; depuis le
+         # ticket v2-realisme/18k, un tir non marqué rend le ballon à l'adversaire (`shot_value`)
+         goal_chance, blocked = shot_outcome_shares(holder, goal, keeper, opponents, mates)  # écrans (ticket 05k)
+-        turn = rotation_delay_s(holder, goal - holder.position, SHOT_FREE_CONE_DEG)  # ticket 07e
++        # rotation avant la frappe (ticket 07e) ; de la tête, il ne se tourne pas : le choc porte déjà son orientation (L56a)
++        turn = 0.0 if holder.with_head else rotation_delay_s(holder, goal - holder.position, SHOT_FREE_CONE_DEG)
+         keep_turn = rotation_keep_probability(holder, gene, turn)
+         value = with_rotation(shot_value(holder, mode, goal_chance, blocked, goal), holder, mode, keep_turn)
+         seen_value = None
+@@ -1259,12 +1260,14 @@
+     return replace(chosen, point=point, best=gap < BEST_CHOICE_TOLERANCE, gap=gap, audit=audited(seen_chosen), **tagged)
+ 
+ 
+-def header_twin(player: PlayerState, neck_share: float = 1.0) -> PlayerState:
++def header_twin(player: PlayerState, neck_share: float = 1.0, ball_velocity: Vec2 = Vec2(0.0, 0.0),
++                z_m: float = 0.0) -> PlayerState:
+     """Double de `player` pour un geste de la tête (ticket v2-realisme/15c1) : notes du geste neutres
+     (`HEADER_NEUTRAL_ATTRIBUTES` à `HEADER_NEUTRAL_NOTE`), le reste identique (joueur sans fiche : notes par défaut) ;
+     provisoire, jusqu'aux tickets 15c2-15c4. `neck_share` : part du fouet du cou à cette hauteur de contact
+-    (`tete.neck_share`, ticket v2-realisme/L55c)."""
+-    return replace(player, neck_share=neck_share, with_head=True,
++    (`tete.neck_share`, ticket v2-realisme/L55c). `ball_velocity` : ballon reçu, `z_m` : hauteur du contact, d'où part son
++    tir (`shooting.shot_launch`, ticket v2-realisme/L56a)."""
++    return replace(player, neck_share=neck_share, with_head=True, head_ball=ball_velocity, head_z_m=z_m,
+                    attributes={**(player.attributes or {}),
+                                **{a: HEADER_NEUTRAL_NOTE for a in HEADER_NEUTRAL_ATTRIBUTES}})
+ 
+diff -ruN a/v2engine/hauteur.py b/v2engine/hauteur.py
+--- a/v2engine/hauteur.py	2026-12-28 05:17:21.528040139 +0000
++++ b/v2engine/hauteur.py	2026-12-28 05:17:21.539399777 +0000
+@@ -123,11 +123,12 @@
+     return HeightStep(z, vz, keep, bounces, first)
+ 
+ 
+-def launch_vz_to(z_target_m: float, flight_s: float | None) -> float:
++def launch_vz_to(z_target_m: float, flight_s: float | None, z0_m: float = 0.0) -> float:
+     """Vitesse verticale de départ d'un ballon frappé au sol pour que son bas soit à `z_target_m` après `flight_s`
+     secondes de chute libre (ticket 02a2) : `vz0 = (z + ½·g·T²) / T`. Durée nulle ou inconnue : 0 (frappe à plat).
++    `z0_m` : hauteur de départ d'une tête (ticket v2-realisme/L56a), 0 au pied.
+     Non bornée (décision du propriétaire du 27/11/2026, ticket 14a2b) : les tirs gardent la hauteur tirée, dont dépend
+     leur issue ; borner `vz` faisait d'un tir de près tiré au-dessus de la barre un but."""
+     if flight_s is None or flight_s <= 0.0:
+         return 0.0
+-    return (max(0.0, z_target_m) + 0.5 * GRAVITY_M_S2 * flight_s * flight_s) / flight_s
++    return (max(0.0, z_target_m) - z0_m + 0.5 * GRAVITY_M_S2 * flight_s * flight_s) / flight_s
+diff -ruN a/v2engine/match.py b/v2engine/match.py
+--- a/v2engine/match.py	2026-12-28 05:17:21.528404945 +0000
++++ b/v2engine/match.py	2026-12-28 05:17:21.539646934 +0000
+@@ -75,8 +75,8 @@
+ from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial_rival, under as aerial_under
+ from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
+                               award, foul_restart, is_aerial, kickoff, restart_target)
+-from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
+-                               WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
++from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED,
++                               WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, launch_to, shot_launch, ShotLaunch,
+                                KEEPER_DIVE, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
+                                keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_toward_mps,
+                                lean_side_y,
+@@ -494,11 +494,13 @@
+     return "dribble" if shooter.position.distance_to(came[2]) > DRIBBLE_ORIGIN_M else came[1]
+ 
+ 
+-def _shank(ball: BallState, shooter: PlayerState, goal: Vec2, now_s: float) -> None:
++def _shank(ball: BallState, shooter: PlayerState, goal: Vec2, now_s: float, launch: ShotLaunch) -> None:
+     """Tir dévissé (ticket v2-collectif/35b) : ballon lent, très écarté, libre ; le tireur ne le rejoue pas aussitôt, et
+-    c'est lui le dernier toucheur si le ballon sort."""
++    c'est lui le dernier toucheur si le ballon sort. `launch` : vitesse et hauteur de départ (tête, ticket L56a)."""
+     ball.holder = None
+-    ball.velocity = shank_velocity(shooter, goal, SHOT_SPEED_MPS)
++    ball.velocity = shank_velocity(shooter, goal, launch.speed_mps)
++    if shooter.with_head:
++        ball.z = launch.z0_m
+     ball.position = clamp_to_pitch(shooter.position + ball.velocity.normalized() * CONTROL_RADIUS_M)
+     ball.last_toucher = shooter.name
+     ball.control_ban_until_s[shooter.name] = now_s + MISS_RETRY_S
+@@ -538,7 +540,7 @@
+     # tir masqué (ticket v2-realisme/05k) : il voit le ballon en retard, selon l'angle du tir avec sa ligne au tireur
+     sight, path = at - flight.origin, point - flight.origin  # angle signé du tir avec sa ligne au tireur
+     theta = math.atan2(sight.x * path.y - sight.y * path.x, sight.x * path.x + sight.y * path.y)
+-    delay = screen_delay_s(flight.origin, at, flight.screens, theta)
++    delay = screen_delay_s(flight.origin, at, flight.screens, theta, flight.speed_mps)
+     if rank >= 0:
+         shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap,
+                               keeper_speed_mps=ball.velocity.length(),  # vitesse au début du pas (réserve A4, 05h)
+@@ -570,7 +572,8 @@
+     if diving and outcome != HELD:  # capté : il a le ballon en main, pas de temps au sol (ticket L37b)
+         _keeper_down(ball, keeper, now_s)
+     _log(ball, now_s, ARRET, keeper.team, keeper.name, outcome)
+-    _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point)
++    _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point,
++                 flight.speed_mps)
+     return True
+ 
+ 
+@@ -779,10 +782,10 @@
+ 
+ 
+ def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec2, goal: Vec2, shooter_team: str,
+-                 players: list[PlayerState], now_s: float, at: Vec2) -> None:
++                 players: list[PlayerState], now_s: float, at: Vec2, shot_mps: float = SHOT_SPEED_MPS) -> None:
+     """Suite d'un arrêt (ticket v2-collectif/28b) au point de contact `at` (réserve A2 du 05b) : capté, le gardien a le
+     ballon, amené à ce point (ponytail : pas de plongeon animé) ; repoussé, claqué ou relâché (`FUMBLED`, ticket 03b2),
+-    le ballon repart de ce point, libre."""
++    le ballon repart de ce point, libre. `shot_mps` : vitesse du tir au départ."""
+     if outcome == HELD:
+         keeper.position = clamp_to_pitch(at)
+         ball.holder = keeper.name
+@@ -797,7 +800,7 @@
+     if outcome == FUMBLED:  # relâché : ballon lent devant lui (ticket 03b2)
+         ball.velocity = fumble_velocity(goal, origin)
+     else:
+-        ball.velocity = parry_velocity(origin, goal, at, outcome, SHOT_SPEED_MPS)
++        ball.velocity = parry_velocity(origin, goal, at, outcome, shot_mps)
+     ball.position = clamp_to_pitch(at + ball.velocity.normalized() * CONTROL_RADIUS_M)
+     ball.last_toucher = keeper.name
+     ball.control_ban_until_s[keeper.name] = now_s + MISS_RETRY_S
+@@ -1493,10 +1496,11 @@
+                                        xg=neutral_xg(holder, goal, grounded, opponents, mates),
+                                        post_shot_xg=0.0 if outcome == SHANKED else None))
+             _log(ball, now_s, TIR_EVENT, holder.team, holder.name, outcome)
++        launch = shot_launch(holder, goal)  # du sol au pied, du contact de la tête (ticket v2-realisme/L56a)
+         error = draw_shot_error(holder, goal, opponents, grounded, mates)  # côté choisi d'après le gardien (L100c)
+         if error is None:
+             record(SHANKED)  # dévissé (ticket v2-collectif/35b)
+-            _shank(ball, holder, goal, now_s)
++            _shank(ball, holder, goal, now_s, launch)
+             return None
+         # Tir en vol (tickets v2-realisme/05a et 05b, allumé au 05h) : aucun tirage du but ni du contre ici, l'issue se
+         # lit sur son trajet : contre si un défenseur le touche (05c), arrêt si le gardien l'atteint, but ou sortie de
+@@ -1506,7 +1510,6 @@
+         c, s = math.cos(error[0]), math.sin(error[0])
+         heading = Vec2(axis.x * c - axis.y * s, axis.x * s + axis.y * c)
+         ball.holder = None
+-        ball.velocity = heading * SHOT_SPEED_MPS
+         flight = ShotFlight(holder.team, shot_at, math.tan(error[1]), len(shots) - 1 if shots is not None else -1,
+                             shot_probability(holder, goal, grounded, opponents))
+         # Point d'arrivée sur la ligne et passage au plus près du gardien (ticket v2-realisme/05b) : il ne va que sur
+@@ -1515,8 +1518,13 @@
+         arrival = shot_at + heading * to_line
+         # tir depuis la ligne même (to_line = 0, rebond sur la ligne) : cadré lui aussi, jugé par le gardien à l'instant
+         # 0 (ticket v2-realisme/18h : avec `> 0`, il n'était pas cadré mais entrait quand même, sans jugement)
++        # hauteur (ticket v2-hauteur-ballon/02a2) : bas du ballon à la ligne à la hauteur tirée (`line_height_m`, cohérente
++        # avec l'issue), puis vitesses de départ (`launch_to`)
++        at_line = line_height_m(flight.slope, shot_error_sigma(holder, goal, opponents), to_line, 2.0 * BALL_RADIUS_M)
++        flight.speed_mps, rise_mps, at_line = launch_to(launch, at_line, to_line)
++        ball.velocity = heading * flight.speed_mps
+         flight.on_target = (to_line >= 0.0 and abs(arrival.y - GOAL_CENTER_Y) < GOAL_WIDTH_M / 2.0
+-                            and SHOT_AIM_HEIGHT_M + to_line * flight.slope < GOAL_HEIGHT_M)
++                            and at_line < GOAL_HEIGHT_M)
+         if keeper is not None:
+             flight.keeper_from, flight.keeper_velocity = keeper.position, keeper.velocity  # appuis à la frappe (03f)
+             # ses notes sur l'arrêt (ticket v2-attributs-restants/03b1) : Reflexes, One on Ones en face-à-face
+@@ -1527,7 +1535,7 @@
+                                                                         if p.name not in (holder.name, keeper.name)])
+             # départ anticipé (ticket v2-realisme/03l) : sur sa lecture du tireur, il part tôt du côté où il voit partir
+             # le ballon, ou à contre-pied ; élan le long de sa ligne pendant sa réaction (flux `lecture`)
+-            go, right = keeper_lean_odds(keeper, shot_at, flight.screens)
++            go, right = keeper_lean_odds(keeper, shot_at, flight.screens, None, flight.speed_mps)
+             if go > 0.0 and LECTURE.random() < go:
+                 flight.keeper_read = right_side = LECTURE.random() < right
+                 side = lean_side_y(shot_at, keeper.position, heading) * (1.0 if right_side else -1.0)
+@@ -1537,18 +1545,8 @@
+         if flight.on_target and keeper is not None:
+             along = (keeper.position.x - shot_at.x) * heading.x + (keeper.position.y - shot_at.y) * heading.y
+             flight.keeper_at_m = min(max(along, 0.0), to_line)
+-        # Hauteur (ticket v2-hauteur-ballon/02a2) : frappé du sol, le ballon passe la ligne avec le bas à la hauteur tirée
+-        # (`line_height_m`, cohérente avec l'issue) ; vitesse verticale au temps de trajet exact du moteur, en vol (traînée
+-        # seule, ticket v2-realisme/14a2b ; ponytail : `TICK_SECONDS`, comme `_launch_aerial`). Tir parti trop bas
+-        # (hauteur négative) : il retombe où la droite visée touche le sol (`ground_strike_m`), puis rebondit ou roule
+-        # jusqu'à la ligne (02a1). Tir qui ne va pas vers la ligne : à plat. Pas de borne de vitesse de frappe sur un tir
+-        # (décision du propriétaire du 27/11/2026) : la hauteur à la ligne décide de l'issue.
+         _ground(ball)
+-        if to_line > 0.0:
+-            at_line = line_height_m(flight.slope, shot_error_sigma(holder, goal, opponents), to_line, 2.0 * BALL_RADIUS_M)
+-            landing = ground_strike_m(at_line, to_line)
+-            ball.vz = hauteur.launch_vz_to(max(0.0, at_line), freinage.stepped_travel_time_s(
+-                landing, SHOT_SPEED_MPS, TICK_SECONDS, airborne=True))
++        ball.z, ball.vz = launch.z0_m, rise_mps
+         ball.shot_flight = flight
+         ball.shot_wide = not flight.on_target  # hors du cadre (ticket v2-realisme/03k)
+         ball.last_toucher = ball.released_by = holder.name
+@@ -1906,8 +1904,8 @@
+     perçoit (08d) ; rend l'action si elle se joue de la tête (tir, passe de première, dégagement), `None` pour
+     l'amorti, qui est « laisser descendre » (ticket v2-realisme/43i). `cushion` faux (ballon disputé, 43i) : pas
+     d'amorti, un geste de la tête, ou `None` si le choc n'en permet aucun (L57b, DEC-250). `neck` : part du fouet du cou
+-    à cette hauteur de contact (L55c) ; `z_contact` : cette hauteur, d'où partirait un dégagement (L57b)."""
+-    twin = header_twin(player, neck)
++    à cette hauteur de contact (L55c) ; `z_contact` : cette hauteur, d'où partiraient un dégagement (L57b) et un tir (L56a)."""
++    twin = header_twin(player, neck, ball_velocity, z_contact)
+     opponent_team = "away" if player.team == "home" else "home"
+     keeper = _goalkeeper(opponent_team, players)
+     rivals = [p for p in players if p.team != player.team]
+@@ -1925,15 +1923,15 @@
+           received: str, z_contact: float = 0.0, neck: float = 1.0) -> None:
+     """Joue le geste de la tête (ticket v2-realisme/15c1, report fusion-sur-main/04c). Remise (ticket v2-realisme/L55a,
+     DEC-229) : passe de son double, vitesse plafonnée par le choc tête contre ballon (`tete.header_max_speed_mps`, ballon
+-    reçu, direction du coéquipier, corps et élan du joueur), départ à la hauteur du contact `z_contact`. Tir, exécution
+-    provisoire (L56) : trajectoire actuelle d'un tir (`_execute`, son double aux notes du geste neutres). Dégagement
++    reçu, direction du coéquipier, corps et élan du joueur), départ à la hauteur du contact `z_contact`. Tir (ticket
++    v2-realisme/L56a, DEC-317) : force du choc depuis `z_contact` (`shooting.shot_launch`, lue sur son double). Dégagement
+     (ticket v2-realisme/L57b) : droit devant, toute la force du choc à 45° depuis `z_contact`, écart selon Heading
+     (`possession.header_clearance_launch`), joueurs qui l'attaquent retenus au départ comme pour tout ballon aérien
+     (règle du 15a2 de main, décision du propriétaire du 01/12/2026 : sans receveur visé, origine « dégagement de la
+     tête »). `received` : origine du ballon reçu, pour l'origine d'un tir de la tête (`_shot_origin`).
+     `neck` : part du fouet du cou à cette hauteur de contact (`tete.neck_share`, L55c), la même que pour le choix."""
+-    twin = header_twin(player, neck)
+     incoming = ball.velocity  # ballon reçu, avant le geste (L55a)
++    twin = header_twin(player, neck, incoming, z_contact)
+     ball.came_from = (player.name, received, player.position)  # origine d'un tir de la tête (réserve A2 de l'expert)
+     ball.position, ball.velocity = player.position, Vec2(0.0, 0.0)
+     _ground(ball)
+diff -ruN a/v2engine/movement.py b/v2engine/movement.py
+--- a/v2engine/movement.py	2026-12-28 05:17:21.528559530 +0000
++++ b/v2engine/movement.py	2026-12-28 05:17:21.539856220 +0000
+@@ -537,6 +537,10 @@
+     # double qui juge et joue la tête (`decision.header_twin`) ; 1 sur le joueur du match
+     neck_share: float = 1.0
+     with_head: bool = False  # vrai sur ce double seulement : il joue de la tête (ticket v2-realisme/L100c)
++    # sur ce double seulement (ticket v2-realisme/L56a) : vitesse du ballon qu'il reçoit et hauteur du contact (m), lues
++    # par son tir de la tête (`shooting.shot_launch`)
++    head_ball: Vec2 = Vec2(0.0, 0.0)
++    head_z_m: float = 0.0
+     # gardien encore au sol après un plongeon (ticket v2-attributs-restants/L37b) : temps restant (s), posé seulement sur
+     # la copie que lisent le tireur et la frappe (`gardien.on_the_ground`) ; 0 sur le joueur du match
+     down_s: float = 0.0
+diff -ruN a/v2engine/possession.py b/v2engine/possession.py
+--- a/v2engine/possession.py	2026-12-28 05:17:21.529276904 +0000
++++ b/v2engine/possession.py	2026-12-28 05:17:21.540302504 +0000
+@@ -305,7 +305,7 @@
+         header_spread=sensitivity(ball_velocity, out, player.velocity) / S_REF)
+     turn, stretch = (min(PASS_ERROR_BOUND_SIGMAS * s, max(-PASS_ERROR_BOUND_SIGMAS * s, PASSE.gauss(0.0, s)))
+                      for s in (sigma_angle, sigma_length))
+-    out = out * math.sqrt(min(1.0, 1.0 + stretch))
++    out = out * math.sqrt(min(1.0, max(0.0, 1.0 + stretch)))  # plancher : tirage extrême (ticket L56a)
+     cos_a, sin_a = math.cos(turn), math.sin(turn)
+     angle = math.radians(hauteur.MAX_LAUNCH_ANGLE_DEG)
+     return (Vec2(out.x * cos_a - out.y * sin_a, out.x * sin_a + out.y * cos_a) * math.cos(angle),
+diff -ruN a/v2engine/shooting.py b/v2engine/shooting.py
+--- a/v2engine/shooting.py	2026-12-28 05:17:21.529767432 +0000
++++ b/v2engine/shooting.py	2026-12-28 05:17:21.535797689 +0000
+@@ -10,19 +10,22 @@
+ 
+ import math
+ from dataclasses import replace
++from functools import lru_cache
+ from statistics import NormalDist
+ from types import MappingProxyType
++from typing import NamedTuple
+ 
+ from ligue1sim.pitch_geometry import GOAL_HEIGHT_M, GOAL_WIDTH_M
+ 
+ from v2engine.attributes import duel_probability, success_probability
+ from v2engine.condition import effective_rating
+-from v2engine.contextes import CHOIX_DU_COTE, contextual_rating
++from v2engine.contextes import CHOIX_DU_COTE, TETE_AU_BUT, contextual_rating
+ from v2engine import freinage, hauteur, portee
+ from v2engine.flux import TIR
+ from v2engine.geometry import Vec2, in_penalty_area
+ from v2engine.movement import PlayerState
+ from v2engine.possession import MAX_PASS_MPS
++from v2engine.tete import S_REF, flight_speed_mps, header_max_speed_mps, sensitivity
+ 
+ # Distance de tir maximale (m) : au-delà, l'option « tirer » n'existe pas pour le porteur (voir
+ # `decision.py`, qui choisit QUAND tirer). Constante validée par le propriétaire (24/10/2026,
+@@ -162,8 +165,11 @@
+     return penalty
+ 
+ 
+-def shooting_note(shooter: PlayerState) -> int:
+-    """Exécution du tir (ticket 28a) : Finishing dans la surface de réparation, Long Shots en dehors, jamais les deux."""
++def shooting_note(shooter: PlayerState) -> float:
++    """Exécution du tir (ticket 28a) : Finishing dans la surface de réparation, Long Shots en dehors, jamais les deux ; de la
++    tête, contexte « tête au but » (Heading 0,7, Finishing 0,3, ticket v2-realisme/L56a)."""
++    if shooter.with_head:
++        return contextual_rating(shooter, TETE_AU_BUT)
+     if in_penalty_area(shooter.team, shooter.position):
+         return effective_rating(shooter, "Finishing")
+     return effective_rating(shooter, "Long Shots")
+@@ -267,12 +273,66 @@
+ SHANK_ANGLE_DEG = (40.0, 90.0)
+ 
+ 
++class ShotLaunch(NamedTuple):
++    """Départ d'un tir (ticket v2-realisme/L56a, DEC-317), lu par toutes ses lois, à l'évaluation comme au départ :
++    `force_mps` la force du choc de la tête (vitesse totale ; au pied, inutilisée), `speed_mps` la vitesse horizontale du
++    ballon visé, `z0_m` la hauteur d'où il part, `spread` le facteur de l'écart d'exécution."""
++    force_mps: float
++    speed_mps: float
++    z0_m: float
++    spread: float
++
++
++FOOT_LAUNCH = ShotLaunch(MAX_PASS_MPS, MAX_PASS_MPS, 0.0, 1.0)
++
++
++def shot_launch(shooter: PlayerState, goal: Vec2) -> ShotLaunch | None:
++    """Départ du tir de `shooter` vers le centre du but `goal`. Au pied : du sol, à `possession.MAX_PASS_MPS`. De la tête
++    (ticket v2-realisme/L56a) : depuis la hauteur du contact, toute la force que le choc permet dans cette direction
++    (`tete.header_max_speed_mps`, vitesse totale, comme le dégagement du L57b), la plus grande vitesse horizontale qui
++    amène le ballon à la hauteur visée (`tete.flight_speed_mps`), écart multiplié par la sensibilité du choc
++    (`tete.sensitivity` / `tete.S_REF`, comme la remise du L55b). `None` : le choc ne peut pas l'envoyer jusqu'au but en
++    l'air, pas de tir (règle de la DEC-250)."""
++    if not shooter.with_head:
++        return FOOT_LAUNCH
++    offset = goal - shooter.position
++    force = header_max_speed_mps(shooter.head_ball, offset, shooter)
++    speed, reached = flight_speed_mps(force, offset.length(), SHOT_AIM_HEIGHT_M - shooter.head_z_m)
++    if not reached:
++        return None
++    out = offset.normalized() * force
++    return ShotLaunch(force, speed, shooter.head_z_m, sensitivity(shooter.head_ball, out, shooter.velocity) / S_REF)
++
++
++def launch_to(launch: ShotLaunch, at_line: float, to_line: float) -> tuple[float, float, float]:
++    """Vitesse horizontale et vitesse verticale de départ d'un tir qui passe la ligne, à `to_line` m, avec le bas à la hauteur
++    `at_line`, et cette hauteur (ticket v2-hauteur-ballon/02a2) : vitesse verticale au temps de trajet exact du moteur, en
++    vol (traînée seule, ticket v2-realisme/14a2b). Tir parti trop bas (hauteur négative) : il retombe où la droite visée
++    touche le sol (`ground_strike_m`). Pas de borne de vitesse de frappe au pied (décision du propriétaire du 27/11/2026) :
++    la hauteur à la ligne décide de l'issue. De la tête (ticket v2-realisme/L56a) : la force du choc est fixe, un ballon qui
++    monte plus va moins vite ; s'il ne peut pas atteindre cette hauteur, il passe plus bas."""
++    if to_line <= 0.0:
++        return launch.speed_mps, 0.0, at_line  # il ne va pas vers la ligne : à plat
++    if launch is FOOT_LAUNCH:
++        flight = freinage.stepped_travel_time_s(ground_strike_m(at_line, to_line), launch.speed_mps, _ENGINE_TICK_S,
++                                                airborne=True)
++        return launch.speed_mps, hauteur.launch_vz_to(max(0.0, at_line), flight), at_line
++    speed, reached = flight_speed_mps(launch.force_mps, to_line, at_line - launch.z0_m)
++    flight = freinage.stepped_travel_time_s(to_line, speed, _ENGINE_TICK_S, airborne=True)
++    if reached:
++        return speed, hauteur.launch_vz_to(at_line, flight, launch.z0_m), at_line
++    rise = math.sqrt(max(0.0, launch.force_mps ** 2 - speed ** 2))
++    return speed, rise, hauteur.height_at(launch.z0_m, rise, flight)[0] if flight is not None else 0.0  # il s'arrête avant
++
++
+ def shot_error_sigma(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]) -> float:
+     """Écart-type (rad) de l'écart du ballon à la visée : plus petit pour une bonne note, plus grand sous pression, et
+-    juste après un contact perdu (geste en déséquilibre, `PlayerState.off_balance`, ticket v2-attributs-contextes/06)."""
++    juste après un contact perdu (geste en déséquilibre, `PlayerState.off_balance`, ticket v2-attributs-contextes/06) ; de
++    la tête, multiplié par la sensibilité du choc (`shot_launch`, ticket v2-realisme/L56a)."""
+     skill = (duel_probability(shooting_note(shooter), _NEUTRAL_KEEPER_RATING) / 0.5) ** SHOOTER_SKILL_EXPONENT
+     pressure = shot_pressure(shooter, goal, opponents) * shot_composure_factor(shooter)
+-    return SHOT_ERROR_SIGMA_RAD * (1.0 + SHOT_ERROR_PRESSURE_GAIN * pressure) * (1.0 + shooter.off_balance) / skill
++    sigma = SHOT_ERROR_SIGMA_RAD * (1.0 + SHOT_ERROR_PRESSURE_GAIN * pressure) * (1.0 + shooter.off_balance) / skill
++    return sigma * shot_launch(shooter, goal).spread
+ 
+ 
+ def _inside(half_angle: float, sigma: float) -> float:
+@@ -487,12 +547,13 @@
+ 
+ 
+ def keeper_lean_odds(keeper: PlayerState | None, origin: Vec2, screens: tuple[Vec2, ...],
+-                     keeper_at: Vec2 | None = None) -> tuple[float, float]:
++                     keeper_at: Vec2 | None = None, speed_mps: float = MAX_PASS_MPS) -> tuple[float, float]:
+     """(chance de partir tôt, chance de lire le bon côté) du gardien sur un tir parti de `origin` (ticket 03l) ; il ne
+     part pas tôt masqué (`screens`) ou sur un tir qui met plus de `KEEPER_LEAN_MAX_FLIGHT_S` à lui. Sans gardien
+-    (`None`) : gardien de repli de la référence placé en `keeper_at` (`_goal_angles`), ou aucun si `keeper_at` manque."""
++    (`None`) : gardien de repli de la référence placé en `keeper_at` (`_goal_angles`), ou aucun si `keeper_at` manque.
++    `speed_mps` : vitesse du tir (`shot_launch`)."""
+     at = keeper.position if keeper is not None else keeper_at
+-    if at is None or screens or _flight_time_s(origin.distance_to(at)) > KEEPER_LEAN_MAX_FLIGHT_S:
++    if at is None or screens or _flight_time_s(origin.distance_to(at), speed_mps) > KEEPER_LEAN_MAX_FLIGHT_S:
+         return 0.0, 0.5
+     if keeper is None:
+         return KEEPER_LEAN_GO_AT_REFERENCE, KEEPER_LEAN_RIGHT_AT_REFERENCE
+@@ -540,10 +601,11 @@
+     return tuple(found)
+ 
+ 
+-def screen_delay_s(origin: Vec2, keeper_at: Vec2, screens: tuple[Vec2, ...], theta: float) -> float:
++def screen_delay_s(origin: Vec2, keeper_at: Vec2, screens: tuple[Vec2, ...], theta: float,
++                   speed_mps: float = MAX_PASS_MPS) -> float:
+     """Retard (s) avec lequel le gardien voit un tir masqué (ticket 05k) : temps de vol jusqu'à sa sortie du masque du
+     plus gênant des `screens` (`screens_between`), plafonné à `SCREEN_MAX_DELAY_S` ; 0 sans écran. `theta` : angle
+-    signé (rad) de la direction du tir avec la ligne tireur-gardien, positif vers la gauche."""
++    signé (rad) de la direction du tir avec la ligne tireur-gardien, positif vers la gauche ; `speed_mps` : sa vitesse."""
+     if not screens:
+         return 0.0
+     offset = keeper_at - origin
+@@ -558,25 +620,25 @@
+         # vu du gardien : le ballon à `x` le long de la ligne est à l'angle x·tan(theta)/(distance - x), le bord à
+         # edge/(distance - along) ; il en sort quand les deux s'égalent, au plus tard à la hauteur de l'écran
+         out = min(along, edge * distance / (slope * (distance - along) + edge))
+-        worst = max(worst, _flight_time_s(out / math.cos(min(abs(theta), 1.5))))
++        worst = max(worst, _flight_time_s(out / math.cos(min(abs(theta), 1.5)), speed_mps))
+     return min(SCREEN_MAX_DELAY_S, worst)
+ 
+ 
+ _ENGINE_TICK_S = 0.1  # pas de la boucle de match (`match.TICK_SECONDS`, égalité gardée par un test)
+ 
+ 
+-def _flight_time_s(distance_m: float) -> float:
+-    """Temps (s) que met un tir à parcourir `distance_m` dans la boucle de match : le ballon avance de sa vitesse à
++def _flight_time_s(distance_m: float, speed_mps: float = MAX_PASS_MPS) -> float:
++    """Temps (s) que met un tir parti à `speed_mps` à parcourir `distance_m` dans la boucle de match : le ballon avance de sa vitesse à
+     chaque pas, puis freine (`freinage.travel_time_s` au pas du moteur, en vol : un tir part toujours vers le haut,
+     ticket v2-realisme/14a2b) ; l'infini s'il n'arrive pas."""
+-    flight = freinage.travel_time_s(distance_m, MAX_PASS_MPS, _ENGINE_TICK_S, airborne=True)
++    flight = freinage.travel_time_s(distance_m, speed_mps, _ENGINE_TICK_S, airborne=True)
+     return math.inf if flight is None else flight
+ 
+ 
+-def _flight_distance_m(elapsed_s: float) -> float:
++def _flight_distance_m(elapsed_s: float, speed_mps: float = MAX_PASS_MPS) -> float:
+     """Distance (m) parcourue par un tir au bout de `elapsed_s`, pas entiers de la boucle de match (inverse de
+     `_flight_time_s`)."""
+-    return freinage.distance_after(MAX_PASS_MPS, elapsed_s, _ENGINE_TICK_S, airborne=True)
++    return freinage.distance_after(speed_mps, elapsed_s, _ENGINE_TICK_S, airborne=True)
+ 
+ 
+ def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_velocity: Vec2 = Vec2(0.0, 0.0),
+@@ -683,7 +745,7 @@
+     # départ anticipé du gardien (ticket 03l) : sans départ, bon côté, contre-pied, pondérés par leurs chances
+     fallback = goal + (shooter.position - goal).normalized() * KEEPER_REFERENCE_M  # repli neutre (`_goal_angles`)
+     go, right = keeper_lean_odds(keeper, shooter.position, _screens(shooter, keeper, opponents, mates)
+-                                 if keeper is not None else (), fallback)
++                                 if keeper is not None else (), fallback, shot_launch(shooter, goal).speed_mps)
+     if go > 0.0:
+         weights = (1.0 - go, go * right, go * (1.0 - right))
+         cases = (per_aim, _flight_shares(shooter, goal, keeper, opponents, aims, mates, 1),
+@@ -698,7 +760,10 @@
+            mates: list[PlayerState] = ()) -> tuple[float, float, float]:
+     """Visée (tickets v2-realisme/05l et L100c) : espérance sur les deux côtés, chacun à sa chance d'être visé
+     (`aim_shares`), dévissés compris : (chance de but sans les contres, chance d'être contré, chance de but et de ne pas
+-    être contré). Même loi à l'évaluation (décision, xG) et au départ du tir (`draw_shot_error`)."""
++    être contré). Même loi à l'évaluation (décision, xG) et au départ du tir (`draw_shot_error`). Tête dont le choc ne peut
++    pas envoyer le ballon au but (`shot_launch`) : aucune chance."""
++    if shot_launch(shooter, goal) is None:
++        return 0.0, 0.0, 0.0
+     sides = _aim_sides(shooter, goal, keeper, opponents, mates)
+     first, second = aim_shares(shooter, (sides[0][2], sides[1][2]))
+     return tuple(first * a + second * b for a, b in zip(*sides))
+@@ -860,6 +925,9 @@
+     (`BLOCK_CHANCE` par défenseur touché). La hauteur (sous la barre) ne joue que sur le but ; dans la portée du
+     gardien, marquent les tirs qui passent au-dessus de ses mains (ticket v2-hauteur-ballon/03b, `_goal_angles`). Visée
+     au centre du but ; avec `aims` (rad, ticket v2-realisme/05l), la liste des trois parts pour chaque visée, découpes calculées une fois."""
++    if shooter.with_head:
++        per_aim = _header_shares(shooter, goal, keeper, opponents, aims if aims is not None else (0.0,), mates, read)
++        return per_aim if aims is not None else per_aim[0]
+     sigma = shot_error_sigma(shooter, goal, opponents)
+     _, under = on_target_axes(shooter, goal, opponents)
+     scoring, kept_out, over_hands = _goal_angles(shooter, goal, keeper, sigma, opponents, mates, read)
+@@ -895,6 +963,101 @@
+     return [shares(aim) for aim in aims]
+ 
+ 
++# Instruments numériques de `_header_shares` (pas des constantes produit) : hauteurs de même chance, tranches de direction dans
++# le but et de chaque côté, étendue lue de chaque côté (écarts-types), durée de vol lue (s).
++_HEADER_HEIGHTS, _HEADER_IN, _HEADER_OUT, _HEADER_SPREADS, _HEADER_LONGEST_S = 15, 18, 6, 3.0, 3.0
++
++
++@lru_cache(maxsize=256)
++def _header_flights(launch: ShotLaunch, sigma: float, origin: Vec2, goal: Vec2, heading: Vec2,
++                    bodies: tuple[tuple[Vec2, Vec2, float], ...]) -> tuple[tuple[float, float, bool, float], ...]:
++    """Vols d'une tête partie dans la direction `heading`, un par hauteur de même chance, avec les lois du départ
++    (`match._execute` : `line_height_m`, `launch_to`) : vitesse horizontale, vitesse verticale, sous la barre sans la
++    toucher (comme les poteaux, `_goal_angles`), chance de passer les défenseurs. `bodies` : place,
++    vitesse et plafond de chacun ; il garde sa vitesse, et contre comme dans `match._blocked` : pas par pas, écart au plus
++    près, portée et hauteur à l'entrée dans `BLOCK_WIDTH_M`."""
++    to_line = (goal.x - origin.x) / heading.x if abs(heading.x) > 1e-9 else 0.0
++    dt, flights = _ENGINE_TICK_S, []
++    for k in range(_HEADER_HEIGHTS):
++        slope = math.tan(sigma * _STANDARD_NORMAL.inv_cdf((k + 0.5) / _HEADER_HEIGHTS))
++        speed, rise, at_line = launch_to(launch, line_height_m(slope, sigma, to_line, 2.0 * portee.BALL_RADIUS_M), to_line)
++        through, met, done = 1.0, set(), 0.0
++        for tick in range(int(_HEADER_LONGEST_S / dt)):
++            end = _flight_distance_m((tick + 1) * dt, speed)
++            if len(met) == len(bodies) or end <= done or 0.0 < to_line <= done:
++                break
++            for i, (place, velocity, ceiling) in enumerate(bodies):
++                if i in met:
++                    continue
++                x = origin.x + heading.x * done - place.x - velocity.x * tick * dt  # ballon vu du défenseur
++                y = origin.y + heading.y * done - place.y - velocity.y * tick * dt
++                dx, dy = heading.x * (end - done) - velocity.x * dt, heading.y * (end - done) - velocity.y * dt
++                length2 = dx * dx + dy * dy
++                near = min(1.0, max(0.0, -(x * dx + y * dy) / length2)) if length2 > 1e-12 else 0.0
++                gap = math.hypot(x + dx * near, y + dy * near)
++                if gap >= BLOCK_WIDTH_M:
++                    continue
++                entry = 0.0 if math.hypot(x, y) < BLOCK_WIDTH_M else \
++                    max(0.0, near - math.sqrt((BLOCK_WIDTH_M ** 2 - gap ** 2) / length2))
++                at_s = (tick + entry) * dt
++                if gap <= block_reach_m(at_s) and hauteur.height_at(launch.z0_m, rise, at_s)[0] <= ceiling:
++                    met.add(i)
++                    through *= 1.0 - BLOCK_CHANCE
++            done = end
++        flights.append((speed, rise, to_line > 0.0 and at_line + 2.0 * portee.BALL_RADIUS_M < GOAL_HEIGHT_M, through))
++    return tuple(flights)
++
++
++def _header_shares(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponents: list[PlayerState],
++                   aims: tuple[float, ...], mates: list[PlayerState], read: int) -> list[tuple[float, float, float]]:
++    """`_flight_shares` d'une tête (ticket v2-realisme/L56a) : mêmes parts, lues sur le vol réel. Le ballon met jusqu'à une
++    seconde et retombe : défenseurs, gardien, hauteur et vitesse changent avec la direction et la hauteur visée. Chaque
++    direction (tranches de l'écart en largeur) et chaque hauteur est un vol jugé par les lois du match : contres
++    (`_header_flights`), gardien au point de passage (`match._keeper_reaches`), cadre."""
++    launch, sigma, origin = shot_launch(shooter, goal), shot_error_sigma(shooter, goal, opponents), shooter.position
++    low, high, axis = _goal_angle(origin, goal, GOAL_WIDTH_M / 2.0 - portee.BALL_RADIUS_M)  # comme `_goal_angles`
++    keeper_at = keeper.position if keeper is not None else goal - axis * KEEPER_REFERENCE_M
++    momentum = keeper.velocity if keeper is not None else Vec2(0.0, 0.0)
++    ceiling = portee.player_ceiling_m(keeper) if keeper is not None else portee.neutral_keeper_ceiling_m()
++    reaction, standing, dive = keeper_profile(keeper, one_on_one(shooter, goal, list(opponents)))
++    screens = _screens(shooter, keeper, opponents, mates) if keeper is not None else ()
++    bodies = tuple((o.position, o.velocity, portee.player_ceiling_m(o)) for o in opponents if o.poste != "GK")
++    first, last = min(low, min(aims) - _HEADER_SPREADS * sigma), max(high, max(aims) + _HEADER_SPREADS * sigma)
++    edges = [first + (low - first) * k / _HEADER_OUT for k in range(_HEADER_OUT)] \
++        + [low + (high - low) * k / _HEADER_IN for k in range(_HEADER_IN)] \
++        + [high + (last - high) * k / _HEADER_OUT for k in range(_HEADER_OUT + 1)]
++    totals = [[0.0, 0.0, 0.0] for _ in aims]
++    for rank, (lo, hi) in enumerate(zip(edges, edges[1:])):
++        c, s = math.cos(0.5 * (lo + hi)), math.sin(0.5 * (lo + hi))
++        heading = Vec2(axis.x * c - axis.y * s, axis.x * s + axis.y * c)
++        flights = _header_flights(launch, sigma, origin, goal, heading, bodies)
++        scoring = goals = 0.0
++        if _HEADER_OUT <= rank < _HEADER_OUT + _HEADER_IN and heading.x * (goal.x - origin.x) > 0.0:
++            sight = keeper_at - origin
++            passing_m = min(max(sight.x * heading.x + sight.y * heading.y, 0.0), (goal.x - origin.x) / heading.x)
++            point = origin + heading * passing_m
++            lean = Vec2(0.0, KEEPER_LEAN_MPS * read * lean_side_y(origin, keeper_at, heading))
++            gap, toward = keeper_at.distance_to(point), keeper_toward_mps(momentum + lean, keeper_at, point)
++            theta = math.atan2(sight.x * heading.y - sight.y * heading.x, sight.x * heading.x + sight.y * heading.y)
++            for speed, rise, framed, through in flights:
++                passing_s = _flight_time_s(passing_m, speed)
++                if not framed or math.isinf(passing_s):
++                    continue
++                delay = screen_delay_s(origin, keeper_at, screens, theta, speed) if screens else 0.0
++                if gap > keeper_reach_m(passing_s, toward, reaction + delay, standing, dive) \
++                        or hauteur.height_at(launch.z0_m, rise, passing_s)[0] > ceiling:
++                    scoring += 1.0 / _HEADER_HEIGHTS
++                    goals += through / _HEADER_HEIGHTS
++        blocked = 1.0 - sum(through for *_, through in flights) / _HEADER_HEIGHTS
++        for total, aim in zip(totals, aims):
++            under, over = (0.0 if lo == first else _STANDARD_NORMAL.cdf((lo - aim) / sigma),
++                           1.0 if hi == last else _STANDARD_NORMAL.cdf((hi - aim) / sigma))
++            total[0] += (over - under) * scoring
++            total[1] += (over - under) * blocked
++            total[2] += (over - under) * goals
++    return [tuple(total) for total in totals]
++
++
+ def physical_shot_chance(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
+                          opponents: list[PlayerState], mates: list[PlayerState] = ()) -> float:
+     """Chance de but d'un tir non contré, calculée avec les lois de sa résolution (ticket v2-realisme/05e) : écart du
+diff -ruN a/v2engine/tete.py b/v2engine/tete.py
+--- a/v2engine/tete.py	2026-12-28 05:17:21.530171459 +0000
++++ b/v2engine/tete.py	2026-12-28 05:17:21.540884256 +0000
+@@ -32,7 +32,10 @@
+ from __future__ import annotations
+ 
+ import math
++from functools import lru_cache
++from typing import NamedTuple
+ 
++from v2engine import freinage, hauteur
+ from v2engine.condition import effective_rating
+ from v2engine.geometry import Vec2
+ 
+@@ -45,6 +48,7 @@
+ NECK_MARGIN_M = 0.20
+ NECK_FLOOR = 0.3
+ _AIM_TOLERANCE_RAD = math.radians(1.0)
++_HALVINGS = 40  # instrument numérique aussi (`flight_speed_mps`)
+ 
+ 
+ def sensitivity(ball_velocity: Vec2, out_velocity: Vec2, body_velocity: Vec2) -> float:
+@@ -101,16 +105,26 @@
+ def header_max_speed_mps(ball_velocity: Vec2, direction: Vec2, player) -> float:
+     """Vitesse horizontale la plus forte que `player` peut donner de la tête au ballon reçu à `ball_velocity` vers
+     `direction` (vecteur non nul) ; 0 si aucune orientation de la tête ne l'envoie dans cette direction."""
+-    length = direction.length()
+-    if length < 1e-9:
++    if direction.length() < 1e-9:
+         return 0.0
+-    aim = math.atan2(direction.y, direction.x)
+-    u = head_speed_mps(player)
++    return _strongest(ball_velocity, math.atan2(direction.y, direction.x), _Body(player.velocity, player.facing),
++                      head_speed_mps(player))
++
++
++class _Body(NamedTuple):
++    """Élan et orientation du corps au choc : tout ce que `head_velocity` lit du joueur."""
++    velocity: Vec2
++    facing: Vec2
++
++
++@lru_cache(maxsize=1024)  # un même choc est relu des dizaines de fois pour juger un tir (ticket v2-realisme/L56a)
++def _strongest(ball_velocity: Vec2, aim: float, body: _Body, u: float) -> float:
++    """Recherche de `header_max_speed_mps` : `aim` direction visée (rad), `u` vitesse de la tête."""
+     best = 0.0
+     for i in range(_STEPS):
+         angle = 2.0 * math.pi * i / _STEPS
+         normal = Vec2(math.cos(angle), math.sin(angle))
+-        out = strike(ball_velocity, normal, head_velocity(player, normal, u))
++        out = strike(ball_velocity, normal, head_velocity(body, normal, u))
+         if out is None:
+             continue
+         speed = out.length()
+@@ -120,3 +134,35 @@
+         if gap <= _AIM_TOLERANCE_RAD and speed > best:
+             best = speed
+     return best
++
++
++@lru_cache(maxsize=1024)
++def flight_speed_mps(force_mps: float, distance_m: float, rise_m: float) -> tuple[float, bool]:
++    """Plus grande vitesse horizontale d'une tête dont le choc donne `force_mps` en tout (√(vh² + vz²), comme le dégagement
++    du L57b) et qui passe `rise_m` au-dessus de son départ à `distance_m` (ticket v2-realisme/L56a, DEC-317) : vz = rise/T +
++    ½·g·T, T le temps de vol à vh. Second terme : faux si le choc est trop faible pour cette hauteur à cette distance ; la
++    vitesse rendue est alors celle qui s'en approche le plus."""
++    def needed(vh: float) -> float:
++        flight = freinage.travel_time_s(distance_m, vh, airborne=True)
++        return math.hypot(vh, rise_m / flight + 0.5 * hauteur.GRAVITY_M_S2 * flight)
++
++    if force_mps <= 1e-9 or distance_m <= 1e-9:
++        return max(0.0, force_mps), force_mps > 1e-9
++    low, high = 1e-3 * force_mps, force_mps  # force demandée : décroît, puis croît avec vh (minimum cherché par tiers)
++    for _ in range(_HALVINGS):
++        third = (high - low) / 3.0
++        if needed(low + third) <= needed(high - third):
++            high -= third
++        else:
++            low += third
++    easiest = 0.5 * (low + high)
++    if needed(easiest) > force_mps:
++        return easiest, False
++    low, high = easiest, force_mps
++    for _ in range(_HALVINGS):
++        mid = 0.5 * (low + high)
++        if needed(mid) <= force_mps:
++            low = mid
++        else:
++            high = mid
++    return low, True

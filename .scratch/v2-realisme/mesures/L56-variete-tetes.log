@@ -1,0 +1,39 @@
+Réel, 377 matchs, 1592 tirs de la tête (4.22 par match)
+Issue (1592)
+  Off T                                          669   42.0 %
+  Saved                                          335   21.0 %
+  Wayward                                        206   12.9 %
+  Blocked                                        162   10.2 %
+  Goal                                           154    9.7 %
+  Post                                            50    3.1 %
+  Saved to Post                                    9    0.6 %
+  Saved Off Target                                 7    0.4 %
+Gardien, têtes arrêtées (351)
+  Shot Saved / Success                           171   48.7 %
+  Shot Saved / In Play Danger                     60   17.1 %
+  Shot Saved / Touched Out                        59   16.8 %
+  Shot Saved / Saved Twice                        24    6.8 %
+  Shot Saved / In Play Safe                       21    6.0 %
+  Shot Saved to Post / In Play Danger              9    2.6 %
+  Shot Saved Off Target / Success                  4    1.1 %
+  Shot Saved Off Target / Saved Twice              1    0.3 %
+  Shot Saved Off Target / Touched Out              1    0.3 %
+  Shot Saved Off Target / In Play Danger           1    0.3 %
+Côté, têtes parties à plus de 1,7 m de l'axe (contrées exclues) (865)
+  décroisée (même côté)                          621   71.8 %
+  croisée (côté opposé)                          244   28.2 %
+Hauteur des buts de la tête (154)
+  buts : 0,6 à 1,5 m                              77   50.0 %
+  buts : 1,5 m et plus                            39   25.3 %
+  buts : moins de 0,6 m                           38   24.7 %
+
+Moteur e4d0bf4948f0d48e, 300 matchs, 407 tirs de la tête
+Issue (un montant touché n'est pas relevé à part) (407)
+  contré                                         109   26.8 %
+  à côté                                          84   20.6 %
+  but                                             84   20.6 %
+  au-dessus                                       59   14.5 %
+  capté                                           28    6.9 %
+  repoussé                                        23    5.7 %
+  dévissé                                         17    4.2 %
+  claqué                                           3    0.7 %

@@ -1,0 +1,30 @@
+moteur ba640f8452d192a6 ; photos : 300 matchs, moteur e4d0bf4948f0d48e ; ballon reçu multiplié par 1.4
+522 contacts à 16 m ou moins ; tir possible sur 366 (70%)
+A3 : vitesse moyenne de vol, médiane 10.2 m/s, quartiles 8.8 et 11.4 (médiane entre 8,1 et 13,1)  => TENU
+A4 : Heading 60 à 85, cadrés : +5.34 points [+4.28 ; +6.44]
+A4 : Heading 60 à 85, buts : +3.61 points [+2.69 ; +4.60]
+A4 : Finishing 60 à 85, cadrés : +1.91 points [+1.58 ; +2.25]
+A4 : Finishing 60 à 85, buts : +1.22 points [+0.90 ; +1.54]
+A5 : buts 25.2% des tirs forcés (entre 4,9 et 19,4)  => MANQUÉ ; cadrés 46.4% (réel 31,3), contrés 21.8% (réel 10,2), au-dessus 14.0%, à côté 14.8%
+     0-4 m : 24 situations sur 24, buts 34.2%, vitesse 11.3 m/s
+     4-6 m : 30 situations sur 31, buts 27.8%, vitesse 11.4 m/s
+     6-8 m : 70 situations sur 72, buts 23.6%, vitesse 11.1 m/s
+     8-10 m : 72 situations sur 78, buts 13.6%, vitesse 10.4 m/s
+     10-12 m : 72 situations sur 92, buts 26.2%, vitesse 9.7 m/s
+     12-16 m : 98 situations sur 225, buts 31.1%, vitesse 9.2 m/s
+A8 : tirs de la tête par match, choix rejoués 0.978 ; joués par le moteur des photos 1.357
+moteur ba640f8452d192a6 ; photos : 300 matchs, moteur e4d0bf4948f0d48e ; ballon reçu multiplié par 1.8
+522 contacts à 16 m ou moins ; tir possible sur 496 (95%)
+A3 : vitesse moyenne de vol, médiane 13.1 m/s, quartiles 11.5 et 14.9 (médiane entre 8,1 et 13,1)  => MANQUÉ
+A4 : Heading 60 à 85, cadrés : +4.97 points [+4.36 ; +5.59]
+A4 : Heading 60 à 85, buts : +2.28 points [+1.70 ; +2.87]
+A4 : Finishing 60 à 85, cadrés : +2.62 points [+2.22 ; +3.04]
+A4 : Finishing 60 à 85, buts : +1.40 points [+1.04 ; +1.75]
+A5 : buts 20.2% des tirs forcés (entre 4,9 et 19,4)  => MANQUÉ ; cadrés 41.0% (réel 31,3), contrés 20.9% (réel 10,2), au-dessus 15.8%, à côté 18.4%
+     0-4 m : 24 situations sur 24, buts 40.4%, vitesse 14.2 m/s
+     4-6 m : 31 situations sur 31, buts 30.0%, vitesse 14.5 m/s
+     6-8 m : 71 situations sur 72, buts 26.1%, vitesse 14.7 m/s
+     8-10 m : 77 situations sur 78, buts 15.0%, vitesse 13.9 m/s
+     10-12 m : 85 situations sur 92, buts 17.1%, vitesse 13.1 m/s
+     12-16 m : 208 situations sur 225, buts 17.5%, vitesse 12.2 m/s
+A8 : tirs de la tête par match, choix rejoués 1.274 ; joués par le moteur des photos 1.357

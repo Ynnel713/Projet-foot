@@ -1,0 +1,45 @@
+moteur ba640f8452d192a6 ; photos : 300 matchs, moteur e4d0bf4948f0d48e
+522 contacts à 16 m ou moins ; tir possible sur 149 (29%)
+  A2, contact   18 à  7.5 m : jugé  25.6 %, joué  25.9 %
+  A2, contact   45 à  9.4 m : jugé  39.2 %, joué  39.6 %
+  A2, contact   66 à  8.1 m : jugé  11.8 %, joué  11.2 %
+  A2, contact  115 à  8.6 m : jugé  45.2 %, joué  44.8 %
+  A2, contact  147 à  7.9 m : jugé  64.1 %, joué  63.8 %
+  A2, contact  168 à  6.1 m : jugé  35.0 %, joué  36.7 %
+  A2, contact  187 à  9.1 m : jugé  10.5 %, joué  10.4 %
+  A2, contact  212 à  7.0 m : jugé   2.0 %, joué   2.1 %
+  A2, contact  236 à  4.2 m : jugé  39.2 %, joué  38.7 %
+  A2, contact  270 à  8.1 m : jugé  48.9 %, joué  49.5 %
+  A2, contact  300 à  9.7 m : jugé  30.7 %, joué  30.5 %
+  A2, contact  323 à  7.5 m : jugé  56.2 %, joué  56.4 %
+  A2, contact  347 à  6.0 m : jugé  24.1 %, joué  24.5 %
+  A2, contact  368 à  7.4 m : jugé  65.3 %, joué  66.6 %
+  A2, contact  395 à  6.1 m : jugé   0.0 %, joué   0.0 %
+  A2, contact  406 à  6.5 m : jugé  17.9 %, joué  20.3 %
+  A2, contact  434 à  0.9 m : jugé   0.0 %, joué   0.0 %
+  A2, contact  457 à  1.2 m : jugé  25.9 %, joué  26.1 %
+  A2, contact  489 à  1.2 m : jugé  39.8 %, joué  40.9 %
+  A2, contact  508 à  4.4 m : jugé   1.7 %, joué   1.7 %
+A2 : écart moyen 0.53 points (2 au plus), plus grand 2.41 (5 au plus)  => TENU
+A3 : vitesse moyenne de vol, médiane 7.8 m/s, quartiles 6.8 et 8.8 (médiane entre 8,1 et 13,1)  => MANQUÉ
+A4 : Heading 60 à 85, cadrés : +2.99 points [+2.02 ; +3.98]
+A4 : Heading 60 à 85, buts : +1.80 points [+1.08 ; +2.51]
+A4 : Finishing 60 à 85, cadrés : +0.55 points [+0.32 ; +0.78]
+A4 : Finishing 60 à 85, buts : +0.39 points [+0.17 ; +0.62]
+A5 : buts 31.4% des tirs forcés (entre 4,9 et 19,4)  => MANQUÉ ; cadrés 53.4% (réel 31,3), contrés 26.3% (réel 10,2), au-dessus 8.3%, à côté 8.9%
+     0-4 m : 24 situations sur 24, buts 31.0%, vitesse 8.4 m/s
+     4-6 m : 28 situations sur 31, buts 28.0%, vitesse 7.9 m/s
+     6-8 m : 58 situations sur 72, buts 32.9%, vitesse 7.4 m/s
+     8-10 m : 20 situations sur 78, buts 37.8%, vitesse 7.3 m/s
+     10-12 m : 11 situations sur 92, buts 28.6%, vitesse 9.8 m/s
+     12-16 m : 8 situations sur 225, buts 21.9%, vitesse 9.9 m/s
+
+real	3m56.995s
+user	15m20.319s
+sys	0m0.408s
+
+A1, tirs au pied : moteur du dépôt puis code candidat
+A1 : 4000 tirs au pied, 248 buts, empreinte 85de1ea421e8f925, moteur e4d0bf4948f0d48e
+A1 : 4000 tirs au pied, 248 buts, empreinte 85de1ea421e8f925, moteur ba640f8452d192a6
+A8 : tirs de la tête par match, choix rejoués 0.418 ; joués par le moteur des photos 1.357
+Ballon reçu, vitesse horizontale, 522 contacts : moyenne 9.0, médiane 9.1, déciles 8.5 et 9.7 m/s

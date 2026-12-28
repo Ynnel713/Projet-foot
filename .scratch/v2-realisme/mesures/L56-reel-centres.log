@@ -1,0 +1,10 @@
+377 matchs ; 1502 tirs de la tête avec passe clé ; déciles 10, 25, 50, 75, 90
+toutes            1502 : vitesse moyenne [14.5, 16.9, 19.3, 21.6, 23.5] m/s, longueur [20.5, 25.6, 30.0, 34.2, 37.8] m, durée [1.1, 1.3, 1.5, 1.8, 2.1] s
+en l'air          1485 : vitesse moyenne [14.5, 16.9, 19.3, 21.6, 23.5] m/s, longueur [20.8, 25.7, 30.1, 34.2, 37.8] m, durée [1.1, 1.3, 1.5, 1.8, 2.1] s
+centres en jeu     550 : vitesse moyenne [14.1, 15.8, 18.1, 20.1, 22.2] m/s, longueur [19.4, 23.0, 27.1, 31.1, 34.0] m, durée [1.0, 1.2, 1.5, 1.8, 2.0] s
+corners            527 : vitesse moyenne [17.8, 19.3, 21.1, 22.6, 24.1] m/s, longueur [27.7, 30.2, 33.4, 36.3, 39.8] m, durée [1.2, 1.4, 1.6, 1.9, 2.1] s
+coups francs       271 : vitesse moyenne [16.2, 17.5, 19.3, 21.5, 23.6] m/s, longueur [22.8, 25.9, 30.0, 34.4, 38.1] m, durée [1.1, 1.3, 1.5, 1.8, 2.1] s
+quart 1 (4.0 à 16.9 m/s) : buts 8.5%, cadrés 35.7%
+quart 2 (16.9 à 19.3 m/s) : buts 9.3%, cadrés 29.0%
+quart 3 (19.3 à 21.6 m/s) : buts 9.1%, cadrés 30.9%
+quart 4 (21.6 à 95.4 m/s) : buts 8.5%, cadrés 24.5%

@@ -1,0 +1,25 @@
+377 matchs 8814 tirs
+tête                                1592   4.22/match  cadrés 0.313  buts 0.097  contrés 0.102  xG 0.106  d méd 8.5
+pied hors penalty                   7131  18.92/match  cadrés 0.353  buts 0.098  contrés 0.256  xG 0.089  d méd 18.8
+tête, jeu                            547   1.45/match  cadrés 0.342  buts 0.115  contrés 0.077  xG 0.122  d méd 9.0
+tête, corner/CF                     1045   2.77/match  cadrés 0.298  buts 0.087  contrés 0.115  xG 0.097  d méd 8.3
+tête 0-4 m                            38   0.10/match  cadrés 0.632  buts 0.553  contrés 0.000  xG 0.472  d méd 3.2
+   pied 0-4 m                         44   0.12/match  cadrés 0.886  buts 0.750  contrés 0.023  xG 0.686  d méd 3.5
+tête 4-6 m                           174   0.46/match  cadrés 0.333  buts 0.213  contrés 0.115  xG 0.225  d méd 5.2
+   pied 4-6 m                        139   0.37/match  cadrés 0.655  buts 0.525  contrés 0.101  xG 0.435  d méd 5.3
+tête 6-8 m                           437   1.16/match  cadrés 0.320  buts 0.124  contrés 0.108  xG 0.125  d méd 7.1
+   pied 6-8 m                        253   0.67/match  cadrés 0.502  buts 0.281  contrés 0.170  xG 0.268  d méd 7.2
+tête 8-10 m                          464   1.23/match  cadrés 0.254  buts 0.045  contrés 0.114  xG 0.073  d méd 8.9
+   pied 8-10 m                       361   0.96/match  cadrés 0.485  buts 0.247  contrés 0.202  xG 0.201  d méd 9.1
+tête 10-12 m                         298   0.79/match  cadrés 0.315  buts 0.057  contrés 0.087  xG 0.052  d méd 10.8
+   pied 10-12 m                      509   1.35/match  cadrés 0.446  buts 0.175  contrés 0.218  xG 0.165  d méd 11.1
+tête 12-16 m                         171   0.45/match  cadrés 0.339  buts 0.023  contrés 0.088  xG 0.040  d méd 13.0
+   pied 12-16 m                     1294   3.43/match  cadrés 0.415  buts 0.127  contrés 0.247  xG 0.123  d méd 14.1
+tête 16-40 m                          10   0.03/match  cadrés 0.600  buts 0.000  contrés 0.100  xG 0.026  d méd 17.1
+   pied 16-40 m                     4486  11.90/match  cadrés 0.293  buts 0.040  contrés 0.281  xG 0.036  d méd 22.7
+tête aerial_won                      790   2.10/match  cadrés 0.272  buts 0.065  contrés 0.128  xG 0.087  d méd 8.3
+tête sans aerial_won                 802   2.13/match  cadrés 0.353  buts 0.128  contrés 0.076  xG 0.124  d méd 8.8
+Counter({'Off T': 669, 'Saved': 335, 'Wayward': 206, 'Blocked': 162, 'Goal': 154, 'Post': 50, 'Saved to Post': 9, 'Saved Off Target': 7})
+tête vitesse moyenne vol (m/s) n 823 [6.2, 8.1, 10.2, 13.1, 16.2]
+pied vitesse moyenne vol (m/s) n 3002 [11.1, 15.2, 19.5, 23.4, 28.3]
+hauteur yards buts méd tête/pied 1.15 0.6

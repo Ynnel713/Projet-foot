@@ -17,7 +17,7 @@
 
 **Bloque :** `L58`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** découpé le 28/12/2026 (DEC-317) en `L56a` (tête au but) et `L56b` (tête du gardien hors de sa surface, D-81, D-78) ; se suit dans ces deux tickets
 
 ## Estimation
 

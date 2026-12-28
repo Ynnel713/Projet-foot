@@ -1,0 +1,14 @@
+== moteur e4d0bf4948f0d48e avec le seul point C
+il touche le premier : identiques avec et sans relevé 200 sur 200 ; comptés {'touché de la tête': 200}
+au duel, à hauteur : identiques avec et sans relevé 200 sur 200 ; comptés {'au duel, à hauteur': 200}
+au duel, dessous : identiques avec et sans relevé 200 sur 200 ; comptés {'au duel, dessous': 199}
+il touche le premier : anticipation {"gardien sorti qui juge l'instant": 200} ; suites du gardien {'ballon joué par un autre': 114, 'contrôle, sans geste de la tête': 86}
+au duel, à hauteur : anticipation {'gardien adverse sorti, à portée du duel': 219} ; suites du gardien {}
+au duel, dessous : anticipation {'gardien adverse sorti, à portée du duel': 393} ; suites du gardien {}
+== loi du L56b et point C
+il touche le premier : identiques avec et sans relevé 200 sur 200 ; comptés {'touché de la tête': 200}
+au duel, à hauteur : identiques avec et sans relevé 200 sur 200 ; comptés {'au duel, à hauteur': 200, 'touché de la tête': 95}
+au duel, dessous : identiques avec et sans relevé 200 sur 200 ; comptés {'touché de la tête': 34, 'au duel, dessous': 29}
+il touche le premier : anticipation {"gardien sorti qui juge l'instant": 200} ; suites du gardien {'ballon joué par un autre': 114, 'clearance': 86}
+au duel, à hauteur : anticipation {'gardien adverse sorti, à portée du duel': 200} ; suites du gardien {'clearance': 95}
+au duel, dessous : anticipation {'gardien adverse sorti, à portée du duel': 393} ; suites du gardien {'clearance': 34}

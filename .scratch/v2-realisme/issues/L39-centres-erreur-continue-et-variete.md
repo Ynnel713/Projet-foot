@@ -37,3 +37,8 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+### Reçu du `L56a` (28/12/2026, DEC-318)
+
+- **Premier pas du lot, dette D-121** : la vitesse des ballons en l'air. `possession._launch_speed` dose le centre comme une passe au sol (arrivée à 6 m/s) : un centre de 30 m vole à 12,3 m/s de moyenne, en 2,4 s ; au réel, le ballon qui précède une tête au but vole à 19,3 m/s [16,9 ; 21,6] (`../mesures/L56-reel-centres.log`). À lire en même temps : `possession.pass_aim`, qui calcule l'avance du receveur avec la durée d'une passe au sol. Le `L161` (renversement) lit la même loi : une seule loi pour les deux.
+- **Interdit** : multiplier la vitesse par un facteur, coder une vitesse réelle en dur, régler la vitesse sur les buts de la tête.
+- **À la clôture du lot** : créer le ticket de la tête au but (dette D-122), avant le `L58`, avec les critères de reprise de la DEC-318, complétés par la DEC-319 (tête piquée avec rebond, chaque issue présente), et le code conservé (`../mesures/L56a-candidat.patch`). Avant sa scène : A0 par origine et par longueur, valeur attendue de chaque critère, diagnostic sans code des cadrés et des buts par distance (réserve de l'expert, 28/12/2026 : même avec un ballon à la bonne vitesse, 20 à 23 % de buts prévus pour 19,4 au plus).

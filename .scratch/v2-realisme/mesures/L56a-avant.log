@@ -1,0 +1,14 @@
+300 matchs, moteur e4d0bf4948f0d48e
+  tirs 34.74 par match, buts 5.96
+  gestes de la tête par match : dégagement 5.23, remise 16.91, tir 1.36
+  contacts à 16 m ou moins : 522 (1.74 par match) ; gestes choisis {'shot': 407, 'None': 53, 'pass': 62}
+  tirs de la tête : 407 joués, 407 retrouvés dans la trace (1.36 par match) ; issues {'à côté': 84, 'but': 84, 'repoussé': 23, 'contré': 109, 'capté': 28, 'dévissé': 17, 'au-dessus': 59, 'claqué': 3}
+  vitesse horizontale au départ : min 12.0, médiane 30.0, max 30.0 m/s
+  A6, tirs non dévissés 390 : partis du sol 390, au-dessus de la force du choc (1 % de tolérance) 390 ; dévissés 17
+  gardien hors de sa surface, sur tous les matchs : {'touché de la tête': 15} ; matchs concernés : 15
+
+Calculé par les lois du moteur (`possession._launch_speed`, `freinage.travel_time_s`) : centre de 30 m, départ 16.7 m/s à l'horizontale, 2.44 s de vol, 12.3 m/s de moyenne
+Égalité GitHub / poste, match 7100 : d0d3f6b568cb4c8d / d0d3f6b568cb4c8d  identique
+Égalité GitHub / poste, match 7101 : 763e0edbfb3fa16a / 763e0edbfb3fa16a  identique
+Égalité GitHub / poste, match 7102 : d58487a10dac4ff3 / d58487a10dac4ff3  identique
+Égalité GitHub / poste, match 7103 : 83e09f6e082382f0 / 83e09f6e082382f0  identique
