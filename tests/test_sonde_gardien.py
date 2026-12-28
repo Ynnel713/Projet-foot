@@ -32,7 +32,8 @@ def half(mode="rejeu", high=None, probe=True):
 
 # --- notes et neutralité ----------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("mode, high", [("rejeu", None), ("controle", "away"), ("lancer", "away"), ("lancer", "home")])
+@pytest.mark.parametrize("mode, high", [("rejeu", None), ("controle", "away"), ("lancer", "away"), ("lancer", "home"),
+                                        (sg.FACE, "home"), (sg.REFLEXES, "away")])
 def test_seul_le_gardien_est_regle(monkeypatch, mode, high):
     seen, real = {}, match._build_players
 
@@ -58,7 +59,7 @@ def test_seul_le_gardien_est_regle(monkeypatch, mode, high):
             if after.poste != "GK":
                 assert after == before
                 continue
-            names = {"rejeu": (), "controle": sg.MEASURES, "lancer": (sg.THROWING,)}[mode]
+            names = {"rejeu": (), "controle": sg.MEASURES, "lancer": (sg.THROWING,)}.get(mode, (mode,))
             notes = {sg.RUSH: 60} if mode == "rejeu" else dict.fromkeys(names, 85 if team == high else 60)
             assert after.attributes == {**before.attributes, **notes}
 
@@ -497,3 +498,31 @@ def test_commandes(tmp_path, capsys, monkeypatch):
     sg.main(["lancer", "1", "--debut", "3400", "--processus", "2", "--minutes", "30", "--json", paths["c"]])
     sg.main(["lire-lancer", paths["c"]])
     assert "seul Throwing change" in capsys.readouterr().out
+
+
+# --- porte 3 (`L106`) ---------------------------------------------------------------------------------------------------
+
+def _alone(name, effect, start=7000):
+    rows = _controls({name: effect}, start=start)
+    for r in rows:
+        r["mode"] = name
+    return rows
+
+
+def test_lecture_de_la_porte():
+    rows = _replays({**EFFECTS, sg.HANDLING: 0.1}, matches=216)
+    alone = _alone(sg.REFLEXES, 0.2) + _alone(sg.FACE, 0.0, start=8000)
+    text = sg.gate_report(rows, alone, CHOSEN)
+    parts = {a: text.split(a.upper() + "\n")[1].split("\n\n")[0] for a in sg.MEASURES}
+    assert sf.HELD in parts[sg.REFLEXES] and "seul en match, sans verdict" in parts[sg.REFLEXES] and "tirs cadrés subis" in parts[sg.FACE]
+    assert "seul en match" not in parts[sg.HANDLING] and sf.EXTEND in parts[sg.HANDLING]  # visible avant, 10 % maintenant
+    assert sf.HELD in parts[sg.RUSH] and sf.HELD in parts[sg.KICKING]
+    again = sg.gate_report(rows, alone, CHOSEN, _replays({**EFFECTS, sg.HANDLING: 0.1}, matches=216, start=2000))
+    assert sf.RED_LOST in again.split(sg.HANDLING.upper() + "\n")[1].split("\n\n")[0]
+    assert again.count("deux séries réunies") == 2  # Handling et One on Ones ; les cinq autres, tranchés à la première série, ne sont pas rejugés
+    with pytest.raises(AssertionError, match="série incomplète"):
+        sg.gate_report(rows[:-1], alone, CHOSEN)
+    with pytest.raises(AssertionError, match="contrôle incomplet"):
+        sg.gate_report(rows, alone[1:], CHOSEN)
+    with pytest.raises(AssertionError, match="graines communes"):
+        sg.gate_report(rows, _alone(sg.REFLEXES, 0.2, start=100) + _alone(sg.FACE, 0.0, start=8000), CHOSEN)

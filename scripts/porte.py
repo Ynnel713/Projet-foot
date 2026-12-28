@@ -18,6 +18,9 @@ Usage (racine du dépôt) :
   porte 2 (ticket v2-realisme/L54a) : banc, trace, suivi, bloc, ligne (réf. et cand.), banc-l188=...
       alignement-ref=... alignement-cand=...
   témoins de la règle 4 à la porte 2 : temoins ref1=REF.json cand1=CAND.json ref2=... cand2=... (deux séries réunies)
+  porte 3 (ticket v2-realisme/L106) : trace, ligne, alignement (réf. et cand.)
+  dérive cumulée de la porte 3 : derive [--sans-ligne-4] banc-ref=... banc-l188=... banc-cand=... banc-ref-rejeu=...
+      banc-l188-rejeu=... banc-cand-rejeu=...
   batterie de non-dégradation (DEC-155, ticket v2-realisme/L173) : batterie banc-ref=REF.json banc-cand=CAND.json
 """
 
@@ -224,7 +227,11 @@ def _kept_onside(m: dict) -> float | None:
 
 
 PORTE_2 = _porte_2()
-PORTES = {"A": PORTE_A, "0": PORTE_0, "1": PORTE_1, "2": PORTE_2}
+# Porte 3, gardien (ticket v2-realisme/L106, DEC-323), partie A : huit lignes de défense contre le moteur d'avant la phase
+# (`d26dc1aa`), définitions de la porte 2 ; les autres lignes sont lues par la dérive (partie B) ou par les gardes (partie D)
+PORTE_3 = tuple(ligne for ligne in PORTE_2 if not ligne.info
+                and ligne.nom.startswith(("1.", "2.", "3a.", "3b.", "4.", "16.", "17.", "18.")))
+PORTES = {"A": PORTE_A, "0": PORTE_0, "1": PORTE_1, "2": PORTE_2, "3": PORTE_3}
 
 # Règle 4 du `L136` à la porte 2 (décision du propriétaire du 23/12/2026 : « Preuve pour tirs et face-à-face ») : deux
 # séries réunies, chacune appariée par graine à sa référence. Baisse démontrée = intervalle à 95 % entièrement sous 0 ;
@@ -334,6 +341,39 @@ def render_battery(rows: list[dict]) -> str:
                    f"alerte si {r['ligne'].sens} ; {r['verdict']}")
     out += ["", f"Alertes : {sum(r['verdict'] == 'alerte' for r in rows)}"]
     return "\n".join(out)
+
+
+# Dérive cumulée de la porte 3 (DEC-256 ; contrat du `L106`, partie B) : la batterie contre la porte 1, ligne 9 contre le
+# `L188` (DEC-322) ; rouge seulement si la même ligne sort de sa bande, du même côté, sur les deux séries de graines.
+# Ligne 4 (D-82) cachée tant que le propriétaire n'a pas tranché sa référence : `--sans-ligne-4`
+def cumulative(ref: dict, l188: dict, cand: dict, hidden: tuple[str, ...] = ()) -> list[dict]:
+    late = {r["ligne"].nom: r for r in battery(l188, cand)}
+    rows = []
+    for r in battery(ref, cand):
+        if r["ligne"].nom.startswith(hidden):
+            continue
+        if r["ligne"].nom.startswith("9."):
+            rows += [{**r, "verdict": "info, contre la porte 1"}, {**late[r["ligne"].nom], "verdict": late[r["ligne"].nom]["verdict"]}]
+        else:
+            rows.append(r)
+    return rows
+
+
+def confirmed(first: list[dict], second: list[dict]) -> list[str]:
+    """Lignes sorties de leur bande du même côté sur les deux séries."""
+    return [a["ligne"].nom for a, b in zip(first, second, strict=True)
+            if a["verdict"] == b["verdict"] == "alerte" and a["écart"] * b["écart"] > 0]
+
+
+def drift(docs: dict[str, dict], hidden: tuple[str, ...] = ()) -> str:
+    series = [cumulative(docs[f"banc-ref{k}"], docs[f"banc-l188{k}"], docs[f"banc-cand{k}"], hidden) for k in ("", "-rejeu")]
+    if set(docs["banc-cand"]["matchs"]) & set(docs["banc-cand-rejeu"]["matchs"]):
+        raise ValueError("le rejeu reprend des graines de la série")
+    reds = confirmed(*series)
+    out = [f"{name}\n{render_battery(rows)}" for name, rows in zip(("SÉRIE", "REJEU"), series)]
+    if hidden:
+        out.append(f"Lignes non lues : {', '.join(hidden)}")
+    return "\n\n".join([*out, f"Dérive confirmée sur les deux séries (rouge) : {' ; '.join(reds) or 'aucune'}"])
 
 
 # Gardes exécutables des dettes acceptées (DEC-155) : registre versionné `docs/agents/gardes-dettes.json`, lu par
@@ -453,7 +493,8 @@ def render(rows: list[dict]) -> str:
 
 
 def main(argv: list[str]) -> None:
-    porte, *pairs = argv
+    hidden = ("4.",) if "--sans-ligne-4" in argv else ()
+    porte, *pairs = [a for a in argv if a != "--sans-ligne-4"]
     paths = dict(p.split("=", 1) for p in pairs)
     if porte == "batterie":
         missing = {"banc-ref", "banc-cand"} - set(paths)
@@ -464,6 +505,12 @@ def main(argv: list[str]) -> None:
     if porte == "temoins":
         numeros = sorted(role[4:] for role in paths if role.startswith("cand"))
         print(render_witnesses(witnesses([(_load(paths[f"ref{n}"]), _load(paths[f"cand{n}"])) for n in numeros])))
+        return
+    if porte == "derive":
+        roles = [f"banc-{who}{k}" for k in ("", "-rejeu") for who in ("ref", "l188", "cand")]
+        if missing := sorted(set(roles) - set(paths)):
+            raise SystemExit(f"relevés manquants : {', '.join(missing)}")
+        print(drift({role: _load(paths[role]) for role in roles}, hidden))
         return
     lignes = PORTES[porte]
     needed = {r for ligne in lignes for r in (ligne.ref, ligne.cand)}
