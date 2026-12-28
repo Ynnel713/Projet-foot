@@ -30,16 +30,18 @@ from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from typing import TypeVar
 
-from v2engine.anticipation import reaction_delay_s
+from v2engine import freinage
+from v2engine.anticipation import reaction_delay_s, receiving_point
 from v2engine.ball_state import BallState
 from v2engine.attaque_surface import select_box_attackers, select_box_guard
 from v2engine.bloc import Bloc
 from v2engine.cerveau import Intention
 from v2engine.defense import DefensiveRoles
 from v2engine.flux import seed_streams
-from v2engine.geometry import Vec2
-from v2engine.match import _resolve_player_collisions, _shoulder_duels, _step_ball, _step_player, _unsettle
-from v2engine.movement import PlayerState
+from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2
+from v2engine.match import TICK_SECONDS, _resolve_player_collisions, _shoulder_duels, _step_ball, _step_player, _unsettle
+from v2engine.movement import PlayerState, step
+from v2engine.portee import LEG_REACH_M
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 
@@ -164,3 +166,26 @@ def ab(players: list[PlayerState], make: Callable[[list[PlayerState]], Scene], s
         run(scene, seconds)
         results.append(measure(scene))
     return results[0], results[1]
+
+
+def reception_on_the_ground(receiver, position, velocity):
+    """Point de réception de `receiver` sur une passe au sol qui lui est destinée (`anticipation.receiving_point`)."""
+    return receiving_point(receiver, BallState(position=position, velocity=velocity, receiver=receiver.name))
+
+
+def play_reception(receiver, ball, law, seconds: float = 7.0):
+    """Passe au sol jouée pas à pas : `receiver` court droit au point `law(receiver, ball)`, recalculé à chaque pas, comme dans le
+    match. Rend l'instant du contact à portée de jambe (`None` : aucun), la place du ballon à la fin de ce pas et les points visés."""
+    place, velocity, aimed = ball.position, ball.velocity, []
+    for k in range(int(seconds / TICK_SECONDS)):
+        aimed.append(law(receiver, BallState(position=place, velocity=velocity, receiver=receiver.name, landed=True)))
+        receiver = step(receiver, TICK_SECONDS, aimed[-1], 0.0)
+        after = place + velocity * TICK_SECONDS
+        way, gap = after - place, receiver.position - place
+        share = min(1.0, max(0.0, (gap.x * way.x + gap.y * way.y) / max(1e-12, way.x ** 2 + way.y ** 2)))
+        if (place + way * share).distance_to(receiver.position) <= LEG_REACH_M:
+            return (k + 1) * TICK_SECONDS, after, aimed
+        place, velocity = after, freinage.step_velocity(velocity, TICK_SECONDS)
+        if not (0.0 <= place.x <= PITCH_LENGTH_M and 0.0 <= place.y <= PITCH_WIDTH_M):
+            break
+    return None, None, aimed

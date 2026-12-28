@@ -7,11 +7,12 @@ lecture, la trajectoire freinée au sol (`freinage.travel_time_s`)."""
 from __future__ import annotations
 
 from v2engine import freinage, occasion
-from v2engine.anticipation import aerial_attack, meeting_point, pass_readers, reading_point
+from v2engine.anticipation import aerial_attack, pass_readers, reading_point
 from v2engine.condition import PlayerCondition, effective_rating
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState, max_speed_mps, time_to_reach_s
 from v2engine.portee import LEG_REACH_M
+from tests.scenes import reception_on_the_ground as meeting_point
 
 START = Vec2(0.0, 34.0)
 AIM = Vec2(30.0, 34.0)

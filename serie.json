@@ -1,0 +1,37 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "avant",
+   "ref": "e564b1ac7218df209281948efc2a374f30a8537c",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes point204,trace,ligne,alignement,banc,ecran --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L204-avant --sondes point204,trace,ligne,alignement,banc,ecran"
+  },
+  {
+   "nom": "apres",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes point204,trace,ligne,alignement,banc,ecran,l101 --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L204-apres --sondes point204,trace,ligne,alignement,banc,ecran,l101"
+  },
+  {
+   "nom": "face",
+   "ref": "",
+   "debut": 7500,
+   "n": 300,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes face --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L204-face --sondes face"
+  },
+  {
+   "nom": "rejeu",
+   "ref": "",
+   "debut": 0,
+   "n": 4,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L204-rejeu --sondes trace"
+  }
+ ]
+}

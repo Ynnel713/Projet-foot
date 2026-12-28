@@ -1,7 +1,7 @@
 """Point d'attaque d'un ballon aérien (ticket v2-realisme/15a1) : sur le premier vol d'un ballon en l'air, le premier
 point où le ballon passe sous un plafond donné (par défaut la tête en saut) et que le joueur atteint à temps (traînée
 seule en vol, ticket 14a2b), sinon le point de chute. Le receveur, que personne ne conteste ici, vise ce point à hauteur
-de poitrine (décision du propriétaire du 27/11/2026) ; au sol ou après le premier rebond, `meeting_point` inchangé. Voir
+de poitrine (décision du propriétaire du 27/11/2026) ; au sol ou après le premier rebond, premier contact réel (`L204`). Voir
 .scratch/v2-realisme/issues/15a1-point-d-attaque-aerien.md."""
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 from v2engine import anticipation, cerveau, defense, freinage
-from v2engine.anticipation import (ARRIVAL_EPSILON_S, aerial_attack_point, meeting_point, receiving_point)
+from v2engine.anticipation import (ARRIVAL_EPSILON_S, aerial_attack_point, ball_track, first_touch, receiving_point)
 from v2engine.ball_state import BallState
 from v2engine.cerveau import RECEVEUR, Perception, decide
 from v2engine.geometry import Vec2
@@ -50,14 +50,14 @@ def _reached_in_time(p, point: Vec2, t: float) -> bool:
 
 def test_hors_d_atteinte_pendant_le_vol_point_de_chute_reel() -> None:
     """Receveur à 25 m du point de chute, sur le côté : il n'atteint aucun point du vol à temps ; il vise le point de
-    chute, à moins de 1 m du point réel du moteur. `meeting_point` (loi au sol) visait plus court."""
+    chute, à moins de 1 m du point réel du moteur. Lu comme un ballon au sol, le point serait ailleurs."""
     ball = _lofted()
     landing, _ = _engine_landing(ball)
     receiver = player("R", x=landing.x, y=landing.y - 25.0)
     point = aerial_attack_point(receiver, ball.position, ball.velocity, ball.z, ball.vz)
     assert point.distance_to(landing) < 1.0
     assert landing.distance_to(START) == pytest.approx(PASS_M, abs=1.0)  # le ballon retombe sur le point visé
-    ground = meeting_point(receiver, ball.position, ball.velocity)
+    ground = receiving_point(receiver, BallState(position=ball.position, velocity=ball.velocity, receiver="R"))
     # la cible de la loi au sol n'est pas le point de chute (avant le L164b elle était trop courte ; au temps d'arrivée
     # commun, départ arrêté, elle est trop longue)
     assert abs(ground.x - landing.x) > 1.0
@@ -96,10 +96,10 @@ def test_meme_point_a_l_epsilon_pres_sur_deux_appels() -> None:
 
 
 @pytest.mark.parametrize("z, vz, landed", [(0.0, 0.0, False), (0.8, -2.0, True), (0.0, 3.0, True)])
-def test_au_sol_ou_apres_le_premier_rebond_meeting_point(z: float, vz: float, landed: bool) -> None:
+def test_au_sol_ou_apres_le_premier_rebond_premier_contact(z: float, vz: float, landed: bool) -> None:
     receiver = player("R", x=60.0, y=36.0)
     ball = BallState(position=START, velocity=Vec2(SPEED, 0.0), receiver="R", z=z, vz=vz, landed=landed)
-    assert receiving_point(receiver, ball) == meeting_point(receiver, ball.position, ball.velocity)
+    assert receiving_point(receiver, ball) == first_touch(receiver, ball, ball_track(ball))[1]
 
 
 def test_premier_vol_point_d_attaque() -> None:
@@ -111,10 +111,10 @@ def test_premier_vol_point_d_attaque() -> None:
 
 def test_receveur_et_defense_lisent_le_meme_point() -> None:
     """Le receveur (`cerveau.decide`) vise `receiving_point` ; la défense lit la même fonction pour son point de
-    réception (aucun des deux ne lit plus `meeting_point` directement)."""
+    réception."""
     assert cerveau.receiving_point is anticipation.receiving_point
     assert defense.receiving_point is anticipation.receiving_point
-    assert not hasattr(cerveau, "meeting_point") and not hasattr(defense, "meeting_point")
+    assert not hasattr(anticipation, "meeting_point")  # un seul calcul du contact au sol (`L204`)
     ball = _lofted()
     receiver = player("R", x=65.0, y=34.0)
     seen = Perception(holder=None, is_receiver=True, read_point=None, ball_distance=ball.position.distance_to(receiver.position))

@@ -55,8 +55,8 @@ def _ball_path(ball: BallState) -> list[tuple[float, float, Vec2]]:
 
 
 def _arrival_s(player: PlayerState, point: Vec2) -> float:
-    """Temps pour toucher le ballon en `point` : temps d'arrivée commun (`movement.time_to_reach_s`, sans délai, comme
-    `anticipation.meeting_point`) jusqu'au point à `TOUCH_M` du ballon sur sa ligne ; 0 s'il en est déjà à portée
+    """Temps pour toucher le ballon en `point` : temps d'arrivée commun (`movement.time_to_reach_s`, sans délai)
+    jusqu'au point à `TOUCH_M` du ballon sur sa ligne ; 0 s'il en est déjà à portée
     (ticket v2-realisme/L164b)."""
     to_point = point - player.position
     distance = to_point.length()
