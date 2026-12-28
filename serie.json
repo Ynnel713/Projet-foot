@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "pilote",
+   "ref": "",
+   "debut": 10000,
+   "n": 36,
+   "commande": "-m scripts.sonde_attaque rejeu {n} --debut {debut} --processus 4 --json {sortie}/r-{debut}.json",
+   "reunir": "-m scripts.sonde_attaque reunir {entree} --json {sortie}/ATT-02c1-pilote.json"
+  }
+ ]
+}
