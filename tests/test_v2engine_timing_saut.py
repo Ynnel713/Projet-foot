@@ -173,6 +173,19 @@ def test_opponent_keeper_hands_forbid_the_wait_but_an_excluded_opponent_does_not
     assert match._head_instant(attacker, ceiling, first, ball, [attacker, keeper], *args) > first
 
 
+def test_keeper_out_of_his_box_waits_and_threatens_like_an_outfield_player() -> None:
+    """Ticket L56b : hors de sa surface, il laisse descendre le ballon à son front, et gêne l'attente adverse dès
+    `DUEL_RADIUS_M`, comme un joueur de champ ; dans sa surface, il prend le ballon dès qu'il l'atteint."""
+    assert _instant(_p(poste="GK"), [], 2.6, -5.0) == _instant(_p(), [], 2.6, -5.0)
+    boxed = replace(_p(poste="GK"), position=Vec2(8.0, 34.0))
+    ball = BallState(position=boxed.position, velocity=STILL)
+    assert match._head_instant(boxed, portee.player_ceiling_m(boxed), 0.03, ball, [boxed], boxed.position, boxed.position,
+                               0.1, 3.0, -5.0, 10.0) == 0.03
+    beside = {"team": "away", "height": 1.75, "y": AT.y + 0.9}  # au-delà du rayon de contact, en deçà du duel
+    alone, contested = _instant(_p(), [], 2.6, -5.0), _instant(_p(), [_p("G", poste="GK", **beside)], 2.6, -5.0)
+    assert contested == _instant(_p(), [_p("G", **beside)], 2.6, -5.0) and contested[0] < alone[0]
+
+
 def test_rising_ball_is_taken_at_once() -> None:
     p = _p()
     ceiling = portee.player_ceiling_m(p)

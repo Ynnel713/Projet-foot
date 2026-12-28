@@ -10,7 +10,7 @@ from dataclasses import replace
 import pytest
 
 from tests.scenes import player, seed_scene
-from v2engine import match
+from v2engine import match, possession
 from v2engine.ball_state import BallState
 from v2engine.danger import danger, loss_cost
 from v2engine.decision import (CLEARANCE_DISTANCE_M, CLEARANCE_KEEP_SHARE, LAUNCH_BLOCK_PROBABILITY, Action,
@@ -49,6 +49,14 @@ def test_total_speed_is_never_above_the_strike_and_leaves_at_45_degrees() -> Non
             horizontal, vertical = _launch(defender, seed)
             assert math.hypot(horizontal.length(), vertical) <= cap + 1e-9  # vitesse TOTALE, pas horizontale
             assert vertical == pytest.approx(horizontal.length())
+
+
+def test_an_extreme_length_error_never_breaks_the_root(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Point C du ticket L56b : un écart de longueur sous - 100 % donne une vitesse nulle, pas une erreur de calcul."""
+    monkeypatch.setattr(possession, "pass_error_sigmas", lambda *a, **k: (0.0, 1.0))
+    monkeypatch.setattr(possession.PASSE, "gauss", lambda mu, sigma: -10.0 * sigma)
+    out, rise = _launch(_defender(), 0)
+    assert out.length() == 0.0 and rise == 0.0
 
 
 def test_reach_emerges_from_heading_and_contact_height_not_from_strength() -> None:

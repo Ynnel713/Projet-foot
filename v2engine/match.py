@@ -1799,7 +1799,7 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
         # 01/12/2026) : plus d'amorti de la tête ; seul sous le ballon, l'amorti devient « laisser descendre » (il ne le
         # touche pas, il le contrôlera plus bas, à la poitrine) ; disputé, ou trop rapide pour descendre à sa poitrine à
         # sa portée (ticket L57a), gestes de la tête seulement
-        headed = airborne and band == portee.TETE and player.poste != "GK"
+        headed = airborne and band == portee.TETE  # gardien compris hors de sa surface (sinon : mains, L56b)
         neck = neck_share(_effective_ceiling(player, ball) - z_contact) if headed else 1.0  # force selon la hauteur (L55c)
         # laisser descendre : seulement si le ballon arrive à sa poitrine avant de sortir de sa portée (ticket L57a)
         chest_s = _chest_instant(player, ball, start, ball.position, dt, z0, vz0, contact_s) \
@@ -2116,13 +2116,14 @@ def _reach_window(start: Vec2, end: Vec2, dt: float, player: PlayerState, radius
 def _opponent_instant(player: PlayerState, ball: BallState, players: list[PlayerState], start: Vec2, end: Vec2, dt: float,
                       z0: float, vz0: float, now_s: float) -> float:
     """Premier instant où un adversaire de `player` peut jouer ou disputer le ballon en vol (ticket v2-realisme/L55c,
-    DEC-248) : à sa portée (rayon de contact, ou `DUEL_RADIUS_M` pour un joueur de champ) et sous son plafond ordinaire,
-    gardien compris (mains). Son timing à lui n'est pas connu d'avance. Infini si personne."""
+    DEC-248) : à sa portée (rayon de contact, ou `DUEL_RADIUS_M` pour qui ne joue pas à la main) et sous son plafond
+    ordinaire, gardien compris (mains dans sa surface ; hors d'elle, joueur de champ, ticket L56b). Son timing à
+    lui n'est pas connu d'avance. Infini si personne."""
     first = math.inf
     for p in players:
         if p.team == player.team or _cannot_contest(p, ball, now_s):
             continue
-        radius = _reach_radius(p, ball) if p.poste == "GK" else max(_reach_radius(p, ball), DUEL_RADIUS_M)
+        radius = _reach_radius(p, ball) if portee.uses_hands(p) else max(_reach_radius(p, ball), DUEL_RADIUS_M)
         window = _reach_window(start, end, dt, p, radius)
         if window is None:
             continue
@@ -2137,11 +2138,11 @@ def _head_instant(player: PlayerState, ceiling: float, first_s: float, ball: Bal
     """Instant où `player` prend le ballon qu'il atteint dès `first_s`, son plafond étant `ceiling` (ticket
     v2-realisme/L55c, DEC-248) : de la tête, il laisse descendre le ballon jusqu'à son front (`tete.NECK_MARGIN_M` sous
     son plafond, jamais sous l'épaule), sauf si un adversaire peut le jouer avant ou s'il sort de sa portée. Ballon qui
-    monte, contact plus bas que la tête, gardien : dès qu'il l'atteint. Peut tomber après la fin du pas."""
+    monte, contact plus bas que la tête, gardien dans sa surface : dès qu'il l'atteint. Peut tomber après la fin du pas."""
     z, vz = hauteur.height_at(z0, vz0, first_s)
     shoulder = portee.SHOULDER_SHARE * portee.player_height_m(player)
     front = max(ceiling - NECK_MARGIN_M, shoulder + 1e-6)  # un rien au-dessus : à l'épaule, c'est déjà la poitrine
-    if player.poste == "GK" or vz > 0.0 or z <= front:
+    if portee.uses_hands(player) or vz > 0.0 or z <= front:
         return first_s
     window = _reach_window(start, end, dt, player, _reach_radius(player, ball))
     limits = [_opponent_instant(player, ball, players, start, end, dt, z0, vz0, now_s)]

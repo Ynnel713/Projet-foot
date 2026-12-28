@@ -102,7 +102,10 @@ def test_under_finds_the_opponent_who_cannot_reach_beneath_a_jumper() -> None:
     assert under(jumper, [jumper, low], z, lambda p: False) is low
     assert under(jumper, [jumper, replace(low, position=Vec2(50.0, 35.05))], z, lambda p: False) is None  # 1,05 m
     assert under(jumper, [jumper, low], z, lambda p: True) is None  # exclu (déséquilibré, hors-jeu...)
-    assert under(jumper, [jumper, replace(low, poste="GK")], z, lambda p: False) is None
+    keeper = replace(low, poste="GK")  # hors de sa surface, le gardien compte comme un joueur de champ (ticket L56b)
+    assert under(jumper, [jumper, keeper], z, lambda p: False) is keeper
+    boxed = [replace(p, position=Vec2(100.0, p.position.y)) for p in (jumper, keeper)]
+    assert under(boxed[0], boxed, z, lambda p: False) is None  # dans sa surface : ses mains (L58)
     assert under(jumper, [jumper, replace(low, team="home")], z, lambda p: False) is None
     assert under(jumper, [jumper, low], 1.80, lambda p: False) is None  # ballon sous sa taille : il n'a pas sauté
 
