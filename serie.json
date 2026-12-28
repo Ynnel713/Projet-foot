@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "defense",
+   "ref": "",
+   "debut": 0,
+   "n": 864,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_fidelite.py jouer defense {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_fidelite.py reunir defense {entree} {sortie}/L106-defense"
+  }
+ ]
+}
