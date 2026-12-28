@@ -11,12 +11,22 @@ porteur passe plus près de la ligne de but que lui, ballon au pied), écart au 
 (contournement, crochet) tenté contre le gardien ; tacles tentés par le gardien sur ce porteur et leur issue.
 
 Usage : .venv\\Scripts\\python.exe -m scripts.diagnostic_face_a_face 100 --processus 19 [--json chemin]
+
+Relevé de la porte 3 (`play`, lot v2-realisme/L106) : valeurs match par match, lues ensuite par
+`scripts/lecture_face_a_face.py` avec leurs intervalles. Trois listes par match :
+- `possessions` : tout porteur vu seul face au gardien, ou qui l'a traversé : issue, plongeon, gestes contre le gardien et contre
+  un défenseur à part, direction de la passe (vitesse du ballon au départ, angle avec l'axe d'attaque), géométrie au dernier instant,
+  traversée du gardien (définition du `L100a1`, D-113) ;
+- `tirs` : tous les tirs hors penalty : géométrie à la frappe, gardien arrêté ou non (G1, définition du `L100b`), issue, montant,
+  hauteur du ballon au gardien, suite de l'arrêt ;
+- `plongeons` : chaque plongeon dans les pieds, son issue et sa suite.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import statistics
 import time
@@ -27,8 +37,12 @@ from ligue1sim.clubs import load_clubs
 from ligue1sim.season import CLUBS_PATH
 
 import v2engine.match as match
-from v2engine.gardien import face_to_face, own_goal
-from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, FAUTE, PASSE, PERTE, PLONGEON, REMISE, TACLE_CONTRE, TIR, TOUCHE_LONGUE
+from ligue1sim.pitch_geometry import GOAL_WIDTH_M
+from v2engine import portee, shooting
+from v2engine.condition import effective_rating
+from v2engine.gardien import FACE_STOPPED_MPS, bisector_direction, face_depth, face_to_face, own_goal
+from v2engine.trace import (BUT, CONTOURNEMENT, CROCHET, FAUTE, PASSE, PERTE, PLONGEON, REMISE, TACLE_CONTRE, TETE_TIR, TIR,
+                            TOUCHE_LONGUE)
 
 from scripts.graines_validation import check_series
 
@@ -309,6 +323,228 @@ def run_series(n_matches: int, processes: int = 1, start: int = 0, duration: flo
         if pool:
             pool.shutdown()
     return merged
+
+
+# --- relevé match par match de la porte 3 (lot v2-realisme/L106) ---------------------------------------------------------
+
+LINE_M = 0.1  # porteur sur la ligne de but (seuil de mesure du `L100a1`)
+SHOT_AGAIN_S = 5.0  # tir de l'attaque après un arrêt (seuil de mesure du `L100a1`, D-111)
+RATINGS = {"tireur": ("Finishing", "Composure"), "gardien": ("One on Ones", "Positioning", "Reflexes", "Handling")}
+
+
+def free_angle(shooter, keeper, standing_m: float) -> tuple[float, float]:
+    """(angle sous lequel `shooter` voit le but, part de cet angle que le gardien, debout, bras à `standing_m`, ne cache pas) en
+    degrés. Un gardien plus loin du but que le tireur ne cache rien."""
+    goal, at = own_goal(keeper.team), shooter.position
+    outward = 1.0 if goal.x > at.x else -1.0
+    posts = sorted(math.atan2(goal.y + side * GOAL_WIDTH_M / 2.0 - at.y, abs(goal.x - at.x)) for side in (-1.0, 1.0))
+    ahead, across = (keeper.position.x - at.x) * outward, keeper.position.y - at.y
+    seen = posts[1] - posts[0]
+    if ahead <= 0.0:
+        return math.degrees(seen), math.degrees(seen)
+    centre, distance = math.atan2(across, ahead), math.hypot(ahead, across)
+    half = math.asin(min(1.0, standing_m / distance))
+    hidden = max(0.0, min(posts[1], centre + half) - max(posts[0], centre - half))
+    return math.degrees(seen), math.degrees(seen - hidden)
+
+
+def geometry(holder, keeper) -> dict:
+    """Place du gardien contre celle que son métier demande, à un instant."""
+    goal = own_goal(keeper.team)
+    way, off = bisector_direction(holder.position, goal), keeper.position - holder.position
+    distance, depth = holder.position.distance_to(goal), _depth(keeper.team, keeper.position.x)
+    seen, free = free_angle(holder, keeper, shooting.keeper_profile(keeper, True)[1])
+    return {"but_m": round(distance, 2), "gardien_m": round(off.length(), 2), "profondeur_m": round(depth, 2),
+            "visee_m": round(face_depth(distance), 2), "bissectrice_m": round(abs(way.x * off.y - way.y * off.x), 2),
+            "angle_but": round(seen, 1), "angle_libre": round(free, 1), "vitesse": round(keeper.velocity.length(), 3),
+            "depasse": depth >= distance - 1.0}
+
+
+def direction(vx: float, vy: float, team: str) -> str | None:
+    """Direction d'une passe : angle avec l'axe d'attaque, en avant jusqu'à 45 degrés, en retrait au-delà de 135."""
+    if math.hypot(vx, vy) < 1e-6:
+        return None
+    angle = abs(math.degrees(math.atan2(vy, vx if team == "home" else -vx)))
+    return "en avant" if angle <= 45.0 else "latérale" if angle < 135.0 else "en retrait"
+
+
+class MatchReading:
+    """Lecture d'un match : possessions face au gardien, tirs, arrêts et plongeons. Ne tire rien au hasard et n'écrit rien dans le jeu."""
+
+    def __init__(self) -> None:
+        self.issue, self.open, self.done = FaceDiagnostic(), None, []
+        self.shots, self.dives, self.saves, self.waiting = [], [], [], []
+        self.now, self.down, self.height = 0.0, {}, None
+
+    # --- ballons joués par le gardien : que deviennent-ils ? ---
+    def follow(self, save: dict, keeper, velocity) -> None:
+        save["cote"] = "latéral" if abs(velocity.y) > abs(velocity.x) else "axe"
+        save |= {"s": round(self.now, 2), "gardien": keeper.name, "equipe": keeper.team, "suite": None}
+        self.waiting.append(save)
+
+    def settle(self, holder, ball) -> None:
+        if not self.waiting or (holder is None and ball.restart is None):
+            return
+        for save in self.waiting:
+            if holder is not None:
+                save["suite"] = ("gardien" if holder.name == save["gardien"] else "défense" if holder.team == save["equipe"] else "attaque")
+            else:
+                save["suite"] = ball.restart.kind
+            save["suite_s"] = round(self.now - save["s"], 1)
+        self.waiting = []
+
+    # --- observateur ---
+    def tick(self, now_s: float, players, ball, scoring_team) -> None:
+        self.now, self.down = now_s, ball.down_until_s
+        events = ball.log.events if ball.log is not None else []
+        holder = next((p for p in players if p.name == ball.holder), None) if ball.holder is not None else None
+        self.settle(holder, ball)
+        live = holder is not None and ball.restart is None and holder.poste != "GK"
+        if self.open is not None and (not live or holder.name != self.open["porteur"]):
+            self.close(events, None if holder is not None or ball.restart is not None else ball.velocity)
+        keeper = next((p for p in players if p.team != holder.team and p.poste == "GK"), None) if live else None
+        if keeper is None:
+            return
+        p = self.open
+        if p is None:
+            p = self.open = {"porteur": holder.name, "equipe": holder.team, "gardien": keeper.name, "debut_s": round(now_s, 1), "episode": None,
+                             "premier": len(events), "devant": False, "traverse_m": None, "sur_ligne": False, "ligne": False, "min_m": math.inf}
+        if p["episode"] is None and face_to_face(keeper, holder, players):
+            p["episode"], p["face_s"] = Episode(holder, keeper, len(events), now_s), round(now_s, 1)
+            p["face_but_m"] = round(p["episode"].start_goal_m, 2)
+        p["geometrie"], p["fin_s"] = (holder, keeper), round(now_s, 1)
+        gap = holder.position.distance_to(keeper.position)
+        p["min_m"] = min(p["min_m"], round(gap, 2))
+        mine, his, goal = _depth(keeper.team, holder.position.x), _depth(keeper.team, keeper.position.x), own_goal(keeper.team)
+        beyond = mine < his - PASSED_MARGIN_M
+        p["devant"] |= not beyond
+        if p["traverse_m"] is None and beyond and p["devant"] and (
+                abs(holder.position.y - goal.y) <= GOAL_WIDTH_M / 2.0
+                or holder.position.distance_to(goal) < keeper.position.distance_to(goal) - PASSED_MARGIN_M):
+            p |= {"traverse_m": round(gap, 2), "sur_ligne": p["ligne"], "traverse_s": round(now_s, 1),
+                  "au_sol": ball.down_until_s.get(keeper.name, 0.0) > now_s,
+                  "plonge": any(e.kind == PLONGEON and e.other == holder.name for e in events[p["premier"]:])}
+        p["ligne"] |= mine <= LINE_M
+
+    def close(self, events, velocity) -> None:
+        p, self.open = self.open, None
+        if p["episode"] is None and p["traverse_m"] is None:
+            return
+        p["dernier"] = len(events)
+        p["geometrie"] = geometry(*p["geometrie"])
+        p["direction"] = None if velocity is None else direction(velocity.x, velocity.y, p["equipe"])
+        self.done.append(p)
+
+    # --- enveloppes du moteur ---
+    def shot(self, real):
+        def relay(shooter, goal, opponents, keeper=None, *rest, **named):
+            row = {"joueur": shooter.name, "face": False, "surface": abs(shooter.position.x - goal.x) <= 16.5 and abs(shooter.position.y - goal.y) <= 20.16,
+                   "but_m": round(shooter.position.distance_to(goal), 2)}
+            if keeper is not None:
+                row |= geometry(shooter, keeper) | {"gardien": keeper.name, "au_sol": self.now + match.TICK_SECONDS < self.down.get(keeper.name, 0.0)}
+                row["face"] = shooting.one_on_one(shooter, goal, opponents)
+                row["arrete"] = keeper.velocity.length() < FACE_STOPPED_MPS
+                row["notes"] = {n: round(effective_rating(p, n), 1) for p, side in ((shooter, "tireur"), (keeper, "gardien")) for n in RATINGS[side]}
+            self.shots.append(row)
+            return real(shooter, goal, opponents, keeper, *rest, **named)
+        return relay
+
+    def reaches(self, real):
+        """Arrêt au passage du ballon devant le gardien ; hauteur lue au premier appel de `hauteur.step_height` (comme au `L100b`)."""
+        def relay(ball, flight, start, end, dt, players, now_s, shots):
+            keeper = next((p for p in players if p.poste == "GK" and p.team != flight.team), None)
+            step, heights = match.hauteur.step_height, []
+
+            def seen(*args, **kwargs):
+                out = step(*args, **kwargs)
+                heights.append(out.z)
+                return out
+            match.hauteur.step_height = seen
+            try:
+                saved = real(ball, flight, start, end, dt, players, now_s, shots)
+            finally:
+                match.hauteur.step_height = step
+            if saved:
+                self.now = now_s
+                e = shots[flight.rank] if shots is not None and flight.rank >= 0 else None
+                save = {"geste": "tir", "z": None if not heights else round(heights[0], 2),
+                        "epaule": round(portee.SHOULDER_SHARE * portee.player_height_m(keeper), 2), "tir": flight.rank,
+                        "issue": None if e is None else "relâché" if e.fumbled else e.outcome}
+                self.follow(save, keeper, ball.velocity)
+                self.saves.append(save)
+            return saved
+        return relay
+
+    def dive(self, real):
+        def relay(ball, holder, players, start, dt, now_s, *rest):
+            keeper = next((p for p in players if p.poste == "GK" and p.team != holder.team), None)
+            place = None if keeper is None else geometry(holder, keeper)
+            out = real(ball, holder, players, start, dt, now_s, *rest)
+            if out is not None:
+                self.now = now_s
+                held = self.open["debut_s"] if self.open is not None and self.open["porteur"] == holder.name else now_s
+                row = {"geste": "plongeon", "issue": out, "porteur": holder.name, "tenu_s": round(now_s - held, 1)} | place
+                if out == match.DIVE_MISSED:
+                    row |= {"s": round(now_s, 2), "gardien": keeper.name, "equipe": keeper.team}
+                else:
+                    self.follow(row, keeper, ball.velocity)
+                self.dives.append(row)
+            return out
+        return relay
+
+    # --- fin du match ---
+    def finish(self, trace) -> dict:
+        if self.open is not None:
+            self.close(trace.events, None)
+        played, again = [(k, e) for k, e in enumerate(trace.shots) if e.origin != "penalty"], trace.shots
+        assert [e.player for _, e in played] == [s["joueur"] for s in self.shots], "tirs de la sonde et tirs du moteur différents"
+        for save in self.saves + self.dives:
+            other = "away" if save["equipe"] == "home" else "home"
+            save["tir_apres"] = any(e.team == other and save["s"] + 0.05 < e.minute * 60.0 <= save["s"] + SHOT_AGAIN_S for e in again)
+        by_rank, heads = {s["tir"]: s for s in self.saves}, [(h.player, h.minute) for h in trace.headers if h.gesture == TETE_TIR]
+        for (rank, e), s in zip(played, self.shots):
+            s |= {"minute": round(e.minute, 3), "equipe": e.team, "issue": e.outcome, "origine": e.origin, "reaction": e.keeper_reaction,
+                  "relache": e.fumbled, "montant": e.woodwork, "montant_suite": e.woodwork_exit, "vitesse_ballon": e.keeper_speed_mps,
+                  "tete": any(name == e.player and abs(at - e.minute) < 0.01 for name, at in heads), "arret": by_rank.get(rank)}
+        return {"possessions": [self.row(p, trace.events) for p in self.done], "tirs": self.shots, "plongeons": self.dives,
+                "penaltys": sum(e.origin == "penalty" for e in again), "buts": len(trace.goals)}
+
+    def row(self, p: dict, events) -> dict:
+        ep, window = p.pop("episode"), events[p.pop("premier"):p["dernier"] + 1]  # même fin de fenêtre que `FaceDiagnostic._issue`
+        gestures = [e for e in window if e.kind in (CONTOURNEMENT, CROCHET) and e.player == p["porteur"]]
+        dives = [e for e in window if e.kind == PLONGEON and e.other == p["porteur"]]
+        out = {k: v for k, v in p.items() if k not in ("devant", "ligne", "dernier")} | {
+            "face": ep is not None, "gestes_gardien": sum(e.other == p["gardien"] for e in gestures),
+            "gestes_defenseur": sum(e.other != p["gardien"] for e in gestures), "gestes_reussis": sum((e.detail or "").startswith("réussi") for e in gestures),
+            "plongeon_rate": any(e.detail == match.DIVE_MISSED for e in dives)}
+        if ep is not None:
+            ep.last_event = p["dernier"]
+            issue, detail = self.issue._issue(ep, events)
+            out |= {"issue": issue, "detail": detail}
+            if issue == "ballon pris par le gardien" and detail == PLONGEON:
+                out["detail"] = [e.detail for e in dives if e.detail != match.DIVE_MISSED][0]
+            if issue.startswith("tir"):
+                shot = next(e for e in events[ep.first_event:ep.last_event + 1] if e.kind == TIR and e.player == p["porteur"])
+                near = [k for k, s in enumerate(self.shots) if s["joueur"] == p["porteur"] and abs(s["minute"] - shot.minute) < 0.002]
+                out["tir"] = near[0] if len(near) == 1 else None
+        return out
+
+
+def play(i: int, duration_minutes: float = 90.0) -> dict:
+    """Relevé du match de graine `i` (affiche et graine du banc)."""
+    clubs, probe = load_clubs(CLUBS_PATH, "Ligue 1"), MatchReading()
+    names = (("draw_shot_error", probe.shot), ("_keeper_reaches", probe.reaches), ("_keeper_dive", probe.dive))
+    kept = [getattr(match, name) for name, _ in names]
+    for (name, relay), real in zip(names, kept):
+        setattr(match, name, relay(real))
+    try:
+        random.seed(AUDIT_SEED + i)
+        trace = match.simulate_match(clubs[(2 * i) % len(clubs)], clubs[(2 * i + 1) % len(clubs)], duration_minutes=duration_minutes,
+                                     tick_seconds=match.TICK_SECONDS, observer=probe.tick)
+    finally:
+        for (name, _), real in zip(names, kept):
+            setattr(match, name, real)
+    return {"graine": i} | probe.finish(trace)
 
 
 def main(argv: list[str] | None = None) -> None:
