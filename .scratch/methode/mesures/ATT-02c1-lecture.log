@@ -1,0 +1,79 @@
+108 matchs rejoués, 216 de contrôle, extension 0
+rejeu à la vraie note, même résultat que le match partout : 11479 tirs, 2569 centres, 428846 contrôles, 412644 orientations, 1752 dégagements de la tête, 5028 duels aériens, 15157 tacles, 9411 duels d'épaule, 380201 contacts perdus, 49540 touches lâchées ; dont 2365 tirs contrés, jugés sur leur seul cadre
+contacts perdus sans course à rejouer (relancé ou arrêté avant son pas) : 6
+
+FINISHING (absence démontrable : oui)
+  tirs du pied dans la surface, sans les contres : part qui finit au but : 0.285 à 85, 0.257 à 60, écart +10.6% [+5.0% ; +16.3%], 2194 gestes, 108 unités -> établi, peu visible
+  indicateur direct, tirs du pied dans la surface : part cadrée : 0.634 à 85, 0.549 à 60, écart +14.3% [+12.3% ; +16.5%], 2194 gestes, 108 unités -> établi, peu visible
+  gestes changés par la note : 283 sur 2194
+  formule, écart d'angle du tir (degrés), à 12 m : 10.313 à 60, 8.198 à 85 (-23%) ; plate à partir de 97
+  contrôle en match, seul, tirs du pied dans la surface, sans les contres : part qui finit au but : 0.270 à 85, 0.286 à 60, écart -5.5% [-19.9% ; +8.4%], 777 gestes, 36 unités -> non tranché (sans vote)
+  => établi, peu visible ; cause : effet dilué
+
+LONG SHOTS (absence démontrable : oui)
+  tirs du pied hors de la surface : part cadrée : 0.367 à 85, 0.303 à 60, écart +19.3% [+15.6% ; +23.7%], 1547 gestes, 108 unités -> visible
+  gestes changés par la note : 112 sur 1547
+  formule, écart d'angle du tir (degrés), à 22 m : 10.313 à 60, 8.198 à 85 (-23%) ; plate à partir de 97
+  => visible ; cause : —
+
+CROSSING (absence démontrable : oui)
+  centres : écart entre la chute et le point voulu (m) : 2.162 à 85, 3.367 à 60, écart -43.6% [-44.3% ; -42.9%], 889 gestes, 108 unités -> visible
+  indicateur direct, centres qui retombent à 1 m ou moins du receveur visé, part : 0.156 à 85, 0.061 à 60, écart +88.1% [+69.6% ; +107.7%], 889 gestes, 108 unités -> visible
+  gestes changés par la note : 889 sur 889
+  formule, écart-type en direction (degrés) : 2.830 à 60, 1.977 à 85 (-35%) ; plate à partir de 99
+  => visible ; cause : —
+
+FIRST TOUCH (absence démontrable : oui)
+  contrôles ratés, part des contrôles tentés : 0.032 à 85, 0.034 à 60, écart -8.4% [-9.2% ; -7.5%], 142293 gestes, 108 unités -> établi, peu visible
+  gestes changés par la note : 392 sur 142293
+  formule, contrôle raté, ballon à 15 m/s : 0.030 à 60, 0.030 à 85 (+0%) ; plate à partir de 59
+  => établi, peu visible ; cause : saturation
+
+TECHNIQUE (absence démontrable : oui)
+  ballons reçus à 12 m/s ou plus : part des contrôles orientés : 0.533 à 85, 0.499 à 60, écart +6.5% [+5.5% ; +7.6%], 3825 gestes, 108 unités -> établi, peu visible
+  gestes changés par la note : 129 sur 3825
+  formule, contrôle orienté, ballon à 15 m/s, First Touch 60 : 0.436 à 60, 0.470 à 85 (+7%) ; plate à partir de 96
+  => établi, peu visible ; cause : amplitude étroite
+
+HEADING (absence démontrable : oui)
+  dégagements de la tête : portée (m) : 11.683 à 85, 10.867 à 60, écart +7.2% [+6.8% ; +7.7%], 586 gestes, 108 unités -> établi, peu visible
+  gestes changés par la note : 566 sur 586
+  formule, portée du dégagement (m), ballon à 15 m/s : 23.414 à 60, 25.815 à 85 (+10%) ; plate à partir de 97
+  => établi, peu visible ; cause : amplitude étroite
+
+JUMPING REACH (absence démontrable : oui)
+  duels aériens gagnés, part : 0.617 à 85, 0.511 à 60, écart +18.7% [+16.6% ; +20.7%], 3279 gestes, 108 unités -> visible
+  gestes changés par la note : 346 sur 3279
+  formule, duel aérien gagné, même taille, adversaire à 60 : 0.500 à 60, 0.618 à 85 (+21%) ; plate à partir de 98
+  => visible ; cause : —
+
+STRENGTH (absence démontrable : oui)
+  tacles subis où il perd le ballon, part : 0.155 à 85, 0.315 à 60, écart -68.3% [-73.0% ; -64.0%], 4966 gestes, 108 unités -> visible
+  gestes changés par la note : 797 sur 4966
+  formule, tacle perdu face à Tackling 65, avant l'angle : 0.565 à 60, 0.257 à 85 (-75%) ; plate à partir de 99
+  contrôle en match, seul, tacles subis où il perd le ballon, part : 0.160 à 85, 0.318 à 60, écart -66.2% [-77.4% ; -55.6%], 1637 gestes, 36 unités -> visible (sans vote)
+  => visible ; cause : —
+
+BALANCE (absence démontrable : non)
+  contacts perdus qui lui coûtent 0,6 m ou plus vers là où il court, une seconde après, part : 0.000 à 85, 0.022 à 60, écart -199.8% [-200.0% ; -199.5%], 117843 gestes, 108 unités -> visible
+  gestes changés par la note : 2533 sur 117843
+  formule, part de sa vitesse perdue au contact : 0.216 à 60, 0.068 à 85 (-104%) ; plate à partir de 99
+  1091 contacts perdus par match ; cas de moins par match à 85 : 23.5 (plancher 20, sinon peu visible)
+  contrôle en match, seul, contacts perdus où il est 0,6 m ou plus en retard sur sa course libre, une seconde après, part : 0.362 à 85, 0.385 à 60, écart -6.1% [-7.8% ; -4.3%], 39649 gestes, 36 unités -> établi, peu visible (sans vote)
+  => visible ; cause : —
+
+SANS VOTE
+  tirs du pied hors de la surface, sans les contres : part qui finit au but : 0.076 à 85, 0.073 à 60, écart +4.3% [-10.8% ; +19.8%], 1547 gestes, 108 unités
+  First Touch : part des contrôles orientés, tous ballons : 0.653 à 85, 0.514 à 60, écart +23.8% [+23.5% ; +24.2%], 136909 gestes, 108 unités
+  Strength : duels d'épaule gagnés, part : 0.733 à 85, 0.465 à 60, écart +44.8% [+42.7% ; +46.9%], 6202 gestes, 108 unités
+  Balance : terrain perdu vers là où il court, une seconde après un contact perdu (m) : 0.022 à 85, 0.081 à 60, écart -114.7% [-115.6% ; -113.8%], 117843 gestes, 108 unités
+  Balance : avance vers là où il court dans cette seconde (m) : 1.729 à 85, 1.670 à 60, écart +3.5% [+3.4% ; +3.5%], 117843 gestes, 108 unités
+  Balance : contacts où il finit à 0,6 m ou plus de sa course libre, part : 0.000 à 85, 0.050 à 60, écart -197.8% [-198.6% ; -197.0%], 117843 gestes, 108 unités
+  Balance : contacts qui l'avancent de 0,6 m ou plus, part : 0.000 à 85, 0.009 à 60, écart -198.4% [-200.0% ; -196.4%], 117843 gestes, 108 unités
+  Balance : contacts du porteur où sa touche suivante lui échappe, part : 0.069 à 85, 0.145 à 60, écart -70.6% [-74.5% ; -66.8%], 16437 gestes, 108 unités
+  Taille : duels aériens gagnés à taille réelle + 5 cm (« 85 ») et - 5 cm (« 60 »), part : 0.553 à 85, 0.447 à 60, écart +21.3% [+18.6% ; +24.0%], 3279 gestes, 108 unités
+
+TÉMOINS (jamais une cible) : buts par match de l'équipe à 85 puis à 60
+  Finishing : 3.17 et 3.19
+  Strength : 3.96 et 2.78
+  Balance : 3.12 et 3.03

@@ -147,6 +147,25 @@ Contrat : DEC-278 et DEC-279, fiche `.scratch/methode/issues/ATT-02b-fidelite-ga
 | Rushing Out (tendance) | part des ballons libres où il gagne la course | 0,102 | 0,072 | +33,6 % [+29,0 ; +38,5] | **visible** | 90 |
 | Eccentricity (tendance) | part des tirs non masqués où il part avant le ballon | 0,202 | 0,129 | +44,1 % [+39,2 ; +49,5] | **visible** | 99 |
 
+## Tableau 7 — attaque et contact, plage réelle 60 → 85 (ATT-02c1, 29/12/2026)
+
+Contrat : DEC-278 et DEC-328, fiche `.scratch/methode/issues/ATT-02c1-fidelite-attaque-rejeu.md`. Gestes réels de 108 matchs rejoués avec la note à 60 puis à 85, même situation et mêmes tirages, cloud (GitHub) ; `scripts/sonde_attaque.py`, `ATT-02c1-lecture.log`. Écart / moyenne des deux notes, intervalle à 95 % par match. Remplace, pour ces attributs, les lectures des tableaux 1 et 3. Verdict « à geste égal » : ni les choix, ni la suite de l'action. Attributs de choix, de course et d'endurance : `ATT-02c2`.
+
+| Attribut | Mesure | 85 | 60 | Écart [IC 95 %] | 60 → 85 | Plafonne dès |
+|---|---|---|---|---|---|---|
+| Finishing | tirs du pied dans la surface qui finissent au but (sans les contres) ; cadrés + 14,3 % | 0,285 | 0,257 | +10,6 % [+5,0 ; +16,3] | établi, peu visible ; non confirmé en match (D-130) | 97 |
+| Long Shots | tirs du pied hors de la surface cadrés | 0,367 | 0,303 | +19,3 % [+15,6 ; +23,7] | **visible** | 97 |
+| Crossing | écart entre la chute du centre et le point voulu (m) ; à 1 m du receveur + 88 % | 2,16 | 3,37 | −43,6 % [−44,3 ; −42,9] | **visible** | 99 |
+| First Touch | contrôles ratés ; sans vote, contrôles orientés + 23,8 % | 0,032 | 0,034 | −8,4 % [−9,2 ; −7,5] | établi, peu visible (`L27`) | 59 |
+| Technique | contrôles orientés sur un ballon à 12 m/s ou plus | 0,533 | 0,499 | +6,5 % [+5,5 ; +7,6] | établi, peu visible (D-130) | 96 |
+| Heading | portée du dégagement de la tête (m) | 11,7 | 10,9 | +7,2 % [+6,8 ; +7,7] | établi, peu visible (D-130) | 97 |
+| Jumping Reach | duels aériens gagnés | 0,617 | 0,511 | +18,7 % [+16,6 ; +20,7] | **visible** | 98 |
+| Strength | tacles subis où il perd le ballon ; confirmé en match, − 66 % | 0,155 | 0,315 | −68,3 % [−73,0 ; −64,0] | **visible** | 99 |
+| Balance | contacts perdus qui lui coûtent 0,6 m ou plus une seconde après (23,5 de moins par match, plancher 20) | 0,000 | 0,022 | −200 % | **visible**, de peu | 99 |
+| Taille (sans vote) | duels aériens gagnés, taille réelle + 5 cm puis − 5 cm | 0,553 | 0,447 | +21,3 % [+18,6 ; +24,0] | lue sans vote ; critère de la porte 4 : question au propriétaire (`L144`) | — |
+
+**Balance se lit avec le nombre de contacts.** Son verdict tient au plancher de 20 cas par match, donc à deux chiffres : 1 091 contacts perdus par match et 2,2 % qui coûtent 0,6 m ou plus à 60. À loi inchangée, environ 15 % de contacts en moins (vers 930) suffiraient à le faire passer sous le plancher : ce ne serait pas une régression de l'attribut. Son contrôle en match va dans le bon sens mais reste peu visible (− 6,1 % [− 7,8 ; − 4,3], sans vote).
+
 ## Suite
 
 Pas de correctif dans ATT-01 (juste-à-temps, DEC-108 : des dettes, aucun ticket créé).

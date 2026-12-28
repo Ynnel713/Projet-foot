@@ -1,6 +1,6 @@
 # ATT-02: Fidélité aux attributs, lecture unique entre 60 et 85
 
-**Status:** en cours (25/12/2026), cinq sous-lots (DEC-278, DEC-282) : `ATT-02a` défense (**livré** le 25/12/2026), `ATT-02b` gardien (**livré** le 25/12/2026, Throwing suspendu, D-94), `ATT-02e` Throwing seul (**livré** le 25/12/2026, suspension levée de justesse, D-97), `ATT-02c` attaque et physique (**déplacé au début de la phase 4**, DEC-280), `ATT-02d` D-85 (**livré** le 25/12/2026, aucune ligne ne tombe) ; section « Outillage et méthode ».
+**Status:** en cours (25/12/2026), cinq sous-lots (DEC-278, DEC-282) : `ATT-02a` défense (**livré** le 25/12/2026), `ATT-02b` gardien (**livré** le 25/12/2026, Throwing suspendu, D-94), `ATT-02e` Throwing seul (**livré** le 25/12/2026, suspension levée de justesse, D-97), `ATT-02c` attaque et physique (**déplacé au début de la phase 4**, DEC-280 ; découpé, DEC-328 : `ATT-02c1` gestes rejoués, 29/12/2026, cinq attributs visibles sur neuf ; `ATT-02c2` choix, courses et endurance en match, à suivre), `ATT-02d` D-85 (**livré** le 25/12/2026, aucune ligne ne tombe) ; section « Outillage et méthode ».
 
 **What to build :** un seul tableau pour les 35 attributs branchés (34 au 24/12/2026 ; Heading, branché au `L55a`, ajouté à la liste de la porte 4 par DEC-278) : attribut, effet visible à l'écran, mesure entre 60 et 85, cause, lot correcteur. Il réunit les dettes D-25 (18 attributs jamais mesurés), D-27 (8 attributs sans effet établi) et D-28 (4 attributs peu visibles entre 60 et 85). Aucun code moteur.
 

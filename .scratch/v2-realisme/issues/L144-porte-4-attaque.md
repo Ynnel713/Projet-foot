@@ -14,6 +14,15 @@
 
 **Ajout du 27/12/2026 (DEC-307) :** le `L58` (gardien dans les airs) est de nouveau un lot de la phase 4 : cette porte l'attend.
 
+## Décisions de niveau 3 en attente (soumises en une fois, à cette porte)
+
+- **Taille hors du critère de fidélité** (DEC-328, 28/12/2026). La taille d'un joueur n'est pas une note : on ne peut pas la mettre à 60 puis à 85. Avis de Fred : la retirer du critère bloquant, la lire à 5 cm de moins puis de plus, sans vote. Si Fred se trompe : une taille devenue sans effet dans les duels aériens ne bloquerait pas la porte ; la lecture sans vote le montrerait quand même. Tant que le propriétaire n'a pas répondu, la Taille reste dans le critère.
+
+## À lire avec la fidélité aux attributs (réserve A3 de l'expert à l'`ATT-02c1`, 29/12/2026)
+
+- **Balance** : la relire avec le nombre de contacts perdus par match (1 091 à l'`ATT-02c1`) et la part à 60 qui coûte 0,6 m ou plus (2,2 %). Son plancher de 20 cas par match est franchi vers 930 contacts : un lot de la phase 4 qui réduit les contacts d'environ 15 % la ferait passer « peu visible » sans que l'attribut ait changé. Part à 60 et part à 85 inchangées : pas une régression.
+- **Finishing** : établi à geste égal, jamais confirmé en match (D-130).
+
 ## Estimation
 
 Contrat 40 min ; lecture 40 min ; clôture allégée 40 min. **Total 2 h**, confiance moyenne. Temps machine : environ 45 min.

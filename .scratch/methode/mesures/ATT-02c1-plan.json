@@ -1,0 +1,65 @@
+{
+ "Finishing": {
+  "absence": true,
+  "détectable": 0.0757492203189085,
+  "gestes": 20.083333333333332,
+  "absence directe": true,
+  "détectable direct": 0.030588826509415554
+ },
+ "Long Shots": {
+  "absence": true,
+  "détectable": 0.06650930439102859,
+  "gestes": 13.61111111111111,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Crossing": {
+  "absence": true,
+  "détectable": 0.03030878113426467,
+  "gestes": 6.277777777777778,
+  "absence directe": false,
+  "détectable direct": 0.2970723895931057
+ },
+ "First Touch": {
+  "absence": true,
+  "détectable": 0.012074752677957898,
+  "gestes": 1332.1944444444443,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Technique": {
+  "absence": true,
+  "détectable": 0.01699883091176105,
+  "gestes": 33.166666666666664,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Heading": {
+  "absence": true,
+  "détectable": 0.009273507726850294,
+  "gestes": 5.305555555555555,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Jumping Reach": {
+  "absence": true,
+  "détectable": 0.03418871143046996,
+  "gestes": 28.97222222222222,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Strength": {
+  "absence": true,
+  "détectable": 0.05110941620972069,
+  "gestes": 45.333333333333336,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Balance": {
+  "absence": false,
+  "détectable": 0.1442269908596844,
+  "gestes": 1094.7222222222222,
+  "absence directe": false,
+  "détectable direct": null
+ }
+}
