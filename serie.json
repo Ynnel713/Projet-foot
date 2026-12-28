@@ -1,0 +1,37 @@
+{
+ "par_machine": 1,
+ "series": [
+  {
+   "nom": "ctl-d26",
+   "ref": "d26dc1aaa1b71ea05ddabeec2aa606366e23b592",
+   "debut": 0,
+   "n": 5,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py controler {debut} {sortie} --sondes banc,ecran,trace,ligne,alignement",
+   "reunir": ""
+  },
+  {
+   "nom": "ctl-porte1",
+   "ref": "236986cbce71a53cb3cdf0a300bb75154ca19bdd",
+   "debut": 0,
+   "n": 5,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py controler {debut} {sortie} --sondes banc",
+   "reunir": ""
+  },
+  {
+   "nom": "ctl-cand-a",
+   "ref": "",
+   "debut": 0,
+   "n": 3,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py controler {debut} {sortie} --sondes banc,trace,ligne,alignement,l101",
+   "reunir": ""
+  },
+  {
+   "nom": "ctl-cand-b",
+   "ref": "",
+   "debut": 0,
+   "n": 3,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py controler {debut} {sortie} --sondes marqueur,grappes,passes,cote,suivi",
+   "reunir": ""
+  }
+ ]
+}
