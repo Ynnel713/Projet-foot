@@ -118,8 +118,10 @@ def ratings(arm: str, group: str, tested: bool) -> dict[str, int]:
 
 
 def with_ratings(player, notes: dict[str, int]):
-    """Copie de l'état du joueur : ni la fiche du club ni son dictionnaire de notes ne changent."""
-    return replace(player, attributes={**(player.attributes or {}), **notes}, pace=notes.get("Pace", player.pace))
+    """Copie de l'état du joueur : ni la fiche du club ni son dictionnaire de notes ne changent. Pace, Acceleration et Stamina
+    sont aussi des champs à part, que lit la course (`movement`)."""
+    return replace(player, attributes={**(player.attributes or {}), **notes}, pace=notes.get("Pace", player.pace),
+                   acceleration=notes.get("Acceleration", player.acceleration), stamina=notes.get("Stamina", player.stamina))
 
 
 def build_wrap(real, arm: str | None, tested: str | None):

@@ -1,0 +1,29 @@
+{
+ "par_machine": 2,
+ "series": [
+  {
+   "nom": "seul-Finishing",
+   "ref": "",
+   "debut": 10500,
+   "n": 36,
+   "commande": "-m scripts.sonde_attaque seul {n} --attribut Finishing --debut {debut} --processus 4 --json {sortie}/s-Finishing-{debut}.json",
+   "reunir": "-m scripts.sonde_attaque reunir {entree} --json {sortie}/ATT-02c1-seul-Finishing.json"
+  },
+  {
+   "nom": "seul-Strength",
+   "ref": "",
+   "debut": 10540,
+   "n": 36,
+   "commande": "-m scripts.sonde_attaque seul {n} --attribut Strength --debut {debut} --processus 4 --json {sortie}/s-Strength-{debut}.json",
+   "reunir": "-m scripts.sonde_attaque reunir {entree} --json {sortie}/ATT-02c1-seul-Strength.json"
+  },
+  {
+   "nom": "seul-Balance",
+   "ref": "",
+   "debut": 10580,
+   "n": 36,
+   "commande": "-m scripts.sonde_attaque seul {n} --attribut Balance --debut {debut} --processus 4 --json {sortie}/s-Balance-{debut}.json",
+   "reunir": "-m scripts.sonde_attaque reunir {entree} --json {sortie}/ATT-02c1-seul-Balance.json"
+  }
+ ]
+}
