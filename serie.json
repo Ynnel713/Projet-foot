@@ -1,0 +1,29 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "avant-rejeu",
+   "ref": "d26dc1aaa1b71ea05ddabeec2aa606366e23b592",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-avant-100-199 --sondes trace"
+  },
+  {
+   "nom": "cand-rejeu",
+   "ref": "",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-cand-100-199 --sondes trace"
+  },
+  {
+   "nom": "cand-d82",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes d82,banc --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-cand-0-99 --sondes d82,banc"
+  }
+ ]
+}
