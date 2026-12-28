@@ -7,7 +7,7 @@ import random
 
 import pytest
 
-from v2engine.anticipation import loose_ball_target, meeting_point
+from v2engine.anticipation import loose_ball_target
 from v2engine.ball_state import BallState
 from v2engine.cerveau import think
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, exit_point
@@ -17,6 +17,7 @@ from v2engine.portee import player_ceiling_m
 from v2engine.restart import (AERIEN, CORNER, DEAD_S, GOAL_KICK, KICKOFF, LONG_RESTART_M, RESTART_DISTANCE_M,
                               THROW_IN, Restart, award, kickoff, place, restart_target)
 from v2engine.trace import RestartEvent
+from tests.scenes import reception_on_the_ground as meeting_point
 
 DT = 0.1
 
