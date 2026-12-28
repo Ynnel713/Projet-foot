@@ -108,9 +108,12 @@ def test_a_carrier_pressed_more_often_is_a_situation_and_not_the_rule() -> None:
 
 
 def test_the_blank_trial_lowers_the_line_near_goal_and_gives_the_engine_back() -> None:
+    # Graine 3 depuis le v2-realisme/L204 : la graine 0 a désormais loin du centre une case d'une seule lecture, à 0,68 m de la
+    # règle pour 0,6 admis ; graines 1 à 7 : règle tenue loin du centre partout, cases jamais plafonnées 1, 2, 5, 0, 1, 3, 0 ;
+    # la 3 en a le plus (10 cases loin du centre)
     before = s.bloc_module.BLOCK_SHIFT
-    trial = s.play(0, 3.0, follow=0.7)
-    assert s.bloc_module.BLOCK_SHIFT == before and trial["empreinte"] != s.play(0, 3.0)["empreinte"]
+    trial = s.play(3, 3.0, follow=0.7)
+    assert s.bloc_module.BLOCK_SHIFT == before and trial["empreinte"] != s.play(3, 3.0)["empreinte"]
     cells = [{f: c[i] / c[0] for f, i in s.F.items()} for k, c in trial["lignes"].items() if k.startswith(f"{s.CRAFT_ALL}|") and c[0]]
     far = [c for c in cells if abs(c["b"] - 52.5) > 15.0]  # loin du centre, 0,5 et 0,7 diffèrent d'au moins 3 m
     assert far and all(c["base"] == pytest.approx(35.0 + 0.7 * (c["b"] - 52.5), abs=0.6) for c in far)

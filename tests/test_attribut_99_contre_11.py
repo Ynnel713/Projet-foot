@@ -1561,9 +1561,9 @@ def test_note_d_un_contexte_commun_figee_a_11_pour_le_joueur_suivi():
 def test_faux_effet_connu_ecarte():
     """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
-    renouvelé au ticket v2-realisme/L164c2 (le moteur engendre la scène ; avant : graine 272, instant 14) : première graine
+    renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
     à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux."""
-    blob, case = scene_instants(934)[5], ("Takumi Minamino", "Off the Ball", "Pace", "target")
+    blob, case = scene_instants(160)[3], ("Axel Tuanzebe", "Off the Ball", "Pace", "target")
     assert classify(cumulated(blob, *case), False) == "conditionnel"
     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 

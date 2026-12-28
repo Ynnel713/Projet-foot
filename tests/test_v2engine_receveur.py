@@ -3,11 +3,11 @@
 
 from __future__ import annotations
 
-from v2engine.anticipation import meeting_point
 from v2engine.ball_state import BallState
 from v2engine.geometry import Vec2
 from v2engine.match import _step_ball, _step_player
 from v2engine.movement import PlayerState
+from tests.scenes import reception_on_the_ground as meeting_point
 
 
 def _player(name: str, team: str = "home", position: Vec2 = Vec2(50.0, 34.0)) -> PlayerState:

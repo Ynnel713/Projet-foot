@@ -35,7 +35,7 @@ SONDES = {"ecran": "scripts.tableau_ecran", "l101": "l101_sonde", "trace": "scri
           "ligne": "scripts.sonde_hauteur_ligne", "alignement": "scripts.sonde_alignement_ligne", "marqueur": "scripts.sonde_marqueur",
           "grappes": "l23c_sonde_melees", "passes": "l99_sonde_passes_bloc", "cote": "scripts.sonde_cote_faible",
           "suivi": "scripts.sonde_suivi_ligne", "d82": "l106_pressings", "face": "scripts.diagnostic_face_a_face", "banc": "scripts.bench_series",
-          "point": "l203_point"}
+          "point": "l203_point", "point204": "l204_point"}
 
 
 def tool(name: str):
@@ -46,6 +46,9 @@ def tool(name: str):
 
 
 def together(i: int, names: list[str]) -> dict:
+    # Le banc rejoue le bloc une seconde fois sur une copie (`measure_v2`, bloc sans perception) : branché après `trace` ou
+    # `ligne`, il leur fait compter ce second calcul (série du `L204` : lignes 4 et 17 de la porte 3 faussées)
+    assert "banc" not in names[1:], "le banc se branche en premier"
     out, box, real, watchers, starters = {}, {}, match.simulate_match, [], []
     plays = {name: tool(name) for name in names}  # importées avant toute enveloppe : une sonde peut garder une fonction du moteur
 
