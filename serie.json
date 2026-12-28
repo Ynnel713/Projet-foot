@@ -1,0 +1,21 @@
+{
+ "par_machine": 1,
+ "series": [
+  {
+   "nom": "ctl-face",
+   "ref": "",
+   "debut": 7400,
+   "n": 10,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_face_controle.py {debut} 90 2 {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "ctl-commun",
+   "ref": "",
+   "debut": 7400,
+   "n": 2,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py controler {debut} {sortie} --sondes face,l101",
+   "reunir": ""
+  }
+ ]
+}
