@@ -224,3 +224,54 @@ def test_battery_keys_are_those_of_portes_md() -> None:
     texte = (Path(__file__).resolve().parents[1] / "docs" / "agents" / "portes.md").read_text(encoding="utf-8")
     section = texte.split("## Batterie de non-dégradation")[1].split("**Gardes exécutables")[0]
     assert [ligne.extract for ligne in porte.BATTERIE] == re.findall(r"^\| \d+ \| `([^`]+)`", section, re.M)
+
+
+def test_gate_3_contract_matches_portes_md() -> None:
+    """Porte 3 (ticket v2-realisme/L106, DEC-323), partie A : huit lignes de défense, toutes en hausse, bande de 5 %, définitions de la porte 2."""
+    lignes = porte.PORTES["3"]
+    assert [ligne.nom.split(".")[0] for ligne in lignes] == ["1", "2", "3a", "3b", "4", "16", "17", "18"]
+    assert all(ligne in porte.PORTE_2 and (ligne.sens, ligne.bande, ligne.absolu, ligne.info) == (HAUSSE, 0.05, None, False) for ligne in lignes)
+    assert {ligne.ref for ligne in lignes} == {"trace-ref", "ligne-ref", "alignement-ref"}
+
+
+def _drift_docs(cand: dict[str, float], again: dict[str, float], l188: dict[str, float]) -> dict:
+    cles = {ligne.nom.split(".")[0]: ligne.extract for ligne in porte.BATTERIE}
+
+    def doc(shift: dict[str, float], start: int) -> dict:
+        return _bench({cle: [100.0 * (1.0 + shift.get(n, 0.0))] * 20 for n, cle in cles.items()}, seeds=list(range(start, start + 20)))
+    return {"banc-ref": doc({}, 0), "banc-l188": doc(l188, 0), "banc-cand": doc(cand, 0),
+            "banc-ref-rejeu": doc({}, 100), "banc-l188-rejeu": doc(l188, 100), "banc-cand-rejeu": doc(again, 100)}
+
+
+def test_drift_is_red_only_when_both_series_leave_the_band_on_the_same_side() -> None:
+    text = porte.drift(_drift_docs({"1": 0.1, "2": 0.1, "3": 0.1, "7": 0.1}, {"1": 0.1, "2": 0.02, "3": -0.1, "7": 0.1}, {}))
+    last = text.splitlines()[-1]
+    assert "1. Compacité" in last and "7. Tirs de l'adversaire" in last
+    assert "2. Distance" not in last and "3. Hauteur" not in last  # non confirmée ; sens opposés
+    assert porte.drift(_drift_docs({}, {}, {})).endswith("aucune")
+
+
+def test_drift_reads_line_9_against_l188_and_can_hide_line_4() -> None:
+    down = {"4": -0.2, "9": -0.3}
+    text = porte.drift(_drift_docs(down, down, {"9": -0.3}))
+    assert "4. Pressings" in text.splitlines()[-1] and "9. Distance" not in text.splitlines()[-1]
+    assert text.count("info, contre la porte 1") == 2 and "-30.0%" in text  # l'écart contre la porte 1 reste affiché
+    assert "9. Distance" in porte.drift(_drift_docs(down, down, {})).splitlines()[-1]
+    hidden = porte.drift(_drift_docs(down, down, {"9": -0.3}), ("4.",))
+    assert "4. Pressings" not in hidden and "Lignes non lues : 4." in hidden
+    docs = _drift_docs({}, {}, {})
+    docs["banc-cand-rejeu"] = docs["banc-ref-rejeu"] = docs["banc-l188-rejeu"] = docs["banc-ref"]
+    with pytest.raises(ValueError, match="reprend des graines"):
+        porte.drift(docs)
+
+
+def test_main_reads_the_drift_files(tmp_path, capsys) -> None:
+    pairs = []
+    for role, doc in _drift_docs({}, {}, {}).items():
+        (tmp_path / f"{role}.json").write_text(json.dumps(doc), encoding="utf-8")
+        pairs.append(f"{role}={tmp_path / role}.json")
+    porte.main(["derive", "--sans-ligne-4", *pairs])
+    out = capsys.readouterr().out
+    assert "SÉRIE" in out and "REJEU" in out and "4. Pressings" not in out
+    with pytest.raises(SystemExit, match="banc-cand"):
+        porte.main(["derive", *pairs[:2]])

@@ -402,7 +402,7 @@ def test_cause_unique():
 
 def test_cause_dans_l_ordre_du_contrat():
     assert sf.cause(sf.OPEN, 0.5, sf.VISIBLE_, reached=False) == "mesure absente"
-    assert sf.cause(sf.INVERSE, 0.1, sf.VISIBLE_) == "saturation"  # ligne 3 avant la ligne 6
+    assert sf.cause(sf.INVERSE, 0.1, sf.VISIBLE_) == "inconnue : propriétaire"  # avant « saturation » (contrat de la porte 3)
     assert sf.cause(sf.SMALL, 0.5, sf.VISIBLE_, sf.INVERSE) == "inconnue : propriétaire"
     assert sf.cause(sf.SMALL, 0.5, sf.VISIBLE_, sf.OPEN) == "effet dilué"
 
@@ -524,7 +524,9 @@ def test_mesure_absente_dite_sans_extension():
         if r["attribut"] == "Tackling":
             for t in ("home", "away"):
                 r["équipes"][t]["équipe"]["duels"] = 0.0
-    assert "=> non tranché" in _section(sf.report(rows, SIZE), "Tackling") and "cause : mesure absente" in _section(sf.report(rows, SIZE), "Tackling")
+    text = _section(sf.report(rows, SIZE), "Tackling")
+    assert "=> aucun geste relevé ; cause : mesure absente" in text and "PROPRIÉTAIRE : mesure absente" in text
+    assert "à jouer" not in text.split("=>")[1].lower()  # rien à étendre : aucune série de plus demandée pour lui
 
 
 def test_resultat_fragile_part_a_l_extension(monkeypatch):
@@ -547,3 +549,48 @@ def test_commandes_pilote_plan_serie_et_lecture(tmp_path, capsys):
     capsys.readouterr()
     sf.main(["lire", "--plan", plan, series])
     assert "MARKING (absence démontrable : non)" in capsys.readouterr().out
+
+
+# --- règle E de la porte 3 (contrat du `L106`) --------------------------------------------------------------------------
+
+def _gap(value, low, high):
+    return {"écart": value, "ic": (low, high)}
+
+
+@pytest.mark.parametrize("gap, sense, seen, absence, pooled, expected", [
+    ((0.03, -0.05, 0.11), 1, False, True, False, sf.EXTEND),  # effet non établi : une extension d'abord
+    ((0.03, -0.05, 0.11), 1, False, True, True, sf.RED_NONE),
+    ((0.03, -0.05, 0.11), 1, False, False, True, "trop peu de matchs"),  # le pilote n'autorisait pas à conclure
+    ((0.09, -0.05, 0.23), 1, False, True, True, "trop peu de matchs"),
+    ((-0.2, -0.3, -0.1), 1, True, True, False, sf.RED_INVERSE),
+    ((-0.05, -0.08, -0.02), 1, False, True, False, sf.RED_INVERSE),
+    ((-0.2, -0.3, -0.1), 0, True, True, False, sf.HELD),  # tendance : sens libre
+    ((-0.2, -0.3, -0.1), -1, True, True, False, sf.HELD),
+    ((0.08, 0.05, 0.1), 1, False, True, False, sf.HELD),  # pas visible avant la phase : un effet établi suffit
+    ((0.151, 0.13, 0.17), 1, True, True, False, sf.HELD),
+    ((0.10, 0.08, 0.12), 1, True, True, False, sf.EXTEND),
+    ((0.14, 0.12, 0.16), 1, True, True, False, sf.EXTEND),
+    ((0.10, 0.08, 0.12), 1, True, True, True, sf.RED_LOST),
+    ((-0.10, -0.12, -0.08), -1, True, True, True, sf.RED_LOST),
+    ((0.14, 0.12, 0.16), 1, True, True, True, sf.EDGE),
+    ((-0.14, -0.16, -0.12), -1, True, True, True, sf.EDGE),
+    ((math.nan, math.nan, math.nan), 1, True, True, False, "mesure absente"),
+])
+def test_regle_e(gap, sense, seen, absence, pooled, expected):
+    assert expected in sf.gate(_gap(*gap), sense, seen, absence, None, pooled)
+
+
+def test_regle_e_indicateur_direct():
+    good = _gap(-0.2, -0.22, -0.18)
+    assert sf.gate(good, -1, True, True, sf.SMALL) == sf.HELD
+    assert "sens inverse" in sf.gate(good, -1, True, True, sf.INVERSE)
+    assert sf.gate(good, -1, True, True, sf.OPEN) == sf.EXTEND and "non établi" in sf.gate(good, -1, True, True, sf.OPEN, True)
+
+
+def test_regle_e_au_rapport():
+    rows = [r for a, g in GAPS.items() for r in _rows(a, g)]
+    text = sf.report(rows, SIZE)
+    assert f"règle E (une série) : {sf.HELD}" in _section(text, "Tackling") and sf.RED_INVERSE in _section(text, "Teamwork")
+    assert sf.EXTEND in _section(text, "Positioning") and sf.EXTEND in _section(text, "Work Rate")
+    again = _section(sf.report(rows, SIZE, _rows("Work Rate", {}, start=400)), "Work Rate")
+    assert f"règle E (deux séries réunies) : {sf.RED_NONE}" in again
