@@ -1,0 +1,23 @@
+GARDIEN À 1 m DE SA LIGNE, 1000 graines par bras
+  (a) tir : valeur 0.401 ; prévu 0.407 ; buts 0.403 ; premier plongeon {None: 981, 'raté': 14, 'repoussé': 2, 'capté': 3} ; gardien battu 14, dont but 4, tir 14, choc avec lui au sol 12 ; fins sans but après l'avoir battu {'plongeon': 10}
+  (b) conduite tenue : valeur 0.489 ; prévu 0.493 ; buts 0.448 ; premier plongeon {'repoussé': 133, 'raté': 505, 'capté': 327, None: 20, 'relâché': 15} ; gardien battu 505, dont but 447, tir 195, choc avec lui au sol 501 ; fins sans but après l'avoir battu {'arrêt': 53, 'plongeon': 1, 'tir': 3, 'touche longue': 1}
+  (c) conduite tenue, sans choc avec le gardien au sol : valeur 0.489 ; prévu 0.493 ; buts 0.477 ; premier plongeon {'repoussé': 133, 'raté': 505, 'capté': 327, None: 20, 'relâché': 15} ; gardien battu 505, dont but 465, tir 54, choc avec lui au sol 501 ; fins sans but après l'avoir battu {'plongeon': 5, 'arrêt': 35}
+  (i) conduite au premier choix seulement : valeur 0.489 ; prévu 0.493 ; buts 0.416 ; premier plongeon {None: 704, 'raté': 167, 'capté': 87, 'repoussé': 38, 'relâché': 4} ; gardien battu 167, dont but 135, tir 62, choc avec lui au sol 161 ; fins sans but après l'avoir battu {'plongeon': 8, 'arrêt': 21, 'tir': 2, 'touche longue': 1}
+  prévu moins buts (a) : +0.004 [-0.025 ; +0.035]
+  prévu moins buts (b) : +0.045 [+0.014 ; +0.075] ; buts (b) moins (a) : +0.045 [+0.003 ; +0.087]
+  prévu moins buts (c) : +0.016 [-0.015 ; +0.046] ; buts (c) moins (a) : +0.074 [+0.033 ; +0.116]
+  prévu moins buts (i) : +0.077 [+0.047 ; +0.107] ; buts (i) moins (a) : +0.013 [-0.014 ; +0.040]
+  rôle du choc, buts (c) moins (b) : +0.029 [+0.018 ; +0.042]  => ÉTABLI
+  verdicts : {'b': 'TENU', 'c': 'TENU', 'choc': True}
+GARDIEN À 2 m DE SA LIGNE, 1000 graines par bras
+  (a) tir : valeur 0.345 ; prévu 0.352 ; buts 0.344 ; premier plongeon {None: 977, 'raté': 13, 'repoussé': 2, 'capté': 8} ; gardien battu 13, dont but 3, tir 13, choc avec lui au sol 12 ; fins sans but après l'avoir battu {'plongeon': 10}
+  (b) conduite tenue : valeur 0.489 ; prévu 0.493 ; buts 0.469 ; premier plongeon {'repoussé': 134, 'raté': 520, 'capté': 331, 'relâché': 15} ; gardien battu 520, dont but 468, tir 59, choc avec lui au sol 517 ; fins sans but après l'avoir battu {'arrêt': 50, 'plongeon': 1, 'faute': 1}
+  (c) conduite tenue, sans choc avec le gardien au sol : valeur 0.489 ; prévu 0.493 ; buts 0.492 ; premier plongeon {'repoussé': 134, 'raté': 520, 'capté': 331, 'relâché': 15} ; gardien battu 520, dont but 480, tir 54, choc avec lui au sol 517 ; fins sans but après l'avoir battu {'plongeon': 5, 'arrêt': 35}
+  (i) conduite au premier choix seulement : valeur 0.489 ; prévu 0.493 ; buts 0.393 ; premier plongeon {None: 644, 'raté': 192, 'capté': 116, 'repoussé': 44, 'relâché': 4} ; gardien battu 192, dont but 157, tir 40, choc avec lui au sol 184 ; fins sans but après l'avoir battu {'plongeon': 11, 'arrêt': 22, 'tir': 2}
+  prévu moins buts (a) : +0.008 [-0.020 ; +0.037]
+  prévu moins buts (b) : +0.024 [-0.006 ; +0.054] ; buts (b) moins (a) : +0.125 [+0.085 ; +0.166]
+  prévu moins buts (c) : +0.001 [-0.030 ; +0.031] ; buts (c) moins (a) : +0.148 [+0.109 ; +0.189]
+  prévu moins buts (i) : +0.100 [+0.070 ; +0.130] ; buts (i) moins (a) : +0.049 [+0.018 ; +0.079]
+  rôle du choc, buts (c) moins (b) : +0.023 [+0.012 ; +0.035]  => ÉTABLI
+  verdicts : {'b': 'TENU', 'c': 'TENU', 'choc': True}
+M1 : TENU ; bras sans choc : TENU ; correction du corps au sol permise : non

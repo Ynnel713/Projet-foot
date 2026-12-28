@@ -130,7 +130,7 @@ EOF
 
 - **Tout en français**, messages, questions, boutons et récapitulatifs, en mots simples : l'effet à l'écran d'abord. Les questions tiennent dans le message final.
 - **Questions techniques** : avis de Fred d'abord, puis question au propriétaire avec cet avis et ce qui se passe s'il se trompe. Aucune rustine.
-- **Délégations** : valables pour les tickets nommés seulement. **Aucune en cours** (« Je reprends le contrôle », 26/12/2026) : réserves `FOND` et avis de niveau 3 soumis un par un ; réserves `RÉDACTION` corrigées sans solliciter. Fusion dans `main` sur « GO » explicite seulement.
+- **Délégations** : valables pour les tickets nommés seulement. **En cours depuis le 27/12/2026** (DEC-312), pour le `L100e` et les tickets suivants, jusqu'à indication contraire : « Finis ce ticket puis enchaîne automatiquement avec les tickets suivant. Je valide automatiquement les recommandations des experts donc enchaine sans me solliciter jusqu'à indication contraire ». Les recommandations de l'expert et de Fred (réserves `FOND`, niveau 3) s'appliquent sans solliciter, chacune citée dans le ticket et au rapport. Inchangé : verdicts, critères d'arrêt, portes, verrou. Fusion dans `main` sur « GO » explicite seulement.
 - **Prudence du porteur** : plus la perte coûte, plus il joue sûr, à tous les postes ; jamais une règle par poste (`L97`).
 - **Passing** : un grand passeur se voit au timing, à la précision et au dosage.
 - **Entente collective** : une passe sans appel non lue est une mésentente ; les grandes équipes sont coordonnées. La lecture du receveur se modélise.

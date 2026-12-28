@@ -4108,3 +4108,64 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Hors de la décision** : loi du duel et constantes, à soumettre avant code ; « fixer le gardien » et « frapper tôt », proposés en phase 4 après diagnostic, à soumettre.
 - **Risque** : porte 3 retardée d'un lot pour des situations peu fréquentes (environ deux tirs en face-à-face par match).
 - **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-312 — Délégation : enchaîner les tickets sans solliciter (propriétaire, 27/12/2026)
+
+- **Date** : 27/12/2026 (pendant le `L100e`, avant sa série)
+- **Décision** : « Finis ce ticket puis enchaîne automatiquement avec les tickets suivant. Je valide automatiquement les recommandations des experts donc enchaine sans me solliciter jusqu'à indication contraire »
+- **Portée** : `v2-realisme/L100e` et les tickets suivants, dans l'ordre des phases, jusqu'à indication contraire. Recommandations de l'expert et de Fred, niveau 3 compris, appliquées et rapportées.
+- **Hors de la délégation** : la fusion dans `main`, toujours sur « GO » explicite ; les critères d'arrêt, les portes, les deux verdicts et le verrou, inchangés.
+- **Statut** : validée par le propriétaire le 27/12/2026.
+
+### DEC-313 — `L100e` : le porteur compte le prix du plongeon et peut choisir d'éliminer le gardien (Fred, niveau 3 ; délégation DEC-312)
+
+- **Date** : 27/12/2026 (après le diagnostic, avant le code)
+- **Ticket** : `v2-realisme/L100e` ; concerne D-105, D-110, `L106`, `L27`, `L21`, `L150`, `L165`
+- **Question** : Q1 positif, Q2 ambigu : coder la loi 2, la loi 1 seule, ou garder la dette ?
+- **Contexte** : 300 matchs, graines 6 500 à 6 799. Q1 1,06 à 1,08 par match ; Q2 0,16 [0,12 ; 0,21] (seuils 0,05 et 0,2) ; possessions au contact 1,08 → 0,445 par match, soit 0,56 → 0,23 pour un tir seul face au gardien (plafond 0,278).
+- **Décision** : loi 2 telle que mesurée, prévision pas à pas dans `gardien.py`, lois du contact et du duel partagées avec `match`. `arrival_s` lit le temps au sol, transmis pour le gardien seulement. Aucune constante, aucun goût du risque ajouté.
+- **Justification** : le porteur ignore le prix et le gain d'un duel que le moteur joue déjà ; la loi réduit les contacts et les rapproche du réel.
+- **Alternatives rejetées** : loi 1 seule (il fuirait) ; dette ; forme fermée (autre loi, non mesurée) ; tir dans le but vide compté (non mesuré).
+- **Risques** : effet cumulé de Dribbling (choix et réussite), sans repère réel, relu à la porte 4 ; gardien compté aussi par la gêne (dette, `L21`) ; élimination sous-estimée ; loi, seuils et avis du même auteur.
+- **Critère d'arrêt** : critères 1 à 5 révisés de la fiche, 300 matchs par moteur ; un manqué : retrait, sans seconde version ; buts entièrement au-dessus de + 1,0 : arrêt et diagnostic.
+- **Porteurs** : D-105 confirmée au `L27`. Dettes neuves : D-118 (ballon à peine pris près du gardien, `L150`), D-119 (joueur de champ au sol cru debout, `L165`), D-120 (gardien compté par la gêne et par le plongeon, `L21`).
+- **Statut** : appliquée sous la délégation DEC-312 (« Je valide automatiquement les recommandations des experts », 27/12/2026) ; **loi retirée le 28/12/2026, DEC-316**.
+
+### DEC-314 — `L100e` : la garde « seul à 8 m, il tire » n'est pas réécrite sans mesure (Fred, niveau 3 ; délégation DEC-312)
+
+- **Date** : 28/12/2026 (loi codée, avant la série)
+- **Ticket** : `v2-realisme/L100e` ; concerne D-27, D-110, `L37`, `ATT-02c`, `L106`
+- **Question** : la loi 2 fait échouer une garde permanente : défaut de la loi, ou scène à réécrire ?
+- **Contexte** : à 8 m, notes neutres, tir 0,401 contre conduite 0,489. Seul face au gardien, de 6 à 9 m, part des tirs 0,51 → 0,37 et des contacts 0,20 → 0,37. Réel, toutes distances : 0,111 duel pour un tir. Le plafond 2b mélange « seul » et « pas seul ». La loi ne compte pas le choc avec le gardien au sol (`match._resolve_player_collisions`), effet non mesuré.
+- **Décision** : garde et test de Decisions inchangés jusqu'à deux mesures. M1 : scène jouée, 1 000 graines par bras. M2 : fréquence seul à 10 m ou moins, moteur contre StatsBomb, règle de refus du contrat. Les deux tenues : scènes réécrites, critère 2d ajouté, série. M2 refusée : retrait. M1 seule manquée : une correction (contourner le corps du gardien au sol, rayons existants) si le bras sans choc la justifie, avec diagnostic refait ; sinon retrait.
+- **Justification** : la garde vient d'une demande du propriétaire et le réel global la soutient ; l'auteur de la loi ne la réécrit pas sur son seul avis.
+- **Alternatives rejetées** : réécriture immédiate ; correction sans cause mesurée ; retrait immédiat ; série sans contrôle de la bande ; marge ou baisse de q.
+- **Risques** : peu de cas dans M2 ; mesures et règles du même auteur que la loi (relues par le contrôleur de sonde, vérifiées par l'expert).
+- **Critère d'arrêt** : tableau M1 / M2 de la fiche ; puis critères 1 à 6 et 2d ; un critère 1 à 5 ou 2d manqué : retrait.
+- **Statut** : appliquée sous la délégation DEC-312 ; **loi retirée, garde d'origine conservée (DEC-316)**.
+
+### DEC-315 — `L100e` : M1 seule décide de la loi, 2d juge les occasions gâchées (Fred, niveau 3 ; délégation DEC-312 ; modifie la DEC-314)
+
+- **Date** : 28/12/2026 (M1 en cours, sortie non lue ; 80 graines d'essai connues)
+- **Ticket** : `v2-realisme/L100e` ; concerne DEC-313, DEC-314, `L37`, `L106`
+- **Question** : M2 ne peut pas trancher ; qui juge la garde « seul à 8 m, il tire », et que devient 2d ?
+- **Contexte** : à 10 m ou moins, 28 tirs réels comparables en 377 matchs, et StatsBomb ne dit pas si le duel était seul. Selon le dénominateur, le refus est impossible ou acquis d'avance. L'ancien 2d avait le même défaut.
+- **Décision** : M2 est descriptive. M1 tenue : série, garde encore rouge ; garde réécrite seulement si 1 à 5 et 2d sont tenus, sans arrêt au 6. M1 ambiguë après 4 000 graines : retrait. M1 manquée : une correction (corps du gardien au sol) si elle est permise, avec contrôles refaits et M1 tenue ; sinon retrait. Nouveau 2d : possessions seul face au gardien à 10 m ou moins, part avec but de son équipe dans les 4 s, après moins avant ; baisse établie : retrait. Fréquence des duels seul : rapportée sans verdict.
+- **Justification** : aucun repère réel dans la bande ; une hausse des duels est attendue (2c), une perte d'occasions ne l'est pas ; aucun seuil nouveau.
+- **Alternatives rejetées** : troisième dénominateur ; hausse tolérée sans source ; retrait immédiat (perd la baisse des contacts, 1,08 → 0,445 possession par match) ; garde réécrite avant la série.
+- **Risques** : réalisme du choix à 8 m non prouvé ; 2d ne voit qu'une forte baisse (environ 0,18) ; loi et règles du même auteur.
+- **Critère d'arrêt** : M1, puis 1 à 6 et 2d ; un critère 1 à 5 ou 2d manqué : retrait.
+- **Statut** : appliquée sous la délégation DEC-312 ; **loi retirée, question sur la garde sans objet (DEC-316)**.
+
+### DEC-316 — `L100e` : loi 2 retirée, duel avec le gardien en dette (Fred, niveau 3 ; délégation DEC-312, sauf le point 3)
+
+- **Date** : 28/12/2026 (après la série)
+- **Ticket** : `v2-realisme/L100e` ; concerne DEC-311, DEC-313 à DEC-315, D-110, D-118 à D-120, `L25`, `L56`, `L106`, `L144`
+- **Question** : que devient le duel après le critère 1b manqué, et la porte 3 peut-elle se jouer sans lui ?
+- **Contexte** : 300 matchs par moteur, graines 6 800 à 7 099, cloud. 1b : 63 plongeons prévus sur 143, 0,441 [0,362 ; 0,521] pour 0,50 exigés. Lecture après coup : plongeons prévus 0,730 → 0,210 par match ; plongeons après un choix jugé sans contact 0,070 → 0,143, mais sur 537 → 890 conduites jugées sans contact, soit 3,9 → 4,8 % : dégradation de la prévision non établie (relecture de clôture, réserve A1 de l'expert, 28/12/2026).
+- **Décision** : (1) retrait, règle écrite avant la série ; moteur `e4d0bf49`. (2) D-110 portée par le `L25`, rendez-vous à la porte 4 ; D-118 inchangée, D-119 et D-120 réécrites ; aucun ticket créé. (3) Le `L56` démarre ; la série du `L106` attend la réponse du propriétaire : porte 3 sans le duel, métrique 6 incomplète ?
+- **Justification** : critère d'arrêt appliqué tel quel ; la DEC-311 n'est pas satisfaite par un essai retiré, et les portes sont hors de la délégation.
+- **Alternatives rejetées** : relire 1b ; seconde version ; lever seul le blocage du `L106` ; porteur `L27` (contrôle) ou `L21` (gêne).
+- **Risques** : l'attaquant ignore le plongeon jusqu'à la phase 4 ; porte 3 lue avec trop de plongeons ; loi, seuils et avis du même auteur.
+- **Critère d'arrêt** : au `L25`, prévision jugée par le taux de plongeons parmi les conduites jugées sans contact, hausse établie : aucune loi (remplace « sans cause nommée des plongeons non prévus » ; réserve A1 de l'expert, acceptée par délégation DEC-312).
+- **Statut** : points 1 et 2 appliqués (règle écrite ; délégation DEC-312), à rapporter ; point 3 en attente du propriétaire.

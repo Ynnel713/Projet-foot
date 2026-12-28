@@ -1,0 +1,85 @@
+moteur e4d0bf4948f0d48e ; graines 9308 à 9317
+empreintes égales avec et sans sonde : 8 sur 8
+10 matchs ; 33 décisions avec une conduite à portée du gardien
+VALIDITÉ
+  valeur des conduites, sonde contre moteur, plus grand écart : 0.0e+00  => BON
+  ombre moins jouée, part des choix au contact (0 dans l'intervalle)                                        0.075 [-0.095 ; 0.157]  => BON
+  ombre moins jouée, part de tirs (0 dans l'intervalle)                                                     0.059 [0.003 ; 0.148]  => SONDE REFUSÉE
+VALIDITÉ DE LA PARTIE LOI 2 (valeur centrale : la moitié au moins, sinon Q1, Q2, fréquence et suite ne se lisent pas)
+  contacts prévus dans les 0,5 s : plongeon réel dans les 0,7 s                                             1.000 [1.000 ; 1.000]
+  plongeons de classe D prévus à la décision                                                                0.333 [0.000 ; 1.000]
+  comptes : 2 sur 2 2 sur 6  =>  LOI 2 NON LUE
+CLASSES, premier plongeon de chaque possession, par match
+  A, contrôle tenu plus de 0,5 s [aucun repère propre ; compte large au réel : 0,252]                       1.000 [0.400 ; 1.700]  => D-105 CAUSE PRINCIPALE
+      dont il avait choisi de tirer de première                                                             0.100 [0.000 ; 0.333]  => PORTEUR L27
+  B, ballon à peine pris [réel, réceptions seules : 0,602, haut 0,690]                                      0.800 [0.400 ; 1.300]  => AMBIGU
+      dont après un ballon perdu par l'équipe du gardien, dans les 3 s                                      0.375 [0.000 ; 0.600]
+  D, conduite décidée [réel, T : 0,186]                                                                     0.600 [0.100 ; 1.100]
+  A + D, ballon au pied [réel, compte large : 0,252, haut 0,305]                                            1.600 [0.900 ; 2.400]  => EXCÈS ÉTABLI
+  à part : seconds plongeons                                                                                0.500 [0.100 ; 0.900]
+  à part : pendant une rotation, autres                                                                     0.000 [0.000 ; 0.000]
+  plongeons réels par match [L100a1 : 3,6]                                                                  2.900 [1.800 ; 4.100]
+      dont gagnés par le gardien                                                                            0.552 [0.382 ; 0.765]
+  BASE, choix joués : conduite au contact, par match                                                        0.200 [0.000 ; 0.500]
+  BASE : chance q que le gardien gagne, moyenne                                                             0.570 [0.475 ; 0.632]
+Q1 PRIX DU PLONGEON, possessions attendues par match (loi 1 contre loi actuelle)
+  au moins un choix changé, compte haut                                                                     0.434 [0.162 ; 0.800]
+  au moins un choix changé, compte bas                                                                      0.334 [0.141 ; 0.611]
+  VERDICT : AMBIGU
+      dont il renonce au contact                                                                            0.356 [0.139 ; 0.637]
+Q2 ÉLIMINER LE GARDIEN, possessions attendues par match (loi 2 contre loi actuelle)
+  il va au contact, choix qu'il ne ferait pas aujourd'hui, compte haut                                      0.066 [0.000 ; 0.152]
+  il va au contact, choix qu'il ne ferait pas aujourd'hui, compte bas                                       0.066 [0.000 ; 0.152]
+  VERDICT : AMBIGU
+      dont à 10 m du but ou moins                                                                           0.066 [0.000 ; 0.152]
+      dont au-delà de 10 m                                                                                  0.000 [0.000 ; 0.000]
+      avec le goût du risque en plus (variante) : possessions avec un choix au contact                      0.148 [0.071 ; 0.233]
+      sans lui : possessions avec un choix au contact                                                       0.129 [0.055 ; 0.217]
+      dont seul face au gardien                                                                             0.066 [0.000 ; 0.152]
+  au moins un choix changé                                                                                  0.502 [0.197 ; 0.881]
+      dont il renonce au contact                                                                            0.354 [0.138 ; 0.635]
+  décisions où l'éliminer est le meilleur choix réel, et n'est pas celui d'aujourd'hui, par match           0.000 [0.000 ; 0.000]
+FRÉQUENCE, pour un tir seul face au gardien ; plafond de refus 0.278 (2 x le haut du repère réel, L100e-statsbomb.log)
+  tirs seul face au gardien par match [L100b : 2,1 ; réel : 1,67]                                           1.700 [1.100 ; 2.400]
+  plongeons de classe D joués aujourd'hui [réel : 0,111]                                                    0.353 [0.067 ; 0.812]
+  possessions avec un choix au contact, loi actuelle, compte haut                                           0.239 [0.093 ; 0.526]
+  possessions avec un choix au contact, loi duel, compte haut                                               0.076 [0.031 ; 0.152]  => SOUS LE PLAFOND
+  possessions avec un choix au contact, loi duel, compte bas                                                0.072 [0.029 ; 0.143]  => SOUS LE PLAFOND
+  loi duel moins actuelle, compte haut                                                                     -0.163 [-0.403 ; -0.040]  => MOINS QU'AUJOURD'HUI
+  Refus de la loi 2 : TROP FRÉQUENT aux deux comptes ET pas moins qu'aujourd'hui.
+SUITE D'UN PLONGEON RATÉ, dans les 3 s : ce que la loi 2 prévoit contre ce qui arrive
+  cas par match                                                                                             0.000 [0.000 ; 0.000]
+  chance de marquer prévue, balle au pied                                                                     nan [nan ; nan]
+  buts de son équipe, tir compris                                                                             nan [nan ; nan]
+  tirs de lui                                                                                                 nan [nan ; nan]
+  ballons perdus par lui                                                                                      nan [nan ; nan]
+  prévu moins observé, tous les cas                                                                           nan [nan ; nan]
+  prévu moins observé, entrée dans le but prévue                                                              nan [nan ; nan]  => AMBIGU
+PRÉVISIONS PAR LOI, décisions relevées, sans réaction du jeu (description, sans verdict)
+  loi actuelle : part des choix au contact                                                                  0.136 [0.094 ; 0.158]
+  loi actuelle : part de tirs                                                                               0.362 [0.277 ; 0.499]
+  loi actuelle : somme des chances de but du choix (tir, entrée balle au pied), par match                   0.462 [0.219 ; 0.729]
+  loi actuelle : valeur perdue par décision en suivant le meilleur choix d'aujourd'hui                      0.000 [0.000 ; 0.000]
+  loi prix : part des choix au contact                                                                      0.018 [0.011 ; 0.028]
+  loi prix : part de tirs                                                                                   0.370 [0.286 ; 0.510]
+  loi prix : somme des chances de but du choix (tir, entrée balle au pied), par match                       0.470 [0.223 ; 0.739]
+  loi prix : valeur perdue par décision en suivant le meilleur choix d'aujourd'hui                          0.003 [0.000 ; 0.011]
+  loi duel : part des choix au contact                                                                      0.039 [0.022 ; 0.065]
+  loi duel : part de tirs                                                                                   0.354 [0.274 ; 0.480]
+  loi duel : somme des chances de but du choix (tir, entrée balle au pied), par match                       0.471 [0.223 ; 0.741]
+  loi duel : valeur perdue par décision en suivant le meilleur choix d'aujourd'hui                          0.003 [0.000 ; 0.011]
+  tir puis but, loi duel moins actuelle, par match                                                          0.008 [0.003 ; 0.015]
+  tirs, loi duel moins actuelle, par match                                                                 -0.027 [-0.086 ; 0.020]
+  loi duel : part des choix au contact, One on Ones 60                                                      0.084 [0.051 ; 0.142]
+  loi duel : part des choix au contact, One on Ones 85                                                      0.009 [0.004 ; 0.012]
+  loi duel : part des choix au contact, Dribbling 60                                                        0.027 [0.006 ; 0.056]
+  loi duel : part des choix au contact, Dribbling 85                                                        0.099 [0.040 ; 0.186]
+  loi duel : Dribbling 85 moins 60                                                                          0.072 [0.033 ; 0.136]
+  loi duel : One on Ones 85 moins 60                                                                       -0.075 [-0.135 ; -0.040]
+  marquer balle au pied, Dribbling 85 moins 60, par match                                                   0.109 [0.000 ; 0.225]
+      part due à la réussite (mêmes choix)                                                                  0.023 [0.000 ; 0.052]
+      part due au choix                                                                                     0.086 [0.000 ; 0.175]
+      choix moins réussite                                                                                  0.063 [0.000 ; 0.127]  => PROPRIÉTAIRE
+  témoins : tirs                                                                                           33.900 [29.400 ; 38.000]
+  témoins : buts                                                                                            5.500 [4.100 ; 6.800]
+  témoins : buts balle au pied                                                                              0.500 [0.100 ; 0.900]

@@ -1,0 +1,28 @@
+RÉEL, 377 matchs : 12 duels à 10 m ou moins, 35 à 13 m ou moins ; 28 tirs seul avec contact possible, 40 en tout
+  duels pour un tir                                                                                     0.429 [0.194 ; 0.792]
+      sensibilité : duels à 13 m ou moins                                                               1.250 [0.778 ; 2.056]
+      sensibilité : tous les tirs seul, contact possible ou non                                         0.300 [0.140 ; 0.531]
+    compte large des duels, toutes distances (information, `l100e_statsbomb_sensibilite.py`) : 0,252 par match contre 0,186
+MOTEUR ANCIEN e4d0bf4948f0d48e, 300 matchs, loi 2 en ombre
+  contact choisi (loi 0) suivi d'un plongeon en 2 s, part des possessions                               0.781 [0.733 ; 0.829]
+  possessions au contact par match, loi 0, compte haut                                                  0.963 [0.862 ; 1.063]
+      dont seul face au gardien, loi 0, compte haut                                                     0.111 [0.078 ; 0.145]
+  possessions avec un tir seul, par match, loi 0, compte haut                                           0.289 [0.237 ; 0.343]
+  possessions au contact par match, loi 2, compte haut                                                  0.376 [0.314 ; 0.444]
+      dont seul face au gardien, loi 2, compte haut                                                     0.181 [0.139 ; 0.225]
+  possessions avec un tir seul, par match, loi 2, compte haut                                           0.234 [0.190 ; 0.279]
+  CONTACTS POUR UN TIR SEUL, loi 2, compte haut                                                         1.604 [1.278 ; 2.024]
+      sensibilité : contacts ramenés aux duels joués (x 0.78)                                           1.253 [0.998 ; 1.581]
+      information : contacts seul face au gardien pour un tir seul                                      0.771 [0.594 ; 0.986]
+  contacts seul face au gardien, loi 2 moins loi 0, compte haut                                         0.070 [0.036 ; 0.107]
+  possessions au contact par match, loi 0, compte bas                                                   0.943 [0.844 ; 1.041]
+      dont seul face au gardien, loi 0, compte bas                                                      0.111 [0.078 ; 0.145]
+  possessions avec un tir seul, par match, loi 0, compte bas                                            0.287 [0.235 ; 0.341]
+  possessions au contact par match, loi 2, compte bas                                                   0.370 [0.309 ; 0.437]
+      dont seul face au gardien, loi 2, compte bas                                                      0.179 [0.138 ; 0.222]
+  possessions avec un tir seul, par match, loi 2, compte bas                                            0.232 [0.188 ; 0.276]
+  CONTACTS POUR UN TIR SEUL, loi 2, compte bas                                                          1.595 [1.268 ; 2.015]
+      sensibilité : contacts ramenés aux duels joués (x 0.78)                                           1.246 [0.990 ; 1.574]
+      information : contacts seul face au gardien pour un tir seul                                      0.770 [0.592 ; 0.987]
+  contacts seul face au gardien, loi 2 moins loi 0, compte bas                                          0.068 [0.034 ; 0.105]
+M2 : description, sans verdict

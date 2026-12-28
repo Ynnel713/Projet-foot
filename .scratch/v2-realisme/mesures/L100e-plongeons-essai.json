@@ -1,0 +1,362 @@
+[
+ {
+  "graine": 9304,
+  "empreinte": "0ae9542ae332ddc2",
+  "arrivées à 3 m": 4,
+  "plongeons": [
+   {
+    "s": 1336.1,
+    "issue": "capté",
+    "porteur": "Conrad Harder",
+    "tenu depuis": 2.3,
+    "gardien au début": 5.8,
+    "gardien": 1.68,
+    "but": 4.5,
+    "gardien au but": 4.5,
+    "décisions": 3,
+    "geste": "dribble",
+    "depuis la décision": 0.5,
+    "réception": false,
+    "touche": true,
+    "rotation": false,
+    "avant": [
+     "passe Gessime Yassine"
+    ]
+   },
+   {
+    "s": 2185.4,
+    "issue": "relâché",
+    "porteur": "Conrad Harder",
+    "tenu depuis": 0.0,
+    "gardien au début": 1.02,
+    "gardien": 1.02,
+    "but": 3.0,
+    "gardien au but": 3.3,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe Gessime Yassine"
+    ]
+   },
+   {
+    "s": 2335.3,
+    "issue": "raté",
+    "porteur": "Conrad Harder",
+    "tenu depuis": 0.2,
+    "gardien au début": 1.58,
+    "gardien": 0.66,
+    "but": 18.1,
+    "gardien au but": 17.3,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en retrait Samson Baidoo",
+     "perte/passe interceptée Samson Baidoo"
+    ]
+   },
+   {
+    "s": 5638.6,
+    "issue": "raté",
+    "porteur": "Conrad Harder",
+    "tenu depuis": 0.3,
+    "gardien au début": 3.22,
+    "gardien": 0.85,
+    "but": 22.2,
+    "gardien au but": 21.0,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en retrait Thorgan Hazard",
+     "perte/passe interceptée Thorgan Hazard"
+    ]
+   },
+   {
+    "s": 5639.4,
+    "issue": "repoussé",
+    "porteur": "Conrad Harder",
+    "tenu depuis": 1.1,
+    "gardien au début": 3.22,
+    "gardien": 0.94,
+    "but": 20.7,
+    "gardien au but": 20.8,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en retrait Thorgan Hazard",
+     "perte/passe interceptée Thorgan Hazard"
+    ]
+   }
+  ]
+ },
+ {
+  "graine": 9305,
+  "empreinte": "58c599779f3d013e",
+  "arrivées à 3 m": 2,
+  "plongeons": [
+   {
+    "s": 2296.0,
+    "issue": "repoussé",
+    "porteur": "Mama Baldé",
+    "tenu depuis": 6.7,
+    "gardien au début": 30.01,
+    "gardien": 2.19,
+    "but": 7.5,
+    "gardien au but": 2.5,
+    "décisions": 7,
+    "geste": "dribble",
+    "depuis la décision": 0.9,
+    "réception": false,
+    "touche": true,
+    "rotation": false,
+    "avant": []
+   },
+   {
+    "s": 2404.1,
+    "issue": "capté",
+    "porteur": "Mama Baldé",
+    "tenu depuis": 0.0,
+    "gardien au début": 1.3,
+    "gardien": 1.3,
+    "but": 2.5,
+    "gardien au but": 2.6,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en retrait Charlie Cresswell",
+     "passe/passe en retrait Przemyslaw Frankowski",
+     "contrôle raté Brice Samba",
+     "perte/contrôle Brice Samba"
+    ]
+   },
+   {
+    "s": 2638.5,
+    "issue": "capté",
+    "porteur": "Estéban Lepaul",
+    "tenu depuis": 1.2,
+    "gardien au début": 7.52,
+    "gardien": 0.9,
+    "but": 4.7,
+    "gardien au but": 4.4,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en retrait Issa Soumaré"
+    ]
+   }
+  ]
+ },
+ {
+  "graine": 9306,
+  "empreinte": "675432d015fbcfd6",
+  "arrivées à 3 m": 2,
+  "plongeons": [
+   {
+    "s": 1115.2,
+    "issue": "raté",
+    "porteur": "Matthis Abline",
+    "tenu depuis": 2.4,
+    "gardien au début": 2.05,
+    "gardien": 0.72,
+    "but": 5.1,
+    "gardien au but": 4.1,
+    "décisions": 1,
+    "geste": "shot",
+    "depuis la décision": 2.4,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe Vanderson"
+    ]
+   },
+   {
+    "s": 1253.0,
+    "issue": "capté",
+    "porteur": "Matthis Abline",
+    "tenu depuis": 1.1,
+    "gardien au début": 3.4,
+    "gardien": 0.74,
+    "but": 6.6,
+    "gardien au but": 6.4,
+    "décisions": 1,
+    "geste": "shot",
+    "depuis la décision": 1.1,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe Mathys Detourbet"
+    ]
+   },
+   {
+    "s": 3281.7,
+    "issue": "raté",
+    "porteur": "Aleksandr Golovin",
+    "tenu depuis": 0.1,
+    "gardien au début": 1.09,
+    "gardien": 0.91,
+    "but": 18.5,
+    "gardien au but": 17.2,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/relance longue Paul Nardi",
+     "perte/passe interceptée Paul Nardi"
+    ]
+   },
+   {
+    "s": 3282.5,
+    "issue": "repoussé",
+    "porteur": "Aleksandr Golovin",
+    "tenu depuis": 0.9,
+    "gardien au début": 1.09,
+    "gardien": 0.75,
+    "but": 17.2,
+    "gardien au but": 16.9,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/relance longue Paul Nardi",
+     "perte/passe interceptée Paul Nardi"
+    ]
+   },
+   {
+    "s": 5808.1,
+    "issue": "capté",
+    "porteur": "Matthis Abline",
+    "tenu depuis": 2.0,
+    "gardien au début": 5.89,
+    "gardien": 1.75,
+    "but": 2.9,
+    "gardien au but": 3.2,
+    "décisions": 3,
+    "geste": "dribble",
+    "depuis la décision": 0.5,
+    "réception": false,
+    "touche": true,
+    "rotation": false,
+    "avant": [
+     "passe Mathys Detourbet",
+     "passe Takumi Minamino"
+    ]
+   }
+  ]
+ },
+ {
+  "graine": 9307,
+  "empreinte": "dd0b99ef9fc0bc9e",
+  "arrivées à 3 m": 2,
+  "plongeons": [
+   {
+    "s": 394.1,
+    "issue": "repoussé",
+    "porteur": "Mouhamed Diop",
+    "tenu depuis": 0.0,
+    "gardien au début": 0.39,
+    "gardien": 0.39,
+    "but": 23.5,
+    "gardien au but": 22.8,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en retrait Haris Belkebla",
+     "passe/relance longue Anthony Lopes",
+     "perte/passe interceptée Anthony Lopes"
+    ]
+   },
+   {
+    "s": 2994.2,
+    "issue": "capté",
+    "porteur": "Jérémy Le Douaron",
+    "tenu depuis": 0.0,
+    "gardien au début": 0.49,
+    "gardien": 0.49,
+    "but": 4.5,
+    "gardien au but": 4.7,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/centre Merwan Ifnaoui"
+    ]
+   },
+   {
+    "s": 3287.2,
+    "issue": "raté",
+    "porteur": "Jim Allevinah",
+    "tenu depuis": 1.1,
+    "gardien au début": 7.07,
+    "gardien": 0.7,
+    "but": 14.7,
+    "gardien au but": 13.6,
+    "décisions": 1,
+    "geste": "shot",
+    "depuis la décision": 1.1,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en profondeur Branco van den Boomen"
+    ]
+   },
+   {
+    "s": 3291.7,
+    "issue": "raté",
+    "porteur": "Louis Mouton",
+    "tenu depuis": 2.3,
+    "gardien au début": 8.5,
+    "gardien": 0.97,
+    "but": 4.7,
+    "gardien au but": 3.4,
+    "décisions": 0,
+    "geste": null,
+    "depuis la décision": null,
+    "réception": true,
+    "touche": false,
+    "rotation": false,
+    "avant": [
+     "passe/passe en retrait Jim Allevinah"
+    ]
+   }
+  ]
+ }
+]

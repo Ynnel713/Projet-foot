@@ -1,0 +1,24 @@
+377 matchs, Ligue 1 2015/16, StatsBomb ; tirs sans photo : 0
+  duels balle au pied avec le gardien (T), par match                        0.186 [0.143 ; 0.231]   (70 cas)
+      dont gardien dribblé, par match                                       0.093 [0.061 ; 0.127]   (35 cas)
+      gagnés par le gardien                                                 0.314 [0.211 ; 0.429]   (22 cas)
+  tirs seul face au gardien (définition du moteur), par match               1.666 [1.528 ; 1.812]   (628 cas)
+      dont marqués                                                          0.290 [0.255 ; 0.327]   (182 cas)
+  tirs « one_on_one » de StatsBomb, par match                               1.255 [1.135 ; 1.379]   (473 cas)
+  R = T / tirs seul face au gardien (définition du moteur)                  0.111 [0.085 ; 0.139]   (70 cas)
+  T / tirs « one_on_one » de StatsBomb                                      0.148 [0.112 ; 0.188]   (70 cas)
+  tirs, hors penalty et coup franc, par match                              21.918 [21.379 ; 22.483]   (8263 cas)
+issues : {'dribblé': 35, 'Lost In Play': 11, 'Won': 11, 'Success Out': 1, 'Success In Play': 10, 'Lost Out': 3}
+cas à relire :
+  [3829434, 2, 55, 44, 'Jesper Hansen', 'Won']
+  [3829449, 1, 35, 34, 'Mauro Daniel Goicoechea Furia', 'Lost In Play']
+  [3829447, 2, 50, 21, 'Clément Maury', 'dribblé']
+  [3900618, 1, 5, 17, 'Benjamin Lecomte', 'dribblé']
+  [3900504, 1, 11, 47, 'Rémy Riou', 'dribblé']
+  [3900581, 1, 37, 43, 'Vincent Enyeama', 'Lost In Play']
+  [3900539, 2, 77, 9, 'Steve Mandanda', 'Lost In Play']
+  [3900513, 2, 73, 31, 'Paul Bernardoni', 'dribblé']
+  [3900576, 1, 15, 37, 'Laurent Pionnier', 'Lost In Play']
+  [3829413, 2, 56, 39, 'Vincent Enyeama', 'dribblé']
+  [3900567, 2, 64, 2, 'Cédric Carrasso', 'Lost In Play']
+  [3900602, 1, 38, 36, 'Johny Placide', 'Won']

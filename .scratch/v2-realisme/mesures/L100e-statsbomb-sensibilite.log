@@ -1,0 +1,6 @@
+compte strict (T)    0.186 par match [0.143 ; 0.231]   (70 cas)
+compte large         0.252 par match [0.202 ; 0.305]   (95 cas)
+avec réceptions      0.854 par match [0.756 ; 0.958]   (322 cas)
+réceptions seules    0.602 par match [0.520 ; 0.690]   (227 cas)
+actions de gardien : {'Shot Faced': 5681, 'Ball Recovery': 3822, 'Shot Saved': 2135, 'Keeper Sweeper': 882, 'Collected': 879, 'Goal Conceded': 852, 'Punch': 505, 'Penalty Conceded': 64, 'Smother': 36, 'Dribbled Past': 35, 'Shot Saved to Post': 31, 'Shot Saved Off Target': 30, 'Block': 28, 'Clearance': 23, 'Save': 21, 'Penalty Saved': 20, 'Duel': 5, '50/50': 3, 'Interception': 2, 'Penalty Saved to Post': 1}
+ajouts du compte large : {'Ball Recovery': 10, 'Keeper Sweeper': 8, 'Block': 6, 'Duel': 2, 'Interception': 1}

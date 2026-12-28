@@ -1,0 +1,87 @@
+300 matchs par moteur, graines 6800 à 7099 ; avant e4d0bf4948f0d48e31e8d7e62371fba38437f7d101058c1ecb7d639944859ae5, après 60317e72672880b8aa12ac02c43507a3a71df2c808ddd70d9fffb26b770bbb1a
+VALIDITÉ (sonde)
+  avant : choix refaits 1782 sur 1782 ; loi mesurée contre moteur, valeurs différentes 0 sur 26730, meilleures directions différentes 0 sur 3564 ; matchs identiques sans la sonde 8 sur 8  => BON
+  après : choix refaits 1922 sur 1922 ; loi mesurée contre moteur, valeurs différentes 262 sur 28830, meilleures directions différentes 1 sur 3844 ; matchs identiques sans la sonde 8 sur 8  => BON
+1. LE PLONGEON PRÉVU EST CELUI QUI EST JOUÉ (nouveau moteur)
+  1a plongeons gagnés moins chance q                                                                             0.009 [-0.021 ; 0.038]  => 1a TENU
+  1b plongeons de classe D prévus à la décision                                                                  0.441 [0.362 ; 0.521]
+  1b contacts prévus à 0,5 s, suivis d'un plongeon                                                               0.794 [0.719 ; 0.864]
+  comptes : 63 sur 143 ; 81 sur 102  => 1b MANQUÉ
+  1c entrée dans le but prévue moins buts en 3 s (sous 30 cas : rapporté)                                       -0.020 [-0.028 ; -0.013]
+  cas : 16
+2. IL Y VA MOINS SOUVENT, ET PARFOIS POUR LE PASSER
+  2a possessions avec un choix au contact, par match, avant                                                      1.130 [1.007 ; 1.263]
+  2a possessions avec un choix au contact, par match, après                                                      0.403 [0.333 ; 0.480]
+  2a possessions avec un choix au contact, par match, écart                                                     -0.727 [-0.857 ; -0.600]  => 2a TENU
+  2b les mêmes, pour un tir seul face au gardien, après                                                          0.201 [0.164 ; 0.239]  => 2b TENU
+  2c éliminations choisies, par match, après                                                                     0.113 [0.077 ; 0.153]  => 2c TENU
+  2d, possessions seul face au gardien à 10 m ou moins : 156 avant, 144 après
+  2d part avec un but de son équipe dans les 4 s, avant                                                          0.442 [0.362 ; 0.523]
+  2d part avec un but de son équipe dans les 4 s, après                                                          0.389 [0.310 ; 0.473]
+  2d part avec un but de son équipe dans les 4 s, écart                                                         -0.053 [-0.131 ; 0.030]  => 2d TENU
+      ces possessions, par match (rapporté), avant                                                               0.520 [0.433 ; 0.610]
+      ces possessions, par match (rapporté), après                                                               0.480 [0.400 ; 0.573]
+      ces possessions, par match (rapporté), écart                                                              -0.040 [-0.133 ; 0.053]
+      buts issus d'elles, par match (rapporté), avant                                                            0.230 [0.173 ; 0.293]
+      buts issus d'elles, par match (rapporté), après                                                            0.187 [0.137 ; 0.247]
+      buts issus d'elles, par match (rapporté), écart                                                           -0.043 [-0.103 ; 0.017]
+      distance au but à cette décision, m (rapporté), avant                                                      5.744 [5.358 ; 6.099]
+      distance au but à cette décision, m (rapporté), après                                                      6.064 [5.649 ; 6.470]
+      distance au but à cette décision, m (rapporté), écart                                                      0.320 [-0.100 ; 0.750]
+      gardien à cette distance de sa ligne, m (rapporté), avant                                                  2.212 [1.968 ; 2.468]
+      gardien à cette distance de sa ligne, m (rapporté), après                                                  2.284 [2.008 ; 2.589]
+      gardien à cette distance de sa ligne, m (rapporté), écart                                                  0.072 [-0.218 ; 0.383]
+      choix joué au contact, seul et à 10 m ou moins, possessions par match (rapporté), avant                    0.103 [0.070 ; 0.140]
+      choix joué au contact, seul et à 10 m ou moins, possessions par match (rapporté), après                    0.140 [0.100 ; 0.183]
+      choix joué au contact, seul et à 10 m ou moins, possessions par match (rapporté), écart                    0.037 [-0.007 ; 0.083]
+3. LES NOTES SE VOIENT (nouveau moteur, mêmes décisions, une note changée)
+  part des choix au contact, One on Ones 60                                                                      0.122 [0.105 ; 0.139]
+  part des choix au contact, One on Ones 85                                                                      0.040 [0.031 ; 0.050]
+  part des choix au contact, Dribbling 60                                                                        0.038 [0.031 ; 0.045]
+  part des choix au contact, Dribbling 85                                                                        0.124 [0.109 ; 0.139]
+  Dribbling 85 moins 60                                                                                          0.086 [0.073 ; 0.099]
+  One on Ones 85 moins 60                                                                                       -0.081 [-0.095 ; -0.069]
+  => 3 TENU
+4 et 5. PAS D'HÉSITATION, ET UN PLONGEON RATÉ PROFITE
+  4 possessions « y va, renonce, y retourne », par match, avant                                                  0.043 [0.023 ; 0.067]
+  4 possessions « y va, renonce, y retourne », par match, après                                                  0.007 [0.000 ; 0.017]
+  4 possessions « y va, renonce, y retourne », par match, écart                                                 -0.037 [-0.063 ; -0.013]  => 4 TENU
+  5 plongeon raté, son équipe tire ou marque avant de perdre le ballon, avant                                    0.638 [0.592 ; 0.682]
+  5 plongeon raté, son équipe tire ou marque avant de perdre le ballon, après                                    0.626 [0.569 ; 0.676]
+  5 plongeon raté, son équipe tire ou marque avant de perdre le ballon, écart                                   -0.012 [-0.063 ; 0.037]  => 5 TENU
+      classe D seule (rapporté), avant                                                                           0.638 [0.560 ; 0.710]
+      classe D seule (rapporté), après                                                                           0.613 [0.500 ; 0.714]
+      classe D seule (rapporté), écart                                                                          -0.025 [-0.147 ; 0.094]
+6. GARDE DES ISSUES, ET TÉMOINS
+  issue « capté », part des 880 plongeons ; arrêt au-dessus de 0,80                                              0.297 [0.268 ; 0.326]  => 6 (capté) TENU
+  issue « raté », part des 880 plongeons ; arrêt au-dessus de 0,80                                               0.499 [0.465 ; 0.531]  => 6 (raté) TENU
+  issue « relâché », part des 880 plongeons ; arrêt au-dessus de 0,80                                            0.011 [0.005 ; 0.019]  => 6 (relâché) TENU
+  issue « repoussé », part des 880 plongeons ; arrêt au-dessus de 0,80                                           0.193 [0.167 ; 0.220]  => 6 (repoussé) TENU
+  plongeons par match, avant                                                                                     3.473 [3.203 ; 3.757]
+  plongeons par match, après                                                                                     2.933 [2.677 ; 3.193]
+  plongeons par match, écart                                                                                    -0.540 [-0.777 ; -0.320]
+  plongeons de classe A, par match (rapporté), avant                                                             1.343 [1.200 ; 1.490]
+  plongeons de classe A, par match (rapporté), après                                                             1.373 [1.223 ; 1.523]
+  plongeons de classe A, par match (rapporté), écart                                                             0.030 [-0.107 ; 0.160]
+  plongeons de classe B, par match (rapporté), avant                                                             0.673 [0.570 ; 0.777]
+  plongeons de classe B, par match (rapporté), après                                                             0.630 [0.537 ; 0.723]
+  plongeons de classe B, par match (rapporté), écart                                                            -0.043 [-0.133 ; 0.043]
+  plongeons de classe D, par match (rapporté), avant                                                             0.917 [0.810 ; 1.030]
+  plongeons de classe D, par match (rapporté), après                                                             0.477 [0.407 ; 0.550]
+  plongeons de classe D, par match (rapporté), écart                                                            -0.440 [-0.553 ; -0.333]
+  plongeons de classe 2, par match (rapporté), avant                                                             0.507 [0.410 ; 0.617]
+  plongeons de classe 2, par match (rapporté), après                                                             0.400 [0.320 ; 0.483]
+  plongeons de classe 2, par match (rapporté), écart                                                            -0.107 [-0.197 ; -0.020]
+  tirs seul face au gardien, par match, avant                                                                    2.160 [1.983 ; 2.347]
+  tirs seul face au gardien, par match, après                                                                    2.010 [1.857 ; 2.170]
+  tirs seul face au gardien, par match, écart                                                                   -0.150 [-0.323 ; 0.020]
+  buts balle au pied, par match, avant                                                                           0.690 [0.587 ; 0.803]
+  buts balle au pied, par match, après                                                                           0.577 [0.480 ; 0.680]
+  buts balle au pied, par match, écart                                                                          -0.113 [-0.210 ; -0.020]
+  tirs, par match, avant                                                                                        35.683 [34.727 ; 36.667]
+  tirs, par match, après                                                                                        36.303 [35.320 ; 37.283]
+  tirs, par match, écart                                                                                         0.620 [0.010 ; 1.213]
+  buts, par match ; arrêt et diagnostic si entièrement au-dessus de + 1,0, avant                                 6.100 [5.773 ; 6.430]
+  buts, par match ; arrêt et diagnostic si entièrement au-dessus de + 1,0, après                                 6.243 [5.910 ; 6.573]
+  buts, par match ; arrêt et diagnostic si entièrement au-dessus de + 1,0, écart                                 0.143 [-0.107 ; 0.390]  => 6 (buts) TENU
+RÉSULTAT (hors batterie, effet écran et gardes) : MANQUÉS : 1b
