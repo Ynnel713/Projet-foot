@@ -1,0 +1,133 @@
+moteur eddd5a93 596bc382269fdafc
+300 matchs ; 4618 face-à-face, 10817 tirs hors penalty, dont 601 en face-à-face
+EN TÊTE, D-116
+  arrêts en plongeon au-dessus de l'épaule, par match                           1.26 [1.13 ; 1.39]
+LIGNES À VERDICT
+  G1. gardien arrêté au moment du tir, en face-à-face                          68.89 % [65.16 ; 72.54]  (414 sur 601)  => TENU
+      dont hors gardiens au sol                                                68.25 % [64.43 ; 71.96]  (402 sur 589)
+  G3. issues des face-à-face
+      but                                                                       9.03 % [8.29 ; 9.77]  (417 sur 4618)
+      capté                                                                     8.36 % [7.61 ; 9.12]  (386 sur 4618)
+      repoussé dans l'axe                                                       3.01 % [2.55 ; 3.49]  (139 sur 4618)
+      repoussé de côté                                                          1.65 % [1.31 ; 2.02]  (76 sur 4618)
+      dévié en corner                                                           1.60 % [1.25 ; 1.97]  (74 sur 4618)
+      tir à côté, contré ou montant                                            23.39 % [22.14 ; 24.70]  (1080 sur 4618)
+      passe                                                                    40.93 % [39.13 ; 42.66]  (1890 sur 4618)
+      ballon perdu, faute d'un défenseur ou autre                              12.04 % [11.11 ; 12.95]  (556 sur 4618)
+      faute du gardien                                                          0.00 % [0.00 ; 0.00]  (0 sur 4618)
+  G3 => TENU : issues autres qu'arrêt ou but dont l'intervalle exclut 0 : tir à côté, contré ou montant, passe, ballon perdu, faute d'un défenseur ou autre
+      à part : plongeon raté pendant le face-à-face, gardien au sol             4.20 % [3.61 ; 4.81]  (194 sur 4618)
+D-113
+  gardien battu de près sans rien tenter, par match                             0.13 [0.09 ; 0.17]  => pas de question
+LECTURES, SANS VERDICT
+  face-à-face par match                                                        15.39 [14.81 ; 16.02]
+  penaltys par match                                                            0.24 [0.19 ; 0.31]
+  passes en face-à-face, par direction
+      en avant                                                                  2.56 % [2.13 ; 3.00]  (118 sur 4618)
+      latérale                                                                 20.29 % [19.08 ; 21.58]  (937 sur 4618)
+      en retrait                                                               18.06 % [16.81 ; 19.22]  (834 sur 4618)
+      non lue                                                                   0.02 % [0.00 ; 0.07]  (1 sur 4618)
+  gestes contre le gardien, par match (0 par construction)                      0.00 [0.00 ; 0.00]
+  gestes contre un défenseur, une fois en face-à-face, par match                1.04 [0.91 ; 1.17]
+      dont réussis (gestes contre le gardien compris, s'il y en a)             50.32 % [44.87 ; 55.45]  (157 sur 312)
+  réussite des tirs en face-à-face, par situation [repères indirects : 45 à 50 % au contact, 30 à 40 % sur sa ligne]
+      gardien avancé au contact                                                42.25 % [30.30 ; 54.39]  (30 sur 71)
+      gardien sur sa ligne                                                     32.00 % [13.79 ; 50.00]  (8 sur 25)
+      gardien avancé, à distance                                               20.97 % [17.60 ; 24.52]  (99 sur 472)
+      gardien dépassé                                                          75.76 % [61.54 ; 89.66]  (25 sur 33)
+  géométrie à la frappe, en face-à-face (moyennes)
+      tireur au but (m)                                                        14.80 [14.34 ; 15.27]
+      tireur au gardien (m)                                                     9.59 [9.20 ; 9.99]
+      gardien à sa ligne (m)                                                    4.93 [4.63 ; 5.24]
+      gardien à la bissectrice (m)                                              0.85 [0.79 ; 0.91]
+      angle du but vu par le tireur (degrés)                                   31.97 [29.93 ; 34.03]
+      angle laissé libre par le gardien (degrés)                               20.67 [18.99 ; 22.44]
+      écart à la profondeur visée (m)                                           1.68 [1.45 ; 1.94]
+  plongeons dans les pieds, par match                                           3.33 [3.06 ; 3.61]
+      distance du porteur au plongeon (m)                                       1.26 [1.22 ; 1.30]
+      ballon tenu 0,5 s ou moins (D-118, tous plongeons), par match             0.56 [0.47 ; 0.66]
+      capté                                                                    31.76 % [28.95 ; 34.61]  (317 sur 998)
+      repoussé                                                                 19.74 % [17.17 ; 22.52]  (197 sur 998)
+      relâché                                                                   1.40 % [0.67 ; 2.27]  (14 sur 998)
+      raté                                                                     47.09 % [43.54 ; 50.45]  (470 sur 998)
+  sorties inattendues du gardien (Eccentricity au-dessus de 40 ; ballon libre que sa course lui refuse de peu ; réponse tirée par le moteur)
+      occasions, par match                                                      1.66 [1.50 ; 1.83]
+      il tente sa chance, par match                                             0.26 [0.20 ; 0.32]
+      joué ensuite par : gardien                                               76.92 % [67.09 ; 86.25]  (60 sur 78)
+      joué ensuite par : défense                                               11.54 % [5.00 ; 18.75]  (9 sur 78)
+      joué ensuite par : attaque                                                8.97 % [2.63 ; 16.84]  (7 sur 78)
+      arrêt de jeu ou fin du match d'abord                                      2.56 % [0.00 ; 6.76]  (2 sur 78)
+      tir de l'attaque dans les 5 s                                             8.97 % [2.50 ; 16.87]  (7 sur 78)
+  arrêts sur tir
+      capté, tous tirs                                                         55.02 % [52.65 ; 57.31]  (1221 sur 2219)
+      repoussé, tous tirs                                                      28.93 % [26.88 ; 31.04]  (642 sur 2219)
+      claqué, tous tirs                                                        14.56 % [13.09 ; 16.02]  (323 sur 2219)
+      relâché, tous tirs                                                        1.49 % [0.98 ; 2.03]  (33 sur 2219)
+      capté, tir de 0 à 6 m                                                    26.89 % [18.80 ; 35.29]  (32 sur 119)
+      capté, tir de 6 à 11 m                                                   43.75 % [37.86 ; 49.45]  (161 sur 368)
+      capté, tir de 11 à 16 m                                                  54.49 % [50.45 ; 58.44]  (376 sur 690)
+      capté, tir de 16 à 25 m                                                  62.56 % [58.99 ; 66.02]  (406 sur 649)
+      capté, tir de 25 à 200 m                                                 62.60 % [57.73 ; 67.32]  (246 sur 393)
+      capté, ballon sous le genou (0,5 m)                                      46.62 % [40.40 ; 52.74]  (131 sur 281)
+      capté, ballon du genou à l'épaule                                        53.28 % [50.19 ; 56.21]  (601 sur 1128)
+      capté, ballon au-dessus de l'épaule                                      60.37 % [56.74 ; 63.78]  (489 sur 810)
+      arrêts du pied, par match (0 par construction, incomplet)                 0.00 [0.00 ; 0.00]
+      arrêts d'un gardien déjà dépassé (D-115), par match                       0.02 [0.01 ; 0.04]
+  ballon non capté par le gardien (tirs et plongeons, D-111) : qui le joue ensuite ?
+      attaque                                                                  34.90 % [32.37 ; 37.46]  (422 sur 1209)
+      défense                                                                  34.57 % [31.97 ; 37.18]  (418 sur 1209)
+      gardien                                                                   0.99 % [0.49 ; 1.57]  (12 sur 1209)
+      corner                                                                   28.70 % [26.13 ; 31.27]  (347 sur 1209)
+      tir de l'attaque dans les 5 s, par match                                  0.25 [0.19 ; 0.30]
+  réussite des tirs, hors penalty
+      de 0 à 6 m                                                               39.50 % [34.95 ; 44.02]  (207 sur 524)
+      de 6 à 11 m                                                              25.86 % [23.88 ; 27.82]  (449 sur 1736)
+      de 11 à 16 m                                                             16.52 % [15.33 ; 17.79]  (562 sur 3402)
+      de 16 à 25 m                                                              8.89 % [7.85 ; 9.96]  (276 sur 3105)
+      de 25 à 200 m                                                             3.17 % [2.44 ; 3.96]  (65 sur 2050)
+      tous                                                                     14.41 % [13.75 ; 15.06]  (1559 sur 10817)
+  montants, par tir non contré
+      pied, tous                                                                4.89 % [4.40 ; 5.40]  (405 sur 8281)
+      pied, non rentrés                                                         3.84 % [3.41 ; 4.28]  (318 sur 8281)
+      tête, tous                                                                7.19 % [4.20 ; 10.65]  (20 sur 278)
+      tête, non rentrés                                                         5.04 % [2.52 ; 7.92]  (14 sur 278)
+  réussite des tirs en face-à-face selon les notes (tiers bas, tiers haut des tirs)
+      One on Ones, 65 ou moins                                                 28.46 % [23.20 ; 33.57]  (74 sur 260)
+      One on Ones, 75 ou plus                                                  25.95 % [20.98 ; 31.17]  (68 sur 262)
+      Positioning, 60 ou moins                                                 26.74 % [21.52 ; 31.81]  (69 sur 258)
+      Positioning, 65 ou plus                                                  27.11 % [22.63 ; 31.74]  (93 sur 343)
+      Finishing, 65 ou moins                                                   19.01 % [14.39 ; 23.94]  (46 sur 242)
+      Finishing, 74 ou plus                                                    33.33 % [26.63 ; 40.21]  (68 sur 204)
+      Composure, 66 ou moins                                                   25.76 % [20.83 ; 30.77]  (59 sur 229)
+      Composure, 71 ou plus                                                    28.44 % [22.17 ; 34.74]  (62 sur 218)
+CAS EXTRÊMES (graine, minute, attaquant contre gardien)
+  gardien battu de près sans rien tenter, au plus près
+    graine 7722, 70.4 min, Matthis Abline contre Paul Nardi : 0.7 m du gardien
+    graine 7776, 72.6 min, Cameron Archer contre Lukas Hradecky : 0.7 m du gardien
+    graine 7789, 80.3 min, Mohamed Amoura contre Nicolas Kocik : 0.9 m du gardien
+    graine 7773, 28.9 min, Lassine Sinayoko contre Lucas Chevalier : 0.9 m du gardien
+    graine 7694, 60.9 min, Estéban Lepaul contre Egil Selvik : 1.0 m du gardien
+  face-à-face les plus longs
+    graine 7746, 26.7 min, Ousmane Dembélé contre Kevin Trapp : 11.6 s
+    graine 7651, 1.4 min, Amine El Ouazzani contre Zacharie Boucher : 9.2 s
+    graine 7610, 23.1 min, Timothy Weah contre Dominik Greif : 8.8 s
+    graine 7738, 22.0 min, Odsonne Édouard contre Filip Jørgensen : 8.7 s
+    graine 7765, 74.6 min, Odsonne Édouard contre Filip Jørgensen : 8.6 s
+  gardien le plus loin de la bissectrice au tir
+    graine 7657, 16.0 min, Conrad Harder contre Robin Risser : 5.1 m
+    graine 7548, 94.2 min, Khvicha Kvaratskhelia contre Kevin Trapp : 4.8 m
+    graine 7690, 23.7 min, Sofiane Diop contre Nicolas Kocik : 4.7 m
+    graine 7536, 52.0 min, Josh Maja contre Berke Özer : 4.5 m
+    graine 7711, 2.2 min, Sebastian Nanasi contre Robin Risser : 3.8 m
+  angle laissé libre le plus grand, tir sans but
+    graine 7621, 68.1 min, Conrad Harder contre Robin Risser : 161.6 degrés
+    graine 7741, 67.7 min, Amine El Ouazzani contre Zacharie Boucher : 125.5 degrés
+    graine 7616, 52.9 min, Aron Dønnum contre Yvon Mvogo : 74.7 degrés
+    graine 7750, 37.7 min, Jérémy Le Douaron contre Anthony Lopes : 51.5 degrés
+    graine 7585, 28.3 min, Conrad Harder contre Robin Risser : 49.4 degrés
+  arrêts en plongeon les plus hauts
+    graine 7748, 16.9 min, Kamory Doumbia contre Brice Samba : 2.9 m de haut
+    graine 7554, 12.9 min, Junior Mwanga contre Berke Özer : 2.9 m de haut
+    graine 7758, 57.6 min, Aleksandr Golovin contre Paul Nardi : 2.8 m de haut
+    graine 7752, 17.1 min, Felix Mambimbi contre Berke Özer : 2.8 m de haut
+    graine 7686, 40.5 min, Aleksandr Golovin contre Paul Nardi : 2.8 m de haut

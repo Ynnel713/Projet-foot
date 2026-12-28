@@ -1,0 +1,24 @@
+moteur avant : e564b1ac b9b6e26ebc81bcb6, 100 matchs aux mêmes empreintes
+moteur corrigé : eddd5a93 596bc382269fdafc, 100 matchs aux mêmes empreintes
+moteur déjà joué : ba96e791 b9b6e26ebc81bcb6, 100 matchs aux mêmes empreintes
+avant : 112937 passes reçues, 17595 sans contact du receveur
+corrigé : 111692 passes reçues, 17328 sans contact du receveur
+C1, erreur dans la dernière demi-seconde : 0.908 -> 0.149 m [0.147 ; 0.151], borne haute sous 0.43 : TENU
+C1 bis, erreur moyenne des pas : 0.627 -> 0.272 m [0.267 ; 0.277], borne haute sous 0.45 : TENU
+C2, erreur au départ (m) : 0.5633 -> 0.5437, -3.5 % [-6.0 ; -1.0], bande 5.0 % : TENU
+C2, erreur avant la dernière demi-seconde (m) : 0.4046 -> 0.3252, -19.6 % [-21.1 ; -18.2], bande 5.0 % : TENU
+C3, part des passes sans contact du receveur : 0.1348 -> 0.1344, -0.3 % [-2.2 ; +1.6], bande 5.0 % : TENU
+C4, ligne 2 : référence 2.527, avant 2.751 (+8.9 % [+7.1 ; +10.6]), corrigé 2.493 (-1.4 % [-3.0 ; +0.3]) : TENU
+    contre le moteur d'avant : -10.2 % [-11.9 ; -8.5] de la référence
+sans seuil, avant -> corrigé :
+  chemin du point pendant la passe (m) : 3.214 -> 0.788
+  sauts de plus de 1 m, par passe : 0.465 -> 0.036
+  partenaires entrés ou sortis des 15 m, par passe : 1.054 -> 0.569
+  erreur moyenne, passes au sol (m) : 0.620 -> 0.257
+  erreur moyenne, passes en l'air au départ (m) : 0.881 -> 0.842
+  même jeu (avant), point d'avant / corrigé (m) : moyenne 0.627 / 0.353, départ 0.563 / 0.678, fin 0.908 / 0.169
+  avant : vitesse du receveur au contact 2.50 m/s, 1.335 s jusqu'au contact, contrôles ratés pour 100 passes visées 3.11
+  avant : passe jouée avant le receveur, part des 130532 passes : adversaire 10.32 %, partenaire 2.49 %, personne 0.68 %
+  même jeu (corrigé), point d'avant / corrigé (m) : moyenne 0.740 / 0.272, départ 0.544 / 0.544, fin 1.200 / 0.149
+  corrigé : vitesse du receveur au contact 3.29 m/s, 1.311 s jusqu'au contact, contrôles ratés pour 100 passes visées 3.16
+  corrigé : passe jouée avant le receveur, part des 129020 passes : adversaire 10.20 %, partenaire 2.53 %, personne 0.70 %

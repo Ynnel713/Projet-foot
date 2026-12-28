@@ -22,3 +22,4 @@
 ## Comments
 
 - 17/12/2026, Claude : créé à la clôture du `L163` (A4 de l'expert, DEC-077).
+- 28/12/2026, Claude, au `L204` (DEC-326) : second défaut du même calcul, trouvé en route : `anticipation.aerial_attack` demande au joueur d'être exactement au point du ballon, sans la portée de sa jambe ni de son corps, comme le faisait `meeting_point` au sol avant le `L204`. Erreur moyenne du point sur les passes en l'air au départ : 0,84 m, contre 0,26 au sol (100 matchs, cloud). L'ajouter au périmètre change le choix des sauteurs : à décider au lancement, avec le propriétaire.

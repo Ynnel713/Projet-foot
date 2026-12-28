@@ -1,0 +1,21 @@
+empreintes égales à apres : 100 sur 100
+Famille de 8 tests appariés par graine, Holm à 0.05 ; bande de la ligne (5 % par défaut) ou seuil absolu ; une ligne « info » est rapportée sans verdict.
+
+1. Changements de rôle par match
+  référence 1.463e+04 ; candidat 1.404e+04 ; écart -589.3 ± 1.4e+02 (-4.0%) ; p = 1.13e-15 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+2. Allers-retours en 2 s, défense replacement, par minute
+  référence 2.751 ; candidat 2.493 ; écart -0.2582 ± 0.044 (-9.4%) ; p = 3.15e-31 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3a. Arrêts, défense replacement, par minute
+  référence 5.446 ; candidat 5.499 ; écart +0.05353 ± 0.047 (+1.0%) ; p = 0.0253 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3b. Arrêts, possession tenir sa place, par minute
+  référence 5.705 ; candidat 5.716 ; écart +0.01175 ± 0.042 (+0.2%) ; p = 0.585 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  référence 16.11 ; candidat 15.9 ; écart -0.2076 ± 0.15 (-1.3%) ; p = 0.0071 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+16. Retournements en profondeur de la dernière ligne, par joueur et par minute
+  référence 8.47 ; candidat 8.403 ; écart -0.06629 ± 0.052 (-0.8%) ; p = 0.0118 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+17. Sauts de la ligne sans ballon (plus de 0,5 m en un pas), par minute d'équipe sans ballon
+  référence 67.33 ; candidat 67.9 ; écart +0.572 ± 0.67 (+0.8%) ; p = 0.092 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+18. Alignement de la dernière ligne : médiane des défenseurs moins le plus reculé (m)
+  référence 2.847 ; candidat 2.887 ; écart +0.04005 ± 0.028 (+1.4%) ; p = 0.00463 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+
+Rouges : 0 ; alertes : 0 (rejouées sur les graines 100 à 199 avant le verdict)

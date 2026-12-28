@@ -1,0 +1,21 @@
+empreintes égales à apres : 100 sur 100
+Famille de 8 tests appariés par graine, Holm à 0.05 ; bande de la ligne (5 % par défaut) ou seuil absolu ; une ligne « info » est rapportée sans verdict.
+
+1. Changements de rôle par match
+  référence 1.434e+04 ; candidat 1.404e+04 ; écart -295.1 ± 1.3e+02 (-2.1%) ; p = 7.57e-06 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+2. Allers-retours en 2 s, défense replacement, par minute
+  référence 2.527 ; candidat 2.493 ; écart -0.03431 ± 0.043 (-1.4%) ; p = 0.114 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3a. Arrêts, défense replacement, par minute
+  référence 5.468 ; candidat 5.499 ; écart +0.03113 ± 0.046 (+0.6%) ; p = 0.188 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3b. Arrêts, possession tenir sa place, par minute
+  référence 5.721 ; candidat 5.716 ; écart -0.004302 ± 0.04 (-0.1%) ; p = 0.835 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  référence 15.64 ; candidat 15.9 ; écart +0.2634 ± 0.15 (+1.7%) ; p = 0.000415 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+16. Retournements en profondeur de la dernière ligne, par joueur et par minute
+  référence 8.497 ; candidat 8.403 ; écart -0.09384 ± 0.046 (-1.1%) ; p = 7.15e-05 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+17. Sauts de la ligne sans ballon (plus de 0,5 m en un pas), par minute d'équipe sans ballon
+  référence 68.2 ; candidat 67.9 ; écart -0.3028 ± 0.63 (-0.4%) ; p = 0.347 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+18. Alignement de la dernière ligne : médiane des défenseurs moins le plus reculé (m)
+  référence 2.873 ; candidat 2.887 ; écart +0.01393 ± 0.026 (+0.5%) ; p = 0.295 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+
+Rouges : 0 ; alertes : 0 (rejouées sur les graines 100 à 199 avant le verdict)

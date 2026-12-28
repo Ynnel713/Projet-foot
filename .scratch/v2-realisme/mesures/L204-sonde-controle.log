@@ -1,0 +1,23 @@
+Contrôle de la sonde point204 (cloud, 28/12/2026), graine 300 ; moteur d'avant : e564b1ac
+
+1. Match ENTIER, sondes point204 et trace ensemble, contre le match sans sonde (sonde dans sa version envoyée)
+moteur b9b6e26ebc81bcb6
+graine 300, match : identique au match sans sonde ec3035e82d9a
+points étrangers 0 ; 1130 passes reçues, 190 sans contact {'adversaire': 147, 'partenaire': 37, 'personne': 6} ; erreur du point du moteur 0.630 m, fin 0.933, départ 0.561 ; vitesse au contact 2.46 m/s ; contrôles 1126, ratés 56
+moteur 596bc382269fdafc
+graine 300, match : identique au match sans sonde 143dbcc221a0
+points étrangers 0 ; 1034 passes reçues, 156 sans contact {'adversaire': 106, 'partenaire': 38, 'personne': 12} ; erreur du point du moteur 0.246 m, fin 0.144, départ 0.446 ; vitesse au contact 3.32 m/s ; contrôles 1029, ratés 39
+
+2. SIX MINUTES de jeu, sondes ensemble contre chaque sonde seule (point204 avant l'ajout de la suite des passes perdues)
+moteur b9b6e26ebc81bcb6
+graine 300, match : identique au match sans sonde (d6263703ac10)
+graine 300, point204 : identique à la sonde seule, 584 octets
+moteur 596bc382269fdafc
+graine 300, match : identique au match sans sonde (4e24e4928091)
+graine 300, banc : identique à la sonde seule, 475935 octets
+graine 300, ecran : identique à la sonde seule, 2615 octets
+graine 300, trace : identique à la sonde seule, 128339 octets
+graine 300, ligne : identique à la sonde seule, 723 octets
+graine 300, alignement : identique à la sonde seule, 415 octets
+graine 300, l101 : identique à la sonde seule, 888 octets
+graine 300, point204 : identique à la sonde seule, 800 octets

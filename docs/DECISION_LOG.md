@@ -4301,3 +4301,28 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : un seul contrôle, un seul correctif. Ligne 2 au-dessus de + 5 % contre `d26dc1aa` ou batterie hors bande après correctif, confirmée : retrait, D-126 au lot. En phase 4, ligne 2 relue à chaque lot systémique, + 5 % confirmé contre le candidat : arrêt. L'une des deux dettes encore rouge à la porte 4 : pas de phase 5.
 - **Statut** : validée par le propriétaire le 28/12/2026 : « Oui, fais le contrôle court puis ouvre la phase 4 », à la question « Acceptez-vous que je fasse ce contrôle court, avec correction si la cause est nette, puis que j'ouvre la phase 4 malgré ce qui reste rouge ? ». Contrôle : `v2-realisme/L203`.
 - **Résultat du contrôle (28/12/2026, 504 matchs, cloud)** : positif. Ancienne loi rendue au seul point de réception : ligne 2 − 7,1 points [− 9,0 ; − 5,2] ; lecteurs de passe et défense non désignés. Point moins juste : 0,63 m contre 0,49 m en moyenne sur le vol, toute la perte dans la dernière demi-seconde (0,91 contre 0,43). Correctif : `v2-realisme/L204`, avant l'ouverture de la phase 4.
+
+### DEC-326 — Point de réception : premier contact réel, un seul calcul (Fred, niveau 2)
+
+- **Date** : 28/12/2026 (avant toute série du `L204`)
+- **Ticket** : `v2-realisme/L204` ; concerne D-126, `L167`, DEC-254, DEC-295, DEC-325
+- **Question** : par quel calcul remplacer `anticipation.meeting_point`, jusqu'où, et comment juger le résultat ?
+- **Contexte** : `meeting_point` exige de passer par un point précis à 1 m du ballon ; erreur de 0,91 m dans la dernière demi-seconde (`L203`, moteur `L164c2`). Le `L101` a écrit `first_touch` sur `ball_track`.
+- **Décision** : (1) ballon au sol ou retombé : `receiving_point` lit `first_touch` sur `ball_track`, pour tous ses lecteurs ; `meeting_point` et `_in_reach_by` retirés ; sans contact possible, dernier point du vol sur le terrain. (2) Premier vol inchangé, défaut noté au `L167`. (3) Justesse lue dans le propre jeu de chaque moteur, base rejouée. (4) + 5 % lu sur la moyenne, règle commune des portes.
+- **Justification** : mêmes rayon, hauteur et pas que le contact du match ; un seul calcul pour le receveur et le gardien ; aucune constante.
+- **Alternatives rejetées** : garder la trajectoire au sol (deux calculs du même contact) ; corriger l'arrondi de la fin (rustine) ; corriger aussi le vol (change le choix des sauteurs) ; juger à jeu inchangé (biais d'un seul côté).
+- **Risques** : receveur lancé de côté qui court droit au point et le manque ; point faux mais obéi, invisible dans l'erreur ; vrai écart de 5 à 6 % sur la ligne 2 souvent non vu.
+- **Critère d'arrêt** : C1 à C3 du ticket, manqués et confirmés sur 100 à 199 : arrêt, propriétaire. Ligne 2 et batterie : DEC-325, inchangée. Couple d'attributs non déclaré : propriétaire.
+- **Niveau** : 2. **Statut** : conditionnelle en cours. Dit au propriétaire avant la série : batterie lue contre le moteur d'avant le ticket, D-82 étant déjà rouge contre la porte 1.
+- **Révision (28/12/2026, après constat, avant toute série ; Fred, niveau 3 ; appliquée sous la DEC-312)** : test « aucun ballon perdu, jamais plus tard » non tenu (vrais départs : 1 perdu, 3 gagnés sur 2 414 ; au hasard : 11 perdus, 4 gagnés sur 1 500). Calcul gardé sans compensation d'élan ; test jugé en solde sur des départs neufs (graines 304 à 307), scènes au hasard en témoin ; C1 à C6 inchangés ; vitesse au contact et contrôles ratés relevés sans seuil. Départs neufs : 2 580 passes touchées avant, 2 579 corrigé (2 perdues, 1 gagnée), donc manqué d'une passe ; propriétaire, 28/12/2026 : « Oui, lance la série de 100 matchs ».
+- **Résultat (28/12/2026, cloud)** : C1 à C6 tenus, correctif gardé. Fin de passe 0,91 → 0,15 m ; ligne 2 contre `d26dc1aa` + 8,9 → − 1,4 % (graines 0 à 99), + 7,7 → + 0,7 % (100 à 199) ; deux alertes de la batterie (tirs, face-à-face) non confirmées.
+
+### DEC-327 — Phase 4 ouverte par dérogation, D-82 encore rouge
+
+- **Date** : 28/12/2026 (après le résultat du `L204`)
+- **Ticket** : `v2-realisme/L204` ; applique DEC-325 (3) et (4) ; concerne D-82, D-126, `L136`, `L27`
+- **Question** : la phase 4 peut-elle s'ouvrir après le rejeu partiel de la porte 3 ?
+- **Contexte** : parties A, B, D, G1 et G2 rejouées sur le moteur corrigé : la ligne 2 (D-126) est redescendue sous son niveau d'avant la phase 3 ; seul rouge confirmé restant, les pressings suivis d'une récupération (D-82), − 21 et − 23 % contre la porte 1.
+- **Décision** : phase 4 ouverte, par dérogation à la règle 1 pour D-82 seul, jusqu'à la porte 4 ; premier lot `methode/ATT-02c`. Ligne 2 relue à chaque lot systémique : + 5 % confirmé contre le moteur du `L204` (2,493 sur 0 à 99 ; 2,533 sur 100 à 199 ; relevés `L204-0-99-trace.json` et `L204-100-199-trace.json`, à apparier par graine) : arrêt. D-82 (`L27`) bloquante à la porte 4 ; D-126, corrigée ici, y est relue. La porte 3 reste rouge : aucune fusion dans `main`.
+- **Changement de référence de la ligne 2** : la DEC-325 la lisait contre le candidat de la porte 3 (2,751) ; le moteur corrigé est plus bas, la garde devient donc plus stricte.
+- **Statut** : application de la DEC-325, validée par le propriétaire le 28/12/2026 : « Oui, fais le contrôle court puis ouvre la phase 4 ».

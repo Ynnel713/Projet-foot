@@ -14,9 +14,8 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.flux import PERCEPTION
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
-from v2engine.movement import (PlayerState, can_be_at, first_within_s, reachable_speed_mps, reaches_by,
-                               time_to_reach_s)
-from v2engine.portee import (CONTROL_RADIUS_M, LEG_REACH_M, can_touch_from_s, first_reachable_s, player_body_ceiling_m, player_ceiling_m,
+from v2engine.movement import (PlayerState, can_be_at, first_within_s, reachable_speed_mps, time_to_reach_s)
+from v2engine.portee import (CONTROL_RADIUS_M, can_touch_from_s, first_reachable_s, player_body_ceiling_m, player_ceiling_m,
                              reach_radius_m)
 
 # Constantes produit validées par le propriétaire (24/10/2026), courbe partagée du guide.
@@ -93,40 +92,6 @@ def loose_ball_target(player: PlayerState, ball_position: Vec2, ball_velocity: V
     stop = freinage.stop_position(ball_position, ball_velocity)
     # borné au terrain : au-delà de la ligne, le ballon est sorti (ticket v2-collectif/29)
     return clamp_to_pitch(ball_position + (stop - ball_position) * loose_ball_lead(effective_rating(player, "Anticipation")))
-
-
-def _in_reach_by(player: PlayerState, point: Vec2, t_s: float) -> bool:
-    """Vrai si `player` a le ballon à portée de jambe (`portee.LEG_REACH_M`) en `point` au plus tard à `t_s` : il y est
-    déjà, ou il arrive à temps au point situé à cette portée du ballon, sur sa ligne (forme de `occasion._arrives_by`)."""
-    to_point = point - player.position
-    distance = to_point.length()
-    if distance <= LEG_REACH_M:
-        return True
-    return reaches_by(player, point - to_point * (LEG_REACH_M / distance), t_s)
-
-
-def meeting_point(player: PlayerState, ball_position: Vec2, ball_velocity: Vec2) -> Vec2:
-    """Point de la trajectoire RÉELLE du ballon (freinée, `freinage.position_after`) où le receveur `player` peut le
-    toucher le plus tôt, au temps d'arrivée commun (`movement.time_to_reach_s`, ticket v2-realisme/L164b) -- là où il
-    vient couper le ballon (ticket v2-socle/01). S'il ne peut l'atteindre nulle part en route, son point d'arrêt.
-    Il le touche à sa portée de contact (`_in_reach_by`), et le passage du ballon au plus près de lui est essayé entre
-    deux instants de la grille, comme `match._contacts` : sinon, près de la réception, un ballon qui va le toucher est
-    jugé hors d'atteinte et le point saute plusieurs mètres plus loin (ticket v2-realisme/L195, DEC-254)."""
-    speed = ball_velocity.length()
-    horizon = freinage.time_to_slow(speed, 0.0)  # jusqu'à l'arrêt réel (ticket v2-realisme/14a2a)
-    to_player, direction = player.position - ball_position, ball_velocity.normalized()
-    along = to_player.x * direction.x + to_player.y * direction.y
-    nearest_s = freinage.travel_time_s(along, speed) if along > 0.0 else None  # `None` : déjà passé, ou arrêté avant
-    t = 0.0
-    while t < horizon or nearest_s is not None:
-        if nearest_s is not None and nearest_s < t:  # passage au plus près, à son rang dans la grille
-            instant, nearest_s = nearest_s, None
-        else:
-            instant, t = t, t + 0.1
-        point = freinage.position_after(ball_position, ball_velocity, instant)
-        if _in_reach_by(player, point, instant):
-            return clamp_to_pitch(point)  # borné au terrain (ticket v2-collectif/29)
-    return clamp_to_pitch(freinage.stop_position(ball_position, ball_velocity))
 
 
 # Premier contact sur le vrai vol du ballon (ticket v2-realisme/L101) : calcul seulement, pas des constantes produit.
@@ -214,7 +179,7 @@ def first_touch(player: PlayerState, ball, track: BallTrack, until_s: float = ma
 # Point d'attaque d'un ballon aérien (ticket v2-realisme/15a1). Constantes validées au ticket 15a (27/11/2026) : marge
 # d'arrivée 0 s, critère strict comme `pass_readers` ; `ARRIVAL_EPSILON_S` est une tolérance de calcul flottant, pas une
 # constante produit.
-AERIAL_SAMPLE_S = 0.1  # pas d'échantillonnage de la trajectoire, celui de `meeting_point`
+AERIAL_SAMPLE_S = 0.1  # pas d'échantillonnage de la trajectoire
 ARRIVAL_EPSILON_S = 1e-6
 
 
@@ -275,12 +240,16 @@ def receiving_point(player: PlayerState, ball) -> Vec2:
     (`aerial_attack_point`, ticket v2-realisme/15a1) à hauteur de poitrine (`portee.player_body_ceiling_m` : le receveur
     que personne ne conteste amortit le ballon plutôt que de le jouer de la tête, décision du propriétaire du
     27/11/2026 ; le point sous la tête sert au ballon disputé, ticket 15a2 ; centre de coup de pied arrêté dans la
-    surface, `ball.set_piece_cross` : sous la tête, option 2 du propriétaire du 28/11/2026) ; sinon `meeting_point`
-    (ballon au sol, ou après son premier contact au sol : `ball.landed`, ticket v2-hauteur-ballon/02c). Lu par le
-    receveur et par la défense."""
+    surface, `ball.set_piece_cross` : sous la tête, option 2 du propriétaire du 28/11/2026) ; sinon (ballon
+    au sol, ou après son premier contact au sol : `ball.landed`, ticket v2-hauteur-ballon/02c), son premier contact réel,
+    à sa portée et au passage, celui du gardien qui sort (`first_touch`, ticket v2-realisme/L204, DEC-326) ; s'il ne peut
+    le toucher nulle part, le dernier point du vol sur le terrain. Lu par le receveur, la défense, l'attaque de la surface
+    et le gardien."""
     if not ball.landed and hauteur.time_to_ground(ball.z, ball.vz) > 0.0:
         # il laisse descendre le ballon (ticket v2-realisme/43i) : à hauteur de poitrine, même si le ballon est disputé
         head = ball.head_for_receiver and player.name not in ball.let_drop
         ceiling = player_ceiling_m(player) if head else player_body_ceiling_m(player)
         return aerial_attack_point(player, ball.position, ball.velocity, ball.z, ball.vz, ceiling)
-    return meeting_point(player, ball.position, ball.velocity)
+    track = ball_track(ball)
+    contact = first_touch(player, ball, track)
+    return clamp_to_pitch(track.points[-1][1] if contact is None else contact[1])

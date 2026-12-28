@@ -142,7 +142,7 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 5a | `L155` (créé le 15/12/2026) | diagnostic : gardien qui hésite au face-à-face et gardien en mouvement au tir (DEC-052, décision du propriétaire) ; règle 2 |
 | 6 | `L106` | **porte 3** : validation des face-à-face (jouée le 28/12/2026, rouge ; DEC-325) |
 | 7 | `L203` (créé le 28/12/2026) | contrôle court de la ligne 2, mesure seule (DEC-325) |
-| 8 | `L204` (créé le 28/12/2026) | point de réception au vrai contact (D-126) ; puis phase 4 ouverte par dérogation du propriétaire (28/12/2026, DEC-325) |
+| 8 | `L204` (créé le 28/12/2026) | point de réception au vrai contact (D-126 soldée) ; phase 4 ouverte le 28/12/2026 par dérogation du propriétaire (DEC-325, DEC-327) |
 
 ### Phase 4 — Attaque : collectif d'abord, puis technique (porte 4 : `L144`)
 
