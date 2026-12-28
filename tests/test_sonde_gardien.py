@@ -497,3 +497,45 @@ def test_commandes(tmp_path, capsys, monkeypatch):
     sg.main(["lancer", "1", "--debut", "3400", "--processus", "2", "--minutes", "30", "--json", paths["c"]])
     sg.main(["lire-lancer", paths["c"]])
     assert "seul Throwing change" in capsys.readouterr().out
+
+
+# --- porte 3 (`L106`) ---------------------------------------------------------------------------------------------------
+
+def _alone(name, effect, start=7000):
+    rows = _controls({name: effect}, start=start)
+    for r in rows:
+        r["mode"] = name
+    return rows
+
+
+def test_un_seul_attribut_en_match(monkeypatch):
+    seen, build = [], match._build_players
+
+    def keep(*args, **kwargs):
+        players = build(*args, **kwargs)
+        seen.append({p.team: dict(p.attributes) for p in players if p.poste == "GK"})
+        return players
+    monkeypatch.setattr(match, "_build_players", keep)
+    sg.play(3, sg.FACE, "home", duration_minutes=0.02)
+    sg.play(3, "rejeu", None, duration_minutes=0.02)
+    alone, real = seen
+    assert (alone["home"][sg.FACE], alone["away"][sg.FACE]) == (85, 60)
+    assert all(alone[t][a] == real[t][a] for t in ("home", "away") for a in sg.MEASURES if a != sg.FACE)
+
+
+def test_lecture_de_la_porte():
+    rows = _replays({**EFFECTS, sg.HANDLING: 0.1}, matches=216)
+    alone = _alone(sg.REFLEXES, 0.2) + _alone(sg.FACE, 0.0, start=8000)
+    text = sg.gate_report(rows, alone, CHOSEN)
+    parts = {a: text.split(a.upper() + "\n")[1].split("\n\n")[0] for a in sg.MEASURES}
+    assert sf.HELD in parts[sg.REFLEXES] and "seul en match, sans verdict" in parts[sg.REFLEXES] and "tirs cadrés subis" in parts[sg.FACE]
+    assert "seul en match" not in parts[sg.HANDLING] and sf.EXTEND in parts[sg.HANDLING]  # visible avant, 10 % maintenant
+    assert sf.HELD in parts[sg.RUSH] and sf.HELD in parts[sg.KICKING]
+    again = sg.gate_report(rows, alone, CHOSEN, _replays({**EFFECTS, sg.HANDLING: 0.1}, matches=216, start=2000))
+    assert sf.RED_LOST in again.split(sg.HANDLING.upper() + "\n")[1].split("\n\n")[0]
+    with pytest.raises(AssertionError, match="série incomplète"):
+        sg.gate_report(rows[:-1], alone, CHOSEN)
+    with pytest.raises(AssertionError, match="contrôle incomplet"):
+        sg.gate_report(rows, alone[1:], CHOSEN)
+    with pytest.raises(AssertionError, match="graines communes"):
+        sg.gate_report(rows, _alone(sg.REFLEXES, 0.2, start=100) + _alone(sg.FACE, 0.0, start=8000), CHOSEN)

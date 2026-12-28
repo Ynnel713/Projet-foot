@@ -99,3 +99,17 @@ def test_log_missing_one_file_is_refused(tmp_path, monkeypatch, capfd) -> None:
     log = through_the_log(tmp_path, monkeypatch, capfd, b"x" * 100)
     with pytest.raises(AssertionError, match="incomplet : 1 fichiers sur 2"):
         list(g.read_log(log.replace("total 1", "total 2")))
+
+
+def test_jobs_are_read_page_by_page_and_counted(monkeypatch) -> None:
+    jobs = [{"id": i} for i in range(70)]
+
+    def api(path):
+        assert "per_page=30" in path
+        page = int(path.split("&page=")[1])
+        return json.dumps({"total_count": 70, "jobs": jobs[30 * (page - 1):30 * page]})
+    monkeypatch.setattr(g, "api", api)
+    assert g.jobs_of({"id": 1}) == jobs
+    monkeypatch.setattr(g, "api", lambda path: json.dumps({"total_count": 70, "jobs": jobs[:30] if path.endswith("=1") else []}))
+    with pytest.raises(AssertionError, match="30 tâches lues sur 70"):
+        g.jobs_of({"id": 1})

@@ -165,9 +165,11 @@ def last_run(name: str) -> dict:
 
 
 def jobs_of(run: dict) -> list[dict]:
+    """Trente par page : au-delà, une réponse trop longue arrive coupée ; compte vérifié contre le total annoncé."""
     found, page = [], 1
-    while batch := json.loads(api(f"actions/runs/{run['id']}/jobs?per_page=100&page={page}"))["jobs"]:
-        found, page = found + batch, page + 1
+    while (answer := json.loads(api(f"actions/runs/{run['id']}/jobs?per_page=30&page={page}")))["jobs"]:
+        found, page = found + answer["jobs"], page + 1
+    assert len({j["id"] for j in found}) == answer["total_count"], f"{len(found)} tâches lues sur {answer['total_count']}"
     return found
 
 

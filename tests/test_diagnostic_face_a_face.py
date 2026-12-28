@@ -1,7 +1,14 @@
 """Diagnostic des face-à-face (lot v2-realisme/L100) : classement des issues et dépassement du gardien, sur des
 événements et des joueurs synthétiques (aucun match joué)."""
 
-from scripts.diagnostic_face_a_face import Episode, FaceDiagnostic, band
+import random
+
+import pytest
+
+from ligue1sim.clubs import load_clubs
+from ligue1sim.season import CLUBS_PATH
+from scripts.diagnostic_face_a_face import Episode, FaceDiagnostic, MatchReading, band, direction, free_angle, geometry, play
+from scripts.mesure_valeur_conduites import AUDIT_SEED
 from v2engine import match
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
@@ -90,3 +97,63 @@ def test_keeper_passed_without_gesture_is_counted():
     diag.end_match(events)
     assert diag.count["gardien dépassé de près, sans geste contre lui"] == 1
     assert diag.count["issue : tir : but"] == 1
+
+
+# --- relevé de la porte 3 (`L106`) --------------------------------------------------------------------------------------
+
+def test_free_angle_and_place():
+    shooter, keeper = _player("att", "home", 94.0), _player("gk", "away", 100.0, poste="GK")
+    seen, free = free_angle(shooter, keeper, 1.0)
+    assert seen == pytest.approx(2 * 18.4, abs=0.1)  # but de 7,32 m vu de 11 m
+    assert free == pytest.approx(seen - 2 * 9.6, abs=0.1)  # 1 m de bras à 6 m
+    assert free_angle(shooter, _player("gk", "away", 92.0, poste="GK"), 1.0)[1] == seen  # derrière le tireur : ne cache rien
+    assert free_angle(shooter, _player("gk", "away", 100.0, 60.0, poste="GK"), 1.0)[1] == seen  # loin de l'axe : rien non plus
+    mirror = free_angle(_player("att", "away", 11.0), _player("gk", "home", 5.0, poste="GK"), 1.0)
+    assert mirror == pytest.approx((seen, free))
+    place = geometry(shooter, _player("gk", "away", 100.0, 35.0, poste="GK"))
+    assert (place["but_m"], place["profondeur_m"], place["bissectrice_m"], place["depasse"]) == (11.0, 5.0, 1.0, False)
+    assert geometry(shooter, _player("gk", "away", 94.5, 40.0, poste="GK"))["depasse"]
+
+
+def test_pass_direction_follows_the_attack():
+    assert direction(5.0, 1.0, "home") == direction(-5.0, 1.0, "away") == "en avant"
+    assert direction(0.0, -4.0, "home") == "latérale" and direction(-5.0, 1.0, "home") == "en retrait"
+    assert direction(0.0, 0.0, "home") is None
+
+
+class _Ball:
+    def __init__(self, holder=None):
+        self.holder, self.restart, self.log, self.down_until_s, self.velocity = holder, None, None, {}, Vec2(0.0, 0.0)
+
+
+def _walk(xs, keeper_x=95.0, down=False):
+    """Porteur qui marche de point en point, 0,1 s chacun, puis perd le ballon."""
+    probe, keeper, ball = MatchReading(), _player("gk", "away", keeper_x, poste="GK"), _Ball("att")
+    if down:
+        ball.down_until_s["gk"] = 99.0
+    for k, x in enumerate(xs):
+        probe.tick(0.1 * k, [_player("att", "home", x), keeper], ball, None)
+    probe.tick(0.1 * len(xs), [_player("att", "home", xs[-1]), keeper], _Ball(), None)
+    return probe.done
+
+
+def test_crossing_is_read_once_at_its_instant():
+    (p,) = _walk([90.0, 94.0, 97.0, 99.0])
+    assert p["traverse_m"] == pytest.approx(2.0) and p["traverse_s"] == 0.2 and not p["au_sol"] and not p["plonge"]
+    assert _walk([90.0, 97.0], down=True)[0]["au_sol"]
+    assert not [p for p in _walk([97.0, 99.0]) if p["traverse_m"] is not None]  # parti derrière lui : jamais traversé
+
+
+def test_reading_leaves_the_match_unchanged():
+    """Même match avec et sans relevé : mêmes tirs, mêmes événements."""
+    row = play(3, 6.0)
+    clubs = load_clubs(CLUBS_PATH, "Ligue 1")
+    random.seed(AUDIT_SEED + 3)
+    seen = []
+    trace = match.simulate_match(clubs[6], clubs[7], duration_minutes=6.0, tick_seconds=match.TICK_SECONDS,
+                                 observer=lambda now, players, ball, scoring: seen.append(ball.holder))
+    assert [s["joueur"] for s in row["tirs"]] == [e.player for e in trace.shots if e.origin != "penalty"]
+    assert row["buts"] == len(trace.goals) and seen
+    state = random.getstate()
+    play(3, 6.0)
+    assert random.getstate() == state

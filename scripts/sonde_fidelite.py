@@ -420,10 +420,10 @@ def cause(result: str, law_gap: float, counter: str | None, direct: str | None =
         return "mesure absente"
     if result in (OPEN, DIRECT_OPEN):
         return "trop peu de matchs"
+    if INVERSE in (result, counter, direct):  # avant toute autre cause, « saturation » comprise (contrat de la porte 3, E)
+        return "inconnue : propriétaire"
     if abs(law_gap) < VISIBLE:
         return "saturation"
-    if INVERSE in (result, counter, direct):
-        return "inconnue : propriétaire"
     return {VISIBLE_: "effet dilué", SMALL: "effet dilué", OPEN: "trop peu de matchs"}.get(counter, "mauvais branchement")
 
 
@@ -458,6 +458,38 @@ def plan(rows: list[dict]) -> dict[str, dict]:
                   "absence directe": side is not None and bool(side <= ABSENCE), "détectable direct": side}
     assert 2 * sum(size.values()) <= SERIES_MAX
     return out
+
+
+# Règle unique de la porte 3 (contrat du `L106`, partie E, DEC-323) : une seule extension par attribut, puis les deux séries réunies
+SEEN = ("Tackling", "Marking", "Positioning", "Teamwork", "Aggression")  # visibles à l'`ATT-02a`
+HELD, EDGE = "TENU", "TENU, au ras du seuil : effet établi"
+EXTEND, OWNER = "EXTENSION À JOUER", "PROPRIÉTAIRE"
+RED_INVERSE, RED_NONE, RED_LOST = "ROUGE : sens inverse établi", "ROUGE : effet non établi", "ROUGE : effet qui ne se voit plus"
+
+
+def gate(gap: dict, sense: int, seen: bool, absence: bool, direct: str | None = None, pooled: bool = False) -> str:
+    """`gap` : la série seule, ou les deux séries réunies (`pooled`) ; `seen` : attribut visible avant la phase ; `absence` : le pilote
+    autorise à conclure qu'il n'y a pas d'effet ; `direct` : verdict de son indicateur direct, s'il en a un."""
+    low, high = gap["ic"]
+    if any(math.isnan(v) for v in (gap["écart"], low, high)):
+        return f"{OWNER} : mesure absente, aucun geste"
+    if low <= 0.0 <= high:
+        if not pooled:
+            return EXTEND
+        return RED_NONE if absence and low > -VISIBLE and high < VISIBLE else f"{OWNER} : trop peu de matchs"
+    if sense and (low > 0.0) != (sense > 0):
+        return RED_INVERSE
+    if direct == INVERSE:
+        return f"{OWNER} : indicateur direct en sens inverse"
+    if not seen:
+        return HELD
+    if direct not in (None, VISIBLE_, SMALL):
+        return f"{OWNER} : indicateur direct non établi" if pooled else EXTEND
+    if abs(gap["écart"]) >= VISIBLE:
+        return HELD
+    if not pooled:
+        return EXTEND
+    return RED_LOST if max(abs(low), abs(high)) < VISIBLE else EDGE
 
 
 def _line(key: str, gap: dict, group: str = "") -> str:
@@ -507,12 +539,16 @@ def report(rows: list[dict], sizes: dict[str, dict], more: list[dict] = ()) -> s
             touched = compare(mine, COUNTERS[a])
             counter = verdict(touched, 1 if law_gap > 0 else -1, True)
             out.append(_line(COUNTERS[a], touched) + f" -> {counter} (compteur, sans vote)")
-        result = final(first, fragile, second)
+        silent = math.isnan(gap["écart"])  # aucun geste : rien à étendre
+        result = "aucun geste relevé" if silent else final(first, fragile, second)
         pending = needs_extension(first, fragile) and second is None and not math.isnan(gap["écart"])
         asked += 2 * sizes[a]["graines"] * pending
         out.append(f"  formule, {curves[a][0]} : {curves[a][1](LOW):.3f} à 60, {curves[a][1](HIGH):.3f} à 85 ({law_gap:+.0%}) ; plate à partir de {plateau(curves[a][1])}")
         forced[a] = result == VISIBLE_ and gap["écart"] > 0
         out.append(f"  => {result} ; cause : {'à lire après extension' if pending else 'provisoire' if not whole else cause(result, law_gap, counter, back, not math.isnan(gap['écart']))}")
+        both = mine + extra
+        held = gate(compare(both, key), sense, a in SEEN, absence, None if direct is None else verdict(compare(both, direct), sense, side_absence), bool(extra))
+        out.append(f"  porte 3, règle E ({'deux séries réunies' if extra else 'une série'}) : {held}")
         if a in READING:
             out.append("  lectures de D-90, sans vote :")
             out += [_line(k, compare(mine, k, g), f" ({g})") for g in ("équipe", sp.DC) for k in ("coupées", "lues", "non lues", "en l'air", "coupées 40-70")]

@@ -1,0 +1,45 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "p1-0",
+   "ref": "236986cbce71a53cb3cdf0a300bb75154ca19bdd",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,d82 --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-porte1-0-99 --sondes banc,d82"
+  },
+  {
+   "nom": "p1-100",
+   "ref": "236986cbce71a53cb3cdf0a300bb75154ca19bdd",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-porte1-100-199 --sondes banc"
+  },
+  {
+   "nom": "l188-100",
+   "ref": "fb274824b5e3ed704c2a0b46de3ad846ce8528c8",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-l188-100-199 --sondes banc"
+  },
+  {
+   "nom": "avant",
+   "ref": "d26dc1aaa1b71ea05ddabeec2aa606366e23b592",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,ecran,trace,ligne,alignement --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-avant-0-99 --sondes banc,ecran,trace,ligne,alignement"
+  },
+  {
+   "nom": "l164d-0",
+   "ref": "7a8a327b3950b159c0aaf5c3b0d8a02b0d100be3",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,d82 --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L106-l164d-0-99 --sondes banc,d82"
+  }
+ ]
+}
