@@ -1,0 +1,30 @@
+=== l164d
+100 matchs du moteur, 20 SkillCorner
+QUI DÉCIDE : moteur 0.1642, réel 0.2176, E -24.5% [-28.7% ; -20.0%] ; part brute 0.1588 contre 0.2176 ; pressings par match 833 contre 325
+  → VRAI DÉFAUT : bloquante, propriétaire
+porteur et presseur à l'image : moteur 0.1639, réel 0.2168, E -24.4% [-28.8% ; -19.6%] ; part brute 0.1588 contre 0.2168 ; pressings par match 833 contre 310
+têtes du réel comptées : moteur 0.1633, réel 0.2470, E -33.9% [-37.9% ; -29.5%] ; part brute 0.1588 contre 0.2470 ; pressings par match 833 contre 343
+Metrica (contrôle, 2 matchs) : moteur 0.1601, réel 0.3025, E -47.1% [-52.0% ; -41.5%] ; part brute 0.1588 contre 0.3025 ; pressings par match 833 contre 367
+  à lui|moins de 1,5 m : moteur 0.087 (5545), réel 0.208 (283)
+  à lui|1,5 à 3 m : moteur 0.073 (8206), réel 0.228 (1344)
+  milieu|moins de 1,5 m : moteur 0.159 (20749), réel 0.213 (427)
+  milieu|1,5 à 3 m : moteur 0.151 (33765), réel 0.206 (2296)
+  adverse|moins de 1,5 m : moteur 0.255 (7072), réel 0.259 (406)
+  adverse|1,5 à 3 m : moteur 0.245 (7951), réel 0.218 (1748)
+  fins, moteur : 5 s 79.0%, récupération 16.2%, arrêt 4.7%, fin 0.1%
+  fins, réel : 5 s 56.8%, récupération 22.1%, arrêt 21.0%
+=== porte1
+100 matchs du moteur, 20 SkillCorner
+QUI DÉCIDE : moteur 0.2060, réel 0.2176, E -5.3% [-10.2% ; +0.2%] ; part brute 0.2034 contre 0.2176 ; pressings par match 838 contre 325
+  → AMBIGU : porte 1 gardée, propriétaire
+porteur et presseur à l'image : moteur 0.2057, réel 0.2168, E -5.1% [-10.3% ; +0.8%] ; part brute 0.2034 contre 0.2168 ; pressings par match 838 contre 310
+têtes du réel comptées : moteur 0.2050, réel 0.2470, E -17.0% [-21.8% ; -11.6%] ; part brute 0.2034 contre 0.2470 ; pressings par match 838 contre 343
+Metrica (contrôle, 2 matchs) : moteur 0.2024, réel 0.3025, E -33.1% [-38.7% ; -26.8%] ; part brute 0.2034 contre 0.3025 ; pressings par match 838 contre 367
+  à lui|moins de 1,5 m : moteur 0.112 (5451), réel 0.208 (283)
+  à lui|1,5 à 3 m : moteur 0.103 (8453), réel 0.228 (1344)
+  milieu|moins de 1,5 m : moteur 0.208 (19853), réel 0.213 (427)
+  milieu|1,5 à 3 m : moteur 0.203 (35330), réel 0.206 (2296)
+  adverse|moins de 1,5 m : moteur 0.297 (6586), réel 0.259 (406)
+  adverse|1,5 à 3 m : moteur 0.283 (8152), réel 0.218 (1748)
+  fins, moteur : 5 s 74.5%, récupération 20.8%, arrêt 4.7%, fin 0.1%
+  fins, réel : 5 s 56.8%, récupération 22.1%, arrêt 21.0%

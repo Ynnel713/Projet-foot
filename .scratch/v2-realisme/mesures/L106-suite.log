@@ -1,0 +1,14 @@
+Suite complète et tests d'intégration du L106 (28/12/2026, cloud, 4 processus, code du candidat 04da999f plus les outils du L106)
+5409 passed, 16 warnings in 1232.49s (0:20:32)
+
+Intégration (-m integration) :
+FAILED tests/test_narrative_player.py::TestOutcomeTransmittedToTemplate::test_outcome_transmitted_to_template
+FAILED tests/test_templates.py::TestPipelineSpeedHeadroom::test_rendered_speed_stays_mostly_under_1_05x_vmax_on_real_matches
+2 failed, 9 passed, 5 skipped in 3077.93s (0:51:17)
+« 99 contre 11 » : 2 passés. Les 2 échecs (V1, narration et vitesse des clips) sont identiques sur 04da999f sans les outils : 116/155 clips, compo adverse. 5 ignorés : tests/test_nlg_echantillon.py.
+
+Suite complète rejouée après la première revue (28/12/2026, cloud, 4 processus, code final des outils et des tests)
+5423 passed, 16 warnings in 1532.37s (0:25:32)
+
+Puis 16 tests ajoutés à la revue (28/12/2026, cloud) : tests/test_diagnostic_face_a_face.py, tests/test_l106_pressings.py, tests/test_lecture_face_a_face.py
+56 passed in 50.73s ; 5439 tests collectés en tout

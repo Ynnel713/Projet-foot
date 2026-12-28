@@ -311,6 +311,15 @@ def test_engine_goals_take_the_last_shot_of_the_scorer_and_set_own_goals_apart()
     assert out["buts, moteur seul : passe dans le dos (part)"] == out["buts, moteur seul : face-à-face (part)"] == [1, 1]
 
 
+def test_ball_carried_into_the_goal_before_any_shot_of_the_team_is_counted_without_a_shot() -> None:
+    """Vu à la porte 3 (L106) : premier but d'une équipe marqué balle au pied, sans tir avant lui."""
+    goals = [SimpleNamespace(team="home", minute=9.5 / 60.0, own_goal=False)]
+    trace, probe = _engine_match(goals=goals, shots=[SimpleNamespace(team="away", minute=0.1, origin="tir")])
+    assert [(k, family) for _, k, family in rd.engine_goals(trace, probe.touches)] == [(None, "contre")]
+    out = rd.match_events(trace, probe)
+    assert out["buts hors contre son camp par match"] == [1, 1] and out["buts, moteur seul : face-à-face (part)"] == [0, 1]
+
+
 def test_engine_fouls_are_placed_from_the_goal_of_the_fouling_team() -> None:
     fouls = [SimpleNamespace(team=t, x=x, y=y, severity="imprudente")
              for t, x, y in (("home", 10.0, 34.0), ("away", 95.0, 34.0), ("away", 75.0, 34.0), ("home", 95.0, 34.0))]

@@ -867,6 +867,16 @@ Dans les 14 cas, le segment est une passe au sol (`pass_ground`) et aucune réce
 
 **Statut.** Ouvert, non traité.
 
+## 51. Deux tests V1 du marqueur `integration` échouent (vus à la porte 3 de la V2)
+
+**Constat.** Le 28/12/2026 (`v2-realisme/L106`, cloud, `-m integration`, 51 min) : 9 passés, 5 ignorés (`test_nlg_echantillon`), 2 échecs : `tests/test_narrative_player.py::TestOutcomeTransmittedToTemplate::test_outcome_transmitted_to_template` et `tests/test_templates.py::TestPipelineSpeedHeadroom::test_rendered_speed_stays_mostly_under_1_05x_vmax_on_real_matches` (116 clips sur 155). Mêmes échecs sur `04da999f`, sans les fichiers du ticket ; date d'apparition non cherchée. Ces tests sont exclus de la suite par défaut.
+
+**Effet.** V1 seulement, aucun effet sur le moteur V2. Le contrôle « 99 contre 11 », de même marqueur, passe.
+
+**À faire.** Chercher le commit d'apparition, puis la cause ; ne pas relever les seuils.
+
+**Statut.** Ouvert, non traité.
+
 ## Décision propriétaire — dispositifs clubs conservés (D3)
 
 **Description factuelle.** Le commit 3b (`3070543`) remplace `data/entraineurs.xlsx` par `data/Coachs-Simulafoot.xlsx`. En Ligue 1, ce nouveau classeur change le **dispositif préférentiel de 6 clubs sur 18** par rapport à `HEAD` d'avant 3b : Le Havre (4-2-3-1 → 4-3-3 Attacking), Paris FC (3-4-2-1 → 4-2-3-1), Lens (4-2-3-1 → 3-4-2-1), Angers (4-3-1-2 → 4-2-3-1), Troyes et Paris Saint-Germain (4-3-3 → 4-3-3 Attacking). Les notes de secteur de composition (utilisées par le modèle de Poisson) changent pour 4 d'entre eux ; elles sont inchangées pour Troyes et le PSG. Effet **sur le résultat sportif** : les lambdas de ces clubs, et marginalement ceux des autres (via les moyennes de la ligue qui les normalisent). Aucun modulateur coach/styles n'est en jeu (lot 3c non commité).

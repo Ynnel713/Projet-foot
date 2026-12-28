@@ -1,0 +1,35 @@
+2. Allers-retours en 2 s, défense replacement, par minute
+100 matchs appariés ; d26dc1aa : 2.527
+  d26dc1aa -> L164c2 : 2.783 ; +10.1% [+8.2% ; +12.0%]
+  L164c2 -> L164d : 2.778 ; -0.2% [-2.3% ; +1.9%]
+  L164d -> L101 : 2.804 ; +1.1% [-0.7% ; +2.8%]
+  L101 -> L201+L100a1 : 2.822 ; +0.7% [-1.1% ; +2.4%]
+  L201+L100a1 -> L100b+L100c+L56b : 2.751 ; -2.8% [-4.6% ; -0.9%]
+  total : +8.9% [+7.1% ; +10.6%]
+  => d26dc1aa -> L164c2
+
+== causes, graines 0 a 39, d26dc1aa contre candidat
+40 matchs ; allers-retours en 2 s par match : 3020 -> 3339
+  attribution : suivi du pressing d'équipe, receveur (non) suivi par l'équipe, hors des 25 m : 736.8 -> 905.2 (+168.5)
+  ballon : tenu : 836.6 -> 882.1 (+45.6)
+  attribution : compensation perdu : 61.5 -> 87.5 (+26.0)
+  attribution : presseur perdu : 15.0 -> 27.1 (+12.1)
+  attribution : marquage gagné : 127.5 -> 138.7 (+11.2)
+  attribution : couverture perdu : 23.3 -> 33.8 (+10.5)
+  attribution : zone de surface perdu : 10.4 -> 20.2 (+9.8)
+  attribution : compensation gagné : 22.4 -> 31.7 (+9.3)
+  attribution : couverture gagné : 13.1 -> 22.0 (+9.0)
+  ballon : libre : 76.1 -> 84.1 (+8.0)
+  règle locale : replacement → repli : 43.2 -> 35.8 (-7.4)
+  attribution : presseur gagné : 9.8 -> 16.7 (+6.8)
+  règle locale : replacement → presseur : 11.6 -> 17.9 (+6.2)
+  règle locale : repli → replacement : 52.1 -> 46.4 (-5.7)
+
+== empreintes des 40 matchs de causes contre les séries existantes
+d26dc1aa 93222707b6e059d7 | d26dc1aa 93222707b6e059d7 : 40 identiques sur 40
+dbc499d7 b9b6e26ebc81bcb6 | ba96e791 b9b6e26ebc81bcb6 : 40 identiques sur 40
+
+== suivi du pressing d'équipe, par match, graines 0 à 39 (contrôle de l'avis de Fred ; d26dc1aa, L164c2 seul, candidat)
+ref 40 [('allers-retours par cause', 736.8, 3020.2), ('paires par cause', 1889.3, 14374.2)]
+l164c2 40 [('allers-retours par cause', 901.3, 3357.9), ('paires par cause', 2083.8, 14736.5)]
+cand 40 [('allers-retours par cause', 905.2, 3338.8), ('paires par cause', 2097.9, 14600.6)]

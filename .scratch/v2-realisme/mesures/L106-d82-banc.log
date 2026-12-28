@@ -1,0 +1,20 @@
+== porte1
+100 matchs, 3 écart(s) entre la définition d'origine et le banc [(11, [933, 193], 0.20663811563169165), (68, [804, 163], 0.20372670807453416), (87, [808, 166], 0.20642768850432633)]
+== l164d
+100 matchs, 5 écart(s) entre la définition d'origine et le banc [(25, [864, 139], 0.1606936416184971), (46, [825, 118], 0.14181818181818182), (49, [771, 98], 0.125810635538262)]
+
+Cause des 8 écarts (28/12/2026, avant toute lecture de E) : 5 s pile. La copie de contrôle de la définition d'origine tolérait 1e-9 s, le banc compare les temps bruts. Contrôle remis à la règle du banc ; la définition qui décide n'a pas changé. Rejeu des 8 matchs et de 4 témoins :
+porte1 graine 11 : origine avant [933, 193] , maintenant [934, 193] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+porte1 graine 68 : origine avant [804, 163] , maintenant [805, 164] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+porte1 graine 87 : origine avant [808, 166] , maintenant [809, 167] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+porte1 graine 10 : origine avant [786, 146] , maintenant [786, 146] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 25 : origine avant [864, 139] , maintenant [865, 139] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 46 : origine avant [825, 118] , maintenant [825, 117] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 49 : origine avant [771, 98] , maintenant [771, 97] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 56 : origine avant [906, 146] , maintenant [907, 147] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 92 : origine avant [834, 122] , maintenant [835, 122] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 0 : origine avant [892, 133] , maintenant [892, 133] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 1 : origine avant [860, 142] , maintenant [860, 142] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+l164d graine 2 : origine avant [845, 137] , maintenant [845, 137] , écart au banc +0.0e+00 , même match True , définition qui décide inchangée True
+Les 188 autres matchs étaient déjà égaux au banc : 0 écart sur 200.
+100 matchs, 0 écart(s) entre la définition d'origine et le banc []

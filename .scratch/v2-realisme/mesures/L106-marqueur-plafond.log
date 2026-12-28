@@ -1,0 +1,37 @@
+36 matchs, graines 0 à 35
+Étape 0 : retard du plus reculé, gain à positions inchangées ; instants où un attaquant en jeu passerait hors-jeu
+  ballon à 25-40 m, tous les marqueurs : retard 3.58 m [3.44 ; 3.77]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.55 m [0.48 ; 0.63] ; hors-jeu 16.5% [14.3% ; 19.0%]
+    (b) marqueur derrière la ligne, aligné : gain 0.53 m [0.45 ; 0.61] ; hors-jeu 17.1% [15.0% ; 19.7%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.37 m [0.28 ; 0.48] ; hors-jeu 14.9% [12.8% ; 17.3%]
+    tous les marqueurs alignés : gain 0.84 m [0.78 ; 0.91] ; hors-jeu 16.5% [14.4% ; 19.0%]
+    tous les marqueurs visant la profondeur de leur place : gain 0.06 m [-0.05 ; 0.17] ; hors-jeu 13.1% [11.1% ; 15.4%]
+  ballon à 25-40 m, marqueurs côté but seuls : retard 3.58 m [3.44 ; 3.77]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.52 m [0.45 ; 0.59] ; hors-jeu 14.5% [12.3% ; 17.1%]
+    (b) marqueur derrière la ligne, aligné : gain 0.52 m [0.45 ; 0.59] ; hors-jeu 14.8% [12.6% ; 17.4%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.37 m [0.28 ; 0.48] ; hors-jeu 14.0% [11.9% ; 16.5%]
+    tous les marqueurs alignés : gain 0.56 m [0.49 ; 0.63] ; hors-jeu 14.5% [12.3% ; 17.1%]
+    tous les marqueurs visant la profondeur de leur place : gain 0.36 m [0.27 ; 0.47] ; hors-jeu 13.9% [11.8% ; 16.4%]
+    le plus reculé : se replacer 40% ; marquer 30% ; couvrir 15% ; zone de surface 6% ; compenser 4% ; presser 3%
+    règle (0.80 m) : AUCUN ESSAI (point 1 bis)
+  ballon à 40-70 m, tous les marqueurs : retard 2.80 m [2.70 ; 2.91]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.07 m [0.05 ; 0.10] ; hors-jeu 4.3% [3.8% ; 5.0%]
+    (b) marqueur derrière la ligne, aligné : gain 0.04 m [0.01 ; 0.07] ; hors-jeu 4.7% [4.2% ; 5.4%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.08 m [0.06 ; 0.10] ; hors-jeu 3.6% [3.1% ; 4.3%]
+    tous les marqueurs alignés : gain 0.41 m [0.39 ; 0.44] ; hors-jeu 4.6% [4.0% ; 5.2%]
+    tous les marqueurs visant la profondeur de leur place : gain -0.93 m [-1.00 ; -0.85] ; hors-jeu 2.8% [2.3% ; 3.4%]
+  ballon à 40-70 m, marqueurs côté but seuls : retard 2.80 m [2.70 ; 2.91]
+    (a) marqueur aligné quand son attaquant est derrière la ligne : gain 0.09 m [0.07 ; 0.11] ; hors-jeu 3.5% [3.0% ; 4.2%]
+    (b) marqueur derrière la ligne, aligné : gain 0.09 m [0.07 ; 0.11] ; hors-jeu 3.6% [3.0% ; 4.3%]
+    (c) cible du marqueur plus basse que sa place : il vise sa place : gain 0.08 m [0.07 ; 0.10] ; hors-jeu 3.5% [2.9% ; 4.1%]
+    tous les marqueurs alignés : gain 0.09 m [0.07 ; 0.11] ; hors-jeu 3.6% [3.0% ; 4.2%]
+    tous les marqueurs visant la profondeur de leur place : gain 0.08 m [0.07 ; 0.10] ; hors-jeu 3.4% [2.9% ; 4.1%]
+    le plus reculé : se replacer 76% ; marquer 9% ; compenser 9% ; autre 4%
+Étalonnage, ballon à 25-40 m, x de -8 à 0 m, cases communes à poids égal
+  attaquant à 25 m ou moins, écart en largeur 3 m : il marque -4.67 m [-4.91 ; -4.44] (6911 couples) ; il rejoint sa place 1.17 m [0.08 ; 2.24] (787) ; écart 5.84 m [4.55 ; 7.09] ; cases communes 84% des couples
+  attaquant à 25 m ou moins, écart en largeur 5 m : il marque -4.51 m [-4.76 ; -4.30] (7594 couples) ; il rejoint sa place 0.74 m [-0.19 ; 1.74] (1012) ; écart 5.25 m [4.19 ; 6.42] ; cases communes 91% des couples
+    règle : sépare (intervalle de l'écart au-dessus de 0 exigé)
+  attaquant à 25 m ou moins, écart en largeur 7 m : il marque -4.43 m [-4.67 ; -4.21] (7798 couples) ; il rejoint sa place 0.65 m [-0.20 ; 1.61] (1135) ; écart 5.08 m [4.09 ; 6.23] ; cases communes 91% des couples
+  attaquant plus loin (pressing), écart en largeur 3 m : il marque -1.14 m [-1.34 ; -0.94] (2768 couples) ; il rejoint sa place -0.87 m [-1.03 ; -0.72] (7271) ; écart 0.27 m [0.05 ; 0.49] ; cases communes 98% des couples
+  attaquant plus loin (pressing), écart en largeur 5 m : il marque -1.10 m [-1.31 ; -0.90] (3305 couples) ; il rejoint sa place -0.82 m [-0.97 ; -0.69] (10403) ; écart 0.28 m [0.05 ; 0.52] ; cases communes 98% des couples
+  attaquant plus loin (pressing), écart en largeur 7 m : il marque -1.16 m [-1.38 ; -0.95] (3477 couples) ; il rejoint sa place -0.80 m [-0.93 ; -0.68] (12602) ; écart 0.35 m [0.11 ; 0.59] ; cases communes 100% des couples

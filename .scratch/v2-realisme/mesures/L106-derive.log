@@ -1,0 +1,65 @@
+SÉRIE
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.81 ; candidat 11.96 ; écart +0.1458 (+1.2%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.94 ; candidat 13.95 ; écart +0.00851 (+0.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.96 ; candidat 32.59 ; écart -0.374 (-1.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.2031 ; candidat 0.1601 ; écart -0.04297 (-21.2%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; alerte
+5. Couverture du presseur (part)
+  référence 0.6058 ; candidat 0.5947 ; écart -0.01107 (-1.8%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8849 ; candidat 0.8868 ; écart +0.001867 (+0.2%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 9.94 ; candidat 8.04 ; écart -1.9 (-19.1%) ; bande ± 8.5% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.6 ; candidat 4.3 ; écart -0.3 (-6.5%) ; bande ± 12.9% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.07392 ; candidat 0.06593 ; écart -0.007988 (-10.8%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; info, contre la porte 1
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.06796 ; candidat 0.06593 ; écart -0.00203 (-3.0%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 5.94 ; candidat 5.94 ; écart +0 (+0.0%) ; bande ± 11.2% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 17.75 ; candidat 17.45 ; écart -0.29 (-1.6%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; vert
+12. Gardien : face-à-face par match (témoin)
+  référence 21.18 ; candidat 14.56 ; écart -6.62 (-31.3%) ; bande ± 5.2% ; n = 100 ; alerte si hausse ; baisse rapportée
+
+Alertes : 1
+
+REJEU
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.82 ; candidat 12 ; écart +0.18 (+1.5%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.97 ; candidat 14.02 ; écart +0.04966 (+0.4%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.84 ; candidat 32.45 ; écart -0.3908 (-1.2%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.2054 ; candidat 0.1577 ; écart -0.04774 (-23.2%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; alerte
+5. Couverture du presseur (part)
+  référence 0.606 ; candidat 0.5963 ; écart -0.009701 (-1.6%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8837 ; candidat 0.882 ; écart -0.001722 (-0.2%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 10.01 ; candidat 7.98 ; écart -2.03 (-20.3%) ; bande ± 9.1% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.74 ; candidat 4.03 ; écart -0.71 (-15.0%) ; bande ± 12.1% ; n = 100 ; alerte si deux sens ; alerte
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.07383 ; candidat 0.06564 ; écart -0.008187 (-11.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; info, contre la porte 1
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.06794 ; candidat 0.06564 ; écart -0.002302 (-3.4%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 6.22 ; candidat 6.49 ; écart +0.27 (+4.3%) ; bande ± 11.8% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 18.21 ; candidat 18.02 ; écart -0.19 (-1.0%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; vert
+12. Gardien : face-à-face par match (témoin)
+  référence 21.08 ; candidat 15.3 ; écart -5.78 (-27.4%) ; bande ± 5.8% ; n = 100 ; alerte si hausse ; baisse rapportée
+
+Alertes : 2
+
+Dérive confirmée sur les deux séries (rouge) : 4. Pressings suivis d'une récupération en 5 s (part)

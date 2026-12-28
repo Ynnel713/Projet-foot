@@ -1,0 +1,677 @@
+# Dix cas relus à la main sur le journal brut du match (28/12/2026) : relevé, puis ballon, porteur et gardien toutes les 0,1 s ; dix justes sur dix
+# 7400 tir repoussé de côté ; 7401 et 7407 passes latérales ; 7402, 7405, 7409 passes en retrait (142°, 135°, 162°) ; 7403 tir à côté ; 7404 plongeon raté, gardien dépassé ; 7408 plongeon capté ; 7409 tir capté
+graine 7400, tirs en face-à-face : 0 et 0, identiques
+graine 7400, gardien au sol au tir : 0 et 0, identiques
+graine 7400, gardien traversé : 0 et 0, identiques
+
+tir à 1103.2 s : {'joueur': 'Aron Dønnum', 'face': False, 'surface': False, 'but_m': 29.61, 'gardien_m': 16.82, 'profondeur_m': 12.29, 'visee_m': 6.0, 'bissectrice_m': 1.72, 'angle_but': 12.7, 'angle_libre': 9.0, 'vitesse': 2.801, 'depasse': False, 'gardien': 'Yvon Mvogo', 'au_sol': False, 'arrete': False, 'notes': {'Finishing': 55, 'Composure': 65, 'One on Ones': 70, 'Positioning': 40, 'Reflexes': 75, 'Handling': 60}, 'minute': 18.387, 'equipe': 'away', 'issue': 'au-dessus', 'origine': 'dribble', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': False, 'arret': None}
+  1102.6 s ballon (27.9 ; 20.3) z 0.0 v (0.0 ; 0.0) à Aron Dønnum  ; Aron Dønnum (28.2 ; 20.0) ; gardien (12.9 ; 28.5) 2.32 m/s ; écart 17.50 m
+  1102.7 s ballon (27.6 ; 20.4) z 0.0 v (0.0 ; 0.0) à Aron Dønnum  ; Aron Dønnum (28.0 ; 20.2) ; gardien (12.9 ; 28.7) 2.38 m/s ; écart 17.32 m
+  1102.8 s ballon (27.4 ; 20.6) z 0.0 v (0.0 ; 0.0) à Aron Dønnum  ; Aron Dønnum (27.7 ; 20.4) ; gardien (12.8 ; 28.9) 2.45 m/s ; écart 17.17 m
+  1102.9 s ballon (27.1 ; 20.8) z 0.0 v (0.0 ; 0.0) à Aron Dønnum  ; Aron Dønnum (27.5 ; 20.5) ; gardien (12.7 ; 29.2) 2.54 m/s ; écart 17.05 m
+  1103.0 s ballon (26.8 ; 20.9) z 0.0 v (0.0 ; 0.0) à Aron Dønnum  ; Aron Dønnum (27.2 ; 20.7) ; gardien (12.6 ; 29.4) 2.64 m/s ; écart 16.96 m
+  1103.1 s ballon (26.6 ; 21.1) z 0.0 v (0.0 ; 0.0) à Aron Dønnum  ; Aron Dønnum (26.9 ; 20.9) ; gardien (12.5 ; 29.6) 2.71 m/s ; écart 16.88 m
+  1103.2 s ballon (26.6 ; 21.0) z 0.0 v (-26.3 ; 14.5) à None  ; Aron Dønnum (26.6 ; 21.0) ; gardien (12.3 ; 29.8) 2.80 m/s ; écart 16.82 m
+  1103.3 s ballon (24.0 ; 22.5) z 1.2 v (-25.3 ; 13.9) à None  ; Aron Dønnum (26.3 ; 21.2) ; gardien (12.1 ; 30.0) 2.04 m/s ; écart 16.70 m
+  1103.4 s ballon (21.5 ; 23.9) z 2.4 v (-24.3 ; 13.4) à None  ; Aron Dønnum (26.0 ; 21.5) ; gardien (12.0 ; 30.1) 1.29 m/s ; écart 16.46 m
+  1103.5 s ballon (19.0 ; 25.2) z 3.4 v (-23.4 ; 12.9) à None  ; Aron Dønnum (25.6 ; 21.7) ; gardien (11.9 ; 30.2) 0.53 m/s ; écart 16.10 m
+  1103.6 s ballon (16.7 ; 26.5) z 4.4 v (-22.6 ; 12.4) à None  ; Aron Dønnum (25.2 ; 22.0) ; gardien (11.9 ; 30.2) 0.23 m/s ; écart 15.62 m
+  1103.7 s ballon (14.4 ; 27.8) z 5.2 v (-21.9 ; 12.0) à None  ; Aron Dønnum (24.8 ; 22.3) ; gardien (11.9 ; 30.2) 0.41 m/s ; écart 15.07 m
+  1103.8 s ballon (12.3 ; 29.0) z 6.0 v (-21.1 ; 11.6) à None  ; Aron Dønnum (24.4 ; 22.7) ; gardien (12.0 ; 30.1) 0.57 m/s ; écart 14.46 m
+  1103.9 s ballon (10.1 ; 30.1) z 6.7 v (-20.5 ; 11.3) à None  ; Aron Dønnum (23.9 ; 23.1) ; gardien (12.0 ; 30.1) 0.70 m/s ; écart 13.81 m
+  1104.0 s ballon (8.1 ; 31.2) z 7.2 v (-19.8 ; 10.9) à None  ; Aron Dønnum (23.4 ; 23.5) ; gardien (12.1 ; 30.0) 0.80 m/s ; écart 13.12 m
+  1104.5 s ballon (0.0 ; 35.7) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (20.9 ; 25.8) ; gardien (12.3 ; 29.8) 0.00 m/s ; écart 9.48 m
+  1105.0 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (18.8 ; 27.7) ; gardien (12.1 ; 30.2) 1.59 m/s ; écart 7.15 m
+  1105.5 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (17.9 ; 28.1) ; gardien (11.6 ; 31.2) 2.61 m/s ; écart 7.01 m
+  1106.0 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (18.2 ; 27.9) ; gardien (10.9 ; 32.5) 3.26 m/s ; écart 8.62 m
+  1106.5 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (19.1 ; 27.4) ; gardien (10.1 ; 34.0) 3.68 m/s ; écart 11.11 m
+  1107.0 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (20.3 ; 26.7) ; gardien (9.3 ; 35.7) 3.96 m/s ; écart 14.28 m
+  1107.5 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (21.9 ; 25.8) ; gardien (8.4 ; 37.5) 4.13 m/s ; écart 17.88 m
+  1108.0 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (23.6 ; 24.9) ; gardien (7.4 ; 39.4) 4.24 m/s ; écart 21.74 m
+  1108.5 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (25.5 ; 24.0) ; gardien (6.4 ; 41.3) 4.31 m/s ; écart 25.74 m
+  1109.0 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (27.6 ; 23.2) ; gardien (5.6 ; 42.9) 2.02 m/s ; écart 29.47 m
+  1109.5 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (29.6 ; 22.7) ; gardien (5.5 ; 43.2) 0.00 m/s ; écart 31.65 m
+  1110.0 s ballon (5.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Aron Dønnum (31.3 ; 22.7) ; gardien (5.5 ; 43.2) 0.00 m/s ; écart 32.93 m
+    1099.9 s passe Mathis Saka None Aron Dønnum
+    1103.2 s tir Aron Dønnum en vol None
+
+possession à 4079.1 s : {'porteur': 'Casper Tengstedt', 'equipe': 'away', 'gardien': 'Yvon Mvogo', 'debut_s': 4075.0, 'traverse_m': None, 'sur_ligne': False, 'min_m': 7.01, 'face_s': 4075.0, 'face_but_m': 19.61, 'geometrie': {'but_m': 10.29, 'gardien_m': 7.01, 'profondeur_m': 3.0, 'visee_m': 2.57, 'bissectrice_m': 0.39, 'angle_but': 38.0, 'angle_libre': 22.3, 'vitesse': 0.717, 'depasse': False}, 'fin_s': 4079.1, 'direction': 'en avant', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'tir : sans but', 'detail': 'arrêt', 'tir': 22}
+  4078.5 s ballon (11.4 ; 30.7) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (11.8 ; 30.6) ; gardien (3.5 ; 32.3) 0.98 m/s ; écart 8.54 m
+  4078.6 s ballon (11.1 ; 30.8) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (11.5 ; 30.7) ; gardien (3.3 ; 32.3) 1.26 m/s ; écart 8.32 m
+  4078.7 s ballon (10.8 ; 30.8) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (11.2 ; 30.7) ; gardien (3.3 ; 32.4) 0.67 m/s ; écart 8.08 m
+  4078.8 s ballon (10.5 ; 30.9) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (10.9 ; 30.8) ; gardien (3.2 ; 32.4) 0.67 m/s ; écart 7.81 m
+  4078.9 s ballon (10.1 ; 31.0) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (10.5 ; 30.9) ; gardien (3.1 ; 32.4) 0.88 m/s ; écart 7.55 m
+  4079.0 s ballon (9.8 ; 31.1) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (10.2 ; 31.0) ; gardien (3.1 ; 32.4) 0.72 m/s ; écart 7.28 m
+  4079.1 s ballon (9.5 ; 31.2) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (9.9 ; 31.1) ; gardien (3.0 ; 32.5) 0.72 m/s ; écart 7.01 m
+  4079.2 s ballon (9.5 ; 31.2) z 0.0 v (-27.3 ; 12.4) à None  ; Casper Tengstedt (9.5 ; 31.2) ; gardien (2.9 ; 32.5) 0.67 m/s ; écart 6.73 m
+  4079.3 s ballon (6.8 ; 32.4) z 0.4 v (-26.2 ; 12.0) à None  ; Casper Tengstedt (9.2 ; 31.3) ; gardien (2.9 ; 32.5) 0.00 m/s ; écart 6.42 m
+  4079.4 s ballon (4.2 ; 33.6) z 0.7 v (-25.3 ; 11.5) à None  ; Casper Tengstedt (8.9 ; 31.5) ; gardien (2.9 ; 32.5) 0.00 m/s ; écart 6.06 m
+  4079.5 s ballon (3.8 ; 34.2) z 0.0 v (7.3 ; 9.1) à None  ; Casper Tengstedt (8.6 ; 31.7) ; gardien (2.9 ; 32.5) 0.00 m/s ; écart 5.71 m
+  4079.6 s ballon (4.6 ; 35.1) z 0.0 v (7.0 ; 8.8) à None  ; Casper Tengstedt (8.3 ; 32.0) ; gardien (2.9 ; 32.5) 0.45 m/s ; écart 5.38 m
+  4079.7 s ballon (5.3 ; 36.0) z 0.0 v (6.7 ; 8.4) à None  ; Casper Tengstedt (8.0 ; 32.3) ; gardien (2.9 ; 32.6) 0.91 m/s ; écart 5.12 m
+  4079.8 s ballon (5.9 ; 36.9) z 0.0 v (6.5 ; 8.1) à None  ; Casper Tengstedt (7.8 ; 32.6) ; gardien (2.9 ; 32.7) 1.36 m/s ; écart 4.92 m
+  4080.0 s ballon (7.2 ; 38.5) z 0.0 v (6.0 ; 7.6) à None  ; Casper Tengstedt (7.5 ; 33.4) ; gardien (2.8 ; 33.1) 2.16 m/s ; écart 4.70 m
+  4080.5 s ballon (10.0 ; 42.0) z 0.0 v (5.1 ; 6.3) à None  ; Casper Tengstedt (7.6 ; 35.8) ; gardien (2.7 ; 34.5) 3.42 m/s ; écart 5.07 m
+  4081.0 s ballon (12.4 ; 44.9) z 0.0 v (4.3 ; 5.3) à None  ; Casper Tengstedt (8.5 ; 38.7) ; gardien (2.7 ; 36.3) 3.80 m/s ; écart 6.28 m
+  4081.5 s ballon (14.4 ; 47.4) z 0.0 v (3.6 ; 4.5) à None  ; Casper Tengstedt (10.0 ; 41.9) ; gardien (3.3 ; 38.1) 3.86 m/s ; écart 7.68 m
+  4082.0 s ballon (16.1 ; 49.5) z 0.0 v (3.0 ; 3.8) à None  ; Casper Tengstedt (12.0 ; 45.1) ; gardien (4.7 ; 39.5) 3.84 m/s ; écart 9.23 m
+  4082.5 s ballon (17.4 ; 51.3) z 0.0 v (2.5 ; 3.1) à None  ; Casper Tengstedt (14.2 ; 48.4) ; gardien (6.1 ; 40.2) 2.61 m/s ; écart 11.58 m
+  4083.0 s ballon (18.6 ; 52.7) z 0.0 v (2.0 ; 2.5) à None  ; Casper Tengstedt (16.8 ; 51.6) ; gardien (6.3 ; 40.6) 0.85 m/s ; écart 15.25 m
+  4083.5 s ballon (19.2 ; 54.0) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (19.2 ; 54.0) ; gardien (6.1 ; 41.0) 1.04 m/s ; écart 18.46 m
+  4084.0 s ballon (20.8 ; 55.4) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (20.5 ; 55.1) ; gardien (6.4 ; 41.5) 1.65 m/s ; écart 19.53 m
+  4084.5 s ballon (20.3 ; 54.8) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (20.5 ; 55.1) ; gardien (7.1 ; 42.1) 0.98 m/s ; écart 18.72 m
+  4085.0 s ballon (20.8 ; 56.4) z 0.0 v (1.3 ; 6.3) à None  ; Casper Tengstedt (20.5 ; 55.0) ; gardien (7.2 ; 41.8) 0.23 m/s ; écart 18.68 m
+  4085.5 s ballon (24.3 ; 55.2) z 0.0 v (15.1 ; -11.9) à None  ; Casper Tengstedt (20.2 ; 54.5) ; gardien (7.4 ; 42.2) 1.43 m/s ; écart 17.80 m
+  4086.0 s ballon (31.4 ; 49.7) z 0.0 v (12.9 ; -10.2) à None  ; Casper Tengstedt (19.6 ; 53.5) ; gardien (8.2 ; 42.5) 2.34 m/s ; écart 15.79 m
+    4079.2 s tir Casper Tengstedt en vol None
+    4079.5 s arrêt Yvon Mvogo repoussé None
+    4084.8 s passe Casper Tengstedt None Yann Gboho
+graine 7401, tirs en face-à-face : 2 et 2, identiques
+graine 7401, gardien au sol au tir : 0 et 0, identiques
+graine 7401, gardien traversé : 1 et 1, identiques
+
+tir à 902.4 s : {'joueur': 'Ayase Ueda', 'face': False, 'surface': True, 'but_m': 15.89, 'gardien_m': 12.69, 'profondeur_m': 3.13, 'visee_m': 3.97, 'bissectrice_m': 0.37, 'angle_but': 25.8, 'angle_libre': 18.3, 'vitesse': 0.681, 'depasse': False, 'gardien': 'Lionel Mpasi-Nzau', 'au_sol': False, 'arrete': True, 'notes': {'Finishing': 81, 'Composure': 81, 'One on Ones': 55, 'Positioning': 55, 'Reflexes': 60, 'Handling': 50}, 'minute': 15.04, 'equipe': 'home', 'issue': 'dévissé', 'origine': 'dribble', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': False, 'arret': None}
+  901.8 s ballon (87.5 ; 31.9) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (87.1 ; 31.9) ; gardien (101.5 ; 33.1) 0.68 m/s ; écart 14.44 m
+  901.9 s ballon (87.8 ; 32.0) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (87.4 ; 31.9) ; gardien (101.5 ; 33.1) 0.68 m/s ; écart 14.15 m
+  902.0 s ballon (88.2 ; 32.0) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (87.8 ; 32.0) ; gardien (101.6 ; 33.2) 0.68 m/s ; écart 13.86 m
+  902.1 s ballon (88.6 ; 32.1) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (88.1 ; 32.0) ; gardien (101.7 ; 33.2) 0.68 m/s ; écart 13.57 m
+  902.2 s ballon (88.9 ; 32.1) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (88.5 ; 32.1) ; gardien (101.7 ; 33.2) 0.68 m/s ; écart 13.28 m
+  902.3 s ballon (89.3 ; 32.1) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (88.9 ; 32.1) ; gardien (101.8 ; 33.2) 0.68 m/s ; écart 12.99 m
+  902.4 s ballon (89.5 ; 32.5) z 0.0 v (6.9 ; 9.8) à None  ; Ayase Ueda (89.2 ; 32.1) ; gardien (101.9 ; 33.2) 0.68 m/s ; écart 12.69 m
+  902.5 s ballon (90.1 ; 33.5) z 0.0 v (6.6 ; 9.5) à None  ; Ayase Ueda (89.6 ; 32.2) ; gardien (101.9 ; 33.2) 0.72 m/s ; écart 12.37 m
+  902.6 s ballon (90.8 ; 34.4) z 0.0 v (6.3 ; 9.1) à None  ; Ayase Ueda (90.0 ; 32.3) ; gardien (101.9 ; 33.3) 0.87 m/s ; écart 12.01 m
+  902.7 s ballon (91.4 ; 35.3) z 0.0 v (6.1 ; 8.8) à None  ; Ayase Ueda (90.3 ; 32.5) ; gardien (102.0 ; 33.4) 1.04 m/s ; écart 11.67 m
+  902.8 s ballon (92.0 ; 36.2) z 0.0 v (5.9 ; 8.5) à None  ; Ayase Ueda (90.6 ; 32.7) ; gardien (102.0 ; 33.5) 1.22 m/s ; écart 11.42 m
+  902.9 s ballon (92.6 ; 37.0) z 0.0 v (5.7 ; 8.2) à None  ; Ayase Ueda (90.9 ; 32.9) ; gardien (102.0 ; 33.6) 1.39 m/s ; écart 11.17 m
+  903.0 s ballon (93.2 ; 37.9) z 0.0 v (5.5 ; 7.9) à None  ; Ayase Ueda (91.1 ; 33.1) ; gardien (102.0 ; 33.8) 1.55 m/s ; écart 10.92 m
+  903.1 s ballon (93.8 ; 38.6) z 0.0 v (5.3 ; 7.6) à None  ; Ayase Ueda (91.4 ; 33.4) ; gardien (102.1 ; 33.9) 1.71 m/s ; écart 10.67 m
+  903.5 s ballon (95.8 ; 41.5) z 0.0 v (4.6 ; 6.6) à None  ; Ayase Ueda (92.7 ; 34.8) ; gardien (102.2 ; 34.7) 2.28 m/s ; écart 9.56 m
+  904.0 s ballon (97.9 ; 44.6) z 0.0 v (3.9 ; 5.6) à None  ; Ayase Ueda (94.5 ; 37.3) ; gardien (102.5 ; 36.0) 2.80 m/s ; écart 8.04 m
+  904.5 s ballon (99.7 ; 47.2) z 0.0 v (3.3 ; 4.7) à None  ; Ayase Ueda (96.5 ; 40.3) ; gardien (102.5 ; 37.5) 3.38 m/s ; écart 6.61 m
+  905.0 s ballon (101.2 ; 49.4) z 0.0 v (2.7 ; 3.9) à None  ; Ayase Ueda (98.4 ; 43.6) ; gardien (102.4 ; 39.4) 4.42 m/s ; écart 5.77 m
+  905.5 s ballon (102.5 ; 51.2) z 0.0 v (2.3 ; 3.2) à None  ; Ayase Ueda (100.1 ; 47.1) ; gardien (102.0 ; 42.0) 5.85 m/s ; écart 5.44 m
+  906.0 s ballon (103.5 ; 52.7) z 0.0 v (1.8 ; 2.6) à None  ; Ayase Ueda (102.3 ; 50.7) ; gardien (102.0 ; 45.0) 6.46 m/s ; écart 5.68 m
+  906.5 s ballon (104.0 ; 53.9) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (104.0 ; 53.9) ; gardien (102.3 ; 48.4) 7.21 m/s ; écart 5.71 m
+  907.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ayase Ueda (105.0 ; 55.4) ; gardien (102.9 ; 52.0) 6.48 m/s ; écart 4.01 m
+  907.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ayase Ueda (104.9 ; 55.5) ; gardien (103.6 ; 54.2) 2.76 m/s ; écart 1.87 m
+  908.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ayase Ueda (104.5 ; 54.8) ; gardien (103.6 ; 54.7) 0.58 m/s ; écart 0.85 m
+  908.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ayase Ueda (103.8 ; 53.6) ; gardien (103.4 ; 54.1) 1.88 m/s ; écart 0.65 m
+  909.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ayase Ueda (102.9 ; 52.1) ; gardien (102.9 ; 53.0) 2.73 m/s ; écart 0.91 m
+    900.3 s faute Ayumu Seko avantage Ayase Ueda
+    902.4 s tir Ayase Ueda dévissé None
+    903.5 s duel d'épaule Ayase Ueda plus fort Ayumu Seko
+    904.9 s duel d'épaule Vincent Sasso plus faible Ayase Ueda
+
+possession à 3853.8 s : {'porteur': 'Ayase Ueda', 'equipe': 'home', 'gardien': 'Lionel Mpasi-Nzau', 'debut_s': 3852.3, 'traverse_m': None, 'sur_ligne': False, 'min_m': 14.14, 'face_s': 3852.3, 'face_but_m': 21.45, 'geometrie': {'but_m': 17.75, 'gardien_m': 14.14, 'profondeur_m': 3.75, 'visee_m': 4.44, 'bissectrice_m': 1.13, 'angle_but': 23.2, 'angle_libre': 16.5, 'vitesse': 0.725, 'depasse': False}, 'fin_s': 3853.8, 'direction': 'latérale', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'passe', 'detail': None}
+  3853.2 s ballon (86.0 ; 32.3) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (85.6 ; 32.4) ; gardien (100.9 ; 34.9) 0.53 m/s ; écart 15.46 m
+  3853.3 s ballon (86.3 ; 32.3) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (85.9 ; 32.3) ; gardien (100.9 ; 34.8) 0.73 m/s ; écart 15.22 m
+  3853.4 s ballon (86.6 ; 32.3) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (86.2 ; 32.3) ; gardien (101.0 ; 34.8) 0.73 m/s ; écart 15.02 m
+  3853.5 s ballon (86.9 ; 32.3) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (86.5 ; 32.3) ; gardien (101.0 ; 34.8) 0.73 m/s ; écart 14.81 m
+  3853.6 s ballon (87.2 ; 32.2) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (86.7 ; 32.3) ; gardien (101.1 ; 34.7) 0.73 m/s ; écart 14.59 m
+  3853.7 s ballon (87.4 ; 32.2) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (87.0 ; 32.2) ; gardien (101.2 ; 34.7) 0.73 m/s ; écart 14.36 m
+  3853.8 s ballon (87.7 ; 32.2) z 0.0 v (0.0 ; 0.0) à Ayase Ueda  ; Ayase Ueda (87.3 ; 32.2) ; gardien (101.3 ; 34.7) 0.72 m/s ; écart 14.14 m
+  3853.9 s ballon (87.6 ; 32.2) z 0.0 v (-0.1 ; 15.4) à None  ; Ayase Ueda (87.6 ; 32.2) ; gardien (101.3 ; 34.7) 0.72 m/s ; écart 13.94 m
+  3854.0 s ballon (87.6 ; 33.8) z 0.0 v (-0.1 ; 15.0) à None  ; Ayase Ueda (87.8 ; 32.2) ; gardien (101.4 ; 34.7) 0.75 m/s ; écart 13.77 m
+  3854.1 s ballon (87.6 ; 35.3) z 0.0 v (-0.1 ; 14.4) à None  ; Ayase Ueda (88.1 ; 32.2) ; gardien (101.4 ; 34.8) 1.00 m/s ; écart 13.59 m
+  3854.2 s ballon (87.6 ; 36.7) z 0.0 v (-0.1 ; 13.8) à None  ; Ayase Ueda (88.3 ; 32.3) ; gardien (101.5 ; 34.9) 1.27 m/s ; écart 13.39 m
+  3854.3 s ballon (87.5 ; 38.1) z 0.0 v (-0.1 ; 13.2) à None  ; Ayase Ueda (88.6 ; 32.3) ; gardien (101.5 ; 35.0) 1.55 m/s ; écart 13.19 m
+  3854.4 s ballon (87.5 ; 39.4) z 0.0 v (-0.1 ; 12.7) à None  ; Ayase Ueda (88.8 ; 32.4) ; gardien (101.5 ; 35.2) 1.82 m/s ; écart 12.98 m
+  3854.5 s ballon (87.5 ; 40.7) z 0.0 v (-0.1 ; 12.2) à None  ; Ayase Ueda (89.1 ; 32.5) ; gardien (101.5 ; 35.4) 2.06 m/s ; écart 12.77 m
+  3855.0 s ballon (87.5 ; 46.3) z 0.0 v (-0.1 ; 10.1) à None  ; Ayase Ueda (90.1 ; 33.5) ; gardien (101.3 ; 36.6) 2.98 m/s ; écart 11.68 m
+  3855.5 s ballon (87.4 ; 51.0) z 0.0 v (-0.1 ; 8.4) à None  ; Ayase Ueda (90.9 ; 35.0) ; gardien (100.8 ; 37.9) 2.23 m/s ; écart 10.33 m
+  3856.0 s ballon (87.9 ; 51.0) z 0.0 v (0.0 ; 0.0) à Dilane Bakwa  ; Ayase Ueda (91.5 ; 36.9) ; gardien (100.3 ; 38.7) 0.97 m/s ; écart 9.04 m
+  3856.5 s ballon (88.6 ; 49.8) z 0.0 v (0.0 ; 0.0) à Dilane Bakwa  ; Ayase Ueda (91.8 ; 38.9) ; gardien (100.5 ; 38.6) 0.64 m/s ; écart 8.62 m
+  3857.0 s ballon (89.7 ; 48.5) z 0.0 v (0.0 ; 0.0) à Dilane Bakwa  ; Ayase Ueda (91.9 ; 40.7) ; gardien (100.6 ; 38.4) 0.66 m/s ; écart 9.05 m
+  3857.5 s ballon (87.2 ; 46.9) z 0.0 v (-13.9 ; -4.5) à None  ; Ayase Ueda (91.4 ; 41.0) ; gardien (100.9 ; 38.1) 1.33 m/s ; écart 9.95 m
+  3858.0 s ballon (80.8 ; 44.8) z 0.0 v (-11.3 ; -3.7) à None  ; Ayase Ueda (90.4 ; 40.6) ; gardien (101.6 ; 37.4) 2.31 m/s ; écart 11.68 m
+  3858.5 s ballon (75.5 ; 43.1) z 0.0 v (-9.4 ; -3.0) à None  ; Ayase Ueda (89.0 ; 39.9) ; gardien (102.0 ; 36.3) 2.42 m/s ; écart 13.46 m
+  3859.0 s ballon (71.1 ; 41.7) z 0.0 v (-7.9 ; -2.5) à None  ; Ayase Ueda (87.4 ; 38.9) ; gardien (101.6 ; 35.2) 2.61 m/s ; écart 14.62 m
+  3859.5 s ballon (71.1 ; 41.2) z 0.0 v (0.0 ; 0.0) à Ngal'ayel Mukau  ; Ayase Ueda (85.8 ; 38.0) ; gardien (100.5 ; 34.4) 2.74 m/s ; écart 15.12 m
+  3860.0 s ballon (72.8 ; 41.1) z 0.0 v (0.0 ; 0.0) à Ngal'ayel Mukau  ; Ayase Ueda (84.4 ; 38.2) ; gardien (99.6 ; 34.8) 1.44 m/s ; écart 15.59 m
+  3860.5 s ballon (74.1 ; 40.7) z 0.0 v (0.0 ; 0.0) à Ngal'ayel Mukau  ; Ayase Ueda (83.3 ; 39.3) ; gardien (100.0 ; 35.3) 1.54 m/s ; écart 17.17 m
+    3848.9 s passe Hákon Arnar Haraldsson None Osame Sahraoui
+    3851.1 s passe Osame Sahraoui None Ayase Ueda
+    3853.9 s passe Ayase Ueda None Dilane Bakwa
+    3857.3 s passe Dilane Bakwa passe en retrait Ngal'ayel Mukau
+graine 7402, tirs en face-à-face : 0 et 0, identiques
+graine 7402, gardien au sol au tir : 0 et 0, identiques
+graine 7402, gardien traversé : 0 et 0, identiques
+
+tir à 881.0 s : {'joueur': 'Gauthier Hein', 'face': False, 'surface': False, 'but_m': 19.84, 'gardien_m': 14.35, 'profondeur_m': 4.83, 'visee_m': 4.96, 'bissectrice_m': 0.23, 'angle_but': 18.5, 'angle_libre': 11.6, 'vitesse': 0.709, 'depasse': False, 'gardien': 'Nicolas Kocik', 'au_sol': False, 'arrete': True, 'notes': {'Finishing': 60, 'Composure': 70, 'One on Ones': 60, 'Positioning': 60, 'Reflexes': 55, 'Handling': 60}, 'minute': 14.683, 'equipe': 'away', 'issue': 'à côté', 'origine': 'dribble', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': False, 'arret': None}
+  880.4 s ballon (19.1 ; 23.8) z 0.0 v (0.0 ; 0.0) à Gauthier Hein  ; Gauthier Hein (19.4 ; 23.5) ; gardien (5.1 ; 31.1) 0.79 m/s ; écart 16.19 m
+  880.5 s ballon (18.9 ; 24.0) z 0.0 v (0.0 ; 0.0) à Gauthier Hein  ; Gauthier Hein (19.2 ; 23.7) ; gardien (5.1 ; 31.2) 0.77 m/s ; écart 15.91 m
+  880.6 s ballon (18.4 ; 23.9) z 0.0 v (0.0 ; 0.0) à Gauthier Hein  ; Gauthier Hein (18.9 ; 24.0) ; gardien (5.1 ; 31.2) 0.76 m/s ; écart 15.63 m
+  880.7 s ballon (18.1 ; 23.9) z 0.0 v (0.0 ; 0.0) à Gauthier Hein  ; Gauthier Hein (18.6 ; 24.1) ; gardien (5.0 ; 31.3) 0.73 m/s ; écart 15.33 m
+  880.8 s ballon (17.8 ; 23.8) z 0.0 v (0.0 ; 0.0) à Gauthier Hein  ; Gauthier Hein (18.2 ; 24.3) ; gardien (5.0 ; 31.3) 0.71 m/s ; écart 15.01 m
+  880.9 s ballon (17.7 ; 23.8) z 0.0 v (0.0 ; 0.0) à Gauthier Hein  ; Gauthier Hein (17.8 ; 24.4) ; gardien (4.9 ; 31.4) 0.71 m/s ; écart 14.68 m
+  881.0 s ballon (17.4 ; 24.5) z 0.0 v (-29.0 ; 7.5) à None  ; Gauthier Hein (17.4 ; 24.5) ; gardien (4.8 ; 31.4) 0.71 m/s ; écart 14.35 m
+  881.1 s ballon (14.5 ; 25.2) z 0.6 v (-27.9 ; 7.2) à None  ; Gauthier Hein (17.0 ; 24.6) ; gardien (4.8 ; 31.4) 0.01 m/s ; écart 13.96 m
+  881.2 s ballon (11.7 ; 26.0) z 1.1 v (-26.9 ; 7.0) à None  ; Gauthier Hein (16.5 ; 24.7) ; gardien (4.8 ; 31.4) 0.00 m/s ; écart 13.50 m
+  881.3 s ballon (9.0 ; 26.7) z 1.4 v (-25.9 ; 6.7) à None  ; Gauthier Hein (16.0 ; 24.8) ; gardien (4.8 ; 31.4) 0.00 m/s ; écart 13.00 m
+  881.4 s ballon (6.4 ; 27.3) z 1.7 v (-25.0 ; 6.5) à None  ; Gauthier Hein (15.5 ; 25.0) ; gardien (4.8 ; 31.4) 0.00 m/s ; écart 12.46 m
+  881.5 s ballon (3.9 ; 28.0) z 1.9 v (-24.1 ; 6.3) à None  ; Gauthier Hein (15.0 ; 25.2) ; gardien (4.8 ; 31.4) 0.00 m/s ; écart 11.90 m
+  881.6 s ballon (1.5 ; 28.6) z 2.0 v (-23.4 ; 6.1) à None  ; Gauthier Hein (14.4 ; 25.4) ; gardien (4.8 ; 31.4) 0.00 m/s ; écart 11.30 m
+  881.7 s ballon (0.0 ; 29.0) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (13.8 ; 25.7) ; gardien (4.8 ; 31.4) 0.00 m/s ; écart 10.68 m
+  882.0 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (12.4 ; 26.3) ; gardien (4.8 ; 31.3) 1.00 m/s ; écart 9.03 m
+  882.5 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (11.3 ; 26.5) ; gardien (4.9 ; 30.4) 2.26 m/s ; écart 7.49 m
+  883.0 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (11.4 ; 26.0) ; gardien (5.0 ; 29.1) 3.08 m/s ; écart 7.07 m
+  883.5 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (12.1 ; 25.1) ; gardien (5.2 ; 27.4) 3.60 m/s ; écart 7.23 m
+  884.0 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (13.1 ; 24.0) ; gardien (5.4 ; 25.6) 3.23 m/s ; écart 7.84 m
+  884.5 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (14.3 ; 22.6) ; gardien (5.5 ; 24.8) 0.00 m/s ; écart 9.08 m
+  885.0 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (15.7 ; 21.2) ; gardien (5.5 ; 24.8) 0.00 m/s ; écart 10.81 m
+  885.5 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (17.2 ; 19.7) ; gardien (5.5 ; 24.8) 0.00 m/s ; écart 12.73 m
+  886.0 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (18.7 ; 18.3) ; gardien (5.5 ; 24.8) 0.00 m/s ; écart 14.76 m
+  886.5 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (20.3 ; 16.7) ; gardien (5.5 ; 24.8) 0.00 m/s ; écart 16.85 m
+  887.0 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (21.8 ; 15.1) ; gardien (5.5 ; 24.8) 0.00 m/s ; écart 18.98 m
+  887.5 s ballon (5.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Gauthier Hein (23.4 ; 13.5) ; gardien (5.5 ; 24.8) 0.00 m/s ; écart 21.16 m
+    878.1 s passe Mohamed Amoura passe en retrait Gauthier Hein
+    881.0 s tir Gauthier Hein en vol None
+
+possession à 3753.5 s : {'porteur': 'Sofiane Diop', 'equipe': 'away', 'gardien': 'Nicolas Kocik', 'debut_s': 3750.3, 'traverse_m': None, 'sur_ligne': False, 'min_m': 16.15, 'geometrie': {'but_m': 24.62, 'gardien_m': 16.15, 'profondeur_m': 5.44, 'visee_m': 6.0, 'bissectrice_m': 1.08, 'angle_but': 9.5, 'angle_libre': 5.5, 'vitesse': 2.486, 'depasse': False}, 'fin_s': 3753.5, 'face_s': 3753.0, 'face_but_m': 24.36, 'direction': 'en retrait', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'passe', 'detail': None}
+  3752.9 s ballon (16.0 ; 53.6) z 0.0 v (0.0 ; 0.0) à Sofiane Diop  ; Sofiane Diop (15.7 ; 52.7) ; gardien (5.2 ; 39.7) 0.84 m/s ; écart 16.63 m
+  3753.0 s ballon (15.5 ; 54.0) z 0.0 v (0.0 ; 0.0) à Sofiane Diop  ; Sofiane Diop (15.3 ; 52.9) ; gardien (5.2 ; 39.8) 0.85 m/s ; écart 16.58 m
+  3753.1 s ballon (15.1 ; 54.4) z 0.0 v (0.0 ; 0.0) à Sofiane Diop  ; Sofiane Diop (15.0 ; 53.2) ; gardien (5.2 ; 39.9) 1.17 m/s ; écart 16.53 m
+  3753.2 s ballon (14.7 ; 54.6) z 0.0 v (0.0 ; 0.0) à Sofiane Diop  ; Sofiane Diop (14.6 ; 53.6) ; gardien (5.3 ; 40.0) 1.51 m/s ; écart 16.46 m
+  3753.3 s ballon (14.5 ; 54.9) z 0.0 v (0.0 ; 0.0) à Sofiane Diop  ; Sofiane Diop (14.2 ; 53.9) ; gardien (5.3 ; 40.2) 1.85 m/s ; écart 16.38 m
+  3753.4 s ballon (13.6 ; 54.5) z 0.0 v (0.0 ; 0.0) à Sofiane Diop  ; Sofiane Diop (13.9 ; 54.3) ; gardien (5.4 ; 40.4) 2.17 m/s ; écart 16.28 m
+  3753.5 s ballon (13.3 ; 54.8) z 0.0 v (0.0 ; 0.0) à Sofiane Diop  ; Sofiane Diop (13.6 ; 54.5) ; gardien (5.4 ; 40.6) 2.49 m/s ; écart 16.15 m
+  3753.6 s ballon (13.3 ; 54.8) z 0.0 v (13.6 ; -10.5) à None  ; Sofiane Diop (13.3 ; 54.8) ; gardien (5.5 ; 40.8) 2.78 m/s ; écart 15.97 m
+  3753.7 s ballon (14.7 ; 53.7) z 0.0 v (13.2 ; -10.2) à None  ; Sofiane Diop (13.1 ; 55.0) ; gardien (5.6 ; 41.1) 2.80 m/s ; écart 15.79 m
+  3753.8 s ballon (16.0 ; 52.7) z 0.0 v (12.9 ; -9.9) à None  ; Sofiane Diop (13.0 ; 55.2) ; gardien (5.6 ; 41.4) 2.18 m/s ; écart 15.68 m
+  3753.9 s ballon (17.3 ; 51.7) z 0.0 v (12.5 ; -9.6) à None  ; Sofiane Diop (13.0 ; 55.3) ; gardien (5.6 ; 41.5) 1.50 m/s ; écart 15.65 m
+  3754.0 s ballon (18.5 ; 50.8) z 0.0 v (12.1 ; -9.4) à None  ; Sofiane Diop (13.1 ; 55.5) ; gardien (5.6 ; 41.7) 0.84 m/s ; écart 15.70 m
+  3754.1 s ballon (19.8 ; 49.8) z 0.0 v (11.7 ; -9.1) à None  ; Sofiane Diop (13.1 ; 55.6) ; gardien (5.6 ; 41.7) 0.32 m/s ; écart 15.83 m
+  3754.2 s ballon (20.9 ; 48.9) z 0.0 v (11.2 ; -8.7) à None  ; Sofiane Diop (13.3 ; 55.7) ; gardien (5.5 ; 41.7) 0.55 m/s ; écart 16.01 m
+  3754.5 s ballon (24.2 ; 46.4) z 0.0 v (9.9 ; -7.7) à None  ; Sofiane Diop (13.8 ; 56.0) ; gardien (5.4 ; 41.3) 1.91 m/s ; écart 16.83 m
+  3755.0 s ballon (28.8 ; 42.9) z 0.0 v (8.2 ; -6.3) à None  ; Sofiane Diop (15.0 ; 56.1) ; gardien (5.4 ; 39.9) 3.68 m/s ; écart 18.80 m
+  3755.5 s ballon (32.6 ; 39.9) z 0.0 v (6.9 ; -5.3) à None  ; Sofiane Diop (16.6 ; 55.8) ; gardien (5.7 ; 37.8) 4.67 m/s ; écart 21.11 m
+  3756.0 s ballon (32.4 ; 39.5) z 0.0 v (0.0 ; 0.0) à Morgan Sanson  ; Sofiane Diop (18.5 ; 55.4) ; gardien (6.5 ; 35.6) 4.02 m/s ; écart 23.10 m
+  3756.5 s ballon (30.9 ; 39.6) z 0.0 v (0.0 ; 0.0) à Morgan Sanson  ; Sofiane Diop (20.4 ; 54.8) ; gardien (7.4 ; 34.8) 1.23 m/s ; écart 23.79 m
+  3757.0 s ballon (29.9 ; 39.7) z 0.0 v (13.1 ; -12.5) à None  ; Sofiane Diop (22.4 ; 54.0) ; gardien (7.5 ; 35.1) 0.92 m/s ; écart 24.09 m
+  3757.5 s ballon (36.0 ; 33.8) z 0.0 v (11.2 ; -10.8) à None  ; Sofiane Diop (23.9 ; 53.1) ; gardien (7.1 ; 35.0) 1.09 m/s ; écart 24.69 m
+  3758.0 s ballon (41.3 ; 28.8) z 0.0 v (9.3 ; -8.9) à None  ; Sofiane Diop (24.1 ; 53.0) ; gardien (7.1 ; 34.2) 2.13 m/s ; écart 25.33 m
+  3758.5 s ballon (45.6 ; 24.7) z 0.0 v (7.6 ; -7.3) à None  ; Sofiane Diop (24.5 ; 52.7) ; gardien (7.5 ; 33.0) 2.95 m/s ; écart 25.99 m
+  3759.0 s ballon (48.3 ; 22.0) z 0.0 v (0.0 ; 0.0) à Mohamed Abdelmonem  ; Sofiane Diop (25.4 ; 52.2) ; gardien (8.1 ; 31.7) 2.23 m/s ; écart 26.79 m
+  3759.5 s ballon (47.0 ; 22.7) z 0.0 v (0.0 ; 0.0) à Mohamed Abdelmonem  ; Sofiane Diop (26.6 ; 51.5) ; gardien (8.2 ; 31.4) 0.59 m/s ; écart 27.28 m
+  3760.0 s ballon (45.5 ; 23.3) z 0.0 v (0.0 ; 0.0) à Mohamed Abdelmonem  ; Sofiane Diop (28.1 ; 50.9) ; gardien (8.2 ; 31.5) 0.15 m/s ; écart 27.80 m
+    3749.4 s passe Gauthier Hein passe en retrait Sofiane Diop
+    3753.6 s passe Sofiane Diop passe en retrait Morgan Sanson
+    3757.0 s passe Morgan Sanson passe en retrait Mohamed Abdelmonem
+graine 7403, tirs en face-à-face : 2 et 2, identiques
+graine 7403, gardien au sol au tir : 0 et 0, identiques
+graine 7403, gardien traversé : 1 et 1, identiques
+
+tir à 1314.2 s : {'joueur': 'Ernest Nuamah', 'face': False, 'surface': True, 'but_m': 15.83, 'gardien_m': 12.68, 'profondeur_m': 3.02, 'visee_m': 3.96, 'bissectrice_m': 0.68, 'angle_but': 23.7, 'angle_libre': 15.5, 'vitesse': 0.693, 'depasse': False, 'gardien': 'Jeffrey de Lange', 'au_sol': False, 'arrete': True, 'notes': {'Finishing': 60, 'Composure': 60, 'One on Ones': 65, 'Positioning': 65, 'Reflexes': 65, 'Handling': 65}, 'minute': 21.903, 'equipe': 'home', 'issue': 'à côté', 'origine': 'passe en profondeur', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': False, 'arret': None}
+  1313.6 s ballon (90.2 ; 41.0) z 0.0 v (0.0 ; 0.0) à Ernest Nuamah  ; Ernest Nuamah (89.8 ; 40.9) ; gardien (101.6 ; 35.2) 0.66 m/s ; écart 13.15 m
+  1313.7 s ballon (90.3 ; 41.0) z 0.0 v (0.0 ; 0.0) à Ernest Nuamah  ; Ernest Nuamah (89.9 ; 40.9) ; gardien (101.7 ; 35.1) 0.65 m/s ; écart 13.13 m
+  1313.8 s ballon (90.4 ; 40.9) z 0.0 v (0.0 ; 0.0) à Ernest Nuamah  ; Ernest Nuamah (90.0 ; 40.9) ; gardien (101.7 ; 35.1) 0.65 m/s ; écart 13.09 m
+  1313.9 s ballon (90.6 ; 40.9) z 0.0 v (0.0 ; 0.0) à Ernest Nuamah  ; Ernest Nuamah (90.2 ; 40.9) ; gardien (101.8 ; 35.1) 0.65 m/s ; écart 13.02 m
+  1314.0 s ballon (90.8 ; 40.9) z 0.0 v (0.0 ; 0.0) à Ernest Nuamah  ; Ernest Nuamah (90.3 ; 40.9) ; gardien (101.9 ; 35.0) 0.65 m/s ; écart 12.93 m
+  1314.1 s ballon (91.0 ; 40.9) z 0.0 v (0.0 ; 0.0) à Ernest Nuamah  ; Ernest Nuamah (90.5 ; 40.9) ; gardien (101.9 ; 35.0) 0.65 m/s ; écart 12.82 m
+  1314.2 s ballon (90.8 ; 40.9) z 0.0 v (29.8 ; -3.5) à None  ; Ernest Nuamah (90.8 ; 40.9) ; gardien (102.0 ; 35.0) 0.69 m/s ; écart 12.68 m
+  1314.3 s ballon (93.7 ; 40.6) z 1.4 v (28.6 ; -3.4) à None  ; Ernest Nuamah (91.0 ; 40.9) ; gardien (102.0 ; 35.0) 0.00 m/s ; écart 12.47 m
+  1314.4 s ballon (96.6 ; 40.2) z 2.7 v (27.6 ; -3.3) à None  ; Ernest Nuamah (91.3 ; 40.8) ; gardien (102.0 ; 35.0) 0.00 m/s ; écart 12.17 m
+  1314.5 s ballon (99.4 ; 39.9) z 3.9 v (26.6 ; -3.1) à None  ; Ernest Nuamah (91.7 ; 40.7) ; gardien (102.0 ; 35.0) 0.00 m/s ; écart 11.80 m
+  1314.6 s ballon (102.0 ; 39.6) z 4.9 v (25.6 ; -3.0) à None  ; Ernest Nuamah (92.1 ; 40.6) ; gardien (102.0 ; 35.0) 0.00 m/s ; écart 11.39 m
+  1314.7 s ballon (104.6 ; 39.3) z 5.9 v (24.8 ; -2.9) à None  ; Ernest Nuamah (92.5 ; 40.4) ; gardien (102.0 ; 35.0) 0.00 m/s ; écart 10.92 m
+  1314.8 s ballon (105.0 ; 39.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (93.0 ; 40.2) ; gardien (102.0 ; 35.0) 0.00 m/s ; écart 10.41 m
+  1314.9 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (93.5 ; 40.0) ; gardien (102.0 ; 35.0) 0.32 m/s ; écart 9.90 m
+  1315.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (93.9 ; 39.9) ; gardien (102.0 ; 35.1) 0.62 m/s ; écart 9.45 m
+  1315.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (95.1 ; 40.0) ; gardien (101.8 ; 35.7) 1.80 m/s ; écart 7.96 m
+  1316.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (95.2 ; 41.0) ; gardien (101.5 ; 36.7) 2.59 m/s ; écart 7.62 m
+  1316.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (94.6 ; 42.3) ; gardien (101.1 ; 38.1) 3.11 m/s ; écart 7.70 m
+  1317.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (93.7 ; 43.8) ; gardien (100.6 ; 39.7) 3.47 m/s ; écart 8.04 m
+  1317.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (92.6 ; 45.5) ; gardien (100.1 ; 41.4) 3.70 m/s ; écart 8.54 m
+  1318.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (91.3 ; 47.2) ; gardien (99.6 ; 42.9) 1.89 m/s ; écart 9.35 m
+  1318.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (89.9 ; 49.0) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 11.25 m
+  1319.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (88.4 ; 50.7) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 13.45 m
+  1319.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (86.7 ; 52.4) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 15.74 m
+  1320.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (85.0 ; 54.0) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 18.08 m
+  1320.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (83.0 ; 55.3) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 20.44 m
+  1321.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Ernest Nuamah (80.9 ; 56.4) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 22.79 m
+    1309.6 s passe Mads Bidstrup passe en retrait Corentin Tolisso
+    1311.2 s passe Corentin Tolisso None Ernest Nuamah
+    1314.2 s tir Ernest Nuamah en vol None
+
+possession à 3152.9 s : {'porteur': 'Keito Nakamura', 'equipe': 'home', 'gardien': 'Jeffrey de Lange', 'debut_s': 3147.5, 'traverse_m': None, 'sur_ligne': False, 'min_m': 3.01, 'face_s': 3147.5, 'face_but_m': 20.91, 'geometrie': {'but_m': 6.52, 'gardien_m': 3.12, 'profondeur_m': 1.63, 'visee_m': 1.63, 'bissectrice_m': 0.93, 'angle_but': 27.7, 'angle_libre': 14.1, 'vitesse': 0.159, 'depasse': False}, 'fin_s': 3152.9, 'direction': 'latérale', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'tir : sans but', 'detail': 'remise', 'tir': 18}
+  3152.3 s ballon (100.6 ; 28.1) z 0.0 v (0.0 ; 0.0) à Keito Nakamura  ; Keito Nakamura (101.1 ; 28.5) ; gardien (103.2 ; 31.1) 0.72 m/s ; écart 3.34 m
+  3152.4 s ballon (100.7 ; 27.9) z 0.0 v (0.0 ; 0.0) à Keito Nakamura  ; Keito Nakamura (101.4 ; 28.4) ; gardien (103.3 ; 31.1) 0.78 m/s ; écart 3.25 m
+  3152.5 s ballon (101.1 ; 27.7) z 0.0 v (0.0 ; 0.0) à Keito Nakamura  ; Keito Nakamura (101.6 ; 28.4) ; gardien (103.3 ; 31.0) 0.57 m/s ; écart 3.16 m
+  3152.6 s ballon (101.6 ; 27.5) z 0.0 v (0.0 ; 0.0) à Keito Nakamura  ; Keito Nakamura (101.9 ; 28.3) ; gardien (103.4 ; 31.0) 0.49 m/s ; écart 3.07 m
+  3152.7 s ballon (102.1 ; 27.3) z 0.0 v (0.0 ; 0.0) à Keito Nakamura  ; Keito Nakamura (102.2 ; 28.1) ; gardien (103.4 ; 30.9) 0.49 m/s ; écart 3.01 m
+  3152.8 s ballon (102.6 ; 27.1) z 0.0 v (0.0 ; 0.0) à Keito Nakamura  ; Keito Nakamura (102.6 ; 28.0) ; gardien (103.4 ; 30.9) 0.41 m/s ; écart 3.01 m
+  3152.9 s ballon (103.0 ; 27.0) z 0.0 v (0.0 ; 0.0) à Keito Nakamura  ; Keito Nakamura (102.9 ; 27.8) ; gardien (103.4 ; 30.9) 0.16 m/s ; écart 3.12 m
+  3153.0 s ballon (103.2 ; 27.7) z 0.0 v (19.6 ; 22.7) à None  ; Keito Nakamura (103.2 ; 27.7) ; gardien (103.4 ; 30.9) 0.44 m/s ; écart 3.23 m
+  3153.1 s ballon (105.0 ; 29.7) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (103.5 ; 27.5) ; gardien (103.3 ; 30.9) 0.00 m/s ; écart 3.33 m
+  3153.2 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (103.8 ; 27.5) ; gardien (103.3 ; 30.9) 0.32 m/s ; écart 3.42 m
+  3153.3 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (103.9 ; 27.3) ; gardien (103.3 ; 30.8) 0.48 m/s ; écart 3.54 m
+  3153.4 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (104.0 ; 27.2) ; gardien (103.2 ; 30.8) 0.75 m/s ; écart 3.68 m
+  3153.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (104.1 ; 27.0) ; gardien (103.2 ; 30.8) 1.01 m/s ; écart 3.82 m
+  3153.6 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (104.1 ; 26.9) ; gardien (103.1 ; 30.7) 1.25 m/s ; écart 3.95 m
+  3154.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (103.9 ; 26.1) ; gardien (102.6 ; 30.3) 2.02 m/s ; écart 4.37 m
+  3154.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (103.0 ; 25.1) ; gardien (101.8 ; 29.4) 2.71 m/s ; écart 4.43 m
+  3155.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (101.7 ; 24.1) ; gardien (100.8 ; 28.3) 2.93 m/s ; écart 4.28 m
+  3155.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (100.1 ; 23.1) ; gardien (100.1 ; 27.6) 1.68 m/s ; écart 4.53 m
+  3156.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (98.4 ; 22.1) ; gardien (99.4 ; 27.2) 1.43 m/s ; écart 5.17 m
+  3156.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (96.5 ; 21.1) ; gardien (99.1 ; 26.4) 1.96 m/s ; écart 5.97 m
+  3157.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (94.6 ; 20.1) ; gardien (99.1 ; 25.3) 2.41 m/s ; écart 6.92 m
+  3157.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (92.6 ; 19.0) ; gardien (99.6 ; 24.7) 0.68 m/s ; écart 8.97 m
+  3158.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (90.6 ; 18.0) ; gardien (99.6 ; 24.8) 0.00 m/s ; écart 11.23 m
+  3158.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (88.6 ; 17.0) ; gardien (99.6 ; 24.8) 0.00 m/s ; écart 13.46 m
+  3159.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (86.6 ; 16.0) ; gardien (99.6 ; 24.8) 0.00 m/s ; écart 15.70 m
+  3159.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Keito Nakamura (84.5 ; 15.0) ; gardien (99.6 ; 24.8) 0.00 m/s ; écart 17.96 m
+    3153.0 s tir Keito Nakamura en vol None
+graine 7404, tirs en face-à-face : 6 et 6, identiques
+graine 7404, gardien au sol au tir : 0 et 0, identiques
+graine 7404, gardien traversé : 1 et 1, identiques
+
+possession à 6393.7 s : {'porteur': 'Désiré Doué', 'equipe': 'away', 'gardien': 'Kevin Trapp', 'debut_s': 6391.8, 'traverse_m': None, 'sur_ligne': False, 'min_m': 9.92, 'face_s': 6391.8, 'face_but_m': 18.85, 'geometrie': {'but_m': 15.02, 'gardien_m': 9.92, 'profondeur_m': 3.18, 'visee_m': 3.75, 'bissectrice_m': 0.7, 'angle_but': 21.1, 'angle_libre': 9.6, 'vitesse': 0.636, 'depasse': False}, 'fin_s': 6393.7, 'direction': None, 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 1, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'ballon pris par un défenseur', 'detail': 'perte'}
+  6393.1 s ballon (11.5 ; 23.3) z 0.0 v (0.0 ; 0.0) à Désiré Doué  ; Désiré Doué (11.9 ; 23.1) ; gardien (3.7 ; 29.1) 1.55 m/s ; écart 10.14 m
+  6393.2 s ballon (11.4 ; 23.4) z 0.0 v (0.0 ; 0.0) à Désiré Doué  ; Désiré Doué (11.7 ; 23.2) ; gardien (3.6 ; 29.2) 1.79 m/s ; écart 10.15 m
+  6393.3 s ballon (11.3 ; 23.5) z 0.0 v (0.0 ; 0.0) à Désiré Doué  ; Désiré Doué (11.6 ; 23.2) ; gardien (3.5 ; 29.4) 2.00 m/s ; écart 10.17 m
+  6393.4 s ballon (11.3 ; 23.6) z 0.0 v (0.0 ; 0.0) à Désiré Doué  ; Désiré Doué (11.5 ; 23.4) ; gardien (3.4 ; 29.5) 2.17 m/s ; écart 10.20 m
+  6393.5 s ballon (11.3 ; 23.8) z 0.0 v (0.0 ; 0.0) à Désiré Doué  ; Désiré Doué (11.4 ; 23.5) ; gardien (3.3 ; 29.7) 1.42 m/s ; écart 10.17 m
+  6393.6 s ballon (11.4 ; 24.1) z 0.0 v (0.0 ; 0.0) à Désiré Doué  ; Désiré Doué (11.3 ; 23.7) ; gardien (3.2 ; 29.8) 0.68 m/s ; écart 10.07 m
+  6393.7 s ballon (11.5 ; 24.4) z 0.0 v (0.0 ; 0.0) à Désiré Doué  ; Désiré Doué (11.2 ; 24.0) ; gardien (3.2 ; 29.8) 0.64 m/s ; écart 9.92 m
+  6393.8 s ballon (11.5 ; 24.6) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.1 ; 24.3) ; gardien (3.1 ; 29.9) 0.64 m/s ; écart 9.77 m
+  6393.9 s ballon (10.0 ; 24.9) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.1 ; 24.6) ; gardien (3.1 ; 30.0) 0.93 m/s ; écart 9.63 m
+  6394.0 s ballon (10.1 ; 25.1) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.1 ; 24.9) ; gardien (3.1 ; 30.0) 1.21 m/s ; écart 9.54 m
+  6394.1 s ballon (10.4 ; 25.2) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.1 ; 25.3) ; gardien (3.0 ; 30.2) 1.46 m/s ; écart 9.49 m
+  6394.2 s ballon (10.5 ; 25.2) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.2 ; 25.7) ; gardien (2.9 ; 30.3) 1.68 m/s ; écart 9.48 m
+  6394.3 s ballon (10.6 ; 25.3) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.2 ; 26.0) ; gardien (2.8 ; 30.5) 1.87 m/s ; écart 9.53 m
+  6394.4 s ballon (10.8 ; 25.4) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.4 ; 26.3) ; gardien (2.7 ; 30.6) 2.02 m/s ; écart 9.66 m
+  6394.5 s ballon (11.0 ; 25.5) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (11.6 ; 26.6) ; gardien (2.6 ; 30.8) 2.14 m/s ; écart 9.87 m
+  6395.0 s ballon (12.0 ; 25.8) z 0.0 v (0.0 ; 0.0) à Diego Coppola  ; Désiré Doué (12.6 ; 26.9) ; gardien (2.3 ; 31.8) 1.19 m/s ; écart 11.36 m
+  6395.5 s ballon (11.6 ; 26.1) z 0.0 v (-7.2 ; 1.6) à None  ; Désiré Doué (13.9 ; 26.5) ; gardien (2.4 ; 31.9) 0.00 m/s ; écart 12.66 m
+  6396.0 s ballon (8.3 ; 26.8) z 0.0 v (-6.1 ; 1.4) à None  ; Désiré Doué (14.9 ; 26.0) ; gardien (2.3 ; 31.9) 0.64 m/s ; écart 13.90 m
+  6396.5 s ballon (8.3 ; 27.0) z 0.0 v (0.0 ; 0.0) à Thibault De Smet  ; Désiré Doué (15.2 ; 26.0) ; gardien (1.9 ; 31.9) 0.95 m/s ; écart 14.54 m
+  6397.0 s ballon (9.6 ; 27.2) z 0.0 v (0.0 ; 0.0) à Thibault De Smet  ; Désiré Doué (15.4 ; 26.9) ; gardien (1.8 ; 31.9) 0.54 m/s ; écart 14.55 m
+  6397.5 s ballon (11.0 ; 27.5) z 0.0 v (0.0 ; 0.0) à Thibault De Smet  ; Désiré Doué (15.6 ; 28.2) ; gardien (1.4 ; 32.3) 1.32 m/s ; écart 14.80 m
+  6398.0 s ballon (8.6 ; 28.7) z 0.0 v (-7.9 ; 4.0) à None  ; Désiré Doué (15.6 ; 29.5) ; gardien (1.2 ; 32.6) 0.69 m/s ; écart 14.68 m
+  6398.5 s ballon (4.9 ; 30.6) z 0.0 v (-6.6 ; 3.3) à None  ; Désiré Doué (14.5 ; 30.0) ; gardien (1.9 ; 32.4) 1.94 m/s ; écart 12.86 m
+  6399.0 s ballon (1.5 ; 32.7) z 0.0 v (-2.6 ; 1.6) à None  ; Désiré Doué (13.2 ; 29.7) ; gardien (2.7 ; 32.0) 0.70 m/s ; écart 10.80 m
+  6399.5 s ballon (0.3 ; 33.4) z 0.0 v (-2.0 ; 1.2) à None  ; Désiré Doué (12.9 ; 28.7) ; gardien (2.4 ; 32.1) 1.58 m/s ; écart 11.06 m
+  6400.0 s ballon (0.0 ; 0.0) z 0.0 v (0.0 ; 0.0) à None corner ; Désiré Doué (13.0 ; 27.4) ; gardien (1.8 ; 32.6) 1.23 m/s ; écart 12.35 m
+  6400.5 s ballon (0.0 ; 0.0) z 0.0 v (0.0 ; 0.0) à None corner ; Désiré Doué (12.8 ; 25.9) ; gardien (2.0 ; 33.2) 1.30 m/s ; écart 13.02 m
+    6389.5 s contournement Ousmane Dembélé réussi Otávio
+    6390.0 s passe Ousmane Dembélé None Désiré Doué
+    6393.8 s crochet Désiré Doué raté Diego Coppola
+    6393.8 s perte Désiré Doué crochet Diego Coppola
+    6395.4 s passe Diego Coppola passe en retrait Thibault De Smet
+    6397.7 s passe Thibault De Smet passe en retrait Kevin Trapp
+    6398.8 s contrôle raté Kevin Trapp None None
+
+plongeon à 1745.2 s : {'geste': 'plongeon', 'issue': 'raté', 'porteur': 'Khvicha Kvaratskhelia', 'tenu_s': 4.6, 'but_m': 2.64, 'gardien_m': 1.48, 'profondeur_m': 2.07, 'visee_m': 0.66, 'bissectrice_m': 1.05, 'angle_but': 137.3, 'angle_libre': 137.3, 'vitesse': 0.92, 'depasse': True, 's': 1745.2, 'gardien': 'Kevin Trapp', 'equipe': 'home', 'tir_apres': False}
+  1744.6 s ballon (3.6 ; 31.1) z 0.0 v (0.0 ; 0.0) à Khvicha Kvaratskhelia  ; Khvicha Kvaratskhelia (4.2 ; 31.1) ; gardien (2.1 ; 32.5) 0.22 m/s ; écart 2.50 m
+  1744.7 s ballon (3.3 ; 31.1) z 0.0 v (0.0 ; 0.0) à Khvicha Kvaratskhelia  ; Khvicha Kvaratskhelia (3.7 ; 31.2) ; gardien (2.1 ; 32.5) 0.24 m/s ; écart 2.03 m
+  1744.8 s ballon (2.4 ; 31.2) z 0.0 v (0.0 ; 0.0) à Khvicha Kvaratskhelia  ; Khvicha Kvaratskhelia (3.1 ; 31.3) ; gardien (2.1 ; 32.4) 0.26 m/s ; écart 1.57 m
+  1744.9 s ballon (1.7 ; 31.2) z 0.0 v (0.0 ; 0.0) à Khvicha Kvaratskhelia  ; Khvicha Kvaratskhelia (2.6 ; 31.3) ; gardien (2.1 ; 32.4) 0.29 m/s ; écart 1.19 m
+  1745.0 s ballon (1.1 ; 31.2) z 0.0 v (0.0 ; 0.0) à Khvicha Kvaratskhelia  ; Khvicha Kvaratskhelia (2.0 ; 31.4) ; gardien (2.1 ; 32.4) 0.34 m/s ; écart 1.01 m
+  1745.1 s ballon (0.5 ; 31.2) z 0.0 v (0.0 ; 0.0) à Khvicha Kvaratskhelia  ; Khvicha Kvaratskhelia (1.4 ; 31.4) ; gardien (2.1 ; 32.3) 0.64 m/s ; écart 1.13 m
+  1745.2 s ballon (0.1 ; 31.2) z 0.0 v (0.0 ; 0.0) à Khvicha Kvaratskhelia  ; Khvicha Kvaratskhelia (0.8 ; 31.5) ; gardien (2.1 ; 32.3) 0.92 m/s ; écart 1.48 m
+  1745.3 s ballon (0.0 ; 31.2) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.2 ; 31.5) ; gardien (2.1 ; 32.2) 0.17 m/s ; écart 1.97 m
+  1745.4 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.0 ; 31.6) ; gardien (2.1 ; 32.2) 0.00 m/s ; écart 2.15 m
+  1745.5 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.0 ; 31.6) ; gardien (2.1 ; 32.2) 0.00 m/s ; écart 2.13 m
+  1745.6 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.0 ; 31.7) ; gardien (2.1 ; 32.2) 0.00 m/s ; écart 2.12 m
+  1745.7 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.0 ; 31.8) ; gardien (2.1 ; 32.2) 0.00 m/s ; écart 2.10 m
+  1745.8 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.0 ; 31.8) ; gardien (2.1 ; 32.2) 0.00 m/s ; écart 2.08 m
+  1745.9 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.0 ; 31.9) ; gardien (2.1 ; 32.2) 0.31 m/s ; écart 2.08 m
+  1746.0 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.0 ; 32.0) ; gardien (2.1 ; 32.2) 0.59 m/s ; écart 2.11 m
+  1746.5 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (0.3 ; 32.7) ; gardien (2.6 ; 32.5) 1.73 m/s ; écart 2.31 m
+  1747.0 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (1.3 ; 33.5) ; gardien (3.5 ; 33.1) 2.51 m/s ; écart 2.29 m
+  1747.5 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (2.7 ; 34.3) ; gardien (4.7 ; 33.8) 2.38 m/s ; écart 2.09 m
+  1748.0 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (4.3 ; 35.2) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 1.41 m
+  1748.5 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (6.1 ; 36.1) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 2.40 m
+  1749.0 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (8.0 ; 37.0) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 4.30 m
+  1749.5 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (10.0 ; 38.0) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 6.41 m
+  1750.0 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (12.1 ; 38.9) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 8.60 m
+  1750.5 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (14.1 ; 39.8) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 10.83 m
+  1751.0 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (16.2 ; 40.7) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 13.09 m
+  1751.5 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (18.3 ; 41.7) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 15.36 m
+  1752.0 s ballon (52.5 ; 34.0) z 0.0 v (0.0 ; 0.0) à None engagement ; Khvicha Kvaratskhelia (20.4 ; 42.6) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 17.65 m
+    1742.6 s faute Maxime Lopez avantage Khvicha Kvaratskhelia
+    1743.2 s contournement Khvicha Kvaratskhelia réussi Maxime Lopez
+    1745.2 s plongeon Kevin Trapp raté Khvicha Kvaratskhelia
+    1745.3 s but Khvicha Kvaratskhelia balle au pied None
+graine 7405, tirs en face-à-face : 2 et 2, identiques
+graine 7405, gardien au sol au tir : 0 et 0, identiques
+graine 7405, gardien traversé : 1 et 1, identiques
+
+tir à 1744.1 s : {'joueur': 'Conrad Harder', 'face': False, 'surface': True, 'but_m': 15.28, 'gardien_m': 12.34, 'profondeur_m': 1.58, 'visee_m': 3.82, 'bissectrice_m': 1.19, 'angle_but': 22.4, 'angle_libre': 13.9, 'vitesse': 1.979, 'depasse': False, 'gardien': 'Robin Risser', 'au_sol': False, 'arrete': False, 'notes': {'Finishing': 50, 'Composure': 67, 'One on Ones': 65, 'Positioning': 60, 'Reflexes': 70, 'Handling': 60}, 'minute': 29.068, 'equipe': 'away', 'issue': 'à côté', 'origine': 'centre', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': True, 'arret': None}
+  1743.5 s ballon (9.5 ; 19.9) z 6.1 v (4.6 ; 9.6) à None  ; Conrad Harder (11.8 ; 24.8) ; gardien (2.5 ; 30.4) 2.61 m/s ; écart 10.88 m
+  1743.6 s ballon (10.0 ; 20.8) z 5.7 v (4.5 ; 9.4) à None  ; Conrad Harder (11.9 ; 24.8) ; gardien (2.3 ; 30.4) 2.26 m/s ; écart 11.09 m
+  1743.7 s ballon (10.5 ; 21.8) z 5.1 v (4.4 ; 9.1) à None  ; Conrad Harder (11.9 ; 24.9) ; gardien (2.1 ; 30.4) 1.96 m/s ; écart 11.34 m
+  1743.8 s ballon (10.9 ; 22.7) z 4.5 v (4.3 ; 8.9) à None  ; Conrad Harder (12.1 ; 24.9) ; gardien (1.9 ; 30.5) 1.82 m/s ; écart 11.62 m
+  1743.9 s ballon (11.3 ; 23.6) z 3.7 v (4.2 ; 8.7) à None  ; Conrad Harder (12.2 ; 24.9) ; gardien (1.8 ; 30.7) 1.87 m/s ; écart 11.88 m
+  1744.0 s ballon (11.7 ; 24.4) z 2.9 v (4.1 ; 8.5) à None  ; Conrad Harder (12.3 ; 25.0) ; gardien (1.7 ; 30.8) 1.92 m/s ; écart 12.12 m
+  1744.1 s ballon (12.4 ; 25.1) z 0.0 v (-5.0 ; 29.6) à None  ; Conrad Harder (12.4 ; 25.1) ; gardien (1.6 ; 31.0) 1.98 m/s ; écart 12.34 m
+  1744.2 s ballon (11.9 ; 28.0) z 2.2 v (-4.8 ; 28.4) à None  ; Conrad Harder (12.5 ; 25.2) ; gardien (1.5 ; 31.1) 1.26 m/s ; écart 12.49 m
+  1744.3 s ballon (11.4 ; 30.9) z 4.2 v (-4.6 ; 27.4) à None  ; Conrad Harder (12.6 ; 25.4) ; gardien (1.5 ; 31.2) 0.53 m/s ; écart 12.54 m
+  1744.4 s ballon (11.0 ; 33.6) z 6.2 v (-4.4 ; 26.4) à None  ; Conrad Harder (12.6 ; 25.7) ; gardien (1.5 ; 31.2) 0.19 m/s ; écart 12.47 m
+  1744.5 s ballon (10.5 ; 36.2) z 8.1 v (-4.3 ; 25.5) à None  ; Conrad Harder (12.7 ; 26.0) ; gardien (1.5 ; 31.2) 0.30 m/s ; écart 12.34 m
+  1744.6 s ballon (10.1 ; 38.8) z 9.9 v (-4.1 ; 24.6) à None  ; Conrad Harder (12.7 ; 26.4) ; gardien (1.5 ; 31.2) 0.39 m/s ; écart 12.16 m
+  1744.7 s ballon (9.7 ; 41.3) z 11.6 v (-4.0 ; 23.8) à None  ; Conrad Harder (12.7 ; 26.8) ; gardien (1.5 ; 31.1) 0.46 m/s ; écart 11.94 m
+  1744.8 s ballon (9.3 ; 43.6) z 13.2 v (-3.9 ; 23.0) à None  ; Conrad Harder (12.6 ; 27.3) ; gardien (1.5 ; 31.1) 0.51 m/s ; écart 11.71 m
+  1745.0 s ballon (8.5 ; 48.2) z 16.0 v (-3.6 ; 21.7) à None  ; Conrad Harder (12.5 ; 28.4) ; gardien (1.6 ; 31.0) 0.00 m/s ; écart 11.21 m
+  1745.5 s ballon (6.8 ; 58.4) z 21.5 v (-3.2 ; 18.9) à None  ; Conrad Harder (11.8 ; 31.6) ; gardien (1.6 ; 31.0) 0.00 m/s ; écart 10.26 m
+  1746.0 s ballon (5.3 ; 67.4) z 24.5 v (-2.8 ; 16.7) à None  ; Conrad Harder (10.9 ; 35.3) ; gardien (1.6 ; 31.0) 0.00 m/s ; écart 10.21 m
+  1746.5 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (10.2 ; 38.8) ; gardien (1.7 ; 31.2) 1.13 m/s ; écart 11.37 m
+  1747.0 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (10.7 ; 41.3) ; gardien (2.4 ; 31.7) 2.12 m/s ; écart 12.71 m
+  1747.5 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.4 ; 43.6) ; gardien (3.3 ; 32.5) 2.78 m/s ; écart 13.74 m
+  1748.0 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.7 ; 45.7) ; gardien (4.4 ; 33.5) 3.14 m/s ; écart 14.15 m
+  1748.5 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.5 ; 46.5) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 14.07 m
+  1749.0 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.4 ; 46.7) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 14.17 m
+  1749.5 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.3 ; 46.9) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 14.29 m
+  1750.0 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.2 ; 47.1) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 14.45 m
+  1750.5 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.2 ; 47.1) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 14.51 m
+  1751.0 s ballon (5.2 ; 68.0) z 0.0 v (0.0 ; 0.0) à None touche ; Conrad Harder (11.4 ; 47.3) ; gardien (5.0 ; 34.0) 0.00 m/s ; écart 14.71 m
+    1741.9 s remise Gessime Yassine corner Conrad Harder
+    1744.1 s tir Conrad Harder en vol None
+
+possession à 3754.7 s : {'porteur': 'Giovanni Reyna', 'equipe': 'away', 'gardien': 'Robin Risser', 'debut_s': 3753.2, 'traverse_m': None, 'sur_ligne': False, 'min_m': 7.62, 'geometrie': {'but_m': 9.7, 'gardien_m': 7.62, 'profondeur_m': 1.71, 'visee_m': 2.42, 'bissectrice_m': 0.38, 'angle_but': 36.6, 'angle_libre': 22.8, 'vitesse': 0.228, 'depasse': False}, 'fin_s': 3754.7, 'face_s': 3754.3, 'face_but_m': 10.54, 'direction': 'en retrait', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'passe', 'detail': None}
+  3754.1 s ballon (9.5 ; 38.8) z 0.0 v (0.0 ; 0.0) à Giovanni Reyna  ; Giovanni Reyna (9.9 ; 38.9) ; gardien (1.6 ; 35.1) 0.83 m/s ; écart 9.10 m
+  3754.2 s ballon (9.3 ; 38.8) z 0.0 v (0.0 ; 0.0) à Giovanni Reyna  ; Giovanni Reyna (9.7 ; 38.8) ; gardien (1.7 ; 35.2) 0.11 m/s ; écart 8.79 m
+  3754.3 s ballon (9.1 ; 39.0) z 0.0 v (0.0 ; 0.0) à Giovanni Reyna  ; Giovanni Reyna (9.4 ; 38.8) ; gardien (1.7 ; 35.2) 0.00 m/s ; écart 8.53 m
+  3754.4 s ballon (8.9 ; 39.2) z 0.0 v (0.0 ; 0.0) à Giovanni Reyna  ; Giovanni Reyna (9.1 ; 38.8) ; gardien (1.7 ; 35.2) 0.08 m/s ; écart 8.27 m
+  3754.5 s ballon (8.7 ; 39.5) z 0.0 v (0.0 ; 0.0) à Giovanni Reyna  ; Giovanni Reyna (8.8 ; 38.9) ; gardien (1.7 ; 35.2) 0.14 m/s ; écart 8.02 m
+  3754.6 s ballon (8.6 ; 39.7) z 0.0 v (0.0 ; 0.0) à Giovanni Reyna  ; Giovanni Reyna (8.5 ; 39.0) ; gardien (1.7 ; 35.2) 0.18 m/s ; écart 7.79 m
+  3754.7 s ballon (8.6 ; 39.8) z 0.0 v (0.0 ; 0.0) à Giovanni Reyna  ; Giovanni Reyna (8.2 ; 39.2) ; gardien (1.7 ; 35.2) 0.23 m/s ; écart 7.62 m
+  3754.8 s ballon (7.9 ; 39.4) z 0.0 v (10.5 ; 10.5) à None  ; Giovanni Reyna (7.9 ; 39.4) ; gardien (1.7 ; 35.2) 0.27 m/s ; écart 7.49 m
+  3754.9 s ballon (9.0 ; 40.4) z 0.0 v (10.1 ; 10.1) à None  ; Giovanni Reyna (7.8 ; 39.5) ; gardien (1.7 ; 35.2) 0.39 m/s ; écart 7.41 m
+  3755.0 s ballon (10.0 ; 41.4) z 0.0 v (9.6 ; 9.6) à None  ; Giovanni Reyna (7.7 ; 39.6) ; gardien (1.7 ; 35.3) 0.55 m/s ; écart 7.37 m
+  3755.1 s ballon (11.0 ; 42.4) z 0.0 v (9.2 ; 9.2) à None  ; Giovanni Reyna (7.7 ; 39.7) ; gardien (1.7 ; 35.4) 0.71 m/s ; écart 7.38 m
+  3755.2 s ballon (11.9 ; 43.3) z 0.0 v (8.9 ; 8.9) à None  ; Giovanni Reyna (7.7 ; 39.7) ; gardien (1.7 ; 35.4) 0.86 m/s ; écart 7.42 m
+  3755.3 s ballon (12.8 ; 44.2) z 0.0 v (8.5 ; 8.5) à None  ; Giovanni Reyna (7.8 ; 39.8) ; gardien (1.6 ; 35.5) 1.02 m/s ; écart 7.48 m
+  3755.4 s ballon (13.6 ; 45.1) z 0.0 v (8.2 ; 8.2) à None  ; Giovanni Reyna (7.9 ; 39.8) ; gardien (1.6 ; 35.6) 1.18 m/s ; écart 7.53 m
+  3755.5 s ballon (14.5 ; 45.9) z 0.0 v (7.9 ; 7.9) à None  ; Giovanni Reyna (8.0 ; 39.8) ; gardien (1.6 ; 35.8) 1.34 m/s ; écart 7.59 m
+  3756.0 s ballon (18.1 ; 49.6) z 0.0 v (6.6 ; 6.6) à None  ; Giovanni Reyna (8.9 ; 40.4) ; gardien (1.9 ; 36.6) 2.25 m/s ; écart 7.92 m
+  3756.5 s ballon (20.8 ; 52.4) z 0.0 v (-6.9 ; -6.7) à None  ; Giovanni Reyna (9.9 ; 41.4) ; gardien (2.7 ; 37.7) 3.00 m/s ; écart 8.17 m
+  3757.0 s ballon (17.5 ; 49.2) z 0.0 v (-5.8 ; -5.6) à None  ; Giovanni Reyna (11.4 ; 43.0) ; gardien (3.3 ; 38.0) 0.78 m/s ; écart 9.53 m
+  3757.5 s ballon (14.8 ; 46.6) z 0.0 v (-4.9 ; -4.7) à None  ; Giovanni Reyna (13.3 ; 44.9) ; gardien (3.2 ; 37.5) 1.38 m/s ; écart 12.50 m
+  3758.0 s ballon (14.0 ; 45.7) z 0.0 v (0.0 ; 0.0) à Michaël Cuisance  ; Giovanni Reyna (14.1 ; 45.4) ; gardien (2.9 ; 36.9) 0.39 m/s ; écart 14.09 m
+  3758.5 s ballon (14.2 ; 46.0) z 0.0 v (0.0 ; 0.0) à Michaël Cuisance  ; Giovanni Reyna (14.1 ; 45.3) ; gardien (3.2 ; 37.0) 0.99 m/s ; écart 13.66 m
+  3759.0 s ballon (15.3 ; 46.7) z 0.0 v (0.0 ; 0.0) à Ruben Aguilar  ; Giovanni Reyna (13.9 ; 45.2) ; gardien (3.5 ; 37.4) 0.74 m/s ; écart 13.03 m
+  3759.5 s ballon (16.2 ; 46.8) z 0.0 v (0.0 ; 0.0) à Ruben Aguilar  ; Giovanni Reyna (14.5 ; 45.0) ; gardien (3.6 ; 37.5) 0.00 m/s ; écart 13.16 m
+  3760.0 s ballon (17.2 ; 46.9) z 0.0 v (0.0 ; 0.0) à Ruben Aguilar  ; Giovanni Reyna (15.5 ; 44.3) ; gardien (3.7 ; 37.5) 0.30 m/s ; écart 13.66 m
+  3760.5 s ballon (18.4 ; 46.8) z 0.0 v (0.0 ; 0.0) à Ruben Aguilar  ; Giovanni Reyna (16.4 ; 44.3) ; gardien (3.9 ; 37.4) 0.57 m/s ; écart 14.25 m
+  3761.0 s ballon (19.8 ; 46.7) z 0.0 v (0.0 ; 0.0) à Ruben Aguilar  ; Giovanni Reyna (17.4 ; 44.4) ; gardien (4.0 ; 37.3) 0.29 m/s ; écart 15.09 m
+  3761.5 s ballon (21.4 ; 46.6) z 0.0 v (0.0 ; 0.0) à Ruben Aguilar  ; Giovanni Reyna (18.7 ; 43.9) ; gardien (3.9 ; 37.4) 0.00 m/s ; écart 16.23 m
+    3751.7 s passe Sebastian Nanasi None Giovanni Reyna
+    3754.8 s passe Giovanni Reyna passe en retrait Sebastian Nanasi
+    3756.5 s passe Sebastian Nanasi None Giovanni Reyna
+    3757.9 s perte Sebastian Nanasi passe interceptée Michaël Cuisance
+    3758.7 s passe Michaël Cuisance None Thorgan Hazard
+graine 7406, tirs en face-à-face : 0 et 0, identiques
+graine 7406, gardien au sol au tir : 0 et 0, identiques
+graine 7406, gardien traversé : 1 et 1, identiques
+
+tir à 1724.7 s : {'joueur': 'Mama Baldé', 'face': False, 'surface': False, 'but_m': 29.12, 'gardien_m': 21.31, 'profondeur_m': 7.13, 'visee_m': 6.0, 'bissectrice_m': 0.25, 'angle_but': 13.4, 'angle_libre': 8.0, 'vitesse': 1.535, 'depasse': False, 'gardien': 'Brice Samba', 'au_sol': False, 'arrete': False, 'notes': {'Finishing': 57, 'Composure': 57, 'One on Ones': 75, 'Positioning': 65, 'Reflexes': 80, 'Handling': 70}, 'minute': 28.745, 'equipe': 'home', 'issue': 'dévissé', 'origine': 'passe en profondeur', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': False, 'arret': None}
+  1724.1 s ballon (76.1 ; 22.4) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (75.8 ; 21.8) ; gardien (97.3 ; 30.9) 1.06 m/s ; écart 23.32 m
+  1724.2 s ballon (76.3 ; 22.7) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (76.1 ; 22.0) ; gardien (97.3 ; 30.8) 0.76 m/s ; écart 22.94 m
+  1724.3 s ballon (76.9 ; 23.0) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (76.4 ; 22.2) ; gardien (97.4 ; 30.8) 0.95 m/s ; écart 22.60 m
+  1724.4 s ballon (77.3 ; 23.3) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (76.8 ; 22.5) ; gardien (97.5 ; 30.8) 1.08 m/s ; écart 22.29 m
+  1724.5 s ballon (77.6 ; 23.5) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (77.2 ; 22.7) ; gardien (97.6 ; 30.8) 1.24 m/s ; écart 21.96 m
+  1724.6 s ballon (77.8 ; 23.6) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (77.5 ; 23.0) ; gardien (97.7 ; 30.8) 1.39 m/s ; écart 21.64 m
+  1724.7 s ballon (77.8 ; 23.6) z 0.0 v (-3.4 ; 11.5) à None  ; Mama Baldé (77.9 ; 23.3) ; gardien (97.9 ; 30.8) 1.53 m/s ; écart 21.31 m
+  1724.8 s ballon (77.5 ; 24.8) z 0.0 v (-3.3 ; 11.1) à None  ; Mama Baldé (78.3 ; 23.6) ; gardien (98.0 ; 30.8) 1.79 m/s ; écart 21.01 m
+  1724.9 s ballon (77.1 ; 25.9) z 0.0 v (-3.2 ; 10.6) à None  ; Mama Baldé (78.6 ; 23.9) ; gardien (98.2 ; 30.8) 2.00 m/s ; écart 20.77 m
+  1725.0 s ballon (76.8 ; 27.0) z 0.0 v (-3.1 ; 10.2) à None  ; Mama Baldé (78.9 ; 24.3) ; gardien (98.4 ; 30.9) 2.17 m/s ; écart 20.58 m
+  1725.1 s ballon (76.5 ; 28.0) z 0.0 v (-3.0 ; 9.9) à None  ; Mama Baldé (79.2 ; 24.7) ; gardien (98.6 ; 30.9) 2.31 m/s ; écart 20.45 m
+  1725.2 s ballon (76.2 ; 29.0) z 0.0 v (-2.9 ; 9.5) à None  ; Mama Baldé (79.4 ; 25.2) ; gardien (98.9 ; 31.0) 2.42 m/s ; écart 20.33 m
+  1725.3 s ballon (75.9 ; 29.9) z 0.0 v (-2.8 ; 9.2) à None  ; Mama Baldé (79.6 ; 25.7) ; gardien (99.1 ; 31.1) 2.50 m/s ; écart 20.25 m
+  1725.4 s ballon (75.7 ; 30.8) z 0.0 v (-2.7 ; 8.9) à None  ; Mama Baldé (79.7 ; 26.2) ; gardien (99.3 ; 31.3) 2.56 m/s ; écart 20.21 m
+  1725.5 s ballon (75.4 ; 31.7) z 0.0 v (-2.6 ; 8.6) à None  ; Mama Baldé (79.8 ; 26.8) ; gardien (99.5 ; 31.4) 2.61 m/s ; écart 20.22 m
+  1726.0 s ballon (74.2 ; 35.7) z 0.0 v (-2.2 ; 7.2) à None  ; Mama Baldé (79.6 ; 29.9) ; gardien (100.2 ; 32.6) 2.73 m/s ; écart 20.77 m
+  1726.5 s ballon (73.2 ; 39.1) z 0.0 v (-1.8 ; 6.1) à None  ; Mama Baldé (78.4 ; 33.4) ; gardien (100.1 ; 34.0) 2.91 m/s ; écart 21.70 m
+  1727.0 s ballon (72.3 ; 41.9) z 0.0 v (-1.5 ; 5.1) à None  ; Mama Baldé (76.7 ; 37.0) ; gardien (99.4 ; 35.3) 3.08 m/s ; écart 22.77 m
+  1727.5 s ballon (71.6 ; 44.3) z 0.0 v (-1.3 ; 4.2) à None  ; Mama Baldé (74.6 ; 40.8) ; gardien (98.1 ; 36.0) 2.79 m/s ; écart 23.99 m
+  1728.0 s ballon (71.0 ; 46.3) z 0.0 v (-1.0 ; 3.5) à None  ; Mama Baldé (72.5 ; 44.3) ; gardien (97.0 ; 36.4) 2.31 m/s ; écart 25.81 m
+  1728.5 s ballon (70.6 ; 47.9) z 0.0 v (-0.8 ; 2.8) à None  ; Mama Baldé (71.1 ; 47.0) ; gardien (96.7 ; 37.3) 1.45 m/s ; écart 27.42 m
+  1729.0 s ballon (70.2 ; 49.3) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (70.3 ; 48.9) ; gardien (96.4 ; 37.8) 1.18 m/s ; écart 28.31 m
+  1729.5 s ballon (69.8 ; 50.0) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (69.9 ; 49.6) ; gardien (95.8 ; 38.3) 1.85 m/s ; écart 28.21 m
+  1730.0 s ballon (70.6 ; 49.6) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (70.3 ; 49.6) ; gardien (95.2 ; 38.6) 0.00 m/s ; écart 27.25 m
+  1730.5 s ballon (71.7 ; 50.2) z 0.0 v (0.0 ; 0.0) à Mama Baldé  ; Mama Baldé (71.3 ; 50.0) ; gardien (95.2 ; 38.6) 0.47 m/s ; écart 26.41 m
+  1731.0 s ballon (66.7 ; 45.8) z 0.0 v (-11.2 ; -9.9) à None  ; Mama Baldé (72.1 ; 50.1) ; gardien (95.2 ; 38.6) 0.86 m/s ; écart 25.84 m
+  1731.5 s ballon (66.1 ; 44.8) z 0.0 v (0.0 ; 0.0) à Lucas Tousart  ; Mama Baldé (73.0 ; 49.6) ; gardien (95.1 ; 37.8) 2.18 m/s ; écart 25.12 m
+    1721.0 s passe Pathé Mboup None Mama Baldé
+    1724.7 s tir Mama Baldé dévissé None
+    1730.6 s passe Mama Baldé passe en retrait Brendan Chardonnet
+
+possession à 5329.6 s : {'porteur': 'Estéban Lepaul', 'equipe': 'away', 'gardien': 'Egil Selvik', 'debut_s': 5327.5, 'traverse_m': None, 'sur_ligne': False, 'min_m': 17.1, 'geometrie': {'but_m': 23.7, 'gardien_m': 17.1, 'profondeur_m': 4.8, 'visee_m': 5.93, 'bissectrice_m': 0.04, 'angle_but': 13.4, 'angle_libre': 6.7, 'vitesse': 0.287, 'depasse': False}, 'fin_s': 5329.6, 'face_s': 5329.5, 'face_but_m': 24.05, 'direction': 'latérale', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'passe', 'detail': None}
+  5329.0 s ballon (19.8 ; 50.0) z 0.0 v (0.0 ; 0.0) à Estéban Lepaul  ; Estéban Lepaul (20.0 ; 49.8) ; gardien (4.9 ; 38.9) 1.12 m/s ; écart 18.70 m
+  5329.1 s ballon (19.3 ; 50.1) z 0.0 v (0.0 ; 0.0) à Estéban Lepaul  ; Estéban Lepaul (19.7 ; 49.8) ; gardien (4.9 ; 38.8) 1.19 m/s ; écart 18.46 m
+  5329.2 s ballon (18.7 ; 50.0) z 0.0 v (0.0 ; 0.0) à Estéban Lepaul  ; Estéban Lepaul (19.4 ; 49.8) ; gardien (4.9 ; 38.7) 1.19 m/s ; écart 18.22 m
+  5329.3 s ballon (18.2 ; 49.9) z 0.0 v (0.0 ; 0.0) à Estéban Lepaul  ; Estéban Lepaul (19.1 ; 49.7) ; gardien (4.9 ; 38.6) 1.07 m/s ; écart 17.98 m
+  5329.4 s ballon (17.9 ; 49.8) z 0.0 v (0.0 ; 0.0) à Estéban Lepaul  ; Estéban Lepaul (18.7 ; 49.7) ; gardien (4.9 ; 38.5) 0.66 m/s ; écart 17.73 m
+  5329.5 s ballon (17.7 ; 49.8) z 0.0 v (0.0 ; 0.0) à Estéban Lepaul  ; Estéban Lepaul (18.3 ; 49.7) ; gardien (4.8 ; 38.5) 0.67 m/s ; écart 17.44 m
+  5329.6 s ballon (17.5 ; 49.8) z 0.0 v (0.0 ; 0.0) à Estéban Lepaul  ; Estéban Lepaul (17.8 ; 49.6) ; gardien (4.8 ; 38.5) 0.29 m/s ; écart 17.10 m
+  5329.7 s ballon (17.4 ; 49.6) z 0.0 v (7.0 ; -11.9) à None  ; Estéban Lepaul (17.4 ; 49.6) ; gardien (4.8 ; 38.6) 0.31 m/s ; écart 16.74 m
+  5329.8 s ballon (18.1 ; 48.4) z 0.0 v (6.8 ; -11.4) à None  ; Estéban Lepaul (17.1 ; 49.5) ; gardien (4.8 ; 38.6) 0.61 m/s ; écart 16.45 m
+  5329.9 s ballon (18.8 ; 47.3) z 0.0 v (6.5 ; -10.9) à None  ; Estéban Lepaul (16.8 ; 49.4) ; gardien (4.7 ; 38.6) 0.70 m/s ; écart 16.21 m
+  5330.0 s ballon (19.4 ; 46.2) z 0.0 v (6.2 ; -10.5) à None  ; Estéban Lepaul (16.5 ; 49.3) ; gardien (4.6 ; 38.6) 0.82 m/s ; écart 15.99 m
+  5330.1 s ballon (20.1 ; 45.1) z 0.0 v (6.0 ; -10.1) à None  ; Estéban Lepaul (16.3 ; 49.1) ; gardien (4.6 ; 38.5) 1.01 m/s ; écart 15.80 m
+  5330.2 s ballon (20.7 ; 44.1) z 0.0 v (5.8 ; -9.7) à None  ; Estéban Lepaul (16.1 ; 48.9) ; gardien (4.5 ; 38.4) 1.24 m/s ; écart 15.64 m
+  5330.3 s ballon (21.2 ; 43.1) z 0.0 v (5.6 ; -9.4) à None  ; Estéban Lepaul (16.0 ; 48.6) ; gardien (4.4 ; 38.3) 1.49 m/s ; écart 15.49 m
+  5330.5 s ballon (22.3 ; 41.3) z 0.0 v (5.2 ; -8.7) à None  ; Estéban Lepaul (15.7 ; 48.1) ; gardien (4.3 ; 38.0) 2.01 m/s ; écart 15.23 m
+  5331.0 s ballon (24.7 ; 37.3) z 0.0 v (4.3 ; -7.3) à None  ; Estéban Lepaul (15.1 ; 46.5) ; gardien (4.1 ; 36.7) 3.08 m/s ; écart 14.74 m
+  5331.5 s ballon (25.4 ; 35.5) z 0.0 v (0.0 ; 0.0) à Adrien Thomasson  ; Estéban Lepaul (14.7 ; 44.7) ; gardien (4.2 ; 35.0) 3.58 m/s ; écart 14.25 m
+  5332.0 s ballon (24.3 ; 35.9) z 0.0 v (0.0 ; 0.0) à Adrien Thomasson  ; Estéban Lepaul (14.8 ; 42.8) ; gardien (4.5 ; 33.8) 0.86 m/s ; écart 13.64 m
+  5332.5 s ballon (24.1 ; 37.3) z 0.0 v (4.5 ; 12.4) à None  ; Estéban Lepaul (15.1 ; 41.0) ; gardien (4.2 ; 33.9) 0.68 m/s ; écart 13.00 m
+  5333.0 s ballon (26.2 ; 43.1) z 0.0 v (3.7 ; 10.2) à None  ; Estéban Lepaul (15.4 ; 39.3) ; gardien (4.2 ; 34.4) 1.52 m/s ; écart 12.16 m
+  5333.5 s ballon (27.9 ; 47.8) z 0.0 v (3.1 ; 8.5) à None  ; Estéban Lepaul (15.6 ; 37.9) ; gardien (4.6 ; 35.4) 2.56 m/s ; écart 11.23 m
+  5334.0 s ballon (29.8 ; 49.1) z 0.0 v (10.1 ; -14.3) à None  ; Estéban Lepaul (16.5 ; 37.3) ; gardien (5.4 ; 36.6) 3.31 m/s ; écart 11.08 m
+  5334.5 s ballon (34.5 ; 42.4) z 0.0 v (8.8 ; -12.3) à None  ; Estéban Lepaul (17.5 ; 37.2) ; gardien (6.6 ; 37.4) 2.47 m/s ; écart 10.95 m
+  5335.0 s ballon (24.9 ; 35.7) z 0.0 v (0.0 ; 0.0) à None coup franc ; Estéban Lepaul (18.3 ; 36.5) ; gardien (7.8 ; 37.1) 2.11 m/s ; écart 10.58 m
+  5335.5 s ballon (24.9 ; 35.7) z 0.0 v (0.0 ; 0.0) à None coup franc ; Estéban Lepaul (19.2 ; 35.5) ; gardien (8.0 ; 36.3) 1.65 m/s ; écart 11.27 m
+  5336.0 s ballon (24.9 ; 35.7) z 0.0 v (0.0 ; 0.0) à None coup franc ; Estéban Lepaul (20.2 ; 34.5) ; gardien (7.7 ; 35.5) 1.84 m/s ; écart 12.58 m
+  5336.5 s ballon (24.9 ; 35.7) z 0.0 v (0.0 ; 0.0) à None coup franc ; Estéban Lepaul (20.0 ; 33.9) ; gardien (7.1 ; 34.7) 2.02 m/s ; écart 13.00 m
+    5329.7 s passe Estéban Lepaul passe en retrait Adrien Thomasson
+    5331.9 s faute Hugo Magnetti avantage Adrien Thomasson
+    5332.4 s passe Adrien Thomasson passe en retrait Quentin Merlin
+    5333.9 s passe Quentin Merlin passe en retrait Alidu Seidu
+    5334.8 s perte Quentin Merlin passe interceptée Kamory Doumbia
+    5334.9 s faute Hugo Magnetti coup franc, après avantage Adrien Thomasson
+graine 7407, tirs en face-à-face : 2 et 2, identiques
+graine 7407, gardien au sol au tir : 0 et 0, identiques
+graine 7407, gardien traversé : 0 et 0, identiques
+
+tir à 239.2 s : {'joueur': 'Cameron Archer', 'face': False, 'surface': True, 'but_m': 14.53, 'gardien_m': 11.33, 'profondeur_m': 1.32, 'visee_m': 3.63, 'bissectrice_m': 0.36, 'angle_but': 17.6, 'angle_libre': 7.1, 'vitesse': 1.783, 'depasse': False, 'gardien': 'Lukas Hradecky', 'au_sol': False, 'arrete': False, 'notes': {'Finishing': 75, 'Composure': 75, 'One on Ones': 80, 'Positioning': 70, 'Reflexes': 80, 'Handling': 70}, 'minute': 3.987, 'equipe': 'home', 'issue': 'au-dessus', 'origine': 'dribble', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': False, 'arret': None}
+  238.6 s ballon (95.9 ; 23.3) z 0.0 v (0.0 ; 0.0) à Cameron Archer  ; Cameron Archer (97.1 ; 23.4) ; gardien (104.0 ; 31.9) 1.32 m/s ; écart 10.91 m
+  238.7 s ballon (95.9 ; 23.1) z 0.0 v (0.0 ; 0.0) à Cameron Archer  ; Cameron Archer (97.0 ; 23.1) ; gardien (103.9 ; 31.7) 1.40 m/s ; écart 11.08 m
+  238.8 s ballon (95.9 ; 22.9) z 0.0 v (0.0 ; 0.0) à Cameron Archer  ; Cameron Archer (96.8 ; 22.9) ; gardien (103.9 ; 31.6) 1.47 m/s ; écart 11.26 m
+  238.9 s ballon (96.4 ; 22.3) z 0.0 v (0.0 ; 0.0) à Cameron Archer  ; Cameron Archer (96.6 ; 22.6) ; gardien (103.9 ; 31.4) 1.53 m/s ; écart 11.40 m
+  239.0 s ballon (96.3 ; 22.1) z 0.0 v (0.0 ; 0.0) à Cameron Archer  ; Cameron Archer (96.5 ; 22.4) ; gardien (103.8 ; 31.3) 1.63 m/s ; écart 11.46 m
+  239.1 s ballon (96.2 ; 22.0) z 0.0 v (0.0 ; 0.0) à Cameron Archer  ; Cameron Archer (96.5 ; 22.3) ; gardien (103.7 ; 31.1) 1.72 m/s ; écart 11.44 m
+  239.2 s ballon (96.4 ; 22.3) z 0.0 v (15.5 ; 25.7) à None  ; Cameron Archer (96.4 ; 22.3) ; gardien (103.7 ; 31.0) 1.78 m/s ; écart 11.33 m
+  239.3 s ballon (98.0 ; 24.8) z 1.2 v (14.9 ; 24.7) à None  ; Cameron Archer (96.4 ; 22.3) ; gardien (103.6 ; 30.9) 1.05 m/s ; écart 11.18 m
+  239.4 s ballon (99.5 ; 27.3) z 2.2 v (14.3 ; 23.8) à None  ; Cameron Archer (96.5 ; 22.4) ; gardien (103.6 ; 30.8) 0.31 m/s ; écart 11.01 m
+  239.5 s ballon (100.9 ; 29.7) z 3.2 v (13.8 ; 22.9) à None  ; Cameron Archer (96.5 ; 22.6) ; gardien (103.6 ; 30.8) 0.42 m/s ; écart 10.85 m
+  239.6 s ballon (102.3 ; 32.0) z 4.1 v (13.3 ; 22.1) à None  ; Cameron Archer (96.6 ; 22.8) ; gardien (103.6 ; 30.8) 0.49 m/s ; écart 10.65 m
+  239.7 s ballon (103.6 ; 34.2) z 4.8 v (12.8 ; 21.4) à None  ; Cameron Archer (96.7 ; 23.1) ; gardien (103.6 ; 30.9) 0.53 m/s ; écart 10.40 m
+  239.8 s ballon (104.9 ; 36.3) z 5.5 v (12.4 ; 20.7) à None  ; Cameron Archer (96.8 ; 23.5) ; gardien (103.7 ; 30.9) 0.55 m/s ; écart 10.11 m
+  239.9 s ballon (105.0 ; 36.5) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (96.9 ; 23.9) ; gardien (103.7 ; 31.0) 0.00 m/s ; écart 9.74 m
+  240.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (97.0 ; 24.4) ; gardien (103.7 ; 31.0) 0.30 m/s ; écart 9.37 m
+  240.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (96.8 ; 26.5) ; gardien (103.5 ; 31.4) 1.51 m/s ; écart 8.33 m
+  241.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (96.1 ; 28.6) ; gardien (103.2 ; 32.3) 2.33 m/s ; écart 8.04 m
+  241.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (95.1 ; 30.7) ; gardien (102.8 ; 33.6) 2.89 m/s ; écart 8.17 m
+  242.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (93.8 ; 32.5) ; gardien (102.3 ; 35.0) 3.27 m/s ; écart 8.89 m
+  242.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (92.3 ; 33.9) ; gardien (101.7 ; 36.7) 3.53 m/s ; écart 9.85 m
+  243.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (90.8 ; 34.6) ; gardien (101.1 ; 38.4) 3.70 m/s ; écart 10.95 m
+  243.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (89.9 ; 34.6) ; gardien (100.5 ; 40.1) 3.82 m/s ; écart 12.00 m
+  244.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (89.1 ; 34.6) ; gardien (99.9 ; 42.0) 3.90 m/s ; écart 13.09 m
+  244.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (88.9 ; 34.6) ; gardien (99.5 ; 43.1) 0.65 m/s ; écart 13.65 m
+  245.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (88.7 ; 34.6) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 13.75 m
+  245.5 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (88.4 ; 34.7) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 13.95 m
+  246.0 s ballon (99.5 ; 43.2) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Cameron Archer (88.1 ; 34.9) ; gardien (99.5 ; 43.2) 0.00 m/s ; écart 14.07 m
+    236.5 s crochet Cameron Archer réussi Eric Dier
+    239.2 s tir Cameron Archer en vol None
+
+possession à 3205.0 s : {'porteur': 'Aleksandr Golovin', 'equipe': 'away', 'gardien': 'Paul Nardi', 'debut_s': 3200.3, 'traverse_m': None, 'sur_ligne': False, 'min_m': 14.17, 'geometrie': {'but_m': 18.31, 'gardien_m': 14.17, 'profondeur_m': 4.2, 'visee_m': 4.58, 'bissectrice_m': 0.8, 'angle_but': 22.0, 'angle_libre': 13.9, 'vitesse': 0.708, 'depasse': False}, 'fin_s': 3205.0, 'face_s': 3204.9, 'face_but_m': 18.61, 'direction': 'latérale', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'passe', 'detail': None}
+  3204.4 s ballon (20.1 ; 31.1) z 0.0 v (0.0 ; 0.0) à Aleksandr Golovin  ; Aleksandr Golovin (20.1 ; 31.5) ; gardien (4.6 ; 33.8) 0.67 m/s ; écart 15.72 m
+  3204.5 s ballon (19.5 ; 30.6) z 0.0 v (0.0 ; 0.0) à Aleksandr Golovin  ; Aleksandr Golovin (19.7 ; 31.2) ; gardien (4.5 ; 33.8) 0.67 m/s ; écart 15.46 m
+  3204.6 s ballon (19.0 ; 30.2) z 0.0 v (0.0 ; 0.0) à Aleksandr Golovin  ; Aleksandr Golovin (19.4 ; 30.9) ; gardien (4.4 ; 33.8) 0.68 m/s ; écart 15.19 m
+  3204.7 s ballon (18.6 ; 29.8) z 0.0 v (0.0 ; 0.0) à Aleksandr Golovin  ; Aleksandr Golovin (19.0 ; 30.6) ; gardien (4.4 ; 33.7) 0.68 m/s ; écart 14.93 m
+  3204.8 s ballon (18.3 ; 29.5) z 0.0 v (0.0 ; 0.0) à Aleksandr Golovin  ; Aleksandr Golovin (18.6 ; 30.3) ; gardien (4.3 ; 33.7) 0.68 m/s ; écart 14.67 m
+  3204.9 s ballon (18.0 ; 29.3) z 0.0 v (0.0 ; 0.0) à Aleksandr Golovin  ; Aleksandr Golovin (18.2 ; 30.0) ; gardien (4.2 ; 33.7) 0.68 m/s ; écart 14.42 m
+  3205.0 s ballon (17.5 ; 29.4) z 0.0 v (0.0 ; 0.0) à Aleksandr Golovin  ; Aleksandr Golovin (17.8 ; 29.7) ; gardien (4.2 ; 33.7) 0.71 m/s ; écart 14.17 m
+  3205.1 s ballon (17.5 ; 29.4) z 0.0 v (2.4 ; 12.8) à None  ; Aleksandr Golovin (17.5 ; 29.4) ; gardien (4.2 ; 33.6) 0.73 m/s ; écart 13.96 m
+  3205.2 s ballon (17.7 ; 30.7) z 0.0 v (2.3 ; 12.3) à None  ; Aleksandr Golovin (17.2 ; 29.2) ; gardien (4.1 ; 33.6) 0.81 m/s ; écart 13.84 m
+  3205.3 s ballon (17.9 ; 31.9) z 0.0 v (2.2 ; 11.8) à None  ; Aleksandr Golovin (17.0 ; 29.0) ; gardien (4.0 ; 33.7) 1.02 m/s ; écart 13.80 m
+  3205.4 s ballon (18.2 ; 33.1) z 0.0 v (2.2 ; 11.3) à None  ; Aleksandr Golovin (16.8 ; 28.8) ; gardien (4.0 ; 33.8) 1.25 m/s ; écart 13.81 m
+  3205.5 s ballon (18.4 ; 34.2) z 0.0 v (2.1 ; 10.9) à None  ; Aleksandr Golovin (16.8 ; 28.7) ; gardien (3.9 ; 33.9) 1.48 m/s ; écart 13.87 m
+  3205.6 s ballon (18.6 ; 35.3) z 0.0 v (2.0 ; 10.5) à None  ; Aleksandr Golovin (16.7 ; 28.6) ; gardien (3.8 ; 34.0) 1.70 m/s ; écart 13.98 m
+  3205.7 s ballon (18.8 ; 36.3) z 0.0 v (1.9 ; 10.1) à None  ; Aleksandr Golovin (16.8 ; 28.6) ; gardien (3.8 ; 34.2) 1.90 m/s ; écart 14.13 m
+  3206.0 s ballon (19.3 ; 39.3) z 0.0 v (1.7 ; 9.1) à None  ; Aleksandr Golovin (17.0 ; 28.7) ; gardien (3.7 ; 34.9) 2.35 m/s ; écart 14.63 m
+  3206.5 s ballon (20.2 ; 43.5) z 0.0 v (1.5 ; 7.6) à None  ; Aleksandr Golovin (17.7 ; 29.4) ; gardien (3.9 ; 36.1) 2.53 m/s ; écart 15.34 m
+  3207.0 s ballon (19.7 ; 43.8) z 0.0 v (0.0 ; 0.0) à Takumi Minamino  ; Aleksandr Golovin (18.7 ; 30.5) ; gardien (4.6 ; 36.7) 0.55 m/s ; écart 15.43 m
+  3207.5 s ballon (18.8 ; 43.2) z 0.0 v (0.0 ; 0.0) à Takumi Minamino  ; Aleksandr Golovin (19.7 ; 31.8) ; gardien (4.5 ; 36.5) 0.49 m/s ; écart 15.92 m
+  3208.0 s ballon (18.4 ; 42.9) z 0.0 v (0.0 ; 0.0) à Takumi Minamino  ; Aleksandr Golovin (20.9 ; 33.4) ; gardien (4.4 ; 36.3) 0.53 m/s ; écart 16.77 m
+  3208.5 s ballon (18.5 ; 42.6) z 0.0 v (0.0 ; 0.0) à Takumi Minamino  ; Aleksandr Golovin (22.2 ; 34.9) ; gardien (4.2 ; 36.1) 0.56 m/s ; écart 18.00 m
+  3209.0 s ballon (18.5 ; 42.4) z 0.0 v (0.0 ; 0.0) à Takumi Minamino  ; Aleksandr Golovin (23.7 ; 35.6) ; gardien (3.9 ; 36.1) 0.90 m/s ; écart 19.80 m
+  3209.5 s ballon (16.6 ; 40.7) z 0.0 v (0.0 ; 0.0) à Clément Akpa  ; Aleksandr Golovin (24.9 ; 36.1) ; gardien (3.3 ; 36.2) 1.72 m/s ; écart 21.69 m
+  3210.0 s ballon (17.7 ; 40.3) z 0.0 v (0.0 ; 0.0) à Clément Akpa  ; Aleksandr Golovin (26.1 ; 36.4) ; gardien (3.0 ; 35.8) 1.12 m/s ; écart 23.11 m
+  3210.5 s ballon (19.0 ; 40.0) z 0.0 v (0.0 ; 0.0) à Clément Akpa  ; Aleksandr Golovin (26.6 ; 37.1) ; gardien (3.3 ; 35.8) 0.20 m/s ; écart 23.34 m
+  3211.0 s ballon (20.5 ; 39.7) z 0.0 v (0.0 ; 0.0) à Clément Akpa  ; Aleksandr Golovin (26.3 ; 38.3) ; gardien (3.5 ; 35.8) 0.76 m/s ; écart 22.91 m
+  3211.5 s ballon (22.0 ; 39.5) z 0.0 v (0.0 ; 0.0) à Clément Akpa  ; Aleksandr Golovin (26.0 ; 39.7) ; gardien (4.0 ; 35.7) 1.13 m/s ; écart 22.37 m
+    3205.1 s passe Aleksandr Golovin passe en retrait Takumi Minamino
+    3209.1 s passe Takumi Minamino appel servi dans les pieds Matthis Abline
+    3209.4 s perte Takumi Minamino passe interceptée Clément Akpa
+graine 7408, tirs en face-à-face : 3 et 3, identiques
+graine 7408, gardien au sol au tir : 0 et 0, identiques
+graine 7408, gardien traversé : 0 et 0, identiques
+
+tir à 989.2 s : {'joueur': 'Jim Allevinah', 'face': False, 'surface': False, 'but_m': 28.57, 'gardien_m': 20.56, 'profondeur_m': 7.68, 'visee_m': 6.0, 'bissectrice_m': 0.48, 'angle_but': 14.2, 'angle_libre': 9.4, 'vitesse': 1.243, 'depasse': False, 'gardien': 'Zacharie Boucher', 'au_sol': False, 'arrete': True, 'notes': {'Finishing': 45, 'Composure': 55, 'One on Ones': 60, 'Positioning': 60, 'Reflexes': 65, 'Handling': 55}, 'minute': 16.487, 'equipe': 'home', 'issue': 'à côté', 'origine': 'dribble', 'reaction': None, 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': None, 'tete': False, 'arret': None}
+  988.6 s ballon (75.6 ; 40.4) z 0.0 v (0.0 ; 0.0) à Jim Allevinah  ; Jim Allevinah (75.2 ; 40.5) ; gardien (96.9 ; 36.5) 1.05 m/s ; écart 22.06 m
+  988.7 s ballon (75.9 ; 40.2) z 0.0 v (0.0 ; 0.0) à Jim Allevinah  ; Jim Allevinah (75.5 ; 40.4) ; gardien (96.9 ; 36.4) 1.09 m/s ; écart 21.77 m
+  988.8 s ballon (76.0 ; 40.4) z 0.0 v (0.0 ; 0.0) à Jim Allevinah  ; Jim Allevinah (75.9 ; 40.3) ; gardien (97.0 ; 36.3) 1.09 m/s ; écart 21.50 m
+  988.9 s ballon (76.1 ; 40.6) z 0.0 v (0.0 ; 0.0) à Jim Allevinah  ; Jim Allevinah (76.2 ; 40.3) ; gardien (97.0 ; 36.2) 1.05 m/s ; écart 21.25 m
+  989.0 s ballon (76.3 ; 40.9) z 0.0 v (0.0 ; 0.0) à Jim Allevinah  ; Jim Allevinah (76.5 ; 40.3) ; gardien (97.1 ; 36.2) 1.16 m/s ; écart 21.03 m
+  989.1 s ballon (76.5 ; 41.1) z 0.0 v (0.0 ; 0.0) à Jim Allevinah  ; Jim Allevinah (76.9 ; 40.4) ; gardien (97.3 ; 36.2) 1.28 m/s ; écart 20.81 m
+  989.2 s ballon (77.2 ; 40.5) z 0.0 v (27.3 ; -12.4) à None  ; Jim Allevinah (77.2 ; 40.5) ; gardien (97.3 ; 36.4) 1.24 m/s ; écart 20.56 m
+  989.3 s ballon (79.9 ; 39.2) z 0.7 v (26.3 ; -11.9) à None  ; Jim Allevinah (77.5 ; 40.6) ; gardien (97.3 ; 36.4) 0.52 m/s ; écart 20.27 m
+  989.4 s ballon (82.5 ; 38.0) z 1.2 v (25.3 ; -11.5) à None  ; Jim Allevinah (77.9 ; 40.7) ; gardien (97.4 ; 36.5) 0.00 m/s ; écart 19.93 m
+  989.5 s ballon (85.1 ; 36.9) z 1.7 v (24.4 ; -11.0) à None  ; Jim Allevinah (78.3 ; 40.7) ; gardien (97.3 ; 36.5) 0.08 m/s ; écart 19.54 m
+  989.6 s ballon (87.5 ; 35.8) z 2.1 v (23.5 ; -10.7) à None  ; Jim Allevinah (78.7 ; 40.7) ; gardien (97.3 ; 36.4) 0.15 m/s ; écart 19.10 m
+  989.7 s ballon (89.8 ; 34.7) z 2.3 v (22.7 ; -10.3) à None  ; Jim Allevinah (79.2 ; 40.6) ; gardien (97.3 ; 36.4) 0.00 m/s ; écart 18.64 m
+  989.8 s ballon (92.1 ; 33.7) z 2.5 v (22.0 ; -10.0) à None  ; Jim Allevinah (79.6 ; 40.6) ; gardien (97.3 ; 36.4) 0.00 m/s ; écart 18.18 m
+  989.9 s ballon (94.3 ; 32.7) z 2.6 v (21.3 ; -9.6) à None  ; Jim Allevinah (79.8 ; 40.7) ; gardien (97.3 ; 36.4) 0.00 m/s ; écart 18.00 m
+  990.0 s ballon (96.4 ; 31.7) z 2.6 v (20.6 ; -9.3) à None  ; Jim Allevinah (80.0 ; 40.8) ; gardien (97.3 ; 36.4) 0.00 m/s ; écart 17.84 m
+  990.5 s ballon (105.0 ; 27.9) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (80.9 ; 41.6) ; gardien (97.3 ; 36.4) 0.00 m/s ; écart 17.23 m
+  991.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (81.9 ; 42.8) ; gardien (97.4 ; 36.1) 1.47 m/s ; écart 16.90 m
+  991.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (83.0 ; 44.1) ; gardien (97.6 ; 35.1) 2.44 m/s ; écart 17.19 m
+  992.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (82.8 ; 45.1) ; gardien (97.9 ; 33.7) 3.07 m/s ; écart 18.88 m
+  992.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (81.9 ; 46.0) ; gardien (98.2 ; 32.1) 3.48 m/s ; écart 21.38 m
+  993.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (80.6 ; 46.8) ; gardien (98.5 ; 30.3) 3.75 m/s ; écart 24.37 m
+  993.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (78.9 ; 47.6) ; gardien (98.8 ; 28.4) 3.93 m/s ; écart 27.64 m
+  994.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (77.8 ; 48.6) ; gardien (99.2 ; 26.5) 4.04 m/s ; écart 30.79 m
+  994.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (76.5 ; 49.5) ; gardien (99.5 ; 25.0) 1.38 m/s ; écart 33.62 m
+  995.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (74.8 ; 50.1) ; gardien (99.5 ; 24.8) 0.00 m/s ; écart 35.35 m
+  995.5 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (72.9 ; 50.5) ; gardien (99.5 ; 24.8) 0.00 m/s ; écart 37.00 m
+  996.0 s ballon (99.5 ; 24.8) z 0.0 v (0.0 ; 0.0) à None sortie de but ; Jim Allevinah (70.8 ; 50.8) ; gardien (99.5 ; 24.8) 0.00 m/s ; écart 38.67 m
+    985.8 s passe Louis Mouton passe en retrait Jim Allevinah
+    989.2 s tir Jim Allevinah en vol None
+
+plongeon à 4446.7 s : {'geste': 'plongeon', 'issue': 'capté', 'porteur': 'Louis Mouton', 'tenu_s': 2.1, 'but_m': 3.19, 'gardien_m': 1.18, 'profondeur_m': 0.99, 'visee_m': 0.8, 'bissectrice_m': 0.23, 'angle_but': 101.4, 'angle_libre': 14.0, 'vitesse': 0.654, 'depasse': False, 'cote': 'axe', 's': 4446.7, 'gardien': 'Zacharie Boucher', 'equipe': 'away', 'suite': 'gardien', 'suite_s': 0.0, 'tir_apres': False}
+  4446.1 s ballon (101.9 ; 37.1) z 0.0 v (0.0 ; 0.0) à Louis Mouton  ; Louis Mouton (101.5 ; 37.3) ; gardien (104.0 ; 36.0) 0.57 m/s ; écart 2.80 m
+  4446.2 s ballon (102.1 ; 37.0) z 0.0 v (0.0 ; 0.0) à Louis Mouton  ; Louis Mouton (101.7 ; 37.2) ; gardien (104.0 ; 36.0) 0.58 m/s ; écart 2.55 m
+  4446.3 s ballon (102.3 ; 36.8) z 0.0 v (0.0 ; 0.0) à Louis Mouton  ; Louis Mouton (102.0 ; 37.0) ; gardien (104.0 ; 36.1) 0.59 m/s ; écart 2.29 m
+  4446.4 s ballon (102.5 ; 36.6) z 0.0 v (0.0 ; 0.0) à Louis Mouton  ; Louis Mouton (102.2 ; 36.9) ; gardien (104.1 ; 36.1) 0.60 m/s ; écart 2.03 m
+  4446.5 s ballon (102.7 ; 36.5) z 0.0 v (0.0 ; 0.0) à Louis Mouton  ; Louis Mouton (102.4 ; 36.7) ; gardien (104.1 ; 36.2) 0.84 m/s ; écart 1.74 m
+  4446.6 s ballon (103.0 ; 36.3) z 0.0 v (0.0 ; 0.0) à Louis Mouton  ; Louis Mouton (102.6 ; 36.5) ; gardien (104.0 ; 36.2) 0.12 m/s ; écart 1.45 m
+  4446.7 s ballon (103.0 ; 36.2) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (102.8 ; 36.4) ; gardien (103.0 ; 36.2) 0.65 m/s ; écart 0.24 m
+  4446.8 s ballon (102.8 ; 36.1) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (103.3 ; 36.3) ; gardien (102.8 ; 36.1) 0.77 m/s ; écart 0.60 m
+  4446.9 s ballon (102.7 ; 36.0) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (103.6 ; 36.1) ; gardien (102.7 ; 36.0) 0.92 m/s ; écart 0.86 m
+  4447.0 s ballon (102.6 ; 36.0) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (103.7 ; 35.9) ; gardien (102.6 ; 36.0) 1.08 m/s ; écart 1.14 m
+  4447.1 s ballon (102.5 ; 36.0) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (103.9 ; 35.7) ; gardien (102.5 ; 36.0) 1.24 m/s ; écart 1.41 m
+  4447.2 s ballon (102.4 ; 35.9) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (104.0 ; 35.5) ; gardien (102.4 ; 35.9) 1.39 m/s ; écart 1.69 m
+  4447.3 s ballon (102.2 ; 35.9) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (104.1 ; 35.3) ; gardien (102.2 ; 35.9) 1.54 m/s ; écart 1.98 m
+  4447.4 s ballon (102.1 ; 35.8) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (104.2 ; 35.1) ; gardien (102.1 ; 35.8) 1.67 m/s ; écart 2.28 m
+  4447.5 s ballon (101.9 ; 35.8) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (104.3 ; 35.0) ; gardien (101.9 ; 35.8) 1.80 m/s ; écart 2.57 m
+  4448.0 s ballon (100.9 ; 35.7) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (103.8 ; 34.2) ; gardien (100.9 ; 35.7) 2.30 m/s ; écart 3.27 m
+  4448.5 s ballon (99.6 ; 35.6) z 0.0 v (0.0 ; 0.0) à Zacharie Boucher  ; Louis Mouton (102.1 ; 33.8) ; gardien (99.6 ; 35.6) 2.63 m/s ; écart 3.07 m
+  4449.0 s ballon (98.3 ; 32.5) z 0.0 v (0.0 ; 0.0) à Mouhamed Diop  ; Louis Mouton (100.1 ; 33.3) ; gardien (98.9 ; 35.5) 0.66 m/s ; écart 2.52 m
+  4449.5 s ballon (94.5 ; 36.4) z 0.0 v (-8.3 ; 9.0) à None  ; Louis Mouton (98.2 ; 32.7) ; gardien (99.5 ; 35.0) 2.45 m/s ; écart 2.64 m
+  4450.0 s ballon (90.7 ; 40.6) z 0.0 v (-6.9 ; 7.4) à None  ; Louis Mouton (95.9 ; 33.2) ; gardien (100.9 ; 34.6) 3.35 m/s ; écart 5.16 m
+  4450.5 s ballon (87.5 ; 44.0) z 0.0 v (-5.7 ; 6.2) à None  ; Louis Mouton (93.6 ; 34.6) ; gardien (102.4 ; 34.8) 2.58 m/s ; écart 8.82 m
+  4451.0 s ballon (86.0 ; 44.9) z 0.0 v (0.0 ; 0.0) à Antoine Mille  ; Louis Mouton (91.2 ; 36.5) ; gardien (102.8 ; 35.9) 2.50 m/s ; écart 11.58 m
+  4451.5 s ballon (85.2 ; 44.8) z 0.0 v (0.0 ; 0.0) à Antoine Mille  ; Louis Mouton (88.8 ; 38.7) ; gardien (102.2 ; 37.1) 2.57 m/s ; écart 13.54 m
+  4452.0 s ballon (84.3 ; 44.6) z 0.0 v (0.0 ; 0.0) à Antoine Mille  ; Louis Mouton (86.3 ; 41.2) ; gardien (101.1 ; 37.3) 2.34 m/s ; écart 15.32 m
+  4452.5 s ballon (78.7 ; 48.9) z 0.0 v (-13.4 ; 9.9) à None  ; Louis Mouton (83.7 ; 43.0) ; gardien (100.1 ; 36.6) 2.45 m/s ; écart 17.61 m
+  4453.0 s ballon (72.4 ; 53.6) z 0.0 v (-11.4 ; 8.4) à None  ; Louis Mouton (81.2 ; 43.4) ; gardien (99.0 ; 36.2) 2.67 m/s ; écart 19.15 m
+  4453.5 s ballon (67.2 ; 57.5) z 0.0 v (-9.3 ; 6.9) à None  ; Louis Mouton (78.7 ; 43.2) ; gardien (97.5 ; 36.5) 3.25 m/s ; écart 20.02 m
+    4444.4 s tir Amine El Ouazzani en vol None
+    4444.5 s contre Mouhamed Diop None None
+    4446.7 s plongeon Zacharie Boucher capté Louis Mouton
+    4448.6 s passe Zacharie Boucher None Mouhamed Diop
+    4449.1 s passe Mouhamed Diop None Antoine Mille
+    4452.1 s passe Antoine Mille appel servi dans les pieds Hugo Picard
+graine 7409, tirs en face-à-face : 1 et 1, identiques
+graine 7409, gardien au sol au tir : 0 et 0, identiques
+graine 7409, gardien traversé : 0 et 0, identiques
+
+tir à 1151.6 s : {'joueur': 'Casper Tengstedt', 'face': False, 'surface': True, 'but_m': 11.28, 'gardien_m': 8.38, 'profondeur_m': 2.77, 'visee_m': 2.82, 'bissectrice_m': 0.15, 'angle_but': 35.3, 'angle_libre': 22.2, 'vitesse': 0.651, 'depasse': False, 'gardien': 'Yvon Mvogo', 'au_sol': False, 'arrete': True, 'notes': {'Finishing': 71, 'Composure': 66, 'One on Ones': 70, 'Positioning': 40, 'Reflexes': 75, 'Handling': 60}, 'minute': 19.193, 'equipe': 'away', 'issue': 'capté', 'origine': 'passe en profondeur', 'reaction': 'figé', 'relache': False, 'montant': None, 'montant_suite': None, 'vitesse_ballon': 27.746429043063507, 'tete': False, 'arret': {'geste': 'tir', 'z': 0.34, 'epaule': 1.55, 'tir': 7, 'issue': 'capté', 'cote': 'axe', 's': 1151.9, 'gardien': 'Yvon Mvogo', 'equipe': 'home', 'suite': 'gardien', 'suite_s': 0.0, 'tir_apres': False}}
+  1151.0 s ballon (11.9 ; 31.3) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (12.3 ; 31.2) ; gardien (2.7 ; 33.1) 0.88 m/s ; écart 9.73 m
+  1151.1 s ballon (11.7 ; 31.4) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (12.1 ; 31.2) ; gardien (2.8 ; 33.1) 0.90 m/s ; écart 9.48 m
+  1151.2 s ballon (11.5 ; 31.5) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (11.9 ; 31.3) ; gardien (2.9 ; 33.0) 0.87 m/s ; écart 9.20 m
+  1151.3 s ballon (11.3 ; 31.5) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (11.7 ; 31.4) ; gardien (2.9 ; 33.0) 0.12 m/s ; écart 8.94 m
+  1151.4 s ballon (11.1 ; 31.6) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (11.5 ; 31.5) ; gardien (2.9 ; 33.0) 0.64 m/s ; écart 8.74 m
+  1151.5 s ballon (10.9 ; 31.7) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (11.3 ; 31.5) ; gardien (2.8 ; 33.1) 0.65 m/s ; écart 8.57 m
+  1151.6 s ballon (11.0 ; 31.6) z 0.0 v (-29.2 ; 6.9) à None  ; Casper Tengstedt (11.0 ; 31.6) ; gardien (2.8 ; 33.1) 0.65 m/s ; écart 8.38 m
+  1151.7 s ballon (8.1 ; 32.3) z 0.2 v (-28.1 ; 6.6) à None  ; Casper Tengstedt (10.8 ; 31.7) ; gardien (2.7 ; 33.1) 0.00 m/s ; écart 8.14 m
+  1151.8 s ballon (5.3 ; 33.0) z 0.3 v (-27.0 ; 6.4) à None  ; Casper Tengstedt (10.5 ; 31.9) ; gardien (2.7 ; 33.1) 0.00 m/s ; écart 7.83 m
+  1151.9 s ballon (2.9 ; 33.5) z 0.3 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (10.2 ; 32.1) ; gardien (2.9 ; 33.5) 0.00 m/s ; écart 7.43 m
+  1152.0 s ballon (2.9 ; 33.5) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (9.8 ; 32.3) ; gardien (2.9 ; 33.5) 0.30 m/s ; écart 7.03 m
+  1152.1 s ballon (2.9 ; 33.5) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (9.4 ; 32.5) ; gardien (2.9 ; 33.5) 0.58 m/s ; écart 6.57 m
+  1152.2 s ballon (3.0 ; 33.5) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (9.0 ; 32.7) ; gardien (3.0 ; 33.5) 0.83 m/s ; écart 6.05 m
+  1152.3 s ballon (3.1 ; 33.5) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (8.5 ; 32.9) ; gardien (3.1 ; 33.5) 1.06 m/s ; écart 5.48 m
+  1152.5 s ballon (3.4 ; 33.5) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (7.6 ; 33.3) ; gardien (3.4 ; 33.5) 1.46 m/s ; écart 4.23 m
+  1153.0 s ballon (4.3 ; 33.5) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (5.7 ; 33.4) ; gardien (4.3 ; 33.5) 2.21 m/s ; écart 1.43 m
+  1153.5 s ballon (5.4 ; 33.6) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (5.6 ; 32.9) ; gardien (5.4 ; 33.6) 2.36 m/s ; écart 0.76 m
+  1154.0 s ballon (6.7 ; 33.8) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (6.6 ; 32.5) ; gardien (6.7 ; 33.8) 2.78 m/s ; écart 1.31 m
+  1154.5 s ballon (8.2 ; 33.8) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (8.1 ; 32.5) ; gardien (8.2 ; 33.8) 3.05 m/s ; écart 1.33 m
+  1155.0 s ballon (9.7 ; 33.9) z 0.0 v (0.0 ; 0.0) à Yvon Mvogo  ; Casper Tengstedt (10.0 ; 32.8) ; gardien (9.7 ; 33.9) 3.23 m/s ; écart 1.11 m
+  1155.5 s ballon (12.2 ; 34.4) z 0.0 v (10.8 ; 4.4) à None  ; Casper Tengstedt (11.6 ; 32.6) ; gardien (11.3 ; 33.9) 2.57 m/s ; écart 1.34 m
+  1156.0 s ballon (17.2 ; 36.4) z 0.0 v (9.0 ; 3.6) à None  ; Casper Tengstedt (12.7 ; 31.8) ; gardien (11.7 ; 33.9) 1.02 m/s ; écart 2.31 m
+  1156.5 s ballon (21.4 ; 38.1) z 0.0 v (7.5 ; 3.0) à None  ; Casper Tengstedt (14.1 ; 30.7) ; gardien (10.4 ; 33.9) 3.80 m/s ; écart 4.79 m
+  1157.0 s ballon (24.5 ; 38.9) z 0.0 v (0.0 ; 0.0) à Noah Cadiou  ; Casper Tengstedt (15.8 ; 29.7) ; gardien (8.3 ; 33.9) 4.68 m/s ; écart 8.65 m
+  1157.5 s ballon (25.2 ; 38.6) z 0.0 v (0.0 ; 0.0) à Noah Cadiou  ; Casper Tengstedt (17.5 ; 29.7) ; gardien (6.5 ; 34.3) 2.08 m/s ; écart 11.93 m
+  1158.0 s ballon (26.0 ; 38.4) z 0.0 v (0.0 ; 0.0) à Noah Cadiou  ; Casper Tengstedt (18.9 ; 30.7) ; gardien (6.3 ; 34.5) 0.59 m/s ; écart 13.21 m
+  1158.5 s ballon (27.1 ; 38.3) z 0.0 v (0.0 ; 0.0) à Noah Cadiou  ; Casper Tengstedt (20.3 ; 32.2) ; gardien (6.7 ; 34.5) 0.60 m/s ; écart 13.82 m
+    1147.8 s passe Aron Dønnum None Mathis Saka
+    1149.0 s passe Mathis Saka None Casper Tengstedt
+    1151.6 s tir Casper Tengstedt en vol None
+    1151.9 s arrêt Yvon Mvogo capté None
+    1155.4 s passe Yvon Mvogo None Noah Cadiou
+
+possession à 4407.3 s : {'porteur': 'Casper Tengstedt', 'equipe': 'away', 'gardien': 'Yvon Mvogo', 'debut_s': 4405.7, 'traverse_m': None, 'sur_ligne': False, 'min_m': 12.63, 'face_s': 4405.7, 'face_but_m': 19.16, 'geometrie': {'but_m': 15.94, 'gardien_m': 12.63, 'profondeur_m': 3.33, 'visee_m': 3.99, 'bissectrice_m': 0.34, 'angle_but': 25.7, 'angle_libre': 17.0, 'vitesse': 0.439, 'depasse': False}, 'fin_s': 4407.3, 'direction': 'en retrait', 'face': True, 'gestes_gardien': 0, 'gestes_defenseur': 0, 'gestes_reussis': 0, 'plongeon_rate': False, 'issue': 'passe', 'detail': None}
+  4406.7 s ballon (16.6 ; 32.4) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (17.0 ; 32.5) ; gardien (3.5 ; 34.0) 0.25 m/s ; écart 13.59 m
+  4406.8 s ballon (16.4 ; 32.3) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (16.8 ; 32.4) ; gardien (3.5 ; 34.0) 0.29 m/s ; écart 13.37 m
+  4406.9 s ballon (16.2 ; 32.2) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (16.6 ; 32.3) ; gardien (3.5 ; 34.0) 0.32 m/s ; écart 13.21 m
+  4407.0 s ballon (16.0 ; 32.1) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (16.4 ; 32.3) ; gardien (3.4 ; 33.9) 0.36 m/s ; écart 13.04 m
+  4407.1 s ballon (15.7 ; 32.1) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (16.1 ; 32.2) ; gardien (3.4 ; 33.9) 0.39 m/s ; écart 12.86 m
+  4407.2 s ballon (15.6 ; 32.0) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (15.9 ; 32.1) ; gardien (3.4 ; 33.9) 0.41 m/s ; écart 12.71 m
+  4407.3 s ballon (15.4 ; 32.0) z 0.0 v (0.0 ; 0.0) à Casper Tengstedt  ; Casper Tengstedt (15.8 ; 32.1) ; gardien (3.3 ; 33.9) 0.44 m/s ; écart 12.63 m
+  4407.4 s ballon (15.8 ; 32.1) z 0.0 v (7.8 ; 2.5) à None  ; Casper Tengstedt (15.8 ; 32.1) ; gardien (3.3 ; 33.8) 0.46 m/s ; écart 12.61 m
+  4407.5 s ballon (16.6 ; 32.3) z 0.0 v (7.6 ; 2.4) à None  ; Casper Tengstedt (15.7 ; 32.1) ; gardien (3.3 ; 33.9) 0.50 m/s ; écart 12.61 m
+  4407.6 s ballon (17.3 ; 32.6) z 0.0 v (7.3 ; 2.3) à None  ; Casper Tengstedt (15.7 ; 32.1) ; gardien (3.3 ; 33.9) 0.68 m/s ; écart 12.59 m
+  4407.7 s ballon (18.0 ; 32.8) z 0.0 v (7.1 ; 2.2) à None  ; Casper Tengstedt (15.7 ; 32.1) ; gardien (3.3 ; 34.0) 0.86 m/s ; écart 12.54 m
+  4407.8 s ballon (18.8 ; 33.0) z 0.0 v (6.8 ; 2.2) à None  ; Casper Tengstedt (15.6 ; 32.2) ; gardien (3.3 ; 34.1) 1.02 m/s ; écart 12.46 m
+  4407.9 s ballon (19.4 ; 33.2) z 0.0 v (6.6 ; 2.1) à None  ; Casper Tengstedt (15.5 ; 32.2) ; gardien (3.3 ; 34.2) 1.17 m/s ; écart 12.35 m
+  4408.0 s ballon (20.1 ; 33.4) z 0.0 v (6.4 ; 2.0) à None  ; Casper Tengstedt (15.4 ; 32.3) ; gardien (3.4 ; 34.3) 1.30 m/s ; écart 12.21 m
+  4408.5 s ballon (20.9 ; 33.8) z 0.0 v (0.0 ; 0.0) à Mathis Saka  ; Casper Tengstedt (14.8 ; 33.0) ; gardien (3.8 ; 34.7) 1.01 m/s ; écart 11.12 m
+  4409.0 s ballon (19.7 ; 33.8) z 0.0 v (0.0 ; 0.0) à Mathis Saka  ; Casper Tengstedt (13.9 ; 34.1) ; gardien (3.9 ; 34.7) 0.54 m/s ; écart 10.09 m
+  4409.5 s ballon (18.4 ; 33.8) z 0.0 v (0.0 ; 0.0) à Mathis Saka  ; Casper Tengstedt (12.9 ; 35.5) ; gardien (3.6 ; 34.7) 0.58 m/s ; écart 9.33 m
+  4410.0 s ballon (16.9 ; 33.8) z 0.0 v (0.0 ; 0.0) à Mathis Saka  ; Casper Tengstedt (11.9 ; 37.0) ; gardien (3.3 ; 34.8) 0.61 m/s ; écart 8.92 m
+  4410.5 s ballon (15.4 ; 33.8) z 0.0 v (0.0 ; 0.0) à Mathis Saka  ; Casper Tengstedt (11.0 ; 38.2) ; gardien (3.0 ; 34.7) 0.63 m/s ; écart 8.71 m
+  4411.0 s ballon (10.9 ; 28.7) z 0.0 v (-11.5 ; -15.7) à None  ; Casper Tengstedt (10.4 ; 38.4) ; gardien (2.7 ; 34.6) 1.38 m/s ; écart 8.62 m
+  4411.5 s ballon (5.5 ; 21.4) z 0.0 v (-9.9 ; -13.4) à None  ; Casper Tengstedt (10.6 ; 37.8) ; gardien (2.0 ; 33.7) 3.43 m/s ; écart 9.60 m
+  4412.0 s ballon (0.8 ; 15.0) z 0.0 v (-8.4 ; -11.4) à None  ; Casper Tengstedt (11.0 ; 36.8) ; gardien (1.2 ; 31.7) 5.07 m/s ; écart 11.09 m
+  4412.5 s ballon (0.0 ; 0.0) z 0.0 v (0.0 ; 0.0) à None corner ; Casper Tengstedt (11.5 ; 35.3) ; gardien (0.8 ; 29.6) 2.48 m/s ; écart 12.15 m
+  4413.0 s ballon (0.0 ; 0.0) z 0.0 v (0.0 ; 0.0) à None corner ; Casper Tengstedt (12.0 ; 33.6) ; gardien (1.1 ; 29.2) 1.10 m/s ; écart 11.73 m
+  4413.5 s ballon (0.0 ; 0.0) z 0.0 v (0.0 ; 0.0) à None corner ; Casper Tengstedt (12.5 ; 31.9) ; gardien (1.8 ; 29.4) 1.62 m/s ; écart 11.07 m
+  4414.0 s ballon (0.0 ; 0.0) z 0.0 v (0.0 ; 0.0) à None corner ; Casper Tengstedt (13.4 ; 30.4) ; gardien (2.5 ; 30.0) 2.05 m/s ; écart 10.95 m
+    4404.5 s passe Aron Dønnum passe en retrait Casper Tengstedt
+    4407.4 s passe Casper Tengstedt passe en retrait Mathis Saka
+    4410.6 s tir Mathis Saka en vol None
+    4410.7 s contre Noah Cadiou None None
+    4411.7 s duel d'épaule Arthur Avom plus fort Mathis Saka

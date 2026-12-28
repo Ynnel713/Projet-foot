@@ -63,7 +63,7 @@ Décision du propriétaire du 27/12/2026 (« Plus de 7h par ticket n'est juste p
 1. Écrire `serie.json` (hors du dépôt ; format et exemple de champs : `scripts/serie_github.py`). `ref` vide : le code présent ; sinon une ancienne révision, jouée avec les outils présents.
 2. `uv run python scripts/serie_github.py preparer NOM serie.json --avec <sondes>` : liste les fichiers, puis affiche la commande d'envoi. **Relire la liste : tout y devient public.** Le script fabrique un commit à part (`git commit-tree`), sans toucher à la branche ni à l'index.
 3. Lancer la commande affichée, seule, telle quelle. C'est la seule forme d'envoi que le verrou laisse passer sans clôture (`refs/heads/mesure/…`, un commit désigné) ; `main`, la branche de travail et tout `git commit` restent fermés.
-4. `… etat NOM`, puis `… recuperer NOM DOSSIER`. Un lot dont la machine s'est bloquée avant de jouer se relance seul (`gh api -X POST repos/Ynnel713/Projet-foot/actions/runs/<id>/rerun-failed-jobs`), mêmes graines, même code. Au-delà d'environ 200 lots relancés, GitHub peut refuser les listes de 100 travaux (erreur 502, 28/12/2026) : les demander par 30 (`jobs_of` du script, à corriger au `L106`). Le résultat revient par le journal du travail « reunir », avec empreinte ; un journal coupé, un fichier manquant, ou deux contenus différents sous un même nom, est refusé : le réseau du poste n'atteint pas l'hébergeur des fichiers de GitHub.
+4. `… etat NOM`, puis `… recuperer NOM DOSSIER`. Un lot dont la machine s'est bloquée avant de jouer se relance seul (`gh api -X POST repos/Ynnel713/Projet-foot/actions/runs/<id>/rerun-failed-jobs`), mêmes graines, même code. Au-delà d'environ 200 lots relancés, GitHub peut refuser les listes de 100 travaux (erreur 502, 28/12/2026) : les demander par 30 (fait dans `jobs_of` au `L106`). Le résultat revient par le journal du travail « reunir », avec empreinte ; un journal coupé, un fichier manquant, ou deux contenus différents sous un même nom, est refusé : le réseau du poste n'atteint pas l'hébergeur des fichiers de GitHub.
 
 - **Égalité vérifiée** : 8 matchs du même moteur (`L100a1`, graines 0 à 7), trois relevés identiques sur GitHub et sur le poste. À refaire si l'image `ubuntu-24.04`, Python ou une dépendance change : joindre 8 matchs déjà joués à la série.
 - Règles inchangées : critères et contrôle de sonde avant l'envoi, tailles de série, rejeu 100 à 199, avant et après sur les mêmes graines. Une branche `mesure/…` ne se fusionne jamais ; elle garde le code exact d'une série.
@@ -74,7 +74,7 @@ Décision du propriétaire du 27/12/2026 (« Plus de 7h par ticket n'est juste p
 À graine égale, un match joué dans le cloud n'est pas celui du PC (détail : `poste-pc.md`). En conséquence :
 - toute comparaison avant/après joue **les deux** séries dans le cloud ;
 - le premier ticket moteur rejoue donc sa base dans le cloud : ne pas apparier un « après » du cloud à un relevé du PC (`L101-*`, `L201-*`) ;
-- avant la porte 3 (`L106`), rejouer dans le cloud, mêmes révisions et mêmes graines, par une DEC datée avant la série, les références mesurées sur le PC que cite la règle commune de `portes.md` :
+- **fait au `L106` (28/12/2026, DEC-322)** : relevés `L106-porte1-0-99-banc.json`, `L106-porte1-100-199-banc.json`, `L188-cloud-100.json`, `L106-l188-100-199-banc.json`, `L106-avant-0-99-trace.json` et `L106-avant-100-199-trace.json` (`d26dc1aa`), dans `.scratch/v2-realisme/mesures/`. Consigne d'origine : avant la porte 3 (`L106`), rejouer dans le cloud, mêmes révisions et mêmes graines, par une DEC datée avant la série, les références mesurées sur le PC que cite la règle commune de `portes.md` :
 
 | Référence | Relevés du PC | À rejouer |
 |---|---|---|
@@ -99,7 +99,7 @@ Règle inchangée : **ne jamais commiter `data/externe` ni ces logos** (dépôt 
 
 ## Tableau des tickets restants
 
-`tickets-restants-2026.xlsx`, à la racine, est suivi par Git depuis le 27/12/2026 (DEC-302, décision du propriétaire). **Il est public** : aucune donnée personnelle, ni dans les cellules ni dans les propriétés du fichier. Contenu à jour au 27/12/2026, après le `v2-correctifs-ecran/06`.
+`tickets-restants-2026.xlsx`, à la racine, est suivi par Git depuis le 27/12/2026 (DEC-302, décision du propriétaire). **Il est public** : aucune donnée personnelle, ni dans les cellules ni dans les propriétés du fichier. Contenu à jour au 28/12/2026, après le `v2-realisme/L106`.
 - Ce qu'il faut y changer à la fin de chaque ticket : `CLAUDE.md`, « Terminer une tâche », point 7.
 - Le modifier avec `openpyxl` (`uv run python`), sans toucher aux formules ni aux styles, puis le rouvrir pour contrôler les cellules changées. S'il a été ouvert dans Excel, vider `wb.properties.lastModifiedBy` : Excel y écrit le nom de l'utilisateur.
 - **Avant la revue de clôture**, et l'inscrire dans `FICHIERS` : sinon le verrou refuse le commit (« fichiers indexés non revus »). Une modification après la revue la rouvre.

@@ -1,0 +1,151 @@
+# Contrôle des outils du L106 (28/12/2026, GitHub, matchs entiers) : chaque sonde dans le passage commun contre la même sonde seule, et contre un match sans sonde
+# « ligne » DIFFÉRENT sur d26dc1aa, graines 1 à 4 : 16e décimale d'une somme, ordre des deux équipes variable d'un processus à l'autre (PYTHONHASHSEED 0, 1, 3 : égal ; 2 : 610,0434748972028 contre ...2026) ; comparaison portée à douze chiffres
+== ctl-*
+moteur b9b6e26ebc81bcb6
+graine 0, match : identique au match sans sonde (22daae411c3d)
+graine 0, banc : identique à la sonde seule, 4317500 octets
+graine 0, trace : identique à la sonde seule, 2307717 octets
+graine 0, ligne : identique à la sonde seule, 735 octets
+graine 0, alignement : identique à la sonde seule, 416 octets
+graine 0, l101 : identique à la sonde seule, 1165 octets
+moteur b9b6e26ebc81bcb6
+graine 1, match : identique au match sans sonde (1ec7d45301f6)
+graine 1, banc : identique à la sonde seule, 4213707 octets
+graine 1, trace : identique à la sonde seule, 1201001 octets
+graine 1, ligne : identique à la sonde seule, 734 octets
+graine 1, alignement : identique à la sonde seule, 419 octets
+graine 1, l101 : identique à la sonde seule, 1478 octets
+moteur b9b6e26ebc81bcb6
+graine 2, match : identique au match sans sonde (2277a1f448b2)
+graine 2, banc : identique à la sonde seule, 4188918 octets
+graine 2, trace : identique à la sonde seule, 1032676 octets
+graine 2, ligne : identique à la sonde seule, 736 octets
+graine 2, alignement : identique à la sonde seule, 418 octets
+graine 2, l101 : identique à la sonde seule, 3337 octets
+moteur b9b6e26ebc81bcb6
+graine 0, match : identique au match sans sonde (22daae411c3d)
+graine 0, marqueur : identique à la sonde seule, 4067613 octets
+graine 0, grappes : identique à la sonde seule, 191642 octets
+graine 0, passes : identique à la sonde seule, 1167181 octets
+graine 0, cote : identique à la sonde seule, 185613 octets
+graine 0, suivi : identique à la sonde seule, 30893 octets
+moteur b9b6e26ebc81bcb6
+graine 1, match : identique au match sans sonde (1ec7d45301f6)
+graine 1, marqueur : identique à la sonde seule, 3611980 octets
+graine 1, grappes : identique à la sonde seule, 168951 octets
+graine 1, passes : identique à la sonde seule, 978477 octets
+graine 1, cote : identique à la sonde seule, 108157 octets
+graine 1, suivi : identique à la sonde seule, 10281 octets
+moteur b9b6e26ebc81bcb6
+graine 2, match : identique au match sans sonde (2277a1f448b2)
+graine 2, marqueur : identique à la sonde seule, 3874511 octets
+graine 2, grappes : identique à la sonde seule, 191430 octets
+graine 2, passes : identique à la sonde seule, 1124523 octets
+graine 2, cote : identique à la sonde seule, 145529 octets
+graine 2, suivi : identique à la sonde seule, 30830 octets
+moteur 93222707b6e059d7
+graine 0, match : identique au match sans sonde (8beb1c6e55b7)
+graine 0, banc : identique à la sonde seule, 4403169 octets
+graine 0, ecran : identique à la sonde seule, 4029 octets
+graine 0, trace : identique à la sonde seule, 2279414 octets
+graine 0, ligne : identique à la sonde seule, 633 octets
+graine 0, alignement : identique à la sonde seule, 416 octets
+moteur 93222707b6e059d7
+graine 1, match : identique au match sans sonde (782f7ac6fc3b)
+graine 1, banc : identique à la sonde seule, 4355806 octets
+graine 1, ecran : identique à la sonde seule, 4213 octets
+graine 1, trace : identique à la sonde seule, 1214739 octets
+graine 1, ligne : DIFFÉRENT à la sonde seule, 634 octets
+graine 1, alignement : identique à la sonde seule, 419 octets
+moteur 93222707b6e059d7
+graine 2, match : identique au match sans sonde (4adba2f93eb0)
+graine 2, banc : identique à la sonde seule, 4264461 octets
+graine 2, ecran : identique à la sonde seule, 3981 octets
+graine 2, trace : identique à la sonde seule, 990200 octets
+graine 2, ligne : DIFFÉRENT à la sonde seule, 634 octets
+graine 2, alignement : identique à la sonde seule, 418 octets
+moteur 93222707b6e059d7
+graine 3, match : identique au match sans sonde (8ac924da60e2)
+graine 3, banc : identique à la sonde seule, 4349309 octets
+graine 3, ecran : identique à la sonde seule, 4246 octets
+graine 3, trace : identique à la sonde seule, 1315236 octets
+graine 3, ligne : DIFFÉRENT à la sonde seule, 632 octets
+graine 3, alignement : identique à la sonde seule, 418 octets
+moteur 93222707b6e059d7
+graine 4, match : identique au match sans sonde (de127ed5aed4)
+graine 4, banc : identique à la sonde seule, 4389828 octets
+graine 4, ecran : identique à la sonde seule, 4219 octets
+graine 4, trace : identique à la sonde seule, 1333128 octets
+graine 4, ligne : DIFFÉRENT à la sonde seule, 629 octets
+graine 4, alignement : identique à la sonde seule, 415 octets
+moteur 58d10bccec0e074c
+graine 0, match : identique au match sans sonde (ca48ed53c896)
+graine 0, banc : identique à la sonde seule, 4545302 octets
+moteur 58d10bccec0e074c
+graine 1, match : identique au match sans sonde (ad27a53dd4df)
+graine 1, banc : identique à la sonde seule, 4284374 octets
+moteur 58d10bccec0e074c
+graine 2, match : identique au match sans sonde (60f5a106fdbe)
+graine 2, banc : identique à la sonde seule, 4330283 octets
+moteur 58d10bccec0e074c
+graine 3, match : identique au match sans sonde (86edc778c279)
+graine 3, banc : identique à la sonde seule, 4340260 octets
+moteur 58d10bccec0e074c
+graine 4, match : identique au match sans sonde (548198aa1763)
+graine 4, banc : identique à la sonde seule, 4448533 octets
+== ctl-commun
+moteur b9b6e26ebc81bcb6
+graine 7400, match : identique au match sans sonde (07bb9f2bd5ac)
+graine 7400, face : identique à la sonde seule, 11761 octets
+graine 7400, l101 : identique à la sonde seule, 2926 octets
+moteur b9b6e26ebc81bcb6
+graine 7401, match : identique au match sans sonde (f2c87268175b)
+graine 7401, face : identique à la sonde seule, 12136 octets
+graine 7401, l101 : identique à la sonde seule, 2723 octets
+== relevé des face-à-face contre les sondes des L100a1 et L100b (graines 7400 à 7409, matchs entiers)
+graine 7400, tirs en face-à-face : 0 et 0, identiques
+graine 7400, gardien au sol au tir : 0 et 0, identiques
+graine 7400, gardien traversé : 0 et 0, identiques
+graine 7401, tirs en face-à-face : 2 et 2, identiques
+graine 7401, gardien au sol au tir : 0 et 0, identiques
+graine 7401, gardien traversé : 1 et 1, identiques
+graine 7402, tirs en face-à-face : 0 et 0, identiques
+graine 7402, gardien au sol au tir : 0 et 0, identiques
+graine 7402, gardien traversé : 0 et 0, identiques
+graine 7403, tirs en face-à-face : 2 et 2, identiques
+graine 7403, gardien au sol au tir : 0 et 0, identiques
+graine 7403, gardien traversé : 1 et 1, identiques
+graine 7404, tirs en face-à-face : 6 et 6, identiques
+graine 7404, gardien au sol au tir : 0 et 0, identiques
+graine 7404, gardien traversé : 1 et 1, identiques
+graine 7405, tirs en face-à-face : 2 et 2, identiques
+graine 7405, gardien au sol au tir : 0 et 0, identiques
+graine 7405, gardien traversé : 1 et 1, identiques
+graine 7406, tirs en face-à-face : 0 et 0, identiques
+graine 7406, gardien au sol au tir : 0 et 0, identiques
+graine 7406, gardien traversé : 1 et 1, identiques
+graine 7407, tirs en face-à-face : 2 et 2, identiques
+graine 7407, gardien au sol au tir : 0 et 0, identiques
+graine 7407, gardien traversé : 0 et 0, identiques
+graine 7408, tirs en face-à-face : 3 et 3, identiques
+graine 7408, gardien au sol au tir : 0 et 0, identiques
+graine 7408, gardien traversé : 0 et 0, identiques
+graine 7409, tirs en face-à-face : 1 et 1, identiques
+graine 7409, gardien au sol au tir : 0 et 0, identiques
+graine 7409, gardien traversé : 0 et 0, identiques
+== 6d52f4a0
+moteur 92aec83491e2afb6
+graine 1, match : identique au match sans sonde (a86e15c925cb)
+graine 1, trace : identique à la sonde seule, 1286262 octets
+== 91ae86f3
+moteur 74a85b369686b3f7
+graine 1, match : identique au match sans sonde (b8ca18f37706)
+graine 1, trace : identique à la sonde seule, 1096042 octets
+== 164def07
+moteur 3ef2a32aca0b7703
+graine 1, match : identique au match sans sonde (b4ad0b46e694)
+graine 1, trace : identique à la sonde seule, 1133340 octets
+== 7a8a327b
+moteur 3970f88bf61ff594
+graine 1, match : identique au match sans sonde (4c1137efcd7d)
+graine 1, trace : identique à la sonde seule, 1094566 octets

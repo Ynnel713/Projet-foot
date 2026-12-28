@@ -1,0 +1,10 @@
+24 matchs du moteur (graines 0 à 23, cloud), 20 SkillCorner, 2 Metrica ; scripts/sonde_coulissement.py, règle du L54b2b (DEC-267, ± 20 %)
+contrôle, ligne 6 de la porte 2 : 0.2554, côté faible 0.2251 (L195, 100 matchs : 0.2539 et 0.2252)
+  côté faible, SkillCorner, à l'image : moteur 0.28 [0.27 ; 0.28], réel 0.32 [0.31 ; 0.34], écart -13.6% [-17.0% ; -10.3%] : ordre de grandeur
+  côté faible, SkillCorner, estimées comprises : moteur 0.28 [0.28 ; 0.29], réel 0.30 [0.29 ; 0.31], écart -6.9% [-9.9% ; -3.8%] : ordre de grandeur
+  côté faible, Metrica : moteur 0.28 [0.27 ; 0.28], réel 0.26 [0.23 ; 0.28], écart 9.1% [-1.9% ; 22.0%] : non tranché
+  côté faible -> ordre de grandeur
+  côté fort, SkillCorner, à l'image : moteur 0.18 [0.17 ; 0.18], réel 0.26 [0.26 ; 0.27], écart -33.5% [-36.3% ; -30.6%] : ÉCART SIGNALÉ, moins que le réel
+  côté fort, SkillCorner, estimées comprises : moteur 0.18 [0.17 ; 0.18], réel 0.25 [0.24 ; 0.26], écart -30.1% [-32.7% ; -27.2%] : ÉCART SIGNALÉ, moins que le réel
+  côté fort, Metrica : moteur 0.17 [0.17 ; 0.18], réel 0.23 [0.20 ; 0.27], écart -25.5% [-36.4% ; -10.6%] : non tranché
+  côté fort -> ÉCART SIGNALÉ, moins que le réel

@@ -1,0 +1,10 @@
+matchs : 300
+identiques hors champs corrigés : 300
+valeurs au-dessus : 0
+changées sans raison : 0
+geste contre le gardien : 0
+gestes_defenseur, avant et après : [313, 278]
+gestes_reussis, avant et après : [165, 130]
+plongeon_rate, avant et après : [242, 214]
+empreintes identiques : 300 sur 300 ; moteurs ba96e791 b9b6e26ebc81bcb6 | 2b0c12f2 b9b6e26ebc81bcb6
+=> SÉRIE VALIDE

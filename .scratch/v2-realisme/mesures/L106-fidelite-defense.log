@@ -1,0 +1,85 @@
+864 matchs ; extension 0
+
+TACKLING (absence démontrable : oui)
+  part des duels disputés gagnés : 0.520 à 85, 0.359 à 60, écart +36.6% [+30.4% ; +42.7%], 54 graines -> visible
+  tacles gagnés par tacle tenté : 0.506 à 85, 0.355 à 60, écart +35.1% [+28.3% ; +42.2%], 54 graines -> visible (compteur, sans vote)
+  formule, tacle gagné face à Strength 65, avant l'angle : 0.435 à 60, 0.743 à 85 (+52%) ; plate à partir de 98
+  => visible ; cause : —
+  porte 3, règle E (une série) : TENU
+
+MARKING (absence démontrable : oui)
+  distance à l'attaquant marqué (m), à 25 m ou moins du but : 3.811 à 85, 4.479 à 60, écart -16.1% [-18.8% ; -13.4%], 36 graines -> visible
+  distance à l'attaquant demandée au marqueur (m) : 1.313 à 85, 2.683 à 60, écart -68.6% [-69.6% ; -67.5%], 36 graines -> visible (compteur, sans vote)
+  formule, distance de marquage (m) : 2.622 à 60, 1.183 à 85 (-76%) ; plate à partir de 98
+  => visible ; cause : —
+  porte 3, règle E (une série) : TENU
+  D-91, sans vote : 2399 réceptions du couloir à 35 m ou moins ; receveur à 25 m ou moins du but 1.5% ; marqué par le latéral au départ de la passe 0.5%
+
+POSITIONING (absence démontrable : oui)
+  distance à la place demandée (m), défense placée : 4.308 à 85, 5.030 à 60, écart -15.5% [-16.4% ; -14.5%], 36 graines -> visible
+  retard du défenseur le plus reculé (m), ballon à plus de 25 m : 2.555 à 85, 3.285 à 60, écart -25.0% [-26.7% ; -23.3%], 36 graines -> visible (indicateur direct)
+  erreur de placement portée (m), défense placée : 0.505 à 85, 2.182 à 60, écart -124.8% [-125.1% ; -124.6%], 36 graines -> visible (compteur, sans vote)
+  formule, erreur de placement (m) : 2.162 à 60, 0.500 à 85 (-125%) ; plate à partir de 79
+  => visible ; cause : —
+  porte 3, règle E (une série) : TENU
+  lectures de D-90, sans vote :
+  passes adverses coupées, pour 100 (équipe) : 9.581 à 85, 9.587 à 60, écart -0.1% [-3.3% ; +3.3%], 36 graines
+  passes coupées par un joueur qui les a lues, pour 100 (équipe) : 2.855 à 85, 2.810 à 60, écart +1.6% [-4.7% ; +8.7%], 36 graines
+  passes au sol coupées sans les avoir lues, pour 100 (équipe) : 5.895 à 85, 5.934 à 60, écart -0.7% [-4.8% ; +3.5%], 36 graines
+  passes en l'air coupées, pour 100 (équipe) : 0.832 à 85, 0.843 à 60, écart -1.4% [-15.2% ; +10.8%], 36 graines
+  passes coupées, ballon à 40-70 m, pour 100 (équipe) : 7.771 à 85, 7.776 à 60, écart -0.1% [-5.4% ; +5.3%], 36 graines
+  passes adverses coupées, pour 100 (centraux) : 1.584 à 85, 1.695 à 60, écart -6.8% [-15.2% ; +1.7%], 36 graines
+  passes coupées par un joueur qui les a lues, pour 100 (centraux) : 0.364 à 85, 0.360 à 60, écart +1.4% [-18.6% ; +20.3%], 36 graines
+  passes au sol coupées sans les avoir lues, pour 100 (centraux) : 0.906 à 85, 0.992 à 60, écart -9.1% [-19.0% ; +1.2%], 36 graines
+  passes en l'air coupées, pour 100 (centraux) : 0.314 à 85, 0.344 à 60, écart -9.0% [-28.4% ; +9.4%], 36 graines
+  passes coupées, ballon à 40-70 m, pour 100 (centraux) : 0.782 à 85, 0.865 à 60, écart -10.1% [-27.3% ; +7.4%], 36 graines
+
+ANTICIPATION (absence démontrable : oui)
+  passes adverses coupées, pour 100 : 9.949 à 85, 9.646 à 60, écart +3.1% [+0.3% ; +6.0%], 54 graines -> établi, peu visible
+  passes coupées par un joueur qui les a lues, pour 100 : 3.967 à 85, 1.881 à 60, écart +71.4% [+65.6% ; +77.1%], 54 graines -> visible (indicateur direct)
+  passes adverses lues par un joueur de champ au moins, pour 100 : 28.755 à 85, 15.596 à 60, écart +59.3% [+57.4% ; +61.3%], 54 graines -> visible (compteur, sans vote)
+  formule, lire une passe : 0.368 à 60, 0.751 à 85 (+69%) ; plate à partir de 95
+  => établi, peu visible ; cause : effet dilué
+  porte 3, règle E (une série) : TENU
+  lectures de D-90, sans vote :
+  passes adverses coupées, pour 100 (équipe) : 9.949 à 85, 9.646 à 60, écart +3.1% [+0.3% ; +6.0%], 54 graines
+  passes coupées par un joueur qui les a lues, pour 100 (équipe) : 3.967 à 85, 1.881 à 60, écart +71.4% [+65.6% ; +77.1%], 54 graines
+  passes au sol coupées sans les avoir lues, pour 100 (équipe) : 5.152 à 85, 6.959 à 60, écart -29.9% [-33.9% ; -26.1%], 54 graines
+  passes en l'air coupées, pour 100 (équipe) : 0.831 à 85, 0.806 à 60, écart +3.0% [-9.4% ; +14.6%], 54 graines
+  passes coupées, ballon à 40-70 m, pour 100 (équipe) : 8.313 à 85, 7.781 à 60, écart +6.6% [+1.7% ; +11.5%], 54 graines
+  passes adverses coupées, pour 100 (centraux) : 1.534 à 85, 1.762 à 60, écart -13.8% [-21.7% ; -5.4%], 54 graines
+  passes coupées par un joueur qui les a lues, pour 100 (centraux) : 0.427 à 85, 0.251 à 60, écart +51.9% [+35.3% ; +68.2%], 54 graines
+  passes au sol coupées sans les avoir lues, pour 100 (centraux) : 0.794 à 85, 1.196 à 60, écart -40.4% [-49.9% ; -31.2%], 54 graines
+  passes en l'air coupées, pour 100 (centraux) : 0.314 à 85, 0.315 à 60, écart -0.4% [-21.8% ; +20.2%], 54 graines
+  passes coupées, ballon à 40-70 m, pour 100 (centraux) : 0.711 à 85, 0.900 à 60, écart -23.5% [-38.4% ; -8.3%], 54 graines
+
+WORK RATE (absence démontrable : oui)
+  vitesse du presseur désigné à plus de 3 m du porteur (m/s) : 4.879 à 85, 4.386 à 60, écart +10.6% [+10.2% ; +11.0%], 36 graines -> établi, peu visible
+  allure demandée au presseur (part de sa vitesse maximale) : 0.927 à 85, 0.738 à 60, écart +22.7% [+22.5% ; +22.9%], 36 graines -> visible (compteur, sans vote)
+  formule, part de la vitesse max au pressing : 0.780 à 60, 1.000 à 85 (+25%) ; plate à partir de 80
+  => établi, peu visible ; cause : effet dilué
+  porte 3, règle E (une série) : TENU
+
+TEAMWORK (absence démontrable : non)
+  départs du bloc vers le ballon, par 30 min de ballon adverse : 0.000 à 85, 331.821 à 60, écart -200.0% [-200.0% ; -200.0%], 108 graines -> visible
+  formule, quitter le bloc, par tirage de 5 s : 0.166 à 60, 0.000 à 85 (-200%) ; plate à partir de 79
+  => visible ; cause : —
+  porte 3, règle E (une série) : TENU
+
+AGGRESSION (absence démontrable : oui)
+  fautes, par 30 min de ballon adverse : 36.742 à 85, 13.615 à 60, écart +91.9% [+87.6% ; +95.9%], 108 graines -> visible
+  fautes par tacle tenté : 0.658 à 85, 0.376 à 60, écart +54.7% [+50.8% ; +58.6%], 108 graines -> visible (compteur, sans vote)
+  formule, tacle qui fait faute, avant l'issue : 0.280 à 60, 0.519 à 85 (+60%) ; plate à partir de 95
+  => visible ; cause : —
+  porte 3, règle E (une série) : TENU
+
+TÉMOINS DU FORÇAGE (Tackling visible, Aggression visible avec plus de fautes) : tenus
+
+TÉMOINS (jamais une cible) : buts par match, équipe à 85 puis à 60
+  Tackling : 3.42, 2.97
+  Marking : 3.03, 3.10
+  Positioning : 3.43, 2.62
+  Anticipation : 3.08, 2.78
+  Work Rate : 3.19, 2.93
+  Teamwork : 3.14, 3.30
+  Aggression : 3.00, 2.97

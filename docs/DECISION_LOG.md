@@ -4275,3 +4275,28 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : premier rouge confirmé : arrêt et retour au propriétaire, aucun correctif dans le `L106`.
 - **Décisions liées, même réponse** : (a) SkillCorner et Metrica téléchargés (environ 2 Go, hors Git) ; si notre pressing fait au moins aussi bien que ces matchs, ils deviennent la référence de D-82, sinon la porte 1 reste la règle ; résultat montré au propriétaire avant la mesure du candidat. (b) Recalage de la table du risque de passe (DEC-265, point 1) reporté en phase 4, une seule fois ; date avec l'ordre de la phase (DEC-321). (c) Porteurs des dettes restantes : tableau de la partie 4 du projet (`L106-contrat-propose.md`), dont le `L150` avancé en phase 4 et un petit ticket pour D-107 et D-108 après le `L202`.
 - **Statut** : validée par le propriétaire : « oui aux cinq points » (28/12/2026).
+
+### DEC-324 — Pressings récupérateurs (D-82) : la porte 1 reste la référence (règle de la DEC-294)
+
+- **Date** : 28/12/2026, 13 h (heure française), écrite avant toute lecture de D-82 sur le candidat de la porte
+- **Ticket** : `v2-realisme/L106` ; applique DEC-294 et DEC-323 (a)
+- **Question** : juge-t-on les pressings du candidat contre les vrais matchs ou contre la porte 1 ?
+- **Contexte** : 100 matchs par moteur (cloud, graines 0 à 99) contre 20 matchs SkillCorner, même définition (`L106-d82-references.log`). Réel : 21,8 % des pressings suivis d'une récupération dans les 5 s. `L164d` : 16,4 %, E = − 24,5 % [− 28,7 ; − 20,0] : vrai défaut. Porte 1 : 20,6 %, E = − 5,3 % [− 10,2 ; + 0,2] : ambigu. Instrument : 0 écart avec le banc sur 200 matchs, après correction du contrôle à 5 s pile (`L106-d82-banc.log`), la définition qui décide inchangée ; demi-intervalle 4,4 points, sous la limite de 12.
+- **Décision** : pas de déplacement ; la ligne 4 de la batterie se lit contre la porte 1, sans exception.
+- **Justification** : règle écrite d'avance ; le déplacement n'était possible que si le moteur faisait au moins aussi bien que le réel.
+- **À retenir pour le `L27`** : l'écart est près du but de l'équipe qui a le ballon (0,07 à 0,09 contre 0,21 à 0,23 au réel) et au milieu (0,15 à 0,16 contre 0,21), pas près du but adverse (0,25 contre 0,22 à 0,26) ; le moteur ouvre 833 pressings par match contre 325, et le jeu s'y arrête bien moins souvent pendant un pressing (4,7 % contre 21,0 %). Lecture par case, sans intervalle propre.
+- **Risques** : porteur et presseur du réel tirés d'images partielles (variante à l'image : même résultat) ; Metrica, 2 matchs, donne un réel plus haut (30,2 %), donc un défaut plus grand.
+- **Statut** : application d'une règle validée par le propriétaire (« oui aux cinq points », 28/12/2026) ; aucun avis nouveau demandé.
+
+### DEC-325 — Porte 3 rouge : contrôle court de la ligne 2, puis phase 4 ouverte par dérogation (Fred, niveau 3)
+
+- **Date** : 28/12/2026 (après le verdict de la porte 3 et l'attribution de la ligne 2)
+- **Ticket** : `v2-realisme/L106` ; concerne D-82, D-84 (b), D-126, dette n° 21, `L136`, `L149`, `L27`, DEC-256, DEC-287, DEC-312, DEC-321, DEC-323, DEC-324
+- **Question** : deux rouges confirmés en défense, gardien tenu : quelle suite, et quel porteur pour la ligne 2 ?
+- **Contexte** : ligne 2 + 8,3 % [+ 7,0 ; + 9,5] sur 200 graines, `L164c2` désigné (+ 10,1 % [+ 8,2 ; + 12,0]). D-82 : − 21,2 % et − 23,2 % contre la porte 1, sans correcteur en phase 3. Le suivi du pressing se décide sur un rayon de 15 m, sans engagement (`defense.py`, `FOLLOW_M`) ; pendant une passe, son centre est le point de réception, qui lit la loi du virage. Aucune option ne rend la porte verte.
+- **Décision** : (1) un contrôle sans code moteur, en phase 3 : quel lecteur de la loi porte la hausse, et le point de réception est-il moins juste. (2) Erreur du point établie : correctif à la cause, puis parties A, B, D, G1 et G2 rejouées. (3) Sinon, ou une fois le correctif jugé : phase 4 ouverte par dérogation à la règle 1, pour les seuls rouges restants parmi ces deux, jusqu'à la porte 4. (4) D-126 au lot « aller au bout de sa course », D-82 au `L27`, bloquantes à la porte 4 ; ordre de la phase 4 inchangé. (5) Aucune fusion de la phase 3 dans `main`.
+- **Justification** : D-82 impose une décision écrite dans tous les cas ; le point de réception sert aussi au receveur, donc au bloc « cœur du jeu ».
+- **Alternatives rejetées** : dérogation sans contrôle ; lot avancé en tête (contraire à la DEC-321) ; retrait du `L164c2` (porte toujours rouge, choix faux rendus) ; marge ou durée minimale sur le suivi (rustine).
+- **Risques** : assouplit une phrase du projet de contrat, du même auteur (« Tout autre rouge confirmé : arrêt, sans dérogation demandée », `L106-contrat-propose.md`) : à dire au propriétaire ; pressing trop peu payant pendant le bloc ; branche longue.
+- **Critère d'arrêt** : un seul contrôle, un seul correctif. Ligne 2 au-dessus de + 5 % contre `d26dc1aa` ou batterie hors bande après correctif, confirmée : retrait, D-126 au lot. En phase 4, ligne 2 relue à chaque lot systémique, + 5 % confirmé contre le candidat : arrêt. L'une des deux dettes encore rouge à la porte 4 : pas de phase 5.
+- **Statut** : **proposée, en attente du propriétaire** ; une porte n'est pas couverte par la délégation (DEC-312).

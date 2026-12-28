@@ -1,0 +1,6 @@
+Rejeu de la ligne 2 seule (graines 100 à 199, d26dc1aa contre candidat b9b6e26e, cloud) ; confirmé si hors de + 5 % et intervalle à 95 % entier au-dessus de 0
+graines 0 à 99 moteurs d26dc1aa 93222707b6e059d7 ba96e791 b9b6e26ebc81bcb6
+   {'référence': 2.5274, 'candidat': 2.7513, 'écart': 0.2239, 'demi-ic': 0.0439, 'p': 0.0, 'n': 100, 'holm': True, 'verdict': 'ROUGE'}
+graines 100 à 199, rejeu moteurs d26dc1aa 93222707b6e059d7 c9b91cdd b9b6e26ebc81bcb6
+   {'référence': 2.5149, 'candidat': 2.7079, 'écart': 0.1929, 'demi-ic': 0.0434, 'p': 0.0, 'n': 100, 'holm': True, 'verdict': 'ROUGE'}
+200 graines réunies : 2.521 -> 2.730, +8.3% [+7.0% ; +9.5%]

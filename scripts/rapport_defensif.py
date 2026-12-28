@@ -524,14 +524,15 @@ def taken_from_restart(e, events) -> bool:
 
 
 def engine_goals(trace, touches: list[tuple]) -> list[tuple[object, int | None, str | None]]:
-    """Buts du moteur : (but, rang du tir, famille) ; ni tir ni famille pour un but contre son camp."""
+    """Buts du moteur : (but, rang du tir, famille) ; ni tir ni famille pour un but contre son camp ; ballon conduit dans le but
+    par une équipe qui n'a pas encore tiré : pas de tir, famille lue à l'instant du but."""
     line, out = engine_line(trace.events, touches), []
     for g in trace.goals:
         if g.own_goal:
             out.append((g, None, None))
             continue
-        k = max(i for i, s in enumerate(trace.shots) if s.team == g.team and s.minute <= g.minute + 1e-9)
-        end = trace.shots[k].minute * 60.0
+        k = max((i for i, s in enumerate(trace.shots) if s.team == g.team and s.minute <= g.minute + 1e-9), default=None)
+        end = (g if k is None else trace.shots[k]).minute * 60.0
         out.append((g, k, goal_family([row for row in line if row[0] <= end + 1e-6], g.team, end)))
     return out
 
@@ -555,8 +556,8 @@ def match_events(trace, probe: EngineProbe) -> dict[str, list[float]]:
             own += 1
             continue
         families[family] += 1
-        extra["passe dans le dos"] += trace.shots[k].origin == "passe en profondeur"
-        extra["face-à-face"] += probe.faced[k]
+        extra["passe dans le dos"] += k is not None and trace.shots[k].origin == "passe en profondeur"
+        extra["face-à-face"] += k is not None and probe.faced[k]
     out.update(assemble(fouls, len(trace.offsides), [ok for _, _, ok in passes], [(d, shot) for _, d, _, shot in lost], families))
     n = sum(families.values())
     out.update({f"buts, moteur seul : {k} (part)": [extra[k], n] for k in ("passe dans le dos", "face-à-face")})

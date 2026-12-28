@@ -1,0 +1,20 @@
+100 matchs ; passes au sol résolues 125501
+part non perdue par groupe (2 m) :
+  groupe 0 : n 111412  0.9316 [0.9297 ; 0.9334]
+  groupe 1 : n 13015  0.6930 [0.6852 ; 0.7011]
+  groupe 2 : n 1000  0.5560 [0.5259 ; 0.5874]
+  groupe 3+ : n 74  0.4595 [0.3467 ; 0.5795]
+TÉMOIN décroissance non perdue(0) - non perdue(2+) : +0.3822 [+0.3508 ; +0.4133]  -> OK
+REPRODUCTION lecteurs éligibles : 32194 sur 32194  -> OK
+REPRODUCTION part lue parmi les éligibles 0.2392 (n 134586) ; attendue 0.5532 [0.5507 ; 0.5557]  -> ÉCHEC
+  strate d'avancée 0 tercile de marge 0 : n    409  premier au contact 0.6846
+  strate d'avancée 0 tercile de marge 1 : n      1  premier au contact 0.0000
+  strate d'avancée 0 tercile de marge 2 : n      0  premier au contact 0.0000
+  strate d'avancée 1 tercile de marge 0 : n    809  premier au contact 0.5624
+  strate d'avancée 1 tercile de marge 1 : n    624  premier au contact 0.4006
+  strate d'avancée 1 tercile de marge 2 : n     58  premier au contact 0.1552
+  strate d'avancée 2 tercile de marge 0 : n    205  premier au contact 0.4195
+  strate d'avancée 2 tercile de marge 1 : n    797  premier au contact 0.3413
+  strate d'avancée 2 tercile de marge 2 : n   1364  premier au contact 0.1041
+CONTRÔLE POSITIF marge forte - faible (Mantel-Haenszel) : -0.3368 [-0.4036 ; -0.2733]  -> ÉCHEC
+passes reliées à leur décision : 123849 sur 125501 ; lecteurs renseignés 123847

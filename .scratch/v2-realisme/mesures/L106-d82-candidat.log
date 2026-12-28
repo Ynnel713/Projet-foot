@@ -1,0 +1,14 @@
+100 matchs du moteur, 20 SkillCorner
+QUI DÉCIDE : moteur 0.1659, réel 0.2176, E -23.8% [-27.8% ; -19.2%] ; part brute 0.1603 contre 0.2176 ; pressings par match 829 contre 325
+  → VRAI DÉFAUT : bloquante, propriétaire
+porteur et presseur à l'image : moteur 0.1656, réel 0.2168, E -23.6% [-27.9% ; -18.8%] ; part brute 0.1603 contre 0.2168 ; pressings par match 829 contre 310
+têtes du réel comptées : moteur 0.1649, réel 0.2470, E -33.2% [-37.2% ; -28.8%] ; part brute 0.1603 contre 0.2470 ; pressings par match 829 contre 343
+Metrica (contrôle, 2 matchs) : moteur 0.1614, réel 0.3025, E -46.6% [-51.5% ; -41.2%] ; part brute 0.1603 contre 0.3025 ; pressings par match 829 contre 367
+  à lui|moins de 1,5 m : moteur 0.075 (5307), réel 0.208 (283)
+  à lui|1,5 à 3 m : moteur 0.070 (8289), réel 0.228 (1344)
+  milieu|moins de 1,5 m : moteur 0.164 (21124), réel 0.213 (427)
+  milieu|1,5 à 3 m : moteur 0.154 (34027), réel 0.206 (2296)
+  adverse|moins de 1,5 m : moteur 0.266 (6539), réel 0.259 (406)
+  adverse|1,5 à 3 m : moteur 0.248 (7592), réel 0.218 (1748)
+  fins, moteur : 5 s 78.6%, récupération 16.3%, arrêt 5.0%, fin 0.1%
+  fins, réel : 5 s 56.8%, récupération 22.1%, arrêt 21.0%
