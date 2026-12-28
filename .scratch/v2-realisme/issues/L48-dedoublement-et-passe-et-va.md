@@ -36,4 +36,4 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
 ## Comments
-
+- 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : l'ailier fixe, le latéral passe, retour possible à l'ailier.

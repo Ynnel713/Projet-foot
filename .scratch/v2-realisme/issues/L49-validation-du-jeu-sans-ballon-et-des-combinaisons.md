@@ -15,7 +15,7 @@
 
 **Bloque :** `L50`, `L80`, `L81`, `E01` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
+**Status:** à faire ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082) ; **28/12/2026 (DEC-321)** : remis en phase 4, avant la porte 4 (`L144`) (propriétaire : « oui, comme Fred sur les trois rangements »)
 
 ## Estimation
 
@@ -36,4 +36,4 @@ Confiance : élevée. Estimation à reprendre au lancement (analyse, développem
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
 ## Comments
-
+- 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : preuve des circuits : terrain gagné dans les 5 s après une combinaison, contre sans, au même départ.

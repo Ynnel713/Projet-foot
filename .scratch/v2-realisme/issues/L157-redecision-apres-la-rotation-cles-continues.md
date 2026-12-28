@@ -29,3 +29,4 @@ Diagnostic 1 h 30 ; conception (Fred, propriétaire) 45 min ; code et tests 1 h 
 ## Comments
 - 15/12/2026, création (session du `L156`) sur décisions du propriétaire : « B » (DEC-056) et « Oui j'accepte » (DEC-057).
 - 19/12/2026, Claude (porte 1, DEC-154) : porteur de D-26 (Vision classée dans le mauvais sens par ATT-01) ; l'écart d'ATT-01 devient une ligne de `L157a`, à vérifier à son lancement.
+- 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : D-58 (26,6 % des joueurs de côté libres et non servis ne sont pas vus), D-51, D-52 et D-26 (Vision dans le mauvais sens) à lire au `L157a`.

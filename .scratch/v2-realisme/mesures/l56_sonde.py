@@ -168,7 +168,7 @@ def main() -> None:
             for row in pool.map(play, seeds):
                 with open(os.path.join(folder, f"l56-{row['graine']}.json"), "w", encoding="utf-8") as f:
                     json.dump({**row, "moteur": engine}, f, ensure_ascii=False)
-                if row["graine"] % 100 == 0 or row["gardien sorti"]:
+                if row["graine"] % 100 == 0 or row["gardien sorti"] or row.get("anticipation"):  # `anticipation` : relevé du L56b
                     check[row["graine"]] = row["empreinte"]
             assert dict(zip(check, pool.map(bare, check))) == check, "le relevé change le match"
             print("rejoués sans relais, identiques :", list(check))

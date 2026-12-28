@@ -275,6 +275,105 @@ Pressing : accepter ou autoriser la montée de la dernière ligne (DEC-200 : D-3
 - **Limites** : puissance faible sur les lignes 5, 11, 12 et 14 (plus petit écart vu : 17, 31, 91 et 19 %) : « vert » y veut dire « rien vu » ; latéraux gauches (ligne 15) : 5,2 %, juste au-dessus de la bande. Pressings suivis d'une récupération : + 0,8 % contre le `L188`, mais − 17,6 % contre la porte 1 (D-82, bloquante à la porte 3). Penaltys 0,285 → 0,19 par match (200 graines, p = 0,052, non démontré).
 - **Verdict : porte 2 verte.** Aucun rouge, témoins tenus, hors-jeu dans sa bande, K1 tranchée, contrôle et suite verts. La ligne 6 reste une dette (D-09), hors du verdict par décision du propriétaire (DEC-264). Fusion dans `main` sur son GO ; la phase 3 attend `L54b1`, `L196` (hauteur de ligne, DEC-268), `L54b2`, `L54c` et `ATT-02`.
 
+## Contrat de la porte 3 (gardien, `L106`)
+
+*Écrit par Fred le 28/12/2026, validé par le propriétaire le même jour, avant toute série du candidat : « oui aux cinq points » (DEC-323). Projet complet : `.scratch/v2-realisme/mesures/L106-contrat-propose.md`.*
+
+**Candidat** : moteur d'après le `L56b`, livré le 28/12/2026 : empreinte `b9b6e26ebc81bcb6`, révision : commit de clôture du `L56b`, à citer par son préfixe au lancement de la série.
+**Changements depuis la porte 2** : `L164c2`, `L164d`, `L101`, `L201`, `L100a1`, `L100b`, `L100c`, `L56b`.
+**Référence d'avant la phase** : `d26dc1aa` (`L195`, empreinte `93222707b6e059d7`). **Référence fixe de la dérive** : porte 1, `236986c`.
+**Machine** : cloud des deux côtés (GitHub). Graines 0 à 99, rejeu 100 à 199 ; face-à-face : 300 matchs, graines 7 500 à 7 799. Code figé.
+
+**Déjà vu avant ce contrat** : la batterie, les gardes et l'écran du `L100c` (cloud), et la batterie des `L164d` et `L201` contre la porte 1 (PC). Le `L56b` ne devrait toucher qu'environ 5 matchs sur 100, et ses propres séries couvrent les graines 0 à 99. La dérive n'est donc pas à l'aveugle. À l'aveugle : lignes de défense, fidélité, D-82 avec sa nouvelle définition, D-87.
+
+### A. Défense, contre `d26dc1aa` (8 tests, Holm à 0,05, 100 matchs)
+
+| Lignes | Métrique | Rouge si | Plus petit écart vu |
+|---|---|---|---|
+| 1, 2, 3a, 3b, 4 | lignes de la porte 2, définitions inchangées | comme à la porte 2 | 4,5 % ou moins |
+| 16, 17 | retournements et sauts de la dernière ligne | hausse, hors de + 5 % | 4,5 % ou moins |
+| 18 | alignement de la dernière ligne | hausse, hors de + 5 % | 4,5 % ou moins |
+
+Les autres lignes de la porte 2 sont lues par la batterie (B) ou par les gardes (D), une seule fois.
+
+### B. Dérive cumulée, contre la porte 1 (12 lignes de la batterie, DEC-256)
+
+- Bande max(± 5 %, ± 1,96·SE appariée), sens de dégradation du tableau de la batterie. Rouge si la sortie est confirmée sur les graines 100 à 199.
+- **Ligne 9** (course rapide) : référence `L188` (`fb274824`), déplacement rendu définitif par la DEC-322 ; l'écart contre la porte 1 reste affiché.
+- **Ligne 4** (pressings, D-82) : référence porte 1, sauf décision datée du propriétaire prise après la mesure du réel et avant toute lecture de D-82 sur le candidat. Dans ce cas, verte si le candidat est non inférieur au réel (borne basse de E d'au moins − 5 %) **et** ne baisse pas hors bande contre le `L164d`, avec la définition de la DEC-294.
+- **Lignes 10 à 12** (buts, tirs, face-à-face) : même lecture, jamais un réglage.
+
+### C. Gardien, sur le candidat (3 lignes, chacune seule)
+
+| # | Métrique | Rouge si | Départ connu | Matchs |
+|---|---|---|---|---|
+| G1 | gardien arrêté au moment du tir, en face-à-face (gardiens au sol compris, comme au `L100b`) | intervalle pas entièrement au-dessus de 50 % | 67,3 % [63,4 ; 71,1] | 300 |
+| G2 | ballons en profondeur du `L101` : K1 (« B gardé ») et K3 (« parti, il garde ») | K1 : borne basse à 17 % ou moins (6,8 % d'avant + les 10 points exigés) ; K3 : borne basse à 50 % ou moins | 58,6 % ; 86,6 % [78,0 ; 94,3] | 100 |
+| G3 | critère de refus du `L106` : issues des face-à-face | aucune issue autre qu'arrêt ou but dont l'intervalle exclue 0 | passes 28 % avant le `L100a1` | 300 |
+
+G1 ou G2 manqué : rejeu sur des graines neuves, même nombre de matchs, puis propriétaire.
+
+### D. Gardes
+
+- Gardes exécutables : ballons libres contre `fb274824` ; course rapide des DC (plafond 435 m) et des MDC contre `6d52f4a0`. Sortie : rejeu 100 à 199, puis propriétaire.
+- Hors-jeu entre 3 et 5 par match (D-08).
+- Contrôle complet « 99 contre 11 » et suite complète verts.
+- Risque de passe (K1) : rapporté sans bloquer, recalage reporté en phase 4 (propriétaire, 28/12/2026, DEC-323).
+
+### E. Fidélité aux attributs, notes 60 et 85 (DEC-257)
+
+Défense : `sonde_fidelite`, plan `ATT-02a`, 864 matchs. Gardien : `sonde_gardien`, rejeu 216 matchs.
+
+**Une seule règle, pour tous les attributs :**
+1. **Effet non établi**, ou **sens inverse établi** : rouge. Le sens inverse passe avant toute autre cause, « saturation » comprise. « Trop peu de matchs » n'est pas rouge d'office : une extension, puis propriétaire. Tendances (Aggression, Rushing Out, Eccentricity) : effet visible, sans sens exigé.
+2. **Attribut déjà visible** (15 %) :
+   - estimation à 15 % ou plus : tenu ;
+   - intervalle entier sous 15 % : extension sur graines neuves ; rouge si l'intervalle des deux séries réunies est encore entier sous 15 % ;
+   - estimation sous 15 % mais intervalle qui contient 15 % : même extension ; s'il contient encore 15 %, « au ras du seuil » : effet établi, pas de rouge.
+3. **Une seule extension** par attribut, jamais deux.
+
+**Ce que cette règle voit.** Marking (15,4 %, ± 2,3 points) : un effet resté à 15,4 % ne devient presque jamais rouge ; un effet tombé à 10 % est vu presque toujours, à 12 % environ trois fois sur quatre. One on Ones (22 %, ± 7 points à 216 matchs) : seule une chute sous 8 % environ est vue ; « tenu » y veut dire « pas de forte perte vue ».
+
+**Contrôle du gardien en match, un attribut à la fois** : Reflexes et One on Ones seulement, 54 graines dans les deux sens chacun, rapporté sans verdict. Les autres gardent leur rejeu. Throwing : refait seulement si la phase 3 a changé la relance à la main ou le choix du partenaire (DEC-282).
+
+### F. Incomplet par construction, sans verdict
+
+- Gestes contre le gardien (métriques 2, 3 et 6) : 0 ; reprise au `L25`. Un plongeon raté n'est pas une feinte réussie ; les gestes contre un défenseur sont comptés à part.
+- Arrêts du pied : 0 ; rebond devant le gardien ; tête au but encore à 108 km/h : phase 4 (DEC-319).
+- Penaltys sur face-à-face (métrique 4) : `L100a2`. Lob : `L100d`.
+- Sorties du gardien : à relire après le `L202` et le `L27`, car la ligne défensive reste mal alignée et trop haute.
+
+### G. Lectures seules, chacune avec ce qu'elle déclenche
+
+| Lecture | Suite |
+|---|---|
+| D-116, en tête du rapport | porteur `L58` (DEC-323) |
+| D-113, gardien battu de près sans geste | intervalle entier au-dessus de 0,25 par match : question au propriétaire |
+| Issues sur 8 catégories, passes par direction, conversion par situation, géométrie, cas extrêmes (minute, joueurs) | point de départ du `L25` et du `L58` |
+| Captés, repoussés, claqués, relâchés ; montants (300 matchs) | point de départ du `L58` |
+| Réussite des tirs à 0-6, 6-11 et 11-16 m | D-83, D-95 |
+| D-87, `scripts.sonde_marqueur` | sert de base au `L202` si l'empreinte du moteur n'a pas changé |
+| D-49, grappes | au-dessus de 7,99 %, confirmé sur 100 à 199 : propriétaire |
+| D-09, côté faible | hors de ± 20 % du réel : propriétaire |
+| D-68, C2' | base du lot porteur |
+| D-79 | contrôle à l'œil, exemples prêts |
+| Écran (DEC-258), contre `d26dc1aa` | rapporté |
+
+Couverture du presseur (ligne 5), hors-jeu (ligne 8) : « vert » y veut dire « rien vu », car seul un écart d'environ 16 à 19 % se voit à 100 matchs.
+**Citées, non rejouées** : D-73, D-84 (b), D-88, D-90, D-98 à D-100. Le lot porteur remesure sa base.
+
+### H. Contrôle des outils, avant les séries
+
+- Graines 0 à 4 de `d26dc1aa` et de `236986c` : empreintes des matchs identiques avec et sans sonde.
+- Sonde modifiée ou nouvelle : dix cas relus à la main, relecture par `simulafoot-test-advisor`.
+- D-82, avant toute mesure, puissance calculée et écrite. La condition « redonner 0,2075 et 0,1588 match par match » (valeurs du PC) devient « redonner match par match la ligne du banc cloud, sur les mêmes matchs ».
+
+### I. Verdict et critère d'arrêt
+
+- **Verte** si : aucun rouge confirmé en A, B, C et E ; gardes tenues ou tranchées ; contrôle « 99 contre 11 » et suite verts.
+- **Arrêt** au premier rouge confirmé : retour au propriétaire, aucun correctif ni réglage dans le `L106`.
+- La session applique ces règles, l'expert vérifie ; l'auteur du contrat ne conclut pas (DEC-260).
+
 ## Batterie de non-dégradation et gardes des dettes (DEC-155, 19/12/2026)
 
 Origine : décision du propriétaire du 19/12/2026, suite du `L142` (« trois corrections de méthode, sans nouvelle refonte, intégrées à L173 (critères de verdict inchangés) et à la note de méthode ») ; mise en œuvre sur l'avis de Fred (niveaux 1, et 3 pour la série périmée), réponses du propriétaire du 19/12/2026 : « (a) Échec jusqu'à nouvelle série (Recommandé) » ; « Rapporter les deux (Recommandé) ».

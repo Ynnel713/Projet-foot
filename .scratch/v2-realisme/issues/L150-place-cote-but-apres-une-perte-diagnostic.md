@@ -1,6 +1,6 @@
 # L150: Place côté but après une perte : qui revient derrière le ballon, et pourquoi (diagnostic)
 
-**Status:** à faire (14/12/2026) ; phase 2 (défense), ajouté à la fin, avant le `L54` (règle 2) ; diagnostic, aucun code moteur ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
+**Status:** à faire (14/12/2026) ; phase 2 (défense), ajouté à la fin, avant le `L54` (règle 2) ; diagnostic, aucun code moteur ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082) ; **avancé en phase 4** (propriétaire, 28/12/2026 : « oui aux cinq points », DEC-323 ; dettes D-89 et D-118)
 
 **Dette portée :** D-89 (24/12/2026, DEC-268) : tir adverse dans les 10 s d'une perte à 35 m ou moins de son but, bien plus fréquent qu'au réel (`docs/DETTES.md`) ; à la porte 3, le propriétaire dit s'il avance ce ticket.
 

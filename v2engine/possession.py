@@ -305,7 +305,7 @@ def header_clearance_launch(player: PlayerState, direction: Vec2, ball_velocity:
         header_spread=sensitivity(ball_velocity, out, player.velocity) / S_REF)
     turn, stretch = (min(PASS_ERROR_BOUND_SIGMAS * s, max(-PASS_ERROR_BOUND_SIGMAS * s, PASSE.gauss(0.0, s)))
                      for s in (sigma_angle, sigma_length))
-    out = out * math.sqrt(min(1.0, 1.0 + stretch))
+    out = out * math.sqrt(min(1.0, max(0.0, 1.0 + stretch)))  # plancher : tirage extrême (ticket L56b)
     cos_a, sin_a = math.cos(turn), math.sin(turn)
     angle = math.radians(hauteur.MAX_LAUNCH_ANGLE_DEG)
     return (Vec2(out.x * cos_a - out.y * sin_a, out.x * sin_a + out.y * cos_a) * math.cos(angle),

@@ -1,0 +1,22 @@
+Égalité avec la série du L56a (même ancien moteur) : 300 matchs, différents []
+300 matchs, moteur e4d0bf4948f0d48e ; tirs 34.74, buts 5.96
+  matchs concernés : 60
+  gardien sorti : {'touché de la tête': 15}
+  anticipation : {'gardien adverse sorti, à portée du duel': 38, "gardien sorti qui juge l'instant": 34}
+  suites des ballons touchés de la tête par le gardien sorti : {'contrôle, sans geste de la tête': 15}
+  duels où un gardien est engagé : 0 ; contacts jugés par l'arbitre : 0 , dont fautes : 0
+300 matchs, moteur b9b6e26ebc81bcb6 ; tirs 34.74, buts 6.00
+  matchs concernés : 60
+  gardien sorti : {'touché de la tête': 15}
+  anticipation : {'gardien adverse sorti, à portée du duel': 40, "gardien sorti qui juge l'instant": 37}
+  suites des ballons touchés de la tête par le gardien sorti : {'pass': 10, 'laisse descendre': 2, 'clearance': 2, 'contrôle, sans geste de la tête': 1}
+  duels où un gardien est engagé : 0 ; contacts jugés par l'arbitre : 0 , dont fautes : 0
+B1 : matchs non concernés 240, empreintes différentes 0 []  => TENU
+  contrôle croisé, matchs changés que l'ancien moteur dit non concernés : []
+  gardien, suites, avant : [[7207, 67.22, 'Filip Jørgensen', 'contrôle, sans geste de la tête'], [7225, 82.33, 'Filip Jørgensen', 'contrôle, sans geste de la tête'], [7252, 38.05, 'Filip Jørgensen', 'contrôle, sans geste de la tête'], [7259, 14.48, 'Dominik Greif', 'contrôle, sans geste de la tête'], [7315, 94.11, 'Filip Jørgensen', 'contrôle, sans geste de la tête'], [7327, 70.88, 'Anthony Lopes', 'contrôle, sans geste de la tête'], [7332, 96.32, 'Lucas Chevalier', 'contrôle, sans geste de la tête'], [7340, 36.26, 'Dominik Greif', 'contrôle, sans geste de la tête'], [7382, 5.7, 'Yvon Mvogo', 'contrôle, sans geste de la tête'], [7383, 68.1, 'Berke Özer', 'contrôle, sans geste de la tête'], [7384, 49.92, 'Nicolas Kocik', 'contrôle, sans geste de la tête'], [7415, 68.51, 'Egil Selvik', 'contrôle, sans geste de la tête'], [7427, 44.67, 'Guillaume Restes', 'contrôle, sans geste de la tête'], [7429, 62.54, 'Nicolas Kocik', 'contrôle, sans geste de la tête'], [7455, 61.69, 'Berke Özer', 'contrôle, sans geste de la tête']]
+  duels du gardien, avant : []
+  fautes du gardien, avant : []
+  gardien, suites, après : [[7207, 67.22, 'Filip Jørgensen', 'pass'], [7225, 82.33, 'Filip Jørgensen', 'pass'], [7252, 38.05, 'Filip Jørgensen', 'pass'], [7259, 14.48, 'Dominik Greif', 'laisse descendre'], [7315, 94.11, 'Filip Jørgensen', 'clearance'], [7327, 70.88, 'Anthony Lopes', 'laisse descendre'], [7332, 96.32, 'Lucas Chevalier', 'pass'], [7340, 36.26, 'Dominik Greif', 'pass'], [7382, 5.7, 'Yvon Mvogo', 'pass'], [7383, 68.11, 'Berke Özer', 'pass'], [7384, 49.92, 'Nicolas Kocik', 'pass'], [7415, 68.51, 'Egil Selvik', 'clearance'], [7427, 44.67, 'Guillaume Restes', 'pass'], [7429, 62.54, 'Nicolas Kocik', 'contrôle, sans geste de la tête'], [7455, 61.69, 'Berke Özer', 'pass']]
+  duels du gardien, après : []
+  fautes du gardien, après : []
+  matchs concernés dont l'empreinte change : 15

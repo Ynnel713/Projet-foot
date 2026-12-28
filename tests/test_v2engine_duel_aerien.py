@@ -119,7 +119,6 @@ def test_no_duel_outside_the_trigger() -> None:
     z = 2.1
     assert rival(tall, [tall, replace(short, position=Vec2(50.0, 35.05))], z, lambda p: False) is None  # 1,05 m
     assert rival(tall, [tall, short], player_ceiling_m(short) + 0.01, lambda p: False) is None  # il n'y atteint pas
-    assert rival(tall, [tall, replace(short, poste="GK")], z, lambda p: False) is None  # gardien : 03a
     assert rival(tall, [tall, replace(short, team="home")], z, lambda p: False) is None  # coéquipier
     assert rival(tall, [tall, short], z, lambda p: True) is None  # déséquilibré, hors-jeu à la passe...
     assert rival(tall, [tall, short], z, lambda p: False) is short
@@ -127,6 +126,24 @@ def test_no_duel_outside_the_trigger() -> None:
     assert rival(keeper, [keeper, replace(short, position=Vec2(5.5, 34.0))], z, lambda p: False) is None
     _, records = _duel(tall, short, 1, z=1.2)  # ballon sous la tête : pas de duel aérien
     assert records == []
+
+
+def test_keeper_contests_only_outside_his_box() -> None:
+    """Ticket L56b : hors de sa surface, le gardien dispute le ballon comme un joueur de champ ; dedans, non (L58)."""
+    tall, keeper = _p("Grand", "home", 1.95), replace(_p("Gardien", "away", 1.90), poste="GK")
+    assert rival(tall, [tall, keeper], 2.1, lambda p: False) is keeper
+    field, winners = replace(keeper, poste="DC"), []
+
+    def launch(b: BallState) -> tuple:  # qui court à la retombée est une autre règle (`match._select_aerial`), inchangée
+        return b.position, b.velocity, b.z, b.vz, b.last_toucher, b.holder
+
+    for seed in range(400):  # à graine égale, le même duel et le même ballon qu'un joueur de champ de mêmes notes
+        (ball, records), (other, expected) = _duel(tall, keeper, seed), _duel(tall, field, seed)
+        assert records == expected and launch(ball) == launch(other)
+        winners += [r.winner for r in records]
+    assert len(winners) > 300 and set(winners) == {"Grand", "Gardien"}
+    box = [replace(p, position=Vec2(100.0, p.position.y)) for p in (tall, keeper)]  # sa surface : ballon à la main
+    assert rival(box[0], box, 2.1, lambda p: False) is None
 
 
 def test_offside_flagged_opponent_does_not_contest() -> None:

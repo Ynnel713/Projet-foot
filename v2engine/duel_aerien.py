@@ -72,9 +72,10 @@ def win_probability(a: PlayerState, b: PlayerState, timing_a_s: float = 0.0, tim
 
 def rival(player: PlayerState, players: list[PlayerState], z: float, excluded,
           reaches: Callable[[PlayerState], bool] | None = None) -> PlayerState | None:
-    """Adversaire qui dispute à `player` le ballon dont le bas est à `z` mètres : joueur de champ adverse à moins de
-    `DUEL_RADIUS_M`, qui atteint lui aussi le ballon et que `excluded(p)` n'écarte pas (déséquilibré, écarté de
-    l'action, contrôle raté, hors-jeu à la passe) ; le plus proche, puis par nom. Il atteint le ballon si `reaches(p)`
+    """Adversaire qui dispute à `player` le ballon dont le bas est à `z` mètres : adversaire à moins de
+    `DUEL_RADIUS_M`, joueur de champ ou gardien hors de sa surface (ticket v2-realisme/L56b), qui atteint lui aussi
+    le ballon et que `excluded(p)` n'écarte pas (déséquilibré, écarté de l'action, contrôle raté, hors-jeu à la
+    passe) ; le plus proche, puis par nom. Il atteint le ballon si `reaches(p)`
     (ticket `fusion-sur-main/04b3` : le match juge chacun à son propre instant d'atteinte pendant le pas) ; sans
     `reaches`, si son plafond (`portee.player_ceiling_m`, tête en saut) atteint `z`. Aucun duel pour un gardien dans
     sa surface (ballon à la main) : sa sortie aérienne est le ticket v2-attributs-restants/03a."""
@@ -82,7 +83,7 @@ def rival(player: PlayerState, players: list[PlayerState], z: float, excluded,
         return None
     can_reach = reaches if reaches is not None else (lambda p: player_ceiling_m(p) >= z)
     candidates = [p for p in players
-                  if p.team != player.team and p.poste != "GK"
+                  if p.team != player.team and not uses_hands(p)
                   and p.position.distance_to(player.position) <= DUEL_RADIUS_M
                   and not excluded(p) and can_reach(p)]
     if not candidates:
@@ -159,15 +160,15 @@ def challenge(a: PlayerState, b: PlayerState) -> AerialChallenge:
 
 def under(jumper: PlayerState, players: list[PlayerState], z: float, excluded,
           reaches: Callable[[PlayerState], bool] | None = None) -> PlayerState | None:
-    """Adversaire qui reste sous `jumper` (bascule) : joueur de champ adverse à moins de `DUEL_RADIUS_M`, qui n'atteint
-    pas le ballon (même règle que `rival` : `reaches(p)` faux, ou sans `reaches`, plafond sous `z`) et que
-    `excluded(p)` n'écarte pas ; seulement si `jumper` a sauté et ne joue pas à la main ; le plus proche, puis par
+    """Adversaire qui reste sous `jumper` (bascule) : joueur de champ, ou gardien hors de sa surface (ticket
+    v2-realisme/L56b), à moins de `DUEL_RADIUS_M`, qui n'atteint pas le ballon (même règle que `rival` : `reaches(p)`
+    faux, ou sans `reaches`, plafond sous `z`) et que `excluded(p)` n'écarte pas ; seulement si `jumper` a sauté et ne joue pas à la main ; le plus proche, puis par
     nom."""
     if uses_hands(jumper) or not jumped(jumper, z):
         return None
     can_reach = reaches if reaches is not None else (lambda p: player_ceiling_m(p) >= z)
     candidates = [p for p in players
-                  if p.team != jumper.team and p.poste != "GK"
+                  if p.team != jumper.team and not uses_hands(p)
                   and p.position.distance_to(jumper.position) <= DUEL_RADIUS_M
                   and not excluded(p) and not can_reach(p)]
     if not candidates:

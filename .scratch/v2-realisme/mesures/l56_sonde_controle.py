@@ -31,11 +31,12 @@ def run(on, seed, attacker, keeper, z):
     ball = BallState(position=Vec2(79.3, 34.0), velocity=Vec2(8.0, 0.0))
     ball.z, ball.vz, ball.last_toucher, ball.released_by = z, -1.0, "M", "M"
     probe = l56_sonde.Probe()
+    probe.duels, probe.challenges = [], []
     probe.install(on)
     try:
         for k in range(1, 4):
-            match._step_ball(ball, match.TICK_SECONDS, players, k * match.TICK_SECONDS, headers=[], shots=[], fouls=[], aerial_duels=[],
-                             aerial_challenges=[], restarts=[], offsides=[])
+            match._step_ball(ball, match.TICK_SECONDS, players, k * match.TICK_SECONDS, headers=[], shots=[], fouls=[], aerial_duels=probe.duels,
+                             aerial_challenges=probe.challenges, restarts=[], offsides=[])
             if ball.last_toucher != "M":
                 break
     finally:

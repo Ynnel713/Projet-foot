@@ -26,7 +26,7 @@
 
 **Dettes reçues (28/12/2026, DEC-317 et DEC-318)** : D-78 (ballon laissé descendre et perdu), D-81 (remise de la tête presque toujours réussie), D-123 (contre à hauteur de tête : jambe d'un mètre, 26,8 % de têtes contrées contre 10,2 au réel). La tête au but (D-122) passe avant ce lot.
 
-**Première partie proposée, « arrêt du gardien sur tir » (28/12/2026, DEC-319, dette D-125 ; rangement en attente de la réponse du propriétaire)**. Demandes du propriétaire, mot pour mot :
+**Première partie, « arrêt du gardien sur tir » (DEC-319, dette D-125 ; en phase 4, propriétaire, 28/12/2026 : « Option 1 »)**. Demandes du propriétaire, mot pour mot :
 
 - « Pense aux diversités des têtes, qui partent en hauteur, tête piquée avec rebond ou pas, croisée, décroisée, cadrée, non cadrée, poteau, barre, claquette gardien qui met en corner, gardien qui bloque, qui repousse, etc tout doit être possible »
 - « D'ailleurs les réactions des gardiens par rapport aux rebond sont particulières dans la réalité, c'est piegeux et certains se font surprendre »

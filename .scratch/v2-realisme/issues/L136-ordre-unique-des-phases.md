@@ -144,43 +144,47 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 
 ### Phase 4 — Attaque : collectif d'abord, puis technique (porte 4 : `L144`)
 
+Ordre du 28/12/2026 (DEC-321, avis de Fred ; bloc « cœur du jeu » décidé par le propriétaire). Il remplace l'ordre du 13/12/2026 et ses ajouts. Sortis du tableau : `L95` et `L97` (fondus dans le `L148`, livré en phase 2), `L16` et `L26` (retirés, DEC-098), `L17c` et `L77` (après la calibration, DEC-082).
+
 | Ordre | Lot | Contenu |
 |---|---|---|
-| 1 | `L45` | espaces candidats et soutien en angle |
-| 2 | `L46` | décrochage et dézonage |
-| 3 | `L47` | fixer un défenseur et contre-appel |
-| 4 | `L48` | dédoublement et passe et va |
-| 5 | `L72` | surcharges et profils individuels |
-| 6 | `L11` | tempo : lecture du pressing et tempo du porteur |
-| 7 | `L40c` | passe lobée |
-| 8 | `L40d` | réception de la passe d'anticipation |
-| 9 | `L41` | lignes de passe anticipées |
-| 10 | `L95` | passes en retrait à contre-sens |
-| 11 | `L97` | défenseurs centraux qui portent trop le ballon |
-| 12 | `L49` | validation du jeu sans ballon et des combinaisons |
-| 13 | `L27` | contrôle imparfait et contrôle orienté |
-| 14 | `L28` | contrôle aérien et prise de balle en course |
-| 15 | `L17c` | risque de conduite sur la perte réelle |
-| 16 | `L21` | protection du ballon et pression cumulée |
-| 17 | `L24` | se retourner au contact et jeu dos au but |
-| 18 | `L26` | ballon échappé et validation des duels |
-| 19 | `L25` | feinte et changement de rythme |
-| 19b | `v2-modele-de-frappe/01` (créé le 27/12/2026) | cadrage du modèle de frappe, tirs et passes (DEC-309) |
-| 20 | `L30` | tir de première intention |
-| 20b | `L31` | volée et passe selon l'arrivée du ballon ; avancé le 27/12/2026 (DEC-309, dérogation) |
-| 21 | `L32` | puissance de frappe et course du tireur |
-| 21b | `L83`, partie pied (`04a`) | pied fort et pied faible ; avancé le 27/12/2026 (DEC-309, dérogation) ; les postes naturels (`04b`) restent après la calibration |
-| 21c | `L84` | frappe placée, forte, enroulée, piqué ; avancé le 27/12/2026 (DEC-309, dérogation) |
-| 22 | `L77` | passe en course et validation de la technique |
-| 23 | `L39` | centres : erreur continue et variété |
-| 24 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) ; reporté le 17/12/2026 (DEC-082), remis à cette place et complété le 27/12/2026 (DEC-307) |
-| 25 | `L16` | solde de la liste de transition, partie 1 (à découper au lancement) |
-| 25b | `L148` (créé) | prudence du porteur selon le coût de la perte, tous postes (diagnostic ; réserve A1 du `L140a`, règle 2) ; avancé en phase 2 le 22/12/2026, après `L191` (DEC-233, dérogation) |
-| 25c | `L157` (créé le 15/12/2026) | redécision après la rotation sur ce qu'il voit, clés de jugement continues (repli (B) du `L156`, DEC-056 et DEC-057 ; règle 2) |
-| 25d | `L161` (créé le 17/12/2026) | renversement appuyé ou en l'air (complément de DEC-070 au `L96` ; règle 2) |
-| 25e | `L165` (créé le 17/12/2026) | attaque sur le temps d'arrivée commun ; marges de course (`REACTION_S`, `DRIBBLE_MARGIN_S`, `THROUGH_RACE_MARGIN_S`) à leur cause (`L163`, DEC-076 ; règle 2) |
-| 25f | `L167` (créé le 17/12/2026) | point de réception aérien : instant exact rejeté par un arrondi (A4 de l'expert au `L163`, DEC-077 ; règle 2) |
-| 26 | `L144` (créé) | **porte 4** : attaque (remplace la porte B, `L122`) |
+| 0 | `methode/ATT-02c`, diagnostic du `L202`, `COUV-01` | mesures sans code moteur, sur le même moteur (DEC-280, DEC-320) ; `COUV-01` attend le GO du propriétaire |
+| 1 | `L202` (créé le 28/12/2026) | ligne défensive alignée, piège du hors-jeu (D-87) ; en tête de la phase par dérogation du propriétaire (DEC-320) |
+| 2 | petit ticket D-107 / D-108 (à créer à la reprise) | ballon qui entre dans le but sans tireur, jugé corner ou sortie de but (DEC-323) |
+| 3 | `L45` | **début du bloc « cœur du jeu »** ; espaces candidats et soutien en angle |
+| 4 | `L190` (créé le 21/12/2026) | valeur de la passe vers un receveur libre : ailier ou latéral seul (DEC-221) |
+| 5 | `L48` | dédoublement et passe et va |
+| 6 | `L167` (créé le 17/12/2026) | point de réception aérien : instant exact rejeté par un arrondi (A4 de l'expert au `L163`, DEC-077 ; règle 2) |
+| 7 | `L39` | centres : erreur continue et variété |
+| 8 | `L157` (créé le 15/12/2026) | redécision après la rotation sur ce qu'il voit, clés de jugement continues (repli (B) du `L156`, DEC-056 et DEC-057 ; règle 2) |
+| 9 | `L46` | décrochage et dézonage |
+| 10 | `L47` | fixer un défenseur et contre-appel |
+| 11 | `L27` | contrôle imparfait et contrôle orienté |
+| 12 | `L72` | **fin du bloc** ; remis avant la calibration ; surcharges et profils individuels |
+| 13 | « aller au bout de sa course », puis « largeur de la forme » (à créer à la reprise) | demi-tours, relais de rôle, coulissement ; après le bloc (propriétaire, 28/12/2026, DEC-321) |
+| 14 | `L150` | qui revient derrière le ballon après une perte ; avancé de l'après-calibration (DEC-323) |
+| 15 | `L21` | protection du ballon et pression cumulée |
+| 16 | `L41`, fiche `33` seule | lignes de passe qui vont s'ouvrir ou se fermer ; reprise (propriétaire, 28/12/2026, DEC-321) |
+| 17 | recalage unique du risque de passe (à créer à la reprise) | K1 et D-50 ; critère de la DEC-265 ; relu après le `L31` et à la porte 4 |
+| 18 | `L11` | tempo : lecture du pressing et tempo du porteur |
+| 19 | `L165` (créé le 17/12/2026) | attaque sur le temps d'arrivée commun ; marges de course (`REACTION_S`, `DRIBBLE_MARGIN_S`, `THROUGH_RACE_MARGIN_S`) à leur cause (`L163`, DEC-076 ; règle 2) |
+| 20 | `L40d` | réception de la passe d'anticipation |
+| 21 | `L40c` | passe lobée |
+| 22 | `L161` (créé le 17/12/2026) | renversement appuyé ou en l'air (complément de DEC-070 au `L96` ; règle 2) |
+| 23 | `L28` | contrôle aérien et prise de balle en course |
+| 24 | `L24` | se retourner au contact et jeu dos au but |
+| 25 | `L25` | feinte et changement de rythme |
+| 26 | `v2-modele-de-frappe/01` (créé le 27/12/2026) | cadrage du modèle de frappe, tirs et passes (DEC-309) |
+| 26b | `L30` | tir de première intention |
+| 26c | `L31` | volée et passe selon l'arrivée du ballon ; avancé le 27/12/2026 (DEC-309, dérogation) |
+| 26d | `L32` | puissance de frappe et course du tireur |
+| 26e | `L83`, partie pied (`04a`) | pied fort et pied faible ; avancé le 27/12/2026 (DEC-309, dérogation) ; les postes naturels (`04b`) restent après la calibration |
+| 26f | `L84` | frappe placée, forte, enroulée, piqué ; avancé le 27/12/2026 (DEC-309, dérogation) |
+| 27 | « dégagement » (à créer à la reprise) | D-61, D-80 (DEC-265) |
+| 28 | reprise de la tête au but (à créer à la clôture du `L39`) | D-122 (DEC-318, DEC-319) |
+| 29 | `L58` | gardien dans les airs et validation du jeu aérien (**exception de dépendance** : attend `L39`, centres) ; reporté le 17/12/2026 (DEC-082), remis à cette place et complété le 27/12/2026 (DEC-307) ; première partie : arrêt du gardien sur tir (propriétaire, 28/12/2026, « Option 1 », DEC-319) |
+| 30 | `L49` | validation des combinaisons, mesure ; remis avant la porte 4 (propriétaire, 28/12/2026, DEC-321) |
+| 31 | `L144` (créé) | **porte 4** : attaque (remplace la porte B, `L122`) |
 
 ### Phase 5 — Match complet, puis calibration (porte 5 : `L124`, porte D)
 

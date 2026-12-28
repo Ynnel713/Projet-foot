@@ -168,10 +168,27 @@ def test_scene_header_pass_to_a_free_mate() -> None:
     assert gestures[TETE_REMISE] + gestures[LET_DROP] == 40 and gestures[TETE_REMISE] > 0 and gestures[TETE_AMORTI] == 0
 
 
-def test_no_header_gesture_for_keeper_or_ball_below_the_head() -> None:
-    keeper = _p("Gardien", "home", 30.0, 34.0, poste="GK")  # hors de sa surface : tête, mais gardien
-    _, headers, _ = _contact([keeper], 1.9, 30.0, 1)
-    assert headers == []
+def test_keeper_out_of_his_box_heads_like_an_outfield_player() -> None:
+    """Ticket L56b, critère B2 : hors de sa surface, un gardien choisit et joue les mêmes gestes de la tête, à graine égale,
+    qu'un joueur de champ de mêmes notes, seul ou disputé, et n'amortit jamais ; dans sa surface, aucune tête."""
+    keeper, field = (_p("Joueur", "home", 30.0, 34.0, poste=poste) for poste in ("GK", "DC"))
+    attacker = _p("Attaquant", "away", 30.5, 34.5)
+    for others in ([], [attacker]):
+        gestures = Counter()
+        for seed in range(400):
+            outcomes = []
+            for p in (keeper, field):
+                ball, headers, _ = _contact([p, *others], 1.9, 30.0, seed)
+                outcomes.append((ball.position, ball.velocity, ball.z, ball.vz, ball.let_drop, headers))
+                assert all(h.gesture != TETE_AMORTI for h in headers)
+            assert outcomes[0] == outcomes[1]
+            gestures.update(h.gesture for h in headers if h.player == "Joueur")
+        assert gestures[TETE_DEGAGEMENT] > 0
+    boxed = replace(keeper, position=Vec2(10.0, 34.0))
+    assert all(_contact([boxed], 1.9, 10.0, seed)[1] == [] for seed in range(400))  # à la main (L58)
+
+
+def test_no_header_gesture_for_a_ball_below_the_head() -> None:
     field = _p("Joueur", "home", 50.0, 34.0)
     _, headers, _ = _contact([field], 1.0, 50.0, 1)  # ballon au corps : pas de tête
     assert headers == []

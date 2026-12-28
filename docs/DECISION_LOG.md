@@ -4168,7 +4168,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : relire 1b ; seconde version ; lever seul le blocage du `L106` ; porteur `L27` (contrôle) ou `L21` (gêne).
 - **Risques** : l'attaquant ignore le plongeon jusqu'à la phase 4 ; porte 3 lue avec trop de plongeons ; loi, seuils et avis du même auteur.
 - **Critère d'arrêt** : au `L25`, prévision jugée par le taux de plongeons parmi les conduites jugées sans contact, hausse établie : aucune loi (remplace « sans cause nommée des plongeons non prévus » ; réserve A1 de l'expert, acceptée par délégation DEC-312).
-- **Statut** : points 1 et 2 appliqués (règle écrite ; délégation DEC-312), à rapporter ; point 3 en attente du propriétaire.
+- **Statut** : points 1 et 2 appliqués (règle écrite ; délégation DEC-312), à rapporter ; point 3 tranché par le propriétaire le 28/12/2026 : « oui, on joue la porte 3 sans le dribble » (dérogation à la DEC-311 ; métrique 6 incomplète, sans verdict pour les gestes contre le gardien ; reprise au `L25`, phase 4).
 
 ### DEC-317 — `L56` : tête au but par la loi du choc, gardien sorti dans le jeu de tête (Fred, niveau 3 ; délégation DEC-312)
 
@@ -4191,7 +4191,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Ticket** : `v2-realisme/L56a`, `L56b` ; concerne DEC-316, DEC-317, D-79, D-83, `L39`, `L58`, `L106`, `L161`
 - **Question** : la scène de la tête au but manque deux critères (A3, A5) à cause d'un ballon reçu trop lent : corriger le centre maintenant, déplacer le lot, livrer quand même, ou clore sans code gardé ?
 - **Contexte** : ballon reçu à 9,1 m/s à l'horizontale au contact (522 contacts, 300 matchs, cloud) ; en vitesse moyenne de vol, 12,3 m/s pour un centre de 30 m contre 19,3 au réel (1 502 têtes au but, StatsBomb), environ 1,5 fois trop lent ; tir possible sur 29 % des contacts ; 31,4 % de buts. En calcul d'essai, ballon × 1,8 : tir possible sur 95 %, buts 20,2 %, cadrés 41,0 % (réel 31,3), contrés 20,9 % (réel 10,2) (`mesures/L56a-scene-1.log`, `L56a-essai-ballon.log`).
-- **Décision** : (1) `L56a` clos sans code gardé ; loi, tests et scène conservés en patch dans `mesures/`, aucun ticket créé. (2) Dettes D-121 (ballon en l'air dosé comme une passe au sol, porteur `L39`, premier pas), D-122 (tête au but jouée avec la loi du pied, porteur `L39`, ticket créé à sa clôture, avant le `L58`), D-123 (contre à hauteur de tête, porteur `L58`). (3) `L56b` maintenant, référence `e4d0bf4948f0d48e`, avec le plancher sous la racine de `possession.header_clearance_launch`, codé d'abord. (4) Question au propriétaire avant la série du `L106`, jointe à celle de la DEC-316 : jouer la porte 3 avec la tête au but encore au sol et à 108 km/h ?
+- **Décision** : (1) `L56a` clos sans code gardé ; loi, tests et scène conservés en patch dans `mesures/`, aucun ticket créé. (2) Dettes D-121 (ballon en l'air dosé comme une passe au sol, porteur `L39`, premier pas), D-122 (tête au but jouée avec la loi du pied, porteur `L39`, ticket créé à sa clôture, avant le `L58`), D-123 (contre à hauteur de tête, porteur `L58`). (3) `L56b` maintenant, référence `e4d0bf4948f0d48e`, avec le plancher sous la racine de `possession.header_clearance_launch`, codé d'abord ; note de Heading du gardien : absente de la base (0 sur 52), le moteur lit 60, contre 52,4 en moyenne pour les joueurs de champ (`mesures/L56b-note-heading.log`), simplification déclarée, jamais déduite de Jumping Reach ni d'Aerial Reach (complété le 28/12/2026, réserve A1 de l'expert au `L56b`). (4) Question au propriétaire avant la série du `L106`, jointe à celle de la DEC-316 : jouer la porte 3 avec la tête au but encore au sol et à 108 km/h ?
 - **Reprise de la tête** : nouveau critère **A0**, avant la scène : vitesse moyenne du ballon reçu, médiane entre 16,9 et 21,6 m/s à longueur comparable, sinon pas de scène ; A1 à A4, A6 et A7 gardés ; A5 : bande 4,9 à 19,4 % gardée, buts pondérés par les distances réelles ; A8 : seuil 0,5 gardé, « avant » remesuré après le `L39` ; photos nouvelles. Un second échec compte comme deuxième ticket sans code gardé (limite de trois, DEC-256).
 - **Reprise complétée après la revue de l'expert** (réserve A2, 28/12/2026, acceptée sous la délégation DEC-312) : même A0 tenu, A5 est prévu entre 20 et 23 % de buts pour 19,4 au plus, et A3 est à sa borne. Donc, avant la scène : (a) A0 lu par origine (centre en jeu 18,1 m/s, corner 21,1, coup franc 19,3) et par tranche de longueur ; (b) valeur attendue de chaque critère si la loi marche ; (c) diagnostic sans code des cadrés et des buts par distance, cause nommée. A5 garde sa bande, buts par tranche de distance rapportés, et moins de buts au-delà de 10 m qu'à moins de 6 m (réel : environ 4,5 contre 27 %). Interdit : élargir A5, ou l'écart de tir pour y entrer.
 - **Justification** : critère d'arrêt appliqué tel quel ; la cause est en amont, déjà rangée en phase 4 ; la corriger seule ne suffirait sans doute pas.
@@ -4200,7 +4200,7 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Critère d'arrêt** : à la reprise, A0, puis A1 à A8 ; `L56b` : B1 à B3.
 - **Statut** : points 1 à 3 appliqués sous la délégation DEC-312, à rapporter ; point 4 en attente du propriétaire, question reformulée dans la DEC-319.
 
-### DEC-319 — Têtes variées, arrêt du gardien sur tir (pied, rebond, suite), fréquences réalistes (Fred, niveau 3 ; délégation DEC-312, sauf le rangement du lot et la porte 3)
+### DEC-319 — Têtes variées, arrêt du gardien sur tir (pied, rebond, suite), fréquences réalistes (Fred, niveau 3 ; délégation DEC-312 ; rangement du lot : propriétaire)
 
 - **Date** : 28/12/2026
 - **Ticket** : `v2-realisme/L56a` ; concerne DEC-307, DEC-309, DEC-317, DEC-318, D-83, D-116, D-122 à D-125, `L32`, `L39`, `L58`, `L82`, `L106`, `v2-modele-de-frappe/01`
@@ -4222,4 +4222,56 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : probabilité « trompé » ou malus de rebond ; pied tiré au sort selon la part réelle ; retouche des parts d'arrêt ou des montants ; attribut propre au pied ; Anticipation ou Concentration ; lot du gardien avec des tirs à 30 m/s pour 19,5 au réel ; après la calibration.
 - **Risques** : gardien trop simple jusqu'à la phase 4 ; rebond trop facile pour lui entre la reprise de la tête et le `L58` ; effet cumulé de Reflexes (toucher et capter) ; effet de Handling réduit, à remesurer ; fréquence réelle des rebonds devant le gardien non trouvée ; loi et critères du même auteur.
 - **Critère d'arrêt** : reprise de la tête, A0 à A9. Lot du gardien, en scène appariée : rebond loin, aucun effet ; rebond à moins d'une réaction, arrêts et part captée en baisse ; Reflexes 60 → 85 réduit cette perte ; tir sans rebond inchangé. F1 : part du pied en baisse quand le ballon monte ou part de plus loin. F2 : aucun pied au-dessus de 1,5 m. F3 : aucun arrêt du pied capté. F4 : seuils d'A2. F5 : même loi avec et sans le pied, mêmes tirs sans rebond, ballons bas et proches : hausse établie des arrêts = portée comptée deux fois, arrêt ; baisse établie : arrêt aussi. F6 : tirs du pied seulement, part du pied entre 6,0 et 24,1 % des arrêts (moitié et double de 12,1), aux poids réels de distance et de hauteur ; têtes en témoin (2,6 % au réel, 9 cas) ; aucune constante ajustée sur F6. F7 : plus haute en face-à-face. Un manqué : arrêt, sans retouche.
-- **Statut** : points 1, 2, 4 et 6 appliqués sous la délégation DEC-312, à rapporter ; loi du point 3 retenue comme principe, à relire au lancement ; **rangement du point 3 (dérogation à l'ordre des phases), point 5 et porte 3 en attente du propriétaire**. Contexte, point 5, F5 et F6 corrigés après la revue de l'expert (réserves A1 et A3, 28/12/2026, acceptées sous la délégation DEC-312).
+- **Statut** : points 1, 2, 4 et 6 appliqués sous la délégation DEC-312, à rapporter ; loi du point 3 retenue comme principe, à relire au lancement ; **rangement du point 3 et point 5 tranchés par le propriétaire le 28/12/2026 : « Option 1 »** (arrêts du gardien refaits d'un seul bloc en phase 4, porte 3 jouée sans eux avec le relevé témoin ; dérogation à l'ordre des phases pour ce seul lot). Porte 3 sans le duel : tranchée le même jour (DEC-316). Contexte, point 5, F5 et F6 corrigés après la revue de l'expert (réserves A1 et A3, 28/12/2026, acceptées sous la délégation DEC-312).
+
+### DEC-320 — Ligne défensive alignée (`L202`), en tête de la phase 4 (propriétaire)
+
+- **Date** : 28/12/2026
+- **Ticket** : `v2-realisme/L202` ; concerne D-87, D-86, DEC-256, DEC-272, DEC-276, `L27`, `L45`
+- **Question** : l'alignement de la défense reste un défaut visible à l'écran, et trois tickets n'ont donné aucun code : attendre le réexamen du `L27`, ou le reprendre autrement en tête de la phase 4 ?
+- **Contexte** : constat du propriétaire, « des défenseurs qui restent 2-3 mètres derrière la ligne et qui remettent tous les attaquants adverses en jeu » ; ballon à 25-40 m, un défenseur à plus de 3 m derrière la médiane 50,0 % du temps contre 13,0 % au réel.
+- **Décision** : ticket `L202` créé, premier de la phase 4, après la porte 3 ; il commence par un diagnostic sans code moteur sur une autre hypothèse (la ligne réglée sur ses voisins et son meneur, tous rôles ensemble). Dérogation à la limite de trois tickets sans code gardé (DEC-256) et à l'ordre des phases, pour ce seul ticket.
+- **Alternatives rejetées** : attendre le `L27` ; borner le marqueur à la ligne (DEC-272).
+- **Risques** : hypothèse non vérifiée ; un quatrième échec possible.
+- **Critère d'arrêt** : celui du `L202`.
+- **Statut** : décision du propriétaire du 28/12/2026 : « oui, l'alignement en tête de phase 4 ».
+
+### DEC-321 — Ordre interne de la phase 4, bloc « cœur du jeu » en tête (Fred, niveau 3 ; propriétaire)
+
+- **Date** : 28/12/2026
+- **Ticket** : `v2-realisme/L136` ; concerne DEC-082, DEC-098, DEC-265, DEC-274, DEC-275, DEC-280, DEC-285, DEC-309, DEC-318, DEC-319, DEC-320
+- **Question** : dans quel ordre jouer la phase 4, et où recaler le risque de passe ?
+- **Contexte** : demande du propriétaire du 28/12/2026 : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ». Bloc placé après le L202. DEC-274 et DEC-285 mettaient « aller au bout de sa course » au premier rang.
+- **Décision** : mesures sans code (ATT-02c, diagnostic L202, COUV-01) ; L202 ; D-107/D-108 ; bloc L45, L190, L48, L167, L39, L157, L46, L47, L27, L72 ; « aller au bout de sa course », « largeur de la forme », L150, L21, fiche 33 du L41 si reprise, recalage unique du risque de passe, L11, L165, L40d, L40c, L161 ; L28, L24, L25, frappe/01, L30, L31, L32, L83, L84, « dégagement », tête au but, L58, L49 si repris, L144. La part « temps d'arrivée » du L165 passe avant le correctif du L190 si son diagnostic la désigne. Manques ajoutés aux fiches L157a, L190, L39, L48, L72 et L49, sans ticket nouveau.
+- **Justification** : dépendances écrites ; le ballon levé dépend de la table du risque ; un receveur sans temps au contrôle ne montre pas ses notes.
+- **Alternatives rejetées** : recalage avant le bloc (à refaire) ou en fin de phase (L40c et L161 réglés sur une table fausse) ; L27 après L72 (profils jugés sous une pression irréelle) ; tout le L165 avant le bloc (cause non établie) ; L150 avant L48 (places à la perte encore changées ensuite).
+- **Risques** : bloc construit avec une table prudente ; L27 trop chargé ; pertes derrière les latéraux ; charge de course ; hésitations visibles plus longtemps.
+- **Critère d'arrêt** : critère propre à chaque lot ; alerte de batterie confirmée sur les graines 100 à 199 ; course des attaquants au-dessus de 1,6 fois Bradley 2009 ; visionnage sans effet après L39 ou L72 ; recalage : critère de la DEC-265.
+- **Niveau** : 3. **Statut** : bloc en tête de la phase 4 et retour du `L72` avant la calibration (remplace la DEC-082 pour ce lot), validés par le propriétaire le 28/12/2026 : « oui aux cinq points », sur l'annonce « Fred vérifie l'ordre exact avant que je l'inscrive » ; ordre exact inscrit à ce titre au `L136`. Trois rangements validés par le propriétaire le 28/12/2026 : « oui, comme Fred sur les trois rangements » : « aller au bout de sa course » après le bloc (remplace le premier rang des DEC-274 et DEC-285) ; fiche 33 du `L41` reprise (remplace la DEC-098 pour elle seule) ; `L49` avant la porte 4 (remplace la DEC-082 pour ce lot).
+
+### DEC-322 — Références de la porte 3 rejouées dans le cloud ; référence `L188` de la course rapide et des ballons libres (Fred, niveau 3)
+
+- **Date** : 28/12/2026 (avant toute série de référence de la porte 3)
+- **Ticket** : `v2-realisme/L106` ; concerne DEC-214, DEC-215, DEC-254, DEC-256, DEC-294, DEC-301
+- **Question** : quelles références rejouer dans le cloud, et garde-t-on le déplacement provisoire vers le `L188` ?
+- **Contexte** : à graine égale, un match diffère entre le PC et le cloud. Le déplacement vers le `L188` devait être redécidé après le `L195`. Le `L195` l'a laissé presque inchangé : ballons libres 125,3 → 125,1 ; course rapide des neuf postes entre − 4,4 et + 2,6 %. Contre la porte 1, la course rapide reste plus basse de 7,9 à 15,9 % selon le poste.
+- **Décision** : (1) mêmes révisions, mêmes graines, dans le cloud : `236986c` (0 à 199), `fb274824` (100 à 199), `d26dc1aa` (0 à 99). Changement de machine, pas de référence. (2) Le `L188` devient la référence définitive de la ligne 9 et des ballons libres ; les gardes DC et MDC gardent `6d52f4a0` (DEC-287, DEC-289). Un retour vers la porte 1 n'est pas une dégradation. (3) Aucun déplacement pour D-82. (4) Contrôle de l'instrument D-82 contre le banc cloud, match par match, au lieu des valeurs du PC.
+- **Justification** : la baisse vient de la lecture des passes devenue juste (DEC-214), pas du défaut corrigé au `L195`.
+- **Alternatives rejetées** : comparer cloud et PC ; revenir à la porte 1 pour la course rapide (rouge sur une dette déjà acceptée) ; prendre le `L195` comme référence de dérive (efface la dérive de la phase 2).
+- **Risques** : une petite part du défaut d'avant le `L195` reste dans la référence ; valeurs du candidat déjà presque connues.
+- **Critère d'arrêt** : empreintes différentes avec et sans sonde, série refusée ; point 2 refusé, ligne 9 relue contre `236986c`, sans nouvelle série.
+- **Statut** : point 1 : règle écrite (DEC-301) ; point 2 validé par le propriétaire : « oui aux cinq points » (28/12/2026), à la question du contrat : « La course rapide serait comparée au moteur du 21 décembre, pas à celui de la porte 1 ».
+
+### DEC-323 — Contrat de la porte 3 (Fred, niveau 3)
+
+- **Date** : 28/12/2026 (avant toute série du candidat de la porte)
+- **Ticket** : `v2-realisme/L106` ; concerne DEC-256, DEC-257, DEC-260, DEC-265, DEC-279, DEC-294, DEC-316, DEC-319, DEC-320
+- **Question** : quelles lignes jugent la porte 3, contre quelles références, avec quelle règle au ras des seuils ?
+- **Contexte** : duel avec le gardien et arrêts refaits en phase 4 (propriétaire, 28/12/2026 : « Option 1 » ; « oui, on joue la porte 3 sans le dribble ») ; Marking et One on Ones au ras de 15 % ; D-82 à environ − 23 % contre la porte 1.
+- **Décision** : 8 lignes de défense contre `d26dc1aa`, 12 lignes de dérive contre la porte 1 (ligne 9 contre le `L188`), 3 lignes du gardien, fidélité avec une règle unique (perte rouge seulement si elle est établie et confirmée) ; manques connus en lecture seule ; contrôle du gardien en match réduit à Reflexes et One on Ones.
+- **Justification** : chaque ligne change une décision ; aucune ne vise un volume.
+- **Alternatives rejetées** : porte 2 rejouée en entier ; exception par attribut ; série « avant » des face-à-face ; sept contrôles séparés.
+- **Risques** : batterie du candidat presque connue ; puissance faible sur One on Ones, la couverture du presseur et le hors-jeu ; règles et avis du même auteur.
+- **Critère d'arrêt** : premier rouge confirmé : arrêt et retour au propriétaire, aucun correctif dans le `L106`.
+- **Décisions liées, même réponse** : (a) SkillCorner et Metrica téléchargés (environ 2 Go, hors Git) ; si notre pressing fait au moins aussi bien que ces matchs, ils deviennent la référence de D-82, sinon la porte 1 reste la règle ; résultat montré au propriétaire avant la mesure du candidat. (b) Recalage de la table du risque de passe (DEC-265, point 1) reporté en phase 4, une seule fois ; date avec l'ordre de la phase (DEC-321). (c) Porteurs des dettes restantes : tableau de la partie 4 du projet (`L106-contrat-propose.md`), dont le `L150` avancé en phase 4 et un petit ticket pour D-107 et D-108 après le `L202`.
+- **Statut** : validée par le propriétaire : « oui aux cinq points » (28/12/2026).

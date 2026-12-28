@@ -37,3 +37,4 @@ Analyse et contrat (avis de Fred) 40 min ; diagnostic (trois points, sonde du `L
 
 - 21/12/2026, Claude : créé au `L189` (DEC-221, Fred niveau 3, propriétaire : « Créer le lot comme Fred le recommande »).
 - 21/12/2026, Claude : portée précisée et diagnostic complété (points 4 et 5) selon la réserve A1 de l'expert au `L189`, acceptée par le propriétaire (« Accepter A1 ») ; A3 (estimation au-delà de 4 h) : découpage à examiner au lancement, déjà prévu.
+- 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : la suite imaginée après la passe n'est jamais un centre (point 3 du diagnostic) ; D-59 et D-60 ; au début du lot, dire si l'espace devant l'ailier est sous-estimé parce que l'adversaire part à pleine vitesse (`decision.py:963-990`) : si oui, cette part du `L165` passe avant le correctif.

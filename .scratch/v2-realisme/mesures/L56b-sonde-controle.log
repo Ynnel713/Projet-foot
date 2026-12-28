@@ -1,14 +1,23 @@
-== moteur e4d0bf4948f0d48e avec le seul point C
+== ancien moteur (39d73f8a)
 il touche le premier : identiques avec et sans relevé 200 sur 200 ; comptés {'touché de la tête': 200}
 au duel, à hauteur : identiques avec et sans relevé 200 sur 200 ; comptés {'au duel, à hauteur': 200}
 au duel, dessous : identiques avec et sans relevé 200 sur 200 ; comptés {'au duel, dessous': 199}
+moteur e4d0bf4948f0d48e
 il touche le premier : anticipation {"gardien sorti qui juge l'instant": 200} ; suites du gardien {'ballon joué par un autre': 114, 'contrôle, sans geste de la tête': 86}
-au duel, à hauteur : anticipation {'gardien adverse sorti, à portée du duel': 219} ; suites du gardien {}
-au duel, dessous : anticipation {'gardien adverse sorti, à portée du duel': 393} ; suites du gardien {}
+    duels du gardien {'perdu': 93, 'gagné': 86}, premier au ballon {'gardien': 179} ; contacts jugés {('par derrière', 'gardien fautif', 'faute'): 21, ('par derrière', 'gardien fautif', 'loyal'): 179}
+au duel, à hauteur : anticipation {'gardien adverse sorti, à portée du duel': 219, 'gardien adverse sorti, tout près au contact': 200} ; suites du gardien {}
+    duels du gardien {}, premier au ballon {} ; contacts jugés {}
+au duel, dessous : anticipation {'gardien adverse sorti, à portée du duel': 393, 'gardien adverse sorti, tout près au contact': 199} ; suites du gardien {}
+    duels du gardien {}, premier au ballon {} ; contacts jugés {}
 == loi du L56b et point C
 il touche le premier : identiques avec et sans relevé 200 sur 200 ; comptés {'touché de la tête': 200}
 au duel, à hauteur : identiques avec et sans relevé 200 sur 200 ; comptés {'au duel, à hauteur': 200, 'touché de la tête': 95}
 au duel, dessous : identiques avec et sans relevé 200 sur 200 ; comptés {'touché de la tête': 34, 'au duel, dessous': 29}
+moteur b9b6e26ebc81bcb6
 il touche le premier : anticipation {"gardien sorti qui juge l'instant": 200} ; suites du gardien {'ballon joué par un autre': 114, 'clearance': 86}
-au duel, à hauteur : anticipation {'gardien adverse sorti, à portée du duel': 200} ; suites du gardien {'clearance': 95}
-au duel, dessous : anticipation {'gardien adverse sorti, à portée du duel': 393} ; suites du gardien {'clearance': 34}
+    duels du gardien {'perdu': 93, 'gagné': 86}, premier au ballon {'gardien': 179} ; contacts jugés {('par derrière', 'gardien fautif', 'faute'): 21, ('par derrière', 'gardien fautif', 'loyal'): 179}
+au duel, à hauteur : anticipation {'gardien adverse sorti, à portée du duel': 200, 'gardien adverse sorti, tout près au contact': 200} ; suites du gardien {'clearance': 95}
+    duels du gardien {'perdu': 94, 'gagné': 95}, premier au ballon {'adversaire': 189} ; contacts jugés {('épaule contre épaule', 'gardien victime', 'loyal'): 93, ('épaule contre épaule', 'gardien fautif', 'loyal'): 96, ('épaule contre épaule', 'gardien victime', 'faute'): 4, ('épaule contre épaule', 'gardien fautif', 'faute'): 7}
+au duel, dessous : anticipation {'gardien adverse sorti, à portée du duel': 393, 'gardien adverse sorti, tout près au contact': 199} ; suites du gardien {'clearance': 34}
+    duels du gardien {'perdu': 126, 'gagné': 34}, premier au ballon {'adversaire': 160} ; contacts jugés {('épaule contre épaule', 'gardien victime', 'loyal'): 78, ('épaule contre épaule', 'gardien fautif', 'loyal'): 82, ('bascule', 'gardien fautif', 'loyal'): 25, ('bascule', 'gardien fautif', 'faute'): 4, ('épaule contre épaule', 'gardien victime', 'faute'): 4, ('épaule contre épaule', 'gardien fautif', 'faute'): 6}
+30000 scènes, états différents 7093, dont non vus par le relevé du nouveau moteur 0, de l'ancien 0 ; scènes non concernées 19785

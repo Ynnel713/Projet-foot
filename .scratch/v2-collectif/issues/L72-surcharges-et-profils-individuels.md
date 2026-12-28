@@ -15,7 +15,7 @@
 
 **Bloque :** `L73`, `L75`, `L80`, `L83`, `L84` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082)
+**Status:** à faire ; **reporté après la calibration** — décision du propriétaire du 17/12/2026 (DEC-082) ; **remis en phase 4** (propriétaire, 28/12/2026, DEC-321)
 
 ## Estimation
 
@@ -36,4 +36,4 @@ Confiance : faible. Estimation à reprendre au lancement (analyse, développemen
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
 ## Comments
-
+- 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : circuits de passe : une seule passe d'avance aujourd'hui, troisième homme seulement en construction sous pressing ; créatif reconnaissable : même place, même rôle, Vision et Passing 85 contre 60, écart d'au moins 15 % à établir sur les passes dangereuses vues et réussies (seuil à valider au lancement).
