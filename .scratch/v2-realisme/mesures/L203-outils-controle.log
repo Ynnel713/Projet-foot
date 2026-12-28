@@ -1,0 +1,20 @@
+Contrôle des outils du L203 (28/12/2026, cloud), avant la série ; 6 minutes de jeu, graines 0 et 1 : jamais une mesure.
+ref        moteur d26dc1aa : 7971cefed6b3 572e72daff69
+nu         moteur 6d52f4a0 : f1c8b6cd2ff9 c1436fdf24d7
+aucun      moteur 6d52f4a0 : f1c8b6cd2ff9 c1436fdf24d7
+tous       moteur 6d52f4a0 : 7971cefed6b3 572e72daff69
+reception  moteur 6d52f4a0 : 563d1915daab db1d62c0c07f
+lecteurs   moteur 6d52f4a0 : 09456749ca40 5dc033fad54a
+defense    moteur 6d52f4a0 : 82c97db08ce7 e89b163c09e0
+reste      moteur 6d52f4a0 : 56f5decd3d67 17738412068f
+`tous` = `d26dc1aa` et `aucun` = moteur nu, match pour match : aucun lecteur oublié, sonde neutre.
+
+Pilote, 4 matchs entiers, `aucun`, graines 300 à 303 (hors série), sonde corrigée (contrôle de sonde, passage 1) ; nouvelle loi / ancienne, mètres :
+300 même match 1160 reçues 159 sans contact ; erreur 0.623/0.463 ; depart 0.505/0.736 ; avant 0.396/0.443 ; fin 0.922/0.437 ; chemin 3.267/1.270 ; bascules 1.126/0.738
+301 même match 1075 reçues 185 sans contact ; erreur 0.681/0.533 ; depart 0.662/0.956 ; avant 0.463/0.551 ; fin 0.943/0.426 ; chemin 3.508/1.474 ; bascules 1.073/0.622
+302 même match 1116 reçues 175 sans contact ; erreur 0.646/0.510 ; depart 0.651/0.923 ; avant 0.436/0.519 ; fin 0.883/0.428 ; chemin 3.122/1.478 ; bascules 0.987/0.715
+303 même match 1138 reçues 160 sans contact ; erreur 0.603/0.463 ; depart 0.497/0.776 ; avant 0.373/0.467 ; fin 0.912/0.431 ; chemin 3.383/1.335 ; bascules 1.045/0.710
+écart d'erreur 0.146 écart type 0.0106
+
+Moyennes du pilote, nouvelle loi / ancienne : erreur 0,64 / 0,49 (écart 0,146, écart type par match 0,011, soit ± 0,002 à 100 matchs) ; départ 0,58 / 0,85 ; avant la dernière demi-seconde 0,42 / 0,50 ; dernière demi-seconde 0,92 / 0,43 ; 4 489 passes reçues.
+Puissance de M1, 100 paires `d26dc1aa` / `6d52f4a0` de la porte 3, ligne 2 : écart + 10,1 %, écart type par match 9,8 points, erreur type 0,98 point ; désigné 95 fois sur 100 à partir de 5 + 1,645 x 0,98 = 6,6 points ; 5 fois sur 100 à 5 - 1,645 x 0,98 = 3,4 points.

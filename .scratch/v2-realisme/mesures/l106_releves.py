@@ -34,7 +34,8 @@ if os.environ.get("L106_MINUTES"):  # essai technique de quelques minutes de jeu
 SONDES = {"ecran": "scripts.tableau_ecran", "l101": "l101_sonde", "trace": "scripts.sonde_trace_sans_ballon",
           "ligne": "scripts.sonde_hauteur_ligne", "alignement": "scripts.sonde_alignement_ligne", "marqueur": "scripts.sonde_marqueur",
           "grappes": "l23c_sonde_melees", "passes": "l99_sonde_passes_bloc", "cote": "scripts.sonde_cote_faible",
-          "suivi": "scripts.sonde_suivi_ligne", "d82": "l106_pressings", "face": "scripts.diagnostic_face_a_face", "banc": "scripts.bench_series"}
+          "suivi": "scripts.sonde_suivi_ligne", "d82": "l106_pressings", "face": "scripts.diagnostic_face_a_face", "banc": "scripts.bench_series",
+          "point": "l203_point"}
 
 
 def tool(name: str):

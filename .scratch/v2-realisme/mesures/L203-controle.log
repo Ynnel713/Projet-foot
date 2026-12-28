@@ -1,0 +1,34 @@
+contrôle, aucun : 100 matchs sur 100 identiques au L164c2 déjà joué
+contrôle, tous : 4 matchs sur 4 identiques à d26dc1aa
+contrôle, aucun : 0 matchs sur 100 différents du moteur tel quel
+contrôle, tous : 4 matchs sur 4 différents du moteur tel quel
+contrôle, reception : 100 matchs sur 100 différents du moteur tel quel
+contrôle, lecteurs : 100 matchs sur 100 différents du moteur tel quel
+contrôle, defense : 100 matchs sur 100 différents du moteur tel quel
+contrôle, reste : 100 matchs sur 100 différents du moteur tel quel
+ligne 2, par minute : référence 2.527, L164c2 2.783 (+10.1 % [+8.2 ; +12.0]), 100 matchs appariés
+M1, ancienne loi pour reception : 2.603, -7.1 % [-9.0 ; -5.2] de la référence : DÉSIGNÉ
+M1, ancienne loi pour lecteurs : 2.774, -0.4 % [-2.4 ; +1.7] de la référence : non désigné
+M1, ancienne loi pour defense : 2.734, -1.9 % [-4.0 ; +0.1] de la référence : non désigné
+M1, ancienne loi pour reste : 2.802, +0.8 % [-1.0 ; +2.6] de la référence : information
+M1, somme des quatre groupes : -8.6 % (effets non additifs)
+M2, receveur guidé par la nouvelle loi : 112889 passes reçues, 17860 sans contact du receveur, deux points différents pour 79 %
+  erreur, moyenne des pas de la passe (m) : ancienne 0.49, nouvelle 0.63, écart +0.15 [+0.14 ; +0.15]
+    sol : ancienne 0.48, nouvelle 0.63
+    vol : ancienne 0.80, nouvelle 0.86
+  erreur au départ (m) : ancienne 0.86, nouvelle 0.59, écart -0.28 [-0.28 ; -0.27]
+  erreur avant la dernière demi-seconde (m) : ancienne 0.49, nouvelle 0.41, écart -0.07 [-0.08 ; -0.07]
+  erreur dans la dernière demi-seconde (m) : ancienne 0.43, nouvelle 0.91, écart +0.48 [+0.47 ; +0.49]
+  chemin du point pendant la passe (m) : ancienne 1.38, nouvelle 3.22, écart +1.83 [+1.80 ; +1.87]
+  sauts du point de plus de 1 m, par passe : ancienne 0.09, nouvelle 0.46, écart +0.38 [+0.37 ; +0.38]
+  partenaires entrés ou sortis des 15 m, par passe : ancienne 0.71, nouvelle 1.05, écart +0.34 [+0.33 ; +0.35]
+M2, receveur guidé par l'ancienne loi : 113581 passes reçues, 17635 sans contact du receveur, deux points différents pour 79 %
+  erreur, moyenne des pas de la passe (m) : ancienne 0.45, nouvelle 0.70, écart +0.25 [+0.24 ; +0.25]
+  erreur au départ (m) : ancienne 0.76, nouvelle 0.52, écart -0.24 [-0.24 ; -0.23]
+  erreur avant la dernière demi-seconde (m) : ancienne 0.42, nouvelle 0.39, écart -0.04 [-0.04 ; -0.03]
+  erreur dans la dernière demi-seconde (m) : ancienne 0.43, nouvelle 1.11, écart +0.68 [+0.67 ; +0.69]
+  chemin du point pendant la passe (m) : ancienne 1.25, nouvelle 3.89, écart +2.64 [+2.60 ; +2.68]
+  sauts du point de plus de 1 m, par passe : ancienne 0.09, nouvelle 0.52, écart +0.43 [+0.43 ; +0.44]
+  partenaires entrés ou sortis des 15 m, par passe : ancienne 0.68, nouvelle 1.14, écart +0.46 [+0.45 ; +0.47]
+M2 : MOINS JUSTE
+=> POSITIF : point de réception désigné et moins juste, correctif à la cause

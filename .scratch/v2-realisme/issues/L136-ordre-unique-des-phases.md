@@ -140,7 +140,9 @@ Une phase ne démarre que lorsque la porte de la précédente est verte. Dans un
 | 4b | `L100e` (créé le 27/12/2026, DEC-311 ; clos sans code gardé le 28/12/2026, DEC-316, repris par le `L25`) | face-à-face : duel de l'attaquant avec le gardien (même motif que la ligne 4 : le face-à-face est traité d'un bloc) |
 | 5 | `L56`, découpé le 28/12/2026 en `L56a` puis `L56b` | tête au but (`L56a`, clos sans code gardé, DEC-318 ; repris à la clôture du `L39`, avant le `L58`) ; tête du gardien hors de sa surface (`L56b`) |
 | 5a | `L155` (créé le 15/12/2026) | diagnostic : gardien qui hésite au face-à-face et gardien en mouvement au tir (DEC-052, décision du propriétaire) ; règle 2 |
-| 6 | `L106` | **porte 3** : validation des face-à-face |
+| 6 | `L106` | **porte 3** : validation des face-à-face (jouée le 28/12/2026, rouge ; DEC-325) |
+| 7 | `L203` (créé le 28/12/2026) | contrôle court de la ligne 2, mesure seule (DEC-325) |
+| 8 | `L204` (créé le 28/12/2026) | point de réception au vrai contact (D-126) ; puis phase 4 ouverte par dérogation du propriétaire (28/12/2026, DEC-325) |
 
 ### Phase 4 — Attaque : collectif d'abord, puis technique (porte 4 : `L144`)
 
