@@ -76,7 +76,7 @@ def test_handling_decides_what_he_does_with_a_ball_he_wins() -> None:
 def test_state_after_each_outcome(monkeypatch, outcome) -> None:
     """Capté : en main, debout, possession nettoyée. Relâché, repoussé : ballon libre, gardien au sol. Raté : le porteur
     garde le ballon sans contact subi, gardien au sol. Une seule trace, jamais un tacle contré."""
-    monkeypatch.setattr(match, "duel_probability", lambda *a: 0.0 if outcome == DIVE_MISSED else 1.0)
+    monkeypatch.setattr(gardien, "dive_win_probability", lambda *a: 0.0 if outcome == DIVE_MISSED else 1.0)
     monkeypatch.setattr(match, "save_shares", lambda *a: (0.0 if outcome == PARRIED else 1.0, 0.0, 0.0))
     monkeypatch.setattr(match, "fumbles", lambda *a: outcome == FUMBLED)
     seed_streams(1)
@@ -160,7 +160,7 @@ def test_a_missed_dive_takes_the_step_and_the_next_one_goes_on(monkeypatch) -> N
     """Plongeon raté : ni tacle ni décision du porteur pendant ce pas (0,1 s), ballon toujours à lui ; un défenseur peut tacler
     au pas suivant, le gardien est au sol."""
     asked = []
-    monkeypatch.setattr(match, "duel_probability", lambda *a: 0.0)
+    monkeypatch.setattr(gardien, "dive_win_probability", lambda *a: 0.0)
     monkeypatch.setattr(match, "best_placed_tackler", lambda h, players, r, *a: asked.append([p.name for p in players]))
     players = [_holder(), player("Défenseur", "away", 97.0, 35.0, "DC"), _keeper()]
     ball = _ball()
@@ -183,7 +183,7 @@ def test_outside_his_box_he_never_uses_his_hands() -> None:
 def test_ball_crossing_the_line_in_the_same_step(monkeypatch) -> None:
     """Le ballon passe à portée puis franchit la ligne pendant le pas : gagné, pas de but ; raté, but."""
     for chance, goal in ((1.0, None), (0.0, "home")):
-        monkeypatch.setattr(match, "duel_probability", lambda *a, p=chance: p)
+        monkeypatch.setattr(gardien, "dive_win_probability", lambda *a, p=chance: p)
         seed_streams(1)
         ball = _ball(104.7)
         scored = _step_ball(ball, DT, [_holder(PITCH_LENGTH_M - 0.2), _keeper(104.6, 34.6)], NOW)
@@ -216,7 +216,7 @@ def test_the_keeper_never_tackles(monkeypatch) -> None:
 
 
 def test_he_tries_again_once_up_and_not_before(monkeypatch) -> None:
-    monkeypatch.setattr(match, "duel_probability", lambda *a: 0.0)
+    monkeypatch.setattr(gardien, "dive_win_probability", lambda *a: 0.0)
     holder, keeper, ball = _holder(speed=0.0), _keeper(), _ball()
     times = [NOW + DT * k for k in range(25)]
     for now in times:

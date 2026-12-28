@@ -15,14 +15,17 @@ from dataclasses import dataclass, replace
 
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 
+from v2engine import conduite
 from v2engine.anticipation import ball_track, first_touch, reaction_delay_s, receiving_point
+from v2engine.attributes import duel_probability
 from v2engine.ball_state import BallState
 from v2engine.condition import effective_rating
 from v2engine.flux import CAPRICE
 from v2engine.flux import PLACEMENT as FLUX_PLACEMENT
 from v2engine.geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2
-from v2engine.movement import PlayerState, decel_max_mps2, reachable_speed_mps, time_to_reach_s
-from v2engine.shooting import ONE_ON_ONE_RANGE_M, one_on_one
+from v2engine.movement import PlayerState, decel_max_mps2, max_speed_mps, reachable_speed_mps, step, time_to_reach_s
+from v2engine.portee import CONTROL_RADIUS_M
+from v2engine.shooting import KEEPER_DIVE_REACH_M, ONE_ON_ONE_RANGE_M, keeper_profile, keeper_reach_m, one_on_one
 
 # Placement sur la bissectrice (ticket v2-realisme/03b ; chiffres réels non trouvés, ordres de grandeur, constantes
 # proposées par Claude et validées par délégation du propriétaire le 06/11/2026) : le gardien se tient sur la bissectrice
@@ -151,6 +154,11 @@ GROUND_TIME_AT_REFERENCE_S = 0.8
 GROUND_TIME_PER_POINT_S = 0.012
 GROUND_TIME_BOUNDS_S = (0.5, 1.3)
 
+# Prévision du contact entre le plongeon et une conduite (`dive_ahead`, ticket v2-realisme/L100e) : constantes de calcul, pas de
+# jeu. Le pas est celui du match (`match.TICK_SECONDS`) ; la borne arrête le calcul d'un porteur qui n'avancerait plus.
+DIVE_STEP_S = 0.1
+DIVE_HORIZON_S = 10.0
+
 GARDIEN = "gardien"
 
 
@@ -252,6 +260,11 @@ def face_to_face(keeper: PlayerState, holder: PlayerState | None, players: list[
 def face_depth(holder_distance_m: float) -> float:
     """Distance à sa ligne (m) où le gardien se met face à un porteur seul à `holder_distance_m` de son but."""
     return min(FACE_DEPTH_MAX_M, FACE_ADVANCE_SHARE * holder_distance_m)
+
+
+def face_place(player: PlayerState, ball: Vec2, line_m: float | None = None) -> Vec2:
+    """Place visée face à un porteur seul (`face_to_face`) dont le ballon est en `ball` : sur la bissectrice, à `face_depth`."""
+    return bisector_point(player, ball, line_m, face_depth(ball.distance_to(own_goal(player.team))))
 
 
 def state(player: PlayerState, ball: BallState, is_receiver: bool, has_read: bool, loose_in_reach: bool,
@@ -440,6 +453,55 @@ def sets_for_the_shot(player: PlayerState, holder: PlayerState | None, target: V
     """Se poser (ticket 03n) : vrai si un porteur adverse arme (`shooter_arms`) et que le gardien est à `SET_RADIUS_M` ou
     moins de sa place `target` : il n'y va plus qu'à petits pas."""
     return shooter_arms(player, holder) and player.position.distance_to(target) <= SET_RADIUS_M
+
+
+def pace_to_place(player: PlayerState, holder: PlayerState | None, place: Vec2) -> float:
+    """Allure du gardien vers sa place `place`, part de sa vitesse max : à petits pas quand il se pose, sinon il y court."""
+    return SET_INTENSITY if sets_for_the_shot(player, holder, place) else 1.0
+
+
+def dive_win_probability(keeper: PlayerState, holder: PlayerState) -> float:
+    """Chance que le gardien gagne son plongeon dans les pieds de `holder` (tickets v2-realisme/L100a1 et L100e) : One on Ones
+    contre Dribbling. Seule loi de ce duel, lue par son issue (`match._keeper_dive`) et par le choix du porteur."""
+    return duel_probability(effective_rating(keeper, "One on Ones"), effective_rating(holder, "Dribbling"))
+
+
+def dive_reaches(keeper: PlayerState, holder: PlayerState, ball: Vec2, elapsed_s: float) -> bool:
+    """Le plongeon atteint-il le ballon de `holder` en `ball`, `elapsed_s` après la touche en cours (ou depuis que le gardien
+    peut rejouer) ? Portée d'arrêt, élan nul (`shooting.keeper_reach_m`), porteur qui ne s'éloigne pas du but. Seule loi de ce
+    contact, lue par son exécution (`match._dive_contact`) et par sa prévision (ticket v2-realisme/L100e)."""
+    gap = keeper.position.distance_to(ball)
+    return gap <= KEEPER_DIVE_REACH_M and not_leaving_goal(keeper, holder) \
+        and gap <= keeper_reach_m(elapsed_s, 0.0, *keeper_profile(keeper, False))
+
+
+def dive_ahead(holder: PlayerState, keeper: PlayerState, heading: Vec2, length_m: float, speed_mps: float,
+               mates: list[PlayerState], until_s: float) -> tuple[float, Vec2] | None:
+    """Où et quand le plongeon de `keeper` atteindra le ballon si `holder` conduit dans la direction `heading` sur `length_m`, à
+    `speed_mps` au plus (ticket v2-realisme/L100e) : (instant, ballon), `None` s'il n'y arrive pas. Pas à pas, sans tirage, avec les
+    lois du match : course (`movement.step`), touches (`conduite`), place et allure du gardien, portée du plongeon (`dive_reaches`).
+    Au moins jusqu'à `until_s`, sa prochaine décision. Encore au sol (`down_s`), le gardien ne bouge ni ne plonge. `mates` : ses
+    partenaires, qui décident s'il est en face-à-face. Son erreur de placement à venir n'est pas connue du porteur."""
+    guard = replace(keeper, down_s=0.0) if keeper.down_s > 0.0 else keeper
+    side = [*mates, guard]
+    carrier, intensity = holder, speed_mps / max_speed_mps(effective_rating(holder, "Pace"))
+    ahead = heading * 20.0  # loin devant : seule la direction compte
+    touch = conduite.new_touch(carrier, 0.0, holder.position + heading * CONTROL_RADIUS_M, holder.position + ahead, CONTROL_RADIUS_M)
+    for k in range(round(DIVE_HORIZON_S / DIVE_STEP_S)):
+        t = k * DIVE_STEP_S
+        if k:
+            carrier = step(carrier, DIVE_STEP_S, holder.position + ahead, 0.0, intensity, look_at=conduite.ball_at(touch, t))
+        if t > until_s + 1e-9 and holder.position.distance_to(carrier.position) > length_m:
+            return None
+        if k and conduite.touch_due(touch, t):
+            touch = conduite.new_touch(carrier, t, conduite.ball_at(touch, t), carrier.position + ahead, CONTROL_RADIUS_M)
+        ball = conduite.ball_at(touch, t)
+        if k and t > keeper.down_s:
+            place = face_place(guard, ball) if face_to_face(guard, carrier, side) else placement(guard, ball)
+            guard = step(guard, DIVE_STEP_S, place, 0.0, pace_to_place(guard, carrier, place), look_at=ball)
+        if t >= keeper.down_s and dive_reaches(guard, carrier, ball, t - max(keeper.down_s, touch.start_s)):
+            return t, ball
+    return None
 
 
 def positioning_error_m(keeper: PlayerState) -> float:

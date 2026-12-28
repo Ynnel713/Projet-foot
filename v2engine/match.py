@@ -18,7 +18,6 @@ from ligue1sim.clubs import Club
 from ligue1sim.lineup import Lineup, pick_best_formation
 from ligue1sim.pitch_geometry import GOAL_HEIGHT_M, GOAL_WIDTH_M
 
-from v2engine.attributes import duel_probability
 from v2engine.condition import effective_rating, intrinsic_rating
 from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CONTRE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, FAUTE, HORS_JEU, PASSE, PERTE,
                             PLONGEON, REMISE, TACLE_CONTRE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE,
@@ -1005,20 +1004,18 @@ DIVE_MISSED = "raté"
 def _dive_contact(ball: BallState, holder: PlayerState, keeper: PlayerState, start: Vec2, dt: float,
                   now_s: float) -> Vec2 | None:
     """Où le gardien `keeper` atteint le ballon tenu par `holder` pendant le pas (de `start` à sa position) : premier point
-    à sa portée d'arrêt (`shooting.keeper_reach_m`, élan nul), le temps écoulé courant depuis la touche en cours ou depuis
+    à sa portée d'arrêt (`gardien.dive_reaches`), le temps écoulé courant depuis la touche en cours ou depuis
     qu'il peut rejouer le ballon, le plus tardif ; sans touche (contrôle, rotation) : portée debout. `None` : hors de
     portée, gardien au sol ou écarté (`portee.can_touch_from_s`), ou porteur qui s'éloigne du but."""
     able_s = portee.can_touch_from_s(keeper, ball)
-    if able_s > now_s or not gardien.not_leaving_goal(keeper, holder):
+    if able_s > now_s:
         return None
-    reaction, standing, dive = keeper_profile(keeper, False)
     touch = ball.touch if ball.touch is not None and ball.touch.carrier == holder.name else None
     since_s = now_s if touch is None else max(touch.start_s, able_s)
     for k in range(_DIVE_SAMPLES + 1):
         share = k / _DIVE_SAMPLES
         at = start + (ball.position - start) * share
-        elapsed = max(0.0, now_s - dt * (1.0 - share) - since_s)
-        if keeper.position.distance_to(at) <= keeper_reach_m(elapsed, 0.0, reaction, standing, dive):
+        if gardien.dive_reaches(keeper, holder, at, max(0.0, now_s - dt * (1.0 - share) - since_s)):
             return at
     return None
 
@@ -1027,7 +1024,7 @@ def _keeper_dive(ball: BallState, holder: PlayerState, players: list[PlayerState
                  memory: PerceptionMemory | None) -> str | None:
     """Plongeon du gardien dans les pieds du porteur (ticket v2-realisme/L100a1, DEC-303), seul geste du gardien sur un
     ballon tenu : dès que le ballon est à sa portée (`_dive_contact`), One on Ones contre Dribbling
-    (`attributes.duel_probability`). Gagné, mains permises : capté selon Handling (part du tir facile, `save_shares`),
+    (`gardien.dive_win_probability`). Gagné, mains permises : capté selon Handling (part du tir facile, `save_shares`),
     parfois relâché (`fumbles`) ; sinon repoussé, comme un ballon contré. Au sol ensuite (`_keeper_down`), sauf capté ;
     raté, le porteur garde le ballon. Rend l'issue, `None` s'il ne plonge pas."""
     if holder.poste == "GK" or holder.in_hands or (ball.set_piece is not None and ball.set_piece.taker == holder.name):
@@ -1036,7 +1033,7 @@ def _keeper_dive(ball: BallState, holder: PlayerState, players: list[PlayerState
     at = _dive_contact(ball, holder, keeper, start, dt, now_s) if keeper is not None else None
     if at is None:
         return None
-    if DUEL.random() >= duel_probability(effective_rating(keeper, "One on Ones"), effective_rating(holder, "Dribbling")):
+    if DUEL.random() >= gardien.dive_win_probability(keeper, holder):
         _log(ball, now_s, PLONGEON, keeper.team, keeper.name, DIVE_MISSED, holder.name)
         _keeper_down(ball, keeper, now_s)
         return DIVE_MISSED

@@ -643,7 +643,7 @@ def _keeper_course(player: PlayerState, ball: BallState, holder: PlayerState | N
     error = gardien.placement_error(player, holder, now_s, ball.keeper_errors)
     if error.length() > 0.0:
         place = gardien.in_area(player.team, place + error)
-    return place, gardien.SET_INTENSITY if gardien.sets_for_the_shot(player, holder, place) else 1.0
+    return place, gardien.pace_to_place(player, holder, place)
 
 
 def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: list[PlayerState], minute: float,
@@ -681,9 +681,8 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
                          reason=f"{PLACEMENT} : tir en vol : il reste sur ses appuis de la frappe, l'arrêt se joue sur sa portée",
                          situation=situation)
     if state == FACE_A_FACE:  # ticket L100b : place plus sortie, mais même allure et même justesse qu'en placement
-        depth = gardien.face_depth(ball.position.distance_to(gardien.own_goal(player.team)))
         place, intensity = _keeper_course(player, ball, seen.holder, minute * 60.0,
-                                          gardien.bisector_point(player, ball.position, line, depth))
+                                          gardien.face_place(player, ball.position, line))
         why = "il va sur la bissectrice fermer l'angle" + (
             ", sur ses appuis : le porteur arme" if intensity < 1.0 else "")
         return Intention(GARDIEN, "fermer l'angle", place, intensity, reason=f"{FACE_A_FACE} : {why}", situation=situation)

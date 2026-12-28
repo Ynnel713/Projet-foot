@@ -20,7 +20,7 @@ from v2engine.contextes import (GOUT_DU_RISQUE, IDEE_DE_PREMIERE, LECTURE_DU_PRE
 from v2engine.danger import danger, loss_cost
 from v2engine.entente import read_probability, understanding_note
 from v2engine.duel import hook_point, hook_probability, take_on_defender, take_on_point, take_on_probability
-from v2engine import freinage
+from v2engine import freinage, gardien
 from v2engine.flux import DECISION, DUEL, PERCEPTION
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M, PENALTY_AREA_WIDTH_M
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, exit_point, in_penalty_area
@@ -33,7 +33,7 @@ from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL
                                   keeper_kick_reach_m, max_pass_reach_m,
                                   pass_success_probability, pass_travel_s,
                                   pressure)
-from v2engine.shooting import SHOOTING_RANGE_M, shot_outcome_shares
+from v2engine.shooting import KEEPER_DIVE_REACH_M, SHOOTING_RANGE_M, shot_outcome_shares
 from v2engine.tete import header_max_speed_mps
 
 # Constantes produit validées par le propriétaire (24/10/2026).
@@ -574,10 +574,10 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
         and DECISION.random() < adopt_plan_probability(holder) else None
 
     team = holder.team
-    options = dribble_options(holder, opponents, gene, mode, projection=1.0)
+    options = dribble_options(holder, opponents, gene, mode, projection=1.0, keeper=keeper)
     if not one_touch:  # contournement d'un défenseur à portée (ticket v2-realisme/04g, lot L18)
-        options += take_on_options(holder, opponents, gene, mode, seen_opponents, beaten)
-        options += hook_options(holder, opponents, gene, mode, seen_opponents, beaten)  # crochet (04h, lot L19)
+        options += take_on_options(holder, opponents, gene, mode, seen_opponents, beaten, keeper)
+        options += hook_options(holder, opponents, gene, mode, seen_opponents, beaten, keeper)  # crochet (04h, lot L19)
     if holder_to_goal <= SHOOTING_RANGE_M:
         # qualité de l'occasion (ticket 28a) : chance de but, contres compris (même loi qu'à la résolution) ; depuis le
         # ticket v2-realisme/18k, un tir non marqué rend le ballon à l'adversaire (`shot_value`)
@@ -962,10 +962,11 @@ def long_touch_velocity(heading: Vec2) -> Vec2:
 
 def arrival_s(opponent: PlayerState, point: Vec2, projection: float = 1.0) -> float:
     """Temps pour qu'un adversaire atteigne `point` : il garde son élan pendant `REACTION_S` (la part `projection`
-    de cet élan, telle que le porteur la voit), puis court droit au point à sa vitesse max."""
+    de cet élan, telle que le porteur la voit), puis court droit au point à sa vitesse max. Encore au sol (`down_s`) : il ne
+    part qu'une fois relevé, sans élan (ticket v2-realisme/L100e)."""
     # ponytail: pas de montée en vitesse ni de trajectoire courbe ; jamais plus rapide que la vitesse max depuis t = 0
-    start = opponent.position + opponent.velocity * (projection * REACTION_S)
-    return REACTION_S + start.distance_to(point) / max_speed_mps(effective_rating(opponent, "Pace"))
+    start = opponent.position if opponent.down_s > 0.0 else opponent.position + opponent.velocity * (projection * REACTION_S)
+    return opponent.down_s + REACTION_S + start.distance_to(point) / max_speed_mps(effective_rating(opponent, "Pace"))
 
 
 def free_point(holder: PlayerState, opponents: list[PlayerState], heading: Vec2, projection: float,
@@ -1009,40 +1010,92 @@ def goal_entry(holder: PlayerState, opponents: list[PlayerState], heading: Vec2,
     return beyond, run_s
 
 
+def _faces_dive(holder: PlayerState, keeper: PlayerState | None) -> bool:
+    """Le gardien `keeper` peut-il plonger dans les pieds de `holder` sur ce qu'il envisage de conduire (`DRIBBLE_REACH_M`, un pas de
+    plus) ? Plus loin que sa portée au bout : non, rien à prévoir (ticket v2-realisme/L100e)."""
+    return keeper is not None and holder.poste != "GK" and holder.position.distance_to(
+        keeper.position) <= DRIBBLE_REACH_M + DRIBBLE_STEP_M + KEEPER_DIVE_REACH_M
+
+
+def _dive_ahead(holder: PlayerState, opponents: list[PlayerState], keeper: PlayerState, gene: float,
+                point: Vec2) -> tuple[float, Vec2] | None:
+    """Instant et endroit du plongeon que `keeper` opposera à une conduite vers `point` (`gardien.dive_ahead`), jusqu'à la ligne s'il
+    entre dans le but ; `None` s'il n'y en a pas, ou si le ballon sort (ticket v2-realisme/L100e)."""
+    out = exit_point(holder.position, point)
+    if out is not None:
+        if out[0] == "touche" or abs(out[1].y - PITCH_WIDTH_M / 2.0) >= GOAL_WIDTH_M / 2.0:
+            return None
+        point = out[1]
+    way = point - holder.position
+    speed = max_speed_mps(effective_rating(holder, "Pace")) * dribble_speed_factor(holder, gene)
+    return gardien.dive_ahead(holder, keeper, way.normalized(), way.length(), speed,
+                              [o for o in opponents if o.name != keeper.name], DECISION_INTERVAL_S)
+
+
+def _dive_priced(value: float, holder: PlayerState, keeper: PlayerState, at: Vec2, mode: str | None) -> float:
+    """Valeur `value` d'une conduite, prix du plongeon qui l'attend en `at` compris (ticket v2-realisme/L100e) : perdue là avec la
+    chance que le gardien gagne (`gardien.dive_win_probability`, celle de l'issue)."""
+    won = gardien.dive_win_probability(keeper, holder)
+    return (1.0 - won) * value - won * _TRANSITION_WEIGHTS[mode][1] * loss_cost(at, holder.team)
+
+
 def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
-                    projection: float) -> list[Action]:
-    """Une conduite par direction (`DRIBBLE_DIRECTIONS_DEG`). Sans espace libre dans une direction, il y va quand
-    même au duel, sans gain (valeur de garder le ballon sur place). Toujours cinq options, dans le même ordre.
-    Près d'une ligne (ticket v2-realisme/L201), aucune constante : chemin libre jusque dans le but, un but vaut 1, comme
-    au tir (`shot_value`), s'il garde le ballon jusqu'à la ligne ; premier pas hors du terrain, à côté du but, ballon
-    perdu là où il sort."""
+                    projection: float, keeper: PlayerState | None = None) -> list[Action]:
+    """Une conduite par direction (`DRIBBLE_DIRECTIONS_DEG`), toujours cinq, dans le même ordre. `keeper` : le gardien adverse tel
+    que le porteur le lit, temps au sol compris (ticket v2-realisme/L100e). Dans chaque direction, la meilleure de deux conduites :
+    s'arrêter avant lui, comme devant tout adversaire (`_carry`), prix de son plongeon compris s'il l'atteint quand même ; ou passer :
+    le plongeon gagné prend le ballon, le plongeon raté laisse le gardien au sol (`gardien.ground_time_s`), et la conduite vaut ce
+    qu'elle atteint alors, but compris. Même duel et même portée qu'à l'issue (`match._keeper_dive`), aucun tirage. Sans `keeper` :
+    `_carry` seule."""
     forward = 1.0 if holder.team == "home" else -1.0
-    keep = keep_ball_probability(holder, gene)
-    speed_factor = dribble_speed_factor(holder, gene)
-    _, loss_weight = _TRANSITION_WEIGHTS[mode]
-    options = []
+    if keeper is not None:
+        opponents = [keeper if o.name == keeper.name else o for o in opponents]
+    near, options = _faces_dive(holder, keeper), []
     for angle in DRIBBLE_DIRECTIONS_DEG:
         rad = math.radians(angle)
         # sur le côté : exactement parallèle à la ligne de but (cos(90°) vaut 6e-17, assez pour « sortir » en x = 0, L201)
         heading = Vec2(forward * math.cos(rad) if abs(angle) < 90.0 else 0.0, math.sin(rad))
-        reached = free_point(holder, opponents, heading, projection, speed_factor)
-        entry = goal_entry(holder, opponents, heading, projection, speed_factor, reached)
-        if entry is not None:
-            lost = dribble_loss_probability(holder, gene, entry[1])
-            options.append(Action("dribble", (1.0 - lost) - lost * loss_weight * loss_cost(holder.position, holder.team),
-                                  point=entry[0]))
+        short = _carry(holder, opponents, heading, gene, mode, projection)
+        options.append(short)
+        if not near:
             continue
-        point = reached or holder.position + heading * DRIBBLE_STEP_M
-        out = exit_point(holder.position, point)
-        if out is not None and (out[0] == "touche" or abs(out[1].y - PITCH_WIDTH_M / 2.0) >= GOAL_WIDTH_M / 2.0):
-            options.append(Action("dribble", -loss_weight * loss_cost(out[1], holder.team), point=point))
+        met = _dive_ahead(holder, opponents, keeper, gene, short.point)
+        if met is not None:
+            options[-1] = short = replace(short, value=_dive_priced(short.value, holder, keeper, met[1], mode))
+        through = _carry(holder, [o for o in opponents if o.name != keeper.name], heading, gene, mode, projection)
+        met = _dive_ahead(holder, opponents, keeper, gene, through.point)
+        if met is None:  # aucun plongeon sur ce chemin : le gardien le ferme comme un coureur, ci-dessus
             continue
-        end = reached or holder.position
-        gained = danger(end, holder.team)
-        value = (option_value(holder, mode, keep, gained, holder.position)
-                 - zone_penalty(holder, mode, keep, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
-        options.append(Action("dribble", value, point=point))
+        beaten = replace(keeper, down_s=met[0] + gardien.ground_time_s(keeper))
+        through = _carry(holder, [beaten if o.name == keeper.name else o for o in opponents], heading, gene, mode, projection)
+        through = replace(through, value=_dive_priced(through.value, holder, keeper, met[1], mode))
+        options[-1] = max(short, through, key=lambda o: o.value)
     return options
+
+
+def _carry(holder: PlayerState, opponents: list[PlayerState], heading: Vec2, gene: float, mode: str | None,
+           projection: float) -> Action:
+    """La conduite dans la direction `heading`, chaque adversaire fermant le chemin en coureur. Sans espace libre, il y va quand
+    même au duel, sans gain (valeur de garder le ballon sur place).
+    Près d'une ligne (ticket v2-realisme/L201), aucune constante : chemin libre jusque dans le but, un but vaut 1, comme
+    au tir (`shot_value`), s'il garde le ballon jusqu'à la ligne ; premier pas hors du terrain, à côté du but, ballon
+    perdu là où il sort."""
+    keep = keep_ball_probability(holder, gene)
+    speed_factor = dribble_speed_factor(holder, gene)
+    _, loss_weight = _TRANSITION_WEIGHTS[mode]
+    reached = free_point(holder, opponents, heading, projection, speed_factor)
+    entry = goal_entry(holder, opponents, heading, projection, speed_factor, reached)
+    if entry is not None:
+        lost = dribble_loss_probability(holder, gene, entry[1])
+        return Action("dribble", (1.0 - lost) - lost * loss_weight * loss_cost(holder.position, holder.team), point=entry[0])
+    point = reached or holder.position + heading * DRIBBLE_STEP_M
+    out = exit_point(holder.position, point)
+    if out is not None and (out[0] == "touche" or abs(out[1].y - PITCH_WIDTH_M / 2.0) >= GOAL_WIDTH_M / 2.0):
+        return Action("dribble", -loss_weight * loss_cost(out[1], holder.team), point=point)
+    end = reached or holder.position
+    gained = danger(end, holder.team)
+    return Action("dribble", option_value(holder, mode, keep, gained, holder.position)
+                  - zone_penalty(holder, mode, keep, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY), point=point)
 
 
 def own_box(holder: PlayerState, point: Vec2) -> bool:
@@ -1083,29 +1136,30 @@ def _duel_gesture_value(holder: PlayerState, mode: str | None, chance: float, po
 
 def take_on_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
                     seen_opponents: list[PlayerState] | None = None,
-                    beaten: frozenset[str] = frozenset()) -> list[Action]:
+                    beaten: frozenset[str] = frozenset(), keeper: PlayerState | None = None) -> list[Action]:
     """Contournements possibles (ticket v2-realisme/04g, lot L18) : face au défenseur à portée (`duel.take_on_defender`),
     un par côté, seulement si le point visé est dans le terrain et libre des autres adversaires (même règle que
     `free_point` : il y arrive, balle au pied, `DRIBBLE_MARGIN_S` avant eux). Le côté choisi est celui qui vaut le plus à
     ses yeux. `seen_opponents` : valeur perçue (08d), sur le défenseur tel qu'il le perçoit (élan et cap compris).
-    `beaten` : défenseurs battus encore déséquilibrés (ticket 04r), qu'il ne recontourne pas."""
+    `beaten` : défenseurs battus encore déséquilibrés (ticket 04r), qu'il ne recontourne pas. `keeper` : le
+    gardien adverse, dont le plongeon au bout du geste a son prix (ticket v2-realisme/L100e)."""
     return _duel_gesture_options("take_on", take_on_point, take_on_probability, holder, opponents, gene, mode,
-                                 seen_opponents, beaten)
+                                 seen_opponents, beaten, keeper)
 
 
 def hook_options(holder: PlayerState, opponents: list[PlayerState], gene: float, mode: str | None,
                  seen_opponents: list[PlayerState] | None = None,
-                 beaten: frozenset[str] = frozenset()) -> list[Action]:
+                 beaten: frozenset[str] = frozenset(), keeper: PlayerState | None = None) -> list[Action]:
     """Crochets possibles (ticket v2-realisme/04h, lot L19) : face au même défenseur que le contournement, un par côté
     (`duel.hook_point`, chance `duel.hook_probability`), mêmes règles de terrain, d'espace libre et de perception que
     `take_on_options`."""
     return _duel_gesture_options("hook", hook_point, hook_probability, holder, opponents, gene, mode, seen_opponents,
-                                 beaten)
+                                 beaten, keeper)
 
 
 def _duel_gesture_options(kind: str, point_of, chance_of, holder: PlayerState, opponents: list[PlayerState],
                           gene: float, mode: str | None, seen_opponents: list[PlayerState] | None,
-                          beaten: frozenset[str]) -> list[Action]:
+                          beaten: frozenset[str], keeper: PlayerState | None = None) -> list[Action]:
     """Options d'un geste du duel (`kind`), un par côté : voir `take_on_options`. Le gardien n'en tente que dans sa
     surface, adversaire déjà sur lui (à portée du geste, `take_on_defender`) : lot v2-realisme/L94."""
     if holder.poste == "GK" and not own_box(holder, holder.position):
@@ -1127,9 +1181,12 @@ def _duel_gesture_options(kind: str, point_of, chance_of, holder: PlayerState, o
             continue
         seen_value = None if seen_defender is None else _duel_gesture_value(
             holder, mode, chance_of(holder, seen_defender, side), point, seen_opponents)
-        options.append(Action(kind, _duel_gesture_value(holder, mode, chance_of(holder, defender, side), point,
-                                                        opponents),
-                              target=defender, point=point, seen_value=seen_value))
+        value = _duel_gesture_value(holder, mode, chance_of(holder, defender, side), point, opponents)
+        met = _dive_ahead(holder, opponents, keeper, gene, point) if _faces_dive(holder, keeper) else None
+        if met is not None:  # le gardien l'attend au bout du geste
+            value = _dive_priced(value, holder, keeper, met[1], mode)
+            seen_value = None if seen_value is None else _dive_priced(seen_value, holder, keeper, met[1], mode)
+        options.append(Action(kind, value, target=defender, point=point, seen_value=seen_value))
     return options
 
 
@@ -1223,11 +1280,11 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
     share = anticipation_share(holder)
     # la valeur RÉELLE d'une conduite vue autrement reste celle de la vraie direction (il s'arrête où l'espace
     # s'arrête) ; une direction se reconnaît à son point réel, distinct d'une direction à l'autre
-    real_dribbles = dribble_options(holder, opponents, gene, mode, 1.0)
+    real_dribbles = dribble_options(holder, opponents, gene, mode, 1.0, keeper)
     direction = {real.point: i for i, real in enumerate(real_dribbles)}
     seen_world = opponents if seen_opponents is None else seen_opponents
     seen_as = {} if share >= 1.0 and seen_opponents is None else {
-        real.point: seen for real, seen in zip(real_dribbles, dribble_options(holder, seen_world, gene, mode, share))}
+        real.point: seen for real, seen in zip(real_dribbles, dribble_options(holder, seen_world, gene, mode, share, keeper))}
     if header and seen_as:  # amorti : conduites perçues pondérées comme les réelles (réserve A1 de l'expert, 15c1)
         cushioned = header_cushion(holder, players, mode, incoming)
         seen_as = {point: replace(seen, value=cushioned(seen.value)) for point, seen in seen_as.items()}

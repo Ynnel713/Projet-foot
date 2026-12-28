@@ -1,0 +1,37 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "L100e-avant",
+   "ref": "72a60ff537978341115cb60e6f7698bfa0a55854",
+   "debut": 6800,
+   "n": 300,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100e_sonde.py jouer {debut} {n} {sortie}",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100e_sonde.py reunir {debut} {n} {entree} {sortie}/L100e-avant"
+  },
+  {
+   "nom": "L100e-apres",
+   "ref": "",
+   "debut": 6800,
+   "n": 300,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100e_sonde.py jouer {debut} {n} {sortie}",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100e_sonde.py reunir {debut} {n} {entree} {sortie}/L100e-apres"
+  },
+  {
+   "nom": "L100e-lot",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py jouer {debut} {n} {sortie} --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100a1_trois_releves.py reunir {debut} {n} {entree} {sortie}/L100e"
+  },
+  {
+   "nom": "L100e-egalite-apres",
+   "ref": "",
+   "debut": 9318,
+   "n": 4,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l100e_sonde.py jouer {debut} {n} {sortie}",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l100e_sonde.py reunir {debut} {n} {entree} {sortie}/L100e-egalite-apres"
+  }
+ ]
+}
