@@ -14,7 +14,7 @@ from dataclasses import dataclass, replace
 from functools import partial
 
 from v2engine.jeu_aerien import BALLON_AERIEN
-from v2engine.anticipation import loose_ball_target, reaction_delay_s, receiving_point
+from v2engine.anticipation import loose_ball_target, pace_to_meet, reaction_delay_s, receiving_point
 from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, timing_probability, zone_spot
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc, holds_place, return_share
@@ -545,6 +545,9 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
             # passe d'anticipation non lue (lot v2-collectif/L40b) : il l'attendait dans les pieds, réagit en retard
             return make(role, "attendre le ballon dans les pieds", player.position,
                         reason="mésentente : il attendait le ballon dans les pieds, il réagit en retard")
+        if ball.meeting is not None and ball.meeting.name == player.name:  # ticket v2-realisme/L190c
+            return make(role, "venir au ballon", point, pace_to_meet(player, ball.meeting),
+                        reason="passe pour lui, il garde sa course et prend le ballon dedans")
         if ball.through_pass:  # passe en profondeur dans sa course (lot v2-collectif/L40a), affichée à l'écran
             return make(role, "venir au ballon", point, reason="passe en profondeur dans sa course, il file vers le ballon")
         return make(role, "venir au ballon", point, reason="passe pour lui, il va à sa rencontre")

@@ -24,7 +24,7 @@ from v2engine.trace import (ARRET, BUT, CONTOURNEMENT, CROCHET, TACLE_GLISSE, CO
                             PLONGEON, REMISE, TACLE_CONTRE, TETE_AMORTI, TETE_DEGAGEMENT, TETE_REMISE, TETE_TIR, TOUCHE_LONGUE,
                             EventLog)
 from v2engine.trace import TIR as TIR_EVENT  # `TIR` est le flux aléatoire des tirs (v2engine.flux)
-from v2engine.anticipation import pass_readers, reaction_delay_s, receiving_point
+from v2engine.anticipation import Course, meeting, pass_readers, reaction_delay_s, receiving_point
 from v2engine.entente import MISREAD_TURN_S, read_probability, understanding_note
 from v2engine.ball_state import BallState, ShotFlight
 from v2engine.bloc import Bloc, build_up_pressed, builds_up
@@ -925,6 +925,17 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
         _select_aerial(ball, players, taker, target.name, r.kind)  # qui attaque le ballon (ticket v2-realisme/15a2)
     else:
         ball.readers = pass_readers(taker.position, ball.velocity, target.position, opponents)
+    _launch_course(ball, target.name, players, now_s, through=False)
+
+
+def _launch_course(ball: BallState, receiver: str, players: list[PlayerState], now_s: float, through: bool) -> None:
+    """Passe qui part vers `receiver` : au sol, pas en profondeur, vers un joueur de champ, il gardera sa course de cet
+    instant (`anticipation.meeting`, ticket v2-realisme/L190c) ; sinon, aucune course retenue."""
+    target = next(p for p in players if p.name == receiver)
+    grounded = ball.z <= 0.0 and ball.vz == 0.0
+    ball.receiver_course = Course(target.name, target.position, target.velocity, now_s) \
+        if grounded and not through and target.poste != "GK" else None
+    ball.meeting = None
 
 
 def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> tuple[str, Vec2] | None:
@@ -1653,6 +1664,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
                            CENTRE if cross else COUP_FRANC_LOBE if set_piece else RELANCE_LONGUE)
         else:
             ball.readers = pass_readers(holder.position, ball.velocity, aimed.position, opponents)
+        _launch_course(ball, action.target.name, players, now_s, through)
         # Hors-jeu (ticket v2-collectif/23) : jugement AU DÉPART, sur les positions réelles. Le signalement ne
         # vaut coup franc que si l'un de ces joueurs touche ensuite le ballon.
         mates = [p for p in players if p.team == holder.team and p.name != holder.name]
@@ -2579,6 +2591,7 @@ def simulate_match(
         transition.update(situations, ball, players, i * tick_seconds)
         # la ligne et le marquage lisent la mémoire de perception (ticket v2-realisme/08e)
         bloc.update(players, ball, i * tick_seconds, memory)  # hauteur de ligne sans ballon (tickets 05 et 23)
+        ball.meeting = meeting(ball, players, memory, i * tick_seconds, tick_seconds)  # receveur visé (ticket L190c)
         defense.update(players, ball, bloc, i * tick_seconds, situations.current, memory)  # contre-pressing (ticket 10)
         _record_pressers(defense, players, minute, last_presser, trace.pressers)
         _record_line_exits(defense, players, minute, last_exit, trace.line_exits)

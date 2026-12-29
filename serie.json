@@ -1,0 +1,45 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "avant",
+   "ref": "c1aeb3e0de9ddb2f30ad8d637d209d1a7610128f",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ligne,alignement,ecran,course190 --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L190c-avant --sondes banc,trace,ligne,alignement,ecran,course190"
+  },
+  {
+   "nom": "apres",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ligne,alignement,ecran,course190 --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L190c-apres --sondes banc,trace,ligne,alignement,ecran,course190"
+  },
+  {
+   "nom": "avant-rejeu",
+   "ref": "c1aeb3e0de9ddb2f30ad8d637d209d1a7610128f",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ligne,alignement,ecran,course190 --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L190c-avant-rejeu --sondes banc,trace,ligne,alignement,ecran,course190"
+  },
+  {
+   "nom": "apres-rejeu",
+   "ref": "",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ligne,alignement,ecran,course190 --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L190c-apres-rejeu --sondes banc,trace,ligne,alignement,ecran,course190"
+  },
+  {
+   "nom": "rejeu",
+   "ref": "",
+   "debut": 0,
+   "n": 4,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L190c-rejeu --sondes trace"
+  }
+ ]
+}

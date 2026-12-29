@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from v2engine.geometry import Vec2
 
 if TYPE_CHECKING:
+    from v2engine.anticipation import Course, Meeting
     from v2engine.attaque_surface import BoxAttacker, BoxGuard, BoxTrigger
     from v2engine.conduite import Touch
     from v2engine.restart import Restart
@@ -59,6 +60,12 @@ class BallState:
     # Receveur pris dans le dos (ticket v2-realisme/L20a1, seconde version) : (receveur, instant du départ de la passe,
     # décision), lue au départ de la passe puis à chacun de ses tours de tête (08c) ; effacée à chaque nouvelle passe.
     receiver_pinned: tuple[str, float, bool] | None = None
+    # Course du receveur visé (ticket v2-realisme/L190c, DEC-334) : la sienne au départ d'une passe au sol, qu'il garde ;
+    # `None` : passe en l'air ou en profondeur, gardien. Remise à neuf à chaque passe (`match._launch_course`).
+    receiver_course: Course | None = None
+    # Point de réception du pas, choisi une fois avant la défense (`anticipation.meeting`) et lu par tous ; `None` : aucun
+    # point ne lui laisse sa course, premier contact possible (`anticipation.receiving_point`).
+    meeting: Meeting | None = None
     receiving: bool = False  # porteur encore dans son temps de réception, avant sa première décision (v2-socle/06)
     # Duels (v2-socle/03) : défenseurs ayant déjà tenté leur tacle dans la confrontation en cours avec
     # `engaged_holder`, et instant jusqu'auquel un défenseur au tacle raté ne peut plus tacler.

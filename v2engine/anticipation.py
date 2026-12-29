@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
+from typing import NamedTuple
 
 from v2engine import freinage, hauteur
 from v2engine.attributes import success_probability
@@ -235,6 +236,63 @@ def aerial_attack_point(player: PlayerState, position: Vec2, velocity: Vec2, z: 
     return aerial_attack(player, position, velocity, z, vz, ceiling).point
 
 
+class Course(NamedTuple):
+    """Course d'un receveur au départ de la passe : sa place et sa vitesse à l'instant `start_s`, tenues."""
+    name: str
+    place: Vec2
+    velocity: Vec2
+    start_s: float = 0.0
+
+    def at(self, t_s: float) -> Vec2:
+        return self.place + self.velocity * t_s
+
+
+class Meeting(NamedTuple):
+    """Rendez-vous du receveur `name` avec le ballon : la place et le temps qui reste (s)."""
+    name: str
+    place: Vec2
+    in_s: float
+
+
+def staying_point(course: Course, elapsed_s: float, player: PlayerState, ball, rivals: list[PlayerState],
+                  now_s: float = math.inf) -> Meeting | None:
+    """Où le receveur prend une passe au sol en gardant sa course (ticket v2-realisme/L190c, DEC-334) : parmi les places du
+    ballon qu'il peut avoir à sa portée, de là où il est, avant le premier contact possible de tout adversaire de `rivals`
+    (`first_touch`, gardien compris), la plus proche de sa course au même instant, `elapsed_s` après le départ de la passe ;
+    à écart égal, la plus tôt. `None` : aucune, il doit aller au ballon."""
+    track, limit = ball_track(ball), math.inf
+    for rival in rivals:
+        hit = first_touch(rival, ball, track, limit, now_s)
+        if hit is not None:
+            limit = min(limit, hit[0])
+    best, least_m, radius = None, math.inf, reach_radius_m(player, ball)
+    for t, place, _ in track.points:
+        if t >= limit:
+            break
+        if can_be_at(player, place, t, radius):
+            apart_m = course.at(elapsed_s + t).distance_to(place)
+            if apart_m < least_m - 1e-9:  # tolérance de calcul flottant
+                best, least_m = Meeting(player.name, clamp_to_pitch(place), t), apart_m
+    return best
+
+
+def meeting(ball, players: list[PlayerState], memory, now_s: float, dt: float) -> Meeting | None:
+    """Rendez-vous du receveur visé au début du pas `now_s` (`staying_point`), face aux adversaires qu'il perçoit (`memory` ;
+    sans mémoire : où ils sont). `None` : pas de passe au sol en cours vers un joueur de champ, ou aucun point ne convient."""
+    course = ball.receiver_course
+    if course is None or ball.holder is not None or ball.receiver != course.name:
+        return None
+    player = next(p for p in players if p.name == course.name)
+    rivals = [p for p in players if p.team != player.team]
+    seen = rivals if memory is None else memory.perceived_opponents(player, rivals, now_s)
+    return staying_point(course, now_s - dt - course.start_s, player, ball, seen, now_s)  # passe partie à la fin de son pas
+
+
+def pace_to_meet(player: PlayerState, meet: Meeting) -> float:
+    """Part de sa vitesse qu'il faut à `player` pour être au rendez-vous en même temps que le ballon."""
+    return min(1.0, player.position.distance_to(meet.place) / max(meet.in_s, TRACK_STEP_S) / reachable_speed_mps(player))
+
+
 def receiving_point(player: PlayerState, ball) -> Vec2:
     """Point où le receveur va chercher la passe : sur le premier vol d'un ballon en l'air, son point d'attaque aérien
     (`aerial_attack_point`, ticket v2-realisme/15a1) à hauteur de poitrine (`portee.player_body_ceiling_m` : le receveur
@@ -243,13 +301,16 @@ def receiving_point(player: PlayerState, ball) -> Vec2:
     surface, `ball.set_piece_cross` : sous la tête, option 2 du propriétaire du 28/11/2026) ; sinon (ballon
     au sol, ou après son premier contact au sol : `ball.landed`, ticket v2-hauteur-ballon/02c), son premier contact réel,
     à sa portée et au passage, celui du gardien qui sort (`first_touch`, ticket v2-realisme/L204, DEC-326) ; s'il ne peut
-    le toucher nulle part, le dernier point du vol sur le terrain. Lu par le receveur, la défense, l'attaque de la surface
+    le toucher nulle part, le dernier point du vol sur le terrain. Passe au sol vers un joueur de champ : son rendez-vous du
+    pas s'il en a un (`ball.meeting`, il garde sa course, ticket v2-realisme/L190c). Lu par le receveur, la défense, l'attaque de la surface
     et le gardien."""
     if not ball.landed and hauteur.time_to_ground(ball.z, ball.vz) > 0.0:
         # il laisse descendre le ballon (ticket v2-realisme/43i) : à hauteur de poitrine, même si le ballon est disputé
         head = ball.head_for_receiver and player.name not in ball.let_drop
         ceiling = player_ceiling_m(player) if head else player_body_ceiling_m(player)
         return aerial_attack_point(player, ball.position, ball.velocity, ball.z, ball.vz, ceiling)
+    if ball.meeting is not None and ball.meeting.name == player.name:
+        return ball.meeting.place
     track = ball_track(ball)
     contact = first_touch(player, ball, track)
     return clamp_to_pitch(track.points[-1][1] if contact is None else contact[1])
