@@ -1,0 +1,21 @@
+{
+ "par_machine": 2,
+ "series": [
+  {
+   "nom": "regle",
+   "ref": "",
+   "debut": 12000,
+   "n": 36,
+   "commande": "-m scripts.sonde_demarquage jouer {n} --debut {debut} --regle --processus 4 --json {sortie}/r-{debut}.json",
+   "reunir": ""
+  },
+  {
+   "nom": "vraies",
+   "ref": "",
+   "debut": 12000,
+   "n": 36,
+   "commande": "-m scripts.sonde_demarquage jouer {n} --debut {debut} --processus 4 --json {sortie}/v-{debut}.json",
+   "reunir": ""
+  }
+ ]
+}
