@@ -31,3 +31,4 @@
 Contrat 40 min ; lecture 40 min ; clôture allégée 40 min. **Total 2 h**, confiance moyenne. Temps machine : environ 45 min.
 
 ## Comments
+- 29/12/2026, `L202` (DEC-330) : **question en attente pour le propriétaire**, avec D-87. À l'écran, le défenseur qui suit un attaquant dans son dos reste loin derrière sa ligne et le remet en jeu. Faut-il le faire monter pour le mettre hors-jeu, donc revenir sur le choix du 30/10/2026 (marquage côté but, sans tenir la ligne) ? Risque : des attaquants seuls face au gardien. Avis de Fred : pas avant la relecture de D-87 au `L27`. **À donner avec la question** : 27,1 % des passes avec un attaquant remis en jeu, contre 15,5 % au réel ; résultat contraire du `L198` (au-delà de 25 m, le vrai défenseur suit encore plus l'attaquant que le nôtre) ; et l'autre voie, sans revenir sur ce choix : aligner les défenseurs sans raison au milieu du terrain (40-70 m), au plus 0,91 m de gagnés, à essayer seulement avec son accord.

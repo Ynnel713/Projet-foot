@@ -1,0 +1,150 @@
+36 matchs du moteur, 20 matchs réels
+VERSION QUI DÉCIDE
+  ballon à 25-40 m : retard moteur 3.63 m [3.46 ; 3.83], réel 1.67 m [1.56 ; 1.80]
+    le plus reculé, moteur : ballon à hauteur de la ligne 32% ; course à suivre 3% ; il tient le porteur 4% ; il couvre un partenaire sorti 26% ; ligne pas reformée 8% ; attaquant derrière la ligne 45% ; aucune 25% ; inconnu 0%
+    le plus reculé, réel : ballon à hauteur de la ligne 8% ; course à suivre 9% ; il tient le porteur 1% ; il couvre un partenaire sorti 6% ; ligne pas reformée 19% ; attaquant derrière la ligne 33% ; aucune 45% ; inconnu 2%
+    part, attaquant dans le dos, moteur : 45.0% [43.1% ; 46.9%]
+    part, attaquant dans le dos, réel : 33.9% [29.6% ; 38.1%]
+    part, autre raison, moteur : 30.1% [28.5% ; 31.7%]
+    part, autre raison, réel : 19.9% [17.4% ; 22.6%]
+    part, aucune raison, moteur : 25.0% [23.9% ; 26.2%]
+    part, aucune raison, réel : 46.3% [41.5% ; 51.0%]
+    retard, attaquant dans le dos, moteur : 4.15 m [3.95 ; 4.36]
+    retard, attaquant dans le dos, réel : 2.02 m [1.80 ; 2.24]
+    retard, autre raison, moteur : 3.36 m [3.22 ; 3.51]
+    retard, autre raison, réel : 2.27 m [2.09 ; 2.44]
+    retard, aucune raison, moteur : 3.04 m [2.85 ; 3.27]
+    retard, aucune raison, réel : 1.18 m [1.10 ; 1.27]
+    excès : situations plus fréquentes : 0.20 m [0.15 ; 0.26]
+    excès : plus bas, attaquant dans le dos : 0.96 m [0.82 ; 1.10]
+    excès : plus bas, autre raison : 0.33 m [0.26 ; 0.41]
+    excès : plus bas, aucune raison : 0.46 m [0.41 ; 0.52]
+    à plus de 3 m, sans raison, moteur : 135 épisodes par match, durée médiane 1.0 s, moyenne 1.0 s
+    à plus de 3 m, raison ou non, moteur : 440 épisodes par match, durée médiane 1.0 s, moyenne 1.4 s
+    à plus de 3 m, sans raison, réel : 10 épisodes par match, durée médiane 0.5 s, moyenne 0.8 s
+    à plus de 3 m, raison ou non, réel : 44 épisodes par match, durée médiane 0.5 s, moyenne 0.9 s
+    G1, plafond, remontée du dernier homme, médiane fixe : 0.68 m [0.64 ; 0.73]
+  ballon à 40-70 m : retard moteur 2.89 m [2.78 ; 3.02], réel 1.84 m [1.69 ; 2.04]
+    le plus reculé, moteur : ballon à hauteur de la ligne 5% ; course à suivre 3% ; il tient le porteur 0% ; il couvre un partenaire sorti 8% ; ligne pas reformée 22% ; attaquant derrière la ligne 33% ; aucune 46% ; inconnu 0%
+    le plus reculé, réel : ballon à hauteur de la ligne 5% ; course à suivre 5% ; il tient le porteur 0% ; il couvre un partenaire sorti 3% ; ligne pas reformée 16% ; attaquant derrière la ligne 32% ; aucune 51% ; inconnu 3%
+    part, attaquant dans le dos, moteur : 33.3% [31.6% ; 35.5%]
+    part, attaquant dans le dos, réel : 32.6% [29.7% ; 35.8%]
+    part, autre raison, moteur : 20.7% [19.8% ; 21.6%]
+    part, autre raison, réel : 14.9% [12.4% ; 17.9%]
+    part, aucune raison, moteur : 46.0% [44.3% ; 47.4%]
+    part, aucune raison, réel : 52.5% [49.2% ; 55.7%]
+    retard, attaquant dans le dos, moteur : 3.17 m [3.06 ; 3.30]
+    retard, attaquant dans le dos, réel : 2.19 m [1.98 ; 2.44]
+    retard, autre raison, moteur : 3.56 m [3.40 ; 3.76]
+    retard, autre raison, réel : 2.93 m [2.68 ; 3.19]
+    retard, aucune raison, moteur : 2.38 m [2.27 ; 2.50]
+    retard, aucune raison, réel : 1.36 m [1.26 ; 1.48]
+    excès : situations plus fréquentes : 0.10 m [0.06 ; 0.13]
+    excès : plus bas, attaquant dans le dos : 0.33 m [0.22 ; 0.41]
+    excès : plus bas, autre raison : 0.13 m [0.07 ; 0.19]
+    excès : plus bas, aucune raison : 0.47 m [0.40 ; 0.54]
+    à plus de 3 m, sans raison, moteur : 412 épisodes par match, durée médiane 1.0 s, moyenne 1.3 s
+    à plus de 3 m, raison ou non, moteur : 922 épisodes par match, durée médiane 1.5 s, moyenne 1.6 s
+    à plus de 3 m, sans raison, réel : 23 épisodes par match, durée médiane 0.5 s, moyenne 0.8 s
+    à plus de 3 m, raison ou non, réel : 76 épisodes par match, durée médiane 0.5 s, moyenne 0.9 s
+    G1, plafond, remontée du dernier homme, médiane fixe : 1.11 m [1.06 ; 1.17]
+  passes avec un attaquant gardé en jeu par le plus reculé seul : moteur 27.1% [26.1% ; 28.2%], réel 15.5% [10.9% ; 19.5%]
+  LECTURE UNIQUE, ballon à 25-40 m, plus bas avec un attaquant dans le dos : 0.96 m [0.82 ; 1.10], repère 0.64 m : piste renforcée
+VERSION ÉTROITE
+  ballon à 25-40 m : retard moteur 3.63 m [3.46 ; 3.83], réel 1.67 m [1.56 ; 1.80]
+    le plus reculé, moteur : ballon à hauteur de la ligne 32% ; course à suivre 3% ; il tient le porteur 4% ; il couvre un partenaire sorti 26% ; ligne pas reformée 8% ; attaquant derrière la ligne 0% ; aucune 51% ; inconnu 0%
+    le plus reculé, réel : ballon à hauteur de la ligne 8% ; course à suivre 9% ; il tient le porteur 1% ; il couvre un partenaire sorti 6% ; ligne pas reformée 19% ; attaquant derrière la ligne 0% ; aucune 64% ; inconnu 5%
+    part, attaquant dans le dos, moteur : 0.0% [0.0% ; 0.0%]
+    part, attaquant dans le dos, réel : 0.0% [0.0% ; 0.0%]
+    part, autre raison, moteur : 48.9% [47.0% ; 50.8%]
+    part, autre raison, réel : 32.4% [28.6% ; 36.8%]
+    part, aucune raison, moteur : 51.1% [49.2% ; 53.0%]
+    part, aucune raison, réel : 67.6% [63.2% ; 71.4%]
+    retard, attaquant dans le dos, moteur : 0.00 m [0.00 ; 0.00]
+    retard, attaquant dans le dos, réel : 0.00 m [0.00 ; 0.00]
+    retard, autre raison, moteur : 3.68 m [3.54 ; 3.85]
+    retard, autre raison, réel : 2.54 m [2.33 ; 2.77]
+    retard, aucune raison, moteur : 3.59 m [3.38 ; 3.84]
+    retard, aucune raison, réel : 1.27 m [1.18 ; 1.36]
+    excès : situations plus fréquentes : 0.21 m [0.14 ; 0.28]
+    excès : plus bas, attaquant dans le dos : 0.00 m [0.00 ; 0.00]
+    excès : plus bas, autre raison : 0.56 m [0.42 ; 0.69]
+    excès : plus bas, aucune raison : 1.18 m [1.05 ; 1.33]
+    à plus de 3 m, sans raison, moteur : 253 épisodes par match, durée médiane 1.0 s, moyenne 1.2 s
+    à plus de 3 m, raison ou non, moteur : 440 épisodes par match, durée médiane 1.0 s, moyenne 1.4 s
+    à plus de 3 m, sans raison, réel : 17 épisodes par match, durée médiane 0.5 s, moyenne 0.8 s
+    à plus de 3 m, raison ou non, réel : 44 épisodes par match, durée médiane 0.5 s, moyenne 0.9 s
+    G1, plafond, remontée du dernier homme, médiane fixe : 2.16 m [2.01 ; 2.34]
+  ballon à 40-70 m : retard moteur 2.89 m [2.78 ; 3.02], réel 1.84 m [1.69 ; 2.04]
+    le plus reculé, moteur : ballon à hauteur de la ligne 5% ; course à suivre 3% ; il tient le porteur 0% ; il couvre un partenaire sorti 8% ; ligne pas reformée 22% ; attaquant derrière la ligne 0% ; aucune 71% ; inconnu 0%
+    le plus reculé, réel : ballon à hauteur de la ligne 5% ; course à suivre 5% ; il tient le porteur 0% ; il couvre un partenaire sorti 3% ; ligne pas reformée 16% ; attaquant derrière la ligne 0% ; aucune 69% ; inconnu 8%
+    part, attaquant dans le dos, moteur : 0.0% [0.0% ; 0.0%]
+    part, attaquant dans le dos, réel : 0.0% [0.0% ; 0.0%]
+    part, autre raison, moteur : 29.4% [28.3% ; 30.5%]
+    part, autre raison, réel : 24.7% [21.1% ; 28.9%]
+    part, aucune raison, moteur : 70.6% [69.5% ; 71.7%]
+    part, aucune raison, réel : 75.3% [71.1% ; 78.9%]
+    retard, attaquant dans le dos, moteur : 0.00 m [0.00 ; 0.00]
+    retard, attaquant dans le dos, réel : 0.00 m [0.00 ; 0.00]
+    retard, autre raison, moteur : 3.68 m [3.51 ; 3.87]
+    retard, autre raison, réel : 3.25 m [2.99 ; 3.56]
+    retard, aucune raison, moteur : 2.56 m [2.45 ; 2.68]
+    retard, aucune raison, réel : 1.42 m [1.33 ; 1.53]
+    excès : situations plus fréquentes : 0.09 m [0.01 ; 0.14]
+    excès : plus bas, attaquant dans le dos : 0.00 m [0.00 ; 0.00]
+    excès : plus bas, autre raison : 0.13 m [0.03 ; 0.22]
+    excès : plus bas, aucune raison : 0.81 m [0.70 ; 0.91]
+    à plus de 3 m, sans raison, moteur : 615 épisodes par match, durée médiane 1.0 s, moyenne 1.4 s
+    à plus de 3 m, raison ou non, moteur : 922 épisodes par match, durée médiane 1.5 s, moyenne 1.6 s
+    à plus de 3 m, sans raison, réel : 34 épisodes par match, durée médiane 0.5 s, moyenne 0.9 s
+    à plus de 3 m, raison ou non, réel : 76 épisodes par match, durée médiane 0.5 s, moyenne 0.9 s
+    G1, plafond, remontée du dernier homme, médiane fixe : 2.38 m [2.26 ; 2.52]
+VERSION LARGE
+  ballon à 25-40 m : retard moteur 3.63 m [3.46 ; 3.83], réel 1.67 m [1.56 ; 1.80]
+    le plus reculé, moteur : ballon à hauteur de la ligne 32% ; course à suivre 19% ; il tient le porteur 12% ; il couvre un partenaire sorti 30% ; ligne pas reformée 20% ; attaquant derrière la ligne 45% ; aucune 19% ; inconnu 0%
+    le plus reculé, réel : ballon à hauteur de la ligne 8% ; course à suivre 22% ; il tient le porteur 2% ; il couvre un partenaire sorti 12% ; ligne pas reformée 32% ; attaquant derrière la ligne 33% ; aucune 34% ; inconnu 1%
+    part, attaquant dans le dos, moteur : 45.0% [43.1% ; 46.9%]
+    part, attaquant dans le dos, réel : 33.6% [29.3% ; 37.8%]
+    part, autre raison, moteur : 36.0% [34.3% ; 37.6%]
+    part, autre raison, réel : 32.3% [29.9% ; 34.9%]
+    part, aucune raison, moteur : 19.0% [17.9% ; 20.1%]
+    part, aucune raison, réel : 34.0% [29.8% ; 38.2%]
+    retard, attaquant dans le dos, moteur : 4.15 m [3.95 ; 4.36]
+    retard, attaquant dans le dos, réel : 2.02 m [1.80 ; 2.24]
+    retard, autre raison, moteur : 3.24 m [3.10 ; 3.40]
+    retard, autre raison, réel : 1.86 m [1.73 ; 1.99]
+    retard, aucune raison, moteur : 3.16 m [2.94 ; 3.42]
+    retard, aucune raison, réel : 1.18 m [1.09 ; 1.28]
+    excès : situations plus fréquentes : 0.12 m [0.08 ; 0.16]
+    excès : plus bas, attaquant dans le dos : 0.96 m [0.82 ; 1.10]
+    excès : plus bas, autre raison : 0.50 m [0.42 ; 0.57]
+    excès : plus bas, aucune raison : 0.38 m [0.32 ; 0.44]
+    à plus de 3 m, sans raison, moteur : 108 épisodes par match, durée médiane 1.0 s, moyenne 1.1 s
+    à plus de 3 m, raison ou non, moteur : 440 épisodes par match, durée médiane 1.0 s, moyenne 1.4 s
+    à plus de 3 m, sans raison, réel : 7 épisodes par match, durée médiane 0.5 s, moyenne 0.8 s
+    à plus de 3 m, raison ou non, réel : 44 épisodes par match, durée médiane 0.5 s, moyenne 0.9 s
+    G1, plafond, remontée du dernier homme, médiane fixe : 0.50 m [0.46 ; 0.55]
+  ballon à 40-70 m : retard moteur 2.89 m [2.78 ; 3.02], réel 1.84 m [1.69 ; 2.04]
+    le plus reculé, moteur : ballon à hauteur de la ligne 5% ; course à suivre 14% ; il tient le porteur 0% ; il couvre un partenaire sorti 20% ; ligne pas reformée 39% ; attaquant derrière la ligne 33% ; aucune 30% ; inconnu 0%
+    le plus reculé, réel : ballon à hauteur de la ligne 5% ; course à suivre 15% ; il tient le porteur 1% ; il couvre un partenaire sorti 10% ; ligne pas reformée 29% ; attaquant derrière la ligne 32% ; aucune 39% ; inconnu 2%
+    part, attaquant dans le dos, moteur : 33.3% [31.6% ; 35.5%]
+    part, attaquant dans le dos, réel : 32.3% [29.4% ; 35.4%]
+    part, autre raison, moteur : 36.9% [35.5% ; 38.3%]
+    part, autre raison, réel : 28.3% [25.4% ; 32.1%]
+    part, aucune raison, moteur : 29.7% [28.5% ; 30.9%]
+    part, aucune raison, réel : 39.4% [35.3% ; 43.0%]
+    retard, attaquant dans le dos, moteur : 3.17 m [3.06 ; 3.30]
+    retard, attaquant dans le dos, réel : 2.19 m [1.98 ; 2.44]
+    retard, autre raison, moteur : 3.06 m [2.93 ; 3.21]
+    retard, autre raison, réel : 2.26 m [2.05 ; 2.52]
+    retard, aucune raison, moteur : 2.36 m [2.23 ; 2.50]
+    retard, aucune raison, réel : 1.29 m [1.20 ; 1.40]
+    excès : situations plus fréquentes : 0.09 m [0.06 ; 0.12]
+    excès : plus bas, attaquant dans le dos : 0.33 m [0.22 ; 0.41]
+    excès : plus bas, autre raison : 0.30 m [0.19 ; 0.39]
+    excès : plus bas, aucune raison : 0.32 m [0.27 ; 0.37]
+    à plus de 3 m, sans raison, moteur : 266 épisodes par match, durée médiane 1.0 s, moyenne 1.3 s
+    à plus de 3 m, raison ou non, moteur : 922 épisodes par match, durée médiane 1.5 s, moyenne 1.6 s
+    à plus de 3 m, sans raison, réel : 15 épisodes par match, durée médiane 0.5 s, moyenne 0.8 s
+    à plus de 3 m, raison ou non, réel : 76 épisodes par match, durée médiane 0.5 s, moyenne 0.9 s
+    G1, plafond, remontée du dernier homme, médiane fixe : 0.63 m [0.59 ; 0.67]

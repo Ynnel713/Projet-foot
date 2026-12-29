@@ -151,7 +151,7 @@ Ordre du 28/12/2026 (DEC-321, avis de Fred ; bloc « cœur du jeu » décidé pa
 | Ordre | Lot | Contenu |
 |---|---|---|
 | 0 | `methode/ATT-02c` (`ATT-02c1` et `ATT-02c2`, faits le 29/12/2026, DEC-328, DEC-329), diagnostic du `L202`, `COUV-01` | mesures sans code moteur, sur le même moteur (DEC-280, DEC-320) ; `COUV-01` attend le GO du propriétaire |
-| 1 | `L202` (créé le 28/12/2026) | ligne défensive alignée, piège du hors-jeu (D-87) ; en tête de la phase par dérogation du propriétaire (DEC-320) |
+| 1 | `L202` (créé le 28/12/2026 ; clos sans code le 29/12/2026, DEC-330) | ligne défensive alignée, piège du hors-jeu (D-87, reste en dette) ; en tête de la phase par dérogation du propriétaire (DEC-320) |
 | 2 | petit ticket D-107 / D-108 (à créer à la reprise) | ballon qui entre dans le but sans tireur, jugé corner ou sortie de but (DEC-323) |
 | 3 | `L45` | **début du bloc « cœur du jeu »** ; espaces candidats et soutien en angle |
 | 4 | `L190` (créé le 21/12/2026) | valeur de la passe vers un receveur libre : ailier ou latéral seul (DEC-221) |

@@ -99,7 +99,7 @@ Règle inchangée : **ne jamais commiter `data/externe` ni ces logos** (dépôt 
 
 ## Tableau des tickets restants
 
-`tickets-restants-2026.xlsx`, à la racine, est suivi par Git depuis le 27/12/2026 (DEC-302, décision du propriétaire). **Il est public** : aucune donnée personnelle, ni dans les cellules ni dans les propriétés du fichier. Contenu à jour au 29/12/2026, après le `methode/ATT-02c2`.
+`tickets-restants-2026.xlsx`, à la racine, est suivi par Git depuis le 27/12/2026 (DEC-302, décision du propriétaire). **Il est public** : aucune donnée personnelle, ni dans les cellules ni dans les propriétés du fichier. Contenu à jour au 29/12/2026, après le `v2-realisme/L202`.
 - Ce qu'il faut y changer à la fin de chaque ticket : `CLAUDE.md`, « Terminer une tâche », point 7.
 - Le modifier avec `openpyxl` (`uv run python`), sans toucher aux formules ni aux styles, puis le rouvrir pour contrôler les cellules changées. S'il a été ouvert dans Excel, vider `wb.properties.lastModifiedBy` : Excel y écrit le nom de l'utilisateur.
 - **Avant la revue de clôture**, et l'inscrire dans `FICHIERS` : sinon le verrou refuse le commit (« fichiers indexés non revus »). Une modification après la revue la rouvre.
