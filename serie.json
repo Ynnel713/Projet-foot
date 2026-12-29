@@ -1,0 +1,69 @@
+{
+ "par_machine": 2,
+ "series": [
+  {
+   "nom": "Decisions",
+   "ref": "",
+   "debut": 10800,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Decisions' --debut {debut} --processus 4 --json {sortie}/s-Decisions-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Decisions.json"
+  },
+  {
+   "nom": "Passing",
+   "ref": "",
+   "debut": 10800,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Passing' --debut {debut} --processus 4 --json {sortie}/s-Passing-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Passing.json"
+  },
+  {
+   "nom": "Dribbling",
+   "ref": "",
+   "debut": 10800,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Dribbling' --debut {debut} --processus 4 --json {sortie}/s-Dribbling-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Dribbling.json"
+  },
+  {
+   "nom": "OfftheBall",
+   "ref": "",
+   "debut": 10800,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Off the Ball' --debut {debut} --processus 4 --json {sortie}/s-OfftheBall-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-OfftheBall.json"
+  },
+  {
+   "nom": "Composure",
+   "ref": "",
+   "debut": 10800,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Composure' --debut {debut} --processus 4 --json {sortie}/s-Composure-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Composure.json"
+  },
+  {
+   "nom": "Agility",
+   "ref": "",
+   "debut": 10800,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Agility' --debut {debut} --processus 4 --json {sortie}/s-Agility-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Agility.json"
+  },
+  {
+   "nom": "Flair",
+   "ref": "",
+   "debut": 10800,
+   "n": 54,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Flair' --debut {debut} --processus 4 --json {sortie}/s-Flair-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Flair.json"
+  },
+  {
+   "nom": "Vision",
+   "ref": "",
+   "debut": 10800,
+   "n": 108,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Vision' --debut {debut} --processus 4 --json {sortie}/s-Vision-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Vision.json"
+  }
+ ]
+}
