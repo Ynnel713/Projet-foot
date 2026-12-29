@@ -78,6 +78,7 @@ class Frame:
     possession: str | None  # HOME, AWAY ou None (ballon en l'air, mort ou disputé)
     phase: str | None  # phase de jeu de l'équipe en possession (SkillCorner : build_up, create, finish…)
     holder: str | None = None  # joueur en possession (SkillCorner, ticket v2-realisme/27b) ; None si inconnu
+    number: int | None = None  # numéro d'image de la source (SkillCorner, ticket v2-realisme/L190a), celui des événements
 
 
 @dataclass(frozen=True)
@@ -247,7 +248,7 @@ def read_skillcorner(match_id: str, root: Path = DATA_DIR) -> Iterator[Frame]:
             stamp = _timestamp_s(raw["timestamp"])
             start = period_start.setdefault(int(period), stamp)
             yield Frame("skillcorner", match_id, int(period), stamp - start, ball, tuple(players), possession, phase,
-                        None if holder_id is None else str(holder_id))
+                        None if holder_id is None else str(holder_id), frame_no)
 
 
 # --- Lecture Metrica ------------------------------------------------------------------------------------------

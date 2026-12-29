@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "moteur",
+   "ref": "",
+   "debut": 12200,
+   "n": 36,
+   "commande": "-m scripts.sonde_espace_receveur jouer {n} --debut {debut} --processus 4 --json {sortie}/v-{debut}.json",
+   "reunir": ""
+  }
+ ]
+}
