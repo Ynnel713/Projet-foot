@@ -195,9 +195,9 @@ class PassProbe:
             self.settle(ball.holder, photo(players), now_s)
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True, keep_cases: bool = False, watch=None) -> dict:
-    """Vraies notes. `watch` : second observateur, pour la relecture indépendante."""
-    clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), PassProbe(i, keep_cases)
+def play(i: int, duration_minutes: float = 90.0, probe: bool = True, keep_cases: bool = False, watch=None, collector: PassProbe | None = None) -> dict:
+    """Vraies notes. `watch` : second observateur, pour la relecture indépendante ; `collector` : une sonde dérivée de `PassProbe`."""
+    clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), collector or PassProbe(i, keep_cases)
     restore = collector.install() if probe else (lambda: None)
 
     def observe(*args) -> None:
@@ -473,7 +473,7 @@ def load(paths: list[str]) -> list[dict]:
     return rows
 
 
-def _write(rows: list[dict], path: str) -> None:
+def write(rows: list[dict], path: str) -> None:
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"matchs": rows}, f, ensure_ascii=False)
 
@@ -498,15 +498,15 @@ def main(argv: list[str] | None = None) -> None:
         check_series(args.debut, args.graines)
         seeds = range(args.debut, args.debut + args.graines)
         with ProcessPoolExecutor(max(1, min(args.processus, len(seeds)))) as pool:
-            _write(list(pool.map(play, seeds, [args.minutes] * len(seeds))), args.json)
+            write(list(pool.map(play, seeds, [args.minutes] * len(seeds))), args.json)
         print(f"{len(seeds)} matchs, {(time.perf_counter() - started) / 60.0:.1f} min", flush=True)
     elif args.action == "reel":
         with ProcessPoolExecutor(args.processus) as pool:
-            _write(list(pool.map(real_match, sr.skillcorner_ids())), args.json)
+            write(list(pool.map(real_match, sr.skillcorner_ids())), args.json)
         print(f"suivi réel lu, {(time.perf_counter() - started) / 60.0:.1f} min")
     elif args.action == "reunir":
         rows = sorted(load(args.fichiers), key=lambda r: r["graine"])
-        _write(rows, args.json)
+        write(rows, args.json)
         print(f"{len(rows)} matchs réunis")
     else:
         print(report(load(args.moteur), load(args.reel)))

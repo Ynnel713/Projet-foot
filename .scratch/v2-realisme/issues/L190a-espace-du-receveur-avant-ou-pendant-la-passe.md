@@ -1,6 +1,6 @@
 # L190a: L'espace du receveur se perd-il avant ou pendant la passe ? (avant tout code du `L190`)
 
-**Status:** livré (29/12/2026), validé expert + QC ; suite soumise au propriétaire (DEC-333, proposée)
+**Status:** livré (29/12/2026), validé expert + QC ; suite : `L190b` (DEC-333, propriétaire, 29/12/2026 : « A »)
 
 **Origine :** décision du propriétaire du 29/12/2026, « A », en réponse à la question posée à la clôture du `L45a` (DEC-332) : fermer le `L45` sans code et commencer le `L190` par une mesure. Question de D-59 : celui qui reçoit est trop serré ; choix de passe, ou défenseurs qui convergent pendant le vol ?
 

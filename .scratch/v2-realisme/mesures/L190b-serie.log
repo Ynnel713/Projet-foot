@@ -1,0 +1,42 @@
+L190b, série du 29/12/2026 (GitHub, moteur 217221a2, graines 13100 à 13135) ; réel : SkillCorner, 20 matchs
+scripts.sonde_course_receveur lire (série jouée avec la sonde 28aeb099 ; relevé relu avec la sonde 1f097f95, qui ajoute la ligne « dont vers l'adversaire »)
+
+36 matchs du moteur, 20 réels ; 37453 et 9126 passes lues, 0 et 4 sans course ou sans adversaire suivi
+Écart = réel − moteur, en mètres, vers l'adversaire ; S : part de l'écart due à la correction ; A et T : dont dans l'axe du ballon, en travers
+
+Cas qui votent
+  base                                           rapprochement -2.51 [-2.60 ; -2.42] ; élan -1.15 [-1.26 ; -1.06] ; correction -1.35 [-1.41 ; -1.30] ; dont axe du ballon -1.65 [-1.70 ; -1.60] ; S 0.54 [0.51 ; 0.57] ; A 0.66 [0.63 ; 0.68] ; T -0.12 [-0.13 ; -0.10] ; couverture 0.99 ; correction
+  vitesse lue sur 0,5 s                          rapprochement -2.51 [-2.60 ; -2.42] ; élan -1.13 [-1.23 ; -1.03] ; correction -1.38 [-1.44 ; -1.32] ; dont axe du ballon -1.68 [-1.73 ; -1.63] ; S 0.55 [0.52 ; 0.58] ; A 0.67 [0.65 ; 0.69] ; T -0.12 [-0.13 ; -0.11] ; couverture 0.99 ; correction
+  réel décalé de -2 images, départ               rapprochement -2.46 [-2.54 ; -2.37] ; élan -1.01 [-1.08 ; -0.93] ; correction -1.45 [-1.51 ; -1.39] ; dont axe du ballon -1.69 [-1.73 ; -1.64] ; S 0.59 [0.57 ; 0.61] ; A 0.69 [0.66 ; 0.71] ; T -0.10 [-0.11 ; -0.08] ; couverture 0.99 ; correction
+  réel décalé de +2 images, départ               rapprochement -2.51 [-2.61 ; -2.41] ; élan -1.22 [-1.33 ; -1.12] ; correction -1.28 [-1.33 ; -1.23] ; dont axe du ballon -1.60 [-1.65 ; -1.55] ; S 0.51 [0.49 ; 0.54] ; A 0.64 [0.61 ; 0.67] ; T -0.13 [-0.14 ; -0.11] ; couverture 0.99 ; correction
+  réel décalé de -2 images, réception            rapprochement -2.62 [-2.73 ; -2.53] ; élan -1.29 [-1.41 ; -1.18] ; correction -1.34 [-1.39 ; -1.28] ; dont axe du ballon -1.62 [-1.66 ; -1.57] ; S 0.51 [0.48 ; 0.54] ; A 0.62 [0.59 ; 0.64] ; T -0.11 [-0.12 ; -0.09] ; couverture 0.99 ; correction
+  réel décalé de +2 images, réception            rapprochement -2.35 [-2.44 ; -2.25] ; élan -0.98 [-1.07 ; -0.88] ; correction -1.37 [-1.43 ; -1.31] ; dont axe du ballon -1.66 [-1.71 ; -1.62] ; S 0.58 [0.56 ; 0.61] ; A 0.71 [0.68 ; 0.74] ; T -0.13 [-0.14 ; -0.11] ; couverture 0.99 ; correction
+  => VERDICT : correction, course du receveur
+
+Sans vote
+  réel décalé de -5 images, départ               rapprochement -2.56 [-2.68 ; -2.43] ; élan -0.73 [-0.87 ; -0.60] ; correction -1.83 [-1.90 ; -1.76] ; dont axe du ballon -1.95 [-2.02 ; -1.89] ; S 0.71 [0.67 ; 0.76] ; A 0.76 [0.72 ; 0.80] ; T -0.05 [-0.06 ; -0.03] ; couverture 0.81 ; correction
+  réel décalé de +5 images, départ               rapprochement -2.46 [-2.59 ; -2.34] ; élan -1.26 [-1.37 ; -1.15] ; correction -1.20 [-1.26 ; -1.14] ; dont axe du ballon -1.49 [-1.55 ; -1.44] ; S 0.49 [0.46 ; 0.51] ; A 0.61 [0.57 ; 0.64] ; T -0.12 [-0.14 ; -0.09] ; couverture 0.95 ; ambigu
+  réel décalé de -5 images, réception            rapprochement -2.82 [-2.95 ; -2.69] ; élan -1.47 [-1.60 ; -1.35] ; correction -1.35 [-1.42 ; -1.27] ; dont axe du ballon -1.56 [-1.61 ; -1.51] ; S 0.48 [0.45 ; 0.50] ; A 0.55 [0.53 ; 0.58] ; T -0.08 [-0.10 ; -0.06] ; couverture 0.95 ; ambigu
+  réel décalé de +5 images, réception            rapprochement -2.38 [-2.50 ; -2.26] ; élan -0.83 [-0.99 ; -0.66] ; correction -1.55 [-1.66 ; -1.45] ; dont axe du ballon -1.89 [-1.95 ; -1.83] ; S 0.65 [0.60 ; 0.71] ; A 0.79 [0.75 ; 0.84] ; T -0.14 [-0.17 ; -0.11] ; couverture 0.74 ; aucun verdict
+  élan qui s'éteint en 1 s (axe à vitesse tenue) rapprochement -2.51 [-2.60 ; -2.42] ; élan -0.56 [-0.61 ; -0.51] ; correction -1.94 [-2.00 ; -1.89] ; dont axe du ballon -1.65 [-1.70 ; -1.60] ; S 0.78 [0.76 ; 0.79] ; A 0.66 [0.63 ; 0.68] ; T 0.12 [0.10 ; 0.13] ; couverture 0.99 ; correction
+  receveur vu sur toute la fenêtre               rapprochement -2.51 [-2.61 ; -2.42] ; élan -1.17 [-1.27 ; -1.07] ; correction -1.35 [-1.41 ; -1.29] ; dont axe du ballon -1.65 [-1.70 ; -1.60] ; S 0.54 [0.51 ; 0.56] ; A 0.66 [0.63 ; 0.68] ; T -0.12 [-0.13 ; -0.10] ; couverture 0.99 ; correction
+  adversaire vu au départ et à la réception      rapprochement -2.51 [-2.60 ; -2.42] ; élan -1.15 [-1.25 ; -1.05] ; correction -1.36 [-1.41 ; -1.30] ; dont axe du ballon -1.65 [-1.70 ; -1.60] ; S 0.54 [0.51 ; 0.57] ; A 0.66 [0.63 ; 0.69] ; T -0.12 [-0.13 ; -0.10] ; couverture 0.99 ; correction
+  toutes passes confondues                       rapprochement -2.53 [-2.62 ; -2.44] ; élan -1.08 [-1.17 ; -0.98] ; correction -1.45 [-1.51 ; -1.39] ; dont axe du ballon -1.71 [-1.77 ; -1.66] ; S 0.57 [0.55 ; 0.60] ; A 0.68 [0.65 ; 0.70] ; T -0.11 [-0.12 ; -0.09] ; couverture 1.00 ; correction
+  tiers 1 du terrain                             rapprochement -2.38 [-2.54 ; -2.24] ; élan -1.23 [-1.38 ; -1.08] ; correction -1.15 [-1.25 ; -1.06] ; dont axe du ballon -1.56 [-1.64 ; -1.48] ; S 0.49 [0.44 ; 0.53] ; A 0.65 [0.62 ; 0.69] ; T -0.17 [-0.19 ; -0.14] ; couverture 0.97 ; ambigu
+  tiers 2 du terrain                             rapprochement -2.71 [-2.81 ; -2.61] ; élan -1.28 [-1.38 ; -1.18] ; correction -1.44 [-1.50 ; -1.38] ; dont axe du ballon -1.73 [-1.78 ; -1.67] ; S 0.53 [0.50 ; 0.56] ; A 0.64 [0.61 ; 0.66] ; T -0.11 [-0.12 ; -0.09] ; couverture 1.00 ; correction
+  tiers 3 du terrain                             rapprochement -1.67 [-1.81 ; -1.53] ; élan -0.56 [-0.77 ; -0.33] ; correction -1.11 [-1.29 ; -0.94] ; dont axe du ballon -1.37 [-1.49 ; -1.26] ; S 0.67 [0.56 ; 0.79] ; A 0.82 [0.75 ; 0.91] ; T -0.16 [-0.23 ; -0.08] ; couverture 0.95 ; correction
+  rapprochement (m)                              moteur +1.85 [+1.79 ; +1.90] ; réel -0.68 [-0.75 ; -0.61]
+  dont élan                                      moteur +0.15 [+0.11 ; +0.18] ; réel -0.93 [-1.02 ; -0.84]
+  dont correction                                moteur +1.70 [+1.66 ; +1.74] ; réel +0.25 [+0.20 ; +0.30]
+  dont correction dans l'axe du ballon           moteur +1.61 [+1.57 ; +1.66] ; réel -0.10 [-0.13 ; -0.08]
+  vitesse au départ (m/s)                        moteur +2.51 [+2.47 ; +2.54] ; réel +2.70 [+2.62 ; +2.77]
+  dont vers l'adversaire (m/s)                   moteur +0.03 [+0.01 ; +0.06] ; réel -0.68 [-0.74 ; -0.62]
+  déplacement vers le passeur (m)                moteur +3.13 [+3.04 ; +3.20] ; réel -0.24 [-0.33 ; -0.16]
+  dont élan, vers le passeur                     moteur -0.04 [-0.07 ; +0.00] ; réel -0.05 [-0.14 ; +0.03]
+  dont correction, vers le passeur               moteur +3.16 [+3.09 ; +3.23] ; réel -0.19 [-0.22 ; -0.16]
+  distance passeur-receveur au départ (m)        moteur +16.07 [+15.83 ; +16.30] ; réel +13.69 [+13.46 ; +13.91]
+  durée du vol (s)                               moteur +1.31 [+1.30 ; +1.32] ; réel +1.29 [+1.27 ; +1.32]
+  à passe égale, vers le passeur, réel − moteur : élan +0.07 [-0.07 ; +0.19] ; correction -3.26 [-3.33 ; -3.18]
+  moteur, 36357 passes : point visé, au-delà de sa place prévue par l'élan, dans l'axe (m) -0.12 [-0.15 ; -0.10]
+  moteur, 36357 passes : point visé, à côté de cette place, en travers (m) +1.27 [+1.24 ; +1.30]
+  moteur, 36357 passes : ballon pris avant le point visé (m) +3.13 [+3.05 ; +3.22]
