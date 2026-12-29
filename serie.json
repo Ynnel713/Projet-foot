@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "pilote",
+   "ref": "",
+   "debut": 10700,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix pilote {n} --debut {debut} --processus 4 --json {sortie}/p-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-pilote.json"
+  }
+ ]
+}
