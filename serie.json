@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "blanc",
+   "ref": "",
+   "debut": 12380,
+   "n": 36,
+   "commande": "-m scripts.sonde_passeur_a_blanc jouer {n} --debut {debut} --processus 4 --json {sortie}/v-{debut}.json",
+   "reunir": ""
+  }
+ ]
+}
