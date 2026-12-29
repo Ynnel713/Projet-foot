@@ -49,3 +49,4 @@ Confiance : moyenne. Hypothèses : `26a` livré avant (le contrôle a déjà une
 - [ ] Suite V2 verte ; V1 inchangée ; compte de la suite complète comparé à l'attendu de `CLAUDE.md`
 
 ## Comments
+- 29/12/2026, `L190e` (DEC-344, DEC-345) : direction vers l'espace libre comparée à 6 508 vrais contrôles : plus proche du réel que la cible « but » (1,60 contre 1,68 m d'écart après 1,0 s), moins que la course du joueur (1,42 m). Non retenue ; la course est jugée au `L27a`.

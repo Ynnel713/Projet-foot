@@ -4492,3 +4492,59 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : portée petite (la part corrigeable de la note ne touchait qu'environ 11 % des options de côté non servies, `L189`) ; valeur du centre fondée sur un 0,5 fixe (D-121) ; suite comptée dans la grille et dans l'action imaginée (R1) ; temps de calcul ; réel d'une autre saison.
 - **Critère d'arrêt** : celui du premier lot (`L190`, « Suite : premier lot du chantier ») ; échec : retrait, pas de seconde version, lot suivant.
 - **Niveau** : 3. **Statut** : validée par le propriétaire le 29/12/2026 (« A »). Remplace l'ordre du bloc « cœur du jeu » de la DEC-321.
+
+### DEC-341 — `L190e`, étape 1 : partage offre / choix à place du passeur égale (Fred, niveau 2)
+- **Date** : 29/12/2026 (avant toute lecture)
+- **Ticket** : `v2-realisme/L190e`, `L190` ; concerne D-59, DEC-338, DEC-340
+- **Question** : comment partager l'écart de passes vers les ailes, et où ranger la place du passeur ?
+- **Contexte** : la place du passeur vient en partie des passes précédentes ; environ 12 % des receveurs réels sont hors caméra ; une seule mesure permise.
+- **Décision** : trois parts exactes (place, offre, choix) sur 9 places du passeur ; un modèle de choix par côté, goût du couloir croisé avec ces places ; tous les coéquipiers votent, images − 2, 0, + 2. « Placement » : offre − choix et offre au-dessus de 0, intervalles entiers (condition sur l'offre ajoutée avant lecture, contrôle de sonde). « Choix » : choix − offre au-dessus de 0, intervalle entier, et choix d'au moins la moitié de l'écart quand la place du passeur n'est pas isolée. Sinon ambigu. D-59 : définition du `L190a`, sans vote.
+- **Justification** : respecte « à offre égale » (DEC-340) ; la seule suite sans retour immédiat exige la lecture la plus stricte de la règle du propriétaire.
+- **Alternatives rejetées** : place du passeur laissée dans l'offre seule (la gonfle) ; suite de passes simulée (loi de déplacement non identifiée) ; un seul goût du couloir (parts fausses par place) ; point seul (hasard de 20 matchs).
+- **Risques** : verdict ambigu plausible ; passes hautes exclues ; conduites non vues ; « choix » plus large que la règle de l'étape 2 ; places réelles estimées.
+- **Critère d'arrêt** : validité manquée, écart non établi, ambigu ou placement : arrêt, propriétaire ; aucune seconde mesure.
+- **Niveau** : 2. **Statut** : appliquée ; lue le 29/12/2026 : placement.
+
+### DEC-342 — `L190e` : largeur en possession d'abord, règle du passeur reportée (Fred, niveau 3)
+- **Date** : 29/12/2026 (après lecture de l'étape 1)
+- **Ticket** : `v2-realisme/L190e`, `L190`, `L27` ; concerne `04`, `09b`, `36`, D-59, D-77, D-135, D-140, DEC-256, DEC-340, DEC-341
+- **Question** : quel premier code pour que les ailes soient occupées et jouées comme au réel ?
+- **Contexte** : verdict « placement » dans les trois cas ; écart 16,3 points = place du passeur 7,3, offre 6,2, choix 2,8. Largeur visée unique de 46 m (`v2engine/bloc.py`) ; réel, médianes : 52,2 m en construction, 41,9 m en finition. Par calcul, le latéral d'un 4-3-3 est placé à 18,9 m de l'axe, hors de l'aile.
+- **Décision proposée** : (1) largeur visée 52 m en possession installée, fondu existant vers 46 m entre 70 et 80 m de progression, relance et `WIDTH_HOLD_M` inchangés ; (2) base et calcul à blanc avant le code ; (3) ensuite la direction du contrôle (`36`, partie du `L27`), puis la règle du passeur, avec D-140 et D-59.
+- **Justification** : règle du propriétaire (DEC-340) ; valeur réelle déjà relevée ; même couche, aucun attribut de plus.
+- **Alternatives rejetées** : joueur servi d'abord (part non établie, touche toutes les réceptions) ; règle du passeur d'abord (2,8 points) ; largeur et réception ensemble (effet non attribuable) ; `WIDTH_HOLD_M` seul (un joueur par côté).
+- **Risques** : passes plus longues et coupées ; axe dégarni à la perte ; ailier collé à la touche ; effet sur les tirs ; places réelles en partie estimées.
+- **Critère d'arrêt** : largeur du moteur déjà au niveau du réel, ou manque de joueurs sur les ailes réduit de moins de moitié à blanc : pas de code. Série : coéquipiers sur les ailes de 1,92 à 2,19 au moins, passes vers les ailes en hausse établie, largeur pas établie au-dessus du réel, gardes tenues ; manqué et confirmé : retrait, pas de seconde valeur, propriétaire.
+- **Niveau** : 3 (constante produit, ordre de la DEC-340 modifié). **Statut** : **validée par le propriétaire** le 29/12/2026 : « A » (écarter l'équipe au calme, 52 m au lieu de 46 ; ensuite le joueur servi sur l'aile, puis le jugement du passeur). Calcul à blanc du même jour : B2 manqué (0,211 place contre 0,268), **pas de code** ; suite au point (3).
+
+### DEC-343 — Chantier « circuits de jeu » : enchaînement automatique, recommandations des experts validées d'avance (propriétaire)
+- **Date** : 29/12/2026
+- **Ticket** : `v2-realisme/L190e` et les lots suivants du chantier (ordre de la DEC-340, modifié par la DEC-342)
+- **Décision du propriétaire** : « Enchaine les tickets automatiquement. Je valide toutes les recommandations des experts donc ne me sollicite pas. Pense a toujours viser le réalisme optimal »
+- **Portée** : réserves `FOND` de l'expert, décisions de niveau 3 de Fred et valeurs qu'il recommande s'appliquent sans solliciter, chacune citée dans le ticket et au rapport ; entre plusieurs options, la plus réaliste. Remplace, pour ce chantier, la consigne « pas de ticket suivant, de réserve de fond ni de décision de niveau 3 sans mon accord » de son message d'ouverture du même jour.
+- **Inchangé** : critères d'arrêt, contrôle de sonde, deux verdicts, verrou, portes, aucune rustine ; fusion dans `main` sur « GO » explicite seulement. Cesse dès qu'il le dit.
+- **Statut** : validée par le propriétaire le 29/12/2026.
+
+### DEC-344 — `L190e` : pendant son contrôle, le joueur va vers l'espace libre perçu, sinon loin de l'adversaire (Fred, niveau 3)
+- **Date** : 29/12/2026 (après le refus à blanc de la largeur, avant toute lecture de cette règle)
+- **Ticket** : `v2-realisme/L190e`, `36`, `L27` ; concerne D-42, D-59, D-77, D-135, D-137, D-139, DEC-247, DEC-340, DEC-342, DEC-343
+- **Question** : que doit faire un joueur de champ pendant son temps de contrôle ?
+- **Contexte** : il vise toujours le centre du but adverse (`cerveau.decide`). Servi sur une aile, il y est encore à 67,5 % à la réception, 46,2 % au contrôle fini, 45,4 % quand il rend le ballon (réel 97,2 % à la réception, 87,9 % à la fin).
+- **Décision** : huit directions au pas de 45° ; parmi celles qui sont libres (`free_point` à l'allure du contrôle, adversaires perçus), la plus dangereuse ; aucune libre, celle que l'adversaire atteint le plus tard ; cap tenu tant qu'il est libre, relu toutes les 0,5 s ; allure de 40 % et gardien inchangés. Vérification sur le réel (A1, aussi avec la règle lue au contact seulement : amendement du contrôle de sonde, avant lecture), puis calcul à blanc (A2), avant le code.
+- **Justification** : cause lue dans le code ; calculs et valeurs existants ; aucun attribut lu directement ; remplace une cible, sans couche de plus.
+- **Alternatives rejetées** : sa course comme cible (ramène vers le passeur ; comparée en A1) ; fuite systématique ; sur place (contraire au réel) ; options de conduite telles quelles (pas de recul) ; consigne de côté (rustine).
+- **Risques** : passes en retrait et rotations en hausse ; ailiers attirés par la grille près du but ; D-139 aggravée ; cumul de First Touch à diagnostiquer ; D-77 non close.
+- **Critère d'arrêt** : A1 ou A2 manqué, ou validité manquée : pas de code. C1, C2 ou C3 manqué et confirmé, ou garde non tenue : retrait, pas de seconde version, lot suivant.
+- **Niveau** : 3. **Statut** : appliquée au titre de la délégation du propriétaire du 29/12/2026 (DEC-343). A1 lu le même jour : meilleure que la cible d'aujourd'hui, moins bonne que la course du joueur : **pas de code** ; course notée pour le `L27`.
+
+### DEC-345 — `L190e` clos sans code ; `L27a` : le joueur prolonge sa course pendant son contrôle, la règle du passeur ensuite (Fred, niveau 3)
+- **Date** : 29/12/2026 (après lecture d'A1, avant toute lecture d'A2 ou de Metrica pour cette forme)
+- **Ticket** : `v2-realisme/L190e`, `L27`, `26a`, `36`, `L47`, `L48` ; concerne D-59, D-77, D-136, D-137, D-139, D-140, D-141, DEC-108, DEC-247, DEC-340, DEC-342, DEC-343, DEC-344
+- **Question** : quelle suite quand la direction vers l'espace est refusée et que la course du joueur ressemble le plus au réel ?
+- **Contexte** : 20 vrais matchs, 6 508 contrôles, écart après 1,0 s : but 1,678 m, espace 1,595, course 1,424. Choix du passeur : 2,8 points sur 16,3.
+- **Décision** : (1) `L190e` clos sans code, causes nommées, dettes portées. (2) `L27a` : cap de sa course au début du contrôle, tenu jusqu'à la fin, allure de 40 % inchangée, sur place sous 0,5 m/s, le long de la ligne près du bord ; puis `26a` dans le même ticket. (3) Avant le code : Metrica (matchs 1 et 2) et calcul à blanc ; SkillCorner sans vote. (4) Règle du passeur ensuite, avec D-140 et D-59, si la part du choix est encore établie ; puis la première moitié du `L48`, le reste du `L27`, et la suite de la DEC-340 inchangée.
+- **Justification** : forme la plus proche du réel ; ordre déjà prévu par la DEC-342 ; aucune constante nouvelle, aucun attribut ; le passeur doit juger une suite juste.
+- **Alternatives rejetées** : règle du passeur d'abord (petite part, suite fausse) ; matchs SkillCorner coupés en deux (tous déjà lus) ; course codée sur la seule foi d'A1 (choisie après lecture) ; mélange course et espace (forme jamais mesurée).
+- **Risques** : course d'arrivée fausse chez nous (D-137) ; extrapolation au-delà de 1,0 s ; passes en retrait ; Metrica : deux matchs, population différente.
+- **Critère d'arrêt** : Metrica (si jouable) ou calcul à blanc manqué : pas de code, direction close au `L27`, passage au `26a`. Série manquée et confirmée, ou garde non tenue : retrait, pas de troisième forme.
+- **Niveau** : 3. **Statut** : appliquée au titre de la délégation du propriétaire du 29/12/2026 (DEC-343). **Rectifiée le 30/12/2026** (erreur de sonde trouvée par l'expert ; Fred, même délégation) : la cause de D-141 n'est pas le choix d'espace des appels, `L47` n'en est pas porteur. Point (4) : après le `L27a`, un lot de largeur (intervalle des deux parts du manque d'abord, puis la plus grande, critère en joueurs, un seul essai), puis la règle du passeur, puis la suite inchangée. Points (2) et (3) inchangés.

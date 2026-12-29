@@ -1,0 +1,27 @@
+36 matchs du moteur, 20 vrais
+  coéquipiers sur les ailes, toute la possession : +1.922 [+1.851 ; +2.000] | +2.459 [+2.369 ; +2.542] ; réel − moteur +0.537 [+0.406 ; +0.642]
+  largeur, porteur entre 35 et 70 m (m) : +45.245 [+45.038 ; +45.439] | +50.385 [+49.422 ; +51.248] ; réel − moteur +5.139 [+4.152 ; +6.045]
+  coéquipiers sur les ailes, même zone : +1.942 [+1.867 ; +2.021] | +2.621 [+2.525 ; +2.713] ; réel − moteur +0.680 [+0.540 ; +0.796]
+
+À blanc, 52 m, par image de possession
+  places sur les ailes : +2.240 [+2.158 ; +2.328], en plus +0.211 [+0.196 ; +0.227]
+  joueurs sur les ailes, seuls ceux qui rejoignent leur place décalés (sans vote) : en plus +0.001 [+0.000 ; +0.001]
+  rejoignent leur place : +0.056 [+0.052 ; +0.061]
+  places, près de la touche : +0.016 [+0.010 ; +0.023]
+  places à blanc, près de la touche : +0.068 [+0.055 ; +0.083]
+  sans situation : +0.000 [+0.000 ; +0.000]
+  il faut 0.268 place en plus au moins
+
+=> VERDICT : pas de code : trop peu de joueurs en plus sur les ailes
+
+Joueur servi au sol sur une aile (sans vote) : moteur | réel
+  encore sur l'aile à la réception : +0.675 [+0.659 ; +0.692] | +0.972 [+0.968 ; +0.977]
+  encore sur l'aile contrôle fini : +0.462 [+0.448 ; +0.476] | non lu
+  encore sur l'aile quand il rend le ballon : +0.454 [+0.440 ; +0.467] | +0.879 [+0.871 ; +0.888]
+  il finit par : pass : +0.925 [+0.918 ; +0.932] | +0.899 [+0.888 ; +0.909]
+  il finit par : centre : +0.020 [+0.017 ; +0.024] | +0.000 [+0.000 ; +0.000]
+  il finit par : shot : +0.008 [+0.006 ; +0.010] | +0.008 [+0.005 ; +0.011]
+  il finit par : clearance : +0.001 [+0.001 ; +0.002] | +0.001 [+0.000 ; +0.002]
+  il finit par : perdu : +0.046 [+0.041 ; +0.051] | +0.093 [+0.083 ; +0.104]
+
+Note du 30/12/2026 : les lignes « rejoignent leur place » et « joueurs sur les ailes, seuls ceux qui rejoignent leur place décalés » sont fausses (rôle « tenir sa place » oublié) ; voir L190e-largeur-roles.log. Le reste est identique dans les deux relevés.

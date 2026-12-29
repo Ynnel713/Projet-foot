@@ -32,6 +32,7 @@ from scripts import sonde_espace_receveur as se
 from scripts import suivi_reel as sr
 from scripts.graines_validation import check_series
 from v2engine import match
+from v2engine.couloirs import lateral
 from v2engine.decision import REACTION_S
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState, time_to_reach_s
@@ -46,7 +47,8 @@ LENGTHS_M, FREE_M, NEAR_PATH_M = (6.0, 10.0, 15.0, 20.0, 30.0), (3.0, 5.0, 8.0, 
 AHEAD_DEG, BACK_DEG, PATH_CAP_M = 60.0, 120.0, 8.0
 REFERENCE = 2  # tranche 5-8 m
 FORMS = ("actuelle", "prolongée", "temps libre")
-COLUMNS = ("choisi", "longueur", "angle", "tiers", "trajet", "adversaire", *FORMS, "vu", "tiers du receveur", "adversaire vu")
+COLUMNS = ("choisi", "longueur", "angle", "tiers", "trajet", "adversaire", *FORMS, "vu", "tiers du receveur", "adversaire vu",
+           "côté", "côté prévu", "avance", "côté du passeur", "avance du passeur")  # les cinq derniers : ticket v2-realisme/L190e
 C = {name: k for k, name in enumerate(COLUMNS)}
 DRAWS, RIDGE = 500, 1e-4
 ESTABLISHED, NOT = "établi", "non établi"
@@ -125,7 +127,9 @@ def candidates(passer: str, target: str, men: dict[str, se.Man], past: dict[str,
         rows.append([float(name == target), round(se.gap(server, mate), 2), round(angle, 1), se.third(server),
                      round(off_path(server, mate, list(foes.values())), 2), round(min(near, se.CAP_M), 2),
                      round(share(1.0 - near / PRESSURE_RADIUS_M), 4), round(share(1.0 - later / PRESSURE_RADIUS_M), 4),
-                     round(share(1.0 - (first - t) / RECEPTION_CALM_S), 4), float(mate.seen), se.third(mate), float(closest.seen)])
+                     round(share(1.0 - (first - t) / RECEPTION_CALM_S), 4), float(mate.seen), se.third(mate), float(closest.seen),
+                     *(round(v, 1) for v in (lateral(mate.team, mate.y), lateral(mate.team, y), se.advance(mate),
+                                             lateral(server.team, server.y), se.advance(server)))])
     return rows
 
 
@@ -155,14 +159,15 @@ def lost_soon(events: list[dict], k: int) -> bool:
     return False
 
 
-def aimed_passes(events: list[dict], heights: dict) -> list[tuple[int, str, str, int | None]]:
-    """(image du départ, passeur, receveur visé, rang de la possession du receveur ; None : passe non reçue, dite réussie ou non)."""
-    out = []
+def aimed_passes(events: list[dict], heights: dict, kept=None) -> list[tuple[int, str, str, int | None]]:
+    """(image du départ, passeur, receveur visé, rang de la possession du receveur ; None : passe non reçue, dite réussie ou non).
+    `kept` : tri selon la hauteur du ballon ; sans lui, les passes au sol."""
+    kept, out = kept or se.on_ground, []
     for k, (a, b) in enumerate(zip(events, events[1:])):
         if not se.ordinary_pass(a):
             continue
         start = int(a["frame_end"])
-        if not se.on_ground(heights, start, int(b["frame_start"]) if b["period"] == a["period"] else start + se.FRAMES_PER_S):
+        if not kept(heights, start, int(b["frame_start"]) if b["period"] == a["period"] else start + se.FRAMES_PER_S):
             continue
         if se.received(a, b):
             out.append((start, a["player_id"], b["player_id"], k + 1))

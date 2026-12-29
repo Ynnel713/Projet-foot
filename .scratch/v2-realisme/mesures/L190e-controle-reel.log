@@ -1,0 +1,29 @@
+20 vrais matchs : écart (m) à la vraie place après 1,0 s, selon la cible
+  0 (6508 contrôles) : but +1.678 [+1.639 ; +1.715] ; règle +1.595 [+1.555 ; +1.638] ; course +1.424 [+1.395 ; +1.451] ; règle lue au contact +1.605 [+1.562 ; +1.650]
+    règle − but -0.083 [-0.107 ; -0.062] ; règle − course +0.171 [+0.147 ; +0.196] ; au contact − but -0.073 [-0.095 ; -0.049] ; au contact − course +0.182 [+0.157 ; +0.208]
+  -2 (6508 contrôles) : but +1.646 [+1.608 ; +1.682] ; règle +1.539 [+1.506 ; +1.579] ; course +1.408 [+1.382 ; +1.435] ; règle lue au contact +1.566 [+1.531 ; +1.605]
+    règle − but -0.107 [-0.129 ; -0.089] ; règle − course +0.131 [+0.106 ; +0.154] ; au contact − but -0.080 [-0.101 ; -0.062] ; au contact − course +0.158 [+0.132 ; +0.181]
+  +2 (6508 contrôles) : but +1.717 [+1.677 ; +1.754] ; règle +1.666 [+1.629 ; +1.706] ; course +1.390 [+1.359 ; +1.417] ; règle lue au contact +1.655 [+1.617 ; +1.696]
+    règle − but -0.052 [-0.079 ; -0.026] ; règle − course +0.275 [+0.254 ; +0.298] ; au contact − but -0.062 [-0.090 ; -0.037] ; au contact − course +0.265 [+0.244 ; +0.286]
+
+=> VERDICT : pas de code : la règle ne ressemble pas plus au réel
+
+Sans vote (image 0)
+  tous, vrai : avance +0.54 [+0.53 ; +0.56] ; recule +0.22 [+0.21 ; +0.24] ; rentre vers l'axe +0.34 [+0.32 ; +0.35] ; va vers sa touche +0.42 [+0.41 ; +0.43] ; déplacement moyen (m) +2.48 [+2.41 ; +2.56]
+    s'éloigne de l'adversaire : moins de 2 m +0.93 [+0.90 ; +0.95] ; 2 à 4 m +0.86 [+0.83 ; +0.89] ; 4 à 6 m +0.76 [+0.74 ; +0.79] ; 6 m et plus +0.61 [+0.59 ; +0.64]
+  tous, but : avance +0.85 [+0.84 ; +0.86] ; recule +0.02 [+0.02 ; +0.03] ; rentre vers l'axe +0.39 [+0.37 ; +0.40] ; va vers sa touche +0.20 [+0.19 ; +0.22] ; déplacement moyen (m) +1.81 [+1.77 ; +1.86]
+    s'éloigne de l'adversaire : moins de 2 m +0.75 [+0.70 ; +0.80] ; 2 à 4 m +0.61 [+0.58 ; +0.64] ; 4 à 6 m +0.46 [+0.43 ; +0.49] ; 6 m et plus +0.22 [+0.20 ; +0.25]
+  tous, règle : avance +0.65 [+0.63 ; +0.66] ; recule +0.18 [+0.17 ; +0.19] ; rentre vers l'axe +0.27 [+0.26 ; +0.29] ; va vers sa touche +0.41 [+0.39 ; +0.42] ; déplacement moyen (m) +1.87 [+1.84 ; +1.91]
+    s'éloigne de l'adversaire : moins de 2 m +0.93 [+0.89 ; +0.95] ; 2 à 4 m +0.94 [+0.92 ; +0.96] ; 4 à 6 m +0.91 [+0.90 ; +0.92] ; 6 m et plus +0.44 [+0.42 ; +0.47]
+  sur une aile, vrai : avance +0.53 [+0.51 ; +0.54] ; recule +0.26 [+0.24 ; +0.28] ; rentre vers l'axe +0.35 [+0.33 ; +0.37] ; va vers sa touche +0.34 [+0.32 ; +0.35] ; déplacement moyen (m) +2.44 [+2.35 ; +2.52]
+    s'éloigne de l'adversaire : moins de 2 m +0.97 [+0.93 ; +1.00] ; 2 à 4 m +0.84 [+0.81 ; +0.87] ; 4 à 6 m +0.72 [+0.68 ; +0.76] ; 6 m et plus +0.60 [+0.57 ; +0.63]
+  sur une aile, but : avance +0.81 [+0.79 ; +0.83] ; recule +0.03 [+0.02 ; +0.03] ; rentre vers l'axe +0.51 [+0.49 ; +0.53] ; va vers sa touche +0.10 [+0.09 ; +0.11] ; déplacement moyen (m) +1.84 [+1.80 ; +1.88]
+    s'éloigne de l'adversaire : moins de 2 m +0.80 [+0.72 ; +0.87] ; 2 à 4 m +0.55 [+0.51 ; +0.59] ; 4 à 6 m +0.39 [+0.36 ; +0.43] ; 6 m et plus +0.21 [+0.18 ; +0.24]
+  sur une aile, règle : avance +0.62 [+0.60 ; +0.64] ; recule +0.20 [+0.18 ; +0.21] ; rentre vers l'axe +0.27 [+0.24 ; +0.29] ; va vers sa touche +0.38 [+0.36 ; +0.40] ; déplacement moyen (m) +1.93 [+1.89 ; +1.98]
+    s'éloigne de l'adversaire : moins de 2 m +0.92 [+0.86 ; +0.96] ; 2 à 4 m +0.93 [+0.91 ; +0.96] ; 4 à 6 m +0.91 [+0.89 ; +0.92] ; 6 m et plus +0.48 [+0.44 ; +0.53]
+  vus par la caméra, vrai : avance +0.54 [+0.52 ; +0.56] ; recule +0.22 [+0.21 ; +0.24] ; rentre vers l'axe +0.34 [+0.32 ; +0.35] ; va vers sa touche +0.42 [+0.41 ; +0.43] ; déplacement moyen (m) +2.48 [+2.40 ; +2.55]
+    s'éloigne de l'adversaire : moins de 2 m +0.92 [+0.90 ; +0.94] ; 2 à 4 m +0.86 [+0.84 ; +0.89] ; 4 à 6 m +0.76 [+0.74 ; +0.79] ; 6 m et plus +0.61 [+0.59 ; +0.64]
+  vus par la caméra, but : avance +0.85 [+0.84 ; +0.86] ; recule +0.02 [+0.02 ; +0.03] ; rentre vers l'axe +0.38 [+0.37 ; +0.40] ; va vers sa touche +0.20 [+0.19 ; +0.22] ; déplacement moyen (m) +1.80 [+1.77 ; +1.84]
+    s'éloigne de l'adversaire : moins de 2 m +0.75 [+0.71 ; +0.79] ; 2 à 4 m +0.61 [+0.59 ; +0.64] ; 4 à 6 m +0.46 [+0.43 ; +0.49] ; 6 m et plus +0.22 [+0.20 ; +0.25]
+  vus par la caméra, règle : avance +0.64 [+0.63 ; +0.66] ; recule +0.18 [+0.17 ; +0.19] ; rentre vers l'axe +0.27 [+0.26 ; +0.29] ; va vers sa touche +0.41 [+0.39 ; +0.42] ; déplacement moyen (m) +1.87 [+1.83 ; +1.90]
+    s'éloigne de l'adversaire : moins de 2 m +0.92 [+0.89 ; +0.95] ; 2 à 4 m +0.95 [+0.93 ; +0.96] ; 4 à 6 m +0.91 [+0.90 ; +0.92] ; 6 m et plus +0.44 [+0.42 ; +0.47]

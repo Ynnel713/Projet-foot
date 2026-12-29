@@ -1,0 +1,97 @@
+36 matchs du moteur (42934 passes), 20 vrais
+
+Validité
+  moteur, avance de liberté (m) : 0.4134 (attendu 0.46 ± 0.11)
+  moteur, adversaire au départ (m) : 7.768 (attendu 7.8 ± 0.78)
+  réel, passes : 1.161e+04 (attendu 1.161e+04 ± 0.5)
+  réel, reçues : 0.901 (attendu 0.901 ± 0.0006)
+  réel, reculent : 0.1142 (attendu 0.114 ± 0.0006)
+  réel, avancent : 0.193 (attendu 0.193 ± 0.0006)
+  réel, cas de D-59 : 221 (attendu 221 ± 0.5)
+  modèle, moteur : match laissé de côté 0.0068 ; par place du passeur (convergence seule) 0.00000
+  modèle, 0 : match laissé de côté 0.0122 ; par place du passeur (convergence seule) 0.00000
+  modèle, -2 : match laissé de côté 0.0108 ; par place du passeur (convergence seule) 0.00000
+  modèle, +2 : match laissé de côté 0.0155 ; par place du passeur (convergence seule) 0.00000
+
+Portrait : moteur | réel
+  passes vers : axe : +0.414 [+0.404 ; +0.424] | +0.240 [+0.228 ; +0.250]
+  passes reçues : axe : +0.411 [+0.400 ; +0.421] | +0.236 [+0.223 ; +0.247]
+  passeur : axe : +0.468 [+0.457 ; +0.478] | +0.232 [+0.217 ; +0.246]
+  coéquipiers au moment d'une passe : axe : +3.814 [+3.720 ; +3.905] | +3.398 [+3.323 ; +3.465]
+  coéquipiers pendant toute la possession : axe : +3.845 [+3.745 ; +3.935] | +3.460 [+3.382 ; +3.543]
+  passes vers : demi-espaces : +0.351 [+0.342 ; +0.359] | +0.362 [+0.347 ; +0.374]
+  passes reçues : demi-espaces : +0.353 [+0.345 ; +0.362] | +0.366 [+0.351 ; +0.380]
+  passeur : demi-espaces : +0.416 [+0.410 ; +0.423] | +0.340 [+0.327 ; +0.352]
+  coéquipiers au moment d'une passe : demi-espaces : +3.218 [+3.161 ; +3.270] | +3.090 [+3.057 ; +3.122]
+  coéquipiers pendant toute la possession : demi-espaces : +3.233 [+3.175 ; +3.284] | +3.081 [+3.046 ; +3.117]
+  passes vers : ailes : +0.235 [+0.227 ; +0.245] | +0.398 [+0.383 ; +0.415]
+  passes reçues : ailes : +0.236 [+0.227 ; +0.246] | +0.398 [+0.381 ; +0.415]
+  passeur : ailes : +0.117 [+0.110 ; +0.124] | +0.428 [+0.410 ; +0.449]
+  coéquipiers au moment d'une passe : ailes : +1.985 [+1.925 ; +2.066] | +2.556 [+2.486 ; +2.631]
+  coéquipiers pendant toute la possession : ailes : +1.922 [+1.861 ; +2.002] | +2.459 [+2.369 ; +2.542]
+  coéquipiers seuls à 8 m sur les ailes, par passe : +1.343 [+1.296 ; +1.402] | +1.294 [+1.212 ; +1.375]
+  passes reçues : +0.888 [+0.884 ; +0.892] | +0.901 [+0.887 ; +0.912]
+  recule de 10 m ou plus : +0.238 [+0.232 ; +0.245] | +0.114 [+0.106 ; +0.122]
+  avance de 10 m ou plus : +0.162 [+0.155 ; +0.168] | +0.193 [+0.183 ; +0.205]
+  de côté de 20 m ou plus : +0.142 [+0.136 ; +0.149] | +0.086 [+0.080 ; +0.093]
+  D-59, libre à 5 m à la réception : +0.168 [+0.145 ; +0.191] | +0.240 [+0.196 ; +0.288]
+  D-59, libre à 5 m au départ : +0.350 [+0.323 ; +0.379] | +0.462 [+0.386 ; +0.544]
+  cas de D-59 : +1564.000 [+1564.000 ; +1564.000] | +221.000 [+221.000 ; +221.000]
+
+Réel 0
+  ailes : écart +0.163 [+0.143 ; +0.181] = place du passeur +0.073 [+0.066 ; +0.079] ; offre +0.062 [+0.050 ; +0.073] ; choix +0.028 [+0.018 ; +0.039]
+    choix − offre -0.034 [-0.050 ; -0.016] ; dans le choix, goût du couloir +0.012 [-0.001 ; +0.024] ; lecture A : offre +0.132 [+0.116 ; +0.147], choix +0.031 [+0.021 ; +0.042]
+  axe : écart -0.174 [-0.190 ; -0.159] = place du passeur -0.069 [-0.076 ; -0.063] ; offre -0.061 [-0.072 ; -0.051] ; choix -0.044 [-0.054 ; -0.034]
+    choix − offre +0.017 [+0.002 ; +0.033] ; dans le choix, goût du couloir -0.027 [-0.038 ; -0.016] ; lecture A : offre -0.134 [-0.148 ; -0.119], choix -0.041 [-0.051 ; -0.031]
+
+Réel -2
+  ailes : écart +0.154 [+0.135 ; +0.173] = place du passeur +0.068 [+0.062 ; +0.074] ; offre +0.057 [+0.045 ; +0.068] ; choix +0.029 [+0.019 ; +0.040]
+    choix − offre -0.028 [-0.045 ; -0.011] ; dans le choix, goût du couloir +0.011 [-0.002 ; +0.024] ; lecture A : offre +0.122 [+0.107 ; +0.137], choix +0.032 [+0.021 ; +0.043]
+  axe : écart -0.169 [-0.185 ; -0.154] = place du passeur -0.068 [-0.074 ; -0.062] ; offre -0.058 [-0.068 ; -0.047] ; choix -0.043 [-0.053 ; -0.034]
+    choix − offre +0.014 [-0.000 ; +0.030] ; dans le choix, goût du couloir -0.026 [-0.038 ; -0.016] ; lecture A : offre -0.128 [-0.142 ; -0.113], choix -0.041 [-0.051 ; -0.032]
+
+Réel +2
+  ailes : écart +0.170 [+0.149 ; +0.189] = place du passeur +0.076 [+0.070 ; +0.083] ; offre +0.067 [+0.055 ; +0.078] ; choix +0.026 [+0.015 ; +0.038]
+    choix − offre -0.041 [-0.059 ; -0.022] ; dans le choix, goût du couloir +0.017 [+0.003 ; +0.031] ; lecture A : offre +0.141 [+0.125 ; +0.155], choix +0.029 [+0.017 ; +0.042]
+  axe : écart -0.178 [-0.194 ; -0.163] = place du passeur -0.071 [-0.077 ; -0.065] ; offre -0.065 [-0.076 ; -0.055] ; choix -0.042 [-0.052 ; -0.032]
+    choix − offre +0.024 [+0.009 ; +0.039] ; dans le choix, goût du couloir -0.028 [-0.040 ; -0.018] ; lecture A : offre -0.140 [-0.154 ; -0.125], choix -0.038 [-0.047 ; -0.029]
+
+=> VERDICT : placement
+
+Sans vote
+-5 images
+  ailes : écart +0.144 [+0.126 ; +0.162] = place du passeur +0.062 [+0.056 ; +0.068] ; offre +0.049 [+0.037 ; +0.059] ; choix +0.033 [+0.023 ; +0.044]
+    choix − offre -0.016 [-0.032 ; +0.001] ; dans le choix, goût du couloir +0.017 [+0.005 ; +0.029] ; lecture A : offre +0.108 [+0.094 ; +0.123], choix +0.037 [+0.025 ; +0.048]
+  axe : écart -0.163 [-0.175 ; -0.144] = place du passeur -0.064 [-0.070 ; -0.058] ; offre -0.054 [-0.063 ; -0.043] ; choix -0.044 [-0.052 ; -0.034]
+    choix − offre +0.010 [-0.005 ; +0.024] ; dans le choix, goût du couloir -0.030 [-0.039 ; -0.019] ; lecture A : offre -0.119 [-0.129 ; -0.104], choix -0.044 [-0.051 ; -0.033]
++5 images
+  ailes : écart +0.181 [+0.163 ; +0.193] = place du passeur +0.082 [+0.075 ; +0.088] ; offre +0.073 [+0.063 ; +0.082] ; choix +0.027 [+0.015 ; +0.039]
+    choix − offre -0.046 [-0.064 ; -0.028] ; dans le choix, goût du couloir +0.032 [+0.021 ; +0.045] ; lecture A : offre +0.152 [+0.139 ; +0.163], choix +0.029 [+0.017 ; +0.041]
+  axe : écart -0.183 [-0.196 ; -0.166] = place du passeur -0.074 [-0.080 ; -0.069] ; offre -0.066 [-0.076 ; -0.055] ; choix -0.042 [-0.050 ; -0.035]
+    choix − offre +0.024 [+0.007 ; +0.035] ; dans le choix, goût du couloir -0.038 [-0.047 ; -0.030] ; lecture A : offre -0.146 [-0.158 ; -0.129], choix -0.037 [-0.045 ; -0.029]
+vus par la caméra seulement
+  ailes : écart +0.166 [+0.146 ; +0.184] = place du passeur +0.072 [+0.065 ; +0.078] ; offre +0.068 [+0.056 ; +0.079] ; choix +0.025 [+0.014 ; +0.035]
+    choix − offre -0.043 [-0.059 ; -0.028] ; dans le choix, goût du couloir +0.006 [-0.007 ; +0.018] ; lecture A : offre +0.139 [+0.123 ; +0.154], choix +0.026 [+0.014 ; +0.037]
+  axe : écart -0.176 [-0.188 ; -0.159] = place du passeur -0.066 [-0.072 ; -0.061] ; offre -0.067 [-0.075 ; -0.055] ; choix -0.042 [-0.049 ; -0.036]
+    choix − offre +0.025 [+0.011 ; +0.035] ; dans le choix, goût du couloir -0.022 [-0.032 ; -0.013] ; lecture A : offre -0.138 [-0.148 ; -0.122], choix -0.038 [-0.045 ; -0.032]
+candidats à 25 m ou moins
+  ailes : écart +0.189 [+0.169 ; +0.204] = place du passeur +0.096 [+0.087 ; +0.104] ; offre +0.068 [+0.057 ; +0.078] ; choix +0.024 [+0.014 ; +0.030]
+    choix − offre -0.045 [-0.061 ; -0.028] ; dans le choix, goût du couloir +0.005 [-0.007 ; +0.014] ; lecture A : offre +0.163 [+0.146 ; +0.178], choix +0.026 [+0.016 ; +0.033]
+  axe : écart -0.201 [-0.215 ; -0.182] = place du passeur -0.096 [-0.103 ; -0.089] ; offre -0.068 [-0.076 ; -0.055] ; choix -0.037 [-0.045 ; -0.030]
+    choix − offre +0.031 [+0.018 ; +0.044] ; dans le choix, goût du couloir -0.020 [-0.029 ; -0.011] ; lecture A : offre -0.168 [-0.181 ; -0.150], choix -0.033 [-0.041 ; -0.026]
+au sol et hautes, sans les centres
+  ailes : écart +0.164 [+0.148 ; +0.176] = place du passeur +0.067 [+0.062 ; +0.072] ; offre +0.060 [+0.049 ; +0.068] ; choix +0.037 [+0.027 ; +0.048]
+    choix − offre -0.022 [-0.039 ; -0.006] ; dans le choix, goût du couloir +0.019 [+0.007 ; +0.030] ; lecture A : offre +0.127 [+0.112 ; +0.137], choix +0.037 [+0.027 ; +0.049]
+  axe : écart -0.167 [-0.178 ; -0.150] = place du passeur -0.064 [-0.069 ; -0.058] ; offre -0.053 [-0.062 ; -0.042] ; choix -0.050 [-0.057 ; -0.043]
+    choix − offre +0.003 [-0.011 ; +0.014] ; dans le choix, goût du couloir -0.039 [-0.046 ; -0.030] ; lecture A : offre -0.121 [-0.133 ; -0.105], choix -0.046 [-0.052 ; -0.039]
+couloir au point de rencontre prévu
+  ailes : écart +0.217 [+0.199 ; +0.227] = place du passeur +0.079 [+0.073 ; +0.085] ; offre +0.086 [+0.075 ; +0.095] ; choix +0.052 [+0.041 ; +0.061]
+    choix − offre -0.034 [-0.052 ; -0.018] ; dans le choix, goût du couloir +0.039 [+0.026 ; +0.049] ; lecture A : offre +0.161 [+0.146 ; +0.173], choix +0.055 [+0.044 ; +0.065]
+  axe : écart -0.203 [-0.214 ; -0.186] = place du passeur -0.068 [-0.073 ; -0.063] ; offre -0.073 [-0.082 ; -0.061] ; choix -0.061 [-0.068 ; -0.053]
+    choix − offre +0.012 [-0.002 ; +0.024] ; dans le choix, goût du couloir -0.047 [-0.056 ; -0.037] ; lecture A : offre -0.145 [-0.157 ; -0.130], choix -0.057 [-0.064 ; -0.050]
+réel sans les suites d'arrêt
+  ailes : écart +0.159 [+0.140 ; +0.173] = place du passeur +0.071 [+0.064 ; +0.075] ; offre +0.059 [+0.047 ; +0.068] ; choix +0.030 [+0.020 ; +0.040]
+    choix − offre -0.029 [-0.046 ; -0.015] ; dans le choix, goût du couloir +0.013 [+0.001 ; +0.025] ; lecture A : offre +0.127 [+0.113 ; +0.137], choix +0.032 [+0.022 ; +0.043]
+  axe : écart -0.175 [-0.190 ; -0.157] = place du passeur -0.069 [-0.074 ; -0.064] ; offre -0.060 [-0.070 ; -0.049] ; choix -0.046 [-0.054 ; -0.038]
+    choix − offre +0.014 [-0.001 ; +0.026] ; dans le choix, goût du couloir -0.031 [-0.040 ; -0.021] ; lecture A : offre -0.132 [-0.144 ; -0.116], choix -0.043 [-0.050 ; -0.035]
+8.5 min
