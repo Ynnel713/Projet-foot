@@ -1,0 +1,21 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "a",
+   "ref": "",
+   "debut": 12416,
+   "n": 18,
+   "commande": "-m scripts.sonde_offre_choix jouer {n} --debut {debut} --processus 4 --json {sortie}/lot-{debut}.json",
+   "reunir": ""
+  },
+  {
+   "nom": "b",
+   "ref": "",
+   "debut": 12434,
+   "n": 18,
+   "commande": "-m scripts.sonde_offre_choix jouer {n} --debut {debut} --processus 4 --json {sortie}/lot-{debut}.json",
+   "reunir": ""
+  }
+ ]
+}
