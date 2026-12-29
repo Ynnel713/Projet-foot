@@ -380,7 +380,7 @@ class AttackProbe:
             return
         self.shot = None
         event = self.trace.shots[shot["rang"]] if shot["vol"] is not None else None
-        blocked = event is not None and event.outcome == "contré"  # `match._blocked`
+        blocked = event is not None and event.block_x is not None  # `match._blocked` ; contré puis entré : issue « but » (L205)
         self.checks["tirs contrés"] += blocked
         self.check("tirs", shot["cadré"] == shot["cadré joué"] and (blocked or shot["but"] == (scoring_team == shot["équipe"])))
 
