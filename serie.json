@@ -1,0 +1,21 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "connu",
+   "ref": "",
+   "debut": 12380,
+   "n": 36,
+   "commande": "-m scripts.sonde_controle_serre jouer {n} --debut {debut} --processus 4 --json {sortie}/lot-{debut}.json",
+   "reunir": ""
+  },
+  {
+   "nom": "neuf",
+   "ref": "",
+   "debut": 12452,
+   "n": 36,
+   "commande": "-m scripts.sonde_controle_serre jouer {n} --debut {debut} --processus 4 --json {sortie}/lot-{debut}.json",
+   "reunir": ""
+  }
+ ]
+}
