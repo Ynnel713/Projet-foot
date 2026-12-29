@@ -198,6 +198,13 @@ class BallState:
     # lu par le receveur visé, qui attend le ballon dans les pieds jusque-là (raison de son intention, à l'écran).
     misread: tuple[str, float] | None = None
     rebound: bool = False
+    # Ballon libre qui entre dans le but (ticket v2-realisme/L205), effacés dès qu'un autre joueur touche le ballon :
+    # `deflected` tir cadré contré (tireur, rang du tir dans la trace), le but est le sien ; `direct` genre de la remise
+    # d'où vient le ballon, d'où l'on ne marque pas toujours directement (Lois 8, 13, 15 à 17). `goal_by` : buteur du but
+    # qui vient d'être marqué quand ce n'est pas le dernier toucheur, lu et effacé par `simulate_match`.
+    deflected: tuple[str, int] | None = None
+    direct: str | None = None
+    goal_by: str | None = None
     came_from: tuple[str, str, Vec2] | None = None
     # Attaque de la surface (ticket v2-realisme/31b1) : désignés de chaque équipe, par nom, posés à chaque pas par
     # `attaque_surface.select_box_attackers` ; déclenchement de chaque équipe ; tirage « il respecte la ligne », un par

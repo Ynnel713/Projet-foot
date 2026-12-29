@@ -149,7 +149,7 @@ class GoalEvent:
     minute: float
     team: str  # "home" / "away"
     # Ticket v2-realisme/19b : buteur = dernier joueur à avoir touché le ballon ; but contre son camp si son équipe n'est
-    # pas celle qui marque (impossible avant le ticket 05i : un ballon dévié ne fait pas but).
+    # pas celle qui marque. Tir cadré contré qui entre : but du tireur, dernier toucheur le défenseur (ticket L205).
     scorer: str | None = None
     last_toucher: str | None = None
     own_goal: bool = False
@@ -501,12 +501,14 @@ class MatchTrace:
         self.ball_track.append(BallPoint(minute=minute, position=position, mode=mode, holder=holder, dead=dead, z=z,
                                          lead=lead))
 
-    def record_goal(self, team: str, minute: float, scorer: str | None = None, own_goal: bool = False) -> None:
+    def record_goal(self, team: str, minute: float, scorer: str | None = None, own_goal: bool = False,
+                    last_toucher: str | None = None) -> None:
         if team == "home":
             self.home_goals += 1
         elif team == "away":
             self.away_goals += 1
         else:
             raise ValueError(f"équipe inconnue : {team!r} (attendu 'home' ou 'away')")
-        self.goals.append(GoalEvent(minute=minute, team=team, scorer=scorer, last_toucher=scorer, own_goal=own_goal))
+        self.goals.append(GoalEvent(minute=minute, team=team, scorer=scorer, last_toucher=last_toucher or scorer,
+                                    own_goal=own_goal))
 

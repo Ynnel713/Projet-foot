@@ -108,7 +108,7 @@ def test_free_kick_taker_on_the_line_stays_in_play() -> None:
     assert ball.restart is None
 
 
-def test_opponent_who_touches_the_rolling_ball_first_prevents_the_goal() -> None:
+def test_opponent_who_touches_the_rolling_ball_first_prevents_the_goal(monkeypatch) -> None:
     carrier = _p("S", 102.5, MID, vx=7.0)
     ball = _held(carrier, receiving=False)
     ball.position = Vec2(104.6, MID)
@@ -116,10 +116,10 @@ def test_opponent_who_touches_the_rolling_ball_first_prevents_the_goal() -> None
     keeper = _p("K", 104.9, MID, "away", "GK")
     assert _step(carrier, ball, [keeper, *_others()[:2]]) is None
     assert ball.restart is None and ball.holder is None and ball.last_toucher == "S"
-    # Dette D-108 : le moteur juge la sortie du ballon libre avant de laisser le gardien le toucher. Pas de but, mais une
-    # sortie de but au lieu d'une prise ; le ticket qui portera la dette inversera cette ligne.
+    # Le ballon est sur la ligne, devant lui : il le prend avant que la sortie se juge (ticket L205, dette D-108 soldée)
+    monkeypatch.setattr("v2engine.match.attempt_control", lambda *a, **k: True)
     assert _step_ball(ball, DT, [carrier, keeper, *_others()[:2]], 1.1) is None
-    assert ball.restart.kind == GOAL_KICK and ball.restart.team == "away" and ball.last_toucher == "S"
+    assert ball.restart is None and ball.holder == ball.last_toucher == "K"
     ball2 = _held(carrier, receiving=False)
     ball2.position, ball2.touch = Vec2(104.6, MID), conduite.Touch("S", 0.9, Vec2(104.4, MID), Vec2(1.0, 0.0), 7.0, 0.0,
                                                                   2.0, 0.0, 0.41)
