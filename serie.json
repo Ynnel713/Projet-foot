@@ -1,0 +1,29 @@
+{
+ "par_machine": 2,
+ "series": [
+  {
+   "nom": "OfftheBall",
+   "ref": "",
+   "debut": 11000,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Off the Ball' --debut {debut} --processus 4 --json {sortie}/s-OfftheBall-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-ext-OfftheBall.json"
+  },
+  {
+   "nom": "Agility",
+   "ref": "",
+   "debut": 11000,
+   "n": 36,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Agility' --debut {debut} --processus 4 --json {sortie}/s-Agility-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-ext-Agility.json"
+  },
+  {
+   "nom": "Pace",
+   "ref": "",
+   "debut": 11000,
+   "n": 108,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Pace' --debut {debut} --processus 4 --json {sortie}/s-Pace-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-ext-Pace.json"
+  }
+ ]
+}
