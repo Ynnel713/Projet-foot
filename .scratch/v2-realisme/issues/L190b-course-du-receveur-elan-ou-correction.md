@@ -1,6 +1,6 @@
 # L190b: Pourquoi le receveur se rapproche-t-il de l'adversaire pendant la passe : son élan, ou ce qu'il change ensuite ?
 
-**Status:** livré (29/12/2026), validé expert + QC ; suite soumise au propriétaire (DEC-334, proposée)
+**Status:** livré (29/12/2026), validé expert + QC ; suite : règle du receveur validée (DEC-334), codée puis retirée au `L190c`
 
 **Origine :** décision du propriétaire du 29/12/2026, « A », en réponse à la question posée à la clôture du `L190a` (DEC-333) : une dernière mesure courte sur la course du receveur, puis une règle proposée ou le choix du passeur.
 
