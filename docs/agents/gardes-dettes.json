@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L204-banc-100.json",
-    "empreinte v2engine": "596bc382269fdafc7d01c8291c5a3db4f4ec3b4b8bd361b42ab15daf51094089",
-    "moteur": "e564b1ac + L204 (point de réception au premier contact, branche claude/stoic-keller-yyw56g)",
+    "fichier": ".scratch/v2-realisme/mesures/L205-banc-100.json",
+    "empreinte v2engine": "c9614606c570ec73bade1cc53c8759f3e01f3d5a2d98318a03acd1bafb875ad5",
+    "moteur": "779858cc + L205 (ballon libre qui entre dans le but, branche claude/stoic-keller-yyw56g)",
     "graines": "0 à 99",
     "machine": "cloud",
     "processus": 4,
-    "ticket": "v2-realisme/L204 ; joué sur GitHub (DEC-305) ; L204-batterie.log : batterie contre le moteur d'avant (e564b1ac, même série, mêmes valeurs que L56b-banc-100.json) ; L204-gardes.log"
+    "ticket": "v2-realisme/L205 ; joué sur GitHub (DEC-305) ; L205-batterie.log : batterie contre le moteur d'avant (L204-banc-100.json) ; L205-gardes.log"
   },
   "dettes": [
     {

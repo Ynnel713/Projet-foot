@@ -1,0 +1,11 @@
+C1, entré sous la barre, pas compté but, pas touché (hors remise directe refusée et retour à une faute laissée en avantage) : avant 165, après 0
+C2, claqué compté but : avant 0, après 0
+C3, ballon au sol sorti alors qu'un joueur pouvait le toucher avant la ligne : avant 25, après 0
+à relire un par un, ballon en l'air sorti, joueur sous lui avant la ligne : avant 8, après 0
+remises directes refusées comptées but : avant 0, après 0
+C4, buts autres que sur ballon libre : 5.86 -> 6.06, écart +0.20 [-0.27 ; +0.67], bande ± 0.47 : dans la bande
+buts sur ballon libre : 0.00 -> 0.70, écart +0.70 [+0.54 ; +0.86], bande ± 0.16 : HORS BANDE
+buts : 5.86 -> 6.76, écart +0.90 [+0.41 ; +1.39], bande ± 0.49 : HORS BANDE
+contre son camp : 0.08 -> 0.39, écart +0.31 [+0.18 ; +0.44], bande ± 0.13 : HORS BANDE
+tirs : 36.33 -> 36.87, écart +0.54 [-0.40 ; +1.48], bande ± 1.82 : dans la bande
+corners : 4.15 -> 3.61, écart -0.54 [-0.92 ; -0.16], bande ± 0.38 : HORS BANDE

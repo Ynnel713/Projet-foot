@@ -1,0 +1,30 @@
+100 matchs, graines 0 à 99 ; par match, intervalle à 95 %
+buts 6.89 [6.31 ; 7.43] | contre son camp 0.46 [0.33 ; 0.60] | tirs 36.39 [34.87 ; 37.95] | corners 3.21 [2.83 ; 3.64]
+ballons libres qui franchissent une ligne 13.31 [12.47 ; 14.15]
+entrés entre les poteaux, sous la barre, hors claqué 0.68 [0.51 ; 0.86]
+  dont but selon la règle du L205 (personne à portée avant la ligne, remises directes refusées) 0.65 [0.49 ; 0.83] ; contre son camp 0.36 [0.24 ; 0.50]
+  dont remise en jeu directe 0
+  tir contré, cadré : 30, 0.30 [0.20 ; 0.41] ; issues : but, contrôlé
+  tir contré, hors cadre : 10, 0.10 [0.05 ; 0.16] ; issues : but, en jeu
+  plongeon dans les pieds : 1, 0.01 [0.00 ; 0.03] ; issues : but
+  passe au gardien jamais touchée : 12, 0.12 [0.06 ; 0.20] ; issues : but
+  contrôle raté du gardien, ballon de son équipe : 9, 0.09 [0.04 ; 0.15] ; issues : but
+  contrôle raté du gardien, ballon adverse : 4, 0.04 [0.01 ; 0.08] ; issues : but
+  contrôle raté, autre : 1, 0.01 [0.00 ; 0.03] ; issues : but
+  passe ou dégagement : 1, 0.01 [0.00 ; 0.03] ; issues : en jeu
+entre les poteaux, au-dessus de la barre 84
+joueur qui pouvait toucher avant la ligne, touche, ballon au sol : 25, 0.25 [0.15 ; 0.35] ; touché par le moteur : 25
+joueur qui pouvait toucher avant la ligne, but, ballon au sol : 7, 0.07 [0.02 ; 0.12] ; touché par le moteur : 7
+joueur qui pouvait toucher avant la ligne, touche, ballon en l air : 4, 0.04 [0.01 ; 0.08] ; touché par le moteur : 3
+joueur qui pouvait toucher avant la ligne, but, ballon en l air : 3, 0.03 [0.00 ; 0.07] ; touché par le moteur : 2
+passes adressées au gardien 27.44 [26.07 ; 28.98]
+  contrôlé : 2349 (85.6 %), 23.49 [22.29 ; 24.86] ; vers son but 70 %
+  interrompue : 1 (0.0 %), 0.01 [0.00 ; 0.03] ; vers son but 0 %
+  raté : 165 (6.0 %), 1.65 [1.35 ; 1.95] ; vers son but 74 %
+  sorti ou entré sans être touché : 22 (0.8 %), 0.22 [0.13 ; 0.32] ; vers son but 64 %
+  un autre joueur : 207 (7.5 %), 2.07 [1.80 ; 2.35] ; vers son but 66 %
+  un autre joueur : au plus près du ballon, médiane 20.3 m
+  sorti ou entré sans être touché : au plus près du ballon, médiane 1.2 m
+entrés, passe au gardien jamais touchée : 12 ; passe 19 m, 13 m/s, gardien à 8 m de son but, visée entre ses poteaux 12 ; au plus près 1.2 m à 1.6 m/s ; entrée à 4.5 m/s, gardien à 3.7 m, empêché de jouer 0
+entrés, contrôle raté du gardien, ballon de son équipe : 9 ; passe 13 m, 11 m/s, gardien à 3 m de son but, visée entre ses poteaux 8 ; au plus près 0.4 m à 3.1 m/s ; entrée à 2.0 m/s, gardien à 2.2 m, empêché de jouer 0
+contrôles du gardien sur un ballon de son équipe : 26.2 par match, ratés 7.0 %

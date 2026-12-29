@@ -1,0 +1,11 @@
+Deux ballons en l'air sortis au-dessus d'un joueur (graines 69 et 12), rejoués pas à pas ; temps, position, hauteur, vitesse verticale, remise, derniers événements ; instants en s depuis le début du pas
+2920.5 Vec2(x=0.9223444587693801, y=40.1984600211) 3.11 -7.68 None [('passe', 'João Neves', 'passe en profondeur'), ('passe', 'Khvicha Kvaratskhelia', 'centre')]
+2920.6 Vec2(x=0.3666815104790371, y=39.457141257230184) 2.3 -8.66 None [('passe', 'João Neves', 'passe en profondeur'), ('passe', 'Khvicha Kvaratskhelia', 'centre')]
+  instant de tête Ousmane Dembélé plafond 2.08 premier 0.025 choisi 0.047
+2920.7 Vec2(x=0.0, y=38.96794563078326) 0.0 0.0 sortie de but [('passe', 'João Neves', 'passe en profondeur'), ('passe', 'Khvicha Kvaratskhelia', 'centre')]
+1966.7 Vec2(x=74.73240814804643, y=1.3428658321617855) 3.06 -10.5 None [('tir', 'Ayase Ueda', 'en vol'), ('remise', 'Lionel Mpasi-Nzau', 'sortie de but')]
+  instant de tête Fodé Doucouré plafond 2.05 premier 0.093 choisi 0.11
+1966.8 Vec2(x=74.01320544253743, y=0.6605547473283799) 1.96 -11.48 None [('tir', 'Ayase Ueda', 'en vol'), ('remise', 'Lionel Mpasi-Nzau', 'sortie de but')]
+  instant de tête Fodé Doucouré plafond 2.05 premier 0.0 choisi 0.01
+  faute aérienne ? True
+1966.9 Vec2(x=73.31096577123463, y=0.0) 0.0 0.0 coup franc [('remise', 'Lionel Mpasi-Nzau', 'sortie de but'), ('faute', 'Osame Sahraoui', 'coup franc')]

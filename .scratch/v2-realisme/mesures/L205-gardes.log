@@ -1,0 +1,3 @@
+n° 18 (ballons libres) {'dette': 'n° 18 (ballons libres)', 'clé': 'ballon libre : épisodes disputés par match', 'référence': 126.17, 'candidat': 125.23, 'écart': -0.94, 'bande': 0.05, 'n': 100, 'hors bande': False}
+n° 22 / D-41 (course rapide DC) {'dette': 'n° 22 / D-41 (course rapide DC)', 'clé': 'distance au-dessus de 19,8 km/h par joueur (m) : DC', 'référence': 422.6479343435391, 'candidat': 414.0935380739736, 'écart': -8.554396269565496, 'bande': 0.05, 'n': 100, 'hors bande': False}
+n° 4 et 17, MDC (course rapide MDC) {'dette': 'n° 4 et 17, MDC (course rapide MDC)', 'clé': 'distance au-dessus de 19,8 km/h par joueur (m) : MDC', 'référence': 694.1895749401345, 'candidat': 671.2721251045296, 'écart': -22.917449835605037, 'bande': 0.05, 'n': 78, 'hors bande': False}

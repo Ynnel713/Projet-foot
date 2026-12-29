@@ -1,0 +1,13 @@
+C1, entré sous la barre, pas compté but, pas touché (hors remise directe refusée et retour à une faute laissée en avantage) : avant 152, après 0
+C2, claqué compté but : avant 0, après 0
+C3, ballon au sol sorti alors qu'un joueur pouvait le toucher avant la ligne : avant 36, après 0
+à relire un par un, ballon en l'air sorti, joueur sous lui avant la ligne : avant 3, après 2
+    {'t': 1966.9, 'ligne': 'touche', 'x': 73.31693540973943, 'y': 0.0, 'z': 0.78, 'poteaux': False, 'sous': True, "en l'air": True, 'vitesse': 9.7, 'toucheur': 'away', 'poste': 'GK', 'but de': 'away', 'gardien à': 36.3, 'gardien empêché': False, 'avant la ligne': [['Fodé Doucouré', 'away', 'RB', 0.0]], 'remise directe': 'sortie de but', 'laisse descendre': [], 'issue': 'coup franc', 'touché': False, 'graine': 12, 'origine': 'remise en jeu'}
+    {'t': 2920.7, 'ligne': 'but', 'x': 0.0, 'y': 38.97, 'z': 1.69, 'poteaux': False, 'sous': True, "en l'air": True, 'vitesse': 9.1, 'toucheur': 'away', 'poste': 'AG', 'but de': 'home', 'gardien à': 4.5, 'gardien empêché': False, 'avant la ligne': [['Ousmane Dembélé', 'away', 'BU', 0.025]], 'remise directe': None, 'laisse descendre': [], 'issue': 'sortie de but', 'touché': False, 'graine': 69, 'origine': 'passe ou dégagement'}
+remises directes refusées comptées but : avant 0, après 0
+C4, buts autres que sur ballon libre : 6.00 -> 6.24, écart +0.24 [-0.20 ; +0.68], bande ± 0.44 : dans la bande
+buts sur ballon libre : 0.00 -> 0.65, écart +0.65 [+0.48 ; +0.82], bande ± 0.17 : HORS BANDE
+buts : 6.00 -> 6.89, écart +0.89 [+0.41 ; +1.37], bande ± 0.48 : HORS BANDE
+contre son camp : 0.05 -> 0.46, écart +0.41 [+0.28 ; +0.54], bande ± 0.13 : HORS BANDE
+tirs : 37.23 -> 36.39, écart -0.84 [-2.06 ; +0.38], bande ± 1.86 : dans la bande
+corners : 3.90 -> 3.21, écart -0.69 [-1.10 ; -0.28], bande ± 0.41 : HORS BANDE
