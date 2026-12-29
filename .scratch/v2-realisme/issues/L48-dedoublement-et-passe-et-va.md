@@ -11,7 +11,7 @@
 
 **Changements de comportement du moteur :** 2. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L04`, `L45` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L04` (dépendances des tickets fusionnés, ramenées aux lots).
 
 **Bloque :** `L49`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
@@ -36,4 +36,6 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
 ## Comments
+
+- 29/12/2026 (DEC-332, propriétaire : « A ») : `L45` clos sans code, ce lot ne l'attend plus et part de la grille d'espaces actuelle ; les espaces candidats du `25a` cités ici n'existeront pas.
 - 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : l'ailier fixe, le latéral passe, retour possible à l'ailier.

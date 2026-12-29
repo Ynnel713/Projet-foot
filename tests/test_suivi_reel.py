@@ -68,6 +68,7 @@ def test_read_skillcorner(tmp_path):
     _skillcorner_fixture(tmp_path)
     frames = list(sr.read_skillcorner("7", tmp_path))
     assert [f.period for f in frames] == [1, 1, 2]  # l'image sans période est ignorée
+    assert [f.number for f in frames] == [1, 3, 5]  # numéro d'image de la source (ticket v2-realisme/L190a)
     first, gap, second = frames
     gk = first.players[0]
     assert (gk.team, gk.role, gk.detected) == (sr.HOME, "GK", True)

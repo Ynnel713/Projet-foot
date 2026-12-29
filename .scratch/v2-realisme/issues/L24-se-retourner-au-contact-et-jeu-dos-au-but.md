@@ -39,3 +39,4 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 
 ## Comments
 
+- 29/12/2026 (DEC-332, propriétaire : « A ») : reçoit du `25c`, retiré, la demande du propriétaire du 24/11/2026 : le receveur ouvre son corps **avant** la passe. Non mesurée au `L45a`.

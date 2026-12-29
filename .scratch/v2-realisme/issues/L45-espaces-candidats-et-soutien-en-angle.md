@@ -15,7 +15,7 @@
 
 **Bloque :** `L46`, `L47`, `L48`, `L49`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire ; diagnostic fait (`L45a`, 29/12/2026) : `25a` et `25c` inutiles selon la règle écrite avant la série, Off the Ball non tranché ; aucun code avant la réponse du propriétaire (DEC-332, proposée)
+**Status:** clos sans code (29/12/2026, DEC-332, décision du propriétaire : « A »). Le diagnostic `L45a` ne justifie ni `25a` ni `25c` tels qu'écrits.
 
 ## Estimation
 
@@ -36,6 +36,19 @@ Confiance : moyenne. Estimation à reprendre au lancement (analyse, développeme
 - [ ] Durée réelle relevée, comparée à l'estimation (`docs/agents/suivi-estimations.md`)
 
 ## Comments
+
+**29/12/2026, fermeture (propriétaire : « A », en réponse à la question posée à la clôture du `L45a`).** `25a` et `25c` sont retirés tels qu'écrits ; aucun critère ci-dessus n'est donc joué. Ce qui reste à traiter garde une place :
+
+| Sujet | Où il va |
+|---|---|
+| Off the Ball sans effet visible (D-131) | `L190` ; sinon porte 4 (`L144`) |
+| Coéquipiers trop près du porteur (D-135 ; remarque du 08/12/2026) | `L27`, avec D-77 et D-49 |
+| Appels trop courts et trop lents (D-136 ; remarque du 08/12/2026) | `L47`, charge de course remesurée avant tout code |
+| Décalage quand l'axe est fermé (visionnage du 09/12/2026) | `L190`, avec sa scène |
+| Corps ouvert avant la passe (24/11/2026, ajouté au `25c`) | `L24` |
+| Charge de course et hauteur du bloc en fin de match (09/12/2026) | déjà portés par `L46` et `L47` ; ligne à remesurer après `L47` |
+
+`L46`, `L47` et `L48` partent de la grille d'espaces actuelle ; ils n'attendent plus ce lot.
 
 
 ### Remarque du propriétaire au visionnage (08/12/2026), lot jugé urgent

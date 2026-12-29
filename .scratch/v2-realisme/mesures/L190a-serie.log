@@ -1,0 +1,47 @@
+L190a, série du 29/12/2026 (GitHub, moteur 217221a2, graines 12200 à 12235) ; réel : SkillCorner, 20 matchs
+scripts.sonde_espace_receveur lire
+
+36 matchs du moteur, 20 réels ; 1066 et 456 passes reçues par match
+Écart = réel − moteur, en mètres ; V : part de l'écart née pendant le vol
+
+Cas qui votent
+  base                                                 départ +0.82 [+0.66 ; +0.95] ; réception +1.87 [+1.69 ; +2.03] ; V 0.56 [0.51 ; 0.62] ; couverture 1.00 ; pendant la passe
+  réel décalé de -2 images, départ                     départ +0.22 [+0.05 ; +0.38] ; réception +1.40 [+1.21 ; +1.57] ; V 0.84 [0.75 ; 0.96] ; couverture 1.00 ; pendant la passe
+  réel décalé de -2 images, réception                  départ +1.33 [+1.15 ; +1.49] ; réception +2.64 [+2.47 ; +2.80] ; V 0.50 [0.46 ; 0.54] ; couverture 1.00 ; ambigu
+  réel décalé de +2 images, départ                     départ +1.28 [+1.11 ; +1.44] ; réception +2.21 [+2.02 ; +2.38] ; V 0.42 [0.37 ; 0.47] ; couverture 1.00 ; ambigu
+  réel décalé de +2 images, réception                  départ +0.20 [+0.02 ; +0.37] ; réception +1.00 [+0.80 ; +1.18] ; V 0.80 [0.68 ; 0.97] ; couverture 1.00 ; ambigu
+  réel, adversaire le plus proche vu par la caméra     départ +0.86 [+0.71 ; +0.98] ; réception +1.91 [+1.75 ; +2.07] ; V 0.55 [0.51 ; 0.60] ; couverture 1.00 ; pendant la passe
+  réel, sans les suites d'arrêt                        départ +0.77 [+0.62 ; +0.90] ; réception +1.84 [+1.66 ; +2.00] ; V 0.58 [0.53 ; 0.64] ; couverture 1.00 ; pendant la passe
+  bruit de 1 m sur le moteur                           départ +0.85 [+0.70 ; +0.99] ; réception +1.74 [+1.57 ; +1.91] ; V 0.51 [0.46 ; 0.57] ; couverture 1.00 ; pendant la passe
+  pondéré par les passes réelles                       départ +0.82 [+0.66 ; +0.98] ; réception +1.80 [+1.60 ; +2.00] ; V 0.55 [0.50 ; 0.60] ; couverture 1.00 ; pendant la passe
+  longueur et tiers égaux, sans la durée               départ +0.58 [+0.41 ; +0.73] ; réception +1.67 [+1.49 ; +1.84] ; V 0.65 [0.59 ; 0.72] ; couverture 1.00 ; pendant la passe
+  toutes passes confondues                             départ +0.98 [+0.74 ; +1.21] ; réception +1.98 [+1.75 ; +2.21] ; V 0.51 [0.45 ; 0.59] ; couverture 1.00 ; pendant la passe
+  => VERDICT : ambigu
+
+Sans vote
+  réel décalé de -5 images, départ : départ -0.80 [-0.99 ; -0.60] ; réception +0.66 [+0.48 ; +0.84] ; V 2.22 [1.73 ; 3.03]
+  réel décalé de -5 images, réception : départ +1.67 [+1.41 ; +1.91] ; réception +3.54 [+3.28 ; +3.77] ; V 0.53 [0.48 ; 0.59]
+  réel décalé de +5 images, départ : départ +1.57 [+1.31 ; +1.81] ; réception +2.54 [+2.20 ; +2.85] ; V 0.38 [0.31 ; 0.45]
+  réel décalé de +5 images, réception : départ -0.89 [-1.10 ; -0.69] ; réception -0.27 [-0.45 ; -0.10] ; V -2.28 [-6.20 ; -1.32]
+  adversaire au départ (m)                                                 moteur 7.79 [7.71 ; 7.87] ; réel 8.76 [8.55 ; 8.99]
+  adversaire à la réception (m)                                            moteur 4.96 [4.91 ; 5.02] ; réel 6.94 [6.72 ; 7.17]
+  à 3 m ou moins au départ                                                 moteur 0.09 [0.09 ; 0.10] ; réel 0.07 [0.06 ; 0.07]
+  à 3 m ou moins à la réception                                            moteur 0.30 [0.30 ; 0.31] ; réel 0.15 [0.13 ; 0.16]
+  à 5 m ou moins au départ                                                 moteur 0.27 [0.27 ; 0.28] ; réel 0.22 [0.20 ; 0.23]
+  à 5 m ou moins à la réception                                            moteur 0.58 [0.57 ; 0.59] ; réel 0.36 [0.34 ; 0.39]
+  durée du vol (s)                                                         moteur 1.31 [1.30 ; 1.32] ; réel 1.29 [1.27 ; 1.32]
+  longueur (m)                                                             moteur 13.14 [12.99 ; 13.27] ; réel 14.33 [14.13 ; 14.53]
+  vitesse du ballon, longueur / durée (m/s)                                moteur 9.93 [9.88 ; 9.97] ; réel 11.43 [11.27 ; 11.61]
+  coéquipiers du passeur, distance moyenne de l'adversaire au départ (m)   moteur 7.32 [7.23 ; 7.42] ; réel 7.13 [7.01 ; 7.27]
+  receveur choisi, plus libre que cette moyenne de (m)                     moteur 0.46 [0.38 ; 0.54] ; réel 1.63 [1.50 ; 1.76]
+  espace perdu pendant le vol (m)                                          moteur 2.82 [2.76 ; 2.88] ; réel 1.82 [1.76 ; 1.89]
+  médiane, départ : moteur 7.11 m ; réel 8.36 m
+  médiane, réception : moteur 4.38 m ; réel 6.25 m
+  à passe égale, au départ : coéquipiers tous plus libres au réel de -0.23 [-0.38 ; -0.06] m ; receveur mieux choisi de +1.04 [+0.92 ; +1.17] m
+  à passe et espace de départ égaux, perte du vol, réel − moteur : -1.33 [-1.43 ; -1.22] m (couverture 0.90)
+  rapprochement pendant le vol dû à l'adversaire (m) : moteur +2.72 [+2.67 ; +2.77] ; réel +3.11 [+3.00 ; +3.21]
+  rapprochement pendant le vol dû au receveur (m) : moteur +1.86 [+1.81 ; +1.90] ; réel -0.68 [-0.75 ; -0.61]
+  à passe égale, réel − moteur : adversaire +0.31 [+0.19 ; +0.41] m ; receveur -2.53 [-2.62 ; -2.45] m
+  devant la surface (D-59), libre à 5 m, départ : moteur 0.37 [0.34 ; 0.39] (1625 passes) ; réel 0.46 [0.39 ; 0.54] (221 passes)
+  devant la surface (D-59), libre à 5 m, réception : moteur 0.15 [0.13 ; 0.17] (1625 passes) ; réel 0.24 [0.19 ; 0.29] (221 passes)
+  passes manquées, adversaire du receveur visé au départ (m) : moteur 6.81 [6.69 ; 6.94] (136 par match) ; réel 4.33 [4.15 ; 4.49] (36 par match)

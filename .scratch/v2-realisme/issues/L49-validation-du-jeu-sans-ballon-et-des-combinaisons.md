@@ -11,7 +11,7 @@
 
 **Changements de comportement du moteur :** 0. Chacun est codé, mesuré avant/après (série à part), puis figé avant le suivant : un dérapage reste attribuable (règle de la révision, leçon du `52b`). Mesures et validations du lot : sans série propre.
 
-**Blocked by :** `L23`, `L31`, `L45`, `L46`, `L47`, `L48` (dépendances des tickets fusionnés, ramenées aux lots).
+**Blocked by :** `L23`, `L31`, `L46`, `L47`, `L48` (`L45` clos sans code le 29/12/2026, DEC-332) (dépendances des tickets fusionnés, ramenées aux lots).
 
 **Bloque :** `L50`, `L80`, `L81`, `E01` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 

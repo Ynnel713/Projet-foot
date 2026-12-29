@@ -1,0 +1,40 @@
+L190a, lecture APRÈS COUP du 29/12/2026, sans valeur de verdict : réel − moteur à passe égale (m), mêmes relevés que L190a-serie.log
+choix : receveur plus libre que la moyenne des coéquipiers, au départ ; adversaire et receveur : rapprochement pendant le vol dû à chacun
+
+base                               choix +1.04 [+0.92 ; +1.17] ; adversaire +0.31 [+0.19 ; +0.41] ; receveur -2.53 [-2.62 ; -2.45]
+départ -5                          choix -0.33 [-0.46 ; -0.19] ; adversaire +0.15 [+0.02 ; +0.27] ; receveur -2.69 [-2.79 ; -2.58]
+réception -5                       choix +1.90 [+1.69 ; +2.10] ; adversaire -0.17 [-0.38 ; +0.03] ; receveur -2.84 [-3.00 ; -2.69]
+départ -2                          choix +0.54 [+0.41 ; +0.67] ; adversaire +0.24 [+0.13 ; +0.34] ; receveur -2.53 [-2.62 ; -2.45]
+réception -2                       choix +1.53 [+1.39 ; +1.68] ; adversaire +0.12 [-0.01 ; +0.25] ; receveur -2.58 [-2.69 ; -2.47]
+départ +2                          choix +1.45 [+1.31 ; +1.58] ; adversaire +0.35 [+0.21 ; +0.47] ; receveur -2.47 [-2.57 ; -2.37]
+réception +2                       choix +0.48 [+0.36 ; +0.61] ; adversaire +0.50 [+0.39 ; +0.59] ; receveur -2.45 [-2.53 ; -2.36]
+départ +5                          choix +1.70 [+1.51 ; +1.87] ; adversaire +0.36 [+0.15 ; +0.54] ; receveur -2.46 [-2.58 ; -2.34]
+réception +5                       choix -0.47 [-0.60 ; -0.33] ; adversaire +0.65 [+0.53 ; +0.76] ; receveur -2.56 [-2.68 ; -2.44]
+vus                                choix +1.07 [+0.95 ; +1.20] ; adversaire +0.28 [+0.16 ; +0.40] ; receveur -2.54 [-2.63 ; -2.46]
+sans arrêt                         choix +0.99 [+0.87 ; +1.12] ; adversaire +0.28 [+0.16 ; +0.38] ; receveur -2.51 [-2.60 ; -2.44]
+bruit                              choix +1.15 [+1.03 ; +1.28] ; adversaire +0.30 [+0.18 ; +0.41] ; receveur -2.64 [-2.73 ; -2.56]
+sans la durée                      choix +0.79 [+0.67 ; +0.92] ; adversaire +0.21 [+0.11 ; +0.31] ; receveur -2.49 [-2.58 ; -2.41]
+confondues                         choix +1.17 [+1.01 ; +1.32] ; adversaire +0.39 [+0.27 ; +0.51] ; receveur -2.53 [-2.62 ; -2.45]
+tiers 0                            choix +0.70 [+0.42 ; +0.95] ; adversaire +0.01 [-0.13 ; +0.16] ; receveur -2.33 [-2.47 ; -2.20]
+tiers 1                            choix +1.01 [+0.84 ; +1.17] ; adversaire +0.41 [+0.28 ; +0.54] ; receveur -2.73 [-2.83 ; -2.63]
+tiers 2                            choix +1.47 [+1.16 ; +1.78] ; adversaire +0.01 [-0.11 ; +0.16] ; receveur -1.76 [-1.91 ; -1.62]
+
+Code de la lecture
+
+import sys; sys.path[:0]=['.','src']
+import numpy as np, scripts.sonde_espace_receveur as se
+C=se.C; S=sys.argv[1]; e=se.load([S+'/moteur190.json']); r=se.load([S+'/reel190.json'])
+ch=lambda t:(t[:,C["d0"]]-t[:,C["coéquipiers"]])[:,None]
+who=lambda t:t[:,(C["adversaire"],C["receveur"])]
+f=lambda v:[t[np.isfinite(t[:,C["adversaire"]])] for t in v]
+E=se.variant(e,'base'); 
+def out(n,E,R,cells=se.by_pass):
+    a,_=se.balanced(se.sums(E,cells,ch),se.sums(R,cells,ch)); b,_=se.balanced(se.sums(f(E),cells,who),se.sums(f(R),cells,who))
+    print(f'{n:34} choix {se._m(se.interval(a[:,0]))} ; adversaire {se._m(se.interval(b[:,0]))} ; receveur {se._m(se.interval(b[:,1]))}')
+out('base',E,se.variant(r,'base'))
+for s in (-5,-2,2,5):
+    for w in ('départ','réception'): out(f'{w} {s:+d}',E,se.variant(r,f'{w} {s:+d}'))
+out('vus',E,se.variant(r,'base',lambda t:t[:,C['vus']]==1)); out('sans arrêt',E,se.variant(r,'sans arrêt')); out('bruit',se.variant(e,'bruit'),se.variant(r,'base')); out('sans la durée',E,se.variant(r,'base'),se.by_length); out('confondues',E,se.variant(r,'base'),se.together)
+for k in range(3): 
+    g=lambda t:t[:,C['tiers']]==k
+    out(f'tiers {k}',se.variant(e,'base',g),se.variant(r,'base',g))
