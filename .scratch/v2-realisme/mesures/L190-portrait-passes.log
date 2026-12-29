@@ -1,0 +1,88 @@
+Portrait des passes, lecture simple du 29/12/2026 (sans intervalle ni contrôle de sonde)
+
+RÉEL, toutes les passes
+120 matchs
+passes                              986.2/match  1.000
+ok                                  766.1/match  0.777
+long                                130.3/match  0.132
+long ok                              62.1/match  0.063
+centre                               24.7/match  0.025
+centre ok                             6.6/match  0.007
+haute                               224.7/match  0.228
+basse                               124.0/match  0.126
+sol                                 637.5/match  0.646
+recul 10                             92.2/match  0.094
+avant 10                            333.6/match  0.338
+tete                                 41.4/match  0.042
+prof                                  4.3/match  0.004
+switch                               28.9/match  0.029
+L0-8                                158.7/match  0.161
+L8-15                               335.8/match  0.341
+L15-25                              274.6/match  0.279
+L25-32                               86.7/match  0.088
+L32-200                             130.3/match  0.132
+reçues                              766.1/match  0.777
+couloir axe                         176.7/match  0.179
+couloir demi-espace droit           121.8/match  0.123
+couloir extérieur gauche            172.4/match  0.175
+couloir extérieur droit             167.8/match  0.170
+couloir demi-espace gauche          127.4/match  0.129
+paires                              680.5/match  0.690
+retour 3 s                           77.7/match  0.079
+une-deux                             24.0/match  0.024
+séq                                 162.9/match  0.165
+séq passes                          766.1/match  0.777
+séq 10+                              19.4/match  0.020
+réussite 0.7768041237113402 longues réussies 0.47684829879764645 centres ok 0.26889338731443996
+
+RÉEL, jeu courant
+120 matchs
+passes                              879.1/match  1.000
+ok                                  689.4/match  0.784
+long                                 99.2/match  0.113
+long ok                              49.0/match  0.056
+centre                               22.4/match  0.025
+centre ok                             6.0/match  0.007
+haute                               172.8/match  0.197
+basse                                92.0/match  0.105
+sol                                 614.3/match  0.699
+recul 10                             81.4/match  0.093
+avant 10                            283.9/match  0.323
+tete                                 41.4/match  0.047
+prof                                  4.3/match  0.005
+switch                               23.2/match  0.026
+L0-8                                148.7/match  0.169
+L8-15                               309.4/match  0.352
+L15-25                              246.6/match  0.281
+L25-32                               75.2/match  0.086
+L32-200                              99.2/match  0.113
+reçues                              689.4/match  0.784
+couloir axe                         163.0/match  0.185
+couloir demi-espace droit           113.1/match  0.129
+couloir extérieur gauche            149.5/match  0.170
+couloir extérieur droit             144.9/match  0.165
+couloir demi-espace gauche          118.9/match  0.135
+paires                              615.1/match  0.700
+retour 3 s                           66.1/match  0.075
+une-deux                             22.5/match  0.026
+séq                                 142.2/match  0.162
+séq passes                          689.4/match  0.784
+séq 10+                              17.6/match  0.020
+réussite 0.7841772991828919 longues réussies 0.4942857142857143 centres ok 0.26961695797694313
+
+MOTEUR, L205-banc-100.json (100 matchs, graines 0 à 99)
+passes par match : 1304.970
+passes réussies (part) : 0.873
+passes longues (part) : 0.056
+centres par équipe : 3.895
+passes reçues, couloir : extérieur gauche (part des passes reçues) : 0.078
+passes reçues, couloir : demi-espace gauche (part des passes reçues) : 0.209
+passes reçues, couloir : axe (part des passes reçues) : 0.430
+passes reçues, couloir : demi-espace droit (part des passes reçues) : 0.188
+passes reçues, couloir : extérieur droit (part des passes reçues) : 0.094
+retours au passeur en 3 s (part des passes réussies) : 0.059
+une-deux par équipe et par match : 5.725
+
+PASSES AU SOL EN JEU, relevés du L190d (réel : SkillCorner, 20 matchs ; moteur : 36 matchs) ; classes de longueur 0-8, 8-15, 15-25, 25-32, 32 et plus
+reel190d.json 11609 reçues 0.901 recul10 0.114 avant10 0.193 lateral20 0.086 longueur 14.3 [0.149, 0.441, 0.357, 0.045, 0.01]
+moteur190d.json 42414 reçues 0.887 recul10 0.239 avant10 0.165 lateral20 0.149 longueur 16.3 [0.158, 0.301, 0.404, 0.099, 0.037]

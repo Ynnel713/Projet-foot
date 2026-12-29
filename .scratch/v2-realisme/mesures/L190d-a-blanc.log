@@ -1,0 +1,45 @@
+L190d, dernier essai, calcul à blanc : lecture du 29/12/2026, 36 matchs (GitHub, graines 12380 à 12415, mêmes empreintes que P2), moteur f7f3d3f5 inchangé
+(scripts.sonde_passeur_a_blanc lire)
+
+36 matchs, 80653 décisions ballon en jeu, témoin identique 100.00 %
+  validité, avance de liberté : 0.422 (connu 0.46)
+  validité, adversaire au départ : 7.796 (connu 7.8)
+  validité, réceptions à 3 m ou moins : 0.303 (connu 0.3)
+  => valide
+  table des réceptions serrées, sur les réceptions du moteur : 0.3031 (vrai 0.3031)
+  part de passes : 0.5476 -> 0.5149 ; écart -0.0327 [-0.0342 ; -0.0312] ; bande 0.0274
+  part de conduites : 0.2738 -> 0.3009 ; écart +0.0271 [+0.0259 ; +0.0284] ; bande 0.0137
+  passes au sol vers l'avant : 0.2556 -> 0.2690 ; écart +0.0134 [+0.0113 ; +0.0157] ; bande 0.0128
+  avance de liberté du visé (m) : 0.4578 -> 0.3899 ; écart -0.0679 [-0.0915 ; -0.0430] ; bande 0.0249
+  réceptions serrées prévues : 0.3050 -> 0.3241 ; écart +0.0191 [+0.0176 ; +0.0205] ; bande 0.0153
+  part : passe au sol : 0.5346 -> 0.5011 ; écart -0.0335 [-0.0350 ; -0.0321] ; bande 0.0267
+  part : passe en l'air : 0.0056 -> 0.0059 ; écart +0.0003 [+0.0001 ; +0.0005] ; bande 0.0003
+  part : passe en profondeur : 0.0074 -> 0.0079 ; écart +0.0005 [+0.0003 ; +0.0007] ; bande 0.0004
+  part : conduite : 0.2738 -> 0.3009 ; écart +0.0271 [+0.0259 ; +0.0284] ; bande 0.0137
+  part : tir : 0.0161 -> 0.0161 ; écart -0.0000 [-0.0002 ; +0.0001] ; bande 0.0008
+  part : dégagement : 0.0005 -> 0.0006 ; écart +0.0000 [-0.0001 ; +0.0001] ; bande 0.0001
+  part : contrôle : 0.1619 -> 0.1675 ; écart +0.0056 [+0.0046 ; +0.0065] ; bande 0.0081
+  passes au sol vers l'avant, réel : 0.3354
+  décisions changées : 11.0 %
+  REFUS, avance de liberté du visé : hausse non établie
+  REFUS, réceptions serrées prévues : une baisse de 0,7 point est hors de l'intervalle
+  REFUS, part de passes : hors de la bande
+  REFUS, part de conduites : hors de la bande
+  => PAS DE CODE
+Sans vote
+  préférence pour 12 m et plus contre 5-8 m (décisions) : moteur +0.15 [+0.11 ; +0.19] ; règle +0.62 [+0.56 ; +0.67]
+  hors décisions d'avant le contrôle, part de passes : 0.6118 -> 0.5757 ; bande 0.0306
+  hors décisions d'avant le contrôle, part de conduites : 0.3659 -> 0.4021 ; bande 0.0183
+  hors décisions d'avant le contrôle, passes au sol vers l'avant : 0.2165 -> 0.2287 ; bande 0.0108
+  passes au sol vers un joueur à moins de 3 m : 0.0881 -> 0.1460
+  passes au sol perdues dans notre match, prévu par longueur x place : 0.2391 -> 0.2424
+  autre partenaire au sol : 4.04 % des décisions, adversaire -0.02 m
+  passe au sol -> conduite : 3.59 % des décisions
+  passe au sol -> contrôle : 1.26 % des décisions
+  conduite -> passe au sol : 0.89 % des décisions
+  contrôle -> passe au sol : 0.70 % des décisions
+  passe au sol -> passe en profondeur : 0.07 % des décisions
+  passe au sol -> passe en l'air : 0.05 % des décisions
+  tir -> passe au sol : 0.02 % des décisions
+  passe en profondeur -> passe au sol : 0.02 % des décisions
+  zone saturée, perdu en plus : brut -0.008 [-0.027 ; +0.009] (connu + 0,031) ; à place égale, 5-8 m -0.014 [-0.035 ; +0.005] (1499 contre 10128 passes) => chiffre connu non retrouvé, aucune conclusion

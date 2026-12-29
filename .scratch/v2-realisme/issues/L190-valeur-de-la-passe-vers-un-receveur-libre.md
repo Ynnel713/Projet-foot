@@ -1,6 +1,6 @@
 # L190: Valeur de la passe vers un receveur libre
 
-**Status:** première étape faite (`L190a`, 29/12/2026 : ambigu, l'espace se perd avant et pendant la passe) ; suite (DEC-333, propriétaire, 29/12/2026 : « A ») : `L190b` (29/12/2026 : l'écart vient de sa façon d'aller au ballon) ; règle du receveur validée (DEC-334, DEC-335), codée puis retirée au `L190c` (29/12/2026, réceptions serrées 30 → 38 %) ; suite au choix du propriétaire (DEC-336, proposée : choix du passeur, dans un lot qui code) ; le reste à faire (21/12/2026) ; phase 4 (attaque, collectif), ajouté à la fin de la phase, avant la porte 4 (`L144`) (règle 2) ; créé par la décision du propriétaire du 21/12/2026 au `L189` (DEC-221 : « Créer le lot comme Fred le recommande »).
+**Status:** première étape faite (`L190a`, 29/12/2026 : ambigu, l'espace se perd avant et pendant la passe) ; suite (DEC-333, propriétaire, 29/12/2026 : « A ») : `L190b` (29/12/2026 : l'écart vient de sa façon d'aller au ballon) ; règle du receveur validée (DEC-334, DEC-335), codée puis retirée au `L190c` (29/12/2026, réceptions serrées 30 → 38 %) ; choix du passeur au `L190d` (DEC-336, DEC-338, 29/12/2026) : règle refusée à blanc, pas de code, **question de l'espace du receveur close** ; le reste (suite avec centre, plan, espace devant le receveur) à faire (21/12/2026) ; phase 4 (attaque, collectif), ajouté à la fin de la phase, avant la porte 4 (`L144`) (règle 2) ; créé par la décision du propriétaire du 21/12/2026 au `L189` (DEC-221 : « Créer le lot comme Fred le recommande »).
 
 **Dette portée :** D-59 (24/12/2026, DEC-268) : devant la surface, celui qui reçoit est trop serré (sans défenseur à 5 m 17,2 % contre 54,2 % au réel, 107 cas réels ; **`L190a`, 29/12/2026 : 15 contre 24 % sur une autre population, 221 passes au sol ; définition à fixer avant toute lecture**) ; choix de passe ou défenseurs qui convergent pendant le vol, à départager ; relire à l'ouverture de la phase 4.
 
@@ -21,6 +21,26 @@ Puis, si le diagnostic désigne ces omissions : correctif à la cause dans `_pas
 **Classification :** systémique (la valeur d'une passe se lit pour toutes les passes). **Critère d'arrêt :** à fixer au lancement, avant le code : I1 et Δ par composante mesurés contre la base `L189-base-100.log` (sonde `l189_sonde_axial.py`, 100 matchs, PC), batterie de non-dégradation (DEC-155), aucun volume visé ; si le diagnostic montre que la case moyenne était juste et l'écart réaliste, clôture en dette sans code moteur (environ 2 h).
 
 **Blocked by :** porte 3 (`L106`) (ordre des phases). **Bloque :** porte 4 (`L144`).
+
+## Suite : premier lot du chantier « circuits de jeu » (DEC-340, propriétaire, 29/12/2026 : « A »)
+
+Ticket à créer à la reprise (`L190e`). Il remplace le « What to build » ci-dessus. Contrat proposé par Fred, à compléter puis à dater avant toute lecture.
+
+**Étape 1, une seule fois : l'offre ou le choix ?** Ajouter le couloir du passeur et de chaque partenaire à `scripts/sonde_choix_passeur.py` ; réel : SkillCorner, 20 matchs ; moteur : 36 matchs sur GitHub. Partager l'écart des couloirs entre **l'offre** (qui se trouve sur les côtés) et **le choix** (qui est servi, à offre égale), avec intervalles. Le choix fait la moitié ou plus : étape 2. L'offre fait plus de la moitié : le premier code porte sur le placement (largeur en possession), retour au propriétaire. Ce relevé devient la boussole de tous les lots de passes.
+
+**Dettes portées par ce lot** (propriétaire, 29/12/2026 : « A ») : D-59 (receveur serré devant la surface ; définition à fixer avant lecture) et D-140 (surcroît de la zone saturée à remesurer, puis appuyé ou retiré) ; rendez-vous porte 4 (`L144`). D-137 va au `L27`, avec D-139.
+
+**Points à tenir (expert et contrôle qualité du `L190d`)** : contrat daté avant toute lecture ; ne pas refaire l'essai clos sous un autre nom ; comparer d'abord à la main la valeur nouvelle à l'actuelle, tranche par tranche et face aux conduites ; R1 aussi sur les attributs du receveur que le passeur lirait ; les fonctions qui impriment un verdict (`report`, `ours_report`, `choice_report`, `curve_report`) et le branchement « zone saturée » n'ont pas de test propre.
+
+**Étape 2, la règle :** pour chaque partenaire, le passeur imagine la meilleure action suivante, avec les calculs que ce partenaire utiliserait lui-même : avancer dans l'espace libre (côté compris), centrer, passer, rendre le ballon ; les adversaires avancent pendant le vol. Elle **remplace** l'espace « tout droit et seulement devant » et la suite limitée à une passe au sol. Aucun bonus de côté. Tir du receveur : hors de ce changement. Si le gain vient surtout du centre (0,5 fixe, D-121) : le dire et attendre le `L39`. Contrôle R1 : la suite ne doit pas être comptée dans la case et dans l'action imaginée. Règle et constantes au propriétaire avant le code.
+
+**Calcul à blanc** (il refuse, il ne valide pas ; `scripts/sonde_passeur_a_blanc.py`) : ailier ou latéral libre servi plus souvent, établi ; passes qui reculent de 10 m ou plus, pas de hausse ; avance de liberté du receveur, pas de baisse ; parts de passes et de conduites dans la bande.
+
+**Série** (graines 0 à 99 ; manqué ou alerte rejoué sur 100 à 199) : joueur de côté libre servi plus souvent, établi ; répartition par couloir plus proche du réel, établi ; gardes : passes perdues, batterie, ligne 2, dettes, « 99 contre 11 ».
+
+**Classification :** systémique. **Critère d'arrêt :** un point manqué, pas de code ou retrait, pas de seconde version ; lot suivant (passe et va), et l'offre sur les côtés devient la cause à traiter.
+
+**Relevé de départ** (lecture simple, sans intervalle ; à refaire à l'étape 1) : `mesures/L190-portrait-passes.log`, script `mesures/l190_portrait_passes.py`.
 
 ## Estimation
 

@@ -1,0 +1,74 @@
+L190d, étape 1, points a et b : lecture du 29/12/2026, 20 vrais matchs SkillCorner, sans moteur (scripts.sonde_choix_passeur choix)
+
+20 vrais matchs
+
+Cas qui votent (décalage de l'image du départ)
+  0 : 10178 passes, 6.4 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -1.05 [-1.17 ; -0.96] ; 3-5 -0.63 [-0.74 ; -0.54] ; 8-12 +0.81 [+0.74 ; +0.89] ; 12 et plus +1.93 [+1.86 ; +2.03]
+    vraisemblance par passe, match laissé de côté : actuelle -1.2162 (coefficient -2.13) ; prolongée -1.2418 (coefficient -1.32) ; temps libre -1.2276 (coefficient -1.92)
+    gains : prolongée - actuelle -0.0256 [-0.0293 ; -0.0213] ; temps libre - actuelle -0.0115 [-0.0173 ; -0.0056] ; temps libre - prolongée +0.0142 [+0.0102 ; +0.0178]
+  -2 : 10052 passes, 6.4 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -0.99 [-1.09 ; -0.89] ; 3-5 -0.63 [-0.73 ; -0.54] ; 8-12 +0.75 [+0.68 ; +0.84] ; 12 et plus +1.86 [+1.78 ; +1.96]
+    vraisemblance par passe, match laissé de côté : actuelle -1.2195 (coefficient -2.04) ; prolongée -1.2294 (coefficient -1.70) ; temps libre -1.2029 (coefficient -2.47)
+    gains : prolongée - actuelle -0.0099 [-0.0134 ; -0.0066] ; temps libre - actuelle +0.0166 [+0.0101 ; +0.0223] ; temps libre - prolongée +0.0264 [+0.0214 ; +0.0314]
+  +2 : 10313 passes, 6.4 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -1.07 [-1.19 ; -0.96] ; 3-5 -0.64 [-0.75 ; -0.53] ; 8-12 +0.88 [+0.81 ; +0.97] ; 12 et plus +2.00 [+1.91 ; +2.11]
+    vraisemblance par passe, match laissé de côté : actuelle -1.2356 (coefficient -2.17) ; prolongée -1.2782 (coefficient -0.78) ; temps libre -1.2739 (coefficient -1.13)
+    gains : prolongée - actuelle -0.0426 [-0.0481 ; -0.0372] ; temps libre - actuelle -0.0383 [-0.0444 ; -0.0319] ; temps libre - prolongée +0.0043 [+0.0016 ; +0.0068]
+  => V1 (12 m et plus préféré à 5-8 m) : établi
+  => V2 (forme qui bat l'actuelle partout) : aucune ; retenue : aucune
+  => PAS DE CODE
+
+Sans vote
+  -5 images : 9888 passes, 6.4 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -0.85 [-0.96 ; -0.74] ; 3-5 -0.53 [-0.62 ; -0.43] ; 8-12 +0.70 [+0.63 ; +0.78] ; 12 et plus +1.78 [+1.65 ; +1.90]
+    vraisemblance par passe, match laissé de côté : actuelle -1.2517 (coefficient -1.85) ; prolongée -1.2450 (coefficient -1.96) ; temps libre -1.2038 (coefficient -2.92)
+    gains : prolongée - actuelle +0.0068 [+0.0024 ; +0.0102] ; temps libre - actuelle +0.0479 [+0.0407 ; +0.0548] ; temps libre - prolongée +0.0411 [+0.0350 ; +0.0478]
+  +5 images : 10625 passes, 6.4 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -0.91 [-1.00 ; -0.82] ; 3-5 -0.59 [-0.68 ; -0.50] ; 8-12 +0.95 [+0.88 ; +1.03] ; 12 et plus +2.03 [+1.93 ; +2.16]
+    vraisemblance par passe, match laissé de côté : actuelle -1.2811 (coefficient -1.94) ; prolongée -1.3249 (coefficient +0.24) ; temps libre -1.3246 (coefficient +0.36)
+    gains : prolongée - actuelle -0.0439 [-0.0513 ; -0.0362] ; temps libre - actuelle -0.0436 [-0.0510 ; -0.0362] ; temps libre - prolongée +0.0003 [-0.0007 ; +0.0013]
+  tous les coéquipiers, vus ou non : 11609 passes, 9.0 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -0.97 [-1.07 ; -0.89] ; 3-5 -0.60 [-0.69 ; -0.51] ; 8-12 +0.79 [+0.72 ; +0.87] ; 12 et plus +1.83 [+1.76 ; +1.90]
+    vraisemblance par passe, match laissé de côté : actuelle -1.3884 (coefficient -2.01) ; prolongée -1.4116 (coefficient -1.28) ; temps libre -1.3953 (coefficient -1.85)
+    gains : prolongée - actuelle -0.0232 [-0.0260 ; -0.0203] ; temps libre - actuelle -0.0069 [-0.0117 ; -0.0025] ; temps libre - prolongée +0.0163 [+0.0120 ; +0.0204]
+  passes reçues : 9159 passes, 6.4 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -1.41 [-1.56 ; -1.29] ; 3-5 -0.73 [-0.85 ; -0.63] ; 8-12 +0.85 [+0.77 ; +0.93] ; 12 et plus +2.00 [+1.91 ; +2.11]
+    vraisemblance par passe, match laissé de côté : actuelle -1.1534 (coefficient -2.85) ; prolongée -1.1838 (coefficient -1.93) ; temps libre -1.1749 (coefficient -2.25)
+    gains : prolongée - actuelle -0.0304 [-0.0340 ; -0.0267] ; temps libre - actuelle -0.0216 [-0.0292 ; -0.0148] ; temps libre - prolongée +0.0088 [+0.0034 ; +0.0138]
+  candidats dont l'adversaire le plus proche est vu : 9803 passes, 6.1 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -1.07 [-1.19 ; -0.97] ; 3-5 -0.65 [-0.75 ; -0.55] ; 8-12 +0.84 [+0.76 ; +0.93] ; 12 et plus +1.95 [+1.86 ; +2.06]
+    vraisemblance par passe, match laissé de côté : actuelle -1.1744 (coefficient -2.16) ; prolongée -1.2002 (coefficient -1.34) ; temps libre -1.1875 (coefficient -1.91)
+    gains : prolongée - actuelle -0.0258 [-0.0300 ; -0.0210] ; temps libre - actuelle -0.0132 [-0.0194 ; -0.0070] ; temps libre - prolongée +0.0127 [+0.0090 ; +0.0161]
+  tiers 1 : 2641 passes, 6.2 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -1.31 [-1.59 ; -1.05] ; 3-5 -0.60 [-0.79 ; -0.44] ; 8-12 +0.81 [+0.70 ; +0.93] ; 12 et plus +2.06 [+1.94 ; +2.19]
+    vraisemblance par passe, match laissé de côté : actuelle -1.1911 (coefficient -2.85) ; prolongée -1.2201 (coefficient -1.85) ; temps libre -1.1838 (coefficient -2.53)
+    gains : prolongée - actuelle -0.0289 [-0.0391 ; -0.0189] ; temps libre - actuelle +0.0074 [-0.0073 ; +0.0209] ; temps libre - prolongée +0.0363 [+0.0249 ; +0.0482]
+  tiers 2 : 5263 passes, 6.8 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -1.16 [-1.30 ; -1.00] ; 3-5 -0.68 [-0.82 ; -0.54] ; 8-12 +0.87 [+0.78 ; +0.99] ; 12 et plus +1.94 [+1.82 ; +2.11]
+    vraisemblance par passe, match laissé de côté : actuelle -1.2485 (coefficient -2.34) ; prolongée -1.2776 (coefficient -1.39) ; temps libre -1.2633 (coefficient -1.97)
+    gains : prolongée - actuelle -0.0291 [-0.0350 ; -0.0231] ; temps libre - actuelle -0.0148 [-0.0221 ; -0.0081] ; temps libre - prolongée +0.0143 [+0.0091 ; +0.0203]
+  tiers 3 : 2274 passes, 5.7 candidats
+    adversaire au départ, contre 5 à 8 m : 0-3 -0.93 [-1.12 ; -0.76] ; 3-5 -0.65 [-0.82 ; -0.48] ; 8-12 +0.72 [+0.49 ; +0.95] ; 12 et plus +1.46 [+1.17 ; +1.74]
+    vraisemblance par passe, match laissé de côté : actuelle -1.1238 (coefficient -1.60) ; prolongée -1.1451 (coefficient -0.99) ; temps libre -1.1505 (coefficient -1.15)
+    gains : prolongée - actuelle -0.0214 [-0.0287 ; -0.0153] ; temps libre - actuelle -0.0267 [-0.0360 ; -0.0189] ; temps libre - prolongée -0.0053 [-0.0101 ; -0.0003]
+
+Calibrage avant lecture : vraies photos, choix FABRIQUÉS (V1 : 12 m et plus contre 5-8 m ; A : prolongée ; C : temps libre ; act : actuelle)
+longueur continue | V1 [-0.03 -0.08  0.07] | A-act [ 0.     -0.      0.0001] | C-act [ 0.0001 -0.      0.0002] | C-A [ 0.     -0.      0.0001] | coef C -0.04
+longueur continue | V1 [0.09 0.02 0.16] | A-act [ 0.     -0.0002  0.0002] | C-act [ 0.0002 -0.      0.0003] | C-A [0.0001 0.     0.0003] | coef C -0.12
+longueur continue | V1 [ 0.02 -0.03  0.1 ] | A-act [-0.0001 -0.0002 -0.    ] | C-act [-0.0001 -0.0002  0.    ] | C-A [ 0.     -0.0001  0.0001] | coef C 0.02
+longueur continue | V1 [-0.02 -0.1   0.06] | A-act [ 0.0001 -0.0001  0.0002] | C-act [ 0.0001 -0.0001  0.0002] | C-A [-0.     -0.0001  0.0002] | coef C 0.05
+longueur, angle, trajet continus | V1 [-0.   -0.07  0.08] | A-act [-0.     -0.0001  0.    ] | C-act [-0.     -0.0001  0.    ] | C-A [-0.     -0.0001  0.    ] | coef C 0.01
+longueur, angle, trajet continus | V1 [0.09 0.03 0.14] | A-act [-0.     -0.0002  0.0001] | C-act [ 0.0001 -0.0001  0.0005] | C-A [0.0002 0.0001 0.0004] | coef C -0.12
+longueur, angle, trajet continus | V1 [-0.04 -0.14  0.04] | A-act [-0.0001 -0.0002  0.0001] | C-act [-0.0001 -0.0002  0.0001] | C-A [ 0.     -0.0002  0.0001] | coef C 0.07
+longueur, angle, trajet continus | V1 [ 0.   -0.11  0.11] | A-act [ 0.0001 -0.0001  0.0003] | C-act [ 0.0001 -0.0003  0.0005] | C-A [-0.     -0.0004  0.0004] | coef C 0.11
+longueur en bosse | V1 [-0.04 -0.1   0.02] | A-act [-0.     -0.0002  0.0001] | C-act [ 0.     -0.0001  0.0002] | C-A [ 0.0001 -0.0001  0.0002] | coef C -0.1
+longueur en bosse | V1 [ 0.07 -0.01  0.15] | A-act [-0.0001 -0.0003  0.0001] | C-act [-0.     -0.0003  0.0001] | C-A [ 0.     -0.0001  0.0001] | coef C -0.04
+longueur en bosse | V1 [-0.01 -0.07  0.06] | A-act [-0.     -0.0001  0.    ] | C-act [-0.     -0.0002  0.0001] | C-A [-0.     -0.0002  0.0001] | coef C 0.05
+longueur en bosse | V1 [ 0.01 -0.07  0.07] | A-act [-0.     -0.0001  0.    ] | C-act [ 0.     -0.0002  0.0002] | C-A [ 0.     -0.0001  0.0002] | coef C -0.07
+geo + actuelle -1,5 | V1 [ 0.01 -0.04  0.06] | A-act [-0.0151 -0.0173 -0.0124] | C-act [-0.023  -0.0257 -0.0196] | C-A [-0.0079 -0.01   -0.0061] | coef C -0.83
+geo + actuelle -1,5 | V1 [0.1  0.03 0.16] | A-act [-0.0135 -0.0155 -0.0113] | C-act [-0.0188 -0.0218 -0.0156] | C-A [-0.0053 -0.0077 -0.0029] | coef C -0.77
+temps libre -1,5 | V1 [0.47 0.39 0.55] | A-act [0.0015 0.0002 0.0032] | C-act [0.017  0.0141 0.0197] | C-A [0.0155 0.013  0.0176] | coef C -1.51
+temps libre -1,5 | V1 [0.56 0.5  0.65] | A-act [0.0029 0.0016 0.0047] | C-act [0.0199 0.0171 0.0253] | C-A [0.017  0.0145 0.0216] | coef C -1.54
+prolongée -1,5 | V1 [ 0.03 -0.03  0.1 ] | A-act [0.0109 0.0087 0.0129] | C-act [-0.0071 -0.0096 -0.0045] | C-A [-0.018  -0.0209 -0.0149] | coef C -0.94
+prolongée -1,5 | V1 [0.13 0.08 0.19] | A-act [0.0158 0.0129 0.0185] | C-act [-0.0019 -0.0037  0.0006] | C-A [-0.0177 -0.0206 -0.0135] | coef C -0.97
