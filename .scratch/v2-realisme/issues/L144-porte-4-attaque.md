@@ -17,11 +17,14 @@
 ## Décisions de niveau 3 en attente (soumises en une fois, à cette porte)
 
 - **Taille hors du critère de fidélité** (DEC-328, 28/12/2026). La taille d'un joueur n'est pas une note : on ne peut pas la mettre à 60 puis à 85. Avis de Fred : la retirer du critère bloquant, la lire à 5 cm de moins puis de plus, sans vote. Si Fred se trompe : une taille devenue sans effet dans les duels aériens ne bloquerait pas la porte ; la lecture sans vote le montrerait quand même. Tant que le propriétaire n'a pas répondu, la Taille reste dans le critère.
+- **Flair, tendance ou non** (DEC-329, 29/12/2026). La règle de la porte exige d'une tendance un effet **visible**, et ne nomme que Rushing Out, Eccentricity et Aggression. Question : « Un joueur à fort Flair tente nettement plus de talonnades (+ 51 %) et de dribbles (+ 28 %), mais l'ensemble de ses choix risqués ne monte que de 12 %. Est-ce suffisant pour la porte 4, ou faut-il que cela se voie davantage ? » Avis de Fred : attendre le `L72`, puis relire. Si Fred se trompe : un Flair trop discret n'est découvert qu'en fin de phase.
 
 ## À lire avec la fidélité aux attributs (réserve A3 de l'expert à l'`ATT-02c1`, 29/12/2026)
 
 - **Balance** : la relire avec le nombre de contacts perdus par match (1 091 à l'`ATT-02c1`) et la part à 60 qui coûte 0,6 m ou plus (2,2 %). Son plancher de 20 cas par match est franchi vers 930 contacts : un lot de la phase 4 qui réduit les contacts d'environ 15 % la ferait passer « peu visible » sans que l'attribut ait changé. Part à 60 et part à 85 inchangées : pas une régression.
 - **Finishing** : établi à geste égal, jamais confirmé en match (D-130).
+- **Off the Ball et Agility** (`ATT-02c2`, D-131) : absence démontrée, donc rouges d'office ici si rien ne change. Leurs porteurs (`L45`, `L25`) relisent la même mesure à leur clôture ; toute mesure ajoutée se déclare avant la série. Agility n'est lue que sur un tiers des virages, et seulement chez le défenseur : l'absence ne vaut pas pour l'attribut entier (buts, sans vote : + 0,29 [− 0,18 ; + 0,75], puis + 1,00 [+ 0,42 ; + 1,60] à l'extension).
+- **Vision** (`ATT-02c2`, D-26) : visible, mais l'équipe la mieux notée choisit un peu moins bien et marque moins. « Visible » ne suffit pas à la dire saine : relire l'écart au meilleur choix.
 
 ## Estimation
 

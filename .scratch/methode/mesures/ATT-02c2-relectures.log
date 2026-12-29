@@ -1,0 +1,59 @@
+1764 matchs. Écrit après la lecture : aucun verdict, aucune correction pour le nombre de lectures.
+
+BUTS à 85 moins à 60, par match (rééchantillonnage par graine)
+  Passing      série      36 graines : +0.65 [+0.07 ; +1.25]
+  Dribbling    série      36 graines : +0.38 [-0.25 ; +1.01]
+  Flair        série      54 graines : -0.22 [-0.66 ; +0.20]
+  Decisions    série      36 graines : +3.29 [+2.64 ; +3.94]
+  Vision       série     108 graines : -0.81 [-1.17 ; -0.46]
+  Off the Ball série      36 graines : -0.50 [-1.17 ; +0.18]
+  Off the Ball extension  36 graines : -0.25 [-0.82 ; +0.33]
+  Composure    série      36 graines : +0.83 [+0.26 ; +1.39]
+  Pace         série     108 graines : +1.21 [+0.88 ; +1.54]
+  Pace         extension 108 graines : +1.29 [+0.99 ; +1.62]
+  Acceleration série     108 graines : +0.52 [+0.25 ; +0.80]
+  Agility      série      36 graines : +0.29 [-0.18 ; +0.75]
+  Agility      extension  36 graines : +1.00 [+0.42 ; +1.60]
+  Stamina      série     108 graines : +0.24 [-0.04 ; +0.50]
+
+AUTRES MESURES dont l'intervalle exclut 0, série
+Vision
+  passes qui n'arrivent pas à un coéquipier, part : 0.120 à 85, 0.114 à 60, écart +5.2% [+3.0% ; +7.4%], 108 graines
+  décisions du porteur jouées risquées, part : 0.092 à 85, 0.062 à 60, écart +39.1% [+36.9% ; +41.3%], 108 graines
+  écart au meilleur choix, en part de sa valeur : 0.210 à 85, 0.200 à 60, écart +5.2% [+3.4% ; +6.9%], 108 graines
+  passes reçues qui gagnent 15 m ou plus vers le but, part : 0.082 à 85, 0.044 à 60, écart +59.0% [+55.8% ; +62.3%], 108 graines
+  réceptions en camp adverse sans adversaire à moins de 3 m, part : 0.639 à 85, 0.654 à 60, écart -2.3% [-3.1% ; -1.6%], 108 graines
+  distance au porteur, 1 s après son changement de direction (m) : 1.899 à 85, 1.795 à 60, écart +5.6% [+1.5% ; +9.5%], 108 graines
+  écart-type de direction des passes jouées (degrés) : 3.876 à 85, 3.844 à 60, écart +0.8% [+0.6% ; +1.0%], 108 graines
+  écart-type de direction des passes jouées, pressé (degrés) : 4.099 à 85, 4.051 à 60, écart +1.2% [+1.0% ; +1.4%], 108 graines
+  coéquipiers envisagés par décision : 9.351 à 85, 6.721 à 60, écart +32.7% [+32.2% ; +33.2%], 108 graines
+  réserve d'énergie en fin de match, part : 0.733 à 85, 0.730 à 60, écart +0.5% [+0.2% ; +0.8%], 108 graines
+  gestes du duel tentés, pour 100 décisions : 1.426 à 85, 1.794 à 60, écart -22.8% [-27.8% ; -17.5%], 108 graines
+  mêmes courses de 10 m ou plus : arrivé le premier à 1 m du ballon, part : 0.469 à 85, 0.531 à 60, écart -12.4% [-21.1% ; -3.2%], 108 graines
+Decisions
+  passes qui n'arrivent pas à un coéquipier, part : 0.101 à 85, 0.115 à 60, écart -13.5% [-17.0% ; -10.0%], 36 graines
+  contournements et crochets réussis face à un joueur de champ, part : 0.746 à 85, 0.688 à 60, écart +8.1% [+1.9% ; +14.6%], 36 graines
+  décisions du porteur jouées risquées, part : 0.059 à 85, 0.066 à 60, écart -12.4% [-17.2% ; -7.6%], 36 graines
+  écart au meilleur choix, en part de sa valeur : 0.124 à 85, 0.220 à 60, écart -55.6% [-58.7% ; -52.4%], 36 graines
+  ballon perdu par l'équipe dans les 5 s après sa décision, part : 0.187 à 85, 0.204 à 60, écart -8.4% [-11.8% ; -5.3%], 36 graines
+  réceptions en camp adverse sans adversaire à moins de 3 m, part : 0.661 à 85, 0.645 à 60, écart +2.4% [+0.9% ; +4.0%], 36 graines
+  ballon perdu dans les 5 s, conduites pressées à 3 m, part : 0.175 à 85, 0.200 à 60, écart -13.5% [-16.6% ; -10.6%], 36 graines
+  distance au porteur, 1 s après son changement de direction (m) : 1.747 à 85, 2.088 à 60, écart -17.7% [-23.1% ; -12.2%], 36 graines
+  chance de réussir le geste, lue au moment où il le tente : 0.751 à 85, 0.686 à 60, écart +9.1% [+6.6% ; +11.6%], 36 graines
+  joueurs en appel, en moyenne quand l'équipe a le ballon : 1.839 à 85, 1.990 à 60, écart -7.9% [-8.7% ; -7.0%], 36 graines
+  réserve d'énergie en fin de match, part : 0.742 à 85, 0.746 à 60, écart -0.5% [-0.8% ; -0.1%], 36 graines
+  écart au meilleur choix, aucun adversaire à 5 m : 0.080 à 85, 0.155 à 60, écart -64.4% [-70.1% ; -59.0%], 36 graines
+  changements de direction où sa défense prend le ballon dans la seconde, part : 0.042 à 85, 0.031 à 60, écart +29.3% [+3.3% ; +53.8%], 36 graines
+  gestes du duel tentés, pour 100 décisions : 1.177 à 85, 1.639 à 60, écart -32.8% [-42.6% ; -23.1%], 36 graines
+Pace
+  décisions du porteur jouées risquées, part : 0.069 à 85, 0.058 à 60, écart +17.7% [+15.6% ; +19.9%], 108 graines
+  écart au meilleur choix, en part de sa valeur : 0.202 à 85, 0.198 à 60, écart +2.0% [+0.3% ; +3.5%], 108 graines
+  passes reçues qui gagnent 15 m ou plus vers le but, part : 0.050 à 85, 0.047 à 60, écart +7.3% [+4.2% ; +10.2%], 108 graines
+  réceptions en camp adverse sans adversaire à moins de 3 m, part : 0.652 à 85, 0.634 à 60, écart +2.8% [+2.0% ; +3.6%], 108 graines
+  écart-type de direction des passes jouées, pressé (degrés) : 4.065 à 85, 4.052 à 60, écart +0.3% [+0.1% ; +0.5%], 108 graines
+  chance de réussir le geste, lue au moment où il le tente : 0.693 à 85, 0.707 à 60, écart -2.1% [-3.3% ; -0.8%], 108 graines
+  joueurs en appel, en moyenne quand l'équipe a le ballon : 1.940 à 85, 1.978 à 60, écart -1.9% [-2.3% ; -1.5%], 108 graines
+  réserve d'énergie en fin de match, part : 0.701 à 85, 0.754 à 60, écart -7.3% [-7.6% ; -6.9%], 108 graines
+  écart au meilleur choix, aucun adversaire à 5 m : 0.144 à 85, 0.132 à 60, écart +8.1% [+4.3% ; +12.1%], 108 graines
+  gestes du duel tentés, pour 100 décisions : 1.922 à 85, 1.312 à 60, écart +37.7% [+32.6% ; +42.8%], 108 graines
+  mêmes courses de 10 m ou plus : arrivé le premier à 1 m du ballon, part : 0.591 à 85, 0.409 à 60, écart +36.6% [+26.5% ; +46.7%], 108 graines

@@ -166,6 +166,28 @@ Contrat : DEC-278 et DEC-328, fiche `.scratch/methode/issues/ATT-02c1-fidelite-a
 
 **Balance se lit avec le nombre de contacts.** Son verdict tient au plancher de 20 cas par match, donc à deux chiffres : 1 091 contacts perdus par match et 2,2 % qui coûtent 0,6 m ou plus à 60. À loi inchangée, environ 15 % de contacts en moins (vers 930) suffiraient à le faire passer sous le plancher : ce ne serait pas une régression de l'attribut. Son contrôle en match va dans le bon sens mais reste peu visible (− 6,1 % [− 7,8 ; − 4,3], sans vote).
 
+## Tableau 8 — choix, courses et endurance, plage réelle 60 → 85, en match (ATT-02c2, 29/12/2026)
+
+Contrat : DEC-278 et DEC-328, fiche `.scratch/methode/issues/ATT-02c2-fidelite-attaque-match.md`. Dix joueurs de champ à 85 contre dix à 60, un attribut par match, rôles inversés ; 1 764 matchs dont 360 d'extension, cloud (GitHub) ; `scripts/sonde_choix.py`, `ATT-02c2-lecture.log`. Remplace, pour ces attributs, les lectures des tableaux 1 à 3.
+
+| Attribut | Mesure | 85 | 60 | Écart [IC 95 %] | 60 → 85 | Porteur |
+|---|---|---|---|---|---|---|
+| Decisions | écart au meilleur choix, part de sa valeur ; ballon perdu dans les 5 s − 8,4 % | 0,124 | 0,220 | −55,6 % [−58,7 ; −52,4] | **visible** | — |
+| Vision | passes reçues qui gagnent 15 m ou plus vers le but | 0,082 | 0,044 | +59,0 % [+55,8 ; +62,3] | **visible**, mais choix moins bons (D-26) | `L157` |
+| Stamina | mètres à plus de 25 km/h, dernier quart d'heure rapporté au premier | 0,677 | 0,538 | +22,9 % [+17,1 ; +28,7] | **visible** | — |
+| Acceleration | courses au ballon disputées de 3 à 10 m gagnées | 0,536 | 0,464 | +14,2 % [+8,8 ; +19,4] | établi, peu visible (D-131) | « aller au bout de sa course » |
+| Flair (tendance) | décisions du porteur jouées risquées ; talonnades + 51 % | 0,074 | 0,066 | +12,3 % [+9,1 ; +15,6] | établi, peu visible (D-131) | `L72` |
+| Dribbling | contournements et crochets réussis face à un joueur de champ | 0,773 | 0,701 | +9,8 % [+5,4 ; +14,9] | établi, peu visible (D-131) | `L25` |
+| Passing | passes qui n'arrivent pas à un coéquipier | 0,110 | 0,118 | −7,1 % [−10,2 ; −4,0] | établi, peu visible (D-28) | recalage unique du risque de passe |
+| Composure | ballon perdu dans les 5 s, conduites pressées ; sans pression, aucun effet établi | 0,191 | 0,200 | −4,5 % [−7,3 ; −1,7] | établi, peu visible (D-131) | `L157` |
+| Off the Ball | réceptions en camp adverse sans adversaire à 3 m | 0,647 | 0,652 | −0,8 % [−2,1 ; +0,5] ; extension −0,6 % [−1,8 ; +0,5] | **absence démontrée** (D-131) | `L45` |
+| Agility | distance au porteur 1 s après son virage (m) | 1,886 | 1,903 | −0,9 % [−7,1 ; +5,1] ; extension +1,1 % [−5,3 ; +8,0] | **absence démontrée** (D-131) | `L25` |
+| Pace | courses au ballon disputées de 10 m ou plus gagnées | 0,524 | 0,476 | +9,5 % [−0,5 ; +19,5] ; extension +7,5 % [−1,5 ; +16,9] | non tranché (D-131) | « aller au bout de sa course » |
+
+**Bilan des vingt attributs d'attaque et de physique (tableaux 7 et 8 ; la Taille, lue sans vote, est à part), point de départ de la porte 4** : huit visibles (Long Shots, Crossing, Jumping Reach, Strength, Balance de peu, Decisions, Vision, Stamina) ; neuf établis, peu visibles (Finishing, First Touch, Technique, Heading, Passing, Dribbling, Flair, Composure, Acceleration) ; deux absences démontrées (Off the Ball, Agility) ; un non tranché (Pace). **Tant que rien ne change, Off the Ball et Agility rendent la porte 4 rouge.**
+
+**Un attribut visible peut nuire** : à 85 en Vision, l'équipe marque 0,81 but de moins par match que celle à 60 [−1,17 ; −0,46] (relecture sans vote, `ATT-02c2-relectures.log`) ; elle prend plus de décisions risquées et s'éloigne un peu plus du meilleur choix (mécanisme à vérifier au `L157a`). **Une absence peut n'être que celle de la mesure** : Agility ne change pas l'écart au défenseur, mais l'équipe à 85 marque + 0,29 but [−0,18 ; +0,75], puis + 1,00 [+0,42 ; +1,60] à l'extension (sans vote, à lire au `L25`).
+
 ## Suite
 
 Pas de correctif dans ATT-01 (juste-à-temps, DEC-108 : des dettes, aucun ticket créé).

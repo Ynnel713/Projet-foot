@@ -1,0 +1,79 @@
+{
+ "Passing": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.07114539900629048,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Dribbling": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.08412003911634737,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Flair": {
+  "graines": 54,
+  "absence": true,
+  "détectable": 0.11956258264898623,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Decisions": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.051147355139290016,
+  "absence directe": true,
+  "détectable direct": 0.06735423609360879
+ },
+ "Vision": {
+  "graines": 108,
+  "absence": true,
+  "détectable": 0.09696900565675798,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Off the Ball": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.022605994170325803,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Composure": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.06866464101943323,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Pace": {
+  "graines": 108,
+  "absence": false,
+  "détectable": 0.1451646219947143,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Acceleration": {
+  "graines": 108,
+  "absence": true,
+  "détectable": 0.11158671233365587,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Agility": {
+  "graines": 36,
+  "absence": true,
+  "détectable": 0.10678756986863423,
+  "absence directe": false,
+  "détectable direct": null
+ },
+ "Stamina": {
+  "graines": 108,
+  "absence": true,
+  "détectable": 0.10918240904644098,
+  "absence directe": false,
+  "détectable direct": null
+ }
+}
