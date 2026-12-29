@@ -1,0 +1,42 @@
+=== extension seule (graines 12 100 à 12 135)
+A. OFF THE BALL 85 CONTRE 60 (72 matchs)
+  A1          adversaire le plus proche du point choisi (m) : 8.540 à 85, 8.127 à 60, écart +5.0% [+3.8% ; +6.1%] ; non tranché
+  A2          adversaire en fin de course (m) : 6.704 à 85, 6.423 à 60, écart +4.3% [+3.0% ; +5.5%] ; part de l'écart d'A1 68% [57% ; 79%] ; non tranché
+  A3          adversaire de l'appelant servi, au départ de la passe (m) : 6.734 à 85, 6.588 à 60, écart +2.2% [+0.4% ; +3.9%] ; part de l'écart d'A1 36% [6% ; 66%] ; perdu
+  A4          adversaire de l'appelant servi, à la réception (m) : 4.264 à 85, 4.183 à 60, écart +1.9% [+0.1% ; +3.8%] ; part de l'écart d'A1 20% [1% ; 42%] ; perdu
+  A1          adversaire le plus proche du point choisi (m), appels vers un espace : 8.858 à 85, 8.291 à 60, écart +6.6% [+5.2% ; +7.9%] ; gardé
+  A2          adversaire en fin de course (m), appels vers un espace : 6.719 à 85, 6.438 à 60, écart +4.3% [+3.0% ; +5.5%] ; part de l'écart d'A1 50% [40% ; 57%] ; non tranché
+  A3          adversaire de l'appelant servi, au départ de la passe (m), appels vers un espace : 6.551 à 85, 6.490 à 60, écart +0.9% [-0.7% ; +2.5%] ; part de l'écart d'A1 11% [-8% ; 28%] ; perdu
+  A4          adversaire de l'appelant servi, à la réception (m), appels vers un espace : 4.269 à 85, 4.171 à 60, écart +2.3% [+0.2% ; +4.4%] ; part de l'écart d'A1 17% [2% ; 33%] ; perdu
+  A5          réceptions seul, tous receveurs, part : 0.646 à 85, 0.650 à 60, écart -0.6% [-1.8% ; +0.7%] ; perdu
+  servi seul  l'appelant est seul au départ de la passe, part : 0.871 à 85, 0.873 à 60, écart -0.3% [-1.7% ; +1.2%]
+  reçoit seul l'appelant reçoit seul, part : 0.630 à 85, 0.625 à 60, écart +0.8% [-2.0% ; +3.7%]
+  part servie réceptions qui vont à un appelant, part : 0.388 à 85, 0.380 à 60, écart +1.9% [-0.6% ; +4.4%]
+  autres      les autres reçoivent seuls, part : 0.656 à 85, 0.665 à 60, écart -1.4% [-2.8% ; -0.0%]
+  départ      adversaire au départ de la course (m) : 6.242 à 85, 6.119 à 60, écart +2.0% [+0.7% ; +3.1%]
+  gain        espace gagné pendant la course (m) : 0.462 à 85, 0.303 à 60, écart +41.4% [+36.9% ; +46.5%]
+  atteintes   espace atteint à 2 m près, appels vers un espace, part : 0.504 à 85, 0.596 à 60, écart -16.8% [-18.0% ; -15.4%]
+  durée       durée d'une course vers un espace (s) : 1.671 à 85, 1.536 à 60, écart +8.4% [+7.7% ; +9.1%]
+  part dos    part des appels lancés dans le dos : 0.109 à 85, 0.069 à 60, écart +45.1% [+42.9% ; +47.4%]
+  => cause : non tranché à A1 : extension
+=== réunie (72 graines) : la lecture qui décide
+A. OFF THE BALL 85 CONTRE 60 (144 matchs)
+  A1          adversaire le plus proche du point choisi (m) : 8.588 à 85, 8.162 à 60, écart +5.1% [+4.1% ; +6.1%] ; gardé
+  A2          adversaire en fin de course (m) : 6.740 à 85, 6.437 à 60, écart +4.6% [+3.6% ; +5.7%] ; part de l'écart d'A1 71% [63% ; 79%] ; non tranché
+  A3          adversaire de l'appelant servi, au départ de la passe (m) : 6.792 à 85, 6.564 à 60, écart +3.4% [+2.1% ; +4.7%] ; part de l'écart d'A1 53% [33% ; 76%] ; perdu
+  A4          adversaire de l'appelant servi, à la réception (m) : 4.267 à 85, 4.170 à 60, écart +2.3% [+0.8% ; +3.8%] ; part de l'écart d'A1 23% [8% ; 38%] ; perdu
+  A1          adversaire le plus proche du point choisi (m), appels vers un espace : 8.908 à 85, 8.328 à 60, écart +6.7% [+5.6% ; +7.8%] ; gardé
+  A2          adversaire en fin de course (m), appels vers un espace : 6.758 à 85, 6.453 à 60, écart +4.6% [+3.5% ; +5.8%] ; part de l'écart d'A1 53% [46% ; 59%] ; non tranché
+  A3          adversaire de l'appelant servi, au départ de la passe (m), appels vers un espace : 6.608 à 85, 6.457 à 60, écart +2.3% [+1.0% ; +3.7%] ; part de l'écart d'A1 26% [11% ; 40%] ; perdu
+  A4          adversaire de l'appelant servi, à la réception (m), appels vers un espace : 4.266 à 85, 4.153 à 60, écart +2.7% [+1.2% ; +4.3%] ; part de l'écart d'A1 19% [9% ; 31%] ; perdu
+  A5          réceptions seul, tous receveurs, part : 0.645 à 85, 0.653 à 60, écart -1.1% [-2.1% ; -0.2%] ; perdu
+  servi seul  l'appelant est seul au départ de la passe, part : 0.871 à 85, 0.867 à 60, écart +0.4% [-0.5% ; +1.3%]
+  reçoit seul l'appelant reçoit seul, part : 0.630 à 85, 0.624 à 60, écart +0.9% [-1.1% ; +2.9%]
+  part servie réceptions qui vont à un appelant, part : 0.391 à 85, 0.378 à 60, écart +3.3% [+1.5% ; +5.0%]
+  autres      les autres reçoivent seuls, part : 0.655 à 85, 0.670 à 60, écart -2.2% [-3.3% ; -1.2%]
+  départ      adversaire au départ de la course (m) : 6.272 à 85, 6.129 à 60, écart +2.3% [+1.3% ; +3.3%]
+  gain        espace gagné pendant la course (m) : 0.469 à 85, 0.308 à 60, écart +41.4% [+37.8% ; +45.0%]
+  atteintes   espace atteint à 2 m près, appels vers un espace, part : 0.503 à 85, 0.595 à 60, écart -16.8% [-17.7% ; -15.9%]
+  durée       durée d'une course vers un espace (s) : 1.671 à 85, 1.537 à 60, écart +8.3% [+7.9% ; +8.8%]
+  part dos    part des appels lancés dans le dos : 0.109 à 85, 0.069 à 60, écart +45.0% [+43.4% ; +46.6%]
+  => cause : non tranché à A2 : extension

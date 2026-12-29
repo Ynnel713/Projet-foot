@@ -153,7 +153,7 @@ Ordre du 28/12/2026 (DEC-321, avis de Fred ; bloc « cœur du jeu » décidé pa
 | 0 | `methode/ATT-02c` (`ATT-02c1` et `ATT-02c2`, faits le 29/12/2026, DEC-328, DEC-329), diagnostic du `L202`, `COUV-01` | mesures sans code moteur, sur le même moteur (DEC-280, DEC-320) ; `COUV-01` attend le GO du propriétaire |
 | 1 | `L202` (créé le 28/12/2026 ; clos sans code le 29/12/2026, DEC-330) | ligne défensive alignée, piège du hors-jeu (D-87, reste en dette) ; en tête de la phase par dérogation du propriétaire (DEC-320) |
 | 2 | `L205` (créé et fait le 29/12/2026, DEC-331) | ballon libre qui entre dans le but : un but ; joueurs à portée servis avant la ligne (D-107, D-108 soldées ; DEC-323) |
-| 3 | `L45` | **début du bloc « cœur du jeu »** ; espaces candidats et soutien en angle |
+| 3 | `L45` (diagnostic `L45a` fait le 29/12/2026 ; suite soumise au propriétaire, DEC-332 proposée) | **début du bloc « cœur du jeu »** ; espaces candidats et soutien en angle |
 | 4 | `L190` (créé le 21/12/2026) | valeur de la passe vers un receveur libre : ailier ou latéral seul (DEC-221) |
 | 5 | `L48` | dédoublement et passe et va |
 | 6 | `L167` (créé le 17/12/2026) | point de réception aérien : instant exact rejeté par un arrondi (A4 de l'expert au `L163`, DEC-077 ; règle 2) |

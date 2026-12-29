@@ -15,7 +15,7 @@
 
 **Bloque :** `L46`, `L47`, `L48`, `L49`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** à faire ; diagnostic fait (`L45a`, 29/12/2026) : `25a` et `25c` inutiles selon la règle écrite avant la série, Off the Ball non tranché ; aucun code avant la réponse du propriétaire (DEC-332, proposée)
 
 ## Estimation
 
