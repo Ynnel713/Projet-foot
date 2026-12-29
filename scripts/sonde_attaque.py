@@ -24,6 +24,7 @@ import json
 import math
 import os
 import random
+import statistics
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -512,7 +513,17 @@ def checked(rows: list[dict]) -> Counter:
 
 def fewer(rows: list[dict]) -> float:
     """Contacts perdus par match qui lui coûtent une largeur de corps à 60 et plus à 85."""
-    return sum(r["rejeu"][BALANCE]["bas"] - r["rejeu"][BALANCE]["haut"] for r in rows) / len(rows)
+    return sum(_spared(rows)) / len(rows)
+
+
+def _spared(rows: list[dict]) -> list[float]:
+    return [r["rejeu"][BALANCE]["bas"] - r["rejeu"][BALANCE]["haut"] for r in rows]
+
+
+def fewer_line(rows: list[dict]) -> str:
+    """`fewer` et son intervalle à 95 %, match par match : le verdict de Balance tient à son plancher."""
+    half = 1.96 * statistics.stdev(_spared(rows)) / math.sqrt(len(rows))
+    return f"{fewer(rows):.1f} [{fewer(rows) - half:.1f} ; {fewer(rows) + half:.1f}]"
 
 
 def report(rows: list[dict], control: list[dict], chosen: dict[str, dict], more: list[dict] = ()) -> str:
@@ -557,8 +568,8 @@ def report(rows: list[dict], control: list[dict], chosen: dict[str, dict], more:
         if a == BALANCE:
             everyone = [*rows, *more]
             back, gone = (sum(r["rejeu"][k]["bas"] for r in everyone) / len(everyone) for k in (BALANCE, "contacts qui l'avancent"))
-            out.append(f"  {found[a]['gestes'] / len(rows):.0f} contacts perdus par match ; cas de moins par match à 85 : {fewer(rows):.1f}"
-                       + (f", extension {fewer(more):.1f}" if more else "") + f" (plancher {BALANCE_FLOOR:.0f}, sinon peu visible)")
+            out.append(f"  {found[a]['gestes'] / len(rows):.0f} contacts perdus par match ; cas de moins par match à 85 : {fewer_line(rows)}"
+                       + (f", extension {fewer_line(more)}" if more else "") + f" (plancher {BALANCE_FLOOR:.0f}, sinon peu visible)")
             if gone >= back:
                 out.append(f"  ARRÊT : à 60, le contact l'avance ({gone:.1f} fois par match) au moins aussi souvent qu'il le retarde ({back:.1f}) ; propriétaire")
         against = False

@@ -264,8 +264,33 @@ def test_le_contact_perdu_se_mesure_sur_sa_course(probe):
     match.step(moved, 0.1, Vec2(90.0, 34.0), 0.0, 1.0)
     assert probe.replay[sa.BALANCE]["gestes"] == 1
     free = probe.runs[0]["libre"]
+    probe(10.9, [replace(man, position=Vec2(90.0 - free - 0.7, 34.0))], ball, None)
+    assert ("home", sa.BALANCE) not in probe.played  # la seconde n'est pas finie
     probe(11.0, [replace(man, position=Vec2(90.0 - free - 0.7, 34.0))], ball, None)  # un corps derrière sa course libre
     assert probe.played[("home", sa.BALANCE)] == {"oui": 1, "gestes": 1}
+
+
+def test_deux_chocs_coutent_plus_qu_un(probe):
+    man = replace(player("c", x=40.0, Balance=70), velocity=Vec2(6.0, 0.0), facing=Vec2(1.0, 0.0))
+    losses = []
+    for now, shocks in ((10.0, 1), (20.0, 2)):  # deux contacts éloignés, le second fait de deux chocs
+        ball = BallState(position=Vec2(0.0, 0.0), velocity=Vec2(0.0, 0.0))
+        probe(now, [man], ball, None)
+        for _ in range(shocks):
+            match._unsettle(man, ball, now)
+        match.step(replace(man, velocity=probe.lost["c"]["après"]), 0.1, Vec2(90.0, 34.0), 0.0, 1.0)
+        losses.append(_counts(probe, "perte moyenne")[:2])
+    assert losses[1][0] - losses[0][0] > 1.2 * losses[0][0] and losses[1][1] - losses[0][1] > 1.2 * losses[0][1]
+
+
+def test_un_contact_sans_un_corps_de_retard_ne_compte_pas(probe):
+    ball = BallState(position=Vec2(0.0, 0.0), velocity=Vec2(0.0, 0.0))
+    man = replace(player("c", x=40.0, Balance=70), velocity=Vec2(6.0, 0.0), facing=Vec2(1.0, 0.0))
+    probe(10.0, [man], ball, None)
+    match._unsettle(man, ball, 10.0)
+    match.step(man, 0.1, Vec2(90.0, 34.0), 0.0, 1.0)
+    probe(11.0, [replace(man, position=Vec2(90.0 - probe.runs[0]["libre"] - 0.5, 34.0))], ball, None)
+    assert probe.played[("home", sa.BALANCE)] == {"oui": 0, "gestes": 1}
 
 
 @pytest.mark.parametrize("speed, x, late", [(2.7, 90.0, 0), (2.9, 90.0, 1), (6.0, 0.0, 0)])
@@ -376,6 +401,26 @@ def test_le_plancher_de_balance():
     assert "ARRÊT : à 60, le contact l'avance" in text
 
 
+def test_l_intervalle_du_plancher_de_balance():
+    rows = [_row(i, {sa.BALANCE: (60, 60 - d)}) for i, d in enumerate((20, 24) * 50)]
+    assert sa.fewer_line(rows) == "22.0 [21.6 ; 22.4]"
+
+
+def test_l_extension_est_jugee_seule():
+    first, more = _series(0, sa.MATCHES, **{sa.FINISHING: (50, 50), "centres à portée": (50, 50)}), _series(1000, sa.EXTENSION)
+    text = sa.report(first, _controls(), CHOSEN, more)
+    block = text[text.index("FINISHING"):text.index("LONG SHOTS")]
+    assert f"extension {sa.EXTENSION}" in text and "EXTENSION DEMANDÉE" not in text
+    assert "extension, seule" in block and f"-> {sf.VISIBLE_}" in block  # l'extension seule est visible, la série non : `final` tranche
+    assert f"=> {sf.final(sf.TO_CONFIRM, False, sf.VISIBLE_)}" in block
+    crossing = text[text.index("CROSSING"):text.index("FIRST TOUCH")]
+    lines = [line for line in crossing.split("\n") if line.startswith("  indicateur direct")]
+    assert [line.startswith("  indicateur direct, extension") for line in lines] == [False, True]
+    assert lines[1].endswith(f"-> {sf.VISIBLE_}") and not lines[0].endswith(f"-> {sf.VISIBLE_}")
+    low = sa.report(first, _controls(), CHOSEN, _series(1000, sa.EXTENSION, **{sa.BALANCE: (60, 41)}))
+    assert ", extension 19." in low
+
+
 def test_un_controle_en_sens_inverse_suspend_et_le_temoin_arrete():
     text = sa.report(_series(0, sa.MATCHES, **{sa.STRENGTH: (50, 50)}), _controls(flip=(sa.FINISHING,)), CHOSEN)
     assert text.count("SUSPENDU") == 1 and text.index("FINISHING") < text.index("SUSPENDU") < text.index("LONG SHOTS")
@@ -416,7 +461,10 @@ def test_le_plan_ne_montre_aucun_effet(tmp_path, capsys):
     chosen = json.loads(out.read_text(encoding="utf-8"))
     assert set(chosen) == set(sa.MEASURES) and all(math.isfinite(c["détectable"]) for c in chosen.values())
     assert chosen[sa.CROSSING]["détectable direct"] is not None and chosen[sa.LONG]["détectable direct"] is None
-    assert "écart détectable" in capsys.readouterr().out and "haut" not in out.read_text(encoding="utf-8")
+    assert "haut" not in out.read_text(encoding="utf-8")
+    shown = capsys.readouterr().out.strip().split("\n")
+    assert len(shown) == len(sa.MEASURES) and all("écart détectable" in line for line in shown)
+    assert not any(word in line for line in shown for word in ("85", " à 60", "->", "visible", "établi", "["))
 
 
 def test_la_loi_couvre_les_neuf_attributs_et_va_dans_le_bon_sens():
@@ -424,6 +472,8 @@ def test_la_loi_couvre_les_neuf_attributs_et_va_dans_le_bon_sens():
     assert set(laws) == set(sa.MEASURES)
     flat = {a for a, (_, law) in laws.items() if law(60) == law(85)}
     assert flat == {sa.TOUCH}  # contrôle réussi au plafond dès 59 sans pression
+    rising = {a for a, (_, law) in laws.items() if law(85) > law(60)}
+    assert rising == {sa.TECHNIQUE, sa.HEADING, sa.JUMP}  # les autres sont des erreurs ou des pertes
 
 
 def test_reunir_garde_tous_les_matchs(tmp_path):

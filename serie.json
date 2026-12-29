@@ -1,0 +1,29 @@
+{
+ "par_machine": 2,
+ "series": [
+  {
+   "nom": "Pace",
+   "ref": "",
+   "debut": 10800,
+   "n": 108,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Pace' --debut {debut} --processus 4 --json {sortie}/s-Pace-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Pace.json"
+  },
+  {
+   "nom": "Acceleration",
+   "ref": "",
+   "debut": 10800,
+   "n": 108,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Acceleration' --debut {debut} --processus 4 --json {sortie}/s-Acceleration-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Acceleration.json"
+  },
+  {
+   "nom": "Stamina",
+   "ref": "",
+   "debut": 10800,
+   "n": 108,
+   "commande": "-m scripts.sonde_choix jouer {n} --attribut 'Stamina' --debut {debut} --processus 4 --json {sortie}/s-Stamina-{debut}.json",
+   "reunir": "-m scripts.sonde_choix reunir {entree} --json {sortie}/ATT-02c2-Stamina.json"
+  }
+ ]
+}
