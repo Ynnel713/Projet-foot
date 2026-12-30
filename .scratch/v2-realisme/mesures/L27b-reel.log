@@ -1,0 +1,20 @@
+10556 passes rejouées
+  Metrica 1 : 614 passes où le point change, 26 receveurs, demi-intervalle 0.261 m
+  Metrica 2 : 739 passes où le point change, 23 receveurs, demi-intervalle 0.371 m
+  Metrica réunis : 1353 passes où le point change, 49 receveurs, demi-intervalle 0.227 m
+  SkillCorner : 7447 passes où le point change, 546 receveurs, demi-intervalle 0.075 m
+Écart (m) à la vraie place de réception, passes où la règle change le point
+  Metrica 1 (614 passes) : premier contact 3.273 ; règle 1.840 ; règle − premier contact -1.433 [-1.678 ; -1.156]
+  Metrica 2 (739 passes) : premier contact 3.057 ; règle 1.726 ; règle − premier contact -1.331 [-1.708 ; -0.966]
+  Metrica réunis (1353 passes) : premier contact 3.155 ; règle 1.778 ; règle − premier contact -1.377 [-1.615 ; -1.160]
+  SkillCorner (7447 passes) : premier contact 2.549 ; règle 1.495 ; règle − premier contact -1.054 [-1.133 ; -0.983]
+
+=> VERDICT A1 : la règle place mieux le vrai receveur que le premier contact
+
+Sans vote
+  Metrica, la règle attend (1353) : le vrai vient vers le passeur de -0.38 m au-delà de son élan ; adversaire à 9.3 m ; vol 1.31 s, moteur 1.07, règle 1.23
+  Metrica, la règle attaque (193) : le vrai vient vers le passeur de -0.07 m au-delà de son élan ; adversaire à 4.4 m ; vol 1.01 s, moteur 0.93, règle 0.93
+  Metrica, servis sur une aile (629), encore sur l'aile : vrai 0.971 ; premier contact 0.933 ; règle 0.962
+  SkillCorner, la règle attend (7447) : le vrai vient vers le passeur de -0.20 m au-delà de son élan ; adversaire à 9.8 m ; vol 1.30 s, moteur 1.07, règle 1.20
+  SkillCorner, la règle attaque (1563) : le vrai vient vers le passeur de -0.07 m au-delà de son élan ; adversaire à 5.2 m ; vol 1.16 s, moteur 1.17, règle 1.17
+  SkillCorner, servis sur une aile (3559), encore sur l'aile : vrai 0.972 ; premier contact 0.941 ; règle 0.958

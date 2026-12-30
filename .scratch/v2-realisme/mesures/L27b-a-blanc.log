@@ -1,0 +1,20 @@
+36 matchs, 36293 passes rejouées ; à part : autre joueur 1072, en profondeur ou mésentente 349, en l'air 0, jamais touchée (témoin) 1, jamais touchée (règle) 5, jamais touchée (L190c) 1
+  servis sur une aile, encore sur l'aile à la réception : match +0.6720 [+0.6546 ; +0.6871] ; témoin +0.6644 [+0.6473 ; +0.6800] ; règle +0.7769 [+0.7636 ; +0.7906] ; L190c +0.8734 [+0.8662 ; +0.8808] ; règle − témoin +0.1125 [+0.1046 ; +0.1216]
+  adversaire à 3 m ou moins à la réception : match +0.2951 [+0.2884 ; +0.3011] ; témoin +0.2813 [+0.2746 ; +0.2873] ; règle +0.2568 [+0.2507 ; +0.2618] ; L190c +0.3613 [+0.3540 ; +0.3687] ; règle − témoin -0.0245 [-0.0266 ; -0.0226]
+  un adversaire à portée du ballon avant lui : témoin +0.0377 [+0.0357 ; +0.0395] ; règle +0.0420 [+0.0400 ; +0.0439] ; L190c +0.0494 [+0.0470 ; +0.0518] ; règle − témoin +0.0044 [+0.0035 ; +0.0053]
+  REFUS, B1 : 0.7769 encore sur l'aile, 0.823 demandés
+  REFUS, B3 : hausse établie des ballons à portée d'un adversaire avant lui
+
+=> VERDICT : PAS DE CODE
+
+Sans vote
+  passes où la règle change le point : +0.824 [+0.820 ; +0.829]
+  durée : témoin +1.26 [+1.26 ; +1.27] ; règle +1.40 [+1.39 ; +1.41] ; L190c +1.56 [+1.54 ; +1.57]
+  venue : témoin +3.47 [+3.41 ; +3.53] ; règle +2.35 [+2.29 ; +2.42] ; L190c +1.18 [+1.15 ; +1.22]
+  après 1,5 s de contrôle, encore sur l'aile (servis sur une aile, règle) : vers le but +0.634 [+0.618 ; +0.650] ; dans sa course +0.626 [+0.610 ; +0.643]
+  Vision sous 60 : serrées +0.260 [+0.247 ; +0.273] -> +0.235 [+0.223 ; +0.246]
+  Vision 60 à 74 : serrées +0.278 [+0.268 ; +0.287] -> +0.254 [+0.246 ; +0.263]
+  Vision 75 et plus : serrées +0.316 [+0.301 ; +0.330] -> +0.292 [+0.278 ; +0.303]
+  Anticipation sous 60 : serrées +0.262 [+0.246 ; +0.278] -> +0.233 [+0.219 ; +0.249]
+  Anticipation 60 à 74 : serrées +0.300 [+0.289 ; +0.309] -> +0.273 [+0.263 ; +0.282]
+  Anticipation 75 et plus : serrées +0.270 [+0.260 ; +0.279] -> +0.249 [+0.240 ; +0.258]

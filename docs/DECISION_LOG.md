@@ -4586,3 +4586,26 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : effet trop petit (refus probable) ; temps de contrôle non compté ; adversaire proche lu dans la gêne et dans la course ; temps de calcul.
 - **Critère d'arrêt** : un point manqué à blanc : pas de code. S1 ou S2 manqué deux fois, ou garde non tenue et confirmée : retrait. Dans les deux cas : dette, porte 4 (`L144`), pas de quatrième ticket, lot suivant `L48`.
 - **Niveau** : 3. **Statut** : appliquée au titre de la délégation du propriétaire du 29/12/2026 (DEC-343). À dire au rapport : le retour et le centre sortent de la règle validée le 29/12/2026. **Calcul à blanc du 30/12/2026 : B1, B2 et B4 manqués, pas de code** ; dette D-142, lot suivant `L48`.
+
+### DEC-349 — `L27b` : réouverture unique de la venue au ballon ; libre il laisse venir, gêné il attaque (propriétaire ; forme : Fred, niveau 3)
+- **Date** : 30/12/2026 (avant toute lecture de cette forme)
+- **Ticket** : `v2-realisme/L27b` ; concerne `L190c`, `L27a`, `L190f`, `L48`, D-59, D-137, D-138, D-141, D-142, DEC-256, DEC-334 à DEC-336, DEC-340, DEC-343, DEC-345, DEC-346
+- **Question** : comment le receveur vient-il au ballon, et quand passe cet essai ?
+- **Contexte** : servi sur une aile, encore sur l'aile à la réception 67,5 % (réel 97,2). `L190c` retiré : réceptions serrées 30 → 38 %, il suffisait d'être premier. Au réel, adversaire à 9 m et plus, 13 % viennent de plus de 1 m, contre 87 % chez nous ; pressé, le vrai vient à peine plus (appui sous 4 m seulement).
+- **Décision** : (1) passe au sol, joueur de champ : parmi les points touchés avant tout adversaire perçu, premier contact compris, celui où la gêne prévue est la plus faible ; à gêne égale, le plus proche de sa course ; aucun : premier contact. Point tenu, relu à chaque tour de tête ou s'il devient invalide ; allure qui tient compte de la montée en vitesse. (2) Metrica 1 et 2 votent, SkillCorner non ; puis calcul à blanc où le presseur réagit, qui doit d'abord retrouver l'échec du `L190c`. (3) Après la clôture du `L190f`, avant la première moitié du `L48`. (4) Direction du contrôle (`L27a`) fermée, relue sans vote.
+- **Justification** : gêne prévue jamais supérieure à celle d'aujourd'hui ; aucune constante nouvelle, aucun bonus de côté.
+- **Alternatives rejetées** : garder sa course toujours ; attendre le temps d'un contrôle ; seuil de 3 m ; délai prêté aux adversaires ; passes plus rapides ; `L48` d'abord.
+- **Risques** : « attaquer si gêné » peu appuyé au réel de 4 à 9 m ; rayon de 5 m sans repère réel ; menace surestimée, donc effet petit ; ballon plus long à arriver ; course inutile et couverture du presseur ; Vision et Anticipation lues aussi dans la posture.
+- **Critère d'arrêt** : A1, B1, B2, B3 ou validité manqués : pas de code. S1, S2, S3 ou une garde manqués deux fois : retrait. Dans les deux cas : D-137 en dette, question close, `L48` ensuite. Exception à la DEC-256 pour ce seul ticket, compteur non remis à zéro.
+- **Niveau** : 3. **Statut** : réouverture **validée par le propriétaire** le 30/12/2026 : « Rouvrir une seule fois » ; règle, contrat et ordre appliqués au titre de sa délégation du 29/12/2026 (DEC-343). **Calcul à blanc du 30/12/2026 : B1 et B3 manqués, pas de code, question close** (DEC-350).
+
+### DEC-350 — `L27b` : règle refusée à blanc, question close ; l'écart des ailes ne vient pas de la seule façon de venir au ballon (Fred, niveau 3)
+- **Date** : 30/12/2026 (après lecture du calcul à blanc)
+- **Ticket** : `v2-realisme/L27b` ; concerne D-136, D-137, D-138, D-141, DEC-256, DEC-346, DEC-349
+- **Question** : que faire d'une règle qui améliore deux mesures mais manque deux critères, et quelle cause garder ?
+- **Contexte** : A1 et B2 tenus (− 1,38 m ; réceptions serrées − 2,5 points) ; B1 manqué (0,777 pour 0,823), B3 manqué (+ 0,44 point). Premier contact : 93 à 94 % restent sur l'aile depuis les vrais départs, 66 % depuis les nôtres ; depuis les nôtres, la règle du `L190c` monte à 87 %.
+- **Décision** : pas de code, D-137 en dette, question close, aucune exception demandée. La venue au ballon n'est plus dite cause la plus probable des ailes vides (rectifie la DEC-346) : elle compte, comme le départ et le trajet de la passe, partage non établi (expert, 30/12/2026) ; place, élan, visée et vitesse du ballon à diagnostiquer sous D-141, D-136 et D-138, porte 4. Suite : `L48`, première moitié.
+- **Alternative rejetée** : coder malgré B1 et B3 (critère changé après lecture, comme à la DEC-335).
+- **Risques** : amélioration partielle abandonnée ; relevés et forme restent disponibles.
+- **Critère d'arrêt** : sans objet.
+- **Niveau** : 3. **Statut** : arrêt prévu par la DEC-349, appliqué au titre de la délégation du propriétaire (DEC-343).
