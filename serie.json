@@ -1,0 +1,45 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "372591f96c7df89b82140ef55a843a909407689a",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ecran,pression --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L206-base --sondes banc,trace,ecran,pression"
+  },
+  {
+   "nom": "controle",
+   "ref": "4c225ed943dc427b281d25035eeb558699cc59b8",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ecran,pression --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L206-controle --sondes banc,trace,ecran,pression"
+  },
+  {
+   "nom": "deux",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ecran,pression --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L206-deux --sondes banc,trace,ecran,pression"
+  },
+  {
+   "nom": "base-lignes",
+   "ref": "372591f96c7df89b82140ef55a843a909407689a",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace,ligne,alignement --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L206-base-lignes --sondes trace,ligne,alignement"
+  },
+  {
+   "nom": "deux-lignes",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes trace,ligne,alignement --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/L206-deux-lignes --sondes trace,ligne,alignement"
+  }
+ ]
+}

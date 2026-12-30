@@ -11,7 +11,8 @@ from v2engine import cerveau
 from v2engine.ball_state import BallState
 from v2engine.defense import (BACKWARD_PASS_M, MARQUAGE, PRESS_BURST_S, PRESSEUR, SHADOW_M, DefensiveRoles,
                               follow_probability,
-                              good_lane_probability, press_intensity, press_point, press_rest_s, stop_distance_m)
+                              good_lane_probability, press_intensity, press_point, press_rest_s, standoff_margin_m,
+                              stop_distance_m)
 from v2engine.geometry import Vec2
 from v2engine.match import _step_player
 from v2engine.movement import PlayerState
@@ -249,7 +250,8 @@ def test_shot_line_read_by_anticipation_within_25_m() -> None:
             read = defense.shot_lanes[("P", "H")]
             reads += read
             target = defense.assignments["P"].target
-            expected_spot = press_point(players[2], players[0], None, aim=Vec2(0.0, 34.0))
+            expected_spot = press_point(players[2], players[0], None, aim=Vec2(0.0, 34.0),
+                                        margin_m=standoff_margin_m(players[2], players[0], ball.position, Vec2(0.0, 34.0)))
             assert (target.distance_to(expected_spot) < 1e-9) == read
         assert abs(reads / 2000 - expected) < 0.04
 
