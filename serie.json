@@ -1,0 +1,37 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "avant",
+   "ref": "372591f96c7df89b82140ef55a843a909407689a",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun jouer {debut} {n} {sortie} --sondes banc,origine,pression,zone --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun reunir {debut} {n} {entree} {sortie}/L207-avant --sondes banc,origine,pression,zone"
+  },
+  {
+   "nom": "aucun",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun jouer {debut} {n} {sortie} --sondes banc,origine,pression,zone --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun reunir {debut} {n} {entree} {sortie}/L207-aucun --sondes banc,origine,pression,zone"
+  },
+  {
+   "nom": "cote",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py cote jouer {debut} {n} {sortie} --sondes banc,origine,pression,zone --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py cote reunir {debut} {n} {entree} {sortie}/L207-cote --sondes banc,origine,pression,zone"
+  },
+  {
+   "nom": "derriere",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py derriere jouer {debut} {n} {sortie} --sondes banc,origine,pression,zone --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py derriere reunir {debut} {n} {entree} {sortie}/L207-derriere --sondes banc,origine,pression,zone"
+  }
+ ]
+}
