@@ -39,3 +39,4 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 
 - 29/12/2026 (DEC-332, propriétaire : « A ») : `L45` clos sans code, ce lot ne l'attend plus et part de la grille d'espaces actuelle ; les espaces candidats du `25a` cités ici n'existeront pas.
 - 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : l'ailier fixe, le latéral passe, retour possible à l'ailier.
+- 30/12/2026, `L190f` (DEC-348) : à porter ici. (1) Rendre le ballon au passeur : exclu de la règle du `L190f` parce que le passeur y est jugé immobile ; à traiter avec sa course. (2) D-140 : zone saturée, receveur sans adversaire à 5 m, + 1,0 point [− 0,4 ; + 2,6] de pertes contre 3,0 dans `SATURATED_EXTRA_LOSS_PASS` ; retrait à proposer à part, avec son propre contrat. (3) D-59 à relire.

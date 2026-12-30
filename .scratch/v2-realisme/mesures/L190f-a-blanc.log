@@ -1,0 +1,47 @@
+36 matchs, 80467 décisions ballon en jeu, 22291 avec un ailier ou un latéral libre
+  chiffres connus : avance de liberté 0.445 (0.46), adversaire au départ 7.780 (7.8), réceptions à 3 m ou moins 0.300 (0.3)
+  B1, ailier ou latéral libre servi : 0.1716 -> 0.1720 ; écart +0.0004 [-0.0002 ; +0.0010] ; demi-intervalle 0.0006 ; bande 0.0086
+  B2, passes au sol vers une aile : 0.2331 -> 0.2324 ; écart -0.0007 [-0.0011 ; -0.0003] ; demi-intervalle 0.0004 ; bande 0.0117
+  B3, passes au sol qui reculent de 10 m ou plus : 0.2456 -> 0.2436 ; écart -0.0020 [-0.0024 ; -0.0017] ; demi-intervalle 0.0004 ; bande 0.0123
+  B4, avance de liberté du visé (m) : 0.4825 -> 0.4662 ; écart -0.0164 [-0.0206 ; -0.0120] ; demi-intervalle 0.0043 ; bande 0.0241
+  B5, part de passes : 0.5508 -> 0.5531 ; écart +0.0023 [+0.0020 ; +0.0027] ; demi-intervalle 0.0004 ; bande 0.0275
+  B5, part de conduites : 0.2727 -> 0.2709 ; écart -0.0019 [-0.0022 ; -0.0016] ; demi-intervalle 0.0003 ; bande 0.0136
+  REFUS, B1 : hausse non établie
+  REFUS, B1 : effet trop petit pour être jugé en série
+  REFUS, B2 : effet trop petit pour être jugé en série
+  REFUS, B4 : baisse établie de l'avance de liberté
+
+=> VERDICT : PAS DE CODE
+
+Sans vote
+  passes au sol vers l'avant : 0.2569 -> 0.2585 ; écart +0.0016 [+0.0012 ; +0.0020] ; demi-intervalle 0.0004 ; bande 0.0128
+  contre-attaque, ailier ou latéral libre servi : 0.1768 -> 0.1788 ; écart +0.0021 [-0.0007 ; +0.0051] ; demi-intervalle 0.0029 ; bande 0.0088
+  D-59, visé devant la surface libre à 5 m, au départ : 0.3471 -> 0.3399 ; écart -0.0072 [-0.0117 ; -0.0025] ; demi-intervalle 0.0046 ; bande 0.0174
+Avec le centre imaginé (pour le L39)
+  B1, ailier ou latéral libre servi : 0.1716 -> 0.1719 ; écart +0.0003 [-0.0002 ; +0.0009] ; demi-intervalle 0.0006 ; bande 0.0086
+  B2, passes au sol vers une aile : 0.2331 -> 0.2326 ; écart -0.0005 [-0.0009 ; -0.0001] ; demi-intervalle 0.0004 ; bande 0.0117
+  B3, passes au sol qui reculent de 10 m ou plus : 0.2456 -> 0.2436 ; écart -0.0020 [-0.0024 ; -0.0017] ; demi-intervalle 0.0004 ; bande 0.0123
+  B4, avance de liberté du visé (m) : 0.4825 -> 0.4650 ; écart -0.0175 [-0.0219 ; -0.0130] ; demi-intervalle 0.0044 ; bande 0.0241
+  B5, part de passes : 0.5508 -> 0.5532 ; écart +0.0024 [+0.0020 ; +0.0028] ; demi-intervalle 0.0004 ; bande 0.0275
+  B5, part de conduites : 0.2727 -> 0.2708 ; écart -0.0019 [-0.0022 ; -0.0016] ; demi-intervalle 0.0003 ; bande 0.0136
+Suite retenue par la règle, passes au sol évaluées (adversaires réels et perçus) : aucune suite 40.14 % ; passe suivante 54.85 % ; course à 0° 2.17 % ; course à 45° 1.37 % ; course à -45° 1.37 % ; course à 90° 0.05 % ; course à -90° 0.05 %
+  visé devant, axe (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [2052, 2272, 496] -> règle [2082, 2288, 495]
+  visé devant, demi-espaces (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [1257, 1877, 664] -> règle [1281, 1894, 672]
+  visé devant, ailes (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [412, 936, 902] -> règle [415, 945, 912]
+  visé à côté, axe (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [1991, 2938, 1439] -> règle [2049, 2944, 1436]
+  visé à côté, demi-espaces (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [1450, 2289, 1736] -> règle [1467, 2292, 1744]
+  visé à côté, ailes (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [448, 1289, 3208] -> règle [448, 1286, 3214]
+  visé derrière, axe (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [1791, 2429, 2061] -> règle [1803, 2422, 2055]
+  visé derrière, demi-espaces (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [1494, 1946, 2262] -> règle [1498, 1939, 2259]
+  visé derrière, ailes (adversaire à moins de 5 m, 5-9, 9 et plus) : moteur [374, 637, 1654] -> règle [373, 636, 1646]
+  conduite -> passe au sol : 0.184 % des décisions
+  contrôle -> passe au sol : 0.050 % des décisions
+  passe au sol -> contrôle : 0.009 % des décisions
+  tir -> passe au sol : 0.007 % des décisions
+  passe en profondeur -> passe au sol : 0.006 % des décisions
+  conduite -> passe en profondeur : 0.002 % des décisions
+  passe au sol -> conduite : 0.002 % des décisions
+  conduite -> passe en l'air : 0.001 % des décisions
+  préférence pour 12 m et plus contre 5-8 m (décisions) : moteur +0.12 [+0.08 ; +0.16] ; règle +0.13 [+0.09 ; +0.18]
+  calcul par décision : passes du moteur 3.16 ms ; copie, règle et centre 5.99 ms
+D-140, zone saturée moins ailleurs, tirs écartés : +0.0105 [-0.0042 ; +0.0264] => constante non appuyée, retrait à proposer à part

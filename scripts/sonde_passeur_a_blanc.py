@@ -151,6 +151,7 @@ class _Draws:
 
 class BlankProbe(cp.ChoiceProbe):
     """Les passes de `ChoiceProbe` et chaque décision ballon en jeu, jugée deux fois."""
+    twice = staticmethod(judged_twice)
 
     def __init__(self, seed: int, keep_cases: bool = False) -> None:
         super().__init__(seed, keep_cases)
@@ -173,7 +174,7 @@ class BlankProbe(cp.ChoiceProbe):
                     into.append(saved[name](*a, **k))
                     return into[-1]
                 return call
-            dec.PERCEPTION, dec._pass_option = relay, judged_twice(saved["_pass_option"])
+            dec.PERCEPTION, dec._pass_option = relay, self.twice(saved["_pass_option"])
             dec.dribble_options, dec.foot_clearance_options = noted("dribble_options", drives), noted("foot_clearance_options", cleared)
             felt = {} if felt is None else felt
             try:
