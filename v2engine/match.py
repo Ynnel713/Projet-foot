@@ -2406,7 +2406,8 @@ def _step_player(
     avoid = avoid_teammates(player, intention.target, intention.intensity, players or [], ball.holder, minute * 60.0,
                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
-                 avoid.target_velocity, look_at=look_at, turning=turning, posture=posture)
+                 avoid.target_velocity, look_at=look_at, turning=turning, posture=posture,
+                 reaction_s=intention.reaction_s)
     # `step` rend un nouvel état : ses deux champs d'évitement sont posés en place, sans `dataclasses.replace` (copie
     # complète des champs, ticket acceleration-v2/01a) ; copie gardée si un appelant lui substitue une fonction qui rend
     # l'état reçu
