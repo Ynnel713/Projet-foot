@@ -31,10 +31,10 @@ def test_hardness_runs_from_the_ideal_speed_to_the_fastest_pass() -> None:
 
 def test_validated_example_at_eighteen_metres_per_second() -> None:
     """Exemple validé par le propriétaire : First Touch 55, ballon à 18 m/s ; Technique 11 / 55 / 99 : chance d'orienter
-    30 / 37,5 / 45 %, temps moyen 1,972 / 1,87 / 1,768 s (contrôle ramené de 2,3 à 1,7 s au L206 ;
-    validés à 2,668 / 2,53 / 2,392 s, même loi) ; ballon à 6 m/s : 50 %, 1,7 s."""
+    30 / 37,5 / 45 %, temps moyen 2,668 / 2,53 / 2,392 s (annoncés arrondis à tort 2,65 / 2,53 / 2,38 s dans la
+    proposition ; même loi) ; ballon à 6 m/s : 50 %, 2,3 s."""
     ball = Vec2(18.0, 0.0)
-    for technique, chance, delay in ((11, 0.30, 1.972), (55, 0.375, 1.87), (99, 0.45, 1.768)):
+    for technique, chance, delay in ((11, 0.30, 2.668), (55, 0.375, 2.53), (99, 0.45, 2.392)):
         receiver = _receiver(technique)
         assert oriented_control_probability(receiver, ball) == pytest.approx(chance)
         assert _expected_delay(receiver, ball) == pytest.approx(delay)

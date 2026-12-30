@@ -63,7 +63,7 @@ def test_temps_libre_compare_l_adversaire_au_ballon():
     men = scene()
     rows = cp.candidates("P", "R", men, men, LAW)
     free = time_to_reach_s(cp.runner(50, 40, 0, 0), Vec2(50, 34), 0.3) - 1.0
-    assert line(rows, 0, "temps libre") == pytest.approx(1 - free / 1.7, abs=1e-3)
+    assert line(rows, 0, "temps libre") == pytest.approx(1 - free / 2.3, abs=1e-3)
     far = scene(a=man("away", 90, 60))
     assert line(cp.candidates("P", "R", far, far, LAW), 0, "temps libre") == 0.0
     close = scene(a=man("away", 51, 34))
@@ -341,7 +341,7 @@ def test_les_passes_du_moteur_sont_celles_du_l190a(played):
     assert len(ours) == len(played["cas"]) > 20
     for one, (_, _, _, _, row) in zip(ours, played["cas"]):
         chosen = [r for r in one["candidats"] if r[0] == 1.0]
-        assert len(chosen) == 1 and len(one["candidats"]) <= 10  # 9, ou 10 si le gardien passe
+        assert len(chosen) == 1 and len(one["candidats"]) <= 9
         assert chosen[0][cp.C["adversaire"]] == pytest.approx(row[se.C["d0"]], abs=0.011)
         everyone = np.mean([r[cp.C["adversaire"]] for r in one["candidats"]])
         assert everyone == pytest.approx(row[se.C["coéquipiers"]], abs=0.02)

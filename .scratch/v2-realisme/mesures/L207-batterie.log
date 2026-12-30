@@ -1,0 +1,28 @@
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 12.04 ; candidat 11.88 ; écart -0.1545 (-1.3%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.91 ; candidat 13.85 ; écart -0.05543 (-0.4%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.17 ; candidat 32.72 ; écart +0.5507 (+1.7%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.1529 ; candidat 0.1555 ; écart +0.002666 (+1.7%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+5. Couverture du presseur (part)
+  référence 0.6063 ; candidat 0.6118 ; écart +0.005512 (+0.9%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8857 ; candidat 0.8863 ; écart +0.0005979 (+0.1%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 8.71 ; candidat 8.2 ; écart -0.51 (-5.9%) ; bande ± 8.9% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 5.49 ; candidat 5.08 ; écart -0.41 (-7.5%) ; bande ± 12.2% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.05885 ; candidat 0.05988 ; écart +0.001031 (+1.8%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+10. Buts par match (témoin)
+  référence 6.77 ; candidat 5.85 ; écart -0.92 (-13.6%) ; bande ± 9.8% ; n = 100 ; alerte si hausse ; baisse rapportée
+11. Tirs par équipe (témoin)
+  référence 20.1 ; candidat 17.1 ; écart -3 (-14.9%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; baisse rapportée
+12. Gardien : face-à-face par match (témoin)
+  référence 21.3 ; candidat 16.31 ; écart -4.99 (-23.4%) ; bande ± 5.8% ; n = 100 ; alerte si hausse ; baisse rapportée
+
+Alertes : 0

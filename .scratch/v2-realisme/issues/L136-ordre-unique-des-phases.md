@@ -72,7 +72,7 @@ Football réel (ordre de grandeur, ligues majeures) : environ 2,7 buts par match
 
 ## 2. Les six phases (ordre unique)
 
-**Depuis le 30/12/2026 (DEC-354), cet ordre est indicatif** : une analyse d'ensemble précède chaque chantier et un défaut en amont passe d'abord. Hors de cette liste : `L206` (phase 4, gardé sous condition, DEC-356), puis `L207` (protection de la profondeur, D-145). Les portes ne changent pas.
+**Depuis le 30/12/2026 (DEC-354), cet ordre est indicatif** : une analyse d'ensemble précède chaque chantier et un défaut en amont passe d'abord. Hors de cette liste : `L206` puis `L207` (phase 4, retirés tous les deux le 30/12/2026, DEC-361). Les portes ne changent pas.
 
 Une phase ne démarre que lorsque la porte de la précédente est verte. Dans une phase, l'ordre suit les dépendances (« Attend »), puis l'importance (colonne « Importance » du tableau) ; plusieurs lots sur une même ligne se font dans l'ordre où ils sont cités. Les lots d'écran, de mise en scène et d'outillage hors moteur restent hors de cet ordre (aucun code de `v2engine/`) ; les lots d'après la calibration suivent `L82`, inchangés.
 

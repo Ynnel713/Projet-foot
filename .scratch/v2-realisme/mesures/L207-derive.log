@@ -1,0 +1,58 @@
+== 0-99
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.81 ; candidat 11.88 ; écart +0.07207 (+0.6%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.94 ; candidat 13.85 ; écart -0.08878 (-0.6%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.96 ; candidat 32.72 ; écart -0.244 (-0.7%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.2031 ; candidat 0.1555 ; écart -0.04757 (-23.4%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; alerte
+5. Couverture du presseur (part)
+  référence 0.6058 ; candidat 0.6118 ; écart +0.00598 (+1.0%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8849 ; candidat 0.8863 ; écart +0.001352 (+0.2%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 9.94 ; candidat 8.2 ; écart -1.74 (-17.5%) ; bande ± 8.5% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.6 ; candidat 5.08 ; écart +0.48 (+10.4%) ; bande ± 13.3% ; n = 100 ; alerte si deux sens ; vert
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.07392 ; candidat 0.05988 ; écart -0.01403 (-19.0%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; alerte
+10. Buts par match (témoin)
+  référence 5.94 ; candidat 5.85 ; écart -0.09 (-1.5%) ; bande ± 12.4% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 17.75 ; candidat 17.1 ; écart -0.645 (-3.6%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; vert
+12. Gardien : face-à-face par match (témoin)
+  référence 21.18 ; candidat 16.31 ; écart -4.87 (-23.0%) ; bande ± 6.0% ; n = 100 ; alerte si hausse ; baisse rapportée
+
+Alertes : 2
+== 100-199
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.82 ; candidat 11.83 ; écart +0.002338 (+0.0%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.97 ; candidat 13.85 ; écart -0.1128 (-0.8%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.84 ; candidat 32.63 ; écart -0.2034 (-0.6%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.2054 ; candidat 0.1596 ; écart -0.04577 (-22.3%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; alerte
+5. Couverture du presseur (part)
+  référence 0.606 ; candidat 0.6103 ; écart +0.004356 (+0.7%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8837 ; candidat 0.8899 ; écart +0.006123 (+0.7%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 10.01 ; candidat 7.67 ; écart -2.34 (-23.4%) ; bande ± 8.2% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.74 ; candidat 5.59 ; écart +0.85 (+17.9%) ; bande ± 13.0% ; n = 100 ; alerte si deux sens ; alerte
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.07383 ; candidat 0.05976 ; écart -0.01407 (-19.1%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; alerte
+10. Buts par match (témoin)
+  référence 6.22 ; candidat 6.04 ; écart -0.18 (-2.9%) ; bande ± 10.6% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 18.21 ; candidat 16.42 ; écart -1.79 (-9.8%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; baisse rapportée
+12. Gardien : face-à-face par match (témoin)
+  référence 21.08 ; candidat 16.4 ; écart -4.68 (-22.2%) ; bande ± 5.9% ; n = 100 ; alerte si hausse ; baisse rapportée
+
+Alertes : 3

@@ -1,0 +1,20 @@
+Famille de 8 tests appariés par graine, Holm à 0.05 ; bande de la ligne (5 % par défaut) ou seuil absolu ; une ligne « info » est rapportée sans verdict.
+
+1. Changements de rôle par match
+  référence 1.417e+04 ; candidat 1.541e+04 ; écart +1235 ± 1.7e+02 (+8.7%) ; p = 1.41e-47 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; ROUGE
+2. Allers-retours en 2 s, défense replacement, par minute
+  référence 2.515 ; candidat 2.939 ; écart +0.4241 ± 0.049 (+16.9%) ; p = 1.13e-65 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; ROUGE
+3a. Arrêts, défense replacement, par minute
+  référence 5.459 ; candidat 5.33 ; écart -0.1291 ± 0.049 (-2.4%) ; p = 2.08e-07 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3b. Arrêts, possession tenir sa place, par minute
+  référence 5.727 ; candidat 5.77 ; écart +0.04289 ± 0.048 (+0.7%) ; p = 0.0794 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  référence 15.95 ; candidat 16.12 ; écart +0.1661 ± 0.14 (+1.0%) ; p = 0.0238 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+16. Retournements en profondeur de la dernière ligne, par joueur et par minute
+  référence 8.402 ; candidat 8.399 ; écart -0.003259 ± 0.061 (-0.0%) ; p = 0.916 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+17. Sauts de la ligne sans ballon (plus de 0,5 m en un pas), par minute d'équipe sans ballon
+  référence 68.02 ; candidat 70.98 ; écart +2.955 ± 0.74 (+4.3%) ; p = 3.46e-15 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+18. Alignement de la dernière ligne : médiane des défenseurs moins le plus reculé (m)
+  référence 2.889 ; candidat 2.859 ; écart -0.03007 ± 0.025 (-1.0%) ; p = 0.0196 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+
+Rouges : 2 ; alertes : 0 (rejouées sur les graines 100 à 199 avant le verdict)

@@ -1,0 +1,840 @@
+diff --git a/docs/CARTE_ATTRIBUTS_V2.md b/docs/CARTE_ATTRIBUTS_V2.md
+index 965d966..77c76e6 100644
+--- a/docs/CARTE_ATTRIBUTS_V2.md
++++ b/docs/CARTE_ATTRIBUTS_V2.md
+@@ -16,8 +16,8 @@
+ | Attribut | Rayon propre | Ne pilote pas | Où on le voit (moyen contre très bon) | Liens | État |
+ |---|---|---|---|---|---|
+ | **Pace** | Vitesse maximale, et rien d'autre | quand il sprinte (mental), la montée en vitesse (Acceleration) | Sur une course lancée où les deux sprintent, le rapide prend 3-4 m sur 30 m | Acceleration (le couple « inarrêtable ») | branché (`match.py` le lit ; vitesse de pointe dans `movement.py`, temps d'arrivée dans `anticipation.py`, `decision.py`, `defense.py`, et dans la course au ballon libre du danger, `occasion.py`, ticket v2-collectif/28c, mesure sans effet sur le jeu) ; aussi capacité dans la hauteur de ligne (`bloc.py`, ticket v2-collectif/05 : marge laissée derrière l'attaquant le plus avancé selon l'écart de vitesse, règle R5) ; à revoir (socle 02) ; vitesse relative qui réduit la fréquence des scans (ticket `v2-realisme/08c`, capacité R5, pas de bonus de plus) ; **lu aussi** (ticket `v2-realisme/L138`, déclaration du 13/12/2026) par `cerveau.py` (vitesse du rendez-vous avec sa touche : vitesse maximale × part balle au pied de Dribbling, même loi que `decision.free_point`, R5) et par `scan.py` (`scan.scan_rate_per_s`, la vitesse relative ci-dessus) |
+-| **Acceleration** | Temps pour atteindre sa vitesse max (les 5-10 premiers mètres) | la vitesse de pointe | Gagne le premier mètre : départ d'appel, sortie de dribble, retour au pressing | Pace (diesel ou sprinter court) ; Agility | branché (`match.py` le lit ; montée en vitesse dans `movement.py`, temps d'arrivée dans `defense.py` ; depuis `v2-realisme/L163`, temps d'arrivée commun `movement.time_to_reach_s` : montée exacte depuis l'élan vers le point, plus de τ entier compté à distance nulle ; depuis `v2-realisme/L164b`, la même grandeur dans la lecture de passe, le point de rencontre et le point d'attaque aérien, `anticipation.py`, et dans l'instrument `occasion._arrival_s`) ; recalé (ticket v2-collectif/25 : montée en vitesse exponentielle, τ = 1,0 s à 99, 1,2 s à 55, 1,5 s à 11, et freinage le même pour tous en attendant Agility, `v2-realisme/12a` : fait depuis le 12a, freinage selon Agility) |
+-| **Agility** | Changer de direction, freiner, se retourner sans perdre de vitesse | la vitesse en ligne droite, l'équilibre au contact | Dribbleur qui crochète sans ralentir ; défenseur qui suit le crochet ; gardien qui plonge et se relève vite | Dribbling ; Balance | branché pour la rotation du corps (ticket `v2-realisme/07f`, `movement.turn_rate_rad_s`, lu par la façade dans `movement.step` : demi-tour en 0,67 s à 11, 0,5 s à 55, 0,4 s à 99) ; **agit sur le jeu depuis le ticket `v2-realisme/07e`** : délai de rotation avant une passe ou un tir hors du cône libre (`decision.rotation_delay_s`, même fonction à la décision et à l'exécution) ; **et sur le déplacement depuis `v2-realisme/07b`**, par la même rotation seulement : la vitesse max dépend de l'angle entre la course et le cap (`movement.direction_speed_factor`, sans lecture d'Agility), le plus agile retrouve plus tôt sa course de face ; **freinage depuis `v2-realisme/12a`** (`movement.decel_max_mps2`, lu par la façade dans `movement.step` : 6 m/s² à 11, 7 à 55, 8 à 99 ; loi d'arrivée et freinage ; **depuis `v2-realisme/L164c2`, lu aussi par l'estimation du temps d'arrivée** `movement.time_to_reach_s` : le joueur sait ce que lui coûtera ce freinage, même grandeur à la décision et à l'exécution)  ; **virage depuis `v2-realisme/12b`** (`movement.lateral_max_mps2`, `movement.limit_turn` : part de la variation de vitesse perpendiculaire à la course bornée à 4,5 m/s² à 11, 5,5 à 55, 6,5 à 99, au-dessus de 2 m/s ; ne recompte pas le 07b, qui plafonne la vitesse selon le cap) ; **détente du gardien depuis le lot `v2-attributs-restants/L37`** (ticket 03d, `shooting.keeper_profile`, lu seul sur l'arrêt) : vitesse du plongeon, 6,0 m/s à 65, 0,04 m/s par point, bornée 4,0 à 7,0 (25 : 4,4 ; 85 : 6,8) ; même loi à l'évaluation du tir et à la résolution ; ni la réaction (Reflexes) ni la portée maximale (2,8 m pour tous, la taille reportée au ticket de la hauteur du tir) ; sans la note, la référence ; **temps au sol du gardien depuis le ticket `v2-attributs-restants/L37b`** (`gardien.ground_time_s`, second rôle, distinct de la détente : pendant le plongeon, puis après) : 0,8 s à 65, − 0,012 s par point, borné 0,5 à 1,3 (25 : 1,28 ; 85 : 0,56), après un plongeon ou un contre-pied sauf ballon capté ; il ne bouge pas et ne joue pas le ballon ; sur un second tir, le temps restant s'ajoute à sa réaction (Reflexes), même loi pour le tireur et pour l'arrêt ; **réaction au crochet depuis le lot `v2-realisme/L19` (ticket `04h`)** : `duel.hook_turn_s`, temps de rotation du défenseur vers la nouvelle course du porteur à la vitesse angulaire d'Agility (même `movement.turn_rate_rad_s`), lu au moment du geste (neutre à 0,25 s, + 8 % de chance du crochet par 0,1 s, 0,85 à 1,2) ; la récupération du battu reste à la physique : même qualité en réaction puis en récupération, pas de double comptage (décision du propriétaire du 07/12/2026) |
++| **Acceleration** | Temps pour atteindre sa vitesse max (les 5-10 premiers mètres) | la vitesse de pointe | Gagne le premier mètre : départ d'appel, sortie de dribble, retour au pressing | Pace (diesel ou sprinter court) ; Agility | branché (`match.py` le lit ; montée en vitesse dans `movement.py`, temps d'arrivée dans `defense.py` ; depuis `v2-realisme/L163`, temps d'arrivée commun `movement.time_to_reach_s` : montée exacte depuis l'élan vers le point, plus de τ entier compté à distance nulle ; depuis `v2-realisme/L164b`, la même grandeur dans la lecture de passe, le point de rencontre et le point d'attaque aérien, `anticipation.py`, et dans l'instrument `occasion._arrival_s`) ; recalé (ticket v2-collectif/25 : montée en vitesse exponentielle, τ = 1,0 s à 99, 1,2 s à 55, 1,5 s à 11, et freinage le même pour tous en attendant Agility, `v2-realisme/12a` : fait depuis le 12a, freinage selon Agility) ; depuis `v2-realisme/L206`, celle du porteur tient le presseur plus loin (`defense.standoff_margin_m`, avec Pace et Dribbling : sa vitesse balle au pied ; et Agility : le temps de se tourner) |
++| **Agility** | Changer de direction, freiner, se retourner sans perdre de vitesse | la vitesse en ligne droite, l'équilibre au contact | Dribbleur qui crochète sans ralentir ; défenseur qui suit le crochet ; gardien qui plonge et se relève vite | Dribbling ; Balance | branché pour la rotation du corps (ticket `v2-realisme/07f`, `movement.turn_rate_rad_s`, lu par la façade dans `movement.step` : demi-tour en 0,67 s à 11, 0,5 s à 55, 0,4 s à 99) ; **agit sur le jeu depuis le ticket `v2-realisme/07e`** : délai de rotation avant une passe ou un tir hors du cône libre (`decision.rotation_delay_s`, même fonction à la décision et à l'exécution) ; **et sur le déplacement depuis `v2-realisme/07b`**, par la même rotation seulement : la vitesse max dépend de l'angle entre la course et le cap (`movement.direction_speed_factor`, sans lecture d'Agility), le plus agile retrouve plus tôt sa course de face ; **freinage depuis `v2-realisme/12a`** (`movement.decel_max_mps2`, lu par la façade dans `movement.step` : 6 m/s² à 11, 7 à 55, 8 à 99 ; loi d'arrivée et freinage ; **depuis `v2-realisme/L164c2`, lu aussi par l'estimation du temps d'arrivée** `movement.time_to_reach_s` : le joueur sait ce que lui coûtera ce freinage, même grandeur à la décision et à l'exécution)  ; **virage depuis `v2-realisme/12b`** (`movement.lateral_max_mps2`, `movement.limit_turn` : part de la variation de vitesse perpendiculaire à la course bornée à 4,5 m/s² à 11, 5,5 à 55, 6,5 à 99, au-dessus de 2 m/s ; ne recompte pas le 07b, qui plafonne la vitesse selon le cap) ; **détente du gardien depuis le lot `v2-attributs-restants/L37`** (ticket 03d, `shooting.keeper_profile`, lu seul sur l'arrêt) : vitesse du plongeon, 6,0 m/s à 65, 0,04 m/s par point, bornée 4,0 à 7,0 (25 : 4,4 ; 85 : 6,8) ; même loi à l'évaluation du tir et à la résolution ; ni la réaction (Reflexes) ni la portée maximale (2,8 m pour tous, la taille reportée au ticket de la hauteur du tir) ; sans la note, la référence ; **temps au sol du gardien depuis le ticket `v2-attributs-restants/L37b`** (`gardien.ground_time_s`, second rôle, distinct de la détente : pendant le plongeon, puis après) : 0,8 s à 65, − 0,012 s par point, borné 0,5 à 1,3 (25 : 1,28 ; 85 : 0,56), après un plongeon ou un contre-pied sauf ballon capté ; il ne bouge pas et ne joue pas le ballon ; sur un second tir, le temps restant s'ajoute à sa réaction (Reflexes), même loi pour le tireur et pour l'arrêt ; **réaction au crochet depuis le lot `v2-realisme/L19` (ticket `04h`)** : `duel.hook_turn_s`, temps de rotation du défenseur vers la nouvelle course du porteur à la vitesse angulaire d'Agility (même `movement.turn_rate_rad_s`), lu au moment du geste (neutre à 0,25 s, + 8 % de chance du crochet par 0,1 s, 0,85 à 1,2) ; la récupération du battu reste à la physique : même qualité en réaction puis en récupération, pas de double comptage (décision du propriétaire du 07/12/2026) ; lue aussi depuis `v2-realisme/L206` par `defense.py` (`defense.standoff_margin_m`) : le temps qu'un porteur de dos met à se tourner vers le but, retiré de la marge du presseur |
+ | **Balance** | Rester debout et continuer l'action APRÈS un contact | gagner le contact (Strength) | Après une bousculade, le très bon continue sa conduite ou sa frappe ; le moyen tombe ou perd le ballon | Strength (gagner contre rester debout) | **branché dans son rayon depuis le ticket `v2-realisme/12c`** (retiré du tacle, dérogation A3 levée, décision du propriétaire du 14/11/2026) : après un contact perdu (collision dont on reçoit la plus petite part de `duel.contact_share` à plus de 2 m/s de rapprochement, ou tacle subi sans perdre le ballon, faute exclue ; ou part du contact perdue dans un duel aérien, ticket `fusion-sur-main/04b1`), perte de vitesse et délai avant d'agir (`duel.after_contact_speed_loss`, `duel.after_contact_delay_s` : vitesse perdue 99 → 5 %, 62 → 20 %, 11 → 40 % ; délai 99 → 0,1 s, 62 → 0,3 s, 11 → 0,6 s ; porteur : décision repoussée ; sans ballon : ni tacle ni contrôle pendant le délai) ; **contextes « garder le ballon après un contact » et « geste en déséquilibre »** (ticket `v2-attributs-contextes/06`, lot `L15`, poids 0,6, avec Dribbling et Technique 0,4) : touche suivante lâchée (`duel.loose_touch_probability`), contrôle et frappe dégradés pendant 1 s (`duel.off_balance_penalty`) ; Balance sort de la liste de transition |
+ | **Strength** | Gagner le duel de contact (épaule, dos au but, protection du ballon) | rester debout (Balance), le tacle au pied (Tackling) | Point d'appui dos au but ; repousse au marquage sur corner | Balance ; Jumping Reach dans le duel aérien | branché (`duel.py` : résistance du porteur au tacle, seule depuis le ticket `v2-realisme/12c`) ; **collision asymétrique depuis le ticket `v2-realisme/11b`** : `duel.contact_share`, Strength seule contre Strength sur la courbe de duel (part 0,25 à 0,75 : à égalité 50/50, 10 points d'écart 58/42, 40 points ou plus 75/25), qui répartit la correction de position et le choc mou de la collision (`match._resolve_player_collisions`) ; **duel d'épaule à la course depuis le ticket `v2-realisme/11c`** : deux adversaires au contact, côte à côte, vers le même ballon libre (`duel.shoulder_contact`), gagnant tiré sur la courbe de duel partagée, Strength seule (`duel.shoulder_win_probability` : 10 points d'écart 63/37) ; le perdant est décalé de 0,5 m puis perd le contact (12c, Balance : pas de double comptage) ; **placement au contact dans le duel aérien depuis le ticket `fusion-sur-main/04b1`** (report du `v2-realisme/15b1`) : la même part du contact (11b) donne de − 6 à + 6 cm de hauteur effective (`duel_aerien.effective_height_m`), et son perdant subit le contact perdu du 12c (Balance) ; le gagnant de cette part est le fautif possible d'un contact aérien de côté (ticket `fusion-sur-main/04b2`, report du `v2-realisme/15b2`, choix du propriétaire du 24/11/2026, comme la charge du 11c), sans changer le risque de faute (Aggression) ; protection du ballon à créer (`04i`) ; depuis le ticket `v2-realisme/L152` (DEC-206, accepté par le propriétaire le 21/12/2026), un porteur fort fait rater plus de tacles, donc subit indirectement un peu plus de fautes (même tirage, sans lecture ajoutée) |
+ | **Jumping Reach** | Hauteur atteinte en saut (s'ajoute à la taille) | la qualité de la tête une fois au contact (Heading) | Premier au ballon aérien, même face à un plus grand | Taille ; Heading ; Bravery | **branché pour la hauteur atteinte depuis le ticket `v2-hauteur-ballon/03a`** (`portee.player_jump_m`) : détente linéaire de 0,35 m (note 1) à 0,75 m (note 99), s'ajoute à la taille ; un joueur de champ touche le ballon si son centre passe sous le sommet du crâne en saut (`z + r ≤ taille + détente`). Gardien dans sa surface (ticket `v2-hauteur-ballon/03b`) : la même détente s'ajoute à ses mains bras levés (`z + r ≤ 1,258 × taille + détente`), sur le ballon libre comme sur les tirs. **Rayon (anti double comptage)** : Jumping Reach fixe qui *peut* atteindre le ballon ; **duel aérien depuis le ticket `fusion-sur-main/04b1`** (report du `v2-realisme/15b1` de la branche, décision du propriétaire du 30/11/2026 : « Règle de la branche ») : la même taille et la même détente entrent dans la hauteur effective du duel (`duel_aerien.effective_height_m` : taille + détente, entière avec élan à 3 m/s ou plus, 85 % sans, + placement au contact par Strength), **sans bonus en plus** (depuis le `v2-realisme/L55c`, moins la perte due au timing du saut, qui dépend de Heading et jamais de Jumping Reach) ; gagnant tiré sur une courbe en S de l'écart des hauteurs effectives (échelle 0,18 m, de 10 à 90 %) ; capacité physique (R5), pas un contexte du registre : la liste de transition garde Jumping Reach (second contexte à trouver, `v2-attributs-contextes/08`) |
+@@ -33,13 +33,13 @@
+ | **Teamwork** | Discipline collective : tenir et reprendre sa place, choisir l'option qui sert l'équipe | l'envie de courir (Work Rate), le choix optimal (Decisions) | Le haut garde le bloc compact et donne au mieux placé ; le bas quitte sa zone et force seul | Positioning ; Decisions | branché (`bloc.py`, `decision.py`, `defense.py`) pour tenir sa place (ticket v2-collectif/04 : écart toléré avant de se replacer ; depuis `v2-realisme/L119`, l'écart toléré n'est plus un seuil mais l'écart à partir duquel il revient à pleine allure : allure de retour (Work Rate) × min(1, écart / écart toléré), point tenu retiré ; effet indirect sur le volume de course, accepté par le propriétaire le 11/12/2026 : un joueur à 99 court environ 1,2 km de plus par match qu'un joueur à 11, la discipline décidant quand il revient et Work Rate à quelle allure ; même loi pour la fermeture d'une ligne de passe lue (ticket v2-collectif/04b, Positioning) : le peu discipliné la ferme plus lentement, effet indirect accepté par le propriétaire le 11/12/2026, réserve A2 de l'expert ; ces deux effets sont relus à la porte A, `L121`, contre un double comptage avec Work Rate : s'il est confirmé, diagnostic ciblé, pas d'ajustement d'allure) ; **mesure du `L126` (12/12/2026) : double comptage confirmé** : à distance égale de sa place, Teamwork fait varier l'allure demandée de + 42 % à + 363 % sous 9 m (nul au-delà), Work Rate de + 36 % à + 56 % à toute distance, entre 99 et 11 : c'est un effet d'allure, pas de décision ; corrigé par `v2-realisme/L128` (12/12/2026, option 3 du propriétaire, DEC-001) : l'allure de retour ne lit plus Teamwork, pleine allure de Work Rate jusqu'à 1 m de sa place, puis en proportion de l'écart ; Teamwork garde l'étiquette « tenir sa place » et le retard de ligne (`line_lag_s`) ; écart 99 - 11 à distance égale dans ± 2 % et pour suivre la montée de la ligne sans retard (ticket v2-collectif/23 ; depuis `v2-realisme/L114`, le retard dérive de l'écart toléré, une seule lecture de Teamwork : retard proportionnel à l'écart entre 2 m et 9 m, 99 → 0 s, 55 → 0,88 s, 11 → 1,5 s) ; quitter le bloc pour aller au ballon sans rôle (ticket v2-collectif/07 : 99 → 0 %, 55 → 15 %, 11 → 35 %, tiré toutes les 5 s) ; rester derrière le ballon pour l'équilibre en possession installée (ticket v2-collectif/06, même courbe) ; rester dans la garde derrière le ballon pendant l'attaque de la surface (ticket `v2-realisme/43e`, même courbe, un tirage par désignation ; l'indiscipliné monte quand même) ; suivre un pressing d'équipe déclenché (ticket v2-collectif/08 : 99 → 95 %, 55 → 80 %, 11 → 55 %, un tirage par déclenchement) ; l'option qui sert l'équipe : adopter la suite prévue par son passeur (plan de passe, ticket v2-collectif/14 : 99 → 100 %, 55 → 85 %, 11 → 65 %, même courbe que tenir le bloc, un tirage à la première décision du receveur ; Vision voit la cible, Decisions choisit ensuite, trois temps distincts) ; accepter de quitter sa place pour combler celle d'un coéquipier parti (ticket v2-collectif/09 : même courbe, un tirage par trou) ; suivre le contre-pressing à la perte, à 15 m ou moins du ballon (ticket v2-collectif/10 : même tirage que le pressing d'équipe du ticket 08) ; l'intensité du repli ne lit plus Teamwork depuis le ticket `v2-realisme/L138b` (DEC-035, propriétaire, 13/12/2026 : contexte « repli après la perte », poids 0,3, retiré ; Teamwork agit sur le repli par le retard de sa ligne, `line_lag_s`, deux effets « revenir plus tôt » pour un même attribut) |
+ | **Decisions** | Choisir la bonne option au bon moment (tirer, passer, conduire, tacler, attendre) | les options vues (Vision), l'exécution (techniques) | Le bas tire alors qu'un partenaire est seul ; le haut ne force jamais | Vision ; Composure | branché (`decision.py`, `restart.py`) ; choix du receveur d'une remise en jeu, même courbe 95 / 70 / 45 % (`restart.py`) ; choix entre contre-attaque et conservation après une récupération (ticket v2-collectif/11, même courbe : 99 → 95 %, 55 → 70 %, 11 → 45 % de prendre le bon choix) ; refondu au ticket v2-collectif/33 : le porteur prend l'option qu'il **croit** la meilleure, Decisions règle l'ampleur de l'erreur sur la valeur perçue (écart-type 99 → 8 %, 75 → 26 %, 55 → 36 %, 40 → 42 %, 11 → 110 % de la meilleure valeur, réglé pour suivre en match la même courbe 95 / 70 / 45 % ; un choix qui perd moins de 10 % de la valeur du meilleur compte comme le meilleur choix ; choix en deux temps : la direction de conduite avec une erreur gardée pendant la possession, puis conduite, passes et tir avec une erreur par option) : erreurs surtout voisines, rarement absurdes ; il n'entre jamais dans la valeur factuelle ; renoncer au tacle hors urgence défensive (ticket `v2-realisme/11h`, `duel.tackle_attempt_factor`, validé le 16/11/2026) : le taux de tentative (Aggression, inchangé) est multiplié selon l'angle d'approche, par derrière 99 → 0,05, 55 → 0,15, 11 → 0,40, de côté 0,55 / 0,6 / 0,72, de face 1,0 ; facteur 1,0 en urgence (porteur à moins de 20 m avec un angle de tir de moins de 45°, ou dernier rempart) ; dans sa surface, pas d'urgence et prudence de surface 99 → 0,35, 55 → 0,5, 11 → 0,75 (faute = penalty) ; chiffre réel non trouvé (loi 12) ; cette prudence de surface est commune à toutes les fautes (ticket `v2-realisme/21c1`, `duel.box_prudence`, validé le 16/11/2026, même courbe, pas de seconde) : elle multiplie aussi la probabilité de faute de la charge du duel d'épaule (11c) quand le joueur chargé est dans la surface que défend le chargeur ; **contexte « lecture du pressing »** (ticket `v2-collectif/15b1`, poids 0,2) : en construction sous pressing, lire un troisième homme derrière la première ligne ; **contexte « choix défensif »** (ticket `v2-attributs-contextes/04a`, poids 0,7) : le renoncement au tacle par derrière ou de côté du 11h lit ce contexte (Decisions seul avant) et le tacle plongé, lancé à plus de 2 m/s hors urgence, s'y ajoute (taux de tentative 11 → 1,3, 55 → 1,0, 99 → 0,5) ; la prudence de surface reste à Decisions seul ; choix du geste de la tête (ticket `v2-realisme/15c1`, report `fusion-sur-main/04c`) : la même erreur de perception s'applique aux options jugées au contact de la tête (remise, tir, dégagement, amorti), sans courbe nouvelle ; côté visé au tir (ticket `v2-realisme/L100c`, DEC-310) : la même erreur s'applique à la chance de but de chaque côté du but (`shooting.aim_note`) ; **contexte « choix du côté du tir »**, poids 0,7, au pied dans la surface, Decisions seule de loin et de la tête |
+ | **Vision** | Quelles options le joueur **voit** (passes longues, entre les lignes, changements de jeu) | le choix (Decisions), la réussite (Passing) | Le haut voit la passe dans le dos de la défense ; le bas ne voit que le voisin | Passing ; Decisions | branché (`decision.py`, `off_ball.py`) ; lit la course d'un attaquant de surface qui arrive, cible de centre à son point de réception (ticket v2-realisme/43g, courbe de la passe clé `key_pass_spot_probability`, un tirage par coureur et par décision ; la précision du centre reste à Crossing) ; règle aussi l'œil du passeur sur la ligne du hors-jeu (ticket v2-collectif/23, deuxième passe corrigée le 29/10/2026 : angle mort 11 → 0,79 m, 63,4 (moyenne de la base) → 0,5 m, 100 → 0,3 m (la tolérance de l'arbitre), il se resserre quand la Vision monte ; erreur de lecture de la ligne 0,05 m à 99, 0,25 m à 0, soit 0,23 m à 11) ; lit le coup d'après : il ne compte la passe suivante du receveur que vers un coéquipier qu'il voit lui-même, avec la même portée et le même repérage de la passe clé (ticket v2-collectif/13, pas de courbe nouvelle) ; celle du porteur fait tenter ou non l'appel dans le dos au coureur : il juge que son porteur peut le voir (A13) (ticket v2-collectif/16, 99 → 97,5 %, 55 → 84 %, 11 → 68 %) ; fréquence des scans, tours de tête qui rafraîchissent la mémoire de perception (ticket `v2-realisme/08c`, `scan.py` : 99 → 0,6 scan/s, 55 → 0,3, 11 → 0,1 ; Jordet 2013 et 2020 ; la mémoire qu'ils rafraîchissent nourrit la décision du porteur depuis le ticket `v2-realisme/08d`) ; ne touche pas la portée des passes (R1, A15) ; ne filtre pas la relance longue en l'air depuis la zone de construction vers un attaquant ou un milieu offensif (ticket v2-collectif/15a, décision du propriétaire du 17/11/2026 : schéma d'équipe connu, pas une passe à repérer) ; **contexte « lecture du pressing »** (ticket `v2-collectif/15b1`, poids 0,5) : en construction sous pressing, lire un troisième homme derrière la première ligne ; **lu aussi** par `joueur_libre.py` (diagnostic du joueur libre, lot `v2-realisme/L42a` : portée de la Vision refaite pour expliquer une passe non jouée, mesure seule, **sans effet sur le jeu** ; déclaration du ticket `v2-realisme/L138`, 13/12/2026) |
+-| **Anticipation** | Lire l'action avant qu'elle arrive : délai de réaction, lecture des passes et des rebonds | la vigilance dans la durée (Concentration) | Le haut démarre avant les autres et intercepte ; le bas arrive après la bataille | Concentration ; Positioning | branché (`anticipation.py`, `decision.py`, `defense.py`, `match.py`) ; son délai de réaction règle aussi quand un coéquipier lance son appel dans la profondeur après une récupération (ticket v2-collectif/11, pas d'effet nouveau) ; voit le drapeau du hors-jeu et attend le sifflet (ticket v2-collectif/23 : 99 → 70 %, 55 → 45 %, 11 → 20 %) ; le presseur ferme la ligne de passe la plus dangereuse (ticket v2-collectif/08 : 99 → 85 %, 55 → 65 %, 11 → 40 %) ; porteur à 25 m ou moins du but, la bonne lecture est la ligne de tir (ticket `v2-realisme/10k`, même tirage, pas de courbe nouvelle) ; son délai de réaction s'ajoute au temps d'arrivée du compensateur (ticket v2-collectif/09, pas de courbe nouvelle) ; pendant ce délai, le joueur qui vient de perdre le ballon poursuit son action offensive (ticket v2-collectif/10, pas de courbe nouvelle) ; perception du porteur : part de l'élan des adversaires (pendant leur temps de réaction de 0,3 s) qu'il prolonge en jugeant l'espace libre d'une conduite (ticket v2-collectif/33 : 99 → 100 %, 55 → 65 %, 11 → 30 %) ; une faible Anticipation croit libre un espace qui se referme ; qualité de l'extrapolation de la mémoire de perception (ticket `v2-realisme/08b`, `perception_memory.py` : même part que ci-dessus, `decision.anticipation_share`, appliquée à la dernière vitesse vue d'un joueur qu'on ne voit plus ; même effet, aucune courbe nouvelle ; la mémoire nourrit la décision du porteur depuis le ticket `v2-realisme/08d`) ; **contexte « lecture du pressing »** (ticket `v2-collectif/15b1`, poids 0,3) : en construction sous pressing, lire un troisième homme derrière la première ligne ; **contexte « choix défensif »** (ticket `v2-attributs-contextes/04a`, poids 0,3) : lire l'action qui vient pour choisir quand tacler (renoncement du 11h, tacle plongé) ; lire que le centre devient probable : le délai de réaction déclenche l'attaque de la surface, à la place du délai d'appel d'Off the Ball (ticket `v2-realisme/43d`, même courbe, précédent du ticket v2-collectif/11) ; **gardien** : lire le côté du tir quand il part tôt (lot `v2-realisme/L36`, ticket 03l, `shooting.keeper_lean_right` : bon côté 11 / 55 / 99 → 0,50 / 0,60 / 0,73 ; lu seul, hors registre ; la tendance à partir tôt est celle d'Eccentricity, sans double comptage) ; **gardien, sortie sur une passe adverse** : son délai de réaction règle quand il se demande s'il touchera le ballon le premier (ticket `v2-realisme/L101`, `gardien.has_read_pass`, même courbe `reaction_delay_s` : 1,0 s à 11, 0,78 s à 55, 0,44 s à 85) ; une fois la passe lue, il juge la course sans erreur, quelle que soit sa note (limite connue, erreur de jugement à traiter à part) |
++| **Anticipation** | Lire l'action avant qu'elle arrive : délai de réaction, lecture des passes et des rebonds | la vigilance dans la durée (Concentration) | Le haut démarre avant les autres et intercepte ; le bas arrive après la bataille | Concentration ; Positioning | branché (`anticipation.py`, `decision.py`, `defense.py`, `match.py`) ; son délai de réaction règle aussi quand un coéquipier lance son appel dans la profondeur après une récupération (ticket v2-collectif/11, pas d'effet nouveau) ; voit le drapeau du hors-jeu et attend le sifflet (ticket v2-collectif/23 : 99 → 70 %, 55 → 45 %, 11 → 20 %) ; le presseur ferme la ligne de passe la plus dangereuse (ticket v2-collectif/08 : 99 → 85 %, 55 → 65 %, 11 → 40 %) ; porteur à 25 m ou moins du but, la bonne lecture est la ligne de tir (ticket `v2-realisme/10k`, même tirage, pas de courbe nouvelle) ; son délai de réaction s'ajoute au temps d'arrivée du compensateur (ticket v2-collectif/09, pas de courbe nouvelle) ; pendant ce délai, le joueur qui vient de perdre le ballon poursuit son action offensive (ticket v2-collectif/10, pas de courbe nouvelle) ; perception du porteur : part de l'élan des adversaires (pendant leur temps de réaction de 0,3 s) qu'il prolonge en jugeant l'espace libre d'une conduite (ticket v2-collectif/33 : 99 → 100 %, 55 → 65 %, 11 → 30 %) ; une faible Anticipation croit libre un espace qui se referme ; qualité de l'extrapolation de la mémoire de perception (ticket `v2-realisme/08b`, `perception_memory.py` : même part que ci-dessus, `decision.anticipation_share`, appliquée à la dernière vitesse vue d'un joueur qu'on ne voit plus ; même effet, aucune courbe nouvelle ; la mémoire nourrit la décision du porteur depuis le ticket `v2-realisme/08d`) ; **contexte « lecture du pressing »** (ticket `v2-collectif/15b1`, poids 0,3) : en construction sous pressing, lire un troisième homme derrière la première ligne ; **contexte « choix défensif »** (ticket `v2-attributs-contextes/04a`, poids 0,3) : lire l'action qui vient pour choisir quand tacler (renoncement du 11h, tacle plongé) ; lire que le centre devient probable : le délai de réaction déclenche l'attaque de la surface, à la place du délai d'appel d'Off the Ball (ticket `v2-realisme/43d`, même courbe, précédent du ticket v2-collectif/11) ; **gardien** : lire le côté du tir quand il part tôt (lot `v2-realisme/L36`, ticket 03l, `shooting.keeper_lean_right` : bon côté 11 / 55 / 99 → 0,50 / 0,60 / 0,73 ; lu seul, hors registre ; la tendance à partir tôt est celle d'Eccentricity, sans double comptage) ; **gardien, sortie sur une passe adverse** : son délai de réaction règle quand il se demande s'il touchera le ballon le premier (ticket `v2-realisme/L101`, `gardien.has_read_pass`, même courbe `reaction_delay_s` : 1,0 s à 11, 0,78 s à 55, 0,44 s à 85) ; une fois la passe lue, il juge la course sans erreur, quelle que soit sa note (limite connue, erreur de jugement à traiter à part) ; depuis `v2-realisme/L206` (DEC-353), le même délai de réaction règle à quelle distance le presseur s'arrête du porteur (`defense.standoff_margin_m`) et à quelle vitesse il approche (`movement.step`, `reaction_s`) : le haut se tient plus près et arrive plus vite ; une seule inégalité, un seul délai |
+ | **Concentration** | Garder sa vigilance tout le match : probabilité de « trous » (oubli de marquage, réaction tardive) qui augmente en fin de match et juste après un but | la qualité de lecture (Anticipation) | Le bas a des absences, surtout en fin de match et après avoir marqué ; le haut est régulier | Anticipation ; Marking ; Stamina (fatigue) | à créer (`v2-collectif/21`) ; non branchée à la perte du ballon (ticket v2-collectif/10) : règle R3, elle n'agit qu'en fin de match ou après un but |
+ | **Positioning** | Placement **défensif de zone** sans adversaire désigné : être à la bonne hauteur, fermer les couloirs, couvrir (rayon précisé au ticket `v2-realisme/L138`, 13/12/2026 : suivre la ligne qui bouge revient à Teamwork, `L114`) | suivre un adversaire précis (Marking) | Le haut est toujours au bon endroit sans courir ; le bas laisse des trous entre les lignes | Marking ; Anticipation ; Teamwork | branché (`bloc.py`) sans ballon (ticket v2-collectif/04 : erreur de placement dans le bloc) ; la même erreur règle la place de la couverture (ticket v2-collectif/07) ; la même erreur règle la place du compensateur (ticket v2-collectif/09) ; la hauteur de la ligne dépend de l'attaquant que le défenseur le plus bas perçoit comme le plus avancé, sans changer son rayon (placement ; ticket `v2-realisme/08e`) ; **gardien** : justesse de son placement sur la bissectrice (ticket `v2-realisme/L35c`, `gardien.positioning_error_m` : erreur moyenne 11 / 55 / 99 → 0,95 / 0,55 / 0,15 m, tirée toutes les 3 s, gardée tant que le porteur arme ; le tireur décide sans la voir, la frappe se joue sur la vraie place ; hors registre ; **même erreur en face-à-face**, « fermer l'angle », depuis le `v2-realisme/L100b`, DEC-308) ; **contextes « couverture de la profondeur » et « placement sur une ligne de passe »** (ticket `v2-attributs-contextes/04b`, lot `L15`, poids 0,6 avec Anticipation 0,4) : le couvreur désigné du 10c ne recule que s'il lit la menace (`bloc.depth_read_probability`), un défenseur sans rôle va fermer la ligne de passe proche (`bloc.lane_read_probability`) ; Positioning sort de la liste de transition |
+ | **Flair** | Tendance à tenter l'inattendu (geste rare, passe aveugle, dribble au lieu de la passe simple) | la réussite du geste (Technique, Dribbling) | Le haut surprend une défense fermée et perd plus de ballons ; le bas joue simple et prévisible | Technique ; Decisions | branché pour un geste : penser à la talonnade (ticket `v2-realisme/07e`, `decision.backheel_idea_probability`, chance par décision 0,12 à 99, 0,06 à 55, 0,005 à 11) ; **contexte « goût du risque »** (ticket `v2-attributs-contextes/05`, lot `L14`, poids 0,8) : le porteur surestime les options risquées à fort gain (contournement, crochet, frappe de loin, passe qui fait gagner 15 m), de - 0,15 à + 0,15 fois la meilleure valeur, sans toucher leur valeur réelle ni l'erreur de Decisions ; second contexte du registre à trouver (liste de transition, ticket `v2-attributs-contextes/08`) ; reste à créer (`v2-collectif/19`, qui remplace `v2-cerveau-joueurs/05` ; gestes `v2-attributs-restants/07a`, `10a`, `11`) ; **lu aussi** par `joueur_libre.py` (diagnostic du joueur libre, lot `v2-realisme/L42a` : note enregistrée pour information, mesure seule, **sans effet sur le jeu** ; déclaration du ticket `v2-realisme/L138`, 13/12/2026) |
+ | **Composure** | Amortir la **pression** sur toutes les actions (adversaire proche, moment clé) | la qualité de base de l'action | Sous pression, le haut garde sa précision ; le bas se précipite. Sans pression : aucune différence | Finishing ; Passing ; First Touch | branché (`possession.py`, `shooting.py`, `decision.py`) (passe et contrôle sous pression, v2-socle/04 ; tir sous pression seulement depuis le ticket v2-collectif/28a : défenseur de champ le plus proche dans le rayon StatsBomb (0,15 x distance au but + 0,85 m, 4,5 m au plus) : -40 % à moins de 1 m, -25 % à 1-2 m, -10 % à 2-3,5 m, moitié dans le dos ; Composure 99 en récupère un tiers, courbe propre au tir ; dérogation A2 levée) ; celle du receveur entre dans la valeur que le porteur donne à une passe, par la réussite de la passe suivante sous pression (ticket v2-collectif/13, même formule) ; perception du porteur sous pression seulement : l'erreur de Decisions est multipliée par 1 + gêne × k, k 99 → 0,2, 55 → 0,6, 11 → 1 (ticket v2-collectif/33) ; mélange voulu avec Decisions dans la perception (dérogation A14 : le sang-froid n'agit que sur la lucidité du choix, l'exécution reste à la passe et au tir) |
+ | **Determination** | Garder l'intensité et la qualité quand ça tourne mal : mené au score, fin de match, après une erreur | l'effort de base (Work Rate) | Mené 0-2 à la 80e, le haut est toujours à 100 % ; le bas baisse les bras | Work Rate ; Leadership | à créer (`v2-collectif/21` ; gestion du score `v2-coach-et-gestion-de-match/02`, `04`) |
+-| **Aggression** | Engagement au contact : tôt et fort, ou temporiser ; risque de faute et de carton | la qualité du geste (Tackling) | Le haut récupère haut et fait des fautes ; le bas laisse l'adversaire se retourner | Tackling ; Bravery ; Work Rate (pressing) | branché (`match.py` et `duel.py` : fréquence des tacles et faute ; `defense.py`) ; distance d'arrêt du presseur face au porteur (ticket v2-collectif/08 : 99 → 0,8 m, 55 → 1,2 m, 11 → 1,6 m) ; **faute du duel aérien depuis le ticket `fusion-sur-main/04b2`** (report du `v2-realisme/15b2`) : même probabilité de faute que le tacle (`duel.foul_probability`), × un facteur selon la situation (`duel_aerien.foul_chance` : épaule contre épaule 0,10, par derrière 0,50, bascule 0,80), seul rôle d'Aggression dans le duel aérien (Strength ne désigne que le fautif possible d'un contact de côté ; prudence de surface : Decisions, 21c1) ; à revoir (socle 03) ; faute du tacle tirée ensuite selon l'issue du tacle (ticket `v2-realisme/L152`, DEC-206 : Aggression fixe la base, l'issue la module, sans seconde lecture) ; plus lu pour le gardien face au porteur depuis le ticket `v2-realisme/L100a1` (il plonge, `match._keeper_dive`) |
++| **Aggression** | Engagement au contact : tôt et fort, ou temporiser ; risque de faute et de carton | la qualité du geste (Tackling) | Le haut récupère haut et fait des fautes ; le bas laisse l'adversaire se retourner | Tackling ; Bravery ; Work Rate (pressing) | branché (`match.py` et `duel.py` : fréquence des tacles et faute ; `defense.py`) ; distance d'arrêt du presseur face au porteur (ticket v2-collectif/08 : 99 → 0,8 m, 55 → 1,2 m, 11 → 1,6 m) ; **faute du duel aérien depuis le ticket `fusion-sur-main/04b2`** (report du `v2-realisme/15b2`) : même probabilité de faute que le tacle (`duel.foul_probability`), × un facteur selon la situation (`duel_aerien.foul_chance` : épaule contre épaule 0,10, par derrière 0,50, bascule 0,80), seul rôle d'Aggression dans le duel aérien (Strength ne désigne que le fautif possible d'un contact de côté ; prudence de surface : Decisions, 21c1) ; à revoir (socle 03) ; faute du tacle tirée ensuite selon l'issue du tacle (ticket `v2-realisme/L152`, DEC-206 : Aggression fixe la base, l'issue la module, sans seconde lecture) ; plus lu pour le gardien face au porteur depuis le ticket `v2-realisme/L100a1` (il plonge, `match._keeper_dive`) ; depuis `v2-realisme/L206`, la marge pour réagir (Anticipation) s'ajoute à cette distance d'arrêt |
+ | **Bravery** | Accepter le contact risqué : tête dans la mêlée, contrer un tir, plonger dans les pieds | l'envie d'aller au contact au sol (Aggression) | Le haut bloque les frappes et va au duel aérien ; le bas retire la jambe | Jumping Reach ; Heading ; Aggression | à créer (`v2-realisme/17b` ; aérien `15b` ; blessures `v2-attributs-restants/09b`) |
+ | **Leadership** | Effet sur les **coéquipiers** : amortit la baisse de moral après un but encaissé | son propre jeu | Une équipe avec un vrai leader décroche moins quand le match tourne mal | Determination des coéquipiers | à créer (`v2-realisme/17c`) |
+ 
+@@ -47,7 +47,7 @@
+ 
+ | Attribut | Rayon propre | Ne pilote pas | Où on le voit | Liens | État |
+ |---|---|---|---|---|---|
+-| **First Touch** | Réception : contrôle simple, contrôle orienté, contrôle raté | le geste qui suit (Technique, Passing) | Sur un ballon rapide ou sous pression, le haut oriente en un temps ; le bas perd une seconde | Composure ; Technique | branché (`possession.py`) ; **et pour l'idée de jouer de première** (ticket `v2-collectif/31a`, `decision.one_touch_idea_probability`, moyenne avec Technique, A16 ; contexte « idée de jouer de première » du registre) ; **contrôle orienté** (ticket `v2-collectif/31b`, `possession.oriented_control_probability`, 25 / 50 / 75 % à 11 / 55 / 99) : First Touch règle la chance d'orienter le contrôle, qui règle le temps avant la première décision (x 0,6 ou x 1,4 de 2,3 s) et tourne le corps vers le jeu ; il ne règle plus ce temps directement (déplacé, pas ajouté) ; ballon dur moins souvent orienté (ticket `v2-collectif/31c`, cumul avec Technique, A17) ; au contact de la tête, la même chance de contrôle (`possession.control_probability`, même loi que la réception) pondère la valeur de l'amorti dans le choix du geste (ticket `v2-realisme/15c1`, report `fusion-sur-main/04c`) : lecture de l'effet existant, pas un effet nouveau ; à revoir : `v2-realisme/07d` |
++| **First Touch** | Réception : contrôle simple, contrôle orienté, contrôle raté | le geste qui suit (Technique, Passing) | Sur un ballon rapide ou sous pression, le haut oriente en un temps ; le bas perd une seconde | Composure ; Technique | branché (`possession.py`) ; **et pour l'idée de jouer de première** (ticket `v2-collectif/31a`, `decision.one_touch_idea_probability`, moyenne avec Technique, A16 ; contexte « idée de jouer de première » du registre) ; **contrôle orienté** (ticket `v2-collectif/31b`, `possession.oriented_control_probability`, 25 / 50 / 75 % à 11 / 55 / 99) : First Touch règle la chance d'orienter le contrôle, qui règle le temps avant la première décision (x 0,6 ou x 1,4 de 1,7 s depuis le `v2-realisme/L206`, 2,3 avant) et tourne le corps vers le jeu ; il ne règle plus ce temps directement (déplacé, pas ajouté) ; ballon dur moins souvent orienté (ticket `v2-collectif/31c`, cumul avec Technique, A17) ; au contact de la tête, la même chance de contrôle (`possession.control_probability`, même loi que la réception) pondère la valeur de l'amorti dans le choix du geste (ticket `v2-realisme/15c1`, report `fusion-sur-main/04c`) : lecture de l'effet existant, pas un effet nouveau ; à revoir : `v2-realisme/07d` |
+ | **Passing** | Exécution de la passe : réussite selon la difficulté, et **dosage** (vitesse, dans la course) | voir l'option (Vision), centrer (Crossing) | Passes faciles : la différence est dans le dosage ; passes difficiles : écart énorme | Vision ; Technique ; Decisions | branché (`possession.py`, `off_ball.py`) ; **loi d'écart continue depuis le lot `v2-realisme/L38a`** (`possession.pass_error_sigmas`) : le point visé est tourné d'un angle tiré (écart-type 6° à 11, 3° à 55, 1,5° à 99) et sa distance allongée ou raccourcie (écart-type 13 %, 7,5 %, 2,25 %), bornés à 3 écarts-types ; la pression sur le passeur (atténuée par Composure) les élargit (× 1 + pression), ni la distance (l'angle fixe suffit) ni le marquage du receveur ; la chance évaluée lit la même loi (part du tir dans la zone du receveur, 1 m plus 0,8 m par seconde de trajet) ; tables de coupe et passe ratée non perdue provisoires jusqu'au `L38b` ; à revoir (dosage : `v2-collectif/36a`, `36b`) ; celui du receveur entre dans la valeur que le porteur donne à une passe : la réussite de sa passe suivante (ticket v2-collectif/13, même formule, pas de courbe nouvelle) ; celui du porteur fait tenter ou non l'appel dans le dos au coureur : sait-il le servir ? (ticket v2-collectif/16, même courbe que la Vision, tirage distinct) ; exécute aussi la relance longue en l'air (ticket v2-collectif/15a) : même loi d'écart depuis le `L38a` (à 50 m : 40 → 47 %, 55 → 64 %, 70 → 80 % de passes précises ; 47 / 69 / 87 % avec l'ancienne difficulté), pas de coupe en vol ; Decisions et Composure y jouent par la perception, sans effet nouveau |
+ | **Technique** | Gestes **difficiles** : une touche, volée, extérieur, contrôle en pleine course | les gestes simples | Sur un geste difficile, le haut réussit, le bas joue simple ou rate | First Touch ; Flair | branché pour un geste : précision de la talonnade (ticket `v2-realisme/07e`, `possession.pass_accuracy_probability`, Technique à la place de Passing ; depuis le lot `v2-realisme/L38a`, écart de la passe multiplié par 1,8 au lieu de la difficulté + 20) ; **contrôle d'un ballon dur** (ticket `v2-collectif/31c`, `possession.hard_ball_technique_share` : part de la gêne d'un ballon plus rapide que 6 m/s compensée, 0,2 à 11, 0,8 à 99, A17) ; **passe de première** (ticket `v2-collectif/31a`) : idée d'y jouer, moyenne avec First Touch (`decision.one_touch_idea_probability`, A16 ; contexte « idée de jouer de première »), et précision du geste (`possession.one_touch_precision`, 0,85 à 11, 0,98 à 99 ; même calcul à la décision et à l'exécution) ; reste à créer : `34a`, `34b`, `34d` (tir), `36a`, `36b`, `32b` (passe), `v2-attributs-restants/10a` (finition) ; porteur tête haute, cumulé avec Dribbling (ticket `v2-realisme/08c`, `scan.head_up_share` : 0,4 de la note composée ; contexte « porteur tête haute » du registre, A15) ; **contexte « goût du risque »** (ticket `v2-attributs-contextes/05`, lot `L14`, poids 0,2) : oser le geste qu'il a le pied pour réussir (valeur perçue des options risquées ; la réussite du geste reste à Dribbling, Long Shots, Passing) |
+ | **Dribbling** | Conduite serrée et élimination en un contre un | la vitesse (Pace), les changements de direction du corps (Agility) | Le haut élimine et attire deux défenseurs ; le bas perd le ballon au premier contact | Agility ; Balance ; Flair | **agit sur l'issue réelle depuis le ticket `v2-realisme/04a`** : une seule fonction (`decision.keep_ball_probability`, chance de garder le ballon 99 → 95 %, 55 → 83 %, 11 → 71 % au contact sur 1,5 s, un dixième de ce risque sans adversaire à 5 m) sert à évaluer l'option et à tirer la perte à chaque intervalle de décision (`decision.dribble_lost`, flux DUEL) ; le tacle reste tiré à part, contre Strength et Balance ; **depuis le ticket `v2-realisme/L151` (DEC-045, DEC-048)**, la perte tirée n'attribue plus le ballon : la touche du pas lui échappe (`conduite.LOOSE_TOUCH_STRETCH`), jouée sur le terrain (ballon pris entre deux touches, puis contrôle par First Touch), sans nouvelle lecture d'attribut. **vitesse balle au pied depuis le ticket `v2-realisme/04d`** : `decision.dribble_speed_factor`, 0,85 de la vitesse max à Dribbling 55 (0,90 à 99, 0,80 à 11) sans adversaire à 5 m, jusqu'à 15 % de moins au contact, même fonction pour l'espace atteint et pour le déplacement ; Pace reste la vitesse max ; depuis le ticket `04d2`, le porteur court aussi au rendez-vous de sa touche à cette vitesse (avant : à celle de la touche, qui l'empêchait d'accélérer), écart visible à contexte égal (banc de profils 99 / 11 : + 0,014 de la vitesse max). **Longueur de touche depuis le lot `v2-realisme/L17` (ticket `04e`)** : `conduite.touch_length_m`, distance au plus loin du ballon poussé devant le porteur multipliée par 1,25 à 11, 1 à 55, 0,75 à 99 (lecture directe par la façade, un seul attribut ; la vitesse de course qu'elle lit reste celle de Pace et du 04d, sans double comptage) ; **contournement depuis le lot `v2-realisme/L18` (ticket `04g`)** : `duel.take_on_probability`, Dribbling du porteur contre Tackling du défenseur sur la courbe de duel partagée (0,45 à notes égales), même fonction au choix et à la résolution ; la vitesse relative réelle la module sans attribut ; **crochet depuis le lot `v2-realisme/L19` (ticket `04h`)** : `duel.hook_probability`, Dribbling contre Tackling (0,50 à notes égales), même fonction au choix et à la résolution ; duel `04i` à venir ; porteur tête haute, cumulé avec Technique (ticket `v2-realisme/08c`, `scan.head_up_share` : 0,6 de la note composée, 99 → 100 % du temps tête haute, 55 → 60 %, 11 → 25 % ; contexte « porteur tête haute » du registre, A15) ; **conduite vers une ligne (`v2-realisme/L201`, DEC-299)** : sortir se paie comme une perte et entrer dans le but en vaut un, avec la même chance de garder le ballon, sans nouvelle lecture d'attribut ; **contre le plongeon du gardien** (ticket `v2-realisme/L100a1`, DEC-303) : face à One on Ones (`match._keeper_dive`), après avoir joué sur la longueur de touche (ballon plus ou moins loin du pied) : deux étapes, cumul mesuré à l'ombre (chance du gardien 62 % sous 70, 37 % à 70 et plus) |
+@@ -202,7 +202,14 @@ Deux attributs du même joueur qui changent la même grandeur au rejeu d'un pas
+ | Anticipation + Teamwork | `think.cible` | `tenir sa place` (`bloc.Bloc.replacement`, bloc.py:859 ; ligne de passe lue et fermée, bloc.py:867, tirage bloc.py:683 ; retard `bloc.line_lag_s`, bloc.py:385) | A : lire la ligne de passe et aller la fermer (contexte « placement sur une ligne de passe », `contextes.py:106`, 04b) : l'endroit ; T : délai à suivre la ligne quand elle bouge : le moment, jamais l'endroit ni la vitesse ; aucun rôle réciproque (test `test_anticipation_et_teamwork_gardent_chacun_leur_role_sur_la_place`) | vue au `L138a` (graines 32 à 63, jamais tranchée) puis au `L186` (instant 73, mesure M1 : 100 % de l'effet d'Anticipation par la ligne lue) ; scène rare `_lane_read_on_reception` (DEC-037), **preuve post-hoc — scène déterministe (graine 12) trouvée pendant la série ; existence seulement, fréquence non revendiquée ; rôles séparés vérifiés par mutation sur moteur actuel** ; toute future utilisation de la paire comme critère (fréquence, typicalité) exige une scène pré-enregistrée avant série (réserve A1 de l'expert au `L186`, acceptée par le propriétaire le 20/12/2026) ; DEC-189 | propriétaire, 20/12/2026 : « A. Déclarer la paire : Anticipation choisit l'endroit (la ligne de passe fermée), Teamwork règle le moment (le retard à suivre la ligne). […] aucun code moteur. » |
+ | Anticipation + Teamwork | `think.cible` | `se replacer` (`bloc.Bloc.target`, bloc.py:830 ; couverture de la profondeur, bloc.py:790, tirage bloc.py:663 ; retard `bloc.line_lag_s`, bloc.py:388, lu bloc.py:748) | A : lire la menace dans le dos (contexte « couverture de la profondeur », `10c`), qui décide du recul de 3 m du couvreur ; T : délai à suivre la ligne quand elle bouge : le moment, jamais l'endroit ni la vitesse ; effets indépendants au rejeu (3,00 m et 3,88 m) | `L195` (graine de scène 2, instant 41, `L195-paire.log` ; cumul déjà présent dans le moteur d'avant) ; scène dédiée `_depth_cover_in_a_slow_line` avec le Teamwork du couvreur libre, trouvée après le cas : existence seulement, fréquence non revendiquée ; ne valide pas le retard appliqué au recul de la ligne (dette D-68) ; DEC-262 | propriétaire, 24/12/2026 : « Garder les deux (Recommandé) » |
+ | Anticipation + Pace | `think.cible` | `se replacer` (`bloc.Bloc.target`, bloc.py:830 ; hauteur de ligne, bloc.py:639 ; couverture de la profondeur, bloc.py:790, tirage bloc.py:663) | Pace : seulement par le défenseur le plus lent de la dernière ligne, qui fait reculer toute la ligne (ticket 05), jamais individuellement ; A : lire la menace dans le dos (contexte « couverture de la profondeur », `10c`), qui décide si le couvreur désigné recule, jamais de combien (3 m) | `v2-realisme/L54a` : un cas sur les graines 0 à 31 (graine 24, instant 14 : 3,08 m par la ligne, 3,00 m par la couverture) ; les deux reculs s'additionnent contre la même menace, cumul à relever au `L54b` ; scène rare `_depth_cover_in_a_slow_line` (DEC-037), **construite après le cas : existence seulement, fréquence non revendiquée** (16 graines de scène sur 40, `L54a-scene-paire.log`) ; DEC-255 | propriétaire, 23/12/2026 : « Garder les deux (Recommandé) » |
+-| Aggression + Anticipation | `think.cible` | `presser` (`defense.press_point`, defense.py:401) | Ag : distance d'engagement (distance d'arrêt) ; A : côté fermé, selon la ligne de passe lue | État des deux attributs | propriétaire, 13/12/2026 (Q7 du `L138a` : « Oui, deux rôles distincts ») |
++| Aggression + Anticipation | `think.cible` | `presser` (`defense.press_point`, defense.py:423 ; `defense.standoff_margin_m`, defense.py:402) | Ag : distance d'engagement (distance d'arrêt) ; A : côté fermé, selon la ligne de passe lue, et marge ajoutée à cette distance pour réagir au départ du porteur ; les deux distances s'additionnent | État des deux attributs ; DEC-353, DEC-357 | propriétaire, 13/12/2026 (Q7 du `L138a` : « Oui, deux rôles distincts »), côté fermé ; 30/12/2026 (`L206` : « Oui, on garde les trois qualités »), marge |
++| Acceleration + Aggression | `think.cible` | `presser` (`defense.press_point`, defense.py:423 ; `defense.standoff_margin_m`, defense.py:402) | Ag : distance d'arrêt, plancher jamais franchi ; Acc : seulement s'il atteint le ballon avant le porteur, ce qui annule la marge | R5 ; DEC-353, DEC-357 | propriétaire, 30/12/2026 (`L206` : « Oui, on garde les trois qualités ») |
++| Aggression + Pace | `think.cible` | `presser` (`defense.press_point`, defense.py:423 ; `defense.standoff_margin_m`, defense.py:402) | Ag : distance d'arrêt, plancher jamais franchi ; Pace : seulement s'il atteint le ballon avant le porteur, ce qui annule la marge | R5 ; DEC-353, DEC-357 | propriétaire, 30/12/2026 (`L206` : « Oui, on garde les trois qualités ») |
++| Anticipation + Pace | `think.cible` | `presser` (`defense.press_point`, defense.py:423 ; `defense.standoff_margin_m`, defense.py:402) | A : marge pour réagir au départ du porteur, et côté fermé ; Pace : annule cette marge s'il atteint le ballon le premier, sans s'y ajouter | R5 ; DEC-353, DEC-357 | propriétaire, 30/12/2026 (`L206` : « Oui, on garde les trois qualités ») |
++| Anticipation + Pace | `defense.standoff_margin_m` | — | A : taille de la marge ; Pace : l'annule s'il atteint le ballon le premier | R5 ; DEC-353, DEC-357 | propriétaire, 30/12/2026 (`L206` : « Oui, on garde les trois qualités ») |
++| Acceleration + Anticipation | `defense.standoff_margin_m` | — | presseur : A : taille de la marge ; Acc : l'annule s'il atteint le ballon avant le porteur, sans s'y ajouter | R5 ; DEC-353, DEC-357 | propriétaire, 30/12/2026 (`L206` : « Oui, on garde les trois qualités ») |
++| Acceleration + Agility | `defense.standoff_margin_m` | — | presseur : Agility : freiner l'élan contraire au ballon ; Acceleration : montée en vitesse ensuite ; ensemble, un seul temps d'arrivée, qui annule la marge s'il atteint le ballon avant le porteur, sans s'y ajouter | R5 ; DEC-286, DEC-353, DEC-357, DEC-358 | propriétaire, 30/12/2026 (`L206` : « Garder », défenseur agile lancé à contresens) |
++| Agility + Pace | `defense.standoff_margin_m` | — | presseur : Agility : freiner l'élan contraire au ballon ; Pace : vitesse atteignable ensuite ; ensemble, un seul temps d'arrivée, qui annule la marge s'il atteint le ballon avant le porteur, sans s'y ajouter | R5 ; DEC-286, DEC-353, DEC-357, DEC-358 | propriétaire, 30/12/2026 (`L206` : « Garder », défenseur agile lancé à contresens) |
+ | Jumping Reach + Taille | `think.cible` | `venir au ballon` (`anticipation.receiving_point`, anticipation.py:238 ; `portee.player_ceiling_m`, portee.py:121) | hauteur atteinte = taille + détente, même modèle que le duel aérien | lignes Jumping Reach et Taille (« s'ajoute ») | propriétaire, 13/12/2026 (Q5 du `L138a` : « Oui, même modèle de hauteur ») |
+ | Dribbling + Pace | `decision.receiver_space_danger` | — | Pace : vitesse maximale ; Dr : part de cette vitesse balle au pied (`decision.free_point`, 04d) | A14 ; R5 (cumul d'une capacité et d'une technique, comme le temps d'arrivée) | propriétaire, 13/12/2026 |
+ | Decisions + Long Shots | `shooting.occasion_quality` | — | D : part des tirs visés du côté le plus ouvert (`shooting.aim_shares`) ; LS : précision de la frappe de loin (`shooting.shot_error_sigma`) ; chance de but : les deux y entrent, l'une par le côté, l'autre par l'écart | DEC-310 (loi du côté pour tous les tirs, Decisions seule de loin) | propriétaire, 27/12/2026 (« Oui, code la règle du côté visé pour tous les tirs. ») |
+diff --git a/docs/REGISTRE_CONSTANTES.md b/docs/REGISTRE_CONSTANTES.md
+index 76d766f..84be264 100644
+--- a/docs/REGISTRE_CONSTANTES.md
++++ b/docs/REGISTRE_CONSTANTES.md
+@@ -47,6 +47,7 @@ Créé le 17/12/2026 (DEC-095), lot `methode/CON-01` (1 h), section « Outillage
+ | Écart de timing du saut selon Heading (`portee.TIMING_SIGMA_POINTS`, `L55c`) | 0,15 s (Heading 11) à 0,03 s (Heading 99), linéaire | `portee.timing_sigma_s`, lue par `match._draw_timing` ; perte ½·g·Δt² (`portee.timing_loss_m`), au plus la détente | paramètre de loi (courbe d'attribut) | DEC-229, validée par le propriétaire le 22/12/2026 (« Tout valider ») ; valeur réelle non trouvée ; à calibrer (CAL-01) | σ nul : tous sautent au bon moment, Heading n'entre plus dans l'atteinte ni dans le duel ; courbe plate : plus d'écart entre bons et mauvais joueurs de tête au duel, à hauteur égale |
+ | Marge du contact au front (`tete.NECK_MARGIN_M`, `L55c`) | 0,20 m sous le plafond du joueur | `tete.neck_share` ; `match._head_instant` (hauteur où il laisse descendre le ballon) | paramètre de loi (géométrique) | DEC-229, validée par le propriétaire le 22/12/2026 (« Tout valider ») ; ordre de grandeur : du sommet du crâne au front ; valeur réelle non trouvée ; à calibrer (CAL-01) | 0 : toute tête est prise au sommet du crâne à pleine force (défaut mesuré à la base du `L55c` : 88 % des têtes seules à moins de 5 cm du sommet) |
+ | Part du cou au sommet de la portée (`tete.NECK_FLOOR`, `L55c`) | 0,3 (sans unité) | `tete.neck_share`, × `tete.head_speed_mps` | paramètre de loi | DEC-229, validée par le propriétaire le 22/12/2026 (« Tout valider ») ; valeur réelle non trouvée ; à calibrer (CAL-01) | 1 : la hauteur du contact ne change plus la force ; 0 : ballon renvoyé par son seul rebond et l'élan du corps |
++| Durée moyenne d'un contrôle sans pression, First Touch 55 (`possession.RECEPTION_CALM_S`, `L206`) | 1,7 s (2,3 avant) | définie dans `possession.py` ; facteurs 0,6 (orienté) et 1,4 (non orienté), puis orientation du corps et pression | paramètre de loi | DEC-353, propriétaire, 30/12/2026. Calée sur la durée d'une possession après une passe : 1,62 s dans 20 vrais matchs, 2,00 s chez nous à 2,3 s, 1,65 s à 1,7 s. Limite : le contrôle seul n'est pas observable au réel | valeur 2,3 s : possession 2,00 s et 66 % des porteurs serrés à 1 s ; à 1,7 s seule : 1,62 s et 63 % |
+ 
+ ## Registre : constantes des comportements défensifs
+ 
+diff --git a/docs/REGISTRE_COUCHES_V2.md b/docs/REGISTRE_COUCHES_V2.md
+index 5770d64..e4f0c41 100644
+--- a/docs/REGISTRE_COUCHES_V2.md
++++ b/docs/REGISTRE_COUCHES_V2.md
+@@ -25,7 +25,7 @@ Colonne « Couches inscrites » : les seules fonctions autorisées à poser une
+ |---|---|---|---|---|---|---|
+ | Revenir à sa place, sans ballon | `REPLACEMENT` | `cerveau.decide` (décide) ; `cerveau.think` (ballon mort seulement : place de départ ou place dans le bloc, au trot) | `bloc.Bloc.replacement` (place du bloc, `bloc.Bloc.reference`, décalée de l'erreur `bloc.Bloc.placement_error` ; ligne de passe lue en défense placée) | `defense.replacement_intensity` × `bloc.return_share` ; urgence `defense.retreat_urgent` | v2-collectif/04, 02d, 02e, 04b, 09b, 10c, 12d, 25b, L108b, L114, L116, L119, L128 ; L51b (pendant le vol d'une passe adverse, la hauteur de ligne garde la lecture de la pression faite sur le passeur et le couvreur de la profondeur reste désigné ; même référence, aucune couche ni lecture d'attribut nouvelle) ; L191 (la hauteur de la dernière ligne sans ballon ne dépasse jamais le ballon, DEC-234 ; même référence, aucune couche ni lecture d'attribut nouvelle) ; 29 (ballon mort) | Work Rate (allure), Positioning (erreur), Teamwork (retard de ligne `bloc.line_lag_s`, étiquette `bloc.holds_place`), Pace (urgence) |
+ | Tenir sa place, en possession | `TENIR` | `cerveau.decide` | `bloc.Bloc.replacement`, même loi que sans ballon | `defense.replacement_intensity` (trot de possession) × `bloc.return_share` | v2-realisme/02f, 12d, L119, L128 | Work Rate, Teamwork (étiquette, retard de ligne) |
+-| Presser | `PRESSEUR` | `defense.DefensiveRoles.update` (décide cible et allure du presseur attribué) ; `cerveau.decide` (relais ; décide seul le presseur sans attribution : indiscipline ou sans rôles d'équipe, section 4 ; pendant une passe adverse en vol, le joueur sans rôle suit la même branche, avec pour porteur le receveur à son point de réception, porteur virtuel exposé par la mise à jour des rôles de la défense, source unique, lu par le cerveau, `L188`, DEC-213) | `defense.press_point` (ligne de passe ou de tir fermée) ; sans attribution : le ballon (pendant une passe adverse en vol : le point de réception du receveur, jamais le ballon), ou derrière le presseur affecté | `defense.press_intensity` ; sans attribution : pleine allure | v2-collectif/07, 08, 10a, 10k, 11g, v2-realisme/L188 | Work Rate (allure, repos `defense.press_rest_s`), Teamwork (sortir du bloc, `defense.leave_probability`), Anticipation (situation perçue) |
++| Presser | `PRESSEUR` | `defense.DefensiveRoles.update` (décide cible et allure du presseur attribué) ; `cerveau.decide` (relais ; décide seul le presseur sans attribution : indiscipline ou sans rôles d'équipe, section 4 ; pendant une passe adverse en vol, le joueur sans rôle suit la même branche, avec pour porteur le receveur à son point de réception, porteur virtuel exposé par la mise à jour des rôles de la défense, source unique, lu par le cerveau, `L188`, DEC-213) | `defense.press_point` (ligne de passe ou de tir fermée, à la distance d'arrêt plus `defense.standoff_margin_m`, L206) ; sans attribution : le ballon (pendant une passe adverse en vol : le point de réception du receveur, jamais le ballon), ou derrière le presseur affecté | `defense.press_intensity` ; sans attribution : pleine allure | v2-collectif/07, 08, 10a, 10k, 11g, v2-realisme/L188, L206 (même couche : distance d'arrêt et vitesse d'approche, `reaction_s` lu par `movement.step`) | Work Rate (allure, repos `defense.press_rest_s`), Teamwork (sortir du bloc, `defense.leave_probability`), Anticipation (situation perçue ; délai de réaction : distance et vitesse d'approche, L206), Aggression (distance d'arrêt) ; du porteur : Pace, Acceleration, Dribbling, Agility (marge) |
+ | Marquer | `MARQUAGE` | `defense.DefensiveRoles.update` (cible : marquage des 25 m et suivi du pressing) ; `cerveau.decide` (allure) | côté but de l'attaquant (`defense.marking_distance_m`), ou côté ballon du receveur suivi | `defense.follow_intensity` (vitesse de l'attaquant suivi) | v2-collectif/07, 10b, 10f, 18d ; L112b (suivi du pressing) ; L140b (marge du suiveur pendant la passe, `pass_anchor` du `L113`, retirée : `FOLLOW_M` strict autour du point de réception courant ; engagement du suiveur et du marqueur : diagnostic `L149`) | Marking (distance), Teamwork (suivre le pressing, `defense.follow_probability`), Pace (allure suivie) |
+ | Couvrir | `COUVERTURE` | `defense.DefensiveRoles.update` (cible) ; `cerveau.decide` (allure) | côté but du porteur, décalée de l'erreur `bloc.Bloc.placement_error` | `defense.follow_intensity` | v2-collectif/07, 10b, 10b2, 18d | Positioning (erreur), Pace (allure suivie) |
+ | Compenser | `COMPENSATION` | `defense.DefensiveRoles._compensate` (cible) ; `cerveau.decide` (relais, allure par défaut) | place laissée par le partenaire sorti | pleine allure (aucune loi : constat 6.2) | v2-collectif/09 | Teamwork (combler la place, `defense.DefensiveRoles._covers`) |
+diff --git a/docs/agents/gardes-dettes.json b/docs/agents/gardes-dettes.json
+index 8a261fd..1896f09 100644
+--- a/docs/agents/gardes-dettes.json
++++ b/docs/agents/gardes-dettes.json
+@@ -1,13 +1,13 @@
+ {
+   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
+   "série courante": {
+-    "fichier": ".scratch/v2-realisme/mesures/L205-banc-100.json",
+-    "empreinte v2engine": "c9614606c570ec73bade1cc53c8759f3e01f3d5a2d98318a03acd1bafb875ad5",
+-    "moteur": "779858cc + L205 (ballon libre qui entre dans le but, branche claude/stoic-keller-yyw56g)",
++    "fichier": ".scratch/v2-realisme/mesures/L206-banc-100.json",
++    "empreinte v2engine": "f42d7c39d4b4b4cb723c96aa4c33ca9b4668ffa8225caac8713cf349dcf7da8c",
++    "moteur": "372591f9 + L206 (contrôle plus court, premier défenseur qui s'arrête à distance ; branche claude/stoic-keller-yyw56g)",
+     "graines": "0 à 99",
+     "machine": "cloud",
+     "processus": 4,
+-    "ticket": "v2-realisme/L205 ; joué sur GitHub (DEC-305) ; L205-batterie.log : batterie contre le moteur d'avant (L204-banc-100.json) ; L205-gardes.log"
++    "ticket": "v2-realisme/L206 ; joué sur GitHub (DEC-305) ; L206-batterie.log : batterie contre le moteur d'avant (L205-banc-100.json)"
+   },
+   "dettes": [
+     {
+@@ -35,12 +35,12 @@
+     {
+       "dette": "n° 4 et 17, MDC (course rapide MDC)",
+       "clé": "distance au-dessus de 19,8 km/h par joueur (m) : MDC",
+-      "référence": ".scratch/v2-realisme/mesures/L164c2-cloud-100.json",
+-      "moteur": "6d52f4a0 (L164c2)",
++      "référence": ".scratch/v2-realisme/mesures/L206-banc-100.json",
++      "moteur": "372591f9 + L206",
+       "graines": "0 à 99",
+       "machine": "cloud",
+-      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; ré-acceptée au L188 comme effet attendu du correctif (705,0 -> 661,8, - 6,1 % ; rejeu 100 à 199 - 2,3 % ; dont 36,2 m par match de poursuites retirées), DEC-214 ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; ré-acceptée au L164d (661,8 -> 697,6, + 5,4 % contre le L188 ; rejeu 100 à 199 + 4,3 %, non confirmé ; 200 graines + 4,8 %, hausse réelle), cause non établie ; référence L164c2 (680,8 m) et non la série du L164d, plus stricte ; pas de second déplacement vers le haut avant la porte 3 sans diagnostic par rôle ; DEC-289, sur recommandation de Fred, appliquée sous la délégation du propriétaire du 26/12/2026",
+-      "référence précédente": ".scratch/v2-realisme/mesures/L188-apres-100.json (moteur fee27bc2 + L188) ; avant : .scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)",
++      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; ré-acceptée au L188 comme effet attendu du correctif (705,0 -> 661,8, - 6,1 % ; rejeu 100 à 199 - 2,3 % ; dont 36,2 m par match de poursuites retirées), DEC-214 ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; ré-acceptée au L164d (661,8 -> 697,6, + 5,4 % contre le L188 ; rejeu 100 à 199 + 4,3 %, non confirmé ; 200 graines + 4,8 %, hausse réelle), cause non établie ; référence L164c2 (680,8 m) et non la série du L164d, plus stricte ; pas de second déplacement vers le haut avant la porte 3 sans diagnostic par rôle ; DEC-289, sur recommandation de Fred, appliquée sous la délégation du propriétaire du 26/12/2026 ; ré-acceptée à titre provisoire au L206 (694,2 -> 581,4, - 16,3 % contre L164c2-cloud-100.json), dans la condition de la DEC-356 (propriétaire le 30/12/2026 : « Oui »), chiffre signalé au rapport ; à relire au ticket suivant (D-145)",
++      "référence précédente": ".scratch/v2-realisme/mesures/L164c2-cloud-100.json (moteur 6d52f4a0) ; avant : .scratch/v2-realisme/mesures/L188-apres-100.json (moteur fee27bc2 + L188) ; avant : .scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)",
+       "référence du PC": ".scratch/v2-realisme/mesures/L164c2-banc-100.json (même révision livrée, mêmes graines ; rejouée dans le cloud, DEC-304)"
+     }
+   ]
+diff --git a/tests/test_attribut_99_contre_11.py b/tests/test_attribut_99_contre_11.py
+index a960437..1b51939 100644
+--- a/tests/test_attribut_99_contre_11.py
++++ b/tests/test_attribut_99_contre_11.py
+@@ -997,6 +997,19 @@ def _pass_to_a_receiver_running_away(run_mps: float, ball_mps: float) -> bytes:
+     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+ 
+ 
++def _loose_touch(gap_m: float, away_mps: float) -> bytes:
++    """Ballon poussé à 6 m devant le porteur adverse « P », arrêté face au but ; le presseur « D », à `gap_m` du ballon, court
++    à contresens (ticket v2-realisme/L206). Il freine (Agility), relance (Acceleration) et court (Pace) : arrivé avant
++    « P », il ne garde plus la marge que lui donne son délai de réaction (Anticipation, `defense.standoff_margin_m`)."""
++    home = [player("GK", poste="GK", x=4, y=34), player("D", x=46.0 - gap_m, y=34)]
++    away = [player("P", team="away", x=52.0, y=34), player("AGK", team="away", poste="GK", x=100, y=34)]
++    scene = Scene.full(home + away, holder="P")
++    scene.ball.position = Vec2(46.0, 34.0)
++    scene.players = [replace(p, velocity=Vec2(-away_mps, 0.0)) if p.name == "D" else replace(p, facing=Vec2(-1.0, 0.0))
++                     if p.name == "P" else p for p in scene.players]
++    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
++
++
+ _LANE_SCENE = (  # défense placée, configuration d'un instant réel (ticket v2-realisme/L186, instant 73 des graines 0 à 3,
+     # relevée sur le moteur du correctif retiré, archivé L186-correctif-retire.patch ; paire déjà vue au L138a, graines 32 à 63)
+     ("home", "MC", "H1", 47.18, 33.81, -5.50, -1.09), ("home", "MOC", "H2", 49.31, 31.88, -3.74, 1.00),
+@@ -1060,13 +1073,14 @@ def _depth_cover_in_a_slow_line(seed: int = 1, run_s: float = 0.5, notes_r: dict
+ # que Decisions décide le sprint ou non (DEC-039).
+ RARE_SCENES = {
+     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
+-        (lambda: _retreat_after_loss(80.0, 55.0, -3.0, 1.0),
++        (lambda: _retreat_after_loss(78.0, 55.0, -3.0, 1.0),
+          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
+     # Même paire, allure de « se replacer » (Q4 du `L138a`) : même jugement de la menace, allure du replacement
+     # (`defense.replacement_intensity`). Non tirée par les graines 0 à 31 au rejeu de la porte 2 (ticket v2-realisme/L54a,
+-    # moteur du `L195`), vue sur les graines 81 et 119 ; réglages de la scène trouvés après le cas : existence seulement.
++    # moteur du `L195`), vue sur les graines 81 et 119 ; réglages de la scène trouvés après le cas : existence seulement. Les deux scènes sont
++    # recalées au `L206` (2 et 3 m, contrôle plus court : la seconde d'avant la perte ne se joue plus pareil).
+     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replacer"):
+-        (lambda: _retreat_after_loss(80.0, 55.0, 0.0, 0.3),
++        (lambda: _retreat_after_loss(80.0, 58.0, 0.0, 0.3),
+          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
+     # Ligne Jumping Reach + Taille, cible de « venir au ballon » (Q5 du `L138a`) : rare depuis le `L163` (échantillon des
+     # graines 0 à 31 régénéré par le moteur testé ; `anticipation.receiving_point` inchangé). Taille neutralisée : taille
+@@ -1096,6 +1110,16 @@ RARE_SCENES = {
+         (lambda: _pass_to_a_receiver_running_away(4.0, 11.0), {"Agility": ("movement",), "Pace": ("movement",)}),
+     (frozenset({"Acceleration", "Agility"}), "think.cible@venir au ballon"):
+         (lambda: _pass_to_a_receiver_running_away(4.0, 11.0), {"Agility": ("movement",), "Acceleration": ("movement",)}),
++    # Lignes du presseur sur sa marge (`defense.standoff_margin_m`, ticket v2-realisme/L206, DEC-357 et DEC-358, décisions du
++    # propriétaire du 30/12/2026) : lancé à contresens d'un ballon trop poussé, il l'atteint avant le porteur ou non. Un cas
++    # chacune sur les graines 0 à 3, absentes du contrôle à 32 graines ; scène trouvée après le cas : existence seulement.
++    # De 2 à 5 m/s d'élan, elle la montre sur une fenêtre de 0,25 à 0,75 m de distance au ballon.
++    (frozenset({"Agility", "Pace"}), "defense.standoff_margin_m"):
++        (lambda: _loose_touch(2.75, 3.0), {"Agility": ("movement",), "Pace": ("movement",)}),
++    (frozenset({"Acceleration", "Agility"}), "defense.standoff_margin_m"):
++        (lambda: _loose_touch(2.75, 3.0), {"Agility": ("movement",), "Acceleration": ("movement",)}),
++    (frozenset({"Acceleration", "Anticipation"}), "defense.standoff_margin_m"):
++        (lambda: _loose_touch(2.75, 3.0), {"Acceleration": ("movement",), "Anticipation": ("anticipation",)}),
+ }
+ 
+ 
+@@ -1141,6 +1165,8 @@ def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
+     doit donc disparaître des deux ensembles."""
+     build, _ = RARE_SCENES[key]
+     frozen = (build(),)
++    if not key[1].startswith("think."):  # sortie d'une fonction de résolution (ticket v2-realisme/L206)
++        return key in used_declarations(resolution_double_counts(resolution_effects(sorted(key[0]), frozen)), resolution_quantity)
+     kept, conditional = confirmed(double_counts(effects(sorted(key[0]), frozen)), frozen)
+     return key in used_declarations(kept, think_quantity) | used_declarations(conditional, think_quantity)
+ 
+@@ -1562,8 +1588,8 @@ def test_faux_effet_connu_ecarte():
+     """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
+     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
+     renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
+-    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux."""
+-    blob, case = scene_instants(160)[3], ("Axel Tuanzebe", "Off the Ball", "Pace", "target")
++    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (même instant au L206, autre joueur)."""
++    blob, case = scene_instants(160)[3], ("Eric Dier", "Off the Ball", "Pace", "target")
+     assert classify(cumulated(blob, *case), False) == "conditionnel"
+     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
+ 
+diff --git a/tests/test_sonde_choix_passeur.py b/tests/test_sonde_choix_passeur.py
+index 327b9c3..ae0399a 100644
+--- a/tests/test_sonde_choix_passeur.py
++++ b/tests/test_sonde_choix_passeur.py
+@@ -63,7 +63,7 @@ def test_temps_libre_compare_l_adversaire_au_ballon():
+     men = scene()
+     rows = cp.candidates("P", "R", men, men, LAW)
+     free = time_to_reach_s(cp.runner(50, 40, 0, 0), Vec2(50, 34), 0.3) - 1.0
+-    assert line(rows, 0, "temps libre") == pytest.approx(1 - free / 2.3, abs=1e-3)
++    assert line(rows, 0, "temps libre") == pytest.approx(1 - free / 1.7, abs=1e-3)
+     far = scene(a=man("away", 90, 60))
+     assert line(cp.candidates("P", "R", far, far, LAW), 0, "temps libre") == 0.0
+     close = scene(a=man("away", 51, 34))
+@@ -341,7 +341,7 @@ def test_les_passes_du_moteur_sont_celles_du_l190a(played):
+     assert len(ours) == len(played["cas"]) > 20
+     for one, (_, _, _, _, row) in zip(ours, played["cas"]):
+         chosen = [r for r in one["candidats"] if r[0] == 1.0]
+-        assert len(chosen) == 1 and len(one["candidats"]) <= 9
++        assert len(chosen) == 1 and len(one["candidats"]) <= 10  # 9, ou 10 si le gardien passe
+         assert chosen[0][cp.C["adversaire"]] == pytest.approx(row[se.C["d0"]], abs=0.011)
+         everyone = np.mean([r[cp.C["adversaire"]] for r in one["candidats"]])
+         assert everyone == pytest.approx(row[se.C["coéquipiers"]], abs=0.02)
+diff --git a/tests/test_sonde_gardien.py b/tests/test_sonde_gardien.py
+index 4db0171..8846c47 100644
+--- a/tests/test_sonde_gardien.py
++++ b/tests/test_sonde_gardien.py
+@@ -89,7 +89,7 @@ def test_le_rejeu_a_la_vraie_note_redonne_le_match():
+ def test_tirs_et_arrets_comptes_comme_au_journal(monkeypatch):
+     traces, simulate = [], match.simulate_match
+     monkeypatch.setattr(match, "simulate_match", lambda *a, **k: traces.append(simulate(*a, **k)) or traces[-1])
+-    row = sg.play(7, duration_minutes=45.0)
++    row = sg.play(10, duration_minutes=45.0)  # graine 7 : plus aucun arrêt au L206
+     shots = [s for s in traces[0].shots if s.keeper_time_s is not None]
+     saves = [s for s in shots if s.outcome in (shooting.HELD, shooting.PARRIED, shooting.TIPPED)]
+     played = [row["joué"][t][sg.REFLEXES] for t in ("home", "away")]
+diff --git a/tests/test_v2engine_approche_presseur.py b/tests/test_v2engine_approche_presseur.py
+new file mode 100644
+index 0000000..ed93c6d
+--- /dev/null
++++ b/tests/test_v2engine_approche_presseur.py
+@@ -0,0 +1,215 @@
++"""Le premier défenseur s'arrête à la distance qui lui laisse le temps de réagir (ticket v2-realisme/L206, DEC-353)."""
++
++from __future__ import annotations
++
++import math
++from dataclasses import replace
++
++import pytest
++
++from v2engine import match
++from v2engine.anticipation import reaction_delay_s
++from v2engine.ball_state import BallState
++from v2engine.cerveau import PRESSEUR, think
++from v2engine.defense import DefensiveRoles, press_point, standoff_margin_m, stop_distance_m
++from v2engine.geometry import Vec2
++from v2engine.movement import PlayerState, decel_max_mps2, step
++from v2engine.situation import DEFENSE_PLACEE
++
++GOAL = Vec2(0.0, 34.0)  # but défendu par l'équipe à domicile
++WEST, EAST = Vec2(-1.0, 0.0), Vec2(1.0, 0.0)
++
++
++def _man(name: str, team: str, x: float, facing: Vec2 = EAST, velocity: Vec2 = Vec2(0.0, 0.0), poste: str = "MC", **notes: float) -> PlayerState:
++    spot = Vec2(x, 34.0)
++    return PlayerState(name=name, team=team, poste=poste, position=spot, velocity=velocity, pace=60, acceleration=60, stamina=60,
++                       home_target=spot, facing=facing, attributes={"Anticipation": 55, "Aggression": 55, "Agility": 60, "Dribbling": 60, **notes})
++
++
++HOLDER = _man("P", "away", 50.0, WEST)
++
++
++def _margin(presser: PlayerState, holder: PlayerState = HOLDER, ball: Vec2 | None = None) -> float:
++    return standoff_margin_m(presser, holder, ball or holder.position, GOAL)
++
++
++def test_he_leaves_room_to_react_to_a_standing_carrier_who_faces_him() -> None:
++    assert 1.0 < _margin(_man("D", "home", 45.0)) < 2.0
++
++
++def test_a_slow_reader_stands_further_off() -> None:
++    margins = [_margin(_man("D", "home", 45.0, Anticipation=n)) for n in (99, 55, 11)]
++    assert margins == sorted(margins) and margins[0] < 0.7 * margins[2]
++
++
++def test_a_quicker_carrier_keeps_him_further_off() -> None:
++    presser = _man("D", "home", 45.0)
++    assert _margin(presser, replace(HOLDER, acceleration=90)) > _margin(presser, replace(HOLDER, acceleration=30))
++
++
++def test_he_goes_tight_on_a_carrier_with_his_back_to_goal() -> None:
++    presser = _man("D", "home", 45.0)
++    assert _margin(presser, replace(HOLDER, facing=EAST)) < 0.5 * _margin(presser)
++    slow = replace(HOLDER, facing=EAST, attributes={**HOLDER.attributes, "Agility": 11})
++    assert _margin(_man("D", "home", 45.0, Anticipation=99), slow) == 0.0
++
++
++def test_speed_already_followed_is_not_counted_twice() -> None:
++    """Porteur déjà lancé à fond : il ne gagne plus rien en accélérant."""
++    assert _margin(_man("D", "home", 45.0), replace(HOLDER, velocity=Vec2(-9.0, 0.0))) == 0.0
++
++
++def test_he_goes_for_a_ball_pushed_too_far() -> None:
++    presser = _man("D", "home", 45.0)
++    assert _margin(presser, ball=Vec2(46.0, 34.0)) == 0.0
++    assert _margin(presser, ball=Vec2(49.6, 34.0)) > 1.0
++
++
++def test_he_stops_there_and_never_backs_off_to_take_the_margin() -> None:
++    far, near, touching = (_man("D", "home", x) for x in (42.0, 48.0, 49.5))
++    stop = stop_distance_m(far)
++
++    def gap(presser: PlayerState) -> float:
++        return press_point(presser, HOLDER, None, aim=GOAL, margin_m=1.5).distance_to(HOLDER.position)
++    assert gap(far) == pytest.approx(stop + 1.5)
++    assert gap(near) == pytest.approx(2.0)
++    assert gap(touching) == pytest.approx(stop)
++
++
++def test_approach_speed_leaves_time_to_react_and_brake() -> None:
++    """v·t + v²/(2·a) ne dépasse jamais la distance restante, une fois la première seconde de freinage passée."""
++    man, target, t = _man("D", "home", 30.0), Vec2(50.0, 34.0), 0.7
++    a, speeds = decel_max_mps2(60), []
++    for _ in range(100):
++        man = step(man, 0.1, target, 0.0, reaction_s=t)
++        v, d = man.velocity.length(), man.position.distance_to(target)
++        assert v * t + v * v / (2.0 * a) <= d + 0.05
++        speeds.append(v)
++    assert max(speeds) > 5.0 and man.position.distance_to(target) < 0.3
++
++
++def test_without_reaction_time_the_run_is_unchanged() -> None:
++    man = _man("D", "home", 30.0, velocity=Vec2(5.0, 1.0))
++    assert step(man, 0.1, Vec2(34.0, 34.0), 0.0) == step(man, 0.1, Vec2(34.0, 34.0), 0.0, reaction_s=0.0)
++    late = step(man, 0.1, Vec2(34.0, 34.0), 0.0, reaction_s=0.7)
++    assert late.velocity.length() < step(man, 0.1, Vec2(34.0, 34.0), 0.0).velocity.length()
++
++
++@pytest.mark.parametrize("held", (True, False))
++def test_the_presser_carries_his_own_delay_and_stands_off(held: bool) -> None:
++    """Ballon tenu, ou en vol vers le porteur : même règle."""
++    presser, keeper = _man("D", "home", 40.0, Anticipation=20), _man("G", "home", 2.0, poste="GK")
++    passer = _man("Q", "away", 70.0, WEST)
++    ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P") if held else BallState(
++        position=Vec2(58.0, 34.0), velocity=Vec2(-9.0, 0.0), holder=None, receiver="P", last_pass_team="away")
++    players = [presser, keeper, HOLDER, passer]
++    roles = DefensiveRoles()
++    roles.update(players, ball, None, 100.0)
++    order = roles.assignments["D"]
++    assert order.role == PRESSEUR and order.reaction_s == reaction_delay_s(presser)
++    assert order.target.distance_to(roles.pressed_holder.position) > stop_distance_m(presser) + 0.5
++    if held:
++        got = think(presser, ball, players, 100.0 / 60.0, {}, situation=DEFENSE_PLACEE, defense=roles)
++        assert got.role == PRESSEUR and got.reaction_s == order.reaction_s
++
++
++def test_he_ends_two_to_three_metres_from_a_still_carrier() -> None:
++    presser, keeper, roles = _man("D", "home", 44.0), _man("G", "home", 2.0, poste="GK"), DefensiveRoles()
++    ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P")
++    for k in range(40):
++        roles.update([presser, keeper, HOLDER], ball, None, 100.0 + k / 10.0)
++        order = roles.assignments["D"]
++        presser = step(presser, 0.1, order.target, 1.0, order.intensity, order.target_velocity, reaction_s=order.reaction_s)
++    assert 2.0 < presser.position.distance_to(HOLDER.position) < 3.2
++    assert not math.isnan(presser.position.x)
++
++
++@pytest.mark.parametrize("ball_x, tight", ((50.0, False), (46.0, True)))
++def test_the_collective_reads_the_ball_not_the_carrier(ball_x: float, tight: bool) -> None:
++    """Ballon tenu mais poussé trop loin : `DefensiveRoles.update` envoie le presseur sans marge (contrôle qualité du L206)."""
++    presser, keeper, roles = _man("D", "home", 45.0), _man("G", "home", 2.0, poste="GK"), DefensiveRoles()
++    ball = BallState(position=Vec2(ball_x, 34.0), velocity=Vec2(0.0, 0.0), holder="P")
++    roles.update([presser, keeper, HOLDER], ball, None, 100.0)
++    extra = roles.assignments["D"].target.distance_to(HOLDER.position) - stop_distance_m(presser)
++    assert extra == pytest.approx(0.0, abs=1e-6) if tight else extra > 0.5
++
++
++def test_the_match_brakes_with_the_presser_s_delay(monkeypatch) -> None:
++    """`match._step_player` transmet à `step` le délai de réaction de l'ordre reçu (contrôle qualité du L206)."""
++    presser, keeper, roles = _man("D", "home", 44.0, velocity=Vec2(5.0, 0.0)), _man("G", "home", 2.0, poste="GK"), DefensiveRoles()
++    players = [presser, keeper, HOLDER]
++    ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P")
++    roles.update(players, ball, None, 100.0)
++    seen: list[float] = []
++    monkeypatch.setattr(match, "step", lambda *a, **k: seen.append(k["reaction_s"]) or step(*a, **k))
++    moved = match._step_player(presser, ball, 0.1, 100.0 / 60.0, players, defense=roles)
++    assert seen == [reaction_delay_s(presser)]
++    assert moved.velocity.length() < presser.velocity.length()
++
++
++def test_a_faster_carrier_or_better_dribbler_keeps_him_further_off() -> None:
++    presser, running = _man("D", "home", 45.0), replace(HOLDER, velocity=Vec2(-3.0, 0.0))
++    better = replace(running, attributes={**HOLDER.attributes, "Dribbling": 95})
++    assert _margin(presser, replace(running, pace=95)) > _margin(presser, running)
++    assert _margin(presser, better) > _margin(presser, running)
++
++
++# --- côté but (ticket v2-realisme/L207, DEC-360) ----------------------------------------------------------------------
++
++def _beside(x: float, y: float) -> PlayerState:
++    return replace(_man("D", "home", x), position=Vec2(x, y))
++
++
++@pytest.mark.parametrize("presser", (_beside(54.0, 34.0), _beside(50.0, 38.0), _beside(46.0, 34.0)), ids=("derrière", "à côté", "devant"))
++def test_he_contains_between_the_carrier_and_his_goal(presser: PlayerState) -> None:
++    place = press_point(presser, HOLDER, None, margin_m=1.5)
++    assert place.y == pytest.approx(34.0) and place.x == pytest.approx(50.0 - min(stop_distance_m(presser) + 1.5, 4.0))
++
++
++def test_without_a_margin_he_takes_the_shortest_way() -> None:
++    behind, beside = _beside(54.0, 34.0), _beside(50.0, 38.0)
++    assert press_point(behind, HOLDER, None).x > 50.0
++    assert press_point(beside, HOLDER, None).y > 34.0
++
++
++def test_he_still_closes_the_lane_by_a_short_arc() -> None:
++    """Côté but, il se décale vers le receveur sans quitter la route du but : 1,5 m d'arc au plus."""
++    straight, mate = press_point(_beside(54.0, 34.0), HOLDER, None, margin_m=1.5), replace(_man("R", "away", 50.0), position=Vec2(50.0, 54.0))
++    closed = press_point(_beside(54.0, 34.0), HOLDER, mate, margin_m=1.5)
++    assert closed.y > straight.y and closed.distance_to(straight) == pytest.approx(1.5) and closed.x < 50.0
++
++
++def test_the_other_team_contains_on_its_own_side() -> None:
++    presser, holder = replace(_man("D", "away", 46.0), facing=WEST), _man("P", "home", 50.0)
++    assert press_point(presser, holder, None, margin_m=1.5).x > 50.0
++
++
++def test_edges_stay_finite() -> None:
++    on_him = press_point(_beside(50.0, 34.0), HOLDER, None, margin_m=1.5)
++    assert on_him.distance_to(HOLDER.position) == pytest.approx(stop_distance_m(_beside(50.0, 34.0)))
++    for x in (0.0, 1.5):  # porteur sur la ligne, ou trop près du but pour qu'il s'y glisse : au plus court
++        close = replace(HOLDER, position=Vec2(x, 34.0))
++        assert press_point(_beside(8.0, 34.0), close, None, margin_m=1.5).x > x
++
++
++def test_the_collective_sends_a_beaten_presser_to_the_goal_side() -> None:
++    """Par `DefensiveRoles.update` : presseur derrière le porteur face au but, puis porteur de dos (marge nulle, au plus court)."""
++    keeper, presser = _man("G", "home", 2.0, poste="GK"), _man("D", "home", 54.0, Anticipation=20)
++    ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P")
++    roles = DefensiveRoles()
++    roles.update([presser, keeper, HOLDER], ball, None, 100.0)
++    assert roles.assignments["D"].target.x < HOLDER.position.x - 1.0
++    quick, turned = _man("D", "home", 54.0, Anticipation=99), replace(HOLDER, facing=EAST, attributes={**HOLDER.attributes, "Agility": 11})
++    roles = DefensiveRoles()
++    roles.update([quick, keeper, turned], ball, None, 100.0)
++    assert roles.assignments["D"].target.x > HOLDER.position.x
++
++
++def test_he_ends_goal_side_of_a_still_carrier() -> None:
++    presser, keeper, roles = _man("D", "home", 56.0), _man("G", "home", 2.0, poste="GK"), DefensiveRoles()
++    ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P")
++    for k in range(60):
++        roles.update([presser, keeper, HOLDER], ball, None, 100.0 + k / 10.0)
++        order = roles.assignments["D"]
++        presser = step(presser, 0.1, order.target, 1.0, order.intensity, order.target_velocity, reaction_s=order.reaction_s)
++    assert presser.position.x < HOLDER.position.x - 1.0
+diff --git a/tests/test_v2engine_evitement.py b/tests/test_v2engine_evitement.py
+index 44ae572..291a330 100644
+--- a/tests/test_v2engine_evitement.py
++++ b/tests/test_v2engine_evitement.py
+@@ -195,7 +195,7 @@ def test_match_gives_priority_to_the_player_going_to_the_ball(monkeypatch, role,
+         return real(*args, **kwargs)
+ 
+     monkeypatch.setattr(match, "think", lambda p, *a, **k: SimpleNamespace(
+-        role=role, action=action, target=Vec2(70.0, 34.0), intensity=1.0, target_velocity=Vec2(0.0, 0.0)))
++        role=role, action=action, target=Vec2(70.0, 34.0), intensity=1.0, target_velocity=Vec2(0.0, 0.0), reaction_s=0.0))
+     monkeypatch.setattr(match, "nearest_field_player", lambda *a: nearest)
+     monkeypatch.setattr(match, "avoid_teammates", spy)
+     p = replace(_runner("P", "home", 50.0, 34.0, 5.0), poste=poste)
+diff --git a/tests/test_v2engine_hard_ball.py b/tests/test_v2engine_hard_ball.py
+index 4195256..ba47824 100644
+--- a/tests/test_v2engine_hard_ball.py
++++ b/tests/test_v2engine_hard_ball.py
+@@ -31,10 +31,10 @@ def test_hardness_runs_from_the_ideal_speed_to_the_fastest_pass() -> None:
+ 
+ def test_validated_example_at_eighteen_metres_per_second() -> None:
+     """Exemple validé par le propriétaire : First Touch 55, ballon à 18 m/s ; Technique 11 / 55 / 99 : chance d'orienter
+-    30 / 37,5 / 45 %, temps moyen 2,668 / 2,53 / 2,392 s (annoncés arrondis à tort 2,65 / 2,53 / 2,38 s dans la
+-    proposition ; même loi) ; ballon à 6 m/s : 50 %, 2,3 s."""
++    30 / 37,5 / 45 %, temps moyen 1,972 / 1,87 / 1,768 s (contrôle ramené de 2,3 à 1,7 s au L206 ;
++    validés à 2,668 / 2,53 / 2,392 s, même loi) ; ballon à 6 m/s : 50 %, 1,7 s."""
+     ball = Vec2(18.0, 0.0)
+-    for technique, chance, delay in ((11, 0.30, 2.668), (55, 0.375, 2.53), (99, 0.45, 2.392)):
++    for technique, chance, delay in ((11, 0.30, 1.972), (55, 0.375, 1.87), (99, 0.45, 1.768)):
+         receiver = _receiver(technique)
+         assert oriented_control_probability(receiver, ball) == pytest.approx(chance)
+         assert _expected_delay(receiver, ball) == pytest.approx(delay)
+diff --git a/tests/test_v2engine_oriented_control.py b/tests/test_v2engine_oriented_control.py
+index a804b57..83b246d 100644
+--- a/tests/test_v2engine_oriented_control.py
++++ b/tests/test_v2engine_oriented_control.py
+@@ -34,17 +34,17 @@ def test_first_touch_sets_the_chance_to_orient_never_certain_nor_impossible() ->
+ 
+ 
+ def test_oriented_control_shortens_the_time_before_the_next_action() -> None:
+-    """Critère du ticket : orienté 1,38 s, non orienté 3,22 s (x 0,6 et x 1,4 de 2,3 s), quelle que soit la note."""
++    """Critère du ticket : orienté 1,02 s, non orienté 2,38 s (x 0,6 et x 1,4 de 1,7 s, ticket v2-realisme/L206), quelle que soit la note."""
+     receiver = _touch(55)
+     oriented, plain = reception_delay_s(receiver, oriented=True), reception_delay_s(receiver, oriented=False)
+-    assert oriented == pytest.approx(RECEPTION_CALM_S * ORIENTED_FACTOR) == pytest.approx(1.38)
+-    assert plain == pytest.approx(RECEPTION_CALM_S * UNORIENTED_FACTOR) == pytest.approx(3.22)
+-    assert plain - oriented == pytest.approx(1.84)
++    assert oriented == pytest.approx(RECEPTION_CALM_S * ORIENTED_FACTOR) == pytest.approx(1.02)
++    assert plain == pytest.approx(RECEPTION_CALM_S * UNORIENTED_FACTOR) == pytest.approx(2.38)
++    assert plain - oriented == pytest.approx(1.36)
+ 
+ 
+ def test_expected_time_keeps_the_rhythm_and_matches_the_draws() -> None:
+     """Moyenne attendue (ballon gagné hors passe, sans tirage) = moyenne des tirages, à 2 % près sur 4 000 tirages."""
+-    for note, expected in ((11, 2.76), (55, 2.3), (99, 1.84)):
++    for note, expected in ((11, 2.04), (55, 1.7), (99, 1.36)):
+         receiver = _touch(note)
+         assert reception_delay_s(receiver) == pytest.approx(expected)
+         seed_streams(note)
+@@ -70,11 +70,11 @@ def test_oriented_control_turns_the_body_towards_the_play_keeping_the_ball_in_fr
+     assert facing_to_goal_deg(receiver.facing, receiver.position, "home") == pytest.approx(90.0)  # de profil, ouvert
+     ball_from = math.degrees(math.acos(receiver.facing.x * WEST.x + receiver.facing.y * WEST.y))
+     assert ball_from <= 90.0 + 1e-6  # le ballon reçu reste devant lui
+-    assert ball.next_decision_s == pytest.approx(10.0 + 1.38)
++    assert ball.next_decision_s == pytest.approx(10.0 + 1.02)
+ 
+ 
+ def test_plain_control_keeps_the_body_and_takes_longer(monkeypatch) -> None:
+-    """Non orienté, dos au jeu au contact : 3,22 s x 1,35 (ticket v2-realisme/07d)."""
++    """Non orienté, dos au jeu au contact : 2,38 s x 1,35 (ticket v2-realisme/07d)."""
+     receiver, ball = _receive(monkeypatch, False)
+     assert receiver.facing == WEST
+-    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * 1.35)
++    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * 1.35)
+diff --git a/tests/test_v2engine_pressing.py b/tests/test_v2engine_pressing.py
+index 93cebe2..0726486 100644
+--- a/tests/test_v2engine_pressing.py
++++ b/tests/test_v2engine_pressing.py
+@@ -11,7 +11,8 @@ from v2engine import cerveau
+ from v2engine.ball_state import BallState
+ from v2engine.defense import (BACKWARD_PASS_M, MARQUAGE, PRESS_BURST_S, PRESSEUR, SHADOW_M, DefensiveRoles,
+                               follow_probability,
+-                              good_lane_probability, press_intensity, press_point, press_rest_s, stop_distance_m)
++                              good_lane_probability, press_intensity, press_point, press_rest_s, standoff_margin_m,
++                              stop_distance_m)
+ from v2engine.geometry import Vec2
+ from v2engine.match import _step_player
+ from v2engine.movement import PlayerState
+@@ -249,7 +250,8 @@ def test_shot_line_read_by_anticipation_within_25_m() -> None:
+             read = defense.shot_lanes[("P", "H")]
+             reads += read
+             target = defense.assignments["P"].target
+-            expected_spot = press_point(players[2], players[0], None, aim=Vec2(0.0, 34.0))
++            expected_spot = press_point(players[2], players[0], None, aim=Vec2(0.0, 34.0),
++                                        margin_m=standoff_margin_m(players[2], players[0], ball.position, Vec2(0.0, 34.0)))
+             assert (target.distance_to(expected_spot) < 1e-9) == read
+         assert abs(reads / 2000 - expected) < 0.04
+ 
+diff --git a/tests/test_v2engine_reception_orientation.py b/tests/test_v2engine_reception_orientation.py
+index 44484d5..4fb9dd2 100644
+--- a/tests/test_v2engine_reception_orientation.py
++++ b/tests/test_v2engine_reception_orientation.py
+@@ -20,16 +20,16 @@ from tests.scenes import player
+ def test_back_to_play_is_slower_and_open_body_faster_for_a_plain_control() -> None:
+     receiver = player("R", **{"First_Touch": 55})
+     plain = {kind: reception_delay_s(receiver, oriented=False, kind=kind) for kind in (DE_PROFIL, DE_FACE, DOS_AU_JEU)}
+-    assert plain[DE_PROFIL] == pytest.approx(3.22 * 0.85)
+-    assert plain[DE_FACE] == pytest.approx(3.22 * 0.95)
+-    assert plain[DOS_AU_JEU] == pytest.approx(3.22 * 1.35)
++    assert plain[DE_PROFIL] == pytest.approx(2.38 * 0.85)
++    assert plain[DE_FACE] == pytest.approx(2.38 * 0.95)
++    assert plain[DOS_AU_JEU] == pytest.approx(2.38 * 1.35)
+     assert plain[DE_PROFIL] < plain[DE_FACE] < plain[DOS_AU_JEU]
+ 
+ 
+ def test_oriented_control_does_not_depend_on_the_reception_kind() -> None:
+     receiver = player("R", **{"First_Touch": 55})
+     for kind in (DE_PROFIL, DE_FACE, DOS_AU_JEU):
+-        assert reception_delay_s(receiver, oriented=True, kind=kind) == pytest.approx(1.38)
++        assert reception_delay_s(receiver, oriented=True, kind=kind) == pytest.approx(1.02)
+ 
+ 
+ def test_factors_average_one_on_the_measured_geometric_shares() -> None:
+@@ -60,7 +60,7 @@ def _control(monkeypatch, facing: Vec2, ball_velocity: Vec2, receiver_velocity:
+ def test_the_match_applies_the_kind_seen_at_the_touch(monkeypatch, facing: Vec2, ball_velocity: Vec2,
+                                                       kind_factor: float) -> None:
+     ball = _control(monkeypatch, facing, ball_velocity)
+-    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * kind_factor)
++    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * kind_factor)
+ 
+ 
+ @pytest.mark.parametrize("facing", [Vec2(1.0, 0.0), Vec2(0.0, 1.0)])
+@@ -70,13 +70,13 @@ def test_ball_in_the_back_of_a_standing_player_counts_as_back_to_play(monkeypatc
+     behind = facing * -1.0  # le ballon vient de derrière lui : il se déplace dans le sens de son cap
+     ball = _control(monkeypatch, facing, facing * 6.0)
+     assert behind.length() > 0.0
+-    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * 1.35)
++    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * 1.35)
+ 
+ 
+ def test_a_running_player_taking_the_ball_in_his_stride_keeps_his_reception_kind(monkeypatch) -> None:
+     """Receveur lancé (au-dessus de 19,8 km/h) qui prend une passe en profondeur face au but : pas « à l'aveugle »."""
+     ball = _control(monkeypatch, Vec2(1.0, 0.0), Vec2(8.0, 0.0), receiver_velocity=Vec2(6.0, 0.0))
+-    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * 0.95)
++    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * 0.95)
+ 
+ 
+ def test_blind_reception_rule() -> None:
+diff --git a/tests/test_v2engine_rythme.py b/tests/test_v2engine_rythme.py
+index 103725f..81194e5 100644
+--- a/tests/test_v2engine_rythme.py
++++ b/tests/test_v2engine_rythme.py
+@@ -22,18 +22,18 @@ def _player(name: str = "P", team: str = "home", poste: str = "MC", position: Ve
+ 
+ def test_reception_time_follows_first_touch_validated_points() -> None:
+     """Depuis le ticket v2-collectif/31b, First Touch règle la chance d'orienter son contrôle : temps moyen attendu
+-    1,84 / 2,3 / 2,76 s (repères d'avant : 1,7 / 2,3 / 2,9 s) ; orienté 1,38 s, non orienté 3,22 s quelle que soit la note."""
+-    for note, expected in ((99, 1.84), (55, 2.3), (11, 2.76)):
++    1,36 / 1,7 / 2,04 s (contrôle ramené de 2,3 à 1,7 s au L206) ; orienté 1,02 s, non orienté 2,38 s quelle que soit la note."""
++    for note, expected in ((99, 1.36), (55, 1.7), (11, 2.04)):
+         assert math.isclose(reception_delay_s(_player(attributes={"First Touch": note})), expected)
+     for note in (11, 99):
+-        assert math.isclose(reception_delay_s(_player(attributes={"First Touch": note}), oriented=True), 1.38)
+-        assert math.isclose(reception_delay_s(_player(attributes={"First Touch": note}), oriented=False), 3.22)
++        assert math.isclose(reception_delay_s(_player(attributes={"First Touch": note}), oriented=True), 1.02)
++        assert math.isclose(reception_delay_s(_player(attributes={"First Touch": note}), oriented=False), 2.38)
+ 
+ 
+ def test_pressure_halves_reception_time_at_contact() -> None:
+     player = _player(attributes={"First Touch": 55})
+     marker = _player("M", team="away", position=player.position)  # au contact
+-    assert math.isclose(reception_delay_s(player, [marker]), 1.15)
++    assert math.isclose(reception_delay_s(player, [marker]), 0.85)
+ 
+ 
+ def test_keeper_never_plays_before_three_and_a_half_seconds_without_pressure() -> None:
+@@ -51,26 +51,26 @@ def test_receiver_does_not_decide_during_his_reception_time(monkeypatch) -> None
+     receiver = _player("R", attributes={"First Touch": 55})
+     ball = BallState(position=receiver.position, velocity=Vec2(0.0, 0.0))
+     monkeypatch.setattr("v2engine.match.attempt_control", lambda player, *args: True)
+-    monkeypatch.setattr("v2engine.match.orients_control", lambda player, *args: True)  # contrôle orienté (31b) : 1,38 s
++    monkeypatch.setattr("v2engine.match.orients_control", lambda player, *args: True)  # contrôle orienté (31b) : 1,02 s
+     _step_ball(ball, 0.1, [receiver], now_s=10.0)
+-    assert ball.holder == "R" and math.isclose(ball.next_decision_s, 11.38)
++    assert ball.holder == "R" and math.isclose(ball.next_decision_s, 11.02)
+     monkeypatch.setattr("v2engine.match.choose_action",
+                         lambda *args: (_ for _ in ()).throw(AssertionError("décision pendant la réception")))
+-    _step_ball(ball, 0.1, [receiver], now_s=11.3)  # toujours en réception : pas de décision
++    _step_ball(ball, 0.1, [receiver], now_s=11.0)  # toujours en réception : pas de décision
+ 
+ 
+ def test_receiver_decides_once_his_reception_time_is_over(monkeypatch) -> None:
+     receiver = _player("R", attributes={"First Touch": 55})
+     ball = BallState(position=receiver.position, velocity=Vec2(0.0, 0.0))
+     monkeypatch.setattr("v2engine.match.attempt_control", lambda player, *args: True)
+-    # non orienté (31b) : 3,22 s ; reçu de face (cap vers le but adverse par défaut), x 0,95 (ticket v2-realisme/07d)
++    # non orienté (31b) : 2,38 s ; reçu de face (cap vers le but adverse par défaut), x 0,95 (ticket v2-realisme/07d)
+     monkeypatch.setattr("v2engine.match.orients_control", lambda player, *args: False)
+     _step_ball(ball, 0.1, [receiver], now_s=10.0)
+-    assert ball.receiving and math.isclose(ball.next_decision_s, 10.0 + 3.22 * 0.95)
++    assert ball.receiving and math.isclose(ball.next_decision_s, 10.0 + 2.38 * 0.95)
+     monkeypatch.setattr("v2engine.match.choose_action", lambda *args: type("A", (), {"kind": "dribble"})())
+     monkeypatch.setattr("v2engine.match.dribble_lost", lambda *args, **kwargs: False)  # ticket 04a : pas de perte tirée ici
+-    _step_ball(ball, 0.1, [receiver], now_s=10.0 + 3.22 * 0.95)
+-    assert not ball.receiving and math.isclose(ball.next_decision_s, 10.0 + 3.22 * 0.95 + 0.5)
++    _step_ball(ball, 0.1, [receiver], now_s=10.0 + 2.38 * 0.95)
++    assert not ball.receiving and math.isclose(ball.next_decision_s, 10.0 + 2.38 * 0.95 + 0.5)
+ 
+ 
+ def test_holder_moves_at_control_pace_while_receiving_then_at_dribble_pace() -> None:
+diff --git a/v2engine/cerveau.py b/v2engine/cerveau.py
+index eced594..c2a1361 100644
+--- a/v2engine/cerveau.py
++++ b/v2engine/cerveau.py
+@@ -101,6 +101,7 @@ class Intention:
+     # vitesse de la cible quand elle bouge (le porteur qu'il presse ou soutient) : la loi d'arrivée de
+     # `movement.step` porte alors sur la vitesse de rapprochement (ticket v2-collectif/25)
+     target_velocity: Vec2 = Vec2(0.0, 0.0)
++    reaction_s: float = 0.0  # délai de réaction qui borne sa vitesse d'approche (`movement.step`, ticket v2-realisme/L206)
+ 
+     def explain(self) -> str:
+         """Raison lisible avec sa distance (formatée à la lecture seulement : le match n'en paie pas le coût)."""
+@@ -612,7 +613,7 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
+     if role == PRESSEUR and assigned is not None:  # course orientée, à l'intensité de son Work Rate (ticket 08)
+         return make(role, "presser", assigned.target, assigned.intensity, mate=assigned.mate,
+                     reason="presse le porteur adverse", distance_m=seen.ball_distance,
+-                    target_velocity=assigned.target_velocity)
++                    target_velocity=assigned.target_velocity, reaction_s=assigned.reaction_s)
+     # porteur vu, ou pendant une passe adverse en vol le receveur à son point de réception (ticket v2-realisme/L188)
+     opponent = seen.holder if seen.holder is not None else pass_holder(player, ball, defense)
+     if defense is not None and opponent is not None and assigned is None and player.poste != "GK":
+diff --git a/v2engine/defense.py b/v2engine/defense.py
+index 48806b0..ffc7137 100644
+--- a/v2engine/defense.py
++++ b/v2engine/defense.py
+@@ -136,9 +136,11 @@ from v2engine.attributes import success_probability
+ from v2engine.condition import effective_rating
+ from v2engine.ball_state import BallState
+ from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
++from v2engine.decision import dribble_speed_factor
+ from v2engine.flux import DEFENSE
+ from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+-from v2engine.movement import PlayerState, max_speed_mps, time_to_meet_s
++from v2engine.movement import (PlayerState, accel_tau_s, distance_covered_m, max_speed_mps, time_to_meet_s,
++                               turn_rate_rad_s)
+ from v2engine.possession import MISS_RETRY_S
+ from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+ 
+@@ -397,17 +399,40 @@ def stop_distance_m(player: PlayerState) -> float:
+     return _curve(effective_rating(player, "Aggression"), _STOP_M)
+ 
+ 
++def standoff_margin_m(presser: PlayerState, holder: PlayerState, ball: Vec2, goal: Vec2) -> float:
++    """Marge (m) que le presseur ajoute à sa distance d'arrêt pour avoir le temps de réagir au départ du porteur (ticket
++    v2-realisme/L206) : ce que le porteur gagne sur lui en accélérant balle au pied pendant son délai de réaction
++    (Anticipation), une fois tourné vers `goal`, le but défendu (sa vitesse du moment est déjà suivie par la vitesse de la
++    cible). Porteur de dos : il doit d'abord se tourner, la marge s'annule. Ballon que le presseur atteint avant lui : nulle."""
++    if arrival_time_s(presser, ball) < arrival_time_s(holder, ball):
++        return 0.0
++    to_goal = goal - holder.position
++    turn = abs((math.atan2(to_goal.y, to_goal.x) - math.atan2(holder.facing.y, holder.facing.x) + math.pi) % (2.0 * math.pi)
++               - math.pi)
++    time_s = reaction_delay_s(presser) - turn / turn_rate_rad_s(effective_rating(holder, "Agility"))
++    if time_s <= 0.0:
++        return 0.0
++    speed, top = holder.velocity.length(), max_speed_mps(effective_rating(holder, "Pace")) * dribble_speed_factor(holder, 0.0)
++    tau_s = accel_tau_s(effective_rating(holder, "Acceleration"))
++    return max(0.0, distance_covered_m(speed, top, tau_s, time_s) - speed * time_s)
++
++
+ def follow_probability(player: PlayerState) -> float:
+     return _curve(effective_rating(player, "Teamwork"), _FOLLOWS)
+ 
+ 
+ def press_point(presser: PlayerState, holder: PlayerState, receiver: PlayerState | None,
+-                aim: Vec2 | None = None) -> Vec2:
+-    """Où le presseur se présente : à sa distance d'arrêt (Aggression) du porteur, du côté de la ligne de passe vers
++                aim: Vec2 | None = None, margin_m: float = 0.0) -> Vec2:
++    """Où le presseur se présente : à sa distance d'arrêt (Aggression, plus `margin_m`, `standoff_margin_m`, sans jamais
++    reculer pour la prendre) du porteur, du côté de la ligne de passe vers
+     `receiver` (ou de la ligne vers `aim`, le but défendu pour la ligne de tir, ticket v2-realisme/10k), à au plus
+-    `SHADOW_M` de son approche directe."""
+-    distance = stop_distance_m(presser)
++    `SHADOW_M` de son approche directe. Quand il garde une marge, il contient : il la prend entre le porteur et le but
++    qu'il défend, d'où qu'il arrive (ticket v2-realisme/L207, DEC-360) ; sans marge, ou sans la place de la prendre, il va au plus court."""
+     approach = presser.position - holder.position
++    to_goal, stop = own_goal(presser.team) - holder.position, stop_distance_m(presser)
++    if 0.0 < margin_m < to_goal.length() - stop:  # il lui reste la place de se tenir devant le but
++        approach = to_goal.normalized() * max(approach.length(), 1e-6)
++    distance = min(stop + margin_m, max(stop, approach.length()))
+     toward = aim if aim is not None else (receiver.position if receiver is not None else None)
+     if approach.length() < 1e-9 or toward is None or toward.distance_to(holder.position) < 1e-9:
+         return clamp_to_pitch(holder.position + approach.normalized() * distance if approach.length() > 1e-9
+@@ -475,6 +500,8 @@ class Assignment:
+     # ballon du presseur, et depuis le ticket v2-realisme/10b de la couverture et des marqueurs (trace des sorties)
+     zone: bool | None = None
+     reference: Vec2 | None = None
++    # presseur (ticket v2-realisme/L206) : son délai de réaction, qui borne sa vitesse d'approche
++    reaction_s: float = 0.0
+ 
+ 
+ @dataclass
+@@ -676,14 +703,15 @@ class DefensiveRoles:
+                           key=lambda p: arrival_time_s(p, holder.position))
+             self.holders[(PRESSEUR, holder.name)] = presser.name
+             self.burst[presser.name] = (holder.name, now_s)
++        margin = standoff_margin_m(presser, holder, holder.position if ball.holder is None else ball.position, goal)
+         if holder.position.distance_to(goal) <= SHOT_LANE_RANGE_M and self._reads_shot(presser, holder):
+-            target = press_point(presser, holder, None, aim=goal)  # ligne de tir (ticket v2-realisme/10k)
++            target = press_point(presser, holder, None, aim=goal, margin_m=margin)  # ligne de tir (ticket v2-realisme/10k)
+         else:
+-            target = press_point(presser, holder, self._lane(presser, holder, players, goal))
++            target = press_point(presser, holder, self._lane(presser, holder, players, goal), margin_m=margin)
+         self.assignments[presser.name] = Assignment(
+             PRESSEUR, target, holder.name, holder.velocity, press_intensity(presser),
+             in_zone(presser.name, places, holder.position, goal) if presser.name in places else None,
+-            places.get(presser.name))
++            places.get(presser.name), reaction_delay_s(presser))
+         free.remove(presser)
+         self._reserve_coverer(presser, target, holder.name, places, goal)
+         own_half = holder.position.distance_to(Vec2(goal.x, holder.position.y)) <= PITCH_LENGTH_M / 2.0
+diff --git a/v2engine/match.py b/v2engine/match.py
+index 0995c28..d6d3e2c 100644
+--- a/v2engine/match.py
++++ b/v2engine/match.py
+@@ -2406,7 +2406,8 @@ def _step_player(
+     avoid = avoid_teammates(player, intention.target, intention.intensity, players or [], ball.holder, minute * 60.0,
+                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
+     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
+-                 avoid.target_velocity, look_at=look_at, turning=turning, posture=posture)
++                 avoid.target_velocity, look_at=look_at, turning=turning, posture=posture,
++                 reaction_s=intention.reaction_s)
+     # `step` rend un nouvel état : ses deux champs d'évitement sont posés en place, sans `dataclasses.replace` (copie
+     # complète des champs, ticket acceleration-v2/01a) ; copie gardée si un appelant lui substitue une fonction qui rend
+     # l'état reçu
+diff --git a/v2engine/movement.py b/v2engine/movement.py
+index 0058492..3c699c9 100644
+--- a/v2engine/movement.py
++++ b/v2engine/movement.py
+@@ -572,7 +572,7 @@ def desired_facing(position: Vec2, velocity: Vec2, look_at: Vec2 | None, turning
+ 
+ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_factor: float = 1.0,
+          target_velocity: Vec2 = Vec2(0.0, 0.0), look_at: Vec2 | None = None, turning: bool = False,
+-         posture: Vec2 | None = None) -> PlayerState:
++         posture: Vec2 | None = None, reaction_s: float = 0.0) -> PlayerState:
+     """Avance `state` de `dt` secondes, en dirigeant le joueur vers `target` (sa position de
+     formation ou le ballon, voir `match.py`) -- vitesse plafonnée par Pace et la fatigue
+     (Stamina), montée en vitesse exponentielle pilotée par Acceleration, freinage borné et loi
+@@ -584,7 +584,9 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
+     ballon, que son corps regarde hors course rapide (cap, ticket v2-realisme/07a). Vitesse max réduite de côté et à
+     reculons selon l'angle entre le cap et la direction voulue (ticket v2-realisme/07b) ; il se retourne pour courir
+     vers une cible lointaine (`faces_run`). `posture` : cap du défenseur de trois-quarts (ticket v2-realisme/L53b),
+-    lu par le seul choix du cap ; `faces_run` garde `look_at`."""
++    lu par le seul choix du cap ; `faces_run` garde `look_at`. `reaction_s` : temps qu'il lui faut pour réagir à un
++    changement de la cible (défenseur qui approche le porteur, ticket v2-realisme/L206) ; il ne s'en rapproche jamais plus
++    vite que ce qu'il peut arrêter après ce temps. 0 : loi d'arrivée seule."""
+     # fatigue : réserve d'énergie (ticket 12e) ; `minute` n'est plus lue ici (gardée pour les appelants)
+     # réserve rapide (12f) : plafond de sprint, appliqué avant la part d'intensité `speed_factor`
+     effective_max_speed = reachable_speed_mps(state) * speed_factor
+@@ -598,7 +600,8 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
+         # ((v + v')/2·dt), pour ne pas dépasser quel que soit `dt`.
+         relative = state.velocity - target_velocity
+         closing = max(0.0, (relative.x * to_target.x + relative.y * to_target.y) / distance)
+-        half_step = 0.5 * decel * dt
++        # `reaction_s` s'ajoute au demi-pas : v·t + v²/(2·a) ≤ d, soit v = √((a·t)² + 2·a·d) − a·t
++        half_step = decel * (0.5 * dt + reaction_s)
+         room = max(0.0, distance - 0.5 * closing * dt)
+         stopping_speed = math.sqrt(half_step * half_step + 2.0 * decel * room) - half_step
+         desired_velocity = target_velocity + to_target * (stopping_speed / distance)
+diff --git a/v2engine/possession.py b/v2engine/possession.py
+index 5032100..92b9b28 100644
+--- a/v2engine/possession.py
++++ b/v2engine/possession.py
+@@ -521,7 +521,11 @@ def pass_launch(passer: PlayerState, target: PlayerState, opponents: Sequence[Pl
+ # x 1,4. Moyenne attendue : 2,76 s à 11, 2,3 s à 55, 1,84 s à 99, proche des repères d'avant (2,9 / 2,3 / 1,7 s) : le rythme
+ # calé reste le même, le temps devient bimodal. Chiffres réels (part des contrôles orientés, durée selon l'orientation) :
+ # non trouvés. Technique et vitesse du ballon : ticket 31c ; orientation du corps à la réception : `v2-realisme/07d`.
+-RECEPTION_CALM_S = 2.3
++# Ramené de 2,3 à 1,7 s (ticket v2-realisme/L206, DEC-353) : le repère de 2,49 s ci-dessus est la durée d'une possession
++# entière, pas du contrôle. Calé sur la durée de possession après une passe : 1,62 s dans 20 vrais matchs (SkillCorner),
++# 2,03 s chez nous à 2,3 s, 1,63 s à l'essai (x 0,75). Le contrôle seul n'est pas observable au réel. Toutes les durées
++# citées plus haut pour 2,3 s se lisent x 0,74 ; la forme (First Touch, orientation, pression) ne change pas.
++RECEPTION_CALM_S = 1.7
+ ORIENTED_FACTOR = 0.6
+ UNORIENTED_FACTOR = 1.4
+ _ORIENTED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.25), (55.0, 0.50), (99.0, 0.75))

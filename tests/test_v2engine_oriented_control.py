@@ -34,17 +34,17 @@ def test_first_touch_sets_the_chance_to_orient_never_certain_nor_impossible() ->
 
 
 def test_oriented_control_shortens_the_time_before_the_next_action() -> None:
-    """Critère du ticket : orienté 1,02 s, non orienté 2,38 s (x 0,6 et x 1,4 de 1,7 s, ticket v2-realisme/L206), quelle que soit la note."""
+    """Critère du ticket : orienté 1,38 s, non orienté 3,22 s (x 0,6 et x 1,4 de 2,3 s), quelle que soit la note."""
     receiver = _touch(55)
     oriented, plain = reception_delay_s(receiver, oriented=True), reception_delay_s(receiver, oriented=False)
-    assert oriented == pytest.approx(RECEPTION_CALM_S * ORIENTED_FACTOR) == pytest.approx(1.02)
-    assert plain == pytest.approx(RECEPTION_CALM_S * UNORIENTED_FACTOR) == pytest.approx(2.38)
-    assert plain - oriented == pytest.approx(1.36)
+    assert oriented == pytest.approx(RECEPTION_CALM_S * ORIENTED_FACTOR) == pytest.approx(1.38)
+    assert plain == pytest.approx(RECEPTION_CALM_S * UNORIENTED_FACTOR) == pytest.approx(3.22)
+    assert plain - oriented == pytest.approx(1.84)
 
 
 def test_expected_time_keeps_the_rhythm_and_matches_the_draws() -> None:
     """Moyenne attendue (ballon gagné hors passe, sans tirage) = moyenne des tirages, à 2 % près sur 4 000 tirages."""
-    for note, expected in ((11, 2.04), (55, 1.7), (99, 1.36)):
+    for note, expected in ((11, 2.76), (55, 2.3), (99, 1.84)):
         receiver = _touch(note)
         assert reception_delay_s(receiver) == pytest.approx(expected)
         seed_streams(note)
@@ -70,11 +70,11 @@ def test_oriented_control_turns_the_body_towards_the_play_keeping_the_ball_in_fr
     assert facing_to_goal_deg(receiver.facing, receiver.position, "home") == pytest.approx(90.0)  # de profil, ouvert
     ball_from = math.degrees(math.acos(receiver.facing.x * WEST.x + receiver.facing.y * WEST.y))
     assert ball_from <= 90.0 + 1e-6  # le ballon reçu reste devant lui
-    assert ball.next_decision_s == pytest.approx(10.0 + 1.02)
+    assert ball.next_decision_s == pytest.approx(10.0 + 1.38)
 
 
 def test_plain_control_keeps_the_body_and_takes_longer(monkeypatch) -> None:
-    """Non orienté, dos au jeu au contact : 2,38 s x 1,35 (ticket v2-realisme/07d)."""
+    """Non orienté, dos au jeu au contact : 3,22 s x 1,35 (ticket v2-realisme/07d)."""
     receiver, ball = _receive(monkeypatch, False)
     assert receiver.facing == WEST
-    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * 1.35)
+    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * 1.35)

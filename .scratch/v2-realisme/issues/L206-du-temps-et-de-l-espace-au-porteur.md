@@ -1,6 +1,6 @@
 # L206: Du temps et de l'espace pour le joueur qui reçoit
 
-**Status:** livré (30/12/2026), validé expert + QC ; gardé sous condition sur la branche de travail, jamais dans `main` avant le ticket suivant (DEC-356)
+**Status:** livré (30/12/2026), validé expert + QC ; **règles retirées le même jour avec le `L207`** (DEC-361), correctif archivé
 
 **Origine :** hors feuille de route. Propriétaire, 30/12/2026 : « taf franchir de notre roadmap et de trouver la vraie priorité a corriger », « Oui la roadmap n'est quindicative. Ton expertise est bien plus fiable », « une analyse de ta part avant chaque chantier sera nécessaire ». Les `L190c`, `L27a`, `L27b` et `L48a` agissaient en aval. Dérogation à l'ordre des phases (règle 3) : ses mots ci-dessus, puis « Oui, lance le L206 avec les deux changements » et « Oui, lance la série avec l'écart à 2 s seulement rapporté ». DEC-353.
 
@@ -148,3 +148,4 @@ Analyse d'amont faite avant le ticket. Code 40 min, sonde et tests 60 min, véri
 
 - **30/12/2026, passage 1.** Contrôle qualité : REFUSÉ, deux branchements sans test (délai transmis par le match, ballon trop poussé lu par le collectif). Corrigé : 4 tests ajoutés ; les deux mutations correspondantes les font échouer. Expert : DEMANDE DE VÉRIFICATIONS, pas de verdict. V1 confirmée (les paires avec Agility sont celles du presseur, `standoff_margin_m`, 4 cas sur les graines 0 à 3) ; V2 rejouée après correction (2 passés). Ses constats 1 à 5 traités : attribution des rôles et allers-retours, rejeu des lignes 16 à 18, information du propriétaire (« Maintenir »), registre des constantes, relevés non archivés signalés.
 - **30/12/2026, passage 2.** Expert : APPROVED, sans réserve ; contrôle qualité : VALIDÉ. À surveiller au `L207` : bascule de la marge, effet d'Aggression au contact (tacles 48 → 25), dérive contre la porte 1, attributs du porteur (D-149).
+- **30/12/2026, retrait.** Condition de la DEC-356 non remplie au `L207` (16,36 face-à-face par match pour 15,40, + 6,2 % ; bande 5,3) : moteur, tests et carte revenus au `L205` ; correctif archivé dans `L207-correctif-retire.patch`.

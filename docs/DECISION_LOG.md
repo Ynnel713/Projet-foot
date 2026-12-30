@@ -4705,3 +4705,27 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Pour** : la calibration règle des quantités ; elle ne répare pas un comportement faux, elle le masque.
 - **Risques** : appeler « volume » ce qui est un comportement ; dérive lente. Les seuils des portes ne changent pas.
 - **Statut** : validée par le propriétaire le 30/12/2026, « Oui, inscris cette distinction dans la méthode du projet ».
+
+### DEC-360 — `L207` : le premier défenseur garde sa distance côté but (Fred, niveau 3)
+- **Date** : 30/12/2026
+- **Ticket** : `v2-realisme/L207` ; concerne D-47, D-145, DEC-184, DEC-353, DEC-355, DEC-356, DEC-359
+- **Question** : de quel côté du porteur le premier défenseur garde-t-il ses distances ?
+- **Contexte** : essai exploratoire, 100 matchs par version : face-à-face par match 15,49 avant le `L206`, 21,49 avec lui, 15,91 à l'essai ; porteurs serrés à 1 s 66 / 34 / 43 % (réel 16 ; 34 % lu sur d'autres graines).
+- **Décision proposée** : quand il garde une marge, il la prend entre le porteur et son but, arc de passe inchangé ; marge nulle : au plus court, comme aujourd'hui. Une seule forme.
+- **Justification** : le `L206` a fixé la distance, jamais le côté ; aucune constante ni lecture d'attribut.
+- **Alternatives rejetées** : distance gardée seulement si déjà côté but (18,81 face-à-face) ; contournement à distance (jamais essayé) ; hauteur de ligne (réfutée) ; Positioning (effet nouveau).
+- **Risques** : saut de cible quand la marge s'ouvre, porteurs plus serrés qu'au `L206`, mécanisme en partie seulement confirmé (« personne devant » baisse peu) ; règle proche retirée au `L20b1` (DEC-184).
+- **Critère d'arrêt** : C1 (face-à-face contre le `L205`) ou C3 (gain du `L206`) manqué sur les deux tranches de graines : retrait du `L206` et du `L207`.
+- **Statut** : validée par le propriétaire le 30/12/2026, « Ok », à la question « Le premier défenseur qui garde ses distances doit-il toujours se placer entre le porteur et son but ? » (chiffres d'essai et retrait des deux en cas d'échec donnés).
+
+### DEC-361 — `L206` et `L207` retirés : condition de DEC-356 non remplie (Fred, niveau 3)
+- **Date** : 30/12/2026
+- **Ticket** : `v2-realisme/L206`, `v2-realisme/L207` ; concerne DEC-353, DEC-355 à DEC-360, D-46, D-145 à D-150
+- **Question** : garder avec dette ou retirer ?
+- **Contexte** : face-à-face 15,40 → 16,36 par match sur 200 matchs, + 6,20 % pour une bande de 5,33 (critère C1, écrit avant la série) ; pour 1 000 passes 11,8 → 10,8 ; tirs en face-à-face 2,10 → 2,08 ; porteurs serrés à 1 s 66 → 43 % (réel 16) ; hors-jeu + 24 %, course rapide − 9 %, attaquant laissé seul + 1,25 et + 1,64 point (bande 1,00 ; relevé à la revue, après la recommandation de Fred).
+- **Décision** : retrait des deux, moteur revenu au `L205` (`c9614606c570ec73`) ; correctif, tests et lignes de la carte archivés (`.scratch/v2-realisme/mesures/L207-correctif-retire.patch`), reprise possible sur la seule décision du propriétaire.
+- **Justification** : condition explicite du propriétaire, maintenue après lecture des chiffres ; critère écrit avant la série. La délégation du jour (« Je valide automatiquement toutes les recommandations des experts donc ne me sollicite pas », `L207` et ticket suivant) valide les avis d'experts, elle ne lève pas une condition qu'il a posée.
+- **Alternative rejetée** : garde avec dette au titre de DEC-359 : mesure changée après lecture, condition levée sans lui. Avis de fond de Fred, noté sans être appliqué : sans cette condition, il aurait proposé de garder avec dette.
+- **Risques** : gain réel abandonné.
+- **Conséquences** : DEC-353, DEC-357, DEC-358 et DEC-360 sans objet tant que le correctif n'est pas repris ; DEC-355 et DEC-359 (méthode) restent en vigueur.
+- **Statut** : application de DEC-356 (« Oui », puis « Maintenir », 30/12/2026) ; recommandation d'expert couverte par la délégation du 30/12/2026.
