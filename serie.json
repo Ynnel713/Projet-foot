@@ -1,0 +1,45 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "avant",
+   "ref": "372591f96c7df89b82140ef55a843a909407689a",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun reunir {debut} {n} {entree} {sortie}/L207-avant --sondes banc,origine"
+  },
+  {
+   "nom": "aucun",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun reunir {debut} {n} {entree} {sortie}/L207-aucun --sondes banc,origine"
+  },
+  {
+   "nom": "gene",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py gene jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py gene reunir {debut} {n} {entree} {sortie}/L207-gene --sondes banc,origine"
+  },
+  {
+   "nom": "tacle",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py tacle jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py tacle reunir {debut} {n} {entree} {sortie}/L207-tacle --sondes banc,origine"
+  },
+  {
+   "nom": "tacle5",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py tacle5 jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py tacle5 reunir {debut} {n} {entree} {sortie}/L207-tacle5 --sondes banc,origine"
+  }
+ ]
+}
