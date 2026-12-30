@@ -1,0 +1,93 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json",
+   "reunir": ""
+  },
+  {
+   "nom": "contenir35",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json contenir35",
+   "reunir": ""
+  },
+  {
+   "nom": "contenir0",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json contenir0",
+   "reunir": ""
+  },
+  {
+   "nom": "controle50",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json controle50",
+   "reunir": ""
+  },
+  {
+   "nom": "controle75",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json controle75",
+   "reunir": ""
+  },
+  {
+   "nom": "ballon9",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json ballon9",
+   "reunir": ""
+  },
+  {
+   "nom": "largeur52",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json largeur52",
+   "reunir": ""
+  },
+  {
+   "nom": "suivi25",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json suivi25",
+   "reunir": ""
+  },
+  {
+   "nom": "presseurlent",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json presseurlent",
+   "reunir": ""
+  },
+  {
+   "nom": "contenir35-controle75",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json contenir35+controle75",
+   "reunir": ""
+  },
+  {
+   "nom": "contenir35-controle50-ballon9",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json contenir35+controle50+ballon9",
+   "reunir": ""
+  }
+ ]
+}
