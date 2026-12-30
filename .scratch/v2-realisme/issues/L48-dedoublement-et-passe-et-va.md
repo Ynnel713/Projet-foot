@@ -15,7 +15,7 @@
 
 **Bloque :** `L49`, `L80` (`L80` : règle du propriétaire du 22/11/2026 : tout ce qui change le jeu passe avant la calibration).
 
-**Status:** à faire
+**Status:** première moitié close sans code le 30/12/2026 (`L48a`) ; dédoublement à faire
 
 ## Estimation
 
@@ -40,3 +40,4 @@ Confiance : moyenne. Lot au-delà de 4 h (seuil de `CLAUDE.md`) : découpage à 
 - 29/12/2026 (DEC-332, propriétaire : « A ») : `L45` clos sans code, ce lot ne l'attend plus et part de la grille d'espaces actuelle ; les espaces candidats du `25a` cités ici n'existeront pas.
 - 28/12/2026 (DEC-321, demande du propriétaire : « Bref le coeur du football, le jeu, les combinaisons, les passes, le chantier le plus important ») : l'ailier fixe, le latéral passe, retour possible à l'ailier.
 - 30/12/2026, `L190f` (DEC-348) : à porter ici. (1) Rendre le ballon au passeur : exclu de la règle du `L190f` parce que le passeur y est jugé immobile ; à traiter avec sa course. (2) D-140 : zone saturée, receveur sans adversaire à 5 m, + 1,0 point [− 0,4 ; + 2,6] de pertes contre 3,0 dans `SATURATED_EXTRA_LOSS_PASS` ; retrait à proposer à part, avec son propre contrat. (3) D-59 à relire.
+- 30/12/2026, `L48a` (DEC-351, DEC-352) : première moitié (`31a`) close sans code ; le passeur avance déjà autant que le vrai, ses partenaires montent trop (D-143, porteur `L27`). Reste à ce lot : le dédoublement (`25i`), à sa place dans l'ordre de la DEC-340. D-140 : aucun retrait proposé ici, porteur inchangé.

@@ -4609,3 +4609,27 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : amélioration partielle abandonnée ; relevés et forme restent disponibles.
 - **Critère d'arrêt** : sans objet.
 - **Niveau** : 3. **Statut** : arrêt prévu par la DEC-349, appliqué au titre de la délégation du propriétaire (DEC-343).
+
+### DEC-351 — `L48`, première moitié : après une passe vers l'avant, le passeur va où son receveur aurait intérêt à lui rendre le ballon (Fred, niveau 3)
+- **Date** : 30/12/2026 (avant toute mesure de l'avance du passeur ; comptages SkillCorner des retours déjà lus)
+- **Ticket** : `v2-realisme/L48`, `31a` ; concerne D-131, D-135, D-136, D-140, DEC-256, DEC-321, DEC-332, DEC-340, DEC-343, DEC-348
+- **Question** : que fait le passeur après sa passe, et comment le juger ?
+- **Contexte** : derrière le ballon, il est exclu des appels (`cerveau._call_rank`) et trotte vers sa place. Une-deux : 5,3 à 5,8 par équipe dans les relevés récents, contre 1,58 au ticket ; retours déjà fréquents (5,3 à 5,7 % ; réel 3,8 %, autre définition).
+- **Décision** : (1) passe au sol vers l'avant ou à hauteur : six points devant lui, rayon d'Off the Ball, notés par le calcul du porteur ; il y va si le meilleur vaut mieux que sa place, 3 s au plus. (2) Hors du plafond d'appelants, sans plan de passe ni tirage. (3) Avance propre mesurée au réel et chez nous, puis calcul à blanc, puis code. (4) Une-deux : témoin.
+- **Justification** : corrige la cause lue dans le code ; calculs existants ; aucune constante nouvelle ; Off the Ball lu une fois.
+- **Alternatives rejetées** : plan avec retour au passeur (bonus de 30 %) ; chance de repartir par courbe ; place prise à un appelant ; course comptée dans le choix de la passe (`L190f`) ; passes en retrait incluses (déjà couvertes par les appels).
+- **Risques** : départs trop fréquents ; milieu ouvert à la perte ; courses inutiles ; allure sans repère réel ; constante de D-140 dans la valeur.
+- **Critère d'arrêt** : A1, A2, B1 à B4 ou validité manqués : pas de code. S1, S2 ou une garde manqués deux fois : retrait. Pas de seconde forme ; dette, puis lot suivant de la DEC-340.
+- **Niveau** : 3. **Statut** : appliquée au titre de la délégation du propriétaire du 29/12/2026 (DEC-343). **Arrêtée le 30/12/2026 après A1, avant tout code (DEC-352)** ; rectifiée : les retours au passeur sont trois fois plus rares chez nous (3,2 contre 10,0 % en 3 s, même définition), et S2 visait le mauvais sens.
+
+### DEC-352 — `L48a` : règle du passeur arrêtée après A1, malgré A1 tenu (Fred, niveau 3)
+- **Date** : 30/12/2026 (après lecture d'A1, avant A2)
+- **Ticket** : `v2-realisme/L48a`, `L27` ; concerne D-135, D-137, D-143, D-144, DEC-108, DEC-260, DEC-343, DEC-351
+- **Question** : A1 est tenu, mais notre passeur avance déjà autant que le vrai ; faut-il poursuivre ?
+- **Contexte** : avance propre − 0,84 m contre + 0,13 (A1 tenu) ; avance brute 1,68 contre 1,34, réel − nous − 0,34 [− 0,66 ; − 0,06] ; partenaires 2,52 contre 1,21, − 1,31 [− 1,55 ; − 1,08] ; retours en 3 s 3,2 contre 10,0 % ; avance au retour 2,31 contre 0,58 m.
+- **Décision** : ni A2 ni code ; ticket clos ; deux constats en dette au `L27` (partenaires qui montent trop, D-143 ; retours trop rares, D-144) ; suite dans l'ordre de la DEC-340.
+- **Justification** : la règle compenserait la montée des partenaires par celle du passeur ; A2 et B1, relatifs aux partenaires, ne le verraient pas.
+- **Alternatives rejetées** : lire A2 ; plafond ajouté sur l'avance brute (déjà dépassé avant la règle) ; corriger le bloc dans ce ticket (second essai sous un autre nom).
+- **Risques** : arrêt décidé après lecture, non prévu au contrat ; la moitié des passes réelles écartées par la caméra ; cause de la montée non établie.
+- **Critère d'arrêt** : sans objet.
+- **Niveau** : 3. **Statut** : appliquée au titre de la délégation du propriétaire du 29/12/2026 (DEC-343) ; le cas n'étant pas prévu au contrat, l'arrêt lui est signalé au rapport et il peut le lever.

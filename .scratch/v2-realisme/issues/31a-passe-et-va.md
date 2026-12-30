@@ -58,3 +58,4 @@ Temps machine, non compté : suite complète (environ 10 min) ; 50 matchs avant/
 ## Comments
 
 **26/11/2026, clôture de l'audit `projet/audit-combinaisons`, passage 1 de l'expert : APPROVED_WITH_RESERVATIONS.** A1 (réserve) : retour au passeur impossible « sans nouveau mécanisme » (porteur exclu des suites, valeur sur la position actuelle, plan posé au départ de la passe) ; corrigé dans ce ticket avant clôture (voie (a), réestimation 2 h 15 → 2 h 45). A2 (facultatif) : « marqueur collé au ballon » reformulé. À surveiller : trou laissé au milieu, ajouté aux statistiques.
+- 30/12/2026 : traité au `L48a`, règle arrêtée avant tout code (DEC-352).
