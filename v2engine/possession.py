@@ -429,6 +429,19 @@ def control_probability(player: PlayerState, ball_velocity: Vec2 = Vec2(0.0, 0.0
     return duel_probability(effective_rating(player, "First Touch"), difficulty, **_SUCCESS) * (1.0 - player.off_balance)
 
 
+def control_gap(player: PlayerState, ball_velocity: Vec2, opponents: Sequence[PlayerState], reach_m: float) -> Vec2:
+    """Écart du ballon au pied après un contrôle réussi (ticket v2-realisme/L27a, DEC-346) : écart gaussien dont la chance
+    de rester à portée de jambe (`reach_m`) est la chance de réussir ce contrôle (`control_probability`) ; tiré ici
+    sachant qu'il est réussi, donc toujours à moins de `reach_m`. Le contrôle raté est la queue de la même loi. Aucune
+    constante ni lecture d'attribut de plus."""
+    p = control_probability(player, ball_velocity, opponents)
+    if not 0.0 < p < 1.0:
+        return Vec2(0.0, 0.0)
+    distance = reach_m * math.sqrt(math.log(1.0 - PASSE.uniform(0.0, p)) / math.log(1.0 - p))
+    angle = PASSE.uniform(0.0, 2.0 * math.pi)
+    return Vec2(distance * math.cos(angle), distance * math.sin(angle))
+
+
 def missed_control_velocity(player: PlayerState, ball_velocity: Vec2, opponents: Sequence[PlayerState] = ()) -> Vec2:
     """Vitesse du ballon après un contrôle raté : il continue dans sa direction, dévié d'un angle d'autant plus
     grand que le contrôle était difficile, à `MISS_SPEED_SHARE` de sa vitesse. Un ballon quasi arrêté que le

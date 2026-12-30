@@ -350,6 +350,9 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == GARDIEN:
         return _keeper(player, ball, seen, players, minute, runs, situation, bloc, defense, transition)
     if role == PORTEUR:
+        if ball.receiving and ball.long_control is not None and ball.long_control[0] == player.name:
+            return make(role, "contrôler", ball.long_control[1], RECEPTION_SPEED_FACTOR,  # ticket v2-realisme/L27a
+                        reason="son contrôle est un peu long, il va chercher le ballon")
         if ball.receiving:  # pendant sa réception, il avance au pas de contrôle (v2-socle/06)
             aim = keeper_reception_target(player) if player.poste == "GK" else OPPONENT_GOAL[player.team]
             return make(role, "contrôler", aim, RECEPTION_SPEED_FACTOR,

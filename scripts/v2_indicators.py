@@ -41,7 +41,7 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
-from v2engine.match import (ANTICIPATION_NON_LUE, APPEL_DANS_LES_PIEDS, PASSE_D_ANTICIPATION, PASSE_EN_PROFONDEUR,
+from v2engine.match import (ANTICIPATION_NON_LUE, APPEL_DANS_LES_PIEDS, LONG_CONTROL, PASSE_D_ANTICIPATION, PASSE_EN_PROFONDEUR,
                             PASSE_EN_RETRAIT, RELANCE_LONGUE)
 from v2engine.entente import team_automatisms
 from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_CONTRE, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, HORS_JEU, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
@@ -598,6 +598,12 @@ def approach_band(angle_deg: float) -> str:
 _HELD_BY = (PASSE, TIR, DEGAGEMENT, TOUCHE_LONGUE, REMISE, BUT)
 
 
+def holds(event) -> bool:
+    """L'événement montre-t-il l'équipe qui a le ballon ? Un contrôle un peu long pris par l'adversaire, tracé « touche longue », ne tranche
+    pas, comme un contrôle raté (ticket v2-realisme/L27a)."""
+    return event.kind in _HELD_BY and not (event.kind == TOUCHE_LONGUE and event.detail == LONG_CONTROL)
+
+
 def long_ball_kept(events, start) -> bool | None:
     """Le long ballon `start` (événement du journal) est-il gardé par son équipe ? La première action qui suit dans le
     journal tranche (`_HELD_BY`, ou une perte) ; contrôle raté, duel, faute ou hors-jeu ne tranchent pas. `None` si le
@@ -613,7 +619,7 @@ def long_ball_settler(events, start) -> tuple[bool | None, object | None]:
             return None, None
         if event.kind == PERTE:
             return event.team != start.team, event
-        if event.kind in _HELD_BY:
+        if holds(event):
             return event.team == start.team, event
     return None, None
 
@@ -627,7 +633,7 @@ def through_ball_outcome(events, start) -> str | None:
             return None
         if event.kind == HORS_JEU:
             return "hors-jeu"
-        if event.kind == PERTE or event.kind in _HELD_BY:
+        if event.kind == PERTE or holds(event):
             break
     kept, _ = long_ball_settler(events, start)
     return None if kept is None else "gardée" if kept else "perdue"
@@ -688,7 +694,7 @@ def team_holding_after(events, start, horizon_s: float = TACKLE_FOLLOW_UP_S,
             break
         if later.kind == PERTE:
             holding = {"home": "away", "away": "home"}[later.team]
-        elif later.kind in _HELD_BY:
+        elif holds(later):
             holding = later.team
     return holding
 

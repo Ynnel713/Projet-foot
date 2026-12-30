@@ -57,7 +57,7 @@ from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_F
                               DefensiveRoles, line_exit, own_goal)
 from v2engine.occasion import ChanceTracker
 from v2engine.offside import HESITATION_S, OFFSIDE_OUT_S, offside_at_pass, sees_the_flag_probability
-from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, deflect,
+from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, attempt_control, control_gap, deflect,
                                  header_clearance_launch, header_spread, launch_speed_mps, missed_control_velocity,
                                  pass_launch, pass_velocity,
                                  PRESSURE_RADIUS_M,
@@ -393,6 +393,7 @@ def _seen_by(memory: PerceptionMemory | None, observer: PlayerState, observed: P
 # Dernier événement après lequel un toucher adverse est une perte de balle (ticket 19b), et la façon de la nommer.
 _LOST_BY = {PASSE: "passe interceptée", REMISE: "passe interceptée", CONTROLE_RATE: "contrôle",
             TOUCHE_LONGUE: "conduite", DEGAGEMENT: "dégagement"}
+LONG_CONTROL = "contrôle"  # détail d'une touche longue née d'un contrôle un peu long (ticket v2-realisme/L27a)
 
 
 def _whistle(ball: BallState, event: FoulEvent, players: list[PlayerState], now_s: float,
@@ -950,6 +951,11 @@ def _place_at_foot(ball: BallState, holder: PlayerState, now_s: float) -> tuple[
         return out
     ahead = holder.position + conduite.heading(holder) * CONTROL_RADIUS_M
     foot = clamp_to_pitch(ahead)
+    if ball.long_control is not None:  # contrôle un peu long (ticket v2-realisme/L27a) : le ballon l'attend
+        if ball.receiving and holder.position.distance_to(ball.long_control[1]) > CONTROL_RADIUS_M:
+            ball.position, ball.touch = ball.long_control[1], None
+            return None
+        ball.long_control = None  # rejoint
     if ball.receiving or (ball.pending is not None and ball.pending[0] == holder.name):
         ball.position, ball.touch = foot, None  # il contrôle ou se retourne : ballon au pied
         return crossed(ahead) if conduite.runs(holder) else None
@@ -1026,13 +1032,35 @@ def _touch_intercepted(ball: BallState, holder: PlayerState, players: list[Playe
             or holder.position.distance_to(ball.position) <= RECEIVER_REACH_M):
         return None
     able = [p for p in players if p.name == holder.name or (
-        p.team != holder.team and ball.control_ban_until_s.get(p.name, 0.0) <= now_s
-        and ball.tackle_ban_until_s.get(p.name, 0.0) <= now_s and ball.unsettled_until_s.get(p.name, 0.0) <= now_s
-        and ball.offside_out_until.get(p.name, 0.0) <= now_s)]
+        p.team != holder.team and _able(p, ball, now_s))]
     hits = _contacts(start, ball.position, dt, able)
     if not hits or hits[0][2].name == holder.name:
         return None
     return hits[0][2]
+
+
+def _able(player: PlayerState, ball: BallState, now_s: float) -> bool:
+    """Peut-il jouer le ballon : ni contrôle ou tacle raté, ni déséquilibre, ni hors-jeu écarté en cours."""
+    return all(until.get(player.name, 0.0) <= now_s for until in (
+        ball.control_ban_until_s, ball.tackle_ban_until_s, ball.unsettled_until_s, ball.offside_out_until))
+
+
+def _leave_ahead(ball: BallState, player: PlayerState, gap: Vec2) -> None:
+    """Contrôle réussi mais un peu long (ticket v2-realisme/L27a, DEC-346) : le ballon s'arrête à `gap` de son pied, il va
+    le chercher (`cerveau.decide`). Écart qui le laisse au contact : ballon au pied, comme avant."""
+    spot = clamp_to_pitch(player.position + conduite.heading(player) * CONTROL_RADIUS_M + gap)
+    if player.position.distance_to(spot) > CONTROL_RADIUS_M:
+        ball.long_control, ball.position = (player.name, spot), spot
+
+
+def _long_control_lost(ball: BallState, holder: PlayerState, players: list[PlayerState], now_s: float) -> PlayerState | None:
+    """Adversaire strictement plus près que le porteur d'un ballon contrôlé un peu long (ticket v2-realisme/L27a) : le
+    ballon est libre. `None` : personne, ou ballon au pied."""
+    if ball.long_control is None:
+        return None
+    gap = holder.position.distance_to(ball.position)
+    rivals = [p for p in players if p.team != holder.team and p.position.distance_to(ball.position) < gap and _able(p, ball, now_s)]
+    return min(rivals, key=lambda p: (p.position.distance_to(ball.position), p.name), default=None)
 
 
 # Plongeon du gardien dans les pieds (ticket v2-realisme/L100a1, DEC-303) : aucune constante produit ; portée, chance, prise
@@ -1206,6 +1234,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         _clear_aerial(ball)
     if ball.holder is not None or ball.restart is not None:  # nouvelle action (ticket v2-realisme/L205)
         ball.deflected, ball.direct = None, None
+    if ball.long_control is not None and (ball.holder != ball.long_control[0] or ball.restart is not None):
+        ball.long_control = None  # il n'a plus le ballon (ticket v2-realisme/L27a)
     if _check_advantage(ball, players, now_s, fouls):
         return None
     if ball.restart is not None:
@@ -1226,6 +1256,13 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             ball.holder, ball.touch, ball.dribble, ball.pending = None, None, None, None
             ball.last_toucher, ball.released_by, ball.receiver, ball.readers = holder.name, None, None, {}
             return None  # ballon libre : l'adversaire le contrôle ou le manque au pas suivant (First Touch)
+        taker = _long_control_lost(ball, holder, players, now_s)
+        if taker is not None:  # contrôle trop long pour la pression : l'adversaire est plus près du ballon (L27a)
+            _log(ball, now_s, TOUCHE_LONGUE, holder.team, holder.name, LONG_CONTROL, taker.name)
+            ball.velocity = Vec2(0.0, 0.0)
+            ball.holder, ball.receiving, ball.long_control = None, False, None
+            ball.last_toucher, ball.released_by, ball.receiver, ball.readers = holder.name, None, None, {}
+            return None
         ball.last_toucher = holder.name
         ball.released_by = None  # ballon tenu : plus de passe en cours (sa passe, s'il en fait une, le redéfinit)
         ball.hands_release = None
@@ -1322,6 +1359,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
         # jeu à une touche (ticket v2-collectif/31a) : il juge ses options tout de suite, ses passes sans rotation comme
         # jouées de première ; une autre action (conduite, tir, passe après rotation) : il contrôle, comme avant
         first, ball.one_touch = ball.one_touch, None
+        gap, ball.one_touch_gap = ball.one_touch_gap, None
         if first is not None and first[0] == holder.name and now_s <= first[1] and ball.set_piece is None:
             seen = memory.perceived_opponents(holder, rivals, now_s, keeper.name if keeper else None) \
                 if memory is not None else None
@@ -1339,6 +1377,8 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
             _orient(holder, first[3], first[2])  # il contrôle finalement : orienté ou non, tiré à la réception (31b)
             ball.next_decision_s = now_s + reception_delay_s(holder, rivals, first[2], first[4])
             ball.receiving = True
+            if gap is not None:
+                _leave_ahead(ball, holder, gap)
             return None
         ball.plan = None
         # erreur sur les directions de conduite gardée pendant sa possession (ticket 33, A4) ; nouveau porteur, nouvelle
@@ -1867,7 +1907,8 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             continue  # un autre peut toucher le ballon avant qu'il descende
         last = ball.log.last_event() if ball.log is not None else None
         if last is not None and last.kind in _LOST_BY and last.team != player.team:  # perte de balle (ticket 19b)
-            _log(ball, now_s, PERTE, last.team, last.player, _LOST_BY[last.kind], player.name)
+            long = last.kind == TOUCHE_LONGUE and last.detail == LONG_CONTROL  # contrôle trop long, pas une conduite (L27a)
+            _log(ball, now_s, PERTE, last.team, last.player, _LOST_BY[CONTROLE_RATE if long else last.kind], player.name)
         ball.last_toucher = player.name  # contrôlé ou non, il l'a touché (ticket v2-collectif/29)
         ball.deflected, ball.direct = None, None
         # reçu à sa première retombée (02c) : il touche le ballon avant l'impact du pas, ballon qui redescend (en
@@ -1923,13 +1964,17 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             ball.came_from = (player.name, received, player.position)
             ball.hesitation.pop(player.name, None)  # il a le ballon : il joue, il n'attend plus
             ball.position = player.position
-            ball.one_touch = None
+            ball.one_touch = ball.one_touch_gap = ball.long_control = None
+            gap = control_gap(player, ball.velocity, opponents, RECEIVER_REACH_M) if player.poste != "GK" else None
             if first_time:
+                ball.one_touch_gap = gap
                 ball.one_touch = (player.name, now_s + 2.0 * DECISION_INTERVAL_S, oriented, ball.velocity, timed_kind)
                 ball.next_decision_s = now_s
             else:
                 _orient(player, ball.velocity, oriented)
                 ball.next_decision_s = now_s + reception_delay_s(player, opponents, oriented, timed_kind)
+                if gap is not None:
+                    _leave_ahead(ball, player, gap)
             ball.receiving = True
             ball.velocity = Vec2(0.0, 0.0)
         else:
