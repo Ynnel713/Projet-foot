@@ -139,6 +139,10 @@ class ControlProbe(lp.WidthProbe):
         self.last_s, self.now_s = self.now_s, now_s
         super().__call__(now_s, players, ball, scoring_team)
 
+    def shadows_of(self, who: PlayerState) -> list[Shadow]:
+        """Le témoin, puis la forme jugée (rangée sous `RULE`)."""
+        return [Shadow(who, a) for a in (GOAL, RULE)]
+
     def _blank(self, *args) -> None:
         """L'essai de largeur est clos."""
 
@@ -156,7 +160,7 @@ class ControlProbe(lp.WidthProbe):
                 one["adversaire"] = spot(min(field, key=lambda p: p.position.distance_to(who.position))) if field else None
                 one["domicile"] = who.team == "home"
                 if ball.receiving:
-                    self.shadows = [Shadow(who, a) for a in (GOAL, RULE)]
+                    self.shadows = self.shadows_of(who)
                     self.shadows[1].read(self.now_s, seen)
             elif self.shadows is not None:
                 for s in self.shadows:

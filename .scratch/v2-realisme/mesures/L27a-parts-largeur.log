@@ -1,0 +1,7 @@
+Intervalle des deux parts du manque de largeur (D-141, DEC-347) : point, borne basse, borne haute (95 %, tirage par matchs) ; sonde scripts/sonde_largeur_possession.py, relevés du L190e (branche mesure/l190e-roles, graines 12416 à 12451 ; 20 vrais matchs)
+réel (2.4590078328981724, 2.369105266596564, 2.541501109916032)
+manque de places (0.2185748578963116, 0.08138867688179623, 0.330497247937709)
+écart place-joueur (0.3184152604548789, 0.2990528882514133, 0.3374425879646598)
+écart − manque de places (0.0998404025585673, -0.02111379581034673, 0.24188423520981625)
+place-joueur, part du manque (0.5929629793422678, 0.48299131029807324, 0.8019737601719531)
+Calcul : o = moteur, r = réel (se.load) ; q(clé) = lp.ratio([(blanc[clé], blanc["images"])], 191) ; réel = lp.ratio([(présence[3], présence[0])], 190) ; manque de places = réel - q("places") ; écart = q("places") - q("joueurs") ; intervalles : se.interval

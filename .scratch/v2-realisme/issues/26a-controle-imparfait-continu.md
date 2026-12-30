@@ -47,3 +47,4 @@ Temps machine, non compté : suite complète ; mesure 50 matchs.
 - [ ] Durée réelle relevée, comparée à l'estimation et expliquée si l'écart dépasse 30 % (rapport de clôture et `docs/agents/suivi-estimations.md`)
 - [ ] Déterminisme à graine fixée : mêmes empreintes sur deux exécutions
 - [ ] Suite V2 verte ; V1 inchangée ; compte de la suite complète comparé à l'attendu de `CLAUDE.md`
+- 30/12/2026, `L27a` (DEC-346) : essayé sous une forme réduite (ballon laissé à un pas, pris par l'adversaire plus près), codé, jugé sur 200 matchs, retiré. Pas de seconde forme.
