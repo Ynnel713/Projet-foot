@@ -1,0 +1,21 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Famille de 8 tests appariés par graine, Holm à 0.05 ; bande de la ligne (5 % par défaut) ou seuil absolu ; une ligne « info » est rapportée sans verdict.
+
+1. Changements de rôle par match
+  référence 1.42e+04 ; candidat 1.519e+04 ; écart +984.5 ± 1.6e+02 (+6.9%) ; p = 5.52e-34 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; ROUGE
+2. Allers-retours en 2 s, défense replacement, par minute
+  référence 2.505 ; candidat 2.853 ; écart +0.348 ± 0.049 (+13.9%) ; p = 6.5e-45 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; ROUGE
+3a. Arrêts, défense replacement, par minute
+  référence 5.453 ; candidat 5.272 ; écart -0.1808 ± 0.048 (-3.3%) ; p = 1.42e-13 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+3b. Arrêts, possession tenir sa place, par minute
+  référence 5.728 ; candidat 5.694 ; écart -0.03416 ± 0.045 (-0.6%) ; p = 0.139 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+4. Cibles à 10 m/s ou plus, camp défense, par joueur et par minute sans ballon
+  référence 15.91 ; candidat 16.14 ; écart +0.2332 ± 0.14 (+1.5%) ; p = 0.00103 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+16. Retournements en profondeur de la dernière ligne, par joueur et par minute
+  référence 8.382 ; candidat 8.21 ; écart -0.172 ± 0.051 (-2.1%) ; p = 5.05e-11 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+17. Sauts de la ligne sans ballon (plus de 0,5 m en un pas), par minute d'équipe sans ballon
+  référence 67.57 ; candidat 71.77 ; écart +4.199 ± 0.69 (+6.2%) ; p = 9.14e-33 ; significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; ROUGE
+18. Alignement de la dernière ligne : médiane des défenseurs moins le plus reculé (m)
+  référence 2.896 ; candidat 2.882 ; écart -0.01383 ± 0.027 (-0.5%) ; p = 0.317 ; non significatif après Holm ; n = 100 ; rouge si hausse, bande 5% ; vert
+
+Rouges : 3 ; alertes : 0 (rejouées sur les graines 100 à 199 avant le verdict)

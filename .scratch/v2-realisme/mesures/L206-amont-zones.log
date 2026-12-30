@@ -1,0 +1,9 @@
+après aile       n   7827|  336  aile  42| 33  arrêt  12|  1  axe   7| 12  demi  21| 40  perdu  18| 14
+après axe        n   3815| 1145  aile  18|  7  arrêt  10|  6  axe  25| 45  demi  28| 31  perdu  18| 12
+après demi       n   5966| 1029  aile  27| 19  arrêt   8|  4  axe  21| 32  demi  26| 32  perdu  17| 13
+conduite aile    n   7840|  454  aile  90| 72  axe   1|  0  demi   9| 28
+conduite axe     n   3919| 1062  aile   1|  0  axe  85| 97  demi  14|  3
+conduite demi    n   5869| 1002  aile  12|  1  axe   8| 12  demi  80| 87
+début arrêt      n   1843|  106  aile  56| 22  axe  21| 30  demi  23| 48
+début passe      n  11859| 2099  aile  45| 18  axe  21| 42  demi  34| 39
+début récup      n   3926|  313  aile  39| 15  axe  26| 46  demi  35| 40

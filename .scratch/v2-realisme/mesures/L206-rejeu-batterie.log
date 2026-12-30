@@ -1,0 +1,28 @@
+Batterie de non-dégradation (DEC-155) : 12 clés, appariées par graine ; bande = max(± 5 %, ± 1,96·SE) ; une sortie de bande dans le mauvais sens est une alerte (rejeu sur les graines 100 à 199).
+
+1. Compacité autour du ballon (m)
+  référence 11.83 ; candidat 12.03 ; écart +0.2027 (+1.7%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+2. Distance défense-milieu sans ballon (m)
+  référence 13.93 ; candidat 13.9 ; écart -0.03565 (-0.3%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+3. Hauteur du bloc sans ballon (m)
+  référence 32.24 ; candidat 31.97 ; écart -0.2684 (-0.8%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; vert
+4. Pressings suivis d'une récupération en 5 s (part)
+  référence 0.1583 ; candidat 0.1512 ; écart -0.007148 (-4.5%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+5. Couverture du presseur (part)
+  référence 0.611 ; candidat 0.6083 ; écart -0.002713 (-0.4%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+6. Défense préventive, possession installée (part)
+  référence 0.8878 ; candidat 0.8834 ; écart -0.004375 (-0.5%) ; bande ± 5.0% ; n = 100 ; alerte si baisse ; vert
+7. Tirs de l'adversaire dans les 15 s d'une perte, par match
+  référence 7.68 ; candidat 8.04 ; écart +0.36 (+4.7%) ; bande ± 9.0% ; n = 100 ; alerte si hausse ; vert
+8. Hors-jeu par match
+  référence 4.3 ; candidat 5.27 ; écart +0.97 (+22.6%) ; bande ± 12.8% ; n = 100 ; alerte si deux sens ; alerte
+9. Distance au-dessus de 19,8 km/h (part)
+  référence 0.06561 ; candidat 0.05793 ; écart -0.007673 (-11.7%) ; bande ± 5.0% ; n = 100 ; alerte si deux sens ; alerte
+10. Buts par match (témoin)
+  référence 6.76 ; candidat 7.46 ; écart +0.7 (+10.4%) ; bande ± 11.2% ; n = 100 ; alerte si hausse ; vert
+11. Tirs par équipe (témoin)
+  référence 18.34 ; candidat 20.14 ; écart +1.8 (+9.8%) ; bande ± 5.0% ; n = 100 ; alerte si hausse ; alerte
+12. Gardien : face-à-face par match (témoin)
+  référence 15.27 ; candidat 22.21 ; écart +6.94 (+45.4%) ; bande ± 8.5% ; n = 100 ; alerte si hausse ; alerte
+
+Alertes : 4

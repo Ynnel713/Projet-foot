@@ -1,0 +1,8 @@
+Wed Dec 30 17:31:03 UTC 2026
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+bringing up nodes...
+bringing up nodes...
+
+..                                                                       [100%]
+2 passed in 3789.43s (1:03:09)
+Wed Dec 30 18:34:13 UTC 2026

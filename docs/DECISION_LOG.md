@@ -4633,3 +4633,75 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : arrêt décidé après lecture, non prévu au contrat ; la moitié des passes réelles écartées par la caméra ; cause de la montée non établie.
 - **Critère d'arrêt** : sans objet.
 - **Niveau** : 3. **Statut** : appliquée au titre de la délégation du propriétaire du 29/12/2026 (DEC-343) ; le cas n'étant pas prévu au contrat, l'arrêt lui est signalé au rapport et il peut le lever.
+
+### DEC-353 — `L206` : contrôle à 1,7 s, et premier défenseur qui s'arrête à la distance qui lui laisse le temps de réagir (Fred, niveau 3 ; propriétaire)
+- **Date** : 30/12/2026
+- **Ticket** : `v2-realisme/L206` ; concerne D-43, D-46, DEC-192 à DEC-194, DEC-323, DEC-343 à DEC-345
+- **Question** : comment rendre du temps et de l'espace au joueur qui reçoit ?
+- **Contexte** : adversaire à 2 m ou moins 1 s après la réception, 66 % contre 16 au réel ; possession après une passe 2,03 s contre 1,62.
+- **Décision** : `RECEPTION_CALM_S` 2,3 → 1,7 s ; distance d'arrêt du presseur = Aggression + ce que le porteur gagnerait en démarrant pendant son délai de réaction (Anticipation), une fois tourné vers le but, jamais prise en reculant, nulle s'il atteint le ballon avant lui ; approche bornée par ce même délai. Direction du porteur fermée.
+- **Justification** : causes mesurées par l'analyse d'amont ; une constante calée sur le réel, aucune autre.
+- **Alternatives rejetées** : engagement tiré au sort, distance fixe de 5 m (rustines) ; allure de presse réduite (sans repère) ; contrôle × 0,5 ; condition de couverture (toujours vraie dans notre camp) ; freinage seul (première forme, démentie à l'essai).
+- **Risques** : tirs et buts en hausse ; récupérations et tacles en baisse ; passes en hausse ; cumul d'Anticipation.
+- **Critère d'arrêt** : contrat du ticket.
+- **Niveau** : 3. **Statut** : validée par le propriétaire le 30/12/2026, « Oui, lance le L206 avec les deux changements », puis, pour la distance d'arrêt et le seuil à 2 s ramené à un relevé, « Oui, lance la série avec l'écart à 2 s seulement rapporté ».
+
+### DEC-354 — Feuille de route indicative, analyse d'ensemble avant chaque chantier (propriétaire)
+- **Date** : 30/12/2026
+- **Ticket** : `v2-realisme/L206` ; concerne `L136`, DEC-340
+- **Décision du propriétaire** : « Oui la roadmap n'est quindicative. Ton expertise est bien plus fiable et relèvera peut être des points manqués » ; « l'ordre n'est peut être pas optimal et une analyse de ta part avant chaque chantier sera nécessaire pour peut être corriger un défaut qui n'était peut être pas dans la roadmap ».
+- **Portée** : l'ordre des phases (`L136`) et des lots devient indicatif ; portes, seuils, double verdict et fusion sur « GO » inchangés. Règle écrite dans `CLAUDE.md`, « Méthode ».
+- **Statut** : validée par le propriétaire le 30/12/2026.
+
+### DEC-355 — Amélioration partielle acceptée, sous quatre conditions (Claude ; propriétaire)
+- **Date** : 30/12/2026 (pendant la série du `L206`, avant toute lecture ; le `L206` garde ses critères)
+- **Ticket** : méthode ; concerne DEC-155, DEC-256, `L27b`
+- **Question du propriétaire** : « si une modification est efficace mais pas non plus parfaite pourrait on l'accepter ? », puis « je ne veux pas que tu me donnes raison pour me faire plaisir. L'exigence pour le projet est toujours là ».
+- **Contexte** : sur les sept derniers refus, un seul portait sur un progrès établi (`L27b`, 66,4 → 77,7 % pour 82,3 demandés, calcul à blanc) ; les autres étaient sans effet, nuisibles, ou visaient la mauvaise cause.
+- **Décision** : gardée si (1) gain vers le réel prouvé, (2) aucune garde dégradée hors bande, (3) cause et non rustine, (4) écart restant en dette chiffrée. Le seuil visé devient un objectif.
+- **Suite** : `L27b` rejugé après le `L206`, sur le moteur d'alors, si ce dernier est gardé.
+- **Risques** : accumulation de petites dégradations, chacune dans sa bande : la dérive cumulée des portes reste bloquante.
+- **Statut** : validée par le propriétaire le 30/12/2026, « Oui, inscris la règle dans la méthode du projet ».
+
+### DEC-356 — `L206` gardé sous condition sur la branche de travail malgré des gardes manquées (Claude ; propriétaire)
+- **Date** : 30/12/2026 (après la série et le rejeu)
+- **Ticket** : `v2-realisme/L206` ; concerne DEC-353, DEC-355, D-46, D-145 à D-148
+- **Question** : critères tenus deux fois, gardes manquées deux fois ; le contrat demande le retrait.
+- **Contexte** : pressés à 1 s 65,8 → 33,8 % (réel 15,6) ; face-à-face 15,4 → 21,8 par match ; tirs + 10,6 % ; hors-jeu, rôles, course inutile en hausse, surtout avec 15 % de passes en plus ; tacles 48 → 25.
+- **Décision** : gardé, jamais dans `main` avant le ticket suivant, qui corrige la protection de la profondeur ; face-à-face non revenus à leur niveau d'avant (15,4 par match, bande de garde) : les deux sont retirés. Exception au contrat du `L206` et à la DEC-355, valable pour ce seul ticket.
+- **Justification** : première correction à la cause ; le pressing au contact masquait un défaut de la défense (hypothèse, non établie).
+- **Alternatives rejetées** : retirer les deux (lettre du contrat) ; contrôle seul (porteurs toujours serrés, 62,9 %, et gardes manquées aussi).
+- **Risques** : base imparfaite, deux tickets perdus au lieu d'un.
+- **À savoir** : la garde de la dette MDC (course rapide, − 16,3 % contre le `L164c2`) est ré-acceptée à titre provisoire dans cette même condition ; ce chiffre précis n'avait pas été donné au propriétaire (il avait la baisse d'ensemble, − 11 %), il lui est signalé au rapport.
+- **Complément du même jour** : l'expert a relevé que le propriétaire n'avait pas eu l'attaquant laissé seul (+ 1,3 ; + 0,9 point), les allers-retours (+ 13 %), les sauts de la dernière ligne (+ 6,2 %, non confirmés ensuite au rejeu, + 4,8 %, dans la bande), le MDC (− 16 %) ni la dérive contre la porte 1 (buts + 14,0 et + 19,9 %, tirs + 13,3 et + 10,6 %, course rapide − 20,4 et − 21,5 %, bloquante à la porte 3 en l'état). Donnés, décision reposée : « Maintenir », même condition.
+- **Statut** : validée par le propriétaire le 30/12/2026, « Oui », puis « Maintenir ».
+
+### DEC-357 — `L206` : paires d'attributs du presseur déclarées, moteur inchangé (Fred, niveau 3 ; propriétaire)
+- **Date** : 30/12/2026
+- **Ticket** : `v2-realisme/L206` ; concerne DEC-034, DEC-353, D-146, D-148
+- **Question** : le contrôle « 99 contre 11 » voit quatre paires non déclarées sur la distance du presseur ; double comptage ou voulu ?
+- **Contexte** : Pace et Acceleration n'entrent que par « il atteint le ballon avant le porteur » ; elles annulent la marge sans passer sous la distance d'arrêt (Aggression). Aggression et Anticipation s'additionnent : environ 1,2 m (99 et 99) à 3,9 m (11 et 11) face à un porteur arrêté de face, calcul à la main.
+- **Décision** : quatre lignes déclarées, ligne Aggression + Anticipation complétée ; Acceleration + Anticipation d'abord non déclarée (aucun cas vu), puis vue par la suite complète (un cas, sortie `defense.standoff_margin_m`) et déclarée : même clause que Anticipation + Pace, mêmes trois qualités (avis de Fred).
+- **Alternatives rejetées** : changer la clause (série à rejouer, forme fermée).
+- **Risques** : mauvais lecteurs trop loin ; à Aggression 99 et Anticipation 55, arrêt vers 2,3 m, hors du tacle debout (1,5 m), sans doute une part de la chute des tacles (D-148) ; marge par tout ou rien, oscillation possible de la cible, non mesurée. À relire au `L207` puis à la porte 4.
+- **Statut** : validée par le propriétaire le 30/12/2026, « Oui, on garde les trois qualités ».
+
+### DEC-358 — `L206` : agilité du presseur et champ laissé à un porteur rapide (Fred, niveau 3 ; propriétaire)
+- **Date** : 30/12/2026
+- **Ticket** : `v2-realisme/L206` ; concerne DEC-034, DEC-286, DEC-353, DEC-357, D-146, D-149
+- **Question** : Acceleration + Agility et Agility + Pace sur `defense.standoff_margin_m`, vues par la suite complète : double comptage ou voulu ?
+- **Rectification** : la question a d'abord été posée sur le porteur, à tort (prémisse fausse de Claude, reprise par Fred, démentie par l'expert). Le contrôle ne fait varier que le premier paramètre, donc le presseur. Vérifié : graine 1, premier instant, son arrivée au ballon passe de 3,239 à 3,158 s quand son Agility va de 11 à 99, celle du porteur est de 3,186 s.
+- **Contexte** : lancé à contresens du ballon, il freine (Agility), relance (Acceleration) et court (Pace) : un seul temps d'arrivée (DEC-286), qui annule la marge s'il arrive avant le porteur, sans passer sous la distance d'arrêt.
+- **Décision** : deux lignes déclarées pour le presseur, prouvées par une scène dédiée (DEC-037), moteur inchangé. Pour le porteur, règle gardée aussi : marge d'environ 2,05 m si Pace et Acceleration valent 99, 1,0 m si elles valent 11 (presseur à Anticipation 55, porteur arrêté de face, calcul à la main) ; ce contrôle ne sonde pas les attributs du porteur (D-149).
+- **Alternatives rejetées** : changer la règle (séries à rejouer, forme fermée).
+- **Risques** : défenseurs vifs un peu trop souvent au ballon, joueurs rapides trop avantagés même sans courir, sans source chiffrée ; bascule par tout ou rien (DEC-357). À relire à la porte 4.
+- **Statut** : validée par le propriétaire le 30/12/2026 : porteur, « Oui, on garde cette règle » ; défenseur, « Garder ».
+
+### DEC-359 — Effet secondaire d'un ticket : volume ou comportement (Claude ; propriétaire)
+- **Date** : 30/12/2026
+- **Ticket** : méthode ; précise la condition (2) de DEC-355 ; concerne DEC-155, DEC-256, DEC-257
+- **Question du propriétaire** : un ticket qui améliore sa cible mais dégrade un autre aspect par conséquence est-il problématique, et à partir de quand l'annuler ?
+- **Décision** : volume dégradé et expliqué (tirs, buts, passes, corners, distances) : accepté, en dette chiffrée avec son ticket porteur. Comportement dégradé : un seul ticket pour le corriger, sinon retrait. Doute : comportement. Dégradation inexpliquée, attribut qui perd son effet ou agit à l'envers : retrait ou correction avant de garder. Le total des dégradations acceptées se compare à la référence fixe à chaque porte.
+- **Pour** : la calibration règle des quantités ; elle ne répare pas un comportement faux, elle le masque.
+- **Risques** : appeler « volume » ce qui est un comportement ; dérive lente. Les seuils des portes ne changent pas.
+- **Statut** : validée par le propriétaire le 30/12/2026, « Oui, inscris cette distinction dans la méthode du projet ».
