@@ -36,7 +36,8 @@ SONDES = {"ecran": "scripts.tableau_ecran", "l101": "l101_sonde", "trace": "scri
           "grappes": "l23c_sonde_melees", "passes": "l99_sonde_passes_bloc", "cote": "scripts.sonde_cote_faible",
           "suivi": "scripts.sonde_suivi_ligne", "d82": "l106_pressings", "face": "scripts.diagnostic_face_a_face", "banc": "scripts.bench_series",
           "point": "l203_point", "point204": "l204_point", "libres205": "l205_libres",
-          "course190": "l190c_sonde", "serre": "scripts.sonde_controle_serre", "pression": "scripts.sonde_pression_porteur"}
+          "course190": "l190c_sonde", "serre": "scripts.sonde_controle_serre", "pression": "scripts.sonde_pression_porteur",
+          "origine": "l207_origine"}
 
 
 def tool(name: str):

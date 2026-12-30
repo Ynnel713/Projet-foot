@@ -1,0 +1,45 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "avant",
+   "ref": "372591f96c7df89b82140ef55a843a909407689a",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun reunir {debut} {n} {entree} {sortie}/L207-avant --sondes banc,origine"
+  },
+  {
+   "nom": "aucun",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py aucun reunir {debut} {n} {entree} {sortie}/L207-aucun --sondes banc,origine"
+  },
+  {
+   "nom": "rampe",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py rampe jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py rampe reunir {debut} {n} {entree} {sortie}/L207-rampe --sondes banc,origine"
+  },
+  {
+   "nom": "rampec",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py rampe_couvre jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py rampe_couvre reunir {debut} {n} {entree} {sortie}/L207-rampec --sondes banc,origine"
+  },
+  {
+   "nom": "bas",
+   "ref": "",
+   "debut": 12900,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py bas jouer {debut} {n} {sortie} --sondes banc,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l207_leviers.py bas reunir {debut} {n} {entree} {sortie}/L207-bas --sondes banc,origine"
+  }
+ ]
+}
