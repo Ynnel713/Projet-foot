@@ -1,0 +1,26 @@
+36 matchs du moteur, 20 vrais
+
+Validité (joueur servi sur l'aile)
+  réception : 0.6753 (attendu 0.675)
+  réception : 0.9721 (attendu 0.972)
+  contrôle fini : 0.4622 (attendu 0.462)
+  fin : 0.4538 (attendu 0.454)
+  fin : 0.8792 (attendu 0.879)
+  témoin : le contrôle rejoué vers le but tombe à 0.238 m du vrai en moyenne (0.830 à 0.5 m ou moins)
+  témoin : part encore sur l'aile, rejoué moins vrai -0.0191 (± 0.02)
+
+Sur l'aile à la réception, encore sur l'aile
+  moteur, contrôle fini : +0.687 [+0.675 ; +0.700]
+  à blanc, course : +0.632 [+0.620 ; +0.647] ; écart -0.055 [-0.065 ; -0.045]
+  réel, quand il rend le ballon : +0.897 [+0.886 ; +0.908] ; il faut 0.792
+
+=> VERDICT : pas de code : portée trop petite
+
+Sans vote
+  moteur : avance +0.75 [+0.75 ; +0.76] ; recule +0.01 [+0.01 ; +0.01] ; rentre vers l'axe +0.53 [+0.52 ; +0.53] ; va vers sa touche +0.15 [+0.15 ; +0.16] ; déplacement moyen (m) +4.12 [+4.08 ; +4.17]
+    s'éloigne de l'adversaire : moins de 2 m +0.67 [+0.66 ; +0.68] ; 2 à 4 m +0.56 [+0.55 ; +0.57] ; 4 à 6 m +0.50 [+0.49 ; +0.51] ; 6 m et plus +0.29 [+0.28 ; +0.30]
+  règle : avance +0.43 [+0.42 ; +0.44] ; recule +0.32 [+0.32 ; +0.33] ; rentre vers l'axe +0.43 [+0.43 ; +0.44] ; va vers sa touche +0.33 [+0.33 ; +0.34] ; déplacement moyen (m) +5.24 [+5.18 ; +5.29]
+    s'éloigne de l'adversaire : moins de 2 m +0.76 [+0.75 ; +0.77] ; 2 à 4 m +0.60 [+0.59 ; +0.61] ; 4 à 6 m +0.54 [+0.53 ; +0.55] ; 6 m et plus +0.28 [+0.27 ; +0.29]
+  changements de cap par contrôle : 0.000
+  rentré pendant la passe (4224 joueurs) : contrôle fini +0.612 [+0.597 ; +0.631] ; course +0.497 [+0.482 ; +0.514]
+  non rentré (2378 joueurs) : contrôle fini +0.820 [+0.803 ; +0.836] ; course +0.872 [+0.858 ; +0.888]

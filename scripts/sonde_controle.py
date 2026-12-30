@@ -101,9 +101,12 @@ class Shadow:
         self.changes += self.heading is not None and heading != self.heading
         self.heading, self.next_s = heading, now_s + DECISION_INTERVAL_S
 
-    def move(self, dt: float) -> None:
+    def move(self, dt: float, fetch: Vec2 | None = None) -> None:
+        """`fetch` : ballon que le porteur du match allait chercher (contrôle un peu long, L27a) ; suivi par le seul témoin."""
         p = self.player
-        if self.aim == GOAL:
+        if self.aim == GOAL and fetch is not None:
+            target = fetch
+        elif self.aim == GOAL:
             target = OPPONENT_GOAL[p.team]
         else:
             way = self.run if self.aim == RUN else self.heading
@@ -120,7 +123,7 @@ def spot(p) -> list[float]:
 class ControlProbe(lp.WidthProbe):
     def __init__(self, seed: int) -> None:
         super().__init__(seed)
-        self.memory, self.shadows, self.now_s, self.last_s = None, None, 0.0, 0.0
+        self.memory, self.shadows, self.now_s, self.last_s, self.fetch = None, None, 0.0, 0.0, None
 
     def install(self):
         restore, real_update, probe = super().install(), perception_memory.PerceptionMemory.update, self
@@ -139,6 +142,10 @@ class ControlProbe(lp.WidthProbe):
         self.last_s, self.now_s = self.now_s, now_s
         super().__call__(now_s, players, ball, scoring_team)
 
+    def shadows_of(self, who: PlayerState) -> list[Shadow]:
+        """Le témoin, puis la forme jugée (rangée sous `RULE`)."""
+        return [Shadow(who, a) for a in (GOAL, RULE)]
+
     def _blank(self, *args) -> None:
         """L'essai de largeur est clos."""
 
@@ -156,16 +163,17 @@ class ControlProbe(lp.WidthProbe):
                 one["adversaire"] = spot(min(field, key=lambda p: p.position.distance_to(who.position))) if field else None
                 one["domicile"] = who.team == "home"
                 if ball.receiving:
-                    self.shadows = [Shadow(who, a) for a in (GOAL, RULE)]
+                    self.shadows = self.shadows_of(who)
                     self.shadows[1].read(self.now_s, seen)
             elif self.shadows is not None:
                 for s in self.shadows:
-                    s.move(self.now_s - self.last_s)
+                    s.move(self.now_s - self.last_s, self.fetch)
                 self.shadows[1].read(self.now_s, seen)
             if self.shadows is not None:
                 one |= {"vrai": spot(who), GOAL: spot(self.shadows[0].player), RULE: spot(self.shadows[1].player), "caps": self.shadows[1].changes}
                 if not ball.receiving:
                     self.shadows = None
+        self.fetch = None if ball.long_control is None else ball.long_control[1]
         super()._follow(players, ball)
 
 

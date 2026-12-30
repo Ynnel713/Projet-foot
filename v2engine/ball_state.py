@@ -105,6 +105,10 @@ class BallState:
     # orienté tiré à la réception (31b), vitesse du ballon reçu, type de réception au contact (v2-realisme/07d)). Posé à
     # la réception d'une passe au sol qui lui est destinée, lu à sa décision du tick suivant, puis effacé.
     one_touch: tuple[str, float, bool, Vec2, str] | None = None
+    # Contrôle un peu long (ticket v2-realisme/L27a, DEC-346) : (porteur, endroit où le ballon l'attend) tant qu'il ne l'a
+    # pas rejoint ; et l'écart tiré au contact d'un joueur qui pense à jouer de première, appliqué s'il contrôle finalement.
+    long_control: tuple[str, Vec2] | None = None
+    one_touch_gap: Vec2 | None = None
     # Appelants choisis (ticket v2-realisme/02g) : nom -> (instant du choix, dernier instant où il l'était encore). Sert
     # au délai avant l'appel (Off the Ball) et à la stabilité du choix : un appelant garde sa place tant qu'il reste
     # éligible, sans nouveau délai (`cerveau.CALLER_MEMORY_S`).
