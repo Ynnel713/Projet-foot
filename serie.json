@@ -1,0 +1,37 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "libre9",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json libre9",
+   "reunir": ""
+  },
+  {
+   "nom": "libre9-glisse38",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json libre9+glisse38",
+   "reunir": ""
+  },
+  {
+   "nom": "libre9-contenir35-controle75",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json libre9+contenir35+controle75",
+   "reunir": ""
+  },
+  {
+   "nom": "libre9-glisse38-contenir35-controle50-ballon9",
+   "ref": "",
+   "debut": 12900,
+   "n": 12,
+   "commande": ".scratch/v2-realisme/mesures/amont_photo.py jouer {debut} {n} {sortie}/lot-{debut}.json libre9+glisse38+contenir35+controle50+ballon9",
+   "reunir": ""
+  }
+ ]
+}
