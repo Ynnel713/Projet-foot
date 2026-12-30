@@ -152,3 +152,64 @@ def test_a_faster_carrier_or_better_dribbler_keeps_him_further_off() -> None:
     better = replace(running, attributes={**HOLDER.attributes, "Dribbling": 95})
     assert _margin(presser, replace(running, pace=95)) > _margin(presser, running)
     assert _margin(presser, better) > _margin(presser, running)
+
+
+# --- côté but (ticket v2-realisme/L207, DEC-360) ----------------------------------------------------------------------
+
+def _beside(x: float, y: float) -> PlayerState:
+    return replace(_man("D", "home", x), position=Vec2(x, y))
+
+
+@pytest.mark.parametrize("presser", (_beside(54.0, 34.0), _beside(50.0, 38.0), _beside(46.0, 34.0)), ids=("derrière", "à côté", "devant"))
+def test_he_contains_between_the_carrier_and_his_goal(presser: PlayerState) -> None:
+    place = press_point(presser, HOLDER, None, margin_m=1.5)
+    assert place.y == pytest.approx(34.0) and place.x == pytest.approx(50.0 - min(stop_distance_m(presser) + 1.5, 4.0))
+
+
+def test_without_a_margin_he_takes_the_shortest_way() -> None:
+    behind, beside = _beside(54.0, 34.0), _beside(50.0, 38.0)
+    assert press_point(behind, HOLDER, None).x > 50.0
+    assert press_point(beside, HOLDER, None).y > 34.0
+
+
+def test_he_still_closes_the_lane_by_a_short_arc() -> None:
+    """Côté but, il se décale vers le receveur sans quitter la route du but : 1,5 m d'arc au plus."""
+    straight, mate = press_point(_beside(54.0, 34.0), HOLDER, None, margin_m=1.5), replace(_man("R", "away", 50.0), position=Vec2(50.0, 54.0))
+    closed = press_point(_beside(54.0, 34.0), HOLDER, mate, margin_m=1.5)
+    assert closed.y > straight.y and closed.distance_to(straight) == pytest.approx(1.5) and closed.x < 50.0
+
+
+def test_the_other_team_contains_on_its_own_side() -> None:
+    presser, holder = replace(_man("D", "away", 46.0), facing=WEST), _man("P", "home", 50.0)
+    assert press_point(presser, holder, None, margin_m=1.5).x > 50.0
+
+
+def test_edges_stay_finite() -> None:
+    on_him = press_point(_beside(50.0, 34.0), HOLDER, None, margin_m=1.5)
+    assert on_him.distance_to(HOLDER.position) == pytest.approx(stop_distance_m(_beside(50.0, 34.0)))
+    for x in (0.0, 1.5):  # porteur sur la ligne, ou trop près du but pour qu'il s'y glisse : au plus court
+        close = replace(HOLDER, position=Vec2(x, 34.0))
+        assert press_point(_beside(8.0, 34.0), close, None, margin_m=1.5).x > x
+
+
+def test_the_collective_sends_a_beaten_presser_to_the_goal_side() -> None:
+    """Par `DefensiveRoles.update` : presseur derrière le porteur face au but, puis porteur de dos (marge nulle, au plus court)."""
+    keeper, presser = _man("G", "home", 2.0, poste="GK"), _man("D", "home", 54.0, Anticipation=20)
+    ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P")
+    roles = DefensiveRoles()
+    roles.update([presser, keeper, HOLDER], ball, None, 100.0)
+    assert roles.assignments["D"].target.x < HOLDER.position.x - 1.0
+    quick, turned = _man("D", "home", 54.0, Anticipation=99), replace(HOLDER, facing=EAST, attributes={**HOLDER.attributes, "Agility": 11})
+    roles = DefensiveRoles()
+    roles.update([quick, keeper, turned], ball, None, 100.0)
+    assert roles.assignments["D"].target.x > HOLDER.position.x
+
+
+def test_he_ends_goal_side_of_a_still_carrier() -> None:
+    presser, keeper, roles = _man("D", "home", 56.0), _man("G", "home", 2.0, poste="GK"), DefensiveRoles()
+    ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P")
+    for k in range(60):
+        roles.update([presser, keeper, HOLDER], ball, None, 100.0 + k / 10.0)
+        order = roles.assignments["D"]
+        presser = step(presser, 0.1, order.target, 1.0, order.intensity, order.target_velocity, reaction_s=order.reaction_s)
+    assert presser.position.x < HOLDER.position.x - 1.0

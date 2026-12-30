@@ -426,9 +426,12 @@ def press_point(presser: PlayerState, holder: PlayerState, receiver: PlayerState
     """Où le presseur se présente : à sa distance d'arrêt (Aggression, plus `margin_m`, `standoff_margin_m`, sans jamais
     reculer pour la prendre) du porteur, du côté de la ligne de passe vers
     `receiver` (ou de la ligne vers `aim`, le but défendu pour la ligne de tir, ticket v2-realisme/10k), à au plus
-    `SHADOW_M` de son approche directe."""
+    `SHADOW_M` de son approche directe. Quand il garde une marge, il contient : il la prend entre le porteur et le but
+    qu'il défend, d'où qu'il arrive (ticket v2-realisme/L207, DEC-360) ; sans marge, ou sans la place de la prendre, il va au plus court."""
     approach = presser.position - holder.position
-    stop = stop_distance_m(presser)
+    to_goal, stop = own_goal(presser.team) - holder.position, stop_distance_m(presser)
+    if 0.0 < margin_m < to_goal.length() - stop:  # il lui reste la place de se tenir devant le but
+        approach = to_goal.normalized() * max(approach.length(), 1e-6)
     distance = min(stop + margin_m, max(stop, approach.length()))
     toward = aim if aim is not None else (receiver.position if receiver is not None else None)
     if approach.length() < 1e-9 or toward is None or toward.distance_to(holder.position) < 1e-9:
