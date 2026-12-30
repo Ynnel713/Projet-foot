@@ -572,7 +572,7 @@ def desired_facing(position: Vec2, velocity: Vec2, look_at: Vec2 | None, turning
 
 def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_factor: float = 1.0,
          target_velocity: Vec2 = Vec2(0.0, 0.0), look_at: Vec2 | None = None, turning: bool = False,
-         posture: Vec2 | None = None) -> PlayerState:
+         posture: Vec2 | None = None, reaction_s: float = 0.0) -> PlayerState:
     """Avance `state` de `dt` secondes, en dirigeant le joueur vers `target` (sa position de
     formation ou le ballon, voir `match.py`) -- vitesse plafonnée par Pace et la fatigue
     (Stamina), montée en vitesse exponentielle pilotée par Acceleration, freinage borné et loi
@@ -584,7 +584,9 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
     ballon, que son corps regarde hors course rapide (cap, ticket v2-realisme/07a). Vitesse max réduite de côté et à
     reculons selon l'angle entre le cap et la direction voulue (ticket v2-realisme/07b) ; il se retourne pour courir
     vers une cible lointaine (`faces_run`). `posture` : cap du défenseur de trois-quarts (ticket v2-realisme/L53b),
-    lu par le seul choix du cap ; `faces_run` garde `look_at`."""
+    lu par le seul choix du cap ; `faces_run` garde `look_at`. `reaction_s` : temps qu'il lui faut pour réagir à un
+    changement de la cible (défenseur qui approche le porteur, ticket v2-realisme/L206) ; il ne s'en rapproche jamais plus
+    vite que ce qu'il peut arrêter après ce temps. 0 : loi d'arrivée seule."""
     # fatigue : réserve d'énergie (ticket 12e) ; `minute` n'est plus lue ici (gardée pour les appelants)
     # réserve rapide (12f) : plafond de sprint, appliqué avant la part d'intensité `speed_factor`
     effective_max_speed = reachable_speed_mps(state) * speed_factor
@@ -598,7 +600,8 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         # ((v + v')/2·dt), pour ne pas dépasser quel que soit `dt`.
         relative = state.velocity - target_velocity
         closing = max(0.0, (relative.x * to_target.x + relative.y * to_target.y) / distance)
-        half_step = 0.5 * decel * dt
+        # `reaction_s` s'ajoute au demi-pas : v·t + v²/(2·a) ≤ d, soit v = √((a·t)² + 2·a·d) − a·t
+        half_step = decel * (0.5 * dt + reaction_s)
         room = max(0.0, distance - 0.5 * closing * dt)
         stopping_speed = math.sqrt(half_step * half_step + 2.0 * decel * room) - half_step
         desired_velocity = target_velocity + to_target * (stopping_speed / distance)
