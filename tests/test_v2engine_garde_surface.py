@@ -146,7 +146,9 @@ def test_in_a_full_scene_the_guard_holds_and_covers_the_striker_deterministicall
         # 7 avant le lot v2-realisme/L42b, 4 avant le L195 (point de réception : le centre part plus tôt, 33 pas) ; la garde
         # tient de même sur les graines 0 à 19, avant comme après. format-court/03a : l'ailier, moins harcelé, centre plus tôt ; sur 40
         # graines, la garde tient autant de fois qu'avant, mais 7 scènes durent les 40 pas (23 avant), dont la graine 0
-        seed_scene(0)
+        # format-court/03b : la graine 0 n'en fait plus partie ; sur 40 graines, 6 scènes entières (7 avant), et la garde tient pareil
+        # (trois derrière 40 fois, centraux côté but 40 fois, deux couvrent 33 fois contre 32)
+        seed_scene(6)
         counts: list[tuple[int, int]] = []
         gaps: list[float] = []  # cible des deux centraux moins (adversaire le plus avancé - 3 m), à chaque pas
 

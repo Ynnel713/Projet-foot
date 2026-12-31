@@ -41,6 +41,9 @@ PENALTY_CONVERSION = 0.78
 GOAL_AREA_DEPTH_M = 5.5
 GOAL_AREA_HALF_WIDTH_M = 9.16
 THROW_MAX_M = 25.0
+# Partenaires de l'engagement : derrière le ballon, puis de chaque côté, soit à 9,9 m de l'engageur ; 55 vrais coups d'envoi (20 matchs
+# SkillCorner, `03b-engagements-reels.log`) : les deux plus proches à 9,3 et 11,2 m, 5,2 et 7,4 m derrière, 6,7 et 6,8 m de côté (médianes)
+KICKOFF_SUPPORT_M = (7.0, 7.0)
 LONG_RESTART_M = LONG_PASS_M  # seuil partagé avec la passe longue en jeu (ticket v2-collectif/15a)
 REPLACING_INTENSITY = 0.5
 SOL, AERIEN = "sol", "aérien"
@@ -58,6 +61,7 @@ class Restart:
     until_s: float  # instant de la reprise du jeu
     minute: float  # minute de la sortie (ou du but)
     last_toucher: str | None = None
+    supports: tuple[str, ...] = ()  # engagement : les deux partenaires venus près du ballon (`format-court/03b`)
 
 
 def _other(team: str) -> str:
@@ -123,8 +127,21 @@ def foul_restart(victim_team: str, spot: Vec2, players: list[PlayerState], now_s
 
 
 def kickoff(team: str, players: list[PlayerState], now_s: float, dead_s: float = DEAD_S[KICKOFF]) -> Restart:
+    """AUTHORED: engagement (DEC-382), signature : ballon mort au point central ; borne : la première passe. Deux partenaires viennent près du ballon, dans leur camp, comme dans tout vrai coup d'envoi (`format-court/03b`) : ceux
+    dont la place de départ est la plus proche du centre. Sans eux, le plus proche était à 17 m et la passe partait souvent en l'air."""
     taker = _taker(KICKOFF, team, _CENTER, players)
-    return Restart(KICKOFF, team, _CENTER, taker.name if taker else None, now_s + dead_s, now_s / 60.0)
+    mates = sorted((p for p in players if p.team == team and p.poste != "GK" and p is not taker),
+                   key=lambda p: (p.home_target.distance_to(_CENTER), p.name))[:2]
+    # l'un à gauche, l'autre à droite, sans se croiser
+    supports = tuple(p.name for p in sorted(mates, key=lambda p: (p.home_target.y, p.name)))
+    return Restart(KICKOFF, team, _CENTER, taker.name if taker else None, now_s + dead_s, now_s / 60.0, supports=supports)
+
+
+def settle_kickoff(restart: Restart, players: list[PlayerState]) -> None:
+    """Début de période, sans temps mort pour marcher : les deux partenaires de l'engagement sont déjà près du ballon."""
+    for p in players:
+        if p.name in restart.supports and p.team == restart.team:
+            p.position = place(p, restart, p.position)
 
 
 def place(player: PlayerState, restart: Restart, wanted: Vec2) -> Vec2:
@@ -134,6 +151,9 @@ def place(player: PlayerState, restart: Restart, wanted: Vec2) -> Vec2:
     if player.name == restart.taker:
         return restart.spot
     target = wanted
+    if player.name in restart.supports and player.team == restart.team:
+        back, side = KICKOFF_SUPPORT_M
+        return _CENTER + Vec2(-back if _defends_low_x(player.team) else back, side * (1 if player.name == restart.supports[-1] else -1))
     if restart.kind == KICKOFF:  # chacun dans son camp
         half = PITCH_LENGTH_M / 2.0
         target = Vec2(min(target.x, half - 0.5) if _defends_low_x(player.team) else max(target.x, half + 0.5), target.y)
@@ -146,13 +166,16 @@ def place(player: PlayerState, restart: Restart, wanted: Vec2) -> Vec2:
     return Vec2(min(max(target.x, 0.0), PITCH_LENGTH_M), min(max(target.y, 0.0), PITCH_WIDTH_M))
 
 
-def restart_target(taker: PlayerState, kind: str, players: list[PlayerState]) -> PlayerState | None:
+def restart_target(taker: PlayerState, kind: str, players: list[PlayerState],
+                   supports: tuple[str, ...] = ()) -> PlayerState | None:
     """Receveur de la remise : chaque coéquipier vaut réussite de la passe x liberté du receveur x progression (même
     échelle que dans le jeu) ; la meilleure est prise avec la probabilité donnée par Decisions, sinon une autre."""
     opponents = [p for p in players if p.team != taker.team]
     mates = [p for p in players if p.team == taker.team and p is not taker]
     if kind == THROW_IN:
         mates = [p for p in mates if taker.position.distance_to(p.position) <= THROW_MAX_M]
+    if supports:  # engagement : courte passe à l'un des partenaires venus près du ballon (propriétaire, 31/12/2026) ; Decisions choisit
+        mates = [p for p in mates if p.name in supports] or mates
     if not mates:
         return None
     goal_x = PITCH_LENGTH_M if taker.team == "home" else 0.0

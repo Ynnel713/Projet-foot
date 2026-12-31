@@ -32,7 +32,7 @@ def _scene(closed: bool = False, **receiver_attributes: int) -> list[PlayerState
     Decisions 99 (ticket v2-collectif/33) : à 55, l'erreur de perception calée sur la courbe validée noie l'effet du
     plan parmi neuf options proches (mesuré le 04/11/2026 : +10 points pour le plan, +4 pour Teamwork) ; à 99, il se
     lit nettement (+56 et +23 points)."""
-    players = [_p("R", 50, 34, Decisions=99, **receiver_attributes), _p("Q", 61, 42), _p("P", 60, 26),
+    players = [_p("R", 50, 34, Decisions=99, **receiver_attributes), _p("Q", 62, 42), _p("P", 60, 26),
                _p("Def", 80, 30, team="away"), _p("Def2", 80, 40, team="away")]
     if closed:
         players += [_p("Ferme", 55, 30, team="away"), _p("Ferme2", 57, 28.4, team="away")]

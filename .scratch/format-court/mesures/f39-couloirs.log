@@ -1,0 +1,10 @@
+== couloirs 179626
+  ballon : couloir 29 demi 36 axe 35 | tiers 16 68 16
+  ballon à l intérieur, un partenaire dans un couloir donné : 84 % ; libre (5 m) : 77 % ; par tiers 1er 68/61 mil 89/82 der 82/74
+  ce partenaire : +8.5 m devant le ballon, à 9.6 m de la touche, à 29.8 m du ballon ; les 4 plus larges à 26.4 22.5 18.8 15.2 m de l axe
+  passes de axe (36 %) vers axe 49 demi 37 couloir 14
+  passes de demi (38 %) vers axe 38 demi 31 couloir 31
+  passes de couloir (26 %) vers axe 18 demi 42 couloir 40
+  sens des passes : avant 31 côté 48 arrière 21 | par tiers 1er 23/51/26 mil 26/51/23 der 61/31/9 | de plus de 30 m en largeur 2.0 %
+  conduite : +1.74 m/s vers le but, -0.03 m/s vers l axe ; passes vers un couloir 18 m ; défenseur le plus loin du ballon à -7.9 m de l axe (côté ballon +)
+couloirs 96 {'buts': 2.83, 'tirs': 14.46, 'centres': 10.2, 'pertes': 44.23, 'corners': 1.66, 'tacles tentés': 7.48, 'fautes': 5.71}

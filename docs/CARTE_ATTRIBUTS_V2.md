@@ -159,6 +159,7 @@ Décision du propriétaire : « quand je vois pedri et Bellingham je dois sentir
 ## Contenir, attendre, contrôler (`format-court/03a`, 31/12/2026, DEC-375)
 
 - **Contenir** (`defense.contain_margin_m`) : Aggression, par la distance d'arrêt déjà lue (`defense.stop_distance_m`) ; un joueur agressif contient de plus près. Aucune seconde lecture : la distance laissée est la même grandeur, allongée loin du but.
+- **Gêne à l'arrivée du ballon** (`decision.pressure_on_arrival`, `format-court/03b`) : aucun attribut du porteur ni du receveur ; Pace et Acceleration des adversaires, par ce qu'ils courent pendant la passe ou la conduite.
 - **Laisser venir la passe** (`rendez_vous.waiting_point`) : aucun attribut du receveur ; Pace, Acceleration et Agility des adversaires qu'il perçoit, par leur temps d'arrivée.
 - **Avancer pendant son contrôle** (`cerveau.control_target`) : aucun attribut ; First Touch règle toujours la durée et la réussite du contrôle.
 

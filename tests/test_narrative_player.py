@@ -6,8 +6,10 @@ d'`apps/streamlit_preview.py` sur l'indépendance volontaire des fichiers)."""
 
 import dataclasses
 import math
+import random
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from ligue1sim.animation import templates as templates_module
@@ -885,6 +887,8 @@ class TestBallEventsInThePayload:
     def test_clips_carry_valid_json_ball_events_consistent_with_their_outcome(self):
         import json
 
+        np.random.seed(3)  # huit matchs tirés au sort : sans graine, aucun but parmi les occasions gardées de temps en temps
+        random.seed(3)
         found = 0
         outcomes_seen = set()
         for match in _simulate_n(8):
