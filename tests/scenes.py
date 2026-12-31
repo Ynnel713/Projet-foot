@@ -30,7 +30,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from typing import TypeVar
 
-from v2engine import freinage
+from v2engine import freinage, rendez_vous
 from v2engine.anticipation import reaction_delay_s, receiving_point
 from v2engine.ball_state import BallState
 from v2engine.attaque_surface import select_box_attackers, select_box_guard
@@ -119,6 +119,7 @@ def run(scene: Scene, seconds: float, until: Callable[[Scene], bool] | None = No
             scene.transition.update(scene.situations, scene.ball, scene.players, now)
         if scene.bloc is not None:
             scene.bloc.update(scene.players, scene.ball, now)
+        rendez_vous.update(scene.ball, scene.players, now)
         if scene.defense is not None:
             scene.defense.update(scene.players, scene.ball, scene.bloc, now,
                                  scene.situations.current if scene.situations is not None else None)
