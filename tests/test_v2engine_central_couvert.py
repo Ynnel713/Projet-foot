@@ -41,7 +41,9 @@ def _update(players: list[PlayerState], holder: str, bloc: _Bloc | None = None,
             defense: DefensiveRoles | None = None) -> DefensiveRoles:
     random.seed(0)
     holding = next(p for p in players if p.name == holder)
-    defense = defense or DefensiveRoles()
+    # équipe en pressing : le point de couverture reste à `COVER_DEPTH_M` du porteur, sans la distance laissée par celui qui contient
+    # (format-court/03a)
+    defense = defense or DefensiveRoles(trigger_until={"home": 1e9})
     defense.update(players, BallState(position=holding.position, velocity=Vec2(0.0, 0.0), holder=holder), bloc, 0.0)
     return defense
 

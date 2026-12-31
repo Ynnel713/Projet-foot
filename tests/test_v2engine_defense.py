@@ -12,7 +12,7 @@ from v2engine import cerveau
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc
 from v2engine.defense import (COUVERTURE, COVER_DEPTH_M, DANGER_M, MARQUAGE, PRESSEUR, DefensiveRoles,
-                              leave_probability, marking_distance_m, own_goal)
+                              contain_margin_m, leave_probability, marking_distance_m, own_goal)
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
 
@@ -53,7 +53,8 @@ def test_cover_stands_between_holder_and_goal_in_own_half_only() -> None:
     defense = _roles([holder, presser, coverer], "H")
     cover = defense.assignments["C"]
     assert cover.role == COUVERTURE and cover.mate == "H"
-    assert math.isclose(cover.target.distance_to(holder.position), COVER_DEPTH_M)
+    # derrière celui qui contient (format-court/03a)
+    assert math.isclose(cover.target.distance_to(holder.position), COVER_DEPTH_M + contain_margin_m(presser, holder, own_goal("home")))
     goal = own_goal("home")
     # sur la ligne porteur-but : il ferme l'axe
     assert math.isclose(holder.position.distance_to(cover.target) + cover.target.distance_to(goal),
@@ -68,7 +69,7 @@ def test_cover_spot_carries_the_positioning_error() -> None:
     bloc = Bloc.from_players(players)
     defense = _roles(players, "H", bloc)
     error = bloc.errors["C"][0]
-    spot = Vec2(40.0 - COVER_DEPTH_M, 34.0)
+    spot = Vec2(40.0 - COVER_DEPTH_M - contain_margin_m(players[1], players[0], own_goal("home")), 34.0)
     assert error.length() > 0.0 and defense.assignments["C"].target.distance_to(spot + error) < 1e-9
     assert bloc.placement_error(players[2], 0.0) == error  # une seule erreur par joueur, partagée avec le bloc
     assert bloc.placement_error(players[2], 1.0) != error  # elle glisse vers le tirage suivant (ticket v2-realisme/L116)
