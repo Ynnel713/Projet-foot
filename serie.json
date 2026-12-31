@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "cotes-v",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "buts-v",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-ve",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "buts-ve",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie} erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-ve05",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=0.5 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "buts-ve05",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie} erreur=0.5 sorti=0.0025",
+   "reunir": ""
+  }
+ ]
+}

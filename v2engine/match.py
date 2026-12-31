@@ -51,7 +51,7 @@ from v2engine.posture import defender_facing
 from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
 from v2engine.decision import (DECISION_INTERVAL_S, choose_action, clearance_direction, dribble_lost,
-                               dribble_speed_factor, header_gesture, header_twin,
+                               dribble_speed_factor, first_time_clearance, header_gesture, header_twin,
                                long_touch_velocity, thinks_one_touch)
 from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR,
                               DefensiveRoles, line_exit, own_goal)
@@ -78,13 +78,13 @@ from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
                               THROW_IN, award, foul_restart, is_aerial, kickoff, settle_kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
-                               WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
+                               SHOT_SPEED_SPREAD, WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
                                KEEPER_DIVE, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
                                keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_toward_mps,
                                lean_side_y,
                                line_height_m, neutral_xg, occasion_quality, one_on_one, parry_velocity, post_shot_xg,
                                save_outcome, save_shares, screen_delay_s, screens_between, shank_velocity, shot_error_sigma,
-                               shot_probability, TIPPED)
+                               shot_probability, shot_speed_mps, TIPPED)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (AerialChallengeRecord, AerialDuelRecord, AerialRecord, BoxAttackRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
@@ -502,7 +502,7 @@ def _shank(ball: BallState, shooter: PlayerState, goal: Vec2, now_s: float) -> N
     """Tir dévissé (ticket v2-collectif/35b) : ballon lent, très écarté, libre ; le tireur ne le rejoue pas aussitôt, et
     c'est lui le dernier toucheur si le ballon sort."""
     ball.holder = None
-    ball.velocity = shank_velocity(shooter, goal, SHOT_SPEED_MPS)
+    ball.velocity = shank_velocity(shooter, goal, shot_speed_mps(shooter, goal))
     ball.position = clamp_to_pitch(shooter.position + ball.velocity.normalized() * CONTROL_RADIUS_M)
     ball.last_toucher = shooter.name
     ball.control_ban_until_s[shooter.name] = now_s + MISS_RETRY_S
@@ -542,7 +542,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     # tir masqué (ticket v2-realisme/05k) : il voit le ballon en retard, selon l'angle du tir avec sa ligne au tireur
     sight, path = at - flight.origin, point - flight.origin  # angle signé du tir avec sa ligne au tireur
     theta = math.atan2(sight.x * path.y - sight.y * path.x, sight.x * path.x + sight.y * path.y)
-    delay = screen_delay_s(flight.origin, at, flight.screens, theta)
+    delay = screen_delay_s(flight.origin, at, flight.screens, theta, flight.speed_mps)
     if rank >= 0:
         shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap,
                               keeper_speed_mps=ball.velocity.length(),  # vitesse au début du pas (réserve A4, 05h)
@@ -574,7 +574,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     if diving and outcome != HELD:  # capté : il a le ballon en main, pas de temps au sol (ticket L37b)
         _keeper_down(ball, keeper, now_s)
     _log(ball, now_s, ARRET, keeper.team, keeper.name, outcome)
-    _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point)
+    _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point, flight.speed_mps)
     return True
 
 
@@ -804,7 +804,7 @@ def _woodwork(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: f
 
 
 def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec2, goal: Vec2, shooter_team: str,
-                 players: list[PlayerState], now_s: float, at: Vec2) -> None:
+                 players: list[PlayerState], now_s: float, at: Vec2, shot_speed: float = 0.0) -> None:
     """Suite d'un arrêt (ticket v2-collectif/28b) au point de contact `at` (réserve A2 du 05b) : capté, le gardien a le
     ballon, amené à ce point (ponytail : pas de plongeon animé) ; repoussé, claqué ou relâché (`FUMBLED`, ticket 03b2),
     le ballon repart de ce point, libre."""
@@ -822,7 +822,7 @@ def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec
     if outcome == FUMBLED:  # relâché : ballon lent devant lui (ticket 03b2)
         ball.velocity = fumble_velocity(goal, origin)
     else:
-        ball.velocity = parry_velocity(origin, goal, at, outcome, SHOT_SPEED_MPS)
+        ball.velocity = parry_velocity(origin, goal, at, outcome, shot_speed)
     ball.position = clamp_to_pitch(at + ball.velocity.normalized() * CONTROL_RADIUS_M)
     if outcome == TIPPED:
         _over_the_bar(ball)
@@ -859,7 +859,7 @@ def _play_penalty(ball: BallState, taker: PlayerState, players: list[PlayerState
                                PENALTY_CONVERSION, "but" if scored else HELD, "penalty"))
     _log(ball, minute * 60.0, TIR_EVENT, taker.team, taker.name, "penalty")
     if scored:
-        ball.velocity = (goal - ball.position).normalized() * SHOT_SPEED_MPS
+        ball.velocity = (goal - ball.position).normalized() * shot_speed_mps(taker, goal)
         ball.shot_for = taker.team
         return
     keeper = _goalkeeper("away" if taker.team == "home" else "home", players)
@@ -1551,9 +1551,10 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         c, s = math.cos(error[0]), math.sin(error[0])
         heading = Vec2(axis.x * c - axis.y * s, axis.x * s + axis.y * c)
         ball.holder = None
-        ball.velocity = heading * SHOT_SPEED_MPS
+        speed = shot_speed_mps(holder, goal, TIR.gauss(0.0, SHOT_SPEED_SPREAD))
+        ball.velocity = heading * speed
         flight = ShotFlight(holder.team, shot_at, math.tan(error[1]), len(shots) - 1 if shots is not None else -1,
-                            shot_probability(holder, goal, grounded, opponents))
+                            shot_probability(holder, goal, grounded, opponents), speed_mps=speed)
         # Point d'arrivée sur la ligne et passage au plus près du gardien (ticket v2-realisme/05b) : il ne va que sur
         # un tir qui finira dans le cadre.
         to_line = (goal.x - shot_at.x) / heading.x if abs(heading.x) > 1e-9 else -1.0
@@ -1572,7 +1573,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
                                                                         if p.name not in (holder.name, keeper.name)])
             # départ anticipé (ticket v2-realisme/03l) : sur sa lecture du tireur, il part tôt du côté où il voit partir
             # le ballon, ou à contre-pied ; élan le long de sa ligne pendant sa réaction (flux `lecture`)
-            go, right = keeper_lean_odds(keeper, shot_at, flight.screens)
+            go, right = keeper_lean_odds(keeper, shot_at, flight.screens, speed)
             if go > 0.0 and LECTURE.random() < go:
                 flight.keeper_read = right_side = LECTURE.random() < right
                 side = lean_side_y(shot_at, keeper.position, heading) * (1.0 if right_side else -1.0)
@@ -1593,7 +1594,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             at_line = line_height_m(flight.slope, shot_error_sigma(holder, goal, opponents), to_line, 2.0 * BALL_RADIUS_M)
             landing = ground_strike_m(at_line, to_line)
             ball.vz = hauteur.launch_vz_to(max(0.0, at_line), freinage.stepped_travel_time_s(
-                landing, SHOT_SPEED_MPS, TICK_SECONDS, airborne=True))
+                landing, speed, TICK_SECONDS, airborne=True))
         ball.shot_flight = flight
         ball.shot_wide = not flight.on_target  # hors du cadre (ticket v2-realisme/03k)
         ball.last_toucher = ball.released_by = holder.name
@@ -1898,6 +1899,13 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 ball_z_m=z_contact, x=player.position.x, y=player.position.y))
         if gesture is not None:
             _head(ball, player, gesture, players, now_s, fouls, shots, memory, received, z_contact, neck)
+        elif received == "récupération" and (kick := first_time_clearance(
+                player, players, (modes or {}).get(player.team), ball.velocity,
+                memory.perceived_opponents(player, opponents, now_s) if memory is not None else None)) is not None:
+            # dégagement de première (`format-court/03h`) : il ne contrôle pas
+            ball.came_from = (player.name, received, player.position)
+            ball.position, ball.velocity, ball.holder = player.position, Vec2(0.0, 0.0), None
+            _launch_clearance(ball, player, kick.point, players, now_s, fouls, "de première", DEGAGEMENT_PIED)
         elif attempt_control(player, ball.velocity, opponents):
             # jeu à une touche (ticket v2-collectif/31a) : passe au sol qui lui est destinée, joueur de champ ; il décide
             # dès le tick suivant, et contrôle comme avant si son choix n'est pas une passe sans rotation

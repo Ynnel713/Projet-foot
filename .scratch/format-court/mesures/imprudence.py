@@ -1,8 +1,10 @@
 """Gardien et centraux balle au pied (D-71, `03b` puis `03h`) : temps dehors, adversaire le plus proche au lâcher, ballons perdus.
-python imprudence.py jouer DEBUT N DOSSIER | lire DOSSIER..."""
+python imprudence.py jouer DEBUT N DOSSIER [réglages] | lire DOSSIER..."""
 import sys,os,json,glob,random,math; sys.path[:0]=[os.getcwd(),os.getcwd()+'/src']
 from collections import Counter
-def un(k):
+def un(a):
+    k,*reg=a; sys.path.insert(0,'.scratch/format-court/mesures'); import lateral
+    for z in reg: n,v=z.split('='); assert lateral.poser(n,float(v))
     import scripts.processus
     from ligue1sim.clubs import load_clubs; from ligue1sim.season import CLUBS_PATH
     from v2engine import match
@@ -33,4 +35,4 @@ if __name__=='__main__':
     else:
         from concurrent.futures import ProcessPoolExecutor
         a,n,d=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-        with ProcessPoolExecutor(4) as e: json.dump(list(e.map(un,range(a,a+n))),open(os.path.join(d,f'imprudence-{a}.json'),'w'))
+        with ProcessPoolExecutor(4,max_tasks_per_child=1) as e: json.dump(list(e.map(un,[(k,*sys.argv[5:]) for k in range(a,a+n)])),open(os.path.join(d,f'imprudence-{a}.json'),'w'))
