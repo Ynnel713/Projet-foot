@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "t3d3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.141 duel._ATTEMPT_AMPLITUDE=0.099 defense.TRIGGER_S=3",
+   "reunir": ""
+  },
+  {
+   "nom": "t3d2",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.141 duel._ATTEMPT_AMPLITUDE=0.099 defense.TRIGGER_S=2",
+   "reunir": ""
+  },
+  {
+   "nom": "t3av",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.141 duel._ATTEMPT_AMPLITUDE=0.099 retrait=0 avant=1",
+   "reunir": ""
+  },
+  {
+   "nom": "t3avd3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.141 duel._ATTEMPT_AMPLITUDE=0.099 retrait=0 avant=1 defense.TRIGGER_S=3",
+   "reunir": ""
+  },
+  {
+   "nom": "t4d3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.188 duel._ATTEMPT_AMPLITUDE=0.132 defense.TRIGGER_S=3",
+   "reunir": ""
+  },
+  {
+   "nom": "t4avd3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.188 duel._ATTEMPT_AMPLITUDE=0.132 retrait=0 avant=1 defense.TRIGGER_S=3",
+   "reunir": ""
+  }
+ ]
+}
