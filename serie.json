@@ -1,0 +1,13 @@
+{
+ "par_machine": 1,
+ "series": [
+  {
+   "nom": "suite",
+   "ref": "",
+   "debut": 0,
+   "n": 24,
+   "reunir": "",
+   "commande": "{outils}/scripts/suite_github.py {debut} 24 {sortie}"
+  }
+ ]
+}

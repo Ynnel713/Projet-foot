@@ -17,7 +17,7 @@ Créé le 17/12/2026 (DEC-102), lot `methode/DETTES` (2 h), section « Outillage
 
 Mesures de référence : main post-`L43b` (100 matchs, `docs/SANITY_BAND.md`) pour les volumes ; staging du 17/12/2026 (20 matchs, graines 1 à 20) quand c'est précisé.
 
-> **31/12/2026, match court (DEC-366)** : la porteuse de chaque dette est désormais une étape de `docs/FEUILLE_DE_ROUTE.md` : choix et mouvements, étape 2 ; passes et centres, 3 ; frappes et gardien, 4 ; coups de pied arrêtés, 5 ; fautes et fatigue, 6. Les dettes comptées par match (volumes, D-145, D-83) sont à relire au nouveau format ; D-150 reste ouverte, étape 7.
+> **31/12/2026, match court (DEC-366)** : la porteuse de chaque dette est désormais une étape de `docs/FEUILLE_DE_ROUTE.md` : choix et mouvements, étape 2 ; passes et centres, 3 ; frappes et gardien, 4 ; coups de pied arrêtés, 5 ; fautes et fatigue, 7. Les dettes comptées par match (volumes, D-145, D-83) sont à relire au nouveau format ; D-150 reste ouverte, étape 8.
 
 | ID | Description | Origine | Mesure actuelle ; cible ; bande | Lot porteur | Statut | Seuil CAL-01 |
 |---|---|---|---|---|---|---|
