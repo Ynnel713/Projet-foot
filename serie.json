@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "controle3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} controle=3",
+   "reunir": ""
+  },
+  {
+   "nom": "sanscontrole",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7 milieux=5 contenir=4 laisse=1 couvre=35",
+   "reunir": ""
+  },
+  {
+   "nom": "sanscontrole44",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7 milieux=5 bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35",
+   "reunir": ""
+  },
+  {
+   "nom": "avec3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7 milieux=5 contenir=4 laisse=1 couvre=35 controle=3",
+   "reunir": ""
+  },
+  {
+   "nom": "avec3l44",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7 milieux=5 bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3",
+   "reunir": ""
+  },
+  {
+   "nom": "avec3l44sansplace",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3",
+   "reunir": ""
+  }
+ ]
+}
