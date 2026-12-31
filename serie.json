@@ -1,0 +1,21 @@
+{
+ "par_machine": 8,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 14000,
+   "n": 200,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/f24_essai.py base {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "fatigue",
+   "ref": "",
+   "debut": 14000,
+   "n": 200,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/f24_essai.py fatigue {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}
