@@ -87,11 +87,12 @@ def test_composure_halves_pressure_at_99_and_keeps_it_at_11() -> None:
 def test_easy_pass_succeeds_for_everyone_and_hard_pass_separates_notes() -> None:
     receiver_near = _player("R", position=Vec2(38.0, 34.0))
     receiver_far = _player("R", position=Vec2(65.0, 34.0))  # 35 m
-    # passe facile (8 m, sans pression) : au moins 90 % de précision dès Passing 11 (lot L38a : la zone du receveur
-    # couvre 3 écarts-types à 50) ; passe longue : la note sépare (Passing 55 : 0,78 ; 30 : 0,51 ; 90 : 1,00)
-    for note in (11, 50, 55, 90, 99):
-        assert pass_accuracy_probability(_player(attributes={"Passing": note}), receiver_near, []) >= 0.90
-    assert 0.7 < pass_accuracy_probability(_player(attributes={"Passing": 55}), receiver_far, []) < 0.85
+    # passe facile (8 m, sans pression) : au moins 94 % de précision dès Passing 30, 85 % à 11 ; passe longue : la note sépare
+    # (Passing 55 : 0,69 ; 30 : 0,43 ; 90 : 0,99). Un peu moins qu'avant le `format-court/03b` (0,78 ; 0,51 ; 1,00) : la passe va plus vite,
+    # le receveur a moins de temps pour venir au ballon
+    for note, least in ((11, 0.85), (30, 0.94), (50, 0.98), (55, 0.98), (90, 0.98), (99, 0.98)):
+        assert pass_accuracy_probability(_player(attributes={"Passing": note}), receiver_near, []) >= least
+    assert 0.65 < pass_accuracy_probability(_player(attributes={"Passing": 55}), receiver_far, []) < 0.85
     gap = (pass_accuracy_probability(_player(attributes={"Passing": 90}), receiver_far, [])
            - pass_accuracy_probability(_player(attributes={"Passing": 30}), receiver_far, []))
     assert gap >= 0.25
@@ -159,7 +160,7 @@ def test_error_grows_when_the_note_drops_and_under_pressure() -> None:
 def test_easy_ball_is_easy_to_control_and_fast_ball_is_harder() -> None:
     player = _player()
     assert math.isclose(control_difficulty(player, Vec2(IDEAL_ARRIVAL_MPS, 0.0), []), 10.0)
-    assert math.isclose(control_difficulty(player, Vec2(26.0, 0.0), []), 30.0)
+    assert math.isclose(control_difficulty(player, Vec2(IDEAL_ARRIVAL_MPS + 20.0, 0.0), []), 30.0)
 
 
 def test_evaluated_chance_combines_the_measured_cut_table_and_the_missed_pass() -> None:
