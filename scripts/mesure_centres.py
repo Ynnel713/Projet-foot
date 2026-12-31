@@ -480,7 +480,7 @@ def fingerprint(trace) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
-def play(i: int, duration_minutes: float = 26.4, probe: bool = True) -> dict:
+def play(i: int, duration_minutes: float = 28.8, probe: bool = True) -> dict:
     """Un match du banc (graine `AUDIT_SEED + i`), relevé ou non."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = CrossProbe()

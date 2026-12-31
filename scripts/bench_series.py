@@ -187,7 +187,7 @@ def _merge_into(merged: Collector, r: dict) -> None:
         merged.peak[name] = max(merged.peak[name], value)
 
 
-def run_series(n_matches: int, processes: int = 1, profile: str | None = None, duration: float = 26.4,
+def run_series(n_matches: int, processes: int = 1, profile: str | None = None, duration: float = 28.8,
                tick_s: float = TICK_S, plans: bool = True, start: int = 0, validation: bool = False,
                neutral: Sequence[str] = (), levels: tuple[int, int] = (HIGH, LOW)) -> dict:
     check_series(start, n_matches, bool(profile), validation)  # avant tout lancement (ticket v2-realisme/18b)
@@ -316,7 +316,7 @@ def speedup(processes: int) -> float:
     return max(1.0, min(processes, max(1, (os.cpu_count() or 2) // 2)) * PARALLEL_EFFICIENCY)
 
 
-def estimate_seconds(n_matches: int, processes: int, duration: float = 26.4) -> float:
+def estimate_seconds(n_matches: int, processes: int, duration: float = 28.8) -> float:
     return n_matches * SECONDS_PER_MATCH * duration / 26.4 / speedup(processes)
 
 

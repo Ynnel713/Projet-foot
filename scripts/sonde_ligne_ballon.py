@@ -100,7 +100,7 @@ class Probe:
             self.shots.append([round(d, 1), ahead])
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     probe = Probe()
     real_update = bloc_module.Bloc.update
@@ -199,7 +199,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("matchs", type=int, nargs="?", default=10)
     parser.add_argument("--processus", type=int, default=1)
     parser.add_argument("--debut", type=int, default=0)
-    parser.add_argument("--minutes", type=float, default=26.4)
+    parser.add_argument("--minutes", type=float, default=28.8)
     parser.add_argument("--json")
     parser.add_argument("--analyse")
     parser.add_argument("--comparer", nargs=2)

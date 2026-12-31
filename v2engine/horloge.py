@@ -1,8 +1,8 @@
 """Horloge du match (chantier `format-court/01`, demande du propriétaire du 31/12/2026) : deux périodes de 12 minutes
 à l'écran, affichées sur 90 minutes.
 
-- `PLAYBACK_SPEED` : l'écran déroule le match 10 % plus vite que la réalité, ballon et joueurs ensemble (propriétaire,
-  31/12/2026 : accélération « extrêmement légère à l'œil », pas « de l'arcade »). Le moteur, lui, reste en temps réel :
+- `PLAYBACK_SPEED` : l'écran déroule le match 20 % plus vite que la réalité, ballon et joueurs ensemble (propriétaire,
+  31/12/2026 : 10 %, « extrêmement légère à l'œil », pas « de l'arcade » ; puis « Accélére encore un peu le jeu de 10% », `format-court/03i`). Le moteur, lui, reste en temps réel :
   aucune course ni aucun ballon ne dépasse ce que donnent les attributs. Même valeur dans `ui/src/hooks/useMatchPlayback.js`.
 - `HALF_S` : temps de jeu simulé d'une période, 12 minutes d'écran à cette vitesse.
 - L'horloge s'arrête pendant l'attente que l'écran saute déjà : un ballon mort compte `SHOWN_DEAD_S` secondes (la sortie du
@@ -13,9 +13,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-PLAYBACK_SPEED = 1.1
+PLAYBACK_SPEED = 1.2
 HALF_S = 12 * 60.0 * PLAYBACK_SPEED
-MATCH_MINUTES = round(2.0 * HALF_S / 60.0, 6)  # 26,4
+MATCH_MINUTES = round(2.0 * HALF_S / 60.0, 6)  # 28,8
 SHOWN_HALF_S = 45 * 60.0
 SHOWN_DEAD_S = 3.0
 SHOWN_GOAL_S = 6.0
