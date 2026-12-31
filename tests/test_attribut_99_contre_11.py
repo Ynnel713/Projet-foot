@@ -59,7 +59,7 @@ import v2engine.contextes as contextes
 from tests.scenes import Scene, player, run, seed_scene, with_attribute
 from tests.test_v2engine_garde_attributs import carte_states, mini_match
 from tests.test_v2engine_rayon_attributs import CUMULS_HORS_REGISTRE
-from v2engine import cerveau, flux
+from v2engine import cerveau, flux, rendez_vous
 from v2engine.attaque_surface import select_box_attackers, select_box_guard
 from v2engine.bloc import Bloc
 from v2engine.cerveau import Intention, think
@@ -336,6 +336,7 @@ def replay(blob: bytes, name: str, changes: tuple[tuple[str, object], ...], log:
     scene.situations.update(now, scene.ball, scene.players, scene.scored)
     scene.transition.update(scene.situations, scene.ball, scene.players, now)
     scene.bloc.update(scene.players, scene.ball, now)
+    rendez_vous.update(scene.ball, scene.players, now)
     scene.defense.update(scene.players, scene.ball, scene.bloc, now, scene.situations.current)
     scene.ball.box_attack = select_box_attackers(scene.ball, scene.players, now)
     scene.ball.box_guard = select_box_guard(scene.ball, scene.players, now)
@@ -1120,6 +1121,16 @@ RARE_SCENES = {
         (lambda: _loose_touch(2.75, 3.0), {"Agility": ("movement",), "Acceleration": ("movement",)}),
     (frozenset({"Acceleration", "Anticipation"}), "defense.standoff_margin_m"):
         (lambda: _loose_touch(2.75, 3.0), {"Acceleration": ("movement",), "Anticipation": ("anticipation",)}),
+    # Les trois lignes du presseur sur la place visée qui découle de cette marge (`defense.press_point`, `format-court/01`,
+    # DEC-367, confirmées par le propriétaire le 31/12/2026) : un ou deux cas sur 32 graines à l'étape 1, aucun depuis la
+    # personnalité (`format-court/02`), qui change les matchs tirés, pas le mécanisme. Scène trouvée après le cas :
+    # existence seulement ; à 3 m/s d'élan, les trois se voient à 3 m du ballon, à 4 m/s à 1,75 m.
+    (frozenset({"Acceleration", "Anticipation"}), "think.cible@presser"):
+        (lambda: _loose_touch(3.0, 3.0), {"Acceleration": ("movement",), "Anticipation": ("anticipation",)}),
+    (frozenset({"Aggression", "Agility"}), "think.cible@presser"):
+        (lambda: _loose_touch(3.0, 3.0), {"Aggression": ("defense",), "Agility": ("movement",)}),
+    (frozenset({"Agility", "Anticipation"}), "think.cible@presser"):
+        (lambda: _loose_touch(3.0, 3.0), {"Agility": ("movement",), "Anticipation": ("anticipation",)}),
 }
 
 

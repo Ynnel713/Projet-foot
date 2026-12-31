@@ -14,7 +14,8 @@ surface, sans tirage :
   surface adverse ou à sa lisière (`EDGE_DEPTH_M` ou moins de la ligne de but, dans la largeur de la surface) que
   l'adversaire n'a de joueurs de champ dans cette surface ;
 - priorité : avant-centre (postes BU et ATT, puis SA), puis ailier du côté opposé au ballon, puis milieu offensif
-  (poste MOC, puis rôles mezzala et box to box) ; dans chaque rang, le plus proche de la surface ; un poste manquant
+  (poste MOC, puis rôles mezzala et box to box) ; le style d'un joueur le fait gagner ou perdre jusqu'à deux rangs, sans
+  jamais rejoindre celui de l'avant-centre, et sans changer sa zone de course (`format-court/02`) ; dans chaque rang, le plus proche de la surface ; un poste manquant
   laisse la place au suivant ; jamais le porteur, le receveur, le gardien ni un joueur écarté pour hors-jeu. Un désigné
   garde sa place tant que le déclenchement dure et qu'il reste éligible.
 
@@ -66,6 +67,7 @@ import math
 from dataclasses import dataclass
 
 from ligue1sim.pitch_geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M
+from v2engine import personnalite
 from v2engine.anticipation import receiving_point
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
@@ -83,6 +85,7 @@ from v2engine.roles import DEFAULT_ROLE
 APPROACH_M = 15.0  # conduite vers la zone de centre, à cette distance ou moins
 HOLD_S = 2.0  # maintien après la fin du déclenchement
 BASE_COUNT = 2  # attaquants de surface ; un de plus quand l'équipe a le nombre près de la surface
+STYLE_TIERS = 2.0  # rangs gagnés ou perdus par un style entier (format-court/02) ; arrondis : aucun sous un penchant de 0,25
 EDGE_DEPTH_M = 22.0  # lisière : jusqu'à 22 m de la ligne de but, dans la largeur de la surface
 # Zones de course (ticket 31c), mêmes noms et mêmes points que la défense (`defense.BOX_ZONES`, ticket 10f)
 NEAR_POST, PENALTY_SPOT, FAR_POST, CUT_BACK = "premier poteau", "point de penalty", "second poteau", "retrait"
@@ -294,7 +297,7 @@ def _possession(ball: BallState, players: list[PlayerState]) -> str | None:
 
 
 def _priority(p: PlayerState, team: str, ball: BallState, kept: bool = False) -> tuple | None:
-    """Rang de priorité (plus petit = d'abord), ou None hors de la liste. Le côté de l'ailier ne compte qu'à la
+    """Ordre de priorité (plus petit = d'abord ; dernier terme : rang de son poste), ou None hors de la liste. Le côté de l'ailier ne compte qu'à la
     désignation : un ailier déjà désigné (`kept`) la garde quand le ballon change de côté."""
     role = p.role or DEFAULT_ROLE.get(p.poste, "")
     if p.poste in STRIKER_POSTES:
@@ -310,7 +313,10 @@ def _priority(p: PlayerState, team: str, ball: BallState, kept: bool = False) ->
         tier = 4
     else:
         return None
-    return (tier, box_distance(team, p.position), p.name)
+    order = tier
+    if p.personality is not None and tier > 0:  # son style attaque la surface, ou l'évite, jamais devant l'avant-centre (format-court/02)
+        order = min(4, max(1, tier - round(STYLE_TIERS * personnalite.FORCE_SANS_BALLON * p.personality.box)))
+    return (order, box_distance(team, p.position), p.name, tier)  # `tier`, son poste : sa zone de course n'en dépend que
 
 
 def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: float) -> dict[str, BoxAttacker]:
@@ -389,7 +395,7 @@ def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: flo
                 call = ball.callers.get(p.name)
                 was_caller = call is not None and now_s - call[1] <= CALLER_MEMORY_S \
                     and now_s - call[0] >= player_call_delay_s(p)
-                free = [z for z in ZONE_PREFERENCES[priority[0]] if z not in taken]
+                free = [z for z in ZONE_PREFERENCES[priority[3]] if z not in taken]
                 off_the_ball = effective_rating(p, "Off the Ball")  # deux tirages à la désignation (ticket 31d)
                 reads = DECISION.random() < zone_read_probability(off_the_ball)
                 timed = DECISION.random() < timing_probability(off_the_ball)

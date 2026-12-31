@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "code",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "pente07",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.CONTAIN_SLOPE=0.07",
+   "reunir": ""
+  },
+  {
+   "nom": "pente13",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.CONTAIN_SLOPE=0.13",
+   "reunir": ""
+  },
+  {
+   "nom": "ligne44",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44",
+   "reunir": ""
+  },
+  {
+   "nom": "ecart1",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} cerveau.CONTROL_AWAY_SHARE=1",
+   "reunir": ""
+  },
+  {
+   "nom": "ecart3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} cerveau.CONTROL_AWAY_SHARE=3",
+   "reunir": ""
+  }
+ ]
+}
