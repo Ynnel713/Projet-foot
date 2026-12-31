@@ -12,6 +12,7 @@ import math
 from collections.abc import Sequence
 from dataclasses import replace
 
+from v2engine import personnalite
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.couloirs import lane, lane_counts
@@ -158,6 +159,8 @@ def depth_run_probability(runner: PlayerState, holder: PlayerState) -> float:
                                min_prob=low, max_prob=high)
     delivers = success_probability(effective_rating(holder, "Passing"), baseline=baseline, amplitude=amplitude,
                                    min_prob=low, max_prob=high)
+    if runner.personality is not None:  # son style l'y pousse ou l'en détourne (format-court/02)
+        will = min(1.0, will * max(0.0, 1.0 + personnalite.FORCE_SANS_BALLON * runner.personality.depth))
     return will * sees * delivers
 
 
@@ -199,6 +202,8 @@ def choose_space(player: PlayerState, opponents: list[PlayerState], forward: flo
     dans un couloir de `crowded_lanes` (déjà à la limite), sont écartés de la même façon, sauf s'il n'en reste aucun."""
     radius = search_radius_m(effective_rating(player, "Off the Ball"))
     origin = player.home_target if anchor is None else anchor
+    if player.personality is not None:  # il se projette ou décroche selon son style (format-court/02)
+        origin = clamp_to_pitch(origin + Vec2(forward * personnalite.FORCE_SANS_BALLON * player.personality.push_m, 0.0))
     candidates = [
         clamp_to_pitch(origin + Vec2(forward * fx * radius, ly * radius))
         for fx in _FORWARD_STEPS

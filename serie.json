@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "normal-milieu-Pedri",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Pedri' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-milieu-JudeBellingham",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Jude Bellingham' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-buteur-ErlingHaaland",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Erling Haaland' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-buteur-HarryKane",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Harry Kane' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-buteur-KylianMbappe",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Kylian Mbappé' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "match",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ecran,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/FC2 --sondes banc,trace,ecran,origine"
+  }
+ ]
+}
