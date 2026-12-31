@@ -39,7 +39,8 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, SHOULDER_COOLDOWN_S, SHOULDE
                            best_placed_tackler, beaten_direction, hook_succeeds, slide_candidates, SLIDE_ATTEMPT_FACTOR,
                            SLIDE_DOWN_S, SLIDE_RADIUS_M, take_on_side, take_on_succeeds,
                            TAKE_ON_BEATEN_S, tackle_deflection)
-from v2engine.flux import ARBITRAGE, DUEL, LECTURE, PERCEPTION, TIR, seed_streams
+from v2engine.off_ball import ONE_TWO_MAX_M, one_two_probability
+from v2engine.flux import ARBITRAGE, DECISION, DUEL, LECTURE, PERCEPTION, TIR, seed_streams
 from v2engine.formation import initial_positions
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, exit_point, in_penalty_area
 from v2engine.attaque_surface import BoxAttacker, reception_spots, select_box_attackers, select_box_guard
@@ -63,8 +64,9 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes
+from v2engine.personnalite import personality
 from v2engine.horloge import MATCH_MINUTES, SHOWN_HALF_S, MatchClock
-from v2engine.roles import style_plays_its_role, team_roles_from_styles
+from v2engine.roles import STYLE_ROLE, style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine.joueur_libre import audit_decision  # diagnostic du joueur libre (lot v2-realisme/L42a)
@@ -144,6 +146,8 @@ FAILED_TACKLE_RECOVERY_S = 1.5
 # et pour le banc (`scripts/measure_v2.py`), pour que les chiffres mesurés décrivent le match regardé.
 TICK_SECONDS = 0.1
 TALONNADE = "talonnade"  # précision d'une passe en talonnade dans le journal (ticket v2-realisme/07e)
+UNE_DEUX = "une-deux"  # course du passeur après une passe d'appui (`format-court/03`)
+BALLON_PIQUE, RENVERSEMENT = "ballon piqué", "renversement"  # passes en l'air hors construction (`format-court/03`)
 RELANCE_LONGUE = "relance longue"  # précision d'une relance longue en l'air (ticket v2-collectif/15a)
 CENTRE = "centre"  # précision d'un centre dans le journal (ticket v2-attributs-restants/01)
 # précisions d'une passe au sol dans le journal (lot v2-collectif/L40a) : passe en profondeur vers un appel dans le dos,
@@ -198,6 +202,8 @@ def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> lis
                 attributes=player.attributes,
                 role=roles[player.name],
                 style_intensity=intensity[player.name],
+                personality=personality(player, styles[player.name],
+                                        STYLE_ROLE.get(styles[player.name].style, roles[player.name]) == roles[player.name]),
                 facing=_facing_at_kickoff(pos, team),
                 height_m=player.taille_fm / 100.0 if player.taille_fm is not None else None,  # 03a
             )
@@ -1460,6 +1466,14 @@ def _audit_free_player(decisions: list[DecisionRecord] | None, holder: PlayerSta
         decisions[-1] = replace(decisions[-1], free_player=audit_decision(holder, players, goal, action, seen_opponents))
 
 
+def _lofted_name(holder: PlayerState, action) -> str:
+    """Nom d'une passe en l'air au journal : ballon piqué dans la course, renversement (plus en largeur qu'en longueur), relance."""
+    if getattr(action, "spot", None) is not None:
+        return BALLON_PIQUE
+    to = action.target.position - holder.position
+    return RENVERSEMENT if abs(to.y) > abs(to.x) else RELANCE_LONGUE
+
+
 def _aimed(action) -> PlayerState:
     """Receveur d'une passe tel que la passe le vise : à son point de réception (`Action.spot` : centre vers un coureur
     qui arrive, ticket v2-realisme/43g ; passe en profondeur, lot v2-collectif/L40a), immobile, sinon où il est."""
@@ -1611,11 +1625,16 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             understanding_note(holder, action.target, [p for p in players if p.team == holder.team]))
         ball.misread = (action.target.name, now_s + reaction_delay_s(action.target) + MISREAD_TURN_S) if misread \
             else None
+        # une-deux (`format-court/03`) : passe d'appui courte au sol, hors de sa moitié ; il repart et compte sur la remise
+        one_two = not (set_piece or lofted or cross or through or header is not None) and holder.poste != "GK" \
+            and forward * (holder.position.x - PITCH_LENGTH_M / 2.0) > 0.0 \
+            and holder.position.distance_to(action.target.position) <= ONE_TWO_MAX_M \
+            and DECISION.random() < one_two_probability(holder)
         _log(ball, now_s, PASSE, holder.team, holder.name,
-             TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted
+             TALONNADE if backheel else CENTRE if cross else _lofted_name(holder, action) if lofted
              else (ANTICIPATION_NON_LUE if misread else PASSE_D_ANTICIPATION) if anticipation
              else PASSE_EN_PROFONDEUR if through else PASSE_EN_RETRAIT if backward
-             else APPEL_DANS_LES_PIEDS if getattr(action, "feet_of_run", False) else None, action.target.name)
+             else APPEL_DANS_LES_PIEDS if getattr(action, "feet_of_run", False) else UNE_DEUX if one_two else None, action.target.name)
         # centre vers un coureur qui arrive (ticket v2-realisme/43g) et passe en profondeur (lot L40a) : visés à leur
         # point de réception, pas où est le receveur
         aimed = _aimed(action)
@@ -1635,6 +1654,8 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.receiver_pinned = None  # nouvelle passe : lecture du dos à refaire (L20a1)
         ball.through_pass = through
         follow = getattr(action, "follow", None)
+        if one_two:
+            follow = holder.name
         ball.plan = (action.target.name, follow, now_s) if follow is not None else None
         opponents = [p for p in players if p.team != holder.team]
         if header is not None:  # remise de la tête (ticket v2-realisme/L55a) : elle part de la tête, en l'air

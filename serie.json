@@ -1,0 +1,61 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "A",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3",
+   "reunir": ""
+  },
+  {
+   "nom": "A-milieux",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3 milieux=5",
+   "reunir": ""
+  },
+  {
+   "nom": "A-evite4",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3 evite=4",
+   "reunir": ""
+  },
+  {
+   "nom": "A-finir35",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3 finir=35",
+   "reunir": ""
+  },
+  {
+   "nom": "A-suite20",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "A-ligne47",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=47 contenir=4 laisse=1 couvre=35 controle=3",
+   "reunir": ""
+  },
+  {
+   "nom": "A-combi",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 contenir=4 laisse=1 couvre=35 controle=3 milieux=5 evite=4 finir=35 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  }
+ ]
+}
