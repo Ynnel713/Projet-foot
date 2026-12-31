@@ -242,7 +242,7 @@ def _engine_view(placed: list, ball: tuple[float, float], holder: str | None, te
     return men[True], men[False], (abs(ball[0] - goal.x), ball[1] - goal.y), holder
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     kept, sm.MarkerProbe = sm.MarkerProbe, ReasonProbe
     try:
         return sm.play(i, duration_minutes)
@@ -602,7 +602,7 @@ def main(argv: list[str] | None = None) -> None:
     one, two, three, four, five, six = (sub.add_parser(n) for n in ("jouer", "reel", "lire", "reunir", "atteindre", "valider"))
     one.add_argument("matchs", type=int)
     one.add_argument("--debut", type=int, default=72)
-    one.add_argument("--minutes", type=float, default=26.4)
+    one.add_argument("--minutes", type=float, default=28.8)
     for p in (one, two):
         p.add_argument("--processus", type=int, default=1)
     for p in (one, two, four):

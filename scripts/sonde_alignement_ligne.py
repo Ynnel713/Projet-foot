@@ -109,7 +109,7 @@ class Probe:
         return play_restart
 
 
-def play(i: int, duration_minutes: float = 26.4, keep_cases: bool = False) -> dict:
+def play(i: int, duration_minutes: float = 28.8, keep_cases: bool = False) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     probe = Probe(keep_cases)
     real = match.pass_launch, match._play_restart

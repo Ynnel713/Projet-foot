@@ -148,7 +148,7 @@ def tried(centrals_m: float | None = None, tuck: float | None = None):
         table["défenseur central"], bloc_module.SLIDE_FAR_TUCK = before, kept
 
 
-def play(i: int, duration_minutes: float = 26.4, centrals_m: float | None = None, tuck: float | None = None) -> dict:
+def play(i: int, duration_minutes: float = 28.8, centrals_m: float | None = None, tuck: float | None = None) -> dict:
     probe_class = sc.SlideProbe
     sc.SlideProbe = CurveProbe
     try:
@@ -384,7 +384,7 @@ def main(argv: list[str] | None = None) -> None:
     four = sub.add_parser("comparer")
     one.add_argument("matchs", type=int)
     one.add_argument("--debut", type=int, default=0)
-    one.add_argument("--minutes", type=float, default=26.4)
+    one.add_argument("--minutes", type=float, default=28.8)
     one.add_argument("--centraux", type=float, help="essai : rapprochement de chaque central vers l'axe (m, forme sans ballon)")
     one.add_argument("--rentree", type=float, help="essai : rentrée du côté opposé, à la place de bloc.SLIDE_FAR_TUCK")
     for p in (one, two):
