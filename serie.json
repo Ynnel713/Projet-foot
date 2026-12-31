@@ -1,0 +1,29 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "av",
+   "ref": "9502601b723a74898361034dfbff1158de47a5a0",
+   "debut": 200,
+   "n": 192,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "livre",
+   "ref": "",
+   "debut": 200,
+   "n": 192,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "sansrecul",
+   "ref": "",
+   "debut": 200,
+   "n": 192,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.BACKWARD_MPS=99",
+   "reunir": ""
+  }
+ ]
+}

@@ -54,12 +54,12 @@ def test_higher_aggression_increases_tackle_attempt_rate() -> None:
 
 
 def test_tackle_attempt_rate_is_recalibrated_after_ticket_11h() -> None:
-    # ticket v2-realisme/11s : 0,047/s à la note médiane, écart Aggression x2 gardé (0,047 ± 0,033 sur la courbe partagée)
+    # `format-court/03c` : 0,165/s à la note médiane, écart Aggression gardé (0,165 ± 0,115 sur la courbe partagée ; 0,047 ± 0,033 au 11s)
     from v2engine.attributes import success_probability
-    assert math.isclose(success_probability(62.0, baseline=0.047, amplitude=0.033, min_prob=0.0, max_prob=1.0),
+    assert math.isclose(success_probability(62.0, baseline=0.165, amplitude=0.115, min_prob=0.0, max_prob=1.0),
                         attempt_tackle_probability(62.0))
     low, high = attempt_tackle_probability(11.0), attempt_tackle_probability(99.0)
-    assert 0.0 < low < 0.047 < high <= 0.047 + 0.033
+    assert 0.0 < low < 0.165 < high <= 0.165 + 0.115
 
 
 def test_won_tackle_transfers_possession(monkeypatch) -> None:
