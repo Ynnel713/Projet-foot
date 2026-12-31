@@ -1,0 +1,21 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "s65",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_BALL_FOLLOW=0.65",
+   "reunir": ""
+  },
+  {
+   "nom": "s65l4m4",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_BALL_FOLLOW=0.65 lateraux=4 milieux=4",
+   "reunir": ""
+  }
+ ]
+}

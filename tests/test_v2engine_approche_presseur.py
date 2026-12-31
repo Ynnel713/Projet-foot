@@ -113,8 +113,9 @@ def test_the_presser_carries_his_own_delay_and_stands_off(held: bool) -> None:
         assert got.role == PRESSEUR and got.reaction_s == order.reaction_s
 
 
-def test_he_ends_two_to_three_metres_from_a_still_carrier() -> None:
+def test_he_ends_two_to_three_metres_from_a_still_carrier_when_the_team_presses() -> None:
     presser, keeper, roles = _man("D", "home", 44.0), _man("G", "home", 2.0, poste="GK"), DefensiveRoles()
+    roles.trigger_until["home"] = 1e9  # pressing d'équipe : il ne contient pas (format-court/03a)
     ball = BallState(position=HOLDER.position, velocity=Vec2(0.0, 0.0), holder="P")
     for k in range(40):
         roles.update([presser, keeper, HOLDER], ball, None, 100.0 + k / 10.0)
@@ -199,8 +200,9 @@ def test_the_collective_sends_a_beaten_presser_to_the_goal_side() -> None:
     roles = DefensiveRoles()
     roles.update([presser, keeper, HOLDER], ball, None, 100.0)
     assert roles.assignments["D"].target.x < HOLDER.position.x - 1.0
-    quick, turned = _man("D", "home", 54.0, Anticipation=99), replace(HOLDER, facing=EAST, attributes={**HOLDER.attributes, "Agility": 11})
     roles = DefensiveRoles()
+    quick, turned = _man("D", "home", 54.0, Anticipation=99), replace(HOLDER, facing=EAST, attributes={**HOLDER.attributes, "Agility": 11})
+    roles.trigger_until["home"] = 1e9  # pressing d'équipe
     roles.update([quick, keeper, turned], ball, None, 100.0)
     assert roles.assignments["D"].target.x > HOLDER.position.x
 
