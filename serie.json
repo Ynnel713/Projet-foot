@@ -1,0 +1,69 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "face-base",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-base",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "face-err",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} erreur=1",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-err",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=1",
+   "reunir": ""
+  },
+  {
+   "nom": "face-err_s1",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} erreur=1 sorti=0.00125",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-err_s1",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=1 sorti=0.00125",
+   "reunir": ""
+  },
+  {
+   "nom": "face-err_s2",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-err_s2",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=1 sorti=0.0025",
+   "reunir": ""
+  }
+ ]
+}
