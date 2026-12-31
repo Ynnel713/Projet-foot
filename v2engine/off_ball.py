@@ -12,6 +12,7 @@ import math
 from collections.abc import Sequence
 from dataclasses import replace
 
+from v2engine import personnalite
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.couloirs import lane, lane_counts
@@ -158,6 +159,9 @@ def depth_run_probability(runner: PlayerState, holder: PlayerState) -> float:
                                min_prob=low, max_prob=high)
     delivers = success_probability(effective_rating(holder, "Passing"), baseline=baseline, amplitude=amplitude,
                                    min_prob=low, max_prob=high)
+    if runner.personality is not None:  # son style l'y pousse (sans jamais plafonner Off the Ball) ou l'en détourne (format-court/02)
+        push = personnalite.FORCE_SANS_BALLON * runner.personality.depth
+        will = 1.0 - (1.0 - will) ** (1.0 + push) if push > 0.0 else will * max(0.0, 1.0 + push)
     return will * sees * delivers
 
 

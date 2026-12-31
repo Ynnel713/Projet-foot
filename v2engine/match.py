@@ -63,12 +63,13 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes
+from v2engine.personnalite import personality
 from v2engine.horloge import MATCH_MINUTES, SHOWN_HALF_S, MatchClock
-from v2engine.roles import style_plays_its_role, team_roles_from_styles
+from v2engine.roles import STYLE_ROLE, style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
 from v2engine.joueur_libre import audit_decision  # diagnostic du joueur libre (lot v2-realisme/L42a)
-from v2engine import conduite, effet, freinage, gardien, hauteur, portee
+from v2engine import conduite, effet, freinage, gardien, hauteur, portee, rendez_vous
 from v2engine.tete import NECK_MARGIN_M, header_max_speed_mps, neck_share
 from v2engine.duel_aerien import BASCULE, DUEL_RADIUS_M, AerialChallenge, AerialDuelResult, LANDING_S, jumped
 from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECKLESS_SHARE as AERIAL_RECKLESS_SHARE
@@ -198,6 +199,8 @@ def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> lis
                 attributes=player.attributes,
                 role=roles[player.name],
                 style_intensity=intensity[player.name],
+                personality=personality(player, styles[player.name],
+                                        STYLE_ROLE.get(styles[player.name].style, roles[player.name]) == roles[player.name]),
                 facing=_facing_at_kickoff(pos, team),
                 height_m=player.taille_fm / 100.0 if player.taille_fm is not None else None,  # 03a
             )
@@ -915,7 +918,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
     ball.hands_release = None
     ball.last_pass_team = taker.team
     ball.receiver = target.name
-    ball.receiver_pinned = None  # nouvelle passe : lecture du dos à refaire (L20a1)
+    ball.receiver_pinned = ball.waiting = None  # nouvelle passe : lecture du dos (L20a1) et rendez-vous (03a) à refaire
     ball.plan = None
     _clear_offside(ball)
     if aerial:  # ballon en l'air : touchable sous le plafond de chaque joueur (03a)
@@ -1632,7 +1635,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.hands_release = (holder.team, holder.position) if holder.in_hands and holder.poste == "GK" else None
         ball.last_pass_team = holder.team
         ball.receiver = action.target.name
-        ball.receiver_pinned = None  # nouvelle passe : lecture du dos à refaire (L20a1)
+        ball.receiver_pinned = ball.waiting = None  # nouvelle passe : lecture du dos (L20a1) et rendez-vous (03a) à refaire
         ball.through_pass = through
         follow = getattr(action, "follow", None)
         ball.plan = (action.target.name, follow, now_s) if follow is not None else None
@@ -2581,6 +2584,7 @@ def simulate_match(
         transition.update(situations, ball, players, i * tick_seconds)
         # la ligne et le marquage lisent la mémoire de perception (ticket v2-realisme/08e)
         bloc.update(players, ball, i * tick_seconds, memory)  # hauteur de ligne sans ballon (tickets 05 et 23)
+        rendez_vous.update(ball, players, i * tick_seconds, memory)  # avant la défense, qui vise le même point (format-court/03a)
         defense.update(players, ball, bloc, i * tick_seconds, situations.current, memory)  # contre-pressing (ticket 10)
         _record_pressers(defense, players, minute, last_presser, trace.pressers)
         _record_line_exits(defense, players, minute, last_exit, trace.line_exits)

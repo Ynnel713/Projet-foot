@@ -47,9 +47,9 @@ def test_one_presser_the_first_to_arrive_not_the_nearest() -> None:
     assert pressers == ["Rapide"]
 
 
-def test_cover_stands_between_holder_and_goal_in_own_half_only() -> None:
-    holder = _p("H", team="away", x=40, y=30)
-    presser, coverer = _p("P", x=38, y=30), _p("C", x=30, y=34)
+def test_cover_stands_between_holder_and_goal_in_the_last_third_only() -> None:
+    holder = _p("H", team="away", x=34, y=30)
+    presser, coverer = _p("P", x=32, y=30), _p("C", x=24, y=34)
     defense = _roles([holder, presser, coverer], "H")
     cover = defense.assignments["C"]
     assert cover.role == COUVERTURE and cover.mate == "H"
@@ -58,17 +58,17 @@ def test_cover_stands_between_holder_and_goal_in_own_half_only() -> None:
     # sur la ligne porteur-but : il ferme l'axe
     assert math.isclose(holder.position.distance_to(cover.target) + cover.target.distance_to(goal),
                         holder.position.distance_to(goal))
-    far = _roles([_p("H", team="away", x=70, y=30), _p("P", x=68, y=30), _p("C", x=60, y=34)], "H")
+    far = _roles([_p("H", team="away", x=36, y=30), _p("P", x=34, y=30), _p("C", x=26, y=34)], "H")
     assert all(a.role != COUVERTURE for a in far.assignments.values())
 
 
 def test_cover_spot_carries_the_positioning_error() -> None:
     random.seed(1)
-    players = [_p("H", team="away", x=40), _p("P", x=38), _p("C", x=30, Positioning=11)]
+    players = [_p("H", team="away", x=34), _p("P", x=32), _p("C", x=24, Positioning=11)]
     bloc = Bloc.from_players(players)
     defense = _roles(players, "H", bloc)
     error = bloc.errors["C"][0]
-    spot = Vec2(40.0 - COVER_DEPTH_M, 34.0)
+    spot = Vec2(34.0 - COVER_DEPTH_M, 34.0)
     assert error.length() > 0.0 and defense.assignments["C"].target.distance_to(spot + error) < 1e-9
     assert bloc.placement_error(players[2], 0.0) == error  # une seule erreur par joueur, partagée avec le bloc
     assert bloc.placement_error(players[2], 1.0) != error  # elle glisse vers le tirage suivant (ticket v2-realisme/L116)
@@ -155,8 +155,8 @@ def test_low_teamwork_leaves_the_bloc_more_often() -> None:
 
 
 def test_think_follows_the_assigned_roles() -> None:
-    holder = _p("H", team="away", x=40)
-    players = [holder, _p("P", x=38), _p("C", x=30), _p("GK", x=5, poste="GK")]
+    holder = _p("H", team="away", x=34)
+    players = [holder, _p("P", x=32), _p("C", x=24), _p("GK", x=5, poste="GK")]
     defense = _roles(players, "H")
     ball = BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H")
     roles = {p.name: cerveau.think(p, ball, players, 1.0, None, defense=defense) for p in players[1:]}
@@ -199,7 +199,7 @@ def test_who_takes_over_the_press_pays_his_own_reaction_delay(anticipation: int,
     gap = arrival_time_s(a, holder.position) - arrival_time_s(b, holder.position)
     assert 0.4 < gap < 1.0 and (reaction_delay_s(b) < gap) is takes
     defense.update([holder, a, b], ball, None, 0.1)
-    assert (defense.assignments["B"].role == PRESSEUR) is takes
+    assert ("B" in defense.assignments and defense.assignments["B"].role == PRESSEUR) is takes
 
 
 def _follow_tick(defense: DefensiveRoles, monkeypatch, receiver_y: float, center: Vec2, now_s: float,
