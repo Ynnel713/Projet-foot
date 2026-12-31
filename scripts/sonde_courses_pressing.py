@@ -452,7 +452,7 @@ class Probe:
                 "épisodes longs": self.long_episodes}
 
 
-def play(i: int, duration_minutes: float = 26.4, contrefactuel: bool = False) -> dict:
+def play(i: int, duration_minutes: float = 28.8, contrefactuel: bool = False) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     saved = install_dec074() if contrefactuel else None
     probe = Probe()
@@ -641,7 +641,7 @@ def main(argv: list[str] | None = None) -> None:
         results = [play(i, contrefactuel=args.contrefactuel) for i in indices]
     else:
         with ProcessPoolExecutor(workers) as pool:
-            results = list(pool.map(play, indices, [26.4] * len(indices), [args.contrefactuel] * len(indices)))
+            results = list(pool.map(play, indices, [28.8] * len(indices), [args.contrefactuel] * len(indices)))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump({"matchs": results}, f, ensure_ascii=False)
