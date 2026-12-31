@@ -57,7 +57,8 @@ _PRESSURE_DIFFICULTY = 15.0  # adversaire au contact du joueur, nulle à `PRESSU
 _CONTROL_DIFFICULTY_PER_MPS = 1.0  # contrôle : +1 par m/s d'écart à la vitesse d'arrivée idéale
 # Réussite = note contre difficulté (courbe partagée) : à égalité 50 %, 40 points d'avance ou plus ~97 %.
 _SUCCESS = dict(baseline=0.5, amplitude=0.47, min_prob=0.05, max_prob=0.98)
-IDEAL_ARRIVAL_MPS = 6.0  # dosage : vitesse du ballon en arrivant au receveur
+IDEAL_ARRIVAL_MPS = 8.0  # dosage : vitesse du ballon en arrivant au receveur (6 avant le `format-court/03b`, nos passes roulaient 17 %
+# trop lentement ; à 8, la vitesse moyenne suit celle de 10 000 vraies passes au sol de 10 à 35 m, à 0,4 m/s près)
 MAX_PASS_MPS = 30.0
 # Loi d'écart de la passe (lot v2-realisme/L38a, ticket 23a ; constantes proposées le 06/12/2026, retenues par délégation
 # du propriétaire du 03/12/2026 ; chiffres réels non trouvés, calées sur le moteur : sonde de 49 541 passes de 38 matchs,
@@ -119,23 +120,26 @@ _NEAR_PASSER_M = 3.0
 # ajustement par maximum de vraisemblance sur l'issue de la passe (la méthode du 18j, part des cas où l'adversaire de la
 # tranche touche le premier, supposait les adversaires indépendants : chance évaluée trop basse avec trois adversaires ou
 # plus, trop haute avec un seul ; avec elle, 4 tranches de chance sur 7 hors de l'intervalle de confiance, 0 ainsi).
-_CUT_NEAR_PASSER = ((0.5, 0.77), (1.0, 0.24), (1.5, 0.077), (2.0, 0.028), (6.0, 0.004))  # (écart max en m, chance de coupe)
-_CUT_ON_PATH = ((1.0, 0.42), (2.0, 0.28), (3.0, 0.16), (4.0, 0.088), (5.0, 0.060), (6.0, 0.038))
+# Remesure du `format-court/03b` (passes à la vitesse des vraies, donc bien moins coupées), même méthode que le L38b : 96 matchs, 37 766
+# passes au sol, ajustement sur la moitié et contrôle sur l'autre (gardées 0,955, prévues 0,954 ; 0,936 avec l'ancienne table), puis sur tout
+# (`.scratch/format-court/mesures/03b-coupes.log`).
+_CUT_NEAR_PASSER = ((0.5, 0.44), (1.0, 0.19), (1.5, 0.045), (2.0, 0.014), (6.0, 0.004))  # (écart max en m, chance de coupe)
+_CUT_ON_PATH = ((1.0, 0.30), (2.0, 0.16), (3.0, 0.091), (4.0, 0.043), (5.0, 0.016), (6.0, 0.008))
 # Près du receveur (L38b) : adversaire au-delà du receveur (dans son dos, sur l'axe de la passe prolongé), à moins de 1 m
 # ou de 2 m de lui ; compté nul jusque-là (le marquage, retiré de l'écart au L38a, agit par la coupe physique).
-_CUT_NEAR_RECEIVER = ((1.0, 0.048), (2.0, 0.031))  # (distance max au receveur en m, chance de coupe)
+_CUT_NEAR_RECEIVER = ((1.0, 0.047), (2.0, 0.049))  # (distance max au receveur en m, chance de coupe)
 # Ombre (L38b) : un seul adversaire touche le ballon le premier ; le k-ième (par chance de coupe décroissante, k = 0 pour
 # le premier) pèse `CUT_SHADOW ** k` dans le produit des (1 - coupe). Essayé 1,0 / 0,9 / 0,8 / 0,7 : 0,8 ajuste le mieux.
 CUT_SHADOW = 0.8
 # passe précise : adversaires qui croisent la trajectoire sans y être au départ (0,05 au 18g, 0,01 du 18i au L38a ;
-# 0,0085 ajustée au L38b)
-UNFORESEEN_CUT = 0.0085
+# 0,0085 ajustée au L38b, 0,014 au `format-court/03b`)
+UNFORESEEN_CUT = 0.014
 # passe imprécise (hors de la zone du receveur) non perdue, hors coupe de la table, selon la longueur de la passe
 # (tickets 18h, 18i, 18j : 0,85 / 0,69 sur l'ancien modèle) ; L38b : 0,69 / 0,92 sur la loi continue (une passe courte
 # ratée est plus souvent perdue : l'adversaire est près). Indexée sur l'écart hors zone attendu (écart-type en travers
 # rapporté à la zone) : moins bon ajustement, la longueur est gardée ; selon l'écart tiré au-delà de la zone, la part
 # non perdue baisse peu (0,85 sous 0,5 m, 0,77 au-delà de 4 m, de 10 à 25 m).
-_MISS_NOT_LOST = ((10.0, 0.69), (math.inf, 0.92))  # (longueur max en m, part non perdue)
+_MISS_NOT_LOST = ((10.0, 0.82), (math.inf, 0.97))  # (longueur max en m, part non perdue)
 # Talonnade (ticket v2-realisme/07e, constantes recommandées et validées par délégation du propriétaire, 13/11/2026) :
 # passe courte vers un coéquipier dans le dos, sans se retourner. Geste difficile : Technique remplace Passing dans la
 # loi de précision (docs/CARTE_ATTRIBUTS_V2.md : Technique = gestes difficiles), son écart est élargi de
@@ -530,7 +534,7 @@ ORIENTED_FACTOR = 0.6
 UNORIENTED_FACTOR = 1.4
 _ORIENTED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.25), (55.0, 0.50), (99.0, 0.75))
 # Ballon dur à orienter (ticket v2-collectif/31c, loi proposée et validée par le propriétaire le 13/11/2026) : la chance
-# d'orienter baisse avec la dureté du ballon reçu, (vitesse - 6) / (30 - 6) bornée à [0, 1] (`IDEAL_ARRIVAL_MPS`,
+# d'orienter baisse avec la dureté du ballon reçu, (vitesse - 8) / (30 - 8) bornée à [0, 1] (`IDEAL_ARRIVAL_MPS`,
 # `MAX_PASS_MPS`) ; Technique (geste difficile, contrôle en pleine course) en compense une part : 0,2 à 11, 0,5 à 55,
 # 0,8 à 99 (linéaire, non trouvée). Ballon à 6 m/s ou moins : rien ne change. Cumul First Touch x Technique (A17).
 _HARD_BALL_TECHNIQUE_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.2), (55.0, 0.5), (99.0, 0.8))

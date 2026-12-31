@@ -1,0 +1,7 @@
+96 matchs avant (03i, ccfd88b), 96 après (03b), mêmes graines, GitHub
+== avant 96 matchs, deux équipes
+  gardien : {'avance': 75.75, 'le plus loin': 225.07, 'lâcher à 2 m': 1.98, 'perdues': 0.58, 'prises': 16.54, 's': 52.5, 's dehors': 23.99, 'sorties': 11.75, 'sorties perdues': 0.36, 'sorties, adversaire à 3 m au lâcher': 0.97, 'sorties, à 5 m': 2.18} ; par sortie : plus loin à 19.2 m du but
+  centraux : {'avance': 338.64, 'lâcher à 2 m': 21.59, 'perdues': 6.42, 'prises': 136.14, 's': 226.88}
+== apres 96 matchs, deux équipes
+  gardien : {'avance': 108.63, 'le plus loin': 339.96, 'lâcher à 2 m': 1.73, 'perdues': 0.93, 'prises': 24.19, 's': 79.89, 's dehors': 38.64, 'sorties': 18.11, 'sorties perdues': 0.66, 'sorties, adversaire à 3 m au lâcher': 0.69, 'sorties, à 5 m': 2.11} ; par sortie : plus loin à 18.8 m du but
+  centraux : {'avance': 442.12, 'lâcher à 2 m': 16.44, 'perdues': 5.12, 'prises': 164.88, 's': 286.23}

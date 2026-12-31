@@ -1,0 +1,26 @@
+completed success {'success': 10} https://github.com/Ynnel713/Projet-foot/actions/runs/53030708995
+coupes coupes-484.json 167669 octets, empreinte vérifiée
+37766 passes ; gardées 0.9549 ; prévues avec la table actuelle 0.936
+tranche : passes, table actuelle, ajustée sur la moitié, ajustée sur tout
+  p0 144 0.77 0.3921 0.4363
+  p1 926 0.24 0.1832 0.1882
+  p2 1532 0.077 0.0462 0.0448
+  p3 1567 0.028 0.0168 0.0142
+  p4 8716 0.004 0.0027 0.0043
+  r0 218 0.048 0.0293 0.0465
+  r1 676 0.031 0.0547 0.0494
+  t0 721 0.42 0.28 0.2965
+  t1 1104 0.28 0.1508 0.1631
+  t2 1811 0.16 0.0978 0.0907
+  t3 2603 0.088 0.0369 0.0427
+  t4 3030 0.06 0.0147 0.0158
+  t5 3425 0.038 0.0052 0.0078
+  imprévue 0.0085 0.0155 0.0143 ; ratée non perdue, courte 0.69 0.729 0.822 ; longue 0.92 0.957 0.967
+contrôle sur l autre moitié : gardées 0.9553 actuelle 0.936 ajustée 0.9544
+  0-8 m 3169 gardées 0.959 actuelle 0.956 ajustée 0.962
+  8-16 m 9051 gardées 0.963 actuelle 0.947 ajustée 0.961
+  16-24 m 4618 gardées 0.953 actuelle 0.924 ajustée 0.949
+  24-32 m 1402 gardées 0.929 actuelle 0.889 ajustée 0.929
+  32-99 m 643 gardées 0.905 actuelle 0.869 ajustée 0.92
+
+[exited with code 0]
