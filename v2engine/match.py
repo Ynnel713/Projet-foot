@@ -63,6 +63,7 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
 from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes
+from v2engine.personnalite import personality
 from v2engine.horloge import MATCH_MINUTES, SHOWN_HALF_S, MatchClock
 from v2engine.roles import style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
@@ -198,6 +199,7 @@ def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> lis
                 attributes=player.attributes,
                 role=roles[player.name],
                 style_intensity=intensity[player.name],
+                personality=personality(player, styles[player.name]),
                 facing=_facing_at_kickoff(pos, team),
                 height_m=player.taille_fm / 100.0 if player.taille_fm is not None else None,  # 03a
             )

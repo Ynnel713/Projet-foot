@@ -20,7 +20,7 @@ from v2engine.contextes import (GOUT_DU_RISQUE, IDEE_DE_PREMIERE, LECTURE_DU_PRE
 from v2engine.danger import danger, loss_cost
 from v2engine.entente import read_probability, understanding_note
 from v2engine.duel import hook_point, hook_probability, take_on_defender, take_on_point, take_on_probability
-from v2engine import freinage
+from v2engine import freinage, personnalite
 from v2engine.flux import DECISION, DUEL, PERCEPTION
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M, PENALTY_AREA_WIDTH_M
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, exit_point, in_penalty_area
@@ -426,6 +426,14 @@ def is_risky_option(holder: PlayerState, option: Action, goal: Vec2) -> bool:
         gained = holder.position.distance_to(goal) - reached.distance_to(goal)
         return gained >= _KEY_PASS_GAIN_M
     return False
+
+
+def _taste(holder: PlayerState, option: Action, goal: Vec2, tastes: dict[str, float]) -> float:
+    """Penchant du porteur pour cette option (`personnalite`, format-court/02), entre -1 et 1."""
+    reached = option.spot if option.spot is not None else (option.target.position if option.target is not None else None)
+    name = personnalite.family(option.kind, holder.position, goal, reached, in_penalty_area(holder.team, holder.position),
+                               option.lofted, option.cross, option.through)
+    return personnalite.pull(name, tastes[name]) if name is not None else 0.0
 
 
 def one_touch_idea_probability(receiver: PlayerState, opponents: list[PlayerState]) -> float:
@@ -1237,8 +1245,13 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
         if index not in felt:
             felt[index] = PERCEPTION.gauss(0.0, 1.0)
     # 1) direction qu'il retient : la meilleure à ses yeux, avec son erreur gardée sur chaque direction
+    # personnalité (format-court/02) : habitude de rentrer ou de longer, puis penchant pour chaque famille d'options ; pas de
+    # la tête. Seule la valeur perçue change
+    tastes, habit = (None, 0.0) if header or holder.personality is None else holder.personality[:2]
+    pull = personnalite.FORCE * max(abs(choice_value(best)), 1e-3)
     drive = max((o for o in options if o.kind == "dribble"), default=None,
-                key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma)
+                key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma
+                + (pull * personnalite.side_bias(habit, holder.position, o.point) if habit else 0.0))
     # 2) cette conduite contre chaque passe et le tir, une erreur fraîche par option
     # goût du risque (ticket v2-attributs-contextes/05) : options risquées majorées à ses yeux, pas de la tête
     appetite = 0.0 if header else risk_appetite(holder) * max(abs(choice_value(best)), 1e-3)
@@ -1250,7 +1263,9 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
             seen_value += appetite
         if option.kind == "shot":
             seen_value -= margin  # frappe de loin : nettement meilleure ou rien (ticket v2-realisme/18m)
-        base = seen_value - (appetite if appetite and is_risky_option(holder, option, goal) else 0.0) \
+        taste = _taste(holder, option, goal, tastes) * pull if tastes else 0.0
+        seen_value += taste
+        base = seen_value - taste - (appetite if appetite and is_risky_option(holder, option, goal) else 0.0) \
             + (margin if option.kind == "shot" else 0.0)  # valeur perçue sans goût du risque ni marge (L42a)
         perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point, base))
     _, chosen, point, seen_chosen = max(perceived, key=lambda t: t[0])

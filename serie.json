@@ -1,0 +1,13 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "etape2",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/variete.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}
