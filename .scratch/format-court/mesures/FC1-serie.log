@@ -1,0 +1,19 @@
+Série fc1 : 200 matchs courts (indices 0 à 199, 26,4 min simulées hors attentes), GitHub, moteur 496ef85b77cff6bb. Moyenne par match [IC 95 %]
+buts par match : 2,10 [1,89 ; 2,32] ; agrégé 2,10
+tirs par équipe : 5,97 [5,69 ; 6,25] ; agrégé 5,97
+tirs cadrés (part) : 0,36 [0,34 ; 0,38] ; agrégé 0,35
+conversion des tirs (part) : 0,15 [0,13 ; 0,16] ; agrégé 0,15
+passes par match : 537,28 [535,13 ; 539,44] ; agrégé 537,28
+passes réussies (part) : 0,89 [0,88 ; 0,89] ; agrégé 0,89
+centres par équipe : 1,68 [1,52 ; 1,85] ; agrégé 1,68
+corners par match : 1,07 [0,92 ; 1,23] ; agrégé 1,07
+fautes par match : 6,08 [5,71 ; 6,46] ; agrégé 6,08
+hors-jeu par match : 1,94 [1,75 ; 2,13] ; agrégé 1,94
+tacles par match : 10,81 [10,33 ; 11,30] ; agrégé 10,81
+arrêts par match : 2,50 [2,26 ; 2,73] ; agrégé 2,50
+touches par match : 3,31 [3,02 ; 3,61] ; agrégé 3,31
+temps de jeu effectif (part) : 0,78 [0,77 ; 0,78] ; agrégé 0,77
+tirs par match, deux équipes : 11,9
+secondes de calcul par match : 154,44
+répartition des buts : 0 : 25, 1 : 58, 2 : 49, 3 : 35, 4 : 14, 5 : 14, 6 : 1, 7 : 4
+Écran (Chromium, PSG - OM) : 00:22, 00:52, 01:21, 01:51 à 0, 8, 16 et 24 s réelles

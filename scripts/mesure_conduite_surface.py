@@ -161,7 +161,7 @@ def rows(trace, records: list[dict], log: list[tuple]) -> dict:
     return {"conduites": carries, "passes au sol": passes, "tirs": shot_rows}
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True) -> dict:
+def play(i: int, duration_minutes: float = 26.4, probe: bool = True) -> dict:
     """Un match du banc (graine `AUDIT_SEED + i`), relevé ou non."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = SurfaceProbe()

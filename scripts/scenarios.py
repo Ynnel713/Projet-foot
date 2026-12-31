@@ -51,6 +51,9 @@ OTHER = {"home": "away", "away": "home"}
 def window_start(trace: MatchTrace, played_from: float) -> float:
     """Minute moteur où la minute jouée `played_from` (2e période) commence : l'horloge du moteur compte le temps
     additionnel de la 1re période (`added_time.played_minute`)."""
+    shown = trace.second_half_minute(played_from) if played_from > HALF_MINUTES else None  # chrono affiché (format-court/01)
+    if shown is not None:
+        return shown
     if played_from <= HALF_MINUTES or trace.second_half_start_minute is None:
         return played_from
     return trace.second_half_start_minute + played_from - HALF_MINUTES

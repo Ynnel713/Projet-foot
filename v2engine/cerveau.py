@@ -101,6 +101,7 @@ class Intention:
     # vitesse de la cible quand elle bouge (le porteur qu'il presse ou soutient) : la loi d'arrivée de
     # `movement.step` porte alors sur la vitesse de rapprochement (ticket v2-collectif/25)
     target_velocity: Vec2 = Vec2(0.0, 0.0)
+    reaction_s: float = 0.0  # délai de réaction qui borne sa vitesse d'approche (`movement.step`, ticket v2-realisme/L206)
 
     def explain(self) -> str:
         """Raison lisible avec sa distance (formatée à la lecture seulement : le match n'en paie pas le coût)."""
@@ -612,7 +613,7 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
     if role == PRESSEUR and assigned is not None:  # course orientée, à l'intensité de son Work Rate (ticket 08)
         return make(role, "presser", assigned.target, assigned.intensity, mate=assigned.mate,
                     reason="presse le porteur adverse", distance_m=seen.ball_distance,
-                    target_velocity=assigned.target_velocity)
+                    target_velocity=assigned.target_velocity, reaction_s=assigned.reaction_s)
     # porteur vu, ou pendant une passe adverse en vol le receveur à son point de réception (ticket v2-realisme/L188)
     opponent = seen.holder if seen.holder is not None else pass_holder(player, ball, defense)
     if defense is not None and opponent is not None and assigned is None and player.poste != "GK":

@@ -58,6 +58,8 @@ Les fiches et les scripts citent les commandes du PC : les traduire avec ce tabl
 
 ## Séries sur GitHub
 
+**Suite de tests sur GitHub** (`format-court/01`) : `scripts/suite_github.py` (mode d'emploi en tête du fichier), 24 machines, 15 à 40 min selon la file ; `--avec docs api ui/src ui/package.json CLAUDE.md .scratch/v2-realisme/issues .scratch/format-court`. Un match court : environ 155 s par processus ; 200 matchs avec toutes les sondes : 25 lots de 8.
+
 Décision du propriétaire du 27/12/2026 (« Plus de 7h par ticket n'est juste plus possible » ; « Oui, mets en place les séries sur GitHub Actions » ; « Oui, applique l'exception et envoie l'essai »). Dépôt public : machines standard gratuites, 20 travaux à la fois. **Mesuré** : 300 matchs (trois moteurs) en 34 min, contre environ 5 h ici.
 
 1. Écrire `serie.json` (hors du dépôt ; format et exemple de champs : `scripts/serie_github.py`). `ref` vide : le code présent ; sinon une ancienne révision, jouée avec les outils présents.
@@ -99,7 +101,7 @@ Règle inchangée : **ne jamais commiter `data/externe` ni ces logos** (dépôt 
 
 ## Tableau des tickets restants
 
-`tickets-restants-2026.xlsx`, à la racine, est suivi par Git depuis le 27/12/2026 (DEC-302, décision du propriétaire). **Il est public** : aucune donnée personnelle, ni dans les cellules ni dans les propriétés du fichier. Contenu à jour au 31/12/2026, après le `v2-realisme/L27c`.
+`tickets-restants-2026.xlsx`, à la racine, est suivi par Git depuis le 27/12/2026 (DEC-302, décision du propriétaire). **Il est public** : aucune donnée personnelle, ni dans les cellules ni dans les propriétés du fichier. Contenu à jour au 31/12/2026, après le `format-court/01`.
 - Ce qu'il faut y changer à la fin de chaque ticket : `CLAUDE.md`, « Terminer une tâche », point 7.
 - Le modifier avec `openpyxl` (`uv run python`), sans toucher aux formules ni aux styles, puis le rouvrir pour contrôler les cellules changées. S'il a été ouvert dans Excel, vider `wb.properties.lastModifiedBy` : Excel y écrit le nom de l'utilisateur.
 - **Avant la revue de clôture**, et l'inscrire dans `FICHIERS` : sinon le verrou refuse le commit (« fichiers indexés non revus »). Une modification après la revue la rouvre.

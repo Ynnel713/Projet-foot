@@ -19,26 +19,25 @@ _KEY = "Club A|Club B"
 
 def test_added_time_grows_with_goals_and_penalties() -> None:
     for period in (1, 2):
-        by_goals = [added_minutes(period, 45.0, g, 0, _KEY) for g in range(6)]
+        by_goals = [added_minutes(period, g, 0, _KEY) for g in range(6)]
         assert by_goals[5] - by_goals[0] >= 4  # environ une minute par but
-        assert added_minutes(period, 45.0, 0, 2, _KEY) >= by_goals[0] + 1
+        assert added_minutes(period, 0, 2, _KEY) >= by_goals[0] + 1
 
 
 def test_second_half_has_more_added_time_than_the_first_on_average() -> None:
-    first = [added_minutes(1, 45.0, 1, 0, f"{k}") for k in range(200)]
-    second = [added_minutes(2, 45.0, 1, 0, f"{k}") for k in range(200)]
+    first = [added_minutes(1, 1, 0, f"{k}") for k in range(200)]
+    second = [added_minutes(2, 1, 0, f"{k}") for k in range(200)]
     assert 2.0 <= sum(first) / 200 <= 4.0
     assert 4.0 <= sum(second) / 200 <= 7.0
 
 
-def test_added_time_draw_is_reproducible_and_scaled_to_short_matches() -> None:
-    assert added_minutes(2, 45.0, 2, 1, _KEY) == added_minutes(2, 45.0, 2, 1, _KEY)
-    assert added_minutes(2, 1.0, 0, 0, _KEY) == 0  # match de test d'une minute par période : pas 4 min d'arrêts
+def test_added_time_draw_is_reproducible() -> None:
+    assert added_minutes(2, 2, 1, _KEY) == added_minutes(2, 2, 1, _KEY)
 
 
 def test_background_varies_between_replays_of_the_same_fixture() -> None:
     # même affiche, mêmes buts : les fautes et remises de la période font varier le fond (réserve A1)
-    values = {added_minutes(1, 45.0, 0, 0, _KEY, fouls=f, restarts=40 + f) for f in range(10)}
+    values = {added_minutes(1, 0, 0, _KEY, fouls=f, restarts=40 + f) for f in range(10)}
     assert len(values) >= 2
 
 
@@ -93,7 +92,7 @@ def test_match_announces_added_time_for_each_period_reproducibly() -> None:
     assert runs[0] == runs[1]
     added, half, _end, _ = runs[0]
     assert len(added) == 2
-    assert half >= 1.0 + added[0]
+    assert half >= 1.0 + added[0] / 45.0  # une minute jouée par période : le temps additionnel se compte au chrono affiché
 
 
 

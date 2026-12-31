@@ -1,0 +1,16 @@
+L205 -> L206 + L207, 200 matchs (zone, L205 : 100 matchs, graines 12900 à 12999) ; écart |ln(nous / réel)|
+  receveur serré à 1 s (%)                                65.89 ->    42.91 | réel   15.60 | écart 1.44 -> 1.01 | plus près
+  espace à 1 s, défenseur parti de 4-7 m (m)               1.38 ->     2.25 | réel    3.33 | écart 0.88 -> 0.39 | plus près
+  espace à 2 s, défenseur parti de 4-7 m (m)               1.09 ->     1.09 | réel    2.60 | écart 0.87 -> 0.87 | égal
+  distance du défenseur à la réception (m)                 4.35 ->     4.68 | réel    6.41 | écart 0.39 -> 0.32 | plus près
+  durée d'une possession après une passe (s)               1.99 ->     1.64 | réel    1.62 | écart 0.21 -> 0.01 | plus près
+  face-à-face, par match                                  15.07 ->    16.03 | réel   12.55 | écart 0.18 -> 0.24 | plus loin
+  attaquant vraiment seul, par match                       6.80 ->     6.72 | réel    2.35 | écart 1.06 -> 1.05 | égal
+  personne entre le porteur et le but, 12-25 m (%)         8.87 ->    11.50 | réel    5.00 | écart 0.57 -> 0.83 | plus loin
+  passes par match                                      1304.61 ->  1520.23 | réel  950.00 | écart 0.32 -> 0.47 | plus loin
+  tirs par équipe                                         18.19 ->    16.76 | réel   12.50 | écart 0.38 -> 0.29 | plus près
+  buts par match                                           6.83 ->     5.95 | réel    2.70 | écart 0.93 -> 0.79 | plus près
+  hors-jeu par match                                       4.31 ->     5.33 | réel    3.50 | écart 0.21 -> 0.42 | plus loin
+  tacles par match                                        47.84 ->    30.05 | réel   40.00 | écart 0.18 -> 0.29 | plus loin
+  écart moyen, les 13 : 0.586 -> 0.538 (-8 %)
+  écart moyen, sans les deux autres lectures de l'espace du receveur : 0.577 -> 0.571 (-1 %)

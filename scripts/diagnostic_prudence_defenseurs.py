@@ -123,7 +123,7 @@ def outcomes(trace, records: list[dict]) -> None:
         rec["but encaissé 15 s"] = lost and any(t0 < tg <= t0 + CONCEDED_AFTER_S and tm == rival for tg, tm in goals)
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True) -> dict:
+def play(i: int, duration_minutes: float = 26.4, probe: bool = True) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = DecisionProbe()
     restore = collector.install() if probe else (lambda: None)
