@@ -67,6 +67,11 @@ ACCELERATION_COST_M = 0.1  # m de réserve par m/s gagné
 WALK_SPEED_MPS = 7.2 * KMH_TO_MS
 _RECOVERY_POINTS: tuple[tuple[float, float], ...] = ((5.0, 0.03), (55.0, 0.075), (99.0, 0.15))  # m/s en marchant ;
 # rapportée à la réserve, la recharge croît aussi avec Stamina (5 : 0,006 % par seconde ; 99 : 0,010 %)
+# Format court (`format-court/01`, propriétaire, 31/12/2026 : la fatigue va aussi vite que le chrono, « comme sur 90 min ») :
+# un match demande environ trois fois moins de temps de course qu'avant ; chaque effort et chaque repos comptent donc trois
+# fois. Mesuré sur 200 matchs : avant-centre à 0,64 à la fin, ailiers 0,69, hors temps additionnel (cible 0,60 à 0,65 du
+# 09/12/2026) ; sans ce facteur, 0,87 à 0,89. La réserve de sprint (récupération en 20 à 40 s) reste en temps réel.
+EFFORT_SCALE = 3.0
 FATIGUE_KNEE = 0.9  # au-dessus de 90 % de sa réserve, aucune perte de vitesse ; en dessous, perte progressive
 # (0,8 au 12e ; 0,9 au ticket v2-realisme/L109, choisi par le propriétaire le 09/12/2026 sur sonde de 12 matchs)
 FATIGUE_FLOOR = 0.6  # réserve vide : 60 % de sa vitesse max
@@ -486,7 +491,7 @@ def spend_energy(energy: float, stamina: float, speed_mps: float, dt: float, spe
     """Part de réserve après `dt` secondes à `speed_mps` avec un gain de vitesse `speed_gain_mps` sur le pas (tickets
     12e et v2-realisme/L109) : la course au-dessus de 14,4 km/h la vide comme le carré de l'excès, l'accélération
     selon le gain ; elle se recharge en marchant sans accélérer ; le trot est neutre. Bornée à [0, 1]."""
-    reserve = _lerp(stamina, _RESERVE_POINTS)
+    reserve = _lerp(stamina, _RESERVE_POINTS) / EFFORT_SCALE
     gain = max(0.0, speed_gain_mps)
     if speed_mps < WALK_SPEED_MPS and gain == 0.0:
         delta = _lerp(stamina, _RECOVERY_POINTS) * dt
@@ -516,6 +521,8 @@ class PlayerState:
     # intensité de son style calculé (`style_joueur.StyleResult.intensite`, 1 = médiane de sa famille de postes) : règle
     # l'ampleur des décalages de place de son rôle (`bloc.style_expression`, chantier v2-styles-joueurs, ticket 02)
     style_intensity: float = 1.0
+    # personnalité balle au pied (`personnalite.personality`, format-court/02) ; None : aucun penchant
+    personality: tuple | None = None
     condition: PlayerCondition = PlayerCondition()  # état qui module l'expression des notes (19a ; réserve, 12e)
     facing: Vec2 = Vec2(1.0, 0.0)  # cap du corps, vecteur unitaire (ticket v2-realisme/07a) ; borne la vitesse (07b)
     facing_run: bool = False  # corps tourné vers sa course plutôt que vers le ballon (07b, hystérésis du choix)
@@ -572,7 +579,7 @@ def desired_facing(position: Vec2, velocity: Vec2, look_at: Vec2 | None, turning
 
 def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_factor: float = 1.0,
          target_velocity: Vec2 = Vec2(0.0, 0.0), look_at: Vec2 | None = None, turning: bool = False,
-         posture: Vec2 | None = None) -> PlayerState:
+         posture: Vec2 | None = None, reaction_s: float = 0.0) -> PlayerState:
     """Avance `state` de `dt` secondes, en dirigeant le joueur vers `target` (sa position de
     formation ou le ballon, voir `match.py`) -- vitesse plafonnée par Pace et la fatigue
     (Stamina), montée en vitesse exponentielle pilotée par Acceleration, freinage borné et loi
@@ -584,7 +591,9 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
     ballon, que son corps regarde hors course rapide (cap, ticket v2-realisme/07a). Vitesse max réduite de côté et à
     reculons selon l'angle entre le cap et la direction voulue (ticket v2-realisme/07b) ; il se retourne pour courir
     vers une cible lointaine (`faces_run`). `posture` : cap du défenseur de trois-quarts (ticket v2-realisme/L53b),
-    lu par le seul choix du cap ; `faces_run` garde `look_at`."""
+    lu par le seul choix du cap ; `faces_run` garde `look_at`. `reaction_s` : temps qu'il lui faut pour réagir à un
+    changement de la cible (défenseur qui approche le porteur, ticket v2-realisme/L206) ; il ne s'en rapproche jamais plus
+    vite que ce qu'il peut arrêter après ce temps. 0 : loi d'arrivée seule."""
     # fatigue : réserve d'énergie (ticket 12e) ; `minute` n'est plus lue ici (gardée pour les appelants)
     # réserve rapide (12f) : plafond de sprint, appliqué avant la part d'intensité `speed_factor`
     effective_max_speed = reachable_speed_mps(state) * speed_factor
@@ -598,7 +607,8 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         # ((v + v')/2·dt), pour ne pas dépasser quel que soit `dt`.
         relative = state.velocity - target_velocity
         closing = max(0.0, (relative.x * to_target.x + relative.y * to_target.y) / distance)
-        half_step = 0.5 * decel * dt
+        # `reaction_s` s'ajoute au demi-pas : v·t + v²/(2·a) ≤ d, soit v = √((a·t)² + 2·a·d) − a·t
+        half_step = decel * (0.5 * dt + reaction_s)
         room = max(0.0, distance - 0.5 * closing * dt)
         stopping_speed = math.sqrt(half_step * half_step + 2.0 * decel * room) - half_step
         desired_velocity = target_velocity + to_target * (stopping_speed / distance)
@@ -646,6 +656,7 @@ def step(state: PlayerState, dt: float, target: Vec2, minute: float, speed_facto
         radius_m=state.radius_m,
         attributes=state.attributes,
         role=state.role,
+        personality=state.personality,
         style_intensity=state.style_intensity,  # intensité du style (v2-styles-joueurs/02, A1 de l'expert)
         condition=PlayerCondition(energy=spend_energy(state.condition.energy, state.stamina,
                                                       0.5 * (speed + new_speed), dt, new_speed - speed),

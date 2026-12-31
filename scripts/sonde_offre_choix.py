@@ -120,7 +120,7 @@ def space(passer: str, receiver: str, before: dict, after: dict) -> list[float] 
     return [row[se.C["d0"]], row[se.C["d1"]], float(row[se.C["poche"]]), float(before[receiver].seen and after[receiver].seen)]
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     probe = OfferProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: v for k, v in out.items() if k in ("graine", "affiche", "score", "empreinte", "comptes")} | {
@@ -407,7 +407,7 @@ def main(argv: list[str] | None = None) -> None:
     truth, playing, joining, reader = (sub.add_parser(n) for n in ("reel", "jouer", "reunir", "lire"))
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=90.0)
+    playing.add_argument("--minutes", type=float, default=26.4)
     joining.add_argument("fichiers", nargs="+")
     reader.add_argument("--moteur", nargs="+", required=True)
     reader.add_argument("--reel", required=True)

@@ -41,6 +41,7 @@ from v2engine.shooting import NEUTRAL_ATTRIBUTES
 from v2engine.trace import (CONTOURNEMENT, CONTROLE_RATE, CROCHET, PASSE, PERTE, TETE_AMORTI, TETE_DEGAGEMENT,
                             TETE_REMISE, TETE_TIR)
 from v2engine.geometry import Vec2, in_penalty_area
+from v2engine.horloge import MATCH_MINUTES
 from v2engine.cerveau import HORS_JEU
 from ligue1sim.lineup import pick_best_formation
 
@@ -388,7 +389,7 @@ def _force_attribute(attribute: str, high_team: str, team_of: dict[str, str],
     return lambda: [setattr(m, "player_attribute", r) for m, r in patched]
 
 
-def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90.0, tick_s: float = TICK_S,
+def run(n_matches: int, profile: str | None = None, duration_minutes: float = MATCH_MINUTES, tick_s: float = TICK_S,
         plans: bool = True, start: int = 0, defence_perception: bool = True,
         levels: tuple[int, int] = (HIGH, LOW), validation: bool = False) -> Collector:
     check_series(start, n_matches, bool(profile), validation)  # graines réservées à la validation (ticket v2-realisme/18b)
@@ -420,6 +421,7 @@ def run(n_matches: int, profile: str | None = None, duration_minutes: float = 90
                 _new_shots(collector, live, now_s, players)
                 if live["trace"] is not None:  # temps joué des tranches (ticket v2-realisme/19f)
                     collector.minutes.second_half_start = live["trace"].second_half_start_minute
+                    collector.minutes.clock_at = live["trace"].clock_at
                 collector.on_tick(now_s, players, ball, scoring_team, tick_s)
             try:
                 trace = match.simulate_match(home, away, duration_minutes=duration_minutes, tick_seconds=tick_s,
@@ -644,7 +646,7 @@ def report(c: Collector, detail: bool = False) -> dict:
     n = max(1, c.matches)
     k = c.count
     passes = max(1, k["passes"])
-    minutes = getattr(c, "minutes_per_match", 90.0) * n
+    minutes = getattr(c, "minutes_per_match", MATCH_MINUTES) * n
     # durée réelle, temps additionnel compris : passes et ballon mort sont comptés sur tout le match (ticket
     # v2-realisme/01d) ; à défaut (collecteur construit à la main), la durée réglementaire
     played = k["durée de match (s)"] / 60.0 or minutes
@@ -1032,7 +1034,7 @@ def report(c: Collector, detail: bool = False) -> dict:
     out["mémoire : erreur maximale, receveur (m)"] = c.peak["mémoire : erreur maximale du receveur (m)"]
     # scans (ticket v2-realisme/08c)
     out["scans par match"] = k["scans"] / n
-    match_minutes = getattr(c, "minutes_per_match", 90.0)  # absent hors de `run` (tests du rapport)
+    match_minutes = getattr(c, "minutes_per_match", MATCH_MINUTES)  # absent hors de `run` (tests du rapport)
     out["scans par minute et par joueur"] = k["scans"] / max(1e-9, n * match_minutes * 22)
     on_pitch_s = sum(v for key, v in k.items() if key.startswith("temps sur le terrain (s) : "))
     out["scans par minute et par joueur (temps réellement sur le terrain, temps additionnel compris)"] = (
