@@ -257,7 +257,7 @@ class ChoiceProbe(se.PassProbe):
         self.follow = still
 
 
-def play(i: int, duration_minutes: float = 26.4, keep_cases: bool = False) -> dict:
+def play(i: int, duration_minutes: float = 28.8, keep_cases: bool = False) -> dict:
     probe = ChoiceProbe(i, keep_cases)
     out = se.play(i, duration_minutes, keep_cases=keep_cases, collector=probe)
     return {k: v for k, v in out.items() if k in ("graine", "affiche", "score", "empreinte", "comptes", "cas")} | {"passes": {"0": probe.passes}}
@@ -580,7 +580,7 @@ def main(argv: list[str] | None = None) -> None:
     comparing.add_argument("--reel", required=True)
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=26.4)
+    playing.add_argument("--minutes", type=float, default=28.8)
     joining.add_argument("fichiers", nargs="+")
     for p in (playing, truth, reading, keeping, comparing):
         p.add_argument("--processus", type=int, default=4)

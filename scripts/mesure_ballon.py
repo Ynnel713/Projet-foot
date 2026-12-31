@@ -71,7 +71,7 @@ def _kind(ball) -> str:
     return "autre"
 
 
-def play(i: int, duration_minutes: float = 26.4) -> list[dict]:
+def play(i: int, duration_minutes: float = 28.8) -> list[dict]:
     """Un match du banc ; liste des trajets relevés."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     random.seed(AUDIT_SEED + i)

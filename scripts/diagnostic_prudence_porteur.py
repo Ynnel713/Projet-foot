@@ -452,7 +452,7 @@ class Clock:
         return undo
 
 
-def play(i: int, duration_minutes: float = 26.4, probe: bool = True, tables: dict | None = None,
+def play(i: int, duration_minutes: float = 28.8, probe: bool = True, tables: dict | None = None,
          variants: tuple[str, ...] = VARIANTS) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = Probe(tables, variants)
@@ -701,7 +701,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"{args.matchs} matchs, {workers} processus : environ {expected:.0f} min", flush=True)
     started = time.perf_counter()
     variants = VARIANT_SETS[args.variantes]
-    jobs = [(i, 26.4, True, tables, variants) for i in range(args.debut, args.debut + args.matchs)]
+    jobs = [(i, 28.8, True, tables, variants) for i in range(args.debut, args.debut + args.matchs)]
     if workers == 1:
         results = [_play_star(j) for j in jobs]
     else:

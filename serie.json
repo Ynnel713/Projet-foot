@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "gene25",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} gene=0.25",
+   "reunir": ""
+  },
+  {
+   "nom": "gene50",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} gene=0.5",
+   "reunir": ""
+  },
+  {
+   "nom": "xtplat",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} xtplat=1",
+   "reunir": ""
+  },
+  {
+   "nom": "vision15",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} vision=15",
+   "reunir": ""
+  },
+  {
+   "nom": "vite9",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} vite=9",
+   "reunir": ""
+  }
+ ]
+}
