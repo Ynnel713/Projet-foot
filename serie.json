@@ -1,0 +1,125 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "cotes-deg",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-deg",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "face-deg",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-s2",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-s2",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "face-s2",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-e05",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=0.5 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-e05",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} erreur=0.5 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "face-e05",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} erreur=0.5 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-f13",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} facteur=1.3 erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-f13",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} facteur=1.3 erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "face-f13",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} facteur=1.3 erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-f16",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} facteur=1.6 erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-f16",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} facteur=1.6 erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "face-f16",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/face_au_but.py jouer {debut} {n} {sortie} facteur=1.6 erreur=1 sorti=0.0025",
+   "reunir": ""
+  }
+ ]
+}

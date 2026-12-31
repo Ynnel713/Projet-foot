@@ -51,7 +51,7 @@ from v2engine.posture import defender_facing
 from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
 from v2engine.decision import (DECISION_INTERVAL_S, choose_action, clearance_direction, dribble_lost,
-                               dribble_speed_factor, header_gesture, header_twin,
+                               dribble_speed_factor, first_time_clearance, header_gesture, header_twin,
                                long_touch_velocity, thinks_one_touch)
 from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR,
                               DefensiveRoles, line_exit, own_goal)
@@ -1898,6 +1898,13 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 ball_z_m=z_contact, x=player.position.x, y=player.position.y))
         if gesture is not None:
             _head(ball, player, gesture, players, now_s, fouls, shots, memory, received, z_contact, neck)
+        elif received == "récupération" and (kick := first_time_clearance(
+                player, players, (modes or {}).get(player.team), ball.velocity,
+                memory.perceived_opponents(player, opponents, now_s) if memory is not None else None)) is not None:
+            # dégagement de première (`format-court/03h`) : il ne contrôle pas
+            ball.came_from = (player.name, received, player.position)
+            ball.position, ball.velocity, ball.holder = player.position, Vec2(0.0, 0.0), None
+            _launch_clearance(ball, player, kick.point, players, now_s, fouls, "de première", DEGAGEMENT_PIED)
         elif attempt_control(player, ball.velocity, opponents):
             # jeu à une touche (ticket v2-collectif/31a) : passe au sol qui lui est destinée, joueur de champ ; il décide
             # dès le tick suivant, et contrôle comme avant si son choix n'est pas une passe sans rotation
