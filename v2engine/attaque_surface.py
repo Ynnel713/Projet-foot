@@ -66,6 +66,7 @@ import math
 from dataclasses import dataclass
 
 from ligue1sim.pitch_geometry import PENALTY_AREA_DEPTH_M, PENALTY_AREA_WIDTH_M
+from v2engine import personnalite
 from v2engine.anticipation import receiving_point
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
@@ -310,7 +311,9 @@ def _priority(p: PlayerState, team: str, ball: BallState, kept: bool = False) ->
         tier = 4
     else:
         return None
-    return (tier, box_distance(team, p.position), p.name)
+    if p.personality is not None and tier > 0:  # son style attaque la surface, ou l'évite (format-court/02)
+        tier -= round(2.0 * personnalite.FORCE_SANS_BALLON * p.personality.box)
+    return (min(4, max(0, tier)), box_distance(team, p.position), p.name)
 
 
 def select_box_attackers(ball: BallState, players: list[PlayerState], now_s: float) -> dict[str, BoxAttacker]:

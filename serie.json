@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "lat7",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7",
+   "reunir": ""
+  },
+  {
+   "nom": "mil5",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} milieux=5",
+   "reunir": ""
+  },
+  {
+   "nom": "ligne44",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44",
+   "reunir": ""
+  },
+  {
+   "nom": "sans26",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} longueur_sans=26",
+   "reunir": ""
+  },
+  {
+   "nom": "tout",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7 milieux=5 bloc.LINE_HEIGHT_WITH_BALL_M=43",
+   "reunir": ""
+  },
+  {
+   "nom": "toutsans",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7 milieux=5 bloc.LINE_HEIGHT_WITH_BALL_M=43 longueur_sans=26",
+   "reunir": ""
+  }
+ ]
+}
