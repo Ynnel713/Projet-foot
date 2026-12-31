@@ -38,8 +38,8 @@ Une étape = un ou deux gros lots. Durées : travail effectif de Claude, hors ca
 
 | | Étape | Contenu | Fini quand | Estimation |
 |---|---|---|---|---|
-| 1 | **Match court** (`format-court/01`) | horloge, chrono, fatigue, accélération de 10 %, mesures | 12 min par période à l'écran, 0 à 90 affiché | 3 h |
-| 2 | **Personnalité** (`02`) | selon le style (mezzala, box to box, meneur…) et les attributs : choix balle au pied, puis appels, projections, décrochages, pressing et zones (`SJ05` à `SJ11`) | Pedri, Bellingham et Valverde reconnus à la même place ; idem ailiers et buteurs | 8 h |
+| 1 | **Match court** (`format-court/01`), faite | horloge, chrono, fatigue, accélération de 10 %, mesures | 12 min par période à l'écran, 0 à 90 affiché | 3 h |
+| 2 | **Personnalité** (`02`), faite | selon le style (mezzala, box to box, meneur…) et les attributs : choix balle au pied, puis appels, projections, décrochages, pressing et zones (`SJ05` à `SJ11`) | Pedri, Bellingham et Valverde reconnus à la même place ; idem ailiers et buteurs | 8 h |
 | 3 | **Variété des circuits** (`03`) | centres, une-deux, dédoublements, renversements, ballons lobés ; équipes qui ne construisent pas toutes pareil (`L39`, `L48`, `L161`, `L40c`, `L09`, `L10`, `L12`) | aucune suite d'actions dominante ; chaque circuit vu régulièrement | 7 h |
 | 4 | **Variété des frappes et des arrêts** (`04`) | enroulée, puissante, croisée, piquée, volée, première intention, tête, pied faible ; arrêts variés (`L30` à `L32`, `L83`, `L84`, `L100d`, `L58`) | deux buts de suite se ressemblent rarement | 7 h |
 | 5 | **Coups de pied arrêtés** (`05`) | corners et coups francs variés, coup franc direct, touche longue, penalty joué (`L59` à `L64`, `L103`) | les attributs dédiés agissent ; plusieurs combinaisons | 6 h |
