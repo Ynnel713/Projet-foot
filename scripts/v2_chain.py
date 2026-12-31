@@ -132,7 +132,7 @@ def play(i: int):
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     random.seed(AUDIT_SEED + i)
     home, away = clubs[(2 * i) % len(clubs)], clubs[(2 * i + 1) % len(clubs)]
-    return match.simulate_match(home, away, duration_minutes=90.0, tick_seconds=TICK_S)
+    return match.simulate_match(home, away, duration_minutes=26.4, tick_seconds=TICK_S)
 
 
 def _one(i: int) -> list[dict]:

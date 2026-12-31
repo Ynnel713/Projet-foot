@@ -147,7 +147,7 @@ def served_behind(trace, behind: dict[int, tuple[int, int]]) -> list[int]:
             if s.origin in SERVED and round(s.minute * 600.0) in behind]
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True) -> dict:
+def play(i: int, duration_minutes: float = 26.4, probe: bool = True) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     observer = Observer() if probe else None
     random.seed(AUDIT_SEED + i)

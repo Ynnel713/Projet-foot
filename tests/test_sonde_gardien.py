@@ -89,7 +89,7 @@ def test_le_rejeu_a_la_vraie_note_redonne_le_match():
 def test_tirs_et_arrets_comptes_comme_au_journal(monkeypatch):
     traces, simulate = [], match.simulate_match
     monkeypatch.setattr(match, "simulate_match", lambda *a, **k: traces.append(simulate(*a, **k)) or traces[-1])
-    row = sg.play(7, duration_minutes=45.0)
+    row = sg.play(10, duration_minutes=45.0)  # graine 7 : plus aucun arrêt au L206
     shots = [s for s in traces[0].shots if s.keeper_time_s is not None]
     saves = [s for s in shots if s.outcome in (shooting.HELD, shooting.PARRIED, shooting.TIPPED)]
     played = [row["joué"][t][sg.REFLEXES] for t in ("home", "away")]

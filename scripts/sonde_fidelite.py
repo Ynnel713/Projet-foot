@@ -297,7 +297,7 @@ def fixture(i: int) -> tuple[int, int]:
     return i % 18, (i + 1 + (i // 18) % 17) % 18
 
 
-def play(i: int, attribute: str | None = None, high: str | None = None, duration_minutes: float = 90.0, probe: bool = True,
+def play(i: int, attribute: str | None = None, high: str | None = None, duration_minutes: float = 26.4, probe: bool = True,
          keep_cases: bool = False, pair: tuple[int, int] | None = None) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = FidelityProbe()
@@ -610,7 +610,7 @@ def main(argv: list[str] | None = None) -> None:
     for p in (pilot, series):
         p.add_argument("--debut", type=int, required=True)
         p.add_argument("--processus", type=int, default=1)
-        p.add_argument("--minutes", type=float, default=90.0)
+        p.add_argument("--minutes", type=float, default=26.4)
     for p in (pilot, sizing, series):
         p.add_argument("--json", required=True)
     args = parser.parse_args(argv)

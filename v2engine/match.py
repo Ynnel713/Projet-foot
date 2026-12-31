@@ -62,7 +62,9 @@ from v2engine.possession import (BALL_STOPPED_MPS, MAX_PASS_MPS, MISS_RETRY_S, a
                                  pass_launch, pass_velocity,
                                  PRESSURE_RADIUS_M,
                                  orients_control, reception_delay_s)
-from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes, played_minute
+from v2engine.added_time import GRACE_S, HARD_STOP_S, added_minutes
+from v2engine.personnalite import personality
+from v2engine.horloge import MATCH_MINUTES, SHOWN_HALF_S, MatchClock
 from v2engine.roles import style_plays_its_role, team_roles_from_styles
 from v2engine.style_joueur import player_style
 from v2engine.jeu_aerien import BALLON_AERIEN, contested, select_attackers
@@ -197,6 +199,7 @@ def _build_players(lineup: Lineup, team: str, positions: dict[str, Vec2]) -> lis
                 attributes=player.attributes,
                 role=roles[player.name],
                 style_intensity=intensity[player.name],
+                personality=personality(player, styles[player.name]),
                 facing=_facing_at_kickoff(pos, team),
                 height_m=player.taille_fm / 100.0 if player.taille_fm is not None else None,  # 03a
             )
@@ -2406,7 +2409,8 @@ def _step_player(
     avoid = avoid_teammates(player, intention.target, intention.intensity, players or [], ball.holder, minute * 60.0,
                             player.avoid_side, player.avoid_side_until_s, intention.target_velocity, priority)
     moved = step(player, dt, avoid.target, minute if played_minute is None else played_minute, avoid.intensity,
-                 avoid.target_velocity, look_at=look_at, turning=turning, posture=posture)
+                 avoid.target_velocity, look_at=look_at, turning=turning, posture=posture,
+                 reaction_s=intention.reaction_s)
     # `step` rend un nouvel état : ses deux champs d'évitement sont posés en place, sans `dataclasses.replace` (copie
     # complète des champs, ticket acceleration-v2/01a) ; copie gardée si un appelant lui substitue une fonction qui rend
     # l'état reçu
@@ -2471,7 +2475,7 @@ def simulate_match(
     home_club: Club,
     away_club: Club,
     *,
-    duration_minutes: float = 90.0,
+    duration_minutes: float = MATCH_MINUTES,
     tick_seconds: float = TICK_SECONDS,
     record_every: int = 10,
     observer: Callable[[float, list[PlayerState], BallState, str | None], None] | None = None,
@@ -2480,7 +2484,8 @@ def simulate_match(
     """Simule un match de bout en bout (Phase 1 : déplacement seul, pas encore de score) et
     retourne sa trace complète (voir `trace.py`). `record_every` : un tick sur N est conservé dans
     la trace (sous-échantillonnage du rendu, le calcul physique tourne à `tick_seconds` quoi qu'il
-    arrive). `observer` : appelé à chaque tick avec (instant en s, joueurs, ballon, équipe qui vient de
+    arrive). `duration_minutes` : temps joué des deux périodes, en minutes réelles, hors attentes sautées par l'écran
+    (`horloge`) ; le chrono affiché va toujours de 0 à 90. `observer` : appelé à chaque tick avec (instant en s, joueurs, ballon, équipe qui vient de
     marquer ou None) -- lecture seule, pour les mesures (`scripts/measure_v2.py`), sans effet sur le jeu. `on_start` :
     reçoit la trace dès sa création, avant le premier tick : l'API la lit pendant qu'elle se remplit (rejeu en direct)."""
     # Flux aléatoires par sous-système (ticket v2-realisme/01a, D-V13) : un seul tirage du module `random` donne
@@ -2520,12 +2525,10 @@ def simulate_match(
     transition = TransitionPlay()  # contre-attaque ou conservation après une récupération (ticket v2-collectif/11)
     chances = ChanceTracker(trace.chances)  # danger et grosses occasions, lecture seule (ticket v2-collectif/28c)
     scoring_team = None
-    n_ticks = int(duration_minutes * 60.0 / tick_seconds)
-    half_tick = n_ticks // 2
     # Temps additionnel (ticket v2-coach-et-gestion-de-match/03) : annoncé à la fin du temps réglementaire de chaque
     # période, puis la période se termine à la fin annoncée, sauf coup de pied arrêté déjà accordé (voir `LateSetPiece.whistle`).
-    period, period_start_tick, regular_end_tick = 1, 0, half_tick
-    end_tick: int | None = None
+    period, period_start_tick, added = 1, 0, None
+    clock = MatchClock(duration_minutes * 30.0)
     last_situation: dict[str, str] = {}  # dernière situation tracée par équipe
     last_presser: dict[str, str] = {}  # dernier presseur tracé par équipe (ticket v2-realisme/10a)
     last_box: dict[str, tuple[str, ...]] = {}  # derniers attaquants de surface tracés par équipe (ticket 31b1)
@@ -2536,23 +2539,24 @@ def simulate_match(
     i = 0
     while True:
         minute = i * tick_seconds / 60.0
-        if end_tick is None and i >= regular_end_tick:
+        if added is None and clock.reached():
             start_min = period_start_tick * tick_seconds / 60.0
-            n = added_minutes(period, duration_minutes / 2.0,
-                              sum(1 for g in trace.goals if g.minute >= start_min),
-                              sum(1 for f in trace.fouls if f.outcome == PENALTY and f.minute >= start_min),
-                              f"{home_club.name}|{away_club.name}",
-                              fouls=sum(1 for f in trace.fouls if f.minute >= start_min),
-                              restarts=sum(1 for r in trace.restarts if r.minute >= start_min))
-            trace.added_minutes.append(n)
-            end_tick = i + round(n * 60.0 / tick_seconds)
-            late = LateSetPiece(hard_stop_s=end_tick * tick_seconds + HARD_STOP_S)
-        if end_tick is not None and i >= end_tick and late.whistle(ball, players, i * tick_seconds):
+            added = added_minutes(period, sum(1 for g in trace.goals if g.minute >= start_min),
+                                  sum(1 for f in trace.fouls if f.outcome == PENALTY and f.minute >= start_min),
+                                  f"{home_club.name}|{away_club.name}",
+                                  fouls=sum(1 for f in trace.fouls if f.minute >= start_min),
+                                  restarts=sum(1 for r in trace.restarts if r.minute >= start_min))
+            trace.added_minutes.append(added)
+            late = LateSetPiece()
+        time_up = added is not None and clock.reached(added)
+        if time_up and late.hard_stop_s == float("inf"):
+            late.hard_stop_s = i * tick_seconds + HARD_STOP_S
+        if time_up and late.whistle(ball, players, i * tick_seconds):
             chances.close_all(minute)
             if period == 2:
                 break
-            period, period_start_tick, end_tick = 2, i, None
-            regular_end_tick = i + (n_ticks - half_tick)
+            period, period_start_tick, added, clock = 2, i, None, MatchClock(duration_minutes * 30.0)
+            late = LateSetPiece()
         if i == period_start_tick and period == 2:
             # Mi-temps (ticket v2-coach-et-gestion-de-match/07) : l'action en cours s'arrête (passe ou tir en vol,
             # hors-jeu signalé, remise en attente), chacun reprend sa place de départ et l'autre équipe engage.
@@ -2592,7 +2596,7 @@ def simulate_match(
         _record_box_attack(ball.box_attack, minute, last_box, trace.box_attacks)
         ball.box_guard = select_box_guard(ball, players, i * tick_seconds)  # garde derrière le ballon (ticket 31e)
         ball.chasers = designate_chasers(ball, players)  # chasseur du ballon libre, stable (ticket v2-realisme/11l)
-        played = played_minute(minute, trace.second_half_start_minute, half_tick * tick_seconds / 60.0)
+        played = (clock.shown_s + (period - 1) * SHOWN_HALF_S) / 60.0  # minute affichée
         players = [_step_player(p, ball, tick_seconds, minute, players, runs, intentions, situations, bloc, defense,
                                 transition, played_minute=played, scanning=p.name in scanning, memory=memory)
                    for p in players]
@@ -2635,7 +2639,9 @@ def simulate_match(
                  for p in players],
                 BallSnapshot(position=ball.position, holder=ball.holder, mode=ball.mode, dead=ball.restart is not None,
                              z=ball.z),
+                clock=clock.shown_s,
             )
+        clock.advance(tick_seconds, ball.restart is not None, scoring_team is not None)
         i += 1
 
     return trace

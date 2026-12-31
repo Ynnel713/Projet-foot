@@ -33,9 +33,9 @@ def test_paired_comparison_works_match_by_match_and_refuses_unpaired_series() ->
 def test_machine_time_is_estimated_before_launch(monkeypatch) -> None:
     monkeypatch.setattr(bs.os, "cpu_count", lambda: 8)
     assert bs.estimate_seconds(10, 1) == 10 * bs.SECONDS_PER_MATCH
-    assert bs.estimate_seconds(10, 1, duration=45.0) == 5 * bs.SECONDS_PER_MATCH
+    assert bs.estimate_seconds(10, 1, duration=13.2) == 5 * bs.SECONDS_PER_MATCH
     # 7 processus sur 8 fils (4 cœurs) : 2,6 fois plus vite, comme l'essai de 100 matchs du ticket (48,5 min)
-    assert math.isclose(bs.estimate_seconds(100, 7) / 60.0, 100 * 75.0 / 2.6 / 60.0)
+    assert math.isclose(bs.estimate_seconds(100, 7) / 60.0, 100 * bs.SECONDS_PER_MATCH / 2.6 / 60.0)
     assert bs.estimate_seconds(100, 7) == bs.estimate_seconds(100, 32)  # pas plus de processus utiles que de cœurs
     assert bs.speedup(2) == 1.3
 

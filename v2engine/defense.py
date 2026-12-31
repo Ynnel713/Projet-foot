@@ -136,9 +136,11 @@ from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.ball_state import BallState
 from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
+from v2engine.decision import dribble_speed_factor
 from v2engine.flux import DEFENSE
 from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
-from v2engine.movement import PlayerState, max_speed_mps, time_to_meet_s
+from v2engine.movement import (PlayerState, accel_tau_s, distance_covered_m, max_speed_mps, time_to_meet_s,
+                               turn_rate_rad_s)
 from v2engine.possession import MISS_RETRY_S
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
 
@@ -397,17 +399,40 @@ def stop_distance_m(player: PlayerState) -> float:
     return _curve(effective_rating(player, "Aggression"), _STOP_M)
 
 
+def standoff_margin_m(presser: PlayerState, holder: PlayerState, ball: Vec2, goal: Vec2) -> float:
+    """Marge (m) que le presseur ajoute à sa distance d'arrêt pour avoir le temps de réagir au départ du porteur (ticket
+    v2-realisme/L206) : ce que le porteur gagne sur lui en accélérant balle au pied pendant son délai de réaction
+    (Anticipation), une fois tourné vers `goal`, le but défendu (sa vitesse du moment est déjà suivie par la vitesse de la
+    cible). Porteur de dos : il doit d'abord se tourner, la marge s'annule. Ballon que le presseur atteint avant lui : nulle."""
+    if arrival_time_s(presser, ball) < arrival_time_s(holder, ball):
+        return 0.0
+    to_goal = goal - holder.position
+    turn = abs((math.atan2(to_goal.y, to_goal.x) - math.atan2(holder.facing.y, holder.facing.x) + math.pi) % (2.0 * math.pi)
+               - math.pi)
+    time_s = reaction_delay_s(presser) - turn / turn_rate_rad_s(effective_rating(holder, "Agility"))
+    if time_s <= 0.0:
+        return 0.0
+    speed, top = holder.velocity.length(), max_speed_mps(effective_rating(holder, "Pace")) * dribble_speed_factor(holder, 0.0)
+    tau_s = accel_tau_s(effective_rating(holder, "Acceleration"))
+    return max(0.0, distance_covered_m(speed, top, tau_s, time_s) - speed * time_s)
+
+
 def follow_probability(player: PlayerState) -> float:
     return _curve(effective_rating(player, "Teamwork"), _FOLLOWS)
 
 
 def press_point(presser: PlayerState, holder: PlayerState, receiver: PlayerState | None,
-                aim: Vec2 | None = None) -> Vec2:
-    """Où le presseur se présente : à sa distance d'arrêt (Aggression) du porteur, du côté de la ligne de passe vers
+                aim: Vec2 | None = None, margin_m: float = 0.0) -> Vec2:
+    """Où le presseur se présente : à sa distance d'arrêt (Aggression, plus `margin_m`, `standoff_margin_m`, sans jamais
+    reculer pour la prendre) du porteur, du côté de la ligne de passe vers
     `receiver` (ou de la ligne vers `aim`, le but défendu pour la ligne de tir, ticket v2-realisme/10k), à au plus
-    `SHADOW_M` de son approche directe."""
-    distance = stop_distance_m(presser)
+    `SHADOW_M` de son approche directe. Quand il garde une marge, il contient : il la prend entre le porteur et le but
+    qu'il défend, d'où qu'il arrive (ticket v2-realisme/L207, DEC-360) ; sans marge, ou sans la place de la prendre, il va au plus court."""
     approach = presser.position - holder.position
+    to_goal, stop = own_goal(presser.team) - holder.position, stop_distance_m(presser)
+    if 0.0 < margin_m < to_goal.length() - stop:  # il lui reste la place de se tenir devant le but
+        approach = to_goal.normalized() * max(approach.length(), 1e-6)
+    distance = min(stop + margin_m, max(stop, approach.length()))
     toward = aim if aim is not None else (receiver.position if receiver is not None else None)
     if approach.length() < 1e-9 or toward is None or toward.distance_to(holder.position) < 1e-9:
         return clamp_to_pitch(holder.position + approach.normalized() * distance if approach.length() > 1e-9
@@ -475,6 +500,8 @@ class Assignment:
     # ballon du presseur, et depuis le ticket v2-realisme/10b de la couverture et des marqueurs (trace des sorties)
     zone: bool | None = None
     reference: Vec2 | None = None
+    # presseur (ticket v2-realisme/L206) : son délai de réaction, qui borne sa vitesse d'approche
+    reaction_s: float = 0.0
 
 
 @dataclass
@@ -676,14 +703,15 @@ class DefensiveRoles:
                           key=lambda p: arrival_time_s(p, holder.position))
             self.holders[(PRESSEUR, holder.name)] = presser.name
             self.burst[presser.name] = (holder.name, now_s)
+        margin = standoff_margin_m(presser, holder, holder.position if ball.holder is None else ball.position, goal)
         if holder.position.distance_to(goal) <= SHOT_LANE_RANGE_M and self._reads_shot(presser, holder):
-            target = press_point(presser, holder, None, aim=goal)  # ligne de tir (ticket v2-realisme/10k)
+            target = press_point(presser, holder, None, aim=goal, margin_m=margin)  # ligne de tir (ticket v2-realisme/10k)
         else:
-            target = press_point(presser, holder, self._lane(presser, holder, players, goal))
+            target = press_point(presser, holder, self._lane(presser, holder, players, goal), margin_m=margin)
         self.assignments[presser.name] = Assignment(
             PRESSEUR, target, holder.name, holder.velocity, press_intensity(presser),
             in_zone(presser.name, places, holder.position, goal) if presser.name in places else None,
-            places.get(presser.name))
+            places.get(presser.name), reaction_delay_s(presser))
         free.remove(presser)
         self._reserve_coverer(presser, target, holder.name, places, goal)
         own_half = holder.position.distance_to(Vec2(goal.x, holder.position.y)) <= PITCH_LENGTH_M / 2.0
