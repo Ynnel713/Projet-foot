@@ -95,7 +95,7 @@ class Origine:
             self.why = ("trop loin" if reach > self.s.ONE_ON_ONE_RANGE_M else "ligne de tir" if self.s.block_probability(me, goal, defenders) > 0.0 else "pression")
 
 
-def play(i, duration_minutes=26.4):
+def play(i, duration_minutes=28.8):
     from ligue1sim.clubs import load_clubs
     from ligue1sim.season import CLUBS_PATH
     from scripts.mesure_valeur_conduites import AUDIT_SEED, fingerprint

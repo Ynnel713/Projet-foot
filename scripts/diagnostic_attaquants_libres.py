@@ -348,7 +348,7 @@ def late_cause(stint: Stint, entry: tuple[float, dict], marker, attacker: Vec2, 
     return cause, [c for c in CAUSES[:-1] if true[c]], sub
 
 
-def play(i: int, duration_minutes: float = 26.4, probe: bool = True) -> dict:
+def play(i: int, duration_minutes: float = 28.8, probe: bool = True) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = Probe()
     restore = collector.install() if probe else (lambda: None)
@@ -568,7 +568,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("matchs", type=int, nargs="?", default=2)
     parser.add_argument("--processus", type=int, default=1)
     parser.add_argument("--debut", type=int, default=0)
-    parser.add_argument("--minutes", type=float, default=26.4)
+    parser.add_argument("--minutes", type=float, default=28.8)
     parser.add_argument("--json")
     parser.add_argument("--reel", action="store_true")
     parser.add_argument("--analyse", nargs=2, metavar=("MOTEUR", "REEL"))

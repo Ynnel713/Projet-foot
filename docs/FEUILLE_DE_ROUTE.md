@@ -10,7 +10,7 @@ Créée le 31/12/2026 (`format-court/01`, DEC-366). Remplace l'ordre unique des 
 
 **3. Cohérent et réaliste à l'œil**, sans viser le réalisme absolu. Jamais d'arcade.
 
-Cadre : deux périodes de 12 minutes à l'écran, chrono de 0 à 90, déroulé 10 % plus vite ; 2,7 à 3 buts par match par plus d'occasions ; aucun résultat imposé, surprises à fréquence crédible selon l'écart de niveau ; statistiques de ce qui a été joué ; fatigue comme sur 90 minutes ; ni résumé, ni temps forts. Gardés, « exactement comme dans l'ancien projet » (propriétaire, 31/12/2026) : les coachs et leur style, le style par défaut, la conscience du score, le jeu en infériorité numérique ; et aussi cartons, remplacements, coups de pied arrêtés, styles et gestes. Ancien moteur : seulement les matchs non regardés.
+Cadre : deux périodes de 12 minutes à l'écran, chrono de 0 à 90, déroulé 20 % plus vite (DEC-380) ; 2,7 à 3 buts par match par plus d'occasions ; aucun résultat imposé, surprises à fréquence crédible selon l'écart de niveau ; statistiques de ce qui a été joué ; fatigue comme sur 90 minutes ; ni résumé, ni temps forts. Gardés, « exactement comme dans l'ancien projet » (propriétaire, 31/12/2026) : les coachs et leur style, le style par défaut, la conscience du score, le jeu en infériorité numérique ; et aussi cartons, remplacements, coups de pied arrêtés, styles et gestes. Ancien moteur : seulement les matchs non regardés.
 
 ## Comment on le mesure
 
@@ -55,6 +55,7 @@ Total : il reste environ 60 h (étapes 3 à 8). Les anciens tickets qui amélior
 |---|---|---|
 | `03a` | **grappes** : les partenaires s'écartent du porteur et occupent le terrain, moins de joueurs collés au ballon | dettes D-49, D-135, D-39, D-38, D-141 |
 | `03c` | **pressing** : l'équipe sort ensemble, au bon moment, et le porteur a le temps de jouer quand on ne presse pas ; tacles et duels retrouvés (D-157) | dettes D-22, D-36, D-37, D-77, D-82 ; **livré le 31/12/2026** ; buts en dette (D-158) |
+| `03i` | **le match défile un peu plus vite** : 1,2 fois la réalité à l'écran, périodes toujours de 12 minutes (demande du 31/12/2026) | **livré le 31/12/2026** (DEC-380) |
 | `03b` | **jeu sur les côtés** : l'ailier et le latéral libres sont servis, renversements, dédoublements, centres variés | `L48`, `L39`, `L161`, dettes D-03, D-121, D-142, D-153, D-158 (buts) ; couloir opposé vide (D-09, D-16, D-39), équipe coupée en deux (D-160), jeu vers l'avant et coup d'envoi (D-166) |
 | `03h` (après le `03b`) | **ne plus donner le ballon** : le gardien et les centraux ne montent plus balle au pied jusqu'à l'adversaire, on dégage long quand il le faut, l'attaquant seul face au gardien va au but | dettes D-71, D-61, D-80, D-159 |
 | `03d` | ballons piqués, ouvertures, une-deux ; moins de passes en arrière | `L40c`, `L40d`, `L41`, `L167`, `L49` ; hauteur du ballon visible à l'écran (D-165), passes à travers un adversaire (D-167) |

@@ -41,7 +41,7 @@ Z_95 = 1.96
 # (point A2 de l'expert, ticket 01e). Les autres indicateurs absents d'un match (poste absent de la formation) sont
 # écartés de ses valeurs.
 ZERO_WHEN_ABSENT = ("choix ", "tirs, origine : ", "réceptions contrôlées, origine : ", "réceptions contrôlées, tranche : ", "réceptions contrôlées du gardien, tranche : ", "tirs par tranche d'xG : ", "part du temps en ", "récupération ", "appels du banc, rôle au départ : ", "tirs, rôle du tireur : ")
-SECONDS_PER_MATCH = 154.0  # un match court (26,4 min jouées, environ 36 simulées), un processus, GitHub (série `fc1`)
+SECONDS_PER_MATCH = 168.0  # un match court (28,8 min jouées), un processus, GitHub (154 s mesurées à 26,4 min, série `fc1`)
 # Accélération en parallèle, mesurée au ticket 01e : 100 matchs sur 7 processus en 48,5 min, soit 2,6 fois plus vite
 # qu'un seul processus, sur 8 fils logiques (4 cœurs physiques supposés). Modèle : 0,65 par cœur physique occupé.
 # ponytail: modèle calé sur une seule machine ; à recaler si l'estimation s'écarte de plus de 30 % de la durée réelle
@@ -187,7 +187,7 @@ def _merge_into(merged: Collector, r: dict) -> None:
         merged.peak[name] = max(merged.peak[name], value)
 
 
-def run_series(n_matches: int, processes: int = 1, profile: str | None = None, duration: float = 26.4,
+def run_series(n_matches: int, processes: int = 1, profile: str | None = None, duration: float = 28.8,
                tick_s: float = TICK_S, plans: bool = True, start: int = 0, validation: bool = False,
                neutral: Sequence[str] = (), levels: tuple[int, int] = (HIGH, LOW)) -> dict:
     check_series(start, n_matches, bool(profile), validation)  # avant tout lancement (ticket v2-realisme/18b)
@@ -316,8 +316,8 @@ def speedup(processes: int) -> float:
     return max(1.0, min(processes, max(1, (os.cpu_count() or 2) // 2)) * PARALLEL_EFFICIENCY)
 
 
-def estimate_seconds(n_matches: int, processes: int, duration: float = 26.4) -> float:
-    return n_matches * SECONDS_PER_MATCH * duration / 26.4 / speedup(processes)
+def estimate_seconds(n_matches: int, processes: int, duration: float = 28.8) -> float:
+    return n_matches * SECONDS_PER_MATCH * duration / 28.8 / speedup(processes)
 
 
 def _fmt(s: dict) -> str:

@@ -339,9 +339,11 @@ class TestBigMatchBonus:
             avg_rating=70.0, avg_attack=70.0, avg_defense=70.0, big_match_clubs=frozenset({"Home FC", "Away FC"})
         )
 
+        np.random.seed(0)  # même bruit des deux côtés : seul le bonus compte
         _, _, lam_home_neutral, lam_away_neutral = _draw_score(
             home_lineup, away_lineup, context_neutral, "Home FC", "Away FC", form=None
         )
+        np.random.seed(0)  # même bruit des deux côtés : seul le bonus compte
         _, _, lam_home_big, lam_away_big = _draw_score(
             home_lineup, away_lineup, context_big_match, "Home FC", "Away FC", form=None
         )

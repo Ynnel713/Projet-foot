@@ -85,6 +85,8 @@ def moteur(a):
         if n=='envie': decision._TRANSITION_WEIGHTS[None]=(float(v),1/float(v)); continue
         v=float(v); from v2engine import bloc; import aeration
         if aeration.poser(n,v): continue
+        import lateral
+        if lateral.poser(n,v): continue
         import sorties
         if sorties.poser(n,v): continue
         if n=='lateraux': bloc.ROLE_PLACE_WITH_BALL.update({'latéral':(5+v,1.),'latéral défensif':(-3+v,-2.),'piston':(12+v,4.)}); continue

@@ -341,7 +341,7 @@ def fingerprint(trace) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
-def play(i: int, duration_minutes: float = 26.4, watch: str | None = None, keep_cases: bool = False) -> dict:
+def play(i: int, duration_minutes: float = 28.8, watch: str | None = None, keep_cases: bool = False) -> dict:
     from ligue1sim.clubs import load_clubs
     from ligue1sim.season import CLUBS_PATH
     from v2engine import bloc as bloc_module
@@ -368,7 +368,7 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("matchs", type=int)
     parser.add_argument("--debut", type=int, default=0)
-    parser.add_argument("--minutes", type=float, default=26.4)
+    parser.add_argument("--minutes", type=float, default=28.8)
     parser.add_argument("--processus", type=int, default=1)
     parser.add_argument("--joueur", help="garde le trajet de ce joueur et la liste des demi-tours")
     parser.add_argument("--json", required=True)
