@@ -1,0 +1,149 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "normal-milieu-Pedri",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Pedri' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-milieu-JudeBellingham",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Jude Bellingham' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-milieu-FedericoValverde",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Federico Valverde' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-ailier-LamineYamal",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Lamine Yamal' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-ailier-BukayoSaka",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Bukayo Saka' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-ailier-MichaelOlise",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Michael Olise' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-buteur-ErlingHaaland",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Erling Haaland' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-buteur-HarryKane",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Harry Kane' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "normal-buteur-KylianMbappe",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Kylian Mbappé' {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-milieu-Pedri",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Pedri' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-milieu-JudeBellingham",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Jude Bellingham' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-milieu-FedericoValverde",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Federico Valverde' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-ailier-LamineYamal",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Lamine Yamal' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-ailier-BukayoSaka",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Bukayo Saka' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-ailier-MichaelOlise",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Michael Olise' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-buteur-ErlingHaaland",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Erling Haaland' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-buteur-HarryKane",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Harry Kane' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "fort-buteur-KylianMbappe",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Kylian Mbappé' {debut} {n} {sortie} FORCE=0.55 FORCE_SANS_BALLON=1.5",
+   "reunir": ""
+  }
+ ]
+}

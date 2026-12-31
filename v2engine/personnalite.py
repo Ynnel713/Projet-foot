@@ -1,0 +1,177 @@
+"""Personnalité balle au pied (chantier `format-court/02`, propriétaire, 31/12/2026 : « quand je vois pedri et Bellingham je
+dois sentir une vraie différence meme si ce sont 2 très bons joueurs »).
+
+Un joueur joue selon son STYLE et selon ce qu'il fait le mieux (« Je pensais surtout aux attributs et au style (mezzala box to
+box etc », propriétaire, 31/12/2026). Chaque option du porteur appartient à une famille
+(`FAMILLES`) ; son penchant pour elle, entre -1 et 1, s'ajoute à la valeur qu'il PERÇOIT, en part de sa meilleure option
+(`FORCE`), comme le goût du risque (`decision.risk_appetite`). La valeur réelle, l'exécution et la réussite ne changent pas :
+une option nettement meilleure l'emporte toujours, un joueur ne se met pas à tenter n'importe quoi.
+
+Le penchant additionne :
+- le STYLE calculé depuis ses attributs (`style_joueur`, `STYLES`), d'autant plus marqué que ses points forts sont nets
+  (`StyleResult.intensite`) : la mezzala porte et élimine, le meneur crée, le box to box court avec le ballon et frappe ;
+- le PROFIL : ses notes comparées à sa propre moyenne sur ces mêmes notes (`PROFIL`), jamais son niveau : deux mezzalas ne
+  jouent pas pareil ;
+- une touche pour les GESTES PRÉFÉRÉS de sa fiche (`GESTES`).
+
+Aucun hasard : même fiche, même personnalité."""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Mapping
+from functools import lru_cache
+from typing import NamedTuple
+
+from v2engine.geometry import PITCH_WIDTH_M, Vec2
+
+CONDUIRE, ELIMINER, CREER, ALLONGER, SIMPLE, CENTRER, FRAPPER_DE_LOIN, FINIR = FAMILLES = (
+    "conduire", "éliminer", "créer", "allonger", "jouer simple", "centrer", "frapper de loin", "finir")
+FORCE = 0.35  # penchant entier : part de la valeur de la meilleure option (l'erreur d'un bon joueur est de 0,2 à 0,3)
+ECART_PLEIN = 15.0  # écart de notes, en points, qui donne un penchant de profil entier
+PART_STYLE = 0.5  # style d'intensité maximale (2) ; la moitié pour une intensité de 1
+PART_PROFIL = 0.5
+PART_GESTE = 0.15
+PASSE_LONGUE_M = 25.0
+GAIN_CREATION_M = 10.0  # passe qui fait gagner au moins 10 m vers le but
+
+# famille -> notes qui portent ce penchant, et leur poids (négatif : qui l'en éloigne)
+PROFIL: dict[str, Mapping[str, float]] = {
+    CONDUIRE: {"Dribbling": 2, "Pace": 1, "Acceleration": 1, "Passing": -1, "Vision": -1},
+    ELIMINER: {"Dribbling": 2, "Flair": 2, "Agility": 1, "Teamwork": -1},
+    CREER: {"Vision": 2, "Flair": 1, "Passing": 1, "Work Rate": -1},
+    ALLONGER: {"Passing": 1, "Vision": 1, "Technique": 1, "Dribbling": -1},
+    SIMPLE: {"Teamwork": 2, "Decisions": 1, "Flair": -2, "Dribbling": -1},
+    CENTRER: {"Crossing": 2, "Finishing": -1},
+    FRAPPER_DE_LOIN: {"Long Shots": 2, "Passing": -1},
+    FINIR: {"Finishing": 2, "Vision": -1},
+}
+# style (`style_joueur.CATALOGUE`) -> ce qu'il cherche (+) ou évite (-) balle au pied ; absent : aucune préférence
+STYLES: dict[str, Mapping[str, float]] = {
+    "latéral défensif": {SIMPLE: 1, CONDUIRE: -1, CENTRER: -0.5}, "piston": {CENTRER: 1, CONDUIRE: 1, SIMPLE: -0.5},
+    "latéral inversé": {CREER: 0.7, SIMPLE: 0.7, CENTRER: -1},
+    "stoppeur": {SIMPLE: 1, CONDUIRE: -1, ALLONGER: -0.5}, "libéro relanceur": {ALLONGER: 1, CREER: 0.7, CONDUIRE: 0.5},
+    "défenseur de zone": {SIMPLE: 1, ELIMINER: -1},
+    "sentinelle": {SIMPLE: 1, CONDUIRE: -1, FRAPPER_DE_LOIN: -0.7, ELIMINER: -0.7},
+    "regista": {ALLONGER: 1, CREER: 0.7, CONDUIRE: -0.7, ELIMINER: -0.7},
+    "box to box": {CONDUIRE: 1, FRAPPER_DE_LOIN: 0.7, FINIR: 0.5, ALLONGER: -0.7},
+    "mezzala": {CONDUIRE: 0.8, ELIMINER: 1, FINIR: 0.7, ALLONGER: -0.8, SIMPLE: -0.5},
+    "meneur de jeu": {CREER: 1, ALLONGER: 0.3, CONDUIRE: -0.6, FRAPPER_DE_LOIN: -0.3},
+    "ailier classique": {CENTRER: 1, ELIMINER: 0.7, CONDUIRE: 0.7, FRAPPER_DE_LOIN: -0.7},
+    "ailier inversé": {FRAPPER_DE_LOIN: 0.8, FINIR: 0.8, ELIMINER: 0.7, CENTRER: -1},
+    "meneur excentré": {CREER: 1, ALLONGER: 0.5, CENTRER: 0.3, CONDUIRE: -0.5},
+    "pivot": {SIMPLE: 1, FINIR: 0.5, CONDUIRE: -1, ELIMINER: -1}, "faux neuf": {CREER: 1, SIMPLE: 0.4, FINIR: -0.4},
+    "attaquant de profondeur": {CONDUIRE: 1, FINIR: 0.6, ELIMINER: 0.5, ALLONGER: -0.7},
+    "renard des surfaces": {FINIR: 1, SIMPLE: 0.4, CONDUIRE: -0.8, FRAPPER_DE_LOIN: -0.6, CREER: -0.6},
+}
+# côté : vers l'axe (+1) ou le long de sa ligne (-1), selon le style
+STYLE_COTE = {"ailier inversé": 1.0, "latéral inversé": 1.0, "meneur excentré": 0.5, "ailier classique": -1.0, "piston": -1.0}
+# sans ballon, quand son équipe l'a : (envie de l'appel dans le dos, place d'appel en mètres vers le but adverse, attaque de la
+# surface). Se projeter : +, décrocher pour toucher le ballon : -. À l'intensité maximale du style
+SANS_BALLON: dict[str, tuple[float, float, float]] = {
+    "piston": (0.6, 6.0, 0.0), "latéral défensif": (-0.8, -5.0, 0.0), "latéral inversé": (-0.5, -2.0, 0.0),
+    "sentinelle": (-1.0, -6.0, -1.0), "regista": (-1.0, -6.0, -1.0), "box to box": (0.6, 7.0, 1.0), "mezzala": (0.7, 6.0, 1.0),
+    "meneur de jeu": (-0.7, -4.0, -0.5), "ailier classique": (0.3, 3.0, 0.0), "ailier inversé": (0.6, 4.0, 1.0),
+    "meneur excentré": (-0.6, -4.0, -0.5), "pivot": (-0.8, -5.0, 1.0), "faux neuf": (-0.8, -9.0, -1.0),
+    "attaquant de profondeur": (1.0, 7.0, 0.5), "renard des surfaces": (0.4, 4.0, 1.0),
+}
+FORCE_SANS_BALLON = 1.0
+INTENSITE_PLEINE = 2.0  # `style_joueur.INTENSITE_MAX`
+# geste de la fiche (début, sans casse) -> familles qu'il renforce (+1) ou écarte (-1)
+GESTES: tuple[tuple[str, Mapping[str, float]], ...] = (
+    ("runs with ball often", {CONDUIRE: 1}), ("runs with ball down", {CONDUIRE: 1}), ("runs with ball through", {CONDUIRE: 1}),
+    ("runs with ball rarely", {CONDUIRE: -1}), ("bring ball out of defence", {CONDUIRE: 1}),
+    ("likes to beat opponent", {ELIMINER: 1}), ("tries tricks", {ELIMINER: 1}), ("knocks ball past", {ELIMINER: 1, CONDUIRE: 0.5}),
+    ("tries killer balls", {CREER: 1}), ("plays no through balls", {CREER: -1}), ("dictates tempo", {SIMPLE: 1, ALLONGER: 0.5}),
+    ("tries long range passes", {ALLONGER: 1}), ("likes to switch ball", {ALLONGER: 1}),
+    ("plays short simple passes", {SIMPLE: 1, ALLONGER: -1}), ("plays one-twos", {SIMPLE: 0.5, CREER: 0.5}),
+    ("crosses early", {CENTRER: 1}), ("hugs line", {CENTRER: 1}), ("cuts inside", {CENTRER: -1, FRAPPER_DE_LOIN: 0.5}),
+    ("shoots from distance", {FRAPPER_DE_LOIN: 1}), ("shoots with power", {FRAPPER_DE_LOIN: 0.5}),
+    ("refrains from taking long shots", {FRAPPER_DE_LOIN: -1}), ("tries first time shots", {FINIR: 1}), ("places shots", {FINIR: 0.5}),
+    ("looks for pass rather", {FINIR: -1, FRAPPER_DE_LOIN: -1, CREER: 1}),
+)
+# direction de conduite préférée quand il part d'un côté : vers l'axe (+1) ou le long de sa ligne (-1)
+RENTRE, LONGE = "cuts inside", ("runs with ball down", "hugs line")
+COTE_M = 12.0  # au-delà de 12 m de l'axe, il est sur un côté
+
+
+class Personality(NamedTuple):
+    tastes: dict[str, float]  # penchant pour chaque famille d'options, balle au pied
+    side: float  # vers l'axe (+) ou le long de la ligne (-)
+    depth: float  # envie de l'appel dans le dos (-1 à 1)
+    push_m: float  # place d'appel, vers le but adverse (+) ou en décrochant (-)
+    box: float  # attaque de la surface (-1 à 1)
+
+
+def _notes(attributes: Mapping[str, float] | None) -> dict[str, float]:
+    known = {a for weights in PROFIL.values() for a in weights}
+    return {a: float(v) for a, v in (attributes or {}).items() if a in known and isinstance(v, (int, float))}
+
+
+def _gestes(moves: str | None) -> tuple[str, ...]:
+    return tuple(g.strip().lower() for g in (moves or "").split(";") if g.strip())
+
+
+def penchants_of(attributes: Mapping[str, float] | None, moves: str | None = None, style: str = "",
+                 intensity: float = 0.0) -> dict[str, float]:
+    """Penchant (-1 à 1) pour chaque famille d'options."""
+    notes, gestes = _notes(attributes), _gestes(moves)
+    mean = sum(notes.values()) / len(notes) if notes else 0.0
+    out = {}
+    for family, weights in PROFIL.items():
+        total = sum(abs(w) for a, w in weights.items() if a in notes)
+        profile = sum(w * (notes[a] - mean) for a, w in weights.items() if a in notes) / total / ECART_PLEIN if total else 0.0
+        habit = sum(effect.get(family, 0.0) for start, effect in GESTES if any(g.startswith(start) for g in gestes))
+        out[family] = max(-1.0, min(1.0, PART_STYLE * STYLES.get(style, {}).get(family, 0.0) * intensity / INTENSITE_PLEINE
+                                     + PART_PROFIL * max(-1.0, min(1.0, profile)) + PART_GESTE * max(-1.0, min(1.0, habit))))
+    return out
+
+
+def side_habit_of(moves: str | None, style: str = "", intensity: float = 0.0) -> float:
+    """+1 : il rentre dans l'axe, -1 : il longe sa ligne, 0 : sans habitude."""
+    gestes = _gestes(moves)
+    known = float(any(g.startswith(RENTRE) for g in gestes)) - float(any(g.startswith(LONGE) for g in gestes))
+    return max(-1.0, min(1.0, STYLE_COTE.get(style, 0.0) * intensity / INTENSITE_PLEINE + 0.3 * known))
+
+
+def family(kind: str, holder_at: Vec2, goal: Vec2, reached: Vec2 | None, in_box: bool, lofted: bool, cross: bool,
+           through: bool) -> str | None:
+    """Famille d'une option du porteur ; None : dégagement, aucune préférence."""
+    if kind == "dribble":
+        return CONDUIRE
+    if kind in ("take_on", "hook"):
+        return ELIMINER
+    if kind == "shot":
+        return FINIR if in_box else FRAPPER_DE_LOIN
+    if kind != "pass" or reached is None:
+        return None
+    if cross:
+        return CENTRER
+    if through:
+        return CREER
+    if lofted or holder_at.distance_to(reached) >= PASSE_LONGUE_M:
+        return ALLONGER
+    return CREER if holder_at.distance_to(goal) - reached.distance_to(goal) >= GAIN_CREATION_M else SIMPLE
+
+
+def side_bias(habit: float, holder_at: Vec2, point: Vec2) -> float:
+    """Part (-1 à 1) d'une conduite dans le sens de son habitude, quand il est sur un côté : 1, droit vers l'axe pour un joueur
+    qui rentre (ou droit le long de sa ligne pour celui qui longe) ; 0 dans l'axe ou sans habitude."""
+    aside = holder_at.y - PITCH_WIDTH_M / 2.0
+    moved = point - holder_at
+    if habit == 0.0 or abs(aside) < COTE_M or moved.length() < 1e-9:
+        return 0.0
+    return habit * -math.copysign(1.0, aside) * moved.y / moved.length()
+
+
+@lru_cache(maxsize=4096)
+def _cached(key: tuple, moves: str | None, style: str, intensity: float) -> Personality:
+    share = min(1.0, intensity / INTENSITE_PLEINE)
+    depth, push, box = (share * v for v in SANS_BALLON.get(style, (0.0, 0.0, 0.0)))
+    return Personality(penchants_of(dict(key), moves, style, intensity), side_habit_of(moves, style, intensity), depth, push, box)
+
+
+def personality(attributes: Mapping[str, float] | None, moves: str | None, style: str,
+                intensity: float) -> Personality:
+    """Personnalité d'un joueur : sa fiche, et le style calculé à son poste."""
+    return _cached(tuple(sorted(_notes(attributes).items())), moves, style, intensity)

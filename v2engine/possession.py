@@ -521,7 +521,11 @@ def pass_launch(passer: PlayerState, target: PlayerState, opponents: Sequence[Pl
 # x 1,4. Moyenne attendue : 2,76 s à 11, 2,3 s à 55, 1,84 s à 99, proche des repères d'avant (2,9 / 2,3 / 1,7 s) : le rythme
 # calé reste le même, le temps devient bimodal. Chiffres réels (part des contrôles orientés, durée selon l'orientation) :
 # non trouvés. Technique et vitesse du ballon : ticket 31c ; orientation du corps à la réception : `v2-realisme/07d`.
-RECEPTION_CALM_S = 2.3
+# Ramené de 2,3 à 1,7 s (ticket v2-realisme/L206, DEC-353) : le repère de 2,49 s ci-dessus est la durée d'une possession
+# entière, pas du contrôle. Calé sur la durée de possession après une passe : 1,62 s dans 20 vrais matchs (SkillCorner),
+# 2,03 s chez nous à 2,3 s, 1,63 s à l'essai (x 0,75). Le contrôle seul n'est pas observable au réel. Toutes les durées
+# citées plus haut pour 2,3 s se lisent x 0,74 ; la forme (First Touch, orientation, pression) ne change pas.
+RECEPTION_CALM_S = 1.7
 ORIENTED_FACTOR = 0.6
 UNORIENTED_FACTOR = 1.4
 _ORIENTED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.25), (55.0, 0.50), (99.0, 0.75))

@@ -105,11 +105,17 @@ def seventy_minute(second_half_start: float | None) -> float:
     return second_half_start + SEVENTY_MINUTES - REGULAR_HALF_MIN
 
 
+def _seventy(trace) -> float:
+    """70e minute au chrono affiché (`format-court/01`), ou à l'horloge du moteur pour une trace sans chrono."""
+    shown = trace.second_half_minute(SEVENTY_MINUTES) if hasattr(trace, "second_half_minute") else None
+    return seventy_minute(trace.second_half_start_minute) if shown is None else shown
+
+
 def match_record(trace, favourite_side: str) -> dict:
     """Résumé d'un match du point de vue du favori."""
     fav_goals = trace.home_goals if favourite_side == "home" else trace.away_goals
     out_goals = trace.away_goals if favourite_side == "home" else trace.home_goals
-    h70, a70 = score_at(trace.goals, seventy_minute(trace.second_half_start_minute))
+    h70, a70 = score_at(trace.goals, _seventy(trace))
     fav70, out70 = (h70, a70) if favourite_side == "home" else (a70, h70)
     trailing = None  # équipe menée d'un but à la 70e (« favori », « outsider » ou None)
     if fav70 - out70 == 1:
@@ -203,7 +209,7 @@ def fingerprint(records: list[dict]) -> str:
     return hashlib.sha256(json.dumps(stable, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def run_series(n_per_level: int, levels: list[str], processes: int = 1, duration: float = 90.0,
+def run_series(n_per_level: int, levels: list[str], processes: int = 1, duration: float = 26.4,
                progress_path: str | None = None) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     jobs = []
@@ -300,7 +306,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("matches", nargs="?", type=int, default=100, help="matchs par niveau (pair : affiche jouée deux fois)")
     parser.add_argument("--niveaux", default="egal,moyen,gros")
     parser.add_argument("--processus", type=int, default=1)
-    parser.add_argument("--duree", type=float, default=90.0, help="durée d'un match (min), pour les essais")
+    parser.add_argument("--duree", type=float, default=26.4, help="durée d'un match (min), pour les essais")
     parser.add_argument("--json", default=None)
     parser.add_argument("--cotes", default=None, help="CSV football-data.co.uk : repères du marché par niveau, sans simuler")
     args = parser.parse_args(argv)
