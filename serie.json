@@ -1,0 +1,13 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "couvre-moitie",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.FINAL_THIRD_M=52.5",
+   "reunir": ""
+  }
+ ]
+}

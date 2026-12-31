@@ -147,8 +147,8 @@ ARRIVAL_M = 1.0  # place atteinte à 1 m près (pas une constante produit : l'er
 LINE_HEIGHT_M = 35.0  # dernière ligne, depuis son but, ballon au centre et porteur ni pressé ni libre
 # Avec ballon (ticket v2-realisme/09j, validées le 16/11/2026) : dernière ligne ballon au centre, suivi du ballon, plancher,
 # plafond (2,5 m au-delà de la ligne médiane, atteint ballon à 22,5 m du but adverse).
-LINE_HEIGHT_WITH_BALL_M = 40.0
-LINE_BALL_FOLLOW = 0.5
+LINE_HEIGHT_WITH_BALL_M = 47.0
+LINE_BALL_FOLLOW = 0.65
 LINE_MIN_WITH_BALL_M, LINE_MAX_WITH_BALL_M = 15.0, 55.0
 PRESSURE_STEP_M = 5.0  # la ligne monte (porteur pressé) ou recule (porteur libre) d'autant
 PRESSED_M, FREE_M = 3.0, 9.0  # distance du défenseur le plus proche au porteur : pressé en dessous, libre au-delà

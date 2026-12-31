@@ -59,7 +59,7 @@ import v2engine.contextes as contextes
 from tests.scenes import Scene, player, run, seed_scene, with_attribute
 from tests.test_v2engine_garde_attributs import carte_states, mini_match
 from tests.test_v2engine_rayon_attributs import CUMULS_HORS_REGISTRE
-from v2engine import cerveau, flux
+from v2engine import cerveau, flux, rendez_vous
 from v2engine.attaque_surface import select_box_attackers, select_box_guard
 from v2engine.bloc import Bloc
 from v2engine.cerveau import Intention, think
@@ -336,6 +336,7 @@ def replay(blob: bytes, name: str, changes: tuple[tuple[str, object], ...], log:
     scene.situations.update(now, scene.ball, scene.players, scene.scored)
     scene.transition.update(scene.situations, scene.ball, scene.players, now)
     scene.bloc.update(scene.players, scene.ball, now)
+    rendez_vous.update(scene.ball, scene.players, now)
     scene.defense.update(scene.players, scene.ball, scene.bloc, now, scene.situations.current)
     scene.ball.box_attack = select_box_attackers(scene.ball, scene.players, now)
     scene.ball.box_guard = select_box_guard(scene.ball, scene.players, now)
