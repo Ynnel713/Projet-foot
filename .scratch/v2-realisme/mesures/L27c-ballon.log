@@ -1,0 +1,12 @@
+4 de nos matchs (1521 passes), 20 vrais (2318) ; sans repesage, sans vote : moteur | réel
+  - 2 s                                            -2.05 [-2.38 ; -1.50] | +0.72 [+0.50 ; +0.91] ; passes lues 1521 | 2315
+  réception                                        +6.97 [+6.72 ; +7.25] | +7.16 [+6.90 ; +7.40] ; passes lues 1521 | 2318
+  + 2 s                                            +7.83 [+7.59 ; +8.00] | +7.38 [+7.00 ; +7.73] ; passes lues 1521 | 2318
+  + 4 s                                            +10.54 [+10.14 ; +10.83] | +9.71 [+8.72 ; +10.59] ; passes lues 1394 | 2023
+  gain de la passe                                 +6.97 [+6.72 ; +7.25] | +7.16 [+6.90 ; +7.40] ; passes lues 1521 | 2318
+  porteur : durée avant la passe (s)               +1.61 [+1.54 ; +1.65] | +1.53 [+1.46 ; +1.59] ; passes lues 1518 | 2318
+  porteur : avance avant la passe                  +3.52 [+3.28 ; +3.72] | +1.05 [+0.87 ; +1.32] ; passes lues 1518 | 2318
+  receveur : avance dans la seconde du contrôle    +0.58 [+0.47 ; +0.64] | +0.40 [+0.27 ; +0.52] ; passes lues 1488 | 2318
+  de - 2 s à + 2 s : ballon                        +9.88 [+9.13 ; +10.31] | +6.66 [+6.14 ; +7.15] ; passes lues 1521 | 2315
+  de - 2 s à + 2 s : partenaires                   +3.85 [+3.52 ; +4.08] | +1.32 [+0.99 ; +1.73] ; passes lues 1521 | 2315
+  partenaires : mètres par mètre de ballon         +0.39 [+0.38 ; +0.40] | +0.20 [+0.15 ; +0.25]

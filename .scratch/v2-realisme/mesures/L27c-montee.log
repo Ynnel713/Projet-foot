@@ -1,0 +1,19 @@
+passes vers l'avant : 13760 dans 36 matchs, 2318 dans 20 vrais ; demi-intervalle de l'excès à 2 s 0.270 m, visible 8 fois sur 10 0.386 m : lire
+  avance des cinq partenaires (m) : moteur repesé | réel | écart
+    - 2 s      -1.25 [-1.32 ; -1.17] | -0.11 [-0.26 ; +0.04] | -1.14 [-1.33 ; -0.94]
+    - 1 s      -0.74 [-0.77 ; -0.70] | -0.12 [-0.21 ; -0.04] | -0.62 [-0.72 ; -0.51]
+    réception  +1.52 [+1.46 ; +1.58] | +0.59 [+0.48 ; +0.71] | +0.93 [+0.77 ; +1.07]
+    + 2 s      +2.76 [+2.67 ; +2.84] | +1.21 [+1.01 ; +1.43] | +1.55 [+1.28 ; +1.82]
+    + 4 s      +6.00 [+5.79 ; +6.18] | +2.94 [+2.46 ; +3.38] | +3.07 [+2.47 ; +3.64]
+  excès à 2 s, places réelles estimées comprises : +1.32 [+1.12 ; +1.52] ; sans repesage (définition du L48a) : +1.29
+  à leur place : part de l'excès +0.75 [+0.74 ; +0.76] ; part des partenaires 0.78 ; excès par joueur +1.49 [+1.23 ; +1.76] m
+  en appel : part de l'excès +0.23 [+0.21 ; +0.24] ; part des partenaires 0.21 ; excès par joueur +1.68 [+1.35 ; +2.00] m
+  autre rôle : part de l'excès +0.02 [+0.02 ; +0.03] ; part des partenaires 0.01 ; excès par joueur +2.58 [+2.24 ; +2.90] m
+  vitesse de l'excès (m/s) : avant la passe +0.57 [+0.47 ; +0.66] ; pendant le vol +0.74 [+0.60 ; +0.87] ; après le contrôle +0.84 [+0.69 ; +0.98] ; vol (s) 1.22 | 1.16
+  pendant le vol moins après le contrôle : -0.10 [-0.16 ; -0.03] ; moins avant la passe : +0.17 [+0.10 ; +0.25]
+  ligne par mètre de ballon, tous les points : moteur +0.537 [+0.529 ; +0.543] (consigne 0.5) | réel +0.620 [+0.605 ; +0.632] | rapport +1.156 [+1.126 ; +1.185]
+  ligne par mètre de ballon, quatre derniers vus : moteur +0.609 [+0.600 ; +0.617] (consigne 0.5) | réel +0.838 [+0.822 ; +0.858] | rapport +1.377 [+1.346 ; +1.414]
+
+=> VERDICT : les joueurs à leur place portent l'excès
+=> aucune forme : dette
+  à part : moteur non reçue ou perdue avant 2 s 5693, écartée 23618 | réel non reçue ou perdue avant 2 s 346, écartée 7466

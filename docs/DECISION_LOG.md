@@ -4729,3 +4729,25 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : gain réel abandonné.
 - **Conséquences** : DEC-353, DEC-357, DEC-358 et DEC-360 sans objet tant que le correctif n'est pas repris ; DEC-355 et DEC-359 (méthode) restent en vigueur.
 - **Statut** : application de DEC-356 (« Oui », puis « Maintenir », 30/12/2026) ; recommandation d'expert couverte par la délégation du 30/12/2026.
+
+### DEC-362 — `L27c` : montée des partenaires après une passe ; `L27b` non rejugé (Fred, niveau 3)
+- **Date** : 31/12/2026
+- **Ticket** : `v2-realisme/L27c` ; concerne D-143, D-135, D-136, D-148, DEC-256, DEC-349, DEC-350, DEC-355, DEC-359, DEC-361
+- **Question** : quel ticket après le retrait du `L206` et du `L207` ?
+- **Contexte** : la DEC-355 ne prévoyait de rejuger le `L27b` que si le `L206` était gardé ; le propriétaire l'avait rouvert « une seule fois ». Partenaires du passeur : + 2,52 m en 2 s contre 1,21 au réel (`L48a`).
+- **Décision** : D-143, mesure puis une seule forme choisie par une règle écrite d'avance ; `L27b` repris sur la seule décision du propriétaire.
+- **Justification** : écart établi, cause plausible dans le code (la ligne avec ballon suit la moitié de l'avance du ballon, vol compris), première tentative.
+- **Alternatives rejetées** : `L27b` codé (condition non remplie, un critère dégradé à blanc) ; D-141 (pas de correctif unique) ; D-147 (pas de cause) ; dédoublement ; `L167`.
+- **Risques** : excès dû au tri des passes réelles par la caméra ; moins de soutien devant ; tirs et buts en baisse. Chance de garder du code estimée à une sur trois.
+- **Critère d'arrêt** : fiche du ticket (retrait sans seconde forme, D-143 en dette à la porte 4).
+- **Statut** : recommandation couverte par la délégation du propriétaire du 30/12/2026 (`L207` et ticket suivant), pour ce seul ticket.
+
+### DEC-363 — `L27c` : aucune forme retenue, pas de code ; l'ampleur du suivi du ballon est écartée, son délai n'est pas testé (arrêt prévu par la DEC-362)
+- **Date** : 31/12/2026
+- **Ticket** : `v2-realisme/L27c` ; concerne D-143, D-151, DEC-362
+- **Question** : quelle correction pour des partenaires qui montent trop après une passe vers l'avant ?
+- **Contexte** : excès confirmé, + 1,55 m à 2 s [1,28 ; 1,82] ; il existe déjà avant la passe (0,57 m/s) et continue après le contrôle (0,84). La vraie ligne suit le ballon plus que la nôtre (0,620 contre 0,537 m par mètre).
+- **Décision** : pas de code ; `LINE_BALL_FOLLOW` reste à 0,5 ; D-143 en dette. Deux pistes, sans vote (4 matchs) : le porteur semble avancer trop avant de passer (D-151), et les partenaires montent de 0,39 m par mètre de ballon contre 0,20 à court terme : leur délai de réponse n'est ni testé ni proposé.
+- **Alternatives rejetées** : baisser le suivi du ballon (éloigne du réel) ; tenir la ligne pendant le vol (l'excès n'y naît pas) ; une troisième forme (interdite par le contrat).
+- **Risques** : pente de la vraie ligne souvent lue sur des places estimées (caméra) ; association, pas cause.
+- **Statut** : application d'un contrat écrit avant la lecture, couvert par la délégation du propriétaire du 30/12/2026, qui s'arrête avec ce ticket.
