@@ -1,0 +1,93 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "cotes-base",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-envie",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-milieu-Pedri",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Pedri' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-milieu-JudeBellingham",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Jude Bellingham' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-milieu-FedericoValverde",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Federico Valverde' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-ailier-LamineYamal",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Lamine Yamal' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-ailier-BukayoSaka",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Bukayo Saka' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-ailier-MichaelOlise",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Michael Olise' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-buteur-ErlingHaaland",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Erling Haaland' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-buteur-HarryKane",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Harry Kane' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "envie-buteur-KylianMbappe",
+   "ref": "",
+   "debut": 0,
+   "n": 36,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Kylian Mbappé' {debut} {n} {sortie} envie=1.3 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  }
+ ]
+}
