@@ -364,7 +364,7 @@ class LineProbe(rd.EngineProbe):
             self.rhythm.reset()
 
 
-def play(i: int, duration_minutes: float = 26.4, without: str | None = None) -> dict:
+def play(i: int, duration_minutes: float = 28.8, without: str | None = None) -> dict:
     """`without` : terme coupé pendant le match (ablation à blanc, clé de `ABLATIONS`)."""
     probe = LineProbe()
     name = ABLATIONS.get(without)

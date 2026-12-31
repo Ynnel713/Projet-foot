@@ -85,7 +85,7 @@ class Probe:
         self.steps += 1
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     clubs, probe = load_clubs(CLUBS_PATH, "Ligue 1"), Probe()
     random.seed(AUDIT_SEED + i)
     home, away = clubs[2 * i % len(clubs)], clubs[(2 * i + 1) % len(clubs)]  # affiche du banc : jouée en commun avec lui

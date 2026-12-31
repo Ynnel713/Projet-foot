@@ -45,7 +45,7 @@ def run(n_matches: int, minutes: float) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("matches", nargs="?", type=int, default=4)
-    parser.add_argument("--minutes", type=float, default=26.4)
+    parser.add_argument("--minutes", type=float, default=28.8)
     args = parser.parse_args()
     result = run(args.matches, args.minutes)
     print(f"{args.matches} matchs de {args.minutes:g} min, {result['seconds_per_match']:.0f} s de calcul par match")

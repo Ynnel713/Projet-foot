@@ -170,7 +170,7 @@ class RiseProbe(se.PassProbe):
             self.table.append(row)
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     probe = RiseProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: out[k] for k in ("graine", "score", "empreinte")} | {"lignes": probe.table, "ligne": probe.line, "à part": probe.lost}
@@ -387,7 +387,7 @@ def main(argv: list[str] | None = None) -> None:
     truth, playing, sizing, reading_ = (sub.add_parser(n) for n in ("reel", "jouer", "puissance", "lire"))
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=26.4)
+    playing.add_argument("--minutes", type=float, default=28.8)
     for p in (truth, playing):
         p.add_argument("--json", required=True)
         p.add_argument("--processus", type=int, default=4)

@@ -444,7 +444,7 @@ class AttackProbe:
 
 # --- match ------------------------------------------------------------------------------------------------------------
 
-def play(i: int, mode: str = "rejeu", high: str | None = None, duration_minutes: float = 26.4, probe: bool = True, keep_cases: bool = False) -> dict:
+def play(i: int, mode: str = "rejeu", high: str | None = None, duration_minutes: float = 28.8, probe: bool = True, keep_cases: bool = False) -> dict:
     """`rejeu` : vraies notes ; un nom de `CONTROLS` : les dix joueurs de champ de `high` à 85 sur ce seul attribut, les dix autres à 60."""
     clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), AttackProbe()
     assert mode == "rejeu" and high is None or mode in CONTROLS and high in ("home", "away")
@@ -623,7 +623,7 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("graines", type=int)
         p.add_argument("--debut", type=int, required=True)
         p.add_argument("--processus", type=int, default=1)
-        p.add_argument("--minutes", type=float, default=26.4)
+        p.add_argument("--minutes", type=float, default=28.8)
         p.add_argument("--json", required=True)
     for p in (sizing, joining):
         p.add_argument("fichiers", nargs="+")

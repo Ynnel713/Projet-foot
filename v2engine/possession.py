@@ -57,7 +57,8 @@ _PRESSURE_DIFFICULTY = 15.0  # adversaire au contact du joueur, nulle à `PRESSU
 _CONTROL_DIFFICULTY_PER_MPS = 1.0  # contrôle : +1 par m/s d'écart à la vitesse d'arrivée idéale
 # Réussite = note contre difficulté (courbe partagée) : à égalité 50 %, 40 points d'avance ou plus ~97 %.
 _SUCCESS = dict(baseline=0.5, amplitude=0.47, min_prob=0.05, max_prob=0.98)
-IDEAL_ARRIVAL_MPS = 6.0  # dosage : vitesse du ballon en arrivant au receveur
+IDEAL_ARRIVAL_MPS = 8.0  # dosage : vitesse du ballon en arrivant au receveur (6 avant le `format-court/03b`, nos passes roulaient 17 %
+# trop lentement ; à 8, la vitesse moyenne suit celle de 10 000 vraies passes au sol de 10 à 35 m, à 0,4 m/s près)
 MAX_PASS_MPS = 30.0
 # Loi d'écart de la passe (lot v2-realisme/L38a, ticket 23a ; constantes proposées le 06/12/2026, retenues par délégation
 # du propriétaire du 03/12/2026 ; chiffres réels non trouvés, calées sur le moteur : sonde de 49 541 passes de 38 matchs,
@@ -530,7 +531,7 @@ ORIENTED_FACTOR = 0.6
 UNORIENTED_FACTOR = 1.4
 _ORIENTED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.25), (55.0, 0.50), (99.0, 0.75))
 # Ballon dur à orienter (ticket v2-collectif/31c, loi proposée et validée par le propriétaire le 13/11/2026) : la chance
-# d'orienter baisse avec la dureté du ballon reçu, (vitesse - 6) / (30 - 6) bornée à [0, 1] (`IDEAL_ARRIVAL_MPS`,
+# d'orienter baisse avec la dureté du ballon reçu, (vitesse - 8) / (30 - 8) bornée à [0, 1] (`IDEAL_ARRIVAL_MPS`,
 # `MAX_PASS_MPS`) ; Technique (geste difficile, contrôle en pleine course) en compense une part : 0,2 à 11, 0,5 à 55,
 # 0,8 à 99 (linéaire, non trouvée). Ballon à 6 m/s ou moins : rien ne change. Cumul First Touch x Technique (A17).
 _HARD_BALL_TECHNIQUE_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.2), (55.0, 0.5), (99.0, 0.8))

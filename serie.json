@@ -1,0 +1,29 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "code",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "code27",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} decision.PRESSURE_KEEP_SHARE=0.27",
+   "reunir": ""
+  },
+  {
+   "nom": "codeenvie",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} envie=1.2",
+   "reunir": ""
+  }
+ ]
+}

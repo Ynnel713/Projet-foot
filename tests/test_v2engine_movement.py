@@ -173,12 +173,16 @@ def test_a_sprint_costs_far_more_than_a_fast_run() -> None:
     assert 11.0 < sprint / run < 12.0
 
 
-def test_effort_and_rest_count_three_times_in_a_short_match() -> None:
+def test_effort_and_rest_count_as_on_ninety_minutes_in_a_short_match() -> None:
     """`format-court/01` : la fatigue d'un match de 90 min tient dans le match court ; sans ce facteur, un attaquant finit
-    à 0,87 au lieu de 0,64. Stamina 55 : réserve de 1 000 m."""
+    à 0,87 au lieu de 0,64. Le facteur suit la durée jouée (`format-court/03i`) : 3 pour 26,4 minutes, 2,75 pour 28,8.
+    Stamina 55 : réserve de 1 000 m."""
+    from v2engine.horloge import MATCH_MINUTES
+    from v2engine.movement import EFFORT_SCALE
+    assert EFFORT_SCALE * MATCH_MINUTES == pytest.approx(3.0 * 26.4)
     sprint = 1.0 - spend_energy(1.0, 55.0, 8.0, 1.0)
-    assert sprint == pytest.approx(3.0 * FAST_RUN_COST * (8.0 - AEROBIC_SPEED_MPS) ** 2 / 1000.0)
-    assert spend_energy(0.5, 55.0, 1.0, 1.0) - 0.5 == pytest.approx(3.0 * 0.075 / 1000.0)
+    assert sprint == pytest.approx(2.75 * FAST_RUN_COST * (8.0 - AEROBIC_SPEED_MPS) ** 2 / 1000.0)
+    assert spend_energy(0.5, 55.0, 1.0, 1.0) - 0.5 == pytest.approx(2.75 * 0.075 / 1000.0)
 
 
 def test_the_trot_is_neutral_and_only_walking_recovers() -> None:
