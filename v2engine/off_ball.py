@@ -12,6 +12,7 @@ import math
 from collections.abc import Sequence
 from dataclasses import replace
 
+from v2engine import personnalite
 from v2engine.attributes import success_probability
 from v2engine.condition import effective_rating
 from v2engine.couloirs import lane, lane_counts
@@ -158,7 +159,24 @@ def depth_run_probability(runner: PlayerState, holder: PlayerState) -> float:
                                min_prob=low, max_prob=high)
     delivers = success_probability(effective_rating(holder, "Passing"), baseline=baseline, amplitude=amplitude,
                                    min_prob=low, max_prob=high)
+    if runner.personality is not None:  # son style l'y pousse ou l'en détourne (format-court/02)
+        will = min(1.0, will * max(0.0, 1.0 + personnalite.FORCE_SANS_BALLON * runner.personality.depth))
     return will * sees * delivers
+
+
+# Une-deux (`format-court/03`) : après une passe d'appui courte, le passeur repart et le receveur sait qu'il peut le servir (plan
+# de passe, `ball.plan`). Off the Ball décide de l'idée ; le style la pousse ou l'en détourne (`personnalite`).
+ONE_TWO_MAX_M = 16.0
+_ONE_TWO = (0.20, 0.18, 0.04, 0.40)  # baseline, amplitude, min, max : 11 -> 4 %, 55 -> 20 %, 99 -> 38 %
+
+
+def one_two_probability(passer: PlayerState) -> float:
+    """Chance que le passeur enchaîne sa course pour un une-deux."""
+    baseline, amplitude, low, high = _ONE_TWO
+    idea = success_probability(effective_rating(passer, "Off the Ball"), baseline=baseline, amplitude=amplitude, min_prob=low,
+                               max_prob=high)
+    depth = passer.personality.depth if passer.personality is not None else 0.0
+    return min(1.0, idea * max(0.0, 1.0 + personnalite.FORCE_SANS_BALLON * depth))
 
 
 def depth_run(player: PlayerState, anchor: Vec2, ball: Vec2, line: float, holder: PlayerState | None,

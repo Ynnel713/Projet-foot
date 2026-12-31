@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "c4",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=47 laisse=1 couvre=35 controle=3 contenir=4",
+   "reunir": ""
+  },
+  {
+   "nom": "c6",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=47 laisse=1 couvre=35 controle=3 contenir=6",
+   "reunir": ""
+  },
+  {
+   "nom": "c8",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=47 laisse=1 couvre=35 controle=3 contenir=8",
+   "reunir": ""
+  },
+  {
+   "nom": "c8combi",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=44 laisse=1 couvre=35 controle=3 contenir=8 milieux=5 evite=4 finir=35 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "c8plus",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=47 laisse=1 couvre=35 controle=3 contenir=8 finir=35 decision._FOLLOW_UP_SHARE=0.2",
+   "reunir": ""
+  },
+  {
+   "nom": "c12",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.LINE_HEIGHT_WITH_BALL_M=47 laisse=1 couvre=35 controle=3 contenir=12",
+   "reunir": ""
+  }
+ ]
+}
