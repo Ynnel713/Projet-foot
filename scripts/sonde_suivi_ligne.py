@@ -121,7 +121,7 @@ class Probe:
                 "termes": self.terms}
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     probe = Probe()
     real = match._step_player
@@ -203,7 +203,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("matchs", type=int, nargs="?", default=10)
     parser.add_argument("--processus", type=int, default=1)
     parser.add_argument("--debut", type=int, default=0)
-    parser.add_argument("--minutes", type=float, default=90.0)
+    parser.add_argument("--minutes", type=float, default=26.4)
     parser.add_argument("--json")
     parser.add_argument("--analyse")
     args = parser.parse_args(argv)

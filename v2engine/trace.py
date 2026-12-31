@@ -54,6 +54,8 @@ class Tick:
     minute: float  # minute de match simulée
     players: tuple[PlayerSnapshot, ...]
     ball: BallSnapshot
+    # secondes affichées depuis le début de la période (`horloge`, format-court/01) ; None : trace d'avant
+    clock: float | None = None
 
 
 @dataclass(frozen=True)
@@ -491,10 +493,38 @@ class MatchTrace:
 
     def display_minute(self, minute: float) -> str:
         """Minute affichée (`12'`, `45+2'`, `90+4'`) d'un instant de la trace, pour le rendu et la narration."""
-        return display_minute(minute, self.second_half_start_minute)
+        shown = self.clock_at(minute)
+        if shown is None:
+            return display_minute(minute, self.second_half_start_minute)
+        second, seconds = shown
+        return display_minute(seconds / 60.0, 0.0 if second else None)
 
-    def record(self, minute: float, players: list[PlayerSnapshot], ball: BallSnapshot) -> None:
-        self.ticks.append(Tick(minute=minute, players=tuple(players), ball=ball))
+    def clock_at(self, minute: float) -> tuple[bool, float] | None:
+        """(2e période ?, secondes affichées depuis le début de la période) à un instant de la trace, entre les deux
+        images qui l'encadrent ; None sans image ou pour une trace d'avant l'horloge (format-court/01)."""
+        if not self.ticks or self.ticks[0].clock is None:
+            return None
+        start = self.second_half_start_minute
+        second = start is not None and minute >= start
+        exact = max(0.0, minute * 60.0 / self.tick_seconds)
+        i = min(len(self.ticks) - 1, int(exact + 1e-6))
+        a, b = self.ticks[i], self.ticks[min(len(self.ticks) - 1, i + 1)]
+        if second and a.minute < start:  # premières images de la 2e période
+            return True, 0.0
+        if not second and start is not None and b.minute >= start:
+            return False, a.clock
+        return second, a.clock + (b.clock - a.clock) * min(1.0, max(0.0, exact - i))
+
+    def second_half_minute(self, shown_minute: float) -> float | None:
+        """Instant de la trace où le chrono affiche `shown_minute` en 2e période (70.0, par exemple) ; None sans horloge ou si
+        la 2e période n'a pas commencé, la fin du match si elle n'y arrive pas."""
+        start = self.second_half_start_minute
+        if start is None or not self.ticks or self.ticks[0].clock is None:
+            return None
+        return next((t.minute for t in self.ticks if t.minute >= start and t.clock >= (shown_minute - 45.0) * 60.0), self.ticks[-1].minute)
+
+    def record(self, minute: float, players: list[PlayerSnapshot], ball: BallSnapshot, clock: float | None = None) -> None:
+        self.ticks.append(Tick(minute=minute, players=tuple(players), ball=ball, clock=clock))
 
     def record_ball(self, minute: float, position: Vec2, mode: str, holder: str | None, dead: bool = False,
                     z: float = 0.0, lead: Vec2 | None = None) -> None:

@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "temoin",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer temoin {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "envie15",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie15 {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "envie30",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie30 {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "conserve0",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer conserve0 {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "surface3",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer surface3 {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "envie15_surface3",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie15+surface3 {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

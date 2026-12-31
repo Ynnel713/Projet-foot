@@ -215,7 +215,7 @@ ROWS = (  # nom, valeur d'un match, sens de la dégradation (None : information)
 )
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     from ligue1sim.clubs import load_clubs
     from ligue1sim.season import CLUBS_PATH
     from v2engine import match
