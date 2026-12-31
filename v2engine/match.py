@@ -76,7 +76,7 @@ from v2engine.duel_aerien import EXCESSIVE_SHARE as AERIAL_EXCESSIVE_SHARE, RECK
 from v2engine.duel_aerien import challenge as aerial_challenge, foul_chance as aerial_foul_chance
 from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial_rival, under as aerial_under
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
-                              THROW_IN, award, foul_restart, is_aerial, kickoff, restart_target)
+                              THROW_IN, award, foul_restart, is_aerial, kickoff, settle_kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
                                WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
                                KEEPER_DIVE, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
@@ -895,7 +895,7 @@ def _play_restart(ball: BallState, players: list[PlayerState], now_s: float,
         ball.holder, ball.set_piece = taker.name, r
         ball.receiving, ball.next_decision_s = False, now_s
         return
-    target = restart_target(taker, r.kind, players)
+    target = restart_target(taker, r.kind, players, r.supports)
     if restarts is not None:
         restarts.append(RestartEvent(r.minute, r.kind, r.team, r.spot.x, r.spot.y, r.last_toucher,
                                      now_s - r.minute * 60.0, target is not None
@@ -2504,6 +2504,7 @@ def simulate_match(
     # (ticket v2-coach-et-gestion-de-match/07).
     first = "home" if ARBITRAGE.random() < 0.5 else "away"
     ball.restart = kickoff(first, players, 0.0, dead_s=0.0)
+    settle_kickoff(ball.restart, players)
 
     trace = MatchTrace(home=home_club.name, away=away_club.name, tick_seconds=tick_seconds * record_every)
     # consignes d'équipe (ticket v2-realisme/13a) : lues et tracées, sans effet sur le jeu
@@ -2568,6 +2569,7 @@ def simulate_match(
             ball = BallState(position=Vec2(PITCH_LENGTH_M / 2.0, PITCH_WIDTH_M / 2.0), velocity=Vec2(0.0, 0.0))
             ball.log = EventLog(trace.events)  # le journal continue en 2e période (ticket v2-realisme/19b)
             ball.restart = kickoff("away" if first == "home" else "home", players, i * tick_seconds, dead_s=0.0)
+            settle_kickoff(ball.restart, players)
             situations = SituationTracker(delays_s=dict(trace.reaction_delays_s))
             memory = PerceptionMemory(players, i * tick_seconds)  # tous alignés : chacun connaît la place de tous
             scans, scanning = ScanTracker(), set()

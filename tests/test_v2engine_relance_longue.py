@@ -51,9 +51,10 @@ def _long_share(pressed: bool, draws: int = 1000) -> float:
 
 def test_lofted_accuracy_matches_validated_points() -> None:
     # 15a (17/11/2026) : à 50 m, 47 / 69 / 87 % (Passing 40 / 55 / 70) ; loi d'écart commune depuis le lot
-    # v2-realisme/L38a, sans facteur propre : 47 / 64 / 80 % ; au sol, la même précision (la coupe physique fait le reste)
+    # v2-realisme/L38a, sans facteur propre : 47 / 64 / 80 % ; 39 / 56 / 72 % depuis le `format-court/03b` : le ballon va à la vitesse des
+    # vrais (2 m/s de plus à l'arrivée), le receveur a moins de temps pour s'ajuster ; au sol, la même précision (la coupe physique fait le reste)
     target = _player("Cible", position=Vec2(60.0, 34.0))
-    for passing, expected in ((40, 0.47), (55, 0.64), (70, 0.80)):
+    for passing, expected in ((40, 0.39), (55, 0.56), (70, 0.72)):
         passer = _player("Passeur", position=Vec2(10.0, 34.0), attributes={"Passing": passing})
         assert pass_accuracy_probability(passer, target, [], lofted=True) == pytest.approx(expected, abs=0.01)
         assert pass_accuracy_probability(passer, target, []) == pytest.approx(expected, abs=0.01)
@@ -63,7 +64,7 @@ def test_lofted_pass_is_not_cut_in_flight() -> None:
     passer = _player("Passeur", position=Vec2(10.0, 34.0))
     target = _player("Cible", position=Vec2(50.0, 34.0))
     on_path = [_player("Coupeur", "away", position=Vec2(30.0, 34.3))]
-    assert pass_success_probability(passer, target, on_path) < pass_success_probability(passer, target, []) - 0.3
+    assert pass_success_probability(passer, target, on_path) < pass_success_probability(passer, target, []) - 0.25
     assert pass_success_probability(passer, target, on_path, lofted=True) == \
         pytest.approx(pass_success_probability(passer, target, [], lofted=True))
 

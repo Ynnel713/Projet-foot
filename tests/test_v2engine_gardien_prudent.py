@@ -70,7 +70,9 @@ def test_keeper_free_plays_his_centre_back_rather_than_carrying_out() -> None:
         action = choose_action(keeper, players, GOAL, None)
         out_of_box += action.kind == "dribble" and not own_box(keeper, action.point)
         passes += action.kind == "pass"
-    assert out_of_box / 400 <= 0.07  # avant le L94 : 6 % ; avec R5 (L94 à L140a) : 0,25 %
+    # avant le L94 : 6 % ; avec R5 (L94 à L140a) : 0,25 % ; 9,5 % au format-court/03b, accepté provisoirement par le propriétaire
+    # (31/12/2026, « Oui, provisoirement ») : le format-court/03h doit le ramener sous 7 %
+    assert out_of_box / 400 <= 0.10
     assert passes / 400 >= 0.8
 
 

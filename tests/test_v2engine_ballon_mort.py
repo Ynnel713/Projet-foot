@@ -4,6 +4,7 @@ temps mort, engagement après un but, ballon aérien, choix court ou long selon 
 from __future__ import annotations
 
 import random
+from dataclasses import replace
 
 import pytest
 
@@ -15,7 +16,7 @@ from v2engine.match import _step_ball
 from v2engine.movement import PlayerState
 from v2engine.portee import player_ceiling_m
 from v2engine.restart import (AERIEN, CORNER, DEAD_S, GOAL_KICK, KICKOFF, LONG_RESTART_M, RESTART_DISTANCE_M,
-                              THROW_IN, Restart, award, kickoff, place, restart_target)
+                              THROW_IN, Restart, award, is_aerial, kickoff, place, restart_target, settle_kickoff)
 from v2engine.trace import RestartEvent
 from tests.scenes import reception_on_the_ground as meeting_point
 
@@ -180,6 +181,36 @@ def test_throw_in_reaches_only_mates_within_hand_range() -> None:
     taker, near, far = _p("T", 50, 0), _p("N", 55, 10), _p("F", 90, 30)
     for _ in range(50):
         assert restart_target(taker, THROW_IN, [taker, near, far]) is near
+
+
+@pytest.mark.parametrize("team, sign", [("home", -1.0), ("away", 1.0)])
+def test_two_mates_come_close_and_the_kickoff_is_a_short_ground_pass_backwards(team, sign) -> None:
+    """`format-court/03b` : les deux partenaires dont la place est la plus proche du centre, à 7 m derrière et 7 m de chaque côté ; jamais
+    d'adversaire parmi eux, jamais le gardien ; la première passe ne va qu'à eux."""
+    x = lambda gap: 52.5 + sign * gap
+    side = [_p("Bu", x(1), 34, team), _p("G", x(12), 20, team), _p("D", x(10), 50, team), _p("Loin", x(30), 34, team),
+            _p("Ailier", x(14), 64, team)]
+    keeper = _p("GK", x(6), 34, team, "GK")  # même tout près, le gardien ne vient pas engager
+    assert "GK" not in kickoff(team, [*side, keeper], 0.0).supports
+    other = _p("Rival", x(-9), 34, "away" if team == "home" else "home")
+    restart = kickoff(team, [*side, other], 0.0, dead_s=0.0)
+    assert restart.taker == "Bu" and restart.supports == ("G", "D")  # à gauche, à droite : ils ne se croisent pas
+    settle_kickoff(restart, [*side, other])
+    side[0].position = restart.spot
+    spots = {p.name: p.position for p in side}
+    assert spots["G"] == Vec2(x(7), 27.0) and spots["D"] == Vec2(x(7), 41.0)
+    assert spots["Loin"] == Vec2(x(30), 34) and other.position == Vec2(x(-9), 34)
+    twin = replace(other, name="D")  # même nom dans l'autre camp : sa place ne change pas
+    assert place(twin, restart, twin.position) == place(other, restart, other.position)
+    seen = {restart_target(side[0], KICKOFF, [*side, other], restart.supports).name for _ in range(200)}
+    assert seen == {"G", "D"} and not any(is_aerial(KICKOFF, side[0], p) for p in side if p.name in seen)
+
+
+def test_a_kickoff_without_mate_close_still_finds_a_receiver() -> None:
+    taker, far = _p("T", 52.5, 34), _p("F", 30, 34)
+    assert restart_target(taker, KICKOFF, [taker, far]) is far
+    assert restart_target(taker, KICKOFF, [taker, far], ("parti",)) is far
+    assert kickoff("home", [taker], 0.0).supports == () and kickoff("home", [taker, far], 0.0).supports == ("F",)
 
 
 def test_match_start_is_a_kickoff_by_home() -> None:
