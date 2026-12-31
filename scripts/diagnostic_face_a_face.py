@@ -236,7 +236,7 @@ def hooked(diag: FaceDiagnostic):
     return restore
 
 
-def run(n_matches: int, start: int = 0, duration_minutes: float = 90.0) -> FaceDiagnostic:
+def run(n_matches: int, start: int = 0, duration_minutes: float = 26.4) -> FaceDiagnostic:
     check_series(start, n_matches)
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     diag = FaceDiagnostic()
@@ -308,7 +308,7 @@ def _one(args: tuple[int, float]) -> dict:
     return {"count": dict(diag.count), "lists": diag.lists}
 
 
-def run_series(n_matches: int, processes: int = 1, start: int = 0, duration: float = 90.0) -> FaceDiagnostic:
+def run_series(n_matches: int, processes: int = 1, start: int = 0, duration: float = 26.4) -> FaceDiagnostic:
     """Série répartie sur plusieurs processus, fusionnée dans l'ordre des matchs."""
     jobs = [(i, duration) for i in range(start, start + n_matches)]
     merged = FaceDiagnostic()
@@ -545,7 +545,7 @@ class MatchReading:
         return out
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     """Relevé du match de graine `i` (affiche et graine du banc)."""
     clubs, probe = load_clubs(CLUBS_PATH, "Ligue 1"), MatchReading()
     names = (("draw_shot_error", probe.shot), ("_keeper_reaches", probe.reaches), ("_keeper_dive", probe.dive))
@@ -567,7 +567,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("matches", nargs="?", type=int, default=50)
     parser.add_argument("--processus", type=int, default=1)
     parser.add_argument("--debut", type=int, default=0)
-    parser.add_argument("--duree", type=float, default=90.0)
+    parser.add_argument("--duree", type=float, default=26.4)
     parser.add_argument("--json", default=None)
     args = parser.parse_args(argv)
     started = time.perf_counter()

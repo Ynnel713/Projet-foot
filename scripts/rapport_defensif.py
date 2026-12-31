@@ -590,7 +590,7 @@ def assemble(fouls: Counter, offsides: int, passes: list[bool], lost: list[tuple
     return out
 
 
-def play(i: int, duration_minutes: float = 90.0, keep_cases: bool = False, probe: EngineProbe | None = None) -> dict:
+def play(i: int, duration_minutes: float = 26.4, keep_cases: bool = False, probe: EngineProbe | None = None) -> dict:
     """Un match du moteur ; `probe` : relevé élargi (`scripts.sonde_ligne_reelle`, ticket v2-realisme/L196)."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     probe = probe or EngineProbe()

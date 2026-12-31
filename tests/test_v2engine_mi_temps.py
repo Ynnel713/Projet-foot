@@ -21,25 +21,20 @@ def _clubs():
 
 def test_half_time_resets_everyone_and_the_other_team_kicks_off() -> None:
     home, away = _clubs()
-    # graine sans coup de pied arrêté en attente à la pause (sinon la période se prolonge, ticket coach/03) ; changée
-    # au ticket v2-realisme/01a, dont les flux aléatoires modifient les tirages (20260925 donnait un corner à 0,72) ; puis
-    # au ticket v2-realisme/03a, le gardien ne presse plus (20260927 prolongeait la période d'une minute) ; puis au ticket
-    # v2-realisme/11f, l'évitement entre coéquipiers change les trajectoires (20260928 prolongeait la période à 1,43) ;
-    # puis au lot v2-collectif/L43a, la valeur des options en zone saturée change les choix (20260930 : 1,57) ; puis au
-    # ticket v2-realisme/L108a, l'allure des appels selon l'urgence change les trajectoires (20260931 : 2,0)
     random.seed(20260932)
     trace = simulate_match(home, away, duration_minutes=2.0, record_every=1)
-    assert trace.second_half_start_minute == 1.0
+    half = trace.second_half_start_minute  # une minute jouée, plus le temps additionnel et les attentes sautées
+    assert half >= 1.0
 
     kickoffs = [r for r in trace.restarts if r.kind == KICKOFF]
-    first, second = kickoffs[0], next(r for r in kickoffs if r.minute == 1.0)
+    first, second = kickoffs[0], next(r for r in kickoffs if r.minute == half)
     assert first.minute == 0.0 and first.team != second.team
 
     # première image de la 2e période (un pas de 0,1 s après le replacement) : chacun à sa place de départ
     start = {**initial_positions(pick_best_formation(home), attacking_right=True),
              **initial_positions(pick_best_formation(away), attacking_right=False)}
     center = Vec2(PITCH_LENGTH_M / 2, PITCH_WIDTH_M / 2)
-    tick = next(t for t in trace.ticks if t.minute >= 1.0)
+    tick = next(t for t in trace.ticks if t.minute >= half)
     moved = [p.name for p in tick.players if p.position.distance_to(start[p.name]) >= 1.0]
     assert len(moved) == 1  # seul l'engageur, posé sur le point central
     assert next(p for p in tick.players if p.name == moved[0]).position.distance_to(center) < 1.0

@@ -7,7 +7,8 @@ sanctions, VAR, penalties), pas les touches, sorties de but, corners ni coups fr
 Constantes validées le 04/11/2026 par délégation du propriétaire (sources dans le ticket) :
 - `GOAL_LOST_S`, `PENALTY_LOST_S` : temps perdu par but et par penalty ;
 - `BACKGROUND_S` : fond par période pour les causes que le moteur ne joue pas encore (blessures, VAR, cartons, et
-  remplacements en 2e période jusqu'au ticket 05a), tiré uniformément, proportionnel à la durée de la période ;
+  remplacements en 2e période jusqu'au ticket 05a), tiré uniformément ;
+- depuis `format-court/01`, ces durées se comptent sur le chrono affiché (90 min pour 24 jouées) ;
 - `GRACE_S` : un coup de pied arrêté accordé à la fin est joué, l'action va à son terme 30 s au plus ;
 - `HARD_STOP_S` : butoir après la fin annoncée.
 
@@ -27,15 +28,14 @@ HARD_STOP_S = 180.0
 _REGULAR_HALF_MIN = 45.0
 
 
-def added_minutes(period: int, half_minutes: float, goals: int, penalties: int, key: str,
+def added_minutes(period: int, goals: int, penalties: int, key: str,
                   fouls: int = 0, restarts: int = 0) -> int:
-    """Minutes annoncées par le 4e arbitre à la fin de la période `period` (1 ou 2) d'une durée réglementaire de
-    `half_minutes`. `key` identifie le match (équipes) ; les événements de la période complètent la clé : `fouls` et
+    """Minutes annoncées par le 4e arbitre à la fin de la période `period` (1 ou 2), au chrono affiché. `key` identifie le match (équipes) ; les événements de la période complètent la clé : `fouls` et
     `restarts` (fautes et remises en jeu de la période) n'ajoutent pas de temps, ils font varier le fond d'un rejeu
     à l'autre de la même affiche (réserve A1 de l'expert, 04/11/2026)."""
     seed = hashlib.sha256(f"{key}|{period}|{goals}|{penalties}|{fouls}|{restarts}".encode()).digest()
     low, high = BACKGROUND_S[period]
-    background = random.Random(int.from_bytes(seed[:8], "big")).uniform(low, high) * half_minutes / _REGULAR_HALF_MIN
+    background = random.Random(int.from_bytes(seed[:8], "big")).uniform(low, high)
     return round((background + goals * GOAL_LOST_S + penalties * PENALTY_LOST_S) / 60.0)
 
 

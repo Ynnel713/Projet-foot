@@ -20,16 +20,16 @@ from tests.scenes import player
 def test_back_to_play_is_slower_and_open_body_faster_for_a_plain_control() -> None:
     receiver = player("R", **{"First_Touch": 55})
     plain = {kind: reception_delay_s(receiver, oriented=False, kind=kind) for kind in (DE_PROFIL, DE_FACE, DOS_AU_JEU)}
-    assert plain[DE_PROFIL] == pytest.approx(3.22 * 0.85)
-    assert plain[DE_FACE] == pytest.approx(3.22 * 0.95)
-    assert plain[DOS_AU_JEU] == pytest.approx(3.22 * 1.35)
+    assert plain[DE_PROFIL] == pytest.approx(2.38 * 0.85)
+    assert plain[DE_FACE] == pytest.approx(2.38 * 0.95)
+    assert plain[DOS_AU_JEU] == pytest.approx(2.38 * 1.35)
     assert plain[DE_PROFIL] < plain[DE_FACE] < plain[DOS_AU_JEU]
 
 
 def test_oriented_control_does_not_depend_on_the_reception_kind() -> None:
     receiver = player("R", **{"First_Touch": 55})
     for kind in (DE_PROFIL, DE_FACE, DOS_AU_JEU):
-        assert reception_delay_s(receiver, oriented=True, kind=kind) == pytest.approx(1.38)
+        assert reception_delay_s(receiver, oriented=True, kind=kind) == pytest.approx(1.02)
 
 
 def test_factors_average_one_on_the_measured_geometric_shares() -> None:
@@ -60,7 +60,7 @@ def _control(monkeypatch, facing: Vec2, ball_velocity: Vec2, receiver_velocity: 
 def test_the_match_applies_the_kind_seen_at_the_touch(monkeypatch, facing: Vec2, ball_velocity: Vec2,
                                                       kind_factor: float) -> None:
     ball = _control(monkeypatch, facing, ball_velocity)
-    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * kind_factor)
+    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * kind_factor)
 
 
 @pytest.mark.parametrize("facing", [Vec2(1.0, 0.0), Vec2(0.0, 1.0)])
@@ -70,13 +70,13 @@ def test_ball_in_the_back_of_a_standing_player_counts_as_back_to_play(monkeypatc
     behind = facing * -1.0  # le ballon vient de derrière lui : il se déplace dans le sens de son cap
     ball = _control(monkeypatch, facing, facing * 6.0)
     assert behind.length() > 0.0
-    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * 1.35)
+    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * 1.35)
 
 
 def test_a_running_player_taking_the_ball_in_his_stride_keeps_his_reception_kind(monkeypatch) -> None:
     """Receveur lancé (au-dessus de 19,8 km/h) qui prend une passe en profondeur face au but : pas « à l'aveugle »."""
     ball = _control(monkeypatch, Vec2(1.0, 0.0), Vec2(8.0, 0.0), receiver_velocity=Vec2(6.0, 0.0))
-    assert ball.next_decision_s == pytest.approx(10.0 + 3.22 * 0.95)
+    assert ball.next_decision_s == pytest.approx(10.0 + 2.38 * 0.95)
 
 
 def test_blind_reception_rule() -> None:

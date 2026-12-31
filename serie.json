@@ -1,0 +1,45 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "envie15_profond",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie15+profond {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "envie15_centre65",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie15+centre65 {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "envie15_coureurs3_surface3_centre65",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie15+coureurs3+surface3+centre65 {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "envie15_contre4",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie15+contre4 {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "envie15_espace80",
+   "ref": "",
+   "debut": 1000,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/leviers.py jouer envie15+espace80 {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

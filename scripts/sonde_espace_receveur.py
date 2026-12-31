@@ -195,7 +195,7 @@ class PassProbe:
             self.settle(ball.holder, photo(players), now_s)
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True, keep_cases: bool = False, watch=None, collector: PassProbe | None = None) -> dict:
+def play(i: int, duration_minutes: float = 26.4, probe: bool = True, keep_cases: bool = False, watch=None, collector: PassProbe | None = None) -> dict:
     """Vraies notes. `watch` : second observateur, pour la relecture indépendante ; `collector` : une sonde dérivée de `PassProbe`."""
     clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), collector or PassProbe(i, keep_cases)
     restore = collector.install() if probe else (lambda: None)
@@ -484,7 +484,7 @@ def main(argv: list[str] | None = None) -> None:
     playing, real, joining, reading = (sub.add_parser(n) for n in ("jouer", "reel", "reunir", "lire"))
     playing.add_argument("graines", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=90.0)
+    playing.add_argument("--minutes", type=float, default=26.4)
     joining.add_argument("fichiers", nargs="+")
     for p in (playing, real):
         p.add_argument("--processus", type=int, default=1)
