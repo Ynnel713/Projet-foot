@@ -1,5 +1,5 @@
 """Reconnaît-on un joueur à son jeu ? (nouvel objectif du propriétaire, 31/12/2026.) Mêmes matchs, mêmes partenaires, même place : seul le joueur change.
-  python identite.py jouer CAS DEBUT N DOSSIER     python identite.py lire DOSSIER
+  python identite.py jouer CAS DEBUT N DOSSIER [CONSTANTE=valeur …]    python identite.py lire DOSSIER
 CAS : « milieu » (à la place de Pedri), « ailier » (Yamal), « buteur » (Raphinha, avant-centre du onze), et le joueur mis à la place : milieu:Pedri…
 Relève aussi chaque tir (comment, d'où, quel geste, quelle issue) et la suite d'actions qui l'amène, pour la variété."""
 import glob, json, math, os, random, statistics as st, sys
@@ -21,8 +21,15 @@ def clubs():
     c = load_all_clubs(CLUBS_PATH)
     return c if isinstance(c, list) else [x for v in c.values() for x in v]
 
+def regler(reglages):
+    """« FORCE=0.35 » : constante de `personnalite` changée dans le seul processus de mesure."""
+    for r in reglages:
+        from v2engine import personnalite
+        nom, v = r.split("="); assert hasattr(personnalite, nom), nom; setattr(personnalite, nom, float(v))
+
 def un(args):
-    cas, k = args
+    cas, k, *reglages = args
+    regler(reglages)
     place, nom = cas.split(":")
     ancien, poste = PLACES[place]
     tous = clubs()
@@ -32,7 +39,9 @@ def un(args):
     adv = adverses[k % len(adverses)]
     vrai = pick_best_formation
     onze = vrai(barca)
-    onze = replace(onze, players=[nouveau if p.name == ancien else p for p in onze.players])
+    onze = replace(onze, players=[nouveau if p.name == ancien else p for p in onze.players], bands={nom if n == ancien else n: b for n, b in onze.bands.items()})
+    from v2engine.formation import initial_positions
+    assert len(onze.players) == 11 and set(initial_positions(onze, attacking_right=True)) == {p.name for p in onze.players}, "joueur sans place"
     match.pick_best_formation = lambda c: onze if c is barca else vrai(c)
     cote = "home" if k % 2 == 0 else "away"
     random.seed(31_000_000 + k)
@@ -103,5 +112,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "lire": lire(sys.argv[2])
     else:
         cas, debut, n, dossier = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-        with ProcessPoolExecutor(4) as ex: rs = list(ex.map(un, [(cas, k) for k in range(debut, debut + n)]))
+        with ProcessPoolExecutor(4) as ex: rs = list(ex.map(un, [(cas, k, *sys.argv[6:]) for k in range(debut, debut + n)]))
         json.dump(rs, open(os.path.join(dossier, f"identite-{cas.replace(':', '-').replace(' ', '')}-{debut}.json"), "w", encoding="utf-8"), ensure_ascii=False)
