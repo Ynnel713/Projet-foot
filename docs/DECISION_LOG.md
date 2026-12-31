@@ -4895,3 +4895,12 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : le choix de 3 s contre 2 s n'est pas prouvé ; le porteur est encore serré à moins de 1,5 m 12 % du temps, contre 2,8 % au réel : si ce contact baisse, le taux de tentative sera à recaler.
 - **À relire** : la durée (2 ou 3 s) quand les buts seront revenus dans la bande, au plus tard à l'étape 6 (`L174`) ; le taux, à l'étape 4 ; les trois valeurs à l'œil par le propriétaire.
 - **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
+
+### DEC-380 — Le match défile à 1,2 fois la réalité (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03i` ; remplace les 10 % de la DEC-366 (`PLAYBACK_SPEED` 1,1)
+- **Demande** : « Accélére encore un peu le jeu de 10% ».
+- **Décision** : `PLAYBACK_SPEED` 1,2, périodes toujours de 12 minutes à l'écran, donc 28,8 minutes jouées au lieu de 26,4 ; `EFFORT_SCALE` 3 → 2,75, déduit, pour que la fatigue finale ne change pas (« Oui, comme sur 90 min »).
+- **Alternative rejetée** : 1,21 (10 % de 1,1) : écart invisible, chiffre moins lisible.
+- **Risque** : impression d'arcade, que le propriétaire refuse ; un seul chiffre à changer.
+- **Statut** : demande du propriétaire du 31/12/2026 (citation ci-dessus) ; à confirmer à l'œil.

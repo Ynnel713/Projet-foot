@@ -474,7 +474,7 @@ class VenueProbe(rb.BlankProbe):
         self.table.append([round(float(x), 3) for x in (*row, *after_control(got[RULE].man))])
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     probe = VenueProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: out[k] for k in ("graine", "score", "empreinte")} | {"passes": probe.table, "à part": probe.left}
@@ -569,7 +569,7 @@ def main(argv: list[str] | None = None) -> None:
     playing, judging = sub.add_parser("jouer"), sub.add_parser("juger")
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=26.4)
+    playing.add_argument("--minutes", type=float, default=28.8)
     playing.add_argument("--json", required=True)
     playing.add_argument("--processus", type=int, default=4)
     judging.add_argument("--json", nargs="+", required=True)

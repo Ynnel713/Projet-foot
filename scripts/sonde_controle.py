@@ -173,7 +173,7 @@ class ControlProbe(lp.WidthProbe):
         super()._follow(players, ball)
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     probe = ControlProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: out[k] for k in ("graine", "score", "empreinte")} | {"fil": probe.spells}
@@ -345,7 +345,7 @@ def main(argv: list[str] | None = None) -> None:
     truth, playing, first, second = (sub.add_parser(n) for n in ("reel", "jouer", "ressemblance", "portee"))
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=26.4)
+    playing.add_argument("--minutes", type=float, default=28.8)
     second.add_argument("--moteur", nargs="+", required=True)
     for p in (first, second):
         p.add_argument("--reel", required=True)
