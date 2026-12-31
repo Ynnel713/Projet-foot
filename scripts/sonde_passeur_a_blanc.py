@@ -235,7 +235,7 @@ def lines(passes: list[dict]) -> list[list]:
     return done
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     probe = BlankProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: out[k] for k in ("graine", "affiche", "score", "empreinte")} | {"contrôle": probe.checked, "décisions": probe.decisions, "jouées": lines(probe.passes)}
@@ -457,7 +457,7 @@ def main(argv: list[str] | None = None) -> None:
     playing, joining, reading = (commands.add_parser(n) for n in ("jouer", "reunir", "lire"))
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=90.0)
+    playing.add_argument("--minutes", type=float, default=26.4)
     joining.add_argument("fichiers", nargs="+")
     reading.add_argument("--reel", required=True)
     for p in (playing, joining, reading):

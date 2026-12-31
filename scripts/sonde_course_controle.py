@@ -172,7 +172,7 @@ class RunProbe(sc.ControlProbe):
         return [sc.Shadow(who, sc.GOAL), RunShadow(who)]
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     probe = RunProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: out[k] for k in ("graine", "score", "empreinte")} | {"fil": probe.spells}
@@ -200,7 +200,7 @@ def main(argv: list[str] | None = None) -> None:
     truth, playing, reader = (sub.add_parser(n) for n in ("metrica", "jouer", "portee"))
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=90.0)
+    playing.add_argument("--minutes", type=float, default=26.4)
     playing.add_argument("--json", required=True)
     reader.add_argument("--moteur", nargs="+", required=True)
     reader.add_argument("--reel", required=True)

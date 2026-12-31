@@ -252,7 +252,7 @@ class FrozenProbe(Probe):
                                             for k, v in self.slide.items()}}
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     probe = FrozenProbe()
     real_think, real_update = match.think, bloc_module.Bloc.update

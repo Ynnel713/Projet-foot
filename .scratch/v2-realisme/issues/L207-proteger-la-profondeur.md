@@ -1,6 +1,6 @@
 # L207: Protéger la profondeur : d'où viennent les face-à-face en plus
 
-**Status:** livré (30/12/2026), validé expert + QC ; `L206` et `L207` retirés du moteur (DEC-361)
+**Status:** livré (30/12/2026), validé expert + QC ; `L206` et `L207` retirés du moteur (DEC-361) ; **remis en service le 31/12/2026** (`L208`, DEC-364)
 
 **Origine :** D-145 ; condition du propriétaire pour garder le `L206` (DEC-356, « Oui » puis « Maintenir », 30/12/2026). Lancement : « Enchaîne avec le L207 dès que le L206 est clos » (30/12/2026). Hors de l'ordre des phases (règle 3), par cette même décision.
 

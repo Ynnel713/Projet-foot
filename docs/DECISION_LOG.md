@@ -4751,3 +4751,59 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : baisser le suivi du ballon (éloigne du réel) ; tenir la ligne pendant le vol (l'excès n'y naît pas) ; une troisième forme (interdite par le contrat).
 - **Risques** : pente de la vraie ligne souvent lue sur des places estimées (caméra) ; association, pas cause.
 - **Statut** : application d'un contrat écrit avant la lecture, couvert par la délégation du propriétaire du 30/12/2026, qui s'arrête avec ce ticket.
+
+### DEC-364 — `L206` et `L207` remis en service, limite de 15,4 face-à-face levée (Claude ; propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `v2-realisme/L208` ; annule la DEC-361 ; lève la condition de la DEC-356 ; concerne DEC-353, DEC-357, DEC-358, DEC-360, D-145 à D-150
+- **Question du propriétaire** : « Valider le l206 et l207 est vraiment problématique ? Je cherche quelque chose qui se rapproche de la réalité. Pas la réalité pure ».
+- **Contexte** : la limite de 15,4 venait de notre ancien moteur, jamais du réel ; proposée par Claude. Défauts donnés avant la décision : attaquant laissé seul 20 → 21,5 %, un hors-jeu de plus, 16 % de passes en plus, 9 % de course rapide en moins, gain d'espace d'une seconde.
+- **Décision** : les deux règles reviennent, moteur identique à celui de la série du `L207` (`76f2834e0e753821`) ; défauts en dette ; rien dans `main`.
+- **Mesuré après la décision, à lui signaler** : au réel 12,6 face-à-face par match (nous 15,1 puis 16,0) et 2,4 attaquants vraiment seuls (nous 6,8 puis 6,7) ; passes 1 305 puis 1 520 pour environ 950. Écart moyen au réel 0,577 → 0,571 : un léger mieux, pas un grand progrès d'ensemble.
+- **Risques** : passes, hors-jeu et tacles plus loin du réel ; base plus vive pour les tickets suivants.
+- **Statut** : validée par le propriétaire le 31/12/2026 : « Oui, remets le L206 et le L207 et change la méthode ».
+
+### DEC-365 — Méthode : juger chaque changement sur sa distance au réel (Claude ; propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : méthode, inscrite au `L208` ; remplace la condition (2) de la DEC-355 et la règle de retrait de la DEC-359 ; concerne DEC-155, DEC-256, DEC-257, DEC-354
+- **Constat** : depuis le `L205`, aucun changement du jeu gardé ; les gardes comparaient chaque essai à notre moteur précédent, pas au réel.
+- **Décision** : (1) un changement est gardé si sa cible se rapproche du réel de façon établie, si l'écart moyen de `docs/DISTANCE_AU_REEL.md` n'augmente pas, s'il corrige une cause et s'il ne crée pas de défaut choquant à l'écran ; (2) une marge « assez proche » par indicateur : dedans, on n'y touche plus ; (3) un essai rapide avant tout ticket, un ticket seulement si l'effet est net. Les gardes contre le moteur précédent deviennent un rapport.
+- **Inchangé** : aucune rustine ; portes et leurs seuils ; fidélité aux attributs ; déterminisme et tests ; contrat écrit avant la série ; rien dans `main` sans demande.
+- **Risques** : accepter une dérive en appelant « moyenne » une compensation : chaque ligne qui s'éloigne est citée au rapport et en dette. Les marges (20 %, 30 % pour les comportements rares) sont proposées, pas encore validées.
+- **Statut** : principe validé par le propriétaire le 31/12/2026 : « Oui, remets le L206 et le L207 et change la méthode » ; marges à valider.
+
+### DEC-366 — Nouveau projet : matchs courts, feuille de route et méthode simplifiées (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/01` ; remplace l'ordre des phases (`L136`), les portes 4 et 5, la règle d'or « avant `L80` », DEC-108, DEC-109 à DEC-111, DEC-256 à DEC-259 pour la suite du projet ; la DEC-365 reste vraie dans son principe (juger sur le but, pas sur l'ancien moteur)
+- **Demande** : « Les mi temps vont maintenant durer 12 min chacunes. Le chrono lui affichera toujours 90 min donc il sera légèrement en avance rapide. On oublie les options résumé et temps fort. Les attributs joueurs doivent toujours être fidèlement représentés et le nombre de buts par match doit osciller entre 2,7 et 3 en moyenne. Il y aura donc moins de temps morts. Le rendu doit demeurer assez réaliste a l'oeil au niveau de 'a variété des situations et la richesse. Refais la roadmap et continuons sur ce nouveau projet plus simple ».
+- **Réponses aux huit questions** : statistiques « Ce qui a été joué » ; buts par « Plus d'occasions » ; gardés « Cartons et expulsions, Remplacements, Coups de pied arrêtés, Styles et gestes des joueurs » ; méthode « Oui, l'alléger » ; fatigue « Oui, comme sur 90 min » ; ancien moteur « Seulement en arrière-plan » ; d'abord « Les buts et le rythme » ; surprises : « j'espérais que les attributs pourraient jouer de manière réaliste sans qu'on [généralise] une règle pré établie de ce type. Ici je serai exigeant concernant le réalisme, évidemment les surprises peuvent exister mais a fréquence réaliste et certe fréquence dépendra de l'écart de niveau entre les 2 équipes ».
+- **Accélération** : « je ne suis pas contre accélérer très légèrement la vitesse de jeu. Cela doit rester extrêmement léger à l'oeil pour commencer […] Je ne veux pas de larcade ». Choix de Claude : 10 %, à la lecture seulement, moteur en temps réel.
+- **Délégation** : « Continue sans moi jusqu'à nouvel ordre » : enchaîner les étapes ; ni `main`, ni acceptation des réserves de fond.
+- **Constantes** : 12 min par période, chrono sur 90, `PLAYBACK_SPEED` 1,1, `EFFORT_SCALE` 3 (énergie finale des attaquants dans la cible du 09/12/2026), attentes comptées 3 s et 6 s (durées déjà montrées par l'écran).
+- **Statut** : validée par le propriétaire le 31/12/2026 (citations ci-dessus) ; valeurs 10 % et 3 choisies par Claude, confirmées (propriétaire, 31/12/2026 : « Je confirme les trois points, continue l'étape 2 »).
+
+### DEC-367 — Marge du premier défenseur : trois paires déclarées aussi sur la place visée (Claude)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/01` ; applique DEC-357 et DEC-358 ; concerne DEC-034, D-148, D-149
+- **Constat** : premier contrôle « 99 contre 11 » complet (32 graines) avec la règle côté but (`L207`) : Acceleration + Anticipation (2 cas), Aggression + Agility (1), Agility + Anticipation (1) sur la cible de l'action `presser`. Le critère d'arrêt du `L208` (« une paire d'attributs non déclarée apparaît ») est atteint.
+- **Analyse** : aucun mécanisme nouveau. La cible est la distance d'arrêt (Aggression) plus la marge (Anticipation), que le temps d'arrivée du presseur (Pace, Acceleration, Agility) annule s'il atteint le ballon avant le porteur. Le propriétaire a gardé ces qualités sur la marge ; les lignes ne nommaient que la marge ou d'autres paires de la même cible.
+- **Décision** : trois lignes déclarées, moteur inchangé.
+- **Alternative** : retirer Agility du temps d'arrivée du presseur (nouvelle série, seconde loi d'arrivée, contraire à la DEC-286).
+- **Risques** : ceux des DEC-357 et DEC-358 ; élargir une déclaration peut masquer un futur cumul sur cette cible.
+- **Statut** : application des réponses du propriétaire du 30/12/2026 (« Oui, on garde les trois qualités », « Garder ») ; retour vers lui prévu par le critère d'arrêt, fait : validée (propriétaire, 31/12/2026 : « Je confirme les trois points, continue l'étape 2 »), les trois points étant l'accélération de 10 %, la fatigue comptée trois fois et ces trois paires.
+
+### DEC-368 — Objectif premier : joueurs reconnaissables et jeu varié (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court` ; précise la DEC-366, change l'ordre des étapes ; la distance au réel (DEC-365) devient un garde-fou, plus le but
+- **Demande** : « Le maître mot n'est plus le réalisme absolu meme si les matchs doivent rester très cohérents et réalistes a l'oeil. Ce sera maintenant le respect des attributs joueurs, ce qui doit vraiment se refléter dans leur style de jeu (ex: quand je vois pedri et Bellingham je dois sentir une vraie différence meme si ce sont 2 très bons joueurs) et aussi la variété du moteur. Je ne veux pas avoir la sensation de voir les mêmes actions et les mêmes buts comme ça peut être le cas dans certains jeux de foot. Les passes, mouvements circuits de jeux, frappes , arrêts doivent tous être très variés comme dans le vrai foot. Ceci sera notre nouvel objectif ».
+- **Constat du code** : le style calculé (Pedri meneur de jeu, Bellingham mezzala, Valverde box to box) ne change que la place sur le terrain (`roles`, `bloc.style_expression`), jamais les choix balle au pied ; les gestes préférés ne servent qu'à choisir le style.
+- **Décision** : étape 2 consacrée à la personnalité, 3 et 4 à la variété ; deux mesures à chaque lot, identité et variété. Les buts se règlent à la fin.
+- **Risques** : caricature (un joueur qui fait toujours la même chose) : la variété se mesure aussi joueur par joueur ; double comptage attribut + style sur une même grandeur : règle R1 et contrôle « 99 contre 11 » maintenus.
+- **Statut** : validée par le propriétaire le 31/12/2026 (citation ci-dessus) ; ordre des étapes proposé par Claude.
+
+### DEC-369 — Contrôles et documents allégés (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/01` ; complète la DEC-366
+- **Demande** : « Fais en sorte d'alléger de manière substantielle les temps de travail suite a ce changement de projet ».
+- **Décision** : une clôture par étape ; tests des outils de mesure des tickets clos hors de la suite courante (`scripts/suite_github.ARCHIVES`, 70 % de son temps ; relancés avec `OUTILS=1` ou en nommant le fichier) ; contrôle « 99 contre 11 » complet une fois par étape ; suivi des estimations, `PLAN_V2`, `INDICATEURS_V2` et leçons arrêtés ; feuille de route ramenée à environ 43 h.
+- **Risques** : un ancien outil peut se casser sans bruit ; le relancer avec ses tests avant de s'en servir.
+- **Statut** : demande du propriétaire du 31/12/2026 (citation ci-dessus) ; moyens choisis par Claude.

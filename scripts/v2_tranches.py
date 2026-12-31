@@ -14,6 +14,7 @@ import statistics
 from collections import Counter, defaultdict
 
 from v2engine.added_time import played_minute
+from v2engine.horloge import HALF_S, SHOWN_HALF_S
 
 TRANCHE_MIN = 15.0
 HALF_MIN = 45.0
@@ -29,8 +30,9 @@ BLOCKED = "contré"
 ALL = "tous"
 PLAYER_PREFIX = "joueur "
 NINETY_S = 90.0 * 60.0
-# Joueur retenu dans la synthèse par joueur : au moins 5 minutes jouées dans chacune des deux tranches comparées.
-PLAYER_MIN_S = 5.0 * 60.0
+# Joueur retenu dans la synthèse par joueur : au moins 5 minutes affichées dans chacune des deux tranches comparées
+# (80 s réelles au format court, format-court/01).
+PLAYER_MIN_S = 5.0 * 60.0 * HALF_S / SHOWN_HALF_S
 
 
 def tranche(minute: float, second_half_start: float | None = None) -> str:
@@ -69,9 +71,14 @@ class MinuteProfile:
         self.info: dict[str, tuple[str, float, str]] = {}
         self.sprint_open: dict[str, tuple[float, str, tuple[str, ...]]] = {}  # joueur -> (durée, tranche, groupes)
         self.second_half_start: float | None = None
+        self.clock_at = None  # `MatchTrace.clock_at` du match en cours : minute affichée (format-court/01)
 
     def label(self, minute: float) -> str:
-        return tranche(minute, self.second_half_start)
+        shown = self.clock_at(minute) if self.clock_at is not None else None
+        if shown is None:
+            return tranche(minute, self.second_half_start)
+        second, seconds = shown
+        return tranche(seconds / 60.0, 0.0 if second else None)
 
     def groups(self, name: str | None) -> tuple[str, ...]:
         if name is None or name not in self.info:
@@ -147,7 +154,7 @@ class MinuteProfile:
             self.count(minute, "passes réussies", p["done"], actor=p.get("passer"))
             self.count(minute, "passes visées", actor=p.get("target"))
         self.events[(FIRST, ALL, "matchs")] += 1
-        self.second_half_start = None
+        self.second_half_start = self.clock_at = None
 
     def merge(self, run: dict, events: dict, info: dict) -> None:
         """Fusion d'un autre profil (série parallèle, `scripts/bench_series.py`)."""
