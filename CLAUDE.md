@@ -39,7 +39,7 @@ Poste de développement : **session cloud, environnement `projet-foot`, depuis l
 - **Délégation** (propriétaire, 31/12/2026 : « Continue sans moi jusqu'à nouvel ordre ») : enchaîner les étapes de cette feuille de route sans attendre ; jamais `main`. Elle ne vaut pas accord sur les réserves de fond de l'expert (« Délégations ») ; une constante choisie par Claude est provisoire, écrite dans la fiche et présentée au propriétaire à son retour.
 
 ## Méthode allégée (décision du propriétaire du 31/12/2026, DEC-366 : « Oui, l'alléger »)
-- **Lots gros**, sans sous-ticket ni porte ; une fiche courte par lot (`.scratch/format-court/issues/`) : but, classification, critère d'arrêt, critères chiffrés, résultat.
+- **Lots de 2 à 4 h** (propriétaire, 31/12/2026, DEC-374) regroupant d'anciens tickets qui vont ensemble, un effet visible chacun, sans porte ; une fiche courte par lot (`.scratch/format-court/issues/`) : but, classification, critère d'arrêt, critères chiffrés, résultat.
 - **Essayer avant d'écrire** : un levier dans le processus de mesure, 100 à 200 matchs sur GitHub, avant tout code gardé. Un essai sans effet : une ligne dans la fiche.
 - **Par lot** : une série de 200 matchs contre la référence (même machine), la suite de tests, une clôture (les deux verdicts tant que le verrou les exige). Suite et séries sur GitHub (`scripts/suite_github.py`, `scripts/serie_github.py`).
 - **On garde** ce qui rapproche du but, gain prouvé (intervalle excluant 0), sans défaut choquant à l'écran ; ce qui se dégrade est cité dans la fiche, en dette si c'est durable.
@@ -64,7 +64,7 @@ Poste de développement : **session cloud, environnement `projet-foot`, depuis l
 - **Pendant tout chantier de fusion** (aucun en cours : `fusion-sur-main` clos le 01/12/2026, fusionné dans `main`) : aucun nouveau ticket hors des tickets du chantier de fusion lui-même, ni sur une autre branche ni dans un autre chantier, pour ne pas allonger la liste à reporter. La branche du chantier de fusion est alors la branche de référence : la remise à niveau sur `main` se fait par ses tickets, pas au début de chaque session.
 
 ## Alléger le travail (propriétaire, 31/12/2026 : « Fais en sorte d'alléger de manière substantielle les temps de travail »)
-- **Une seule clôture par étape**, jamais par petit changement ; entre-temps, le code est sauvegardé par les branches `mesure/…`.
+- **Une clôture et un commit par lot de 2 à 4 h** (DEC-374, remplace « une seule clôture par étape »), jamais par petit changement. L'étape donne le thème et l'ordre ; chaque ancien ticket est coché ou écarté avec sa raison dans la fiche du lot.
 - **Tests des anciens outils de mesure en archive** (70 % du temps de la suite) : lancés en nommant le fichier, ou avec `OUTILS=1`.
 - **Un seul essai, plusieurs leviers à la fois** : 96 matchs par levier suffisent pour choisir ; 200 pour garder.
 - **Documents tenus à jour** : fiche de l'étape, feuille de route, registres lus par les tests (carte des attributs, couches, constantes, gardes), dettes. Plus le suivi des estimations, `PLAN_V2`, `INDICATEURS_V2`, `NEXT_ACTIONS`, ni les leçons.
@@ -84,11 +84,11 @@ Poste de développement : **session cloud, environnement `projet-foot`, depuis l
 - Code figé pendant un travail machine : relire le diff avant de lancer ; une modification pendant une suite ou une série invalide son résultat, à relancer.
 - Une tâche arrêtée par son délai est signalée au propriétaire avec sa cause, puis relancée avec un délai corrigé.
 
-## Terminer une étape
+## Terminer un lot
 1. Critères chiffrés écrits avant le code ; tests du comportement ajouté ; suite courante passée (sur GitHub).
 2. Même graine, même match ; une série contre la référence ; identité et variété relevées.
-3. Contrôle « 99 contre 11 » complet (`-m integration`, environ 1 h) : **une fois par étape**, à la fin.
-4. Fiche de l'étape remplie, dettes, `docs/DECISION_LOG.md` si le propriétaire a décidé, tableau `tickets-restants-2026.xlsx` (étape, onglet « Fait »).
+3. Contrôle « 99 contre 11 » complet (`-m integration`, environ 1 h) : **une fois par étape**, avec son dernier lot.
+4. Fiche du lot remplie, dettes, `docs/DECISION_LOG.md` si le propriétaire a décidé, tableau `tickets-restants-2026.xlsx` (étape, onglet « Fait »).
 5. Clôture par `/valider-ticket-simulafoot`, commit, push sur la branche de travail ; jamais `main` sans demande.
 
 ## Clôture des tickets et verrou de commit
