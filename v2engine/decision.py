@@ -20,7 +20,7 @@ from v2engine.contextes import (GOUT_DU_RISQUE, IDEE_DE_PREMIERE, LECTURE_DU_PRE
 from v2engine.danger import danger, loss_cost
 from v2engine.entente import read_probability, understanding_note
 from v2engine.duel import hook_point, hook_probability, take_on_defender, take_on_point, take_on_probability
-from v2engine import freinage
+from v2engine import freinage, personnalite
 from v2engine.flux import DECISION, DUEL, PERCEPTION
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M, PENALTY_AREA_WIDTH_M
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, exit_point, in_penalty_area
@@ -188,6 +188,12 @@ SATURATED_EXTRA_LOSS_PASS = 0.03
 # coéquipier (estimation d'un joueur : le duel aérien n'existe pas encore, ticket v2-realisme/15b). Perdue, elle l'est
 # là où elle retombe. Decisions et Composure jouent par la perception, comme pour toute option.
 LONG_BALL_WON = 0.5
+# Ballon en l'air dans tout le terrain (`format-court/03`) : le porteur voit aussi un partenaire à plus de `LONG_PASS_M`
+# (renversement, ouverture) ou un coureur derrière la défense (ballon piqué). La retombée n'est pas toujours un duel à parts
+# égales : un receveur seul la prend presque sûrement, selon l'avance qu'il a sur l'adversaire le plus rapide à y aller.
+LOFTED_FREE_WON = 0.9  # receveur seul : `LANDING_CLEAR_S` d'avance ou plus
+LANDING_CLEAR_S = 1.0
+LOB_MIN_M, LOB_MAX_M = 14.0, 32.0  # ballon piqué par-dessus la ligne : ni trop court, ni ouverture de 40 m
 LONG_BALL_POSTES = frozenset({"BU", "ATT", "SA", "AG", "AD", "MOC"})
 # Contre au départ d'une relance longue (ticket v2-collectif/15e2b, R2, constantes validées par le propriétaire le
 # 03/12/2026) : un ballon frappé en l'air n'a pas encore pris de hauteur au premier mètre ; un adversaire à
@@ -426,6 +432,14 @@ def is_risky_option(holder: PlayerState, option: Action, goal: Vec2) -> bool:
         gained = holder.position.distance_to(goal) - reached.distance_to(goal)
         return gained >= _KEY_PASS_GAIN_M
     return False
+
+
+def _taste(holder: PlayerState, option: Action, goal: Vec2, tastes: dict[str, float]) -> float:
+    """Penchant du porteur pour cette option (`personnalite`, format-court/02), entre -1 et 1."""
+    reached = option.spot if option.spot is not None else (option.target.position if option.target is not None else None)
+    name = personnalite.family(option.kind, holder.position, goal, reached, in_penalty_area(holder.team, holder.position),
+                               option.lofted, option.cross, option.through)
+    return personnalite.pull(name, tastes[name]) if name is not None else 0.0
 
 
 def one_touch_idea_probability(receiver: PlayerState, opponents: list[PlayerState]) -> float:
@@ -682,6 +696,20 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
     if deep_runners:  # appel servi dans les pieds : mésentente tracée (lot L40b), sans effet sur la valeur
         options = [replace(o, feet_of_run=True) if o.kind == "pass" and not o.through and not o.lofted
                    and o.target is not None and o.target.name in deep_runners else o for o in options]
+    if not (build_up or one_touch) and holder.poste != "GK" and header_ball is None:  # ballon en l'air (format-court/03)
+        def price(mate: PlayerState, spot: Vec2 | None) -> Action:
+            aimed = mate if spot is None else replace(mate, position=spot, velocity=Vec2(0.0, 0.0))
+            turn = rotation_delay_s(holder, aimed.position - holder.position, PASS_FREE_CONE_DEG)
+
+            def valued(against: list[PlayerState]) -> Action:
+                return _pass_option(holder, aimed, against, seen_full, team, mode, share, held, margin, seen_line, gene, turn,
+                                    False, lofted=True, won=landing_won(holder, aimed, against))
+            option = valued(opponents)
+            if seen_opponents is not None:
+                option = replace(option, seen_value=valued(seen_opponents).value)
+            return option if spot is None else replace(option, target=mate, spot=spot)
+        options += aerial_options(holder, players, teammates, opponents if seen_opponents is None else seen_opponents, goal,
+                                  keeper, seen_line, deep_runners, price)
     if build_up and not one_touch:  # relance longue en l'air (ticket v2-collectif/15a)
         reach = keeper_kick_reach_m(holder) if holder.poste == "GK" else max_pass_reach_m()  # Kicking (ticket 03c1)
         for mate in mates:
@@ -807,6 +835,36 @@ def _arriving_spot(holder: PlayerState, mate: PlayerState, box_runners: dict[str
     return spot if DECISION.random() < key_pass_spot_probability(effective_rating(holder, "Vision")) else None
 
 
+def landing_won(holder: PlayerState, target: PlayerState, opponents: list[PlayerState]) -> float:
+    """Chance que `target` prenne un ballon en l'air qui retombe à sa position : `LONG_BALL_WON` si un adversaire y arrive en
+    même temps que le ballon, jusqu'à `LOFTED_FREE_WON` s'il a `LANDING_CLEAR_S` de retard ou plus."""
+    flight = pass_travel_s(holder.position.distance_to(target.position), MAX_PASS_MPS)
+    late = min((race_arrival_s(o, target.position) for o in opponents if o.poste != "GK"), default=math.inf) - flight
+    return LONG_BALL_WON + (LOFTED_FREE_WON - LONG_BALL_WON) * min(1.0, max(0.0, late / LANDING_CLEAR_S))
+
+
+def aerial_options(holder: PlayerState, players: list[PlayerState], visible: list[PlayerState], opponents: list[PlayerState],
+                   goal: Vec2, keeper: PlayerState | None, seen_line: float | None, deep_runners: frozenset[str],
+                   price) -> list[Action]:
+    """Renversements, ouvertures et ballons piqués (`format-court/03`). `visible` : coéquipiers vus et non hors-jeu (Vision) ;
+    `price(target, won, spot, mate)` : l'option évaluée par la loi commune des passes."""
+    out = []
+    for mate in visible:
+        length = holder.position.distance_to(mate.position)
+        if mate.poste != "GK" and LONG_PASS_M < length <= max_pass_reach_m():
+            out.append(price(mate, None))
+    vision = effective_rating(holder, "Vision")
+    for mate in players:
+        if mate.team != holder.team or mate.name not in deep_runners or mate.name == holder.name:
+            continue
+        if DECISION.random() >= key_pass_spot_probability(vision):  # il voit l'appel, ou non (comme la passe en profondeur)
+            continue
+        found = through_spot(holder, mate, opponents, goal, keeper, seen_line)
+        if found is not None and LOB_MIN_M <= holder.position.distance_to(found[0]) <= LOB_MAX_M:
+            out.append(price(mate, found[0]))
+    return out
+
+
 def launch_blocked(holder: PlayerState, aim: Vec2, opponents: list[PlayerState]) -> bool:
     """Un adversaire contre-t-il au départ une relance en l'air du porteur vers `aim` (ticket v2-collectif/15e2b, R2) ?
     Oui s'il est à `LAUNCH_BLOCK_M` ou moins du porteur et à `LAUNCH_BLOCK_CONE_DEG` ou moins de l'axe de la frappe.
@@ -835,7 +893,8 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
                  margin: float, seen_line: float, gene: float, turn: float, backheel: bool,
                  one_touch: bool = False, lofted: bool = False, third_man: bool = False, cross: bool = False,
                  arrival_mps: float = IDEAL_ARRIVAL_MPS, through: bool = False, read: float = 1.0,
-                 header_cap_mps: float | None = None, header_spread: float = 1.0) -> Action:
+                 header_cap_mps: float | None = None, header_spread: float = 1.0,
+                 won: float = LONG_BALL_WON) -> Action:
     """Valeur d'une passe vers `mate` (tickets 13, 14, 33), après `turn` secondes de rotation (07e), en talonnade
     ou non, jouée de première ou non (31a), au sol ou en relance longue en l'air (15a). `third_man` : le porteur lit
     le pressing (ticket 15b1) ; la suite vers un coéquipier derrière la première ligne, quand `mate` est devant elle
@@ -843,7 +902,7 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
     (lot v2-collectif/L40b, `entente.read_probability`) ; non lue, elle est comptée perdue. `header_cap_mps` : remise
     de la tête (ticket v2-realisme/L55a), plafond du choc, et `header_spread` (L55b) : même loi que son exécution."""
     # le ballon arrive (v2-socle/04) ; en l'air, rien ne la coupe en vol et la retombée se dispute (ticket 15a)
-    success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * LONG_BALL_WON if lofted \
+    success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * won if lofted \
         else pass_success_probability(holder, mate, opponents, backheel, one_touch, arrival_mps=arrival_mps,
                                       through=through, header_cap_mps=header_cap_mps,
                                       header_spread=header_spread) * read
@@ -1237,8 +1296,13 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
         if index not in felt:
             felt[index] = PERCEPTION.gauss(0.0, 1.0)
     # 1) direction qu'il retient : la meilleure à ses yeux, avec son erreur gardée sur chaque direction
+    # personnalité (format-court/02) : habitude de rentrer ou de longer, puis penchant pour chaque famille d'options ; pas de
+    # la tête. Seule la valeur perçue change
+    tastes, habit = (None, 0.0) if header or holder.personality is None else holder.personality[:2]
+    pull = personnalite.FORCE * max(abs(choice_value(best)), 1e-3)
     drive = max((o for o in options if o.kind == "dribble"), default=None,
-                key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma)
+                key=lambda o: seen_as.get(o.point, o).value + felt[direction[o.point]] * sigma
+                + (pull * personnalite.side_bias(habit, holder.position, o.point) if habit else 0.0))
     # 2) cette conduite contre chaque passe et le tir, une erreur fraîche par option
     # goût du risque (ticket v2-attributs-contextes/05) : options risquées majorées à ses yeux, pas de la tête
     appetite = 0.0 if header else risk_appetite(holder) * max(abs(choice_value(best)), 1e-3)
@@ -1250,7 +1314,9 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
             seen_value += appetite
         if option.kind == "shot":
             seen_value -= margin  # frappe de loin : nettement meilleure ou rien (ticket v2-realisme/18m)
-        base = seen_value - (appetite if appetite and is_risky_option(holder, option, goal) else 0.0) \
+        taste = _taste(holder, option, goal, tastes) * pull if tastes else 0.0
+        seen_value += taste
+        base = seen_value - taste - (appetite if appetite and is_risky_option(holder, option, goal) else 0.0) \
             + (margin if option.kind == "shot" else 0.0)  # valeur perçue sans goût du risque ni marge (L42a)
         perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point, base))
     _, chosen, point, seen_chosen = max(perceived, key=lambda t: t[0])

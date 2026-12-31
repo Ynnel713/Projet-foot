@@ -1,0 +1,69 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "contenir3",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} contenir=3",
+   "reunir": ""
+  },
+  {
+   "nom": "contenir5",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} contenir=5",
+   "reunir": ""
+  },
+  {
+   "nom": "controle1",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} controle=1",
+   "reunir": ""
+  },
+  {
+   "nom": "controle2",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} controle=2",
+   "reunir": ""
+  },
+  {
+   "nom": "laisse",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} laisse=1",
+   "reunir": ""
+  },
+  {
+   "nom": "couvre40marque20",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} couvre=35 marque=20",
+   "reunir": ""
+  },
+  {
+   "nom": "ensemble",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} contenir=4 controle=2 laisse=1 couvre=35",
+   "reunir": ""
+  },
+  {
+   "nom": "ensembleplace",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} lateraux=7 milieux=5 contenir=4 controle=2 laisse=1 couvre=35",
+   "reunir": ""
+  }
+ ]
+}
