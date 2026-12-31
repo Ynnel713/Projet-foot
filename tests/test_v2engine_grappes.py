@@ -14,7 +14,7 @@ from v2engine import cerveau, defense, rendez_vous
 from v2engine.anticipation import receiving_point
 from v2engine.ball_state import BallState
 from v2engine.bloc import with_ball_line
-from v2engine.defense import COUVERTURE, COVER_DEPTH_M, DefensiveRoles, contain_margin_m, stop_distance_m
+from v2engine.defense import COUVERTURE, COVER_DEPTH_M, DefensiveRoles, contain_margin_m, TRIGGER_S, stop_distance_m
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.match import simulate_match
 from v2engine.movement import PlayerState
@@ -96,8 +96,8 @@ def test_the_covering_player_stands_behind_the_one_who_contains() -> None:
 # --- Pressing d'équipe ------------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("gap, starts", [(3.0, True), (4.9, True), (5.1, False), (12.0, False)])
-def test_a_back_pass_starts_the_team_press_only_if_the_receiver_is_bothered(gap, starts) -> None:
-    passer, receiver, rival = _p("A", x=60.0), _p("B", x=45.0), _p("D", "away", x=45.0 + gap)
+def test_a_forward_pass_starts_the_team_press_only_if_the_receiver_is_bothered(gap, starts) -> None:
+    passer, receiver, rival = _p("A", x=30.0), _p("B", x=45.0), _p("D", "away", x=45.0 + gap)
     roles = DefensiveRoles()
     for name, now in (("A", 10.0), ("B", 11.0)):
         at = passer.position if name == "A" else receiver.position
@@ -107,16 +107,25 @@ def test_a_back_pass_starts_the_team_press_only_if_the_receiver_is_bothered(gap,
 
 @pytest.mark.parametrize("gap, speed, starts", [(3.0, -3.0, True), (12.0, -3.0, False), (3.0, 3.0, False), (3.0, 0.0, False)])
 def test_a_receiver_backing_towards_his_goal_starts_it_too_only_if_bothered(gap, speed, starts) -> None:
-    """Passe vers l'avant : seule la course du receveur vers son propre but peut lancer le pressing."""
-    passer, receiver = _p("A", x=40.0), _p("B", x=60.0, velocity=Vec2(speed, 0.0))
+    """Passe en retrait : seule la course du receveur vers son propre but peut lancer le pressing (`format-court/03c`)."""
+    passer, receiver = _p("A", x=80.0), _p("B", x=60.0, velocity=Vec2(speed, 0.0))
     rival, roles = _p("D", "away", x=60.0 + gap), DefensiveRoles()
     for player, now in ((passer, 10.0), (receiver, 11.0)):
         roles.update([passer, receiver, rival], BallState(position=player.position, velocity=STILL, holder=player.name), None, now)
     assert (roles.trigger_until.get("away", 0.0) > 11.0) is starts
 
 
+def test_the_team_press_lasts_three_seconds() -> None:
+    """Engagement bref au réel (1,5 à 2 s, `format-court/03c`) : le pressing s'éteint si rien ne le relance."""
+    passer, receiver, rival = _p("A", x=30.0), _p("B", x=45.0), _p("D", "away", x=48.0)
+    roles = DefensiveRoles()
+    for player, now in ((passer, 10.0), (receiver, 11.0), (receiver, 12.0)):
+        roles.update([passer, receiver, rival], BallState(position=player.position, velocity=STILL, holder=player.name), None, now)
+    assert roles.trigger_until["away"] == pytest.approx(14.0) == 11.0 + TRIGGER_S
+
+
 def test_a_goalkeeper_nearby_is_not_a_presser() -> None:
-    passer, receiver, keeper = _p("A", x=60.0), _p("B", x=45.0), _p("G", "away", x=47.0, poste="GK")
+    passer, receiver, keeper = _p("A", x=30.0), _p("B", x=45.0), _p("G", "away", x=47.0, poste="GK")
     roles = DefensiveRoles()
     for name, now in (("A", 10.0), ("B", 11.0)):
         at = passer.position if name == "A" else receiver.position
