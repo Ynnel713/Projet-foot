@@ -4904,3 +4904,20 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternative rejetée** : 1,21 (10 % de 1,1) : écart invisible, chiffre moins lisible.
 - **Risque** : impression d'arcade, que le propriétaire refuse ; un seul chiffre à changer.
 - **Statut** : demande du propriétaire du 31/12/2026 (citation ci-dessus) ; à confirmer à l'œil.
+
+### DEC-381 — Jeu sur les côtés livré, tacles à reprendre, gardien provisoire (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03b`
+- **Constat** : ballon dans un couloir 24 → 29 % du temps, cinq joueurs à 8 m du ballon 17,8 → 11,1 %, buts 2,52 → 3,11 ; mais tacles 10,5 → 7,9, course rapide des défenseurs centraux et des milieux défensifs − 10 % environ, centres inchangés ; dans une scène de test, le gardien sort balle au pied 9,5 % du temps contre 7 % au plus.
+- **Réponses du propriétaire** : « Oui, livrer (Recommandé) » ; « Oui, provisoirement (Recommandé) ».
+- **Décision** : `03b` gardé ; dette D-168 (tacles, étape 4) ; références des gardes de course déplacées sur la série `f38` ; plafond de la scène du gardien 10 %, à ramener sous 7 au `03h`, lot suivant.
+- **Statut** : validée par le propriétaire le 31/12/2026 (citations ci-dessus).
+
+### DEC-382 — Réglages du lot 03b (Claude, provisoire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03b`
+- **Décision** : `IDEAL_ARRIVAL_MPS` 6 → 8 m/s (10 000 vraies passes au sol, 750 en l'air) ; `PRESSURE_KEEP_SHARE` 0,5 → 0,3, lue à l'arrivée du ballon et aussi pour la conduite ; table de coupe remesurée sur 37 766 passes du moteur ; `KICKOFF_SUPPORT_M` 8 et 5 m, `KICKOFF_PASS_M` 15 m.
+- **Conséquence sur des points validés** : passes de 50 m précises à 39, 56 et 72 % à Passing 40, 55 et 70 (47, 69 et 87 validés le 17/11/2026, 47, 64 et 80 depuis le `L38a`) : le receveur a moins de temps pour s'ajuster.
+- **Alternatives rejetées** : voir plus loin, grille de danger plate, arrivée à 9 m/s (4 buts), poids 0,25 à 0,5 (essais du lot).
+- **À relire** : le poids au `03d` ; la table à chaque changement du ballon.
+- **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
