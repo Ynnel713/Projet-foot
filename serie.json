@@ -1,0 +1,13 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "grappes",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  }
+ ]
+}
