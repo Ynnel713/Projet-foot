@@ -54,8 +54,8 @@ Total : il reste environ 60 h (étapes 3 à 8). Les anciens tickets qui amélior
 | Lot | Ce qu'on voit | Anciens tickets |
 |---|---|---|
 | `03a` | **grappes** : les partenaires s'écartent du porteur et occupent le terrain, moins de joueurs collés au ballon | dettes D-49, D-135, D-39, D-38, D-141 |
-| `03c` | **pressing** : l'équipe sort ensemble, au bon moment, et le porteur a le temps de jouer quand on ne presse pas ; tacles et duels retrouvés (D-157) | `L149`, `L11`, dettes D-22, D-36, D-37, D-77, D-82 |
-| `03b` | **jeu sur les côtés** : l'ailier et le latéral libres sont servis, renversements, dédoublements, centres variés | `L48`, `L39`, `L161`, dettes D-03, D-121, D-142 |
+| `03c` | **pressing** : l'équipe sort ensemble, au bon moment, et le porteur a le temps de jouer quand on ne presse pas ; tacles et duels retrouvés (D-157) | `L149`, `L11`, dettes D-22, D-36, D-37, D-77, D-82 ; **livré le 31/12/2026** ; buts en dette (D-158) |
+| `03b` | **jeu sur les côtés** : l'ailier et le latéral libres sont servis, renversements, dédoublements, centres variés | `L48`, `L39`, `L161`, dettes D-03, D-121, D-142, D-153, D-158 (buts) |
 | `03d` | ballons piqués, ouvertures, une-deux ; moins de passes en arrière | `L40c`, `L40d`, `L41`, `L167`, `L49` |
 | `03e` | décrochages, fixations, contre-appels, surcharges | `L46`, `L47`, `L72` |
 | `03f` | contrôles orientés et aériens, placement après une perte | `L157`, `L27`, `L28`, `L77`, `L150`, `L165` ; écart à l'adversaire comparé au réel (DEC-377) |

@@ -39,8 +39,8 @@ décalage et parts non trouvés, ordres de grandeur ajustables) :
   (ticket v2-realisme/10k), sinon il garde sa lecture de passe ;
 - distance d'arrêt face au porteur, Aggression (engagement au contact) : 99 -> 0,8 m, 55 -> 1,2 m, 11 -> 1,6 m, au-delà
   du rayon de tacle (1,5 m) : il laisse le porteur se retourner ;
-- déclencheurs collectifs (passe en retrait d'au moins `BACKWARD_PASS_M` = 3 m, réserve A2 de l'expert ; porteur qui
-  reçoit en reculant vers son but ; contrôle raté) : pressing d'équipe pendant `TRIGGER_S` = 5 s ; chaque partenaire
+- déclencheurs collectifs (receveur que l'un des siens gêne déjà : passe vers l'avant d'au moins `BACKWARD_PASS_M` = 3 m, ou
+  réception en reculant vers son but, `format-court/03c` ; contrôle raté) : pressing d'équipe pendant `TRIGGER_S` = 3 s ; chaque partenaire
   suit, Teamwork 99 -> 95 %, 55 -> 80 %, 11 -> 55 %, un tirage par déclenchement, et marque côté ballon, le plus libre
   d'abord, chaque receveur à moins de `FOLLOW_M` = 15 m du ballon.
 
@@ -64,7 +64,7 @@ R3) ; le repli du joueur qui a quitté sa place relève du ticket 10.
 
 Contre-pressing (ticket v2-collectif/10, constantes validées par le propriétaire le 02/11/2026) : une perte dans le jeu
 (ni ballon pris par le gardien, ni coup franc de hors-jeu, ni engagement) déclenche le pressing d'équipe ci-dessus
-pour l'équipe qui a perdu, pendant `TRIGGER_S` = 5 s. Ne suivent que les joueurs à `FOLLOW_M` = 15 m ou moins du
+pour l'équipe qui a perdu, pendant `TRIGGER_S` = 3 s. Ne suivent que les joueurs à `FOLLOW_M` = 15 m ou moins du
 ballon (Teamwork, même tirage), sauf les `REST_DEFENDERS` = 2 joueurs de champ les plus reculés, qui protègent
 l'axe. Les autres se replient (`cerveau`, intensité selon Work Rate, `retreat_intensity`).
 
@@ -198,7 +198,9 @@ _STOP_M = (1.2, -0.4, 0.8, 1.6)  # Aggression
 _FOLLOWS = (0.8, 0.25, 0.55, 0.95)  # Teamwork
 PRESS_BURST_S = 5.0
 SHADOW_M = 1.5
-TRIGGER_S = 5.0
+# Pressing d'équipe après un déclencheur (`format-court/03c`, provisoire ; 5 s avant) : sur 20 vrais matchs, un défenseur s'engage 1,5
+# à 2 s sur un porteur ; à 5 s, l'équipe pressait presque la moitié du temps et restait au contact sans disputer le ballon.
+TRIGGER_S = 3.0
 FOLLOW_M = 15.0
 # Ligne de tir (ticket v2-realisme/10k, recommandation retenue par délégation du propriétaire, 21/11/2026) : porteur à
 # `SHOT_LANE_RANGE_M` ou moins du centre du but défendu, le presseur qui lit bien (même courbe Anticipation que la ligne
@@ -209,7 +211,7 @@ SHOT_LANE_RANGE_M = 25.0
 CONTAIN_SLOPE = 0.1  # mètre laissé au porteur par mètre qui le sépare du but, sans pressing d'équipe (`contain_margin_m`)
 OPTION_RANGE_M = 40.0  # receveurs considérés par le presseur (même portée que l'indicateur des solutions de passe)
 BACKWARD_MPS = 0.5  # porteur qui reçoit en reculant vers son but : vitesse vers son but au-delà de 0,5 m/s
-BACKWARD_PASS_M = 3.0  # passe en retrait : le receveur est au moins 3 m plus près de son but (réserve A2 de l'expert)
+BACKWARD_PASS_M = 3.0  # passe en retrait (ou vers l'avant, `_watch_triggers`) : receveur au moins 3 m plus près de son but (ou plus loin)
 MISS_FRESH_S = 0.25  # un contrôle raté déclenche s'il date de moins de 0,25 s
 HOLE_AWAY_M = 10.0  # compensations (ticket v2-collectif/09)
 HOLE_FILLED_M = 5.0
@@ -575,7 +577,7 @@ class DefensiveRoles:
 
     def _watch_triggers(self, players: list[PlayerState], ball: BallState, holder: PlayerState | None,
                         now_s: float, situations: dict[str, str] | None = None) -> None:
-        """Déclencheurs du pressing d'équipe : passe en retrait, réception en reculant vers son but, contrôle raté ;
+        """Déclencheurs du pressing d'équipe : passe vers l'avant ou réception en reculant vers son but, receveur gêné ; contrôle raté ;
         avec `situations`, perte dans le jeu (contre-pressing, ticket v2-collectif/10)."""
         self.seen_misses = {m for m in self.seen_misses if m[1] > now_s}  # échus : oubliés (A4 de l'expert, passage 2)
         for name, until in ball.control_ban_until_s.items():
@@ -597,10 +599,10 @@ class DefensiveRoles:
         if previous is None or previous[0] == holder.name or previous[1] != holder.team:
             return
         backward = holder.velocity.x * (1.0 if goal.x > holder.position.x else -1.0) > BACKWARD_MPS
-        # l'équipe ne sort que si l'un des siens gêne déjà le receveur (`format-court/03a`) : une passe en retrait que personne ne peut
-        # disputer ne lance plus rien (elle tenait l'équipe en pressing environ 70 % du temps)
+        # l'équipe ne sort que si l'un des siens gêne déjà le receveur (`format-court/03a`), et sur la passe qui la menace
+        # (`format-court/03c`) : au réel, un adversaire sort sur 88 % des passes reçues vers l'avant, 59 % de celles en retrait
         bothered = pressure(holder, [p for p in players if p.team != holder.team and p.poste != "GK"]) > 0.0
-        if bothered and (progress < previous[2] - BACKWARD_PASS_M or backward):
+        if bothered and (progress > previous[2] + BACKWARD_PASS_M or backward):
             self.start_team_press("away" if holder.team == "home" else "home", players, now_s)
 
     def _lane(self, presser: PlayerState, holder: PlayerState, players: list[PlayerState],

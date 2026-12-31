@@ -9,7 +9,7 @@ def lire(suite):
     for t,e,h,b,at,op in suite:
         z='1er tiers' if b[0]<35 else 'milieu' if b[0]<70 else 'dernier tiers'
         cote=abs(b[1]-34)>20.2  # couloir extérieur : hors de la largeur de la surface
-        r['n']+=1; r['n '+z]+=1; r['couloir']+=cote; r['couloir '+z]+=cote
+        r['n']+=1; r['contact 1,5 m']+=min(math.dist(b,o) for o in op.values())<=1.5; r['n '+z]+=1; r['couloir']+=cote; r['couloir '+z]+=cote
         r['le long de la touche (8 m)']+=abs(b[1]-34)>26
         ds=sorted(math.dist(b,o) for o in op.values()); r['somme adversaire le plus proche '+z]+=ds[0]; r['à 2 m ou moins '+z]+=ds[0]<=2; r['à 4 m ou moins '+z]+=ds[0]<=4; r['deux à 6 m ou moins '+z]+=ds[1]<=6
         r['bout de ligne']+=cote and b[0]>88.5
@@ -80,11 +80,18 @@ def moteur(a):
         if n=='envie': decision._TRANSITION_WEIGHTS[None]=(float(v),1/float(v)); continue
         v=float(v); from v2engine import bloc; import aeration
         if aeration.poser(n,v): continue
+        import sorties
+        if sorties.poser(n,v): continue
         if n=='lateraux': bloc.ROLE_PLACE_WITH_BALL.update({'latéral':(5+v,1.),'latéral défensif':(-3+v,-2.),'piston':(12+v,4.)}); continue
         if n=='milieux': bloc.GAP_DEF_MID_M=(10+v,15+v); bloc.GAP_MID_ATT_M=(max(5.,10-v),20-v); continue
         if n=='longueur_sans': bloc.SHAPE_WITHOUT_BALL=(v,40.); continue
         if n=='largeur': bloc.SHAPE_WITH_BALL=(42.,v); continue
         q,n=n.split('.'); m_=importlib.import_module('v2engine.'+q); assert hasattr(m_,n); setattr(importlib.import_module('v2engine.'+q),n,float(v))
+    if not hasattr(match,'_tentes'):  # tacles tentés et gagnés, comptés à la source, une seule pose par processus
+        match._tentes=[]; vrai=match.resolve_tackle
+        def compte(*x,**y): q=vrai(*x,**y); match._tentes.append(q.won); return q
+        match.resolve_tackle=compte
+    match._tentes.clear()
     c=load_clubs(CLUBS_PATH,'Ligue 1'); random.seed(20260923+k)
     t=match.simulate_match(c[(2*k)%len(c)],c[(2*k+1)%len(c)],record_every=5)
     out=[]; actions=[]; dt=t.tick_seconds; pas=max(1,round(.5/dt))
@@ -95,7 +102,7 @@ def moteur(a):
         out.append((i*dt,h.team,h.name,s(h.position),[s(p.position) for p in x.players if p.team==h.team and p.name!=h.name and p.poste!='GK'],{p.name:s(p.position) for p in x.players if p.team!=h.team}))
         actions.append([((p.intention.action if p.intention else '?'),p.team==h.team,s(p.position)) for p in x.players if p.name!=h.name and p.poste!='GK'])
     import appuis; ap=appuis.releve(t)
-    r=lire(out); r.update(grappe(out,actions)); r['centres']=sum(e.detail=='centre' for e in t.events); r['matchs']=1; r['buts']=t.home_goals+t.away_goals; r['tirs']=len(t.shots); r['corners']=sum(q.kind=='corner' for q in t.restarts); r['pertes']=sum(e.kind=='perte' for e in t.events); return {'cotes':r,'appuis':{z:dict(v) for z,v in ap.items()}}
+    r=lire(out); r.update(grappe(out,actions)); r['centres']=sum(e.detail=='centre' for e in t.events); r['matchs']=1; r['tacles tentés']=len(match._tentes); r['tacles gagnés']=sum(match._tentes); r['buts']=t.home_goals+t.away_goals; r['tirs']=len(t.shots); r['corners']=sum(q.kind=='corner' for q in t.restarts); r['pertes']=sum(e.kind=='perte' for e in t.events); r['tacles']=sum(e.kind.startswith('tacle') for e in t.events); r['fautes']=sum(e.kind=='faute' for e in t.events); return {'cotes':r,'appuis':{z:dict(v) for z,v in ap.items()}}
 def relire(d):
     T=Counter(); A=defaultdict(Counter)
     for f in glob.glob(d+'/**/cotes-*.json',recursive=True):

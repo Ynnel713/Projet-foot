@@ -4876,3 +4876,21 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : peu de duels jusqu'au `03c` (D-157) ; une seule source réelle.
 - **À relire** : `CONTROL_AWAY_SHARE` contre le réel au `03f` (part des porteurs qui s'éloignent de l'adversaire, D-77 : 45 % au réel) ; propriétaire, 31/12/2026 : « Oui, provisoire ».
 - **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires, à confirmer par le propriétaire à l'œil.
+
+### DEC-378 — Pressing : plus de duels, un peu moins de buts, gardé (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03c`
+- **Constat** : tacles 3,4 → 9,7 par match, fautes 3,4 → 6,5, grappes 21,2 → 16,9 % ; buts 2,42 → 2,24 (392 matchs de chaque), sous le critère d'arrêt écrit (2,3) ; course rapide des défenseurs centraux et des milieux défensifs − 11 %.
+- **Réponses du propriétaire** : « Garder le pressing » (buts en dette, à rattraper au jeu sur les côtés puis aux duels et frappes) ; « Oui, nouveaux repères » (courses) ; « Oui, on garde les deux » (Marking avec Pace, Marking avec Acceleration, sur la place du marqueur pendant une passe adverse).
+- **Décision** : `03c` gardé ; dette D-158 ; deux paires déclarées dans la carte des attributs ; références des gardes de course déplacées sur la série `f32`.
+- **Risque** : moins de buts jusqu'au `03b` au moins.
+- **Statut** : validée par le propriétaire le 31/12/2026 (citations ci-dessus).
+
+### DEC-379 — Réglages du lot 03c (Claude, provisoire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03c`
+- **Décision** : `_ATTEMPT_BASELINE` 0,047 → 0,165 et `_ATTEMPT_AMPLITUDE` 0,033 → 0,115 (remplace le calage du `11s`, 16/11/2026, fait quand les défenseurs collaient au porteur) ; `TRIGGER_S` 5 → 3 s (remplace la valeur du 02/11/2026) ; pressing d'équipe lancé, receveur gêné, sur une passe d'au moins 3 m vers l'avant ou une réception en reculant vers son but, plus sur une passe en retrait.
+- **Alternatives rejetées** : sortir plus souvent au contact (tacles presque inchangés) ; pressing de 2 s (2,1 buts sur 48 matchs) ; sans la réception en reculant (aucune différence établie sur 192 matchs).
+- **Risques** : le porteur est encore serré à moins de 1,5 m 12 % du temps, contre 2,8 % au réel : si ce contact baisse, le taux de tentative sera à recaler.
+- **À relire** : les trois valeurs, à l'œil par le propriétaire ; le taux, à l'étape 4.
+- **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
