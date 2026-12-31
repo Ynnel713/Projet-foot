@@ -1,0 +1,45 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "sortir15",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.PRESS_REACH_S=1.5",
+   "reunir": ""
+  },
+  {
+   "nom": "sortir10",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.PRESS_REACH_S=1.0",
+   "reunir": ""
+  },
+  {
+   "nom": "sortir05",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.PRESS_REACH_S=0.6",
+   "reunir": ""
+  },
+  {
+   "nom": "toujours",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.CONTAIN_IN_PRESS=1",
+   "reunir": ""
+  },
+  {
+   "nom": "trois",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} defense.PRESS_REACH_S=1.0 defense.TRIGGER_S=3",
+   "reunir": ""
+  }
+ ]
+}

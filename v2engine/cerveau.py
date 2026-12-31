@@ -18,7 +18,7 @@ from v2engine.anticipation import loose_ball_target, reaction_delay_s, receiving
 from v2engine.attaque_surface import cross_coming, guard_place, staging_spot, timing_probability, zone_spot
 from v2engine.ball_state import BallState
 from v2engine.bloc import Bloc, holds_place, return_share
-from v2engine.decision import CONTRE_ATTAQUE, dribble_speed_factor
+from v2engine.decision import CONTRE_ATTAQUE, DRIBBLE_REACH_M, dribble_speed_factor
 from v2engine.defense import (COMPENSATION, COUVERTURE, MARQUAGE, PRESSEUR, ZONE_SURFACE,
                               DefensiveRoles, arrival_time_s, own_goal, replacement_intensity, follow_intensity,
                               end_threat_episode, leave_probability, rest_defense_count, retreat_intensity,
@@ -340,6 +340,26 @@ def keeper_reception_target(keeper: PlayerState) -> Vec2:
     return Vec2(edge, keeper.position.y)
 
 
+# poids de l'écart à l'adversaire au contact, contre 1 pour l'avant : collé à lui, il s'en détourne ; nul à 5 m (`pressure`)
+CONTROL_AWAY_SHARE = 2.0
+
+
+def control_target(player: PlayerState, players: list[PlayerState]) -> Vec2:
+    """Où va un joueur de champ pendant son contrôle (`format-court/03a`) : vers l'avant, sans quitter son couloir loin du but, puis
+    droit au but à la surface ; il s'écarte de l'adversaire le plus proche, d'autant plus qu'il en est gêné (`pressure`)."""
+    goal = OPPONENT_GOAL[player.team]
+    away = max(abs(goal.x - player.position.x), PENALTY_AREA_DEPTH_M)
+    ahead = Vec2(goal.x, player.position.y + (goal.y - player.position.y) * PENALTY_AREA_DEPTH_M / away) - player.position
+    way = ahead.normalized() if ahead.length() > 1e-9 else Vec2(0.0, 0.0)
+    rivals = [p for p in players if p.team != player.team]
+    if rivals:
+        nearest = min(rivals, key=lambda p: p.position.distance_to(player.position))
+        off = player.position - nearest.position
+        if off.length() > 1e-9:
+            way = way + off.normalized() * (CONTROL_AWAY_SHARE * pressure(player, rivals))
+    return clamp_to_pitch(player.position + way * DRIBBLE_REACH_M) if way.length() > 1e-9 else player.position
+
+
 def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, players: list[PlayerState],
            minute: float, runs: dict[str, tuple[Vec2, float] | tuple[Vec2, float, str]] | None, situation: str | None = None,
            bloc: Bloc | None = None, defense: DefensiveRoles | None = None,
@@ -352,7 +372,7 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
         return _keeper(player, ball, seen, players, minute, runs, situation, bloc, defense, transition)
     if role == PORTEUR:
         if ball.receiving:  # pendant sa réception, il avance au pas de contrôle (v2-socle/06)
-            aim = keeper_reception_target(player) if player.poste == "GK" else OPPONENT_GOAL[player.team]
+            aim = keeper_reception_target(player) if player.poste == "GK" else control_target(player, players)
             return make(role, "contrôler", aim, RECEPTION_SPEED_FACTOR,
                              reason="temps de réception, il lève la tête")
         if ball.pending is not None and ball.pending[0] == player.name:  # ticket v2-realisme/07e

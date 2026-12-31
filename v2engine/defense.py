@@ -142,7 +142,7 @@ from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_
 from v2engine.movement import (PlayerState, accel_tau_s, distance_covered_m, max_speed_mps, time_to_meet_s,
                                turn_rate_rad_s)
 from v2engine.possession import MISS_RETRY_S
-from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
+from v2engine.situation import DEFENSE_PLACEE, FINAL_THIRD_M, TRANSITION_DEFENSIVE
 
 if TYPE_CHECKING:
     from v2engine.perception_memory import PerceptionMemory
@@ -206,6 +206,9 @@ FOLLOW_M = 15.0
 # sur le même arc (`SHADOW_M`). Diagnostic (20 matchs) : presseur à 1,5 m en médiane mais ligne de tir couverte dans
 # 21 % des tirs de 16 à 25 m, 9 % contrés. 25 m : portée des frappes de loin retenues au 18m (8 tirs sur 167 au-delà).
 SHOT_LANE_RANGE_M = 25.0
+PRESS_REACH_S = 99.0  # ESSAI
+CONTAIN_IN_PRESS = 0.0  # ESSAI
+CONTAIN_SLOPE = 0.1  # mètre laissé au porteur par mètre qui le sépare du but, sans pressing d'équipe (`contain_margin_m`)
 OPTION_RANGE_M = 40.0  # receveurs considérés par le presseur (même portée que l'indicateur des solutions de passe)
 BACKWARD_MPS = 0.5  # porteur qui reçoit en reculant vers son but : vitesse vers son but au-delà de 0,5 m/s
 BACKWARD_PASS_M = 3.0  # passe en retrait : le receveur est au moins 3 m plus près de son but (réserve A2 de l'expert)
@@ -417,6 +420,15 @@ def standoff_margin_m(presser: PlayerState, holder: PlayerState, ball: Vec2, goa
     return max(0.0, distance_covered_m(speed, top, tau_s, time_s) - speed * time_s)
 
 
+def contain_margin_m(presser: PlayerState, holder: PlayerState, goal: Vec2) -> float:
+    """Distance (m) qu'il laisse en plus au porteur quand son équipe ne presse pas (`format-court/03a`) : il le contient, d'autant
+    plus loin que `goal`, le but défendu, est loin, jusqu'à la ligne médiane. Au réel, l'adversaire le plus proche est à 3,3 m du
+    porteur à 15 m du but, 5,3 à 35 m, 7,5 à 55 m et 8,9 à 75 m (20 matchs SkillCorner) : `CONTAIN_SLOPE`. Un joueur agressif
+    contient de plus près, dans le rapport de sa distance d'arrêt (Aggression)."""
+    away = min(holder.position.distance_to(goal), PITCH_LENGTH_M / 2.0)
+    return CONTAIN_SLOPE * away * stop_distance_m(presser) / _STOP_M[0]
+
+
 def follow_probability(player: PlayerState) -> float:
     return _curve(effective_rating(player, "Teamwork"), _FOLLOWS)
 
@@ -587,7 +599,9 @@ class DefensiveRoles:
         if previous is None or previous[0] == holder.name or previous[1] != holder.team:
             return
         backward = holder.velocity.x * (1.0 if goal.x > holder.position.x else -1.0) > BACKWARD_MPS
-        if progress < previous[2] - BACKWARD_PASS_M or backward:
+        rivals = [p for p in players if p.team != holder.team and p.poste != "GK"]
+        reached = min((arrival_time_s(p, holder.position) for p in rivals), default=math.inf) <= PRESS_REACH_S
+        if reached and (progress < previous[2] - BACKWARD_PASS_M or backward):
             self.start_team_press("away" if holder.team == "home" else "home", players, now_s)
 
     def _lane(self, presser: PlayerState, holder: PlayerState, players: list[PlayerState],
@@ -703,7 +717,10 @@ class DefensiveRoles:
                           key=lambda p: arrival_time_s(p, holder.position))
             self.holders[(PRESSEUR, holder.name)] = presser.name
             self.burst[presser.name] = (holder.name, now_s)
-        margin = standoff_margin_m(presser, holder, holder.position if ball.holder is None else ball.position, goal)
+        reach = holder.position if ball.holder is None else ball.position
+        margin = standoff_margin_m(presser, holder, reach, goal)
+        if (CONTAIN_IN_PRESS or self.trigger_until.get(team, 0.0) <= now_s) and arrival_time_s(presser, reach) >= arrival_time_s(holder, reach):
+            margin += contain_margin_m(presser, holder, goal)  # ni pressing d'équipe, ni ballon qu'il prendrait le premier
         if holder.position.distance_to(goal) <= SHOT_LANE_RANGE_M and self._reads_shot(presser, holder):
             target = press_point(presser, holder, None, aim=goal, margin_m=margin)  # ligne de tir (ticket v2-realisme/10k)
         else:
@@ -714,8 +731,8 @@ class DefensiveRoles:
             places.get(presser.name), reaction_delay_s(presser))
         free.remove(presser)
         self._reserve_coverer(presser, target, holder.name, places, goal)
-        own_half = holder.position.distance_to(Vec2(goal.x, holder.position.y)) <= PITCH_LENGTH_M / 2.0
-        if own_half and free and holder.position.distance_to(goal) > 1e-9:  # porteur dans le but : rien à couvrir
+        near_goal = abs(holder.position.x - goal.x) <= PITCH_LENGTH_M - FINAL_THIRD_M  # dernier tiers du porteur (format-court/03a)
+        if near_goal and free and holder.position.distance_to(goal) > 1e-9:  # porteur dans le but : rien à couvrir
             spot = _goal_side(holder.position, goal, COVER_DEPTH_M)
             # le couvreur d'une sortie en cours (marquage, suivi : attribués après) est réservé dès maintenant (10b2)
             self.reserved |= {coverer for name, (coverer, mate) in self.exit_cover.items()

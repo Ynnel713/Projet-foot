@@ -59,6 +59,9 @@ class BallState:
     # Receveur pris dans le dos (ticket v2-realisme/L20a1, seconde version) : (receveur, instant du départ de la passe,
     # décision), lue au départ de la passe puis à chacun de ses tours de tête (08c) ; effacée à chaque nouvelle passe.
     receiver_pinned: tuple[str, float, bool] | None = None
+    # Rendez-vous du receveur (`format-court/03a`, `rendez_vous.waiting_point`) : (receveur, point où il laisse venir le ballon),
+    # relu à chaque pas ; `None` : il va au premier contact. Effacé à chaque nouvelle passe.
+    waiting: tuple[str, Vec2] | None = None
     receiving: bool = False  # porteur encore dans son temps de réception, avant sa première décision (v2-socle/06)
     # Duels (v2-socle/03) : défenseurs ayant déjà tenté leur tacle dans la confrontation en cours avec
     # `engaged_holder`, et instant jusqu'auquel un défenseur au tacle raté ne peut plus tacler.
