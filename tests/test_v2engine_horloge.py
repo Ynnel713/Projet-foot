@@ -96,9 +96,18 @@ def test_readers_of_the_seventieth_minute_follow_the_displayed_clock() -> None:
 
 def test_in_a_match_the_clock_stops_after_three_seconds_of_dead_ball_or_six_after_a_goal() -> None:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
-    random.seed(18)  # deux buts, quatre longs arrêts
-    trace = simulate_match(clubs[0], clubs[13], duration_minutes=4.0, record_every=1)
     scale = 2700.0 / 120.0
+    for seed in range(18, 40):  # premier match court avec un but et trois longs arrêts : la graine change avec le moteur
+        random.seed(seed)
+        trace = simulate_match(clubs[0], clubs[13], duration_minutes=4.0, record_every=1)
+        runs = _dead_runs(trace, scale)
+        if len(runs) >= 3 and SHOWN_GOAL_S in runs:
+            return
+    raise AssertionError("aucun match avec un but et trois longs arrêts")
+
+
+def _dead_runs(trace, scale: float) -> list[float]:
+    """Temps compté par le chrono à chaque long arrêt du match, vérifié ; en jeu, le chrono avance."""
     goals, runs, k = {round(g.minute * 600) for g in trace.goals}, [], 0
     while k < len(trace.ticks):
         end = k
@@ -112,4 +121,4 @@ def test_in_a_match_the_clock_stops_after_three_seconds_of_dead_ball_or_six_afte
         elif end == k and k + 1 < len(trace.ticks) and trace.ticks[k + 1].clock > trace.ticks[k].clock:
             assert (trace.ticks[k + 1].clock - trace.ticks[k].clock) / scale == pytest.approx(0.1)  # en jeu, il avance
         k = max(end, k + 1)
-    assert len(runs) >= 3 and SHOWN_GOAL_S in runs
+    return runs
