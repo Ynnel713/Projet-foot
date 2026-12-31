@@ -1,0 +1,13 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "coupes",
+   "ref": "",
+   "debut": 400,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/coupes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}
