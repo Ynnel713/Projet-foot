@@ -1,0 +1,54 @@
+cotes200
+cotes3c
+match
+match2
+montee-apres
+normal-ailier-BukayoSaka
+normal-ailier-LamineYamal
+normal-ailier-MichaelOlise
+normal-buteur-ErlingHaaland
+normal-buteur-HarryKane
+normal-buteur-KylianMbappe
+normal-milieu-FedericoValverde
+normal-milieu-JudeBellingham
+normal-milieu-Pedri
+== f32/montee-avant
+passes vers l'avant : 7039 dans 36 matchs, 2318 dans 20 vrais ; demi-intervalle de l'excès à 2 s 0.313 m, visible 8 fois sur 10 0.447 m : lire
+  avance des cinq partenaires (m) : moteur repesé | réel | écart
+    - 2 s      -1.83 [-1.92 ; -1.71] | -0.11 [-0.26 ; +0.04] | -1.72 [-1.92 ; -1.51]
+    - 1 s      -0.98 [-1.03 ; -0.92] | -0.12 [-0.21 ; -0.04] | -0.86 [-0.97 ; -0.74]
+    réception  +1.74 [+1.65 ; +1.82] | +0.59 [+0.48 ; +0.71] | +1.15 [+0.96 ; +1.32]
+    + 2 s      +2.76 [+2.62 ; +2.89] | +1.21 [+1.01 ; +1.43] | +1.55 [+1.23 ; +1.85]
+    + 4 s      +5.84 [+5.56 ; +6.11] | +2.94 [+2.46 ; +3.38] | +2.91 [+2.21 ; +3.57]
+  excès à 2 s, places réelles estimées comprises : +1.31 [+1.06 ; +1.55] ; sans repesage (définition du L48a) : +1.34
+  à leur place : part de l'excès +0.77 [+0.75 ; +0.79] ; part des partenaires 0.78 ; excès par joueur +1.53 [+1.20 ; +1.84] m
+  en appel : part de l'excès +0.20 [+0.19 ; +0.22] ; part des partenaires 0.21 ; excès par joueur +1.51 [+1.18 ; +1.82] m
+  autre rôle : part de l'excès +0.03 [+0.02 ; +0.04] ; part des partenaires 0.01 ; excès par joueur +3.29 [+2.82 ; +3.78] m
+  vitesse de l'excès (m/s) : avant la passe +0.86 [+0.75 ; +0.96] ; pendant le vol +0.81 [+0.65 ; +0.95] ; après le contrôle +0.76 [+0.59 ; +0.94] ; vol (s) 1.32 | 1.16
+  pendant le vol moins après le contrôle : +0.05 [-0.03 ; +0.13] ; moins avant la passe : -0.05 [-0.13 ; +0.04]
+  ligne par mètre de ballon, tous les points : moteur +0.624 [+0.614 ; +0.634] (consigne 0.65) | réel +0.620 [+0.605 ; +0.632] | rapport +0.994 [+0.969 ; +1.018]
+  ligne par mètre de ballon, quatre derniers vus : moteur +0.724 [+0.714 ; +0.735] (consigne 0.65) | réel +0.838 [+0.822 ; +0.858] | rapport +1.158 [+1.131 ; +1.188]
+
+=> VERDICT : les joueurs à leur place portent l'excès
+=> aucune forme : dette
+  à part : moteur non reçue ou perdue avant 2 s 1490, écartée 9616 | réel non reçue ou perdue avant 2 s 346, écartée 7466
+== f34/montee-apres
+passes vers l'avant : 6960 dans 36 matchs, 2318 dans 20 vrais ; demi-intervalle de l'excès à 2 s 0.316 m, visible 8 fois sur 10 0.451 m : lire
+  avance des cinq partenaires (m) : moteur repesé | réel | écart
+    - 2 s      -1.67 [-1.78 ; -1.57] | -0.11 [-0.26 ; +0.04] | -1.56 [-1.75 ; -1.36]
+    - 1 s      -0.90 [-0.96 ; -0.84] | -0.12 [-0.21 ; -0.04] | -0.78 [-0.89 ; -0.65]
+    réception  +1.65 [+1.55 ; +1.75] | +0.59 [+0.48 ; +0.71] | +1.06 [+0.86 ; +1.24]
+    + 2 s      +2.63 [+2.48 ; +2.77] | +1.21 [+1.01 ; +1.43] | +1.42 [+1.09 ; +1.72]
+    + 4 s      +5.67 [+5.36 ; +5.94] | +2.94 [+2.46 ; +3.38] | +2.73 [+2.05 ; +3.38]
+  excès à 2 s, places réelles estimées comprises : +1.19 [+0.94 ; +1.44] ; sans repesage (définition du L48a) : +1.16
+  à leur place : part de l'excès +0.76 [+0.74 ; +0.77] ; part des partenaires 0.78 ; excès par joueur +1.38 [+1.04 ; +1.69] m
+  en appel : part de l'excès +0.21 [+0.20 ; +0.23] ; part des partenaires 0.21 ; excès par joueur +1.42 [+1.07 ; +1.76] m
+  autre rôle : part de l'excès +0.03 [+0.02 ; +0.05] ; part des partenaires 0.01 ; excès par joueur +3.36 [+2.93 ; +3.88] m
+  vitesse de l'excès (m/s) : avant la passe +0.78 [+0.68 ; +0.88] ; pendant le vol +0.73 [+0.57 ; +0.88] ; après le contrôle +0.71 [+0.54 ; +0.89] ; vol (s) 1.33 | 1.16
+  pendant le vol moins après le contrôle : +0.02 [-0.06 ; +0.10] ; moins avant la passe : -0.04 [-0.13 ; +0.04]
+  ligne par mètre de ballon, tous les points : moteur +0.635 [+0.627 ; +0.644] (consigne 0.65) | réel +0.620 [+0.605 ; +0.632] | rapport +0.977 [+0.949 ; +0.999]
+  ligne par mètre de ballon, quatre derniers vus : moteur +0.737 [+0.728 ; +0.747] (consigne 0.65) | réel +0.838 [+0.822 ; +0.858] | rapport +1.137 [+1.112 ; +1.167]
+
+=> VERDICT : les joueurs à leur place portent l'excès
+=> aucune forme : dette
+  à part : moteur non reçue ou perdue avant 2 s 1407, écartée 9905 | réel non reçue ou perdue avant 2 s 346, écartée 7466

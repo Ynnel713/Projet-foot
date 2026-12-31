@@ -4876,3 +4876,22 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Risques** : peu de duels jusqu'au `03c` (D-157) ; une seule source réelle.
 - **À relire** : `CONTROL_AWAY_SHARE` contre le réel au `03f` (part des porteurs qui s'éloignent de l'adversaire, D-77 : 45 % au réel) ; propriétaire, 31/12/2026 : « Oui, provisoire ».
 - **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires, à confirmer par le propriétaire à l'œil.
+
+### DEC-378 — Pressing : plus de duels, un peu moins de buts, gardé (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03c`
+- **Constat, sur la première version** : tacles 3,4 → 9,7 par match, fautes 3,4 → 6,5, grappes 21,2 → 16,9 % ; buts 2,42 → 2,24 (392 matchs de chaque), sous le critère d'arrêt écrit (2,3) ; course rapide des défenseurs centraux et des milieux défensifs − 11 %.
+- **Réponses du propriétaire** : « Garder le pressing (Recommandé) » (buts en dette, à rattraper au jeu sur les côtés puis aux duels et frappes) ; « Oui, nouveaux repères (Recommandé) » (courses) ; « Oui, on garde les deux (Recommandé) » (Marking avec Pace ou Acceleration sur la place du marqueur ; le cas n'existe plus dans la version livrée, rien n'est déclaré).
+- **Suite** : version livrée plus simple (DEC-379), tous effets de même sens et plus petits : tacles 9,5, fautes 6,5, grappes 17,3 %, buts 2,31 (2,27 sur les 200 matchs prévus), courses rapides − 8 %.
+- **Décision** : `03c` gardé ; dette D-158 ; références des gardes de course déplacées sur la série `f34`.
+- **Risque** : buts au bas de la bande jusqu'au `03b` au moins.
+- **Statut** : validée par le propriétaire le 31/12/2026 (citations ci-dessus).
+
+### DEC-379 — Réglages du lot 03c (Claude, provisoire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03c`
+- **Décision** : `_ATTEMPT_BASELINE` 0,047 → 0,165 et `_ATTEMPT_AMPLITUDE` 0,033 → 0,115 (remplace le calage du `11s`, 16/11/2026, fait quand les défenseurs collaient au porteur) ; `TRIGGER_S` 5 → 3 s (remplace la valeur du 02/11/2026).
+- **Alternatives rejetées** : sortir plus souvent au contact (tacles presque inchangés) ; pressing d'équipe lancé sur la passe vers l'avant au lieu du retrait (codé, puis retiré : sur 192 mêmes matchs, grappes, tacles et tirs inchangés, buts 2,20 contre 2,36, aucun gain prouvé) ; pressing de 2 s (2,1 buts sur 48 matchs : écart non établi, alors que grappes et contact y sont plus proches du réel).
+- **Risques** : le choix de 3 s contre 2 s n'est pas prouvé ; le porteur est encore serré à moins de 1,5 m 12 % du temps, contre 2,8 % au réel : si ce contact baisse, le taux de tentative sera à recaler.
+- **À relire** : la durée (2 ou 3 s) quand les buts seront revenus dans la bande, au plus tard à l'étape 6 (`L174`) ; le taux, à l'étape 4 ; les trois valeurs à l'œil par le propriétaire.
+- **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.

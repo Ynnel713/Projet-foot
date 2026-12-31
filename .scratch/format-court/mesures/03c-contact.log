@@ -1,0 +1,34 @@
+Temps en pressing d'équipe et contact, 4 mêmes matchs (graines 0 à 3), session cloud, contact_moteur.py. Avant (moteur du 03a) :
+pressing équipe 0.474 contact 0.12
+c facteur x100 45.71
+c action None 1.0
+c équipe >50 0.42
+c depuis 0-1 s 0.4
+c depuis 1-2 s 0.34
+c porteur <2 m/s 0.33
+c équipe 25-50 0.28
+c défenseur <2 m/s 0.25
+c depuis 2-4 s 0.23
+c équipe <25m 0.1
+c seul 25-50 0.1
+c seul >50 0.07
+c depuis 4 s+ 0.03
+c seul <25m 0.03
+c interdit de tacle 0.0
+Livré :
+pressing équipe 0.321 contact 0.109
+c facteur x100 48.72
+c action None 1.0
+c depuis 0-1 s 0.44
+c porteur <2 m/s 0.39
+c équipe >50 0.35
+c depuis 1-2 s 0.31
+c défenseur <2 m/s 0.29
+c depuis 2-4 s 0.22
+c équipe 25-50 0.2
+c seul 25-50 0.14
+c équipe <25m 0.11
+c seul >50 0.11
+c seul <25m 0.09
+c depuis 4 s+ 0.04
+c interdit de tacle 0.01

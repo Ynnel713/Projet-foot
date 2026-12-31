@@ -25,8 +25,11 @@ from v2engine.possession import deflect
 # conservé (~x2 entre notes extrêmes, comme l'ancien 0,5 ± 0,35). Recalibré après le facteur de tentative du 11h
 # (ticket v2-realisme/11s, valeurs validées par le propriétaire le 16/11/2026) : 0,03 ± 0,021 donnait 38,6 tacles au
 # taux de base mais 22,5 avec le facteur (moyenne 0,61, diagnostic 11r) ; les deux multipliés par 1,567.
-_ATTEMPT_BASELINE = 0.047
-_ATTEMPT_AMPLITUDE = 0.033
+# `format-court/03c` (provisoire) : multipliés par 3,5, écart entre notes extrêmes gardé. L'ancien taux était calé sur des défenseurs
+# collés au porteur ; depuis le `03a` ils contiennent, et à ce taux le contact (encore 14 % du temps, 2,8 % au réel) ne donnait plus que 3
+# tacles par match. À recaler quand ce contact baissera. Cible par minute de jeu : ~35 tacles et 22 fautes en 90 min, soit 9,3 et 5,9 en 24 min.
+_ATTEMPT_BASELINE = 0.165
+_ATTEMPT_AMPLITUDE = 0.115
 
 # Probabilité de BASE qu'un tacle (gagné ou raté : un tacle qui touche le ballon peut aussi faucher) soit une faute,
 # modulée par Aggression seule -- contrepartie du guide (plus de duels tentés, plus de fautes), indépendante de
