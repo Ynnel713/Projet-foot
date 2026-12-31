@@ -1,0 +1,90 @@
+
+== milieu {'Federico Valverde': 36, 'Jude Bellingham': 36, 'Pedri': 36}
+  choix pass                               23.28     22.39     21.69   écart max en écarts-types d'un match : 0.29
+  choix dribble                             3.06     10.72      2.47   écart max en écarts-types d'un match : 1.66
+  choix take_on                             0.00      0.36      0.00   écart max en écarts-types d'un match : 0.96
+  choix hook                                0.00      0.67      0.25   écart max en écarts-types d'un match : 0.87
+  choix shot                                0.25      0.61      0.03   écart max en écarts-types d'un match : 0.95
+  passes en l'air                           0.00      0.00      0.00   écart max en écarts-types d'un match : 0.00
+  de première                               4.31      4.08      5.72   écart max en écarts-types d'un match : 0.67
+  passes longues (25 m)                     3.17      4.67      4.33   écart max en écarts-types d'un match : 0.71
+  passes vers l'avant (8 m)                 6.36      8.44     10.14   écart max en écarts-types d'un match : 1.08
+  longueur de passe (m)                    16.51     18.28     18.65   écart max en écarts-types d'un match : 1.15
+  ballon au pied (s)                       31.53     35.11     24.43   écart max en écarts-types d'un match : 1.09
+  hauteur moyenne (m)                      48.04     46.46     46.25   écart max en écarts-types d'un match : 0.70
+  écart à l'axe (m)                         7.11      7.70      6.98   écart max en écarts-types d'un match : 1.54
+  dispersion de position (m)               24.78     25.56     24.00   écart max en écarts-types d'un match : 1.44
+  temps dans la surface adverse (s)        14.36     18.93      0.08   écart max en écarts-types d'un match : 1.84
+  distance (m)                           5130.69   4976.44   4650.14   écart max en écarts-types d'un match : 1.99
+  course rapide (m)                       606.53    554.20    263.91   écart max en écarts-types d'un match : 2.01
+  tirs                                      0.33      0.69      0.03   écart max en écarts-types d'un match : 0.99
+  buts                                      0.03      0.11      0.03   écart max en écarts-types d'un match : 0.36
+  tacles et contres                         0.19      0.25      0.39   écart max en écarts-types d'un match : 0.33
+  fautes                                    0.17      0.47      0.17   écart max en écarts-types d'un match : 0.57
+  pressing (s)                             92.28     78.40     75.89   écart max en écarts-types d'un match : 0.87
+  reconnu sur 1 match(s) : 95% (hasard 33%)
+  reconnu sur 5 match(s) : 100% (hasard 33%)
+
+== ailier {'Bukayo Saka': 36, 'Lamine Yamal': 36, 'Michael Olise': 36}
+  choix pass                               19.39     25.58     24.78   écart max en écarts-types d'un match : 1.07
+  choix dribble                            25.19     19.31     13.33   écart max en écarts-types d'un match : 1.18
+  choix take_on                             0.17      0.42      0.11   écart max en écarts-types d'un match : 0.57
+  choix hook                                0.56      0.81      0.17   écart max en écarts-types d'un match : 0.80
+  choix shot                                1.69      0.58      0.61   écart max en écarts-types d'un match : 1.05
+  passes en l'air                           0.44      1.44      0.83   écart max en écarts-types d'un match : 1.03
+  de première                               2.86      5.92      6.58   écart max en écarts-types d'un match : 1.32
+  passes longues (25 m)                     3.22      9.44      8.86   écart max en écarts-types d'un match : 1.63
+  passes vers l'avant (8 m)                 2.14      6.36      5.67   écart max en écarts-types d'un match : 1.52
+  longueur de passe (m)                    16.29     21.93     21.62   écart max en écarts-types d'un match : 1.66
+  ballon au pied (s)                       43.92     42.26     35.78   écart max en écarts-types d'un match : 0.73
+  hauteur moyenne (m)                      57.10     54.45     54.31   écart max en écarts-types d'un match : 1.04
+  écart à l'axe (m)                        14.17     16.62     16.76   écart max en écarts-types d'un match : 1.94
+  dispersion de position (m)               25.53     24.76     24.86   écart max en écarts-types d'un match : 0.69
+  temps dans la surface adverse (s)        41.17     17.44     14.40   écart max en écarts-types d'un match : 1.57
+  distance (m)                           5162.23   5005.85   5090.35   écart max en écarts-types d'un match : 1.01
+  course rapide (m)                       662.47    538.46    569.07   écart max en écarts-types d'un match : 1.19
+  tirs                                      1.86      0.61      0.72   écart max en écarts-types d'un match : 1.10
+  buts                                      0.36      0.14      0.19   écart max en écarts-types d'un match : 0.46
+  tacles et contres                         0.08      0.42      0.11   écart max en écarts-types d'un match : 0.62
+  fautes                                    0.11      0.00      0.03   écart max en écarts-types d'un match : 0.53
+  pressing (s)                             87.74     93.35     88.54   écart max en écarts-types d'un match : 0.23
+  reconnu sur 1 match(s) : 81% (hasard 33%)
+  reconnu sur 5 match(s) : 95% (hasard 33%)
+
+== buteur {'Erling Haaland': 36, 'Harry Kane': 36, 'Kylian Mbappé': 36}
+  choix pass                               21.31     20.58     16.03   écart max en écarts-types d'un match : 1.07
+  choix dribble                            20.61      7.00     59.89   écart max en écarts-types d'un match : 1.99
+  choix take_on                             0.17      0.00      1.47   écart max en écarts-types d'un match : 1.39
+  choix hook                                0.25      0.00      2.17   écart max en écarts-types d'un match : 1.63
+  choix shot                                4.47      3.86      5.50   écart max en écarts-types d'un match : 0.66
+  passes en l'air                           0.22      0.00      0.31   écart max en écarts-types d'un match : 0.76
+  de première                               2.22      4.00      0.81   écart max en écarts-types d'un match : 1.60
+  passes longues (25 m)                     3.22      3.89      2.42   écart max en écarts-types d'un match : 0.72
+  passes vers l'avant (8 m)                 0.58      1.75      1.44   écart max en écarts-types d'un match : 0.95
+  longueur de passe (m)                    16.20     17.08     16.14   écart max en écarts-types d'un match : 0.44
+  ballon au pied (s)                       53.97     34.69     71.92   écart max en écarts-types d'un match : 1.73
+  hauteur moyenne (m)                      64.74     65.46     64.04   écart max en écarts-types d'un match : 0.59
+  écart à l'axe (m)                         6.46      5.75      6.52   écart max en écarts-types d'un match : 1.21
+  dispersion de position (m)               23.82     21.74     23.95   écart max en écarts-types d'un match : 1.25
+  temps dans la surface adverse (s)       118.14     99.82    109.06   écart max en écarts-types d'un match : 0.55
+  distance (m)                           5373.08   4888.46   5413.24   écart max en écarts-types d'un match : 1.90
+  course rapide (m)                       904.24    498.85    986.04   écart max en écarts-types d'un match : 1.98
+  tirs                                      4.86      4.17      5.67   écart max en écarts-types d'un match : 0.60
+  buts                                      1.00      0.58      1.17   écart max en écarts-types d'un match : 0.68
+  tacles et contres                         0.17      0.06      0.86   écart max en écarts-types d'un match : 1.11
+  fautes                                    0.64      0.19      0.08   écart max en écarts-types d'un match : 0.95
+  pressing (s)                            284.71    144.67    279.26   écart max en écarts-types d'un match : 1.50
+  reconnu sur 1 match(s) : 94% (hasard 33%)
+  reconnu sur 5 match(s) : 100% (hasard 33%)
+
+variété des tirs : 4309 ; 66 sortes, équivalent à 30.0 sortes également fréquentes ; deux à la suite de la même sorte : 5%
+  les plus fréquentes : [('dribble / surface / axe', '12%'), ('passe au sol / surface / axe', '10%'), ('passe en profondeur / surface / axe', '6%'), ('centre / surface / axe', '6%'), ('centre / près / axe', '6%'), ('dribble / près / axe', '5%')]
+   origine {'dribble': '32%', 'passe au sol': '21%', 'passe en profondeur': '18%', 'centre': '14%', 'passe en retrait': '6%', 'récupération': '6%', 'rebond': '2%', 'penalty': '1%', 'coup franc': '1%'}
+   gardien {'None': '62%', 'plongeon': '14%', 'figé': '13%', 'pas': '9%', 'contre-pied': '1%'}
+   suites d'actions distinctes : 162 [('passe > passe > passe > tir', '66%'), ('passe > passe > tir', '3%'), ('tir', '3%'), ('remise > tir', '2%')]
+
+variété des buts : 805 ; 53 sortes, équivalent à 24.1 sortes également fréquentes ; deux à la suite de la même sorte : 6%
+  les plus fréquentes : [('centre / près / axe', '12%'), ('dribble / surface / axe', '12%'), ('dribble / près / axe', '9%'), ('passe au sol / près / axe', '7%'), ('passe au sol / surface / axe', '6%'), ('passe en profondeur / surface / axe', '5%')]
+   origine {'dribble': '28%', 'passe au sol': '18%', 'centre': '18%', 'passe en profondeur': '14%', 'récupération': '9%', 'passe en retrait': '6%', 'penalty': '4%', 'rebond': '2%', 'coup franc': '1%'}
+   gardien {'plongeon': '43%', 'figé': '41%', 'None': '9%', 'contre-pied': '6%', 'pas': '0%'}
+   suites d'actions distinctes : 66 [('passe > passe > passe > tir', '63%'), ('remise > tir', '5%'), ('tir', '4%'), ('passe > passe > perte > tir', '3%')]

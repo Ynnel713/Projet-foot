@@ -245,6 +245,8 @@ def receiving_point(player: PlayerState, ball) -> Vec2:
     à sa portée et au passage, celui du gardien qui sort (`first_touch`, ticket v2-realisme/L204, DEC-326) ; s'il ne peut
     le toucher nulle part, le dernier point du vol sur le terrain. Lu par le receveur, la défense, l'attaque de la surface
     et le gardien."""
+    if ball.waiting is not None and ball.waiting[0] == player.name:
+        return ball.waiting[1]  # personne ne le gêne : il laisse venir le ballon (format-court/03a)
     if not ball.landed and hauteur.time_to_ground(ball.z, ball.vz) > 0.0:
         # il laisse descendre le ballon (ticket v2-realisme/43i) : à hauteur de poitrine, même si le ballon est disputé
         head = ball.head_for_receiver and player.name not in ball.let_drop

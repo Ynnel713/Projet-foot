@@ -4858,3 +4858,12 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Demande** : « Les chantiers prioritairez selon moi sont le pressing et le jeu latéral qui est quasi inexistant pour le moment » ; puis « Corriger l'effet grappe également est prioritaire. Les joueurs sont un peu trop agglutinés ».
 - **Décision** : lot `03a` grappes, `03b` jeu sur les côtés, `03c` pressing ; les autres lots de l'étape 3 suivent. Les styles de coach au pressing (`L174`) restent à l'étape 6.
 - **Statut** : priorités du propriétaire du 31/12/2026 (citation ci-dessus) ; ordre entre les trois proposé par Claude.
+
+### DEC-376 — Le jeu s'aère au prix des tacles : lot 03a gardé, pressing juste après (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03a`
+- **Constat** : 100 mêmes matchs, contre l'étape 2 : buts 1,86 → 2,52, centres par équipe 1,47 → 4,59, buts nés d'un dribble 52 → 28 % ; mais tacles par match 10,6 → 3,4, fautes 5,9 → 3,4. Courses rapides : défenseurs centraux − 7 %, milieux défensifs + 9 %.
+- **Réponses du propriétaire** : « Garder, pressing juste après » ; « Oui, nouveaux repères ».
+- **Décision** : `03a` clos avec la dette D-157 ; le lot pressing (`03c`) passe avant le jeu sur les côtés (`03b`) ; références des gardes déplacées sur la série `f31`.
+- **Risque** : tant que le `03c` n'est pas livré, on voit peu de duels.
+- **Statut** : validée par le propriétaire le 31/12/2026 (citations ci-dessus).

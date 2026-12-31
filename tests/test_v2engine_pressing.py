@@ -237,7 +237,7 @@ def _shot_scene(x: float, anticipation: int) -> tuple[list[PlayerState], BallSta
 
 
 def test_shot_line_read_by_anticipation_within_25_m() -> None:
-    from v2engine.defense import SHOT_LANE_RANGE_M
+    from v2engine.defense import SHOT_LANE_RANGE_M, contain_margin_m
     from v2engine.flux import seed_streams
     assert SHOT_LANE_RANGE_M == 25.0
     seed_streams(10)
@@ -251,7 +251,8 @@ def test_shot_line_read_by_anticipation_within_25_m() -> None:
             reads += read
             target = defense.assignments["P"].target
             expected_spot = press_point(players[2], players[0], None, aim=Vec2(0.0, 34.0),
-                                        margin_m=standoff_margin_m(players[2], players[0], ball.position, Vec2(0.0, 34.0)))
+                                        margin_m=standoff_margin_m(players[2], players[0], ball.position, Vec2(0.0, 34.0))
+                                        + contain_margin_m(players[2], players[0], Vec2(0.0, 34.0)))  # format-court/03a
             assert (target.distance_to(expected_spot) < 1e-9) == read
         assert abs(reads / 2000 - expected) < 0.04
 
