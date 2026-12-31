@@ -23,36 +23,37 @@ def _expected_delay(receiver, ball: Vec2) -> float:
 
 
 def test_hardness_runs_from_the_ideal_speed_to_the_fastest_pass() -> None:
-    assert hard_ball_share(Vec2(3.0, 0.0)) == 0.0 and hard_ball_share(Vec2(6.0, 0.0)) == 0.0
-    assert hard_ball_share(Vec2(18.0, 0.0)) == pytest.approx(0.5)
+    assert hard_ball_share(Vec2(3.0, 0.0)) == 0.0 and hard_ball_share(Vec2(8.0, 0.0)) == 0.0
+    assert hard_ball_share(Vec2(19.0, 0.0)) == pytest.approx(0.5)
     assert hard_ball_share(Vec2(30.0, 0.0)) == 1.0 and hard_ball_share(Vec2(40.0, 0.0)) == 1.0
     assert [hard_ball_technique_share(_receiver(n)) for n in (11, 55, 99)] == pytest.approx([0.2, 0.5, 0.8])
 
 
-def test_validated_example_at_eighteen_metres_per_second() -> None:
-    """Exemple validé par le propriétaire : First Touch 55, ballon à 18 m/s ; Technique 11 / 55 / 99 : chance d'orienter
+def test_validated_example_halfway_to_the_hardest_ball() -> None:
+    """Exemple validé par le propriétaire : First Touch 55, ballon à mi-chemin du plus dur (18 m/s quand le ballon idéal
+    arrivait à 6, 19 depuis qu'il arrive à 8, `format-court/03b`) ; Technique 11 / 55 / 99 : chance d'orienter
     30 / 37,5 / 45 %, temps moyen 1,972 / 1,87 / 1,768 s (contrôle ramené de 2,3 à 1,7 s au L206 ;
-    validés à 2,668 / 2,53 / 2,392 s, même loi) ; ballon à 6 m/s : 50 %, 1,7 s."""
-    ball = Vec2(18.0, 0.0)
+    validés à 2,668 / 2,53 / 2,392 s, même loi) ; ballon idéal, 8 m/s : 50 %, 1,7 s."""
+    ball = Vec2(19.0, 0.0)
     for technique, chance, delay in ((11, 0.30, 1.972), (55, 0.375, 1.87), (99, 0.45, 1.768)):
         receiver = _receiver(technique)
         assert oriented_control_probability(receiver, ball) == pytest.approx(chance)
         assert _expected_delay(receiver, ball) == pytest.approx(delay)
     for technique in (11, 99):
-        assert oriented_control_probability(_receiver(technique), Vec2(6.0, 0.0)) == pytest.approx(0.5)
+        assert oriented_control_probability(_receiver(technique), Vec2(8.0, 0.0)) == pytest.approx(0.5)
 
 
 def test_faster_ball_longer_reception_higher_technique_shorter() -> None:
     """Critères du ticket, en scène contrôlée."""
     receiver = _receiver(55)
-    delays = [_expected_delay(receiver, Vec2(v, 0.0)) for v in (6.0, 12.0, 18.0, 24.0, 30.0)]
+    delays = [_expected_delay(receiver, Vec2(v, 0.0)) for v in (8.0, 12.0, 18.0, 24.0, 30.0)]
     assert delays == sorted(delays) and delays[0] < delays[-1]
     fast = Vec2(24.0, 0.0)
     assert _expected_delay(_receiver(99), fast) < _expected_delay(_receiver(55), fast) < _expected_delay(_receiver(11), fast)
 
 
 def test_the_draws_follow_the_law() -> None:
-    receiver, ball = _receiver(55), Vec2(18.0, 0.0)
+    receiver, ball = _receiver(55), Vec2(19.0, 0.0)
     seed_streams(7)
     share = sum(orients_control(receiver, ball) for _ in range(4000)) / 4000
     assert share == pytest.approx(0.375, abs=0.025)

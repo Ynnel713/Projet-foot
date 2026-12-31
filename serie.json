@@ -1,0 +1,21 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "avant",
+   "ref": "ccfd88b202de8d5d61d0672581fd830d80889a5b",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "apres",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

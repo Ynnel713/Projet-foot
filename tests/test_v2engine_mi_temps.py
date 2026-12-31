@@ -29,6 +29,10 @@ def test_half_time_resets_everyone_and_the_other_team_kicks_off() -> None:
     kickoffs = [r for r in trace.restarts if r.kind == KICKOFF]
     first, second = kickoffs[0], next(r for r in kickoffs if r.minute == half)
     assert first.minute == 0.0 and first.team != second.team
+    # dès la première image, la courte passe en retrait : un partenaire est déjà près du ballon (`format-court/03b`)
+    opening = trace.ticks[0]
+    near = sorted(p.position.distance_to(Vec2(PITCH_LENGTH_M / 2, PITCH_WIDTH_M / 2)) for p in opening.players if p.team == first.team)
+    assert near[1] < 10.5 and near[2] < 10.5
 
     # première image de la 2e période (un pas de 0,1 s après le replacement) : chacun à sa place de départ
     start = {**initial_positions(pick_best_formation(home), attacking_right=True),
@@ -36,8 +40,10 @@ def test_half_time_resets_everyone_and_the_other_team_kicks_off() -> None:
     center = Vec2(PITCH_LENGTH_M / 2, PITCH_WIDTH_M / 2)
     tick = next(t for t in trace.ticks if t.minute >= half)
     moved = [p.name for p in tick.players if p.position.distance_to(start[p.name]) >= 1.0]
-    assert len(moved) == 1  # seul l'engageur, posé sur le point central
-    assert next(p for p in tick.players if p.name == moved[0]).position.distance_to(center) < 1.0
+    # l'engageur, posé sur le point central, et ses deux partenaires, derrière lui dans leur camp (`format-court/03b`)
+    gaps = sorted(p.position.distance_to(center) for p in tick.players if p.name in moved)
+    assert len(moved) == 3 and gaps[0] < 1.0 and all(8.0 < g < 10.5 for g in gaps[1:])
+    assert {p.team for p in tick.players if p.name in moved} == {second.team}
     assert tick.ball.position.distance_to(center) < 5.0
 
 
