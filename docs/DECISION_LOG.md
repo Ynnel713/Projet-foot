@@ -4807,3 +4807,12 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Décision** : une clôture par étape ; tests des outils de mesure des tickets clos hors de la suite courante (`scripts/suite_github.ARCHIVES`, 70 % de son temps ; relancés avec `OUTILS=1` ou en nommant le fichier) ; contrôle « 99 contre 11 » complet une fois par étape ; suivi des estimations, `PLAN_V2`, `INDICATEURS_V2` et leçons arrêtés ; feuille de route ramenée à environ 43 h.
 - **Risques** : un ancien outil peut se casser sans bruit ; le relancer avec ses tests avant de s'en servir.
 - **Statut** : demande du propriétaire du 31/12/2026 (citation ci-dessus) ; moyens choisis par Claude.
+
+### DEC-370 — Personnalité : le style et le profil orientent les choix et les courses (Claude)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/02` ; applique la DEC-368 ; étend la DEC des styles du 05/12/2026 (le style ne changeait que la place)
+- **Question** : comment faire sentir la différence entre deux très bons joueurs sans changer leur réussite ?
+- **Décision** : un penchant par famille de choix, ajouté à la valeur perçue (au plus 0,35 de la meilleure option), et des courses propres au style. Source : style (0,5), écart des notes à la moyenne du joueur (0,5), gestes préférés (0,15) : le propriétaire pensait « surtout aux attributs et au style ».
+- **Alternatives rejetées** : gestes préférés comme source principale (première version, contraire à son message) ; dose forte (0,55 et 1,5) : caricature ; règles écrites par joueur.
+- **Risques** : caricature, surveillée par le temps de ballon ; moins de variété des tirs (dribble), étape 3 ; cumul de Flair avec le goût du risque, borné.
+- **Statut** : constantes provisoires, à confirmer par le propriétaire à l'œil.

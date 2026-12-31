@@ -139,6 +139,23 @@ Reprise à l'identique au ticket 01 : mêmes poids, mêmes valeurs (écart nul, 
 
 ---
 
+## Personnalité (`v2engine/personnalite.py`, `format-court/02`, 31/12/2026, DEC-368, DEC-370)
+
+Décision du propriétaire : « quand je vois pedri et Bellingham je dois sentir une vraie différence », « surtout aux attributs et au style (mezzala box to box etc ». Le style calculé (`style_joueur`) et le profil du joueur (ses notes comparées à sa propre moyenne) orientent ses **choix** et ses **courses**, jamais la réussite d'un geste.
+
+| Famille de choix | Attributs du profil (négatif : l'en éloignent) | Où |
+|---|---|---|
+| porter le ballon | Dribbling, Pace, Acceleration ; − Passing, Vision | `decision.choose_action`, valeur perçue |
+| éliminer (contournement, crochet) | Dribbling, Flair, Agility ; − Teamwork | idem |
+| créer (passe qui gagne 10 m, passe en profondeur) | Vision, Flair, Passing ; − Work Rate | idem |
+| allonger (en l'air, ou 25 m et plus) | Passing, Vision, Technique ; − Dribbling | idem |
+| jouer simple | Teamwork, Decisions ; − Flair, Dribbling | idem |
+| centrer | Crossing ; − Finishing | idem |
+| frapper de loin ; finir | Long Shots, − Passing ; Finishing | idem |
+| appel dans le dos, place d'appel, attaque de la surface | style seul | `off_ball.depth_run_probability`, `off_ball.choose_space`, `attaque_surface._priority` |
+
+**Pourquoi ce n'est pas un double comptage (R1)** : l'attribut règle ailleurs l'exécution ou la chance de réussir, selon son **niveau** ; ici il règle l'envie, selon l'**écart** à la moyenne du joueur. Des notes toutes égales, à 45 ou à 90, donnent la même personnalité (test). Flair agit aussi par le goût du risque (`GOUT_DU_RISQUE`) sur les gestes du duel et la passe qui gagne 15 m : cumul voulu, borné (0,15 et 0,35 de la meilleure option), écrit ici. Personnalité calculée une fois au coup d'envoi (note intrinsèque) : ni la fatigue ni la pression ne la changent, et le contrôle « 99 contre 11 », qui change une note en cours de match, ne la voit pas.
+
 ## Interactions et règle anti double comptage (ticket v2-collectif/18, validé le 26/10/2026)
 
 ### La règle
