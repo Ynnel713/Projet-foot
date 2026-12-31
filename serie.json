@@ -1,0 +1,29 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "v8",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} vite=8",
+   "reunir": ""
+  },
+  {
+   "nom": "v8g25",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} vite=8 gene=0.25",
+   "reunir": ""
+  },
+  {
+   "nom": "v8g35",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} vite=8 gene=0.35",
+   "reunir": ""
+  }
+ ]
+}

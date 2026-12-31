@@ -71,7 +71,8 @@ _RECOVERY_POINTS: tuple[tuple[float, float], ...] = ((5.0, 0.03), (55.0, 0.075),
 # un match demande environ trois fois moins de temps de course qu'avant ; chaque effort et chaque repos comptent donc trois
 # fois. Mesuré sur 200 matchs : avant-centre à 0,64 à la fin, ailiers 0,69, hors temps additionnel (cible 0,60 à 0,65 du
 # 09/12/2026) ; sans ce facteur, 0,87 à 0,89. La réserve de sprint (récupération en 20 à 40 s) reste en temps réel.
-EFFORT_SCALE = 3.0
+# 2,75 au `format-court/03i` : 3 x 26,4 / 28,8, un match à l'écran accéléré joue 9 % de temps en plus ; fatigue finale inchangée.
+EFFORT_SCALE = 2.75
 FATIGUE_KNEE = 0.9  # au-dessus de 90 % de sa réserve, aucune perte de vitesse ; en dessous, perte progressive
 # (0,8 au 12e ; 0,9 au ticket v2-realisme/L109, choisi par le propriétaire le 09/12/2026 sur sonde de 12 matchs)
 FATIGUE_FLOOR = 0.6  # réserve vide : 60 % de sa vitesse max

@@ -126,7 +126,7 @@ class MarkerProbe(dl.LineProbe):
         return self.memo[2]
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     kept, dl.LineProbe = dl.LineProbe, MarkerProbe
     try:
         return dl.play(i, duration_minutes)
@@ -468,7 +468,7 @@ def main(argv: list[str] | None = None) -> None:
     one, two, three, four = (sub.add_parser(n) for n in ("jouer", "reel", "plafond", "lire"))
     one.add_argument("matchs", type=int)
     one.add_argument("--debut", type=int, default=0)
-    one.add_argument("--minutes", type=float, default=26.4)
+    one.add_argument("--minutes", type=float, default=28.8)
     for p in (one, two):
         p.add_argument("--processus", type=int, default=1)
         p.add_argument("--json", required=True)
