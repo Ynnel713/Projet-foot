@@ -13,7 +13,7 @@ import {
   minuteX,
   ticks,
 } from "../../utils/momentumLayout";
-import { clock } from "../../utils/matchClock";
+import { clock, shownTrace } from "../../utils/matchClock";
 import { hudName } from "../../utils/matchHud";
 import { LABEL, barHeight, completedMinutes, momentumByMinute } from "../../utils/momentum";
 
@@ -26,7 +26,7 @@ import { LABEL, barHeight, completedMinutes, momentumByMinute } from "../../util
 // Texte d'un but : « 23' · Kvaratskhelia », « 52' · Mata (csc) » (minute de l'horloge du HUD, nom du HUD).
 function goalLabel(trace, g) {
   const name = g.scorer ? hudName(g.scorer) : "But";
-  return `${clock(trace, g.minute).label} · ${name}${g.own_goal ? " (csc)" : ""}`;
+  return `${clock(trace.at ? { second_half_start_minute: trace.second_half_start_minute } : trace, g.minute).label} · ${name}${g.own_goal ? " (csc)" : ""}`;
 }
 
 // Partie fixe (barres, axe, repères, buts) : redessinée au changement de minute, de but, de largeur ou à la mi-temps,
@@ -134,7 +134,10 @@ function GoalTip({ trace, index, width, domain }) {
 
 // `shownMin` : instant lu (minutes, fractionnaire) pour le curseur, seule partie redessinée à chaque image ;
 // `goalsShown` : buts déjà vus.
-function MomentumTimeline({ trace, shownMin, goalsShown }) {
+function MomentumTimeline({ trace: played, shownMin: playedMin, goalsShown }) {
+  // frise au chrono affiché (0 à 90), le reste de l'écran à l'heure du moteur (format-court/01)
+  const trace = useMemo(() => shownTrace(played), [played]);
+  const shownMin = trace.at ? trace.at(playedMin) : playedMin;
   const ref = useRef(null);
   const [width, setWidth] = useState(0);
   const [tip, setTip] = useState(null); // but dont l'info-bulle est ouverte (indice dans trace.goals)

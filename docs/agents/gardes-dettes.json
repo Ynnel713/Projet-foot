@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/v2-realisme/mesures/L205-banc-100.json",
-    "empreinte v2engine": "c9614606c570ec73bade1cc53c8759f3e01f3d5a2d98318a03acd1bafb875ad5",
-    "moteur": "779858cc + L205 (ballon libre qui entre dans le but, branche claude/stoic-keller-yyw56g)",
+    "fichier": ".scratch/v2-realisme/mesures/L207-banc-100.json",
+    "empreinte v2engine": "76f2834e0e7538211a271048f51874ce85191cfdaa6c595858e57aa09e0b82f8",
+    "moteur": "1a905213 + L208 (règles du L206 et du L207 remises ; branche claude/stoic-keller-yyw56g)",
     "graines": "0 à 99",
     "machine": "cloud",
     "processus": 4,
-    "ticket": "v2-realisme/L205 ; joué sur GitHub (DEC-305) ; L205-batterie.log : batterie contre le moteur d'avant (L204-banc-100.json) ; L205-gardes.log"
+    "ticket": "v2-realisme/L208 ; série du L207 (règle, graines 0 à 99, même empreinte) jouée sur GitHub (DEC-305) ; L207-contre-L205-batterie.log : batterie contre le moteur d'avant (L205-banc-100.json)"
   },
   "dettes": [
     {
@@ -35,12 +35,12 @@
     {
       "dette": "n° 4 et 17, MDC (course rapide MDC)",
       "clé": "distance au-dessus de 19,8 km/h par joueur (m) : MDC",
-      "référence": ".scratch/v2-realisme/mesures/L164c2-cloud-100.json",
-      "moteur": "6d52f4a0 (L164c2)",
+      "référence": ".scratch/v2-realisme/mesures/L206-banc-100.json",
+      "moteur": "372591f9 + L206",
       "graines": "0 à 99",
       "machine": "cloud",
-      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; ré-acceptée au L188 comme effet attendu du correctif (705,0 -> 661,8, - 6,1 % ; rejeu 100 à 199 - 2,3 % ; dont 36,2 m par match de poursuites retirées), DEC-214 ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; ré-acceptée au L164d (661,8 -> 697,6, + 5,4 % contre le L188 ; rejeu 100 à 199 + 4,3 %, non confirmé ; 200 graines + 4,8 %, hausse réelle), cause non établie ; référence L164c2 (680,8 m) et non la série du L164d, plus stricte ; pas de second déplacement vers le haut avant la porte 3 sans diagnostic par rôle ; DEC-289, sur recommandation de Fred, appliquée sous la délégation du propriétaire du 26/12/2026",
-      "référence précédente": ".scratch/v2-realisme/mesures/L188-apres-100.json (moteur fee27bc2 + L188) ; avant : .scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)",
+      "décision": "DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; ré-acceptée au L188 comme effet attendu du correctif (705,0 -> 661,8, - 6,1 % ; rejeu 100 à 199 - 2,3 % ; dont 36,2 m par match de poursuites retirées), DEC-214 ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; ré-acceptée au L164d (661,8 -> 697,6, + 5,4 % contre le L188 ; rejeu 100 à 199 + 4,3 %, non confirmé ; 200 graines + 4,8 %, hausse réelle), cause non établie ; référence L164c2 (680,8 m) et non la série du L164d, plus stricte ; pas de second déplacement vers le haut avant la porte 3 sans diagnostic par rôle ; DEC-289, sur recommandation de Fred, appliquée sous la délégation du propriétaire du 26/12/2026 ; ré-acceptée à titre provisoire au L206 (694,2 -> 581,4, - 16,3 % contre L164c2-cloud-100.json), dans la condition de la DEC-356 (propriétaire le 30/12/2026 : « Oui »), chiffre signalé au rapport ; remise en service au L208 (581,4 -> 580,6, dans la bande), DEC-364, propriétaire le 31/12/2026 : « Oui, remets le L206 et le L207 et change la méthode »",
+      "référence précédente": ".scratch/v2-realisme/mesures/L164c2-cloud-100.json (moteur 6d52f4a0) ; avant : .scratch/v2-realisme/mesures/L188-apres-100.json (moteur fee27bc2 + L188) ; avant : .scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)",
       "référence du PC": ".scratch/v2-realisme/mesures/L164c2-banc-100.json (même révision livrée, mêmes graines ; rejouée dans le cloud, DEC-304)"
     }
   ]

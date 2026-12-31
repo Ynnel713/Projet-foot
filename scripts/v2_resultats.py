@@ -203,7 +203,7 @@ def fingerprint(records: list[dict]) -> str:
     return hashlib.sha256(json.dumps(stable, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def run_series(n_per_level: int, levels: list[str], processes: int = 1, duration: float = 90.0,
+def run_series(n_per_level: int, levels: list[str], processes: int = 1, duration: float = 26.4,
                progress_path: str | None = None) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     jobs = []
@@ -300,7 +300,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("matches", nargs="?", type=int, default=100, help="matchs par niveau (pair : affiche jouée deux fois)")
     parser.add_argument("--niveaux", default="egal,moyen,gros")
     parser.add_argument("--processus", type=int, default=1)
-    parser.add_argument("--duree", type=float, default=90.0, help="durée d'un match (min), pour les essais")
+    parser.add_argument("--duree", type=float, default=26.4, help="durée d'un match (min), pour les essais")
     parser.add_argument("--json", default=None)
     parser.add_argument("--cotes", default=None, help="CSV football-data.co.uk : repères du marché par niveau, sans simuler")
     args = parser.parse_args(argv)

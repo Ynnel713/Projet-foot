@@ -4751,3 +4751,22 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : baisser le suivi du ballon (éloigne du réel) ; tenir la ligne pendant le vol (l'excès n'y naît pas) ; une troisième forme (interdite par le contrat).
 - **Risques** : pente de la vraie ligne souvent lue sur des places estimées (caméra) ; association, pas cause.
 - **Statut** : application d'un contrat écrit avant la lecture, couvert par la délégation du propriétaire du 30/12/2026, qui s'arrête avec ce ticket.
+
+### DEC-364 — `L206` et `L207` remis en service, limite de 15,4 face-à-face levée (Claude ; propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `v2-realisme/L208` ; annule la DEC-361 ; lève la condition de la DEC-356 ; concerne DEC-353, DEC-357, DEC-358, DEC-360, D-145 à D-150
+- **Question du propriétaire** : « Valider le l206 et l207 est vraiment problématique ? Je cherche quelque chose qui se rapproche de la réalité. Pas la réalité pure ».
+- **Contexte** : la limite de 15,4 venait de notre ancien moteur, jamais du réel ; proposée par Claude. Défauts donnés avant la décision : attaquant laissé seul 20 → 21,5 %, un hors-jeu de plus, 16 % de passes en plus, 9 % de course rapide en moins, gain d'espace d'une seconde.
+- **Décision** : les deux règles reviennent, moteur identique à celui de la série du `L207` (`76f2834e0e753821`) ; défauts en dette ; rien dans `main`.
+- **Mesuré après la décision, à lui signaler** : au réel 12,6 face-à-face par match (nous 15,1 puis 16,0) et 2,4 attaquants vraiment seuls (nous 6,8 puis 6,7) ; passes 1 305 puis 1 520 pour environ 950. Écart moyen au réel 0,577 → 0,571 : un léger mieux, pas un grand progrès d'ensemble.
+- **Risques** : passes, hors-jeu et tacles plus loin du réel ; base plus vive pour les tickets suivants.
+- **Statut** : validée par le propriétaire le 31/12/2026 : « Oui, remets le L206 et le L207 et change la méthode ».
+
+### DEC-365 — Méthode : juger chaque changement sur sa distance au réel (Claude ; propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : méthode, inscrite au `L208` ; remplace la condition (2) de la DEC-355 et la règle de retrait de la DEC-359 ; concerne DEC-155, DEC-256, DEC-257, DEC-354
+- **Constat** : depuis le `L205`, aucun changement du jeu gardé ; les gardes comparaient chaque essai à notre moteur précédent, pas au réel.
+- **Décision** : (1) un changement est gardé si sa cible se rapproche du réel de façon établie, si l'écart moyen de `docs/DISTANCE_AU_REEL.md` n'augmente pas, s'il corrige une cause et s'il ne crée pas de défaut choquant à l'écran ; (2) une marge « assez proche » par indicateur : dedans, on n'y touche plus ; (3) un essai rapide avant tout ticket, un ticket seulement si l'effet est net. Les gardes contre le moteur précédent deviennent un rapport.
+- **Inchangé** : aucune rustine ; portes et leurs seuils ; fidélité aux attributs ; déterminisme et tests ; contrat écrit avant la série ; rien dans `main` sans demande.
+- **Risques** : accepter une dérive en appelant « moyenne » une compensation : chaque ligne qui s'éloigne est citée au rapport et en dette. Les marges (20 %, 30 % pour les comportements rares) sont proposées, pas encore validées.
+- **Statut** : principe validé par le propriétaire le 31/12/2026 : « Oui, remets le L206 et le L207 et change la méthode » ; marges à valider.

@@ -1,6 +1,6 @@
 # L206: Du temps et de l'espace pour le joueur qui reçoit
 
-**Status:** livré (30/12/2026), validé expert + QC ; **règles retirées le même jour avec le `L207`** (DEC-361), correctif archivé
+**Status:** livré (30/12/2026), validé expert + QC ; **règles retirées le même jour avec le `L207`** (DEC-361), correctif archivé ; **remis en service le 31/12/2026** (`L208`, DEC-364)
 
 **Origine :** hors feuille de route. Propriétaire, 30/12/2026 : « taf franchir de notre roadmap et de trouver la vraie priorité a corriger », « Oui la roadmap n'est quindicative. Ton expertise est bien plus fiable », « une analyse de ta part avant chaque chantier sera nécessaire ». Les `L190c`, `L27a`, `L27b` et `L48a` agissaient en aval. Dérogation à l'ordre des phases (règle 3) : ses mots ci-dessus, puis « Oui, lance le L206 avec les deux changements » et « Oui, lance la série avec l'écart à 2 s seulement rapporté ». DEC-353.
 

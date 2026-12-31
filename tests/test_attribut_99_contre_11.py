@@ -997,6 +997,19 @@ def _pass_to_a_receiver_running_away(run_mps: float, ball_mps: float) -> bytes:
     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
 
 
+def _loose_touch(gap_m: float, away_mps: float) -> bytes:
+    """Ballon poussé à 6 m devant le porteur adverse « P », arrêté face au but ; le presseur « D », à `gap_m` du ballon, court
+    à contresens (ticket v2-realisme/L206). Il freine (Agility), relance (Acceleration) et court (Pace) : arrivé avant
+    « P », il ne garde plus la marge que lui donne son délai de réaction (Anticipation, `defense.standoff_margin_m`)."""
+    home = [player("GK", poste="GK", x=4, y=34), player("D", x=46.0 - gap_m, y=34)]
+    away = [player("P", team="away", x=52.0, y=34), player("AGK", team="away", poste="GK", x=100, y=34)]
+    scene = Scene.full(home + away, holder="P")
+    scene.ball.position = Vec2(46.0, 34.0)
+    scene.players = [replace(p, velocity=Vec2(-away_mps, 0.0)) if p.name == "D" else replace(p, facing=Vec2(-1.0, 0.0))
+                     if p.name == "P" else p for p in scene.players]
+    return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
+
+
 _LANE_SCENE = (  # défense placée, configuration d'un instant réel (ticket v2-realisme/L186, instant 73 des graines 0 à 3,
     # relevée sur le moteur du correctif retiré, archivé L186-correctif-retire.patch ; paire déjà vue au L138a, graines 32 à 63)
     ("home", "MC", "H1", 47.18, 33.81, -5.50, -1.09), ("home", "MOC", "H2", 49.31, 31.88, -3.74, 1.00),
@@ -1060,13 +1073,14 @@ def _depth_cover_in_a_slow_line(seed: int = 1, run_s: float = 0.5, notes_r: dict
 # que Decisions décide le sprint ou non (DEC-039).
 RARE_SCENES = {
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
-        (lambda: _retreat_after_loss(80.0, 55.0, -3.0, 1.0),
+        (lambda: _retreat_after_loss(78.0, 55.0, -3.0, 1.0),
          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
     # Même paire, allure de « se replacer » (Q4 du `L138a`) : même jugement de la menace, allure du replacement
     # (`defense.replacement_intensity`). Non tirée par les graines 0 à 31 au rejeu de la porte 2 (ticket v2-realisme/L54a,
-    # moteur du `L195`), vue sur les graines 81 et 119 ; réglages de la scène trouvés après le cas : existence seulement.
+    # moteur du `L195`), vue sur les graines 81 et 119 ; réglages de la scène trouvés après le cas : existence seulement. Les deux scènes sont
+    # recalées au `L206` (2 et 3 m, contrôle plus court : la seconde d'avant la perte ne se joue plus pareil).
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replacer"):
-        (lambda: _retreat_after_loss(80.0, 55.0, 0.0, 0.3),
+        (lambda: _retreat_after_loss(80.0, 58.0, 0.0, 0.3),
          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
     # Ligne Jumping Reach + Taille, cible de « venir au ballon » (Q5 du `L138a`) : rare depuis le `L163` (échantillon des
     # graines 0 à 31 régénéré par le moteur testé ; `anticipation.receiving_point` inchangé). Taille neutralisée : taille
@@ -1096,6 +1110,16 @@ RARE_SCENES = {
         (lambda: _pass_to_a_receiver_running_away(4.0, 11.0), {"Agility": ("movement",), "Pace": ("movement",)}),
     (frozenset({"Acceleration", "Agility"}), "think.cible@venir au ballon"):
         (lambda: _pass_to_a_receiver_running_away(4.0, 11.0), {"Agility": ("movement",), "Acceleration": ("movement",)}),
+    # Lignes du presseur sur sa marge (`defense.standoff_margin_m`, ticket v2-realisme/L206, DEC-357 et DEC-358, décisions du
+    # propriétaire du 30/12/2026) : lancé à contresens d'un ballon trop poussé, il l'atteint avant le porteur ou non. Un cas
+    # chacune sur les graines 0 à 3, absentes du contrôle à 32 graines ; scène trouvée après le cas : existence seulement.
+    # De 2 à 5 m/s d'élan, elle la montre sur une fenêtre de 0,25 à 0,75 m de distance au ballon.
+    (frozenset({"Agility", "Pace"}), "defense.standoff_margin_m"):
+        (lambda: _loose_touch(2.75, 3.0), {"Agility": ("movement",), "Pace": ("movement",)}),
+    (frozenset({"Acceleration", "Agility"}), "defense.standoff_margin_m"):
+        (lambda: _loose_touch(2.75, 3.0), {"Agility": ("movement",), "Acceleration": ("movement",)}),
+    (frozenset({"Acceleration", "Anticipation"}), "defense.standoff_margin_m"):
+        (lambda: _loose_touch(2.75, 3.0), {"Acceleration": ("movement",), "Anticipation": ("anticipation",)}),
 }
 
 
@@ -1141,6 +1165,8 @@ def rare_scene_used(key: tuple[frozenset[str], str]) -> bool:
     doit donc disparaître des deux ensembles."""
     build, _ = RARE_SCENES[key]
     frozen = (build(),)
+    if not key[1].startswith("think."):  # sortie d'une fonction de résolution (ticket v2-realisme/L206)
+        return key in used_declarations(resolution_double_counts(resolution_effects(sorted(key[0]), frozen)), resolution_quantity)
     kept, conditional = confirmed(double_counts(effects(sorted(key[0]), frozen)), frozen)
     return key in used_declarations(kept, think_quantity) | used_declarations(conditional, think_quantity)
 
@@ -1562,8 +1588,8 @@ def test_faux_effet_connu_ecarte():
     """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
     renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
-    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux."""
-    blob, case = scene_instants(160)[3], ("Axel Tuanzebe", "Off the Ball", "Pace", "target")
+    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (même instant au L206, autre joueur)."""
+    blob, case = scene_instants(160)[3], ("Eric Dier", "Off the Ball", "Pace", "target")
     assert classify(cumulated(blob, *case), False) == "conditionnel"
     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 
