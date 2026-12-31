@@ -1,0 +1,37 @@
+===== cotes3a {'buts': 2.51, 'tirs': 12.82, 'corners': 1.18, 'pertes': 49.41, 'centres': 9.14}
+  ballon 15-30 m : partenaires -4 -1 1 5 9 15 21 25 33 | adversaires 2 6 11 17 20 25 29 30 32 65
+  ballon 30-45 m : partenaires -7 -5 -3 1 5 10 16 20 27 | adversaires -1 3 7 11 14 19 22 24 25 52
+  ballon 45-60 m : partenaires -9 -7 -4 0 4 10 15 19 24 | adversaires -1 2 5 9 12 16 19 21 23 39
+  ballon 60-75 m : partenaires -15 -14 -11 -6 -2 4 9 13 18 | adversaires -7 -3 0 4 6 10 13 15 17 28
+  ballon 75-90 m : partenaires -29 -27 -24 -19 -14 -11 -3 3 7 | adversaires -17 -13 -8 -4 -1 2 4 6 9 17
+  grappes : {'coéquipier 1 (m)': 8.26, 'adversaire 1 (m)': 4.37, 'coéquipier 2 (m)': 12.67, 'adversaire 2 (m)': 8.59, 'coéquipier 3 (m)': 16.51, 'adversaire 3 (m)': 12.36, 'coéquipiers à 5 m': 0.23, 'adversaires à 5 m': 0.95, 'coéquipiers à 10 m': 1.01, 'adversaires à 10 m': 2.28, 'coéquipiers à 15 m': 2.34, 'adversaires à 15 m': 3.61, 'trois joueurs à 2 m (%)': 3.45, 'cinq joueurs à 8 m (%)': 21.2, 'largeur équipe (m)': 46.54, 'longueur équipe (m)': 34.41, 'largeur adverse (m)': 35.86}
+  à 10 m, par action : {'adverse : presser': 0.89, 'ami : se replacer': 0.51, 'adverse : couvrir': 0.46, 'adverse : marquer': 0.41, 'adverse : se replacer': 0.29, 'ami : tenir sa place': 0.28, 'ami : se démarquer': 0.21, 'adverse : tenir sa place': 0.11, 'adverse : se replier': 0.05}
+== cotes3a 153529
+  couloir : 25.1%
+  le long de la touche (8 m) : 10.8%
+  bout de ligne : 0.5%
+  ailier large à gauche et à droite : 62.8%
+  1er tiers (14%) : couloir 22% ; plus proche 4.9 m ; <=2 m 22% ; <=4 m 50% ; deux <=6 m 22% ; un fonce 45% ; deux viennent 26%
+  milieu (67%) : couloir 26% ; plus proche 4.6 m ; <=2 m 21% ; <=4 m 51% ; deux <=6 m 30% ; un fonce 52% ; deux viennent 41%
+  dernier tiers (20%) : couloir 25% ; plus proche 3.2 m ; <=2 m 33% ; <=4 m 72% ; deux <=6 m 52% ; un fonce 58% ; deux viennent 48%
+  centres par match 9.1 sur 96
+  passes tiers 0 6420 {'a une solution devant': 0.7, 'adversaire à moins de 3 m': 0.45, 'derrière': 0.85, 'derrière libre et ligne ouverte': 0.44, 'devant': 2.44, 'devant libre et ligne ouverte': 1.21, 'joue derrière quand il a une solution devant': 0.13, 'joue devant quand il en a': 0.32, 'joué derrière': 0.24, 'joué devant': 0.36, 'temps de ballon (s)': 16.26, 'à côté': 2.86, 'à côté libre et ligne ouverte': 1.6}
+  passes tiers 1 33729 {'a une solution devant': 0.59, 'adversaire à moins de 3 m': 0.42, 'derrière': 1.51, 'derrière libre et ligne ouverte': 0.92, 'devant': 2.35, 'devant libre et ligne ouverte': 0.91, 'joue derrière quand il a une solution devant': 0.09, 'joue devant quand il en a': 0.25, 'joué derrière': 0.24, 'joué devant': 0.3, 'temps de ballon (s)': 13.81, 'à côté': 2.86, 'à côté libre et ligne ouverte': 1.65}
+  passes tiers 2 8546 {'a une solution devant': 0.2, 'adversaire à moins de 3 m': 0.57, 'derrière': 3.15, 'derrière libre et ligne ouverte': 1.81, 'devant': 0.97, 'devant libre et ligne ouverte': 0.22, 'joue derrière quand il a une solution devant': 0.06, 'joue devant quand il en a': 0.09, 'joué derrière': 0.41, 'joué devant': 0.19, 'temps de ballon (s)': 12.83, 'à côté': 2.02, 'à côté libre et ligne ouverte': 0.7}
+  passes tout 48695 {'a une solution devant': 0.53, 'adversaire à moins de 3 m': 0.45, 'derrière': 1.71, 'derrière libre et ligne ouverte': 1.01, 'devant': 2.12, 'devant libre et ligne ouverte': 0.83, 'joue derrière quand il a une solution devant': 0.09, 'joue devant quand il en a': 0.23, 'joué derrière': 0.27, 'joué devant': 0.29, 'temps de ballon (s)': 13.96, 'à côté': 2.71, 'à côté libre et ligne ouverte': 1.47}
+Vrais matchs (20, SkillCorner), même lecteur :
+  ballon 15-30 m : partenaires -3 2 7 10 14 20 24 28 32 | adversaires 6 10 14 18 22 27 31 33 34 63
+  ballon 30-45 m : partenaires -6 -1 4 8 12 17 21 24 27 | adversaires 5 9 12 15 19 24 26 27 28 53
+  ballon 45-60 m : partenaires -10 -6 0 4 8 12 16 19 22 | adversaires 2 6 9 11 15 19 21 22 23 43
+  ballon 60-75 m : partenaires -17 -14 -8 -4 0 5 9 12 14 | adversaires -5 0 3 6 8 12 14 15 16 32
+  ballon 75-90 m : partenaires -27 -24 -17 -12 -7 -3 1 4 7 | adversaires -12 -7 -3 0 2 5 6 8 9 20
+  grappes : {'coéquipier 1 (m)': 11.13, 'adversaire 1 (m)': 7.41, 'coéquipier 2 (m)': 14.9, 'adversaire 2 (m)': 11.96, 'coéquipier 3 (m)': 18.4, 'adversaire 3 (m)': 15.45, 'coéquipiers à 5 m': 0.06, 'adversaires à 5 m': 0.37, 'coéquipiers à 10 m': 0.63, 'adversaires à 10 m': 1.36, 'coéquipiers à 15 m': 1.83, 'adversaires à 15 m': 2.65, 'trois joueurs à 2 m (%)': 0.11, 'cinq joueurs à 8 m (%)': 7.46, 'largeur équipe (m)': 48.72, 'longueur équipe (m)': 34.1, 'largeur adverse (m)': 36.25}
+  à 10 m, par action : {}
+== reel 38382
+  couloir : 44.9%
+  le long de la touche (8 m) : 25.8%
+  bout de ligne : 3.6%
+  ailier large à gauche et à droite : 48.0%
+  1er tiers (29%) : couloir 34% ; plus proche 8.6 m ; <=2 m 4% ; <=4 m 15% ; deux <=6 m 5% ; un fonce 39% ; deux viennent 13%
+  milieu (51%) : couloir 42% ; plus proche 7.6 m ; <=2 m 4% ; <=4 m 17% ; deux <=6 m 8% ; un fonce 41% ; deux viennent 22%
+  dernier tiers (20%) : couloir 68% ; plus proche 5.0 m ; <=2 m 11% ; <=4 m 41% ; deux <=6 m 22% ; un fonce 56% ; deux viennent 37%

@@ -1,0 +1,22 @@
+1. Vrais matchs (20, SkillCorner) : distance de l'adversaire le plus proche au porteur de champ, par tranche de 10 m de distance au but défendu (début de tranche, instants, moyenne, quartiles). Lecteur : cotes.reel, 2 Hz.
+10 340 moy 3.3 q25 1.9 med 3.1 q75 4.6
+20 1790 moy 4.1 q25 2.4 med 3.7 q75 5.4
+30 4558 moy 5.3 q25 3.2 med 4.9 q75 6.8
+40 5440 moy 6.5 q25 4.1 med 6.1 q75 8.5
+50 6546 moy 7.5 q25 4.9 med 7.2 q75 9.8
+60 6852 moy 8.3 q25 5.4 med 8.1 q75 11.0
+70 6309 moy 8.9 q25 5.7 med 8.7 q75 11.9
+80 4069 moy 8.7 q25 5.2 med 8.1 q75 11.8
+90 1996 moy 8.1 q25 4.9 med 7.3 q75 10.6
+100 467 moy 6.0 q25 2.6 med 4.9 q75 8.3
+
+2. Solutions du porteur au moment de la passe, même lecteur (appuis.py). Réel, 20 matchs ; moteur de départ, 48 matchs (gra1). « Joue devant quand il en a », rapporté à « a une solution devant » : réel 0,27 / 0,57 = 47 % ; moteur 0,21 / 0,43 = 48 %.
+reel tout 15177 {'a une solution devant': 0.57, 'adversaire à moins de 3 m': 0.39, 'derrière': 1.55, 'derrière libre et ligne ouverte': 0.92, 'devant': 2.54, 'devant libre et ligne ouverte': 0.98, 'joue derrière quand il a une solution devant': 0.1, 'joue devant quand il en a': 0.27, 'joué derrière': 0.24, 'joué devant': 0.4, 'temps de ballon (s)': 1.5, 'à côté': 2.21, 'à côté libre et ligne ouverte': 1.15}
+moteur, départ :  passes tout 24290 {'a une solution devant': 0.43, 'adversaire à moins de 3 m': 0.69, 'derrière': 2.43, 'derrière libre et ligne ouverte': 1.04, 'devant': 1.98, 'devant libre et ligne ouverte': 0.65, 'joue derrière quand il a une solution devant': 0.08, 'joue devant quand il en a': 0.21, 'joué derrière': 0.33, 'joué devant': 0.27, 'temps de ballon (s)': 12.7, 'à côté': 2.53, 'à côté libre et ligne ouverte': 1.0}
+
+3. Part du temps de défense en pressing d'équipe (trigger_until actif), moteur avant le filtre « receveur gêné », deux matchs de deux périodes de 60 s, poste cloud :
+match 0 : 12 207 pas sur 16 565, 74 % ; 155 ouvertures, 381 relances
+match 1 : 10 866 pas sur 16 003, 68 % ; 131 ouvertures, 342 relances
+
+4. Garde de la surface, scène de tests/test_v2engine_garde_surface.py, graines 0 à 39, étape 2 (f02wt) et lot 03a, avant le recul du couvreur :
+jamais moins de 3 derrière le ballon 40 et 40 ; coussin tenu 38 et 38 ; garde des deux centraux 28 et 28 ; deux couvrent après 2,5 s 32 et 32 ; scènes de 40 pas 23 et 7 (l'ailier centre plus tôt)

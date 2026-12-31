@@ -206,12 +206,16 @@ def test_a_real_match_keeps_its_score_and_marks_the_break():
     from ligue1sim.season import CLUBS_PATH
     from v2engine.match import simulate_match
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
-    random.seed(t.AUDIT_SEED)
-    plain = simulate_match(clubs[0], clubs[1], tick_seconds=t.STEP_S, duration_minutes=6.0)
+    for i in range(8):  # six minutes peuvent se passer sans tir : premier match de la sonde qui en a un (format-court/03a)
+        home, away = clubs[(2 * i) % len(clubs)], clubs[(2 * i + 1) % len(clubs)]
+        random.seed(t.AUDIT_SEED + i)
+        plain = simulate_match(home, away, tick_seconds=t.STEP_S, duration_minutes=6.0)
+        if plain.shots:
+            break
     films = []
     real_read, t.read = t.read, lambda f: films.append(f) or real_read(f)
     try:
-        played = t.play(0, duration_minutes=6.0)
+        played = t.play(i, duration_minutes=6.0)
     finally:
         t.read = real_read
     assert played["score"] == [plain.home_goals, plain.away_goals]

@@ -59,7 +59,7 @@ import v2engine.contextes as contextes
 from tests.scenes import Scene, player, run, seed_scene, with_attribute
 from tests.test_v2engine_garde_attributs import carte_states, mini_match
 from tests.test_v2engine_rayon_attributs import CUMULS_HORS_REGISTRE
-from v2engine import cerveau, flux
+from v2engine import cerveau, flux, rendez_vous
 from v2engine.attaque_surface import select_box_attackers, select_box_guard
 from v2engine.bloc import Bloc
 from v2engine.cerveau import Intention, think
@@ -336,6 +336,7 @@ def replay(blob: bytes, name: str, changes: tuple[tuple[str, object], ...], log:
     scene.situations.update(now, scene.ball, scene.players, scene.scored)
     scene.transition.update(scene.situations, scene.ball, scene.players, now)
     scene.bloc.update(scene.players, scene.ball, now)
+    rendez_vous.update(scene.ball, scene.players, now)
     scene.defense.update(scene.players, scene.ball, scene.bloc, now, scene.situations.current)
     scene.ball.box_attack = select_box_attackers(scene.ball, scene.players, now)
     scene.ball.box_guard = select_box_guard(scene.ball, scene.players, now)
@@ -979,13 +980,14 @@ def _cross_to_receiver(top_m: float) -> bytes:
     return pickle.dumps((scene, random.getstate(), {k: s.getstate() for k, s in flux.STREAMS.items()}))
 
 
-def _pass_to_a_receiver_running_away(run_mps: float, ball_mps: float) -> bytes:
+def _pass_to_a_receiver_running_away(run_mps: float, ball_mps: float, rival: tuple[float, float] = (66.0, 38.0)) -> bytes:
     """Passe au sol vers le receveur « R », lancé à contresens (il s'éloigne du ballon, ticket v2-realisme/L164c2) : il
     freine (Agility), relance (Acceleration) et court (Pace) avant de rejoindre le ballon ; le point où il le rejoint
     (`anticipation.receiving_point`, temps d'arrivée commun) se déplace avec chacun."""
     home = [player("GK", poste="GK", x=4, y=34), player("DC1", x=25, y=28), player("C", x=40, y=34, poste="MC"),
             player("R", x=62.0, y=34, poste="BU")]
-    away = [player("D1", team="away", x=70, y=10), player("AGK", team="away", poste="GK", x=100, y=34)]
+    # « D1 » assez près pour le gêner : libre, il laisserait venir le ballon sans courir (`format-court/03a`)
+    away = [player("D1", team="away", x=rival[0], y=rival[1]), player("AGK", team="away", poste="GK", x=100, y=34)]
     seed_scene(0)
     scene = Scene.full(home + away, holder="C")
     run(scene, 1.0)
@@ -1026,7 +1028,7 @@ _LANE_SCENE = (  # défense placée, configuration d'un instant réel (ticket v2
     ("away", "AD", "A10", 47.85, 11.28, -2.32, 2.31))
 
 
-def _lane_read_on_reception(seed: int = 12, run_s: float = 0.5) -> bytes:
+def _lane_read_on_reception(seed: int = 17, run_s: float = 0.5) -> bytes:
     """Défense placée de l'équipe de « M » (milieu défensif) ; « A3 » a le ballon, puis « P » le reçoit : au pas figé,
     chaque défenseur relit sa ligne de passe vers les partenaires de « P » (un tirage par défenseur, porteur et receveur,
     `bloc._update_lanes`) ; la ligne de « M » passe près de sa place, le bloc bouge (retard `bloc.line_lag_s`)."""
@@ -1073,14 +1075,14 @@ def _depth_cover_in_a_slow_line(seed: int = 1, run_s: float = 0.5, notes_r: dict
 # que Decisions décide le sprint ou non (DEC-039).
 RARE_SCENES = {
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replier"):
-        (lambda: _retreat_after_loss(78.0, 55.0, -3.0, 1.0),
+        (lambda: _retreat_after_loss(78.0, 58.0, -3.0, 1.0),  # recalée au format-court/03a (vue de 74 à 82 m, 55 à 60 m)
          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
     # Même paire, allure de « se replacer » (Q4 du `L138a`) : même jugement de la menace, allure du replacement
     # (`defense.replacement_intensity`). Non tirée par les graines 0 à 31 au rejeu de la porte 2 (ticket v2-realisme/L54a,
     # moteur du `L195`), vue sur les graines 81 et 119 ; réglages de la scène trouvés après le cas : existence seulement. Les deux scènes sont
     # recalées au `L206` (2 et 3 m, contrôle plus court : la seconde d'avant la perte ne se joue plus pareil).
     (frozenset({"Decisions", "Work Rate"}), "think.allure@se replacer"):
-        (lambda: _retreat_after_loss(80.0, 58.0, 0.0, 0.3),
+        (lambda: _retreat_after_loss(88.0, 58.0, -3.0, 0.6),  # recalée au format-court/03a
          {"Decisions": ("decision",), "Work Rate": ("defense",)}),
     # Ligne Jumping Reach + Taille, cible de « venir au ballon » (Q5 du `L138a`) : rare depuis le `L163` (échantillon des
     # graines 0 à 31 régénéré par le moteur testé ; `anticipation.receiving_point` inchangé). Taille neutralisée : taille
@@ -1598,8 +1600,8 @@ def test_faux_effet_connu_ecarte():
     """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
     renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
-    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (même instant au L206, autre joueur)."""
-    blob, case = scene_instants(160)[3], ("Eric Dier", "Off the Ball", "Pace", "target")
+    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (instant 2 au format-court/03a, autre joueur)."""
+    blob, case = scene_instants(160)[2], ("Danny Namaso", "Off the Ball", "Pace", "target")
     assert classify(cumulated(blob, *case), False) == "conditionnel"
     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 

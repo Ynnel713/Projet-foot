@@ -4858,3 +4858,21 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Demande** : « Les chantiers prioritairez selon moi sont le pressing et le jeu latéral qui est quasi inexistant pour le moment » ; puis « Corriger l'effet grappe également est prioritaire. Les joueurs sont un peu trop agglutinés ».
 - **Décision** : lot `03a` grappes, `03b` jeu sur les côtés, `03c` pressing ; les autres lots de l'étape 3 suivent. Les styles de coach au pressing (`L174`) restent à l'étape 6.
 - **Statut** : priorités du propriétaire du 31/12/2026 (citation ci-dessus) ; ordre entre les trois proposé par Claude.
+
+### DEC-376 — Le jeu s'aère au prix des tacles : lot 03a gardé, pressing juste après (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03a`
+- **Constat** : 100 mêmes matchs, contre l'étape 2 : buts 1,86 → 2,52, centres par équipe 1,47 → 4,59, buts nés d'un dribble 52 → 28 % ; mais tacles par match 10,6 → 3,4, fautes 5,9 → 3,4. Courses rapides : défenseurs centraux − 7 %, milieux défensifs + 9 %. Ballons libres disputés 44,3 → 40,9 par match (− 7,7 %).
+- **Réponses du propriétaire** : « Garder, pressing juste après » ; « Oui, nouveaux repères » (courses) ; « Oui, nouveau repère » (ballons libres).
+- **Décision** : `03a` clos avec la dette D-157 ; le lot pressing (`03c`) passe avant le jeu sur les côtés (`03b`) ; références des gardes déplacées sur la série `f31`.
+- **Risque** : tant que le `03c` n'est pas livré, on voit peu de duels.
+- **Statut** : validée par le propriétaire le 31/12/2026 (citations ci-dessus).
+
+### DEC-377 — Réglages du lot 03a (Claude, provisoire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03a`
+- **Décision** : `CONTAIN_SLOPE` 0,1 (mètre laissé au porteur par mètre qui le sépare du but, lu sur les vrais matchs) ; `CONTROL_AWAY_SHARE` 2 (essais du moteur seulement, aucun repère réel) ; `LINE_HEIGHT_WITH_BALL_M` 40 → 47 et `LINE_BALL_FOLLOW` 0,5 → 0,65 (ligne avec ballon du `09j`, validée le 16/11/2026 sur un ordre de grandeur, recalée sur 20 matchs SkillCorner ; remplace la DEC-363 sur ce point, qui gardait 0,5) ; pressing d'équipe sur passe en retrait, ou réception en reculant, seulement si le receveur est gêné ; couvreur derrière celui qui contient.
+- **Alternatives rejetées** : place des milieux et des latéraux, ligne à 50 m, porteur plus attiré par le but, couverture limitée au dernier tiers (`mesures/03a-essais.log`).
+- **Risques** : peu de duels jusqu'au `03c` (D-157) ; une seule source réelle.
+- **À relire** : `CONTROL_AWAY_SHARE` contre le réel au `03f` (part des porteurs qui s'éloignent de l'adversaire, D-77 : 45 % au réel) ; propriétaire, 31/12/2026 : « Oui, provisoire ».
+- **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires, à confirmer par le propriétaire à l'œil.

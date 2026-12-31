@@ -607,9 +607,9 @@ def _last_line(bloc: Bloc, team: list[PlayerState], ball: Vec2, situation: str, 
 
 
 def test_with_the_ball_the_block_sits_on_a_line_that_follows_the_ball() -> None:
-    # Ticket v2-realisme/09j : H = 40 + 0,5 x (ballon - 52,5), depuis son but ; valeurs du ticket à 0,5 m près.
+    # Ticket v2-realisme/09j, recalé au format-court/03a : H = 47 + 0,65 x (ballon - 52,5), depuis son but, à 0,5 m près.
     away_team = [_p(p.name + "x", 105.0 - p.position.x, p.position.y, poste=p.poste, team="away") for p in TEAM]
-    for ball_m, expected in ((17.0, 22.25), (47.0, 37.25), (76.0, 51.75), (92.0, 55.0)):
+    for ball_m, expected in ((17.0, 23.9), (47.0, 43.4), (60.0, 51.9), (92.0, 55.0)):
         for team, ball_x in ((TEAM, ball_m), (away_team, 105.0 - ball_m)):
             bloc = Bloc.from_players(team)
             holder = team[6]  # un milieu porteur, pas le gardien
@@ -619,10 +619,10 @@ def test_with_the_ball_the_block_sits_on_a_line_that_follows_the_ball() -> None:
 
 
 def test_the_line_with_the_ball_keeps_its_floor_and_ceiling() -> None:
-    assert with_ball_line("home", 0.0) == LINE_MIN_WITH_BALL_M == 15.0  # ballon sur sa ligne de but : 13,75 -> 15
+    assert with_ball_line("home", 0.0) == LINE_MIN_WITH_BALL_M == 15.0  # ballon sur sa ligne de but : 12,9 -> 15
     assert with_ball_line("home", 105.0) == LINE_MAX_WITH_BALL_M == 55.0
     assert with_ball_line("away", 105.0) == 15.0 and with_ball_line("away", 0.0) == 55.0
-    assert math.isclose(with_ball_line("home", 82.5), 55.0) and with_ball_line("home", 82.0) < 55.0
+    assert with_ball_line("home", 65.0) == 55.0 and with_ball_line("home", 64.0) < 55.0
     bloc = Bloc.from_players(TEAM)
     assert abs(_last_line(bloc, TEAM, Vec2(2.0, 34.0), POSSESSION_INSTALLEE) - 15.0) <= 1e-9
     assert abs(_last_line(bloc, TEAM, Vec2(103.0, 34.0), POSSESSION_INSTALLEE) - 55.0) <= 1e-9
@@ -635,7 +635,7 @@ def test_with_the_ball_the_line_ignores_pressure_and_the_deepest_rival() -> None
     bloc = Bloc.from_players(players)
     ball = BallState(position=Vec2(60.0, 34.0), velocity=Vec2(0.0, 0.0), holder="M1")
     bloc.update(players, ball, 0.0)
-    assert math.isclose(bloc.lines_ball["home"], 40.0 + 7.5 * 0.5)
+    assert math.isclose(bloc.lines_ball["home"], 47.0 + 7.5 * 0.65)
     assert bloc.lines["home"] < bloc.lines_ball["home"]
 
 
