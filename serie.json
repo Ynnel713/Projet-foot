@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "sortie1",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} sortie=1 ",
+   "reunir": ""
+  },
+  {
+   "nom": "sortie1long",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} sortie=1 duree=99 ",
+   "reunir": ""
+  },
+  {
+   "nom": "sortie07",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} sortie=0.7 ",
+   "reunir": ""
+  },
+  {
+   "nom": "sortie1av",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} sortie=1 retrait=0 avant=1 ",
+   "reunir": ""
+  },
+  {
+   "nom": "sortie07av",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} sortie=0.7 retrait=0 avant=1 duree=3 ",
+   "reunir": ""
+  }
+ ]
+}

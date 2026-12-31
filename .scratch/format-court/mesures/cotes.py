@@ -80,6 +80,8 @@ def moteur(a):
         if n=='envie': decision._TRANSITION_WEIGHTS[None]=(float(v),1/float(v)); continue
         v=float(v); from v2engine import bloc; import aeration
         if aeration.poser(n,v): continue
+        import sorties
+        if sorties.poser(n,v): continue
         if n=='lateraux': bloc.ROLE_PLACE_WITH_BALL.update({'latéral':(5+v,1.),'latéral défensif':(-3+v,-2.),'piston':(12+v,4.)}); continue
         if n=='milieux': bloc.GAP_DEF_MID_M=(10+v,15+v); bloc.GAP_MID_ATT_M=(max(5.,10-v),20-v); continue
         if n=='longueur_sans': bloc.SHAPE_WITHOUT_BALL=(v,40.); continue
@@ -95,7 +97,7 @@ def moteur(a):
         out.append((i*dt,h.team,h.name,s(h.position),[s(p.position) for p in x.players if p.team==h.team and p.name!=h.name and p.poste!='GK'],{p.name:s(p.position) for p in x.players if p.team!=h.team}))
         actions.append([((p.intention.action if p.intention else '?'),p.team==h.team,s(p.position)) for p in x.players if p.name!=h.name and p.poste!='GK'])
     import appuis; ap=appuis.releve(t)
-    r=lire(out); r.update(grappe(out,actions)); r['centres']=sum(e.detail=='centre' for e in t.events); r['matchs']=1; r['buts']=t.home_goals+t.away_goals; r['tirs']=len(t.shots); r['corners']=sum(q.kind=='corner' for q in t.restarts); r['pertes']=sum(e.kind=='perte' for e in t.events); return {'cotes':r,'appuis':{z:dict(v) for z,v in ap.items()}}
+    r=lire(out); r.update(grappe(out,actions)); r['centres']=sum(e.detail=='centre' for e in t.events); r['matchs']=1; r['buts']=t.home_goals+t.away_goals; r['tirs']=len(t.shots); r['corners']=sum(q.kind=='corner' for q in t.restarts); r['pertes']=sum(e.kind=='perte' for e in t.events); r['tacles']=sum(e.kind.startswith('tacle') for e in t.events); r['fautes']=sum(e.kind=='faute' for e in t.events); return {'cotes':r,'appuis':{z:dict(v) for z,v in ap.items()}}
 def relire(d):
     T=Counter(); A=defaultdict(Counter)
     for f in glob.glob(d+'/**/cotes-*.json',recursive=True):
