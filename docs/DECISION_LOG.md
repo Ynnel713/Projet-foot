@@ -4807,3 +4807,54 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Décision** : une clôture par étape ; tests des outils de mesure des tickets clos hors de la suite courante (`scripts/suite_github.ARCHIVES`, 70 % de son temps ; relancés avec `OUTILS=1` ou en nommant le fichier) ; contrôle « 99 contre 11 » complet une fois par étape ; suivi des estimations, `PLAN_V2`, `INDICATEURS_V2` et leçons arrêtés ; feuille de route ramenée à environ 43 h.
 - **Risques** : un ancien outil peut se casser sans bruit ; le relancer avec ses tests avant de s'en servir.
 - **Statut** : demande du propriétaire du 31/12/2026 (citation ci-dessus) ; moyens choisis par Claude.
+
+### DEC-370 — Personnalité : le style et le profil orientent les choix et les courses (Claude)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/02` ; applique la DEC-368 ; étend la DEC des styles du 05/12/2026 (le style ne changeait que la place)
+- **Question** : comment faire sentir la différence entre deux très bons joueurs sans changer leur réussite ?
+- **Décision** : un penchant par famille de choix, ajouté à la valeur perçue (au plus 0,35 de la meilleure option), et une envie d'appel et un ordre d'attaque de la surface propres au style (la place, elle, reste à la seule loi du bloc). Source : style (0,5), écart des notes à la moyenne du joueur (0,5), gestes préférés (0,15) : le propriétaire pensait « surtout aux attributs et au style ».
+- **Alternatives rejetées** : gestes préférés comme source principale (première version, contraire à son message) ; dose forte (0,55 et 1,5) : caricature ; règles écrites par joueur.
+- **Risques** : caricature, surveillée par le temps de ballon ; moins de variété des tirs (dribble), étape 3 ; Flair retiré des penchants après la relecture de l'expert (il agissait déjà par le goût du risque).
+- **Statut** : constantes provisoires, à confirmer par le propriétaire à l'œil.
+
+### DEC-371 — Anciens tickets et coachs conservés (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court` ; précise les DEC-366 et DEC-368
+- **Demandes** : « Les anciens tickets servant a améliorer et diversifier le jeu sont toujours valable » ; « Les coaching avec leur style doivent toujours être présent exactement comme dans l'ancien projet, le jeu en infériorité numérique, la conscience du score, les styles de coaching par défaut etc » ; « En fait tout ancien ticket apportant une plus value doit rester ».
+- **État du moteur, dit au propriétaire** : les consignes du coach sont lues et tracées (`consignes`), sans aucun effet (`STYLE_LEVERS` vide) ; ni conscience du score, ni carton, ni jeu à dix, ni remplacement.
+- **Décision** : une étape 4 « Coach et conscience du score », avant les frappes et les coups de pied arrêtés ; infériorité numérique et remplacements du coach à l'étape 7 ; contenu : les fiches de l'ancien chantier `v2-coach-et-gestion-de-match`, telles quelles. Les minutes de ces fiches se lisent au chrono affiché.
+- **Conséquences** : plus de liste de réserve ; il reste environ 60 h, étapes 3 à 8.
+- **Statut** : demandes du propriétaire du 31/12/2026 (citations ci-dessus) ; ordre proposé par Claude.
+
+### DEC-372 — Frappes et coups de pied arrêtés avant le coach (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court` ; remplace l'ordre et les numéros d'étape de la DEC-371
+- **Demande** : « Les étapes 5 et 6 devraient passer devant l'étape 4 je pense. Qu'en penses tu honnêtement ? » ; avis de Claude : d'accord.
+- **Décision** : 4 duels, frappes et arrêts ; 5 coups de pied arrêtés ; 6 coach et conscience du score ; 7, 8 inchangées. Contenu et durées inchangés.
+- **Raisons** : les frappes et les arrêts servent directement l'objectif premier (DEC-368) ; le coach règle ensuite un jeu plus riche, juste avant les remplacements qu'il décide.
+- **Risque** : les styles d'équipe changeront le nombre de tirs et de buts ; le réglage des buts reste donc à l'étape 8.
+- **Statut** : ordre proposé par le propriétaire le 31/12/2026 (citation ci-dessus).
+
+### DEC-373 — Pace + Teamwork : ligne déclarée étendue au repli (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/02` ; applique les DEC-034 et DEC-037
+- **Constat** : contrôle « 99 contre 11 » complet (32 graines), 2 échecs. (1) Pace + Teamwork sur la place visée de `se replier`, 1 cas (graine 5, Eric Dier). (2) Trois lignes de la DEC-367 employées par aucun cas : la personnalité change les matchs tirés.
+- **Analyse** : (1) même fonction (`bloc.Bloc.target`) et même mécanisme que pour `se replacer` et `tenir sa place`, déjà acceptés : retard de ligne à 0, Teamwork ne change plus rien ; Pace neutre dans la hauteur de ligne, Pace ne change plus rien. (2) mécanisme présent, prouvé par une scène dédiée et ses mutations.
+- **Décision** : `se replier` ajouté à la ligne Pace + Teamwork ; trois scènes dédiées ; moteur inchangé.
+- **Risques** : élargir une déclaration peut masquer un futur cumul sur cette place.
+- **Statut** : proposée par Claude ; validée (propriétaire, 31/12/2026 : « Oui, je suis d'accord pour le repli »).
+
+### DEC-374 — Une clôture et un commit par lot de 2 à 4 h (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court` ; remplace « une clôture par étape » de la DEC-369
+- **Demande** : « Gardes tu les lots et tickets? Car traiter des étapes entières ne me semble pas optimal ». Proposition de Claude : lots de 2 à 4 h, chacun testé, validé et commité ; réponse : « Je suis d'accord ».
+- **Décision** : l'étape donne le thème et l'ordre, le lot est l'unité de travail, les anciens tickets sont son contenu, cochés ou écartés avec leur raison ; contrôle « 99 contre 11 » complet toujours une fois par étape.
+- **Risque** : davantage de clôtures (cinq au lieu d'une à l'étape 3).
+- **Statut** : validée par le propriétaire le 31/12/2026 (citation ci-dessus).
+
+### DEC-375 — Grappes, jeu sur les côtés et pressing en premier (propriétaire)
+- **Date** : 31/12/2026
+- **Ticket** : `format-court/03` ; ordonne les lots de la DEC-374
+- **Demande** : « Les chantiers prioritairez selon moi sont le pressing et le jeu latéral qui est quasi inexistant pour le moment » ; puis « Corriger l'effet grappe également est prioritaire. Les joueurs sont un peu trop agglutinés ».
+- **Décision** : lot `03a` grappes, `03b` jeu sur les côtés, `03c` pressing ; les autres lots de l'étape 3 suivent. Les styles de coach au pressing (`L174`) restent à l'étape 6.
+- **Statut** : priorités du propriétaire du 31/12/2026 (citation ci-dessus) ; ordre entre les trois proposé par Claude.
