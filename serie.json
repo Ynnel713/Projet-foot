@@ -1,0 +1,21 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "conduite",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "conduite50",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/couloirs.py jouer {debut} {n} {sortie} decision.CARRY=0.5",
+   "reunir": ""
+  }
+ ]
+}
