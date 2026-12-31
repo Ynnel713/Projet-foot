@@ -1120,6 +1120,16 @@ RARE_SCENES = {
         (lambda: _loose_touch(2.75, 3.0), {"Agility": ("movement",), "Acceleration": ("movement",)}),
     (frozenset({"Acceleration", "Anticipation"}), "defense.standoff_margin_m"):
         (lambda: _loose_touch(2.75, 3.0), {"Acceleration": ("movement",), "Anticipation": ("anticipation",)}),
+    # Les trois lignes du presseur sur la place visée qui découle de cette marge (`defense.press_point`, `format-court/01`,
+    # DEC-367, confirmées par le propriétaire le 31/12/2026) : un ou deux cas sur 32 graines à l'étape 1, aucun depuis la
+    # personnalité (`format-court/02`), qui change les matchs tirés, pas le mécanisme. Scène trouvée après le cas :
+    # existence seulement ; à 3 m/s d'élan, les trois se voient à 3 m du ballon, à 4 m/s à 1,75 m.
+    (frozenset({"Acceleration", "Anticipation"}), "think.cible@presser"):
+        (lambda: _loose_touch(3.0, 3.0), {"Acceleration": ("movement",), "Anticipation": ("anticipation",)}),
+    (frozenset({"Aggression", "Agility"}), "think.cible@presser"):
+        (lambda: _loose_touch(3.0, 3.0), {"Aggression": ("defense",), "Agility": ("movement",)}),
+    (frozenset({"Agility", "Anticipation"}), "think.cible@presser"):
+        (lambda: _loose_touch(3.0, 3.0), {"Agility": ("movement",), "Anticipation": ("anticipation",)}),
 }
 
 
