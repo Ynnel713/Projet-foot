@@ -156,6 +156,12 @@ Décision du propriétaire : « quand je vois pedri et Bellingham je dois sentir
 
 **Pourquoi ce n'est pas un double comptage (R1)** : l'attribut règle ailleurs l'exécution ou la chance de réussir, selon son **niveau** ; ici il règle l'envie, selon l'**écart** à la moyenne du joueur. Des notes toutes égales, à 45 ou à 90, donnent la même personnalité (test). Flair n'est pas lu ici : il règle déjà l'envie de ces options par le goût du risque (`GOUT_DU_RISQUE`), un effet, un calcul. La place du joueur reste réglée par son rôle dans le bloc (`bloc.ROLE_PLACE_WITH_BALL`), jamais une seconde fois ici. Personnalité calculée une fois au coup d'envoi (note intrinsèque) : ni la fatigue ni la pression ne la changent, et le contrôle « 99 contre 11 », qui change une note en cours de match, ne la voit pas.
 
+## Contenir, attendre, contrôler (`format-court/03a`, 31/12/2026, DEC-375)
+
+- **Contenir** (`defense.contain_margin_m`) : Aggression, par la distance d'arrêt déjà lue (`defense.stop_distance_m`) ; un joueur agressif contient de plus près. Aucune seconde lecture : la distance laissée est la même grandeur, allongée loin du but.
+- **Laisser venir la passe** (`rendez_vous.waiting_point`) : aucun attribut du receveur ; Pace, Acceleration et Agility des adversaires qu'il perçoit, par leur temps d'arrivée.
+- **Avancer pendant son contrôle** (`cerveau.control_target`) : aucun attribut ; First Touch règle toujours la durée et la réussite du contrôle.
+
 ## Interactions et règle anti double comptage (ticket v2-collectif/18, validé le 26/10/2026)
 
 ### La règle

@@ -19,7 +19,7 @@ Constantes validées par le propriétaire le 27/10/2026 (valeurs de départ, aju
 
 Hauteur de la dernière ligne avec ballon (ticket v2-realisme/09j, constantes validées par le propriétaire le 16/11/2026 ;
 ordres de grandeur, chiffres réels non vérifiés dans une source, à recalibrer au ticket 27b) : comme sans ballon, le bloc
-se cale sur la hauteur de sa dernière ligne, `H = 40 + 0,5 x (ballon - 52,5)` depuis son but, bornée entre 15 et 55 m.
+se cale sur la hauteur de sa dernière ligne, `H = 47 + 0,65 x (ballon - 52,5)` depuis son but, bornée entre 15 et 55 m.
 Tout le bloc monte avec elle, les décalages des rôles (02d) à l'intérieur. Les corrections de la ligne sans ballon
 (pression sur le porteur, attaquant adverse le plus avancé) ne s'appliquent pas : se protéger du contre relève de la
 défense préventive (09g). Le retard de réaction au Teamwork faible (`line_lag_s`) s'applique.
@@ -146,9 +146,11 @@ _TEAMWORK_TOLERANCE_M = (6.0, 4.0, 2.0, 9.0)
 ARRIVAL_M = 1.0  # place atteinte à 1 m près (pas une constante produit : l'erreur de Positioning va de 0,5 à 4 m)
 LINE_HEIGHT_M = 35.0  # dernière ligne, depuis son but, ballon au centre et porteur ni pressé ni libre
 # Avec ballon (ticket v2-realisme/09j, validées le 16/11/2026) : dernière ligne ballon au centre, suivi du ballon, plancher,
-# plafond (2,5 m au-delà de la ligne médiane, atteint ballon à 22,5 m du but adverse).
-LINE_HEIGHT_WITH_BALL_M = 40.0
-LINE_BALL_FOLLOW = 0.5
+# plafond (2,5 m au-delà de la ligne médiane, atteint ballon à 40 m du but adverse). Recalés au `format-court/03a` sur 20 vrais
+# matchs (SkillCorner) : le défenseur le plus reculé y est à 10 m derrière un ballon au centre, 3 m derrière un ballon à 22 m de son
+# but, 17 m derrière un ballon à 67 m ; 40 et 0,5 le laissaient 4 m trop bas au centre.
+LINE_HEIGHT_WITH_BALL_M = 47.0
+LINE_BALL_FOLLOW = 0.65
 LINE_MIN_WITH_BALL_M, LINE_MAX_WITH_BALL_M = 15.0, 55.0
 PRESSURE_STEP_M = 5.0  # la ligne monte (porteur pressé) ou recule (porteur libre) d'autant
 PRESSED_M, FREE_M = 3.0, 9.0  # distance du défenseur le plus proche au porteur : pressé en dessous, libre au-delà

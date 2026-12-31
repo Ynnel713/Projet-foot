@@ -54,14 +54,14 @@ Total : il reste environ 60 h (étapes 3 à 8). Les anciens tickets qui amélior
 | Lot | Ce qu'on voit | Anciens tickets |
 |---|---|---|
 | `03a` | **grappes** : les partenaires s'écartent du porteur et occupent le terrain, moins de joueurs collés au ballon | dettes D-49, D-135, D-39, D-38, D-141 |
+| `03c` | **pressing** : l'équipe sort ensemble, au bon moment, et le porteur a le temps de jouer quand on ne presse pas ; tacles et duels retrouvés (D-157) | `L149`, `L11`, dettes D-22, D-36, D-37, D-77, D-82 |
 | `03b` | **jeu sur les côtés** : l'ailier et le latéral libres sont servis, renversements, dédoublements, centres variés | `L48`, `L39`, `L161`, dettes D-03, D-121, D-142 |
-| `03c` | **pressing** : l'équipe sort ensemble, au bon moment, et le porteur a le temps de jouer quand on ne presse pas | `L149`, `L11`, dettes D-22, D-36, D-37, D-77, D-82 |
 | `03d` | ballons piqués, ouvertures, une-deux ; moins de passes en arrière | `L40c`, `L40d`, `L41`, `L167`, `L49` |
 | `03e` | décrochages, fixations, contre-appels, surcharges | `L46`, `L47`, `L72` |
 | `03f` | contrôles orientés et aériens, placement après une perte | `L157`, `L27`, `L28`, `L77`, `L150`, `L165` |
 | `03g` | styles défensifs : stoppeur, défenseur de zone, sentinelle ; bilan des gestes manquants | reste de `SJ05` à `SJ11`, `L06`, `COUV-01` |
 
-Un lot qui dépasse 4 h au lancement est recoupé. Les étapes 4 à 8 sont découpées en lots à leur ouverture.
+Le `03c` passe avant le `03b` (propriétaire, 31/12/2026, DEC-376). Un lot qui dépasse 4 h au lancement est recoupé. Les étapes 4 à 8 sont découpées en lots à leur ouverture.
 
 **Tout ancien ticket qui apporte une plus-value reste** (propriétaire, 31/12/2026 : « En fait tout ancien ticket apportant une plus value doit rester ») : il n'y a plus de réserve, chacun est rangé dans son étape. Il y passe par un essai rapide ; seul un essai sans effet l'écarte, et c'est écrit dans la fiche de l'étape.
 
