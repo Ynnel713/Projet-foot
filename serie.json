@@ -1,0 +1,13 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "buts",
+   "ref": "",
+   "debut": 0,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}
