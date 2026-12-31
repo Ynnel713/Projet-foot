@@ -1,0 +1,13 @@
+{
+ "par_machine": 4,
+ "series": [
+  {
+   "nom": "montee",
+   "ref": "",
+   "debut": 13000,
+   "n": 36,
+   "commande": "-m scripts.sonde_montee_partenaires jouer {n} --debut {debut} --processus 4 --json {sortie}/lot-{debut}.json",
+   "reunir": ""
+  }
+ ]
+}
