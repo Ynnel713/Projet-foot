@@ -32,7 +32,7 @@ from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL
                                   control_probability, header_clearance_reach, header_spread,
                                   keeper_kick_reach_m, max_pass_reach_m,
                                   pass_success_probability, pass_travel_s,
-                                  pressure)
+                                  PRESSURE_RADIUS_M, pressure)
 from v2engine.shooting import SHOOTING_RANGE_M, shot_outcome_shares
 from v2engine.tete import header_max_speed_mps
 
@@ -70,7 +70,9 @@ DRIBBLE_DIRECTIONS_DEG = (0.0, 45.0, -45.0, 90.0, -90.0)
 DRIBBLE_STEP_M, DRIBBLE_REACH_M, DRIBBLE_MARGIN_S = 2.0, 10.0, 0.3
 REACTION_S = 0.3
 _KEEP_BALL = (0.83, 0.12)  # baseline, amplitude (Dribbling)
-PRESSURE_KEEP_SHARE = 0.5  # part de la chance de garder perdue au contact d'un adversaire (passe ; plus la conduite, 04a)
+PRESSURE_KEEP_SHARE = 0.3  # part de la chance de garder perdue au contact d'un adversaire (passe ; plus la conduite, 04a) ; 0,5
+# avant le `format-court/03b`, où elle se lisait au départ du ballon ; lue à son arrivée, au réel : ballon perdu dans les 5 s 23 points plus
+# souvent avec un adversaire à 3 m ou moins qu'à 12 m et plus (`L27a`)
 FREE_TOUCH_SHARE = 0.1
 # Durée d'une conduite évaluée (ticket v2-realisme/04a, proposée le 08/11/2026, validée d'office) : la chance de garder
 # le ballon vaut pour une conduite de cette durée ; la perte tirée à chaque intervalle s'en déduit :
@@ -857,13 +859,14 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
                                       header_spread=header_spread) * read
     if lofted and not cross and launch_blocked(holder, mate.position, opponents):  # ticket v2-collectif/15e2b, R2
         success *= 1.0 - LAUNCH_BLOCK_PROBABILITY
-    # temps disponible : il garde le ballon assez longtemps pour jouer (A9 reclassé au ticket 13)
-    keep = success * (1.0 - PRESSURE_KEEP_SHARE * pressure(mate, opponents))
+    # temps disponible : il garde le ballon assez longtemps pour jouer (A9 reclassé au ticket 13) ; au sol, gêne lue à l'arrivée du ballon
+    flight_s = pass_travel_s(holder.position.distance_to(mate.position),
+                             MAX_PASS_MPS if header_cap_mps is None else header_cap_mps, arrival_mps)
+    bother = pressure(mate, opponents) if lofted or through else pressure_on_arrival(mate, opponents, flight_s)
+    keep = success * (1.0 - PRESSURE_KEEP_SHARE * bother)
     ahead = _from_own_goal(team, mate.position.x) > _from_own_goal(team, holder.position.x)
     if ahead and not lofted and not through:  # L42b ; en profondeur, le point visé est déjà dans l'espace (`aimed`)
-        now = receiver_space_danger(mate, opponents, pass_travel_s(holder.position.distance_to(mate.position),
-                                                                   MAX_PASS_MPS if header_cap_mps is None
-                                                                   else header_cap_mps, arrival_mps))
+        now = receiver_space_danger(mate, opponents, flight_s)
     else:
         now = danger(mate.position, team)
     future, follow = now, None
@@ -895,6 +898,18 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
                           rotation_keep_probability(holder, gene, turn))
     return Action("pass", value, mate, follow=follow, rotation_s=turn, backheel=backheel, one_touch=one_touch,
                   lofted=lofted, cross=cross)
+
+
+CARRY = 1.0
+
+
+def pressure_on_arrival(mate: PlayerState, opponents: list[PlayerState], flight_s: float) -> float:
+    """Gêne que `mate` subira quand le ballon lui arrivera dans `flight_s` secondes (`format-court/03b`) : même loi que `pressure`, chaque
+    adversaire rapproché de ce qu'il court vers lui d'ici là, sa réaction (`REACTION_S`) déduite. Un joueur libre dans l'axe est vite
+    rejoint, un joueur libre dans un couloir garde son espace."""
+    run_s = max(0.0, flight_s - REACTION_S)
+    gap = min((mate.position.distance_to(o.position) - reach_in_m(o, mate.position, run_s) for o in opponents), default=math.inf)
+    return min(1.0, max(0.0, 1.0 - gap / PRESSURE_RADIUS_M))
 
 
 def receiver_space_danger(mate: PlayerState, opponents: list[PlayerState], flight_s: float = 0.0) -> float:
@@ -1047,8 +1062,13 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
             continue
         end = reached or holder.position
         gained = danger(end, holder.team)
-        value = (option_value(holder, mode, keep, gained, holder.position)
-                 - zone_penalty(holder, mode, keep, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
+        # même loi que le receveur d'une passe (`format-court/03b`) : gêné là où il arrive, il aura moins de temps pour jouer ; sans elle, un
+        # gardien ou un central montait balle au pied jusqu'à l'adversaire
+        speed = max_speed_mps(effective_rating(holder, "Pace")) * speed_factor
+        bother = pressure_on_arrival(replace(holder, position=point), opponents, holder.position.distance_to(point) / speed)
+        held = keep * (1.0 - PRESSURE_KEEP_SHARE * bother * CARRY)
+        value = (option_value(holder, mode, held, gained, holder.position)
+                 - zone_penalty(holder, mode, held, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
         options.append(Action("dribble", value, point=point))
     return options
 

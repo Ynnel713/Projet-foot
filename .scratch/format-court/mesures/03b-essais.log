@@ -1,0 +1,124 @@
+Essais du 03b ; la1 : 48 matchs (gene : gêne à l'arrivée, poids 0,25 ou 0,5 ; xtplat : couloir aussi dangereux que l'axe ; vision15 : 15 m de plus ; vite9 : arrivée à 9 m/s) ; la2 : 96 (v8 : arrivée à 8 m/s, g : poids) ; la3 : 96, version codée (code : 0,35 ; code27 : 0,27 ; codeenvie : 0,35 et plus d'envie d'avancer)
+== la1
+== base 83575
+  ballon : couloir 24 demi 39 axe 38 | tiers 14 66 20
+  ballon à l intérieur, un partenaire dans un couloir donné : 81 % ; libre (5 m) : 74 % ; par tiers 1er 64/56 mil 85/78 der 81/74
+  ce partenaire : +6.8 m devant le ballon, à 9.7 m de la touche, à 29.1 m du ballon ; les 4 plus larges à 26.0 22.1 18.4 15.0 m de l axe
+  passes de axe (38 %) vers axe 47 demi 41 couloir 12
+  passes de demi (40 %) vers axe 42 demi 33 couloir 25
+  passes de couloir (21 %) vers axe 19 demi 44 couloir 37
+  sens des passes : avant 32 côté 46 arrière 22 | par tiers 1er 25/50/24 mil 27/49/24 der 59/31/10 | de plus de 30 m en largeur 1.3 %
+  conduite : +1.66 m/s vers le but, -0.03 m/s vers l axe ; passes vers un couloir 17 m ; défenseur le plus loin du ballon à -8.2 m de l axe (côté ballon +)
+== gene25 87396
+  ballon : couloir 30 demi 37 axe 33 | tiers 15 70 15
+  ballon à l intérieur, un partenaire dans un couloir donné : 85 % ; libre (5 m) : 78 % ; par tiers 1er 70/63 mil 89/83 der 80/72
+  ce partenaire : +9.6 m devant le ballon, à 9.6 m de la touche, à 30.1 m du ballon ; les 4 plus larges à 26.5 22.6 18.7 15.2 m de l axe
+  passes de axe (34 %) vers axe 51 demi 38 couloir 12
+  passes de demi (39 %) vers axe 36 demi 33 couloir 31
+  passes de couloir (27 %) vers axe 14 demi 40 couloir 46
+  sens des passes : avant 29 côté 50 arrière 22 | par tiers 1er 24/53/23 mil 24/53/24 der 61/30/9 | de plus de 30 m en largeur 1.3 %
+  conduite : +1.78 m/s vers le but, -0.04 m/s vers l axe ; passes vers un couloir 16 m ; défenseur le plus loin du ballon à -7.6 m de l axe (côté ballon +)
+== gene50 90532
+  ballon : couloir 36 demi 35 axe 29 | tiers 11 79 10
+  ballon à l intérieur, un partenaire dans un couloir donné : 90 % ; libre (5 m) : 83 % ; par tiers 1er 74/69 mil 94/87 der 77/69
+  ce partenaire : +12.7 m devant le ballon, à 9.5 m de la touche, à 31.3 m du ballon ; les 4 plus larges à 26.8 22.9 19.0 15.3 m de l axe
+  passes de axe (32 %) vers axe 45 demi 40 couloir 15
+  passes de demi (38 %) vers axe 36 demi 30 couloir 35
+  passes de couloir (30 %) vers axe 14 demi 39 couloir 47
+  sens des passes : avant 20 côté 56 arrière 24 | par tiers 1er 22/54/24 mil 16/59/26 der 61/29/10 | de plus de 30 m en largeur 2.0 %
+  conduite : +1.94 m/s vers le but, +0.01 m/s vers l axe ; passes vers un couloir 16 m ; défenseur le plus loin du ballon à -7.0 m de l axe (côté ballon +)
+== vision15 78535
+  ballon : couloir 24 demi 38 axe 38 | tiers 14 67 19
+  ballon à l intérieur, un partenaire dans un couloir donné : 80 % ; libre (5 m) : 74 % ; par tiers 1er 66/59 mil 84/77 der 79/73
+  ce partenaire : +7.0 m devant le ballon, à 9.7 m de la touche, à 29.1 m du ballon ; les 4 plus larges à 25.9 22.1 18.4 14.9 m de l axe
+  passes de axe (39 %) vers axe 46 demi 40 couloir 14
+  passes de demi (40 %) vers axe 41 demi 34 couloir 25
+  passes de couloir (21 %) vers axe 25 demi 42 couloir 33
+  sens des passes : avant 32 côté 46 arrière 22 | par tiers 1er 25/50/25 mil 27/49/25 der 60/31/9 | de plus de 30 m en largeur 1.8 %
+  conduite : +1.67 m/s vers le but, -0.03 m/s vers l axe ; passes vers un couloir 18 m ; défenseur le plus loin du ballon à -8.4 m de l axe (côté ballon +)
+== vite9 90603
+  ballon : couloir 26 demi 37 axe 37 | tiers 15 64 21
+  ballon à l intérieur, un partenaire dans un couloir donné : 83 % ; libre (5 m) : 76 % ; par tiers 1er 67/60 mil 87/80 der 81/74
+  ce partenaire : +6.3 m devant le ballon, à 9.6 m de la touche, à 29.2 m du ballon ; les 4 plus larges à 26.1 22.3 18.5 15.0 m de l axe
+  passes de axe (38 %) vers axe 46 demi 38 couloir 16
+  passes de demi (39 %) vers axe 41 demi 32 couloir 27
+  passes de couloir (23 %) vers axe 25 demi 43 couloir 33
+  sens des passes : avant 33 côté 46 arrière 22 | par tiers 1er 22/52/26 mil 27/48/25 der 60/33/8 | de plus de 30 m en largeur 2.5 %
+  conduite : +1.73 m/s vers le but, +0.01 m/s vers l axe ; passes vers un couloir 19 m ; défenseur le plus loin du ballon à -8.3 m de l axe (côté ballon +)
+== xtplat 84034
+  ballon : couloir 27 demi 38 axe 35 | tiers 14 67 19
+  ballon à l intérieur, un partenaire dans un couloir donné : 81 % ; libre (5 m) : 74 % ; par tiers 1er 62/55 mil 85/79 der 80/73
+  ce partenaire : +7.1 m devant le ballon, à 9.7 m de la touche, à 29.2 m du ballon ; les 4 plus larges à 26.1 22.1 18.4 14.9 m de l axe
+  passes de axe (37 %) vers axe 47 demi 40 couloir 13
+  passes de demi (40 %) vers axe 38 demi 33 couloir 28
+  passes de couloir (24 %) vers axe 19 demi 42 couloir 38
+  sens des passes : avant 31 côté 46 arrière 23 | par tiers 1er 24/50/26 mil 26/49/25 der 59/31/10 | de plus de 30 m en largeur 1.4 %
+  conduite : +1.65 m/s vers le but, -0.04 m/s vers l axe ; passes vers un couloir 17 m ; défenseur le plus loin du ballon à -7.9 m de l axe (côté ballon +)
+base 48 {'buts': 2.81, 'tirs': 13.9, 'centres': 9.83, 'pertes': 49.17, 'corners': 1.4, 'tacles tentés': 10.02, 'fautes': 7.31}
+gene25 48 {'buts': 2.54, 'tirs': 12.85, 'centres': 9.81, 'pertes': 38.12, 'corners': 1.5, 'tacles tentés': 8.44, 'fautes': 6.23}
+gene50 48 {'buts': 1.71, 'tirs': 9.21, 'centres': 8.23, 'pertes': 22.1, 'corners': 1.04, 'tacles tentés': 5.4, 'fautes': 3.56}
+vision15 48 {'buts': 2.06, 'tirs': 11.23, 'centres': 6.17, 'pertes': 48.08, 'corners': 1.17, 'tacles tentés': 9.42, 'fautes': 6.94}
+vite9 48 {'buts': 4.04, 'tirs': 18.06, 'centres': 11.9, 'pertes': 44.0, 'corners': 2.23, 'tacles tentés': 9.12, 'fautes': 6.04}
+xtplat 48 {'buts': 2.52, 'tirs': 12.81, 'centres': 10.17, 'pertes': 48.52, 'corners': 1.46, 'tacles tentés': 9.58, 'fautes': 6.54}
+== la2
+== v8 176680
+  ballon : couloir 25 demi 38 axe 37 | tiers 14 66 20
+  ballon à l intérieur, un partenaire dans un couloir donné : 82 % ; libre (5 m) : 75 % ; par tiers 1er 65/59 mil 86/79 der 82/75
+  ce partenaire : +6.6 m devant le ballon, à 9.7 m de la touche, à 29.1 m du ballon ; les 4 plus larges à 26.0 22.2 18.4 15.0 m de l axe
+  passes de axe (38 %) vers axe 46 demi 39 couloir 15
+  passes de demi (39 %) vers axe 41 demi 31 couloir 27
+  passes de couloir (23 %) vers axe 23 demi 44 couloir 33
+  sens des passes : avant 32 côté 46 arrière 22 | par tiers 1er 24/52/25 mil 26/49/25 der 59/32/8 | de plus de 30 m en largeur 2.1 %
+  conduite : +1.71 m/s vers le but, -0.01 m/s vers l axe ; passes vers un couloir 19 m ; défenseur le plus loin du ballon à -8.3 m de l axe (côté ballon +)
+== v8g25 183023
+  ballon : couloir 30 demi 37 axe 34 | tiers 16 67 18
+  ballon à l intérieur, un partenaire dans un couloir donné : 85 % ; libre (5 m) : 78 % ; par tiers 1er 70/63 mil 90/84 der 80/73
+  ce partenaire : +8.4 m devant le ballon, à 9.6 m de la touche, à 29.9 m du ballon ; les 4 plus larges à 26.4 22.5 18.7 15.1 m de l axe
+  passes de axe (35 %) vers axe 47 demi 38 couloir 15
+  passes de demi (39 %) vers axe 37 demi 32 couloir 31
+  passes de couloir (27 %) vers axe 18 demi 42 couloir 40
+  sens des passes : avant 30 côté 49 arrière 21 | par tiers 1er 24/53/23 mil 24/52/24 der 61/30/9 | de plus de 30 m en largeur 2.2 %
+  conduite : +1.79 m/s vers le but, -0.00 m/s vers l axe ; passes vers un couloir 18 m ; défenseur le plus loin du ballon à -7.8 m de l axe (côté ballon +)
+== v8g35 185530
+  ballon : couloir 32 demi 37 axe 32 | tiers 14 71 15
+  ballon à l intérieur, un partenaire dans un couloir donné : 87 % ; libre (5 m) : 80 % ; par tiers 1er 71/65 mil 92/85 der 80/73
+  ce partenaire : +9.9 m devant le ballon, à 9.5 m de la touche, à 30.4 m du ballon ; les 4 plus larges à 26.5 22.7 18.8 15.2 m de l axe
+  passes de axe (33 %) vers axe 45 demi 39 couloir 16
+  passes de demi (39 %) vers axe 36 demi 30 couloir 34
+  passes de couloir (28 %) vers axe 17 demi 42 couloir 41
+  sens des passes : avant 27 côté 51 arrière 23 | par tiers 1er 23/53/24 mil 21/55/25 der 62/29/8 | de plus de 30 m en largeur 2.7 %
+  conduite : +1.86 m/s vers le but, +0.01 m/s vers l axe ; passes vers un couloir 18 m ; défenseur le plus loin du ballon à -7.7 m de l axe (côté ballon +)
+v8 96 {'buts': 3.34, 'tirs': 15.07, 'centres': 10.95, 'pertes': 46.1, 'corners': 1.58, 'tacles tentés': 9.88, 'fautes': 7.48}
+v8g25 96 {'buts': 3.49, 'tirs': 16.17, 'centres': 11.22, 'pertes': 36.65, 'corners': 1.98, 'tacles tentés': 8.27, 'fautes': 6.28}
+v8g35 96 {'buts': 2.93, 'tirs': 13.62, 'centres': 11.02, 'pertes': 30.96, 'corners': 1.56, 'tacles tentés': 7.44, 'fautes': 5.33}
+== la3
+== code 186083
+  ballon : couloir 30 demi 36 axe 33 | tiers 14 70 15
+  ballon à l intérieur, un partenaire dans un couloir donné : 87 % ; libre (5 m) : 81 % ; par tiers 1er 71/64 mil 92/86 der 81/74
+  ce partenaire : +9.2 m devant le ballon, à 9.5 m de la touche, à 30.1 m du ballon ; les 4 plus larges à 26.5 22.7 18.8 15.3 m de l axe
+  passes de axe (35 %) vers axe 47 demi 38 couloir 15
+  passes de demi (38 %) vers axe 38 demi 30 couloir 32
+  passes de couloir (27 %) vers axe 16 demi 43 couloir 41
+  sens des passes : avant 27 côté 50 arrière 22 | par tiers 1er 23/52/25 mil 22/54/25 der 62/30/8 | de plus de 30 m en largeur 1.8 %
+  conduite : +1.84 m/s vers le but, +0.01 m/s vers l axe ; passes vers un couloir 18 m ; défenseur le plus loin du ballon à -7.6 m de l axe (côté ballon +)
+== code27 183490
+  ballon : couloir 30 demi 36 axe 34 | tiers 15 68 17
+  ballon à l intérieur, un partenaire dans un couloir donné : 85 % ; libre (5 m) : 79 % ; par tiers 1er 68/61 mil 90/84 der 82/75
+  ce partenaire : +8.3 m devant le ballon, à 9.6 m de la touche, à 29.8 m du ballon ; les 4 plus larges à 26.4 22.6 18.8 15.2 m de l axe
+  passes de axe (35 %) vers axe 47 demi 38 couloir 15
+  passes de demi (38 %) vers axe 38 demi 30 couloir 32
+  passes de couloir (26 %) vers axe 16 demi 43 couloir 41
+  sens des passes : avant 30 côté 49 arrière 22 | par tiers 1er 24/51/25 mil 24/52/24 der 62/30/8 | de plus de 30 m en largeur 1.7 %
+  conduite : +1.79 m/s vers le but, +0.00 m/s vers l axe ; passes vers un couloir 17 m ; défenseur le plus loin du ballon à -7.8 m de l axe (côté ballon +)
+== codeenvie 184582
+  ballon : couloir 29 demi 36 axe 35 | tiers 16 67 17
+  ballon à l intérieur, un partenaire dans un couloir donné : 85 % ; libre (5 m) : 78 % ; par tiers 1er 69/62 mil 90/84 der 81/74
+  ce partenaire : +8.3 m devant le ballon, à 9.5 m de la touche, à 29.8 m du ballon ; les 4 plus larges à 26.4 22.5 18.8 15.2 m de l axe
+  passes de axe (36 %) vers axe 49 demi 37 couloir 15
+  passes de demi (38 %) vers axe 38 demi 31 couloir 31
+  passes de couloir (26 %) vers axe 17 demi 41 couloir 42
+  sens des passes : avant 30 côté 48 arrière 22 | par tiers 1er 23/53/24 mil 25/52/24 der 63/30/8 | de plus de 30 m en largeur 1.7 %
+  conduite : +1.82 m/s vers le but, +0.01 m/s vers l axe ; passes vers un couloir 17 m ; défenseur le plus loin du ballon à -7.8 m de l axe (côté ballon +)
+code 96 {'buts': 3.09, 'tirs': 14.34, 'centres': 12.38, 'pertes': 34.21, 'corners': 1.7, 'tacles tentés': 7.95, 'fautes': 6.28}
+code27 96 {'buts': 3.17, 'tirs': 15.12, 'centres': 12.5, 'pertes': 39.45, 'corners': 1.89, 'tacles tentés': 8.99, 'fautes': 6.77}
+codeenvie 96 {'buts': 3.43, 'tirs': 16.64, 'centres': 12.98, 'pertes': 39.58, 'corners': 2.01, 'tacles tentés': 8.8, 'fautes': 6.75}
