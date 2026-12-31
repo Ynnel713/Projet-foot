@@ -339,7 +339,7 @@ class KeeperProbe:
             self._close(name)
 
 
-def play(i: int, mode: str = "rejeu", high: str | None = None, duration_minutes: float = 90.0, probe: bool = True, keep_cases: bool = False) -> dict:
+def play(i: int, mode: str = "rejeu", high: str | None = None, duration_minutes: float = 26.4, probe: bool = True, keep_cases: bool = False) -> dict:
     """`rejeu` : vraies notes, Rushing Out à 60 ; `controle` : gardien de `high` tout à 85, l'autre tout à 60 ;
     `lancer` : seul Throwing est posé, 85 chez le gardien de `high`, 60 chez l'autre ; tout nom d'attribut fait de même pour lui."""
     clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), KeeperProbe()
@@ -615,7 +615,7 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("graines", type=int)
         p.add_argument("--debut", type=int, required=True)
         p.add_argument("--processus", type=int, default=1)
-        p.add_argument("--minutes", type=float, default=90.0)
+        p.add_argument("--minutes", type=float, default=26.4)
     for p in (replay, sizing, control, throwing, single):
         p.add_argument("--json", required=True)
     for name in ("--plan", "--rejeu", "--controle"):

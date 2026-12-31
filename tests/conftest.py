@@ -12,9 +12,11 @@ narrative_player integration tests", 24/09/2026, voir le marqueur
 `integration` déclaré dans pyproject.toml)."""
 
 import os
+from pathlib import Path
 
 import pytest
 
+from scripts.suite_github import ARCHIVES
 from v2engine.flux import seed_streams
 
 # Un seul fil de calcul numérique par processus de test (ticket v2-realisme/L159) : OpenBLAS, chargé avec pandas, réserve
@@ -30,3 +32,12 @@ def _flux_v2_ressemes() -> None:
     l'ordre d'exécution ni des tirages des tests précédents (un test qui sème `random` sème aussi les flux s'il en
     a besoin, voir `tests/scenes.seed_scene`)."""
     seed_streams(0)
+
+
+def pytest_ignore_collect(collection_path: Path, config: pytest.Config) -> bool | None:
+    """Tests des outils de mesure des tickets clos (`scripts.suite_github.ARCHIVES`) : joués seulement si leur fichier est nommé
+    sur la ligne de commande, ou avec OUTILS=1."""
+    if not collection_path.name.startswith(ARCHIVES) or os.environ.get("OUTILS") == "1":
+        return None
+    named = {Path(str(a).split("::")[0]).name for a in config.invocation_params.args}
+    return None if collection_path.name in named else True

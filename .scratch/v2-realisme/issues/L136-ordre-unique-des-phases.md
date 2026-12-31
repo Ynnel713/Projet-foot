@@ -1,6 +1,6 @@
 # L136: Ordre unique des phases et garde-fous automatiques (ticket méthode, aucun code moteur)
 
-**Status:** livré (13/12/2026), validé expert + QC (réserve A1 acceptée par le propriétaire : « Accepter A1 »)
+**Status:** livré (13/12/2026), validé expert + QC (réserve A1 acceptée par le propriétaire : « Accepter A1 ») ; **remplacé le 31/12/2026 par `docs/FEUILLE_DE_ROUTE.md`** (DEC-366)
 
 **Origine :** demande du propriétaire du 13/12/2026 : doubles comptages et codes empilés du début du projet à ne plus reproduire ; garde-fous réels, Fred faillible, expert « intraitable » ; trop de buts (« les équipes défendent mal, de manière passive et laxiste ») ; « Une équipe devrait apprendre à bien défendre avant de savoir bien attaquer » ; « Les mouvements collectifs (bloc équipe, placement, pressing coordonné, alignements) devraient à mon sens être prioritaire sur tous les chantiers (tickets) liés à des joueurs précis » ; « Au final il devrait donc y avoir un ordre unique, auquel on ne dérogerait plus car fixé avec des règles. » Proposition de Claude (six phases, quatre règles, garde-fous) acceptée le 13/12/2026 : « oui rédige le et prends en compte ce qui a été fait dans l'autre session » (l'autre session : clôture du `L132` sans correction, création des `L134` et `L135`, fusion dans `main` `fa240d2`).
 
@@ -72,7 +72,7 @@ Football réel (ordre de grandeur, ligues majeures) : environ 2,7 buts par match
 
 ## 2. Les six phases (ordre unique)
 
-**Depuis le 30/12/2026 (DEC-354), cet ordre est indicatif** : une analyse d'ensemble précède chaque chantier et un défaut en amont passe d'abord. Hors de cette liste : `L206` puis `L207` (phase 4, retirés tous les deux le 30/12/2026, DEC-361). Les portes ne changent pas.
+**Depuis le 30/12/2026 (DEC-354), cet ordre est indicatif** : une analyse d'ensemble précède chaque chantier et un défaut en amont passe d'abord. Hors de cette liste : `L206` puis `L207` (phase 4, retirés le 30/12/2026, DEC-361, remis au `L208` le 31/12/2026, DEC-364). Les portes ne changent pas.
 
 Une phase ne démarre que lorsque la porte de la précédente est verte. Dans une phase, l'ordre suit les dépendances (« Attend »), puis l'importance (colonne « Importance » du tableau) ; plusieurs lots sur une même ligne se font dans l'ordre où ils sont cités. Les lots d'écran, de mise en scène et d'outillage hors moteur restent hors de cet ordre (aucun code de `v2engine/`) ; les lots d'après la calibration suivent `L82`, inchangés.
 

@@ -113,7 +113,7 @@ class SlideProbe(dl.LineProbe):
         self.lateral(now_s, players, ball, scoring_team)
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     probe = SlideProbe()
     avoid = dl.match.avoid_teammates
     dl.match.avoid_teammates = probe.avoid(avoid)
@@ -535,7 +535,7 @@ def main(argv: list[str] | None = None) -> None:
     one, two, three = sub.add_parser("jouer"), sub.add_parser("reel"), sub.add_parser("lire")
     one.add_argument("matchs", type=int)
     one.add_argument("--debut", type=int, default=0)
-    one.add_argument("--minutes", type=float, default=90.0)
+    one.add_argument("--minutes", type=float, default=26.4)
     for p in (one, two):
         p.add_argument("--processus", type=int, default=1)
         p.add_argument("--json", required=True)

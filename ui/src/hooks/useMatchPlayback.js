@@ -9,6 +9,9 @@ import { skipTarget } from "../utils/v2DeadBall";
 // au lieu de sauter (voir `interpolatedTick`).
 export const SPEED_OPTIONS = [1, 1.5, 2, 8, 32];
 const DEFAULT_SPEED = 1;
+// Le match se déroule 10 % plus vite que la réalité à x1 (propriétaire, 31/12/2026, format-court/01) : joueurs et ballon
+// ensemble, sans rien changer au moteur ; même valeur que `v2engine/horloge.PLAYBACK_SPEED`. Le ralenti n'est pas touché.
+export const PLAYBACK_SPEED = 1.1;
 // Ralenti de chaque but : une fois le but vu (et REPLAY_AFTER_S de plus), on revient REPLAY_BEFORE_S avant et on
 // rejoue l'action à REPLAY_SPEED, puis la lecture reprend là où elle était.
 const REPLAY_BEFORE_S = 8;
@@ -55,7 +58,7 @@ export default function useMatchPlayback() {
       const live = traceRef.current;
       const end = (live.ticks.length - 1) * live.tick_seconds;
       const replay = replayRef.current;
-      let next = Math.min(end, secondsRef.current + elapsed * (replay ? REPLAY_SPEED : speed));
+      let next = Math.min(end, secondsRef.current + elapsed * (replay ? REPLAY_SPEED : speed * PLAYBACK_SPEED));
       const half = halfRef.current;
       const halfS = live.second_half_start_minute != null ? live.second_half_start_minute * 60 : null;
       if (half.until) {

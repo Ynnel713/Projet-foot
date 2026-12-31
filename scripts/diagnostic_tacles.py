@@ -179,7 +179,7 @@ def hooked(diag: TackleDiagnostic):
     return restore
 
 
-def run(n_matches: int, start: int = 0, duration_minutes: float = 90.0) -> TackleDiagnostic:
+def run(n_matches: int, start: int = 0, duration_minutes: float = 26.4) -> TackleDiagnostic:
     """Joue les matchs `start` à `start + n_matches - 1` avec les graines et affiches du banc."""
     check_series(start, n_matches)
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
@@ -252,7 +252,7 @@ def _one(args: tuple[int, float]) -> dict:
     return {"count": dict(diag.count), "durations": diag.durations}
 
 
-def run_series(n_matches: int, processes: int = 1, start: int = 0, duration: float = 90.0) -> TackleDiagnostic:
+def run_series(n_matches: int, processes: int = 1, start: int = 0, duration: float = 26.4) -> TackleDiagnostic:
     """Série répartie sur plusieurs processus, fusionnée dans l'ordre des matchs (résultat indépendant du découpage)."""
     jobs = [(i, duration) for i in range(start, start + n_matches)]
     merged = TackleDiagnostic()

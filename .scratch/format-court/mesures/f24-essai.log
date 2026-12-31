@@ -1,0 +1,22 @@
+== base 200
+buts 1.79 [1.60 ; 1.98] distrib [(0, 37), (1, 56), (2, 53), (3, 31), (4, 15), (5, 6), (6, 1), (7, 1)]
+tirs (2 éq.) 10.68 [10.14 ; 11.22] conversion 0.16760299625468164
+fautes 5.02 [4.72 ; 5.32]
+hors-jeu 1.40 [1.24 ; 1.56]
+moteur (min) 30.08 [29.84 ; 30.33]
+vivant (min) 23.19 [23.16 ; 23.22]
+issues {'à côté': 3.08, 'contré': 1.96, 'au-dessus': 1.64, 'but': 1.45, 'capté': 1.25, 'repoussé': 0.65, 'claqué': 0.34, 'dévissé': 0.32, 'en vol': 0.01}
+remises {'sortie de but': 5.25, 'coup franc': 3.83, 'touche': 3.02, 'engagement': 2.79, 'corner': 0.94, 'penalty': 0.04}
+ev {'passe': 437.4, 'perte': 51.1, 'contrôle raté': 16.9, 'remise': 15.9, "duel d'épaule": 11.5, 'tir': 10.7, 'touche longue': 5.2, 'faute': 5.2, 'crochet': 4.0, 'contournement': 3.5, 'tacle contré': 2.6, 'dégagement': 2.2, 'arrêt': 2.2, 'contre': 2.0, 'but': 1.8, 'hors-jeu': 1.4, 'tacle glissé': 0.7, 'plongeon': 0.7}
+énergie fin {'MOC': 0.9, 'BU': 0.87, 'DC': 0.93, 'AD': 0.89, 'AG': 0.89, 'MDC': 0.93, 'GK': 0.92, 'LB': 0.93, 'RB': 0.92, 'MC': 0.92} {'75+': 0.92, '60-75': 0.91, '<60': 0.91}
+== fatigue 200
+buts 1.70 [1.50 ; 1.89] distrib [(0, 40), (1, 64), (2, 48), (3, 26), (4, 13), (5, 5), (6, 4)]
+tirs (2 éq.) 9.86 [9.31 ; 10.40] conversion 0.1719939117199391
+fautes 5.33 [4.96 ; 5.71]
+hors-jeu 1.50 [1.33 ; 1.66]
+moteur (min) 30.06 [29.78 ; 30.34]
+vivant (min) 23.20 [23.17 ; 23.24]
+issues {'à côté': 2.77, 'au-dessus': 1.62, 'contré': 1.59, 'but': 1.42, 'capté': 1.28, 'repoussé': 0.62, 'dévissé': 0.3, 'claqué': 0.23, 'en vol': 0.01}
+remises {'sortie de but': 4.99, 'coup franc': 4.17, 'touche': 2.96, 'engagement': 2.69, 'corner': 0.81, 'penalty': 0.07}
+ev {'passe': 439.2, 'perte': 49.7, 'contrôle raté': 17.1, 'remise': 15.7, "duel d'épaule": 11.1, 'tir': 9.9, 'faute': 5.5, 'touche longue': 5.0, 'crochet': 3.9, 'contournement': 3.6, 'tacle contré': 2.7, 'dégagement': 2.2, 'arrêt': 2.1, 'but': 1.7, 'contre': 1.6, 'hors-jeu': 1.5, 'tacle glissé': 0.7, 'plongeon': 0.6}
+énergie fin {'MC': 0.78, 'BU': 0.64, 'GK': 0.76, 'AG': 0.69, 'DC': 0.8, 'RB': 0.77, 'MOC': 0.73, 'AD': 0.69, 'LB': 0.79, 'MDC': 0.8} {'75+': 0.77, '60-75': 0.74, '<60': 0.74}

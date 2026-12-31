@@ -82,6 +82,7 @@ class TickOut(BaseModel):
     minute: float
     players: list[PlayerSnapshotOut]
     ball: BallSnapshotOut
+    clock: float | None = None  # secondes affichées depuis le début de la période (chrono sur 90 min, format-court/01)
 
 
 class GoalEventOut(BaseModel):
@@ -392,6 +393,7 @@ def _tick_out(tick) -> TickOut:
                  for p in tick.players],
         ball=BallSnapshotOut(x=round(tick.ball.position.x, 2), y=round(tick.ball.position.y, 2), holder=tick.ball.holder,
                              mode=tick.ball.mode, dead=tick.ball.dead, z=round(tick.ball.z, 2)),
+        clock=None if tick.clock is None else round(tick.clock, 2),
     )
 
 
@@ -431,7 +433,7 @@ def _goals_out(trace: MatchTrace) -> list[GoalEventOut]:
 def create_match(payload: SimulateV2Request) -> MatchTraceOut:
     home_club = _find_club(payload.home)
     away_club = _find_club(payload.away)
-    trace = simulate_match(home_club, away_club, duration_minutes=90.0, tick_seconds=_TICK_SECONDS, record_every=_RECORD_EVERY)
+    trace = simulate_match(home_club, away_club, tick_seconds=_TICK_SECONDS, record_every=_RECORD_EVERY)
 
     return MatchTraceOut(
         home=trace.home,
@@ -453,7 +455,7 @@ def create_match(payload: SimulateV2Request) -> MatchTraceOut:
 
 
 # --- Rejeu en direct : le match se calcule en tâche de fond et l'écran le lit par morceaux, pour commencer à le
-# rejouer après quelques secondes au lieu d'attendre la fin du calcul (3 minutes environ). Le calcul va plus vite que
+# rejouer après quelques secondes au lieu d'attendre la fin du calcul (une minute environ). Le calcul va plus vite que
 # le rejeu à x8 ; à x16 le rejeu peut rattraper le calcul, l'écran attend alors les images suivantes.
 @dataclass
 class _Job:
@@ -479,7 +481,7 @@ def _run_job(job: _Job, home_club, away_club) -> None:
         if job.cancelled:
             raise _Cancelled
     try:
-        simulate_match(home_club, away_club, duration_minutes=90.0, tick_seconds=_TICK_SECONDS,
+        simulate_match(home_club, away_club, tick_seconds=_TICK_SECONDS,
                        record_every=_RECORD_EVERY, observer=stop_if_cancelled,
                        on_start=lambda trace: setattr(job, "trace", trace))
     except _Cancelled:

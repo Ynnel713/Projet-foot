@@ -31,6 +31,11 @@ if os.environ.get("L106_MINUTES"):  # essai technique de quelques minutes de jeu
     _full = match.simulate_match
     match.simulate_match = lambda *a, **k: _full(*a, **{**k, "duration_minutes": float(os.environ["L106_MINUTES"])})
 
+try:
+    from v2engine.horloge import MATCH_MINUTES as MINUTES  # match court (format-court/01)
+except ImportError:
+    MINUTES = 90.0  # moteurs d'avant
+
 SONDES = {"ecran": "scripts.tableau_ecran", "l101": "l101_sonde", "trace": "scripts.sonde_trace_sans_ballon",
           "ligne": "scripts.sonde_hauteur_ligne", "alignement": "scripts.sonde_alignement_ligne", "marqueur": "scripts.sonde_marqueur",
           "grappes": "l23c_sonde_melees", "passes": "l99_sonde_passes_bloc", "cote": "scripts.sonde_cote_faible",
@@ -43,7 +48,7 @@ SONDES = {"ecran": "scripts.tableau_ecran", "l101": "l101_sonde", "trace": "scri
 def tool(name: str):
     module = importlib.import_module(SONDES[name])
     if name == "banc":
-        return lambda i: module._one_match((i, None, 90.0, module.TICK_S, True, False, (), (module.HIGH, module.LOW)))
+        return lambda i: module._one_match((i, None, MINUTES, module.TICK_S, True, False, (), (module.HIGH, module.LOW)))
     return module.play
 
 
@@ -55,8 +60,8 @@ def together(i: int, names: list[str]) -> dict:
     plays = {name: tool(name) for name in names}  # importées avant toute enveloppe : une sonde peut garder une fonction du moteur
 
     def level(k):
-        def simulate(home, away, *, duration_minutes=90.0, tick_seconds=match.TICK_SECONDS, observer=None, on_start=None):
-            assert duration_minutes == 90.0 and tick_seconds == match.TICK_SECONDS
+        def simulate(home, away, *, duration_minutes=MINUTES, tick_seconds=match.TICK_SECONDS, observer=None, on_start=None):
+            assert duration_minutes == MINUTES and tick_seconds == match.TICK_SECONDS
             watchers.append(observer)
             starters.append(on_start)
             if k + 1 < len(names):
