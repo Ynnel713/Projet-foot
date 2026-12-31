@@ -10,7 +10,7 @@ Créée le 31/12/2026 (`format-court/01`, DEC-366). Remplace l'ordre unique des 
 
 **3. Cohérent et réaliste à l'œil**, sans viser le réalisme absolu. Jamais d'arcade.
 
-Cadre : deux périodes de 12 minutes à l'écran, chrono de 0 à 90, déroulé 10 % plus vite ; 2,7 à 3 buts par match par plus d'occasions ; aucun résultat imposé, surprises à fréquence crédible selon l'écart de niveau ; statistiques de ce qui a été joué ; fatigue comme sur 90 minutes ; ni résumé, ni temps forts. Gardés, « exactement comme dans l'ancien projet » (propriétaire, 31/12/2026) : les coachs et leur style, le style par défaut, la conscience du score, le jeu en infériorité numérique ; et aussi cartons, remplacements, coups de pied arrêtés, styles et gestes. Ancien moteur : seulement les matchs non regardés.
+Cadre : deux périodes de 12 minutes à l'écran, chrono de 0 à 90, déroulé 20 % plus vite (DEC-380) ; 2,7 à 3 buts par match par plus d'occasions ; aucun résultat imposé, surprises à fréquence crédible selon l'écart de niveau ; statistiques de ce qui a été joué ; fatigue comme sur 90 minutes ; ni résumé, ni temps forts. Gardés, « exactement comme dans l'ancien projet » (propriétaire, 31/12/2026) : les coachs et leur style, le style par défaut, la conscience du score, le jeu en infériorité numérique ; et aussi cartons, remplacements, coups de pied arrêtés, styles et gestes. Ancien moteur : seulement les matchs non regardés.
 
 ## Comment on le mesure
 

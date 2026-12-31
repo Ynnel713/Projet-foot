@@ -277,7 +277,7 @@ class BlankProbe(sc.RunProbe):
                                              rule.steps > len(f.frames) - 1, witness.cut, rule.cut, *near, witness.speed_mps, rule.speed_mps)]
 
 
-def play(i: int, duration_minutes: float = 26.4, watch=None) -> dict:
+def play(i: int, duration_minutes: float = 28.8, watch=None) -> dict:
     probe = BlankProbe(i)
     out = se.play(i, duration_minutes, watch=watch, collector=probe)
     return {k: v for k, v in out.items() if k in ("graine", "affiche", "score", "empreinte", "comptes")} | {
@@ -444,7 +444,7 @@ def main(argv: list[str] | None = None) -> None:
     run.add_argument("--debut", type=int, required=True)
     run.add_argument("--processus", type=int, default=4)
     run.add_argument("--json", required=True)
-    run.add_argument("--minutes", type=float, default=26.4)
+    run.add_argument("--minutes", type=float, default=28.8)
     truth = commands.add_parser("reel")
     truth.add_argument("--processus", type=int, default=4)
     truth.add_argument("--json", required=True)

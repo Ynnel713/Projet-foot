@@ -265,7 +265,7 @@ def zone_rows(passes: list[dict]) -> list[list[int]]:
     return out
 
 
-def play(i: int, duration_minutes: float = 26.4) -> dict:
+def play(i: int, duration_minutes: float = 28.8) -> dict:
     probe = SuiteProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: out[k] for k in ("graine", "affiche", "score", "empreinte")} | {
@@ -396,7 +396,7 @@ def main(argv: list[str] | None = None) -> None:
     playing, joining, reading = (commands.add_parser(n) for n in ("jouer", "reunir", "lire"))
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=26.4)
+    playing.add_argument("--minutes", type=float, default=28.8)
     playing.add_argument("--processus", type=int, default=4)
     joining.add_argument("fichiers", nargs="+")
     for p in (playing, joining, reading):

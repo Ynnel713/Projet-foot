@@ -371,7 +371,7 @@ class ChoiceProbe:
 
 # --- match ------------------------------------------------------------------------------------------------------------
 
-def play(i: int, attribute: str | None = None, high: str | None = None, duration_minutes: float = 26.4, probe: bool = True, keep_cases: bool = False) -> dict:
+def play(i: int, attribute: str | None = None, high: str | None = None, duration_minutes: float = 28.8, probe: bool = True, keep_cases: bool = False) -> dict:
     clubs, collector = load_clubs(CLUBS_PATH, "Ligue 1"), ChoiceProbe()
     restore = collector.install() if probe else (lambda: None)
     real_build = match._build_players
@@ -577,7 +577,7 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("graines", type=int)
         p.add_argument("--debut", type=int, required=True)
         p.add_argument("--processus", type=int, default=1)
-        p.add_argument("--minutes", type=float, default=26.4)
+        p.add_argument("--minutes", type=float, default=28.8)
     for p in (sizing, joining, reading):
         p.add_argument("fichiers", nargs="+")
     for p in (pilot, series, sizing, joining):
