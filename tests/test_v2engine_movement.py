@@ -161,8 +161,8 @@ def test_full_short_match_runs_without_crashing() -> None:
 
 def _cost(speed_mps: float, dt: float = 1.0, gain: float = 0.0, stamina: float = 55.0) -> float:
     """Réserve dépensée (m) en `dt` secondes à `speed_mps` (négatif : recharge)."""
-    from v2engine.movement import _RESERVE_POINTS, _lerp
-    return (1.0 - spend_energy(1.0 - 0.5, stamina, speed_mps, dt, gain) - 0.5) * _lerp(stamina, _RESERVE_POINTS)
+    from v2engine.movement import EFFORT_SCALE, _RESERVE_POINTS, _lerp
+    return (1.0 - spend_energy(1.0 - 0.5, stamina, speed_mps, dt, gain) - 0.5) * _lerp(stamina, _RESERVE_POINTS) / EFFORT_SCALE
 
 
 def test_a_sprint_costs_far_more_than_a_fast_run() -> None:

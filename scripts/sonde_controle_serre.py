@@ -128,7 +128,7 @@ def able(name: str, ball, now_s: float) -> bool:
     return all(until.get(name, 0.0) <= now_s for until in (ball.control_ban_until_s, ball.tackle_ban_until_s, ball.unsettled_until_s, ball.offside_out_until))
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     probe = TightProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     old = [[next(c[cp.C["adversaire"]] for c in one["candidats"] if c[0] == 1.0), one["comment"]] for one in probe.passes if one["reçue"]]
@@ -286,7 +286,7 @@ def main(argv: list[str] | None = None) -> None:
     judging.add_argument("--reel", required=True)
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=90.0)
+    playing.add_argument("--minutes", type=float, default=26.4)
     reader.add_argument("--moteur", nargs="+", required=True)
     reader.add_argument("--connu", nargs="+", required=True)
     reader.add_argument("--reel", required=True)

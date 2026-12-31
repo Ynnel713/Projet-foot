@@ -248,7 +248,7 @@ def _detail(goal: dict, rec: dict, trace) -> dict:
     return out
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     probe = Probe()
     real = match.think

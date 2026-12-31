@@ -98,7 +98,7 @@ def outcomes(trace, records: list[dict]) -> list[dict]:
     return kept
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True) -> dict:
+def play(i: int, duration_minutes: float = 26.4, probe: bool = True) -> dict:
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = LongBallProbe()
     restore = collector.install() if probe else (lambda: None)
