@@ -1,0 +1,45 @@
+Pressing au réel, 20 matchs SkillCorner (pressing_reel.py)
+matchs 20 possessions/m 935.5 engagements/m 872.25
+[('pressure', 4636), ('recovery_press', 4084), ('pressing', 3847), ('other', 3251), ('counter_press', 1627)] {'pressing_chain_end_type_id', 'pressing_chain_end_type', 'pressing_chain_index', 'force_backward', 'index_in_pressing_chain', 'stop_possession_danger', 'angle_of_engagement', 'consecutive_on_ball_engagements', 'pressing_chain', 'simultaneous_defensive_engagement_same_target', 'pressing_cha
+counter_press 81.35 /m durée méd 1.5 x méd 63.75 [('', 1461), ('indirect_regain', 93), ('indirect_disruption', 42), ('direct_regain', 14), ('direct_disruption', 12), ('foul_committed', 5)]
+other 162.55 /m durée méd 1.1 x méd 37.55 [('', 2290), ('indirect_regain', 590), ('indirect_disruption', 141), ('direct_regain', 141), ('foul_committed', 55), ('direct_disruption', 34)]
+pressing 192.35 /m durée méd 1.7 x méd 61.3 [('', 3279), ('indirect_regain', 355), ('indirect_disruption', 101), ('direct_regain', 50), ('foul_committed', 35), ('direct_disruption', 27)]
+pressure 231.8 /m durée méd 1.6 x méd 31.1 [('', 3398), ('indirect_regain', 783), ('direct_regain', 188), ('indirect_disruption', 171), ('foul_committed', 58), ('direct_disruption', 38)]
+recovery_press 204.2 /m durée méd 2.1 x méd 40.93 [('', 2741), ('indirect_regain', 823), ('indirect_disruption', 233), ('direct_regain', 184), ('foul_committed', 63), ('direct_disruption', 40)]
+passe reçue
+    sideway_left 3654 engagé 69% perdu 16%
+    sideway_right 3500 engagé 71% perdu 16%
+    forward 3029 engagé 88% perdu 30%
+    backward 2437 engagé 59% perdu 13%
+tiers
+    middle_third 8670 engagé 68% perdu 19%
+    defensive_third 5942 engagé 60% perdu 22%
+    attacking_third 4098 engagé 86% perdu 28%
+couloir
+    center 4766 engagé 56% perdu 18%
+    wide_left 4013 engagé 78% perdu 26%
+    wide_right 3843 engagé 79% perdu 25%
+    half_space_left 3048 engagé 68% perdu 19%
+    half_space_right 3040 engagé 67% perdu 19%
+phase
+    medium_block 7246 engagé 62% perdu 12%
+    low_block 4490 engagé 82% perdu 20%
+    high_block 2749 engagé 68% perdu 12%
+    chaotic 2104 engagé 67% perdu 53%
+    defending_transition 556 engagé 81% perdu 23%
+    defending_direct 523 engagé 65% perdu 64%
+    defending_set_play 472 engagé 69% perdu 24%
+    defending_quick_break 301 engagé 83% perdu 17%
+    disruption 269 engagé 41% perdu 52%
+fin
+    pass 16072 engagé 67% perdu 16%
+    possession_loss 1475 engagé 92% perdu 100%
+    shot 526 engagé 74% perdu 0%
+    clearance 341 engagé 56% perdu 0%
+    foul_suffered 222 engagé 98% perdu 0%
+engagé ou non
+    engagé 12931 engagé 100% perdu 24%
+    libre 5779 engagé 0% perdu 16%
+Counter({'successful': 13449, '': 2638, 'unsuccessful': 2561, 'offside': 62})
+
+réel, s par match avec un adversaire à m mètres : {1.0: 10.8, 1.5: 27.0, 2.0: 50.7, 3.0: 118.2} porteur connu 959.55

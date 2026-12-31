@@ -1028,7 +1028,7 @@ _LANE_SCENE = (  # défense placée, configuration d'un instant réel (ticket v2
     ("away", "AD", "A10", 47.85, 11.28, -2.32, 2.31))
 
 
-def _lane_read_on_reception(seed: int = 17, run_s: float = 0.5) -> bytes:
+def _lane_read_on_reception(seed: int = 34, run_s: float = 0.5) -> bytes:  # graine 17 avant `format-court/03c` : « M » y marque, pressing lancé
     """Défense placée de l'équipe de « M » (milieu défensif) ; « A3 » a le ballon, puis « P » le reçoit : au pas figé,
     chaque défenseur relit sa ligne de passe vers les partenaires de « P » (un tirage par défenseur, porteur et receveur,
     `bloc._update_lanes`) ; la ligne de « M » passe près de sa place, le bloc bouge (retard `bloc.line_lag_s`)."""

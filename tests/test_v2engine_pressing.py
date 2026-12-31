@@ -67,21 +67,21 @@ def test_presser_relieved_after_his_burst_and_rests_by_work_rate() -> None:
 
 # Marking 99 : marqueur à 1 m, nettement sous `possession._MARKED_RADIUS_M` (3 m), pour un test peu bruité.
 def _scene(teamwork: int) -> list[PlayerState]:
-    return [_p("H", team="away", x=40, y=34), _p("Ancien", team="away", x=32, y=34),
+    return [_p("H", team="away", x=40, y=34), _p("Ancien", team="away", x=48, y=34),
             _p("R1", team="away", x=31, y=23), _p("R2", team="away", x=31, y=45),
             _p("P", x=44, y=34), _p("D1", x=27, y=19, Teamwork=teamwork, Marking=99), _p("D2", x=27, y=49, Teamwork=teamwork, Marking=99),
             _p("C", x=28, y=34)]
 
 
-def _back_pass(defense: DefensiveRoles, players: list[PlayerState]) -> BallState:
-    """« Ancien », plus avancé (l'extérieur attaque vers x = 0), donne en retrait à H."""
+def _forward_pass(defense: DefensiveRoles, players: list[PlayerState]) -> BallState:
+    """« Ancien », plus reculé (l'extérieur attaque vers x = 0), donne vers l'avant à H (déclencheur du `format-court/03c`)."""
     ball = BallState(position=players[1].position, velocity=Vec2(0.0, 0.0), holder="Ancien")
     defense.update(players, ball, None, 0.0)
     ball.holder, ball.position = "H", players[0].position
     return ball
 
 
-def test_back_pass_triggers_a_team_press_followed_by_teamwork() -> None:
+def test_forward_pass_triggers_a_team_press_followed_by_teamwork() -> None:
     random.seed(3)
     players = _scene(99)
     defense = DefensiveRoles()
@@ -89,7 +89,7 @@ def test_back_pass_triggers_a_team_press_followed_by_teamwork() -> None:
     defense.update(players, ball, None, 0.0)  # sans déclencheur : personne ne suit R1 et R2
     assert not {"R1", "R2"} & {a.mate for a in defense.assignments.values() if a.role == MARQUAGE}
     defense = DefensiveRoles()
-    ball = _back_pass(defense, players)
+    ball = _forward_pass(defense, players)
     defense.update(players, ball, None, 0.1)
     assert len({"Ancien", "R1", "R2"} & {a.mate for a in defense.assignments.values() if a.role == MARQUAGE}) >= 2
     counts = {}
@@ -98,7 +98,7 @@ def test_back_pass_triggers_a_team_press_followed_by_teamwork() -> None:
         followed = 0
         for _ in range(200):
             defense = DefensiveRoles()
-            defense.update(_scene(note), _back_pass(defense, _scene(note)), None, 0.1)
+            defense.update(_scene(note), _forward_pass(defense, _scene(note)), None, 0.1)
             followed += sum(defense.follows[n] for n in ("D1", "D2"))
         counts[note] = followed / 400
     assert counts[99] > counts[11] + 0.25  # 95 % contre 55 %, probabiliste
@@ -108,7 +108,7 @@ def _options_after(seconds: float, trigger: bool, seed: int) -> int:
     random.seed(seed)
     players = _scene(99)
     defense = DefensiveRoles()
-    ball = _back_pass(defense, players) if trigger else BallState(position=players[0].position,
+    ball = _forward_pass(defense, players) if trigger else BallState(position=players[0].position,
                                                                  velocity=Vec2(0.0, 0.0), holder="H")
     for k in range(int(seconds * 10)):
         defense.update(players, ball, None, 0.1 + k * 0.1)
@@ -134,7 +134,7 @@ def test_coordinated_press_does_not_make_recoveries_automatic() -> None:
         random.seed(seed)
         players = _scene(99) + [_p("GK", team="away", x=100, y=34, poste="GK"), _p("GKh", x=3, y=34, poste="GK")]
         defense = DefensiveRoles()
-        scene = Scene(players, _back_pass(defense, players), defense=defense, start_s=0.1)  # défense seule, sans bloc
+        scene = Scene(players, _forward_pass(defense, players), defense=defense, start_s=0.1)  # défense seule, sans bloc
         if run(scene, 6.0, until=lambda s: s.ball.holder is not None and s.get(s.ball.holder).team == "home"):
             regained += 1
     assert regained < 15  # moins de la moitié des cas
@@ -150,19 +150,19 @@ def test_resting_presser_does_not_go_back_to_the_ball_out_of_indiscipline() -> N
     defense.rest_until["Las"], defense.leaving["Las"] = 100.0, (True, 1e9)
     assert cerveau.think(tired, ball, players, 1.0 / 60.0, None, defense=defense).role == cerveau.REPLACEMENT
 
-def _triggered_after_pass(back_m: float) -> bool:
-    """« Ancien » donne à H, qui est `back_m` plus près de son but (l'extérieur défend x = 105)."""
+def _triggered_after_pass(gain_m: float) -> bool:
+    """« Ancien » donne à H, qui est `gain_m` plus loin de son but (l'extérieur défend x = 105)."""
     players = _scene(99)
-    players[1] = _p("Ancien", team="away", x=40 - back_m, y=34)
+    players[1] = _p("Ancien", team="away", x=40 + gain_m, y=34)
     defense = DefensiveRoles()
-    ball = _back_pass(defense, players)
+    ball = _forward_pass(defense, players)
     defense.update(players, ball, None, 0.1)
     return defense.trigger_until.get("home", 0.0) > 0.1
 
 
-def test_only_a_real_back_pass_triggers_the_team_press() -> None:
-    # réserve A2 de l'expert : une passe latérale ou à peine en arrière n'est pas une passe en retrait
-    assert not _triggered_after_pass(0.0) and not _triggered_after_pass(BACKWARD_PASS_M - 0.5)
+def test_only_a_real_forward_pass_triggers_the_team_press() -> None:
+    # une passe latérale, de 3 m au plus vers l'avant ou en retrait ne lance pas l'équipe (`format-court/03c`)
+    assert not _triggered_after_pass(0.0) and not _triggered_after_pass(-10.0) and not _triggered_after_pass(BACKWARD_PASS_M)
     assert _triggered_after_pass(BACKWARD_PASS_M + 0.5)
 
 
