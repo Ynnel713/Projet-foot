@@ -178,7 +178,7 @@ class WidthProbe(oc.OfferProbe):
             self.blank["joueurs à blanc"] += on_wing(here + (lateral(team, new.y) - there) * (role in AT_PLACE))
 
 
-def play(i: int, duration_minutes: float = 90.0) -> dict:
+def play(i: int, duration_minutes: float = 26.4) -> dict:
     probe = WidthProbe(i)
     out = se.play(i, duration_minutes, collector=probe)
     return {k: out[k] for k in ("graine", "score", "empreinte")} | {"présence": probe.presence, SPREAD: probe.spread, "blanc": dict(probe.blank), "fil": probe.spells}
@@ -281,7 +281,7 @@ def main(argv: list[str] | None = None) -> None:
     truth, playing, reader = (sub.add_parser(n) for n in ("reel", "jouer", "lire"))
     playing.add_argument("matchs", type=int)
     playing.add_argument("--debut", type=int, required=True)
-    playing.add_argument("--minutes", type=float, default=90.0)
+    playing.add_argument("--minutes", type=float, default=26.4)
     reader.add_argument("--moteur", nargs="+", required=True)
     reader.add_argument("--reel", required=True)
     for p in (truth, playing):

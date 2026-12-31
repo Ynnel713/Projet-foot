@@ -286,7 +286,7 @@ def fingerprint(trace) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
-def play(i: int, duration_minutes: float = 90.0, probe: bool = True, export: bool = False) -> dict:
+def play(i: int, duration_minutes: float = 26.4, probe: bool = True, export: bool = False) -> dict:
     """Un match du banc (graine `AUDIT_SEED + i`), relevé ou non ; `export` : situations du banc (52a) comprises."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     collector = ChoiceProbe(i, export)

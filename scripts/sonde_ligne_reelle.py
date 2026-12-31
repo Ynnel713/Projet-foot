@@ -170,7 +170,7 @@ class LineProbe(rd.EngineProbe):
         super().__call__(now_s, players, ball, scoring_team)
 
 
-def play(i: int, duration_minutes: float = 90.0, follow: float | None = None) -> dict:
+def play(i: int, duration_minutes: float = 26.4, follow: float | None = None) -> dict:
     """`follow` : part du ballon suivie par la ligne sans ballon, essai à blanc (sans elle : le moteur tel quel)."""
     real = bloc_module.BLOCK_SHIFT
     try:

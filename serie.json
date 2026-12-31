@@ -1,0 +1,77 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "milieu-Pedri",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Pedri' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "milieu-JudeBellingham",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Jude Bellingham' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "milieu-FedericoValverde",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'milieu:Federico Valverde' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "ailier-LamineYamal",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Lamine Yamal' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "ailier-BukayoSaka",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Bukayo Saka' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "ailier-MichaelOlise",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Michael Olise' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "buteur-ErlingHaaland",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Erling Haaland' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "buteur-HarryKane",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Harry Kane' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "buteur-KylianMbappe",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'buteur:Kylian Mbappé' {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

@@ -161,8 +161,8 @@ def test_full_short_match_runs_without_crashing() -> None:
 
 def _cost(speed_mps: float, dt: float = 1.0, gain: float = 0.0, stamina: float = 55.0) -> float:
     """Réserve dépensée (m) en `dt` secondes à `speed_mps` (négatif : recharge)."""
-    from v2engine.movement import _RESERVE_POINTS, _lerp
-    return (1.0 - spend_energy(1.0 - 0.5, stamina, speed_mps, dt, gain) - 0.5) * _lerp(stamina, _RESERVE_POINTS)
+    from v2engine.movement import EFFORT_SCALE, _RESERVE_POINTS, _lerp
+    return (1.0 - spend_energy(1.0 - 0.5, stamina, speed_mps, dt, gain) - 0.5) * _lerp(stamina, _RESERVE_POINTS) / EFFORT_SCALE
 
 
 def test_a_sprint_costs_far_more_than_a_fast_run() -> None:
@@ -171,6 +171,14 @@ def test_a_sprint_costs_far_more_than_a_fast_run() -> None:
     sprint, run = _cost(30.0 * KMH_TO_MS), _cost(19.0 * KMH_TO_MS)
     assert sprint == pytest.approx(FAST_RUN_COST * (30.0 * KMH_TO_MS - AEROBIC_SPEED_MPS) ** 2)
     assert 11.0 < sprint / run < 12.0
+
+
+def test_effort_and_rest_count_three_times_in_a_short_match() -> None:
+    """`format-court/01` : la fatigue d'un match de 90 min tient dans le match court ; sans ce facteur, un attaquant finit
+    à 0,87 au lieu de 0,64. Stamina 55 : réserve de 1 000 m."""
+    sprint = 1.0 - spend_energy(1.0, 55.0, 8.0, 1.0)
+    assert sprint == pytest.approx(3.0 * FAST_RUN_COST * (8.0 - AEROBIC_SPEED_MPS) ** 2 / 1000.0)
+    assert spend_energy(0.5, 55.0, 1.0, 1.0) - 0.5 == pytest.approx(3.0 * 0.075 / 1000.0)
 
 
 def test_the_trot_is_neutral_and_only_walking_recovers() -> None:

@@ -332,7 +332,7 @@ def first_pressed(records: list[dict]) -> list[dict]:
     return out
 
 
-def play(i: int, arm: str | None, tested: str | None = None, duration_minutes: float = 90.0, probe: bool = True,
+def play(i: int, arm: str | None, tested: str | None = None, duration_minutes: float = 26.4, probe: bool = True,
          keep_cases: bool = False) -> dict:
     """Un match. `arm` None : vraies notes partout ; `tested` : équipe réglée au bras."""
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
@@ -587,7 +587,7 @@ def main(argv: list[str] | None = None) -> None:
     one.add_argument("--debut", type=int, required=True)
     one.add_argument("--bras", nargs="+", choices=list(ARMS), default=list(ARMS))
     one.add_argument("--processus", type=int, default=1)
-    one.add_argument("--minutes", type=float, default=90.0)
+    one.add_argument("--minutes", type=float, default=26.4)
     one.add_argument("--json", required=True)
     two.add_argument("fichier")
     three.add_argument("fichiers", nargs="+")
