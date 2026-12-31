@@ -14,7 +14,7 @@ from v2engine import cerveau, defense, rendez_vous
 from v2engine.anticipation import receiving_point
 from v2engine.ball_state import BallState
 from v2engine.bloc import with_ball_line
-from v2engine.defense import COUVERTURE, COVER_DEPTH_M, DefensiveRoles, contain_margin_m, stop_distance_m
+from v2engine.defense import COUVERTURE, COVER_DEPTH_M, DefensiveRoles, contain_margin_m, TRIGGER_S, stop_distance_m
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.match import simulate_match
 from v2engine.movement import PlayerState
@@ -113,6 +113,15 @@ def test_a_receiver_backing_towards_his_goal_starts_it_too_only_if_bothered(gap,
     for player, now in ((passer, 10.0), (receiver, 11.0)):
         roles.update([passer, receiver, rival], BallState(position=player.position, velocity=STILL, holder=player.name), None, now)
     assert (roles.trigger_until.get("away", 0.0) > 11.0) is starts
+
+
+def test_the_team_press_lasts_three_seconds() -> None:
+    """Engagement bref au réel (1,5 à 2 s, `format-court/03c`) : le pressing s'éteint si rien ne le relance."""
+    passer, receiver, rival = _p("A", x=60.0), _p("B", x=45.0), _p("D", "away", x=48.0)
+    roles = DefensiveRoles()
+    for player, now in ((passer, 10.0), (receiver, 11.0), (receiver, 12.0)):
+        roles.update([passer, receiver, rival], BallState(position=player.position, velocity=STILL, holder=player.name), None, now)
+    assert roles.trigger_until["away"] == pytest.approx(14.0) == 11.0 + TRIGGER_S
 
 
 def test_a_goalkeeper_nearby_is_not_a_presser() -> None:

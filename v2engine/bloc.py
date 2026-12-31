@@ -18,7 +18,7 @@ Constantes validées par le propriétaire le 27/10/2026 (valeurs de départ, aju
   (ticket v2-realisme/09j, ci-dessous).
 
 Hauteur de la dernière ligne avec ballon (ticket v2-realisme/09j, constantes validées par le propriétaire le 16/11/2026 ;
-ordres de grandeur, chiffres réels non vérifiés dans une source, à recalibrer au ticket 27b) : comme sans ballon, le bloc
+recalée sur 20 vrais matchs au `format-court/03a`) : comme sans ballon, le bloc
 se cale sur la hauteur de sa dernière ligne, `H = 47 + 0,65 x (ballon - 52,5)` depuis son but, bornée entre 15 et 55 m.
 Tout le bloc monte avec elle, les décalages des rôles (02d) à l'intérieur. Les corrections de la ligne sans ballon
 (pression sur le porteur, attaquant adverse le plus avancé) ne s'appliquent pas : se protéger du contre relève de la

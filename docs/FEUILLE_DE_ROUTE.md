@@ -54,14 +54,17 @@ Total : il reste environ 60 h (étapes 3 à 8). Les anciens tickets qui amélior
 | Lot | Ce qu'on voit | Anciens tickets |
 |---|---|---|
 | `03a` | **grappes** : les partenaires s'écartent du porteur et occupent le terrain, moins de joueurs collés au ballon | dettes D-49, D-135, D-39, D-38, D-141 |
-| `03c` | **pressing** : l'équipe sort ensemble, au bon moment, et le porteur a le temps de jouer quand on ne presse pas ; tacles et duels retrouvés (D-157) | `L149`, `L11`, dettes D-22, D-36, D-37, D-77, D-82 |
-| `03b` | **jeu sur les côtés** : l'ailier et le latéral libres sont servis, renversements, dédoublements, centres variés | `L48`, `L39`, `L161`, dettes D-03, D-121, D-142 |
-| `03d` | ballons piqués, ouvertures, une-deux ; moins de passes en arrière | `L40c`, `L40d`, `L41`, `L167`, `L49` |
-| `03e` | décrochages, fixations, contre-appels, surcharges | `L46`, `L47`, `L72` |
-| `03f` | contrôles orientés et aériens, placement après une perte | `L157`, `L27`, `L28`, `L77`, `L150`, `L165` ; écart à l'adversaire comparé au réel (DEC-377) |
+| `03c` | **pressing** : l'équipe sort ensemble, au bon moment, et le porteur a le temps de jouer quand on ne presse pas ; tacles et duels retrouvés (D-157) | dettes D-22, D-36, D-37, D-77, D-82 ; **livré le 31/12/2026** ; buts en dette (D-158) |
+| `03b` | **jeu sur les côtés** : l'ailier et le latéral libres sont servis, renversements, dédoublements, centres variés | `L48`, `L39`, `L161`, dettes D-03, D-121, D-142, D-153, D-158 (buts) ; couloir opposé vide (D-09, D-16, D-39), équipe coupée en deux (D-160), jeu vers l'avant et coup d'envoi (D-166) |
+| `03h` (après le `03b`) | **ne plus donner le ballon** : le gardien et les centraux ne montent plus balle au pied jusqu'à l'adversaire, on dégage long quand il le faut, l'attaquant seul face au gardien va au but | dettes D-71, D-61, D-80, D-159 |
+| `03d` | ballons piqués, ouvertures, une-deux ; moins de passes en arrière | `L40c`, `L40d`, `L41`, `L167`, `L49` ; hauteur du ballon visible à l'écran (D-165), passes à travers un adversaire (D-167) |
+| `03e` | décrochages, fixations, contre-appels, surcharges | `L46`, `L47`, `L72` ; attaquants loin hors-jeu (D-161) |
+| `03f` | contrôles orientés et aériens, placement après une perte | `L11`, `L149` (venus du `03c`), `L157`, `L27`, `L28`, `L77`, `L150`, `L165` ; écart à l'adversaire comparé au réel (DEC-377) ; ballon qui bondit à la réception (D-162) |
 | `03g` | styles défensifs : stoppeur, défenseur de zone, sentinelle ; bilan des gestes manquants | reste de `SJ05` à `SJ11`, `L06`, `COUV-01` |
 
 Le `03c` passe avant le `03b` (propriétaire, 31/12/2026, DEC-376). Un lot qui dépasse 4 h au lancement est recoupé. Les étapes 4 à 8 sont découpées en lots à leur ouverture.
+
+Défauts vus à l'écran par le propriétaire le 31/12/2026 (« Tous ces défauts ne sont pas urgents mais tous seront a corriger ») : tous rangés ci-dessus ; la défense passive dans la surface (D-163) et les gardiens transpercés (D-164) à l'étape 4.
 
 **Tout ancien ticket qui apporte une plus-value reste** (propriétaire, 31/12/2026 : « En fait tout ancien ticket apportant une plus value doit rester ») : il n'y a plus de réserve, chacun est rangé dans son étape. Il y passe par un essai rapide ; seul un essai sans effet l'écarte, et c'est écrit dans la fiche de l'étape.
 

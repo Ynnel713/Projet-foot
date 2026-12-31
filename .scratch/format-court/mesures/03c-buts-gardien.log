@@ -1,0 +1,28 @@
+Où entrent les tirs cadrés : 144 matchs courts, graines 0 à 143, moteur du 03c, GitHub. Écart au centre du but : 0 à 3, par tranches de 0,915 m ; écart au gardien : 0 à 5, par 0,5 m (5 : 2,5 m et plus) ; distance : 0 à 5, par 5 m (5 : 25 m et plus)
+1753 tirs hors penalty, 571 cadrés Counter({'but': 265, 'capté': 156, 'repoussé': 110, 'claqué': 40})
+écart au centre du but
+   0 33% des cadrés, 24% marqués, 17% des buts
+   1 28% des cadrés, 42% marqués, 25% des buts
+   2 24% des cadrés, 64% marqués, 33% des buts
+   3 15% des cadrés, 76% marqués, 24% des buts
+écart au gardien (m)
+   0 19% des cadrés, 0% marqués, 0% des buts
+   1 17% des cadrés, 9% marqués, 3% des buts
+   2 22% des cadrés, 44% marqués, 21% des buts
+   3 14% des cadrés, 68% marqués, 21% des buts
+   4 11% des cadrés, 80% marqués, 19% des buts
+   5 15% des cadrés, 95% marqués, 31% des buts
+   None 2% des cadrés, 100% marqués, 5% des buts
+distance du tir
+   0 3% des cadrés, 76% marqués, 5% des buts
+   1 17% des cadrés, 63% marqués, 23% des buts
+   2 37% des cadrés, 50% marqués, 40% des buts
+   3 29% des cadrés, 40% marqués, 25% des buts
+   4 7% des cadrés, 31% marqués, 5% des buts
+   5 8% des cadrés, 16% marqués, 3% des buts
+geste
+   None 2% des cadrés, 100% marqués, 5% des buts
+   contre-pied 3% des cadrés, 84% marqués, 6% des buts
+   figé 35% des cadrés, 62% marqués, 46% des buts
+   pas 22% des cadrés, 2% marqués, 1% des buts
+   plongeon 37% des cadrés, 53% marqués, 42% des buts
