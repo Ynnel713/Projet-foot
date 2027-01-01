@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "apres-ailier-LamineYamal",
+   "ref": "",
+   "debut": 36,
+   "n": 72,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Lamine Yamal' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "apres-ailier-BukayoSaka",
+   "ref": "",
+   "debut": 36,
+   "n": 72,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Bukayo Saka' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "apres-ailier-MichaelOlise",
+   "ref": "",
+   "debut": 36,
+   "n": 72,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Michael Olise' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "avant-ailier-LamineYamal",
+   "ref": "30b5e9ed7f99436e4db0a7226c147f832f9afda2",
+   "debut": 36,
+   "n": 72,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Lamine Yamal' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "avant-ailier-BukayoSaka",
+   "ref": "30b5e9ed7f99436e4db0a7226c147f832f9afda2",
+   "debut": 36,
+   "n": 72,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Bukayo Saka' {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "avant-ailier-MichaelOlise",
+   "ref": "30b5e9ed7f99436e4db0a7226c147f832f9afda2",
+   "debut": 36,
+   "n": 72,
+   "commande": "{outils}/.scratch/format-court/mesures/identite.py jouer 'ailier:Michael Olise' {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

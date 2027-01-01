@@ -37,7 +37,8 @@ def test_the_point_is_on_the_bisector_of_the_angle_between_the_posts() -> None:
 def test_depth_grows_with_the_ball_distance_and_stays_in_the_area() -> None:
     depths = [gardien.bisector_point(_keeper(), Vec2(x, 34.0)).x for x in (4.0, 12.0, 20.0, 30.0, 40.0, 60.0)]
     assert depths[0] == pytest.approx(gardien.DEPTH_M[0])  # ballon à 4 m de sa ligne : près de sa ligne
-    assert depths[1] == pytest.approx(gardien.DEPTH_M[0]) and depths[4] == pytest.approx(gardien.DEPTH_M[1])
+    # 20 vrais matchs, à la frappe : 2,0 m pour un ballon à 8-12 m, 2,6 à 20-25 m, 2,8 à 25-31 m (`format-court/03h`)
+    assert depths[1:5] == pytest.approx([2.0, 2.6, 3.5, 6.5])
     assert depths[5] == pytest.approx(gardien.DEPTH_M[1])
     assert depths[1] < depths[2] < depths[3] < depths[4]
     for ball in (Vec2(50, 2), Vec2(2, 2), Vec2(3, 66), Vec2(0.3, 34), Vec2(40, 34)):
@@ -55,8 +56,8 @@ def test_the_keeper_follows_the_ball_side_symmetrically_and_for_both_teams() -> 
 
 
 def test_a_ball_beside_the_goal_line_puts_the_keeper_at_the_minimum_depth() -> None:
-    near_post = gardien.bisector_point(_keeper(), Vec2(3.0, 10.0))
-    assert near_post.x == pytest.approx(gardien.DEPTH_M[0])  # le ballon est plus près de la ligne que 4 m : profondeur minimale
+    near_post = gardien.bisector_point(_keeper(), Vec2(1.55, 28.0))
+    assert near_post.x == pytest.approx(gardien.DEPTH_M[0], abs=0.05)  # ballon plus près de la ligne que le gardien : profondeur minimale
 
 
 def test_the_placement_state_targets_the_bisector_point() -> None:
@@ -96,7 +97,7 @@ def test_the_line_counts_in_proportion_to_the_ball_distance_and_not_at_all_near_
     near = Vec2(12.0, 34.0)  # ballon à 12 m : la ligne ne change rien (la bissectrice du 03b reste entière)
     assert gardien.bisector_point(_keeper(), near, 45.0) == gardien.bisector_point(_keeper(), near)
     middle = [gardien.bisector_point(_keeper(), Vec2(x, 34.0), 40.0).x for x in (12.0, 20.0, 30.0, 40.0)]
-    assert middle == sorted(middle) and middle[0] == pytest.approx(gardien.DEPTH_M[0])
+    assert middle == sorted(middle) and middle[0] == pytest.approx(2.0)
 
 
 def test_the_point_stays_on_the_bisector_with_a_high_line() -> None:
@@ -222,7 +223,7 @@ def test_a_lone_attacker_with_the_ball_in_front_of_goal_puts_the_keeper_in_face_
     assert gardien.face_to_face(keeper, attacker, players)
     out = cerveau.think(keeper, ball, players, 1.0, {})
     assert out.reason.startswith("face-à-face")  # état tracé
-    assert out.target.x == pytest.approx(gardien.face_depth(16.0), abs=0.05) == pytest.approx(4.0, abs=0.05)
+    assert out.target.x == pytest.approx(gardien.face_depth(16.0), abs=0.05) == pytest.approx(3.2, abs=0.05)
     assert out.target.x > gardien.placement(keeper, ball.position).x  # plus avancé que placé
     assert out.target.y == pytest.approx(34.0)  # dans l'axe : sur la bissectrice
 
@@ -280,7 +281,7 @@ def test_the_face_to_face_is_mirrored_for_the_away_team() -> None:
     attacker = player("A", "home", PITCH_LENGTH_M - 16.0, 34.0, "BU")
     ball = BallState(position=attacker.position, velocity=Vec2(0.0, 0.0), holder="A")
     out = cerveau.think(keeper, ball, [keeper, attacker], 1.0, {})
-    assert out.reason.startswith("face-à-face") and PITCH_LENGTH_M - out.target.x == pytest.approx(4.0, abs=0.05)
+    assert out.reason.startswith("face-à-face") and PITCH_LENGTH_M - out.target.x == pytest.approx(3.2, abs=0.05)
 
 
 def test_the_depth_grows_with_the_attacker_distance_up_to_the_cap_and_is_never_below_the_placement() -> None:
@@ -364,8 +365,8 @@ def test_reference_scenes_replayed_give_the_traced_state_and_the_aimed_depth() -
         ("ballon loin, ligne à 40 m", _replay([attacker(95.0)], Vec2(60.0, 34.0), line=40.0), "placement",
          gardien.DEPTH_LINE_MAX_M),
         ("ballon près du but, tenu par un défenseur", _replay([attacker(95.0), player("D", "home", 8.0, 34.0, "DC")],
-                                                           Vec2(8.0, 34.0), holder="D"), "placement", gardien.DEPTH_M[0]),
-        ("face-à-face à 16 m", _replay([attacker(16.0)], Vec2(16.0, 34.0), holder="A"), "face-à-face", 4.0),
+                                                           Vec2(8.0, 34.0), holder="D"), "placement", gardien.depth_for_ball(8.0)),
+        ("face-à-face à 16 m", _replay([attacker(16.0)], Vec2(16.0, 34.0), holder="A"), "face-à-face", 3.2),
         ("défenseur sur l'axe", _replay([attacker(16.0), defender], Vec2(16.0, 34.0), holder="A"), "placement",
          gardien.depth_for_ball(16.0)),
         ("ballon libre, attaquant loin", _replay([attacker(55.0)], Vec2(25.0, 34.0)), "sortie", None),

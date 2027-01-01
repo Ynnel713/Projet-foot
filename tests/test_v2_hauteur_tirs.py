@@ -13,11 +13,12 @@ import pytest
 
 from ligue1sim.pitch_geometry import GOAL_HEIGHT_M
 
+from tests.scenes import fixed_shot_speed
 from v2engine import freinage, hauteur, match
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
-from v2engine.match import BALL_RADIUS_M, GOAL_CENTER_Y, SHOT_SPEED_MPS, TICK_SECONDS, _step_ball
+from v2engine.match import BALL_RADIUS_M, GOAL_CENTER_Y, TICK_SECONDS, _step_ball
 from v2engine.movement import PlayerState
 from v2engine.shooting import FLYING, OVER, SHOT_AIM_HEIGHT_M, ground_strike_m, line_height_m
 
@@ -95,8 +96,8 @@ def test_no_shot_is_aimed_into_the_ground_any_more() -> None:
 @pytest.mark.parametrize("distance", [0.5, 6.0, 16.0, 29.7])
 def test_the_travel_time_is_that_of_the_engine_steps(distance) -> None:
     # un tir part vers le haut : en vol, traînée seule (ticket v2-realisme/14a2b)
-    t = freinage.stepped_travel_time_s(distance, SHOT_SPEED_MPS, TICK_SECONDS, airborne=True)
-    done, speed, elapsed = 0.0, SHOT_SPEED_MPS, 0.0
+    t = freinage.stepped_travel_time_s(distance, 30.0, TICK_SECONDS, airborne=True)
+    done, speed, elapsed = 0.0, 30.0, 0.0
     while done + speed * TICK_SECONDS < distance:
         done, speed, elapsed = (done + speed * TICK_SECONDS, freinage.speed_after(speed, TICK_SECONDS, airborne=True),
                                 elapsed + TICK_SECONDS)
@@ -130,6 +131,7 @@ def _shoot(monkeypatch, height_m: float, defender: PlayerState | None = None, di
     players = [shooter, keeper] + ([defender] if defender is not None else [])
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     if defender is None:
         monkeypatch.setattr(match, "BLOCK_CHANCE", 0.0)
     error = (0.0, math.atan2(height_m - SHOT_AIM_HEIGHT_M, distance))
@@ -166,7 +168,7 @@ def test_a_close_shot_over_the_bar_stays_over_without_strike_speed_cap(monkeypat
     de frappe (décision du propriétaire du 27/11/2026) : bornée à 35 m/s, `vz` passait de 30,5 à 18,0 m/s et le ballon
     entrait à 1,75 m (but)."""
     shots, _, heights, scored = _shoot(monkeypatch, 3.0, distance=3.0)
-    assert heights[0][1] > hauteur.max_launch_vz(SHOT_SPEED_MPS)  # au-delà de la borne des passes
+    assert heights[0][1] > hauteur.max_launch_vz(30.0)  # au-delà de la borne des passes
     assert scored is None and shots[0].outcome == OVER
     assert shots[0].line_z_m == pytest.approx(3.0, abs=1e-9)
 
@@ -226,6 +228,7 @@ def test_a_parried_shot_restarts_from_the_ground(monkeypatch) -> None:
     keeper = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 1.0, GOAL_CENTER_Y))
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     monkeypatch.setattr(match, "BLOCK_CHANCE", 0.0)
     monkeypatch.setattr(match, "draw_shot_error", lambda *args: (0.0, math.atan2(0.8, 20.0)))
     ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")

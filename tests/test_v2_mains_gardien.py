@@ -200,6 +200,8 @@ def test_l_estimateur_compte_les_tirs_au_dessus_des_mains() -> None:
     assert kept_out and 0.0 < over_out <= 1.0
     assert over_home == 0.0  # sur sa ligne, tout tir sous la barre passe sous ses mains
     # cohérence : la chance de but estimée augmente quand le plafond baisse
+    # (gardien à 5 m de sa ligne : à 10 m, le ballon passe de toute façon au-dessus des deux)
+    shooter, out = replace(shooter, position=Vec2(PITCH_LENGTH_M - 28.0, GOAL_CENTER_Y)), replace(out, position=Vec2(PITCH_LENGTH_M - 5.0, GOAL_CENTER_Y))
     low = replace(out, height_m=1.60)
     assert shooting.physical_shot_chance(shooter, goal, low, [low]) > shooting.physical_shot_chance(shooter, goal, out, [out])
 
@@ -211,6 +213,6 @@ def test_l_estimateur_suit_l_aiguillage_hors_de_la_surface(monkeypatch) -> None:
     keeper = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 20.0, GOAL_CENTER_Y))
     assert not uses_hands(keeper)
     seen = []
-    monkeypatch.setattr(shooting, "_under_error", lambda s, d, t, ceiling: seen.append(ceiling) or math.inf)
+    monkeypatch.setattr(shooting, "_under_error", lambda s, d, t, ceiling, speed: seen.append(ceiling) or math.inf)
     shooting._goal_angles(shooter, goal, keeper, sigma)
     assert seen == [pytest.approx(field_ceiling_m(1.90, jump_m(60)))]
