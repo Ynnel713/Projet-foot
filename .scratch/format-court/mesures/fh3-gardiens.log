@@ -1,0 +1,15 @@
+== impr 96 matchs, deux équipes
+  gardien : {'avance': 24.82, 'avance de 8 m et plus': 0.38, 'le plus loin': 161.83, 'lâcher à 2 m': 1.43, 'lâché hors surface': 7.12, 'lâché à 25 m et plus': 1.45, 'perdues': 1.2, 'prises': 23.03, 'reçu hors surface': 6.18, 's': 78.94, 's dehors': 15.12, 'sorties': 7.2, 'sorties perdues': 0.49, 'sorties, adversaire à 3 m au lâcher': 0.51, 'sorties, à 5 m': 0.92} ; par sortie : plus loin à 22.5 m du but
+  centraux : {'avance': 454.75, 'avance de 8 m et plus': 5.95, 'lâcher à 2 m': 12.31, 'lâché hors surface': 157.76, 'lâché à 25 m et plus': 146.85, 'perdues': 3.46, 'prises': 161.91, 'reçu hors surface': 155.21, 's': 287.89}
+== face 96 matchs
+  gardien {'clearance': 0.0, 'dribble': 19.0, 'décisions': 42.7, 'hook': 0.0, 'pass': 23.6, 'passe de 30 m et plus': 2.5, 'passe longue en l air': 1.6}
+  défenseur {'clearance': 2.0, 'dribble': 113.8, 'décisions': 431.3, 'hook': 0.4, 'pass': 315.1, 'passe de 30 m et plus': 12.2, 'passe longue en l air': 4.8, 'shot': 0.0, 'take_on': 0.1}
+meilleur choix suivi {'20': 0.57, '40': 0.67, '60': 0.67, '80': 0.71, 'tous': 0.67} valeur perdue 0.107 ; gardien : décisions 42.7 conduites 19.0 dehors 6.8
+<12 m : 1.9 par match {'dribble': 0.51, 'shot': 0.44, 'pass': 0.05, 'passe à côté': 0.02, 'passe en retrait': 0.03}
+12-20 m : 2.6 par match {'shot': 0.28, 'dribble': 0.61, 'pass': 0.12, 'passe en retrait': 0.1, 'passe à côté': 0.02}
+20-35 m : 4.7 par match {'dribble': 0.62, 'shot': 0.21, 'pass': 0.16, 'passe en retrait': 0.12, 'passe à côté': 0.05, 'passe devant': 0.0}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+   [33, 3, 1.9, 10, {'pass': 16, 'dribble': 15}, 'meilleur choix']
+   [24, 24, 3.6, 3, {'pass': 99, 'dribble': 37, 'shot': -8}, 'meilleur choix']
+   [20, 11, 1.1, 3, {'dribble': 34, 'pass': 15, 'shot': 5}, 'erreur']
+   [17, 15, 2.9, 8, {'dribble': 51, 'pass': 32, 'shot': -9}, 'erreur']

@@ -95,9 +95,10 @@ def test_the_shooter_knows_that_the_keeper_steps_back(monkeypatch) -> None:
     """Même loi au jugement : la part des frappes qui passent au-dessus de lui baisse s'il a le temps de reculer."""
     shooter, keeper = _shooter(33.0), player("G", "away", 102.0, 34.0, "GK")
     sigma = shooting.shot_error_sigma(shooter, GOAL, [])
-    over = shooting._goal_angles(shooter, GOAL, keeper, sigma)[2]
+    lost = lambda: shooting._goal_angles(shooter, GOAL, keeper, sigma)[1][0][2]  # noqa: E731, bande la plus proche de lui
+    over = lost()
     monkeypatch.setattr(shooting, "keeper_return_s", lambda *args: 99.0)
-    assert over < 0.7 * shooting._goal_angles(shooter, GOAL, keeper, sigma)[2]
+    assert over < 0.7 * lost()
 
 
 def test_the_time_to_step_back_grows_with_the_depth_and_follows_pace() -> None:
@@ -167,6 +168,15 @@ def test_a_ball_over_his_hands_a_keeper_on_the_ground_or_out_of_his_area_does_no
     assert not _stops(keeper, start, fast, unsettled_until_s={"G": 6.0})[0]
     outside = replace(keeper, position=Vec2(80.0, 35.0))
     assert not portee.uses_hands(outside) and not _stops(outside, Vec2(79.5, 34.0), Vec2(25.0, 0.0), pass_from=Vec2(70.0, 34.0))[0]
+
+
+def test_a_high_ball_is_stopped_less_far_to_his_side_than_a_low_one() -> None:
+    """`format-court/03j` : même loi que sur une frappe (`shooting.lateral_reach_m`), pour tout ballon qui va dans le but."""
+    start, fast = Vec2(100.5, 34.0), Vec2(12.0, 0.0)
+    for side, low, high in ((2.2, True, False), (1.5, True, True)):
+        keeper = player("G", "away", 101.0, 34.0 + side, "GK")
+        assert _stops(keeper, start, fast, z=0.8)[0] == low
+        assert _stops(keeper, start, fast, z=2.2, vz=0.4)[0] == high
 
 
 def test_a_team_mates_ball_he_pushed_away_still_cannot_be_picked_up() -> None:

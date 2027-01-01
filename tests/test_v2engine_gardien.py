@@ -37,8 +37,8 @@ def test_the_point_is_on_the_bisector_of_the_angle_between_the_posts() -> None:
 def test_depth_grows_with_the_ball_distance_and_stays_in_the_area() -> None:
     depths = [gardien.bisector_point(_keeper(), Vec2(x, 34.0)).x for x in (4.0, 12.0, 20.0, 30.0, 40.0, 60.0)]
     assert depths[0] == pytest.approx(gardien.DEPTH_M[0])  # ballon à 4 m de sa ligne : près de sa ligne
-    # 20 vrais matchs, à la frappe : 2,0 m pour un ballon à 8-12 m, 2,6 à 20-25 m, 2,8 à 25-31 m (`format-court/03h`)
-    assert depths[1:5] == pytest.approx([2.0, 2.6, 3.5, 6.5])
+    # 20 vrais matchs, à la frappe : 2,0 m pour un ballon à 8-12 m, 2,6 à 20-25 m, 2,8 à 25-31 m (`format-court/03h`, `03j`)
+    assert depths[1:5] == pytest.approx([2.0, 2.6, 2.9, 6.5])
     assert depths[5] == pytest.approx(gardien.DEPTH_M[1])
     assert depths[1] < depths[2] < depths[3] < depths[4]
     for ball in (Vec2(50, 2), Vec2(2, 2), Vec2(3, 66), Vec2(0.3, 34), Vec2(40, 34)):

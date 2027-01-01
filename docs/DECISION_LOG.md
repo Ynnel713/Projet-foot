@@ -4937,3 +4937,11 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : erreur réduite de moitié ou agrandie ; prix d'un but contre son camp dans la passe en retrait ; plongeon à 4 et 5 m/s (essais du lot).
 - **À relire** : à l'étape 4, avec l'élan du tireur et les frappes variées.
 - **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
+
+### DEC-385 — Réglages du lot 03j (Claude, provisoire)
+- **Date** : 01/01/2027
+- **Ticket** : `format-court/03j`
+- **Décision** : portée du gardien réduite sur un ballon haut (`KEEPER_HANDS_M` 1,0) ; plongeon `KEEPER_DIVE_MPS` 4,5 → 5,0 (`KEEPER_DIVE_MPS_PER_POINT` 0,033, `KEEPER_DIVE_BOUNDS_MPS` 3,3 et 5,8), `KEEPER_DIVE_REACH_M` 2,8 → 2,4 avec ses pas chassés comptés à part ; `DEPTH_POINTS` à 30 m 3,5 → 2,9 ; `APPROACH_RANGE_M` et `SET_RANGE_M` 25 → 30.
+- **Alternatives rejetées** : plongeon 4,5 m/s (59 % des cadrés arrêtés, 3,1 buts) ; plafond de distance ou malus aux tirs lointains (interdit par l'expert et par la règle « aucune rustine ») ; pas chassés plus lents (chance de 26 m 1,4 à 1,8 fois le réel).
+- **À relire** : à l'étape 4, avec les frappes variées.
+- **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
