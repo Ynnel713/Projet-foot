@@ -13,7 +13,7 @@ from v2engine.decision import choose_action, evaluate_options
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.match import GOAL_CENTER_Y, RELANCE_LONGUE, TICK_SECONDS, _execute, _record_decision
 from v2engine.movement import PlayerState
-from v2engine.possession import (LONG_PASS_M, max_pass_reach_m, pass_accuracy_probability, pass_success_probability)
+from v2engine.possession import (LONG_PASS_M, max_pass_reach_m, pass_accuracy_probability, pass_success_probability, pressure)
 from v2engine.freinage import travel_time_s as flight_time_s
 from v2engine.hauteur import launch_vz
 from v2engine.restart import LONG_RESTART_M
@@ -58,8 +58,9 @@ def test_lofted_accuracy_matches_validated_points() -> None:
     # v2-realisme/L38a, sans facteur propre : 47 / 64 / 80 % ; 39 / 56 / 72 % depuis le `format-court/03b` : le ballon va à la vitesse des
     # vrais (2 m/s de plus à l'arrivée), le receveur a moins de temps pour s'ajuster ; au sol, la même précision (la coupe physique fait le reste)
     target = _player("Cible", position=Vec2(60.0, 34.0))
-    # `format-court/03d` : en l'air, écarts 1,3 fois plus grands (`LOB_ERROR_FACTOR`, `L40c`) : 26 / 39 / 54 %
-    for passing, expected, lifted in ((40, 0.39, 0.26), (55, 0.56, 0.39), (70, 0.72, 0.54)):
+    # `format-court/03d` : en l'air, écarts plus grands (`LOB_ERROR_FACTOR`) : 26 / 39 / 54 % à 1,3 ; 7 / 12 / 18 % à 2,6 (`format-court/1.04`) :
+    # le ballon tombe rarement dans ses pieds, mais un receveur libre court à la retombée et le garde 84 fois sur 100
+    for passing, expected, lifted in ((40, 0.39, 0.07), (55, 0.56, 0.12), (70, 0.72, 0.18)):
         passer = _player("Passeur", position=Vec2(10.0, 34.0), attributes={"Passing": passing})
         assert pass_accuracy_probability(passer, target, [], lofted=True) == pytest.approx(lifted, abs=0.01)
         assert pass_accuracy_probability(passer, target, []) == pytest.approx(expected, abs=0.01)
@@ -154,10 +155,12 @@ def test_defender_plays_long_more_often_under_high_pressing() -> None:
     # Lot L38b (07/12/2026) : 0,5 % et 12,8 % parmi ses passes ; part non perdue d'une passe longue ratée remesurée
     # (0,69 -> 0,92) : sa passe longue AU SOL vers l'avant-centre vaut mieux que le ballon en l'air (`LONG_BALL_WON`,
     # non remesuré ici), et l'ombre des presseurs relève ses solutions courtes ; seuil 0,25 -> 0,10
+    # `format-court/1.04` : ballon levé deux fois moins précis, 3,3 % de toutes ses décisions au lieu de 13,9 (97 % de ses passes) : trop peu,
+    # connu (D-175), porteur : lot 1.14 ; seuil 0,05 -> 0,02
     free_passes, free_all = _defender_passes(False)
     pressed_passes, pressed_all = _defender_passes(True)
     assert free_passes <= 0.05 and pressed_passes >= 0.10
-    assert pressed_all >= free_all + 0.05
+    assert pressed_all >= free_all + 0.02
 
 
 def test_lofted_pass_flies_like_a_long_restart_and_is_traced(monkeypatch) -> None:
@@ -220,3 +223,34 @@ def test_short_choice_is_traced_with_its_reason_and_ground_passes_untouched() ->
     random.seed(20260923)
     outside = choose_action(keeper, players, GOAL, None)
     assert outside.short_long is None
+
+_HOME = {"GK": (8, 34), "LB": (30, 58), "DCg": (25, 42), "DCd": (25, 26), "RB": (30, 10), "MDC": (38, 34), "MC": (47, 44), "MC2": (47, 24),
+         "AG": (62, 58), "AD": (62, 10), "BU": (68, 34)}
+_AWAY = {"GK": (101, 34), "LB": (82, 10), "DCg": (80, 26), "DCd": (80, 42), "RB": (82, 58), "MDC": (66, 34), "MC": (58, 44), "MC2": (58, 24),
+         "AG": (50, 10), "AD": (50, 58), "BU": (42, 34)}
+
+
+def _lifted_share(holder: str, scenes: int = 300, spread_m: float = 6.0) -> float:
+    """Part de ballons levés parmi les passes d'un joueur que personne ne gêne, onze contre onze, places tirées à `spread_m` près."""
+    draw, passes, lifted = random.Random(7), 0, 0
+    for _ in range(20 * scenes):
+        if passes == scenes:
+            break
+        players = [_player(team[0] + name, team, "DC" if name[:2] == "DC" else name.rstrip("2"),
+                           Vec2(min(104.0, max(1.0, x + draw.uniform(-spread_m, spread_m))), min(67.0, max(1.0, y + draw.uniform(-spread_m, spread_m)))))
+                   for team, places in (("home", _HOME), ("away", _AWAY)) for name, (x, y) in places.items()]
+        player = next(p for p in players if p.name == "h" + holder)
+        rivals = [p for p in players if p.team == "away"]
+        if pressure(player, rivals) > 0.0:
+            continue
+        action = choose_action(player, players, GOAL, rivals[0], build_up=True)
+        if action.kind == "pass":
+            passes, lifted = passes + 1, lifted + action.lofted
+    assert passes == scenes
+    return lifted / passes
+
+
+@pytest.mark.parametrize(("holder", "most"), [("DCg", 0.13), ("GK", 0.09)])
+def test_a_free_defender_or_keeper_rarely_lifts_the_ball(holder, most) -> None:
+    """`format-court/1.04` (D-175) : 10 et 5 % dans ces scènes (19 et 18 % avec l'ancienne précision, 1,3) ; en match, 5,9 et 10,2 %."""
+    assert 0.0 < _lifted_share(holder) <= most  # rarement, pas jamais

@@ -265,7 +265,7 @@ TACKLE_FOUL_OUTCOME_RATIO = 1.0 / 3.0
 TACKLE_FOUL_WEIGHTED_SUCCESS = 0.364
 # L'angle, la vitesse et le glissé ne faisaient qu'augmenter la faute : x 1,65 en moyenne sur les tacles tentés (96 matchs,
 # `format-court/1.03`), d'où 57 % de tacles sifflés. Leur facteur est divisé par cette moyenne : ils disent quel tacle est risqué, sans
-# changer la moyenne. 30 % (`_FOUL_BASELINE`) : tacleur d'Aggression médiane, au risque moyen ; environ 41 % sur les tacles tentés, car
+# changer la moyenne. 30 % (`_FOUL_BASELINE`) : tacleur d'Aggression médiane, au risque moyen ; 37 % sur les tacles tentés (300 matchs), car
 # les joueurs agressifs taclent plus souvent et fautent plus (D-180). Au tacle seulement : l'épaule et le duel aérien lisent `foul_probability`.
 TACKLE_FOUL_APPROACH_MEAN = 1.65
 TACKLE_FOUL_LOST_FACTOR = 1.0 / (1.0 - (1.0 - TACKLE_FOUL_OUTCOME_RATIO) * TACKLE_FOUL_WEIGHTED_SUCCESS)
