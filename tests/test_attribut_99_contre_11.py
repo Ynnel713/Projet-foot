@@ -1028,10 +1028,11 @@ _LANE_SCENE = (  # défense placée, configuration d'un instant réel (ticket v2
     ("away", "AD", "A10", 47.85, 11.28, -2.32, 2.31))
 
 
-def _lane_read_on_reception(seed: int = 17, run_s: float = 0.5) -> bytes:
+def _lane_read_on_reception(seed: int = 9, run_s: float = 0.5) -> bytes:
     """Défense placée de l'équipe de « M » (milieu défensif) ; « A3 » a le ballon, puis « P » le reçoit : au pas figé,
     chaque défenseur relit sa ligne de passe vers les partenaires de « P » (un tirage par défenseur, porteur et receveur,
-    `bloc._update_lanes`) ; la ligne de « M » passe près de sa place, le bloc bouge (retard `bloc.line_lag_s`)."""
+    `bloc._update_lanes`) ; la ligne de « M » passe près de sa place, le bloc bouge (retard `bloc.line_lag_s`). Graine 9
+    depuis le `format-court/03d` (17 avant : « A3 » y lève maintenant le ballon avant la relecture)."""
     players = [replace(player(name, team=team, x=x, y=y, poste=poste), velocity=Vec2(vx, vy))
                for team, poste, name, x, y, vx, vy in _LANE_SCENE]
     seed_scene(seed)
@@ -1600,8 +1601,8 @@ def test_faux_effet_connu_ecarte():
     """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
     renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
-    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (instant 2 au format-court/03a, 6 au 03b, autre joueur, 4 au 03h)."""
-    blob, case = scene_instants(160)[4], ("Denis Zakaria", "Off the Ball", "Pace", "target")
+    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (instant 2 au format-court/03a, 6 au 03b, autre joueur, 4 au 03h, 7 au 03d)."""
+    blob, case = scene_instants(160)[7], ("Christian Mawissa", "Off the Ball", "Pace", "target")
     assert classify(cumulated(blob, *case), False) == "conditionnel"
     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 

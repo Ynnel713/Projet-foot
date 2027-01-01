@@ -1,0 +1,82 @@
+Essais du 03d, GitHub : ha1, ha2 (48 matchs, retombée d'un receveur libre supposée gagnée), ha3 (loi 0,89 / 0,62 ; 48 et 96 matchs)
+../ha1/h-base : 48 matchs, 563 passes par match, en l'air 3.6% (41% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 36% 41% 24%
+   1er tiers : 101 passes, en l'air 2.9%, 27% réussies, longueur médiane 42 m
+   milieu : 381 passes, en l'air 0.4%, 55% réussies, longueur médiane 22 m
+   dernier tiers : 80 passes, en l'air 19.8%, 42% réussies, longueur médiane 27 m
+   longueur des passes en l air : {0: '4%', 10: '20%', 20: '33%', 30: '20%', 40: '14%', 50: '9%'} ; sortes {'lobee': 679, 'sol': 291}
+../ha1/h-centres : 48 matchs, 556 passes par match, en l'air 22.0% (85% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 35% 41% 24%
+   1er tiers : 89 passes, en l'air 27.3%, 91% réussies, longueur médiane 19 m
+   milieu : 383 passes, en l'air 17.2%, 92% réussies, longueur médiane 18 m
+   dernier tiers : 84 passes, en l'air 38.3%, 65% réussies, longueur médiane 22 m
+   longueur des passes en l air : {0: '2%', 10: '57%', 20: '27%', 30: '8%', 40: '4%', 50: '2%'} ; sortes {'lobee': 5624, 'sol': 246}
+../ha1/h-lobe : 48 matchs, 556 passes par match, en l'air 6.5% (60% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 36% 41% 23%
+   1er tiers : 99 passes, en l'air 5.8%, 64% réussies, longueur médiane 30 m
+   milieu : 372 passes, en l'air 2.8%, 80% réussies, longueur médiane 20 m
+   dernier tiers : 85 passes, en l'air 23.6%, 49% réussies, longueur médiane 25 m
+   longueur des passes en l air : {0: '5%', 10: '30%', 20: '33%', 30: '18%', 40: '9%', 50: '6%'} ; sortes {'lobee': 1460, 'sol': 273}
+../ha1/h-ouvert : 48 matchs, 555 passes par match, en l'air 22.1% (85% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 35% 41% 24%
+   1er tiers : 87 passes, en l'air 27.5%, 91% réussies, longueur médiane 19 m
+   milieu : 384 passes, en l'air 17.3%, 92% réussies, longueur médiane 18 m
+   dernier tiers : 84 passes, en l'air 38.7%, 65% réussies, longueur médiane 22 m
+   longueur des passes en l air : {0: '2%', 10: '56%', 20: '27%', 30: '9%', 40: '4%', 50: '2%'} ; sortes {'lobee': 5646, 'sol': 250}
+../ha1/h-tout : 48 matchs, 560 passes par match, en l'air 6.4% (60% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 36% 41% 23%
+   1er tiers : 100 passes, en l'air 6.0%, 62% réussies, longueur médiane 29 m
+   milieu : 377 passes, en l'air 2.9%, 77% réussies, longueur médiane 20 m
+   dernier tiers : 83 passes, en l'air 22.7%, 49% réussies, longueur médiane 25 m
+   longueur des passes en l air : {0: '4%', 10: '32%', 20: '31%', 30: '18%', 40: '9%', 50: '6%'} ; sortes {'lobee': 1485, 'sol': 238}
+../ha2/h-deg dégagements par match 0.0
+../ha2/h-deg : 48 matchs, 565 passes par match, en l'air 8.1% (67% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 36% 42% 22%
+   1er tiers : 109 passes, en l'air 9.2%, 77% réussies, longueur médiane 23 m
+   milieu : 374 passes, en l'air 4.6%, 82% réussies, longueur médiane 20 m
+   dernier tiers : 82 passes, en l'air 22.4%, 48% réussies, longueur médiane 24 m
+   longueur des passes en l air : {0: '3%', 10: '40%', 20: '30%', 30: '15%', 40: '7%', 50: '5%'} ; sortes {'lobee': 2041, 'sol': 151}
+../ha2/h-env dégagements par match 0.0
+../ha2/h-env : 48 matchs, 552 passes par match, en l'air 8.9% (66% réussies), au sol 94% ; sens avant/côté/arrière (5 m) 39% 40% 21%
+   1er tiers : 116 passes, en l'air 8.9%, 75% réussies, longueur médiane 23 m
+   milieu : 355 passes, en l'air 5.3%, 81% réussies, longueur médiane 19 m
+   dernier tiers : 81 passes, en l'air 24.5%, 47% réussies, longueur médiane 23 m
+   longueur des passes en l air : {0: '4%', 10: '41%', 20: '28%', 30: '15%', 40: '8%', 50: '5%'} ; sortes {'lobee': 2187, 'sol': 170}
+../ha2/h-l85 dégagements par match 0.1
+../ha2/h-l85 : 48 matchs, 557 passes par match, en l'air 9.0% (68% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 36% 41% 22%
+   1er tiers : 100 passes, en l'air 8.9%, 75% réussies, longueur médiane 23 m
+   milieu : 372 passes, en l'air 5.4%, 81% réussies, longueur médiane 20 m
+   dernier tiers : 85 passes, en l'air 24.8%, 51% réussies, longueur médiane 25 m
+   longueur des passes en l air : {0: '4%', 10: '38%', 20: '32%', 30: '15%', 40: '7%', 50: '5%'} ; sortes {'lobee': 2123, 'sol': 281}
+../ha2/h-l93 dégagements par match 0.1
+../ha2/h-l93 : 48 matchs, 559 passes par match, en l'air 10.2% (71% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 35% 41% 23%
+   1er tiers : 100 passes, en l'air 11.3%, 78% réussies, longueur médiane 22 m
+   milieu : 374 passes, en l'air 6.2%, 85% réussies, longueur médiane 20 m
+   dernier tiers : 86 passes, en l'air 26.6%, 53% réussies, longueur médiane 25 m
+   longueur des passes en l air : {0: '3%', 10: '41%', 20: '32%', 30: '14%', 40: '6%', 50: '5%'} ; sortes {'lobee': 2450, 'sol': 291}
+../ha3/h-long dégagements par match 0.0
+../ha3/h-long : 48 matchs, 555 passes par match, en l'air 9.7% (62% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 37% 41% 23%
+   1er tiers : 105 passes, en l'air 9.7%, 58% réussies, longueur médiane 35 m
+   milieu : 368 passes, en l'air 5.9%, 76% réussies, longueur médiane 23 m
+   dernier tiers : 82 passes, en l'air 26.9%, 50% réussies, longueur médiane 25 m
+   longueur des passes en l air : {0: '2%', 10: '23%', 20: '40%', 30: '19%', 40: '8%', 50: '7%'} ; sortes {'lobee': 2440, 'sol': 151}
+../ha3/h-s100 dégagements par match 0.0
+../ha3/h-s100 : 48 matchs, 553 passes par match, en l'air 14.1% (71% réussies), au sol 94% ; sens avant/côté/arrière (5 m) 37% 41% 22%
+   1er tiers : 105 passes, en l'air 13.8%, 67% réussies, longueur médiane 25 m
+   milieu : 366 passes, en l'air 10.1%, 82% réussies, longueur médiane 19 m
+   dernier tiers : 83 passes, en l'air 32.3%, 57% réussies, longueur médiane 22 m
+   longueur des passes en l air : {0: '3%', 10: '47%', 20: '30%', 30: '11%', 40: '6%', 50: '3%'} ; sortes {'lobee': 3563, 'sol': 185}
+../ha3/h-s85 dégagements par match 0.0
+../ha3/h-s85 : 48 matchs, 561 passes par match, en l'air 8.7% (58% réussies), au sol 95% ; sens avant/côté/arrière (5 m) 36% 42% 22%
+   1er tiers : 108 passes, en l'air 9.2%, 51% réussies, longueur médiane 36 m
+   milieu : 372 passes, en l'air 5.0%, 74% réussies, longueur médiane 20 m
+   dernier tiers : 82 passes, en l'air 25.0%, 46% réussies, longueur médiane 23 m
+   longueur des passes en l air : {0: '4%', 10: '33%', 20: '31%', 30: '16%', 40: '9%', 50: '6%'} ; sortes {'lobee': 2172, 'sol': 173}
+essai             buts  tirs pertes centr corn  tacT gagn cont% faut | coul% touch% fond% |  5à8m  3à2m adv1 coéq1 larg | arr%  av% press3m% libreDev | 1ert  mil  der
+c-base            3.02  19.8   40.7  12.5  1.7   6.8  1.4   7.4  6.0 |  31.3   15.9   0.7 |   9.7   1.8  5.9   9.2   49 |   25   28       25     1.00 |   16   66   18
+c-centres         3.08  18.4   43.1  13.8  1.8   6.2  1.4   7.1  5.5 |  29.9   14.5   0.8 |   8.7   1.7  6.1   9.3   48 |   24   27       25     1.00 |   15   67   18
+c-lobe            3.04  20.1   46.7  12.9  2.4   6.9  1.8   7.7  6.0 |  31.1   15.6   0.6 |  10.0   1.8  5.9   9.2   48 |   25   28       26     0.98 |   16   66   18
+c-ouvert          2.96  18.3   43.6  13.6  1.8   6.1  1.4   7.2  5.4 |  29.7   14.3   0.7 |   8.6   1.7  6.1   9.3   48 |   24   27       25     1.00 |   15   68   18
+c-tout            3.10  20.1   44.4  12.7  2.1   7.0  1.7   7.8  6.1 |  30.5   15.0   0.6 |   9.7   1.9  5.9   9.1   48 |   24   28       26     1.00 |   16   66   18
+c-deg             2.69  19.1   42.5  11.5  1.8   6.7  1.4   7.6  6.2 |  29.5   14.5   0.6 |   9.7   1.8  5.9   9.1   48 |   24   28       26     0.99 |   17   65   17
+c-env             2.88  20.6   48.8  11.4  2.2   7.2  1.6   8.6  5.9 |  29.4   14.1   0.5 |  11.2   2.1  5.6   9.0   48 |   23   31       29     0.96 |   19   63   19
+c-l85             3.50  20.8   47.1  12.8  2.1   6.9  1.7   8.1  5.4 |  29.8   14.9   0.7 |  10.1   2.0  5.8   9.2   48 |   24   29       27     0.98 |   16   65   19
+c-l93             2.83  19.8   45.3  11.8  2.1   6.5  1.7   7.5  5.1 |  29.0   14.0   0.6 |   9.7   1.8  5.9   9.2   48 |   24   28       26     0.98 |   16   66   18
+c-long            3.00  20.0   46.3  12.0  2.1   7.0  1.6   8.2  6.4 |  30.9   15.4   0.6 |  10.2   2.0  5.8   9.1   48 |   25   29       27     0.99 |   17   65   18
+c-s100            2.96  19.9   48.3  12.0  1.8   7.3  1.9   8.3  6.5 |  30.1   14.8   0.6 |  10.2   2.1  5.8   9.1   48 |   24   29       28     0.98 |   17   65   18
+c-s85             3.05  19.5   47.9  11.5  1.8   7.4  1.6   8.3  6.7 |  29.8   14.8   0.6 |  10.6   2.1  5.7   9.1   48 |   25   29       28     0.98 |   17   65   18
+réel : couloir 44.9 touche 25.8 fond 3.6 | 7.5 0.1 7.4 11.1 49 | 24 40 39 0.98 | 29 51 20

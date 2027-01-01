@@ -1,0 +1,18 @@
+Part des passes levées au-dessus de 1,8 m selon le poste et la pression sur le passeur, 20 matchs SkillCorner (levees_reelles.py)
+('autre', '?') 612 54 % levées, 49 % réussies
+('autre', 'high_pressure') 1834 19 % levées, 46 % réussies
+('autre', 'low_pressure') 1282 9 % levées, 47 % réussies
+('autre', 'medium_pressure') 2706 11 % levées, 54 % réussies
+('autre', 'no_pressure') 576 7 % levées, 52 % réussies
+('autre', 'very_high_pressure') 258 31 % levées, 40 % réussies
+('défenseur', '?') 675 66 % levées, 48 % réussies
+('défenseur', 'high_pressure') 968 40 % levées, 40 % réussies
+('défenseur', 'low_pressure') 1649 9 % levées, 52 % réussies
+('défenseur', 'medium_pressure') 1940 20 % levées, 44 % réussies
+('défenseur', 'no_pressure') 2522 4 % levées, 46 % réussies
+('défenseur', 'very_high_pressure') 103 47 % levées, 42 % réussies
+('gardien', '?') 351 25 % levées, 44 % réussies
+('gardien', 'high_pressure') 49 86 % levées, 48 % réussies
+('gardien', 'low_pressure') 111 22 % levées, 42 % réussies
+('gardien', 'medium_pressure') 154 55 % levées, 49 % réussies
+('gardien', 'no_pressure') 209 5 % levées, 55 % réussies
