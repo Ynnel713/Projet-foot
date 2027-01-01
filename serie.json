@@ -1,0 +1,29 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "X2",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.33 duel._ATTEMPT_AMPLITUDE=0.23 diviseur=1.75",
+   "reunir": ""
+  },
+  {
+   "nom": "X3",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.495 duel._ATTEMPT_AMPLITUDE=0.345 diviseur=1.75",
+   "reunir": ""
+  }
+ ]
+}
