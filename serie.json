@@ -1,0 +1,37 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "b",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "L20",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} possession.LOB_ERROR_FACTOR=2.0",
+   "reunir": ""
+  },
+  {
+   "nom": "L26",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} possession.LOB_ERROR_FACTOR=2.6",
+   "reunir": ""
+  },
+  {
+   "nom": "L35",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} possession.LOB_ERROR_FACTOR=3.5",
+   "reunir": ""
+  }
+ ]
+}
