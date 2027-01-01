@@ -1,0 +1,29 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "match",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ecran,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/FC2 --sondes banc,trace,ecran,origine"
+  },
+  {
+   "nom": "apres",
+   "ref": "",
+   "debut": 0,
+   "n": 300,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "avant",
+   "ref": "55b7d5f07ce98afad4aa74b96c2c3f52f8e1a9e7",
+   "debut": 0,
+   "n": 300,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}
