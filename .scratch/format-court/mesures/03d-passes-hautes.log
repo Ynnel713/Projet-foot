@@ -1,0 +1,5 @@
+réel : 20 matchs, 800 passes par match, en l'air 18.7% (47% réussies), au sol 93% ; sens avant/côté/arrière (5 m) 43% 31% 26%
+   1er tiers : 242 passes, en l'air 24.4%, 46% réussies, longueur médiane 30 m
+   milieu : 390 passes, en l'air 14.5%, 51% réussies, longueur médiane 20 m
+   dernier tiers : 168 passes, en l'air 20.4%, 40% réussies, longueur médiane 21 m
+   longueur des passes en l air : {0: '13%', 10: '28%', 20: '27%', 30: '19%', 40: '10%', 50: '2%'} ; sortes {'notée haute': 975, 'non notée': 1948, 'notée au sol': 75}

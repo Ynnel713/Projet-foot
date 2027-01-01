@@ -41,7 +41,7 @@ from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, SHOT_SPEED_REFEREN
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
-from v2engine.match import (ANTICIPATION_NON_LUE, APPEL_DANS_LES_PIEDS, PASSE_D_ANTICIPATION, PASSE_EN_PROFONDEUR,
+from v2engine.match import (ANTICIPATION_NON_LUE, APPEL_DANS_LES_PIEDS, BALLON_PIQUE, PASSE_D_ANTICIPATION, PASSE_EN_PROFONDEUR,
                             PASSE_EN_RETRAIT, RELANCE_LONGUE)
 from v2engine.entente import team_automatisms
 from v2engine.trace import BUT, CONTOURNEMENT, CROCHET, TACLE_CONTRE, TACLE_GLISSE, CONTROLE_RATE, DEGAGEMENT, DUEL_EPAULE, HORS_JEU, PASSE, PERTE, REMISE, TIR, TOUCHE_LONGUE
@@ -637,7 +637,7 @@ def through_ball_outcome(events, start) -> str | None:
 # du contexte « lire l'intention du passeur » sur les joueurs de champ). Bornes posées sur les 18 clubs de Ligue 1 du
 # banc (PC, 08/12/2026 : de 53,9 à 76,3) pour six clubs par tiers.
 ENTENTE_TIERS = (63.0, 69.5)
-THROUGH_DETAILS = frozenset({PASSE_EN_PROFONDEUR, PASSE_D_ANTICIPATION, ANTICIPATION_NON_LUE})
+THROUGH_DETAILS = frozenset({PASSE_EN_PROFONDEUR, BALLON_PIQUE, PASSE_D_ANTICIPATION, ANTICIPATION_NON_LUE})
 
 
 def entente_tier(note: float) -> str:
