@@ -920,6 +920,8 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
     tops = [min(ceiling, KEEPER_HANDS_M + here * math.sqrt(1.0 - u * u)) for u in _REACH_MIDS]
     lost = [over(top, elapsed) for top in tops]
     if max(lost) > 0.0:  # il recule (`match._falls_back`) : au tiers, aux deux tiers ou au bout du chemin vers sa ligne
+        high_ones = over(ceiling, elapsed)  # au-dessus de ses mains : les seuls sur lesquels il recule
+        beyond = [max(0.0, part - high_ones) for part in lost]  # le reste, trop loin de côté, ne se rattrape pas en reculant
         for share in (1.0 / 3.0, 2.0 / 3.0, 1.0):
             when = _flight_time_s(passing + share * (to_goal - passing), speed)
             left = when - keeper_return_s(keeper, share * abs(keeper_at.x - goal.x))
@@ -929,7 +931,8 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
             for band, u in enumerate(_REACH_MIDS):
                 if lost[band] > 0.0 and u * here < reach:  # de là, à la même distance de côté
                     top = min(ceiling, KEEPER_HANDS_M + math.sqrt(reach * reach - (u * here) ** 2))
-                    lost[band] = min(lost[band], over(top, when))
+                    # il ne recule que sur un ballon plus haut que ses mains, comme dans le match
+                    lost[band] = min(lost[band], beyond[band] + min(high_ones, over(top, when)))
     middle = _relative(shooter.position, axis, keeper_at)
     kept_out = []
     for (u0, u1), part in zip(zip(_REACH_EDGES, _REACH_EDGES[1:]), lost):
