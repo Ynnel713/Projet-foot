@@ -1,0 +1,13 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "loi",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  }
+ ]
+}
