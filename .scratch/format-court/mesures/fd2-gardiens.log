@@ -1,0 +1,15 @@
+== impr 96 matchs, deux équipes
+  gardien : {'avance': 15.17, 'avance de 8 m et plus': 0.08, 'le plus loin': 121.11, 'lâcher à 2 m': 1.45, 'lâché hors surface': 5.45, 'lâché à 25 m et plus': 0.85, 'perdues': 1.8, 'prises': 20.32, 'reçu hors surface': 5.02, 's': 66.22, 's dehors': 10.72, 'sorties': 5.47, 'sorties perdues': 0.79, 'sorties, adversaire à 3 m au lâcher': 0.26, 'sorties, à 5 m': 0.62} ; par sortie : plus loin à 22.1 m du but
+  centraux : {'avance': 402.07, 'avance de 8 m et plus': 4.44, 'lâcher à 2 m': 13.27, 'lâché hors surface': 141.6, 'lâché à 25 m et plus': 130.05, 'perdues': 4.89, 'prises': 146.47, 'reçu hors surface': 139.16, 's': 257.83}
+== face 96 matchs
+  gardien {'clearance': 0.0, 'dribble': 8.7, 'décisions': 30.0, 'hook': 0.0, 'pass': 21.2, 'passe de 30 m et plus': 4.1, 'passe longue en l air': 5.9, 'take_on': 0.0}
+  défenseur {'clearance': 1.9, 'dribble': 95.9, 'décisions': 396.3, 'hook': 0.3, 'pass': 298.2, 'passe de 30 m et plus': 16.8, 'passe longue en l air': 28.3, 'shot': 0.0, 'take_on': 0.1}
+meilleur choix suivi {'20': 0.6, '40': 0.66, '60': 0.66, '80': 0.7, 'tous': 0.66} valeur perdue 0.106 ; gardien : décisions 30.0 conduites 8.7 dehors 3.0
+<12 m : 2.2 par match {'shot': 0.54, 'dribble': 0.39, 'pass': 0.08, 'passe à côté': 0.02, 'passe en retrait': 0.06}
+12-20 m : 2.8 par match {'dribble': 0.6, 'shot': 0.28, 'clearance': 0.01, 'pass': 0.11, 'passe en retrait': 0.09, 'passe à côté': 0.01, 'hook': 0.0, 'passe devant': 0.0}
+20-35 m : 5.6 par match {'dribble': 0.59, 'shot': 0.19, 'pass': 0.21, 'passe en retrait': 0.14, 'passe à côté': 0.06, 'clearance': 0.01, 'passe devant': 0.0}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+   [31, 21, 12.9, 7, {'dribble': 48, 'pass': 25}, 'erreur']
+   [25, 25, 6.3, 4, {'pass': 92, 'dribble': 44, 'shot': -9}, 'meilleur choix']
+   [24, 24, 4.8, 29, {'pass': 101, 'dribble': 41, 'shot': -8}, 'meilleur choix']
+   [26, 20, 0.6, 17, {'pass': 42, 'dribble': 32, 'shot': -5}, 'meilleur choix']
