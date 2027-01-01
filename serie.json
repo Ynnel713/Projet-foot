@@ -1,0 +1,45 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "T",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.5 duel._ATTEMPT_AMPLITUDE=0.345",
+   "reunir": ""
+  },
+  {
+   "nom": "TF",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.5 duel._ATTEMPT_AMPLITUDE=0.345 duel._FOUL_BASELINE=0.15 duel._FOUL_AMPLITUDE=0.125",
+   "reunir": ""
+  },
+  {
+   "nom": "DF",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} duel.TACKLE_ATTEMPT_ANGLE_FACTOR=1.0,0.8,0.5 duel.TACKLE_BEHIND_FACTOR_BY_DECISIONS=0.65,0.5,0.4 duel._FOUL_BASELINE=0.15 duel._FOUL_AMPLITUDE=0.125",
+   "reunir": ""
+  },
+  {
+   "nom": "TDF",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.5 duel._ATTEMPT_AMPLITUDE=0.345 duel.TACKLE_ATTEMPT_ANGLE_FACTOR=1.0,0.8,0.5 duel.TACKLE_BEHIND_FACTOR_BY_DECISIONS=0.65,0.5,0.4 duel._FOUL_BASELINE=0.15 duel._FOUL_AMPLITUDE=0.125",
+   "reunir": ""
+  }
+ ]
+}
