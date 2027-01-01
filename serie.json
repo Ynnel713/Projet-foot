@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "h-s85",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "c-s85",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "h-s100",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND_MAX=2",
+   "reunir": ""
+  },
+  {
+   "nom": "c-s100",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND_MAX=2",
+   "reunir": ""
+  },
+  {
+   "nom": "h-long",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND_MAX=2 decision.LOB_MIN_M=20",
+   "reunir": ""
+  },
+  {
+   "nom": "c-long",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND_MAX=2 decision.LOB_MIN_M=20",
+   "reunir": ""
+  }
+ ]
+}
