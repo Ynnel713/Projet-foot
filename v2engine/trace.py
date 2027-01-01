@@ -338,6 +338,7 @@ class ShotEvent:
     # l'air » (renvoyé dans le terrain) ; None : aucun.
     woodwork: str | None = None
     woodwork_exit: str | None = None
+    keeper_z_m: float | None = None  # bas du ballon (m) quand il passe au gardien (D-172, format-court/1.02) ; `None` : tir non jugé
 
 
 @dataclass(frozen=True)
