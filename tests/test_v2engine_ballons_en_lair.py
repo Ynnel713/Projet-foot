@@ -38,12 +38,12 @@ def test_he_lifts_the_ball_over_someone_and_plays_on_the_ground_when_the_lane_is
 
 
 def test_a_lifted_ball_is_less_precise_and_the_passer_knows_it() -> None:
-    """Écarts élargis de `LOB_ERROR_FACTOR` (propriétaire, 08/12/2026), d'autant plus pour un ballon piqué dans la course ; un centre garde les
+    """Écarts élargis de `LOB_ERROR_FACTOR` (propriétaire, 01/01/2027, DEC-393), d'autant plus pour un ballon piqué dans la course ; un centre garde les
     siens. Un bon passeur lève nettement mieux le ballon, et le sait."""
     mate, rivals = player("M", "home", 66.0, 34.0, "MC"), [*BACK, player("X", "away", 51.0, 34.0, "MC")]
     holder = player("H", "home", 40.0, 34.0, "MC")
     plain = pass_error_sigmas(holder, mate, [])
-    assert LOB_ERROR_FACTOR == 1.3
+    assert LOB_ERROR_FACTOR == 2.6
     for fields, factor in ((dict(lofted=True), LOB_ERROR_FACTOR), (dict(lofted=True, through=True), LOB_ERROR_FACTOR * THROUGH_ERROR_FACTOR),
                            (dict(lofted=True, cross=True), 1.0)):
         assert pass_error_sigmas(holder, mate, [], **fields) == pytest.approx([sigma * factor for sigma in plain])
@@ -136,12 +136,13 @@ def test_the_chip_falls_where_the_runner_arrives_with_it() -> None:
 
 def test_a_run_in_behind_can_be_chipped_over_the_defence(monkeypatch) -> None:
     monkeypatch.setattr("v2engine.flux.DECISION.random", lambda: 0.0)  # il voit l'appel
-    holder, runner = player("H", "home", 50.0, 34.0, "MC", Vision=90), player("R", "home", 66.0, 36.0, "BU", Pace=90, Acceleration=90)
+    holder, runner = player("H", "home", 50.0, 34.0, "MC", Vision=90, Passing=90), player("R", "home", 66.0, 36.0, "BU", Pace=90, Acceleration=90)
     runner.velocity = Vec2(7.0, 0.0)
     rivals = [BACK[0], player("D1", "away", 67.0, 28.0, "DC"), player("D2", "away", 60.0, 34.6, "MC")]
     options = _options(holder, [runner], rivals, deep_runners={"R"})
     chips = [o for o in options if o.through and o.lofted]
     assert len(chips) == 1 and chips[0].target is not None and chips[0].spot.x > 67.0
+    # un bon passeur seulement : un passeur moyen garde le ballon au sol depuis le `format-court/1.04`
     ground = [o for o in options if o.through and not o.lofted and not o.anticipation]
     assert all(chips[0].value > o.value for o in ground)  # un adversaire ferme la passe au sol
 
@@ -234,3 +235,13 @@ def test_a_chip_counts_as_a_through_ball_not_as_an_anticipated_pass(detail, anti
     collector.on_events(events)
     assert collector.count["passes en profondeur jouées"] == 1
     assert collector.count["passes d'anticipation"] == anticipated
+
+
+def test_an_extreme_draw_never_sends_the_pass_behind_the_passer(monkeypatch) -> None:
+    """`format-court/1.04` : mauvais passeur au contact, ballon levé, tirage de longueur extrême : au pire dans ses pieds."""
+    monkeypatch.setattr("v2engine.flux.PASSE.gauss", lambda mu, sigma: -9.0 * sigma if sigma > 0.25 else 0.0)
+    passer, mate = player("H", "home", 40.0, 34.0, "MC", Passing=11, Composure=11), player("M", "home", 60.0, 34.0, "MC")
+    rival = player("X", "away", 40.3, 34.0, "MC")
+    assert pass_error_sigmas(passer, mate, [rival], lofted=True)[1] > 1.0 / 3.0  # sans plancher, le ballon partirait derrière lui
+    velocity, aim = possession.pass_launch(passer, mate, [rival], lofted=True)
+    assert aim.x >= 40.0 and velocity.x >= 0.0

@@ -1,0 +1,13 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "a",
+   "ref": "",
+   "debut": 0,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/amont.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

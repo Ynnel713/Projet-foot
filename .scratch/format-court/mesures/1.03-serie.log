@@ -1,3 +1,4 @@
+(format-court/1.04, 01/01/2027 : tout chiffre « réel » de prises serrées ou de pertes sous pression de ce relevé est faux, porteur souvent absent du suivi ; valeurs relues : 1.04-essais.log)
 Série g103, GitHub, 300 matchs (graines 0 à 299), moteur d'avant (55b7d5f) et livré, mêmes graines, même outil
 300 matchs communs ; * : intervalle excluant 0
   buts : 3.06 -> 3.03 ; -0.03 ± 0.25
