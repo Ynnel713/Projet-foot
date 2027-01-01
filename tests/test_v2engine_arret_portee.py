@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import math
 
+from tests.scenes import fixed_shot_speed
 from v2engine import match
 from v2engine.ball_state import BallState, ShotFlight
 from v2engine.decision import Action
@@ -36,7 +37,7 @@ def _shoot(monkeypatch, distance_m: float, lateral_m: float, keeper_y: float = 0
     monkeypatch.setattr(match, "BLOCK_CHANCE", 0.0)  # pas de contre (05c)
     monkeypatch.setattr(match, "draw_shot_error", lambda *args: (math.atan2(lateral_m, distance_m), 0.0))
     if speed_mps is not None:
-        monkeypatch.setattr(match, "SHOT_SPEED_MPS", speed_mps)
+        fixed_shot_speed(monkeypatch, speed_mps)
     shots, scored = [], None
     for tick in range(40):
         scored = _step_ball(ball, 0.1, [shooter, keeper], tick * 0.1, shots=shots)

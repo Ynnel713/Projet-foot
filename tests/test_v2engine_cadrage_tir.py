@@ -5,11 +5,12 @@ from __future__ import annotations
 
 from collections import Counter
 
+from tests.scenes import fixed_shot_speed
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
 from v2engine.flux import TIR
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
-from v2engine.match import GOAL_CENTER_Y, SHOT_SPEED_MPS, _step_ball
+from v2engine.match import GOAL_CENTER_Y, _step_ball
 from v2engine.movement import PlayerState
 from v2engine.shooting import (CADRE, FLYING, OVER, SHANKED, WIDE, classify_unscored, on_target_axes, shot_error_sigma,
                                shot_probability)
@@ -88,6 +89,7 @@ def _shot(monkeypatch, error):
     ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")
     monkeypatch.setattr("v2engine.match.should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr("v2engine.match.choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     monkeypatch.setattr("v2engine.match.BLOCK_CHANCE", 0.0)  # pas de contre (05c)
     monkeypatch.setattr("v2engine.match.draw_shot_error", lambda *args: error)  # tir en vol (05h) : écart imposé
     shots = []
@@ -98,7 +100,7 @@ def _shot(monkeypatch, error):
 def test_an_over_the_bar_shot_is_traced_over_and_flies_out_like_a_wide_one(monkeypatch) -> None:
     ball, shots, players = _shot(monkeypatch, (0.0, 0.3))  # 0,3 rad vers le haut : au-dessus de la barre
     assert shots[0].outcome == FLYING and ball.shot_wide and ball.holder is None
-    assert abs(ball.velocity.length() - SHOT_SPEED_MPS) < 1e-6
+    assert abs(ball.velocity.length() - 30.0) < 1e-6
     for i in range(1, 40):
         _step_ball(ball, 0.1, players, i * 0.1, shots=shots)
         if ball.restart is not None:
@@ -110,6 +112,6 @@ def test_a_shanked_shot_is_slow_wide_of_the_goal_axis_and_free_for_everyone(monk
     ball, shots, _ = _shot(monkeypatch, None)
     assert shots[0].outcome == SHANKED and not ball.shot_wide and ball.holder is None
     assert ball.last_toucher == "Buteur" and ball.control_ban_until_s["Buteur"] > 0.0
-    assert abs(ball.velocity.length() - 0.4 * SHOT_SPEED_MPS) < 1e-6
+    assert abs(ball.velocity.length() - 0.4 * 30.0) < 1e-6
     angle = abs(ball.velocity.y) / ball.velocity.length()  # sinus de l'écart à l'axe du but (axe x)
     assert 0.6 < angle < 1.0  # 40 à 90° de l'axe

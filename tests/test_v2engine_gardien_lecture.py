@@ -9,6 +9,7 @@ import math
 
 import pytest
 
+from tests.scenes import fixed_shot_speed
 from v2engine import match, shooting
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
@@ -36,6 +37,7 @@ def _shoot(monkeypatch, distance_m: float, lateral_m: float, others: list[Player
     ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     monkeypatch.setattr(match, "BLOCK_CHANCE", 0.0)
     monkeypatch.setattr(match, "draw_shot_error", lambda *args: (math.atan2(lateral_m, distance_m), 0.0))
     shots, scored = [], None
@@ -55,14 +57,14 @@ def test_a_player_on_the_line_screens_the_shot_and_one_three_metres_aside_does_n
     assert screens_between(origin, KEEPER_AT, [on_line]) == (on_line.position,)
     assert screens_between(origin, KEEPER_AT, [aside, beside_shooter, behind_keeper]) == ()
     screens = (on_line.position,)
-    assert screen_delay_s(origin, KEEPER_AT, (), 0.1) == 0.0
+    assert screen_delay_s(origin, KEEPER_AT, (), 0.1, 30.0) == 0.0
     # straight behind the screen: seen when it passes it, capped; the wider the shot, the sooner it leaves the mask
-    straight, mid, wide = (screen_delay_s(origin, KEEPER_AT, screens, math.radians(d)) for d in (0.0, 8.0, 20.0))
+    straight, mid, wide = (screen_delay_s(origin, KEEPER_AT, screens, math.radians(d), 30.0) for d in (0.0, 8.0, 20.0))
     assert straight == SCREEN_MAX_DELAY_S
     assert straight >= mid > wide > 0.0
     # the same screen farther from the keeper hides less of the shot
     far = (Vec2(KEEPER_AT.x - 9.0, GOAL_CENTER_Y + 0.2),)
-    assert screen_delay_s(origin, KEEPER_AT, far, math.radians(8.0)) < mid
+    assert screen_delay_s(origin, KEEPER_AT, far, math.radians(8.0), 30.0) < mid
 
 
 def test_a_screened_shot_is_scored_where_the_same_shot_unscreened_is_saved(monkeypatch) -> None:
@@ -119,10 +121,10 @@ def test_the_lean_odds_follow_eccentricity_and_anticipation() -> None:
     plain = _player("Gardien", "away", "GK", KEEPER_AT)
     assert keeper_lean_go(plain) == pytest.approx(0.10) and keeper_lean_right(plain) == pytest.approx(0.60)
     near, far = Vec2(KEEPER_AT.x - 10.0, GOAL_CENTER_Y), Vec2(KEEPER_AT.x - 20.0, GOAL_CENTER_Y)
-    assert keeper_lean_odds(plain, near, ())[0] > 0.0
-    assert keeper_lean_odds(plain, near, (Vec2(KEEPER_AT.x - 3.0, GOAL_CENTER_Y),))[0] == 0.0
-    assert keeper_lean_odds(plain, far, ())[0] == 0.0
-    assert keeper_lean_odds(None, near, ())[0] == 0.0
+    assert keeper_lean_odds(plain, near, (), 23.0)[0] > 0.0
+    assert keeper_lean_odds(plain, near, (Vec2(KEEPER_AT.x - 3.0, GOAL_CENTER_Y),), 23.0)[0] == 0.0
+    assert keeper_lean_odds(plain, far, (), 23.0)[0] == 0.0
+    assert keeper_lean_odds(None, near, (), 23.0)[0] == 0.0
 
 
 def _shoot_read(monkeypatch, lateral_m: float, draws: list[float] | None):

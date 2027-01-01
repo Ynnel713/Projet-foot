@@ -27,7 +27,7 @@ from v2engine.duel import (CONTACT_MIN_CLOSING_MPS, after_contact_delay_s, after
                            tackle_approach_angle_deg)
 from v2engine.decision import DECISION_INTERVAL_S, dribble_loss_probability
 from v2engine.defense import PRESSEUR, high_attackers
-from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE, FACE_RANGE_M, FACE_STOPPED_MPS, PLACEMENT,
+from v2engine.gardien import (BALL_DISTANCE_M, BISECTOR_TOLERANCE_M, FACE_A_FACE, FACE_STOPPED_MPS, PLACEMENT,
                               RELANCE, SORTIE, bisector_direction, bisector_point, face_depth, face_to_face, own_goal, race)
 from v2engine.geometry import PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, in_penalty_area
 from v2engine.joueur_libre import CROWD_RADII_M, LONG_PASS_MEASURE_M, PROGRESSIVE_M
@@ -35,9 +35,9 @@ from v2engine.movement import PlayerState, max_speed_mps
 from v2engine.offside import offside_at_pass, offside_line
 from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 from v2engine import couloirs, freinage
-from v2engine.possession import MAX_PASS_MPS as SHOT_SPEED_MPS, pass_success_probability, pressure
+from v2engine.possession import pass_success_probability, pressure
 from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
-from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, base_chance, block_probability, occasion_quality, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
+from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, SHOT_SPEED_REFERENCE_MPS, base_chance, block_probability, occasion_quality, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
@@ -116,9 +116,9 @@ MATCH_90_S = 90 * 60.0  # appels ramenés à 90 min, comme la source (CIES n° 8
 SHORT_SWITCH_S = 1.5
 LATERAL_SIDE = {"LB": -1.0, "AG": -1.0, "RB": 1.0, "AD": 1.0}
 # Gardien (ticket v2-realisme/03g, seuils proposés, acceptés d'office) : zones du ballon, par distance à son but (bornes de
-# `BALL_DISTANCE_M` et de `FACE_RANGE_M`) ; sortie « disputée » quand l'adversaire de champ le plus rapide arrive au point
+# mesure, fixes depuis le `format-court/03h`) ; sortie « disputée » quand l'adversaire de champ le plus rapide arrive au point
 # visé au plus 2,0 s après le gardien.
-KEEPER_ZONES_M = (BALL_DISTANCE_M[0], FACE_RANGE_M, BALL_DISTANCE_M[1])
+KEEPER_ZONES_M = (12.0, 25.0, 40.0)
 DISPUTED_WINDOW_S = 2.0
 KEEPER_POSITIONING_BANDS = ((50.0, "[0 ; 50["), (65.0, "[50 ; 65["), (math.inf, "[65 ; +["))  # lot L35 (03n), mesure
 ANGLED_SHOT_M = 8.0  # lot L35 (03n) : tir « excentré » à 8 m ou plus de l'axe du but (seuil de mesure, pas une constante produit)
@@ -1858,7 +1858,7 @@ class Collector:
             distance = Vec2(event.x, event.y).distance_to(OPPONENT_GOAL[event.team])
             speed = getattr(event, "keeper_speed_mps", None)  # tracée depuis le 05c (réserve A4 du 05h)
             if speed is None:
-                speed = freinage.speed_after(SHOT_SPEED_MPS, keeper_s)
+                speed = freinage.speed_after(SHOT_SPEED_REFERENCE_MPS, keeper_s)
             # lot L35 (03n) : tirs depuis un côté (angle fermé) contre tirs dans l'axe, et contre-pieds (élan du gardien)
             side = "excentré" if abs(event.y - PITCH_WIDTH_M / 2.0) >= ANGLED_SHOT_M else "axe"
             self.stats[f"tirs cadrés jugés, {side} : buts (part)"].add(1.0 if event.outcome == "but" else 0.0)
