@@ -867,14 +867,14 @@ def test_a_winning_race_left_to_a_teammate_is_counted_by_the_teammate_outcome() 
 
 def test_face_to_face_shot_gap_to_the_target_depth_is_measured() -> None:
     goal = Vec2(PITCH_LENGTH_M, 34.0)
-    shooter = _p("S", "home", PITCH_LENGTH_M - 16.0, 34.0)  # profondeur visée pour 16 m : 4,0 m
+    shooter = _p("S", "home", PITCH_LENGTH_M - 16.0, 34.0)  # profondeur visée pour 16 m : 3,2 m
     gaps = []
-    for keeper_depth in (4.0, 6.5):
+    for keeper_depth in (3.2, 5.7):
         c = ind.Collector(geometry_every_s=1e9)
         keeper = _p("K", "away", PITCH_LENGTH_M - keeper_depth, 34.0, poste="GK")
         c.on_shot_context(shooter, goal, keeper, [keeper])
         gaps += c.stats["face-à-face : gardien au tir, écart à la profondeur visée (m)"].values
-    assert gaps == [0.0, 2.5]
+    assert all(abs(g - e) < 1e-9 for g, e in zip(gaps, (0.0, 2.5), strict=True))
 
 
 # --- Gardien : chance du tir et saut de cible (ticket v2-realisme/03h) ---------------------------------------------------
