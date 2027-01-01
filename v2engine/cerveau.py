@@ -688,6 +688,10 @@ def _keeper(player: PlayerState, ball: BallState, seen: Perception, players: lis
     if flight is not None and flight.team != player.team and flight.keeper_from is not None:
         # Réserve A1 du 05b (ticket v2-realisme/05h) : pendant le vol, il reste sur ses appuis de la frappe ; l'arrêt se
         # joue sur sa portée (`shooting.keeper_reach_m`), son déplacement n'est pas compté deux fois.
+        if flight.keeper_moves_s > 0.0:  # il recule sur une frappe qui le loberait (`match._falls_back`)
+            return Intention(GARDIEN, "se replacer", flight.keeper_from if flight.elapsed_s >= flight.keeper_moves_s else player.position,
+                             reason=f"{PLACEMENT} : tir en vol : il recule vers sa ligne, la frappe passerait au-dessus de lui",
+                             situation=situation)
         return Intention(GARDIEN, "se replacer", flight.keeper_from,
                          reason=f"{PLACEMENT} : tir en vol : il reste sur ses appuis de la frappe, l'arrêt se joue sur sa portée",
                          situation=situation)

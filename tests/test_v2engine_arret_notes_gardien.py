@@ -61,9 +61,11 @@ def test_better_reflexes_concede_less_and_matter_from_close() -> None:
     assert chance(3.0, 99) == pytest.approx(chance(3.0, 40), abs=1e-3)
     # de loin, le vol laisse à tout gardien le temps de plonger au plus loin : Reflexes ne joue presque plus. Rapport
     # 12 m / 20 m : plus de 10 sur la branche d'origine, 8,5 mesuré sur la base de la fusion (fusion-sur-main/02a, cause
-    # non établie : modèle du tir de la base) ; seuil ramené à 5, l'égalité à 28 m reste
-    assert chance(12.0, 40) - chance(12.0, 99) > 5.0 * (chance(20.0, 40) - chance(20.0, 99))
-    assert chance(28.0, 40) == pytest.approx(chance(28.0, 99))
+    # non établie : modèle du tir de la base) ; seuil ramené à 5 ;
+    # 4,1 avec la portée selon la hauteur (`format-court/03j` : une lucarne demande du temps de plus loin aussi), seuil 3 ;
+    # à 28 m, l'écart reste sous 4 points
+    assert chance(12.0, 40) - chance(12.0, 99) > 3.0 * (chance(20.0, 40) - chance(20.0, 99))
+    assert 0.0 <= chance(28.0, 40) - chance(28.0, 99) < 0.04
 
 
 def test_one_on_ones_matter_in_a_face_to_face_and_not_with_a_defender_in_the_shot_line() -> None:

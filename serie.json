@@ -1,0 +1,69 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "h-l85",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.85",
+   "reunir": ""
+  },
+  {
+   "nom": "c-l85",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.85",
+   "reunir": ""
+  },
+  {
+   "nom": "h-l93",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.93",
+   "reunir": ""
+  },
+  {
+   "nom": "c-l93",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.93",
+   "reunir": ""
+  },
+  {
+   "nom": "h-deg",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.85 decision.CLEARANCE_KEEP_SHARE=0.21",
+   "reunir": ""
+  },
+  {
+   "nom": "c-deg",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.85 decision.CLEARANCE_KEEP_SHARE=0.21",
+   "reunir": ""
+  },
+  {
+   "nom": "h-env",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.85 decision.CLEARANCE_KEEP_SHARE=0.21 envie=1.2",
+   "reunir": ""
+  },
+  {
+   "nom": "c-env",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=0.85 decision.CLEARANCE_KEEP_SHARE=0.21 envie=1.2",
+   "reunir": ""
+  }
+ ]
+}

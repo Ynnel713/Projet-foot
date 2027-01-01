@@ -53,14 +53,14 @@ def test_a_blocked_shot_costs_more_than_a_shot_out_at_the_goal() -> None:
 
 
 def test_long_low_chance_shot_loses_to_safe_possession() -> None:
-    """Tir à 27 m (28 m avant le lot v2-collectif/L33), axe libre, coéquipier libre à côté : la conservation l'emporte,
-    alors que la chance de but seule (valeur du tir avant le 18k) battait toutes les autres options."""
+    """Tir à 27 m (28 m avant le lot v2-collectif/L33), axe libre, coéquipier libre à côté : la conservation l'emporte.
+    Depuis le `format-court/03j`, la chance de but seule (valeur du tir avant le 18k) ne suffit plus à faire tirer."""
     holder, mate = player("H", x=78.0), player("M", x=70.0, y=24.0)
     players = [holder, mate, player("D", "away", x=95.0), player("D2", "away", x=95.0, y=40.0)]
     shot, other = _options(holder, players)
     goal_chance, _ = shot_outcome_shares(holder, GOAL, None, players[2:])
     assert goal_chance < 0.08
-    assert goal_chance > other.value  # avant le 18k, le tir l'emportait
+    assert shot.value < goal_chance - 0.005  # un tir manqué coûte
     assert shot.value < other.value
 
 
