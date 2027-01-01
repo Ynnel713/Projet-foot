@@ -11,6 +11,8 @@ import math
 import random
 from collections.abc import Sequence
 
+from ligue1sim.pitch_geometry import GOAL_WIDTH_M
+
 from v2engine.attributes import duel_probability, success_probability
 from v2engine.condition import effective_rating
 from v2engine import freinage, hauteur
@@ -448,6 +450,24 @@ def missed_control_velocity(player: PlayerState, ball_velocity: Vec2, opponents:
     direction = base.normalized()
     cos_a, sin_a = math.cos(angle), math.sin(angle)
     return Vec2(direction.x * cos_a - direction.y * sin_a, direction.x * sin_a + direction.y * cos_a) * speed
+
+
+def missed_into_goal_share(receiver: PlayerState, incoming: Vec2, goal: Vec2) -> float:
+    """Part des contrôles ratés de `receiver` (ballon reçu à la vitesse `incoming`) qui finissent dans le but `goal`, derrière lui
+    (`format-court/03h`) : mêmes lois que `missed_control_velocity` (déviation au hasard, moitié de la vitesse), sans adversaire."""
+    if incoming.length() < 1e-9:
+        return 0.0
+    hardness = (control_difficulty(receiver, incoming, ()) - _BASE_DIFFICULTY) / (_HARDEST_CONTROL - _BASE_DIFFICULTY)
+    limit = math.radians(MISS_DEVIATION_MIN_DEG + (MISS_DEVIATION_MAX_DEG - MISS_DEVIATION_MIN_DEG) * min(1.0, max(0.0, hardness)))
+    if freinage.distance_to_slow(MISS_SPEED_SHARE * incoming.length(), 0.0) < receiver.position.distance_to(goal):
+        return 0.0
+    way = math.atan2(incoming.y, incoming.x)
+    posts = [math.remainder(math.atan2(goal.y + side * GOAL_WIDTH_M / 2.0 - receiver.position.y, goal.x - receiver.position.x)
+                            - way, 2.0 * math.pi) for side in (-1.0, 1.0)]
+    low, high = min(posts), max(posts)
+    if high - low > math.pi:  # il tourne le dos à son but : le ballon s'en éloigne
+        return 0.0
+    return max(0.0, min(high, limit) - max(low, -limit)) / (2.0 * limit)
 
 
 def _launch_speed(distance_m: float, cap_mps: float = MAX_PASS_MPS, arrival_mps: float = IDEAL_ARRIVAL_MPS) -> float:

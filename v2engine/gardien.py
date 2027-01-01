@@ -31,7 +31,8 @@ from v2engine.shooting import ONE_ON_ONE_RANGE_M, one_on_one
 # aux abords de la surface : près de sa ligne ; loin : avancé), toujours dans sa surface. Écart toléré à la bissectrice au
 # moment des tirs, seuil de contrôle du banc : `BISECTOR_TOLERANCE_M`.
 DEPTH_M = (1.5, 8.0)
-BALL_DISTANCE_M = (12.0, 40.0)
+DEPTH_POINTS = ((5.0, 1.5), (12.0, 2.0), (20.0, 2.6), (30.0, 3.5), (40.0, 6.5), (45.0, 8.0))  # (ballon, gardien), m de son but
+BALL_DISTANCE_M = (30.0, 45.0)
 BISECTOR_TOLERANCE_M = 2.0
 
 # Hauteur selon la ligne défensive (ticket v2-realisme/03c ; chiffres réels non trouvés, ordres de grandeur, constantes
@@ -102,8 +103,8 @@ WHIM_EXTRA_M = 8.0
 # avant, il marchait dès que le porteur était à 16 m ou moins de lui, même loin de sa place. Seuil de contrôle du banc :
 # arrêté = sous `FACE_STOPPED_MPS` au moment du tir.
 FACE_RANGE_M = ONE_ON_ONE_RANGE_M  # défini dans `shooting` depuis le ticket v2-attributs-restants/03b1 (arrêt)
-FACE_ADVANCE_SHARE = 0.25
-FACE_DEPTH_MAX_M = 6.0
+FACE_ADVANCE_SHARE = 0.2
+FACE_DEPTH_MAX_M = 4.0
 FACE_CREEP_INTENSITY = 0.12
 FACE_STOPPED_MPS = 1.5
 
@@ -355,7 +356,9 @@ def depth_for_ball(distance_m: float, line_m: float | None = None, factor: float
     (`depth_factor`, Rushing Out, ticket 03b3a) étire ou réduit la hauteur au-delà de `DEPTH_M[0]`."""
     near, far = BALL_DISTANCE_M
     share = min(1.0, max(0.0, (distance_m - near) / (far - near)))
-    depth = DEPTH_M[0] + (DEPTH_M[1] - DEPTH_M[0]) * share
+    at = min(max(distance_m, DEPTH_POINTS[0][0]), DEPTH_POINTS[-1][0])
+    (d0, p0), (d1, p1) = next(pair for pair in zip(DEPTH_POINTS, DEPTH_POINTS[1:]) if at <= pair[1][0])
+    depth = p0 + (at - d0) / (d1 - d0) * (p1 - p0)
     if line_m is not None:
         depth += share * max(0.0, min(DEPTH_LINE_MAX_M, LINE_RATIO * line_m) - DEPTH_M[1])
     return DEPTH_M[0] + (depth - DEPTH_M[0]) * factor
