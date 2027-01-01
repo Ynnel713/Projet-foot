@@ -44,6 +44,14 @@ def un(args):
     for r in reglages:
         if r.startswith("diviseur="):  # essai : facteur de faute d'approche et de glissé divisé par sa moyenne, au tacle seulement
             d, chances = float(r[9:]), duel._tackle_chances; duel._tackle_chances = lambda *a: (chances(*a)[0], chances(*a)[1] / d); continue
+        if r.startswith("avant="):  # essai 1.04 : il joue avant que le plus proche adversaire n'arrive sur lui (temps d'arrivée, moins `avant` secondes), plancher 0,2 s
+            from v2engine import decision, match, movement, possession
+            marge, attente = float(r[6:]), possession.reception_delay_s
+            def presse(joueur, adversaires=(), *a, **k):
+                d = attente(joueur, adversaires, *a, **k)
+                return d if joueur.poste == "GK" or not adversaires else min(d, max(0.2, min(movement.time_to_reach_s(o, joueur.position) for o in adversaires) - marge))
+            for m in (decision, match, possession): m.reception_delay_s = presse
+            continue
         nom, v = r.split("="); m, nom = nom.split("."); m = importlib.import_module("v2engine." + m); assert hasattr(m, nom), r
         v = tuple(float(x) for x in v.split(",")) if "," in v else float(v); setattr(m, nom, v)
     from ligue1sim.clubs import load_clubs; from ligue1sim.season import CLUBS_PATH; from v2engine import match

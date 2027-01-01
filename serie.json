@@ -1,0 +1,45 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre_voies.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "A0",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre_voies.py jouer {debut} {n} {sortie} avant=0",
+   "reunir": ""
+  },
+  {
+   "nom": "A3",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre_voies.py jouer {debut} {n} {sortie} avant=0.3",
+   "reunir": ""
+  },
+  {
+   "nom": "G3",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre_voies.py jouer {debut} {n} {sortie} possession.PASS_ERROR_PRESSURE_GAIN=3",
+   "reunir": ""
+  },
+  {
+   "nom": "A3G3",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre_voies.py jouer {debut} {n} {sortie} avant=0.3 possession.PASS_ERROR_PRESSURE_GAIN=3",
+   "reunir": ""
+  }
+ ]
+}
