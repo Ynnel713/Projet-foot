@@ -37,7 +37,7 @@ def _p(name: str, team: str, x: float, y: float, poste: str = "BU", height: floa
 
 def test_constants_validated_by_the_owner() -> None:
     assert (HEADER_PASS_RANGE_M, HEADER_SHOT_RANGE_M, CLEARANCE_DISTANCE_M, CLEARANCE_KEEP_SHARE) == (20.0, 16.0, 30.0,
-                                                                                                        0.4)
+                                                                                                        0.21)  # 0,4 avant le `format-court/03d` : 21 % mesurés
     assert HEADER_NEUTRAL_NOTE == 50
     # Passing n'est plus neutre depuis le ticket v2-realisme/L55a (DEC-229) : la remise de la tête la lit (contexte et dosage)
     assert set(HEADER_NEUTRAL_ATTRIBUTES) == {"Technique", "Crossing", "Finishing", "Long Shots"}

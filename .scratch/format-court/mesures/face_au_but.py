@@ -12,6 +12,10 @@ def un(a):
     C=Counter(); X=[]; vrai=match.choose_action
     def ch(h,players,goal,keeper,*a,**q):
         act=vrai(h,players,goal,keeper,*a,**q)
+        from v2engine import flux; import random as _r; etats=(_r.getstate(),{k_:f.getstate() for k_,f in flux.STREAMS.items()})  # mesurer ne change pas le match
+        try: return suite(act,h,players,goal,keeper,*a,**q)
+        finally: _r.setstate(etats[0]); [flux.STREAMS[k_].setstate(e_) for k_,e_ in etats[1].items()]
+    def suite(act,h,players,goal,keeper,*a,**q):
         if act is None: return act
         nt=int(h.attributes.get('Decisions',60)//20)*20 if h.attributes else 60; C[f'choix {nt}']+=1; C[f'bon {nt}']+=act.best; C['choix tous']+=1; C['bon tous']+=act.best; C['perte tous']+=act.gap or 0
         if h.poste in('GK','DC','LB','RB'):

@@ -1,0 +1,110 @@
+Série fd4, 192 matchs (gk.py)
+3735 tirs 1341 cadrés 0.396 marqués
+distance
+   0 2% des cadrés, 93% marqués, 5% des buts
+   12 25% des cadrés, 39% marqués, 25% des buts
+   16 12% des cadrés, 27% marqués, 8% des buts
+   20 8% des cadrés, 22% marqués, 4% des buts
+   24 11% des cadrés, 32% marqués, 9% des buts
+   4 15% des cadrés, 52% marqués, 20% des buts
+   8 27% des cadrés, 42% marqués, 29% des buts
+temps de vol (0,1 s)
+   0 3% des cadrés, 92% marqués, 7% des buts
+   1 4% des cadrés, 70% marqués, 6% des buts
+   2 11% des cadrés, 51% marqués, 13% des buts
+   3 16% des cadrés, 45% marqués, 18% des buts
+   4 16% des cadrés, 37% marqués, 15% des buts
+   5 13% des cadrés, 33% marqués, 10% des buts
+   6 10% des cadrés, 28% marqués, 7% des buts
+   7 7% des cadrés, 32% marqués, 5% des buts
+   8 21% des cadrés, 27% marqués, 15% des buts
+écart au gardien (0,5 m)
+   0 18% des cadrés, 4% marqués, 2% des buts
+   1 19% des cadrés, 9% marqués, 4% des buts
+   2 19% des cadrés, 30% marqués, 14% des buts
+   3 16% des cadrés, 55% marqués, 22% des buts
+   4 12% des cadrés, 64% marqués, 18% des buts
+   5 8% des cadrés, 89% marqués, 18% des buts
+   6 8% des cadrés, 96% marqués, 18% des buts
+retard écran
+   0 87% des cadrés, 36% marqués, 78% des buts
+   1 3% des cadrés, 59% marqués, 4% des buts
+   2 5% des cadrés, 69% marqués, 9% des buts
+   3 5% des cadrés, 50% marqués, 6% des buts
+élan vers le ballon (2 m/s)
+   -2 6% des cadrés, 59% marqués, 9% des buts
+   -4 1% des cadrés, 75% marqués, 2% des buts
+   -6 0% des cadrés, 100% marqués, 1% des buts
+   0 75% des cadrés, 36% marqués, 68% des buts
+   2 10% des cadrés, 40% marqués, 10% des buts
+   4 6% des cadrés, 33% marqués, 5% des buts
+   6 2% des cadrés, 67% marqués, 3% des buts
+vitesse ballon
+   12 17% des cadrés, 42% marqués, 18% des buts
+   16 44% des cadrés, 35% marqués, 38% des buts
+   20 27% des cadrés, 39% marqués, 26% des buts
+   24 2% des cadrés, 33% marqués, 2% des buts
+   4 0% des cadrés, 60% marqués, 1% des buts
+   8 10% des cadrés, 51% marqués, 12% des buts
+origine
+   centre 21% des cadrés, 44% marqués, 23% des buts
+   coup franc 1% des cadrés, 18% marqués, 1% des buts
+   dribble 22% des cadrés, 36% marqués, 20% des buts
+   passe au sol 22% des cadrés, 40% marqués, 22% des buts
+   passe en profondeur 14% des cadrés, 37% marqués, 13% des buts
+   passe en retrait 5% des cadrés, 53% marqués, 7% des buts
+   rebond 4% des cadrés, 39% marqués, 4% des buts
+   récupération 10% des cadrés, 39% marqués, 10% des buts
+geste
+   None 1% des cadrés, 100% marqués, 4% des buts
+   contre-pied 2% des cadrés, 90% marqués, 5% des buts
+   figé 20% des cadrés, 63% marqués, 32% des buts
+   pas 29% des cadrés, 5% marqués, 3% des buts
+   plongeon 47% des cadrés, 47% marqués, 56% des buts
+buts, écart <1,5 m :
+   {'keeper_time_s': 0.91, 'keeper_gap_m': 0.84, 'keeper_toward_mps': 1.39, 'screen_delay_s': 0.0, 'keeper_reaction': 'pas', 'keeper_read': None, 'origin': 'centre', 'keeper_speed_mps': 9.99} 14.4
+   {'keeper_time_s': 0.16, 'keeper_gap_m': 1.15, 'keeper_toward_mps': 0.6, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'dribble', 'keeper_speed_mps': 13.73} 6.1
+   {'keeper_time_s': 0.32, 'keeper_gap_m': 1.46, 'keeper_toward_mps': 0.16, 'screen_delay_s': 0.0, 'keeper_reaction': 'plongeon', 'keeper_read': None, 'origin': 'centre', 'keeper_speed_mps': 17.81} 8.5
+   {'keeper_time_s': 0.33, 'keeper_gap_m': 1.07, 'keeper_toward_mps': 0.68, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'passe en profondeur', 'keeper_speed_mps': 16.69} 11.4
+   {'keeper_time_s': 0.27, 'keeper_gap_m': 1.31, 'keeper_toward_mps': -2.39, 'screen_delay_s': 0.0, 'keeper_reaction': 'contre-pied', 'keeper_read': 'contre-pied', 'origin': 'centre', 'keeper_speed_mps': 16.34} 6.9
+   {'keeper_time_s': 0.24, 'keeper_gap_m': 1.32, 'keeper_toward_mps': 0.26, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'centre', 'keeper_speed_mps': 13.46} 6.0
+   {'keeper_time_s': 0.33, 'keeper_gap_m': 0.88, 'keeper_toward_mps': -0.79, 'screen_delay_s': 0.13, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'passe au sol', 'keeper_speed_mps': 15.38} 7.0
+   {'keeper_time_s': 0.09, 'keeper_gap_m': 1.23, 'keeper_toward_mps': -0.0, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'rebond', 'keeper_speed_mps': 8.7} 2.5
+   {'keeper_time_s': 0.31, 'keeper_gap_m': 1.04, 'keeper_toward_mps': -0.06, 'screen_delay_s': 0.0, 'keeper_reaction': 'plongeon', 'keeper_read': None, 'origin': 'centre', 'keeper_speed_mps': 21.04} 8.9
+   {'keeper_time_s': 0.48, 'keeper_gap_m': 0.39, 'keeper_toward_mps': -0.73, 'screen_delay_s': 0.3, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'passe en retrait', 'keeper_speed_mps': 21.47} 13.6
+   {'keeper_time_s': 0.41, 'keeper_gap_m': 0.82, 'keeper_toward_mps': -0.76, 'screen_delay_s': 0.3, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'passe au sol', 'keeper_speed_mps': 18.53} 10.0
+   {'keeper_time_s': 0.33, 'keeper_gap_m': 1.05, 'keeper_toward_mps': -2.29, 'screen_delay_s': 0.0, 'keeper_reaction': 'contre-pied', 'keeper_read': 'contre-pied', 'origin': 'dribble', 'keeper_speed_mps': 20.28} 10.6
+   {'keeper_time_s': 0.68, 'keeper_gap_m': 1.25, 'keeper_toward_mps': -0.39, 'screen_delay_s': 0.18, 'keeper_reaction': 'plongeon', 'keeper_read': None, 'origin': 'dribble', 'keeper_speed_mps': 16.53} 14.3
+   {'keeper_time_s': 0.35, 'keeper_gap_m': 1.21, 'keeper_toward_mps': 0.04, 'screen_delay_s': 0.0, 'keeper_reaction': 'plongeon', 'keeper_read': None, 'origin': 'récupération', 'keeper_speed_mps': 19.35} 9.5
+   {'keeper_time_s': 0.32, 'keeper_gap_m': 1.49, 'keeper_toward_mps': -0.53, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'passe en profondeur', 'keeper_speed_mps': 17.81} 8.2
+   {'keeper_time_s': 0.17, 'keeper_gap_m': 0.6, 'keeper_toward_mps': -3.43, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'passe en retrait', 'keeper_speed_mps': 15.18} 3.6
+   {'keeper_time_s': 1.45, 'keeper_gap_m': 0.43, 'keeper_toward_mps': -2.97, 'screen_delay_s': 0.3, 'keeper_reaction': 'pas', 'keeper_read': None, 'origin': 'passe en profondeur', 'keeper_speed_mps': 14.04} 28.8
+   {'keeper_time_s': 0.29, 'keeper_gap_m': 1.13, 'keeper_toward_mps': -0.52, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'centre', 'keeper_speed_mps': 17.98} 6.7
+   {'keeper_time_s': 0.29, 'keeper_gap_m': 1.29, 'keeper_toward_mps': -0.05, 'screen_delay_s': 0.0, 'keeper_reaction': 'plongeon', 'keeper_read': None, 'origin': 'dribble', 'keeper_speed_mps': 23.94} 9.9
+   {'keeper_time_s': 0.27, 'keeper_gap_m': 1.09, 'keeper_toward_mps': -0.33, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'rebond', 'keeper_speed_mps': 17.71} 6.8
+   {'keeper_time_s': 0.37, 'keeper_gap_m': 0.94, 'keeper_toward_mps': -2.98, 'screen_delay_s': 0.0, 'keeper_reaction': 'pas', 'keeper_read': None, 'origin': 'centre', 'keeper_speed_mps': 7.02} 4.6
+   {'keeper_time_s': 0.19, 'keeper_gap_m': 1.3, 'keeper_toward_mps': 1.46, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'dribble', 'keeper_speed_mps': 10.71} 3.8
+   {'keeper_time_s': 0.96, 'keeper_gap_m': 0.88, 'keeper_toward_mps': -1.41, 'screen_delay_s': 0.0, 'keeper_reaction': 'pas', 'keeper_read': None, 'origin': 'passe au sol', 'keeper_speed_mps': 20.65} 28.9
+   {'keeper_time_s': 0.1, 'keeper_gap_m': 1.09, 'keeper_toward_mps': 0.19, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'centre', 'keeper_speed_mps': 14.01} 5.0
+   {'keeper_time_s': 0.34, 'keeper_gap_m': 1.06, 'keeper_toward_mps': -0.43, 'screen_delay_s': 0.0, 'keeper_reaction': 'figé', 'keeper_read': None, 'origin': 'passe au sol', 'keeper_speed_mps': 21.2} 10.0
+non jugés
+   {'minute': 32.08, 'x': 8.58, 'y': 36.61, 'origin': 'dribble', 'quality': 0.13, 'line_y_m': 35.86} 9.0
+   {'minute': 31.91, 'x': 3.69, 'y': 30.3, 'origin': 'passe en profondeur', 'quality': 0.26, 'line_y_m': 37.35} 5.2
+   {'minute': 20.0, 'x': 26.48, 'y': 26.31, 'origin': 'centre', 'quality': 0.06, 'line_y_m': 36.89} 27.6
+   {'minute': 1.87, 'x': 89.58, 'y': 33.31, 'origin': 'passe au sol', 'quality': 0.05, 'line_y_m': 34.16} 15.4
+   {'minute': 20.57, 'x': 8.14, 'y': 32.19, 'origin': 'passe au sol', 'quality': 0.23, 'line_y_m': 32.95} 8.3
+   {'minute': 4.57, 'x': 11.91, 'y': 32.78, 'origin': 'passe en retrait', 'quality': 0.31, 'line_y_m': 32.03} 12.0
+   {'minute': 0.36, 'x': 98.56, 'y': 31.25, 'origin': 'centre', 'quality': 0.22, 'line_y_m': 31.99} 7.0
+   {'minute': 15.45, 'x': 99.36, 'y': 33.97, 'origin': 'dribble', 'quality': 0.28, 'line_y_m': 37.64} 5.6
+   {'minute': 29.71, 'x': 95.33, 'y': 37.06, 'origin': 'centre', 'quality': 0.16, 'line_y_m': 31.03} 10.1
+   {'minute': 5.27, 'x': 98.9, 'y': 40.43, 'origin': 'dribble', 'quality': 0.09, 'line_y_m': 33.05} 8.9
+   {'minute': 19.2, 'x': 100.26, 'y': 34.64, 'origin': 'passe en retrait', 'quality': 0.39, 'line_y_m': 32.4} 4.8
+   {'minute': 14.94, 'x': 8.75, 'y': 29.06, 'origin': 'passe au sol', 'quality': 0.2, 'line_y_m': 36.87} 10.0
+   {'minute': 21.77, 'x': 91.66, 'y': 36.12, 'origin': 'centre', 'quality': 0.03, 'line_y_m': 36.1} 13.5
+   {'minute': 39.71, 'x': 92.36, 'y': 36.93, 'origin': 'dribble', 'quality': 0.18, 'line_y_m': 31.15} 13.0
+   {'minute': 6.45, 'x': 101.96, 'y': 31.69, 'origin': 'centre', 'quality': 0.43, 'line_y_m': 33.15} 3.8
+   {'minute': 7.04, 'x': 104.01, 'y': 40.13, 'origin': 'dribble', 'quality': 0.17, 'line_y_m': 36.41} 6.2
+   {'minute': 6.22, 'x': 95.63, 'y': 29.76, 'origin': 'dribble', 'quality': 0.11, 'line_y_m': 33.17} 10.3
+   {'minute': 31.56, 'x': 6.34, 'y': 37.4, 'origin': 'passe en retrait', 'quality': 0.35, 'line_y_m': 32.88} 7.2
+   {'minute': 6.33, 'x': 85.3, 'y': 37.41, 'origin': 'passe en profondeur', 'quality': 0.33, 'line_y_m': 31.15} 20.0
+   {'minute': 11.71, 'x': 9.9, 'y': 33.37, 'origin': 'dribble', 'quality': 0.29, 'line_y_m': 34.94} 9.9

@@ -4945,3 +4945,42 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : plongeon 4,5 m/s (59 % des cadrés arrêtés, 3,1 buts) ; plafond de distance ou malus aux tirs lointains (interdit par l'expert et par la règle « aucune rustine ») ; pas chassés plus lents (chance de 26 m 1,4 à 1,8 fois le réel).
 - **À relire** : à l'étape 4, avec les frappes variées.
 - **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
+
+### DEC-386 — Variété des frappes et des gardiens, et fin de la délégation
+- **Date** : 01/01/2027
+- **Ticket** : étape 4, lots `04b`, `04c`, `04d` (`docs/FEUILLE_DE_ROUTE.md`, « Listes à tenir »)
+- **Citations** : « Je reprends le controle » ; « la variété est ultra importante » ; « Long shots pour les frappes a partir d'une certaine distance, plutôt finition pour les plus proches » ; « Rien d'urgent juste je vais que ce soit implementer. Je souhaite la même richesse pour les gardiens. Ballon capté, bloqué, dévié en corner, repoussé dans l'axe , repoussé sur le côté, arrêt en 2 temps etc la to do list doit rendre des gardiens très riches » ; « La qualité des arrêts dépend du niveau du gardien mais aussi de la frappe, certaines sont imparables, d'autres nécessitent de gros réflexes ou une belle détente etc. Modélisé ça proprement ».
+- **Décision** : la délégation de DEC-383 prend fin : réserves de fond et constantes sont de nouveau soumises au propriétaire. Tous les gestes de la liste doivent exister à la fin de l'étape 4, sans changer l'ordre des étapes. Long Shots hors de la surface, Finishing dedans : inchangé.
+- **Statut** : décision du propriétaire du 01/01/2027 (citations ci-dessus).
+
+### DEC-387 — Feuille de route : la même richesse dans tous les domaines
+- **Date** : 01/01/2027
+- **Ticket** : `docs/FEUILLE_DE_ROUTE.md`
+- **Citations** : « je souhaite avoir cette richesse dans tous les domaines » ; « Oui, réécris la feuille de route dans ce sens » ; « Ceci est urgent » (jeu sur les côtés et centres) ; « Ok enchaîne sur le 03k après ».
+- **Décision** : une liste cochée par secteur (passes, mouvements, contrôles, dribbles, défense, tête et seconds ballons, gardiens, frappes, erreurs, rythme) ; premier lot de l'étape 4 : les gestes se voient à l'écran ; défense, jeu de tête et erreurs deviennent de vrais lots ; rythme du match à l'étape 6 ; un match regardé par le propriétaire à la fin de chaque étape ; variété mesurée partout ; lot `03k` (côtés et centres) juste après le `03d`. Durée restante portée de 60 à environ 110 h (100 à 130).
+- **Statut** : décision du propriétaire du 01/01/2027 (citations ci-dessus).
+
+### DEC-388 — Feuille de route refondue : une note de priorité par lot
+- **Date** : 01/01/2027
+- **Ticket** : `docs/FEUILLE_DE_ROUTE.md`
+- **Citation** : « prends tout ce qui reste à implémenter dans la roadmap et accorde leur une note de priorité de 1 à 4 pour le moteur. Les 1 sont les prioritaires et passeront devant les 4. Refais la roadmap en implémentant ceci. L'ordre sera plus logique. Fais des lots un tout petit peu moins gros également quite à ce qu'il y en ai plus. Analyse bien avec les experts ». Et : « Ok, avance la fréquence des tacles ».
+- **Décision** : 65 lots de 2 à 3 h, notés de 1 à 4 (17, 27, 14 et 7), 200 à 260 h. Repris des deux avis : mesure de la variété et données du pied avancées ; tacles et contrôles réglés ensemble ; défense près du but avant les centres ; gardien et dégagements livrés avec les centres ; lot « défendre un centre », lot « transitions », lot « sortir le ballon sous pression » ; jeu vers l'avant, corners et erreurs remontés ; gros lots coupés ; trois rendez-vous de réglage des buts avec un match regardé. Toutes les dettes ouvertes et tous les anciens tickets ont un lot (contrôlé par programme). Avis consultatifs de Fred et de l'expert pris en compte.
+- **Statut** : validée par le propriétaire le 01/01/2027 : « Oui pour la feuille de route et le garde-fou » (garde-fou : course rapide des défenseurs centraux au niveau réel, lot `03d`).
+
+### DEC-389 — Ballons levés : précision, et ballon piqué reporté
+- **Date** : 01/01/2027
+- **Ticket** : `format-court/03d`
+- **Citations** : « Oui, garde la règle aussi pour les longues relances » ; « Ok pour traiter le ballon piqué plus tard ».
+- **Décision** : tout ballon levé, centres exclus, est 1,3 fois moins précis qu'une passe au sol (`possession.LOB_ERROR_FACTOR`, `L40c`, 08/12/2026), longues relances du gardien et des défenseurs comprises : à 50 m, 39 % de ballons précis au lieu de 56 pour un passeur moyen. Le ballon piqué, peu réussi (D-173), se traite au lot 1.14.
+- **Valeurs validées** : « Oui, je valide ces quatre valeurs, à remesurer au 1.04 » : `AERIAL_WON` (0,93 ; 0,55), `AERIAL_MISSED` (0,79 ; 0,33), `CHIP_KEPT` 0,5, `CLEARANCE_KEEP_SHARE` 0,21. Cette dernière, démentie ensuite par le moteur livré (35 %, `03d-degagements.log`), est gardée en connaissance de cause : « Oui, j'accepte, à remesurer au 1.04 ».
+- **Critère non tenu accepté** : « Oui, j'accepte, à corriger au 1.04 » (ballons levés par les joueurs libres et pressés ; objectifs : défenseur libre 6 % au plus, pressé 20 % au moins, gardien libre 11 % au plus).
+- **Statut** : décision du propriétaire du 01/01/2027 (citations ci-dessus).
+
+### DEC-390 — Méthode : relire avant la grande série, une seule série par lot
+- **Date** : 01/01/2027
+- **Ticket** : aucun (méthode), à partir du lot 1.02
+- **Citations** : « Pourquoi est ce si long? Je pensais que le fait de passer a des matchs de 12 minutes rendrait les chantiers bien moins long » ; « Je cherche un bon rapport temps efficacité » ; « Oui, j'adopte cette méthode à partir du 1.02 ».
+- **Décision** : petits essais (deux réglages au plus), tests verts, relecture de l'idée et du code par l'expert et le contrôle qualité, puis une seule série d'environ 300 matchs ; reconnaissance des joueurs tous les 3 ou 4 lots et à chaque lot qui touche à leur style ; à la clôture, relecture des chiffres et des corrections ; un match regardé par le propriétaire tous les 3 ou 4 lots.
+- **Alternatives rejetées** : reconnaissance des joueurs aux seuls rendez-vous (proposée par Claude, refusée par Fred et par l'expert : une lente uniformisation passerait inaperçue) ; relecture de l'idée seule (n'aurait pas montré les défauts de code du `03d`).
+- **À vérifier** : durée réelle des lots 1.02 à 1.04, comparée au `03d` ; gain supposé de 1 à 2 h sur un lot difficile, non mesuré.
+- **Statut** : décision du propriétaire du 01/01/2027 (citations ci-dessus), sur avis consultatifs de Fred et de l'expert.
