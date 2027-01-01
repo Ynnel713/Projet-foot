@@ -1,0 +1,44 @@
+"""En l'air (`format-court/03d`) : sortes lobée, piquée, relance, centre, et gêne à la retombée. La chance que le porteur prête à sa passe colle-t-elle à ce qui arrive ? Prévu contre gardé 3 s plus tard, par longueur."""
+import sys,random; sys.path[:0]=['.','src']
+import scripts.processus
+from collections import defaultdict
+from ligue1sim.clubs import load_clubs; from ligue1sim.season import CLUBS_PATH
+from v2engine import match, decision as D
+from v2engine.possession import pass_success_probability as ps
+def un(a):
+    k,*reg=a; L=[]; R=[]; vrai=match.choose_action
+    for r in reg: n,v=r.split('='); q,n=n.split('.'); import importlib; setattr(importlib.import_module('v2engine.'+q),n,float(v))
+    def ch(h,players,*x,**y):
+        act=vrai(h,players,*x,**y)
+        if act is not None and act.kind=='pass' and act.target and act.lofted:
+            from dataclasses import replace
+            op=[p for p in players if p.team!=h.team]; m=act.target if act.spot is None else replace(act.target,position=act.spot); d=h.position.distance_to(m.position)
+            g=D.pressure_on_arrival(m,op,D.pass_travel_s(d)); a_,b_=D.AERIAL_WON; w=D.LONG_BALL_WON if act.cross else a_-(a_-b_)*g
+            L.append((h.name,h.team,act.target.name,(('centre' if act.cross else 'piqué' if act.through else 'lobée' if act.lob else 'relance'),'libre' if g==0 else 'gêné' if g<.6 else 'serré'),ps(h,m,op,lofted=True,cross=act.cross)*w))
+        return act
+    match.choose_action=ch
+    c=load_clubs(CLUBS_PATH,'Ligue 1'); random.seed(20260923+k); t=match.simulate_match(c[(2*k)%len(c)],c[(2*k+1)%len(c)],record_every=2,duration_minutes=24.0); match.choose_action=vrai
+    team={p.name:p.team for p in t.ticks[0].players}; dt=t.tick_seconds; E=[e for e in t.events if e.kind=='passe']; j=0
+    for h,tm,tg,d,p in L:
+        n=next((n for n in range(j,min(len(E),j+150)) if E[n].player==h and E[n].other==tg and E[n].detail in ("centre","relance longue","passe lobée","ballon piqué")),None)
+        if n is None: continue
+        i=int(E[n].minute*60/dt); j=n+1; q=None
+        for x in t.ticks[i+3:i+int(6/dt)]:
+            if x.ball.dead: q=0.5; break
+            if x.ball.holder and x.ball.holder!=h: q=team.get(x.ball.holder)==tm; break
+        if q is not None: R.append((d,p,float(q)))
+    return R
+def dire(R):
+    B=defaultdict(list)
+    for r in R: [B[tuple(d)].append((p,q)) for d,p,q in r]
+    A=[x for v in B.values() for x in v]
+    for k in [None,*sorted(B)]: v=A if k is None else B[k]; print('toutes' if k is None else k,len(v),f"prévu {sum(p for p,q in v)/len(v):.3f} gardé {sum(q for p,q in v)/len(v):.3f}")
+if __name__=='__main__':
+    import json,glob,os
+    from concurrent.futures import ProcessPoolExecutor
+    if sys.argv[1]=='lire':
+        for d in sys.argv[2:]: print(d); dire([r for f in glob.glob(d+'/**/lobees-*.json',recursive=True) for r in json.load(open(f))])
+    else:
+        a,n,d=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+        with ProcessPoolExecutor(4,max_tasks_per_child=1) as e: R=list(e.map(un,[(k,*sys.argv[5:]) for k in range(a,a+n)]))
+        json.dump(R,open(os.path.join(d,f'lobees-{a}.json'),'w')); dire(R)

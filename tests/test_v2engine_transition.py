@@ -65,7 +65,7 @@ def test_counter_considers_only_forward_passes_and_conservation_values_safety() 
     assert 0.0 < passes(None)[0].value < passes(CONSERVATION)[0].value
     forward = _p("Fwd", x=52, y=20)
     with_forward = [o for o in evaluate_options(holder, players + [forward], GOAL, None, CONTRE_ATTAQUE) if o.kind == "pass"]
-    assert [o.target.name for o in with_forward] == ["Fwd"]
+    assert {o.target.name for o in with_forward} == {"Fwd"}  # au sol ou lobée (`format-court/03d`)
 
 
 

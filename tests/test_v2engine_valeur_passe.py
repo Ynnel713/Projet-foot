@@ -22,10 +22,11 @@ def _p(name: str, x: float, y: float, team: str = "home", **attributes: int) -> 
 
 def _scene(**holder_attributes: int) -> list[PlayerState]:
     """Deux receveurs latéraux symétriques (A, B ; à égalité, B passe en premier) ; un coéquipier entre les lignes
-    (T, à 15,6 m du porteur et 14 m plus près du but : pas une passe clé, il le voit toujours à Vision moyenne), servi
+    (T, à moins de 15 m du porteur, trop près pour une passe lobée (`format-court/03d`), et 13 m plus près du but : pas une
+    passe clé, il le voit toujours à Vision moyenne), servi
     librement depuis A ; un adversaire coupe la passe directe du porteur vers T, un autre celle de B vers T."""
     holder = _p("H", 40, 34, **holder_attributes)
-    return [holder, _p("B", 40, 46), _p("A", 40, 22), _p("T", 55, 26),
+    return [holder, _p("B", 40, 46), _p("A", 40, 22), _p("T", 53.5, 27.5),
             _p("Coupe", 47.5, 36, team="away"), _p("Direct", 47.5, 30, team="away"),
             _p("Def", 75, 30, team="away"), _p("Def2", 75, 40, team="away")]
 
@@ -65,7 +66,7 @@ def test_without_a_better_next_pass_the_value_is_the_one_before_the_ticket(monke
 def test_low_vision_holder_does_not_read_the_next_pass_of_the_receiver() -> None:
     def option(vision: int, with_t: bool):
         return _pass([p for p in _scene(Vision=vision) if with_t or p.name != "T"])
-    assert option(11, True).value == option(11, False).value  # T à 15,6 m, au-delà des 10 m de sa portée
+    assert option(11, True).value == option(11, False).value  # T à 15,0 m, au-delà des 10 m de sa portée
     assert option(99, True).target.name == "A" and option(99, True).value > option(99, False).value
 
 

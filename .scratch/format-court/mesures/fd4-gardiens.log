@@ -1,0 +1,28 @@
+Série fd4, gestes du gardien, 192 matchs (buts.py)
+3735 tirs hors penalty, 1339 cadrés Counter({'but': 529, 'capté': 409, 'repoussé': 289, 'claqué': 112})
+écart au centre du but
+   0 32% des cadrés, 15% marqués, 12% des buts
+   1 27% des cadrés, 29% marqués, 20% des buts
+   2 24% des cadrés, 56% marqués, 34% des buts
+   3 17% des cadrés, 77% marqués, 33% des buts
+écart au gardien (m)
+   0 18% des cadrés, 4% marqués, 2% des buts
+   1 19% des cadrés, 9% marqués, 4% des buts
+   2 19% des cadrés, 30% marqués, 14% des buts
+   3 16% des cadrés, 55% marqués, 22% des buts
+   4 11% des cadrés, 64% marqués, 18% des buts
+   5 15% des cadrés, 92% marqués, 36% des buts
+   None 1% des cadrés, 100% marqués, 4% des buts
+distance du tir
+   0 4% des cadrés, 80% marqués, 7% des buts
+   1 26% des cadrés, 48% marqués, 32% des buts
+   2 34% des cadrés, 40% marqués, 34% des buts
+   3 17% des cadrés, 30% marqués, 13% des buts
+   4 9% des cadrés, 24% marqués, 6% des buts
+   5 10% des cadrés, 33% marqués, 8% des buts
+geste
+   None 1% des cadrés, 100% marqués, 4% des buts
+   contre-pied 2% des cadrés, 90% marqués, 5% des buts
+   figé 20% des cadrés, 63% marqués, 32% des buts
+   pas 29% des cadrés, 5% marqués, 3% des buts
+   plongeon 47% des cadrés, 47% marqués, 56% des buts

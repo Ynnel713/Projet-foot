@@ -1,0 +1,5 @@
+Série lo4, 144 matchs, GitHub (piques.py, decision.CHIP_KEPT=1 : ballons piqués jugés comme les lobées). Totaux additionnés depuis les
+journaux des douze machines (une machine n'a pas pu déposer son fichier). « sortie » : tout arrêt de jeu, hors-jeu compris.
+ballon piqué 248, 1,72 par match : visé 38 %, sortie 30 %, adversaire 18 %, gardien adverse 10 %, partenaire 3 %, rien 2 %
+passe d'anticipation 364, 2,53 par match : visé 47 %, adversaire 20 %, sortie 19 %, gardien adverse 8 %, partenaire 5 %, rien 1 %
+passe en profondeur 198, 1,38 par match : visé 57 %, sortie 15 %, adversaire 13 %, gardien adverse 11 %, partenaire 4 %, rien 1 %

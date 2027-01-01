@@ -143,6 +143,8 @@ FAILED_TACKLE_RECOVERY_S = 1.5
 # et pour le banc (`scripts/measure_v2.py`), pour que les chiffres mesurés décrivent le match regardé.
 TICK_SECONDS = 0.1
 TALONNADE = "talonnade"  # précision d'une passe en talonnade dans le journal (ticket v2-realisme/07e)
+PASSE_LOBEE = "passe lobée"  # vers un partenaire vu, partout sur le terrain (`format-court/03d`)
+BALLON_PIQUE = "ballon piqué"  # dans la course, par-dessus la défense (`format-court/03d`)
 RELANCE_LONGUE = "relance longue"  # précision d'une relance longue en l'air (ticket v2-collectif/15a)
 CENTRE = "centre"  # précision d'un centre dans le journal (ticket v2-attributs-restants/01)
 # précisions d'une passe au sol dans le journal (lot v2-collectif/L40a) : passe en profondeur vers un appel dans le dos,
@@ -1708,7 +1710,8 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         ball.misread = (action.target.name, now_s + reaction_delay_s(action.target) + MISREAD_TURN_S) if misread \
             else None
         _log(ball, now_s, PASSE, holder.team, holder.name,
-             TALONNADE if backheel else CENTRE if cross else RELANCE_LONGUE if lofted
+             TALONNADE if backheel else CENTRE if cross else BALLON_PIQUE if lofted and through
+             else PASSE_LOBEE if getattr(action, "lob", False) else RELANCE_LONGUE if lofted
              else (ANTICIPATION_NON_LUE if misread else PASSE_D_ANTICIPATION) if anticipation
              else PASSE_EN_PROFONDEUR if through else PASSE_EN_RETRAIT if backward
              else APPEL_DANS_LES_PIEDS if getattr(action, "feet_of_run", False) else None, action.target.name)
