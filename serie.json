@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "c-base",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "c-ail",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.AILIER_M=27",
+   "reunir": ""
+  },
+  {
+   "nom": "c-mon",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.MONTEE_M=14",
+   "reunir": ""
+  },
+  {
+   "nom": "c-deux",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.AILIER_M=27 bloc.MONTEE_M=14",
+   "reunir": ""
+  },
+  {
+   "nom": "c-fort",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.AILIER_M=29 bloc.MONTEE_M=20",
+   "reunir": ""
+  },
+  {
+   "nom": "c-cen",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} bloc.AILIER_M=27 bloc.MONTEE_M=14 decision.LONG_BALL_WON=0.35",
+   "reunir": ""
+  }
+ ]
+}

@@ -136,7 +136,7 @@ def test_the_planned_mate_relaunches_only_once(monkeypatch) -> None:
 
 def test_the_passer_transmits_the_follow_up_he_counted() -> None:
     # le porteur H sert A, qui a une meilleure suite vers T (scène du ticket 13) : T est le plan transmis
-    players = [_p("H", 40, 34), _p("B", 40, 46), _p("A", 40, 22), _p("T", 55, 26),
+    players = [_p("H", 40, 34), _p("B", 40, 46), _p("A", 40, 22), _p("T", 53.5, 27.5),
                _p("Coupe", 47.5, 36, team="away"), _p("Direct", 47.5, 30, team="away"),
                _p("Def", 75, 30, team="away"), _p("Def2", 75, 40, team="away")]
     option = _pass(players, None)
