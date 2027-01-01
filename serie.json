@@ -1,0 +1,21 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "piques",
+   "ref": "",
+   "debut": 0,
+   "n": 144,
+   "commande": "{outils}/.scratch/format-court/mesures/piques.py jouer {debut} {n} {sortie} decision.CHIP_KEPT=1",
+   "reunir": ""
+  },
+  {
+   "nom": "loi",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  }
+ ]
+}

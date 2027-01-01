@@ -61,17 +61,19 @@ def test_the_free_wide_mate_gains_on_a_central_one_about_to_be_closed_down(monke
     assert after > _value(players, "Aile") - _value(players, "Axe") + 1e-4
 
 
-def test_a_lofted_ball_keeps_the_pressure_of_now(monkeypatch) -> None:
-    """La retombée d'un ballon en l'air se dispute déjà (`LONG_BALL_WON`) : pas de seconde gêne."""
+def test_a_lofted_ball_is_judged_once_where_it_lands(monkeypatch) -> None:
+    """La gêne à la retombée règle la part gagnée (`AERIAL_WON`, `format-court/03d`), à l'heure du vol ; une passe en profondeur au
+    sol n'en a pas."""
     seen = []
     monkeypatch.setattr(decision, "pressure_on_arrival", lambda mate, rivals, flight_s: seen.append(flight_s) or 0.0)
     players = [_p("P", 20.0, 34.0, poste="DC"), _p("Bu", 60.0, 34.0, poste="BU"), _p("D", 66.0, 34.0, "away")]
     args = (players[0], players[1], players[2:], players, "home", None, 0.0, None, 0.0, 0.0, 0.0, 0.0, False)
     decision._pass_option(*args, lofted=True)
     decision._pass_option(*args, through=True)
-    assert not seen
+    decision._pass_option(*args, lofted=True, cross=True)
+    assert seen == [pytest.approx(pass_travel_s(40.0, lofted=True))] and seen[0] < pass_travel_s(40.0)
     decision._pass_option(*args)
-    assert seen == [pytest.approx(pass_travel_s(40.0))]
+    assert seen[1:] == [pytest.approx(pass_travel_s(40.0))]
 
 
 @pytest.mark.parametrize("gap", [6.0, 9.0])
