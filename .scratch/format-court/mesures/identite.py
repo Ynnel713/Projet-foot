@@ -1,6 +1,6 @@
 """Reconnaît-on un joueur à son jeu ? (nouvel objectif du propriétaire, 31/12/2026.) Mêmes matchs, mêmes partenaires, même place : seul le joueur change.
   python identite.py jouer CAS DEBUT N DOSSIER [CONSTANTE=valeur …]    python identite.py lire DOSSIER
-CAS : « milieu » (à la place de Pedri), « ailier » (Yamal), « buteur » (Raphinha, avant-centre du onze), et le joueur mis à la place : milieu:Pedri…
+CAS : « milieu » (à la place de Pedri), « ailier » (Yamal), « buteur » (Raphinha, avant-centre du onze) ; « central », « relayeur », « avant-centre » (joueurs ordinaires, à Toulouse) ; et le joueur mis à la place : milieu:Pedri…
 Relève aussi chaque tir (comment, d'où, quel geste, quelle issue) et la suite d'actions qui l'amène, pour la variété."""
 import glob, json, math, os, random, statistics as st, sys
 from collections import Counter, defaultdict
@@ -16,6 +16,14 @@ from v2engine import match  # noqa: E402
 PLACES = {"milieu": ("Pedri", "MC"), "ailier": ("Lamine Yamal", "AD"), "buteur": ("Raphinha", "BU")}
 JOUEURS = {"Pedri": "FC Barcelona", "Jude Bellingham": "Real Madrid", "Federico Valverde": "Real Madrid", "Lamine Yamal": "FC Barcelona", "Bukayo Saka": "Arsenal FC",
            "Michael Olise": "Bayern Munich", "Erling Haaland": "Manchester City", "Harry Kane": "Bayern Munich", "Kylian Mbappé": "Real Madrid"}
+# Joueurs ordinaires (format-court/1.02) : titulaires de Ligue 1 notés 73 à 75, même poste, dans le onze de Toulouse. Choisis par règle, avant toute
+# mesure : du plus proche de 74, puis par ordre alphabétique, le premier de chaque nouveau style calculé. Adversaires : clubs sans aucun des neuf, Paris SG exclu.
+ORDINAIRES = {"central": "Rasmus Nicolaisen", "relayeur": "Thomas Jørgensen", "avant-centre": "Casper Tengstedt"}
+PLACES |= {"central": (ORDINAIRES["central"], "DC"), "relayeur": (ORDINAIRES["relayeur"], "MC"), "avant-centre": (ORDINAIRES["avant-centre"], "BU")}
+JOUEURS |= {"Ismaël Doukouré": "RC Strasbourg Alsace", "Rasmus Nicolaisen": "FC Toulouse", "Clinton Mata": "Olympique Lyon", "Arthur Avom": "FC Lorient", "Kévin Danois": "AJ Auxerre",
+            "Mads Bidstrup": "Olympique Lyon", "Amine El Ouazzani": "Angers SCO", "Odsonne Édouard": "RC Lens", "Cameron Archer": "AJ Auxerre"}
+ADVERSES = ("Atlético de Madrid", "Real Sociedad", "Villarreal CF", "Real Betis", "Athletic Club", "Valencia CF", "Sevilla FC", "Olympique Lyon", "AS Monaco", "LOSC Lille")
+ADVERSES_L1 = ("AS Monaco", "ESTAC Troyes", "LOSC Lille", "Le Havre AC", "Le Mans FC", "OGC Nice", "Olympique Marseille", "Paris FC", "Stade Brestois 29", "Stade Rennais FC")
 
 def clubs():
     c = load_all_clubs(CLUBS_PATH)
@@ -33,9 +41,9 @@ def un(args):
     place, nom = cas.split(":")
     ancien, poste = PLACES[place]
     tous = clubs()
-    barca = next(c for c in tous if c.name == "FC Barcelona")
+    barca = next(c for c in tous if c.name == ("FC Toulouse" if place in ORDINAIRES else "FC Barcelona"))
     nouveau = replace(next(p for c in tous if c.name == JOUEURS[nom] for p in c.players if p.name == nom), poste=poste)
-    adverses = sorted((c for c in tous if c.name in ("Atlético de Madrid", "Real Sociedad", "Villarreal CF", "Real Betis", "Athletic Club", "Valencia CF", "Sevilla FC", "Olympique Lyon", "AS Monaco", "LOSC Lille")), key=lambda c: c.name)
+    adverses = sorted((c for c in tous if c.name in (ADVERSES_L1 if place in ORDINAIRES else ADVERSES)), key=lambda c: c.name); assert len(adverses) == 10
     adv = adverses[k % len(adverses)]
     vrai = pick_best_formation
     onze = vrai(barca)

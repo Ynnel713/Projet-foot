@@ -37,7 +37,7 @@ from ligue1sim.pitch_geometry import GOAL_WIDTH_M
 from v2engine import couloirs, freinage
 from v2engine.possession import pass_success_probability, pressure
 from v2engine.restart import CORNER, GOAL_KICK, KICKOFF
-from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, SHOT_SPEED_REFERENCE_MPS, base_chance, block_probability, occasion_quality, keeper_reach_m, neutral_open_chance, shot_pressure, shot_probability,
+from v2engine.shooting import (KEEPER_DIVE, KEEPER_REACTIONS, SHOT_SPEED_REFERENCE_MPS, base_chance, block_probability, occasion_quality, keeper_reach_m, lateral_reach_m, neutral_open_chance, shot_pressure, shot_probability,
                                shooting_note)
 from v2engine.situation import (DERNIER_TIERS, POSSESSION_INSTALLEE, TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE,
                                 TRANSITION_WINDOW_S, SituationTracker)
@@ -1953,12 +1953,14 @@ class Collector:
         self.count[calibration + " : xG après frappe"] += psxg
         gap, elapsed = getattr(event, "keeper_gap_m", None), getattr(event, "keeper_time_s", None)
         toward = getattr(event, "keeper_toward_mps", None) or 0.0  # élan du gardien (ticket 03f) ; absent : immobile
+        # portée à la hauteur du ballon (format-court/03j, D-172) ; hauteur absente : ballon au sol
+        reach = 0.0 if gap is None else lateral_reach_m(keeper_reach_m(elapsed, toward), getattr(event, "keeper_z_m", None) or 0.0)
         for spread in PSXG_SPREADS_M:  # même formule que `shooting.post_shot_xg`, à un autre étalement
-            z = 0.0 if gap is None else max(-50.0, min(50.0, (gap - keeper_reach_m(elapsed, toward)) / spread))
+            z = 0.0 if gap is None else max(-50.0, min(50.0, (gap - reach) / spread))
             value = psxg if gap is None else 1.0 / (1.0 + math.exp(-z))
             self.count[f"{calibration} : xG après frappe à l'étalement {spread:g} m"] += value
         if gap is not None:  # réserve A2 du 06b : le gain du gardien par écart à sa portée
-            key = KEEPER_GAP_PREFIX + carry_tranche("écart (m)", gap - keeper_reach_m(elapsed, toward), REACH_GAP_BINS)
+            key = KEEPER_GAP_PREFIX + carry_tranche("écart (m)", gap - reach, REACH_GAP_BINS)
             self.count[key + " : tirs"] += 1
             self.count[key + " : xG après frappe"] += psxg
             self.count[key + " : buts"] += goal
