@@ -59,7 +59,9 @@ def test_the_real_value_is_the_same_whatever_he_perceives() -> None:
     plain = evaluate_options(holder, [holder, mate, rival], GOAL, None)
     seen = evaluate_options(holder, [holder, mate, rival], GOAL, None,
                             seen_opponents=[replace(rival, position=Vec2(50.0, 60.0))])
-    assert [(o.kind, o.value) for o in plain] == [(o.kind, o.value) for o in seen]
+    # une passe lobée n'est envisagée que si la ligne lui paraît fermée (`format-court/03d`) : sa présence dépend de ce qu'il perçoit
+    assert [(o.kind, o.value) for o in plain if not o.lob] == [(o.kind, o.value) for o in seen if not o.lob]
+    assert any(o.lob for o in plain) and not any(o.lob for o in seen)
 
 
 def test_the_perceived_evaluation_draws_nothing_more() -> None:
