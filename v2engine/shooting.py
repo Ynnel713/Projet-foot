@@ -21,8 +21,7 @@ from v2engine.contextes import CHOIX_DU_COTE, contextual_rating
 from v2engine import freinage, hauteur, portee
 from v2engine.flux import TIR
 from v2engine.geometry import Vec2, in_penalty_area
-from v2engine.movement import PlayerState
-from v2engine.possession import MAX_PASS_MPS
+from v2engine.movement import PlayerState, accel_tau_s, direction_speed_factor, max_speed_mps, time_to_cover_s
 
 # Distance de tir maximale (m) : au-delà, l'option « tirer » n'existe pas pour le porteur (voir
 # `decision.py`, qui choisit QUAND tirer). Constante validée par le propriétaire (24/10/2026,
@@ -160,6 +159,30 @@ def shot_pressure(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]
     if toward_goal.x * toward_marker.x + toward_goal.y * toward_marker.y < 0.0:
         penalty *= SHOT_PRESSURE_BEHIND
     return penalty
+
+
+# Vitesse de la frappe (`format-court/03h`, D-18 ; demande du propriétaire du 05/11/2026) : avant, 30 m/s pour tout tir. Médiane
+# réelle selon la distance au centre du but, au pied puis de la tête (`frappes_reelles.py`) : de près on place, de loin on
+# frappe. Sous 20 m, vols trop courts pour le suivi SkillCorner (lissé) : 2 matchs Metrica à 25 images par seconde. Le
+# tireur la fait varier : Long Shots (Heading de la tête) règle sa puissance (`SHOT_POWER_PER_POINT`), et chaque frappe
+# s'en écarte (`SHOT_SPEED_SPREAD`). Même vitesse au jugement (sans l'écart de la frappe) et au départ.
+SHOT_SPEED_FOOT = ((3.0, 11.0), (6.0, 16.0), (10.0, 21.0), (16.0, 23.0), (22.0, 23.5), (30.0, 26.0))  # (m du but, m/s)
+SHOT_SPEED_HEAD = ((3.0, 9.0), (6.0, 11.0), (10.0, 13.0), (16.0, 16.0))
+SHOT_POWER_PER_POINT = 0.003
+SHOT_SPEED_SPREAD = 0.12
+SHOT_SPEED_BOUNDS_MPS = (6.0, 34.0)
+SHOT_SPEED_REFERENCE_MPS = 23.0
+
+
+def shot_speed_mps(shooter: PlayerState, goal: Vec2, spread: float = 0.0) -> float:
+    """Vitesse (m/s) au départ de la frappe de `shooter` vers `goal`, `spread` en part de la vitesse (0 : son jugement)."""
+    table = SHOT_SPEED_HEAD if shooter.with_head else SHOT_SPEED_FOOT
+    distance = min(max(shooter.position.distance_to(goal), table[0][0]), table[-1][0])
+    (d0, v0), (d1, v1) = next(pair for pair in zip(table, table[1:]) if distance <= pair[1][0])
+    note = effective_rating(shooter, "Heading" if shooter.with_head else "Long Shots")
+    speed = (v0 + (distance - d0) / (d1 - d0) * (v1 - v0)) * (1.0 + SHOT_POWER_PER_POINT * (note - _NEUTRAL_KEEPER_RATING))
+    low, high = SHOT_SPEED_BOUNDS_MPS
+    return round(min(high, max(low, speed * (1.0 + spread))), 1)  # au dixième : tables de vol communes (`freinage`)
 
 
 def shooting_note(shooter: PlayerState) -> int:
@@ -486,13 +509,13 @@ def keeper_lean_right(keeper: PlayerState) -> float:
                          + KEEPER_LEAN_RIGHT_PER_POINT * (note - KEEPER_LEAN_ANTICIPATION_REFERENCE)))
 
 
-def keeper_lean_odds(keeper: PlayerState | None, origin: Vec2, screens: tuple[Vec2, ...],
+def keeper_lean_odds(keeper: PlayerState | None, origin: Vec2, screens: tuple[Vec2, ...], speed_mps: float,
                      keeper_at: Vec2 | None = None) -> tuple[float, float]:
     """(chance de partir tôt, chance de lire le bon côté) du gardien sur un tir parti de `origin` (ticket 03l) ; il ne
     part pas tôt masqué (`screens`) ou sur un tir qui met plus de `KEEPER_LEAN_MAX_FLIGHT_S` à lui. Sans gardien
     (`None`) : gardien de repli de la référence placé en `keeper_at` (`_goal_angles`), ou aucun si `keeper_at` manque."""
     at = keeper.position if keeper is not None else keeper_at
-    if at is None or screens or _flight_time_s(origin.distance_to(at)) > KEEPER_LEAN_MAX_FLIGHT_S:
+    if at is None or screens or _flight_time_s(origin.distance_to(at), speed_mps) > KEEPER_LEAN_MAX_FLIGHT_S:
         return 0.0, 0.5
     if keeper is None:
         return KEEPER_LEAN_GO_AT_REFERENCE, KEEPER_LEAN_RIGHT_AT_REFERENCE
@@ -540,7 +563,7 @@ def screens_between(origin: Vec2, keeper_at: Vec2, players: list[PlayerState]) -
     return tuple(found)
 
 
-def screen_delay_s(origin: Vec2, keeper_at: Vec2, screens: tuple[Vec2, ...], theta: float) -> float:
+def screen_delay_s(origin: Vec2, keeper_at: Vec2, screens: tuple[Vec2, ...], theta: float, speed_mps: float) -> float:
     """Retard (s) avec lequel le gardien voit un tir masqué (ticket 05k) : temps de vol jusqu'à sa sortie du masque du
     plus gênant des `screens` (`screens_between`), plafonné à `SCREEN_MAX_DELAY_S` ; 0 sans écran. `theta` : angle
     signé (rad) de la direction du tir avec la ligne tireur-gardien, positif vers la gauche."""
@@ -558,30 +581,30 @@ def screen_delay_s(origin: Vec2, keeper_at: Vec2, screens: tuple[Vec2, ...], the
         # vu du gardien : le ballon à `x` le long de la ligne est à l'angle x·tan(theta)/(distance - x), le bord à
         # edge/(distance - along) ; il en sort quand les deux s'égalent, au plus tard à la hauteur de l'écran
         out = min(along, edge * distance / (slope * (distance - along) + edge))
-        worst = max(worst, _flight_time_s(out / math.cos(min(abs(theta), 1.5))))
+        worst = max(worst, _flight_time_s(out / math.cos(min(abs(theta), 1.5)), speed_mps))
     return min(SCREEN_MAX_DELAY_S, worst)
 
 
 _ENGINE_TICK_S = 0.1  # pas de la boucle de match (`match.TICK_SECONDS`, égalité gardée par un test)
 
 
-def _flight_time_s(distance_m: float) -> float:
+def _flight_time_s(distance_m: float, speed_mps: float) -> float:
     """Temps (s) que met un tir à parcourir `distance_m` dans la boucle de match : le ballon avance de sa vitesse à
     chaque pas, puis freine (`freinage.travel_time_s` au pas du moteur, en vol : un tir part toujours vers le haut,
     ticket v2-realisme/14a2b) ; l'infini s'il n'arrive pas."""
-    flight = freinage.travel_time_s(distance_m, MAX_PASS_MPS, _ENGINE_TICK_S, airborne=True)
+    flight = freinage.travel_time_s(distance_m, speed_mps, _ENGINE_TICK_S, airborne=True)
     return math.inf if flight is None else flight
 
 
-def _flight_distance_m(elapsed_s: float) -> float:
+def _flight_distance_m(elapsed_s: float, speed_mps: float) -> float:
     """Distance (m) parcourue par un tir au bout de `elapsed_s`, pas entiers de la boucle de match (inverse de
     `_flight_time_s`)."""
-    return freinage.distance_after(MAX_PASS_MPS, elapsed_s, _ENGINE_TICK_S, airborne=True)
+    return freinage.distance_after(speed_mps, elapsed_s, _ENGINE_TICK_S, airborne=True)
 
 
 def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_velocity: Vec2 = Vec2(0.0, 0.0),
                   profile: tuple[float, float, float] = (KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, KEEPER_DIVE_MPS),
-                  screens: tuple[Vec2, ...] = ()) -> tuple[float, float] | tuple[()] | None:
+                  screens: tuple[Vec2, ...] = (), speed_mps: float = SHOT_SPEED_REFERENCE_MPS) -> tuple[float, float] | tuple[()] | None:
     """Angles (relatifs à `axis`) des tirs que le gardien atteint : ceux qui traversent sa portée avant la ligne de but,
     soit le disque de portée coupé par la ligne, vu du tireur (`match._keeper_reaches` mesure l'écart au plus près du
     gardien, ou sur la ligne si le ballon la franchit avant). Chaque bord a sa portée, au temps de vol jusqu'au point
@@ -593,7 +616,7 @@ def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_
     reaction, standing, dive = profile
 
     def reach_at(elapsed: float, toward: float, theta: float = 0.0) -> float:
-        delay = screen_delay_s(origin, keeper_at, screens, theta) if screens else 0.0
+        delay = screen_delay_s(origin, keeper_at, screens, theta, speed_mps) if screens else 0.0
         return keeper_reach_m(elapsed, toward, reaction + delay, standing, dive)
 
     offset = keeper_at - origin
@@ -609,9 +632,9 @@ def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_
     for sign in (-1.0, 1.0):
         toward = sign * across
         start = sign * math.asin(min(1.0, standing / distance))  # angle du bord, pour le retard d'un écran (05k)
-        reach = reach_at(_flight_time_s(distance), toward, start)
+        reach = reach_at(_flight_time_s(distance, speed_mps), toward, start)
         for _ in range(3):  # portée au temps de vol jusqu'au point de tangence (point fixe, converge vite)
-            reach = reach_at(_flight_time_s(math.sqrt(max(0.0, distance * distance - reach * reach))), toward,
+            reach = reach_at(_flight_time_s(math.sqrt(max(0.0, distance * distance - reach * reach)), speed_mps), toward,
                              sign * math.asin(min(1.0, reach / distance)))
         if reach >= distance:
             return None
@@ -620,15 +643,24 @@ def _keeper_cover(origin: Vec2, goal: Vec2, axis: Vec2, keeper_at: Vec2, keeper_
         if (origin.x + heading.x * math.sqrt(distance * distance - reach * reach) - goal.x) * side >= 0.0:
             angles.append(turn)  # tangence encore devant la ligne
         toward = sign * keeper_velocity.y  # bord sur la ligne : de ce côté en y
-        reach = reach_at(_flight_time_s(distance), toward, start)
+        reach = reach_at(_flight_time_s(distance, speed_mps), toward, start)
         for _ in range(3):  # bord de la portée sur la ligne de but, au temps de vol jusqu'à lui
             if abs(depth) >= reach:
                 break
             point = Vec2(goal.x, keeper_at.y + sign * math.sqrt(reach * reach - depth * depth))
-            reach = reach_at(_flight_time_s(origin.distance_to(point)), toward, _relative(origin, axis, point) - centre)
+            reach = reach_at(_flight_time_s(origin.distance_to(point), speed_mps), toward, _relative(origin, axis, point) - centre)
         if abs(depth) < reach:
             angles.append(_relative(origin, axis, Vec2(goal.x, keeper_at.y + sign * math.sqrt(reach * reach - depth * depth))))
     return (min(angles), max(angles)) if angles else ()
+
+
+def keeper_return_s(keeper: PlayerState | None, depth_m: float) -> float:
+    """Temps (s) qu'il faut au gardien pour reculer de `depth_m` vers sa ligne, face au ballon (`format-court/03h`) : sur une
+    frappe de loin qui passerait au-dessus de lui, il recule au lieu de rester sur place. Allure à reculons et montée en vitesse
+    de tout joueur (`movement`), aucune constante nouvelle ; gardien neutre sans gardien."""
+    who = keeper if keeper is not None else PlayerState("", "", "GK", Vec2(0.0, 0.0), Vec2(0.0, 0.0), 60.0, 60.0, 60.0, Vec2(0.0, 0.0))
+    top = max_speed_mps(effective_rating(who, "Pace")) * direction_speed_factor(Vec2(1.0, 0.0), Vec2(-1.0, 0.0))
+    return time_to_cover_s(0.0, top, accel_tau_s(effective_rating(who, "Acceleration")), depth_m)
 
 
 def _shank_share(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState], aim: float = 0.0) -> float:
@@ -683,7 +715,7 @@ def _aim_sides(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opp
     # départ anticipé du gardien (ticket 03l) : sans départ, bon côté, contre-pied, pondérés par leurs chances
     fallback = goal + (shooter.position - goal).normalized() * KEEPER_REFERENCE_M  # repli neutre (`_goal_angles`)
     go, right = keeper_lean_odds(keeper, shooter.position, _screens(shooter, keeper, opponents, mates)
-                                 if keeper is not None else (), fallback)
+                                 if keeper is not None else (), shot_speed_mps(shooter, goal), fallback)
     if go > 0.0:
         weights = (1.0 - go, go * right, go * (1.0 - right))
         cases = (per_aim, _flight_shares(shooter, goal, keeper, opponents, aims, mates, 1),
@@ -704,33 +736,33 @@ def _aimed(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None, opponen
     return tuple(first * a + second * b for a, b in zip(*sides))
 
 
-def _height_at_s(error: float, sigma: float, to_line: float, elapsed: float) -> float:
+def _height_at_s(error: float, sigma: float, to_line: float, elapsed: float, speed_mps: float) -> float:
     """Hauteur du bas d'un tir (écart en hauteur `error`, rad) `elapsed` secondes après la frappe, par la loi du moteur
     (`match._step_holder`, tickets 02a2 et 14a2b) : hauteur à la ligne `line_height_m`, point de chute `ground_strike_m`,
     vitesse verticale `launch_vz_to` au temps de trajet du moteur ; après le point de chute, au sol (rebond ignoré :
     plus bas que la frappe)."""
     at_line = line_height_m(math.tan(error), sigma, to_line, 2.0 * portee.BALL_RADIUS_M)
-    landing = freinage.stepped_travel_time_s(ground_strike_m(at_line, to_line), MAX_PASS_MPS, _ENGINE_TICK_S,
+    landing = freinage.stepped_travel_time_s(ground_strike_m(at_line, to_line), speed_mps, _ENGINE_TICK_S,
                                              airborne=True)
     if landing is not None and elapsed >= landing:
         return 0.0
     return hauteur.height_at(0.0, hauteur.launch_vz_to(max(0.0, at_line), landing), elapsed)[0]
 
 
-def _under_error(sigma: float, to_line: float, elapsed: float, ceiling: float) -> float:
+def _under_error(sigma: float, to_line: float, elapsed: float, ceiling: float, speed_mps: float) -> float:
     """Plus grand écart en hauteur (rad, tiré comme `draw_shot_error`) d'un tir dont le bas passe encore sous `ceiling`
     `elapsed` secondes après la frappe (ticket v2-hauteur-ballon/03a : un défenseur ne contre que sous son plafond) ;
     ±inf si tous ou aucun. La hauteur croît avec l'écart : dichotomie."""
     if to_line <= 0.0 or sigma <= 0.0:
         return math.inf
     low, high = -_MAX_HEIGHT_ERROR_RAD, _MAX_HEIGHT_ERROR_RAD
-    if _height_at_s(high, sigma, to_line, elapsed) <= ceiling:
+    if _height_at_s(high, sigma, to_line, elapsed, speed_mps) <= ceiling:
         return math.inf
-    if _height_at_s(low, sigma, to_line, elapsed) > ceiling:
+    if _height_at_s(low, sigma, to_line, elapsed, speed_mps) > ceiling:
         return -math.inf
     for _ in range(_BISECTION_STEPS):
         mid = 0.5 * (low + high)
-        if _height_at_s(mid, sigma, to_line, elapsed) <= ceiling:
+        if _height_at_s(mid, sigma, to_line, elapsed, speed_mps) <= ceiling:
             low = mid
         else:
             high = mid
@@ -754,14 +786,14 @@ def _block_covers(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]
     ligne prise au centre du but, comme pour le cadre (`on_target_axes`)."""
     axis = (goal - shooter.position).normalized()
     to_goal = shooter.position.distance_to(goal)
-    covers = []
+    covers, speed = [], shot_speed_mps(shooter, goal)
     for opponent in opponents:
         if opponent.poste == "GK":
             continue
         at = opponent.position
         elapsed = math.inf
         for _ in range(2):  # temps jusqu'à sa place à l'arrivée du ballon
-            elapsed = _flight_time_s(shooter.position.distance_to(at))
+            elapsed = _flight_time_s(shooter.position.distance_to(at), speed)
             if math.isinf(elapsed):
                 break
             at = opponent.position + opponent.velocity * elapsed
@@ -770,7 +802,7 @@ def _block_covers(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]
         offset = at - shooter.position
         along, gap = offset.x * axis.x + offset.y * axis.y, offset.length()
         reach = block_reach_m(elapsed)
-        limit = _under_error(sigma, to_goal, elapsed, portee.player_ceiling_m(opponent))
+        limit = _under_error(sigma, to_goal, elapsed, portee.player_ceiling_m(opponent), speed)
         bar = math.atan2(GOAL_HEIGHT_M - SHOT_AIM_HEIGHT_M, to_goal)  # écart limite sous la barre (`on_target_axes`)
         chance = BLOCK_CHANCE * _STANDARD_NORMAL.cdf(limit / sigma)
         chance_scoring = BLOCK_CHANCE * _STANDARD_NORMAL.cdf(min(limit, bar) / sigma) / _STANDARD_NORMAL.cdf(bar / sigma)
@@ -781,7 +813,7 @@ def _block_covers(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState]
             if elapsed < BLOCK_REACTION_S:
                 # la boucle de match juge le contact pas par pas : au premier pas où il tend la jambe, le ballon déjà passé
                 # peut encore être à sa portée (`BLOCK_WIDTH_M`) ; écarts qui l'y mettent, à la distance parcourue alors
-                ready = _flight_distance_m(math.ceil(BLOCK_REACTION_S / _ENGINE_TICK_S - 1e-9) * _ENGINE_TICK_S)
+                ready = _flight_distance_m(math.ceil(BLOCK_REACTION_S / _ENGINE_TICK_S - 1e-9) * _ENGINE_TICK_S, speed)
                 cosine = (ready * ready + gap * gap - BLOCK_WIDTH_M * BLOCK_WIDTH_M) / (2.0 * ready * gap)
                 if cosine < 1.0:
                     half = max(half, math.acos(max(-1.0, cosine)))
@@ -830,10 +862,11 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
     velocity = keeper.velocity if keeper is not None else Vec2(0.0, 0.0)  # élan à la frappe (ticket 03f)
     profile = keeper_profile(keeper, one_on_one(shooter, goal, list(opponents)))  # notes du gardien (ticket 03b1)
     screens = _screens(shooter, keeper, opponents, mates) if keeper is not None else ()
-    covered = _keeper_cover(shooter.position, goal, axis, keeper_at, velocity, profile, screens)
+    speed = shot_speed_mps(shooter, goal)
+    covered = _keeper_cover(shooter.position, goal, axis, keeper_at, velocity, profile, screens, speed)
     if read:
         lean = Vec2(0.0, KEEPER_LEAN_MPS)
-        plus, minus = (_keeper_cover(shooter.position, goal, axis, keeper_at, velocity + lean * side, profile, screens)
+        plus, minus = (_keeper_cover(shooter.position, goal, axis, keeper_at, velocity + lean * side, profile, screens, speed)
                        for side in (1.0, -1.0))
         covered = _read_cover(plus, minus, read)
     if covered is None:
@@ -843,10 +876,23 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
     to_goal = shooter.position.distance_to(goal)
     along = (keeper_at.x - shooter.position.x) * axis.x + (keeper_at.y - shooter.position.y) * axis.y
     ceiling = portee.player_ceiling_m(keeper) if keeper is not None else portee.neutral_keeper_ceiling_m()
-    limit = _under_error(sigma, to_goal, _flight_time_s(min(max(along, 0.0), to_goal)), ceiling)
+    limit = _under_error(sigma, to_goal, _flight_time_s(min(max(along, 0.0), to_goal), speed), ceiling, speed)
     bar = math.atan2(GOAL_HEIGHT_M - SHOT_AIM_HEIGHT_M, to_goal)  # écart limite sous la barre (`on_target_axes`)
     over_hands = max(0.0, _STANDARD_NORMAL.cdf(bar / sigma) - _STANDARD_NORMAL.cdf(limit / sigma)) \
         / _STANDARD_NORMAL.cdf(bar / sigma)
+    if over_hands > 0.0:  # il recule (`match._falls_back`) : au tiers, aux deux tiers ou au bout du chemin vers sa ligne
+        reaction, standing, dive = profile
+        passing = min(max(along, 0.0), to_goal)
+        here, still = keeper_reach_m(_flight_time_s(passing, speed), 0.0, reaction, standing, dive), over_hands
+        for share in (1.0 / 3.0, 2.0 / 3.0, 1.0):
+            when = _flight_time_s(passing + share * (to_goal - passing), speed)
+            left = when - keeper_return_s(keeper, share * abs(keeper_at.x - goal.x))
+            if left > reaction:
+                lost = 1.0 - min(1.0, keeper_reach_m(left, 0.0, reaction, standing, dive) / here)  # largeur qu'il n'a plus
+                under = _STANDARD_NORMAL.cdf(min(_under_error(sigma, to_goal, when, ceiling, speed), bar) / sigma) \
+                    / _STANDARD_NORMAL.cdf(bar / sigma)
+                still = min(still, 1.0 - under + under * lost)
+        over_hands = min(over_hands, still)
     return ([(lo, hi) for lo, hi in ((low, covered[0]), (covered[1], high)) if hi > lo],
             [(max(low, covered[0]), min(high, covered[1]))], over_hands)
 

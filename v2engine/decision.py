@@ -32,7 +32,7 @@ from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL
                                   control_probability, header_clearance_reach, header_spread,
                                   keeper_kick_reach_m, max_pass_reach_m,
                                   pass_success_probability, pass_travel_s,
-                                  PRESSURE_RADIUS_M, pressure)
+                                  PRESSURE_RADIUS_M, pressure, reception_delay_s)
 from v2engine.shooting import SHOOTING_RANGE_M, shot_outcome_shares
 from v2engine.tete import header_max_speed_mps
 
@@ -1335,6 +1335,28 @@ def foot_clearance_options(holder: PlayerState, players: list[PlayerState], mode
         return (1.0 - block) * clear + block * option_value(holder, mode, 0.0, 0.0, holder.position)
     return [Action("clearance", valued([p for p in players if p.team != holder.team]), point=point,
                    seen_value=None if seen_opponents is None else valued(seen_opponents))]
+
+
+def first_time_clearance(player: PlayerState, players: list[PlayerState], mode: str | None, ball_velocity: Vec2,
+                         seen_opponents: list[PlayerState] | None = None) -> Action | None:
+    """Dégagement de première d'un défenseur qui récupère ou intercepte près de son but, gêné (`format-court/03h`) : c'est ainsi que naissent
+    la plupart des vrais dégagements (20 matchs SkillCorner : deux sur trois après une récupération ou une interception, durée médiane nulle).
+    Il compare le dégager (`foot_clearance_options`) à le contrôler : chance de réussir le contrôle (`control_probability`), puis de ne pas
+    être gêné quand il pourra jouer (`pressure_on_arrival` après `reception_delay_s`), dans la monnaie commune (`option_value`). Même erreur
+    de jugement que pour toute décision (Decisions, Composure). `None` : il contrôle."""
+    opponents = [p for p in players if p.team != player.team]
+    kicks = foot_clearance_options(player, players, mode, seen_opponents)
+    if not kicks:
+        return None
+    seen = opponents if seen_opponents is None else seen_opponents
+    keep = control_probability(player, ball_velocity, opponents) * (
+        1.0 - PRESSURE_KEEP_SHARE * pressure_on_arrival(player, seen, reception_delay_s(player, seen)))
+    settle = option_value(player, mode, keep, danger(player.position, player.team), player.position)
+    kick = kicks[0]
+    wanted = kick.value if kick.seen_value is None else kick.seen_value
+    error = perception_error(player, pressure(player, opponents))
+    doubt = PERCEPTION.gauss(0.0, 1.0) * error * max(abs(wanted), abs(settle))
+    return kick if wanted + doubt > settle else None
 
 
 def in_own_half(player: PlayerState) -> bool:

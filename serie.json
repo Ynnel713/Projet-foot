@@ -1,0 +1,69 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "impr-a",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-a",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "buts-a",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie} erreur=1 sorti=0.0025",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-b",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} erreur=1 sorti=0.01",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-c",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} erreur=1 sorti=0.02",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-c",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} erreur=1 sorti=0.02",
+   "reunir": ""
+  },
+  {
+   "nom": "buts-c",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie} erreur=1 sorti=0.02",
+   "reunir": ""
+  },
+  {
+   "nom": "impr-d",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie} erreur=1 sorti=0.04",
+   "reunir": ""
+  }
+ ]
+}
