@@ -20,9 +20,9 @@ from v2engine.shooting import (HELD, KEEPER_DIVE_MPS, KEEPER_DIVE_REACH_M, PARRI
 
 SAVES = (HELD, PARRIED, TIPPED)
 GOAL = Vec2(PITCH_LENGTH_M, GOAL_CENTER_Y)
-# tir de 16 m arrivant 2,6 m à côté : il passe à 2,41 m du gardien 0,54 s après la frappe, en plein plongeon (portée
-# 2,63 m à Agility 85, 2,06 m à 25 ; réaction 0,30 s à Reflexes 75)
-DISTANCE_M, LATERAL_M = 16.0, 2.6
+# tir de 16 m arrivant 2,45 m à côté : il passe à 2,3 m du gardien en plein plongeon (portée d'environ 2,3 m à Agility 85, 1,9 m
+# à 25 ; réaction 0,30 s à Reflexes 75 ; `format-court/03j`)
+DISTANCE_M, LATERAL_M = 16.0, 2.45
 
 
 def _keeper(**notes):
@@ -31,16 +31,18 @@ def _keeper(**notes):
 
 def test_agility_sets_the_dive_speed_and_nothing_else() -> None:
     dive = {n: keeper_profile(_keeper(Agility=n), False)[2] for n in (1, 25, 65, 85, 99)}
-    assert dive[65] == pytest.approx(KEEPER_DIVE_MPS) == 4.5
-    assert dive[25] == pytest.approx(3.3) and dive[85] == pytest.approx(5.1)
-    assert dive[1] == 3.0 and dive[99] == 5.25  # bornée
+    assert dive[65] == pytest.approx(KEEPER_DIVE_MPS) == 5.0
+    assert dive[25] == pytest.approx(3.68) and dive[85] == pytest.approx(5.66)
+    assert dive[1] == 3.3 and dive[99] == 5.8  # bornée
     assert keeper_profile(_keeper(), False)[2] == KEEPER_DIVE_MPS  # sans la note : le gardien moyen
     slow, quick = keeper_profile(_keeper(Agility=25), True), keeper_profile(_keeper(Agility=85), True)
     assert slow[:2] == quick[:2]  # réaction et portée debout : Reflexes et One on Ones seuls
     # pendant le plongeon il atteint plus loin ; au bout, la même portée maximale
     assert keeper_reach_m(0.5, 0.0, 0.3, 1.0, 6.8) > keeper_reach_m(0.5, 0.0, 0.3, 1.0, 4.4)
     assert keeper_reach_m(0.2, 0.0, 0.3, 1.0, 6.8) == keeper_reach_m(0.2, 0.0, 0.3, 1.0, 4.4)  # encore figé
-    assert keeper_reach_m(2.0, 0.0, 0.3, 1.0, 6.8) == keeper_reach_m(2.0, 0.0, 0.3, 1.0, 4.4) == KEEPER_DIVE_REACH_M
+    # plongeon fini pour les deux : il ne reste que les pas chassés gagnés avant (`format-court/03j`), moins de 25 cm
+    late = keeper_reach_m(0.7, 0.0, 0.3, 1.0, 6.8), keeper_reach_m(0.7, 0.0, 0.3, 1.0, 4.4)
+    assert KEEPER_DIVE_REACH_M <= late[1] <= late[0] < late[1] + 0.25
 
 
 def _shoot(monkeypatch, keeper, distance_m: float, lateral_m: float):

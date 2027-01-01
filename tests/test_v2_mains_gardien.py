@@ -195,8 +195,8 @@ def test_l_estimateur_compte_les_tirs_au_dessus_des_mains() -> None:
     sigma = shooting.shot_error_sigma(shooter, goal, [])
     out = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 10.0, GOAL_CENTER_Y))
     home = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 1.0, GOAL_CENTER_Y))
-    _, kept_out, over_out = shooting._goal_angles(shooter, goal, out, sigma)
-    _, _, over_home = shooting._goal_angles(shooter, goal, home, sigma)
+    (_, kept_out), (_, at_home) = (shooting._goal_angles(shooter, goal, k, sigma) for k in (out, home))
+    over_out, over_home = kept_out[0][2], at_home[0][2]  # bande la plus proche de lui (`format-court/03j`)
     assert kept_out and 0.0 < over_out <= 1.0
     assert over_home == 0.0  # sur sa ligne, tout tir sous la barre passe sous ses mains
     # cohérence : la chance de but estimée augmente quand le plafond baisse
@@ -215,4 +215,4 @@ def test_l_estimateur_suit_l_aiguillage_hors_de_la_surface(monkeypatch) -> None:
     seen = []
     monkeypatch.setattr(shooting, "_under_error", lambda s, d, t, ceiling, speed: seen.append(ceiling) or math.inf)
     shooting._goal_angles(shooter, goal, keeper, sigma)
-    assert seen == [pytest.approx(field_ceiling_m(1.90, jump_m(60)))]
+    assert max(seen) == pytest.approx(field_ceiling_m(1.90, jump_m(60)))  # jamais plus haut ; moins sur les côtés (`format-court/03j`)
