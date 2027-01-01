@@ -1,0 +1,87 @@
+Test d'amont du format-court/1.14 (DEC-394), 01/01/2027. Réel : 20 matchs SkillCorner ; moteur : 440fe4f + 1.04 (cba4c2b), 144 matchs, GitHub (am1, graines 0 à 143).
+######## amont.py lire (écart par maillon : du réel au moteur, puis entre parenthèses dans l'ordre inverse)
+== /tmp/claude-0/s/603955549624/scratchpad/am1/a 76081 passes ; réel 14449
+  pressé, 0-2 m, partout (3010 / 13462) : perdu réel 42.2%, moteur 24.7% ; écart dû à : partenaires -3.0 (-3.3), choix -3.4 (-1.9), passe -2.3 (-4.0), réception -8.9 (-8.3)
+     réel   partenaires à 25 m ou moins 5.8, dont libres (7 m +) 1.7, libres et ligne ouverte 1.2, libres devant 0.2 ; le plus proche 7.4 m | vise : libre 36%, serré à 4 m 33%, ligne fermée 31%, vers l'avant 33%, 13 m | réussie 80%, gardée ensuite 72%
+     moteur partenaires à 25 m ou moins 5.5, dont libres (7 m +) 2.3, libres et ligne ouverte 1.8, libres devant 0.4 ; le plus proche 7.0 m | vise : libre 59%, serré à 4 m 20%, ligne fermée 16%, vers l'avant 27%, 14 m | réussie 89%, gardée ensuite 84%
+  pressé, 0-2 m, 35 premiers m (609 / 2894) : perdu réel 51.9%, moteur 12.9% ; écart dû à : partenaires -4.9 (-1.3), choix -6.6 (-2.1), passe -3.7 (-14.0), réception -23.9 (-21.6)
+  pressé, 0-2 m, milieu (1328 / 6899) : perdu réel 34.7%, moteur 19.8% ; écart dû à : partenaires -2.3 (-1.6), choix -3.3 (-2.7), passe -1.8 (-3.1), réception -7.6 (-7.5)
+  pressé, 0-2 m, 35 derniers m (1073 / 3669) : perdu réel 45.4%, moteur 42.8% ; écart dû à : partenaires -3.5 (-2.8), choix +0.2 (+1.6), passe -1.7 (-2.3), réception +2.3 (+0.8)
+  pressé, 2-4 m, partout (5066 / 19557) : perdu réel 39.2%, moteur 23.7% ; écart dû à : partenaires -4.6 (-3.2), choix -3.3 (-2.9), passe -1.9 (-3.7), réception -5.6 (-5.7)
+     réel   partenaires à 25 m ou moins 5.6, dont libres (7 m +) 1.7, libres et ligne ouverte 1.1, libres devant 0.2 ; le plus proche 8.4 m | vise : libre 43%, serré à 4 m 29%, ligne fermée 41%, vers l'avant 38%, 15 m | réussie 80%, gardée ensuite 75%
+     moteur partenaires à 25 m ou moins 5.3, dont libres (7 m +) 2.3, libres et ligne ouverte 1.6, libres devant 0.4 ; le plus proche 7.9 m | vise : libre 63%, serré à 4 m 16%, ligne fermée 26%, vers l'avant 25%, 15 m | réussie 90%, gardée ensuite 85%
+  pressé, 2-4 m, 35 premiers m (1154 / 2931) : perdu réel 48.9%, moteur 13.3% ; écart dû à : partenaires -5.2 (-1.7), choix -8.3 (-5.5), passe -3.7 (-10.9), réception -18.3 (-17.6)
+  pressé, 2-4 m, milieu (2487 / 11921) : perdu réel 31.1%, moteur 18.3% ; écart dû à : partenaires -3.8 (-1.4), choix -3.5 (-3.3), passe -1.2 (-3.0), réception -4.3 (-5.0)
+  pressé, 2-4 m, 35 derniers m (1425 / 4705) : perdu réel 44.8%, moteur 43.6% ; écart dû à : partenaires -5.5 (-3.1), choix +3.5 (+2.1), passe -1.1 (-3.1), réception +1.9 (+2.8)
+  4-7 m, partout (3656 / 23748) : perdu réel 32.1%, moteur 18.1% ; écart dû à : partenaires -4.2 (-3.2), choix -3.8 (-4.3), passe -1.3 (-2.1), réception -4.6 (-4.3)
+     réel   partenaires à 25 m ou moins 5.1, dont libres (7 m +) 1.7, libres et ligne ouverte 1.4, libres devant 0.4 ; le plus proche 9.8 m | vise : libre 52%, serré à 4 m 24%, ligne fermée 27%, vers l'avant 44%, 17 m | réussie 84%, gardée ensuite 80%
+     moteur partenaires à 25 m ou moins 4.9, dont libres (7 m +) 2.3, libres et ligne ouverte 2.0, libres devant 0.4 ; le plus proche 8.6 m | vise : libre 70%, serré à 4 m 11%, ligne fermée 13%, vers l'avant 28%, 15 m | réussie 92%, gardée ensuite 88%
+  4-7 m, 35 premiers m (914 / 3133) : perdu réel 37.3%, moteur 9.0% ; écart dû à : partenaires -4.7 (-0.6), choix -7.3 (-4.1), passe -2.8 (-9.2), réception -13.6 (-14.4)
+  4-7 m, milieu (2017 / 17444) : perdu réel 25.9%, moteur 14.2% ; écart dû à : partenaires -3.1 (-1.5), choix -4.7 (-4.8), passe -1.1 (-2.5), réception -2.7 (-2.8)
+  4-7 m, 35 derniers m (725 / 3171) : perdu réel 41.4%, moteur 48.5% ; écart dû à : partenaires -4.5 (-1.9), choix +6.7 (+4.1), passe +2.1 (+0.7), réception +2.8 (+4.1)
+  libre, 7 m +, partout (2717 / 19314) : perdu réel 17.4%, moteur 13.5% ; écart dû à : partenaires -0.8 (-2.2), choix -0.0 (-0.0), passe -0.5 (-0.5), réception -2.5 (-1.2)
+     réel   partenaires à 25 m ou moins 4.4, dont libres (7 m +) 1.8, libres et ligne ouverte 1.7, libres devant 0.5 ; le plus proche 11.8 m | vise : libre 76%, serré à 4 m 8%, ligne fermée 9%, vers l'avant 43%, 18 m | réussie 93%, gardée ensuite 88%
+     moteur partenaires à 25 m ou moins 4.2, dont libres (7 m +) 2.1, libres et ligne ouverte 2.0, libres devant 0.5 ; le plus proche 9.7 m | vise : libre 74%, serré à 4 m 8%, ligne fermée 5%, vers l'avant 38%, 16 m | réussie 95%, gardée ensuite 91%
+  libre, 7 m +, 35 premiers m (840 / 2974) : perdu réel 18.0%, moteur 6.7% ; écart dû à : partenaires -0.2 (-0.2), choix -3.0 (-1.6), passe -1.5 (-2.9), réception -6.6 (-6.6)
+  libre, 7 m +, milieu (1731 / 15487) : perdu réel 14.7%, moteur 12.6% ; écart dû à : partenaires -0.6 (-2.0), choix +0.2 (-0.0), passe -0.4 (-0.2), réception -1.3 (+0.1)
+  libre, 7 m +, 35 derniers m (146 / 853) : perdu réel 42.5%, moteur 54.3% ; écart dû à : partenaires -2.8 (-1.6), choix +5.1 (+5.5), passe +3.2 (+0.1), réception +6.2 (+7.8)
+
+######## amont_libres.py (réel / moteur)
+== ballon 35 premiers 2677 8958
+   derrière (8 m+)  à 15 m   nombre 0.32 / 0.24 ; adversaire le plus proche, médiane 5.9 / 6.7 m ; libres 7 m+ 39% / 47% ; visé 4% / 4% ; quand visé, libre 74% / 82%
+   derrière (8 m+)  15-30 m  nombre 0.36 / 0.43 ; adversaire le plus proche, médiane 7.5 / 6.6 m ; libres 7 m+ 54% / 47% ; visé 3% / 2% ; quand visé, libre 96% / 95%
+   derrière (8 m+)  30 m+    nombre 0.09 / 0.06 ; adversaire le plus proche, médiane 11.3 / 7.5 m ; libres 7 m+ 78% / 53% ; visé 0% / 0% ; quand visé, libre 0% / 100%
+   à hauteur        à 15 m   nombre 1.97 / 2.03 ; adversaire le plus proche, médiane 4.2 / 5.4 m ; libres 7 m+ 20% / 33% ; visé 31% / 50% ; quand visé, libre 39% / 57%
+   à hauteur        15-30 m  nombre 1.12 / 1.48 ; adversaire le plus proche, médiane 7.3 / 8.1 m ; libres 7 m+ 52% / 59% ; visé 9% / 15% ; quand visé, libre 88% / 95%
+   à hauteur        30 m+    nombre 0.46 / 0.40 ; adversaire le plus proche, médiane 12.0 / 12.6 m ; libres 7 m+ 80% / 83% ; visé 1% / 1% ; quand visé, libre 100% / 100%
+   devant (8 m+)    à 15 m   nombre 0.61 / 0.40 ; adversaire le plus proche, médiane 4.5 / 7.1 m ; libres 7 m+ 16% / 51% ; visé 13% / 10% ; quand visé, libre 27% / 80%
+   devant (8 m+)    15-30 m  nombre 1.92 / 1.92 ; adversaire le plus proche, médiane 5.2 / 6.3 m ; libres 7 m+ 28% / 41% ; visé 27% / 14% ; quand visé, libre 36% / 86%
+   devant (8 m+)    30 m+    nombre 2.15 / 2.04 ; adversaire le plus proche, médiane 6.0 / 7.0 m ; libres 7 m+ 42% / 50% ; visé 12% / 3% ; quand visé, libre 27% / 86%
+== ballon milieu 5832 36264
+   derrière (8 m+)  à 15 m   nombre 0.51 / 0.41 ; adversaire le plus proche, médiane 7.7 / 8.9 m ; libres 7 m+ 55% / 64% ; visé 10% / 8% ; quand visé, libre 81% / 87%
+   derrière (8 m+)  15-30 m  nombre 1.22 / 0.94 ; adversaire le plus proche, médiane 8.9 / 8.9 m ; libres 7 m+ 62% / 64% ; visé 9% / 8% ; quand visé, libre 95% / 94%
+   derrière (8 m+)  30 m+    nombre 0.50 / 0.34 ; adversaire le plus proche, médiane 11.7 / 11.9 m ; libres 7 m+ 79% / 77% ; visé 0% / 1% ; quand visé, libre 93% / 98%
+   à hauteur        à 15 m   nombre 1.63 / 1.65 ; adversaire le plus proche, médiane 4.6 / 6.2 m ; libres 7 m+ 23% / 42% ; visé 37% / 45% ; quand visé, libre 37% / 59%
+   à hauteur        15-30 m  nombre 0.95 / 1.43 ; adversaire le plus proche, médiane 7.7 / 7.8 m ; libres 7 m+ 56% / 57% ; visé 11% / 16% ; quand visé, libre 85% / 91%
+   à hauteur        30 m+    nombre 0.53 / 0.56 ; adversaire le plus proche, médiane 12.0 / 13.3 m ; libres 7 m+ 81% / 83% ; visé 1% / 1% ; quand visé, libre 100% / 98%
+   devant (8 m+)    à 15 m   nombre 0.61 / 0.36 ; adversaire le plus proche, médiane 3.9 / 5.0 m ; libres 7 m+ 10% / 22% ; visé 11% / 6% ; quand visé, libre 21% / 49%
+   devant (8 m+)    15-30 m  nombre 1.90 / 1.95 ; adversaire le plus proche, médiane 4.2 / 5.0 m ; libres 7 m+ 18% / 27% ; visé 18% / 12% ; quand visé, libre 34% / 58%
+   devant (8 m+)    30 m+    nombre 1.14 / 1.36 ; adversaire le plus proche, médiane 6.6 / 7.2 m ; libres 7 m+ 47% / 51% ; visé 3% / 2% ; quand visé, libre 53% / 69%
+== ballon 35 derniers 3223 11545
+   derrière (8 m+)  à 15 m   nombre 0.49 / 0.37 ; adversaire le plus proche, médiane 7.0 / 7.0 m ; libres 7 m+ 49% / 49% ; visé 10% / 6% ; quand visé, libre 71% / 68%
+   derrière (8 m+)  15-30 m  nombre 1.84 / 2.60 ; adversaire le plus proche, médiane 8.7 / 8.5 m ; libres 7 m+ 61% / 63% ; visé 10% / 19% ; quand visé, libre 77% / 91%
+   derrière (8 m+)  30 m+    nombre 1.81 / 2.32 ; adversaire le plus proche, médiane 10.1 / 10.8 m ; libres 7 m+ 70% / 74% ; visé 1% / 3% ; quand visé, libre 69% / 96%
+   à hauteur        à 15 m   nombre 1.80 / 1.04 ; adversaire le plus proche, médiane 3.7 / 4.0 m ; libres 7 m+ 14% / 21% ; visé 52% / 31% ; quand visé, libre 20% / 23%
+   à hauteur        15-30 m  nombre 1.21 / 1.01 ; adversaire le plus proche, médiane 4.0 / 5.3 m ; libres 7 m+ 22% / 34% ; visé 14% / 16% ; quand visé, libre 30% / 44%
+   à hauteur        30 m+    nombre 0.62 / 0.42 ; adversaire le plus proche, médiane 6.6 / 10.1 m ; libres 7 m+ 47% / 69% ; visé 2% / 3% ; quand visé, libre 29% / 54%
+   devant (8 m+)    à 15 m   nombre 0.39 / 0.18 ; adversaire le plus proche, médiane 2.9 / 3.2 m ; libres 7 m+ 6% / 14% ; visé 6% / 4% ; quand visé, libre 15% / 17%
+   devant (8 m+)    15-30 m  nombre 0.61 / 0.73 ; adversaire le plus proche, médiane 2.6 / 2.6 m ; libres 7 m+ 10% / 15% ; visé 5% / 13% ; quand visé, libre 27% / 14%
+   devant (8 m+)    30 m+    nombre 0.22 / 0.32 ; adversaire le plus proche, médiane 4.3 / 4.4 m ; libres 7 m+ 32% / 37% ; visé 1% / 5% ; quand visé, libre 35% / 11%
+
+######## amont.py cas 2 : actions réelles relues
+match 1874553 image 4556 : R. Kitto -> P. Kikianis ; suivi 65,17, fournisseur 65,51 ; pression 3.0 m, fournisseur « low_pressure » ; cible à 16 m, fournisseur 15.96 ; successful ; ensuite P. Kikianis (même équipe)
+match 1874553 image 11513 : A. Burke-Gilroy -> J. Caletti ; suivi 39,61, fournisseur 39,7 ; pression 4.6 m, fournisseur « medium_pressure » ; cible à 7 m, fournisseur 6.68 ; successful ; ensuite J. Caletti (même équipe)
+match 1874553 image 14589 : J. Barnett -> S. Mauk ; suivi 15,42, fournisseur 15,26 ; pression 2.8 m, fournisseur « high_pressure » ; cible à 24 m, fournisseur 21.63 ; successful ; ensuite S. Mauk (même équipe)
+match 1874553 image 17060 : K. Jelacic -> Walid Shour ; suivi 54,55, fournisseur 54,13 ; pression 3.4 m, fournisseur « medium_pressure » ; cible à 10 m, fournisseur 10.06 ; successful ; ensuite Walid Shour (même équipe)
+match 1874553 image 20157 : B. Vriends -> J. Barnett ; suivi 36,23, fournisseur 36,45 ; pression 5.9 m, fournisseur «  » ; cible à 12 m, fournisseur 9.24 ; successful ; ensuite J. Barnett (même équipe)
+match 1874553 image 22258 : P. Kikianis -> B. Vriends ; suivi 22,22, fournisseur 22,46 ; pression 10.4 m, fournisseur « no_pressure » ; cible à 15 m, fournisseur 15.79 ; successful ; ensuite B. Vriends (même équipe)
+match 1874553 image 31987 : E. Alagich -> Z. Clough ; suivi 32,37, fournisseur 32,31 ; pression 1.4 m, fournisseur « high_pressure » ; cible à 21 m, fournisseur 23.83 ; successful ; ensuite Z. Clough (même équipe)
+match 1874553 image 35256 : P. Kikianis -> B. Vriends ; suivi 73,8, fournisseur 73,60 ; pression 3.2 m, fournisseur « low_pressure » ; cible à 21 m, fournisseur 27.18 ; successful ; ensuite B. Vriends (même équipe)
+match 1874553 image 38727 : E. Alagich -> J. Barnett ; suivi 40,56, fournisseur 40,12 ; pression 2.7 m, fournisseur « medium_pressure » ; cible à 6 m, fournisseur 5.15 ; successful ; ensuite J. Barnett (même équipe)
+match 1874553 image 47375 : R. Kitto -> B. Folami ; suivi 52,2, fournisseur 52,66 ; pression 2.4 m, fournisseur « high_pressure » ; cible à 6 m, fournisseur 6.9 ; successful ; ensuite B. Folami (même équipe)
+match 1874553 image 51881 : R. Kitto -> B. Folami ; suivi 44,18, fournisseur 44,50 ; pression 4.7 m, fournisseur « low_pressure » ; cible à 8 m, fournisseur 9.56 ; successful ; ensuite B. Folami (même équipe)
+match 1874553 image 55471 : E. Alagich -> R. Kitto ; suivi 66,10, fournisseur 66,58 ; pression 0.9 m, fournisseur « medium_pressure » ; cible à 15 m, fournisseur  ; unsuccessful ; ensuite R. Kitto (même équipe)
+match 1886347 image 349 : F. Gallegos -> L. Rogerson ; suivi 96,8, fournisseur 97,60 ; pression 3.6 m, fournisseur « high_pressure » ; cible à 33 m, fournisseur  ; unsuccessful ; ensuite R. Scott (adverse)
+match 1886347 image 2461 : E. Adams -> P. Cancar ; suivi 61,50, fournisseur 61,18 ; pression 6.0 m, fournisseur « no_pressure » ; cible à 11 m, fournisseur 9.57 ; successful ; ensuite P. Cancar (même équipe)
+match 1886347 image 8652 : C. Elliott -> D. Hall ; suivi 66,59, fournisseur 67,9 ; pression 1.5 m, fournisseur « medium_pressure » ; cible à 14 m, fournisseur 15.59 ; successful ; ensuite D. Hall (même équipe)
+match 1886347 image 11815 : C. Timmins -> M. Natta ; suivi 32,39, fournisseur 32,29 ; pression 0.6 m, fournisseur « high_pressure » ; cible à 13 m, fournisseur 17.36 ; successful ; ensuite M. Natta (même équipe)
+match 1886347 image 15757 : F. De Vries -> N. Pijnaker ; suivi 49,2, fournisseur 50,66 ; pression 3.6 m, fournisseur « low_pressure » ; cible à 20 m, fournisseur 18.67 ; successful ; ensuite N. Pijnaker (même équipe)
+match 1886347 image 21583 : N. Pijnaker -> D. Hall ; suivi 37,30, fournisseur 38,38 ; pression 10.2 m, fournisseur « no_pressure » ; cible à 18 m, fournisseur 17.32 ; successful ; ensuite D. Hall (même équipe)
+match 1886347 image 24953 : K. Grozos -> L. Bayliss ; suivi 50,60, fournisseur 50,8 ; pression 3.0 m, fournisseur «  » ; cible à 12 m, fournisseur  ; unsuccessful ; ensuite L. Rogerson (adverse)
+match 1886347 image 28077 : L. Rogerson -> C. Elliott ; suivi 72,26, fournisseur 73,42 ; pression 1.2 m, fournisseur « medium_pressure » ; cible à 14 m, fournisseur 25.34 ; successful ; ensuite C. Elliott (même équipe)
+match 1886347 image 34211 : L. Verstraete -> C. Elliott ; suivi 66,46, fournisseur 66,22 ; pression 7.6 m, fournisseur « no_pressure » ; cible à 19 m, fournisseur 23.97 ; successful ; ensuite C. Elliott (même équipe)
+match 1886347 image 37710 : F. De Vries -> L. Gillion ; suivi 73,5, fournisseur 74,63 ; pression 8.3 m, fournisseur « low_pressure » ; cible à 13 m, fournisseur 28.79 ; successful ; ensuite L. Gillion (même équipe)
+match 1886347 image 44239 : C. Timmins -> K. Grozos ; suivi 43,30, fournisseur 42,38 ; pression 8.4 m, fournisseur « no_pressure » ; cible à 9 m, fournisseur 9.1 ; successful ; ensuite K. Grozos (même équipe)
+match 1886347 image 48294 : F. Gallegos -> F. De Vries ; suivi 43,10, fournisseur 44,58 ; pression 8.4 m, fournisseur « no_pressure » ; cible à 19 m, fournisseur 17.46 ; successful ; ensuite K. Grozos (adverse)
+match 1886347 image 52256 : P. Cancar -> Dane Ingham ; suivi 42,53, fournisseur 42,15 ; pression 7.6 m, fournisseur « no_pressure » ; cible à 19 m, fournisseur 17.05 ; successful ; ensuite Dane Ingham (même équipe)
+match 1886347 image 58046 : K. Grozos -> A. Šušnjar ; suivi 32,24, fournisseur 32,44 ; pression 2.4 m, fournisseur « medium_pressure » ; cible à 9 m, fournisseur 9.98 ; successful ; ensuite A. Šušnjar (même équipe)

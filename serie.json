@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "A-tout",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie} decision.NET_DOUBT=0",
+   "reunir": ""
+  },
+  {
+   "nom": "A-amont",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/amont.py jouer {debut} {n} {sortie} decision.NET_DOUBT=0",
+   "reunir": ""
+  },
+  {
+   "nom": "A-lobees_loi",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} decision.NET_DOUBT=0",
+   "reunir": ""
+  },
+  {
+   "nom": "AB-tout",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie} decision.NET_DOUBT=0 decision.FREE_ONLY=0",
+   "reunir": ""
+  },
+  {
+   "nom": "AB-amont",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/amont.py jouer {debut} {n} {sortie} decision.NET_DOUBT=0 decision.FREE_ONLY=0",
+   "reunir": ""
+  },
+  {
+   "nom": "AB-lobees_loi",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie} decision.NET_DOUBT=0 decision.FREE_ONLY=0",
+   "reunir": ""
+  }
+ ]
+}
