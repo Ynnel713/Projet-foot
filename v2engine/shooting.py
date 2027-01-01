@@ -929,7 +929,8 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
             for band, u in enumerate(_REACH_MIDS):
                 if lost[band] > 0.0 and u * here < reach:  # de là, à la même distance de côté
                     top = min(ceiling, KEEPER_HANDS_M + math.sqrt(reach * reach - (u * here) ** 2))
-                    lost[band] = min(lost[band], over(top, when))
+                    # il ne recule que sur un ballon plus haut que ses mains, comme dans le match
+                    lost[band] = min(lost[band], max(0.0, lost[band] - over(ceiling, elapsed)) + min(over(ceiling, elapsed), over(top, when)))
     middle = _relative(shooter.position, axis, keeper_at)
     kept_out = []
     for (u0, u1), part in zip(zip(_REACH_EDGES, _REACH_EDGES[1:]), lost):

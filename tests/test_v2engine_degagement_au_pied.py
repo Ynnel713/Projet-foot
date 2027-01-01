@@ -45,9 +45,10 @@ def test_offered_only_when_pressed_in_the_build_up_zone() -> None:
     assert foot_clearance_options(keeper, [keeper, player("X", "away", 12.0, 34.0)], None) == []  # gardien : L94
 
 
-def test_pressed_defender_values_the_clearance_above_every_pass() -> None:
+def test_pressed_defender_values_the_clearance_above_every_risky_pass() -> None:
     """Scène du `15c` (volet du 24/11/2026) : pressé de près devant sa surface, axe couvert, solutions courtes
-    marquées : le dégagement vaut plus que toute passe (dans l'axe, sur le côté, en retrait). La conduite d'un pas, elle,
+    marquées : le dégagement vaut plus que toute passe dans l'axe ou en retrait ; écarter vers le latéral vaut un peu mieux
+    (`format-court/03d` : 21 % des dégagements repris par son équipe, mesuré ; 40 % supposés avant). La conduite d'un pas, elle,
     vaut encore plus : un pas de conduite ne compte pas le risque des suivants (myopie de la conduite, critère du `L97`) ;
     en match, le dégagement reste un choix minoritaire (diagnostic du L43b)."""
     holder, players = _pressed_in_front_of_box()
@@ -55,7 +56,8 @@ def test_pressed_defender_values_the_clearance_above_every_pass() -> None:
     options = evaluate_options(holder, players, GOAL, None)
     [clearance] = foot_clearance_options(holder, players, None)
     passes = [o for o in options if o.kind == "pass"]
-    assert passes and all(clearance.value > o.value for o in passes)
+    risky = [o for o in passes if o.target.name != "L"]
+    assert {o.target.name for o in risky} == {"D2", "M", "G"} and all(clearance.value > o.value for o in risky)
     assert any(abs(o.target.position.y - 34.0) < 8.0 for o in passes)  # la passe dans l'axe est bien envisagée
 
 

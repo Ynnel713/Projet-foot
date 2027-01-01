@@ -1,0 +1,45 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "c-t2",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.35",
+   "reunir": ""
+  },
+  {
+   "nom": "c-t3",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.5 duel._ATTEMPT_AMPLITUDE=0.3",
+   "reunir": ""
+  },
+  {
+   "nom": "c-ctl",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} possession._PRESSURE_DIFFICULTY=30.0",
+   "reunir": ""
+  },
+  {
+   "nom": "c-tk",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.35 decision.PRESSURE_KEEP_SHARE=0.5",
+   "reunir": ""
+  },
+  {
+   "nom": "c-tkc",
+   "ref": "",
+   "debut": 0,
+   "n": 60,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} duel._ATTEMPT_BASELINE=0.35 decision.PRESSURE_KEEP_SHARE=0.5 bloc.AILIER_M=27 bloc.MONTEE_M=8",
+   "reunir": ""
+  }
+ ]
+}

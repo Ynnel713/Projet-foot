@@ -1,0 +1,14 @@
+moteur 79 centres ; partenaires dans la surface 1.58 , défenseurs 3.52
+  par zone : premier poteau 0.06, axe du but 0.16, second poteau 0.39, point de penalty 0.96, abords (16-25 m) 1.03, soutien côté ballon 1.14, côté opposé haut 0.11, milieu en retrait 4.19, couverture 0.95
+  centreur : {'lat': '44%', 'ail': '39%', 'MC': '11%', 'BU': '5%'}
+  BU (88) : point de penalty 51%, abords (16-25 m) 23%, axe du but 12%, second poteau 8%, premier poteau 3%
+  ailier côté ballon (33) : soutien côté ballon 48%, abords (16-25 m) 27%, point de penalty 18%, premier poteau 6%, axe du but 0%
+  ailier opposé (60) : second poteau 37%, point de penalty 25%, abords (16-25 m) 25%, côté opposé haut 8%, milieu en retrait 3%
+  MOC (43) : abords (16-25 m) 60%, point de penalty 19%, milieu en retrait 16%, axe du but 2%, second poteau 2%
+  MC (133) : milieu en retrait 53%, soutien côté ballon 36%, abords (16-25 m) 7%, point de penalty 2%, côté opposé haut 2%
+  MDC (68) : milieu en retrait 84%, soutien côté ballon 12%, abords (16-25 m) 3%, couverture 1%, premier poteau 0%
+  latéral côté ballon (41) : milieu en retrait 54%, soutien côté ballon 39%, couverture 7%, premier poteau 0%, axe du but 0%
+  latéral opposé (74) : milieu en retrait 92%, couverture 5%, côté opposé haut 3%, premier poteau 0%, axe du but 0%
+  DC (171) : milieu en retrait 61%, couverture 39%, soutien côté ballon 1%, premier poteau 0%, axe du but 0%
+
+[exited with code 0]

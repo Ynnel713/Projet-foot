@@ -345,10 +345,14 @@ def pass_error_sigmas(passer: PlayerState, receiver: PlayerState, opponents: Seq
             _linear(note, PASS_LENGTH_SIGMA) * factor)
 
 
-def pass_travel_s(distance_m: float, cap_mps: float = MAX_PASS_MPS, arrival_mps: float = IDEAL_ARRIVAL_MPS) -> float:
+def pass_travel_s(distance_m: float, cap_mps: float = MAX_PASS_MPS, arrival_mps: float = IDEAL_ARRIVAL_MPS,
+                  lofted: bool = False) -> float:
     """Durée (s) du trajet d'une passe de `distance_m` lancée pour arriver à `arrival_mps` (`IDEAL_ARRIVAL_MPS`, ou la
-    vitesse du coureur pour une passe en profondeur dans sa course, lot v2-collectif/L40a) (`pass_aim`)."""
+    vitesse du coureur pour une passe en profondeur dans sa course, lot v2-collectif/L40a) (`pass_aim`). `lofted` : passe en
+    l'air, même vitesse de départ, freinée par l'air seul : 10 à 15 % plus courte (`format-court/03d`, D-121)."""
     speed = _launch_speed(distance_m, cap_mps, arrival_mps)
+    if lofted:
+        return freinage.travel_time_s(distance_m, speed, airborne=True)
     arrival = max(BALL_STOPPED_MPS, freinage.arrival_speed(speed, distance_m))  # moins si plafonnée (passe > ~66 m)
     return freinage.time_to_slow(speed, arrival)
 
@@ -478,7 +482,7 @@ def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[Playe
     la tête (ticket v2-realisme/L55a), plafond du choc et note de la tête ; `header_spread` : difficulté du geste (L55b)."""
     distance = passer.position.distance_to(target.position)
     header = header_cap_mps is not None
-    travel_s = pass_travel_s(distance, header_cap_mps if header else _speed_cap_mps(passer, lofted), arrival_mps)
+    travel_s = pass_travel_s(distance, header_cap_mps if header else _speed_cap_mps(passer, lofted), arrival_mps, lofted)
     ideal = target.position + target.velocity * (travel_s * dosage_quality(passer, cross))  # dans la course, selon le dosage
     direction, length = pass_error_sigmas(passer, target, opponents, backheel, one_touch, lofted, cross, through,
                                           header, header_spread)
@@ -492,7 +496,7 @@ def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[Playe
 
 def pass_velocity(passer: PlayerState, target: PlayerState, opponents: Sequence[PlayerState] = (),
                   backheel: bool = False, one_touch: bool = False, lofted: bool = False) -> Vec2:
-    """Vitesse du ballon au départ d'une passe vers `pass_aim` : de quoi y arriver à ~6 m/s (plafond 30 m/s)."""
+    """Vitesse du ballon au départ d'une passe vers `pass_aim` : de quoi y arriver à ~8 m/s (plafond 30 m/s)."""
     return pass_launch(passer, target, opponents, backheel, one_touch, lofted)[0]
 
 

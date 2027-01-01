@@ -1,0 +1,11 @@
+reel 389 centres ; partenaires dans la surface 2.94 , défenseurs 5.01
+  par zone : premier poteau 0.15, axe du but 0.20, second poteau 0.20, point de penalty 2.40, abords (16-25 m) 1.52, soutien côté ballon 1.37, côté opposé haut 0.07, milieu en retrait 2.79, couverture 0.29
+  centreur : {'ail': '44%', 'lat': '38%', 'BU': '8%', 'MOC': '5%', 'MDC': '4%', 'DC': '1%'}
+  BU (569) : point de penalty 66%, abords (16-25 m) 13%, axe du but 7%, soutien côté ballon 5%, premier poteau 4%
+  ailier côté ballon (751) : point de penalty 27%, abords (16-25 m) 24%, soutien côté ballon 23%, milieu en retrait 21%, premier poteau 3%
+  ailier opposé (338) : point de penalty 42%, abords (16-25 m) 27%, milieu en retrait 17%, second poteau 10%, côté opposé haut 3%
+  MOC (142) : point de penalty 32%, abords (16-25 m) 27%, soutien côté ballon 20%, milieu en retrait 12%, axe du but 5%
+  MDC (259) : milieu en retrait 43%, abords (16-25 m) 27%, soutien côté ballon 22%, point de penalty 7%, premier poteau 0%
+  latéral côté ballon (290) : soutien côté ballon 51%, milieu en retrait 22%, point de penalty 16%, abords (16-25 m) 9%, couverture 1%
+  latéral opposé (351) : milieu en retrait 54%, abords (16-25 m) 27%, point de penalty 10%, côté opposé haut 5%, second poteau 2%
+  DC (801) : milieu en retrait 60%, couverture 13%, soutien côté ballon 12%, point de penalty 9%, abords (16-25 m) 2%

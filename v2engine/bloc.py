@@ -241,6 +241,7 @@ STAY_HIGH_POSTES = frozenset({"BU", "ATT"})
 # au centre, le bloc calibré n'est pas élargi (1 m de bloc = environ 1,4 tir par équipe, ticket 04) ; la règle n'agit que
 # quand le bloc glisse vers le ballon et viderait le couloir opposé.
 WIDTH_HOLD_M = 23.0
+MONTEE_M, MONTEE_LOIN, AILIER_M = 0.0, 0.5, 0.0  # essai 03k
 # Fondu de la règle au dernier tiers (réserve A1 de l'expert, 04/12/2026 ; proposé par Claude et retenu par délégation) :
 # entière tant que le ballon est à moins de `FINAL_THIRD_M` (70 m) du but de l'équipe, elle s'efface linéairement sur
 # `WIDTH_FADE_M` au-delà (nulle à 80 m), en possession installée comme au dernier tiers. Elle suit le ballon, pas la
@@ -813,6 +814,14 @@ class Bloc:
             x, y = x + share * (bx - x), y + share * (by - y)
         if situation in _HELD_SITUATIONS:  # largeur tenue (ticket v2-realisme/09b), effacée au-delà de 70 m
             y = self._held_width(player, y, _progress(player.team, ball.x))
+            prog, side = _progress(player.team, ball.x), player.home_target.y - _CENTER.y
+            if player.poste in ("LB", "RB", "LWB", "RWB") and MONTEE_M:
+                near = 1.0 if side * (ball.y - _CENTER.y) >= 0.0 else MONTEE_LOIN
+                x += (1.0 if player.team == "home" else -1.0) * MONTEE_M * near * min(1.0, max(0.0, (prog - 45.0) / 35.0))
+            if player.poste in ("AG", "AD") and AILIER_M and abs(side) > _ON_AXIS_M:
+                want = AILIER_M * min(1.0, max(0.0, (FINAL_THIRD_M + 15.0 - prog) / 15.0))
+                if (y - _CENTER.y) * math.copysign(1.0, side) < want:
+                    y = _CENTER.y + math.copysign(want, side)
         return clamp_to_pitch(Vec2(x, y))
 
     def _held_width(self, player: PlayerState, y: float, ball_progress: float = 0.0) -> float:
