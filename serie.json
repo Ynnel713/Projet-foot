@@ -1,0 +1,37 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "base",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/passe_pression.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "L2",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/passe_pression.py jouer {debut} {n} {sortie} possession.LOB_ERROR_FACTOR=2.6",
+   "reunir": ""
+  },
+  {
+   "nom": "U",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/passe_pression.py jouer {debut} {n} {sortie} premiere=0.35,5",
+   "reunir": ""
+  },
+  {
+   "nom": "L2U",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/passe_pression.py jouer {debut} {n} {sortie} possession.LOB_ERROR_FACTOR=2.6 premiere=0.35,5",
+   "reunir": ""
+  }
+ ]
+}
