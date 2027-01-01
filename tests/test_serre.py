@@ -130,3 +130,20 @@ def test_lecture_affichee(tmp_path, capsys):
     S.lire([str(tmp_path)])
     out = capsys.readouterr().out
     assert "en faute 50%" in out and "(Aggression) 0.400" in out and "facteur de faute moyen 1.500" in out and "devant le but  perdu en 5 s 100.0%" in out
+
+
+def test_le_porteur_reel_vient_des_possessions_du_fournisseur():
+    """`format-court/1.04` : le suivi tait souvent le nom du porteur ; ses prises serrées étaient perdues."""
+    def image(i, a=50.0, jeu=True):
+        return (i * 0.2, 2 * i, {"A": ("home", a, 34.0, False), "Z": ("away", 51.0, 34.0, False), "G": ("away", 50.5, 34.0, True)}, jeu)
+    found, shots = S.lignes_reelles([image(0), image(1), image(2), image(3, jeu=False), image(4)], [(1, 3, "A"), (8, 9, "Z")], [(3, "home")])
+    assert [r[2] for r in found] == ["A", "A", None, None, "Z"]  # possession commencée entre deux images : lue dès la première
+    assert found[0][1] == "home" and found[0][4] == [1.0]  # le gardien adverse, à 0,5 m, ne compte pas
+    assert found[3][5] is True and found[3][6] == "away"  # arrêt : l'équipe du premier porteur qui suit
+    assert found[4][3] == (105 - 51.0, 68 - 34.0)  # toujours dans le sens de l'attaque
+    assert shots == [(pytest.approx(0.2 - S.PAS_S), "home")]
+
+
+def test_le_ballon_du_gardien_reel_n_est_pas_une_prise():
+    image = (0.0, 0, {"G": ("home", 5.0, 34.0, True), "Z": ("away", 6.0, 34.0, False)}, True)
+    assert S.lignes_reelles([image], [(0, 1, "G")], [])[0][0][4] is None
