@@ -21,7 +21,7 @@ from v2engine.contextes import CHOIX_DU_COTE, contextual_rating
 from v2engine import freinage, hauteur, portee
 from v2engine.flux import TIR
 from v2engine.geometry import Vec2, in_penalty_area
-from v2engine.movement import PlayerState, accel_tau_s, direction_speed_factor, max_speed_mps, time_to_cover_s
+from v2engine.movement import PlayerState, accel_tau_s, distance_covered_m, direction_speed_factor, max_speed_mps, time_to_cover_s
 
 # Distance de tir maximale (m) : au-delà, l'option « tirer » n'existe pas pour le porteur (voir
 # `decision.py`, qui choisit QUAND tirer). Constante validée par le propriétaire (24/10/2026,
@@ -342,7 +342,7 @@ FLYING = "en vol"  # issue provisoire d'un tir en vol dans la trace, remplacée 
 # avant) ; à reprendre avec la puissance de frappe (`v2-collectif/35a`), qui rendra les tirs plus rapides.
 KEEPER_REACTION_S = 0.30
 KEEPER_STANDING_REACH_M = 1.0
-KEEPER_DIVE_REACH_M = 2.8
+KEEPER_DIVE_REACH_M = 2.4
 # Plongeon recalé au ticket v2-realisme/05l (22/11/2026, recommandation retenue par délégation du propriétaire) :
 # 3,0 -> 6,0 m/s, avec la visée (`AIM_INSIDE_POST_M`). Rejeu de 596 tirs de 20 matchs du banc avec les lois de la
 # résolution (`_aimed`) : part des cadrés arrêtés 45 -> 58,5 % dans la surface, 61 -> 81 % hors surface (repères environ
@@ -350,8 +350,11 @@ KEEPER_DIVE_REACH_M = 2.8
 # Vitesse moyenne de la main du gardien, ordre de grandeur (mesure directe non trouvée). Le 05h l'avait baissée de 4 à
 # 3 m/s quand les tirs partaient surtout de 25 à 30 m (section 22). `format-court/03h` : 6,0 -> 4,5 m/s, avec les frappes à leur
 # vitesse réelle (`SHOT_SPEED_FOOT`) : chance d'un tir propre contre la table réelle (`base_chance`) 1,14 à 8 m, 1,18 à 11 m, 0,80 à
-# 16 m et 0,88 à 20 m (1,65, 1,99, 1,11 et 0,88 avant).
-KEEPER_DIVE_MPS = 4.5
+# 16 m et 0,88 à 20 m (1,65, 1,99, 1,11 et 0,88 avant), gardien à 1 m de sa ligne. `format-court/03j` : gardien à sa vraie place
+# (`gardien.DEPTH_POINTS`), portée selon la hauteur (`lateral_reach_m`), plongeon 5,0 m/s et 2,4 m au plus, pas chassés comptés à
+# part : rapport à la table réelle 1,26 à 8 m, 1,24 à 11 m, 1,00 à 14 m, 0,95 à 17 m, 1,06 à 20 m, 0,99 à 23 m, 1,05 à 26 m, 1,32
+# à 29 m ; chance toujours décroissante (avant : 0,43 à 20 m, 2,31 à 29 m).
+KEEPER_DIVE_MPS = 5.0
 
 
 # Appuis au moment du tir (ticket v2-realisme/03f, proposé le 22/11/2026, validé par délégation permanente du
@@ -359,6 +362,12 @@ KEEPER_DIVE_MPS = 4.5
 # `decision.REACTION_S`) ; déjà lancé vers le ballon, sa portée de ce côté grandit de sa vitesse vers lui fois le temps
 # d'élan, `min(temps de vol, KEEPER_REACTION_S)` ; à contre-pied, elle baisse d'autant (jamais sous 0). Aucune constante
 # nouvelle ; part de la vitesse gardée pendant la réaction : non trouvée (toute, comme au `decision`).
+
+
+# Pas chassés avant le plongeon (`format-court/03j`) : sur une frappe de loin, le temps qui reste une fois le plongeon complet assuré
+# sert à se déplacer de côté, à l'allure de tout joueur (`movement` : pas chassés, montée en vitesse) ; joueur moyen.
+_STEP_SPEED_MPS = max_speed_mps(60.0) * direction_speed_factor(Vec2(1.0, 0.0), Vec2(0.0, 1.0))
+_STEP_TAU_S = accel_tau_s(60.0)
 
 
 def keeper_reach_m(elapsed_s: float, toward_mps: float = 0.0, reaction_s: float = KEEPER_REACTION_S,
@@ -369,7 +378,24 @@ def keeper_reach_m(elapsed_s: float, toward_mps: float = 0.0, reaction_s: float 
     v2-attributs-restants/03b1 et 03d), gardien moyen par défaut."""
     dive = dive_mps * max(0.0, elapsed_s - reaction_s)
     carry = toward_mps * min(max(0.0, elapsed_s), reaction_s)
-    return max(0.0, min(KEEPER_DIVE_REACH_M, standing_m + dive) + carry)
+    spare = elapsed_s - reaction_s - (KEEPER_DIVE_REACH_M - standing_m) / dive_mps  # temps qu'il lui reste avant de plonger au plus loin
+    steps = distance_covered_m(0.0, _STEP_SPEED_MPS, _STEP_TAU_S, spare) if spare > 0.0 else 0.0
+    return max(0.0, min(KEEPER_DIVE_REACH_M, standing_m + dive) + steps + carry)
+
+
+# Portée selon la hauteur du ballon (`format-court/03j`, D-169) : mains à `KEEPER_HANDS_M` du sol avant le plongeon, un ballon plus
+# haut demande aussi de monter : sa portée est une distance à parcourir en diagonale (`lateral_reach_m`), sous le plafond de ses
+# mains (`portee.player_ceiling_m`). Une lucarne demande donc plus de temps qu'un ballon à mi-hauteur. Au jugement du tireur, trois
+# bandes de sa portée (`_REACH_EDGES`), lues en leur milieu.
+KEEPER_HANDS_M = 1.0
+_REACH_EDGES = (0.0, 0.5, 0.8, 1.0)
+_REACH_MIDS = (0.25, 0.65, 0.9)
+
+
+def lateral_reach_m(reach_m: float, z_m: float) -> float:
+    """Portée de côté (m) du gardien sur un ballon dont le bas est à `z_m`, pour une portée `reach_m` à hauteur de ses mains."""
+    climb = max(0.0, z_m - KEEPER_HANDS_M)
+    return math.sqrt(max(0.0, reach_m * reach_m - climb * climb))
 
 
 # Notes du gardien sur l'arrêt (ticket v2-attributs-restants/03b1, proposé le 22/11/2026, retenu par délégation du
@@ -390,13 +416,13 @@ KEEPER_STANDING_BOUNDS_M = (0.6, 1.25)
 # Détente du gardien (lot v2-attributs-restants/L37, ticket 03d ; proposé le 06/12/2026, retenu par délégation du
 # propriétaire du 03/12/2026 ; chiffres réels non trouvés, ordres de grandeur) : Agility règle la vitesse du plongeon,
 # `KEEPER_DIVE_MPS` à `KEEPER_AGILITY_REFERENCE_NOTE`, plus `KEEPER_DIVE_MPS_PER_POINT` par point, bornée par
-# `KEEPER_DIVE_BOUNDS_MPS` (25 : 3,3 m/s ; 85 : 5,1 m/s). Elle joue sur les tirs qui passent pendant le plongeon, entre
+# `KEEPER_DIVE_BOUNDS_MPS` (25 : 3,7 m/s ; 85 : 5,7 m/s ; pente et bornes recalées dans le même rapport au `format-court/03j`). Elle joue sur les tirs qui passent pendant le plongeon, entre
 # la fin de la réaction (Reflexes) et la portée maximale (`KEEPER_DIVE_REACH_M`, la même pour tous : la taille ne la règle
 # pas, son effet est reporté au ticket de la hauteur du tir, mesure du lot L37). Gardien sans note d'Agility : la
 # référence.
 KEEPER_AGILITY_REFERENCE_NOTE = 65.0
-KEEPER_DIVE_MPS_PER_POINT = 0.03
-KEEPER_DIVE_BOUNDS_MPS = (3.0, 5.25)
+KEEPER_DIVE_MPS_PER_POINT = 0.033
+KEEPER_DIVE_BOUNDS_MPS = (3.3, 5.8)
 # Face-à-face (ticket v2-realisme/03e, déplacé ici au 03b1 pour servir aussi à l'arrêt) : un adversaire de champ à
 # `ONE_ON_ONE_RANGE_M` ou moins du but, sans défenseur de champ sur sa ligne de tir ni assez près pour gêner sa frappe
 # (pression au tir nulle, ticket v2-realisme/L153, DEC-047).
@@ -850,7 +876,7 @@ def _read_cover(plus, minus, read: int):
 
 def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
                  sigma: float, opponents: list[PlayerState] = (), mates: list[PlayerState] = (), read: int = 0,
-                 spread: float = 0.0) -> tuple[list[tuple[float, float]], list[tuple[float, float]], float]:
+                 spread: float = 0.0) -> tuple[list[tuple[float, float]], list[tuple[float, float, float]]]:
     """Écarts de tir qui donnent un but en largeur : l'angle du but privé de l'angle que couvre le gardien
     (`_keeper_cover`). Sans gardien identifiable (effectif synthétique), repli neutre comme `keeper_position_factor` :
     gardien bien placé, à `KEEPER_REFERENCE_M` de sa ligne sur l'axe du tir. Rend aussi les écarts du but que le
@@ -876,31 +902,43 @@ def _goal_angles(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
                        for side in (1.0, -1.0))
         covered = _read_cover(plus, minus, read)
     if covered is None:
-        return [], [], 0.0  # le ballon passe forcément à sa portée
+        return [], []  # le ballon passe forcément à sa portée
     if not covered or covered[1] <= low or covered[0] >= high:
-        return [(low, high)], [], 0.0
+        return [(low, high)], []
     to_goal = shooter.position.distance_to(goal)
     along = (keeper_at.x - shooter.position.x) * axis.x + (keeper_at.y - shooter.position.y) * axis.y
     ceiling = portee.player_ceiling_m(keeper) if keeper is not None else portee.neutral_keeper_ceiling_m()
-    limit = _under_error(sigma, to_goal, _flight_time_s(min(max(along, 0.0), to_goal), speed), ceiling, speed)
-    bar = math.atan2(GOAL_HEIGHT_M - SHOT_AIM_HEIGHT_M, to_goal)  # écart limite sous la barre (`on_target_axes`)
-    over_hands = max(0.0, _STANDARD_NORMAL.cdf(bar / sigma) - _STANDARD_NORMAL.cdf(limit / sigma)) \
-        / _STANDARD_NORMAL.cdf(bar / sigma)
-    if over_hands > 0.0:  # il recule (`match._falls_back`) : au tiers, aux deux tiers ou au bout du chemin vers sa ligne
-        reaction, standing, dive = profile
-        passing = min(max(along, 0.0), to_goal)
-        here, still = keeper_reach_m(_flight_time_s(passing, speed), 0.0, reaction, standing, dive), over_hands
+    bar = _STANDARD_NORMAL.cdf(math.atan2(GOAL_HEIGHT_M - SHOT_AIM_HEIGHT_M, to_goal) / sigma)  # part des tirs sous la barre
+    passing = min(max(along, 0.0), to_goal)
+    elapsed = _flight_time_s(passing, speed)
+
+    def over(top: float, when: float) -> float:  # part des tirs sous la barre qui passent plus haut que `top` à l'instant `when`
+        return max(0.0, 1.0 - min(1.0, _STANDARD_NORMAL.cdf(_under_error(sigma, to_goal, when, top, speed) / sigma) / bar))
+    reaction, standing, dive = profile
+    here = keeper_reach_m(elapsed, 0.0, reaction, standing, dive)
+    # plus le ballon passe loin de lui, moins il l'atteint haut (`lateral_reach_m`)
+    tops = [min(ceiling, KEEPER_HANDS_M + here * math.sqrt(1.0 - u * u)) for u in _REACH_MIDS]
+    lost = [over(top, elapsed) for top in tops]
+    if max(lost) > 0.0:  # il recule (`match._falls_back`) : au tiers, aux deux tiers ou au bout du chemin vers sa ligne
         for share in (1.0 / 3.0, 2.0 / 3.0, 1.0):
             when = _flight_time_s(passing + share * (to_goal - passing), speed)
             left = when - keeper_return_s(keeper, share * abs(keeper_at.x - goal.x))
-            if left > reaction:
-                lost = 1.0 - min(1.0, keeper_reach_m(left, 0.0, reaction, standing, dive) / here)  # largeur qu'il n'a plus
-                under = _STANDARD_NORMAL.cdf(min(_under_error(sigma, to_goal, when, ceiling, speed), bar) / sigma) \
-                    / _STANDARD_NORMAL.cdf(bar / sigma)
-                still = min(still, 1.0 - under + under * lost)
-        over_hands = min(over_hands, still)
-    return ([(lo, hi) for lo, hi in ((low, covered[0]), (covered[1], high)) if hi > lo],
-            [(max(low, covered[0]), min(high, covered[1]))], over_hands)
+            if left <= reaction:
+                continue
+            reach = keeper_reach_m(left, 0.0, reaction, standing, dive)
+            for band, u in enumerate(_REACH_MIDS):
+                if lost[band] > 0.0 and u * here < reach:  # de là, à la même distance de côté
+                    top = min(ceiling, KEEPER_HANDS_M + math.sqrt(reach * reach - (u * here) ** 2))
+                    lost[band] = min(lost[band], over(top, when))
+    middle = _relative(shooter.position, axis, keeper_at)
+    kept_out = []
+    for (u0, u1), part in zip(zip(_REACH_EDGES, _REACH_EDGES[1:]), lost):
+        for edge in covered:  # de part et d'autre de lui, jusqu'à chaque bord de sa portée
+            lo, hi = sorted((middle + u0 * (edge - middle), middle + u1 * (edge - middle)))
+            lo, hi = max(low, lo), min(high, hi)
+            if hi > lo:
+                kept_out.append((lo, hi, part))
+    return [(lo, hi) for lo, hi in ((low, covered[0]), (covered[1], high)) if hi > lo], kept_out
 
 
 def _flight_shares(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
@@ -914,9 +952,9 @@ def _flight_shares(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
     au centre du but ; avec `aims` (rad, ticket v2-realisme/05l), la liste des trois parts pour chaque visée, découpes calculées une fois."""
     sigma = shot_error_sigma(shooter, goal, opponents)
     _, under = on_target_axes(shooter, goal, opponents)
-    scoring, kept_out, over_hands = _goal_angles(shooter, goal, keeper, sigma, opponents, mates, read, spread)
+    scoring, kept_out = _goal_angles(shooter, goal, keeper, sigma, opponents, mates, read, spread)
     covers = _block_covers(shooter, goal, opponents, sigma, spread)
-    cuts = sorted({-math.inf, math.inf, *(c for span in scoring + kept_out for c in span),
+    cuts = sorted({-math.inf, math.inf, *(c for span in scoring for c in span), *(c for lo, hi, _ in kept_out for c in (lo, hi)),
                    *(c for c_lo, c_hi, _, _ in covers for c in (c_lo, c_hi))})
     slices = []
     for lo, hi in zip(cuts, cuts[1:]):
@@ -926,7 +964,7 @@ def _flight_shares(shooter: PlayerState, goal: Vec2, keeper: PlayerState | None,
         # part des tirs sous la barre qui marquent : tous hors de la portée du gardien, ceux qui passent au-dessus de
         # ses mains dans sa portée (03b ; ponytail : hauteur au-dessus du gardien indépendante de celle des contres)
         scores = 1.0 if any(g_lo <= lo and hi <= g_hi for g_lo, g_hi in scoring) else \
-            over_hands if any(k_lo <= lo and hi <= k_hi for k_lo, k_hi in kept_out) else 0.0
+            next((part for k_lo, k_hi, part in kept_out if k_lo <= lo and hi <= k_hi), 0.0)
         slices.append((lo, hi, through, through_scoring, scores))
 
     def shares(aim: float) -> tuple[float, float, float]:
@@ -1006,10 +1044,10 @@ def neutral_open_chance(shooter: PlayerState, goal: Vec2, keeper: PlayerState | 
     return physical_shot_chance(neutral, goal, neutral_keeper, rivals, mates)
 
 
-def post_shot_xg(gap_m: float, elapsed_s: float, toward_mps: float = 0.0) -> float:
+def post_shot_xg(gap_m: float, elapsed_s: float, toward_mps: float = 0.0, height_m: float = 0.0) -> float:
     """xG après frappe d'un tir cadré qui passe à `gap_m` du gardien `elapsed_s` après la frappe ; `toward_mps` : son
-    élan à la frappe vers le ballon (ticket 03f)."""
-    return 1.0 / (1.0 + math.exp(-(gap_m - keeper_reach_m(elapsed_s, toward_mps)) / PSXG_SPREAD_M))
+    élan à la frappe vers le ballon (ticket 03f) ; `height_m` : hauteur du ballon à son passage (`format-court/03j`)."""
+    return 1.0 / (1.0 + math.exp(-(gap_m - lateral_reach_m(keeper_reach_m(elapsed_s, toward_mps), height_m)) / PSXG_SPREAD_M))
 
 
 def draw_shot_error(shooter: PlayerState, goal: Vec2, opponents: list[PlayerState],
