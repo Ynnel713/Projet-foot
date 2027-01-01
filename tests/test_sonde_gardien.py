@@ -21,8 +21,8 @@ from v2engine import gardien, match, shooting
 from v2engine.flux import PASSE
 from v2engine.geometry import Vec2
 
-NAMES = ("keeper_profile", "keeper_lean_odds", "keeper_reaction", "keeper_reach_m", "_keeper_reaches", "save_outcome", "pass_launch",
-         "_build_players")
+NAMES = ("keeper_profile", "keeper_lean_odds", "keeper_reaction", "keeper_reach_m", "lateral_reach_m", "_keeper_reaches",
+         "save_outcome", "pass_launch", "_build_players")
 
 
 @lru_cache(maxsize=None)
@@ -126,6 +126,17 @@ def test_un_tir_plante_a_60_et_a_85(probe, gap, elapsed, face, reflexes, duel):
     seen = {a: (c["bas"], c["haut"]) for a, c in probe.replay.items()}
     assert seen == {sg.REFLEXES: reflexes, **({sg.FACE: duel} if face else {})}
     assert probe.checks["tirs"] == probe.checks["tirs, même issue"] == 1
+
+
+@pytest.mark.parametrize("height, ceiling, saved", [(0.5, 2.6, 1), (2.2, 2.6, 0), (0.5, 0.4, 0)])
+def test_la_hauteur_du_ballon_reduit_la_portee_rejouee(probe, height, ceiling, saved):
+    """D-172 : même écart, un ballon haut (ou au-dessus de ses mains) n'est plus arrêté."""
+    profile = match.keeper_profile(_keeper(Reflexes=85), False)
+    match.keeper_reaction(0.5, 2.0, profile[0], profile[1], False)
+    match.lateral_reach_m(match.keeper_reach_m(0.5, 0.0, *profile), height)
+    probe.ceiling = ceiling
+    probe._shot(bool(saved), True, None)
+    assert probe.replay[sg.REFLEXES]["haut"] == saved and probe.checks["tirs, même issue"] == 1
 
 
 def test_l_ecran_retarde_les_deux_notes(probe):

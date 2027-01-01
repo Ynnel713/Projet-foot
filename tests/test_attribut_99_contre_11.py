@@ -771,12 +771,66 @@ def _arguments(params, subject, players, ball_at, calm: bool = False):
     return values
 
 
-def resolution_effects(attributes: list[str], frozen: tuple[bytes, ...]) -> dict:
+# Second joueur d'une résolution (dette D-149, ticket format-court/1.02) : le porteur face au tacleur, le défenseur face au
+# dribbleur, le gardien face au tireur, le receveur d'une passe. Ses notes varient, celles du premier joueur restent.
+SHOT_FROM_M = (14.0, 4.0)  # tireur mis à cette place (profondeur, écart à l'axe) pour lire les notes du gardien
+
+
+def second_player_functions() -> list[tuple[str, str, list[tuple[str, str]], str, str]]:
+    """(module, fonction, paramètres sans défaut du reste, nom du premier joueur, nom du second) : mêmes fonctions que
+    `resolution_functions`, une entrée par autre joueur nommé en paramètre (gardien par défaut compris)."""
+    found = []
+    for path in sorted(ENGINE.glob("*.py")):
+        for node in ast.parse(path.read_text(encoding="utf-8")).body:
+            if not isinstance(node, ast.FunctionDef) or node.name.startswith("_") or not node.args.args:
+                continue
+            params = [(a.arg, ast.unparse(a.annotation) if a.annotation else "") for a in node.args.args]
+            if params[0][1] not in ("PlayerState", "PlayerState | None") or ast.unparse(node.returns or ast.Constant(0)) not in RETURNS:
+                continue
+            required = params[1:len(params) - len(node.args.defaults)]
+            for name, annotation in params[1:]:
+                if annotation in ("PlayerState", "PlayerState | None"):
+                    found.append((path.stem, node.name, [p for p in required if p[0] != name], params[0][0], name))
+    return found
+
+
+def _second_calls(functions, subject, scene) -> list[tuple[str, object, list]]:
+    """Appels où `subject` est le second joueur ; le premier est son partenaire (passe, appel) ou son adversaire le plus
+    proche ; un gardien fait face à un tireur placé à `SHOT_FROM_M`. Les autres arguments sont ceux du premier joueur."""
+    from v2engine.geometry import Vec2
+    calls = []
+    for module, name, function, params, first_name, second in functions:
+        keeper = second == "keeper"
+        if keeper and subject.poste != "GK":
+            continue
+        mate = first_name in ("passer", "runner")
+        first = min((p for p in scene.players if p is not subject and p.poste != "GK" and (p.team == subject.team) == mate),
+                    key=lambda p: p.position.distance_to(subject.position))
+        players = scene.players
+        if keeper:
+            depth, side = SHOT_FROM_M
+            placed = replace(first, position=Vec2(depth if subject.team == "home" else 105.0 - depth, 34.0 + side))
+            players = [placed if p is first else p for p in players]
+            first = placed
+        arguments = _arguments(params, first, players, scene.ball.position)
+        if arguments is not None:
+            named = {key: value for (key, _), value in zip(params, arguments)}
+
+            def call(player, _function=function, _first=first, _named=named, _second=second):
+                return _function(_first, **_named, **{_second: player})
+            calls.append((f"{module}.{name}:{second}", call, []))
+    return calls
+
+
+def resolution_effects(attributes: list[str], frozen: tuple[bytes, ...], second: bool = False) -> dict:
     """(instant, joueur, attribut) -> {"low", "high"} : sorties des fonctions de résolution à 11 et à 99 (Outcome dont
-    `values` est le tuple des sorties ; rôle et action vides)."""
+    `values` est le tuple des sorties ; rôle et action vides). `second` : le joueur suivi est le second de la fonction, et
+    la grandeur s'écrit `module.fonction:paramètre`."""
     import importlib
     functions = [(f"{m}.{f}", getattr(importlib.import_module(f"v2engine.{m}"), f), params)
                  for m, f, params in resolution_functions()]
+    seconds = [(m, f, getattr(importlib.import_module(f"v2engine.{m}"), f), params, first, other)
+               for m, f, params, first, other in second_player_functions()] if second else []
     log = _ReadLog()
     log.install()
     try:
@@ -785,8 +839,8 @@ def resolution_effects(attributes: list[str], frozen: tuple[bytes, ...]) -> dict
         for index in range(0, len(frozen), step)[:RESOLUTION_INSTANTS]:
             scene = pickle.loads(frozen[index])[0]
             for subject in scene.players:
-                calls = []
-                for label, function, params in functions:
+                calls = _second_calls(seconds, subject, scene)
+                for label, function, params in () if second else functions:
                     arguments = _arguments(params, subject, scene.players, scene.ball.position)
                     if arguments is not None:
                         calls.append((label, function, arguments))
@@ -913,6 +967,61 @@ def test_aucun_double_comptage_aux_frontieres_de_la_resolution():
                              resolution_quantity, _declared())
     assert not pairs, "Paires d'attributs sur une même sortie de résolution (R1) :\n" + "\n".join(
         f"{' + '.join(sorted(k))} : {len(v)} cas, par ex. {v[0]}" for k, v in sorted(pairs.items(), key=lambda kv: sorted(kv[0])))
+
+
+def second_player_rows(text: str) -> dict[str, tuple[set[str], str]]:
+    """Table « Second joueur d'un duel » de la carte : grandeur -> (notes déclarées, décision)."""
+    section = text.split("\n### Second joueur d'un duel", 1)[1].split("\n### ", 1)[0]
+    rows = {}
+    for line in section.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("| `"):
+            assert len(cells) == 4 and cells[0].strip("`") not in rows, line
+            rows[cells[0].strip("`")] = ({a.strip() for a in cells[1].split(",")}, cells[3])
+    return rows
+
+
+def second_player_notes(found: dict) -> dict[str, set[str]]:
+    """Grandeur `module.fonction:paramètre` -> notes du second joueur qui la changent à plusieurs, pour un même joueur."""
+    notes: dict[str, set[str]] = {}
+    for pair, cases in resolution_double_counts(found).items():
+        for case in cases:
+            notes.setdefault(resolution_quantity(case), set()).update(pair)
+    return notes
+
+
+def _second_player_gaps(seeds: tuple[int, ...]) -> tuple[dict, dict]:
+    """(notes trouvées hors de la table, notes de la table qui n'agissent plus)."""
+    found: dict[str, set[str]] = {}
+    for seed in seeds:  # graine par graine : `RESOLUTION_INSTANTS` instants de chacune, pas de toutes ensemble
+        for quantity, notes in second_player_notes(resolution_effects(attributes_to_test(), instants((seed,)), second=True)).items():
+            found.setdefault(quantity, set()).update(notes)
+    rows = {quantity: notes for quantity, (notes, _) in second_player_rows(CARTE.read_text(encoding="utf-8")).items()}
+    return ({q: n - rows.get(q, set()) for q, n in found.items() if n - rows.get(q, set())},
+            {q: n - found.get(q, set()) for q, n in rows.items() if n - found.get(q, set())})
+
+
+def test_notes_du_second_joueur_d_un_duel_declarees():
+    """D-149 : les notes du second joueur (défenseur, porteur, gardien, receveur) qui changent ensemble une même sortie
+    sont exactement celles de la table de la carte."""
+    undeclared, unused = _second_player_gaps(SCENE_SEEDS)
+    assert not undeclared and not unused, f"hors de la table : {undeclared} ; n'agissent plus : {unused}"
+
+
+@pytest.mark.integration
+def test_integration_notes_du_second_joueur_sur_32_graines():
+    undeclared, unused = _second_player_gaps(INTEGRATION_SEEDS)
+    assert not undeclared and not unused, f"hors de la table : {undeclared} ; n'agissent plus : {unused}"
+
+
+def test_note_ajoutee_au_second_joueur_detectee(monkeypatch):
+    """Cas négatif : Strength du porteur, seule au tacle, rejointe par Balance (ancien défaut A3) : la paire est vue."""
+    from v2engine import duel
+    original = duel.tackle_success_probability
+    monkeypatch.setattr(duel, "tackle_success_probability",
+                        lambda tackler, holder: original(tackler, holder) * (1.0 - duel.effective_rating(holder, "Balance") / 1000.0))
+    found = second_player_notes(resolution_effects(["Balance", "Strength"], instants(SCENE_SEEDS[:1]), second=True))
+    assert found.get("duel.tackle_success_probability:holder") == {"Balance", "Strength"}
 
 
 def test_les_acceptations_servent_encore():
