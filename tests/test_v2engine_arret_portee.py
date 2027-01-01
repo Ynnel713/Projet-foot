@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import math
 
+import pytest
+
 from tests.scenes import fixed_shot_speed
 from v2engine import match
 from v2engine.ball_state import BallState, ShotFlight
@@ -13,7 +15,7 @@ from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.match import GOAL_CENTER_Y, _step_ball
 from v2engine.movement import PlayerState
 from v2engine.occasion import ChanceTracker
-from v2engine.shooting import (FLYING, HELD, KEEPER_DIVE_REACH_M, KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, PARRIED,
+from v2engine.shooting import (FLYING, HELD, KEEPER_DIVE_MPS, KEEPER_DIVE_REACH_M, KEEPER_REACTION_S, KEEPER_STANDING_REACH_M, PARRIED,
                                TIPPED, keeper_reach_m)
 from v2engine.trace import ShotEvent
 
@@ -50,7 +52,10 @@ def _shoot(monkeypatch, distance_m: float, lateral_m: float, keeper_y: float = 0
 def test_the_reach_grows_after_the_reaction_time_up_to_a_full_dive() -> None:
     assert keeper_reach_m(0.0) == keeper_reach_m(KEEPER_REACTION_S) == KEEPER_STANDING_REACH_M
     assert KEEPER_STANDING_REACH_M < keeper_reach_m(KEEPER_REACTION_S + 0.2) < KEEPER_DIVE_REACH_M
-    assert keeper_reach_m(5.0) == KEEPER_DIVE_REACH_M
+    full = KEEPER_REACTION_S + (KEEPER_DIVE_REACH_M - KEEPER_STANDING_REACH_M) / KEEPER_DIVE_MPS
+    assert keeper_reach_m(full) == pytest.approx(KEEPER_DIVE_REACH_M)
+    # au-delà, il a le temps de pas chassés avant de plonger (`format-court/03j`)
+    assert KEEPER_DIVE_REACH_M < keeper_reach_m(full + 0.3) < keeper_reach_m(full + 0.6) < KEEPER_DIVE_REACH_M + 1.5
 
 
 def test_a_central_shot_from_20_m_is_saved_and_the_time_and_gap_are_traced(monkeypatch) -> None:

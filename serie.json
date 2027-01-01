@@ -1,0 +1,85 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "h-base",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB=0 decision.CHIP=0 decision.AIR_FREE=0",
+   "reunir": ""
+  },
+  {
+   "nom": "c-base",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB=0 decision.CHIP=0 decision.AIR_FREE=0",
+   "reunir": ""
+  },
+  {
+   "nom": "h-lobe",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.CHIP=0",
+   "reunir": ""
+  },
+  {
+   "nom": "c-lobe",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.CHIP=0",
+   "reunir": ""
+  },
+  {
+   "nom": "h-tout",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "c-tout",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "h-ouvert",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=2",
+   "reunir": ""
+  },
+  {
+   "nom": "c-ouvert",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=2",
+   "reunir": ""
+  },
+  {
+   "nom": "h-centres",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/passes_hautes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=2 decision.AIR_FREE=2",
+   "reunir": ""
+  },
+  {
+   "nom": "c-centres",
+   "ref": "",
+   "debut": 0,
+   "n": 48,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} decision.LOB_GROUND=2 decision.AIR_FREE=2",
+   "reunir": ""
+  }
+ ]
+}

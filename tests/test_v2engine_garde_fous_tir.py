@@ -9,6 +9,7 @@ import pytest
 
 from tests.scenes import player
 from v2engine.decision import evaluate_options
+from v2engine.gardien import placement
 from v2engine.geometry import PITCH_LENGTH_M, Vec2
 from v2engine.match import GOAL_CENTER_Y
 from v2engine.shooting import physical_shot_chance
@@ -40,4 +41,6 @@ def test_never_binary() -> None:
         assert 0.1 < physical_shot_chance(easy, GOAL, KEEPER, [KEEPER]) < 0.9
     for long_shots in (20, 99):  # frappe difficile, à 28 m : jamais impossible, jamais probable
         hard = player("Buteur", "home", PITCH_LENGTH_M - 28.0, GOAL_CENTER_Y, "BU", Long_Shots=long_shots)
-        assert 0.005 < physical_shot_chance(hard, GOAL, KEEPER, [KEEPER]) < 0.3
+        placed = player("Gardien", "away", 0.0, 0.0, "GK")  # à sa place pour ce ballon (2,8 m ; `format-court/03j`)
+        placed.position = placement(placed, hard.position)
+        assert 0.005 < physical_shot_chance(hard, GOAL, placed, [placed]) < 0.3

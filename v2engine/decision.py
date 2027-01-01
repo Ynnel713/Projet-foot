@@ -190,6 +190,8 @@ SATURATED_EXTRA_LOSS_PASS = 0.03
 # coéquipier (estimation d'un joueur : le duel aérien n'existe pas encore, ticket v2-realisme/15b). Perdue, elle l'est
 # là où elle retombe. Decisions et Composure jouent par la perception, comme pour toute option.
 LONG_BALL_WON = 0.5
+LOB_MIN_M, LOB_GROUND = 15.0, 0.7
+LOB, CHIP, AIR_FREE = 1.0, 1.0, 1.0  # essai
 LONG_BALL_POSTES = frozenset({"BU", "ATT", "SA", "AG", "AD", "MOC"})
 # Contre au départ d'une relance longue (ticket v2-collectif/15e2b, R2, constantes validées par le propriétaire le
 # 03/12/2026) : un ballon frappé en l'air n'a pas encore pris de hauteur au premier mètre ; un adversaire à
@@ -659,6 +661,33 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
                                                                  third_man=third_man, arrival_mps=arrival,
                                                                  through=True).value)
             options.append(replace(option, target=mate, spot=spot, through=True, arrival_mps=arrival))
+            if CHIP and not one_touch:
+                low = pass_success_probability(holder, aimed, opponents if seen_opponents is None else seen_opponents, through=True,
+                                               arrival_mps=arrival)
+                if low < LOB_GROUND and holder.position.distance_to(spot) >= LOB_MIN_M:
+                    chip = _pass_option(holder, aimed, opponents, seen_full, team, mode, share, held, margin, seen_line, gene,
+                                        turn, False, third_man=third_man, arrival_mps=arrival, through=True, lofted=True)
+                    if seen_opponents is not None:
+                        chip = replace(chip, seen_value=_pass_option(holder, aimed, seen_opponents, seen_full, team, mode, share, held,
+                                       margin, seen_line, gene, turn, False, third_man=third_man, arrival_mps=arrival,
+                                       through=True, lofted=True).value)
+                    options.append(replace(chip, target=mate, spot=spot, through=True, arrival_mps=arrival))
+    if LOB and not one_touch:
+        believed = opponents if seen_opponents is None else seen_opponents
+        for mate in teammates:
+            if mate.poste == "GK" or holder.position.distance_to(mate.position) < LOB_MIN_M \
+                    or (build_up and mate.poste in LONG_BALL_POSTES and holder.position.distance_to(mate.position) > LONG_PASS_M) \
+                    or (in_cross_zone(holder.position, goal) and in_penalty_area(team, mate.position)) \
+                    or is_clearly_offside(team, mate.position, holder.position, opponents, margin, seen_line) \
+                    or pass_success_probability(holder, mate, believed) >= LOB_GROUND:
+                continue
+            turn = rotation_delay_s(holder, mate.position - holder.position, PASS_FREE_CONE_DEG)
+            option = _pass_option(holder, mate, opponents, seen_full, team, mode, share, held, margin, seen_line, gene, turn, False,
+                                  lofted=True)
+            if seen_opponents is not None:
+                option = replace(option, seen_value=_pass_option(holder, mate, seen_opponents, seen_full, team, mode, share, held,
+                                                                 margin, seen_line, gene, turn, False, lofted=True).value)
+            options.append(option)
     if not one_touch:  # passe d'anticipation (lot v2-collectif/L40b)
         # dans l'espace derrière la ligne vers un coéquipier vu, devant lui, près de la ligne (`ANTICIPATION_LINE_M`), qui
         # n'a pas lancé d'appel ; le passeur doit voir l'espace (Vision, courbe de la passe clé, un tirage par coéquipier,
@@ -855,7 +884,12 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
     (lot v2-collectif/L40b, `entente.read_probability`) ; non lue, elle est comptée perdue. `header_cap_mps` : remise
     de la tête (ticket v2-realisme/L55a), plafond du choc, et `header_spread` (L55b) : même loi que son exécution."""
     # le ballon arrive (v2-socle/04) ; en l'air, rien ne la coupe en vol et la retombée se dispute (ticket 15a)
-    success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * LONG_BALL_WON if lofted \
+    won = LONG_BALL_WON
+    if lofted and not through and (AIR_FREE >= 2.0 or AIR_FREE >= 1.0 and not cross):
+        won = 1.0 - (1.0 - LONG_BALL_WON) * pressure_on_arrival(mate, opponents, pass_travel_s(holder.position.distance_to(mate.position)))
+    elif lofted and through:
+        won = 1.0
+    success = pass_success_probability(holder, mate, opponents, lofted=True, cross=cross) * won * read if lofted \
         else pass_success_probability(holder, mate, opponents, backheel, one_touch, arrival_mps=arrival_mps,
                                       through=through, header_cap_mps=header_cap_mps,
                                       header_spread=header_spread) * read
