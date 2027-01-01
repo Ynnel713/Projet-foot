@@ -1,0 +1,202 @@
+== série ga1 : face au but (48 matchs), voir fiche
+== face-base 48 matchs
+  gardien {'dribble': 16.8, 'décisions': 40.7, 'pass': 23.9, 'passe de 30 m et plus': 2.3, 'passe longue en l air': 1.5}
+  défenseur {'clearance': 1.9, 'dribble': 103.2, 'décisions': 422.4, 'hook': 0.6, 'pass': 316.5, 'passe de 30 m et plus': 12.6, 'passe longue en l air': 4.4, 'take_on': 0.2}
+meilleur choix suivi {'20': 0.49, '40': 0.6, '60': 0.6, '80': 0.65, 'tous': 0.6} valeur perdue 0.148 ; gardien : décisions 40.7 conduites 16.8 dehors 16.0
+<12 m : 1.0 par match {'dribble': 0.42, 'pass': 0.06, 'passe en retrait': 0.04, 'shot': 0.52, 'passe à côté': 0.02}
+12-20 m : 2.2 par match {'pass': 0.15, 'passe en retrait': 0.14, 'dribble': 0.41, 'shot': 0.44, 'passe à côté': 0.01}
+20-35 m : 4.1 par match {'shot': 0.12, 'dribble': 0.57, 'pass': 0.31, 'passe en retrait': 0.21, 'passe à côté': 0.07, 'passe devant': 0.03}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== face-err 48 matchs
+  gardien {'dribble': 19.7, 'décisions': 45.5, 'pass': 25.8, 'passe de 30 m et plus': 1.5, 'passe longue en l air': 1.0}
+  défenseur {'clearance': 1.7, 'dribble': 115.8, 'décisions': 443.8, 'hook': 0.4, 'pass': 325.8, 'passe de 30 m et plus': 11.4, 'passe longue en l air': 4.4, 'take_on': 0.1}
+meilleur choix suivi {'20': 0.59, '40': 0.67, '60': 0.67, '80': 0.7, 'tous': 0.67} valeur perdue 0.112 ; gardien : décisions 45.5 conduites 19.7 dehors 18.9
+<12 m : 1.5 par match {'shot': 0.51, 'dribble': 0.44, 'pass': 0.04, 'passe en retrait': 0.01, 'passe à côté': 0.03}
+12-20 m : 2.1 par match {'shot': 0.53, 'dribble': 0.41, 'pass': 0.06, 'passe en retrait': 0.06}
+20-35 m : 4.1 par match {'pass': 0.25, 'passe devant': 0.02, 'passe en retrait': 0.16, 'passe à côté': 0.07, 'dribble': 0.67, 'shot': 0.08}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== face-err_s1 48 matchs
+  gardien {'dribble': 17.8, 'décisions': 43.2, 'hook': 0.0, 'pass': 25.3, 'passe de 30 m et plus': 1.9, 'passe longue en l air': 1.2}
+  défenseur {'clearance': 1.7, 'dribble': 115.0, 'décisions': 434.1, 'hook': 0.4, 'pass': 316.8, 'passe de 30 m et plus': 11.1, 'passe longue en l air': 4.6, 'take_on': 0.1}
+meilleur choix suivi {'20': 0.59, '40': 0.67, '60': 0.67, '80': 0.71, 'tous': 0.67} valeur perdue 0.126 ; gardien : décisions 43.2 conduites 17.8 dehors 17.0
+<12 m : 1.1 par match {'shot': 0.67, 'dribble': 0.29, 'pass': 0.04, 'passe en retrait': 0.02, 'passe à côté': 0.02}
+12-20 m : 2.3 par match {'shot': 0.49, 'dribble': 0.43, 'pass': 0.08, 'passe à côté': 0.03, 'passe en retrait': 0.05}
+20-35 m : 4.1 par match {'pass': 0.18, 'passe en retrait': 0.12, 'dribble': 0.71, 'shot': 0.11, 'passe à côté': 0.05, 'passe devant': 0.01, 'clearance': 0.01}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== face-err_s2 48 matchs
+  gardien {'dribble': 13.3, 'décisions': 39.6, 'pass': 26.3, 'passe de 30 m et plus': 2.1, 'passe longue en l air': 1.3, 'take_on': 0.0}
+  défenseur {'clearance': 1.9, 'dribble': 113.5, 'décisions': 433.6, 'hook': 0.4, 'pass': 317.6, 'passe de 30 m et plus': 10.9, 'passe longue en l air': 4.3, 'shot': 0.0, 'take_on': 0.0}
+meilleur choix suivi {'20': 0.57, '40': 0.66, '60': 0.67, '80': 0.72, 'tous': 0.67} valeur perdue 0.116 ; gardien : décisions 39.6 conduites 13.3 dehors 12.7
+<12 m : 1.0 par match {'shot': 0.81, 'dribble': 0.17, 'pass': 0.02, 'passe à côté': 0.02}
+12-20 m : 2.6 par match {'shot': 0.45, 'dribble': 0.46, 'pass': 0.09, 'passe à côté': 0.02, 'passe en retrait': 0.07, 'passe devant': 0.01}
+20-35 m : 3.8 par match {'dribble': 0.63, 'shot': 0.13, 'pass': 0.23, 'passe en retrait': 0.17, 'passe à côté': 0.04, 'passe devant': 0.02, 'clearance': 0.01}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== série ga2 : face au but (48 matchs), voir fiche
+== face-deg 48 matchs
+  gardien {'dribble': 16.0, 'décisions': 39.3, 'pass': 23.3, 'passe de 30 m et plus': 2.4, 'passe longue en l air': 1.8}
+  défenseur {'clearance': 1.9, 'dribble': 97.1, 'décisions': 410.0, 'hook': 0.5, 'pass': 310.4, 'passe de 30 m et plus': 11.7, 'passe longue en l air': 4.2, 'shot': 0.0, 'take_on': 0.1}
+meilleur choix suivi {'20': 0.49, '40': 0.6, '60': 0.59, '80': 0.65, 'tous': 0.6} valeur perdue 0.148 ; gardien : décisions 39.3 conduites 16.0 dehors 14.7
+<12 m : 0.9 par match {'shot': 0.58, 'pass': 0.12, 'passe en retrait': 0.12, 'dribble': 0.3}
+12-20 m : 1.8 par match {'shot': 0.46, 'dribble': 0.45, 'pass': 0.09, 'passe en retrait': 0.07, 'passe à côté': 0.02}
+20-35 m : 5.3 par match {'dribble': 0.63, 'pass': 0.25, 'passe en retrait': 0.21, 'shot': 0.11, 'passe à côté': 0.04, 'passe devant': 0.01}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== face-e05 48 matchs
+  gardien {'clearance': 0.0, 'dribble': 10.6, 'décisions': 35.0, 'hook': 0.0, 'pass': 24.4, 'passe de 30 m et plus': 1.9, 'passe longue en l air': 1.5, 'take_on': 0.0}
+  défenseur {'clearance': 1.8, 'dribble': 105.9, 'décisions': 421.9, 'hook': 0.5, 'pass': 313.6, 'passe de 30 m et plus': 11.4, 'passe longue en l air': 4.0, 'shot': 0.0, 'take_on': 0.1}
+meilleur choix suivi {'20': 0.53, '40': 0.64, '60': 0.64, '80': 0.71, 'tous': 0.64} valeur perdue 0.117 ; gardien : décisions 35.0 conduites 10.6 dehors 10.0
+<12 m : 1.4 par match {'shot': 0.62, 'dribble': 0.31, 'pass': 0.08, 'passe en retrait': 0.08}
+12-20 m : 2.6 par match {'dribble': 0.49, 'shot': 0.44, 'pass': 0.07, 'passe à côté': 0.03, 'passe en retrait': 0.04}
+20-35 m : 5.1 par match {'pass': 0.17, 'passe à côté': 0.04, 'dribble': 0.72, 'shot': 0.11, 'passe en retrait': 0.13, 'passe devant': 0.01}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== face-f13 48 matchs
+  gardien {'clearance': 0.0, 'dribble': 11.8, 'décisions': 35.4, 'hook': 0.0, 'pass': 23.6, 'passe de 30 m et plus': 2.3, 'passe longue en l air': 1.6}
+  défenseur {'clearance': 1.4, 'dribble': 109.1, 'décisions': 427.5, 'hook': 0.4, 'pass': 316.5, 'passe de 30 m et plus': 10.8, 'passe longue en l air': 4.6, 'shot': 0.0, 'take_on': 0.2}
+meilleur choix suivi {'20': 0.51, '40': 0.62, '60': 0.63, '80': 0.67, 'tous': 0.63} valeur perdue 0.15 ; gardien : décisions 35.4 conduites 11.8 dehors 11.4
+<12 m : 1.5 par match {'shot': 0.59, 'pass': 0.05, 'passe à côté': 0.01, 'passe en retrait': 0.04, 'dribble': 0.36}
+12-20 m : 2.6 par match {'pass': 0.08, 'passe en retrait': 0.05, 'shot': 0.52, 'dribble': 0.39, 'passe à côté': 0.02, 'passe devant': 0.01, 'hook': 0.01}
+20-35 m : 4.4 par match {'shot': 0.14, 'pass': 0.28, 'passe en retrait': 0.2, 'dribble': 0.58, 'passe à côté': 0.06, 'passe devant': 0.02}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== face-f16 48 matchs
+  gardien {'dribble': 10.9, 'décisions': 35.6, 'hook': 0.1, 'pass': 24.7, 'passe de 30 m et plus': 2.3, 'passe longue en l air': 1.7}
+  défenseur {'clearance': 1.5, 'dribble': 105.0, 'décisions': 420.8, 'hook': 0.5, 'pass': 313.7, 'passe de 30 m et plus': 12.1, 'passe longue en l air': 4.1, 'shot': 0.1, 'take_on': 0.1}
+meilleur choix suivi {'20': 0.49, '40': 0.6, '60': 0.61, '80': 0.66, 'tous': 0.61} valeur perdue 0.174 ; gardien : décisions 35.6 conduites 10.9 dehors 10.7
+<12 m : 1.7 par match {'shot': 0.52, 'dribble': 0.4, 'pass': 0.07, 'passe à côté': 0.02, 'passe en retrait': 0.05}
+12-20 m : 1.8 par match {'shot': 0.51, 'pass': 0.1, 'passe à côté': 0.02, 'dribble': 0.39, 'passe en retrait': 0.08}
+20-35 m : 4.4 par match {'dribble': 0.62, 'pass': 0.28, 'passe en retrait': 0.17, 'shot': 0.1, 'passe à côté': 0.1, 'passe devant': 0.0}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== face-s2 48 matchs
+  gardien {'clearance': 0.0, 'dribble': 11.3, 'décisions': 35.5, 'pass': 24.1, 'passe de 30 m et plus': 2.3, 'passe longue en l air': 1.8}
+  défenseur {'clearance': 1.8, 'dribble': 96.7, 'décisions': 411.0, 'hook': 0.4, 'pass': 311.9, 'passe de 30 m et plus': 12.1, 'passe longue en l air': 4.7, 'shot': 0.1, 'take_on': 0.2}
+meilleur choix suivi {'20': 0.49, '40': 0.59, '60': 0.59, '80': 0.67, 'tous': 0.59} valeur perdue 0.15 ; gardien : décisions 35.5 conduites 11.3 dehors 10.6
+<12 m : 1.2 par match {'shot': 0.45, 'pass': 0.17, 'passe en retrait': 0.14, 'dribble': 0.38, 'passe à côté': 0.03}
+12-20 m : 2.4 par match {'shot': 0.37, 'dribble': 0.47, 'pass': 0.15, 'passe en retrait': 0.12, 'hook': 0.01, 'passe à côté': 0.03}
+20-35 m : 5.9 par match {'dribble': 0.71, 'pass': 0.21, 'passe en retrait': 0.16, 'shot': 0.08, 'passe devant': 0.01, 'passe à côté': 0.03, 'clearance': 0.0}
+passes en retrait, porteur seul face au but : (distance au but, à l axe, adversaire, recul, valeurs x1000, choix)
+== impr-deg 48 matchs, deux équipes
+  gardien : {'avance': 101.82, 'le plus loin': 357.52, 'lâcher à 2 m': 1.88, 'perdues': 0.9, 'prises': 23.54, 's': 76.04, 's dehors': 38.53, 'sorties': 18.1, 'sorties perdues': 0.69, 'sorties, adversaire à 3 m au lâcher': 0.88, 'sorties, à 5 m': 2.23} ; par sortie : plus loin à 19.7 m du but
+  centraux : {'avance': 427.83, 'lâcher à 2 m': 14.4, 'perdues': 4.67, 'prises': 157.02, 's': 275.1}
+== impr-e05 48 matchs, deux équipes
+  gardien : {'avance': 110.69, 'le plus loin': 343.53, 'lâcher à 2 m': 1.81, 'perdues': 1.15, 'prises': 24.73, 's': 78.7, 's dehors': 35.75, 'sorties': 17.71, 'sorties perdues': 0.83, 'sorties, adversaire à 3 m au lâcher': 0.98, 'sorties, à 5 m': 2.12} ; par sortie : plus loin à 19.4 m du but
+  centraux : {'avance': 426.59, 'lâcher à 2 m': 12.96, 'perdues': 3.96, 'prises': 155.19, 's': 275.99}
+== impr-f13 48 matchs, deux équipes
+  gardien : {'avance': 105.71, 'le plus loin': 344.33, 'lâcher à 2 m': 1.38, 'perdues': 1.08, 'prises': 23.94, 's': 75.52, 's dehors': 35.73, 'sorties': 17.81, 'sorties perdues': 0.83, 'sorties, adversaire à 3 m au lâcher': 0.92, 'sorties, à 5 m': 1.98} ; par sortie : plus loin à 19.3 m du but
+  centraux : {'avance': 450.93, 'lâcher à 2 m': 12.94, 'perdues': 3.81, 'prises': 161.33, 's': 287.34}
+== impr-f16 48 matchs, deux équipes
+  gardien : {'avance': 103.24, 'le plus loin': 338.05, 'lâcher à 2 m': 1.6, 'perdues': 1.15, 'prises': 23.58, 's': 73.77, 's dehors': 34.72, 'sorties': 17.65, 'sorties perdues': 0.83, 'sorties, adversaire à 3 m au lâcher': 0.77, 'sorties, à 5 m': 1.94} ; par sortie : plus loin à 19.2 m du but
+  centraux : {'avance': 450.61, 'lâcher à 2 m': 12.83, 'perdues': 4.15, 'prises': 160.29, 's': 287.95}
+== impr-s2 48 matchs, deux équipes
+  gardien : {'avance': 98.68, 'le plus loin': 341.35, 'lâcher à 2 m': 1.62, 'perdues': 0.71, 'prises': 23.1, 's': 72.01, 's dehors': 34.72, 'sorties': 17.52, 'sorties perdues': 0.44, 'sorties, adversaire à 3 m au lâcher': 1.0, 'sorties, à 5 m': 2.15} ; par sortie : plus loin à 19.5 m du but
+  centraux : {'avance': 421.48, 'lâcher à 2 m': 14.65, 'perdues': 4.77, 'prises': 156.23, 's': 271.83}
+== impr-a 48 matchs, deux équipes
+  gardien : {'avance': 113.03, 'avance de 8 m et plus': 7.04, 'le plus loin': 250.61, 'lâcher à 2 m': 2.15, 'lâché hors surface': 12.73, 'lâché à 25 m et plus': 1.12, 'perdues': 0.62, 'prises': 21.12, 'reçu hors surface': 5.6, 's': 65.92, 's dehors': 22.85, 'sorties': 12.81, 'sorties perdues': 0.46, 'sorties, adversaire à 3 m au lâcher': 0.83, 'sorties, à 5 m': 1.58} ; par sortie : plus loin à 19.6 m du but
+  centraux : {'avance': 440.93, 'avance de 8 m et plus': 5.04, 'lâcher à 2 m': 12.71, 'lâché hors surface': 153.88, 'lâché à 25 m et plus': 145.71, 'perdues': 3.65, 'prises': 157.38, 'reçu hors surface': 152.42, 's': 279.77}
+== impr-b 48 matchs, deux équipes
+  gardien : {'avance': 106.59, 'avance de 8 m et plus': 6.44, 'le plus loin': 261.66, 'lâcher à 2 m': 2.1, 'lâché hors surface': 13.23, 'lâché à 25 m et plus': 1.27, 'perdues': 1.1, 'prises': 21.48, 'reçu hors surface': 6.33, 's': 63.34, 's dehors': 22.67, 'sorties': 13.29, 'sorties perdues': 0.88, 'sorties, adversaire à 3 m au lâcher': 0.81, 'sorties, à 5 m': 1.75} ; par sortie : plus loin à 19.7 m du but
+  centraux : {'avance': 431.64, 'avance de 8 m et plus': 4.96, 'lâcher à 2 m': 12.19, 'lâché hors surface': 154.73, 'lâché à 25 m et plus': 147.15, 'perdues': 3.48, 'prises': 158.46, 'reçu hors surface': 153.35, 's': 277.02}
+== impr-c 48 matchs, deux équipes
+  gardien : {'avance': 104.56, 'avance de 8 m et plus': 6.5, 'le plus loin': 248.17, 'lâcher à 2 m': 2.19, 'lâché hors surface': 12.58, 'lâché à 25 m et plus': 1.27, 'perdues': 1.31, 'prises': 20.96, 'reçu hors surface': 5.92, 's': 60.92, 's dehors': 20.56, 'sorties': 12.67, 'sorties perdues': 1.0, 'sorties, adversaire à 3 m au lâcher': 0.75, 'sorties, à 5 m': 1.52} ; par sortie : plus loin à 19.6 m du but
+  centraux : {'avance': 432.69, 'avance de 8 m et plus': 5.08, 'lâcher à 2 m': 12.48, 'lâché hors surface': 154.44, 'lâché à 25 m et plus': 147.25, 'perdues': 3.62, 'prises': 158.38, 'reçu hors surface': 152.98, 's': 277.18}
+== impr-d 48 matchs, deux équipes
+  gardien : {'avance': 101.33, 'avance de 8 m et plus': 6.17, 'le plus loin': 246.03, 'lâcher à 2 m': 2.1, 'lâché hors surface': 12.5, 'lâché à 25 m et plus': 1.21, 'perdues': 1.38, 'prises': 20.65, 'reçu hors surface': 5.85, 's': 59.77, 's dehors': 20.36, 'sorties': 12.54, 'sorties perdues': 0.94, 'sorties, adversaire à 3 m au lâcher': 0.71, 'sorties, à 5 m': 1.42} ; par sortie : plus loin à 19.6 m du but
+  centraux : {'avance': 431.79, 'avance de 8 m et plus': 4.98, 'lâcher à 2 m': 12.38, 'lâché hors surface': 154.44, 'lâché à 25 m et plus': 147.27, 'perdues': 3.62, 'prises': 158.21, 'reçu hors surface': 153.0, 's': 277.53}
+== impr-p4 48 matchs, deux équipes
+  gardien : {'avance': 16.36, 'avance de 8 m et plus': 0.31, 'le plus loin': 154.18, 'lâcher à 2 m': 1.4, 'lâché hors surface': 6.67, 'lâché à 25 m et plus': 1.54, 'perdues': 1.04, 'prises': 15.79, 'reçu hors surface': 5.96, 's': 50.51, 's dehors': 14.59, 'sorties': 6.69, 'sorties perdues': 0.46, 'sorties, adversaire à 3 m au lâcher': 0.46, 'sorties, à 5 m': 0.83} ; par sortie : plus loin à 23.1 m du but
+  centraux : {'avance': 439.43, 'avance de 8 m et plus': 4.98, 'lâcher à 2 m': 12.73, 'lâché hors surface': 154.38, 'lâché à 25 m et plus': 146.15, 'perdues': 3.52, 'prises': 158.33, 'reçu hors surface': 152.58, 's': 281.23}
+== impr-v1 48 matchs, deux équipes
+  gardien : {'avance': 10.98, 'avance de 8 m et plus': 0.0, 'le plus loin': 153.17, 'lâcher à 2 m': 1.5, 'lâché hors surface': 6.79, 'lâché à 25 m et plus': 1.44, 'perdues': 1.65, 'prises': 17.19, 'reçu hors surface': 6.33, 's': 50.02, 's dehors': 13.97, 'sorties': 6.83, 'sorties perdues': 0.75, 'sorties, adversaire à 3 m au lâcher': 0.33, 'sorties, à 5 m': 0.69} ; par sortie : plus loin à 22.4 m du but
+  centraux : {'avance': 440.82, 'avance de 8 m et plus': 5.31, 'lâcher à 2 m': 12.69, 'lâché hors surface': 153.48, 'lâché à 25 m et plus': 145.04, 'perdues': 3.96, 'prises': 157.58, 'reçu hors surface': 151.54, 's': 281.46}
+== impr-q 48 matchs, deux équipes
+  gardien : {'avance': 24.35, 'avance de 8 m et plus': 0.38, 'le plus loin': 165.45, 'lâcher à 2 m': 1.58, 'lâché hors surface': 7.17, 'lâché à 25 m et plus': 1.6, 'perdues': 1.44, 'prises': 21.38, 'reçu hors surface': 6.33, 's': 73.64, 's dehors': 15.48, 'sorties': 7.21, 'sorties perdues': 0.46, 'sorties, adversaire à 3 m au lâcher': 0.73, 'sorties, à 5 m': 1.29} ; par sortie : plus loin à 23.0 m du but
+  centraux : {'avance': 436.97, 'avance de 8 m et plus': 5.23, 'lâcher à 2 m': 12.62, 'lâché hors surface': 153.44, 'lâché à 25 m et plus': 143.83, 'perdues': 4.12, 'prises': 157.06, 'reçu hors surface': 151.17, 's': 279.01}
+essai             buts  tirs pertes centr corn  tacT gagn cont% faut | coul% touch% fond% |  5à8m  3à2m adv1 coéq1 larg | arr%  av% press3m% libreDev | 1ert  mil  der
+cotes3c           2.83  14.5   44.2  10.2  1.7   7.5  1.6   8.2  5.7 |  28.9   14.0   0.5 |  11.2   1.8  5.6   8.9   48 |   26   28       30     0.97 |   16   68   16
+cotes-base        2.83  14.5   44.2  10.2  1.7   7.5  1.6   8.2  5.7 |  28.9   14.0   0.5 |  11.2   1.8  5.6   8.9   48 |   26   28       30     0.97 |   16   68   16
+cotes-err         4.09  18.5   36.7  12.2  2.0   6.9  1.6   7.4  5.6 |  30.1   15.2   0.6 |  10.0   1.7  5.9   9.1   48 |   25   28       26     1.00 |   16   66   17
+cotes-err_s1      4.09  18.9   36.7  12.3  2.3   7.1  1.6   7.4  5.9 |  30.4   15.5   0.6 |   9.9   1.7  5.9   9.1   48 |   25   28       26     1.00 |   16   67   17
+cotes-err_s2      4.26  18.7   36.6  12.8  2.1   6.9  1.6   7.4  5.8 |  30.8   15.6   0.6 |  10.0   1.8  5.9   9.1   48 |   26   28       26     0.99 |   16   67   17
+cotes-deg         3.04  14.4   49.8  10.4  1.8   7.9  2.0   8.1  6.0 |  28.5   13.6   0.5 |  10.7   1.7  5.7   9.0   48 |   26   28       30     0.96 |   14   68   17
+cotes-e05         3.59  18.5   43.8  11.7  1.9   7.7  1.9   7.8  6.1 |  29.5   14.5   0.6 |  10.2   1.7  5.8   9.1   48 |   26   28       28     0.97 |   15   67   18
+cotes-f13         3.91  18.6   43.5  12.1  1.9   7.1  1.6   7.6  5.9 |  29.9   14.9   0.5 |   9.8   1.6  5.9   9.2   48 |   26   28       27     0.98 |   15   68   18
+cotes-f16         3.93  17.6   44.6  10.7  1.9   7.0  1.6   7.6  5.6 |  28.4   13.8   0.6 |  10.3   1.6  5.8   9.1   48 |   26   28       28     0.96 |   14   68   18
+cotes-s2          2.98  14.4   50.0  10.2  1.6   7.4  1.8   8.1  6.1 |  28.3   13.6   0.6 |  10.6   1.7  5.6   9.1   48 |   26   28       29     0.96 |   14   68   18
+cotes-v           2.47  15.5   49.6   9.5  1.6   7.4  1.7   8.3  6.3 |  28.4   13.5   0.6 |  11.3   1.9  5.7   9.0   48 |   27   28       30     0.95 |   15   68   18
+cotes-ve          3.46  20.7   41.7  11.3  2.2   7.7  1.9   7.8  6.1 |  30.4   15.6   0.5 |  10.2   1.8  5.9   9.2   48 |   26   28       26     0.99 |   15   66   19
+cotes-ve05        3.29  18.4   43.9  11.3  2.0   7.1  1.7   7.9  5.5 |  28.9   14.2   0.6 |  10.3   1.8  5.8   9.1   48 |   26   28       27     0.99 |   15   67   18
+cotes-a           3.44  18.0   45.0  12.8  2.2   7.9  1.9   8.1  6.4 |  29.0   14.5   0.6 |  10.6   1.9  5.8   9.2   48 |   25   28       26     0.98 |   14   66   19
+cotes-c           3.46  18.4   44.6  12.7  2.2   8.0  2.0   8.1  6.3 |  29.4   14.7   0.7 |  10.4   1.8  5.8   9.2   48 |   25   28       26     0.98 |   15   66   19
+cotes-p4          3.53  21.2   44.2  13.1  2.3   7.8  1.8   8.2  6.3 |  30.0   14.9   0.6 |  10.3   1.8  5.8   9.1   48 |   24   29       26     0.98 |   15   66   19
+cotes-p5          2.97  19.9   44.0  12.8  2.2   7.7  1.6   8.1  6.5 |  29.6   14.5   0.6 |  10.4   1.9  5.8   9.1   48 |   24   29       26     0.99 |   15   66   19
+cotes-q           3.24  20.5   42.3  11.4  2.1   7.5  1.9   8.0  5.9 |  30.9   15.6   0.6 |  10.1   1.7  5.8   9.2   48 |   25   28       26     1.00 |   15   67   18
+cotes-q45         2.72  20.4   43.2  11.9  2.2   7.4  1.7   7.9  6.0 |  31.1   15.8   0.6 |   9.7   1.7  5.8   9.2   48 |   25   28       26     0.99 |   16   66   18
+réel : couloir 44.9 touche 25.8 fond 3.6 | 7.5 0.1 7.4 11.1 49 | 24 40 39 0.98 | 29 51 20
+== cadrés gb1/buts-err
+3647 tirs 1311 cadrés 0.495 marqués
+distance
+   0 2% des cadrés, 84% marqués, 4% des buts
+   12 33% des cadrés, 45% marqués, 29% des buts
+   16 20% des cadrés, 35% marqués, 14% des buts
+   20 4% des cadrés, 40% marqués, 4% des buts
+   24 4% des cadrés, 26% marqués, 2% des buts
+   4 13% des cadrés, 68% marqués, 17% des buts
+   8 24% des cadrés, 61% marqués, 29% des buts
+== cadrés gv1/buts-v
+1466 tirs 444 cadrés 0.401 marqués
+distance
+   0 2% des cadrés, 89% marqués, 4% des buts
+   12 21% des cadrés, 31% marqués, 16% des buts
+   16 6% des cadrés, 31% marqués, 4% des buts
+   20 3% des cadrés, 20% marqués, 2% des buts
+   24 26% des cadrés, 34% marqués, 22% des buts
+   4 12% des cadrés, 56% marqués, 17% des buts
+   8 29% des cadrés, 47% marqués, 34% des buts
+== cadrés gv1/buts-ve
+1966 tirs 615 cadrés 0.45 marqués
+distance
+   0 2% des cadrés, 100% marqués, 4% des buts
+   12 23% des cadrés, 42% marqués, 21% des buts
+   16 8% des cadrés, 41% marqués, 7% des buts
+   20 2% des cadrés, 62% marqués, 3% des buts
+   24 22% des cadrés, 33% marqués, 16% des buts
+   4 14% des cadrés, 57% marqués, 18% des buts
+   8 29% des cadrés, 47% marqués, 30% des buts
+== cadrés gg1/buts-a
+1700 tirs 644 cadrés 0.39 marqués
+distance
+   0 3% des cadrés, 58% marqués, 4% des buts
+   12 24% des cadrés, 43% marqués, 26% des buts
+   16 6% des cadrés, 31% marqués, 5% des buts
+   20 3% des cadrés, 36% marqués, 3% des buts
+   24 16% des cadrés, 21% marqués, 8% des buts
+   4 16% des cadrés, 48% marqués, 20% des buts
+   8 32% des cadrés, 41% marqués, 33% des buts
+== cadrés gh1/buts-p4
+2013 tirs 712 cadrés 0.413 marqués
+distance
+   0 3% des cadrés, 74% marqués, 6% des buts
+   12 28% des cadrés, 36% marqués, 24% des buts
+   16 8% des cadrés, 33% marqués, 7% des buts
+   20 2% des cadrés, 29% marqués, 2% des buts
+   24 15% des cadrés, 22% marqués, 8% des buts
+   4 15% des cadrés, 61% marqués, 23% des buts
+   8 28% des cadrés, 46% marqués, 31% des buts
+== cadrés gh1/buts-p5
+1884 tirs 676 cadrés 0.352 marqués
+distance
+   0 3% des cadrés, 61% marqués, 5% des buts
+   12 29% des cadrés, 32% marqués, 26% des buts
+   16 6% des cadrés, 30% marqués, 5% des buts
+   20 3% des cadrés, 41% marqués, 4% des buts
+   24 15% des cadrés, 17% marqués, 8% des buts
+   4 15% des cadrés, 52% marqués, 21% des buts
+   8 29% des cadrés, 38% marqués, 31% des buts
+== cadrés gi1/buts-q
+1941 tirs 654 cadrés 0.422 marqués
+distance
+   0 2% des cadrés, 88% marqués, 5% des buts
+   12 24% des cadrés, 40% marqués, 23% des buts
+   16 8% des cadrés, 43% marqués, 8% des buts
+   20 4% des cadrés, 24% marqués, 2% des buts
+   24 21% des cadrés, 18% marqués, 9% des buts
+   4 15% des cadrés, 60% marqués, 22% des buts
+   8 25% des cadrés, 51% marqués, 31% des buts
+réglages : base, err (erreur à la mesure de chaque option), err_s1/2 (prix du but vide), deg (dégagement de première), e05/f13/f16 (dosages), s2 ; v, ve, ve05 (frappes à leur vitesse, sans puis avec l'erreur) ; a, b, c, d (gardien moins avancé, prix 0,0025 à 0,04) ; p4, p5, v1 (contrôle sur place, plongeon 4 et 5, prix 0,01) ; q, q45 (version codée, plongeon 5 et 4,5)

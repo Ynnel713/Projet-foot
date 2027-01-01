@@ -30,7 +30,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from typing import TypeVar
 
-from v2engine import freinage, rendez_vous
+from v2engine import freinage, match, rendez_vous, shooting
 from v2engine.anticipation import reaction_delay_s, receiving_point
 from v2engine.ball_state import BallState
 from v2engine.attaque_surface import select_box_attackers, select_box_guard
@@ -167,6 +167,13 @@ def ab(players: list[PlayerState], make: Callable[[list[PlayerState]], Scene], s
         run(scene, seconds)
         results.append(measure(scene))
     return results[0], results[1]
+
+
+def fixed_shot_speed(monkeypatch, speed_mps: float = 30.0) -> None:
+    """Toute frappe part à `speed_mps`, au jugement comme au départ : scènes de géométrie du tir, indépendantes du tireur et de la
+    distance (`shooting.shot_speed_mps`, `format-court/03h`)."""
+    monkeypatch.setattr(shooting, "shot_speed_mps", lambda *args: speed_mps)
+    monkeypatch.setattr(match, "shot_speed_mps", lambda *args: speed_mps)
 
 
 def reception_on_the_ground(receiver, position, velocity):

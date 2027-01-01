@@ -1,0 +1,13 @@
+perte_conduite.py 24, moteur du 03h, session cloud
+att gêné           844 décisions ; prévue 10.5% (avec la gêne à l'arrivée 22.6%) ; réalisée en 1,5 s 9.3% (27 pertes en 415 s)
+att libre          295 décisions ; prévue 1.3% (avec la gêne à l'arrivée 2.4%) ; réalisée en 1,5 s 0.0% (0 pertes en 147 s)
+att peu gêné       632 décisions ; prévue 5.2% (avec la gêne à l'arrivée 11.0%) ; réalisée en 1,5 s 3.3% (7 pertes en 314 s)
+def gêné            55 décisions ; prévue 9.5% (avec la gêne à l'arrivée 15.3%) ; réalisée en 1,5 s 10.5% (2 pertes en 27 s)
+def libre         1048 décisions ; prévue 1.8% (avec la gêne à l'arrivée 2.2%) ; réalisée en 1,5 s 0.6% (2 pertes en 524 s)
+def peu gêné       218 décisions ; prévue 4.3% (avec la gêne à l'arrivée 5.5%) ; réalisée en 1,5 s 0.0% (0 pertes en 109 s)
+milieu gêné        430 décisions ; prévue 9.9% (avec la gêne à l'arrivée 18.4%) ; réalisée en 1,5 s 8.8% (13 pertes en 212 s)
+milieu libre      2149 décisions ; prévue 1.7% (avec la gêne à l'arrivée 2.3%) ; réalisée en 1,5 s 0.6% (4 pertes en 1073 s)
+milieu peu gêné    846 décisions ; prévue 4.7% (avec la gêne à l'arrivée 8.1%) ; réalisée en 1,5 s 1.8% (5 pertes en 421 s)
+
+degagements.py 16
+{'matchs': 1.0, 'tête': 4.69, 'tête : gardé par son équipe': 1.88, 'de première': 8.12, 'de première : gardé par son équipe': 1.69, 'buts': 3.56, 'pied': 0.12, 'pied : gardé par son équipe': 0.0}
