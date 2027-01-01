@@ -32,14 +32,14 @@ def test_factors_keep_the_ratio_and_the_weighted_mean() -> None:
     s_w = TACKLE_FOUL_WEIGHTED_SUCCESS
     assert s_w * TACKLE_FOUL_WON_FACTOR + (1 - s_w) * TACKLE_FOUL_LOST_FACTOR == pytest.approx(1.0)
     assert TACKLE_FOUL_WON_FACTOR < 1.0 < TACKLE_FOUL_LOST_FACTOR
-    assert TACKLE_FOUL_WON_FACTOR == pytest.approx(0.472, abs=1e-3)
-    assert TACKLE_FOUL_LOST_FACTOR == pytest.approx(1.417, abs=1e-3)
+    assert TACKLE_FOUL_WON_FACTOR == pytest.approx(0.440, abs=1e-3)
+    assert TACKLE_FOUL_LOST_FACTOR == pytest.approx(1.320, abs=1e-3)
 
 
 def test_foul_depends_on_the_outcome_and_is_capped_once() -> None:
     assert tackle_foul_given_outcome(0.3, True) == pytest.approx(0.3 * TACKLE_FOUL_WON_FACTOR)
     assert tackle_foul_given_outcome(0.3, False) == pytest.approx(0.3 * TACKLE_FOUL_LOST_FACTOR)
-    assert tackle_foul_given_outcome(0.8, False) == TACKLE_FOUL_MAX  # 0,8 x 1,417 > 0,90 : plafond, une fois
+    assert tackle_foul_given_outcome(0.8, False) == TACKLE_FOUL_MAX  # 0,8 x 1,320 > 0,90 : plafond, une fois
     assert tackle_foul_given_outcome(0.8, True) == pytest.approx(0.8 * TACKLE_FOUL_WON_FACTOR)
     assert tackle_foul_given_outcome(1.2, True) == pytest.approx(1.2 * TACKLE_FOUL_WON_FACTOR)  # brut non plafonné avant
 

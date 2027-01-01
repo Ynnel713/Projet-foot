@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import pytest
 
-from v2engine.duel import (TACKLE_FOUL_MAX, foul_probability, resolve_tackle, tackle_approach_angle_deg,
+from v2engine.duel import (TACKLE_FOUL_APPROACH_MEAN, TACKLE_FOUL_MAX, foul_probability, resolve_tackle, tackle_approach_angle_deg,
                            tackle_approach_factors, tackle_closing_speed_mps, tackle_foul_given_outcome,
                            tackle_probabilities, tackle_success_probability)
 from v2engine.geometry import Vec2
@@ -49,8 +49,8 @@ def test_same_duel_front_side_behind_success_decreases_and_foul_increases() -> N
     front, side, behind = (tackle_probabilities(*_duel(a)) for a in (0.0, 90.0, 180.0))
     assert front[0] > side[0] > behind[0]
     assert front[1] < side[1] < behind[1]
-    # tacleur et porteur moyens : faute ~30 % de face, ~60 % par derrière
-    assert front[1] == pytest.approx(0.30, abs=0.01) and behind[1] == pytest.approx(0.60, abs=0.02)
+    # tacleur et porteur moyens : faute ~18 % de face, ~36 % par derrière ; les 30 % sont la moyenne des tacles tentés (`format-court/1.03`)
+    assert front[1] == pytest.approx(0.182, abs=0.005) and behind[1] == pytest.approx(0.364, abs=0.01)
 
 
 @pytest.mark.parametrize("closing, success, foul", [(0.0, 1.0, 1.0), (2.0, 1.0, 1.0), (4.0, 0.94, 1.2),
@@ -65,14 +65,22 @@ def test_behind_at_six_mps_combines_both_factors() -> None:
 
 
 def test_foul_probability_is_capped() -> None:
-    _, foul = tackle_probabilities(*_duel(180.0, 9.0, aggression=99))
+    _, foul = tackle_probabilities(*_duel(180.0, 9.0, aggression=99), sliding=True)  # glissé, lancé, par derrière
     assert foul == TACKLE_FOUL_MAX
+
+
+def test_average_risk_tackle_fouls_at_the_declared_base() -> None:
+    """`format-court/1.03` : un tacle au risque moyen (facteur d'approche 1,65) est une faute à la chance de base d'Aggression ; l'épaule
+    et le duel aérien, qui lisent cette chance, ne changent pas."""
+    duel_ = _duel(135.0)
+    assert tackle_approach_factors(*duel_)[1] == pytest.approx(TACKLE_FOUL_APPROACH_MEAN)
+    assert tackle_probabilities(*duel_)[1] == pytest.approx(foul_probability(62)) == pytest.approx(0.30, abs=0.01)
 
 
 def test_front_standing_tackle_keeps_the_attribute_probabilities() -> None:
     tackler, holder = _duel(0.0)
     assert tackle_probabilities(tackler, holder) == (tackle_success_probability(tackler, holder),
-                                                     foul_probability(62))
+                                                     foul_probability(62) / TACKLE_FOUL_APPROACH_MEAN)
 
 
 def test_approach_factors_read_no_attribute() -> None:
@@ -90,10 +98,10 @@ def test_resolved_tackles_from_behind_win_less_and_foul_more() -> None:
         seed_scene(11)
         results = [resolve_tackle(*_duel(angle)) for _ in range(4000)]
         rates[angle] = (sum(r.won for r in results) / 4000, sum(r.foul for r in results) / 4000)
-    assert rates[0.0][0] > rates[180.0][0] + 0.15  # gagnés (sans faute) : ~0,35 contre ~0,12
-    assert rates[180.0][1] > rates[0.0][1] + 0.2  # fautes : ~0,29 contre ~0,68
+    assert rates[0.0][0] > rates[180.0][0] + 0.15  # gagnés (sans faute) : ~0,46 contre ~0,25
+    assert rates[180.0][1] > rates[0.0][1] + 0.15  # fautes : ~0,16 contre ~0,38
     for angle in (0.0, 180.0):  # faute selon l'issue du tirage (ticket v2-realisme/L152) : moyenne sur gagnés et ratés
         success, foul = tackle_probabilities(*_duel(angle))
         expected = success * tackle_foul_given_outcome(foul, True) + (1 - success) * tackle_foul_given_outcome(foul, False)
         assert rates[angle][1] == pytest.approx(expected, abs=0.03)
-    assert rates[0.0][1] == pytest.approx(0.29, abs=0.03) and rates[180.0][1] == pytest.approx(0.68, abs=0.03)
+    assert rates[0.0][1] == pytest.approx(0.16, abs=0.03) and rates[180.0][1] == pytest.approx(0.384, abs=0.03)

@@ -2,7 +2,7 @@
 python tout.py jouer DEBUT N DOSSIER [réglages de cotes.py] | tout.py verifier K. Chaque relevé garde son programme et son fichier (buts-0.json…) : son
 appel à `match.simulate_match` passe la main au relevé suivant, tous posés, puis le match est joué une fois et chacun relit la même trace."""
 import sys,os,json,dataclasses,importlib; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),os.getcwd(),os.getcwd()+'/src']
-RELEVES=('cotes','couloirs','buts','imprudence','face_au_but','passes_hautes','lobees_prevues','places_centre','centres','variete')
+RELEVES=('cotes','couloirs','buts','imprudence','face_au_but','passes_hautes','lobees_prevues','places_centre','centres','serre','variete')
 def un(a):
     k,*reg=a; import scripts.processus
     from v2engine import match

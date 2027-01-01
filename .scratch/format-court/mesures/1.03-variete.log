@@ -1,0 +1,79 @@
+300 matchs communs (300 avant, 300 après) ; * : l'intervalle exclut 0
+
+== passes (173309 -> 173085)
+  également fréquentes   18.3 -> 18.3 ; écart -0.0 ± 0.1
+  la plus fréquente      15.7 % -> 15.6 % ; écart -0.0 % ± 0.3 %
+  pareilles au hasard    7.42 % -> 7.42 % ; écart 0.01 % ± 0.07 %
+  pareilles de suite     7.9 % -> 7.8 % ; écart -0.1 % ± 0.3 %
+
+== centres (2396 -> 2388)
+  également fréquentes   13.7 -> 13.0 ; écart -0.7 ± 0.6 *
+  la plus fréquente      18.7 % -> 20.6 % ; écart 1.9 % ± 1.8 % *
+  pareilles au hasard    9.47 % -> 10.29 % ; écart 0.82 % ± 0.56 % *
+  pareilles de suite     11.5 % -> 12.1 % ; écart 0.6 % ± 2.0 %
+
+== conduites (68579 -> 68502)
+  également fréquentes   5.1 -> 5.0 ; écart -0.1 ± 0.1
+  la plus fréquente      50.7 % -> 51.0 % ; écart 0.3 % ± 0.7 %
+  pareilles au hasard    31.28 % -> 31.61 % ; écart 0.32 % ± 0.53 %
+  pareilles de suite     32.3 % -> 33.0 % ; écart 0.7 % ± 0.5 % *
+
+== courses sans ballon (34391 -> 35396)
+  également fréquentes   66.2 -> 66.3 ; écart 0.1 ± 0.8
+  la plus fréquente      5.2 % -> 5.4 % ; écart 0.2 % ± 0.3 %
+  pareilles au hasard    2.15 % -> 2.14 % ; écart -0.01 % ± 0.04 %
+  pareilles de suite     4.0 % -> 4.2 % ; écart 0.1 % ± 0.3 %
+
+== enchaînements de passes (134661 -> 133623)
+  également fréquentes   1161.6 -> 1171.3 ; écart 9.7 ± 30.9
+  la plus fréquente      1.5 % -> 1.4 % ; écart -0.1 % ± 0.1 % *
+  pareilles au hasard    0.21 % -> 0.20 % ; écart -0.00 % ± 0.01 %
+  pareilles de suite     0.9 % -> 0.9 % ; écart -0.0 % ± 0.1 %
+
+== circuits avant un tir (5450 -> 5280)
+  également fréquentes   1028.1 -> 1056.2 ; écart 28.1 ± 57.4
+  la plus fréquente      3.3 % -> 3.3 % ; écart -0.0 % ± 0.7 %
+  pareilles au hasard    0.25 % -> 0.24 % ; écart -0.01 % ± 0.05 %
+  pareilles de suite     5.0 % -> 5.1 % ; écart 0.1 % ± 0.8 %
+
+== contrôles (170914 -> 171027)
+  également fréquentes   7.3 -> 7.4 ; écart 0.0 ± 0.0
+  la plus fréquente      30.1 % -> 30.1 % ; écart -0.0 % ± 0.2 %
+  pareilles au hasard    18.84 % -> 18.77 % ; écart -0.06 % ± 0.14 %
+  pareilles de suite     19.6 % -> 19.6 % ; écart 0.0 % ± 0.3 %
+
+== dribbles (864 -> 856)
+  également fréquentes   18.7 -> 20.3 ; écart 1.5 ± 2.1
+  la plus fréquente      16.0 % -> 14.1 % ; écart -1.8 % ± 4.0 %
+  pareilles au hasard    7.14 % -> 6.38 % ; écart -0.75 % ± 1.13 %
+  pareilles de suite     17.5 % -> 16.4 % ; écart -1.2 % ± 4.9 %
+
+== gestes défensifs (20008 -> 21611)
+  également fréquentes   11.3 -> 13.0 ; écart 1.7 ± 0.2 *
+  la plus fréquente      33.7 % -> 31.4 % ; écart -2.3 % ± 0.8 % *
+  pareilles au hasard    15.98 % -> 14.28 % ; écart -1.70 % ± 0.40 % *
+  pareilles de suite     15.7 % -> 14.3 % ; écart -1.5 % ± 0.7 % *
+
+== têtes (11078 -> 11153)
+  également fréquentes   4.7 -> 4.7 ; écart 0.0 ± 0.1
+  la plus fréquente      34.2 % -> 33.4 % ; écart -0.9 % ± 1.3 %
+  pareilles au hasard    25.46 % -> 25.26 % ; écart -0.20 % ± 0.74 %
+  pareilles de suite     27.7 % -> 26.4 % ; écart -1.3 % ± 1.1 % *
+
+== tirs (5897 -> 5759)
+  également fréquentes   35.6 -> 36.4 ; écart 0.8 ± 0.9
+  la plus fréquente      8.1 % -> 8.3 % ; écart 0.2 % ± 1.1 %
+  pareilles au hasard    3.93 % -> 3.82 % ; écart -0.11 % ± 0.14 %
+  pareilles de suite     4.0 % -> 4.0 % ; écart 0.0 % ± 0.8 %
+
+== buts (874 -> 858)
+  également fréquentes   26.4 -> 26.3 ; écart -0.0 ± 3.0
+  la plus fréquente      12.7 % -> 12.5 % ; écart -0.2 % ± 3.4 %
+  pareilles au hasard    5.57 % -> 5.51 % ; écart -0.07 % ± 0.83 %
+  pareilles de suite     4.2 % -> 5.6 % ; écart 1.3 % ± 2.3 %
+
+== arrêts (1294 -> 1265)
+  également fréquentes   17.3 -> 17.5 ; écart 0.2 ± 1.2
+  la plus fréquente      11.7 % -> 12.2 % ; écart 0.5 % ± 2.8 %
+  pareilles au hasard    7.24 % -> 7.19 % ; écart -0.05 % ± 0.71 %
+  pareilles de suite     8.6 % -> 6.9 % ; écart -1.7 % ± 2.7 %

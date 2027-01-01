@@ -4991,3 +4991,12 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Citation** : « Oui, j'accepte les quatre combinaisons ».
 - **Décision** : restent ensemble, chacune avec son rôle : défenseur face au dribble (Tackling, Anticipation, Decisions, Agility) ; porteur pressé (Agility, Acceleration, Pace, Dribbling) ; appel dans le dos (Vision et Passing du porteur) ; gardien face au tir (Reflexes, Agility, One on Ones, Eccentricity, Anticipation). Table « Second joueur d'un duel » de `docs/CARTE_ATTRIBUTS_V2.md` ; toute note ajoutée ou sans effet fait échouer `tests/test_attribut_99_contre_11.py`. Aucun changement du jeu.
 - **Statut** : décision du propriétaire du 01/01/2027 (citation ci-dessus), sur avis de l'expert et de Claude.
+
+### DEC-392 — `1.03` : tacles tentés deux fois plus souvent, moins souvent sifflés
+- **Date** : 01/01/2027
+- **Ticket** : `format-court/1.03`
+- **Question** : au contact, comment le défenseur dispute-t-il le ballon sans pluie de fautes ?
+- **Décision** : `_ATTEMPT_BASELINE` 0,165 → 0,33 et `_ATTEMPT_AMPLITUDE` 0,115 → 0,23 ; facteur de faute d'approche et de glissé divisé par sa moyenne mesurée (1,65), au tacle seulement (57 → 41 % de tacles sifflés à l'essai ; 30 % pour un tacleur d'Aggression médiane au risque moyen) ; normalisation du `L152` remesurée (0,441 → 0,364) ; facteur d'angle inchangé.
+- **Alternatives rejetées** : trois fois plus (9,8 fautes par match court) ; facteur d'angle relevé (tacles par derrière plus fautifs) ; geste « disputer » séparé (DEC-045, constantes sans source) ; place du ballon (D-43, avec le 2.02) ; taux réel de perte par duel comme cible (prises serrées trop fréquentes : 22 % contre 10 dans l'axe, 71 contre 26 devant le but ; par minute de jeu effectif, cinq et six fois trop).
+- **Critère d'arrêt** : plus de 16 tacles tentés ou plus de 8 fautes par match, buts hors de 2,3 à 3,5. Le plafond de 7,0 fautes proposé par Fred est dépassé à l'essai (7,6) : soumis au propriétaire.
+- **Statut** : décidée par le propriétaire le 01/01/2027 : « Deux fois plus », sur avis de Fred (niveau 3).
