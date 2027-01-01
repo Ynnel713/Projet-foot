@@ -1,0 +1,21 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "P",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre_voies.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "P35",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/serre_voies.py jouer {debut} {n} {sortie} possession.RECEPTION_MIN_SHARE=0.35",
+   "reunir": ""
+  }
+ ]
+}

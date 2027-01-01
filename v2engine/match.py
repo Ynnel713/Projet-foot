@@ -1433,7 +1433,7 @@ def _step_ball(ball: BallState, dt: float, players: list[PlayerState], now_s: fl
                 return _execute(ball, holder, action, players, rivals, goal, keeper, now_s, False, fouls, shots,
                                 lost=False, memory=memory)
             _orient(holder, first[3], first[2])  # il contrôle finalement : orienté ou non, tiré à la réception (31b)
-            ball.next_decision_s = now_s + reception_delay_s(holder, rivals, first[2], first[4])
+            ball.next_decision_s = now_s + reception_delay_s(holder, rivals if seen is None else seen, first[2], first[4])
             ball.receiving = True
             return None
         ball.plan = None
@@ -2036,7 +2036,9 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 ball.next_decision_s = now_s
             else:
                 _orient(player, ball.velocity, oriented)
-                ball.next_decision_s = now_s + reception_delay_s(player, opponents, oriented, timed_kind)
+                # il joue avant l'adversaire qu'il a vu venir (`format-court/1.04`)
+                ball.next_decision_s = now_s + reception_delay_s(
+                    player, memory.perceived_opponents(player, opponents, now_s) if memory is not None else opponents, oriented, timed_kind)
             ball.receiving = True
             ball.velocity = Vec2(0.0, 0.0)
         else:

@@ -18,7 +18,7 @@ from v2engine.contextes import REMISE_DE_LA_TETE, contextual_rating
 from v2engine.flux import PASSE
 from v2engine.reception import DE_FACE, DE_PROFIL, DOS_AU_JEU
 from v2engine.geometry import Vec2, in_penalty_area
-from v2engine.movement import PlayerState
+from v2engine.movement import PlayerState, time_to_reach_s
 from v2engine.tete import S_REF, header_max_speed_mps, sensitivity
 
 PRESSURE_RADIUS_M = 5.0  # gêne maximale au contact, nulle à 5 m (validé, ticket v2-cerveau-joueurs/01)
@@ -540,6 +540,7 @@ def pass_launch(passer: PlayerState, target: PlayerState, opponents: Sequence[Pl
 # 2,03 s chez nous à 2,3 s, 1,63 s à l'essai (x 0,75). Le contrôle seul n'est pas observable au réel. Toutes les durées
 # citées plus haut pour 2,3 s se lisent x 0,74 ; la forme (First Touch, orientation, pression) ne change pas.
 RECEPTION_CALM_S = 1.7
+RECEPTION_MIN_SHARE = 0.5  # part de ce temps qu'il lui faut toujours, même pressé (v2-socle/06 ; nommée au `format-court/1.04`)
 ORIENTED_FACTOR = 0.6
 UNORIENTED_FACTOR = 1.4
 _ORIENTED_POINTS: tuple[tuple[float, float], ...] = ((11.0, 0.25), (55.0, 0.50), (99.0, 0.75))
@@ -596,7 +597,10 @@ def reception_delay_s(player: PlayerState, opponents: Sequence[PlayerState] = ()
                       kind: str | None = None) -> float:
     """Temps entre la prise du ballon et la première décision (v2-socle/06) : orienté ou non (ticket v2-collectif/31b) ;
     `None` (ballon gagné au tacle, remise en jeu, gardien...) : sa moyenne attendue, sans tirage. Non orienté, selon le
-    type de réception au contact `kind` (ticket v2-realisme/07d). La pression le réduit jusqu'à moitié au contact ; un
+    type de réception au contact `kind` (ticket v2-realisme/07d). Joueur de champ (`format-court/1.04`) : il joue avant que l'adversaire
+    n'arrive sur lui. Son temps va de la moitié à la totalité de ce que son contrôle demande ; entre les deux, c'est le temps d'arrivée du
+    premier des `opponents`, tels qu'il les perçoit. Mauvais contrôle, ou adversaire pas vu : il est encore occupé quand on lui tombe
+    dessus. Gardien : la pression réduit son temps jusqu'à moitié au contact ; un
     gardien sans pression ne joue jamais avant 3,5 s, ballon en main ou dans sa surface : hors de sa surface, ballon au
     pied, il décide comme un joueur de champ (lot v2-realisme/L94, validé par le propriétaire le 08/12/2026)."""
     if oriented is None:
@@ -610,7 +614,10 @@ def reception_delay_s(player: PlayerState, opponents: Sequence[PlayerState] = ()
     own_box = in_penalty_area("away" if player.team == "home" else "home", player.position)
     if player.poste == "GK" and (player.in_hands or own_box):
         calm = max(calm, _KEEPER_MIN_RECEPTION_S)
-    return calm * (1.0 - 0.5 * pressure(player, opponents))
+    if player.poste == "GK":
+        return calm * (1.0 - (1.0 - RECEPTION_MIN_SHARE) * pressure(player, opponents))
+    arrival = min((time_to_reach_s(o, player.position) for o in opponents), default=math.inf)
+    return max(RECEPTION_MIN_SHARE * calm, min(calm, arrival))
 
 
 # Déviation au contact d'un corps (ticket v2-realisme/05d, proposé le 09/11/2026, validé par délégation du propriétaire).

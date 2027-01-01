@@ -44,6 +44,14 @@ def un(args):
     for r in reglages:
         if r.startswith("diviseur="):  # essai : facteur de faute d'approche et de glissé divisé par sa moyenne, au tacle seulement
             d, chances = float(r[9:]), duel._tackle_chances; duel._tackle_chances = lambda *a: (chances(*a)[0], chances(*a)[1] / d); continue
+        if r.startswith("avant="):  # essai 1.04 : il joue avant que le plus proche adversaire n'arrive sur lui (temps d'arrivée, moins `avant` secondes), plancher 0,2 s
+            from v2engine import decision, match, movement, possession
+            marge, attente = float(r[6:]), possession.reception_delay_s
+            def presse(joueur, adversaires=(), *a, **k):
+                d = attente(joueur, adversaires, *a, **k)
+                return d if joueur.poste == "GK" or not adversaires else min(d, max(0.2, min(movement.time_to_reach_s(o, joueur.position) for o in adversaires) - marge))
+            for m in (decision, match, possession): m.reception_delay_s = presse
+            continue
         nom, v = r.split("="); m, nom = nom.split("."); m = importlib.import_module("v2engine." + m); assert hasattr(m, nom), r
         v = tuple(float(x) for x in v.split(",")) if "," in v else float(v); setattr(m, nom, v)
     from ligue1sim.clubs import load_clubs; from ligue1sim.season import CLUBS_PATH; from v2engine import match
@@ -59,6 +67,18 @@ def un(args):
     match.resolve_tackle = compte
     return relever(k, match.simulate_match(clubs[(2 * k) % len(clubs)], clubs[(2 * k + 1) % len(clubs)], record_every=1)) | {"tacles": dict(T)}
 
+def orientation(images, receptions):
+    """Reçu avec un adversaire à 2 à 4 m, selon son contrôle (de première, orienté ou non) : combien, pris (serré à 2 m avant de lâcher le ballon), secondes de garde."""
+    O = Counter(); debut = images[0][0] if images else 0.0
+    for r in receptions:
+        i = max(0, int((r.minute * 60 - debut) / PAS_S) - 1); fin = min(len(images), i + 5)
+        while i < fin and images[i][2] != r.player: i += 1
+        if i >= fin or r.poste == "GK" or not images[i][4] or not 2 < images[i][4][0] <= 4: continue
+        q = "de première" if r.first_time else "orienté" if r.oriented else "non orienté"; j, pris = i, False
+        while j < len(images) and images[j][2] == r.player and not images[j][5]: pris |= images[j][4][0] <= SERRE_M; j += 1
+        O[q] += 1; O[q + " pris"] += pris; O[q + " s"] += (j - i) * PAS_S
+    return dict(O)
+
 def relever(k, t):
     pas = round(PAS_S / t.tick_seconds); images = []; remises = [(r.minute, r.team) for r in t.restarts]
     for x in t.ticks[::pas]:
@@ -69,8 +89,9 @@ def relever(k, t):
         reprend = next((e for m, e in remises if m >= x.minute - 0.01), None) if x.ball.dead else None
         images.append((x.minute * 60, h.team if h else g.team if g else None, x.ball.holder, s(h.position, h.team) if h else (0, 34), d, x.ball.dead, reprend))
     E = Counter((e.kind, e.detail) if e.kind in ("perte", "tacle glissé", "tacle contré") else e.kind for e in t.events)
+    O = orientation(images, t.receptions)
     return {"k": k, "serre": lire_images(images, [(x.minute * 60, x.team) for x in t.shots]), "buts": t.home_goals + t.away_goals, "tirs": len(t.shots), "fautes": len(t.fouls), "penaltys": sum(f.outcome == "penalty" for f in t.fouls),
-            "pertes": sum(v for q, v in E.items() if q[0] == "perte"), "evenements": {" ".join(map(str, q)) if isinstance(q, tuple) else q: v for q, v in E.items()}}
+            "pertes": sum(v for q, v in E.items() if q[0] == "perte"), "orientation": O, "evenements": {" ".join(map(str, q)) if isinstance(q, tuple) else q: v for q, v in E.items()}}
 
 def reel(m):
     from scripts.suivi_reel import read_skillcorner
