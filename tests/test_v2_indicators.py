@@ -1203,6 +1203,18 @@ def test_shot_decomposition_splits_occasion_execution_and_keeper_by_note() -> No
         assert math.isclose(out[f"{calibration} à l'étalement {spread:g} m, par match"], 0.8 + recomputed - 1.0)
 
 
+def test_keeper_gap_band_uses_his_reach_at_the_ball_height() -> None:  # D-172, format-court/1.02
+    """Même écart au gardien : un ballon à 2 m est plus loin de sa portée qu'un ballon au sol."""
+    gap = ind.keeper_reach_m(0.6, 0.0)
+    bands = []
+    for height in (0.0, 2.0):
+        c = ind.Collector()
+        c.on_shot_event(SimpleNamespace(minute=1.0, team="home", player="B", x=94.0, y=34.0, outcome="but", origin="passe au sol", quality=0.3, xg=0.3,
+                                        post_shot_xg=0.5, keeper_gap_m=gap, keeper_time_s=0.6, keeper_speed_mps=20.0, keeper_z_m=height))
+        bands.append([c.count[f"calibration xG après frappe, tirs cadrés jugés : xG après frappe à l'étalement {s:g} m"] for s in ind.PSXG_SPREADS_M])
+    assert all(low < high for low, high in zip(*bands)) and all(math.isclose(v, 0.5) for v in bands[0])
+
+
 def test_xg_calibration_splits_goals_minus_xg_into_block_execution_and_keeper() -> None:  # ticket v2-realisme/06c
     goal = Vec2(PITCH_LENGTH_M, 34.0)
     average = replace(_p("M", "home", PITCH_LENGTH_M - 8.0, 34.0, poste="BU"), attributes={"Finishing": 60})

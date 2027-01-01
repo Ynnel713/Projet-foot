@@ -88,6 +88,13 @@ def test_a_badly_placed_keeper_concedes_where_a_well_placed_one_saves(monkeypatc
     assert _shoot(monkeypatch, 20.0, 2.0, keeper_y=-2.5)[0].outcome == "but"
 
 
+def test_the_shot_keeps_the_ball_height_at_the_keeper(monkeypatch) -> None:
+    """D-172 : hauteur du ballon à son passage au gardien, tracée pour l'écran et les relevés ; aucun effet sur le jeu."""
+    shot = _shoot(monkeypatch, 20.0, 2.0, keeper_y=0.0)[0]
+    assert shot.keeper_z_m is not None and 0.0 <= shot.keeper_z_m < 2.44
+    assert ShotEvent(0.0, "home", "B", 90.0, 34.0, 0.1, "à côté", "dribble").keeper_z_m is None
+
+
 def test_a_big_chance_ended_by_a_flying_shot_takes_the_shot_final_outcome() -> None:
     chances = []
     tracker = ChanceTracker(chances)

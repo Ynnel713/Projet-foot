@@ -150,6 +150,10 @@ Ce qui arrive une fois tous les dix matchs, ou n'a pas d'effet sur le jeu.
 - Les constantes sont présentées au propriétaire, groupées à chaque rendez-vous.
 - Dettes « acceptées » : citées ici pour être relues, pas forcément corrigées.
 
+### Contact balle-corps (lots 1.09 et 2.03)
+
+Description donnée par le propriétaire (01/01/2027), module `v2engine/contact.py`, **pas encore codé** : « pour chaque frappe/tête, calcule le vecteur vitesse relatif balle-joueur, l'angle d'incidence et le point de contact. La qualité/puissance = projection du vecteur balle sur la direction d'action × vitesse relative × facteur de surface, avec forte perte si la balle arrive de derrière ou de côté. » Tête au 1.09, pied au 2.03, même module. Existe déjà, à reprendre et non à doubler : le choc tête contre ballon de la remise (`tete.strike`). Constantes (facteur de surface, pertes selon l'angle) proposées au propriétaire avant le code.
+
 ### Règle de l'arrêt (lot 2.08)
 
 **Règle de l'arrêt** (« La qualité des arrêts dépend du niveau du gardien mais aussi de la frappe, certaines sont imparables, d'autres nécessitent de gros réflexes ou une belle détente ») : une seule loi, en deux temps, sans tirage d'issue.
