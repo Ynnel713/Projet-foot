@@ -1,110 +1,95 @@
-"""Tests du moteur V2, ticket v2-realisme/18m (sélection des frappes de loin). Voir
-.scratch/v2-realisme/issues/18m-selection-des-frappes-de-loin.md, critères d'acceptation."""
+"""Lot `format-court/03j` : la chance de marquer baisse avec la distance, un ballon haut s'atteint moins loin, le gardien recule
+pendant le vol d'une frappe qui le loberait (D-169, D-170)."""
 
 from __future__ import annotations
 
-import random
+import pytest
 
-from v2engine.decision import LONG_SHOT_MARGIN, choose_action, evaluate_options
-from v2engine.geometry import PITCH_LENGTH_M, Vec2
-from v2engine.match import GOAL_CENTER_Y
-from v2engine.movement import PlayerState
+from tests.scenes import fixed_shot_speed, player
+from v2engine import cerveau, match, shooting
+from v2engine.ball_state import BallState
+from v2engine.decision import Action
+from v2engine.gardien import placement
+from v2engine.geometry import Vec2
+from v2engine.match import _step_ball
+from v2engine.movement import max_speed_mps, step
+from v2engine.shooting import (HELD, KEEPER_DIVE_REACH_M, KEEPER_HANDS_M, PARRIED, TIPPED, base_chance, keeper_reach_m,
+                               lateral_reach_m, physical_shot_chance, post_shot_xg)
 
-GOAL = Vec2(PITCH_LENGTH_M, GOAL_CENTER_Y)
-
-
-def _player(name: str, team: str = "home", poste: str = "BU", position: Vec2 = Vec2(50.0, 34.0)) -> PlayerState:
-    return PlayerState(name=name, team=team, poste=poste, position=position, velocity=Vec2(0.0, 0.0), pace=60,
-                       acceleration=60, stamina=60, home_target=position, attributes={"Decisions": 99})
-
-
-def _scene(depth_m: float, free_mate: bool) -> tuple[PlayerState, list[PlayerState], PlayerState]:
-    """Porteur dans l'axe à `depth_m` de la ligne de but, un presseur sur le côté, deux centraux écartés (ligne de tir
-    libre), le gardien ; avec ou sans un coéquipier libre au point de penalty décalé (en jeu)."""
-    holder = _player("Porteur", position=Vec2(PITCH_LENGTH_M - depth_m, GOAL_CENTER_Y))
-    keeper = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 1.0, GOAL_CENTER_Y))
-    rivals = [keeper, _player("Presseur", "away", position=holder.position + Vec2(2.0, 2.5)),
-              _player("DC1", "away", position=Vec2(PITCH_LENGTH_M - 11.0, GOAL_CENTER_Y + 5.0)),
-              _player("DC2", "away", position=Vec2(PITCH_LENGTH_M - 11.0, GOAL_CENTER_Y - 4.0))]
-    mates = [_player("Libre", position=Vec2(PITCH_LENGTH_M - 11.5, GOAL_CENTER_Y - 8.0))] if free_mate else []
-    return holder, [holder, *rivals, *mates], keeper
+GOAL = Vec2(105.0, 34.0)
+SAVES = (HELD, PARRIED, TIPPED)
 
 
-def _exact(monkeypatch) -> None:
-    monkeypatch.setattr("v2engine.flux.PERCEPTION.gauss", lambda mu, sigma: 0.0)  # perception exacte
+def _clean_chance(distance: float) -> tuple[float, float]:
+    """(chance d'un tir propre dans l'axe, table réelle), gardien moyen à sa place habituelle pour ce ballon."""
+    at = Vec2(105.0 - distance, 34.0)
+    keeper = player("G", "away", 103.0, 34.0, "GK", Reflexes=75, Agility=65, One_on_Ones=75)
+    keeper.position = placement(keeper, at, 40.0)
+    shooter = player("A", "home", at.x, at.y, "BU", Finishing=60, Composure=60, Long_Shots=60)
+    return physical_shot_chance(shooter, GOAL, keeper, [keeper]), base_chance(at, GOAL)
 
 
-def _best(holder, players, keeper) -> dict[str, float]:
-    values: dict[str, float] = {}
-    for o in evaluate_options(holder, players, GOAL, keeper):
-        values[o.kind] = max(o.value, values.get(o.kind, o.value))
-    return values
+def test_a_clean_shot_is_worth_less_the_farther_it_is_struck() -> None:
+    """Condition de l'expert (`format-court/03h`, B1) : avant, 2,6 % à 20 m et 5,7 % à 28 m."""
+    chances = {d: _clean_chance(d) for d in (8.0, 11.0, 14.0, 17.0, 20.0, 23.0, 26.0)}
+    values = [c for c, _ in chances.values()]
+    assert all(near > far for near, far in zip(values, values[1:])), values
+    assert _clean_chance(29.0)[0] < values[-1] * 1.05  # puis plat
+    for distance, (chance, real) in chances.items():
+        assert 0.7 <= chance / real <= 1.5, (distance, chance, real)
 
 
-def _ring(mate: bool) -> tuple[PlayerState, list[PlayerState], PlayerState]:
-    """Porteur dans l'axe à 18,8 m (18,5 avant le `format-court/03b` : la conduite vers un adversaire vaut un peu moins ; 20 m avant le lot v2-collectif/L33 : la frappe y vaut un peu moins depuis les
-    poteaux ; 19 m avant le ticket v2-realisme/L153 : sous pression, le tir n'est plus un face-à-face, la note One on
-    Ones du gardien n'y joue plus et la frappe y vaut un peu moins), entouré à 3 m (dans son dos, sur les côtés, en biais
-    devant) : la conduite ne mène à rien, la ligne de tir reste libre ; avec ou sans un coéquipier démarqué loin (passe
-    qui vaut moins que la frappe)."""
-    holder = _player("Porteur", position=Vec2(PITCH_LENGTH_M - 18.8, GOAL_CENTER_Y))
-    keeper = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 1.0, GOAL_CENTER_Y))
-    ring = [_player(f"R{i}", "away", position=holder.position + Vec2(dx, dy))
-            for i, (dx, dy) in enumerate(((-3.0, 0.0), (0.0, 3.0), (0.0, -3.0), (2.1, 2.1), (2.1, -2.1)))]
-    mates = [_player("Libre", position=Vec2(PITCH_LENGTH_M - 18.0, GOAL_CENTER_Y - 14.0))] if mate else []
-    return holder, [holder, keeper, *ring, *mates], keeper
+def test_a_high_ball_is_reached_less_far_than_one_at_the_hands() -> None:
+    assert lateral_reach_m(2.0, 0.0) == lateral_reach_m(2.0, KEEPER_HANDS_M) == 2.0
+    reaches = [lateral_reach_m(2.0, z) for z in (1.0, 1.5, 2.0, 2.5)]
+    assert reaches == sorted(reaches, reverse=True) and reaches[2] == pytest.approx(3.0 ** 0.5)
+    assert lateral_reach_m(0.5, 2.0) == 0.0  # trop peu de temps pour monter
+    assert post_shot_xg(1.8, 0.6, 0.0, 2.2) > post_shot_xg(1.8, 0.6)
 
 
-def test_margin_is_the_validated_value() -> None:
-    # 0,05 au 18m, ramenée à 0 au 05l : elle compensait une frappe surévaluée (chance d'un tir propre deux fois la table)
-    assert LONG_SHOT_MARGIN == 0.0
+def _shot(monkeypatch, distance: float, lateral: float, height: float, keeper, speed: float = 25.0):
+    shooter = player("Buteur", "home", 105.0 - distance, 34.0, "BU")
+    monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    monkeypatch.setattr(match, "draw_shot_error", lambda *args: (__import__("math").atan2(lateral, distance), 0.0))
+    monkeypatch.setattr(match, "line_height_m", lambda *args: height)
+    monkeypatch.setattr(match, "keeper_lean_odds", lambda *args: (0.0, 0.5))
+    fixed_shot_speed(monkeypatch, speed)
+    ball, shots, scored, places = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur"), [], None, []
+    for tick in range(40):
+        scored = _step_ball(ball, 0.1, [shooter, keeper], tick * 0.1, shots=shots)
+        if scored is not None or not ball.shot_in_flight:
+            break
+        aim = cerveau.think(keeper, ball, [shooter, keeper], tick * 0.1 / 60.0, {})
+        moved = step(keeper, 0.1, aim.target, 1.0, aim.intensity)
+        keeper.position, keeper.velocity = moved.position, moved.velocity
+        places.append(keeper.position)
+    return shots[0], scored, places
 
 
-def test_a_long_shot_slightly_better_than_continuing_is_taken_only_without_margin(monkeypatch) -> None:
-    _exact(monkeypatch)
-    holder, players, keeper = _ring(mate=True)
-    values = _best(holder, players, keeper)
-    gap = values["shot"] - max(values["pass"], values["dribble"])
-    assert 0.0 < gap < 0.01  # la frappe vaut un peu plus que la passe et la conduite, pas nettement plus
-    assert choose_action(holder, players, GOAL, keeper).kind == "shot"
-    monkeypatch.setattr("v2engine.decision.LONG_SHOT_MARGIN", 0.01)
-    action = choose_action(holder, players, GOAL, keeper)
-    assert action.kind != "shot"
-    assert action.best and action.best_kind == action.kind  # le meilleur choix se juge avec la même règle
+def test_the_top_corner_goes_in_where_the_same_shot_at_hand_height_is_saved(monkeypatch) -> None:
+    def outcome(height: float):
+        return _shot(monkeypatch, 17.0, 2.55, height, player("G", "away", 103.0, 34.0, "GK"))
+    assert outcome(0.8)[0].outcome in SAVES
+    assert outcome(2.2)[1] == "home"
 
 
-def test_at_20_m_without_a_better_option_he_still_shoots(monkeypatch) -> None:
-    _exact(monkeypatch)
-    holder, players, keeper = _ring(mate=False)
-    values = _best(holder, players, keeper)
-    assert values["shot"] - values["dribble"] > LONG_SHOT_MARGIN
-    action = choose_action(holder, players, GOAL, keeper)
-    assert action.kind == "shot" and action.best
+def test_the_keeper_runs_back_during_the_flight_at_his_own_speed(monkeypatch) -> None:
+    keeper = player("G", "away", 101.5, 34.0, "GK", Pace=60, Acceleration=60)
+    shot, scored, places = _shot(monkeypatch, 33.0, 0.3, 2.2, keeper, speed=23.0)
+    assert scored is None and shot.outcome in SAVES
+    assert places[1].x == pytest.approx(101.5)  # il réagit d'abord
+    assert places[-1].x > 101.8  # puis on le voit reculer
+    paces = [b.distance_to(a) for a, b in zip(places, places[1:])]
+    assert max(paces) <= 0.1 * max_speed_mps(60.0)
 
 
-def test_margin_does_not_apply_inside_the_box(monkeypatch) -> None:
-    _exact(monkeypatch)
-    holder, players, keeper = _scene(15.0, free_mate=False)
-    monkeypatch.setattr("v2engine.decision.LONG_SHOT_MARGIN", 1.0)  # marge absurde : sans effet dans la surface
-    assert choose_action(holder, players, GOAL, keeper).kind == "shot"
-
-
-def test_margin_does_not_apply_to_a_direct_free_kick(monkeypatch) -> None:
-    _exact(monkeypatch)
-    holder, players, keeper = _ring(mate=True)
-    monkeypatch.setattr("v2engine.decision.LONG_SHOT_MARGIN", 0.01)
-    assert choose_action(holder, players, GOAL, keeper, set_piece=True).kind == "shot"
-
-
-def test_long_shots_are_rarer_with_a_margin_under_noisy_perception(monkeypatch) -> None:
-    # perception brouillée (Decisions 62) : une marge positive baisse la part des frappes, sans les supprimer
-    holder, players, keeper = _ring(mate=True)
-    holder.attributes["Decisions"] = 62
-
-    def shot_rate(margin: float) -> float:
-        monkeypatch.setattr("v2engine.decision.LONG_SHOT_MARGIN", margin)
-        random.seed(20260923)
-        return sum(choose_action(holder, players, GOAL, keeper).kind == "shot" for _ in range(1000)) / 1000
-
-    without, with_margin = shot_rate(0.0), shot_rate(0.02)
-    assert with_margin < without - 0.15 and with_margin > 0.0
+def test_a_rolling_ball_or_a_dive_in_the_feet_gets_no_side_steps() -> None:
+    """Ses pas, il les a faits lui-même : la portée y reste celle du plongeon."""
+    assert keeper_reach_m(3.0) > KEEPER_DIVE_REACH_M
+    keeper = player("G", "away", 101.0, 34.0 + KEEPER_DIVE_REACH_M + 0.3, "GK")
+    ball = BallState(position=Vec2(101.2, 34.0), velocity=Vec2(9.0, 0.0), holder=None)
+    ball.last_pass_team, ball.pass_from = "home", Vec2(60.0, 34.0)
+    assert not match._stops_goal_bound(ball, Vec2(100.3, 34.0), None, 0.1, 0.0, 0.0, [keeper], 5.0)
+    keeper.position = Vec2(101.0, 34.0 + KEEPER_DIVE_REACH_M - 0.3)
+    ball.log = match.EventLog([]) if hasattr(match, "EventLog") else None
+    assert match._stops_goal_bound(ball, Vec2(100.3, 34.0), None, 0.1, 0.0, 0.0, [keeper], 5.0)

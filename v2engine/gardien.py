@@ -34,7 +34,7 @@ from v2engine.shooting import ONE_ON_ONE_RANGE_M, one_on_one
 # bornes entre lesquelles la hauteur de la ligne défensive se met à compter. Écart toléré à la bissectrice au
 # moment des tirs, seuil de contrôle du banc : `BISECTOR_TOLERANCE_M`.
 DEPTH_M = (1.5, 8.0)
-DEPTH_POINTS = ((5.0, 1.5), (12.0, 2.0), (20.0, 2.6), (30.0, 3.5), (40.0, 6.5), (45.0, 8.0))  # (ballon, gardien), m de son but
+DEPTH_POINTS = ((5.0, 1.5), (12.0, 2.0), (20.0, 2.6), (30.0, 2.9), (40.0, 6.5), (45.0, 8.0))  # (ballon, gardien), m de son but
 BALL_DISTANCE_M = (30.0, 45.0)
 BISECTOR_TOLERANCE_M = 2.0
 
