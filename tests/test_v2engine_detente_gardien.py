@@ -9,7 +9,7 @@ import math
 
 import pytest
 
-from tests.scenes import player
+from tests.scenes import fixed_shot_speed, player
 from v2engine import match
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
@@ -31,9 +31,9 @@ def _keeper(**notes):
 
 def test_agility_sets_the_dive_speed_and_nothing_else() -> None:
     dive = {n: keeper_profile(_keeper(Agility=n), False)[2] for n in (1, 25, 65, 85, 99)}
-    assert dive[65] == pytest.approx(KEEPER_DIVE_MPS) == 6.0
-    assert dive[25] == pytest.approx(4.4) and dive[85] == pytest.approx(6.8)
-    assert dive[1] == 4.0 and dive[99] == 7.0  # bornée
+    assert dive[65] == pytest.approx(KEEPER_DIVE_MPS) == 5.0
+    assert dive[25] == pytest.approx(3.68) and dive[85] == pytest.approx(5.66)
+    assert dive[1] == 3.3 and dive[99] == 5.8  # bornée
     assert keeper_profile(_keeper(), False)[2] == KEEPER_DIVE_MPS  # sans la note : le gardien moyen
     slow, quick = keeper_profile(_keeper(Agility=25), True), keeper_profile(_keeper(Agility=85), True)
     assert slow[:2] == quick[:2]  # réaction et portée debout : Reflexes et One on Ones seuls
@@ -49,6 +49,7 @@ def _shoot(monkeypatch, keeper, distance_m: float, lateral_m: float):
     ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch, 25.0)
     monkeypatch.setattr(match, "BLOCK_CHANCE", 0.0)
     monkeypatch.setattr(match, "keeper_lean_odds", lambda *args: (0.0, 0.5))  # il attend le ballon (03l)
     monkeypatch.setattr(match, "draw_shot_error", lambda *args: (math.atan2(lateral_m, distance_m), 0.0))

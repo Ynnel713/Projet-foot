@@ -1,9 +1,11 @@
-"""Où entrent les tirs cadrés, à quelle distance du gardien, avec quel geste. python buts.py jouer DEBUT N DOSSIER | lire DOSSIER"""
+"""Où entrent les tirs cadrés, à quelle distance du gardien, avec quel geste. python buts.py jouer DEBUT N DOSSIER [réglages] | lire DOSSIER"""
 import sys,os,math,json,glob,random,dataclasses,statistics as st
 from collections import Counter
 sys.path[:0]=[os.getcwd(),os.getcwd()+'/src']
-def un(k):
+def un(a):
     import scripts.processus
+    k,*reg=a; sys.path.insert(0,'.scratch/format-court/mesures'); import lateral
+    for z in reg: n,v=z.split('='); assert lateral.poser(n,float(v))
     from ligue1sim.clubs import load_clubs
     from ligue1sim.season import CLUBS_PATH
     from v2engine import match
@@ -31,4 +33,4 @@ if sys.argv[1]=='lire': lire(sys.argv[2])
 elif __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor
     a,n,d=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-    with ProcessPoolExecutor(4) as e: json.dump(list(e.map(un,range(a,a+n))),open(os.path.join(d,f'buts-{a}.json'),'w'))
+    with ProcessPoolExecutor(4,max_tasks_per_child=1) as e: json.dump(list(e.map(un,[(k,*sys.argv[5:]) for k in range(a,a+n)])),open(os.path.join(d,f'buts-{a}.json'),'w'))

@@ -32,10 +32,12 @@ class ShotFlight:
     on_target: bool = False
     keeper_at_m: float | None = None
     elapsed_s: float = 0.0
+    keeper_line_m: float | None = None  # distance jusqu'à la ligne, où il peut encore jouer un tir qui le lobe (`format-court/03h`)
     keeper_from: Vec2 | None = None  # position du gardien adverse à la frappe : il y reste pendant le vol (réserve A1, 05h)
     keeper_velocity: Vec2 | None = None  # sa vitesse à la frappe : son élan pendant la réaction (ticket v2-realisme/03f)
     keeper_profile: tuple[float, float, float] | None = None  # réaction (s), portée debout (m), plongeon (m/s) : 03b1, 03d
     screens: tuple[Vec2, ...] = ()  # joueurs qui lui masquent le tir à la frappe (ticket v2-realisme/05k)
+    speed_mps: float = 30.0  # vitesse au départ (`shooting.shot_speed_mps`, `format-court/03h`)
     keeper_read: bool | None = None  # parti tôt (03l) : du bon côté (True), à contre-pied (False) ; None : il attend
     tried: set[str] = field(default_factory=set)  # défenseurs qui ont déjà tenté de contrer ce tir (ticket 05c)
 
