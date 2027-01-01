@@ -1,0 +1,504 @@
+Essais du format-court/1.04 (01/01/2027). Moteur : 440fe4f (1.03) plus le levier cité ; 96 matchs par levier, GitHub, graines 0 à 95 ; réel : 20 matchs SkillCorner.
+
+######## Réel relu (serre.py reel) : le porteur vient des possessions du fournisseur, plus du suivi, qui taisait souvent son nom
+
+== reel2 : 20 matchs
+  chez soi       perdu en 5 s 39.2% ± 2.6% ;  24% des prises sont serrées ; par minute de jeu effectif : 4.64 prises, 1.10 serrées, 0.432 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 28.8% ± 3.3% ;  23% des prises sont serrées ; par minute de jeu effectif : 3.66 prises, 0.85 serrées, 0.236 perdues ; finis par un tir 3%
+  côtés          perdu en 5 s 33.5% ± 1.9% ;  35% des prises sont serrées ; par minute de jeu effectif : 7.24 prises, 2.50 serrées, 0.809 perdues ; finis par un tir 3%
+  devant le but  perdu en 5 s 52.5% ± 6.2% ;  57% des prises sont serrées ; par minute de jeu effectif : 1.05 prises, 0.60 serrées, 0.233 perdues ; finis par un tir 26%
+  jeu effectif 52.8 min par match ; à 1,5 m d'un adversaire chez soi 9%, axe du milieu 9%, côtés 13%, devant le but 28% du temps de porteur
+
+######## Réel, selon la distance du plus proche adversaire à la prise (serre_voies.py reel)
+
+== reel2 : 20 matchs
+  chez soi       0-2 m   10% des prises ; serré ensuite 100% ; garde 1.6 s, avance +0.4 m, adversaire au lâcher 1.8 m ; perdu 43.5% = lui-même 4.0% + sa passe 18.8% + ensuite 8.3% + arrêt 12.5%
+  chez soi       2-4 m   19% des prises ; serré ensuite  33% ; garde 1.1 s, avance +0.5 m, adversaire au lâcher 2.6 m ; perdu 41.0% = lui-même 3.8% + sa passe 22.0% + ensuite 7.4% + arrêt 7.9%
+  chez soi       4-7 m   23% des prises ; serré ensuite  23% ; garde 1.3 s, avance +0.9 m, adversaire au lâcher 3.8 m ; perdu 32.5% = lui-même 2.3% + sa passe 17.0% + ensuite 6.5% + arrêt 6.8%
+  chez soi       7 m +   47% des prises ; serré ensuite   6% ; garde 2.2 s, avance +2.5 m, adversaire au lâcher 7.2 m ; perdu 11.0% = lui-même 0.7% + sa passe 5.3% + ensuite 2.3% + arrêt 2.7%
+  axe du milieu  0-2 m    8% des prises ; serré ensuite 100% ; garde 1.5 s, avance +1.4 m, adversaire au lâcher 1.7 m ; perdu 30.8% = lui-même 4.5% + sa passe 17.8% + ensuite 4.1% + arrêt 4.5%
+  axe du milieu  2-4 m   20% des prises ; serré ensuite  36% ; garde 1.2 s, avance +1.3 m, adversaire au lâcher 2.5 m ; perdu 28.7% = lui-même 4.9% + sa passe 14.8% + ensuite 5.8% + arrêt 3.2%
+  axe du milieu  4-7 m   28% des prises ; serré ensuite  25% ; garde 1.5 s, avance +1.4 m, adversaire au lâcher 3.7 m ; perdu 18.6% = lui-même 1.7% + sa passe 11.0% + ensuite 4.3% + arrêt 1.6%
+  axe du milieu  7 m +   45% des prises ; serré ensuite   6% ; garde 2.0 s, avance +2.1 m, adversaire au lâcher 7.2 m ; perdu  8.7% = lui-même 0.5% + sa passe 4.7% + ensuite 2.1% + arrêt 1.4%
+  côtés          0-2 m   11% des prises ; serré ensuite 100% ; garde 1.5 s, avance +1.9 m, adversaire au lâcher 1.6 m ; perdu 36.4% = lui-même 7.5% + sa passe 12.4% + ensuite 7.9% + arrêt 8.7%
+  côtés          2-4 m   23% des prises ; serré ensuite  45% ; garde 1.5 s, avance +1.5 m, adversaire au lâcher 2.4 m ; perdu 31.3% = lui-même 4.9% + sa passe 13.4% + ensuite 6.7% + arrêt 6.3%
+  côtés          4-7 m   31% des prises ; serré ensuite  27% ; garde 1.7 s, avance +1.2 m, adversaire au lâcher 3.4 m ; perdu 22.8% = lui-même 2.8% + sa passe 10.5% + ensuite 5.2% + arrêt 4.3%
+  côtés          7 m +   34% des prises ; serré ensuite  10% ; garde 2.2 s, avance +2.6 m, adversaire au lâcher 6.1 m ; perdu 11.5% = lui-même 0.7% + sa passe 5.9% + ensuite 2.2% + arrêt 2.7%
+  devant le but  0-2 m   28% des prises ; serré ensuite 100% ; garde 1.1 s, avance +0.7 m, adversaire au lâcher 1.5 m ; perdu 45.6% = lui-même 6.0% + sa passe 16.0% + ensuite 2.5% + arrêt 21.1%
+  devant le but  2-4 m   38% des prises ; serré ensuite  43% ; garde 1.3 s, avance +1.3 m, adversaire au lâcher 2.4 m ; perdu 33.3% = lui-même 4.0% + sa passe 13.9% + ensuite 5.7% + arrêt 9.7%
+  devant le but  4-7 m   26% des prises ; serré ensuite  26% ; garde 1.4 s, avance +1.1 m, adversaire au lâcher 3.4 m ; perdu 34.5% = lui-même 5.2% + sa passe 13.4% + ensuite 4.8% + arrêt 11.0%
+  devant le but  7 m +    8% des prises ; serré ensuite  18% ; garde 1.6 s, avance +1.5 m, adversaire au lâcher 4.9 m ; perdu 25.0% = lui-même 2.2% + sa passe 7.6% + ensuite 2.2% + arrêt 13.0%
+  partout        0-2 m   11% des prises ; serré ensuite 100% ; garde 1.5 s, avance +1.2 m, adversaire au lâcher 1.6 m ; perdu 38.9% = lui-même 5.9% + sa passe 15.4% + ensuite 6.6% + arrêt 11.0%
+  partout        2-4 m   22% des prises ; serré ensuite  40% ; garde 1.3 s, avance +1.2 m, adversaire au lâcher 2.5 m ; perdu 33.4% = lui-même 4.5% + sa passe 15.8% + ensuite 6.6% + arrêt 6.4%
+  partout        4-7 m   28% des prises ; serré ensuite  26% ; garde 1.6 s, avance +1.2 m, adversaire au lâcher 3.6 m ; perdu 24.8% = lui-même 2.6% + sa passe 12.3% + ensuite 5.3% + arrêt 4.6%
+  partout        7 m +   39% des prises ; serré ensuite   8% ; garde 2.2 s, avance +2.4 m, adversaire au lâcher 6.8 m ; perdu 10.8% = lui-même 0.7% + sa passe 5.4% + ensuite 2.2% + arrêt 2.5%
+
+######## rc1/base (serre_voies.py ; A0 : avant=0 ; A3 : avant=0.3 ; G3 : possession.PASS_ERROR_PRESSURE_GAIN=3)
+
+== base : 96 matchs
+  buts 3.15 ± 0.39 ; tirs 19.84 ± 1.11 ; fautes 7.59 ± 0.63 ; pertes 47.15 ± 1.66 ; tacles tentés 13.59 ± 0.94 ; pris ou contrés au tacle 3.72 ± 0.39
+  chez soi       0-2 m    9% des prises ; serré ensuite 100% ; garde 1.2 s, avance +0.6 m, adversaire au lâcher 1.7 m ; perdu  9.5% = lui-même 2.9% + sa passe 2.4% + ensuite 2.1% + arrêt 2.0%
+  chez soi       2-4 m   10% des prises ; serré ensuite  50% ; garde 1.6 s, avance +1.6 m, adversaire au lâcher 2.4 m ; perdu 10.5% = lui-même 2.9% + sa passe 2.9% + ensuite 2.5% + arrêt 2.3%
+  chez soi       4-7 m   25% des prises ; serré ensuite  24% ; garde 1.9 s, avance +2.9 m, adversaire au lâcher 3.4 m ; perdu  5.9% = lui-même 1.7% + sa passe 1.8% + ensuite 1.2% + arrêt 1.3%
+  chez soi       7 m +   56% des prises ; serré ensuite   6% ; garde 2.0 s, avance +3.5 m, adversaire au lâcher 6.5 m ; perdu  3.6% = lui-même 0.5% + sa passe 0.9% + ensuite 0.4% + arrêt 1.7%
+  axe du milieu  0-2 m    7% des prises ; serré ensuite 100% ; garde 1.4 s, avance +1.0 m, adversaire au lâcher 1.6 m ; perdu 12.5% = lui-même 4.2% + sa passe 3.8% + ensuite 3.6% + arrêt 1.0%
+  axe du milieu  2-4 m   11% des prises ; serré ensuite  54% ; garde 1.6 s, avance +1.6 m, adversaire au lâcher 2.2 m ; perdu 11.6% = lui-même 4.0% + sa passe 3.9% + ensuite 2.7% + arrêt 0.9%
+  axe du milieu  4-7 m   30% des prises ; serré ensuite  22% ; garde 1.8 s, avance +2.7 m, adversaire au lâcher 3.5 m ; perdu  7.6% = lui-même 1.7% + sa passe 3.5% + ensuite 1.9% + arrêt 0.5%
+  axe du milieu  7 m +   52% des prises ; serré ensuite   4% ; garde 1.7 s, avance +2.8 m, adversaire au lâcher 6.6 m ; perdu  4.8% = lui-même 0.5% + sa passe 2.8% + ensuite 1.2% + arrêt 0.4%
+  côtés          0-2 m    5% des prises ; serré ensuite 100% ; garde 1.4 s, avance +1.3 m, adversaire au lâcher 1.7 m ; perdu 21.2% = lui-même 5.5% + sa passe 6.5% + ensuite 3.7% + arrêt 5.4%
+  côtés          2-4 m    9% des prises ; serré ensuite  46% ; garde 1.6 s, avance +1.9 m, adversaire au lâcher 2.4 m ; perdu 17.1% = lui-même 6.3% + sa passe 4.7% + ensuite 2.6% + arrêt 3.4%
+  côtés          4-7 m   23% des prises ; serré ensuite  16% ; garde 1.9 s, avance +3.1 m, adversaire au lâcher 3.7 m ; perdu 14.5% = lui-même 3.2% + sa passe 7.0% + ensuite 1.5% + arrêt 2.7%
+  côtés          7 m +   63% des prises ; serré ensuite   2% ; garde 1.9 s, avance +3.3 m, adversaire au lâcher 7.0 m ; perdu  8.6% = lui-même 0.5% + sa passe 4.8% + ensuite 1.2% + arrêt 2.1%
+  devant le but  0-2 m   31% des prises ; serré ensuite 100% ; garde 1.6 s, avance +0.8 m, adversaire au lâcher 1.6 m ; perdu 11.3% = lui-même 4.0% + sa passe 3.8% + ensuite 1.6% + arrêt 1.9%
+  devant le but  2-4 m   38% des prises ; serré ensuite  65% ; garde 1.9 s, avance +1.6 m, adversaire au lâcher 2.0 m ; perdu 10.1% = lui-même 3.2% + sa passe 3.4% + ensuite 1.4% + arrêt 2.0%
+  devant le but  4-7 m   25% des prises ; serré ensuite  44% ; garde 2.2 s, avance +2.8 m, adversaire au lâcher 2.6 m ; perdu 10.0% = lui-même 3.0% + sa passe 4.0% + ensuite 1.6% + arrêt 1.4%
+  devant le but  7 m +    6% des prises ; serré ensuite  15% ; garde 1.8 s, avance +2.9 m, adversaire au lâcher 4.8 m ; perdu 10.7% = lui-même 2.1% + sa passe 8.2% + ensuite 0.4% + arrêt 0.0%
+  partout        0-2 m    9% des prises ; serré ensuite 100% ; garde 1.4 s, avance +0.9 m, adversaire au lâcher 1.6 m ; perdu 13.3% = lui-même 4.1% + sa passe 4.0% + ensuite 2.8% + arrêt 2.3%
+  partout        2-4 m   12% des prises ; serré ensuite  54% ; garde 1.7 s, avance +1.7 m, adversaire au lâcher 2.2 m ; perdu 12.3% = lui-même 4.2% + sa passe 3.8% + ensuite 2.3% + arrêt 2.0%
+  partout        4-7 m   26% des prises ; serré ensuite  22% ; garde 1.9 s, avance +2.9 m, adversaire au lâcher 3.4 m ; perdu  9.5% = lui-même 2.3% + sa passe 4.2% + ensuite 1.6% + arrêt 1.4%
+  partout        7 m +   53% des prises ; serré ensuite   4% ; garde 1.8 s, avance +3.1 m, adversaire au lâcher 6.7 m ; perdu  6.1% = lui-même 0.5% + sa passe 3.3% + ensuite 1.0% + arrêt 1.3%
+
+######## rc1/A0 (serre_voies.py ; A0 : avant=0 ; A3 : avant=0.3 ; G3 : possession.PASS_ERROR_PRESSURE_GAIN=3)
+
+== A0 : 96 matchs
+  buts 3.15 ± 0.39 ; tirs 20.00 ± 1.13 ; fautes 4.93 ± 0.48 ; pertes 47.30 ± 1.72 ; tacles tentés 7.95 ± 0.71 ; pris ou contrés au tacle 2.40 ± 0.33
+  chez soi       0-2 m    9% des prises ; serré ensuite 100% ; garde 0.8 s, avance +0.2 m, adversaire au lâcher 1.4 m ; perdu 12.6% = lui-même 2.8% + sa passe 2.8% + ensuite 4.3% + arrêt 2.8%
+  chez soi       2-4 m    9% des prises ; serré ensuite  39% ; garde 1.0 s, avance +0.8 m, adversaire au lâcher 2.4 m ; perdu  8.6% = lui-même 1.9% + sa passe 2.6% + ensuite 2.4% + arrêt 1.7%
+  chez soi       4-7 m   26% des prises ; serré ensuite  12% ; garde 1.3 s, avance +1.8 m, adversaire au lâcher 3.6 m ; perdu  7.8% = lui-même 1.9% + sa passe 2.1% + ensuite 2.2% + arrêt 1.5%
+  chez soi       7 m +   57% des prises ; serré ensuite   2% ; garde 1.7 s, avance +2.7 m, adversaire au lâcher 6.7 m ; perdu  4.1% = lui-même 0.4% + sa passe 1.2% + ensuite 0.7% + arrêt 1.8%
+  axe du milieu  0-2 m    7% des prises ; serré ensuite 100% ; garde 1.0 s, avance +0.6 m, adversaire au lâcher 1.4 m ; perdu 14.4% = lui-même 3.9% + sa passe 4.0% + ensuite 5.6% + arrêt 0.8%
+  axe du milieu  2-4 m   12% des prises ; serré ensuite  47% ; garde 1.1 s, avance +0.9 m, adversaire au lâcher 2.2 m ; perdu 14.2% = lui-même 4.4% + sa passe 4.1% + ensuite 4.6% + arrêt 1.0%
+  axe du milieu  4-7 m   30% des prises ; serré ensuite  13% ; garde 1.3 s, avance +1.8 m, adversaire au lâcher 3.6 m ; perdu 10.2% = lui-même 2.4% + sa passe 4.0% + ensuite 2.9% + arrêt 0.9%
+  axe du milieu  7 m +   52% des prises ; serré ensuite   2% ; garde 1.5 s, avance +2.2 m, adversaire au lâcher 6.8 m ; perdu  5.5% = lui-même 0.6% + sa passe 2.8% + ensuite 1.7% + arrêt 0.4%
+  côtés          0-2 m    5% des prises ; serré ensuite 100% ; garde 1.0 s, avance +0.7 m, adversaire au lâcher 1.5 m ; perdu 21.2% = lui-même 6.5% + sa passe 6.3% + ensuite 4.3% + arrêt 4.0%
+  côtés          2-4 m    8% des prises ; serré ensuite  39% ; garde 1.1 s, avance +1.2 m, adversaire au lâcher 2.4 m ; perdu 19.3% = lui-même 4.2% + sa passe 6.0% + ensuite 5.2% + arrêt 3.8%
+  côtés          4-7 m   23% des prises ; serré ensuite   9% ; garde 1.4 s, avance +2.0 m, adversaire au lâcher 3.8 m ; perdu 15.6% = lui-même 3.0% + sa passe 6.7% + ensuite 3.2% + arrêt 2.7%
+  côtés          7 m +   64% des prises ; serré ensuite   1% ; garde 1.7 s, avance +2.7 m, adversaire au lâcher 7.2 m ; perdu  9.2% = lui-même 0.6% + sa passe 4.7% + ensuite 1.6% + arrêt 2.3%
+  devant le but  0-2 m   31% des prises ; serré ensuite 100% ; garde 1.1 s, avance +0.5 m, adversaire au lâcher 1.4 m ; perdu 12.7% = lui-même 4.1% + sa passe 4.6% + ensuite 2.4% + arrêt 1.7%
+  devant le but  2-4 m   38% des prises ; serré ensuite  57% ; garde 1.3 s, avance +0.9 m, adversaire au lâcher 2.0 m ; perdu 12.2% = lui-même 3.2% + sa passe 4.0% + ensuite 3.4% + arrêt 1.6%
+  devant le but  4-7 m   26% des prises ; serré ensuite  32% ; garde 1.5 s, avance +1.7 m, adversaire au lâcher 2.7 m ; perdu 10.7% = lui-même 3.1% + sa passe 3.5% + ensuite 3.0% + arrêt 1.0%
+  devant le but  7 m +    6% des prises ; serré ensuite  10% ; garde 1.6 s, avance +2.7 m, adversaire au lâcher 5.0 m ; perdu  8.6% = lui-même 1.4% + sa passe 4.8% + ensuite 1.9% + arrêt 0.5%
+  partout        0-2 m    8% des prises ; serré ensuite 100% ; garde 1.0 s, avance +0.5 m, adversaire au lâcher 1.4 m ; perdu 15.1% = lui-même 4.3% + sa passe 4.4% + ensuite 4.3% + arrêt 2.1%
+  partout        2-4 m   12% des prises ; serré ensuite  46% ; garde 1.1 s, avance +1.0 m, adversaire au lâcher 2.3 m ; perdu 14.2% = lui-même 3.8% + sa passe 4.3% + ensuite 4.2% + arrêt 1.9%
+  partout        4-7 m   26% des prises ; serré ensuite  13% ; garde 1.4 s, avance +1.8 m, adversaire au lâcher 3.6 m ; perdu 11.4% = lui-même 2.5% + sa passe 4.4% + ensuite 2.9% + arrêt 1.5%
+  partout        7 m +   54% des prises ; serré ensuite   2% ; garde 1.6 s, avance +2.5 m, adversaire au lâcher 6.9 m ; perdu  6.7% = lui-même 0.6% + sa passe 3.2% + ensuite 1.5% + arrêt 1.5%
+
+######## rc1/A3 (serre_voies.py ; A0 : avant=0 ; A3 : avant=0.3 ; G3 : possession.PASS_ERROR_PRESSURE_GAIN=3)
+
+== A3 : 96 matchs
+  buts 3.47 ± 0.40 ; tirs 21.98 ± 1.03 ; fautes 4.71 ± 0.45 ; pertes 45.97 ± 1.78 ; tacles tentés 6.49 ± 0.58 ; pris ou contrés au tacle 2.08 ± 0.35
+  chez soi       0-2 m    8% des prises ; serré ensuite 100% ; garde 0.6 s, avance +0.2 m, adversaire au lâcher 1.3 m ; perdu 12.6% = lui-même 1.9% + sa passe 2.6% + ensuite 5.5% + arrêt 2.5%
+  chez soi       2-4 m    9% des prises ; serré ensuite  24% ; garde 0.8 s, avance +0.6 m, adversaire au lâcher 2.7 m ; perdu 11.1% = lui-même 2.7% + sa passe 2.4% + ensuite 4.6% + arrêt 1.5%
+  chez soi       4-7 m   25% des prises ; serré ensuite   4% ; garde 1.1 s, avance +1.4 m, adversaire au lâcher 3.9 m ; perdu  8.8% = lui-même 2.3% + sa passe 2.3% + ensuite 2.3% + arrêt 1.9%
+  chez soi       7 m +   58% des prises ; serré ensuite   1% ; garde 1.6 s, avance +2.4 m, adversaire au lâcher 7.0 m ; perdu  4.9% = lui-même 0.7% + sa passe 1.5% + ensuite 1.0% + arrêt 1.6%
+  axe du milieu  0-2 m    7% des prises ; serré ensuite 100% ; garde 0.7 s, avance +0.6 m, adversaire au lâcher 1.4 m ; perdu 13.1% = lui-même 4.0% + sa passe 3.3% + ensuite 4.7% + arrêt 1.0%
+  axe du milieu  2-4 m   12% des prises ; serré ensuite  30% ; garde 0.9 s, avance +0.8 m, adversaire au lâcher 2.5 m ; perdu 13.3% = lui-même 2.8% + sa passe 3.9% + ensuite 5.4% + arrêt 1.2%
+  axe du milieu  4-7 m   30% des prises ; serré ensuite   6% ; garde 1.1 s, avance +1.4 m, adversaire au lâcher 3.8 m ; perdu  9.6% = lui-même 1.9% + sa passe 3.6% + ensuite 3.3% + arrêt 0.9%
+  axe du milieu  7 m +   51% des prises ; serré ensuite   1% ; garde 1.4 s, avance +1.9 m, adversaire au lâcher 6.9 m ; perdu  5.4% = lui-même 0.5% + sa passe 2.5% + ensuite 1.8% + arrêt 0.5%
+  côtés          0-2 m    5% des prises ; serré ensuite 100% ; garde 0.9 s, avance +0.9 m, adversaire au lâcher 1.4 m ; perdu 21.7% = lui-même 5.8% + sa passe 6.8% + ensuite 5.0% + arrêt 4.1%
+  côtés          2-4 m    8% des prises ; serré ensuite  25% ; garde 0.9 s, avance +0.9 m, adversaire au lâcher 2.6 m ; perdu 18.8% = lui-même 5.7% + sa passe 5.3% + ensuite 5.1% + arrêt 2.7%
+  côtés          4-7 m   23% des prises ; serré ensuite   5% ; garde 1.3 s, avance +1.8 m, adversaire au lâcher 4.0 m ; perdu 15.6% = lui-même 2.7% + sa passe 7.1% + ensuite 3.0% + arrêt 2.9%
+  côtés          7 m +   64% des prises ; serré ensuite   1% ; garde 1.6 s, avance +2.5 m, adversaire au lâcher 7.3 m ; perdu  9.6% = lui-même 0.6% + sa passe 4.5% + ensuite 2.1% + arrêt 2.4%
+  devant le but  0-2 m   32% des prises ; serré ensuite 100% ; garde 1.0 s, avance +0.6 m, adversaire au lâcher 1.4 m ; perdu 10.8% = lui-même 5.2% + sa passe 2.0% + ensuite 2.0% + arrêt 1.7%
+  devant le but  2-4 m   37% des prises ; serré ensuite  44% ; garde 1.1 s, avance +0.9 m, adversaire au lâcher 2.2 m ; perdu 10.6% = lui-même 3.5% + sa passe 2.8% + ensuite 2.3% + arrêt 2.0%
+  devant le but  4-7 m   25% des prises ; serré ensuite  17% ; garde 1.3 s, avance +1.5 m, adversaire au lâcher 3.1 m ; perdu 10.1% = lui-même 1.5% + sa passe 4.3% + ensuite 2.0% + arrêt 2.3%
+  devant le but  7 m +    7% des prises ; serré ensuite   8% ; garde 1.5 s, avance +2.4 m, adversaire au lâcher 5.1 m ; perdu  9.2% = lui-même 1.2% + sa passe 5.8% + ensuite 0.4% + arrêt 1.7%
+  partout        0-2 m    8% des prises ; serré ensuite 100% ; garde 0.8 s, avance +0.6 m, adversaire au lâcher 1.4 m ; perdu 14.2% = lui-même 4.3% + sa passe 3.6% + ensuite 4.2% + arrêt 2.1%
+  partout        2-4 m   12% des prises ; serré ensuite  30% ; garde 0.9 s, avance +0.8 m, adversaire au lâcher 2.5 m ; perdu 13.8% = lui-même 3.6% + sa passe 3.8% + ensuite 4.6% + arrêt 1.8%
+  partout        4-7 m   26% des prises ; serré ensuite   6% ; garde 1.2 s, avance +1.5 m, adversaire au lâcher 3.9 m ; perdu 11.3% = lui-même 2.2% + sa passe 4.4% + ensuite 2.9% + arrêt 1.7%
+  partout        7 m +   54% des prises ; serré ensuite   1% ; garde 1.5 s, avance +2.3 m, adversaire au lâcher 7.1 m ; perdu  7.0% = lui-même 0.6% + sa passe 3.2% + ensuite 1.8% + arrêt 1.5%
+
+######## rc1/G3 (serre_voies.py ; A0 : avant=0 ; A3 : avant=0.3 ; G3 : possession.PASS_ERROR_PRESSURE_GAIN=3)
+
+== G3 : 96 matchs
+  buts 3.06 ± 0.38 ; tirs 18.82 ± 0.86 ; fautes 6.82 ± 0.61 ; pertes 45.53 ± 1.46 ; tacles tentés 13.71 ± 0.82 ; pris ou contrés au tacle 4.09 ± 0.47
+  chez soi       0-2 m    9% des prises ; serré ensuite 100% ; garde 1.2 s, avance +0.5 m, adversaire au lâcher 1.7 m ; perdu 11.6% = lui-même 2.0% + sa passe 3.8% + ensuite 2.8% + arrêt 3.1%
+  chez soi       2-4 m   10% des prises ; serré ensuite  51% ; garde 1.6 s, avance +1.5 m, adversaire au lâcher 2.3 m ; perdu  7.9% = lui-même 2.4% + sa passe 2.4% + ensuite 1.1% + arrêt 2.1%
+  chez soi       4-7 m   24% des prises ; serré ensuite  22% ; garde 1.8 s, avance +2.8 m, adversaire au lâcher 3.4 m ; perdu  7.6% = lui-même 1.9% + sa passe 2.4% + ensuite 1.3% + arrêt 2.0%
+  chez soi       7 m +   57% des prises ; serré ensuite   6% ; garde 2.0 s, avance +3.5 m, adversaire au lâcher 6.6 m ; perdu  3.8% = lui-même 0.5% + sa passe 1.2% + ensuite 0.5% + arrêt 1.5%
+  axe du milieu  0-2 m    7% des prises ; serré ensuite 100% ; garde 1.4 s, avance +1.1 m, adversaire au lâcher 1.6 m ; perdu 11.6% = lui-même 3.9% + sa passe 3.6% + ensuite 2.6% + arrêt 1.5%
+  axe du milieu  2-4 m   11% des prises ; serré ensuite  55% ; garde 1.6 s, avance +1.6 m, adversaire au lâcher 2.2 m ; perdu 11.6% = lui-même 4.2% + sa passe 3.8% + ensuite 2.5% + arrêt 1.1%
+  axe du milieu  4-7 m   30% des prises ; serré ensuite  23% ; garde 1.8 s, avance +2.7 m, adversaire au lâcher 3.4 m ; perdu  7.6% = lui-même 1.8% + sa passe 3.2% + ensuite 1.7% + arrêt 0.8%
+  axe du milieu  7 m +   52% des prises ; serré ensuite   4% ; garde 1.7 s, avance +2.8 m, adversaire au lâcher 6.6 m ; perdu  4.9% = lui-même 0.6% + sa passe 2.6% + ensuite 1.4% + arrêt 0.4%
+  côtés          0-2 m    5% des prises ; serré ensuite 100% ; garde 1.4 s, avance +1.2 m, adversaire au lâcher 1.7 m ; perdu 21.3% = lui-même 8.0% + sa passe 4.9% + ensuite 2.2% + arrêt 6.1%
+  côtés          2-4 m    9% des prises ; serré ensuite  47% ; garde 1.7 s, avance +2.1 m, adversaire au lâcher 2.4 m ; perdu 19.5% = lui-même 5.8% + sa passe 5.9% + ensuite 2.9% + arrêt 4.9%
+  côtés          4-7 m   23% des prises ; serré ensuite  17% ; garde 1.9 s, avance +3.1 m, adversaire au lâcher 3.7 m ; perdu 14.8% = lui-même 3.2% + sa passe 6.4% + ensuite 2.1% + arrêt 3.0%
+  côtés          7 m +   63% des prises ; serré ensuite   2% ; garde 1.9 s, avance +3.3 m, adversaire au lâcher 7.0 m ; perdu  8.9% = lui-même 0.6% + sa passe 4.8% + ensuite 1.3% + arrêt 2.2%
+  devant le but  0-2 m   32% des prises ; serré ensuite 100% ; garde 1.7 s, avance +1.0 m, adversaire au lâcher 1.6 m ; perdu 13.9% = lui-même 5.2% + sa passe 3.6% + ensuite 1.4% + arrêt 3.6%
+  devant le but  2-4 m   38% des prises ; serré ensuite  63% ; garde 2.0 s, avance +1.7 m, adversaire au lâcher 2.0 m ; perdu 11.9% = lui-même 3.8% + sa passe 3.9% + ensuite 1.8% + arrêt 2.5%
+  devant le but  4-7 m   24% des prises ; serré ensuite  44% ; garde 2.2 s, avance +2.9 m, adversaire au lâcher 2.6 m ; perdu  7.9% = lui-même 2.6% + sa passe 3.7% + ensuite 0.8% + arrêt 0.8%
+  devant le but  7 m +    6% des prises ; serré ensuite  13% ; garde 1.9 s, avance +3.0 m, adversaire au lâcher 4.7 m ; perdu 10.4% = lui-même 1.4% + sa passe 4.7% + ensuite 1.9% + arrêt 2.4%
+  partout        0-2 m    9% des prises ; serré ensuite 100% ; garde 1.4 s, avance +1.0 m, adversaire au lâcher 1.7 m ; perdu 14.2% = lui-même 4.7% + sa passe 3.9% + ensuite 2.2% + arrêt 3.3%
+  partout        2-4 m   12% des prises ; serré ensuite  54% ; garde 1.7 s, avance +1.8 m, adversaire au lâcher 2.2 m ; perdu 13.1% = lui-même 4.3% + sa passe 4.1% + ensuite 2.2% + arrêt 2.5%
+  partout        4-7 m   26% des prises ; serré ensuite  23% ; garde 1.9 s, avance +2.9 m, adversaire au lâcher 3.4 m ; perdu  9.8% = lui-même 2.3% + sa passe 4.1% + ensuite 1.7% + arrêt 1.7%
+  partout        7 m +   53% des prises ; serré ensuite   4% ; garde 1.8 s, avance +3.1 m, adversaire au lâcher 6.7 m ; perdu  6.3% = lui-même 0.6% + sa passe 3.2% + ensuite 1.2% + arrêt 1.3%
+
+######## rc1/A3G3 (serre_voies.py ; A0 : avant=0 ; A3 : avant=0.3 ; G3 : possession.PASS_ERROR_PRESSURE_GAIN=3)
+
+== A3G3 : 96 matchs
+  buts 3.42 ± 0.46 ; tirs 21.71 ± 1.17 ; fautes 4.39 ± 0.44 ; pertes 48.43 ± 1.72 ; tacles tentés 6.86 ± 0.60 ; pris ou contrés au tacle 2.32 ± 0.36
+  chez soi       0-2 m    9% des prises ; serré ensuite 100% ; garde 0.6 s, avance +0.1 m, adversaire au lâcher 1.3 m ; perdu 13.9% = lui-même 2.7% + sa passe 4.0% + ensuite 3.5% + arrêt 3.7%
+  chez soi       2-4 m    9% des prises ; serré ensuite  24% ; garde 0.8 s, avance +0.6 m, adversaire au lâcher 2.6 m ; perdu 12.2% = lui-même 2.6% + sa passe 3.1% + ensuite 3.8% + arrêt 2.7%
+  chez soi       4-7 m   24% des prises ; serré ensuite   5% ; garde 1.2 s, avance +1.4 m, adversaire au lâcher 3.9 m ; perdu  8.1% = lui-même 1.5% + sa passe 2.1% + ensuite 2.2% + arrêt 2.3%
+  chez soi       7 m +   58% des prises ; serré ensuite   1% ; garde 1.6 s, avance +2.4 m, adversaire au lâcher 7.0 m ; perdu  5.0% = lui-même 0.5% + sa passe 1.5% + ensuite 1.1% + arrêt 1.9%
+  axe du milieu  0-2 m    7% des prises ; serré ensuite 100% ; garde 0.8 s, avance +0.6 m, adversaire au lâcher 1.4 m ; perdu 16.1% = lui-même 5.1% + sa passe 3.5% + ensuite 6.0% + arrêt 1.4%
+  axe du milieu  2-4 m   12% des prises ; serré ensuite  32% ; garde 1.0 s, avance +1.0 m, adversaire au lâcher 2.5 m ; perdu 13.4% = lui-même 3.5% + sa passe 3.5% + ensuite 4.6% + arrêt 1.7%
+  axe du milieu  4-7 m   30% des prises ; serré ensuite   6% ; garde 1.2 s, avance +1.5 m, adversaire au lâcher 3.8 m ; perdu 10.4% = lui-même 2.2% + sa passe 3.9% + ensuite 3.3% + arrêt 1.1%
+  axe du milieu  7 m +   51% des prises ; serré ensuite   1% ; garde 1.4 s, avance +1.9 m, adversaire au lâcher 6.9 m ; perdu  6.0% = lui-même 0.6% + sa passe 2.5% + ensuite 2.2% + arrêt 0.7%
+  côtés          0-2 m    5% des prises ; serré ensuite 100% ; garde 0.8 s, avance +0.9 m, adversaire au lâcher 1.4 m ; perdu 24.7% = lui-même 6.5% + sa passe 7.3% + ensuite 5.2% + arrêt 5.7%
+  côtés          2-4 m    9% des prises ; serré ensuite  27% ; garde 1.0 s, avance +1.0 m, adversaire au lâcher 2.6 m ; perdu 20.8% = lui-même 4.5% + sa passe 6.9% + ensuite 5.8% + arrêt 3.6%
+  côtés          4-7 m   23% des prises ; serré ensuite   5% ; garde 1.3 s, avance +1.8 m, adversaire au lâcher 4.1 m ; perdu 15.4% = lui-même 2.6% + sa passe 7.0% + ensuite 2.9% + arrêt 2.9%
+  côtés          7 m +   63% des prises ; serré ensuite   1% ; garde 1.6 s, avance +2.5 m, adversaire au lâcher 7.2 m ; perdu  9.8% = lui-même 0.5% + sa passe 4.7% + ensuite 2.2% + arrêt 2.5%
+  devant le but  0-2 m   31% des prises ; serré ensuite 100% ; garde 0.9 s, avance +0.4 m, adversaire au lâcher 1.4 m ; perdu 14.0% = lui-même 5.4% + sa passe 3.5% + ensuite 3.0% + arrêt 2.0%
+  devant le but  2-4 m   37% des prises ; serré ensuite  42% ; garde 1.2 s, avance +1.0 m, adversaire au lâcher 2.3 m ; perdu 13.0% = lui-même 2.9% + sa passe 4.0% + ensuite 3.8% + arrêt 2.2%
+  devant le but  4-7 m   25% des prises ; serré ensuite  19% ; garde 1.3 s, avance +1.5 m, adversaire au lâcher 3.1 m ; perdu 12.5% = lui-même 3.0% + sa passe 6.0% + ensuite 2.0% + arrêt 1.5%
+  devant le but  7 m +    7% des prises ; serré ensuite  10% ; garde 1.5 s, avance +2.4 m, adversaire au lâcher 4.9 m ; perdu 12.1% = lui-même 1.3% + sa passe 4.7% + ensuite 4.3% + arrêt 1.7%
+  partout        0-2 m    8% des prises ; serré ensuite 100% ; garde 0.8 s, avance +0.5 m, adversaire au lâcher 1.4 m ; perdu 17.0% = lui-même 5.0% + sa passe 4.4% + ensuite 4.6% + arrêt 3.0%
+  partout        2-4 m   12% des prises ; serré ensuite  32% ; garde 1.0 s, avance +0.9 m, adversaire au lâcher 2.5 m ; perdu 15.0% = lui-même 3.5% + sa passe 4.4% + ensuite 4.7% + arrêt 2.4%
+  partout        4-7 m   26% des prises ; serré ensuite   6% ; garde 1.2 s, avance +1.6 m, adversaire au lâcher 3.9 m ; perdu 11.6% = lui-même 2.2% + sa passe 4.6% + ensuite 2.9% + arrêt 1.9%
+  partout        7 m +   54% des prises ; serré ensuite   1% ; garde 1.5 s, avance +2.3 m, adversaire au lâcher 7.0 m ; perdu  7.4% = lui-même 0.5% + sa passe 3.2% + ensuite 2.0% + arrêt 1.7%
+
+######## rc2/P (loi de Fred : attente = min(ancienne, temps d'arrivée de l'adversaire perçu), plancher 0,5 ou 0,35 de l'ancienne ; code retiré)
+
+== P : 96 matchs
+  buts 2.99 ± 0.38 ; tirs 19.85 ± 1.09 ; fautes 5.67 ± 0.47 ; pertes 46.70 ± 1.73 ; tacles tentés 10.47 ± 0.74 ; pris ou contrés au tacle 3.01 ± 0.38
+  chez soi       0-2 m    8% des prises ; serré ensuite 100% ; garde 1.1 s, avance +0.4 m, adversaire au lâcher 1.6 m ; perdu  7.7% = lui-même 1.9% + sa passe 1.7% + ensuite 2.3% + arrêt 1.8%
+  chez soi       2-4 m   10% des prises ; serré ensuite  46% ; garde 1.3 s, avance +1.2 m, adversaire au lâcher 2.4 m ; perdu  9.7% = lui-même 2.3% + sa passe 1.8% + ensuite 2.9% + arrêt 2.6%
+  chez soi       4-7 m   24% des prises ; serré ensuite  18% ; garde 1.5 s, avance +2.0 m, adversaire au lâcher 3.4 m ; perdu  6.6% = lui-même 1.8% + sa passe 1.8% + ensuite 1.4% + arrêt 1.5%
+  chez soi       7 m +   58% des prises ; serré ensuite   3% ; garde 1.7 s, avance +2.8 m, adversaire au lâcher 6.8 m ; perdu  4.6% = lui-même 0.5% + sa passe 1.6% + ensuite 1.0% + arrêt 1.5%
+  axe du milieu  0-2 m    7% des prises ; serré ensuite 100% ; garde 1.3 s, avance +1.0 m, adversaire au lâcher 1.7 m ; perdu 11.5% = lui-même 4.3% + sa passe 3.6% + ensuite 2.9% + arrêt 0.8%
+  axe du milieu  2-4 m   11% des prises ; serré ensuite  52% ; garde 1.3 s, avance +1.2 m, adversaire au lâcher 2.2 m ; perdu 12.5% = lui-même 4.0% + sa passe 3.9% + ensuite 3.6% + arrêt 1.0%
+  axe du milieu  4-7 m   30% des prises ; serré ensuite  18% ; garde 1.4 s, avance +1.9 m, adversaire au lâcher 3.5 m ; perdu  9.8% = lui-même 2.1% + sa passe 4.4% + ensuite 2.5% + arrêt 0.8%
+  axe du milieu  7 m +   52% des prises ; serré ensuite   2% ; garde 1.5 s, avance +2.3 m, adversaire au lâcher 6.7 m ; perdu  5.4% = lui-même 0.6% + sa passe 2.8% + ensuite 1.6% + arrêt 0.4%
+  côtés          0-2 m    5% des prises ; serré ensuite 100% ; garde 1.4 s, avance +1.3 m, adversaire au lâcher 1.7 m ; perdu 20.5% = lui-même 5.9% + sa passe 6.4% + ensuite 2.6% + arrêt 5.6%
+  côtés          2-4 m    8% des prises ; serré ensuite  45% ; garde 1.4 s, avance +1.5 m, adversaire au lâcher 2.4 m ; perdu 17.8% = lui-même 4.3% + sa passe 6.8% + ensuite 3.2% + arrêt 3.5%
+  côtés          4-7 m   23% des prises ; serré ensuite  13% ; garde 1.5 s, avance +2.3 m, adversaire au lâcher 3.8 m ; perdu 15.1% = lui-même 2.9% + sa passe 6.9% + ensuite 2.3% + arrêt 3.1%
+  côtés          7 m +   64% des prises ; serré ensuite   1% ; garde 1.7 s, avance +2.7 m, adversaire au lâcher 7.1 m ; perdu  9.0% = lui-même 0.6% + sa passe 4.5% + ensuite 1.8% + arrêt 2.2%
+  devant le but  0-2 m   30% des prises ; serré ensuite 100% ; garde 1.6 s, avance +0.9 m, adversaire au lâcher 1.6 m ; perdu 11.5% = lui-même 4.1% + sa passe 3.6% + ensuite 2.2% + arrêt 1.6%
+  devant le but  2-4 m   38% des prises ; serré ensuite  62% ; garde 1.6 s, avance +1.3 m, adversaire au lâcher 2.0 m ; perdu 10.5% = lui-même 3.3% + sa passe 3.2% + ensuite 1.8% + arrêt 2.1%
+  devant le but  4-7 m   25% des prises ; serré ensuite  37% ; garde 1.7 s, avance +2.2 m, adversaire au lâcher 2.7 m ; perdu 11.2% = lui-même 3.3% + sa passe 3.2% + ensuite 2.9% + arrêt 1.8%
+  devant le but  7 m +    6% des prises ; serré ensuite  10% ; garde 1.5 s, avance +2.4 m, adversaire au lâcher 4.9 m ; perdu  9.9% = lui-même 0.4% + sa passe 6.5% + ensuite 0.4% + arrêt 2.6%
+  partout        0-2 m    8% des prises ; serré ensuite 100% ; garde 1.4 s, avance +0.9 m, adversaire au lâcher 1.6 m ; perdu 12.7% = lui-même 4.1% + sa passe 3.8% + ensuite 2.5% + arrêt 2.2%
+  partout        2-4 m   12% des prises ; serré ensuite  52% ; garde 1.4 s, avance +1.3 m, adversaire au lâcher 2.2 m ; perdu 12.9% = lui-même 3.7% + sa passe 4.1% + ensuite 3.0% + arrêt 2.1%
+  partout        4-7 m   26% des prises ; serré ensuite  18% ; garde 1.5 s, avance +2.1 m, adversaire au lâcher 3.5 m ; perdu 10.9% = lui-même 2.4% + sa passe 4.6% + ensuite 2.3% + arrêt 1.7%
+  partout        7 m +   54% des prises ; serré ensuite   2% ; garde 1.6 s, avance +2.5 m, adversaire au lâcher 6.9 m ; perdu  6.8% = lui-même 0.6% + sa passe 3.3% + ensuite 1.6% + arrêt 1.3%
+
+######## rc2/P35 (loi de Fred : attente = min(ancienne, temps d'arrivée de l'adversaire perçu), plancher 0,5 ou 0,35 de l'ancienne ; code retiré)
+
+== P35 : 96 matchs
+  buts 3.14 ± 0.42 ; tirs 20.11 ± 1.02 ; fautes 5.26 ± 0.51 ; pertes 47.73 ± 2.14 ; tacles tentés 9.79 ± 0.74 ; pris ou contrés au tacle 2.93 ± 0.37
+  chez soi       0-2 m    9% des prises ; serré ensuite 100% ; garde 0.9 s, avance +0.3 m, adversaire au lâcher 1.5 m ; perdu  8.5% = lui-même 1.9% + sa passe 1.9% + ensuite 3.0% + arrêt 1.7%
+  chez soi       2-4 m    9% des prises ; serré ensuite  43% ; garde 1.2 s, avance +1.1 m, adversaire au lâcher 2.4 m ; perdu  8.8% = lui-même 2.2% + sa passe 2.2% + ensuite 2.8% + arrêt 1.5%
+  chez soi       4-7 m   24% des prises ; serré ensuite  16% ; garde 1.4 s, avance +1.8 m, adversaire au lâcher 3.5 m ; perdu  6.4% = lui-même 2.1% + sa passe 1.8% + ensuite 1.4% + arrêt 1.1%
+  chez soi       7 m +   58% des prises ; serré ensuite   2% ; garde 1.7 s, avance +2.7 m, adversaire au lâcher 6.7 m ; perdu  4.6% = lui-même 0.5% + sa passe 1.3% + ensuite 0.9% + arrêt 1.9%
+  axe du milieu  0-2 m    7% des prises ; serré ensuite 100% ; garde 1.2 s, avance +0.9 m, adversaire au lâcher 1.5 m ; perdu 15.2% = lui-même 4.8% + sa passe 4.3% + ensuite 4.9% + arrêt 1.2%
+  axe du milieu  2-4 m   11% des prises ; serré ensuite  53% ; garde 1.2 s, avance +1.2 m, adversaire au lâcher 2.1 m ; perdu 11.6% = lui-même 3.4% + sa passe 4.2% + ensuite 3.1% + arrêt 0.8%
+  axe du milieu  4-7 m   30% des prises ; serré ensuite  17% ; garde 1.4 s, avance +1.8 m, adversaire au lâcher 3.5 m ; perdu  9.4% = lui-même 2.1% + sa passe 3.9% + ensuite 2.7% + arrêt 0.8%
+  axe du milieu  7 m +   52% des prises ; serré ensuite   2% ; garde 1.5 s, avance +2.2 m, adversaire au lâcher 6.7 m ; perdu  5.5% = lui-même 0.4% + sa passe 2.8% + ensuite 1.7% + arrêt 0.6%
+  côtés          0-2 m    5% des prises ; serré ensuite 100% ; garde 1.2 s, avance +1.1 m, adversaire au lâcher 1.7 m ; perdu 20.3% = lui-même 6.8% + sa passe 5.8% + ensuite 3.7% + arrêt 4.1%
+  côtés          2-4 m    9% des prises ; serré ensuite  42% ; garde 1.3 s, avance +1.3 m, adversaire au lâcher 2.4 m ; perdu 19.8% = lui-même 5.0% + sa passe 7.1% + ensuite 4.0% + arrêt 3.7%
+  côtés          4-7 m   23% des prises ; serré ensuite  12% ; garde 1.5 s, avance +2.1 m, adversaire au lâcher 3.8 m ; perdu 15.4% = lui-même 2.9% + sa passe 7.1% + ensuite 2.4% + arrêt 2.9%
+  côtés          7 m +   63% des prises ; serré ensuite   1% ; garde 1.7 s, avance +2.7 m, adversaire au lâcher 7.1 m ; perdu  9.2% = lui-même 0.5% + sa passe 4.7% + ensuite 1.9% + arrêt 2.1%
+  devant le but  0-2 m   32% des prises ; serré ensuite 100% ; garde 1.3 s, avance +0.6 m, adversaire au lâcher 1.5 m ; perdu 12.1% = lui-même 4.6% + sa passe 3.6% + ensuite 1.7% + arrêt 2.2%
+  devant le but  2-4 m   38% des prises ; serré ensuite  60% ; garde 1.6 s, avance +1.3 m, adversaire au lâcher 2.0 m ; perdu 10.8% = lui-même 3.4% + sa passe 4.0% + ensuite 1.8% + arrêt 1.7%
+  devant le but  4-7 m   24% des prises ; serré ensuite  34% ; garde 1.6 s, avance +2.1 m, adversaire au lâcher 2.7 m ; perdu  9.0% = lui-même 2.3% + sa passe 3.7% + ensuite 2.0% + arrêt 0.9%
+  devant le but  7 m +    6% des prises ; serré ensuite  14% ; garde 1.5 s, avance +2.3 m, adversaire au lâcher 5.1 m ; perdu  3.8% = lui-même 0.0% + sa passe 2.1% + ensuite 0.9% + arrêt 0.9%
+  partout        0-2 m    8% des prises ; serré ensuite 100% ; garde 1.2 s, avance +0.7 m, adversaire au lâcher 1.5 m ; perdu 14.1% = lui-même 4.6% + sa passe 3.9% + ensuite 3.5% + arrêt 2.1%
+  partout        2-4 m   12% des prises ; serré ensuite  50% ; garde 1.3 s, avance +1.2 m, adversaire au lâcher 2.2 m ; perdu 13.1% = lui-même 3.7% + sa passe 4.6% + ensuite 3.0% + arrêt 1.9%
+  partout        4-7 m   26% des prises ; serré ensuite  16% ; garde 1.4 s, avance +1.9 m, adversaire au lâcher 3.6 m ; perdu 10.7% = lui-même 2.4% + sa passe 4.5% + ensuite 2.3% + arrêt 1.5%
+  partout        7 m +   54% des prises ; serré ensuite   2% ; garde 1.6 s, avance +2.5 m, adversaire au lâcher 6.9 m ; perdu  6.8% = lui-même 0.5% + sa passe 3.3% + ensuite 1.6% + arrêt 1.5%
+
+######## pp1/base (passe_pression.py ; L2 : possession.LOB_ERROR_FACTOR=2.6 ; U : premiere=0.35,5)
+== base 53654 passes ; réel 15122
+  passeur pressé à 0-2 m : réussies 90% (réel 80%) ; écart +10.3% dont choix des passes -2.6%, réussite à passe égale +12.9% ; de première 23% (réel 22%)
+     courte au sol      32% (réel  48%), vers l'avant 26% (27%), réussies 95% (réel 88%)
+     moyenne au sol     31% (réel  30%), vers l'avant 22% (25%), réussies 90% (réel 87%)
+     longue au sol       6% (réel   3%), vers l'avant 22% (26%), réussies 80% (réel 83%)
+     courte en l'air     6% (réel   6%), vers l'avant 41% (53%), réussies 94% (réel 44%)
+     moyenne en l'air   20% (réel   8%), vers l'avant 32% (62%), réussies 89% (réel 48%)
+     longue en l'air     4% (réel   4%), vers l'avant 19% (59%), réussies 80% (réel 51%)
+  passeur pressé à 2-4 m : réussies 90% (réel 81%) ; écart +9.4% dont choix des passes +0.7%, réussite à passe égale +8.7% ; de première 9% (réel 29%)
+     courte au sol      35% (réel  38%), vers l'avant 25% (31%), réussies 97% (réel 90%)
+     moyenne au sol     37% (réel  36%), vers l'avant 23% (28%), réussies 90% (réel 92%)
+     longue au sol       7% (réel   4%), vers l'avant 23% (32%), réussies 76% (réel 85%)
+     courte en l'air     1% (réel   5%), vers l'avant 35% (59%), réussies 93% (réel 55%)
+     moyenne en l'air   14% (réel   9%), vers l'avant 32% (63%), réussies 90% (réel 44%)
+     longue en l'air     6% (réel   8%), vers l'avant 26% (63%), réussies 73% (réel 46%)
+  passeur pressé à 4-7 m : réussies 93% (réel 85%) ; écart +8.3% dont choix des passes +0.8%, réussite à passe égale +7.6% ; de première 14% (réel 29%)
+     courte au sol      34% (réel  26%), vers l'avant 27% (35%), réussies 99% (réel 95%)
+     moyenne au sol     38% (réel  48%), vers l'avant 24% (35%), réussies 96% (réel 95%)
+     longue au sol       7% (réel   6%), vers l'avant 29% (33%), réussies 88% (réel 91%)
+     courte en l'air     1% (réel   3%), vers l'avant 38% (60%), réussies 97% (réel 48%)
+     moyenne en l'air   13% (réel   9%), vers l'avant 39% (68%), réussies 88% (réel 47%)
+     longue en l'air     7% (réel   9%), vers l'avant 33% (63%), réussies 63% (réel 45%)
+  passeur pressé à 7 m + : réussies 96% (réel 93%) ; écart +3.3% dont choix des passes +0.1%, réussite à passe égale +3.2% ; de première 35% (réel 16%)
+     courte au sol      35% (réel  19%), vers l'avant 38% (50%), réussies 100% (réel 99%)
+     moyenne au sol     43% (réel  64%), vers l'avant 33% (35%), réussies 98% (réel 98%)
+     longue au sol      10% (réel   9%), vers l'avant 39% (37%), réussies 91% (réel 93%)
+     courte en l'air     0% (réel   0%), vers l'avant 53% (50%), réussies 100% (réel 33%)
+     moyenne en l'air    8% (réel   2%), vers l'avant 45% (69%), réussies 92% (réel 52%)
+     longue en l'air     4% (réel   6%), vers l'avant 38% (69%), réussies 72% (réel 42%)
+== réussite selon l'adversaire de la cible au départ, base
+  au sol   cible serrée 0-2 m   4% (réel   4%) réussies 77% (réel 67%)
+  au sol   cible 2-4 m          8% (réel  13%) réussies 86% (réel 81%)
+  au sol   cible 4-7 m         20% (réel  24%) réussies 95% (réel 91%)
+  au sol   cible libre 7 m +   68% (réel  59%) réussies 97% (réel 98%)
+  en l'air cible serrée 0-2 m   8% (réel  17%) réussies 40% (réel 33%)
+  en l'air cible 2-4 m          8% (réel  31%) réussies 52% (réel 38%)
+  en l'air cible 4-7 m         13% (réel  27%) réussies 83% (réel 46%)
+  en l'air cible libre 7 m +   71% (réel  24%) réussies 94% (réel 68%)
+
+== base : 96 matchs
+  buts 3.15 ± 0.39 ; tirs 19.84 ± 1.11 ; fautes 7.59 ± 0.63 ; penaltys 0.34 ± 0.11 ; pertes 47.15 ± 1.66
+  par match : {'perte passe interceptée': 36.29, 'faute': 7.78, "duel d'épaule": 7.73, 'contre': 4.74, 'perte contrôle': 4.24, 'perte dégagement': 3.86, 'touche longue': 1.81, 'tacle glissé faute': 1.71, 'perte tacle': 1.54, 'tacle contré debout': 1.54, 'perte conduite': 0.89, 'tacle glissé raté': 0.82, 'tacle glissé gagné': 0.71, 'tacle contré glissé': 0.64, 'tacle contré crochet': 0.27, 'perte crochet': 0.21, 'perte contournement': 0.11, 'tacle contré contournement': 0.09}
+  tacles tentés 13.59 ± 0.94, dont glissés 3.2 ; gagnés 27% ; en faute 41% ; facteur de faute moyen 1.669 ; base de faute moyenne (Aggression) 0.377 ; réussite pondérée par la faute 0.364 ; par zone {'chez soi': '2.1 (15%, faute 38%)', 'axe du milieu': '5.0 (27%, faute 39%)', 'côtés': '2.5 (34%, faute 36%)', 'devant le but': '4.0 (30%, faute 46%)'}
+  chez soi       perdu en 5 s  9.7% ± 1.3% ;  22% des prises sont serrées ; par minute de jeu effectif : 3.30 prises, 0.72 serrées, 0.070 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 12.0% ± 1.1% ;  22% des prises sont serrées ; par minute de jeu effectif : 6.67 prises, 1.47 serrées, 0.172 perdues ; finis par un tir 2%
+  côtés          perdu en 5 s 20.2% ± 1.8% ;  14% des prises sont serrées ; par minute de jeu effectif : 5.55 prises, 0.79 serrées, 0.154 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 22.5% ± 2.3% ;  70% des prises sont serrées ; par minute de jeu effectif : 1.23 prises, 0.86 serrées, 0.102 perdues ; finis par un tir 47%
+  jeu effectif 30.3 min par match ; à 1,5 m d'un adversaire chez soi 7%, axe du milieu 7%, côtés 4%, devant le but 28% du temps de porteur
+
+######## pp1/L2 (passe_pression.py ; L2 : possession.LOB_ERROR_FACTOR=2.6 ; U : premiere=0.35,5)
+== L2 52562 passes ; réel 15122
+  passeur pressé à 0-2 m : réussies 90% (réel 80%) ; écart +10.0% dont choix des passes -1.0%, réussite à passe égale +11.1% ; de première 20% (réel 22%)
+     courte au sol      35% (réel  48%), vers l'avant 26% (27%), réussies 95% (réel 88%)
+     moyenne au sol     36% (réel  30%), vers l'avant 22% (25%), réussies 91% (réel 87%)
+     longue au sol       7% (réel   3%), vers l'avant 20% (26%), réussies 82% (réel 83%)
+     courte en l'air     5% (réel   6%), vers l'avant 44% (53%), réussies 92% (réel 44%)
+     moyenne en l'air   14% (réel   8%), vers l'avant 33% (62%), réussies 85% (réel 48%)
+     longue en l'air     3% (réel   4%), vers l'avant 23% (59%), réussies 68% (réel 51%)
+  passeur pressé à 2-4 m : réussies 91% (réel 81%) ; écart +9.9% dont choix des passes +2.8%, réussite à passe égale +7.1% ; de première 10% (réel 29%)
+     courte au sol      39% (réel  38%), vers l'avant 25% (31%), réussies 97% (réel 90%)
+     moyenne au sol     40% (réel  36%), vers l'avant 21% (28%), réussies 92% (réel 92%)
+     longue au sol       9% (réel   4%), vers l'avant 23% (32%), réussies 79% (réel 85%)
+     courte en l'air     1% (réel   5%), vers l'avant 43% (59%), réussies 97% (réel 55%)
+     moyenne en l'air    7% (réel   9%), vers l'avant 33% (63%), réussies 82% (réel 44%)
+     longue en l'air     4% (réel   8%), vers l'avant 23% (63%), réussies 64% (réel 46%)
+  passeur pressé à 4-7 m : réussies 94% (réel 85%) ; écart +9.2% dont choix des passes +3.4%, réussite à passe égale +5.8% ; de première 14% (réel 29%)
+     courte au sol      36% (réel  26%), vers l'avant 26% (35%), réussies 99% (réel 95%)
+     moyenne au sol     43% (réel  48%), vers l'avant 24% (35%), réussies 96% (réel 95%)
+     longue au sol       8% (réel   6%), vers l'avant 29% (33%), réussies 89% (réel 91%)
+     courte en l'air     0% (réel   3%), vers l'avant 37% (60%), réussies 95% (réel 48%)
+     moyenne en l'air    7% (réel   9%), vers l'avant 42% (68%), réussies 85% (réel 47%)
+     longue en l'air     5% (réel   9%), vers l'avant 32% (63%), réussies 56% (réel 45%)
+  passeur pressé à 7 m + : réussies 96% (réel 93%) ; écart +3.4% dont choix des passes +1.8%, réussite à passe égale +1.6% ; de première 37% (réel 16%)
+     courte au sol      36% (réel  19%), vers l'avant 39% (50%), réussies 100% (réel 99%)
+     moyenne au sol     46% (réel  64%), vers l'avant 34% (35%), réussies 98% (réel 98%)
+     longue au sol      11% (réel   9%), vers l'avant 38% (37%), réussies 91% (réel 93%)
+     courte en l'air     0% (réel   0%), vers l'avant 36% (50%), réussies 96% (réel 33%)
+     moyenne en l'air    4% (réel   2%), vers l'avant 49% (69%), réussies 88% (réel 52%)
+     longue en l'air     2% (réel   6%), vers l'avant 39% (69%), réussies 65% (réel 42%)
+== réussite selon l'adversaire de la cible au départ, L2
+  au sol   cible serrée 0-2 m   4% (réel   4%) réussies 77% (réel 67%)
+  au sol   cible 2-4 m          7% (réel  13%) réussies 87% (réel 81%)
+  au sol   cible 4-7 m         20% (réel  24%) réussies 95% (réel 91%)
+  au sol   cible libre 7 m +   69% (réel  59%) réussies 97% (réel 98%)
+  en l'air cible serrée 0-2 m  10% (réel  17%) réussies 46% (réel 33%)
+  en l'air cible 2-4 m          9% (réel  31%) réussies 53% (réel 38%)
+  en l'air cible 4-7 m         13% (réel  27%) réussies 77% (réel 46%)
+  en l'air cible libre 7 m +   68% (réel  24%) réussies 87% (réel 68%)
+
+== L2 : 96 matchs
+  buts 3.09 ± 0.41 ; tirs 19.51 ± 1.03 ; fautes 6.51 ± 0.51 ; penaltys 0.29 ± 0.10 ; pertes 42.36 ± 1.33
+  par match : {'perte passe interceptée': 31.9, "duel d'épaule": 6.92, 'faute': 6.69, 'contre': 4.39, 'perte contrôle': 3.99, 'perte dégagement': 3.19, 'touche longue': 2.08, 'perte tacle': 1.65, 'tacle contré debout': 1.49, 'tacle glissé faute': 1.39, 'perte conduite': 1.27, 'tacle glissé raté': 0.85, 'tacle glissé gagné': 0.72, 'tacle contré glissé': 0.54, 'tacle contré crochet': 0.33, 'perte crochet': 0.25, 'tacle contré contournement': 0.2, 'perte contournement': 0.12}
+  tacles tentés 12.86 ± 0.78, dont glissés 3.0 ; gagnés 29% ; en faute 37% ; facteur de faute moyen 1.655 ; base de faute moyenne (Aggression) 0.367 ; réussite pondérée par la faute 0.359 ; par zone {'chez soi': '2.3 (15%, faute 35%)', 'axe du milieu': '4.6 (26%, faute 39%)', 'côtés': '2.5 (35%, faute 33%)', 'devant le but': '3.5 (35%, faute 39%)'}
+  chez soi       perdu en 5 s  9.4% ± 1.4% ;  21% des prises sont serrées ; par minute de jeu effectif : 3.24 prises, 0.69 serrées, 0.065 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 12.0% ± 1.0% ;  22% des prises sont serrées ; par minute de jeu effectif : 6.51 prises, 1.42 serrées, 0.166 perdues ; finis par un tir 2%
+  côtés          perdu en 5 s 23.8% ± 1.9% ;  14% des prises sont serrées ; par minute de jeu effectif : 5.65 prises, 0.79 serrées, 0.180 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 27.7% ± 2.7% ;  70% des prises sont serrées ; par minute de jeu effectif : 1.20 prises, 0.85 serrées, 0.118 perdues ; finis par un tir 50%
+  jeu effectif 30.1 min par match ; à 1,5 m d'un adversaire chez soi 8%, axe du milieu 7%, côtés 4%, devant le but 26% du temps de porteur
+
+######## pp1/U (passe_pression.py ; L2 : possession.LOB_ERROR_FACTOR=2.6 ; U : premiere=0.35,5)
+== U 51686 passes ; réel 15122
+  passeur pressé à 0-2 m : réussies 90% (réel 80%) ; écart +9.6% dont choix des passes -2.7%, réussite à passe égale +12.3% ; de première 23% (réel 22%)
+     courte au sol      31% (réel  48%), vers l'avant 27% (27%), réussies 95% (réel 88%)
+     moyenne au sol     32% (réel  30%), vers l'avant 21% (25%), réussies 88% (réel 87%)
+     longue au sol       6% (réel   3%), vers l'avant 21% (26%), réussies 78% (réel 83%)
+     courte en l'air     7% (réel   6%), vers l'avant 41% (53%), réussies 93% (réel 44%)
+     moyenne en l'air   19% (réel   8%), vers l'avant 33% (62%), réussies 88% (réel 48%)
+     longue en l'air     4% (réel   4%), vers l'avant 23% (59%), réussies 76% (réel 51%)
+  passeur pressé à 2-4 m : réussies 90% (réel 81%) ; écart +9.1% dont choix des passes +0.4%, réussite à passe égale +8.7% ; de première 8% (réel 29%)
+     courte au sol      34% (réel  38%), vers l'avant 26% (31%), réussies 97% (réel 90%)
+     moyenne au sol     37% (réel  36%), vers l'avant 23% (28%), réussies 90% (réel 92%)
+     longue au sol       8% (réel   4%), vers l'avant 23% (32%), réussies 75% (réel 85%)
+     courte en l'air     1% (réel   5%), vers l'avant 33% (59%), réussies 96% (réel 55%)
+     moyenne en l'air   14% (réel   9%), vers l'avant 33% (63%), réussies 89% (réel 44%)
+     longue en l'air     6% (réel   8%), vers l'avant 25% (63%), réussies 72% (réel 46%)
+  passeur pressé à 4-7 m : réussies 93% (réel 85%) ; écart +8.3% dont choix des passes +0.7%, réussite à passe égale +7.6% ; de première 6% (réel 29%)
+     courte au sol      34% (réel  26%), vers l'avant 25% (35%), réussies 99% (réel 95%)
+     moyenne au sol     37% (réel  48%), vers l'avant 23% (35%), réussies 96% (réel 95%)
+     longue au sol       6% (réel   6%), vers l'avant 26% (33%), réussies 89% (réel 91%)
+     courte en l'air     1% (réel   3%), vers l'avant 41% (60%), réussies 96% (réel 48%)
+     moyenne en l'air   14% (réel   9%), vers l'avant 41% (68%), réussies 87% (réel 47%)
+     longue en l'air     8% (réel   9%), vers l'avant 32% (63%), réussies 66% (réel 45%)
+  passeur pressé à 7 m + : réussies 96% (réel 93%) ; écart +3.3% dont choix des passes -0.5%, réussite à passe égale +3.8% ; de première 15% (réel 16%)
+     courte au sol      35% (réel  19%), vers l'avant 35% (50%), réussies 100% (réel 99%)
+     moyenne au sol     41% (réel  64%), vers l'avant 29% (35%), réussies 98% (réel 98%)
+     longue au sol       8% (réel   9%), vers l'avant 30% (37%), réussies 92% (réel 93%)
+     courte en l'air     0% (réel   0%), vers l'avant 34% (50%), réussies 98% (réel 33%)
+     moyenne en l'air   10% (réel   2%), vers l'avant 44% (69%), réussies 94% (réel 52%)
+     longue en l'air     5% (réel   6%), vers l'avant 38% (69%), réussies 70% (réel 42%)
+== réussite selon l'adversaire de la cible au départ, U
+  au sol   cible serrée 0-2 m   4% (réel   4%) réussies 74% (réel 67%)
+  au sol   cible 2-4 m          7% (réel  13%) réussies 85% (réel 81%)
+  au sol   cible 4-7 m         19% (réel  24%) réussies 94% (réel 91%)
+  au sol   cible libre 7 m +   70% (réel  59%) réussies 97% (réel 98%)
+  en l'air cible serrée 0-2 m   9% (réel  17%) réussies 41% (réel 33%)
+  en l'air cible 2-4 m          8% (réel  31%) réussies 55% (réel 38%)
+  en l'air cible 4-7 m         12% (réel  27%) réussies 81% (réel 46%)
+  en l'air cible libre 7 m +   71% (réel  24%) réussies 94% (réel 68%)
+
+== U : 96 matchs
+  buts 2.86 ± 0.35 ; tirs 17.48 ± 1.04 ; fautes 7.17 ± 0.62 ; penaltys 0.32 ± 0.11 ; pertes 46.38 ± 1.74
+  par match : {'perte passe interceptée': 36.05, 'faute': 7.24, "duel d'épaule": 6.9, 'contre': 4.12, 'perte dégagement': 3.76, 'perte contrôle': 3.69, 'touche longue': 1.83, 'perte tacle': 1.61, 'tacle glissé faute': 1.53, 'tacle contré debout': 1.4, 'perte conduite': 1.0, 'tacle glissé raté': 0.9, 'tacle glissé gagné': 0.57, 'tacle contré glissé': 0.5, 'tacle contré contournement': 0.18, 'perte crochet': 0.17, 'tacle contré crochet': 0.17, 'perte contournement': 0.09}
+  tacles tentés 12.92 ± 0.79, dont glissés 3.0 ; gagnés 27% ; en faute 39% ; facteur de faute moyen 1.668 ; base de faute moyenne (Aggression) 0.370 ; réussite pondérée par la faute 0.349 ; par zone {'chez soi': '2.1 (19%, faute 31%)', 'axe du milieu': '4.7 (25%, faute 42%)', 'côtés': '2.6 (36%, faute 36%)', 'devant le but': '3.4 (29%, faute 42%)'}
+  chez soi       perdu en 5 s 10.5% ± 1.3% ;  22% des prises sont serrées ; par minute de jeu effectif : 3.25 prises, 0.70 serrées, 0.074 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 11.5% ± 1.0% ;  21% des prises sont serrées ; par minute de jeu effectif : 6.78 prises, 1.45 serrées, 0.162 perdues ; finis par un tir 2%
+  côtés          perdu en 5 s 21.1% ± 1.6% ;  14% des prises sont serrées ; par minute de jeu effectif : 5.75 prises, 0.79 serrées, 0.160 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 25.3% ± 2.6% ;  69% des prises sont serrées ; par minute de jeu effectif : 1.10 prises, 0.76 serrées, 0.103 perdues ; finis par un tir 46%
+  jeu effectif 30.2 min par match ; à 1,5 m d'un adversaire chez soi 7%, axe du milieu 7%, côtés 4%, devant le but 27% du temps de porteur
+
+######## pp1/L2U (passe_pression.py ; L2 : possession.LOB_ERROR_FACTOR=2.6 ; U : premiere=0.35,5)
+== L2U 50599 passes ; réel 15122
+  passeur pressé à 0-2 m : réussies 90% (réel 80%) ; écart +9.6% dont choix des passes -1.4%, réussite à passe égale +11.0% ; de première 21% (réel 22%)
+     courte au sol      34% (réel  48%), vers l'avant 26% (27%), réussies 94% (réel 88%)
+     moyenne au sol     35% (réel  30%), vers l'avant 23% (25%), réussies 91% (réel 87%)
+     longue au sol       7% (réel   3%), vers l'avant 28% (26%), réussies 78% (réel 83%)
+     courte en l'air     5% (réel   6%), vers l'avant 40% (53%), réussies 95% (réel 44%)
+     moyenne en l'air   14% (réel   8%), vers l'avant 37% (62%), réussies 86% (réel 48%)
+     longue en l'air     3% (réel   4%), vers l'avant 18% (59%), réussies 67% (réel 51%)
+  passeur pressé à 2-4 m : réussies 91% (réel 81%) ; écart +9.9% dont choix des passes +2.5%, réussite à passe égale +7.4% ; de première 8% (réel 29%)
+     courte au sol      37% (réel  38%), vers l'avant 25% (31%), réussies 97% (réel 90%)
+     moyenne au sol     41% (réel  36%), vers l'avant 23% (28%), réussies 92% (réel 92%)
+     longue au sol       9% (réel   4%), vers l'avant 21% (32%), réussies 81% (réel 85%)
+     courte en l'air     1% (réel   5%), vers l'avant 46% (59%), réussies 95% (réel 55%)
+     moyenne en l'air    8% (réel   9%), vers l'avant 33% (63%), réussies 85% (réel 44%)
+     longue en l'air     4% (réel   8%), vers l'avant 25% (63%), réussies 64% (réel 46%)
+  passeur pressé à 4-7 m : réussies 94% (réel 85%) ; écart +9.0% dont choix des passes +3.0%, réussite à passe égale +6.0% ; de première 6% (réel 29%)
+     courte au sol      35% (réel  26%), vers l'avant 26% (35%), réussies 99% (réel 95%)
+     moyenne au sol     43% (réel  48%), vers l'avant 23% (35%), réussies 96% (réel 95%)
+     longue au sol       8% (réel   6%), vers l'avant 25% (33%), réussies 90% (réel 91%)
+     courte en l'air     1% (réel   3%), vers l'avant 35% (60%), réussies 100% (réel 48%)
+     moyenne en l'air    8% (réel   9%), vers l'avant 41% (68%), réussies 85% (réel 47%)
+     longue en l'air     6% (réel   9%), vers l'avant 33% (63%), réussies 56% (réel 45%)
+  passeur pressé à 7 m + : réussies 96% (réel 93%) ; écart +3.4% dont choix des passes +1.3%, réussite à passe égale +2.0% ; de première 16% (réel 16%)
+     courte au sol      36% (réel  19%), vers l'avant 33% (50%), réussies 100% (réel 99%)
+     moyenne au sol     45% (réel  64%), vers l'avant 29% (35%), réussies 98% (réel 98%)
+     longue au sol      10% (réel   9%), vers l'avant 31% (37%), réussies 93% (réel 93%)
+     courte en l'air     0% (réel   0%), vers l'avant 37% (50%), réussies 100% (réel 33%)
+     moyenne en l'air    5% (réel   2%), vers l'avant 48% (69%), réussies 92% (réel 52%)
+     longue en l'air     3% (réel   6%), vers l'avant 37% (69%), réussies 62% (réel 42%)
+== réussite selon l'adversaire de la cible au départ, L2U
+  au sol   cible serrée 0-2 m   4% (réel   4%) réussies 75% (réel 67%)
+  au sol   cible 2-4 m          7% (réel  13%) réussies 86% (réel 81%)
+  au sol   cible 4-7 m         19% (réel  24%) réussies 94% (réel 91%)
+  au sol   cible libre 7 m +   70% (réel  59%) réussies 97% (réel 98%)
+  en l'air cible serrée 0-2 m  10% (réel  17%) réussies 42% (réel 33%)
+  en l'air cible 2-4 m          9% (réel  31%) réussies 53% (réel 38%)
+  en l'air cible 4-7 m         12% (réel  27%) réussies 77% (réel 46%)
+  en l'air cible libre 7 m +   68% (réel  24%) réussies 89% (réel 68%)
+
+== L2U : 96 matchs
+  buts 2.58 ± 0.30 ; tirs 17.68 ± 0.98 ; fautes 6.14 ± 0.59 ; penaltys 0.26 ± 0.11 ; pertes 41.97 ± 1.76
+  par match : {'perte passe interceptée': 31.64, "duel d'épaule": 7.1, 'faute': 6.3, 'contre': 4.12, 'perte contrôle': 3.83, 'perte dégagement': 3.46, 'touche longue': 1.99, 'tacle glissé faute': 1.51, 'tacle contré debout': 1.48, 'perte tacle': 1.46, 'perte conduite': 1.22, 'tacle glissé raté': 0.86, 'tacle glissé gagné': 0.55, 'tacle contré glissé': 0.47, 'tacle contré crochet': 0.24, 'perte contournement': 0.19, 'perte crochet': 0.18, 'tacle contré contournement': 0.17}
+  tacles tentés 12.09 ± 0.86, dont glissés 2.9 ; gagnés 28% ; en faute 39% ; facteur de faute moyen 1.672 ; base de faute moyenne (Aggression) 0.370 ; réussite pondérée par la faute 0.346 ; par zone {'chez soi': '1.9 (17%, faute 38%)', 'axe du milieu': '4.6 (27%, faute 39%)', 'côtés': '2.2 (30%, faute 34%)', 'devant le but': '3.4 (34%, faute 41%)'}
+  chez soi       perdu en 5 s  9.4% ± 1.4% ;  20% des prises sont serrées ; par minute de jeu effectif : 3.13 prises, 0.63 serrées, 0.059 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 12.8% ± 1.2% ;  20% des prises sont serrées ; par minute de jeu effectif : 6.76 prises, 1.38 serrées, 0.173 perdues ; finis par un tir 2%
+  côtés          perdu en 5 s 21.6% ± 1.6% ;  13% des prises sont serrées ; par minute de jeu effectif : 5.79 prises, 0.77 serrées, 0.161 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 23.3% ± 2.6% ;  69% des prises sont serrées ; par minute de jeu effectif : 1.08 prises, 0.75 serrées, 0.091 perdues ; finis par un tir 48%
+  jeu effectif 30.1 min par match ; à 1,5 m d'un adversaire chez soi 7%, axe du milieu 6%, côtés 4%, devant le but 26% du temps de porteur
+
+######## lb1/b (lobees_loi.py ; précision des ballons levés 1,3 / 2,0 / 2,6 / 3,5)
+levés ('autre', 'gêné') [17406, 3246, 422] lobées et piqués 18.6 %, relances longues et centres 2.4 %
+levés ('autre', 'libre') [8540, 1127, 273] lobées et piqués 13.2 %, relances longues et centres 3.2 %
+levés ('défenseur', 'gêné') [8658, 951, 203] lobées et piqués 11.0 %, relances longues et centres 2.3 %
+levés ('défenseur', 'libre') [14917, 1389, 223] lobées et piqués 9.3 %, relances longues et centres 1.5 %
+levés ('gardien', 'gêné') [285, 54, 45] lobées et piqués 18.9 %, relances longues et centres 15.8 %
+levés ('gardien', 'libre') [1307, 334, 37] lobées et piqués 25.6 %, relances longues et centres 2.8 %
+('centre', 'gêné') 1 chance lue 0.834 gardé 1.000 encore 3 s après 0.000
+('centre', 'serré') 932 chance lue 0.757 gardé 0.323 encore 3 s après 0.306
+('lobée', 'gêné') 2921 chance lue 0.735 gardé 0.881 encore 3 s après 0.849
+('lobée', 'libre') 2986 chance lue 0.732 gardé 0.934 encore 3 s après 0.913
+('lobée', 'serré') 971 chance lue 0.751 gardé 0.556 encore 3 s après 0.536
+('piqué', 'gêné') 3 chance lue 0.419 gardé 0.333 encore 3 s après 0.333
+('piqué', 'libre') 1 chance lue 0.732 gardé 1.000 encore 3 s après 0.000
+('relance', 'gêné') 57 chance lue 0.469 gardé 0.842 encore 3 s après 0.825
+('relance', 'libre') 36 chance lue 0.470 gardé 0.806 encore 3 s après 0.750
+('relance', 'serré') 65 chance lue 0.340 gardé 0.431 encore 3 s après 0.400
+('sol', 'gêné') 2575 chance lue 0.952 gardé 0.955 encore 3 s après 0.926
+('sol', 'libre') 7761 chance lue 0.969 gardé 0.980 encore 3 s après 0.967
+('sol', 'serré') 2993 chance lue 0.863 gardé 0.832 encore 3 s après 0.781
+('sol court', 'gêné') 7050 chance lue 0.954 gardé 0.962 encore 3 s après 0.932
+('sol court', 'libre') 13865 chance lue 0.975 gardé 0.983 encore 3 s après 0.965
+('sol court', 'serré') 2134 chance lue 0.877 gardé 0.878 encore 3 s après 0.835
+
+######## lb1/L20 (lobees_loi.py ; précision des ballons levés 1,3 / 2,0 / 2,6 / 3,5)
+levés ('autre', 'gêné') [16982, 2182, 456] lobées et piqués 12.8 %, relances longues et centres 2.7 %
+levés ('autre', 'libre') [8659, 763, 258] lobées et piqués 8.8 %, relances longues et centres 3.0 %
+levés ('défenseur', 'gêné') [8567, 790, 187] lobées et piqués 9.2 %, relances longues et centres 2.2 %
+levés ('défenseur', 'libre') [15299, 972, 210] lobées et piqués 6.4 %, relances longues et centres 1.4 %
+levés ('gardien', 'gêné') [305, 39, 35] lobées et piqués 12.8 %, relances longues et centres 11.5 %
+levés ('gardien', 'libre') [1432, 191, 34] lobées et piqués 13.3 %, relances longues et centres 2.4 %
+('centre', 'gêné') 2 chance lue 0.888 gardé 1.000 encore 3 s après 0.500
+('centre', 'serré') 910 chance lue 0.747 gardé 0.287 encore 3 s après 0.279
+('lobée', 'gêné') 2116 chance lue 0.474 gardé 0.846 encore 3 s après 0.814
+('lobée', 'libre') 2142 chance lue 0.467 gardé 0.908 encore 3 s après 0.886
+('lobée', 'serré') 511 chance lue 0.499 gardé 0.539 encore 3 s après 0.513
+('piqué', 'gêné') 1 chance lue 0.291 gardé 0.000 encore 3 s après 0.000
+('piqué', 'libre') 1 chance lue 0.052 gardé 1.000 encore 3 s après 1.000
+('relance', 'gêné') 58 chance lue 0.221 gardé 0.707 encore 3 s après 0.707
+('relance', 'libre') 29 chance lue 0.219 gardé 0.793 encore 3 s après 0.793
+('relance', 'serré') 58 chance lue 0.177 gardé 0.379 encore 3 s après 0.379
+('sol', 'gêné') 2901 chance lue 0.952 gardé 0.953 encore 3 s après 0.931
+('sol', 'libre') 8468 chance lue 0.968 gardé 0.980 encore 3 s après 0.967
+('sol', 'serré') 3258 chance lue 0.866 gardé 0.838 encore 3 s après 0.792
+('sol court', 'gêné') 7190 chance lue 0.955 gardé 0.963 encore 3 s après 0.932
+('sol court', 'libre') 14363 chance lue 0.974 gardé 0.984 encore 3 s après 0.965
+('sol court', 'serré') 2187 chance lue 0.878 gardé 0.868 encore 3 s après 0.813
+
+######## lb1/L26 (lobees_loi.py ; précision des ballons levés 1,3 / 2,0 / 2,6 / 3,5)
+levés ('autre', 'gêné') [16433, 1779, 407] lobées et piqués 10.8 %, relances longues et centres 2.5 %
+levés ('autre', 'libre') [8660, 585, 209] lobées et piqués 6.8 %, relances longues et centres 2.4 %
+levés ('défenseur', 'gêné') [8310, 584, 192] lobées et piqués 7.0 %, relances longues et centres 2.3 %
+levés ('défenseur', 'libre') [15465, 729, 181] lobées et piqués 4.7 %, relances longues et centres 1.2 %
+levés ('gardien', 'gêné') [340, 40, 54] lobées et piqués 11.8 %, relances longues et centres 15.9 %
+levés ('gardien', 'libre') [1505, 131, 23] lobées et piqués 8.7 %, relances longues et centres 1.5 %
+('centre', 'gêné') 2 chance lue 0.745 gardé 1.000 encore 3 s après 1.000
+('centre', 'serré') 814 chance lue 0.744 gardé 0.295 encore 3 s après 0.283
+('lobée', 'gêné') 1708 chance lue 0.330 gardé 0.788 encore 3 s après 0.767
+('lobée', 'libre') 1665 chance lue 0.319 gardé 0.856 encore 3 s après 0.835
+('lobée', 'serré') 321 chance lue 0.328 gardé 0.611 encore 3 s après 0.579
+('piqué', 'gêné') 1 chance lue 0.026 gardé 0.000 encore 3 s après 0.000
+('piqué', 'libre') 3 chance lue 0.065 gardé 0.333 encore 3 s après 0.333
+('relance', 'gêné') 57 chance lue 0.155 gardé 0.737 encore 3 s après 0.719
+('relance', 'libre') 26 chance lue 0.158 gardé 0.692 encore 3 s après 0.692
+('relance', 'serré') 56 chance lue 0.106 gardé 0.438 encore 3 s après 0.446
+('sol', 'gêné') 3064 chance lue 0.953 gardé 0.961 encore 3 s après 0.939
+('sol', 'libre') 8856 chance lue 0.969 gardé 0.983 encore 3 s après 0.970
+('sol', 'serré') 3336 chance lue 0.863 gardé 0.837 encore 3 s après 0.781
+('sol court', 'gêné') 7068 chance lue 0.954 gardé 0.961 encore 3 s après 0.926
+('sol court', 'libre') 14439 chance lue 0.975 gardé 0.983 encore 3 s après 0.964
+('sol court', 'serré') 2208 chance lue 0.881 gardé 0.889 encore 3 s après 0.841
+
+######## lb1/L35 (lobees_loi.py ; précision des ballons levés 1,3 / 2,0 / 2,6 / 3,5)
+levés ('autre', 'gêné') [16375, 1463, 441] lobées et piqués 8.9 %, relances longues et centres 2.7 %
+levés ('autre', 'libre') [8747, 396, 207] lobées et piqués 4.5 %, relances longues et centres 2.4 %
+levés ('défenseur', 'gêné') [8225, 498, 170] lobées et piqués 6.1 %, relances longues et centres 2.1 %
+levés ('défenseur', 'libre') [15968, 542, 191] lobées et piqués 3.4 %, relances longues et centres 1.2 %
+levés ('gardien', 'gêné') [316, 29, 45] lobées et piqués 9.2 %, relances longues et centres 14.2 %
+levés ('gardien', 'libre') [1361, 65, 21] lobées et piqués 4.8 %, relances longues et centres 1.5 %
+('centre', 'gêné') 4 chance lue 0.958 gardé 0.125 encore 3 s après 0.250
+('centre', 'serré') 859 chance lue 0.727 gardé 0.286 encore 3 s après 0.276
+('lobée', 'gêné') 1336 chance lue 0.200 gardé 0.734 encore 3 s après 0.702
+('lobée', 'libre') 1289 chance lue 0.188 gardé 0.808 encore 3 s après 0.788
+('lobée', 'serré') 213 chance lue 0.172 gardé 0.549 encore 3 s après 0.531
+('piqué', 'serré') 1 chance lue 0.092 gardé 0.000 encore 3 s après 0.000
+('relance', 'gêné') 34 chance lue 0.081 gardé 0.794 encore 3 s après 0.794
+('relance', 'libre') 37 chance lue 0.075 gardé 0.703 encore 3 s après 0.703
+('relance', 'serré') 48 chance lue 0.055 gardé 0.427 encore 3 s après 0.396
+('sol', 'gêné') 3156 chance lue 0.952 gardé 0.957 encore 3 s après 0.930
+('sol', 'libre') 9015 chance lue 0.969 gardé 0.980 encore 3 s après 0.966
+('sol', 'serré') 3317 chance lue 0.868 gardé 0.827 encore 3 s après 0.778
+('sol court', 'gêné') 7236 chance lue 0.956 gardé 0.962 encore 3 s après 0.930
+('sol court', 'libre') 14886 chance lue 0.976 gardé 0.984 encore 3 s après 0.965
+('sol court', 'serré') 2152 chance lue 0.881 gardé 0.881 encore 3 s après 0.836

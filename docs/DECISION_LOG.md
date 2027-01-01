@@ -4997,6 +4997,16 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Ticket** : `format-court/1.03`
 - **Question** : au contact, comment le défenseur dispute-t-il le ballon sans pluie de fautes ?
 - **Décision** : `_ATTEMPT_BASELINE` 0,165 → 0,33 et `_ATTEMPT_AMPLITUDE` 0,115 → 0,23 ; facteur de faute d'approche et de glissé divisé par sa moyenne mesurée (1,65), au tacle seulement (57 → 41 % de tacles sifflés à l'essai ; 30 % pour un tacleur d'Aggression médiane au risque moyen) ; normalisation du `L152` remesurée (0,441 → 0,364) ; facteur d'angle inchangé.
-- **Alternatives rejetées** : trois fois plus (9,8 fautes par match court) ; facteur d'angle relevé (tacles par derrière plus fautifs) ; geste « disputer » séparé (DEC-045, constantes sans source) ; place du ballon (D-43, avec le 2.02) ; taux réel de perte par duel comme cible (prises serrées trop fréquentes : 22 % contre 10 dans l'axe, 71 contre 26 devant le but ; par minute de jeu effectif, cinq et six fois trop).
+- **Alternatives rejetées** : trois fois plus (9,8 fautes par match court) ; facteur d'angle relevé (tacles par derrière plus fautifs) ; geste « disputer » séparé (DEC-045, constantes sans source) ; place du ballon (D-43, avec le 2.02) ; taux réel de perte par duel comme cible (prises serrées trop fréquentes : 22 % contre 10 dans l'axe, 71 contre 26 devant le but ; par minute de jeu effectif, cinq et six fois trop ; **chiffres réels corrigés au `format-court/1.04`** : 22 contre 23 dans l'axe, 70 contre 57 devant le but ; l'argument ne tient plus, la décision reste).
 - **Critère d'arrêt** : plus de 16 tacles tentés ou plus de 8 fautes par match, buts hors de 2,3 à 3,5. Le plafond de 7,0 fautes proposé par Fred est dépassé à l'essai (7,6) : soumis au propriétaire.
 - **Statut** : décidée par le propriétaire le 01/01/2027 : « Deux fois plus », sur avis de Fred (niveau 3).
+
+### DEC-393 — `1.04` : ballons levés deux fois moins précis, le reste au 1.14
+- **Date** : 01/01/2027
+- **Ticket** : `format-court/1.04` (D-175)
+- **Question** : un défenseur ou un gardien libre lève deux fois trop le ballon, et un joueur pressé ne perd presque jamais le ballon ; que garde-t-on après trois séries d'essais ?
+- **Citation** : « Garder, puis le 1.14 ».
+- **Décision** : `possession.LOB_ERROR_FACTOR` 1,3 → 2,6, centres exclus. Les ballons perdus sous pression (D-139) et le défenseur pressé qui lève trop peu (D-175, reste) passent au lot 1.14, fait juste après le 1.04, avant le 1.05.
+- **Alternatives rejetées** : jouer avant l'arrivée de l'adversaire (`avant=`, loi de Fred) : moins de ballons serrés, pas plus de pertes ; passes trois fois moins précises sous pression : aucun effet, il choisit une passe plus sûre ; jeu en une touche lié à la pression : de première 8 % au lieu de 9 à 2-4 m (réel 29), moins de tirs ; 2,0 (gardien libre 15,7 %, au-delà des 11) ; 3,5 (défenseur pressé 8,1 %).
+- **Critère d'arrêt** : buts hors de 2,3 à 3,5 ; défenseur libre au-delà de 6 % de ballons levés, gardien libre au-delà de 11 %.
+- **Statut** : décidée par le propriétaire le 01/01/2027 (citation ci-dessus), sur proposition de Claude.

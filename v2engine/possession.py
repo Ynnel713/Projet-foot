@@ -88,8 +88,9 @@ BACKHEEL_ERROR_FACTOR = 1.8
 # Première série : 4 points de réussite seulement entre les passeurs à moins de 50 et à plus de 70 de Passing.
 THROUGH_ERROR_FACTOR = 1.5
 # Ballon levé, centres exclus (lot v2-collectif/L40c ; validée par le propriétaire le 08/12/2026 ; chiffre réel non trouvé) :
-# écarts de direction et de longueur d'une passe au sol, élargis d'autant. Codée au `format-court/03d`.
-LOB_ERROR_FACTOR = 1.3
+# écarts de direction et de longueur d'une passe au sol, élargis d'autant. Codée à 1,3 au `format-court/03d` ;
+# 2,6 au `format-court/1.04` (propriétaire, 01/01/2027, DEC-393) : un défenseur ou un gardien libre levait deux fois trop le ballon.
+LOB_ERROR_FACTOR = 2.6
 PASS_ERROR_BOUND_SIGMAS = 3.0
 RECEIVER_ZONE_REACH_M = 1.0
 RECEIVER_CATCH_MPS = 0.8

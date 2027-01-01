@@ -1004,7 +1004,8 @@ def _second_player_gaps(seeds: tuple[int, ...]) -> tuple[dict, dict]:
 def test_notes_du_second_joueur_d_un_duel_declarees():
     """D-149 : les notes du second joueur (défenseur, porteur, gardien, receveur) qui changent ensemble une même sortie
     sont exactement celles de la table de la carte."""
-    undeclared, unused = _second_player_gaps(SCENE_SEEDS)
+    # un match de plus (graine 4, `format-court/1.04`) : sur les quatre premiers, aucun instant n'a plus un défenseur sur la ligne du tir
+    undeclared, unused = _second_player_gaps((*SCENE_SEEDS, 4))
     assert not undeclared and not unused, f"hors de la table : {undeclared} ; n'agissent plus : {unused}"
 
 
@@ -1710,8 +1711,10 @@ def test_faux_effet_connu_ecarte():
     """Cas réel de la dette D-85 (DEC-266, `L54a2-pace-tirages.log`) : Pace n'y change que le nombre de tirages des
     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
     renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
-    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (instant 2 au format-court/03a, 6 au 03b, autre joueur, 4 au 03h, 7 au 03d)."""
-    blob, case = scene_instants(160)[7], ("Christian Mawissa", "Off the Ball", "Pace", "target")
+    à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (instant 2 au format-court/03a, 6 au 03b, autre joueur, 4 au 03h, 7 au 03d ; 6, autre
+    joueur, au 1.04). Depuis, l'interaction brute d'origine n'apparaît plus (aucune sur les graines 160 à 279, `format-court/1.04`) : Pace agit seule ici,
+    Off the Ball non ; les décalages de tirages restent prouvés par `test_sonde_ecarte_un_pur_decalage_du_flux` et les suivants."""
+    blob, case = scene_instants(160)[6], ("Eric Dier", "Off the Ball", "Pace", "target")
     assert classify(cumulated(blob, *case), False) == "conditionnel"
     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 
