@@ -1,0 +1,266 @@
+300 matchs communs (300 avant, 300 après) ; * : l'intervalle exclut 0
+
+== passes (173085 -> 171029)
+  également fréquentes   18.3 -> 16.6 ; écart -1.6 ± 0.2 *
+  la plus fréquente      15.6 % -> 17.6 % ; écart 1.9 % ± 0.3 % *
+  pareilles au hasard    7.42 % -> 8.45 % ; écart 1.02 % ± 0.10 % *
+  pareilles de suite     7.8 % -> 8.9 % ; écart 1.0 % ± 0.2 % *
+
+== centres (2388 -> 2313)
+  également fréquentes   13.0 -> 14.0 ; écart 1.0 ± 0.8 *
+  la plus fréquente      20.6 % -> 17.6 % ; écart -3.0 % ± 2.1 % *
+  pareilles au hasard    10.29 % -> 9.53 % ; écart -0.76 % ± 0.67 % *
+  pareilles de suite     12.1 % -> 10.0 % ; écart -2.1 % ± 2.3 %
+
+== conduites (68502 -> 67899)
+  également fréquentes   5.0 -> 5.1 ; écart 0.1 ± 0.1 *
+  la plus fréquente      51.0 % -> 50.3 % ; écart -0.7 % ± 0.8 %
+  pareilles au hasard    31.61 % -> 31.01 % ; écart -0.60 % ± 0.64 %
+  pareilles de suite     33.0 % -> 32.3 % ; écart -0.7 % ± 0.6 % *
+
+== courses sans ballon (35396 -> 34277)
+  également fréquentes   66.3 -> 69.1 ; écart 2.9 ± 1.1 *
+  la plus fréquente      5.4 % -> 5.0 % ; écart -0.4 % ± 0.4 %
+  pareilles au hasard    2.14 % -> 2.04 % ; écart -0.10 % ± 0.05 % *
+  pareilles de suite     4.2 % -> 3.9 % ; écart -0.2 % ± 0.3 %
+
+== enchaînements de passes (133623 -> 133518)
+  également fréquentes   1171.3 -> 803.1 ; écart -368.2 ± 26.3 *
+  la plus fréquente      1.4 % -> 1.9 % ; écart 0.4 % ± 0.1 % *
+  pareilles au hasard    0.20 % -> 0.30 % ; écart 0.10 % ± 0.01 % *
+  pareilles de suite     0.9 % -> 1.1 % ; écart 0.2 % ± 0.1 % *
+
+== circuits avant un tir (5280 -> 5173)
+  également fréquentes   1056.2 -> 810.9 ; écart -245.3 ± 62.0 *
+  la plus fréquente      3.3 % -> 3.6 % ; écart 0.2 % ± 0.8 %
+  pareilles au hasard    0.24 % -> 0.32 % ; écart 0.08 % ± 0.05 % *
+  pareilles de suite     5.1 % -> 4.7 % ; écart -0.4 % ± 0.9 %
+
+== contrôles (171027 -> 171411)
+  également fréquentes   7.4 -> 6.5 ; écart -0.9 ± 0.1 *
+  la plus fréquente      30.1 % -> 32.9 % ; écart 2.7 % ± 0.3 % *
+  pareilles au hasard    18.77 % -> 21.49 % ; écart 2.72 % ± 0.15 % *
+  pareilles de suite     19.6 % -> 21.9 % ; écart 2.3 % ± 0.2 % *
+
+== dribbles (856 -> 897)
+  également fréquentes   20.3 -> 19.7 ; écart -0.6 ± 1.8
+  la plus fréquente      14.1 % -> 14.3 % ; écart 0.1 % ± 2.9 %
+  pareilles au hasard    6.38 % -> 6.50 % ; écart 0.12 % ± 0.71 %
+  pareilles de suite     16.4 % -> 15.3 % ; écart -1.0 % ± 3.7 %
+
+== gestes défensifs (21611 -> 19638)
+  également fréquentes   13.0 -> 13.5 ; écart 0.5 ± 0.4 *
+  la plus fréquente      31.4 % -> 30.4 % ; écart -0.9 % ± 1.0 %
+  pareilles au hasard    14.28 % -> 13.70 % ; écart -0.58 % ± 0.56 % *
+  pareilles de suite     14.3 % -> 13.8 % ; écart -0.5 % ± 0.7 %
+
+== têtes (11153 -> 8383)
+  également fréquentes   4.7 -> 4.7 ; écart -0.0 ± 0.1
+  la plus fréquente      33.4 % -> 34.4 % ; écart 1.1 % ± 1.1 % *
+  pareilles au hasard    25.26 % -> 25.52 % ; écart 0.26 % ± 0.74 %
+  pareilles de suite     26.4 % -> 27.3 % ; écart 0.9 % ± 1.7 %
+
+== tirs (5759 -> 5617)
+  également fréquentes   36.4 -> 34.9 ; écart -1.5 ± 0.9 *
+  la plus fréquente      8.3 % -> 8.0 % ; écart -0.3 % ± 1.0 %
+  pareilles au hasard    3.82 % -> 3.95 % ; écart 0.13 % ± 0.17 %
+  pareilles de suite     4.0 % -> 3.7 % ; écart -0.3 % ± 0.8 %
+
+== buts (858 -> 812)
+  également fréquentes   26.3 -> 26.5 ; écart 0.1 ± 3.3
+  la plus fréquente      12.5 % -> 9.1 % ; écart -3.4 % ± 3.1 % *
+  pareilles au hasard    5.51 % -> 5.21 % ; écart -0.30 % ± 0.75 %
+  pareilles de suite     5.6 % -> 4.7 % ; écart -0.9 % ± 2.1 %
+
+== arrêts (1265 -> 1205)
+  également fréquentes   17.5 -> 17.5 ; écart 0.0 ± 1.1
+  la plus fréquente      12.2 % -> 12.4 % ; écart 0.3 % ± 3.2 %
+  pareilles au hasard    7.19 % -> 7.32 % ; écart 0.13 % ± 0.49 %
+  pareilles de suite     6.9 % -> 6.1 % ; écart -0.7 % ± 2.3 %
+
+######## Contre la référence fixe REF-1.02
+300 matchs communs (300 avant, 300 après) ; * : l'intervalle exclut 0
+
+== passes (173309 -> 171029)
+  également fréquentes   18.3 -> 16.6 ; écart -1.7 ± 0.1 *
+  la plus fréquente      15.7 % -> 17.6 % ; écart 1.9 % ± 0.3 % *
+  pareilles au hasard    7.42 % -> 8.45 % ; écart 1.03 % ± 0.08 % *
+  pareilles de suite     7.9 % -> 8.9 % ; écart 1.0 % ± 0.2 % *
+
+== centres (2396 -> 2313)
+  également fréquentes   13.7 -> 14.0 ; écart 0.3 ± 0.7
+  la plus fréquente      18.7 % -> 17.6 % ; écart -1.0 % ± 2.1 %
+  pareilles au hasard    9.47 % -> 9.53 % ; écart 0.06 % ± 0.66 %
+  pareilles de suite     11.5 % -> 10.0 % ; écart -1.5 % ± 1.3 % *
+
+== conduites (68579 -> 67899)
+  également fréquentes   5.1 -> 5.1 ; écart 0.0 ± 0.1
+  la plus fréquente      50.7 % -> 50.3 % ; écart -0.4 % ± 0.7 %
+  pareilles au hasard    31.28 % -> 31.01 % ; écart -0.27 % ± 0.58 %
+  pareilles de suite     32.3 % -> 32.3 % ; écart 0.0 % ± 0.6 %
+
+== courses sans ballon (34391 -> 34277)
+  également fréquentes   66.2 -> 69.1 ; écart 2.9 ± 0.9 *
+  la plus fréquente      5.2 % -> 5.0 % ; écart -0.1 % ± 0.2 %
+  pareilles au hasard    2.15 % -> 2.04 % ; écart -0.12 % ± 0.04 % *
+  pareilles de suite     4.0 % -> 3.9 % ; écart -0.1 % ± 0.3 %
+
+== enchaînements de passes (134661 -> 133518)
+  également fréquentes   1161.6 -> 803.1 ; écart -358.5 ± 21.2 *
+  la plus fréquente      1.5 % -> 1.9 % ; écart 0.3 % ± 0.2 % *
+  pareilles au hasard    0.21 % -> 0.30 % ; écart 0.09 % ± 0.01 % *
+  pareilles de suite     0.9 % -> 1.1 % ; écart 0.2 % ± 0.1 % *
+
+== circuits avant un tir (5450 -> 5173)
+  également fréquentes   1028.1 -> 810.9 ; écart -217.3 ± 40.9 *
+  la plus fréquente      3.3 % -> 3.6 % ; écart 0.2 % ± 0.7 %
+  pareilles au hasard    0.25 % -> 0.32 % ; écart 0.07 % ± 0.05 % *
+  pareilles de suite     5.0 % -> 4.7 % ; écart -0.3 % ± 0.6 %
+
+== contrôles (170914 -> 171411)
+  également fréquentes   7.3 -> 6.5 ; écart -0.9 ± 0.1 *
+  la plus fréquente      30.1 % -> 32.9 % ; écart 2.7 % ± 0.3 % *
+  pareilles au hasard    18.84 % -> 21.49 % ; écart 2.66 % ± 0.16 % *
+  pareilles de suite     19.6 % -> 21.9 % ; écart 2.3 % ± 0.3 % *
+
+== dribbles (864 -> 897)
+  également fréquentes   18.7 -> 19.7 ; écart 0.9 ± 1.7
+  la plus fréquente      16.0 % -> 14.3 % ; écart -1.7 % ± 3.8 %
+  pareilles au hasard    7.14 % -> 6.50 % ; écart -0.63 % ± 0.94 %
+  pareilles de suite     17.5 % -> 15.3 % ; écart -2.2 % ± 4.6 %
+
+== gestes défensifs (20008 -> 19638)
+  également fréquentes   11.3 -> 13.5 ; écart 2.2 ± 0.3 *
+  la plus fréquente      33.7 % -> 30.4 % ; écart -3.2 % ± 1.0 % *
+  pareilles au hasard    15.98 % -> 13.70 % ; écart -2.29 % ± 0.57 % *
+  pareilles de suite     15.7 % -> 13.8 % ; écart -2.0 % ± 0.5 % *
+
+== têtes (11078 -> 8383)
+  également fréquentes   4.7 -> 4.7 ; écart 0.0 ± 0.1
+  la plus fréquente      34.2 % -> 34.4 % ; écart 0.2 % ± 0.8 %
+  pareilles au hasard    25.46 % -> 25.52 % ; écart 0.06 % ± 0.48 %
+  pareilles de suite     27.7 % -> 27.3 % ; écart -0.4 % ± 1.2 %
+
+== tirs (5897 -> 5617)
+  également fréquentes   35.6 -> 34.9 ; écart -0.7 ± 0.9
+  la plus fréquente      8.1 % -> 8.0 % ; écart -0.0 % ± 1.2 %
+  pareilles au hasard    3.93 % -> 3.95 % ; écart 0.02 % ± 0.15 %
+  pareilles de suite     4.0 % -> 3.7 % ; écart -0.2 % ± 0.8 %
+
+== buts (874 -> 812)
+  également fréquentes   26.4 -> 26.5 ; écart 0.1 ± 3.1
+  la plus fréquente      12.7 % -> 9.1 % ; écart -3.6 % ± 2.9 % *
+  pareilles au hasard    5.57 % -> 5.21 % ; écart -0.37 % ± 0.87 %
+  pareilles de suite     4.2 % -> 4.7 % ; écart 0.4 % ± 1.9 %
+
+== arrêts (1294 -> 1205)
+  également fréquentes   17.3 -> 17.5 ; écart 0.2 ± 1.3
+  la plus fréquente      11.7 % -> 12.4 % ; écart 0.8 % ± 2.6 %
+  pareilles au hasard    7.24 % -> 7.32 % ; écart 0.08 % ± 0.74 %
+  pareilles de suite     8.6 % -> 6.1 % ; écart -2.5 % ± 2.0 % *
+
+######## Livré, contre le réel
+300 matchs ; réel : 20 matchs
+
+== passes : 570.1 par match, 171029 relevés, 35 sortes ; réel 800 par match de 90 min
+  également fréquentes       16.6 ± 0.1   réel 18.7 ± 0.7
+  la plus fréquente        17.6 % ± 0.2 %   réel 16.9 % ± 1.4 %
+  pareilles au hasard      8.45 % ± 0.07 %   réel 7.62 % ± 0.43 %
+  pareilles de suite        8.9 % ± 0.2 %   réel 9.0 % ± 0.7 %
+  surtout : moyenne latérale au sol 18% (réel 17%) ; courte latérale au sol 13% (réel 8%) ; moyenne vers l'avant au sol 9% (réel 12%) ; courte en retrait au sol 9% (réel 7%) ; moyenne en retrait au sol 9% (réel 9%) ; courte vers l'avant au sol 7% (réel 8%)
+  trop rares : longue vers l'avant en l'air 1.2% (réel 4.3%) ; courte en retrait au sol de première 1.0% (réel 3.5%) ; moyenne vers l'avant au sol 9.2% (réel 11.6%) 
+  trop fréquentes : courte latérale au sol 12.5% (réel 8.2%) ; courte en retrait au sol 9.1% (réel 6.5%) ; longue en retrait au sol 2.6% (réel 1.1%)
+
+== centres : 7.7 par match, 2313 relevés, 24 sortes ; réel 16 par match de 90 min
+  également fréquentes       14.0 ± 0.5   (trop de sortes pour l'effectif : lire « pareilles au hasard »)
+  la plus fréquente        17.6 % ± 2.0 %   réel 21.0 % ± 3.3 %
+  pareilles au hasard      9.53 % ± 0.51 %   réel 12.15 % ± 1.43 %
+  pareilles de suite       10.0 % ± 1.1 %   réel 10.2 % ± 3.0 %
+  surtout : en retrait de plus loin, en l'air 18% (réel 19%) ; en retrait de plus loin, au sol 17% (réel 9%) ; devant le but de plus loin, en l'air 9% (réel 1%) ; second poteau de plus loin, en l'air 9% (réel 1%) ; devant le but à hauteur de la surface, en l'air 8% (réel 8%) ; devant le but à hauteur de la surface, au sol 5% (réel 1%)
+  trop rares : en retrait à hauteur de la surface, en l'air 4.3% (réel 21.0%) ; en retrait à hauteur de la surface, au sol 5.4% (réel 15.0%) ; premier poteau à hauteur de la surface, en l'air 0.6% (réel 4.5%) 
+  trop fréquentes : devant le but de plus loin, en l'air 9.1% (réel 1.0%) ; en retrait de plus loin, au sol 16.6% (réel 8.6%) ; second poteau de plus loin, en l'air 8.6% (réel 1.3%)
+
+== conduites : 226.3 par match, 67899 relevés, 18 sortes ; réel 370 par match de 90 min
+  également fréquentes        5.1 ± 0.1   réel 15.0 ± 0.2
+  la plus fréquente        50.3 % ± 0.5 %   réel 13.3 % ± 1.1 %
+  pareilles au hasard     31.01 % ± 0.41 %   réel 7.50 % ± 0.16 %
+  pareilles de suite       32.3 % ± 0.4 %   réel 7.6 % ± 0.4 %
+  surtout : 3 à 6 m tout droit 50% (réel 8%) ; 6 à 12 m tout droit 21% (réel 9%) ; 3 à 6 m en diagonale vers la touche 8% (réel 9%) ; 3 à 6 m en diagonale vers l'axe 6% (réel 6%) ; 6 à 12 m en diagonale vers la touche 5% (réel 8%) ; 6 à 12 m en diagonale vers l'axe 3% (réel 5%)
+  trop rares : 3 à 6 m en retrait 1.5% (réel 13.3%) ; 6 à 12 m en retrait 0.2% (réel 8.1%) ; plus de 12 m tout droit 1.4% (réel 9.3%) 
+  trop fréquentes : 3 à 6 m tout droit 50.3% (réel 8.4%) ; 6 à 12 m tout droit 20.8% (réel 9.0%) ; 3 à 6 m en diagonale vers l'axe 6.5% (réel 5.6%)
+
+== courses sans ballon : 114.3 par match, 34277 relevés, 150 sortes ; réel 415 par match de 90 min
+  également fréquentes       69.1 ± 0.8   réel 84.6 ± 2.6
+  la plus fréquente         5.0 % ± 0.2 %   réel 3.9 % ± 0.4 %
+  pareilles au hasard      2.04 % ± 0.04 %   réel 1.58 % ± 0.07 %
+  pareilles de suite        3.9 % ± 0.2 %   réel 5.0 % ± 0.5 %
+  surtout : 10 à 20 m tout droit, du axe milieu 5% (réel 2%) ; 10 à 20 m en diagonale vers l'axe, du demi-espace haut 4% (réel 1%) ; 10 à 20 m tout droit, du axe haut 4% (réel 1%) ; plus de 20 m tout droit, du axe milieu 4% (réel 3%) ; moins de 10 m tout droit, du axe haut 4% (réel 2%) ; 10 à 20 m tout droit, du demi-espace milieu 3% (réel 3%)
+  trop rares : plus de 20 m tout droit, du couloir milieu 1.6% (réel 3.5%) ; moins de 10 m en retrait, du axe bas 0.4% (réel 1.9%) ; moins de 10 m en retrait, du demi-espace bas 0.3% (réel 1.7%) 
+  trop fréquentes : 10 à 20 m en diagonale vers l'axe, du demi-espace haut 4.1% (réel 0.7%) ; 10 à 20 m tout droit, du axe milieu 5.0% (réel 2.5%) ; moins de 10 m en diagonale vers l'axe, du axe haut 2.9% (réel 0.5%)
+
+== enchaînements de passes : 445.1 par match, 133518 relevés, 4046 sortes ; réel 440 par match de 90 min
+  également fréquentes      803.1 ± 11.9   (trop de sortes pour l'effectif : lire « pareilles au hasard »)
+  la plus fréquente         1.9 % ± 0.1 %   réel 2.2 % ± 0.3 %
+  pareilles au hasard      0.30 % ± 0.01 %   réel 0.40 % ± 0.05 %
+  pareilles de suite        1.1 % ± 0.1 %   réel 0.5 % ± 0.2 %
+  surtout : moyenne latérale > moyenne latérale > moyenne latérale 2% (réel 2%) ; courte latérale > courte latérale > courte latérale 2% (réel 0%) ; moyenne latérale > courte latérale > courte latérale 1% (réel 0%) ; moyenne latérale > moyenne latérale > courte latérale 1% (réel 0%) ; courte latérale > moyenne latérale > moyenne latérale 1% (réel 0%) ; moyenne latérale > courte latérale > moyenne latérale 1% (réel 0%)
+  trop rares : moyenne en retrait > moyenne latérale > moyenne vers l'avant 0.4% (réel 1.8%) ; moyenne latérale > moyenne latérale > moyenne vers l'avant 0.8% (réel 2.2%) ; moyenne en retrait > moyenne latérale > moyenne latérale 0.8% (réel 1.8%) 
+  trop fréquentes : courte latérale > courte latérale > courte latérale 1.5% (réel 0.3%) ; moyenne latérale > courte latérale > courte latérale 1.0% (réel 0.3%) ; moyenne latérale > moyenne latérale > courte latérale 1.0% (réel 0.3%)
+
+== circuits avant un tir : 17.2 par match, 5173 relevés, 1702 sortes ; réel 22 par match de 90 min
+  également fréquentes      810.9 ± 19.0   (trop de sortes pour l'effectif : lire « pareilles au hasard »)
+  la plus fréquente         3.6 % ± 0.5 %   réel 1.6 % ± 0.2 %
+  pareilles au hasard      0.32 % ± 0.04 %   réel 0.27 % ± 0.06 %
+  pareilles de suite        4.7 % ± 0.6 %   réel 6.3 % ± 1.7 %
+  surtout : courte (axe haut) > courte (axe haut) > courte (axe haut) 4% (réel 2%) ; moyenne (axe milieu) > courte (axe milieu) > longue (axe milieu) 1% (réel 0%) ; courte (axe milieu) > moyenne (axe milieu) > moyenne (axe haut) 1% (réel 0%) ; moyenne (axe milieu) > moyenne (axe milieu) > longue (axe milieu) 1% (réel 0%) ; longue (axe milieu) > courte (axe haut) > courte (axe haut) 1% (réel 0%) ; moyenne (axe haut) > courte (axe haut) > courte (axe haut) 1% (réel 1%)
+  trop rares : courte (côté haut) > centre (côté haut) 0.1% (réel 1.6%) ; moyenne en l'air (axe haut) 0.3% (réel 1.4%) ; courte (axe milieu) > courte (axe haut) 0.0% (réel 1.2%) 
+  trop fréquentes : courte (axe haut) > courte (axe haut) > courte (axe haut) 3.6% (réel 1.6%) ; moyenne (axe milieu) > courte (axe milieu) > longue (axe milieu) 1.2% (réel 0.0%) ; longue (axe milieu) > courte (axe haut) > courte (axe haut) 0.9% (réel 0.0%)
+
+== contrôles : 571.4 par match, 171411 relevés, 23 sortes
+  également fréquentes        6.5 ± 0.0
+  la plus fréquente        32.9 % ± 0.2 %
+  pareilles au hasard     21.49 % ± 0.09 %
+  pareilles de suite       21.9 % ± 0.2 %
+  surtout : de face, pied, de première 33% ; de face, pied, orienté 24% ; de face, pied, simple 20% ; de profil, pied, de première 4% ; de profil, pied, orienté 4% ; de profil, pied, simple 3%
+
+== dribbles : 3.0 par match, 897 relevés, 33 sortes
+  également fréquentes       19.7 ± 1.0
+  la plus fréquente        14.3 % ± 2.4 %
+  pareilles au hasard      6.50 % ± 0.51 %
+  pareilles de suite       15.3 % ± 3.1 %
+  surtout : crochet réussi, axe haut 14% ; crochet raté, axe haut 9% ; crochet réussi, couloir milieu 8% ; contournement réussi, axe haut 8% ; crochet réussi, demi-espace milieu 7% ; contournement raté, axe haut 6%
+
+== gestes défensifs : 65.5 par match, 19638 relevés, 39 sortes
+  également fréquentes       13.5 ± 0.3
+  la plus fréquente        30.4 % ± 0.7 %
+  pareilles au hasard     13.70 % ± 0.38 %
+  pareilles de suite       13.8 % ± 0.5 %
+  surtout : interception, bas 30% ; interception, milieu 16% ; tir contré, bas 7% ; dégagement de première, bas 6% ; faute, milieu 4% ; faute, bas 4%
+
+== têtes : 27.9 par match, 8383 relevés, 7 sortes
+  également fréquentes        4.7 ± 0.1
+  la plus fréquente        34.4 % ± 1.0 %
+  pareilles au hasard     25.52 % ± 0.46 %
+  pareilles de suite       27.3 % ± 1.0 %
+  surtout : remise, bas 34% ; remise, milieu 32% ; remise, haut 16% ; tir, haut 7% ; dégagement, bas 7% ; dégagement, milieu 3%
+
+== tirs : 18.7 par match, 5617 relevés, 67 sortes
+  également fréquentes       34.9 ± 0.7
+  la plus fréquente         8.0 % ± 0.8 %
+  pareilles au hasard      3.95 % ± 0.12 %
+  pareilles de suite        3.7 % ± 0.6 %
+  surtout : passe au sol / surface / axe 8% ; passe en profondeur / loin / axe 7% ; centre / surface / axe 6% ; centre / près / axe 6% ; dribble / surface / axe 6% ; passe en profondeur / surface / axe 5%
+
+== buts : 2.7 par match, 812 relevés, 59 sortes
+  également fréquentes       26.5 ± 2.5
+  la plus fréquente         9.1 % ± 1.7 %
+  pareilles au hasard      5.21 % ± 0.49 %
+  pareilles de suite        4.7 % ± 1.7 %
+  surtout : centre / près / axe 9% ; dribble / près / axe 9% ; passe au sol / près / axe 8% ; penalty / surface / axe 8% ; passe au sol / surface / axe 7% ; dribble / surface / axe 7%
+
+== arrêts : 4.0 par match, 1205 relevés, 34 sortes
+  également fréquentes       17.5 ± 0.8
+  la plus fréquente        12.4 % ± 2.4 %
+  pareilles au hasard      7.32 % ± 0.36 %
+  pareilles de suite        6.1 % ± 1.4 %
+  surtout : capté, pas, ballon haut 12% ; capté, plongeon, ballon haut 11% ; capté, pas, ballon à mi-hauteur 11% ; capté, plongeon, ballon à mi-hauteur 10% ; repoussé, pas, ballon à mi-hauteur 7% ; repoussé, pas, ballon haut 6%

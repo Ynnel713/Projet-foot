@@ -43,6 +43,14 @@ def dire(R):
         for c in r.pop()[1]: T[c[0],c[1]][0]+=c[2]; T[c[0],c[1]][1]+=c[3]; T[c[0],c[1]][2]+=c[4]
     for c,n in sorted(T.items()): print('levés',c,n,f'lobées et piqués {100*n[1]/n[0]:.1f} %, relances longues et centres {100*n[2]/n[0]:.1f} %')
     for r in R: [B[tuple(map(str,d[:2]))].append((d[2],q,q and (d[-1]=='mort' or d[-1] is not False))) for d,p,q in r]
+    from v2engine.decision import AERIAL_MISSED as RA,AERIAL_WON as JU,CHIP_KEPT
+    J=defaultdict(list)  # réussite jugée par le passeur (lois du moteur) contre ballon encore à l'équipe 3 s après
+    for r in R:
+        for d,p,q in r:
+            if d[0] not in('lobée','relance','piqué'): continue
+            g=float(d[3])**2; ju=(float(d[2])*(JU[0]-(JU[0]-JU[1])*g)+(1-float(d[2]))*(RA[0]-(RA[0]-RA[1])*g))*(CHIP_KEPT if d[0]=='piqué' else 1)
+            for c in (d[0],'tous'),(d[0],d[1]): J[c].append((ju,float(q and (d[-1]=='mort' or d[-1] is not False))))
+    for k,v in sorted(J.items()): print('jugé',k,len(v),f"jugé {sum(a for a,_ in v)/len(v):.3f} obtenu {sum(b for _,b in v)/len(v):.3f}")
     for k,v in sorted(B.items()): n=len(v); print(k,n,f"chance lue {sum(x[0] for x in v)/n:.3f} gardé {sum(x[1] for x in v)/n:.3f} encore 3 s après {sum(x[2] for x in v)/n:.3f}")
 if __name__=='__main__':
     import json,glob,os

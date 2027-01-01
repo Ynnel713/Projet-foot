@@ -1,0 +1,438 @@
+Grande série du format-court/1.04 (g104, GitHub, 01/01/2027), moteur livré ; avant : serre-1.03.json et APRES-1.03.json, mêmes graines 0 à 299, même type de machine
+300 matchs communs ; * : intervalle excluant 0
+  buts : 3.03 -> 2.88 ; -0.15 ± 0.28
+  tirs : 19.20 -> 18.72 ; -0.47 ± 0.66
+  fautes : 7.14 -> 6.48 ; -0.66 ± 0.34 *
+  penaltys : 0.32 -> 0.29 ; -0.03 ± 0.09
+  pertes : 47.71 -> 43.15 ; -4.56 ± 1.08 *
+  ballons pris ou contrés au tacle : 4.00 -> 3.84 ; -0.16 ± 0.29
+  tacles tentés : 13.98 -> 13.25 ; -0.73 ± 0.49 *
+  tacles fautes : 5.16 -> 4.76 ; -0.40 ± 0.30 *
+  perdus serré, chez soi : 2.15 -> 1.90 ; -0.25 ± 0.23 *
+  perdus serré, axe du milieu : 5.37 -> 5.00 ; -0.38 ± 0.42
+  perdus serré, côtés : 5.13 -> 5.12 ; -0.00 ± 0.40
+  perdus serré, devant le but : 3.36 -> 3.41 ; +0.05 ± 0.30
+
+== apres : 300 matchs
+  buts 2.88 ± 0.21 ; tirs 18.72 ± 0.57 ; fautes 6.48 ± 0.31 ; penaltys 0.29 ± 0.06 ; pertes 43.15 ± 0.89
+  par match : {'perte passe interceptée': 32.55, "duel d'épaule": 6.97, 'faute': 6.7, 'contre': 4.34, 'perte contrôle': 4.1, 'perte dégagement': 3.31, 'touche longue': 2.1, 'tacle contré debout': 1.75, 'perte tacle': 1.55, 'tacle glissé faute': 1.46, 'perte conduite': 1.32, 'tacle glissé raté': 1.01, 'tacle glissé gagné': 0.7, 'tacle contré glissé': 0.55, 'tacle contré crochet': 0.33, 'perte crochet': 0.2, 'tacle contré contournement': 0.2, 'perte contournement': 0.12}
+  tacles tentés 13.25 ± 0.45, dont glissés 3.2 ; gagnés 29% ; en faute 36% ; facteur de faute moyen 1.670 ; base de faute moyenne (Aggression) 0.371 ; réussite pondérée par la faute 0.360 ; par zone {'chez soi': '2.1 (17%, faute 32%)', 'axe du milieu': '4.8 (28%, faute 37%)', 'côtés': '2.5 (34%, faute 33%)', 'devant le but': '3.8 (34%, faute 38%)'}
+  chez soi       perdu en 5 s  9.2% ± 0.8% ;  21% des prises sont serrées ; par minute de jeu effectif : 3.23 prises, 0.69 serrées, 0.063 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 12.0% ± 0.6% ;  22% des prises sont serrées ; par minute de jeu effectif : 6.56 prises, 1.42 serrées, 0.166 perdues ; finis par un tir 2%
+  côtés          perdu en 5 s 22.0% ± 1.1% ;  14% des prises sont serrées ; par minute de jeu effectif : 5.63 prises, 0.80 serrées, 0.170 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 25.4% ± 1.5% ;  70% des prises sont serrées ; par minute de jeu effectif : 1.20 prises, 0.84 serrées, 0.113 perdues ; finis par un tir 47%
+  jeu effectif 30.1 min par match ; à 1,5 m d'un adversaire chez soi 7%, axe du milieu 7%, côtés 4%, devant le but 27% du temps de porteur
+
+== Ballons levés (lobees_loi.py, graines 96 à 395)
+levés ('autre', 'gêné') [51677, 5674, 1376] lobées et piqués 11.0 %, relances longues et centres 2.7 %
+levés ('autre', 'libre') [26539, 1812, 674] lobées et piqués 6.8 %, relances longues et centres 2.5 %
+levés ('défenseur', 'gêné') [26375, 1862, 605] lobées et piqués 7.1 %, relances longues et centres 2.3 %
+levés ('défenseur', 'libre') [49225, 2221, 671] lobées et piqués 4.5 %, relances longues et centres 1.4 %
+levés ('gardien', 'gêné') [949, 117, 141] lobées et piqués 12.3 %, relances longues et centres 14.9 %
+levés ('gardien', 'libre') [4413, 360, 73] lobées et piqués 8.2 %, relances longues et centres 1.7 %
+jugé ('lobée', 'gêné') 5362 jugé 0.794 obtenu 0.775
+jugé ('lobée', 'libre') 5176 jugé 0.834 obtenu 0.852
+jugé ('lobée', 'serré') 1024 jugé 0.496 obtenu 0.533
+jugé ('lobée', 'tous') 11562 jugé 0.786 obtenu 0.788
+jugé ('piqué', 'gêné') 7 jugé 0.381 obtenu 0.429
+jugé ('piqué', 'libre') 5 jugé 0.401 obtenu 0.000
+jugé ('piqué', 'serré') 1 jugé 0.327 obtenu 1.000
+jugé ('piqué', 'tous') 13 jugé 0.384 obtenu 0.308
+jugé ('relance', 'gêné') 195 jugé 0.768 obtenu 0.744
+jugé ('relance', 'libre') 77 jugé 0.812 obtenu 0.727
+jugé ('relance', 'serré') 153 jugé 0.386 obtenu 0.438
+jugé ('relance', 'tous') 425 jugé 0.639 obtenu 0.631
+('centre', 'gêné') 5 chance lue 0.811 gardé 0.600 encore 3 s après 0.400
+('centre', 'libre') 1 chance lue 0.951 gardé 1.000 encore 3 s après 1.000
+('centre', 'serré') 2791 chance lue 0.745 gardé 0.300 encore 3 s après 0.290
+('lobée', 'gêné') 5362 chance lue 0.334 gardé 0.806 encore 3 s après 0.775
+('lobée', 'libre') 5176 chance lue 0.317 gardé 0.869 encore 3 s après 0.852
+('lobée', 'serré') 1024 chance lue 0.335 gardé 0.563 encore 3 s après 0.533
+('piqué', 'gêné') 7 chance lue 0.148 gardé 0.429 encore 3 s après 0.429
+('piqué', 'libre') 5 chance lue 0.081 gardé 0.000 encore 3 s après 0.000
+('piqué', 'serré') 1 chance lue 0.261 gardé 1.000 encore 3 s après 1.000
+('relance', 'gêné') 195 chance lue 0.145 gardé 0.744 encore 3 s après 0.744
+('relance', 'libre') 77 chance lue 0.155 gardé 0.727 encore 3 s après 0.727
+('relance', 'serré') 153 chance lue 0.099 gardé 0.444 encore 3 s après 0.438
+('sol', 'gêné') 9638 chance lue 0.953 gardé 0.962 encore 3 s après 0.935
+('sol', 'libre') 27269 chance lue 0.970 gardé 0.981 encore 3 s après 0.969
+('sol', 'serré') 10375 chance lue 0.865 gardé 0.826 encore 3 s après 0.778
+('sol court', 'gêné') 22503 chance lue 0.955 gardé 0.961 encore 3 s après 0.928
+('sol court', 'libre') 45434 chance lue 0.975 gardé 0.985 encore 3 s après 0.967
+('sol court', 'serré') 6716 chance lue 0.880 gardé 0.877 encore 3 s après 0.826
+
+== Part en l'air par pression (passe_pression.py, graines 0 à 95)
+== pression 52562 passes ; réel 15122
+  passeur pressé à 0-2 m : en l'air 22.7%, longs 3.0% (réel 18.2%, longs 4.3%)
+  passeur pressé à 0-2 m : réussies 90% (réel 80%) ; écart +10.0% dont choix des passes -1.0%, réussite à passe égale +11.1% ; de première 20% (réel 22%)
+     courte au sol      35% (réel  48%), vers l'avant 26% (27%), réussies 95% (réel 88%)
+     moyenne au sol     36% (réel  30%), vers l'avant 22% (25%), réussies 91% (réel 87%)
+     longue au sol       7% (réel   3%), vers l'avant 20% (26%), réussies 82% (réel 83%)
+     courte en l'air     5% (réel   6%), vers l'avant 44% (53%), réussies 92% (réel 44%)
+     moyenne en l'air   14% (réel   8%), vers l'avant 33% (62%), réussies 85% (réel 48%)
+     longue en l'air     3% (réel   4%), vers l'avant 23% (59%), réussies 68% (réel 51%)
+  passeur pressé à 2-4 m : en l'air 12.4%, longs 4.2% (réel 22.0%, longs 8.0%)
+  passeur pressé à 2-4 m : réussies 91% (réel 81%) ; écart +9.9% dont choix des passes +2.8%, réussite à passe égale +7.1% ; de première 10% (réel 29%)
+     courte au sol      39% (réel  38%), vers l'avant 25% (31%), réussies 97% (réel 90%)
+     moyenne au sol     40% (réel  36%), vers l'avant 21% (28%), réussies 92% (réel 92%)
+     longue au sol       9% (réel   4%), vers l'avant 23% (32%), réussies 79% (réel 85%)
+     courte en l'air     1% (réel   5%), vers l'avant 43% (59%), réussies 97% (réel 55%)
+     moyenne en l'air    7% (réel   9%), vers l'avant 33% (63%), réussies 82% (réel 44%)
+     longue en l'air     4% (réel   8%), vers l'avant 23% (63%), réussies 64% (réel 46%)
+  passeur pressé à 4-7 m : en l'air 12.8%, longs 5.1% (réel 20.1%, longs 8.8%)
+  passeur pressé à 4-7 m : réussies 94% (réel 85%) ; écart +9.2% dont choix des passes +3.4%, réussite à passe égale +5.8% ; de première 14% (réel 29%)
+     courte au sol      36% (réel  26%), vers l'avant 26% (35%), réussies 99% (réel 95%)
+     moyenne au sol     43% (réel  48%), vers l'avant 24% (35%), réussies 96% (réel 95%)
+     longue au sol       8% (réel   6%), vers l'avant 29% (33%), réussies 89% (réel 91%)
+     courte en l'air     0% (réel   3%), vers l'avant 37% (60%), réussies 95% (réel 48%)
+     moyenne en l'air    7% (réel   9%), vers l'avant 42% (68%), réussies 85% (réel 47%)
+     longue en l'air     5% (réel   9%), vers l'avant 32% (63%), réussies 56% (réel 45%)
+  passeur pressé à 7 m + : en l'air 6.7%, longs 2.5% (réel 9.0%, longs 6.5%)
+  passeur pressé à 7 m + : réussies 96% (réel 93%) ; écart +3.4% dont choix des passes +1.8%, réussite à passe égale +1.6% ; de première 37% (réel 16%)
+     courte au sol      36% (réel  19%), vers l'avant 39% (50%), réussies 100% (réel 99%)
+     moyenne au sol     46% (réel  64%), vers l'avant 34% (35%), réussies 98% (réel 98%)
+     longue au sol      11% (réel   9%), vers l'avant 38% (37%), réussies 91% (réel 93%)
+     courte en l'air     0% (réel   0%), vers l'avant 36% (50%), réussies 96% (réel 33%)
+     moyenne en l'air    4% (réel   2%), vers l'avant 49% (69%), réussies 88% (réel 52%)
+     longue en l'air     2% (réel   6%), vers l'avant 39% (69%), réussies 65% (réel 42%)
+== réussite selon l'adversaire de la cible au départ, pression
+  au sol   cible serrée 0-2 m   4% (réel   4%) réussies 77% (réel 67%)
+  au sol   cible 2-4 m          7% (réel  13%) réussies 87% (réel 81%)
+  au sol   cible 4-7 m         20% (réel  24%) réussies 95% (réel 91%)
+  au sol   cible libre 7 m +   69% (réel  59%) réussies 97% (réel 98%)
+  en l'air cible serrée 0-2 m  10% (réel  17%) réussies 46% (réel 33%)
+  en l'air cible 2-4 m          9% (réel  31%) réussies 53% (réel 38%)
+  en l'air cible 4-7 m         13% (réel  27%) réussies 77% (réel 46%)
+  en l'air cible libre 7 m +   68% (réel  24%) réussies 87% (réel 68%)
+
+== Dégagements et longues sorties de but (degagements.py, 200 matchs) : livré, puis avant (440fe4f)
+{'matchs': 1.0, 'tête': 3.06, 'tête : gardé par son équipe': 1.03, 'de première': 3.63, 'de première : gardé par son équipe': 1.16, 'remise longue': 5.46, 'remise longue gardée': 2.15, 'remise longue perdue': 0.98, 'buts': 2.89, 'pied': 0.01, 'pied : gardé par son équipe': 0.01}
+200 matchs, dégagements par match 6.7 repris par son équipe 33 %
+{'matchs': 1.0, 'de première': 3.79, 'de première : gardé par son équipe': 1.11, 'tête': 4.38, 'tête : gardé par son équipe': 1.61, 'remise longue': 5.91, 'remise longue gardée': 2.4, 'remise longue perdue': 1.07, 'buts': 3.0, 'pied': 0.01, 'pied : gardé par son équipe': 0.0}
+200 matchs, dégagements par match 8.2 repris par son équipe 33 %
+
+== Reconnaissance (identite.py, 324 matchs) : livré, puis 03d (fd4)
+
+== milieu {'Federico Valverde': 36, 'Jude Bellingham': 36, 'Pedri': 36}
+  choix pass                               23.42     25.28     20.67   écart max en écarts-types d'un match : 0.69
+  choix dribble                             2.58      9.36      0.94   écart max en écarts-types d'un match : 1.64
+  choix take_on                             0.00      0.17      0.00   écart max en écarts-types d'un match : 0.73
+  choix hook                                0.03      0.58      0.03   écart max en écarts-types d'un match : 0.85
+  choix shot                                0.22      0.36      0.00   écart max en écarts-types d'un match : 0.78
+  passes en l'air                           2.08      3.00      3.14   écart max en écarts-types d'un match : 0.62
+  de première                               3.44      3.69      4.25   écart max en écarts-types d'un match : 0.37
+  passes longues (25 m)                     2.83      4.89      5.19   écart max en écarts-types d'un match : 1.01
+  passes vers l'avant (8 m)                 5.89      8.81      9.58   écart max en écarts-types d'un match : 0.94
+  longueur de passe (m)                    15.95     17.71     19.49   écart max en écarts-types d'un match : 1.54
+  ballon au pied (s)                       35.32     40.39     25.57   écart max en écarts-types d'un match : 1.27
+  hauteur moyenne (m)                      44.38     44.07     44.05   écart max en écarts-types d'un match : 0.12
+  écart à l'axe (m)                         7.11      7.99      6.86   écart max en écarts-types d'un match : 1.71
+  dispersion de position (m)               23.41     24.04     22.47   écart max en écarts-types d'un match : 1.26
+  temps dans la surface adverse (s)        10.75     15.72      0.18   écart max en écarts-types d'un match : 1.73
+  distance (m)                           5379.14   5123.16   4794.38   écart max en écarts-types d'un match : 2.06
+  course rapide (m)                       540.19    477.32    242.80   écart max en écarts-types d'un match : 1.84
+  tirs                                      0.31      0.42      0.00   écart max en écarts-types d'un match : 0.85
+  buts                                      0.06      0.06      0.03   écart max en écarts-types d'un match : 0.13
+  tacles et contres                         0.61      0.39      0.56   écart max en écarts-types d'un match : 0.28
+  fautes                                    0.47      0.69      0.36   écart max en écarts-types d'un match : 0.47
+  pressing (s)                             69.42     51.25     56.54   écart max en écarts-types d'un match : 0.95
+  reconnu sur 1 match(s) : 90% (hasard 33%)
+  reconnu sur 5 match(s) : 100% (hasard 33%)
+
+== ailier {'Bukayo Saka': 36, 'Lamine Yamal': 36, 'Michael Olise': 36}
+  choix pass                               13.06     15.72     17.31   écart max en écarts-types d'un match : 0.89
+  choix dribble                            13.39      9.25      8.36   écart max en écarts-types d'un match : 0.87
+  choix take_on                             0.03      0.06      0.00   écart max en écarts-types d'un match : 0.34
+  choix hook                                0.42      0.19      0.22   écart max en écarts-types d'un match : 0.38
+  choix shot                                1.92      0.44      0.83   écart max en écarts-types d'un match : 1.16
+  passes en l'air                           1.39      3.94      4.58   écart max en écarts-types d'un match : 1.36
+  de première                               1.17      1.83      2.78   écart max en écarts-types d'un match : 1.12
+  passes longues (25 m)                     1.94      4.75      5.81   écart max en écarts-types d'un match : 1.33
+  passes vers l'avant (8 m)                 1.81      4.69      5.83   écart max en écarts-types d'un match : 1.52
+  longueur de passe (m)                    15.51     21.26     22.10   écart max en écarts-types d'un match : 1.63
+  ballon au pied (s)                       30.64     27.61     29.56   écart max en écarts-types d'un match : 0.33
+  hauteur moyenne (m)                      55.53     52.89     52.72   écart max en écarts-types d'un match : 1.04
+  écart à l'axe (m)                        14.79     17.20     17.10   écart max en écarts-types d'un match : 1.83
+  dispersion de position (m)               24.21     23.19     23.63   écart max en écarts-types d'un match : 0.92
+  temps dans la surface adverse (s)        34.79     13.12     17.35   écart max en écarts-types d'un match : 1.43
+  distance (m)                           5445.27   5215.37   5332.76   écart max en écarts-types d'un match : 1.30
+  course rapide (m)                       676.14    484.88    526.01   écart max en écarts-types d'un match : 1.50
+  tirs                                      1.94      0.50      0.92   écart max en écarts-types d'un match : 1.10
+  buts                                      0.36      0.08      0.22   écart max en écarts-types d'un match : 0.61
+  tacles et contres                         0.53      0.39      0.33   écart max en écarts-types d'un match : 0.29
+  fautes                                    0.36      0.06      0.08   écart max en écarts-types d'un match : 0.77
+  pressing (s)                            118.01     99.68     98.15   écart max en écarts-types d'un match : 0.60
+  reconnu sur 1 match(s) : 78% (hasard 33%)
+  reconnu sur 5 match(s) : 90% (hasard 33%)
+
+== buteur {'Erling Haaland': 36, 'Harry Kane': 36, 'Kylian Mbappé': 36}
+  choix pass                               16.53     15.39     11.22   écart max en écarts-types d'un match : 1.07
+  choix dribble                            19.00      6.22     39.94   écart max en écarts-types d'un match : 1.81
+  choix take_on                             0.14      0.00      0.56   écart max en écarts-types d'un match : 1.03
+  choix hook                                0.08      0.00      1.61   écart max en écarts-types d'un match : 1.35
+  choix shot                                5.89      4.28      5.22   écart max en écarts-types d'un match : 0.70
+  passes en l'air                           1.50      2.33      1.08   écart max en écarts-types d'un match : 0.93
+  de première                               1.69      2.50      0.67   écart max en écarts-types d'un match : 1.38
+  passes longues (25 m)                     1.47      2.17      1.44   écart max en écarts-types d'un match : 0.57
+  passes vers l'avant (8 m)                 0.44      0.78      1.08   écart max en écarts-types d'un match : 0.65
+  longueur de passe (m)                    13.41     14.34     14.52   écart max en écarts-types d'un match : 0.43
+  ballon au pied (s)                       48.94     29.58     53.76   écart max en écarts-types d'un match : 1.27
+  hauteur moyenne (m)                      63.89     64.54     62.54   écart max en écarts-types d'un match : 0.78
+  écart à l'axe (m)                         6.60      5.72      6.36   écart max en écarts-types d'un match : 1.30
+  dispersion de position (m)               23.71     20.87     23.31   écart max en écarts-types d'un match : 1.53
+  temps dans la surface adverse (s)       125.62     94.18     92.90   écart max en écarts-types d'un match : 0.98
+  distance (m)                           5791.76   5147.82   5717.10   écart max en écarts-types d'un match : 1.86
+  course rapide (m)                      1137.39    499.73   1040.76   écart max en écarts-types d'un match : 2.06
+  tirs                                      6.31      4.58      5.42   écart max en écarts-types d'un match : 0.75
+  buts                                      0.97      0.72      0.92   écart max en écarts-types d'un match : 0.24
+  tacles et contres                         1.31      0.42      1.36   écart max en écarts-types d'un match : 0.73
+  fautes                                    1.75      0.69      0.08   écart max en écarts-types d'un match : 1.46
+  pressing (s)                            405.08    192.94    335.10   écart max en écarts-types d'un match : 1.74
+  reconnu sur 1 match(s) : 92% (hasard 33%)
+  reconnu sur 5 match(s) : 100% (hasard 33%)
+
+variété des tirs : 5499 ; 68 sortes, équivalent à 32.9 sortes également fréquentes ; deux à la suite de la même sorte : 4%
+  les plus fréquentes : [('passe au sol / surface / axe', '9%'), ('dribble / près / axe', '8%'), ('dribble / surface / axe', '7%'), ('passe en profondeur / loin / axe', '6%'), ('passe au sol / près / axe', '5%'), ('centre / surface / axe', '5%')]
+   origine {'dribble': '26%', 'passe au sol': '23%', 'passe en profondeur': '19%', 'centre': '13%', 'récupération': '7%', 'passe en retrait': '6%', 'rebond': '3%', 'coup franc': '2%', 'penalty': '1%'}
+   gardien {'None': '62%', 'plongeon': '20%', 'pas': '11%', 'figé': '6%', 'contre-pied': '1%'}
+   suites d'actions distinctes : 202 [('passe > passe > passe > tir', '59%'), ('remise > tir', '4%'), ('tir', '3%'), ('passe > passe > tir', '3%')]
+
+variété des buts : 872 ; 54 sortes, équivalent à 24.5 sortes également fréquentes ; deux à la suite de la même sorte : 6%
+  les plus fréquentes : [('dribble / près / axe', '15%'), ('passe au sol / près / axe', '9%'), ('passe au sol / surface / axe', '8%'), ('penalty / surface / axe', '7%'), ('centre / près / axe', '7%'), ('passe en profondeur / surface / axe', '5%')]
+   origine {'dribble': '26%', 'passe au sol': '20%', 'passe en profondeur': '16%', 'centre': '12%', 'récupération': '8%', 'penalty': '7%', 'passe en retrait': '7%', 'rebond': '3%', 'coup franc': '1%'}
+   gardien {'plongeon': '58%', 'figé': '25%', 'None': '12%', 'contre-pied': '4%', 'pas': '2%'}
+   suites d'actions distinctes : 81 [('passe > passe > passe > tir', '57%'), ('remise > tir', '8%'), ('tir', '4%'), ('passe > passe > tir', '3%')]
+
+== milieu {'Federico Valverde': 36, 'Jude Bellingham': 36, 'Pedri': 36}
+  choix pass                               27.83     25.42     21.75   écart max en écarts-types d'un match : 0.83
+  choix dribble                             2.81      8.19      1.11   écart max en écarts-types d'un match : 1.74
+  choix take_on                             0.00      0.03      0.03   écart max en écarts-types d'un match : 0.21
+  choix hook                                0.00      0.44      0.08   écart max en écarts-types d'un match : 0.91
+  choix shot                                0.22      0.39      0.03   écart max en écarts-types d'un match : 0.80
+  passes en l'air                           4.47      5.58      5.42   écart max en écarts-types d'un match : 0.45
+  de première                               3.92      2.97      4.17   écart max en écarts-types d'un match : 0.54
+  passes longues (25 m)                     3.06      5.11      5.11   écart max en écarts-types d'un match : 0.86
+  passes vers l'avant (8 m)                 7.06      9.81     10.50   écart max en écarts-types d'un match : 0.92
+  longueur de passe (m)                    16.02     18.11     19.56   écart max en écarts-types d'un match : 1.57
+  ballon au pied (s)                       40.81     40.86     27.76   écart max en écarts-types d'un match : 1.07
+  hauteur moyenne (m)                      45.40     44.13     44.50   écart max en écarts-types d'un match : 0.50
+  écart à l'axe (m)                         7.05      7.78      6.81   écart max en écarts-types d'un match : 1.58
+  dispersion de position (m)               23.79     24.23     22.80   écart max en écarts-types d'un match : 1.24
+  temps dans la surface adverse (s)        12.62     16.22      0.00   écart max en écarts-types d'un match : 1.63
+  distance (m)                           5438.13   5228.15   4859.76   écart max en écarts-types d'un match : 2.08
+  course rapide (m)                       562.94    511.32    240.27   écart max en écarts-types d'un match : 1.86
+  tirs                                      0.33      0.50      0.03   écart max en écarts-types d'un match : 0.87
+  buts                                      0.03      0.14      0.00   écart max en écarts-types d'un match : 0.61
+  tacles et contres                         0.50      0.39      0.50   écart max en écarts-types d'un match : 0.17
+  fautes                                    0.42      0.92      0.44   écart max en écarts-types d'un match : 0.58
+  pressing (s)                             68.35     56.53     56.92   écart max en écarts-types d'un match : 0.71
+  reconnu sur 1 match(s) : 95% (hasard 33%)
+  reconnu sur 5 match(s) : 100% (hasard 33%)
+
+== ailier {'Bukayo Saka': 36, 'Lamine Yamal': 36, 'Michael Olise': 36}
+  choix pass                               14.64     18.50     18.19   écart max en écarts-types d'un match : 0.71
+  choix dribble                            14.89     11.06      7.94   écart max en écarts-types d'un match : 0.96
+  choix take_on                             0.14      0.31      0.08   écart max en écarts-types d'un match : 0.44
+  choix hook                                0.17      0.19      0.22   écart max en écarts-types d'un match : 0.12
+  choix shot                                1.78      0.64      0.53   écart max en écarts-types d'un match : 1.19
+  passes en l'air                           2.33      6.08      7.00   écart max en écarts-types d'un match : 1.52
+  de première                               0.92      2.47      2.33   écart max en écarts-types d'un match : 0.98
+  passes longues (25 m)                     2.00      5.81      6.00   écart max en écarts-types d'un match : 1.39
+  passes vers l'avant (8 m)                 2.11      5.25      5.44   écart max en écarts-types d'un match : 1.26
+  longueur de passe (m)                    15.72     22.12     22.28   écart max en écarts-types d'un match : 1.54
+  ballon au pied (s)                       32.92     31.56     30.42   écart max en écarts-types d'un match : 0.24
+  hauteur moyenne (m)                      55.72     53.31     52.38   écart max en écarts-types d'un match : 1.21
+  écart à l'axe (m)                        14.71     17.26     17.27   écart max en écarts-types d'un match : 1.85
+  dispersion de position (m)               24.52     23.81     23.78   écart max en écarts-types d'un match : 0.65
+  temps dans la surface adverse (s)        40.60     12.44     13.79   écart max en écarts-types d'un match : 1.60
+  distance (m)                           5456.42   5265.73   5357.67   écart max en écarts-types d'un match : 1.24
+  course rapide (m)                       625.24    530.28    534.71   écart max en écarts-types d'un match : 0.84
+  tirs                                      1.81      0.69      0.53   écart max en écarts-types d'un match : 1.16
+  buts                                      0.33      0.08      0.14   écart max en écarts-types d'un match : 0.51
+  tacles et contres                         0.39      0.25      0.14   écart max en écarts-types d'un match : 0.50
+  fautes                                    0.25      0.14      0.08   écart max en écarts-types d'un match : 0.40
+  pressing (s)                            110.15    100.33     94.56   écart max en écarts-types d'un match : 0.50
+  reconnu sur 1 match(s) : 69% (hasard 33%)
+  reconnu sur 5 match(s) : 71% (hasard 33%)
+
+== buteur {'Erling Haaland': 36, 'Harry Kane': 36, 'Kylian Mbappé': 36}
+  choix pass                               16.61     15.25     12.14   écart max en écarts-types d'un match : 1.02
+  choix dribble                            19.58      5.03     39.97   écart max en écarts-types d'un match : 1.80
+  choix take_on                             0.28      0.00      0.69   écart max en écarts-types d'un match : 1.00
+  choix hook                                0.25      0.00      1.19   écart max en écarts-types d'un match : 1.22
+  choix shot                                6.03      4.78      5.44   écart max en écarts-types d'un match : 0.51
+  passes en l'air                           2.75      3.94      2.03   écart max en écarts-types d'un match : 1.01
+  de première                               1.44      2.86      0.33   écart max en écarts-types d'un match : 1.45
+  passes longues (25 m)                     1.50      2.61      1.75   écart max en écarts-types d'un match : 0.80
+  passes vers l'avant (8 m)                 0.22      0.78      1.25   écart max en écarts-types d'un match : 1.06
+  longueur de passe (m)                    13.65     15.31     15.57   écart max en écarts-types d'un match : 0.64
+  ballon au pied (s)                       49.88     28.57     55.43   écart max en écarts-types d'un match : 1.41
+  hauteur moyenne (m)                      63.38     64.97     62.58   écart max en écarts-types d'un match : 0.93
+  écart à l'axe (m)                         6.55      5.62      6.29   écart max en écarts-types d'un match : 1.34
+  dispersion de position (m)               23.39     21.36     23.12   écart max en écarts-types d'un match : 1.17
+  temps dans la surface adverse (s)       113.82    102.81     99.01   écart max en écarts-types d'un match : 0.46
+  distance (m)                           5834.10   5132.50   5750.46   écart max en écarts-types d'un match : 1.91
+  course rapide (m)                      1179.71    513.71   1041.50   écart max en écarts-types d'un match : 2.10
+  tirs                                      6.67      5.28      5.53   écart max en écarts-types d'un match : 0.53
+  buts                                      1.11      0.75      0.92   écart max en écarts-types d'un match : 0.38
+  tacles et contres                         0.69      0.25      0.81   écart max en écarts-types d'un match : 0.70
+  fautes                                    1.33      0.69      0.14   écart max en écarts-types d'un match : 1.24
+  pressing (s)                            399.51    193.03    343.46   écart max en écarts-types d'un match : 1.72
+  reconnu sur 1 match(s) : 97% (hasard 33%)
+  reconnu sur 5 match(s) : 100% (hasard 33%)
+
+variété des tirs : 5779 ; 67 sortes, équivalent à 33.7 sortes également fréquentes ; deux à la suite de la même sorte : 4%
+  les plus fréquentes : [('passe au sol / surface / axe', '8%'), ('dribble / près / axe', '7%'), ('dribble / surface / axe', '7%'), ('centre / surface / axe', '7%'), ('passe en profondeur / loin / axe', '6%'), ('centre / près / axe', '6%')]
+   origine {'dribble': '25%', 'passe au sol': '21%', 'passe en profondeur': '18%', 'centre': '17%', 'passe en retrait': '6%', 'récupération': '6%', 'rebond': '2%', 'coup franc': '2%', 'penalty': '1%'}
+   gardien {'None': '62%', 'plongeon': '20%', 'pas': '11%', 'figé': '6%', 'contre-pied': '1%'}
+   suites d'actions distinctes : 205 [('passe > passe > passe > tir', '62%'), ('remise > tir', '4%'), ('passe > passe > tir', '3%'), ('passe > passe > tir > tir', '2%')]
+
+variété des buts : 896 ; 57 sortes, équivalent à 26.8 sortes également fréquentes ; deux à la suite de la même sorte : 5%
+  les plus fréquentes : [('dribble / près / axe', '12%'), ('centre / près / axe', '9%'), ('passe au sol / près / axe', '9%'), ('penalty / surface / axe', '7%'), ('centre / surface / axe', '6%'), ('dribble / surface / axe', '5%')]
+   origine {'dribble': '24%', 'passe au sol': '18%', 'centre': '16%', 'passe en profondeur': '15%', 'récupération': '8%', 'penalty': '7%', 'passe en retrait': '7%', 'rebond': '3%', 'coup franc': '2%'}
+   gardien {'plongeon': '58%', 'figé': '24%', 'None': '12%', 'contre-pied': '4%', 'pas': '2%'}
+   suites d'actions distinctes : 75 [('passe > passe > passe > tir', '56%'), ('remise > tir', '10%'), ('passe > passe > tir > tir', '3%'), ('tir', '2%')]
+
+== cinq joueurs ou plus à 8 m (cotes.py) : 10,21 % avant, 10,07 % livré
+== banc, 100 matchs (FC1.03 -> FC1.04)
+ballon libre : épisodes disputés par match : écart -2.06 ± 1.9 [-3.926 ; -0.1942] (é.-t. 9.52, n = 100)  (significatif brut, pas après contrôle des fausses découvertes)
+buts par match : écart -0.06 ± 0.49 [-0.5456 ; 0.4256] (é.-t. 2.48, n = 100)  (doublon de « buts dont l'origine est relevée, par match »)
+distance au-dessus de 19,8 km/h (part) : écart -0.001563 ± 0.0016 [-0.003162 ; 3.62e-05] (é.-t. 0.00816, n = 100)
+distance au-dessus de 19,8 km/h par joueur (m) : AD : écart -28.04 ± 21 [-49.1 ; -6.98] (é.-t. 107, n = 100)  (significatif brut, pas après contrôle des fausses découvertes)
+distance au-dessus de 19,8 km/h par joueur (m) : AG : écart -38.57 ± 22 [-60.97 ; -16.16] (é.-t. 114, n = 100)  <- écart significatif
+distance au-dessus de 19,8 km/h par joueur (m) : BU : écart -3.296 ± 16 [-19.27 ; 12.68] (é.-t. 81.5, n = 100)
+distance au-dessus de 19,8 km/h par joueur (m) : DC : écart -1.394 ± 6.1 [-7.445 ; 4.656] (é.-t. 30.9, n = 100)
+distance au-dessus de 19,8 km/h par joueur (m) : LB : écart 8.909 ± 10 [-1.057 ; 18.88] (é.-t. 50.9, n = 100)
+distance au-dessus de 19,8 km/h par joueur (m) : MC : écart -17.28 ± 14 [-31.36 ; -3.212] (é.-t. 71.8, n = 100)  (significatif brut, pas après contrôle des fausses découvertes)
+distance au-dessus de 19,8 km/h par joueur (m) : MDC : écart -12.95 ± 18 [-30.67 ; 4.772] (é.-t. 79.9, n = 78)
+distance au-dessus de 19,8 km/h par joueur (m) : MOC : écart -6.426 ± 24 [-30.01 ; 17.16] (é.-t. 106, n = 78)
+distance au-dessus de 19,8 km/h par joueur (m) : RB : écart -8.588 ± 13 [-21.24 ; 4.064] (é.-t. 64.5, n = 100)
+face-à-face : tirs par match : écart 0.07 ± 0.29 [-0.2212 ; 0.3612] (é.-t. 1.49, n = 100)
+penaltys par match : écart -0.04 ± 0.14 [-0.1818 ; 0.1018] (é.-t. 0.724, n = 100)
+pressings suivis d'une récupération en 5 s (part) : écart -0.000668 ± 0.0067 [-0.007373 ; 0.006037] (é.-t. 0.0342, n = 100)
+rendement par tranche de 15 min : 0-15 : distance au-dessus de 19,8 km/h (part) : écart -0.002869 ± 0.0045 [-0.007412 ; 0.001674] (é.-t. 0.0232, n = 100)
+rendement par tranche de 15 min : 15-30 : distance au-dessus de 19,8 km/h (part) : écart -0.0011 ± 0.0037 [-0.00484 ; 0.00264] (é.-t. 0.0191, n = 100)
+rendement par tranche de 15 min : 30-45 : distance au-dessus de 19,8 km/h (part) : écart 0.001473 ± 0.0039 [-0.002391 ; 0.005337] (é.-t. 0.0197, n = 100)
+rendement par tranche de 15 min : 45 et plus : distance au-dessus de 19,8 km/h (part) : écart -0.002834 ± 0.0095 [-0.01232 ; 0.006657] (é.-t. 0.0484, n = 100)
+rendement par tranche de 15 min : 45-60 : distance au-dessus de 19,8 km/h (part) : écart -0.002402 ± 0.0036 [-0.006037 ; 0.001233] (é.-t. 0.0185, n = 100)
+rendement par tranche de 15 min : 60-75 : distance au-dessus de 19,8 km/h (part) : écart -0.001036 ± 0.0042 [-0.005209 ; 0.003137] (é.-t. 0.0213, n = 100)
+rendement par tranche de 15 min : 75-90 : distance au-dessus de 19,8 km/h (part) : écart -0.003775 ± 0.004 [-0.007759 ; 0.0002091] (é.-t. 0.0203, n = 100)
+rendement par tranche de 15 min : 90 et plus : distance au-dessus de 19,8 km/h (part) : écart -0.00156 ± 0.0056 [-0.007138 ; 0.004018] (é.-t. 0.0285, n = 100)
+rendement par tranche de 15 min : AD : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -1.456 ± 1.5 [-2.963 ; 0.05104] (é.-t. 7.69, n = 100)
+rendement par tranche de 15 min : AD : 15-30 : au-dessus de 19,8 km/h (m/min) : écart -0.6327 ± 1.7 [-2.297 ; 1.032] (é.-t. 8.49, n = 100)
+rendement par tranche de 15 min : AD : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.7509 ± 1.6 [-0.8395 ; 2.341] (é.-t. 8.11, n = 100)
+rendement par tranche de 15 min : AD : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.03946 ± 3.5 [-3.427 ; 3.505] (é.-t. 17.7, n = 100)
+rendement par tranche de 15 min : AD : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -1.118 ± 1.4 [-2.494 ; 0.2587] (é.-t. 7.02, n = 100)
+rendement par tranche de 15 min : AD : 60-75 : au-dessus de 19,8 km/h (m/min) : écart -0.2769 ± 1.5 [-1.796 ; 1.242] (é.-t. 7.75, n = 100)
+rendement par tranche de 15 min : AD : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -1.298 ± 1.4 [-2.666 ; 0.07047] (é.-t. 6.98, n = 100)
+rendement par tranche de 15 min : AD : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -1.617 ± 2 [-3.664 ; 0.43] (é.-t. 10.4, n = 100)
+rendement par tranche de 15 min : AD : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart 0.02182 ± 0.27 [-0.2468 ; 0.2905] (é.-t. 1.36, n = 99)
+rendement par tranche de 15 min : AG : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -1.195 ± 1.7 [-2.866 ; 0.476] (é.-t. 8.53, n = 100)
+rendement par tranche de 15 min : AG : 15-30 : au-dessus de 19,8 km/h (m/min) : écart -0.9818 ± 1.6 [-2.546 ; 0.5822] (é.-t. 7.98, n = 100)
+rendement par tranche de 15 min : AG : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.6915 ± 1.4 [-0.6655 ; 2.049] (é.-t. 6.92, n = 100)
+rendement par tranche de 15 min : AG : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -2.705 ± 3.8 [-6.462 ; 1.053] (é.-t. 19.2, n = 100)
+rendement par tranche de 15 min : AG : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.6802 ± 1.4 [-2.047 ; 0.687] (é.-t. 6.98, n = 100)
+rendement par tranche de 15 min : AG : 60-75 : au-dessus de 19,8 km/h (m/min) : écart -1.269 ± 1.5 [-2.721 ; 0.1836] (é.-t. 7.41, n = 100)
+rendement par tranche de 15 min : AG : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -1.8 ± 1.4 [-3.247 ; -0.3523] (é.-t. 7.38, n = 100)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : AG : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.9041 ± 2.3 [-3.239 ; 1.431] (é.-t. 11.9, n = 100)
+rendement par tranche de 15 min : AG : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart 0.05856 ± 0.24 [-0.1847 ; 0.3019] (é.-t. 1.24, n = 100)
+rendement par tranche de 15 min : BU : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.916 ± 1.6 [-2.484 ; 0.6525] (é.-t. 8, n = 100)
+rendement par tranche de 15 min : BU : 15-30 : au-dessus de 19,8 km/h (m/min) : écart 1.177 ± 1.6 [-0.4318 ; 2.787] (é.-t. 8.21, n = 100)
+rendement par tranche de 15 min : BU : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.2333 ± 1.4 [-1.162 ; 1.629] (é.-t. 7.12, n = 100)
+rendement par tranche de 15 min : BU : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -1.694 ± 3.9 [-5.624 ; 2.236] (é.-t. 20.1, n = 100)
+rendement par tranche de 15 min : BU : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.1661 ± 1.2 [-1.356 ; 1.024] (é.-t. 6.07, n = 100)
+rendement par tranche de 15 min : BU : 60-75 : au-dessus de 19,8 km/h (m/min) : écart 0.5865 ± 1.3 [-0.7354 ; 1.908] (é.-t. 6.74, n = 100)
+rendement par tranche de 15 min : BU : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.3591 ± 1.2 [-1.54 ; 0.8216] (é.-t. 6.02, n = 100)
+rendement par tranche de 15 min : BU : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.5984 ± 2.1 [-2.666 ; 1.469] (é.-t. 10.5, n = 100)
+rendement par tranche de 15 min : BU : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart 0.02367 ± 0.081 [-0.05736 ; 0.1047] (é.-t. 0.413, n = 100)
+rendement par tranche de 15 min : DC : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.07201 ± 0.45 [-0.5188 ; 0.3748] (é.-t. 2.28, n = 100)
+rendement par tranche de 15 min : DC : 15-30 : au-dessus de 19,8 km/h (m/min) : écart 0.05888 ± 0.37 [-0.3124 ; 0.4301] (é.-t. 1.89, n = 100)
+rendement par tranche de 15 min : DC : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.1769 ± 0.42 [-0.2447 ; 0.5985] (é.-t. 2.15, n = 100)
+rendement par tranche de 15 min : DC : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.2454 ± 0.92 [-0.6702 ; 1.161] (é.-t. 4.67, n = 100)
+rendement par tranche de 15 min : DC : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.1702 ± 0.4 [-0.5727 ; 0.2322] (é.-t. 2.05, n = 100)
+rendement par tranche de 15 min : DC : 60-75 : au-dessus de 19,8 km/h (m/min) : écart 0.05233 ± 0.4 [-0.3461 ; 0.4508] (é.-t. 2.03, n = 100)
+rendement par tranche de 15 min : DC : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.2572 ± 0.39 [-0.6425 ; 0.128] (é.-t. 1.97, n = 100)
+rendement par tranche de 15 min : DC : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.04509 ± 0.48 [-0.5216 ; 0.4314] (é.-t. 2.43, n = 100)
+rendement par tranche de 15 min : DC : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart -0.09806 ± 0.23 [-0.3302 ; 0.1341] (é.-t. 1.18, n = 100)
+rendement par tranche de 15 min : LB : 0-15 : au-dessus de 19,8 km/h (m/min) : écart 0.3157 ± 0.85 [-0.5314 ; 1.163] (é.-t. 4.32, n = 100)
+rendement par tranche de 15 min : LB : 15-30 : au-dessus de 19,8 km/h (m/min) : écart 0.4003 ± 0.66 [-0.2645 ; 1.065] (é.-t. 3.39, n = 100)
+rendement par tranche de 15 min : LB : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.393 ± 0.75 [-0.3548 ; 1.141] (é.-t. 3.82, n = 100)
+rendement par tranche de 15 min : LB : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart 1.382 ± 2 [-0.6605 ; 3.425] (é.-t. 10.4, n = 100)
+rendement par tranche de 15 min : LB : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.2237 ± 0.68 [-0.8995 ; 0.4521] (é.-t. 3.45, n = 100)
+rendement par tranche de 15 min : LB : 60-75 : au-dessus de 19,8 km/h (m/min) : écart 0.1773 ± 0.73 [-0.5576 ; 0.9123] (é.-t. 3.75, n = 100)
+rendement par tranche de 15 min : LB : 75-90 : au-dessus de 19,8 km/h (m/min) : écart 0.2807 ± 0.78 [-0.5005 ; 1.062] (é.-t. 3.99, n = 100)
+rendement par tranche de 15 min : LB : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.1113 ± 0.99 [-0.8836 ; 1.106] (é.-t. 5.08, n = 100)
+rendement par tranche de 15 min : LB : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart -0.2294 ± 0.35 [-0.583 ; 0.1242] (é.-t. 1.79, n = 98)
+rendement par tranche de 15 min : MC : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.9044 ± 0.97 [-1.873 ; 0.06457] (é.-t. 4.94, n = 100)
+rendement par tranche de 15 min : MC : 15-30 : au-dessus de 19,8 km/h (m/min) : écart -0.7664 ± 0.81 [-1.575 ; 0.04197] (é.-t. 4.12, n = 100)
+rendement par tranche de 15 min : MC : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.4033 ± 0.87 [-0.4651 ; 1.272] (é.-t. 4.43, n = 100)
+rendement par tranche de 15 min : MC : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.1788 ± 2.1 [-1.89 ; 2.247] (é.-t. 10.6, n = 100)
+rendement par tranche de 15 min : MC : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.2252 ± 0.91 [-1.131 ; 0.6802] (é.-t. 4.62, n = 100)
+rendement par tranche de 15 min : MC : 60-75 : au-dessus de 19,8 km/h (m/min) : écart -0.276 ± 0.84 [-1.111 ; 0.5592] (é.-t. 4.26, n = 100)
+rendement par tranche de 15 min : MC : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.8169 ± 0.91 [-1.724 ; 0.09054] (é.-t. 4.63, n = 100)
+rendement par tranche de 15 min : MC : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.6841 ± 1.3 [-2.009 ; 0.641] (é.-t. 6.76, n = 100)
+rendement par tranche de 15 min : MC : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart 0.165 ± 0.44 [-0.2701 ; 0.6001] (é.-t. 2.21, n = 99)
+rendement par tranche de 15 min : MDC : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.4315 ± 1.3 [-1.683 ; 0.8198] (é.-t. 5.64, n = 78)
+rendement par tranche de 15 min : MDC : 15-30 : au-dessus de 19,8 km/h (m/min) : écart -0.2233 ± 1 [-1.272 ; 0.825] (é.-t. 4.72, n = 78)
+rendement par tranche de 15 min : MDC : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.3144 ± 0.94 [-0.628 ; 1.257] (é.-t. 4.25, n = 78)
+rendement par tranche de 15 min : MDC : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -2.758 ± 2.6 [-5.384 ; -0.1324] (é.-t. 11.8, n = 78)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : MDC : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.8608 ± 0.81 [-1.673 ; -0.04892] (é.-t. 3.66, n = 78)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : MDC : 60-75 : au-dessus de 19,8 km/h (m/min) : écart 0.07894 ± 1 [-0.9473 ; 1.105] (é.-t. 4.62, n = 78)
+rendement par tranche de 15 min : MDC : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.8363 ± 0.87 [-1.707 ; 0.03444] (é.-t. 3.92, n = 78)
+rendement par tranche de 15 min : MDC : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart 1.133 ± 2.1 [-1.013 ; 3.28] (é.-t. 9.67, n = 78)
+rendement par tranche de 15 min : MDC : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart -0.5397 ± 1.4 [-1.901 ; 0.8214] (é.-t. 6.09, n = 77)
+rendement par tranche de 15 min : MOC : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.7772 ± 1.8 [-2.532 ; 0.9774] (é.-t. 7.91, n = 78)
+rendement par tranche de 15 min : MOC : 15-30 : au-dessus de 19,8 km/h (m/min) : écart 0.3543 ± 1.5 [-1.106 ; 1.815] (é.-t. 6.58, n = 78)
+rendement par tranche de 15 min : MOC : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.6059 ± 1.5 [-0.8985 ; 2.11] (é.-t. 6.78, n = 78)
+rendement par tranche de 15 min : MOC : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.22 ± 3.9 [-4.097 ; 3.657] (é.-t. 17.5, n = 78)
+rendement par tranche de 15 min : MOC : 45-60 : au-dessus de 19,8 km/h (m/min) : écart 0.01438 ± 1.3 [-1.301 ; 1.329] (é.-t. 5.93, n = 78)
+rendement par tranche de 15 min : MOC : 60-75 : au-dessus de 19,8 km/h (m/min) : écart 0.3409 ± 1.8 [-1.493 ; 2.175] (é.-t. 8.26, n = 78)
+rendement par tranche de 15 min : MOC : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -1.741 ± 1.7 [-3.393 ; -0.09035] (é.-t. 7.44, n = 78)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : MOC : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.7788 ± 2.4 [-1.583 ; 3.14] (é.-t. 10.6, n = 78)
+rendement par tranche de 15 min : MOC : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart -0.2308 ± 0.25 [-0.4765 ; 0.01477] (é.-t. 1.11, n = 78)
+rendement par tranche de 15 min : RB : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.2119 ± 0.79 [-1.006 ; 0.5827] (é.-t. 4.05, n = 100)
+rendement par tranche de 15 min : RB : 15-30 : au-dessus de 19,8 km/h (m/min) : écart 0.03906 ± 0.74 [-0.6965 ; 0.7746] (é.-t. 3.75, n = 100)
+rendement par tranche de 15 min : RB : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.1648 ± 0.79 [-0.6257 ; 0.9553] (é.-t. 4.03, n = 100)
+rendement par tranche de 15 min : RB : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.1965 ± 1.9 [-2.069 ; 1.676] (é.-t. 9.56, n = 100)
+rendement par tranche de 15 min : RB : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.4037 ± 0.85 [-1.249 ; 0.442] (é.-t. 4.31, n = 100)
+rendement par tranche de 15 min : RB : 60-75 : au-dessus de 19,8 km/h (m/min) : écart -0.3093 ± 0.86 [-1.169 ; 0.5501] (é.-t. 4.38, n = 100)
+rendement par tranche de 15 min : RB : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.2762 ± 0.68 [-0.9543 ; 0.402] (é.-t. 3.46, n = 100)
+rendement par tranche de 15 min : RB : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.6215 ± 1.2 [-1.851 ; 0.6081] (é.-t. 6.27, n = 100)
+rendement par tranche de 15 min : RB : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart 0.4889 ± 1.2 [-0.7346 ; 1.712] (é.-t. 6.15, n = 97)
+rendement par tranche de 15 min : Stamina 0-40 : 0-15 : au-dessus de 19,8 km/h (m/min) : écart 0.6869 ± 1.6 [-0.8824 ; 2.256] (é.-t. 2.66, n = 11)
+rendement par tranche de 15 min : Stamina 0-40 : 15-30 : au-dessus de 19,8 km/h (m/min) : écart -1.445 ± 2.5 [-3.95 ; 1.061] (é.-t. 4.24, n = 11)
+rendement par tranche de 15 min : Stamina 0-40 : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.9307 ± 3.1 [-2.128 ; 3.989] (é.-t. 5.18, n = 11)
+rendement par tranche de 15 min : Stamina 0-40 : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -4.161 ± 3.4 [-7.533 ; -0.7885] (é.-t. 5.71, n = 11)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : Stamina 0-40 : 45-60 : au-dessus de 19,8 km/h (m/min) : écart 0.8602 ± 2.6 [-1.693 ; 3.414] (é.-t. 4.32, n = 11)
+rendement par tranche de 15 min : Stamina 0-40 : 60-75 : au-dessus de 19,8 km/h (m/min) : écart 0.4358 ± 2.7 [-2.282 ; 3.153] (é.-t. 4.6, n = 11)
+rendement par tranche de 15 min : Stamina 0-40 : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.8469 ± 2.1 [-2.946 ; 1.252] (é.-t. 3.55, n = 11)
+rendement par tranche de 15 min : Stamina 0-40 : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.01816 ± 3.9 [-3.876 ; 3.913] (é.-t. 6.59, n = 11)
+rendement par tranche de 15 min : Stamina 0-40 : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart -1.063 ± 0.89 [-1.954 ; -0.1723] (é.-t. 1.51, n = 11)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : Stamina 40-55 : 0-15 : au-dessus de 19,8 km/h (m/min) : écart 0.04989 ± 1.8 [-1.744 ; 1.844] (é.-t. 7.49, n = 67)
+rendement par tranche de 15 min : Stamina 40-55 : 15-30 : au-dessus de 19,8 km/h (m/min) : écart -0.4754 ± 1.2 [-1.662 ; 0.7114] (é.-t. 4.96, n = 67)
+rendement par tranche de 15 min : Stamina 40-55 : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 1.435 ± 1.3 [0.09293 ; 2.776] (é.-t. 5.6, n = 67)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : Stamina 40-55 : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.7221 ± 4.5 [-3.791 ; 5.235] (é.-t. 18.8, n = 67)
+rendement par tranche de 15 min : Stamina 40-55 : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.1756 ± 1.2 [-1.372 ; 1.021] (é.-t. 5, n = 67)
+rendement par tranche de 15 min : Stamina 40-55 : 60-75 : au-dessus de 19,8 km/h (m/min) : écart -0.525 ± 1.1 [-1.66 ; 0.6096] (é.-t. 4.74, n = 67)
+rendement par tranche de 15 min : Stamina 40-55 : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -1.147 ± 1.3 [-2.451 ; 0.1562] (é.-t. 5.44, n = 67)
+rendement par tranche de 15 min : Stamina 40-55 : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -1.076 ± 2.1 [-3.167 ; 1.016] (é.-t. 8.73, n = 67)
+rendement par tranche de 15 min : Stamina 40-55 : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart -0.6579 ± 1.8 [-2.458 ; 1.142] (é.-t. 6.99, n = 58)
+rendement par tranche de 15 min : Stamina 55-70 : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.713 ± 0.79 [-1.504 ; 0.0781] (é.-t. 4.04, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : 15-30 : au-dessus de 19,8 km/h (m/min) : écart 0.09093 ± 0.77 [-0.6756 ; 0.8575] (é.-t. 3.91, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.2477 ± 0.71 [-0.46 ; 0.9554] (é.-t. 3.61, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.3222 ± 1.7 [-1.98 ; 1.336] (é.-t. 8.46, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.2354 ± 0.63 [-0.8684 ; 0.3976] (é.-t. 3.23, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : 60-75 : au-dessus de 19,8 km/h (m/min) : écart 0.01971 ± 0.72 [-0.7002 ; 0.7396] (é.-t. 3.67, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.2353 ± 0.61 [-0.8455 ; 0.3748] (é.-t. 3.11, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.6869 ± 1 [-1.69 ; 0.3166] (é.-t. 5.12, n = 100)
+rendement par tranche de 15 min : Stamina 55-70 : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart 0.04629 ± 0.12 [-0.07679 ; 0.1694] (é.-t. 0.628, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : 0-15 : au-dessus de 19,8 km/h (m/min) : écart -0.4784 ± 0.87 [-1.35 ; 0.3936] (é.-t. 4.45, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : 15-30 : au-dessus de 19,8 km/h (m/min) : écart -0.3654 ± 0.74 [-1.107 ; 0.3758] (é.-t. 3.78, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : 30-45 : au-dessus de 19,8 km/h (m/min) : écart 0.4227 ± 0.74 [-0.3141 ; 1.16] (é.-t. 3.76, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : 45 et plus : au-dessus de 19,8 km/h (m/min) : écart -0.3977 ± 1.8 [-2.19 ; 1.395] (é.-t. 9.15, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : 45-60 : au-dessus de 19,8 km/h (m/min) : écart -0.2098 ± 0.64 [-0.8525 ; 0.433] (é.-t. 3.28, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : 60-75 : au-dessus de 19,8 km/h (m/min) : écart -0.03448 ± 0.78 [-0.8161 ; 0.7471] (é.-t. 3.99, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : 75-90 : au-dessus de 19,8 km/h (m/min) : écart -0.8873 ± 0.71 [-1.593 ; -0.1817] (é.-t. 3.6, n = 100)  (significatif brut, pas après contrôle des fausses découvertes)
+rendement par tranche de 15 min : Stamina 70 et plus : 90 et plus : au-dessus de 19,8 km/h (m/min) : écart 0.1661 ± 1 [-0.8465 ; 1.179] (é.-t. 5.17, n = 100)
+rendement par tranche de 15 min : Stamina 70 et plus : au-dessus de 19,8 km/h (m/min), 75-90 / 0-15 : écart -0.02722 ± 0.12 [-0.147 ; 0.09254] (é.-t. 0.611, n = 100)
+temps au-dessus de 19,8 km/h (part) : écart -0.0005383 ± 0.00061 [-0.001146 ; 6.952e-05] (é.-t. 0.0031, n = 100)

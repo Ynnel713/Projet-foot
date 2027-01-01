@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/format-court/mesures/FC1.03-banc-100.json",
-    "empreinte v2engine": "e5fe5b1a35ba3ee16d10c14db2f866817e18d2aa94cf92649c013e4aa64860d1",
-    "moteur": "55b7d5f + format-court/1.03 (tacles tentés deux fois plus, moins sifflés)",
+    "fichier": ".scratch/format-court/mesures/FC1.04-banc-100.json",
+    "empreinte v2engine": "08d4b685a2c371feb4af732909d869653896fe1fcb85470879aa6836c59aae42",
+    "moteur": "440fe4f + format-court/1.04 (ballons levés deux fois moins précis)",
     "graines": "0 à 99",
     "machine": "cloud",
     "processus": 4,
-    "ticket": "format-court/1.03 ; série g103 jouée sur GitHub (DEC-305)"
+    "ticket": "format-court/1.04 ; série g104 jouée sur GitHub (DEC-305)"
   },
   "dettes": [
     {
