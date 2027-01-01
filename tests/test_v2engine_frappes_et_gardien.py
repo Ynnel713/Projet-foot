@@ -95,9 +95,10 @@ def test_the_shooter_knows_that_the_keeper_steps_back(monkeypatch) -> None:
     """Même loi au jugement : la part des frappes qui passent au-dessus de lui baisse s'il a le temps de reculer."""
     shooter, keeper = _shooter(33.0), player("G", "away", 102.0, 34.0, "GK")
     sigma = shooting.shot_error_sigma(shooter, GOAL, [])
-    over = shooting._goal_angles(shooter, GOAL, keeper, sigma)[2]
+    lost = lambda: shooting._goal_angles(shooter, GOAL, keeper, sigma)[1][0][2]  # noqa: E731, bande la plus proche de lui
+    over = lost()
     monkeypatch.setattr(shooting, "keeper_return_s", lambda *args: 99.0)
-    assert over < 0.7 * shooting._goal_angles(shooter, GOAL, keeper, sigma)[2]
+    assert over < 0.7 * lost()
 
 
 def test_the_time_to_step_back_grows_with_the_depth_and_follows_pace() -> None:

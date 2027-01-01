@@ -33,6 +33,7 @@ class ShotFlight:
     keeper_at_m: float | None = None
     elapsed_s: float = 0.0
     keeper_line_m: float | None = None  # distance jusqu'à la ligne, où il peut encore jouer un tir qui le lobe (`format-court/03h`)
+    keeper_moves_s: float = 0.0  # instant du vol où il part vers `keeper_from`, s'il recule (`format-court/03j`)
     keeper_from: Vec2 | None = None  # position du gardien adverse à la frappe : il y reste pendant le vol (réserve A1, 05h)
     keeper_velocity: Vec2 | None = None  # sa vitesse à la frappe : son élan pendant la réaction (ticket v2-realisme/03f)
     keeper_profile: tuple[float, float, float] | None = None  # réaction (s), portée debout (m), plongeon (m/s) : 03b1, 03d

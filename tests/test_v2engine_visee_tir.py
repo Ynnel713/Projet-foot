@@ -29,10 +29,10 @@ def _shooter(depth: float, offset: float = 0.0, note: int | None = None):
 
 
 def test_validated_values() -> None:
-    assert shooting.KEEPER_DIVE_MPS == 4.5  # 6,0 avant les frappes à leur vitesse réelle (`format-court/03h`)
+    assert shooting.KEEPER_DIVE_MPS == 5.0  # 4,5 avant la portée selon la hauteur (`format-court/03j`)
     assert shooting.AIM_INSIDE_POST_M == 2.5
-    # portée, réaction et plafond du 05b inchangés
-    assert (shooting.KEEPER_REACTION_S, shooting.KEEPER_STANDING_REACH_M, shooting.KEEPER_DIVE_REACH_M) == (0.30, 1.0, 2.8)
+    # portée et réaction du 05b inchangées ; plafond 2,8 -> 2,4 m, pas chassés à part (`format-court/03j`)
+    assert (shooting.KEEPER_REACTION_S, shooting.KEEPER_STANDING_REACH_M, shooting.KEEPER_DIVE_REACH_M) == (0.30, 1.0, 2.4)
 
 
 def test_a_better_shooter_always_has_a_better_chance() -> None:

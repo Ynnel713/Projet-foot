@@ -107,10 +107,10 @@ def test_finishing_inside_the_box_and_long_shots_outside_never_both() -> None:
 
 
 def test_low_decisions_shoots_more_often_on_a_mediocre_chance() -> None:
-    # 25 m, un partenaire démarqué dans la surface : le tir est un choix médiocre (moins que la passe)
+    # 21 m (25 avant le `format-court/03j` : plus personne n'y tirait), un partenaire démarqué dans la surface : le tir est un choix médiocre (moins que la passe)
     def shot_share(decisions: int) -> float:
-        players = [_p("A", 80.0, Decisions=decisions), _p("Free", 93.0, 30.0), _p("Back", 70.0, 40.0),
-                   _p("D1", 85.0, 40.0, team="away"), _p("D2", 98.0, 42.0, team="away"), _keeper()]
+        players = [_p("A", 84.0, Decisions=decisions), _p("Free", 93.0, 30.0), _p("Back", 70.0, 40.0),
+                   _p("D1", 89.0, 40.0, team="away"), _p("D2", 98.0, 42.0, team="away"), _keeper()]
         random.seed(20260923)
         picks = [choose_action(players[0], players, GOAL, players[-1]) for _ in range(1000)]
         assert picks[0].best_kind != "shot"

@@ -34,7 +34,8 @@ from v2engine.shooting import ONE_ON_ONE_RANGE_M, one_on_one
 # bornes entre lesquelles la hauteur de la ligne défensive se met à compter. Écart toléré à la bissectrice au
 # moment des tirs, seuil de contrôle du banc : `BISECTOR_TOLERANCE_M`.
 DEPTH_M = (1.5, 8.0)
-DEPTH_POINTS = ((5.0, 1.5), (12.0, 2.0), (20.0, 2.6), (30.0, 3.5), (40.0, 6.5), (45.0, 8.0))  # (ballon, gardien), m de son but
+# À 30 m, 2,9 m (`format-court/03j`, 3,5 avant) : 2,8 m mesurés à la frappe pour un tireur de 25 à 31 m (`gardien_reel.py`).
+DEPTH_POINTS = ((5.0, 1.5), (12.0, 2.0), (20.0, 2.6), (30.0, 2.9), (40.0, 6.5), (45.0, 8.0))  # (ballon, gardien), m de son but
 BALL_DISTANCE_M = (30.0, 45.0)
 BISECTOR_TOLERANCE_M = 2.0
 
@@ -127,9 +128,11 @@ FACE_STOPPED_MPS = 1.5
 NEAR_POST_RANGE_M = 30.0  # = `shooting.SHOOTING_RANGE_M`
 NEAR_POST_SHIFT_M = 0.5
 NEAR_POST_FULL_M = 16.0
-APPROACH_RANGE_M = 25.0  # = `ONE_ON_ONE_RANGE_M` (portée de tir du face-à-face)
+# `format-court/03j` : 25 -> 30 m, toute la portée de tir ; avant, sur une frappe de 25 à 30 m, il était encore à 3,9 m de sa ligne
+# (médiane de 31 frappes ; sa place : 3,0 m ; réel 2,8 m).
+APPROACH_RANGE_M = 30.0  # = `shooting.SHOOTING_RANGE_M`
 APPROACH_SHARE = 0.7
-SET_RANGE_M = 25.0
+SET_RANGE_M = 30.0
 SET_RADIUS_M = 1.5
 SET_INTENSITY = FACE_CREEP_INTENSITY
 

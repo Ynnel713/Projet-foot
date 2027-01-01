@@ -60,8 +60,9 @@ def _tackle(note: int, hard: bool) -> float:
 
 
 def _shooter(note: int, hard: bool):
-    shooter = _p("A", "home", 77, 14, note) if hard else _p("A", "home", 97, 34, note)
-    return shooter, ([_p("D", "away", 77.8, 14)] if hard else [])
+    # difficile : 29,7 m, limite de la portée de tir (34 m avant le `format-court/03j`, hors de portée)
+    shooter = _p("A", "home", 80, 18, note) if hard else _p("A", "home", 97, 34, note)
+    return shooter, ([_p("D", "away", 80.8, 18)] if hard else [])
 
 
 def _on_target(note: int, hard: bool) -> float:
@@ -72,7 +73,10 @@ def _on_target(note: int, hard: bool) -> float:
 
 def _goal(note: int, hard: bool) -> float:
     shooter, opponents = _shooter(note, hard)
-    return shooting.physical_shot_chance(shooter, GOAL, _keeper(), opponents)
+    keeper = _keeper()
+    if hard:  # à 2,9 m de sa ligne, sa place sur une frappe de loin (`format-court/03j`)
+        keeper.position = GOAL + (shooter.position - GOAL).normalized() * 2.9
+    return shooting.physical_shot_chance(shooter, GOAL, keeper, opponents)
 
 
 def _save(note: int, hard: bool) -> float:
