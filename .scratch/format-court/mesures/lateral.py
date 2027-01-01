@@ -1,12 +1,15 @@
 """Essais du lot 03b, posés une seule fois par processus. gene=P : la gêne du receveur est lue à l'arrivée du ballon (chaque adversaire
 s'est rapproché à 5 m/s après 0,4 s de réaction), poids P ; xtplat=1 : couloir aussi dangereux que l'axe hors du dernier tiers ;
-vision=M : M m de portée en plus ; vite=V : ballon qui arrive à V m/s au lieu de 6"""
+vision=M : M m de portée en plus ; vide=C : prix, par seconde, du but laissé vide par un gardien qui conduit ; plonge=V : vitesse du plongeon ; vite=V : ballon qui arrive à V m/s au lieu de 6"""
 POSES={}
 def poser(n,v):
-    if n not in('gene','xtplat','vision','vite'): return False
+    if n not in('gene','xtplat','vision','vite','plonge','vide'): return False
     if n in POSES: return True
     POSES[n]=v
     from v2engine import decision as D, danger as G, possession as P
+    if n=='plonge':
+        from v2engine import shooting as T; k=v/T.KEEPER_DIVE_MPS; T.KEEPER_DIVE_MPS=v; T.KEEPER_DIVE_MPS_PER_POINT*=k; T.KEEPER_DIVE_BOUNDS_MPS=tuple(x*k for x in T.KEEPER_DIVE_BOUNDS_MPS)
+    if n=='vide': D.EMPTY_GOAL_COST_PER_S=v
     if n=='gene':
         vrai=D._pass_option; press=D.pressure; etat={}
         def option(holder,mate,opponents,*a,**k):

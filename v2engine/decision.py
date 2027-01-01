@@ -32,7 +32,7 @@ from v2engine.possession import (BACKHEEL_MAX_M, BALL_STOPPED_MPS, IDEAL_ARRIVAL
                                   control_probability, header_clearance_reach, header_spread,
                                   keeper_kick_reach_m, max_pass_reach_m,
                                   pass_success_probability, pass_travel_s,
-                                  PRESSURE_RADIUS_M, pressure)
+                                  PRESSURE_RADIUS_M, pressure, reception_delay_s)
 from v2engine.shooting import SHOOTING_RANGE_M, shot_outcome_shares
 from v2engine.tete import header_max_speed_mps
 
@@ -1066,8 +1066,23 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
         held = keep * (1.0 - PRESSURE_KEEP_SHARE * bother)
         value = (option_value(holder, mode, held, gained, holder.position)
                  - zone_penalty(holder, mode, held, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
+        if holder.poste == "GK":
+            value -= empty_goal_cost(holder, point, speed)
         options.append(Action("dribble", value, point=point))
     return options
+
+
+# Prix du but que le gardien laisse vide en conduisant le ballon (`format-court/03h`, D-71), par seconde où il en est loin : calé sur
+# 20 vrais matchs (`gardien_reel.py`), où il avance d'au moins 8 m balle au pied 0,8 fois par durée de match court.
+EMPTY_GOAL_COST_PER_S = 0.0025
+
+
+def empty_goal_cost(keeper: PlayerState, point: Vec2, speed_mps: float) -> float:
+    """Ce que coûte au gardien de conduire jusqu'à `point` à `speed_mps` : le temps de la conduite, puis celui de revenir, moins celui
+    qu'il mettrait à revenir d'ici. Nul s'il se rapproche assez de son but."""
+    goal = Vec2(0.0 if keeper.team == "home" else PITCH_LENGTH_M, PITCH_WIDTH_M / 2.0)
+    back = (point.distance_to(goal) - keeper.position.distance_to(goal)) / max_speed_mps(effective_rating(keeper, "Pace"))
+    return EMPTY_GOAL_COST_PER_S * max(0.0, keeper.position.distance_to(point) / speed_mps + back)
 
 
 def own_box(holder: PlayerState, point: Vec2) -> bool:
@@ -1257,7 +1272,8 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
         cushioned = header_cushion(holder, players, mode, incoming)
         seen_as = {point: replace(seen, value=cushioned(seen.value)) for point, seen in seen_as.items()}
     felt = {} if felt is None else felt
-    sigma = perception_error(holder, gene) * max(abs(choice_value(best)), 1e-3)
+    error = perception_error(holder, gene)
+    sigma = error * max(abs(choice_value(best)), 1e-3)
     for index in range(len(real_dribbles)):
         if index not in felt:
             felt[index] = PERCEPTION.gauss(0.0, 1.0)
@@ -1284,7 +1300,10 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
         seen_value += taste
         base = seen_value - taste - (appetite if appetite and is_risky_option(holder, option, goal) else 0.0) \
             + (margin if option.kind == "shot" else 0.0)  # valeur perçue sans goût du risque ni marge (L42a)
-        perceived.append((seen_value + PERCEPTION.gauss(0.0, sigma), option, seen.point, base))
+        # erreur à la mesure de ce qu'il juge (`format-court/03h`), au plus celle de la meilleure option : sinon une passe sans
+        # intérêt se croit aussi bonne qu'un tir face au but vide
+        doubt = min(sigma, error * max(abs(choice_value(option)), 1e-3))
+        perceived.append((seen_value + PERCEPTION.gauss(0.0, doubt), option, seen.point, base))
     _, chosen, point, seen_chosen = max(perceived, key=lambda t: t[0])
     # valeur perdue, en part de la meilleure ; une option presque équivalente compte comme le meilleur choix
     gap = (choice_value(best) - choice_value(chosen)) / max(abs(choice_value(best)), 1e-9)
@@ -1335,6 +1354,28 @@ def foot_clearance_options(holder: PlayerState, players: list[PlayerState], mode
         return (1.0 - block) * clear + block * option_value(holder, mode, 0.0, 0.0, holder.position)
     return [Action("clearance", valued([p for p in players if p.team != holder.team]), point=point,
                    seen_value=None if seen_opponents is None else valued(seen_opponents))]
+
+
+def first_time_clearance(player: PlayerState, players: list[PlayerState], mode: str | None, ball_velocity: Vec2,
+                         seen_opponents: list[PlayerState] | None = None) -> Action | None:
+    """Dégagement de première d'un défenseur qui récupère ou intercepte près de son but, gêné (`format-court/03h`) : c'est ainsi que naissent
+    la plupart des vrais dégagements (20 matchs SkillCorner : deux sur trois après une récupération ou une interception, durée médiane nulle).
+    Il compare le dégager (`foot_clearance_options`) à le contrôler : chance de réussir le contrôle (`control_probability`), puis de ne pas
+    être gêné quand il pourra jouer (`pressure_on_arrival` après `reception_delay_s`), dans la monnaie commune (`option_value`). Même erreur
+    de jugement que pour toute décision (Decisions, Composure). `None` : il contrôle."""
+    opponents = [p for p in players if p.team != player.team]
+    kicks = foot_clearance_options(player, players, mode, seen_opponents)
+    if not kicks:
+        return None
+    seen = opponents if seen_opponents is None else seen_opponents
+    keep = control_probability(player, ball_velocity, opponents) * (
+        1.0 - PRESSURE_KEEP_SHARE * pressure_on_arrival(player, seen, reception_delay_s(player, seen)))
+    settle = option_value(player, mode, keep, danger(player.position, player.team), player.position)
+    kick = kicks[0]
+    wanted = kick.value if kick.seen_value is None else kick.seen_value
+    error = perception_error(player, pressure(player, opponents))
+    doubt = PERCEPTION.gauss(0.0, 1.0) * error * max(abs(wanted), abs(settle))
+    return kick if wanted + doubt > settle else None
 
 
 def in_own_half(player: PlayerState) -> bool:

@@ -7,6 +7,7 @@ import math
 
 import pytest
 
+from tests.scenes import fixed_shot_speed
 from v2engine import match, shooting
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
@@ -33,6 +34,7 @@ def _shoot(monkeypatch, distance_m: float, lateral_m: float, keeper_vy: float, d
     ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     monkeypatch.setattr(match, "BLOCK_CHANCE", 0.0)
     monkeypatch.setattr(match, "draw_shot_error", lambda *args: (math.atan2(lateral_m, distance_m), 0.0))
     shots, scored = [], None

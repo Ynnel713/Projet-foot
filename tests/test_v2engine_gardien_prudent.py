@@ -9,11 +9,11 @@ from __future__ import annotations
 import pytest
 
 from tests.scenes import Scene, player, run
-from v2engine.cerveau import keeper_reception_target
 from v2engine.danger import danger, loss_cost
-from v2engine.decision import (CONTRE_ATTAQUE, choose_action, dribble_options, hook_options, keep_ball_probability,
+from v2engine.decision import (CONTRE_ATTAQUE, choose_action, dribble_options, dribble_speed_factor, empty_goal_cost, hook_options, keep_ball_probability,
                                option_value, own_box, take_on_options)
 from v2engine.flux import seed_streams
+from v2engine.movement import max_speed_mps
 from v2engine.geometry import Vec2
 from v2engine.possession import pressure
 
@@ -37,8 +37,10 @@ def test_carry_out_of_his_box_loses_where_he_is_whatever_his_post(poste: str) ->
     assert not own_box(holder, forward.point)
     keep = keep_ball_probability(holder, gene)
     reached = danger(forward.point, "home")
-    assert forward.value == pytest.approx(option_value(holder, None, keep, reached, holder.position))
-    assert forward.value > option_value(holder, None, keep, reached, Vec2(0.0, 34.0))
+    price = empty_goal_cost(holder, forward.point, max_speed_mps(holder.pace) * dribble_speed_factor(holder, gene)) if poste == "GK" else 0.0
+    assert (price > 0.0) == (poste == "GK")  # le but que le gardien laisse vide (`format-court/03h`, D-71)
+    assert forward.value == pytest.approx(option_value(holder, None, keep, reached, holder.position) - price)
+    assert forward.value + price > option_value(holder, None, keep, reached, Vec2(0.0, 34.0))
     assert loss_cost(Vec2(0.0, 34.0), "home") > loss_cost(holder.position, "home")
 
 
@@ -134,16 +136,10 @@ def test_ball_playing_centre_back_can_still_carry_into_space() -> None:
     assert strong.get("dribble", 0) > weak.get("dribble", 0)
 
 
-def test_keeper_reception_target_stops_at_his_box_edge() -> None:
-    assert keeper_reception_target(player("G", "home", 10.0, 30.0, "GK")) == Vec2(16.5, 30.0)
-    assert keeper_reception_target(player("G", "away", 98.0, 40.0, "GK")) == Vec2(88.5, 40.0)
-    outside = player("G", "home", 25.0, 34.0, "GK")
-    assert keeper_reception_target(outside) == outside.position  # déjà hors de sa surface : il n'avance plus
-
-
 def test_keeper_does_not_walk_out_of_his_box_while_receiving() -> None:
     """Scène : gardien qui vient de prendre le ballon au pied dans sa surface, personne autour : pendant ses 3,5 s de
-    réception, il avance au pas mais reste dans sa surface (avant le L94 : une dizaine de mètres au-delà)."""
+    réception, il contrôle sur place (`format-court/03h` ; avant, il avançait jusqu'au bord de sa surface ; les vrais gardiens,
+    0,4 m en médiane)."""
     keeper = player("G", "home", 12.0, 34.0, "GK")
     players = [keeper, player("D", "home", 20.0, 20.0, "DC"), player("X", "away", 60.0, 34.0, "BU")]
     scene = Scene.full(players, holder="G")
@@ -151,4 +147,4 @@ def test_keeper_does_not_walk_out_of_his_box_while_receiving() -> None:
     run(scene, 3.4)
     g = next(p for p in scene.players if p.name == "G")
     assert scene.ball.holder == "G"
-    assert g.position.x <= 16.5 + 0.5
+    assert abs(g.position.x - 12.0) <= 0.5

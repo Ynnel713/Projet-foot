@@ -51,7 +51,7 @@ from v2engine.posture import defender_facing
 from v2engine.scan import ScanTracker
 from v2engine.vision import unseen
 from v2engine.decision import (DECISION_INTERVAL_S, choose_action, clearance_direction, dribble_lost,
-                               dribble_speed_factor, header_gesture, header_twin,
+                               dribble_speed_factor, first_time_clearance, header_gesture, header_twin,
                                long_touch_velocity, thinks_one_touch)
 from v2engine.defense import (BACKWARD_PASS_M, COUVERTURE, HOLE_DANGER_M, HOLE_FILLED_M, MARQUAGE, PRESSEUR,
                               DefensiveRoles, line_exit, own_goal)
@@ -78,13 +78,13 @@ from v2engine.duel_aerien import resolve as resolve_aerial_duel, rival as aerial
 from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M, PENALTY, PENALTY_CONVERSION, SOL,
                               THROW_IN, award, foul_restart, is_aerial, kickoff, settle_kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
-                               WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
+                               SHOT_SPEED_SPREAD, WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
                                KEEPER_DIVE, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
-                               keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_toward_mps,
+                               keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_return_s, keeper_toward_mps,
                                lean_side_y,
                                line_height_m, neutral_xg, occasion_quality, one_on_one, parry_velocity, post_shot_xg,
                                save_outcome, save_shares, screen_delay_s, screens_between, shank_velocity, shot_error_sigma,
-                               shot_probability, TIPPED)
+                               shot_probability, shot_speed_mps, TIPPED)
 from v2engine.situation import SituationTracker
 from v2engine.transition import TransitionPlay
 from v2engine.trace import (AerialChallengeRecord, AerialDuelRecord, AerialRecord, BoxAttackRecord, BallSnapshot, DecisionRecord, FoulEvent, MatchTrace, OffsideEvent, PlayerSnapshot, ShotEvent,
@@ -95,8 +95,6 @@ from v2engine.reception import (DOS_AU_JEU, blind_reception, facing_to_goal_deg,
 # But adverse d'une équipe, par convention de ce moteur (voir `formation.initial_positions`,
 # D-V03 : domicile attaque vers x=PITCH_LENGTH_M, extérieur vers x=0).
 _OPPONENT_GOAL = OPPONENT_GOAL
-# Vitesse d'un tir : celle de la passe la plus appuyée (pas de constante nouvelle), soit 30 m/s, 1 s pour 30 m.
-SHOT_SPEED_MPS = MAX_PASS_MPS
 # Tir en vol (ticket v2-realisme/05a, validé par délégation le 08/11/2026) : le ballon part vers son point d'arrivée
 # (axe du but + écart d'exécution du 35b) et l'issue se lit sur son trajet : arrêt si le gardien l'atteint (05b), but
 # entre les poteaux et sous la barre, sortie de but sinon. Seul chemin du tir en jeu depuis le 05h (plus de tirage du but
@@ -502,11 +500,14 @@ def _shank(ball: BallState, shooter: PlayerState, goal: Vec2, now_s: float) -> N
     """Tir dévissé (ticket v2-collectif/35b) : ballon lent, très écarté, libre ; le tireur ne le rejoue pas aussitôt, et
     c'est lui le dernier toucheur si le ballon sort."""
     ball.holder = None
-    ball.velocity = shank_velocity(shooter, goal, SHOT_SPEED_MPS)
+    ball.velocity = shank_velocity(shooter, goal, shot_speed_mps(shooter, goal))
     ball.position = clamp_to_pitch(shooter.position + ball.velocity.normalized() * CONTROL_RADIUS_M)
     ball.last_toucher = shooter.name
     ball.control_ban_until_s[shooter.name] = now_s + MISS_RETRY_S
     ball.released_by, ball.receiver, ball.readers, ball.last_pass_team = None, None, {}, shooter.team
+
+
+_RETREAT_STEP_M = 0.25  # pas de calcul du chemin du gardien qui recule (`_falls_back`), aucun effet de réglage
 
 
 def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: float, players: list[PlayerState],
@@ -542,7 +543,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     # tir masqué (ticket v2-realisme/05k) : il voit le ballon en retard, selon l'angle du tir avec sa ligne au tireur
     sight, path = at - flight.origin, point - flight.origin  # angle signé du tir avec sa ligne au tireur
     theta = math.atan2(sight.x * path.y - sight.y * path.x, sight.x * path.x + sight.y * path.y)
-    delay = screen_delay_s(flight.origin, at, flight.screens, theta)
+    delay = screen_delay_s(flight.origin, at, flight.screens, theta, flight.speed_mps)
     if rank >= 0:
         shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap,
                               keeper_speed_mps=ball.velocity.length(),  # vitesse au début du pas (réserve A4, 05h)
@@ -556,6 +557,8 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     # ticket L37b : plongeon (ou contre-pied) : au sol `gardien.ground_time_s`, sauf ballon capté (posé plus bas)
     diving = not above and keeper_reaction(elapsed, gap, reaction + delay, standing,
                                            flight.keeper_read is False) in (KEEPER_DIVE, KEEPER_WRONG_FOOTED)
+    if above and _falls_back(ball, flight, keeper, at, elapsed - share * dt, reaction + delay, standing, dive):
+        return False  # il recule sur sa ligne : jugé là, plus loin sur le trajet
     if above or gap > keeper_reach_m(elapsed, toward, reaction + delay, standing, dive):
         if diving:
             _keeper_down(ball, keeper, now_s)
@@ -574,8 +577,76 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     if diving and outcome != HELD:  # capté : il a le ballon en main, pas de temps au sol (ticket L37b)
         _keeper_down(ball, keeper, now_s)
     _log(ball, now_s, ARRET, keeper.team, keeper.name, outcome)
-    _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point)
+    _keeper_save(ball, keeper, FUMBLED if fumbled else outcome, flight.origin, goal, flight.team, players, now_s, point, flight.speed_mps)
     return True
+
+
+def _stops_goal_bound(ball: BallState, start: Vec2, out: tuple[str, Vec2] | None, dt: float, z0: float, vz0: float,
+                      players: list[PlayerState], now_s: float) -> bool:
+    """Passe, centre ou ballon dévié qui va entrer dans le but sans être une frappe (`format-court/03h`) : le gardien l'arrête comme un
+    tir, à sa portée (`shooting.keeper_reach_m`, temps écoulé depuis la passe ; ballon dévié : sans plonger), au moment où il passe
+    au plus près de lui. Avant, il ne jouait que les ballons à portée de contrôle et en laissait entrer à un mètre de lui. À
+    la main si le ballon vient de l'adversaire, sinon repoussé. Rend vrai s'il le touche."""
+    if ball.shot_flight is not None or abs(ball.velocity.x) < 1e-6:
+        return False
+    team = "home" if ball.velocity.x > 0.0 else "away"  # équipe qui marquerait
+    goal = _OPPONENT_GOAL[team]
+    lag = (goal.x - start.x) / ball.velocity.x
+    if lag < 0.0 or abs(start.y + ball.velocity.y * lag - goal.y) >= GOAL_WIDTH_M / 2.0:
+        return False
+    keeper = _goalkeeper("away" if team == "home" else "home", players)
+    if keeper is None or now_s < portee.can_touch_from_s(keeper, ball):
+        return False
+    end = out[1] if out is not None else ball.position
+    path = end - start
+    length = path.length()
+    if length < 1e-9:
+        return False
+    offset = keeper.position - start
+    share = (offset.x * path.x + offset.y * path.y) / (length * length)
+    if share < 0.0 or share > 1.0 and out is None:
+        return False  # déjà passé, ou pas encore à sa hauteur
+    share = min(1.0, share)
+    at = start + path * share
+    speed = ball.velocity.length()
+    reaction, standing, dive = keeper_profile(keeper, False)
+    elapsed = 0.0 if ball.pass_from is None else ball.pass_from.distance_to(at) / speed
+    if keeper.position.distance_to(at) > keeper_reach_m(elapsed, 0.0, reaction, standing, dive) \
+            or hauteur.step_height(z0, vz0, share * length / speed).z > portee.player_ceiling_m(keeper):
+        return False
+    handling, theirs = keeper_handling(keeper), ball.last_pass_team != keeper.team
+    outcome = save_outcome(0.0, start, goal, handling) if theirs and portee.uses_hands(keeper, at) else PARRIED
+    if theirs:
+        _log(ball, now_s, ARRET, keeper.team, keeper.name, outcome)
+    _clear_offside(ball)
+    _keeper_save(ball, keeper, outcome, start, goal, team, players, now_s, at, speed)
+    ball.pass_from = None
+    return True
+
+
+def _falls_back(ball: BallState, flight: ShotFlight, keeper: PlayerState, at: Vec2, started_s: float, reaction_s: float,
+                standing_m: float, dive_mps: float) -> bool:
+    """Frappe qui passe au-dessus des mains du gardien : s'il a le temps, il recule (`shooting.keeper_return_s`) jusqu'au premier
+    point, au plus loin sa ligne, où le ballon redescendu est à sa hauteur (`format-court/03h`). Le temps de sa course retarde
+    d'autant son plongeon. `started_s` : temps de vol au début du pas. Rend vrai s'il recule ; le tir est alors rejugé là."""
+    goal = _OPPONENT_GOAL[flight.team]
+    depth = abs(at.x - goal.x)
+    if flight.keeper_line_m is None or depth < 1e-6:
+        return False
+    line_m, flight.keeper_line_m = flight.keeper_line_m, None  # il ne recule qu'une fois
+    heading, ceiling = ball.velocity.normalized(), portee.player_ceiling_m(keeper)
+    steps = max(1, math.ceil(depth / _RETREAT_STEP_M))
+    for k in range(1, steps + 1):
+        x = at.x + (goal.x - at.x) * k / steps
+        along = line_m if k == steps else (x - flight.origin.x) / heading.x
+        when = freinage.travel_time_s(along, flight.speed_mps, TICK_SECONDS, airborne=True)
+        ready = reaction_s + keeper_return_s(keeper, depth * k / steps)
+        if when is None or when <= ready or hauteur.step_height(ball.z, ball.vz, when - started_s).z > ceiling:
+            continue
+        flight.keeper_at_m, flight.keeper_from, flight.keeper_velocity = along, Vec2(x, at.y), None
+        flight.keeper_profile, flight.screens = (ready, standing_m, dive_mps), ()
+        return True
+    return False
 
 
 def _keeper_down(ball: BallState, keeper: PlayerState, now_s: float) -> None:
@@ -804,7 +875,7 @@ def _woodwork(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2, dt: f
 
 
 def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec2, goal: Vec2, shooter_team: str,
-                 players: list[PlayerState], now_s: float, at: Vec2) -> None:
+                 players: list[PlayerState], now_s: float, at: Vec2, shot_speed: float = 0.0) -> None:
     """Suite d'un arrêt (ticket v2-collectif/28b) au point de contact `at` (réserve A2 du 05b) : capté, le gardien a le
     ballon, amené à ce point (ponytail : pas de plongeon animé) ; repoussé, claqué ou relâché (`FUMBLED`, ticket 03b2),
     le ballon repart de ce point, libre."""
@@ -822,7 +893,7 @@ def _keeper_save(ball: BallState, keeper: PlayerState, outcome: str, origin: Vec
     if outcome == FUMBLED:  # relâché : ballon lent devant lui (ticket 03b2)
         ball.velocity = fumble_velocity(goal, origin)
     else:
-        ball.velocity = parry_velocity(origin, goal, at, outcome, SHOT_SPEED_MPS)
+        ball.velocity = parry_velocity(origin, goal, at, outcome, shot_speed)
     ball.position = clamp_to_pitch(at + ball.velocity.normalized() * CONTROL_RADIUS_M)
     if outcome == TIPPED:
         _over_the_bar(ball)
@@ -859,7 +930,7 @@ def _play_penalty(ball: BallState, taker: PlayerState, players: list[PlayerState
                                PENALTY_CONVERSION, "but" if scored else HELD, "penalty"))
     _log(ball, minute * 60.0, TIR_EVENT, taker.team, taker.name, "penalty")
     if scored:
-        ball.velocity = (goal - ball.position).normalized() * SHOT_SPEED_MPS
+        ball.velocity = (goal - ball.position).normalized() * shot_speed_mps(taker, goal)
         ball.shot_for = taker.team
         return
     keeper = _goalkeeper("away" if taker.team == "home" else "home", players)
@@ -1551,9 +1622,10 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
         c, s = math.cos(error[0]), math.sin(error[0])
         heading = Vec2(axis.x * c - axis.y * s, axis.x * s + axis.y * c)
         ball.holder = None
-        ball.velocity = heading * SHOT_SPEED_MPS
+        speed = shot_speed_mps(holder, goal, TIR.gauss(0.0, SHOT_SPEED_SPREAD))
+        ball.velocity = heading * speed
         flight = ShotFlight(holder.team, shot_at, math.tan(error[1]), len(shots) - 1 if shots is not None else -1,
-                            shot_probability(holder, goal, grounded, opponents))
+                            shot_probability(holder, goal, grounded, opponents), speed_mps=speed)
         # Point d'arrivée sur la ligne et passage au plus près du gardien (ticket v2-realisme/05b) : il ne va que sur
         # un tir qui finira dans le cadre.
         to_line = (goal.x - shot_at.x) / heading.x if abs(heading.x) > 1e-9 else -1.0
@@ -1572,7 +1644,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
                                                                         if p.name not in (holder.name, keeper.name)])
             # départ anticipé (ticket v2-realisme/03l) : sur sa lecture du tireur, il part tôt du côté où il voit partir
             # le ballon, ou à contre-pied ; élan le long de sa ligne pendant sa réaction (flux `lecture`)
-            go, right = keeper_lean_odds(keeper, shot_at, flight.screens)
+            go, right = keeper_lean_odds(keeper, shot_at, flight.screens, speed)
             if go > 0.0 and LECTURE.random() < go:
                 flight.keeper_read = right_side = LECTURE.random() < right
                 side = lean_side_y(shot_at, keeper.position, heading) * (1.0 if right_side else -1.0)
@@ -1581,7 +1653,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             shots[-1] = replace(shots[-1], post_shot_xg=1.0 if flight.on_target else 0.0)
         if flight.on_target and keeper is not None:
             along = (keeper.position.x - shot_at.x) * heading.x + (keeper.position.y - shot_at.y) * heading.y
-            flight.keeper_at_m = min(max(along, 0.0), to_line)
+            flight.keeper_at_m, flight.keeper_line_m = min(max(along, 0.0), to_line), to_line
         # Hauteur (ticket v2-hauteur-ballon/02a2) : frappé du sol, le ballon passe la ligne avec le bas à la hauteur tirée
         # (`line_height_m`, cohérente avec l'issue) ; vitesse verticale au temps de trajet exact du moteur, en vol (traînée
         # seule, ticket v2-realisme/14a2b ; ponytail : `TICK_SECONDS`, comme `_launch_aerial`). Tir parti trop bas
@@ -1593,7 +1665,7 @@ def _execute(ball: BallState, holder: PlayerState, action, players: list[PlayerS
             at_line = line_height_m(flight.slope, shot_error_sigma(holder, goal, opponents), to_line, 2.0 * BALL_RADIUS_M)
             landing = ground_strike_m(at_line, to_line)
             ball.vz = hauteur.launch_vz_to(max(0.0, at_line), freinage.stepped_travel_time_s(
-                landing, SHOT_SPEED_MPS, TICK_SECONDS, airborne=True))
+                landing, speed, TICK_SECONDS, airborne=True))
         ball.shot_flight = flight
         ball.shot_wide = not flight.on_target  # hors du cadre (ticket v2-realisme/03k)
         ball.last_toucher = ball.released_by = holder.name
@@ -1898,6 +1970,13 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
                 ball_z_m=z_contact, x=player.position.x, y=player.position.y))
         if gesture is not None:
             _head(ball, player, gesture, players, now_s, fouls, shots, memory, received, z_contact, neck)
+        elif received == "récupération" and (kick := first_time_clearance(
+                player, players, (modes or {}).get(player.team), ball.velocity,
+                memory.perceived_opponents(player, opponents, now_s) if memory is not None else None)) is not None:
+            # dégagement de première (`format-court/03h`) : il ne contrôle pas
+            ball.came_from = (player.name, received, player.position)
+            ball.position, ball.velocity, ball.holder = player.position, Vec2(0.0, 0.0), None
+            _launch_clearance(ball, player, kick.point, players, now_s, fouls, "de première", DEGAGEMENT_PIED)
         elif attempt_control(player, ball.velocity, opponents):
             # jeu à une touche (ticket v2-collectif/31a) : passe au sol qui lui est destinée, joueur de champ ; il décide
             # dès le tick suivant, et contrôle comme avant si son choix n'est pas une passe sans rotation
@@ -1941,12 +2020,18 @@ def _step_loose_ball(ball: BallState, dt: float, players: list[PlayerState], now
             # retenter qu'après `MISS_RETRY_S` ; il repart du bord du joueur, jamais superposé.
             _log(ball, now_s, CONTROLE_RATE, player.team, player.name)
             ball.velocity = missed_control_velocity(player, ball.velocity, opponents)
+            own = _OPPONENT_GOAL["away" if player.team == "home" else "home"]
+            if player.poste == "GK" and (own.x - player.position.x) * ball.velocity.x > 0.0:
+                # corps derrière le ballon (`format-court/03h`) : mal contrôlé, il rebondit devant le gardien, jamais à travers lui
+                ball.velocity = Vec2(-ball.velocity.x, ball.velocity.y)
             ball.position = clamp_to_pitch(player.position + ball.velocity.normalized() * CONTROL_RADIUS_M)
             ball.control_ban_until_s[player.name] = now_s + MISS_RETRY_S
         if duel is not None:
             _land(ball, duel, z_contact, now_s)
         break
     else:
+        if _stops_goal_bound(ball, start, out, dt, z0, vz0, players, now_s):
+            return None
         if out is not None:  # personne ne l'a touché avant la ligne : but, ou ballon sorti (L205 ; v2-collectif/29)
             z = hauteur.step_height(z0, vz0, exit_s, first_keep).z
             return _line_crossed(ball, *out, z, players, now_s, fouls, shots)
