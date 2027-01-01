@@ -41,7 +41,7 @@ from scripts import sonde_fidelite as sf
 from scripts import sonde_profils as sp
 from scripts.graines_validation import check_series
 from scripts.mesure_valeur_conduites import AUDIT_SEED, fingerprint
-from v2engine import freinage, gardien, hauteur, match, possession, shooting
+from v2engine import freinage, gardien, hauteur, match, portee, possession, shooting
 from v2engine.flux import LECTURE, PASSE
 from v2engine.geometry import Vec2
 
@@ -150,6 +150,7 @@ class KeeperProbe:
         self.shot: dict | None = None
         self.reach: tuple | None = None
         self.gap = 0.0
+        self.height, self.ceiling = 0.0, math.inf  # bas du ballon à son passage au gardien, plafond de ses mains
         self.face = False
         self.saves: list = []
         self.races: dict[str, dict] = {}  # gardien -> ballon libre en cours
@@ -171,7 +172,7 @@ class KeeperProbe:
 
     # --- enveloppes --------------------------------------------------------------------------------------------------
     def install(self):
-        names = ("keeper_profile", "keeper_lean_odds", "keeper_reaction", "keeper_reach_m", "_keeper_reaches", "save_outcome", "pass_launch")
+        names = ("keeper_profile", "keeper_lean_odds", "keeper_reaction", "keeper_reach_m", "lateral_reach_m", "_keeper_reaches", "save_outcome", "pass_launch")
         saved, race = {k: getattr(match, k) for k in names}, gardien.race
 
         def keeper_profile(keeper, face_to_face):
@@ -196,6 +197,10 @@ class KeeperProbe:
             self.gap = gap
             return saved["keeper_reaction"](elapsed, gap, *args)
 
+        def lateral_reach_m(reach, height):
+            self.height = height
+            return saved["lateral_reach_m"](reach, height)
+
         def keeper_reach_m(*args):
             self.reach = args
             return saved["keeper_reach_m"](*args)
@@ -209,6 +214,7 @@ class KeeperProbe:
             team = sp._other(flight.team)
             keeper = next((p for p in players if p.team == team and p.poste == "GK"), None)
             inside = keeper is not None and match.in_penalty_area(flight.team, keeper.position)
+            self.ceiling = math.inf if keeper is None else portee.player_ceiling_m(keeper)
             result = saved["_keeper_reaches"](ball, flight, start, end, dt, players, now_s, shots)
             if waiting and flight.keeper_at_m is None and keeper is not None:
                 self._shot(result, inside, None if shots is None else shots[flight.rank])
@@ -239,7 +245,7 @@ class KeeperProbe:
                 loose[note] = loose[note] or race(with_note(player, RUSH, note), ball, players, **more).rush
             return result
 
-        for name, wrapped in zip(names, (keeper_profile, keeper_lean_odds, keeper_reaction, keeper_reach_m, keeper_reaches, save_outcome, pass_launch)):
+        for name, wrapped in zip(names, (keeper_profile, keeper_lean_odds, keeper_reaction, keeper_reach_m, lateral_reach_m, keeper_reaches, save_outcome, pass_launch)):
             setattr(match, name, wrapped)
         gardien.race = raced
 
@@ -254,10 +260,11 @@ class KeeperProbe:
         shot = self.shot
 
         def saves(profile) -> bool:
-            if self.reach is None:  # au-dessus de ses mains
+            if self.reach is None or self.height > self.ceiling:  # au-dessus de ses mains
                 return False
             elapsed, toward, reaction = self.reach[:3]
-            return self.gap <= shooting.keeper_reach_m(elapsed, toward, reaction - shot["réel"][0] + profile[0], *profile[1:])
+            reach = shooting.keeper_reach_m(elapsed, toward, reaction - shot["réel"][0] + profile[0], *profile[1:])
+            return self.gap <= shooting.lateral_reach_m(reach, self.height)  # portée à la hauteur du ballon (D-172)
         self.checks["tirs"] += 1
         self.checks["tirs, même issue"] += saves(shot["réel"]) == bool(stopped)
         self.judge(REFLEXES, saves(shot[(REFLEXES, LOW)]), saves(shot[(REFLEXES, HIGH)]), "arrêté" if stopped else "battu")
