@@ -46,7 +46,11 @@ def _scene(pressed: bool, keeper_attributes: dict[str, int] | None = None) -> tu
 def _long_share(pressed: bool, draws: int = 1000) -> float:
     keeper, players = _scene(pressed)
     random.seed(20260923)
-    return sum(choose_action(keeper, players, GOAL, None, build_up=True).lofted for _ in range(draws)) / draws
+    return sum(_long(choose_action(keeper, players, GOAL, None, build_up=True)) for _ in range(draws)) / draws
+
+
+def _long(option) -> bool:
+    return option.lofted and not option.lob  # relance longue ; la passe lobée (`format-court/03d`) est une autre option
 
 
 def test_lofted_accuracy_matches_validated_points() -> None:
@@ -54,9 +58,10 @@ def test_lofted_accuracy_matches_validated_points() -> None:
     # v2-realisme/L38a, sans facteur propre : 47 / 64 / 80 % ; 39 / 56 / 72 % depuis le `format-court/03b` : le ballon va à la vitesse des
     # vrais (2 m/s de plus à l'arrivée), le receveur a moins de temps pour s'ajuster ; au sol, la même précision (la coupe physique fait le reste)
     target = _player("Cible", position=Vec2(60.0, 34.0))
-    for passing, expected in ((40, 0.39), (55, 0.56), (70, 0.72)):
+    # `format-court/03d` : en l'air, écarts 1,3 fois plus grands (`LOB_ERROR_FACTOR`, `L40c`) : 26 / 39 / 54 %
+    for passing, expected, lifted in ((40, 0.39, 0.26), (55, 0.56, 0.39), (70, 0.72, 0.54)):
         passer = _player("Passeur", position=Vec2(10.0, 34.0), attributes={"Passing": passing})
-        assert pass_accuracy_probability(passer, target, [], lofted=True) == pytest.approx(expected, abs=0.01)
+        assert pass_accuracy_probability(passer, target, [], lofted=True) == pytest.approx(lifted, abs=0.01)
         assert pass_accuracy_probability(passer, target, []) == pytest.approx(expected, abs=0.01)
 
 
@@ -86,26 +91,26 @@ def test_long_option_only_in_build_up_towards_high_postes_beyond_25_m_even_out_o
     # Vision 11 : portée 10 m ; la relance longue reste envisagée (schéma d'équipe, pas une passe à repérer)
     keeper, players = _scene(False, {"Vision": 11})
     random.seed(1)
-    lofted = [o for o in evaluate_options(keeper, players, GOAL, None, build_up=True) if o.lofted]
+    lofted = [o for o in evaluate_options(keeper, players, GOAL, None, build_up=True) if _long(o)]
     assert {o.target.name for o in lofted} == {"BU"}  # pas les centraux ni la sentinelle
-    assert not any(o.lofted for o in evaluate_options(keeper, players, GOAL, None))  # hors zone de construction
+    assert not any(_long(o) for o in evaluate_options(keeper, players, GOAL, None))  # hors zone de construction
     near = [p if p.name != "BU" else _player("BU", poste="BU", position=Vec2(5.0 + LONG_PASS_M - 1.0, 34.0))
             for p in players]
-    assert not any(o.lofted for o in evaluate_options(keeper, near, GOAL, None, build_up=True))  # à moins de 25 m
+    assert not any(_long(o) for o in evaluate_options(keeper, near, GOAL, None, build_up=True))  # à moins de 25 m
     far = [p if p.name != "BU" else _player("BU", poste="BU", position=Vec2(5.0 + max_pass_reach_m() + 2.0, 34.0))
            for p in players]
-    assert not any(o.lofted for o in evaluate_options(keeper, far, GOAL, None, build_up=True))  # hors de portée
-    assert not any(o.lofted for o in evaluate_options(keeper, players, GOAL, None, build_up=True, one_touch=True))
+    assert not any(_long(o) for o in evaluate_options(keeper, far, GOAL, None, build_up=True))  # hors de portée
+    assert not any(_long(o) for o in evaluate_options(keeper, players, GOAL, None, build_up=True, one_touch=True))
 
 
 def test_long_value_counts_the_contested_landing() -> None:
     keeper, players = _scene(False)
     random.seed(1)
-    option = next(o for o in evaluate_options(keeper, players, GOAL, None, build_up=True) if o.lofted)
+    option = next(o for o in evaluate_options(keeper, players, GOAL, None, build_up=True) if _long(o))
     target = option.target
     alone = [p for p in players if p.name != "Def"]
     random.seed(1)
-    free = next(o for o in evaluate_options(keeper, alone, GOAL, None, build_up=True) if o.lofted)
+    free = next(o for o in evaluate_options(keeper, alone, GOAL, None, build_up=True) if _long(o))
     assert 0.0 < LONG_BALL_WON < 1.0 and target.name == "BU"
     assert free.value > option.value  # un avant-centre marqué vaut moins (gêne du receveur, comme au sol)
 
@@ -120,7 +125,8 @@ def test_keeper_plays_short_without_pressing_and_long_under_high_pressing() -> N
 
 def _defender_passes(pressed: bool, draws: int = 1000) -> tuple[float, float]:
     """Central porteur à 25 m de son but, avant-centre à 46 m marqué, gardien adverse sur sa ligne ; adversaires loin, ou
-    quatre dans ses 35 m sur ses solutions courtes et sur lui (pressing haut). Part de relances longues parmi ses passes,
+    cinq dans ses 35 m sur ses solutions courtes, gardien compris, et sur lui (pressing haut ; gardien laissé libre
+    avant le `format-court/03d` : il lui redonne le ballon, mieux gardé qu'un long ballon disputé). Part de relances longues parmi ses passes,
     et parmi toutes ses décisions (revue de l'expert, A1)."""
     holder = _player("DCg", position=Vec2(25.0, 20.0))
     mates = [_player("GK", poste="GK", position=Vec2(5.0, 34.0)), _player("DCd", position=Vec2(25.0, 48.0)),
@@ -129,14 +135,15 @@ def _defender_passes(pressed: bool, draws: int = 1000) -> tuple[float, float]:
     rivals = [_player("Def", "away", position=Vec2(74.0, 30.0)), _player("GKa", "away", "GK", Vec2(103.0, 34.0))]
     if pressed:
         rivals += [_player("A0", "away", "BU", Vec2(26.5, 47.0)), _player("A1", "away", "MOC", Vec2(33.0, 31.5)),
-                   _player("A2", "away", "AG", Vec2(31.0, 6.5)), _player("A3", "away", "BU", Vec2(27.0, 21.5))]
+                   _player("A2", "away", "AG", Vec2(31.0, 6.5)), _player("A3", "away", "BU", Vec2(27.0, 21.5)),
+                   _player("A4", "away", "BU", Vec2(7.0, 32.5))]
     else:
         rivals += [_player(f"A{i}", "away", "BU", Vec2(85.0, 10.0 + 15.0 * i)) for i in range(4)]
     players = [holder, *mates, *rivals]
     random.seed(20260923)
     actions = [choose_action(holder, players, GOAL, rivals[1], build_up=True) for _ in range(draws)]
     passes = [a for a in actions if a.kind == "pass"]
-    return sum(a.lofted for a in passes) / len(passes), sum(a.lofted for a in actions) / draws
+    return sum(a.lofted and not a.lob for a in passes) / len(passes), sum(a.lofted and not a.lob for a in actions) / draws
 
 
 def test_defender_plays_long_more_often_under_high_pressing() -> None:
