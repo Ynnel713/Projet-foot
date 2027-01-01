@@ -4984,3 +4984,10 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : reconnaissance des joueurs aux seuls rendez-vous (proposée par Claude, refusée par Fred et par l'expert : une lente uniformisation passerait inaperçue) ; relecture de l'idée seule (n'aurait pas montré les défauts de code du `03d`).
 - **À vérifier** : durée réelle des lots 1.02 à 1.04, comparée au `03d` ; gain supposé de 1 à 2 h sur un lot difficile, non mesuré.
 - **Statut** : décision du propriétaire du 01/01/2027 (citations ci-dessus), sur avis consultatifs de Fred et de l'expert.
+
+### DEC-391 — Notes du second joueur d'un duel : quatre combinaisons gardées
+- **Date** : 01/01/2027
+- **Ticket** : `format-court/1.02` (D-149)
+- **Citation** : « Oui, j'accepte les quatre combinaisons ».
+- **Décision** : restent ensemble, chacune avec son rôle : défenseur face au dribble (Tackling, Anticipation, Decisions, Agility) ; porteur pressé (Agility, Acceleration, Pace, Dribbling) ; appel dans le dos (Vision et Passing du porteur) ; gardien face au tir (Reflexes, Agility, One on Ones, Eccentricity, Anticipation). Table « Second joueur d'un duel » de `docs/CARTE_ATTRIBUTS_V2.md` ; toute note ajoutée ou sans effet fait échouer `tests/test_attribut_99_contre_11.py`. Aucun changement du jeu.
+- **Statut** : décision du propriétaire du 01/01/2027 (citation ci-dessus), sur avis de l'expert et de Claude.

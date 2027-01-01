@@ -45,21 +45,21 @@ Sans elles, le reste serait faux ou caché : un beau dribble ne vaut rien si per
 | N° | Lot | Ce qu'on voit | Tickets et dettes repris |
 |---|---|---|---|
 | 1.01 | **Ballons en l'air (`03d`)** | passes lobées, ballon piqué, hauteur visible ; **livré le 01/01/2027** | `L40c`, `L40d`, D-165, D-167, D-121, D-61 |
-| 1.02 | **Mesurer la variété** | un seul script pour passes, centres, têtes, contrôles, duels ; identité sur des joueurs ordinaires ; **référence fixe** pour tous les lots suivants ; le contrôle des notes lit aussi le second joueur d'un duel | D-149, D-172, D-25 |
+| 1.02 | **Mesurer la variété** | un seul script pour passes, centres, têtes, contrôles, duels ; identité sur des joueurs ordinaires ; **référence fixe** pour tous les lots suivants ; le contrôle des notes lit aussi le second joueur d'un duel ; **livré le 01/01/2027** | D-149, D-172, D-25 |
 | 1.03 | **L'axe se défend** | au contact, le défenseur dispute le ballon ; sans pluie de fautes | D-163, D-168, D-82, D-146, D-77, D-145, D-43, D-53, `L23`, `L26` |
 | 1.04 | **Recevoir serré ou lancé coûte** | le contrôle échappe parfois ; le porteur connaît son vrai risque. **Réglé avec le 1.03, comme un seul dosage** : 14 % de ballons perdus en 5 s au milieu, 24 devant le but (6 et 9 aujourd'hui) | D-139, D-128, D-175, D-61 (part des dégagements reprise), `L27` (pression), `L17c`, D-69, D-75, D-119 |
 | 1.05 | **La défense près de son but** | dernière ligne à sa place ballon à 25-40 m, alignée, sans trou ; l'axe devant la surface n'est plus vide | D-86, D-87, D-88, D-68, D-24, D-10, D-13, D-59, D-74 |
-| 1.06 | **Attaquer le côté (`03k`)** | ailiers larges, latéraux qui montent et qu'un partenaire couvre, renversements : on sert le couloir | D-142, D-147, D-141, D-58, D-09, D-16, D-39, D-140, D-05, `L161` |
+| 1.06 | **Attaquer le côté (`03k`)** | ailiers larges, latéraux qui montent et qu'un partenaire couvre, renversements : on sert le couloir | D-142, D-147, D-141, D-58, D-09, D-16, D-39, D-140, D-179, D-05, `L161` |
 | 1.07 | **Le bon pied de chaque joueur** | données complétées (connu pour 39 % des joueurs) ; rien d'autre ne change encore | `L83` (données) |
-| 1.08 | **Déborder ou repiquer** | bon pied : extérieur, vers la ligne ; inversé : il repique, le latéral double ; le défenseur ferme l'un, il prend l'autre ; ailiers enfin distincts | `L48`, D-151, D-153 |
-| 1.09 | **Centrer, et la tête au but** | en retrait, premier poteau, second ; la tête dépend de la façon dont le ballon arrive (`v2engine/contact.py`, constantes à valider avant) | `L39`, D-03, D-121 (vitesse du centre), D-122, D-123 |
+| 1.08 | **Déborder ou repiquer** | bon pied : extérieur, vers la ligne ; inversé : il repique, le latéral double ; le défenseur ferme l'un, il prend l'autre ; ailiers enfin distincts | `L48`, D-151, D-153, D-178 |
+| 1.09 | **Centrer, et la tête au but** | en retrait, premier poteau, second ; la tête dépend de la façon dont le ballon arrive (`v2engine/contact.py`, constantes à valider avant) | `L39`, D-03, D-121 (vitesse du centre), D-122, D-123, D-179 |
 | 1.10 | **Le gardien et la défense sur un centre haut** | il sort capter ou boxer, ou reste ; le défenseur dégage sur le côté, pas toujours droit devant. **Livré avec le 1.09**, sinon pluie de buts de la tête | `L58` (gardien), D-80, D-81 |
 | 1.11 | **Occuper la surface** | trois dans la surface (1,6 aujourd'hui, les milieux n'arrivent jamais), abords, soutien, latéral opposé, retrait | fiche `03k`, D-04 |
 | 1.12 | **Défendre un centre** | qui prend le premier poteau, le second, le retrait ; qui suit l'arrivant, qui sort sur le centreur | D-57, D-89, D-73 |
 | 1.13 | **Une équipe d'un seul bloc** | plus d'équipe coupée en deux ni d'attaquants 6 m hors-jeu | D-160, D-161, D-174, D-49, D-38, D-135, D-08 |
 | 1.14 | **Jouer vers l'avant** | moins de passes en retrait ; plus de passe à travers un groupe ; une bonne vision sert enfin | D-166, D-173 (ballon piqué), D-167 (reste), D-72, D-50, D-51, D-52, D-76, D-26 |
 | 1.15 | **Devant le but, c'est plus dur** | moins d'attaquants seuls face au gardien (2,3 par match court, environ 0,9 en vrai) | D-150, D-83, D-148, D-109, D-02 |
-| 1.16 | **Des contrôles propres** | plus de ballon qui bondit, de contrôle qui avance tout seul, de demi-tour instantané | D-162, D-105, D-42, D-175 |
+| 1.16 | **Des contrôles propres** | plus de ballon qui bondit, de contrôle qui avance tout seul, de demi-tour instantané | D-162, D-105, D-42, D-175, D-178 |
 | 1.17 | **Voir les duels et les têtes** | tacle debout et glissé, joueur à terre, tête, ballon qui quitte le pied sans saut | `E06` (partie), D-117, D-79, D-84 |
 
 **Après le 1.17** : réglage du nombre de buts (400 matchs contre la référence fixe), contrôle des notes « 99 contre 11 », et **un match regardé par le propriétaire**. Contrôle des notes aussi après le 1.12.
@@ -77,7 +77,7 @@ Ce que vous demandez de voir : frappes, arrêts, dribbles, défense, appels, com
 | 2.05 | **Frappes : ras de terre, puissante, placée** | croisée, décroisée ; rebond avant la ligne ; le tireur se juge bien de loin | `L84` (moitié), D-124, D-169, D-171 |
 | 2.06 | **Frappes : enroulée et lob** | trajectoire courbe, à l'écran aussi ; lob sur gardien avancé | `L84`, `L100d` |
 | 2.07 | **Frappes : volée, et face au gardien** | volée, demi-volée ; dribbler le gardien, feinter la frappe ; ballon dévié | `L31`, `L34`, D-110 |
-| 2.08 | **Gardien : comment il touche le ballon** | bloqué, capté, boxé, repoussé dans l'axe ou de côté et en hauteur, bout des doigts, poteau, corner, relâché ; remplace le tirage actuel | D-125, D-115, D-95, D-94, D-97 |
+| 2.08 | **Gardien : comment il touche le ballon** | bloqué, capté, boxé, repoussé dans l'axe ou de côté et en hauteur, bout des doigts, poteau, corner, relâché ; remplace le tirage actuel | D-125, D-115, D-95, D-94, D-97, D-177 |
 | 2.09 | **Gardien : face-à-face et second ballon** | arrêt du pied, de la jambe, en croix ; en deux temps, double arrêt | D-111, D-113, D-116, D-118, D-120, D-14, D-106, D-132 |
 | 2.10 | **Gardien : place, hors de sa surface, relances** | gardiens reconnaissables | `L102`, `L166`, D-103, D-104, D-112, D-96 |
 | 2.11 | **Dribbles : feinte et rythme** | feinte de corps, changement d'allure, fixer puis décaler ; tourner avec le ballon a un coût | `L25`, D-27 |
@@ -149,6 +149,10 @@ Ce qui arrive une fois tous les dix matchs, ou n'a pas d'effet sur le jeu.
 - **Une gêne ne compte qu'une fois** : sur un même joueur, on mesure l'effet cumulé (tacle et contrôle serré ; contact et précision de la tête ; élan, déséquilibre et pied faible ; fatigue et erreurs).
 - Les constantes sont présentées au propriétaire, groupées à chaque rendez-vous.
 - Dettes « acceptées » : citées ici pour être relues, pas forcément corrigées.
+
+### Contact balle-corps (lots 1.09 et 2.03)
+
+Description donnée par le propriétaire (01/01/2027), module `v2engine/contact.py`, **pas encore codé** : « pour chaque frappe/tête, calcule le vecteur vitesse relatif balle-joueur, l'angle d'incidence et le point de contact. La qualité/puissance = projection du vecteur balle sur la direction d'action × vitesse relative × facteur de surface, avec forte perte si la balle arrive de derrière ou de côté. » Tête au 1.09, pied au 2.03, même module. Existe déjà, à reprendre et non à doubler : le choc tête contre ballon de la remise (`tete.strike`). Constantes (facteur de surface, pertes selon l'angle) proposées au propriétaire avant le code.
 
 ### Règle de l'arrêt (lot 2.08)
 

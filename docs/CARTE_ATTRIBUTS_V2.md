@@ -261,6 +261,24 @@ Ligne retirée le 24/12/2026 (DEC-266, propriétaire : « Retirer (Recommandé) 
 
 Limite connue (`v2-realisme/L55c`) : Heading agit aussi sur la chance du duel aérien, par l'écart de timing tiré dans `match._draw_timing` et passé à `duel_aerien.win_probability` par un paramètre nul par défaut, que ce test ne remplit pas ; le cumul de Heading avec Jumping Reach, Taille et Strength n'y est donc pas vu. Il est voulu (DEC-229) ; `tests/test_v2engine_timing_saut.py` n'y teste que l'effet de Heading seul, à taille, détente et force égales.
 
+### Second joueur d'un duel (`format-court/1.02`, D-149)
+
+Notes du second joueur nommé par une fonction de résolution (le défenseur face au dribbleur, le porteur face au presseur, le gardien face au tireur) qui changent ensemble la même sortie, 99 contre 11, 32 graines. Une ligne par fonction et par joueur ; toute note absente de sa ligne, ou qui n'agit plus, fait échouer `tests/test_attribut_99_contre_11.py`.
+
+| Grandeur | Notes | Rôle de chacune | Décision |
+|---|---|---|---|
+| `duel.take_on_probability:defender` | Anticipation, Decisions, Tackling | Tackling : gagner le duel ; Anticipation et Decisions : lire le geste (contexte `LIRE_LE_GESTE`, un seul calcul) | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `duel.hook_probability:defender` | Agility, Anticipation, Decisions, Tackling | idem ; Agility : temps pour se retourner sur le crochet | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `defense.standoff_margin_m:holder` | Acceleration, Agility, Dribbling, Pace | menace du porteur, en mètres gagnés au départ : se tourner (Agility), démarrer (Acceleration), vitesse de pointe (Pace), part gardée balle au pied (Dribbling) | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `off_ball.depth_run_probability:holder` | Passing, Vision | le coureur n'appelle que si le porteur peut le voir (Vision) et le servir (Passing) | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `shooting.occasion_quality:keeper` | Agility, Anticipation, Eccentricity, One on Ones, Reflexes | Reflexes : temps de réaction ; Agility : vitesse du plongeon ; One on Ones : portée debout, en face-à-face seulement ; Eccentricity : partir tôt ; Anticipation : du bon côté | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `shooting.shot_outcome_shares:keeper` | Agility, Anticipation, Eccentricity, One on Ones, Reflexes | Reflexes : temps de réaction ; Agility : vitesse du plongeon ; One on Ones : portée debout, en face-à-face seulement ; Eccentricity : partir tôt ; Anticipation : du bon côté | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `shooting.physical_shot_chance:keeper` | Agility, Anticipation, Eccentricity, One on Ones, Reflexes | Reflexes : temps de réaction ; Agility : vitesse du plongeon ; One on Ones : portée debout, en face-à-face seulement ; Eccentricity : partir tôt ; Anticipation : du bon côté | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `shooting.physical_block_probability:keeper` | Agility, Anticipation, Eccentricity, One on Ones, Reflexes | Reflexes : temps de réaction ; Agility : vitesse du plongeon ; One on Ones : portée debout, en face-à-face seulement ; Eccentricity : partir tôt ; Anticipation : du bon côté | propriétaire, 01/01/2027 (`format-court/1.02`, DEC-391 : « Oui, j'accepte les quatre combinaisons ») |
+| `duel_aerien.win_probability:b` | Jumping Reach, Strength, Taille | même loi que pour le premier joueur, lignes `duel_aerien.win_probability` ci-dessus | propriétaire, 13/12/2026 |
+
+Sans effet mesuré, à savoir : aucune note du receveur n'entre dans la réussite d'une passe (`possession.pass_success_probability`) ; la qualité de son contrôle se joue à part, à la réception.
+
 ### Audit du moteur (26/10/2026)
 
 | # | Constat | Verdict | Suite |

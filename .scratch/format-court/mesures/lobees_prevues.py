@@ -17,7 +17,7 @@ def un(a):
             L.append((h.name,h.team,act.target.name,(('centre' if act.cross else 'piqué' if act.through else 'lobée' if act.lob else 'relance'),'libre' if g==0 else 'gêné' if g<.6 else 'serré'),ps(h,m,op,lofted=True,cross=act.cross)*w))
         return act
     match.choose_action=ch
-    c=load_clubs(CLUBS_PATH,'Ligue 1'); random.seed(20260923+k); t=match.simulate_match(c[(2*k)%len(c)],c[(2*k+1)%len(c)],record_every=2,duration_minutes=24.0); match.choose_action=vrai
+    c=load_clubs(CLUBS_PATH,'Ligue 1'); random.seed(20260923+k); t=match.simulate_match(c[(2*k)%len(c)],c[(2*k+1)%len(c)],record_every=2); match.choose_action=vrai
     team={p.name:p.team for p in t.ticks[0].players}; dt=t.tick_seconds; E=[e for e in t.events if e.kind=='passe']; j=0
     for h,tm,tg,d,p in L:
         n=next((n for n in range(j,min(len(E),j+150)) if E[n].player==h and E[n].other==tg and E[n].detail in ("centre","relance longue","passe lobée","ballon piqué")),None)
