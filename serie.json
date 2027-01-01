@@ -1,0 +1,37 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "buts-j45",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-j45",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "buts-j40",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie} plonge=4",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-j40",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} plonge=4",
+   "reunir": ""
+  }
+ ]
+}

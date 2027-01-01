@@ -262,7 +262,7 @@ def _stepped_path(speed_mps: float, dt: float) -> tuple[tuple[float, ...], tuple
 # 10 min) ; une passe aérienne en ajoute une par vitesse. Mémoire bornée : vidée au-delà de `_AIR_TABLES_MAX` tables.
 # Chaque pas est calculé par les mêmes opérations que la boucle d'origine : valeurs identiques au bit près.
 _AIR_TABLES: dict[tuple[float, float], tuple[list[tuple[float, float]], list[float], list[float]]] = {}
-_AIR_TABLES_MAX = 64
+_AIR_TABLES_MAX = 512
 # Prolongement d'une table sous verrou (réserve A1 de l'expert au 01b : l'API joue des matchs dans des fils d'exécution
 # du même processus ; deux fils qui prolongeraient la même table en même temps y écriraient un pas en double). Les
 # lectures se font sans verrou : un pas n'est visible dans `ends` qu'une fois écrit dans `steps`.

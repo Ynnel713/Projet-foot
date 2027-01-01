@@ -151,9 +151,9 @@ def test_shots_use_the_engine_step_travel_time() -> None:
     """Fusion du temps de vol des tirs (recommandation de l'expert du 14a1) : `shooting` lit `travel_time_s` au pas."""
     from v2engine.shooting import _ENGINE_TICK_S, _flight_distance_m, _flight_time_s
     for distance in (5.0, 16.0, 30.0):
-        assert _flight_time_s(distance) == freinage.travel_time_s(distance, 30.0, _ENGINE_TICK_S, airborne=True)
-        assert _flight_distance_m(_flight_time_s(distance)) == pytest.approx(distance, abs=1e-9)
-    assert _flight_time_s(1000.0) == math.inf
+        assert _flight_time_s(distance, 30.0) == freinage.travel_time_s(distance, 30.0, _ENGINE_TICK_S, airborne=True)
+        assert _flight_distance_m(_flight_time_s(distance, 30.0), 30.0) == pytest.approx(distance, abs=1e-9)
+    assert _flight_time_s(1000.0, 30.0) == math.inf
 
 
 # --- en vol : traînée seule (ticket v2-realisme/14a2b) ---

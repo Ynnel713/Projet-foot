@@ -28,17 +28,21 @@ from v2engine.shooting import ONE_ON_ONE_RANGE_M, one_on_one
 # proposées par Claude et validées par délégation du propriétaire le 06/11/2026) : le gardien se tient sur la bissectrice
 # de l'angle ballon-poteaux, à une distance de sa ligne qui croît avec la distance du ballon à son but : `DEPTH_M[0]`
 # quand le ballon est à `BALL_DISTANCE_M[0]` ou moins, `DEPTH_M[1]` à `BALL_DISTANCE_M[1]` ou plus (de la distance de tir
-# aux abords de la surface : près de sa ligne ; loin : avancé), toujours dans sa surface. Écart toléré à la bissectrice au
+# aux abords de la surface : près de sa ligne ; loin : avancé), toujours dans sa surface. `format-court/03h` : table `DEPTH_POINTS`
+# lue sur 20 vrais matchs SkillCorner (`gardien_reel.py`) : à la frappe, médiane 2,0 m pour un tireur à 8-12 m, 2,6 à 20-25, 2,8 à
+# 25-31 ; 5,5 m ballon à 35-40, 7,6 à 40-45 (avant : droite de 1,5 à 8 m entre 12 et 40 m, soit 5,2 m à 28). `BALL_DISTANCE_M` :
+# bornes entre lesquelles la hauteur de la ligne défensive se met à compter. Écart toléré à la bissectrice au
 # moment des tirs, seuil de contrôle du banc : `BISECTOR_TOLERANCE_M`.
 DEPTH_M = (1.5, 8.0)
-BALL_DISTANCE_M = (12.0, 40.0)
+DEPTH_POINTS = ((5.0, 1.5), (12.0, 2.0), (20.0, 2.6), (30.0, 2.9), (40.0, 6.5), (45.0, 8.0))  # (ballon, gardien), m de son but
+BALL_DISTANCE_M = (30.0, 45.0)
 BISECTOR_TOLERANCE_M = 2.0
 
 # Hauteur selon la ligne défensive (ticket v2-realisme/03c ; chiffres réels non trouvés, ordres de grandeur, constantes
 # proposées par Claude et validées par délégation du propriétaire le 07/11/2026) : quand le ballon est loin, le gardien
 # couvre l'espace derrière la ligne. Profondeur visée = `LINE_RATIO` x hauteur de la ligne (depuis son but), plafonnée à
 # `DEPTH_LINE_MAX_M` (dans la surface, 16,5 m) ; elle ne compte que si elle dépasse la profondeur de 03b, et d'autant
-# plus que le ballon est loin (même pente de 12 m à 40 m). Aucun retard : il lit la ligne du bloc à l'instant même.
+# plus que le ballon est loin (`BALL_DISTANCE_M`). Aucun retard : il lit la ligne du bloc à l'instant même.
 LINE_RATIO = 0.4
 DEPTH_LINE_MAX_M = 16.0
 
@@ -101,9 +105,11 @@ WHIM_EXTRA_M = 8.0
 # est loin de sa place, puis petits pas (`FACE_CREEP_INTENSITY` de sa vitesse max, environ 1 m/s) quand le porteur arme ;
 # avant, il marchait dès que le porteur était à 16 m ou moins de lui, même loin de sa place. Seuil de contrôle du banc :
 # arrêté = sous `FACE_STOPPED_MPS` au moment du tir.
+# `format-court/03h` : avance recalée sur 41 vraies frappes d'un tireur seul, gardien à 2,6 m de sa ligne (tireur à 10-16 m) et
+# 3,1 m (16-31 m), quart le plus avancé à 4 m (0,25 et 6 m avant).
 FACE_RANGE_M = ONE_ON_ONE_RANGE_M  # défini dans `shooting` depuis le ticket v2-attributs-restants/03b1 (arrêt)
-FACE_ADVANCE_SHARE = 0.25
-FACE_DEPTH_MAX_M = 6.0
+FACE_ADVANCE_SHARE = 0.2
+FACE_DEPTH_MAX_M = 4.0
 FACE_CREEP_INTENSITY = 0.12
 FACE_STOPPED_MPS = 1.5
 
@@ -355,7 +361,9 @@ def depth_for_ball(distance_m: float, line_m: float | None = None, factor: float
     (`depth_factor`, Rushing Out, ticket 03b3a) étire ou réduit la hauteur au-delà de `DEPTH_M[0]`."""
     near, far = BALL_DISTANCE_M
     share = min(1.0, max(0.0, (distance_m - near) / (far - near)))
-    depth = DEPTH_M[0] + (DEPTH_M[1] - DEPTH_M[0]) * share
+    at = min(max(distance_m, DEPTH_POINTS[0][0]), DEPTH_POINTS[-1][0])
+    (d0, p0), (d1, p1) = next(pair for pair in zip(DEPTH_POINTS, DEPTH_POINTS[1:]) if at <= pair[1][0])
+    depth = p0 + (at - d0) / (d1 - d0) * (p1 - p0)
     if line_m is not None:
         depth += share * max(0.0, min(DEPTH_LINE_MAX_M, LINE_RATIO * line_m) - DEPTH_M[1])
     return DEPTH_M[0] + (depth - DEPTH_M[0]) * factor

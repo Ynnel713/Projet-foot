@@ -1,8 +1,10 @@
 """Gardien et centraux balle au pied (D-71, `03b` puis `03h`) : temps dehors, adversaire le plus proche au lâcher, ballons perdus.
-python imprudence.py jouer DEBUT N DOSSIER | lire DOSSIER..."""
+python imprudence.py jouer DEBUT N DOSSIER [réglages] | lire DOSSIER..."""
 import sys,os,json,glob,random,math; sys.path[:0]=[os.getcwd(),os.getcwd()+'/src']
 from collections import Counter
-def un(k):
+def un(a):
+    k,*reg=a; sys.path.insert(0,'.scratch/format-court/mesures'); import lateral
+    for z in reg: n,v=z.split('='); assert lateral.poser(n,float(v))
     import scripts.processus
     from ligue1sim.clubs import load_clubs; from ligue1sim.season import CLUBS_PATH
     from v2engine import match
@@ -12,6 +14,7 @@ def un(k):
         if ep is None: return
         q=ep['q']; r[q+' prises']+=1; r[q+' s']+=ep['s']; r[q+' avance']+=ep['x1']-ep['x0']
         if ep['dehors']: r[q+' sorties']+=1; r[q+' s dehors']+=ep['dehors']; r[q+' sorties, adversaire à 3 m au lâcher']+=ep['d']<=3; r[q+' sorties, à 5 m']+=ep['d']<=5; r[q+' sorties perdues']+=suite is False; r[q+' le plus loin']+=ep['max']
+        r[q+' reçu hors surface']+=ep['x0']>16.5; r[q+' lâché hors surface']+=ep['x1']>16.5; r[q+' lâché à 25 m et plus']+=ep['x1']>25; r[q+' avance de 8 m et plus']+=ep['x1']-ep['x0']>=8
         r[q+' lâcher à 2 m']+=ep['d']<=2; r[q+' perdues']+=suite is False
     for x in t.ticks:
         h=next((p for p in x.players if p.name==x.ball.holder),None)
@@ -33,4 +36,4 @@ if __name__=='__main__':
     else:
         from concurrent.futures import ProcessPoolExecutor
         a,n,d=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-        with ProcessPoolExecutor(4) as e: json.dump(list(e.map(un,range(a,a+n))),open(os.path.join(d,f'imprudence-{a}.json'),'w'))
+        with ProcessPoolExecutor(4,max_tasks_per_child=1) as e: json.dump(list(e.map(un,[(k,*sys.argv[5:]) for k in range(a,a+n)])),open(os.path.join(d,f'imprudence-{a}.json'),'w'))

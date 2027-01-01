@@ -115,7 +115,7 @@ def test_in_the_match_loop_a_fumbled_catch_is_a_loose_ball_in_the_box(monkeypatc
     assert handlings == [40.0]  # la note du gardien qui arrête
     assert shot.outcome == PARRIED and shot.fumbled  # rangé avec les repoussés, marqué dans la trace
     assert ball.holder is None and ball.rebound
-    assert ball.velocity.length() <= 2.0 and ball.velocity.x < 0.0
+    assert ball.velocity.length() <= shooting.FUMBLE_SPEED_MPS[1] and ball.velocity.x < 0.0
     assert in_penalty_area("home", ball.position) and (ball.position - keeper.position).length() < 1.5
     held, ball, _ = _save(monkeypatch, _keeper(handling=40), fumbled=False)
     assert held.outcome == HELD and not held.fumbled and ball.holder == "Gardien"
