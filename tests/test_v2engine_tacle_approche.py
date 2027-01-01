@@ -49,7 +49,7 @@ def test_same_duel_front_side_behind_success_decreases_and_foul_increases() -> N
     front, side, behind = (tackle_probabilities(*_duel(a)) for a in (0.0, 90.0, 180.0))
     assert front[0] > side[0] > behind[0]
     assert front[1] < side[1] < behind[1]
-    # tacleur et porteur moyens : faute ~18 % de face, ~36 % par derrière ; les 30 % sont la moyenne des tacles tentés (`format-court/1.03`)
+    # tacleur et porteur moyens : faute ~18 % de face, ~36 % par derrière ; 30 % : Aggression médiane, au risque moyen (`format-court/1.03`)
     assert front[1] == pytest.approx(0.182, abs=0.005) and behind[1] == pytest.approx(0.364, abs=0.01)
 
 

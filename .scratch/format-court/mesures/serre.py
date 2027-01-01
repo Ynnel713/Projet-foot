@@ -44,6 +44,17 @@ def un(args):
     for r in reglages:
         if r.startswith("diviseur="):  # essai : facteur de faute d'approche et de glissé divisé par sa moyenne, au tacle seulement
             d, chances = float(r[9:]), duel._tackle_chances; duel._tackle_chances = lambda *a: (chances(*a)[0], chances(*a)[1] / d); continue
+        if r.startswith("avant="):  # essai 1.04 : il joue avant que le plus proche adversaire n'arrive sur lui (temps d'arrivée, moins `avant` secondes), plancher 0,2 s
+            from v2engine import decision, match, movement, possession
+            marge, attente = float(r[6:]), possession.reception_delay_s
+            def presse(joueur, adversaires=(), *a, **k):
+                d = attente(joueur, adversaires, *a, **k)
+                return d if joueur.poste == "GK" or not adversaires else min(d, max(0.2, min(movement.time_to_reach_s(o, joueur.position) for o in adversaires) - marge))
+            for m in (decision, match, possession): m.reception_delay_s = presse
+            continue
+        if r.startswith("premiere="):  # essai 1.04 : chance de penser à jouer en une touche x f, et gain de la pression g
+            from v2engine import decision
+            f, g = map(float, r[9:].split(",")); decision._ONE_TOUCH_IDEA_POINTS = tuple((n, p * f) for n, p in decision._ONE_TOUCH_IDEA_POINTS); decision.ONE_TOUCH_PRESSURE_GAIN = g; continue
         nom, v = r.split("="); m, nom = nom.split("."); m = importlib.import_module("v2engine." + m); assert hasattr(m, nom), r
         v = tuple(float(x) for x in v.split(",")) if "," in v else float(v); setattr(m, nom, v)
     from ligue1sim.clubs import load_clubs; from ligue1sim.season import CLUBS_PATH; from v2engine import match
@@ -72,26 +83,33 @@ def relever(k, t):
     return {"k": k, "serre": lire_images(images, [(x.minute * 60, x.team) for x in t.shots]), "buts": t.home_goals + t.away_goals, "tirs": len(t.shots), "fautes": len(t.fouls), "penaltys": sum(f.outcome == "penalty" for f in t.fouls),
             "pertes": sum(v for q, v in E.items() if q[0] == "perte"), "evenements": {" ".join(map(str, q)) if isinstance(q, tuple) else q: v for q, v in E.items()}}
 
+def lignes_reelles(images, possessions, tirs):
+    """Images du réel (t, n° d'image, {joueur: (équipe, x, y, gardien)}, jeu en cours) et possessions (début, fin en n° d'image, joueur) -> entrées de `lire_images`.
+    Le porteur vient des possessions du fournisseur : dans le suivi, son nom manque souvent au début et à la fin (`format-court/1.04`)."""
+    porteur = {}
+    for a, b, h in possessions:
+        for f in range(a, b + 1): porteur[f] = h
+    L, suite = [], None; s = lambda x, y, e: (x, y) if e == "home" else (105 - x, 68 - y)
+    for t, f, J, jeu in images:
+        h = porteur.get(f, porteur.get(f + 1)) if jeu else None; q = J.get(h)
+        if q is None: L.append((t, None, None, (0, 34), [], not jeu, None)); continue
+        e, x, y, gk = q; d = None if gk else sorted(math.hypot(x - u, y - v) for g, u, v, k in J.values() if g != e and not k)
+        L.append((t, e, h, (0, 34) if gk else s(x, y, e), d, False, None))
+    for i in range(len(L) - 1, -1, -1):  # équipe qui reprend après l'arrêt : le premier porteur
+        suite = L[i][1] or suite
+        if L[i][5]: L[i] = L[i][:6] + (suite,)
+    temps = {f: t for t, f, _, _ in images}
+    return L, [(temps[f // 2 * 2] - PAS_S, e) for f, e in tirs if f // 2 * 2 in temps]
+
 def reel(m):
-    from scripts.suivi_reel import read_skillcorner
-    images, suite, numeros = [], None, []
+    import csv; from scripts.suivi_reel import read_skillcorner
+    images, cote = [], {}
     for q in read_skillcorner(m):
-        if q.number % 2: continue
-        P = [p for p in q.players if p.role != "GK"]; h = next((p for p in q.players if p.id == q.holder), None); s = lambda p, e: (p.x, p.y) if e == "home" else (105 - p.x, 68 - p.y)
-        gk = h is not None and h.role == "GK"
-        d = None if gk else [] if h is None else sorted(math.hypot(h.x - p.x, h.y - p.y) for p in P if p.team != h.team)
-        numeros.append((q.number, q.period * 10000 + q.time_s)); images.append((q.period * 10000 + q.time_s, h.team if h else None, q.holder, s(h, h.team) if h and not gk else (0, 34), d, q.phase is None, None))
-    for i in range(len(images) - 1, -1, -1):  # équipe qui reprend après l'arrêt
-        q = images[i]; suite = (q[1] or suite) if not q[5] else suite
-        if q[5]: images[i] = q[:6] + (suite or None,)
-    import csv; f = glob.glob(f"data/externe/skillcorner/{m}/*dynamic_events.csv")[0]; cote = {}
-    for q in read_skillcorner(m): cote.update({p.id: p.team for p in q.players}); break
-    eq = {}
-    for q in csv.DictReader(open(f, encoding="utf-8")):
-        if q["event_type"] == "player_possession": eq.setdefault(q["player_id"], q["team_id"])
-    noms = {eq[j]: e for j, e in cote.items() if j in eq}; temps = {n: t for n, t in numeros}
-    tirs = [(temps.get(int(q["frame_end"]) // 2 * 2), noms.get(q["team_id"])) for q in csv.DictReader(open(f, encoding="utf-8")) if q["event_type"] == "player_possession" and q["end_type"] == "shot"]
-    return {"k": int(m), "serre": lire_images(images, [(t - PAS_S, e) for t, e in tirs if t is not None]), "tirs": len(tirs)}
+        cote.update({p.id: p.team for p in q.players})
+        if q.number % 2 == 0: images.append((q.period * 10000 + q.time_s, q.number, {p.id: (p.team, p.x, p.y, p.role == "GK") for p in q.players}, q.phase is not None))
+    R = [r for r in csv.DictReader(open(glob.glob(f"data/externe/skillcorner/{m}/*dynamic_events.csv")[0], encoding="utf-8")) if r["event_type"] == "player_possession"]
+    L, tirs = lignes_reelles(images, [(int(r["frame_start"]), int(r["frame_end"]), r["player_id"]) for r in R], [(int(r["frame_end"]), cote.get(r["player_id"])) for r in R if r["end_type"] == "shot"])
+    return {"k": int(m), "serre": lire_images(L, tirs), "tirs": len(tirs)}
 
 def lire(dossiers):
     for d in dossiers:
