@@ -1,0 +1,13 @@
+../fd2/lobees_prevues
+toutes 2979 prévu 0.733 gardé 0.709
+('centre', 'gêné') 1 prévu 0.498 gardé 1.000
+('centre', 'serré') 404 prévu 0.496 gardé 0.353
+('lobée', 'gêné') 861 prévu 0.837 gardé 0.865
+('lobée', 'libre') 516 prévu 0.945 gardé 0.894
+('lobée', 'serré') 861 prévu 0.633 gardé 0.666
+('piqué', 'gêné') 49 prévu 0.828 gardé 0.551
+('piqué', 'libre') 23 prévu 0.944 gardé 0.652
+('piqué', 'serré') 32 prévu 0.661 gardé 0.516
+('relance', 'gêné') 19 prévu 0.804 gardé 1.000
+('relance', 'libre') 8 prévu 0.940 gardé 0.938
+('relance', 'serré') 205 prévu 0.604 gardé 0.512

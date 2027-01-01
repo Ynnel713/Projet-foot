@@ -33,7 +33,7 @@ def _scene():
 
 
 def _pass(options):
-    return next(o for o in options if o.kind == "pass")
+    return next(o for o in options if o.kind == "pass" and not o.lofted)  # au sol : en l'air, personne ne la coupe
 
 
 def test_an_unseen_defender_on_the_lane_is_not_counted_so_the_pass_looks_safer_than_it_is() -> None:

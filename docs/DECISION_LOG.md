@@ -4945,3 +4945,24 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : plongeon 4,5 m/s (59 % des cadrés arrêtés, 3,1 buts) ; plafond de distance ou malus aux tirs lointains (interdit par l'expert et par la règle « aucune rustine ») ; pas chassés plus lents (chance de 26 m 1,4 à 1,8 fois le réel).
 - **À relire** : à l'étape 4, avec les frappes variées.
 - **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
+
+### DEC-386 — Variété des frappes et des gardiens, et fin de la délégation
+- **Date** : 01/01/2027
+- **Ticket** : étape 4, lots `04b`, `04c`, `04d` (`docs/FEUILLE_DE_ROUTE.md`, « Listes à tenir »)
+- **Citations** : « Je reprends le controle » ; « la variété est ultra importante » ; « Long shots pour les frappes a partir d'une certaine distance, plutôt finition pour les plus proches » ; « Rien d'urgent juste je vais que ce soit implementer. Je souhaite la même richesse pour les gardiens. Ballon capté, bloqué, dévié en corner, repoussé dans l'axe , repoussé sur le côté, arrêt en 2 temps etc la to do list doit rendre des gardiens très riches » ; « La qualité des arrêts dépend du niveau du gardien mais aussi de la frappe, certaines sont imparables, d'autres nécessitent de gros réflexes ou une belle détente etc. Modélisé ça proprement ».
+- **Décision** : la délégation de DEC-383 prend fin : réserves de fond et constantes sont de nouveau soumises au propriétaire. Tous les gestes de la liste doivent exister à la fin de l'étape 4, sans changer l'ordre des étapes. Long Shots hors de la surface, Finishing dedans : inchangé.
+- **Statut** : décision du propriétaire du 01/01/2027 (citations ci-dessus).
+
+### DEC-387 — Feuille de route : la même richesse dans tous les domaines
+- **Date** : 01/01/2027
+- **Ticket** : `docs/FEUILLE_DE_ROUTE.md`
+- **Citations** : « je souhaite avoir cette richesse dans tous les domaines » ; « Oui, réécris la feuille de route dans ce sens » ; « Ceci est urgent » (jeu sur les côtés et centres) ; « Ok enchaîne sur le 03k après ».
+- **Décision** : une liste cochée par secteur (passes, mouvements, contrôles, dribbles, défense, tête et seconds ballons, gardiens, frappes, erreurs, rythme) ; premier lot de l'étape 4 : les gestes se voient à l'écran ; défense, jeu de tête et erreurs deviennent de vrais lots ; rythme du match à l'étape 6 ; un match regardé par le propriétaire à la fin de chaque étape ; variété mesurée partout ; lot `03k` (côtés et centres) juste après le `03d`. Durée restante portée de 60 à environ 110 h (100 à 130).
+- **Statut** : décision du propriétaire du 01/01/2027 (citations ci-dessus).
+
+### DEC-388 — Feuille de route refondue : une note de priorité par lot
+- **Date** : 01/01/2027
+- **Ticket** : `docs/FEUILLE_DE_ROUTE.md`
+- **Citation** : « prends tout ce qui reste à implémenter dans la roadmap et accorde leur une note de priorité de 1 à 4 pour le moteur. Les 1 sont les prioritaires et passeront devant les 4. Refais la roadmap en implémentant ceci. L'ordre sera plus logique. Fais des lots un tout petit peu moins gros également quite à ce qu'il y en ai plus. Analyse bien avec les experts ». Et : « Ok, avance la fréquence des tacles ».
+- **Décision** : 65 lots de 2 à 3 h, notés de 1 à 4 (17, 27, 14 et 7), 200 à 260 h. Repris des deux avis : mesure de la variété et données du pied avancées ; tacles et contrôles réglés ensemble ; défense près du but avant les centres ; gardien et dégagements livrés avec les centres ; lot « défendre un centre », lot « transitions », lot « sortir le ballon sous pression » ; jeu vers l'avant, corners et erreurs remontés ; gros lots coupés ; trois rendez-vous de réglage des buts avec un match regardé. Toutes les dettes ouvertes et tous les anciens tickets ont un lot (contrôlé par programme). Avis consultatifs de Fred et de l'expert pris en compte.
+- **Statut** : validée par le propriétaire le 01/01/2027 : « Oui pour la feuille de route et le garde-fou » (garde-fou : course rapide des défenseurs centraux au niveau réel, lot `03d`).
