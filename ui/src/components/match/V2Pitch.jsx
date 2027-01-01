@@ -5,7 +5,7 @@ import { PITCH_COLORS } from "../../utils/teamColors";
 import PlayerMarker, { PLAYER_R, PlayerNumber, ReliefDefs } from "./PlayerMarker";
 import BallMarker from "./BallMarker";
 import { WAVE_AMPLITUDE_M, WAVE_CORNER_M } from "../../utils/v2NetWave";
-import { ballRadius, ballShadow } from "../../utils/v2BallHeight";
+import { ballRadius, ballShadow, ballStem } from "../../utils/v2BallHeight";
 import { ballInsideGoal, goalPartsOverBall, playerUnderGoal } from "../../utils/v2DrawOrder";
 
 // Terrain simple, réutilise seulement les COTES réelles de la V1 (pitchGeometry.json, dérivé de
@@ -271,6 +271,7 @@ export default function V2Pitch({ tick, seconds, warmUpFromS, numbers, lineups, 
   const ballGround = project(tick.ball.x, tick.ball.y);
   const ballR = ballRadius(ballZ);
   const shadow = ballShadow(ballZ);
+  const stem = ballStem(ballZ);
   // ordre de dessin autour des buts (ticket v2-hauteur-ballon/02b2) : parties de chaque but qui couvrent le ballon ;
   // joueurs entrés dans un filet dessinés sous les buts, les autres par-dessus (gardien sur sa ligne)
   const posts = [W / 2 - GOAL_WIDTH / 2, W / 2 + GOAL_WIDTH / 2];
@@ -347,6 +348,19 @@ export default function V2Pitch({ tick, seconds, warmUpFromS, numbers, lineups, 
             ry={shadow.r * COS}
             fill="black"
             opacity={shadow.opacity}
+            style={{ pointerEvents: "none" }}
+          />
+        )}
+        {stem > 0 && (
+          <line
+            data-ball-stem=""
+            x1={ballGround.x}
+            y1={ballGround.y}
+            x2={ballGround.x}
+            y2={project(tick.ball.x, tick.ball.y, ballZ).y}
+            stroke="white"
+            strokeWidth={0.12}
+            opacity={stem}
             style={{ pointerEvents: "none" }}
           />
         )}

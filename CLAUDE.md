@@ -16,7 +16,7 @@ Interface : PWA React (`ui/`) + API FastAPI (`api/`) ; Streamlit (`app.py`) hist
 Poste de développement : **session cloud, environnement `projet-foot`, depuis le 27/12/2026** (voir « Poste de développement » ; commandes équivalentes : `docs/agents/poste-cloud.md`, soit `uv run python -m <module>` et `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider`). Les commandes ci-dessous sont celles du PC Windows du propriétaire : Python s'y lance **toujours** par `.venv\Scripts\python.exe -m <module>`, jamais `uv run` ni `pytest.exe` (bloqués par le Contrôle intelligent des applications) ; scripts lancés comme modules (`-m scripts.bench_series`).
 - Application : `simulafoot.bat` (double-clic, à la racine) lance l'API (port 8000) et l'UI (Vite :5173) et ouvre le navigateur. À la main : `.venv\Scripts\python.exe -m uvicorn api.main:app --port 8000` et `npm run dev --prefix ui`.
 - Tests (PowerShell) : `$env:PYTHONHASHSEED=0; .venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`, répartis sur tous les cœurs par défaut (`-n auto` dans `addopts`, `acceleration-v2/01c`) ; `-n 0` pour la série. En parallèle, le résumé n'affiche pas les désélectionnés (`-n 0` les montre). `pytest` nu échoue (ticket 9). Marqueur `integration` exclu par défaut (`-m integration`, ~30 min en série). Session cloud Linux : `PYTHONHASHSEED=0 uv run pytest tests -q -p no:cacheprovider` (23 min 37 le 27/12/2026).
-- Attendu : **5 150 passés, 5 ignorés** (tests NLG) (`format-court/03j`, 01/01/2027, GitHub, suite courante, sans les tests des outils en archive) ; avec `OUTILS=1` : 6 428 passés, 5 ignorés (tests NLG) avant les derniers tests ajoutés. Un historique plus ancien est dans Git. Comptes à citer avec la machine. Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
+- Attendu : **5 164 passés, 5 ignorés** (tests NLG) (`format-court/03d`, 01/01/2027, GitHub, suite courante, sans les tests des outils en archive) ; avec `OUTILS=1` : 6 428 passés, 5 ignorés (tests NLG) avant les derniers tests ajoutés. Un historique plus ancien est dans Git. Comptes à citer avec la machine. Des tests NLG ignorés signalent un venv `simulafoot_nlg/.venv` absent.
 - UI, dans `ui/` : `npm run build` (OK) et `npm run lint` (0 erreur, 5 avertissements).
 - Mesures : `scripts/measure_geometry.py` (V1, graine d'audit 20260923), `scripts/measure_v2.py` et `scripts/v2_indicators.py` (V2).
 
@@ -36,10 +36,10 @@ Poste de développement : **session cloud, environnement `projet-foot`, depuis l
 - **Cadre** : deux périodes de 12 min à l'écran, chrono 0 à 90, 2,7 à 3 buts par match par plus d'occasions, jamais d'arcade, ni résumé, ni temps forts. Feuille de route, étapes et lots retirés : **`docs/FEUILLE_DE_ROUTE.md`** (remplace les six phases, les portes 4 et 5, `docs/NEXT_ACTIONS.md`).
 - **Aucun résultat imposé** : la fréquence des surprises sort du jeu ; elle se compare au réel selon l'écart de niveau (`scripts/v2_resultats.py`, cotes), et se corrige à la cause.
 - **Comparer au réel** : par minute de jeu, en parts, distances et durées ; jamais par match (24 min contre 90). Seuls les buts et les tirs ont une cible par match.
-- **Délégation** (propriétaire, 31/12/2026 : « Continue sans moi jusqu'à nouvel ordre ») : enchaîner les étapes de cette feuille de route sans attendre ; jamais `main`. Elle ne vaut pas accord sur les réserves de fond de l'expert (« Délégations ») ; une constante choisie par Claude est provisoire, écrite dans la fiche et présentée au propriétaire à son retour.
+- **Délégation terminée** (propriétaire, 01/01/2027 : « Je reprends le controle », DEC-386) : réserves de fond, constantes et ordre des lots lui sont soumis ; jamais `main`. Les constantes choisies pendant la délégation sont provisoires et lui sont présentées.
 
 ## Méthode allégée (décision du propriétaire du 31/12/2026, DEC-366 : « Oui, l'alléger »)
-- **Lots de 2 à 4 h** (propriétaire, 31/12/2026, DEC-374) regroupant d'anciens tickets qui vont ensemble, un effet visible chacun, sans porte ; une fiche courte par lot (`.scratch/format-court/issues/`) : but, classification, critère d'arrêt, critères chiffrés, résultat.
+- **Lots de 2 à 3 h, pris dans l'ordre de la feuille de route** (notes de priorité 1 à 4, propriétaire, 01/01/2027, DEC-388 ; DEC-374 avant) regroupant d'anciens tickets qui vont ensemble, un effet visible chacun, sans porte ; une fiche courte par lot (`.scratch/format-court/issues/`) : but, classification, critère d'arrêt, critères chiffrés, résultat.
 - **Essayer avant d'écrire** : un levier dans le processus de mesure, 100 à 200 matchs sur GitHub, avant tout code gardé. Un essai sans effet : une ligne dans la fiche.
 - **Par lot** : une série de 200 matchs contre la référence (même machine), la suite de tests, une clôture (les deux verdicts tant que le verrou les exige). Suite et séries sur GitHub (`scripts/suite_github.py`, `scripts/serie_github.py`).
 - **On garde** ce qui rapproche du but, gain prouvé (intervalle excluant 0), sans défaut choquant à l'écran ; ce qui se dégrade est cité dans la fiche, en dette si c'est durable.
@@ -87,7 +87,7 @@ Poste de développement : **session cloud, environnement `projet-foot`, depuis l
 ## Terminer un lot
 1. Critères chiffrés écrits avant le code ; tests du comportement ajouté ; suite courante passée (sur GitHub).
 2. Même graine, même match ; une série contre la référence ; identité et variété relevées.
-3. Contrôle « 99 contre 11 » complet (`-m integration`, environ 1 h) : **une fois par étape**, avec son dernier lot.
+3. Contrôle « 99 contre 11 » complet (`-m integration`, environ 1 h) : **aux rendez-vous de la feuille de route** (après les lots 1.12, 1.17, 2.10, 2.27 et la priorité 3).
 4. Fiche du lot remplie, dettes, `docs/DECISION_LOG.md` si le propriétaire a décidé, tableau `tickets-restants-2026.xlsx` (étape, onglet « Fait »).
 5. Clôture par `/valider-ticket-simulafoot`, commit, push sur la branche de travail ; jamais `main` sans demande.
 

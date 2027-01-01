@@ -87,6 +87,9 @@ BACKHEEL_ERROR_FACTOR = 1.8
 # chiffre réel non trouvé) : geste plus difficile qu'une passe au pied d'un partenaire, écarts élargis de ce facteur.
 # Première série : 4 points de réussite seulement entre les passeurs à moins de 50 et à plus de 70 de Passing.
 THROUGH_ERROR_FACTOR = 1.5
+# Ballon levé, centres exclus (lot v2-collectif/L40c ; validée par le propriétaire le 08/12/2026 ; chiffre réel non trouvé) :
+# écarts de direction et de longueur d'une passe au sol, élargis d'autant. Codée au `format-court/03d`.
+LOB_ERROR_FACTOR = 1.3
 PASS_ERROR_BOUND_SIGMAS = 3.0
 RECEIVER_ZONE_REACH_M = 1.0
 RECEIVER_CATCH_MPS = 0.8
@@ -335,6 +338,8 @@ def pass_error_sigmas(passer: PlayerState, receiver: PlayerState, opponents: Seq
         factor *= BACKHEEL_ERROR_FACTOR
     if through:  # passe en profondeur dans la course (lot v2-collectif/L40a)
         factor *= THROUGH_ERROR_FACTOR
+    if lofted and not cross:  # ballon levé (lot v2-collectif/L40c)
+        factor *= LOB_ERROR_FACTOR
     if one_touch and not header:
         factor /= one_touch_precision(passer)
     spread = 1.0
@@ -345,10 +350,14 @@ def pass_error_sigmas(passer: PlayerState, receiver: PlayerState, opponents: Seq
             _linear(note, PASS_LENGTH_SIGMA) * factor)
 
 
-def pass_travel_s(distance_m: float, cap_mps: float = MAX_PASS_MPS, arrival_mps: float = IDEAL_ARRIVAL_MPS) -> float:
+def pass_travel_s(distance_m: float, cap_mps: float = MAX_PASS_MPS, arrival_mps: float = IDEAL_ARRIVAL_MPS,
+                  lofted: bool = False) -> float:
     """Durée (s) du trajet d'une passe de `distance_m` lancée pour arriver à `arrival_mps` (`IDEAL_ARRIVAL_MPS`, ou la
-    vitesse du coureur pour une passe en profondeur dans sa course, lot v2-collectif/L40a) (`pass_aim`)."""
+    vitesse du coureur pour une passe en profondeur dans sa course, lot v2-collectif/L40a) (`pass_aim`). `lofted` : passe en
+    l'air, même vitesse de départ, freinée par l'air seul : 10 à 15 % plus courte (`format-court/03d`, D-121)."""
     speed = _launch_speed(distance_m, cap_mps, arrival_mps)
+    if lofted:
+        return freinage.travel_time_s(distance_m, speed, airborne=True)
     arrival = max(BALL_STOPPED_MPS, freinage.arrival_speed(speed, distance_m))  # moins si plafonnée (passe > ~66 m)
     return freinage.time_to_slow(speed, arrival)
 
@@ -388,9 +397,9 @@ def pass_success_probability(passer: PlayerState, receiver: PlayerState, opponen
     garder, sinon perdre le ballon), comme le risque de perte de la conduite (04a). Coupe par adversaire : table du 18g
     (remesurée au L38b), les adversaires après le premier atténués par `CUT_SHADOW` ;
     précise, `UNFORESEEN_CUT` en plus ; imprécise, `_MISS_NOT_LOST` selon la longueur. Le contrôle du receveur n'y entre
-    pas : raté, le ballon reste libre près de lui, ce n'est pas une perte. `lofted` : passe longue en l'air (ticket
-    v2-collectif/15a), que personne ne touche en vol : ni coupe ni coupe imprévue, seule la précision compte ; la
-    retombée disputée n'y entre pas (`decision.LONG_BALL_WON`). `header_cap_mps` : remise de la tête (ticket
+    pas : raté, le ballon reste libre près de lui, ce n'est pas une perte. `lofted` : centre, que personne ne touche en
+    vol : ni coupe ni coupe imprévue, seule la précision compte ; la retombée disputée n'y entre pas
+    (`decision.LONG_BALL_WON`). Les autres passes en l'air ont leur loi (`decision.AERIAL_WON`, `format-court/03d`). `header_cap_mps` : remise de la tête (ticket
     v2-realisme/L55a), jugée comme une passe au sol (coupes comprises) avec sa note et son plafond ; un plafond qui ne
     mène pas le ballon jusqu'au receveur (il meurt avant) la rend perdue."""
     length = passer.position.distance_to(receiver.position)
@@ -478,7 +487,7 @@ def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[Playe
     la tête (ticket v2-realisme/L55a), plafond du choc et note de la tête ; `header_spread` : difficulté du geste (L55b)."""
     distance = passer.position.distance_to(target.position)
     header = header_cap_mps is not None
-    travel_s = pass_travel_s(distance, header_cap_mps if header else _speed_cap_mps(passer, lofted), arrival_mps)
+    travel_s = pass_travel_s(distance, header_cap_mps if header else _speed_cap_mps(passer, lofted), arrival_mps, lofted)
     ideal = target.position + target.velocity * (travel_s * dosage_quality(passer, cross))  # dans la course, selon le dosage
     direction, length = pass_error_sigmas(passer, target, opponents, backheel, one_touch, lofted, cross, through,
                                           header, header_spread)
@@ -492,7 +501,7 @@ def pass_aim(passer: PlayerState, target: PlayerState, opponents: Sequence[Playe
 
 def pass_velocity(passer: PlayerState, target: PlayerState, opponents: Sequence[PlayerState] = (),
                   backheel: bool = False, one_touch: bool = False, lofted: bool = False) -> Vec2:
-    """Vitesse du ballon au départ d'une passe vers `pass_aim` : de quoi y arriver à ~6 m/s (plafond 30 m/s)."""
+    """Vitesse du ballon au départ d'une passe vers `pass_aim` : de quoi y arriver à ~8 m/s (plafond 30 m/s)."""
     return pass_launch(passer, target, opponents, backheel, one_touch, lofted)[0]
 
 
