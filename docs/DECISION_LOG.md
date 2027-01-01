@@ -4921,3 +4921,19 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : voir plus loin, grille de danger plate, arrivée à 9 m/s (4 buts), poids 0,25 à 0,5 (essais du lot).
 - **À relire** : le poids au `03d` ; la table à chaque changement du ballon.
 - **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.
+
+### DEC-383 — Le propriétaire valide d'avance les recommandations des experts
+- **Date** : 01/01/2027
+- **Ticket** : `format-court/03h` et lots suivants de la feuille de route, jusqu'à ce qu'il dise d'arrêter
+- **Citation** : « Continue automatiquement je valide automatiquement toutes les recommandations des experts donc ne me sollicite pas ».
+- **Décision** : les réserves de l'expert sont appliquées dans le lot, ou inscrites en dette quand l'expert le propose, sans question au propriétaire. Un verdict `REJECTED` se corrige toujours. Les choix de constantes et les gardes déplacées restent écrits et lui seront présentés. Rien dans `main` sans demande.
+- **Statut** : décision du propriétaire du 01/01/2027 (citation ci-dessus).
+
+### DEC-384 — Réglages du lot 03h (Claude, provisoire)
+- **Date** : 01/01/2027
+- **Ticket** : `format-court/03h`
+- **Décision** : vitesse des frappes selon la distance, le pied ou la tête (tables mesurées, `SHOT_POWER_PER_POINT` 0,003, `SHOT_SPEED_SPREAD` 0,12) ; `KEEPER_DIVE_MPS` 6 → 4,5 ; place du gardien mesurée (`DEPTH_POINTS`, face-à-face 0,25 → 0,2 et 6 → 4 m) ; `EMPTY_GOAL_COST_PER_S` 0,0025 ; erreur de jugement en part de la valeur de chaque option. `freinage._AIR_TABLES_MAX` 64 → 512 : mémoire de calcul des trajectoires, une par vitesse de frappe, résultats identiques. Gardes n° 18 et 22 : nouvelles références (43,6 → 54,9 ballons disputés ; 122,6 → 132,8 m, plafond 139,4).
+- **Conséquence sur des points validés** : objectifs du `03b` sur les pertes du gardien (0,36 et 0,58 par match) remplacés par le réel mesuré (2,9 par match court) ; plongeon du `05l` (6 m/s, 22/11/2026) recalé, il compensait des frappes toutes à 30 m/s.
+- **Alternatives rejetées** : erreur réduite de moitié ou agrandie ; prix d'un but contre son camp dans la passe en retrait ; plongeon à 4 et 5 m/s (essais du lot).
+- **À relire** : à l'étape 4, avec l'élan du tireur et les frappes variées.
+- **Statut** : constantes choisies par Claude sous la délégation du 31/12/2026, provisoires.

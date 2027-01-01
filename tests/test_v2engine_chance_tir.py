@@ -117,4 +117,5 @@ def test_the_scene_judges_the_shot_where_the_defenders_are_when_it_is_struck() -
     at_start.velocity = Vec2(vx, vy)
     stale = shooting.physical_block_probability(shooter, GOAL, [at_start])
     evaluated, rate = block_scene(from_line, offset, SHOTS, 5, defenders)
-    assert abs(evaluated - stale) > 0.01 and evaluated > stale
+    # l'écart se resserre depuis que la frappe va à sa vitesse réelle (`format-court/03h`) : le défenseur a couru plus loin
+    assert evaluated > stale + 0.002 and _agrees(evaluated, rate)

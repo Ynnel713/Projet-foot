@@ -191,7 +191,7 @@ def test_tipped_save_really_flies_over_the_bar_in_the_match_loop(monkeypatch) ->
     keeper = _p("K", PITCH_LENGTH_M - 1.0, MID - 1.0, "away", "GK")
     ball = _loose(90.0, MID, 0.0, toucher="H")
     match._keeper_save(ball, keeper, TIPPED, Vec2(90.0, MID), Vec2(PITCH_LENGTH_M, MID), "home", [keeper], 1.0,
-                       Vec2(104.0, MID - 1.0))
+                       Vec2(104.0, MID - 1.0), 23.0)
     assert ball.velocity.x > 0.0 and ball.vz > 0.0 and ball.last_toucher == "K"
     heights = []
     while ball.restart is None:

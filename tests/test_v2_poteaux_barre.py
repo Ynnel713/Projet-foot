@@ -9,6 +9,7 @@ import pytest
 
 from ligue1sim.pitch_geometry import GOAL_HEIGHT_M, GOAL_WIDTH_M
 
+from tests.scenes import fixed_shot_speed
 from v2engine import match
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
@@ -35,6 +36,7 @@ def _shoot(monkeypatch, at: Vec2, target_y: float, height_m: float = SHOT_AIM_HE
     keeper = _player("Gardien", "away", "GK", Vec2(PITCH_LENGTH_M - 1.0, GOAL_CENTER_Y - math.copysign(12.0, target_y)))
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     monkeypatch.setattr(match, "BLOCK_CHANCE", 0.0)
     target = Vec2(PITCH_LENGTH_M, GOAL_CENTER_Y + target_y)
     axis = Vec2(PITCH_LENGTH_M, GOAL_CENTER_Y) - at
@@ -92,7 +94,7 @@ def test_a_shot_on_the_middle_of_the_post_comes_back_into_play(monkeypatch) -> N
     assert scored is None and shots[0].woodwork == POTEAU and shots[0].outcome == WIDE
     assert ball.restart is None and ball.rebound and ball.shot_flight is None
     assert ball.velocity.x < 0.0  # renvoyé vers le terrain
-    assert ball.velocity.length() < match.SHOT_SPEED_MPS
+    assert ball.velocity.length() < 30.0
     assert shots[0].woodwork_exit in (EN_JEU_SOL, EN_JEU_AIR)
 
 
