@@ -1,0 +1,123 @@
+"""Ballon disputé (`format-court/1.03`) : un adversaire arrive à 2 m du porteur ; qui a le ballon ensuite ? Mêmes définitions pour le moteur et le réel.
+
+  python serre.py jouer DEBUT N DOSSIER [module.NOM=valeur …] | reel DOSSIER | lire DOSSIER [DOSSIER…]
+
+Épisode : première image d'une possession de joueur de champ où un adversaire est à 2 m ou moins (porteur et adversaires à 5 images par seconde).
+Issue à 5 s : « tir » si l'équipe tire avant ; sinon « perdu » si un adversaire est porteur, ou si l'adversaire a la remise en jeu qui suit un arrêt
+(moteur : la remise ; réel : le premier porteur après l'arrêt) ; sinon « gardé », faute subie comprise. La part perdue se lit hors tirs. Zones, dans le sens de l'attaque : devant le but (x > 75, |y - 34| < 16), axe du milieu
+(35 à 75 m, même largeur), côtés (le reste au-delà de 35 m), chez soi (moins de 35 m)."""
+import glob, json, math, os, random, statistics as st, sys
+from collections import Counter, defaultdict
+sys.path[:0] = [os.getcwd(), os.path.join(os.getcwd(), "src"), os.path.dirname(os.path.abspath(__file__))]
+SERRE_M, ISSUE_S, PAS_S = 2.0, 5.0, 0.2
+ZONES = ("chez soi", "axe du milieu", "côtés", "devant le but")
+
+def zone(x, y): return "chez soi" if x < 35 else ("devant le but" if x > 75 else "axe du milieu") if abs(y - 34) < 16 else "côtés"
+
+def lire_images(images, tirs=()):
+    """`images` : (t, équipe, porteur ou None, (x, y) du porteur dans le sens de l'attaque, distances des adversaires de champ triées, arrêt de jeu, équipe qui
+    reprend ou None : lue sur le premier porteur après l'arrêt) ; `tirs` : (t, équipe). Rend par zone : épisodes, perdus, gardés, arrêts, temps à 2 m ou moins, temps de porteur, et durée serrée avant l'issue."""
+    R, L, avant = Counter(), list(images), None
+    for i, (t, e, h, p, d, mort, _) in enumerate(L):
+        R["jeu effectif (s)"] += (not mort) * PAS_S
+        if mort or h is None:
+            if mort: avant = None
+            continue
+        z = zone(*p); R[z + " | temps porteur"] += PAS_S; R[z + " | temps à 2 m"] += bool(d and d[0] <= SERRE_M) * PAS_S; R[z + " | temps à 1,5 m"] += bool(d and d[0] <= 1.5) * PAS_S
+        if avant and avant[0] != h: avant = None
+        if avant is None: avant = [h, False]; R[z + " | prises"] += 1
+        if avant[1] or not d or d[0] > SERRE_M: continue
+        avant[1] = True; issue = "gardé"
+        tir = min((u - t for u, f in tirs if f == e and 0 <= u - t <= ISSUE_S), default=math.inf)
+        for u, f, g, _, _, m, reprend in L[i + 1:]:
+            if u - t > ISSUE_S: break
+            if u - t >= tir: issue = "tir"; break
+            if m: issue = "arrêt" if reprend is None else "perdu" if reprend != e else "gardé"; break
+            if g is not None and f != e: issue = "perdu"; break
+        R[z + " | épisodes"] += 1; R[z + " | " + issue] += 1
+        R[z + " | deux à 3 m"] += len(d) > 1 and d[1] <= 3.0
+    return dict(R)
+
+def un(args):
+    k, *reglages = args; import importlib, scripts.processus  # noqa: F401
+    from v2engine import duel
+    for r in reglages:
+        if r.startswith("diviseur="):  # essai : facteur de faute d'approche et de glissé divisé par sa moyenne, au tacle seulement
+            d, chances = float(r[9:]), duel._tackle_chances; duel._tackle_chances = lambda *a: (chances(*a)[0], chances(*a)[1] / d); continue
+        nom, v = r.split("="); m, nom = nom.split("."); m = importlib.import_module("v2engine." + m); assert hasattr(m, nom), r
+        v = tuple(float(x) for x in v.split(",")) if "," in v else float(v); setattr(m, nom, v)
+    from ligue1sim.clubs import load_clubs; from ligue1sim.season import CLUBS_PATH; from v2engine import match
+    clubs = load_clubs(CLUBS_PATH, "Ligue 1"); random.seed(20260923 + k)
+    T, vrai = Counter(), match.resolve_tackle  # tacles tentés, comptés au passage, sans tirage ajouté
+    def compte(tacleur, porteur, **plus):
+        brut = duel._tackle_chances(tacleur, porteur, bool(plus.get("sliding")))[1]; nu = duel.foul_probability(duel.effective_rating(tacleur, "Aggression"))
+        T["facteur de faute"] += brut / nu; T["réussite pondérée"] += brut * duel.tackle_probabilities(tacleur, porteur, bool(plus.get("sliding")))[0]; T["faute brute"] += brut
+        x = vrai(tacleur, porteur, **plus); h = porteur.position
+        for q in ("", " | " + zone(*((h.x, h.y) if porteur.team == "home" else (105 - h.x, 68 - h.y)))): T["tentés" + q] += 1; T["gagnés" + q] += x.won; T["fautes" + q] += x.foul
+        T["glissés"] += bool(plus.get("sliding")); return x
+    match.resolve_tackle = compte
+    return relever(k, match.simulate_match(clubs[(2 * k) % len(clubs)], clubs[(2 * k + 1) % len(clubs)], record_every=1)) | {"tacles": dict(T)}
+
+def relever(k, t):
+    pas = round(PAS_S / t.tick_seconds); images = []; remises = [(r.minute, r.team) for r in t.restarts]
+    for x in t.ticks[::pas]:
+        h = next((p for p in x.players if p.name == x.ball.holder and p.poste != "GK"), None); s = lambda q, e: (q.x, q.y) if e == "home" else (105 - q.x, 68 - q.y)
+        gk = h is None and x.ball.holder is not None
+        d = [] if h is None else sorted(math.hypot(h.position.x - p.position.x, h.position.y - p.position.y) for p in x.players if p.team != h.team and p.poste != "GK")
+        g = next((p for p in x.players if p.name == x.ball.holder), None) if gk else None
+        reprend = next((e for m, e in remises if m >= x.minute - 0.01), None) if x.ball.dead else None
+        images.append((x.minute * 60, h.team if h else g.team if g else None, x.ball.holder, s(h.position, h.team) if h else (0, 34), d, x.ball.dead, reprend))
+    E = Counter((e.kind, e.detail) if e.kind in ("perte", "tacle glissé", "tacle contré") else e.kind for e in t.events)
+    return {"k": k, "serre": lire_images(images, [(x.minute * 60, x.team) for x in t.shots]), "buts": t.home_goals + t.away_goals, "tirs": len(t.shots), "fautes": len(t.fouls), "penaltys": sum(f.outcome == "penalty" for f in t.fouls),
+            "pertes": sum(v for q, v in E.items() if q[0] == "perte"), "evenements": {" ".join(map(str, q)) if isinstance(q, tuple) else q: v for q, v in E.items()}}
+
+def reel(m):
+    from scripts.suivi_reel import read_skillcorner
+    images, suite, numeros = [], None, []
+    for q in read_skillcorner(m):
+        if q.number % 2: continue
+        P = [p for p in q.players if p.role != "GK"]; h = next((p for p in q.players if p.id == q.holder), None); s = lambda p, e: (p.x, p.y) if e == "home" else (105 - p.x, 68 - p.y)
+        gk = h is not None and h.role == "GK"
+        d = [] if h is None or gk else sorted(math.hypot(h.x - p.x, h.y - p.y) for p in P if p.team != h.team)
+        numeros.append((q.number, q.period * 10000 + q.time_s)); images.append((q.period * 10000 + q.time_s, h.team if h else None, q.holder, s(h, h.team) if h and not gk else (0, 34), d, q.phase is None, None))
+    for i in range(len(images) - 1, -1, -1):  # équipe qui reprend après l'arrêt
+        q = images[i]; suite = (q[1] or suite) if not q[5] else suite
+        if q[5]: images[i] = q[:6] + (suite or None,)
+    import csv; f = glob.glob(f"data/externe/skillcorner/{m}/*dynamic_events.csv")[0]; cote = {}
+    for q in read_skillcorner(m): cote.update({p.id: p.team for p in q.players}); break
+    eq = {}
+    for q in csv.DictReader(open(f, encoding="utf-8")):
+        if q["event_type"] == "player_possession": eq.setdefault(q["player_id"], q["team_id"])
+    noms = {eq[j]: e for j, e in cote.items() if j in eq}; temps = {n: t for n, t in numeros}
+    tirs = [(temps.get(int(q["frame_end"]) // 2 * 2), noms.get(q["team_id"])) for q in csv.DictReader(open(f, encoding="utf-8")) if q["event_type"] == "player_possession" and q["end_type"] == "shot"]
+    return {"k": int(m), "serre": lire_images(images, [(t - PAS_S, e) for t, e in tirs if t is not None]), "tirs": len(tirs)}
+
+def lire(dossiers):
+    for d in dossiers:
+        R = [r for f in sorted(glob.glob(os.path.join(d, "**", "serre-*.json"), recursive=True)) for r in json.load(open(f, encoding="utf-8"))]; n = len(R)
+        print(f"\n== {os.path.basename(d.rstrip('/'))} : {n} matchs")
+        ic = lambda v: f"{st.fmean(v):.2f}" + (f" ± {1.96 * st.stdev(v) / len(v) ** .5:.2f}" if len(v) > 1 else "")
+        if "buts" in R[0]: print("  " + " ; ".join(f"{q} {ic([r[q] for r in R])}" for q in ("buts", "tirs", "fautes", "penaltys", "pertes")))
+        if "evenements" in R[0]:
+            E = sum((Counter(r["evenements"]) for r in R), Counter()); print("  par match :", {q: round(v / n, 2) for q, v in E.most_common() if "perte" in q or "tacle" in q or q in ("faute", "contre", "duel d'épaule", "touche longue")})
+        if "tacles" in R[0]:
+            T = sum((Counter(r["tacles"]) for r in R), Counter()); print(f"  tacles tentés {ic([r['tacles'].get('tentés', 0) for r in R])}, dont glissés {T['glissés'] / n:.1f} ; gagnés {T['gagnés'] / T['tentés']:.0%} ; en faute {T['fautes'] / T['tentés']:.0%} ; facteur de faute moyen {T['facteur de faute'] / T['tentés']:.3f} ; réussite pondérée par la faute {T['réussite pondérée'] / T['faute brute']:.3f} ; par zone", {z: f"{T['tentés | ' + z] / n:.1f} ({T['gagnés | ' + z] / max(1, T['tentés | ' + z]):.0%}, faute {T['fautes | ' + z] / max(1, T['tentés | ' + z]):.0%})" for z in ZONES})
+        S2 = lambda z, c: sum(r["serre"].get(z + c, 0) for r in R)
+        for z in ZONES:
+            def part(L, a=" | perdu", b=" | gardé"):
+                x = sum(r["serre"].get(z + a, 0) for r in L); y = sum(r["serre"].get(z + b, 0) for r in L); return x / max(1e-9, x + y)
+            q = part(R); B = [part(R[:i] + R[i + 1:]) for i in range(n)] if n > 1 else [q]; e = 1.96 * math.sqrt((n - 1) / n * sum((b - st.fmean(B)) ** 2 for b in B))
+            S = lambda c: sum(r["serre"].get(z + c, 0) for r in R)
+            jeu = sum(r["serre"]["jeu effectif (s)"] for r in R) / 60; P = max(1, S(" | prises"))
+            print(f"  {z:14} perdu en 5 s {q:5.1%} ± {e:.1%} ; {S(' | épisodes') / P:4.0%} des prises sont serrées ; par minute de jeu effectif : {P / jeu:.2f} prises, {S(' | épisodes') / jeu:.2f} serrées, {S(' | perdu') / jeu:.3f} perdues ; finis par un tir {S(' | tir') / max(1, S(' | épisodes')):.0%}")
+        print(f"  jeu effectif {jeu / n:.1f} min par match ; à 1,5 m d'un adversaire " + ", ".join(f"{z} {S2(z, ' | temps à 1,5 m') / max(1, S2(z, ' | temps porteur')):.0%}" for z in ZONES) + " du temps de porteur")
+
+if __name__ == "__main__":
+    from concurrent.futures import ProcessPoolExecutor
+    quoi, *a = sys.argv[1:]
+    if quoi == "lire": lire(a)
+    else:
+        F = [(k, *a[3:]) for k in range(int(a[0]), int(a[0]) + int(a[1]))] if quoi == "jouer" else sorted(os.path.basename(os.path.dirname(f)) for f in glob.glob("data/externe/skillcorner/*/*_match.json"))
+        with ProcessPoolExecutor(4, max_tasks_per_child=1) as ex: rs = list(ex.map(un if quoi == "jouer" else reel, F))
+        d = a[2] if quoi == "jouer" else a[0]; os.makedirs(d, exist_ok=True)
+        json.dump(rs, open(os.path.join(d, f"serre-{a[0] if quoi == 'jouer' else 'reel'}.json"), "w", encoding="utf-8"), ensure_ascii=False)

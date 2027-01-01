@@ -1,0 +1,40 @@
+Essai tk2, GitHub, 96 matchs par variante, graines 0 à 95. X2, X3 : tentatives x 2 et x 3 ; faute d'approche et de glissé divisée par 1,75, au tacle seulement
+
+== base : 96 matchs
+  buts 3.10 ± 0.38 ; tirs 19.28 ± 0.92 ; fautes 6.50 ± 0.57 ; penaltys 0.29 ± 0.11 ; pertes 46.12 ± 1.80
+  par match : {'perte passe interceptée': 36.0, "duel d'épaule": 7.21, 'faute': 6.65, 'contre': 4.52, 'perte contrôle': 4.25, 'perte dégagement': 3.75, 'touche longue': 1.95, 'tacle glissé faute': 1.21, 'perte conduite': 1.19, 'perte tacle': 0.77, 'tacle contré debout': 0.74, 'tacle glissé raté': 0.28, 'tacle glissé gagné': 0.26, 'tacle contré glissé': 0.21, 'tacle contré crochet': 0.19, 'tacle contré contournement': 0.09, 'perte contournement': 0.08, 'perte crochet': 0.08}
+  tacles tentés 7.73 ± 0.58, dont glissés 1.8 ; gagnés 22% ; en faute 57% ; facteur de faute moyen 1.653 ; réussite pondérée par la faute 0.364 ; par zone {'chez soi': '1.2 (12%, faute 52%)', 'axe du milieu': '2.9 (21%, faute 56%)', 'côtés': '1.3 (26%, faute 54%)', 'devant le but': '2.3 (26%, faute 62%)'}
+  chez soi       perdu en 5 s  8.7% ± 1.4% ;  18% des prises sont serrées ; par minute de jeu effectif : 3.92 prises, 0.70 serrées, 0.061 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 11.2% ± 1.0% ;  22% des prises sont serrées ; par minute de jeu effectif : 6.62 prises, 1.45 serrées, 0.159 perdues ; finis par un tir 3%
+  côtés          perdu en 5 s 17.8% ± 1.6% ;  15% des prises sont serrées ; par minute de jeu effectif : 5.63 prises, 0.84 serrées, 0.143 perdues ; finis par un tir 5%
+  devant le but  perdu en 5 s 20.2% ± 2.2% ;  71% des prises sont serrées ; par minute de jeu effectif : 1.20 prises, 0.85 serrées, 0.091 perdues ; finis par un tir 47%
+  jeu effectif 30.3 min par match ; à 1,5 m d'un adversaire chez soi 5%, axe du milieu 7%, côtés 5%, devant le but 28% du temps de porteur
+
+== X2 : 96 matchs
+  buts 3.15 ± 0.39 ; tirs 19.90 ± 1.11 ; fautes 7.60 ± 0.63 ; penaltys 0.34 ± 0.11 ; pertes 47.17 ± 1.66
+  par match : {'perte passe interceptée': 36.32, 'faute': 7.79, "duel d'épaule": 7.74, 'contre': 4.74, 'perte contrôle': 4.24, 'perte dégagement': 3.86, 'touche longue': 1.8, 'tacle glissé faute': 1.72, 'tacle contré debout': 1.54, 'perte tacle': 1.53, 'perte conduite': 0.89, 'tacle glissé raté': 0.82, 'tacle glissé gagné': 0.7, 'tacle contré glissé': 0.62, 'tacle contré crochet': 0.27, 'perte crochet': 0.21, 'perte contournement': 0.11, 'tacle contré contournement': 0.09}
+  tacles tentés 13.57 ± 0.94, dont glissés 3.2 ; gagnés 27% ; en faute 41% ; facteur de faute moyen 0.953 ; réussite pondérée par la faute 0.364 ; par zone {'chez soi': '2.1 (15%, faute 38%)', 'axe du milieu': '5.0 (27%, faute 39%)', 'côtés': '2.5 (33%, faute 37%)', 'devant le but': '4.0 (29%, faute 46%)'}
+  chez soi       perdu en 5 s  9.7% ± 1.3% ;  18% des prises sont serrées ; par minute de jeu effectif : 3.96 prises, 0.72 serrées, 0.070 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 11.9% ± 1.1% ;  22% des prises sont serrées ; par minute de jeu effectif : 6.67 prises, 1.47 serrées, 0.172 perdues ; finis par un tir 2%
+  côtés          perdu en 5 s 20.3% ± 1.8% ;  14% des prises sont serrées ; par minute de jeu effectif : 5.55 prises, 0.79 serrées, 0.155 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 22.4% ± 2.3% ;  70% des prises sont serrées ; par minute de jeu effectif : 1.24 prises, 0.86 serrées, 0.102 perdues ; finis par un tir 47%
+  jeu effectif 30.3 min par match ; à 1,5 m d'un adversaire chez soi 5%, axe du milieu 7%, côtés 4%, devant le but 28% du temps de porteur
+
+== X3 : 96 matchs
+  buts 2.98 ± 0.33 ; tirs 18.74 ± 1.00 ; fautes 9.78 ± 0.64 ; penaltys 0.35 ± 0.12 ; pertes 46.80 ± 1.75
+  par match : {'perte passe interceptée': 35.59, 'faute': 10.07, "duel d'épaule": 7.81, 'contre': 4.05, 'perte contrôle': 3.85, 'perte dégagement': 3.81, 'tacle glissé faute': 2.33, 'tacle contré debout': 2.3, 'perte tacle': 2.28, 'touche longue': 1.96, 'tacle glissé raté': 1.28, 'perte conduite': 1.04, 'tacle glissé gagné': 0.94, 'tacle contré glissé': 0.76, 'tacle contré crochet': 0.29, 'perte crochet': 0.12, 'perte contournement': 0.09, 'tacle contré contournement': 0.04}
+  tacles tentés 19.68 ± 1.05, dont glissés 4.6 ; gagnés 27% ; en faute 38% ; facteur de faute moyen 0.949 ; réussite pondérée par la faute 0.364 ; par zone {'chez soi': '3.0 (16%, faute 35%)', 'axe du milieu': '7.2 (27%, faute 38%)', 'côtés': '3.8 (34%, faute 35%)', 'devant le but': '5.6 (29%, faute 43%)'}
+  chez soi       perdu en 5 s  9.5% ± 1.3% ;  18% des prises sont serrées ; par minute de jeu effectif : 3.94 prises, 0.72 serrées, 0.068 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 11.8% ± 1.1% ;  22% des prises sont serrées ; par minute de jeu effectif : 6.79 prises, 1.47 serrées, 0.170 perdues ; finis par un tir 2%
+  côtés          perdu en 5 s 21.3% ± 1.7% ;  15% des prises sont serrées ; par minute de jeu effectif : 5.56 prises, 0.81 serrées, 0.167 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 23.3% ± 2.9% ;  70% des prises sont serrées ; par minute de jeu effectif : 1.18 prises, 0.83 serrées, 0.103 perdues ; finis par un tir 47%
+  jeu effectif 30.2 min par match ; à 1,5 m d'un adversaire chez soi 5%, axe du milieu 7%, côtés 5%, devant le but 28% du temps de porteur
+
+== réel, 20 matchs SkillCorner
+
+== reel : 20 matchs
+  chez soi       perdu en 5 s 38.0% ± 2.9% ;   9% des prises sont serrées ; par minute de jeu effectif : 4.48 prises, 0.41 serrées, 0.155 perdues ; finis par un tir 0%
+  axe du milieu  perdu en 5 s 36.3% ± 5.2% ;  10% des prises sont serrées ; par minute de jeu effectif : 2.77 prises, 0.29 serrées, 0.100 perdues ; finis par un tir 3%
+  côtés          perdu en 5 s 30.4% ± 2.6% ;  17% des prises sont serrées ; par minute de jeu effectif : 5.40 prises, 0.92 serrées, 0.270 perdues ; finis par un tir 4%
+  devant le but  perdu en 5 s 43.3% ± 12.7% ;  26% des prises sont serrées ; par minute de jeu effectif : 0.51 prises, 0.13 serrées, 0.040 perdues ; finis par un tir 29%
+  jeu effectif 52.8 min par match ; à 1,5 m d'un adversaire chez soi 2%, axe du milieu 2%, côtés 4%, devant le but 8% du temps de porteur
