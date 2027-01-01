@@ -27,9 +27,12 @@ from v2engine.possession import deflect
 # taux de base mais 22,5 avec le facteur (moyenne 0,61, diagnostic 11r) ; les deux multipliés par 1,567.
 # `format-court/03c` (provisoire) : multipliés par 3,5, écart entre notes extrêmes gardé. L'ancien taux était calé sur des défenseurs
 # collés au porteur ; depuis le `03a` ils contiennent, et à ce taux le contact (encore 14 % du temps, 2,8 % au réel) ne donnait plus que 3
-# tacles par match. À recaler quand ce contact baissera. Cible par minute de jeu : ~35 tacles et 22 fautes en 90 min, soit 9,3 et 5,9 en 24 min.
-_ATTEMPT_BASELINE = 0.165
-_ATTEMPT_AMPLITUDE = 0.115
+# tacles par match. À recaler quand ce contact baissera. Cible par minute de jeu : ~35 tacles et 22 fautes en 90 min, soit 9,3 et 5,9 en 24 min ; par minute de jeu
+# effectif (52,8 min en vrai, 30,3 par match court, `format-court/1.03`), 20 et 12,6.
+# `format-court/1.03` (propriétaire, 01/01/2027 : « Deux fois plus ») : encore doublés, même écart entre notes extrêmes ; 96 matchs :
+# 7,7 -> 13,6 tacles tentés, 1,7 -> 3,7 ballons pris ou contrés. À rebaisser quand le contact (28 % du temps devant le but, 8 au réel) baissera.
+_ATTEMPT_BASELINE = 0.33
+_ATTEMPT_AMPLITUDE = 0.23
 
 # Probabilité de BASE qu'un tacle (gagné ou raté : un tacle qui touche le ballon peut aussi faucher) soit une faute,
 # modulée par Aggression seule -- contrepartie du guide (plus de duels tentés, plus de fautes), indépendante de
@@ -257,9 +260,14 @@ TACKLE_FOUL_MAX = 0.90  # plafond de la probabilité de faute d'un tacle, tous f
 # à la loi 12). Facteurs fixes, pas une conservation tacle par tacle : un bon tacleur (Tackling, par sa réussite) fait
 # moins de fautes à Aggression égale (DEC-046). Normalisation `TACKLE_FOUL_WEIGHTED_SUCCESS` : réussite moyenne des tacles
 # pondérée par leur chance de faute brute, mesurée sur 100 matchs (PC, base du L152), pour que le total de fautes reste
-# celui d'avant (hors plafond) ; à remesurer avec la base de faute (L80).
+# celui d'avant (hors plafond) ; à remesurer avec la base de faute (L80) ; remesurée au `format-court/1.03` (0,441 avant ; 96 matchs courts, GitHub).
 TACKLE_FOUL_OUTCOME_RATIO = 1.0 / 3.0
-TACKLE_FOUL_WEIGHTED_SUCCESS = 0.441
+TACKLE_FOUL_WEIGHTED_SUCCESS = 0.364
+# L'angle, la vitesse et le glissé ne faisaient qu'augmenter la faute : x 1,65 en moyenne sur les tacles tentés (96 matchs,
+# `format-court/1.03`), d'où 57 % de tacles sifflés. Leur facteur est divisé par cette moyenne : ils disent quel tacle est risqué, sans
+# changer la moyenne. 30 % (`_FOUL_BASELINE`) : tacleur d'Aggression médiane, au risque moyen ; environ 41 % sur les tacles tentés, car
+# les joueurs agressifs taclent plus souvent et fautent plus (D-180). Au tacle seulement : l'épaule et le duel aérien lisent `foul_probability`.
+TACKLE_FOUL_APPROACH_MEAN = 1.65
 TACKLE_FOUL_LOST_FACTOR = 1.0 / (1.0 - (1.0 - TACKLE_FOUL_OUTCOME_RATIO) * TACKLE_FOUL_WEIGHTED_SUCCESS)
 TACKLE_FOUL_WON_FACTOR = TACKLE_FOUL_OUTCOME_RATIO * TACKLE_FOUL_LOST_FACTOR
 
@@ -368,7 +376,7 @@ def _tackle_chances(tackler: PlayerState, holder: PlayerState, sliding: bool) ->
                                        tuple(p[1] for p in SLIDE_DISTANCE_POINTS))
         foul_factor *= SLIDE_FOUL_FACTOR
     success = tackle_success_probability(tackler, holder) * success_factor
-    return success, foul_probability(effective_rating(tackler, "Aggression")) * foul_factor
+    return success, foul_probability(effective_rating(tackler, "Aggression")) * foul_factor / TACKLE_FOUL_APPROACH_MEAN
 
 
 def tackle_probabilities(tackler: PlayerState, holder: PlayerState, sliding: bool = False) -> tuple[float, float]:

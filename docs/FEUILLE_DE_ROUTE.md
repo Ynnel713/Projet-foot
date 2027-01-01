@@ -46,9 +46,9 @@ Sans elles, le reste serait faux ou caché : un beau dribble ne vaut rien si per
 |---|---|---|---|
 | 1.01 | **Ballons en l'air (`03d`)** | passes lobées, ballon piqué, hauteur visible ; **livré le 01/01/2027** | `L40c`, `L40d`, D-165, D-167, D-121, D-61 |
 | 1.02 | **Mesurer la variété** | un seul script pour passes, centres, têtes, contrôles, duels ; identité sur des joueurs ordinaires ; **référence fixe** pour tous les lots suivants ; le contrôle des notes lit aussi le second joueur d'un duel ; **livré le 01/01/2027** | D-149, D-172, D-25 |
-| 1.03 | **L'axe se défend** | au contact, le défenseur dispute le ballon ; sans pluie de fautes | D-163, D-168, D-82, D-146, D-77, D-145, D-43, D-53, `L23`, `L26` |
-| 1.04 | **Recevoir serré ou lancé coûte** | le contrôle échappe parfois ; le porteur connaît son vrai risque. **Réglé avec le 1.03, comme un seul dosage** : 14 % de ballons perdus en 5 s au milieu, 24 devant le but (6 et 9 aujourd'hui) | D-139, D-128, D-175, D-61 (part des dégagements reprise), `L27` (pression), `L17c`, D-69, D-75, D-119 |
-| 1.05 | **La défense près de son but** | dernière ligne à sa place ballon à 25-40 m, alignée, sans trou ; l'axe devant la surface n'est plus vide | D-86, D-87, D-88, D-68, D-24, D-10, D-13, D-59, D-74 |
+| 1.03 | **L'axe se défend** | au contact, le défenseur dispute le ballon ; sans pluie de fautes ; **livré le 01/01/2027** | D-163, D-168, D-82, D-146, D-77, D-145, D-43, D-53, `L23`, `L26` |
+| 1.04 | **Recevoir serré ou lancé coûte** | le contrôle échappe parfois ; le porteur connaît son vrai risque. **Réglé avec le 1.03, comme un seul dosage** : 14 % de ballons perdus en 5 s au milieu, 24 devant le but (6 et 9 aujourd'hui) ; échelle périmée : départ et cible à réécrire avec `serre.py` au lancement, cible validée par le propriétaire | D-139, D-128, D-175, D-61 (part des dégagements reprise), `L27` (pression), `L17c`, D-69, D-75, D-119, D-146, D-77, D-82, `L23` et `L26` (reste) |
+| 1.05 | **La défense près de son but** | dernière ligne à sa place ballon à 25-40 m, alignée, sans trou ; l'axe devant la surface n'est plus vide | D-86, D-87, D-88, D-68, D-24, D-10, D-13, D-59, D-74, D-163, D-146, D-77 |
 | 1.06 | **Attaquer le côté (`03k`)** | ailiers larges, latéraux qui montent et qu'un partenaire couvre, renversements : on sert le couloir | D-142, D-147, D-141, D-58, D-09, D-16, D-39, D-140, D-179, D-05, `L161` |
 | 1.07 | **Le bon pied de chaque joueur** | données complétées (connu pour 39 % des joueurs) ; rien d'autre ne change encore | `L83` (données) |
 | 1.08 | **Déborder ou repiquer** | bon pied : extérieur, vers la ligne ; inversé : il repique, le latéral double ; le défenseur ferme l'un, il prend l'autre ; ailiers enfin distincts | `L48`, D-151, D-153, D-178 |
@@ -58,7 +58,7 @@ Sans elles, le reste serait faux ou caché : un beau dribble ne vaut rien si per
 | 1.12 | **Défendre un centre** | qui prend le premier poteau, le second, le retrait ; qui suit l'arrivant, qui sort sur le centreur | D-57, D-89, D-73 |
 | 1.13 | **Une équipe d'un seul bloc** | plus d'équipe coupée en deux ni d'attaquants 6 m hors-jeu | D-160, D-161, D-174, D-49, D-38, D-135, D-08 |
 | 1.14 | **Jouer vers l'avant** | moins de passes en retrait ; plus de passe à travers un groupe ; une bonne vision sert enfin | D-166, D-173 (ballon piqué), D-167 (reste), D-72, D-50, D-51, D-52, D-76, D-26 |
-| 1.15 | **Devant le but, c'est plus dur** | moins d'attaquants seuls face au gardien (2,3 par match court, environ 0,9 en vrai) | D-150, D-83, D-148, D-109, D-02 |
+| 1.15 | **Devant le but, c'est plus dur** | moins d'attaquants seuls face au gardien (2,3 par match court, environ 0,9 en vrai) | D-150, D-83, D-148, D-109, D-02, D-145 |
 | 1.16 | **Des contrôles propres** | plus de ballon qui bondit, de contrôle qui avance tout seul, de demi-tour instantané | D-162, D-105, D-42, D-175, D-178 |
 | 1.17 | **Voir les duels et les têtes** | tacle debout et glissé, joueur à terre, tête, ballon qui quitte le pied sans saut | `E06` (partie), D-117, D-79, D-84 |
 
@@ -71,7 +71,7 @@ Ce que vous demandez de voir : frappes, arrêts, dribbles, défense, appels, com
 | N° | Lot | Ce qu'on voit | Tickets et dettes repris |
 |---|---|---|---|
 | 2.01 | **Voir les frappes et le gardien** | course d'élan, pied de frappe, plongeon, bras | `E06` (partie), D-134 |
-| 2.02 | **Garder le ballon au contact** | protection dos ou épaule, se retourner, jeu dos au but, provoquer la faute ; dessiné | `L21`, `L24`, D-56, D-67 |
+| 2.02 | **Garder le ballon au contact** | protection dos ou épaule, se retourner, jeu dos au but, provoquer la faute ; dessiné | `L21`, `L24`, D-56, D-67, D-43 |
 | 2.03 | **Frapper selon l'élan et le ballon** | `contact.py` : ballon arrêté, en mouvement, de côté ; première intention, après un contrôle, après une conduite | `MF-01`, `L30`, `L32`, D-66 |
 | 2.04 | **Pied faible** | effet sur frappes, centres et passes ; il se remet sur son bon pied | `L83` (effet) |
 | 2.05 | **Frappes : ras de terre, puissante, placée** | croisée, décroisée ; rebond avant la ligne ; le tireur se juge bien de loin | `L84` (moitié), D-124, D-169, D-171 |
@@ -115,7 +115,7 @@ Coups de pied arrêtés, coachs, rythme, score, fatigue, cartons, remplacements.
 | 3.07 | **Jouer le score** | mener en reculant, en gardant le ballon ou en attaquant ; se découvrir | `L73`, `L78`, D-29, D-31 |
 | 3.08 | **Fin de match et mi-temps** | tout pour égaliser, gardien qui monte ; plan revu à la pause | `L79`, fiches `04` et `10` du chantier coach |
 | 3.09 | **La fatigue se voit dans les gestes** | exécution, lucidité, pressing qui baisse ; aujourd'hui elle ne touche que la course | `L70`, `L71`, `L168`, D-06, D-07 |
-| 3.10 | **Les fautes** | contact, faute tactique, gravité liée au geste ; faute du gardien et penalty | `L66`, `L68`, `L100a2`, D-62, D-65 |
+| 3.10 | **Les fautes** | contact, faute tactique, gravité liée au geste ; faute du gardien et penalty | `L66`, `L68`, `L100a2`, D-62, D-65, D-180, D-53 |
 | 3.11 | **Jaunes et rouges, jouer à dix** | prudence du joueur averti, réorganisation à dix et contre dix | `L86`, `L91`, D-30, D-40 |
 | 3.12 | **Remplacements : faire entrer un joueur** | mécanique, blessure sur contact | `L87` |
 | 3.13 | **Remplacements : décider** | score, style, fatigue, cartons | `L88`, `L90` |

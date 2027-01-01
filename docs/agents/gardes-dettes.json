@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/format-court/mesures/FC1.02-banc-100.json",
-    "empreinte v2engine": "3c5d8d0d28338902efca9de182968ed0ad941d1c50954845bdcf48c8eb6385b8",
-    "moteur": "22a3a2a + format-court/1.02 (trace de la hauteur du ballon au gardien, jeu inchangé)",
+    "fichier": ".scratch/format-court/mesures/FC1.03-banc-100.json",
+    "empreinte v2engine": "e5fe5b1a35ba3ee16d10c14db2f866817e18d2aa94cf92649c013e4aa64860d1",
+    "moteur": "55b7d5f + format-court/1.03 (tacles tentés deux fois plus, moins sifflés)",
     "graines": "0 à 99",
     "machine": "cloud",
     "processus": 4,
-    "ticket": "format-court/1.02 ; série ref102A jouée sur GitHub (DEC-305) ; 3 892 indicateurs sur 3 921 identiques à FC3d, les 29 autres sont la mesure du gardien corrigée (D-172)"
+    "ticket": "format-court/1.03 ; série g103 jouée sur GitHub (DEC-305)"
   },
   "dettes": [
     {
