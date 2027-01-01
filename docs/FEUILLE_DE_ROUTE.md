@@ -77,7 +77,7 @@ Ce que vous demandez de voir : frappes, arrêts, dribbles, défense, appels, com
 | 2.05 | **Frappes : ras de terre, puissante, placée** | croisée, décroisée ; rebond avant la ligne ; le tireur se juge bien de loin | `L84` (moitié), D-124, D-169, D-171 |
 | 2.06 | **Frappes : enroulée et lob** | trajectoire courbe, à l'écran aussi ; lob sur gardien avancé | `L84`, `L100d` |
 | 2.07 | **Frappes : volée, et face au gardien** | volée, demi-volée ; dribbler le gardien, feinter la frappe ; ballon dévié | `L31`, `L34`, D-110 |
-| 2.08 | **Gardien : comment il touche le ballon** | bloqué, capté, boxé, repoussé dans l'axe ou de côté et en hauteur, bout des doigts, poteau, corner, relâché ; remplace le tirage actuel | D-125, D-115, D-95, D-94, D-97 |
+| 2.08 | **Gardien : comment il touche le ballon** | bloqué, capté, boxé, repoussé dans l'axe ou de côté et en hauteur, bout des doigts, poteau, corner, relâché ; remplace le tirage actuel | D-125, D-115, D-95, D-94, D-97, D-177 |
 | 2.09 | **Gardien : face-à-face et second ballon** | arrêt du pied, de la jambe, en croix ; en deux temps, double arrêt | D-111, D-113, D-116, D-118, D-120, D-14, D-106, D-132 |
 | 2.10 | **Gardien : place, hors de sa surface, relances** | gardiens reconnaissables | `L102`, `L166`, D-103, D-104, D-112, D-96 |
 | 2.11 | **Dribbles : feinte et rythme** | feinte de corps, changement d'allure, fixer puis décaler ; tourner avec le ballon a un coût | `L25`, D-27 |
@@ -149,6 +149,10 @@ Ce qui arrive une fois tous les dix matchs, ou n'a pas d'effet sur le jeu.
 - **Une gêne ne compte qu'une fois** : sur un même joueur, on mesure l'effet cumulé (tacle et contrôle serré ; contact et précision de la tête ; élan, déséquilibre et pied faible ; fatigue et erreurs).
 - Les constantes sont présentées au propriétaire, groupées à chaque rendez-vous.
 - Dettes « acceptées » : citées ici pour être relues, pas forcément corrigées.
+
+### Contact balle-corps (lots 1.09 et 2.03)
+
+Description donnée par le propriétaire (01/01/2027), module `v2engine/contact.py`, **pas encore codé** : « pour chaque frappe/tête, calcule le vecteur vitesse relatif balle-joueur, l'angle d'incidence et le point de contact. La qualité/puissance = projection du vecteur balle sur la direction d'action × vitesse relative × facteur de surface, avec forte perte si la balle arrive de derrière ou de côté. » Tête au 1.09, pied au 2.03, même module. Existe déjà, à reprendre et non à doubler : le choc tête contre ballon de la remise (`tete.strike`). Constantes (facteur de surface, pertes selon l'angle) proposées au propriétaire avant le code.
 
 ### Règle de l'arrêt (lot 2.08)
 

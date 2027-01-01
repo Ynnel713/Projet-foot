@@ -548,7 +548,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     theta = math.atan2(sight.x * path.y - sight.y * path.x, sight.x * path.x + sight.y * path.y)
     delay = screen_delay_s(flight.origin, at, flight.screens, theta, flight.speed_mps)
     if rank >= 0:
-        shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap,
+        shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap, keeper_z_m=height,
                               keeper_speed_mps=ball.velocity.length(),  # vitesse au début du pas (réserve A4, 05h)
                               keeper_toward_mps=toward,
                               post_shot_xg=1.0 if above else post_shot_xg(gap, elapsed, toward, height),  # ticket 06a
