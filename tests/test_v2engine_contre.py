@@ -4,6 +4,7 @@ du contreur au départ du tir."""
 
 from __future__ import annotations
 
+from tests.scenes import fixed_shot_speed
 from v2engine import match
 from v2engine.ball_state import BallState
 from v2engine.decision import Action
@@ -29,6 +30,7 @@ def _shoot(monkeypatch, defender_at: Vec2, error=None):
     defender = _player("Defenseur", "away", "DC", defender_at)
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     if error is not None:
         monkeypatch.setattr(match, "draw_shot_error", lambda *args: error)
     ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")
@@ -86,6 +88,7 @@ def test_the_shot_is_not_blocked_at_the_strike_any_more(monkeypatch) -> None:
     defender = _player("Defenseur", "away", "DC", SHOOTER_AT + Vec2(15.0, 0.0))
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     monkeypatch.setattr(match, "draw_shot_error", lambda *args: (0.0, 0.0))
     ball = BallState(position=shooter.position, velocity=Vec2(0.0, 0.0), holder="Buteur")
     shots = []
@@ -100,6 +103,7 @@ def _deflected_side(monkeypatch, seed: int) -> float:
     monkeypatch.setattr(match, "BLOCK_CHANCE", 1.0)
     monkeypatch.setattr(match, "should_attempt_tackle", lambda aggression, dt: False)
     monkeypatch.setattr(match, "choose_action", lambda *args: Action("shot", 1.0))
+    fixed_shot_speed(monkeypatch)
     monkeypatch.setattr(match, "draw_shot_error", lambda *args: (0.0, 0.0))
     shooter = _player("Buteur", "home", "BU", SHOOTER_AT)
     defender = _player("Defenseur", "away", "DC", SHOOTER_AT + Vec2(8.0, -1.4))

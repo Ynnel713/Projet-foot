@@ -108,7 +108,7 @@ def test_pressure_raises_first_time_play() -> None:
     Mesuré sur 300 graines, note 55, adversaire à 2 m : 22,5 % -> 30,2 %."""
     free, pressed = _share(55, None), _share(55, Vec2(46.5, 35.5))
     assert pressed > free
-    assert 0.22 <= pressed <= 0.38
+    assert 0.22 <= pressed <= 0.42  # 0,40 au format-court/03h : les mauvaises options ne le tentent plus, il joue plus la passe évidente
 
 
 def test_match_plays_some_first_time_passes_and_is_deterministic() -> None:

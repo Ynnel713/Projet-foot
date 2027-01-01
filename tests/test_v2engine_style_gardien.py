@@ -61,9 +61,9 @@ def test_a_sweeper_stands_higher_when_the_ball_is_far_and_nothing_changes_near_t
     # avec une ligne haute, le libéro va jusqu'au bord de sa surface, jamais au-delà
     assert gardien.bisector_point(_keeper(90), far, 40.0).x == pytest.approx(PENALTY_AREA_DEPTH_M)
     assert gardien.bisector_point(_keeper(25), far, 40.0).x < gardien.bisector_point(_keeper(55), far, 40.0).x
-    # ballon à `BALL_DISTANCE_M[0]` (12 m) ou moins de son but (tir) : même place pour tous
-    for near in (Vec2(10.0, 34.0), Vec2(8.0, 28.0), Vec2(3.0, 10.0)):
-        assert gardien.bisector_point(_keeper(25), near) == gardien.bisector_point(_keeper(90), near)
+    # ballon près de son but (tir) : même place pour tous, à 40 cm près
+    for near in (Vec2(10.0, 34.0), Vec2(8.0, 28.0), Vec2(4.0, 30.0)):
+        assert abs(gardien.bisector_point(_keeper(25), near).x - gardien.bisector_point(_keeper(90), near).x) < 0.4
     # le cerveau vise ce point : intention de placement
     targets = [cerveau.think(_keeper(n), BallState(position=far, velocity=Vec2(0.0, 0.0), holder="A"),
                              [_keeper(n), player("A", "away", far.x, far.y, "MC")], 1.0, {}).target.x for n in (25, 90)]

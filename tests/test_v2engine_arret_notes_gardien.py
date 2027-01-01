@@ -55,9 +55,10 @@ def test_better_reflexes_concede_less_and_matter_from_close() -> None:
 
     for distance in (10.0, 12.0, 16.0):
         assert chance(distance, 99) < chance(distance, 75) < chance(distance, 40)
-    # à 8 m (0,24 s de vol jusqu'à lui), seul un très bon réflexe plonge encore ; à 6 m, personne
-    assert chance(8.0, 99) < chance(8.0, 75) == pytest.approx(chance(8.0, 40))
-    assert chance(6.0, 99) == pytest.approx(chance(6.0, 40))
+    # à 4 m, seul un très bon réflexe plonge encore ; à 3 m, personne (frappes à leur vitesse réelle, `format-court/03h` : avant,
+    # toutes à 30 m/s, 8 et 6 m)
+    assert chance(4.0, 99) < chance(4.0, 75) == pytest.approx(chance(4.0, 40), abs=1e-3)
+    assert chance(3.0, 99) == pytest.approx(chance(3.0, 40), abs=1e-3)
     # de loin, le vol laisse à tout gardien le temps de plonger au plus loin : Reflexes ne joue presque plus. Rapport
     # 12 m / 20 m : plus de 10 sur la branche d'origine, 8,5 mesuré sur la base de la fusion (fusion-sur-main/02a, cause
     # non établie : modèle du tir de la base) ; seuil ramené à 5, l'égalité à 28 m reste

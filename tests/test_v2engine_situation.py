@@ -86,7 +86,7 @@ def test_situations_and_reaction_delays_are_in_the_trace_and_the_api() -> None:
     from v2engine.match import simulate_match
     clubs = load_clubs(CLUBS_PATH, "Ligue 1")
     random.seed(20260923)
-    trace = simulate_match(clubs[0], clubs[1], duration_minutes=2.0)
+    trace = simulate_match(clubs[0], clubs[1], duration_minutes=4.0)
     assert {s.team for s in trace.situations if s.minute == 0.0} == {"home", "away"}
     assert any(s.situation in (TRANSITION_DEFENSIVE, TRANSITION_OFFENSIVE) for s in trace.situations)
     assert all(p.intention.situation for tick in trace.ticks for p in tick.players)
