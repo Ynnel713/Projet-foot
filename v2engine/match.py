@@ -79,9 +79,9 @@ from v2engine.restart import (AERIEN, CORNER, FREE_KICK, KICKOFF, LONG_RESTART_M
                               THROW_IN, award, foul_restart, is_aerial, kickoff, settle_kickoff, restart_target)
 from v2engine.shooting import (BLOCK_CHANCE, BLOCK_WIDTH_M, FLYING, FUMBLED, HELD, OVER, PARRIED, SHANKED, SHOT_AIM_HEIGHT_M,
                                SHOT_SPEED_SPREAD, WIDE, block_reach_m, draw_shot_error, fumble_velocity, fumbles, ground_strike_m,
-                               KEEPER_DIVE, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
+                               KEEPER_DIVE, KEEPER_DIVE_REACH_M, KEEPER_LEAN_MPS, KEEPER_READ_RIGHT, KEEPER_WRONG_FOOTED, keeper_handling,
                                keeper_lean_odds, keeper_profile, keeper_reach_m, keeper_reaction, keeper_return_s, keeper_toward_mps,
-                               lean_side_y,
+                               lateral_reach_m, lean_side_y,
                                line_height_m, neutral_xg, occasion_quality, one_on_one, parry_velocity, post_shot_xg,
                                save_outcome, save_shares, screen_delay_s, screens_between, shank_velocity, shot_error_sigma,
                                shot_probability, shot_speed_mps, TIPPED)
@@ -537,7 +537,8 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     toward = keeper_toward_mps(moving, at, point) if moving is not None else 0.0
     # au-dessus de ses mains (03b) : il ne l'atteint pas, quel que soit l'écart ; xG après frappe 1 (tir cadré qu'il ne
     # peut pas toucher, même règle que sans gardien)
-    above = hauteur.step_height(ball.z, ball.vz, share * dt).z > portee.player_ceiling_m(keeper)
+    height, ceiling = hauteur.step_height(ball.z, ball.vz, share * dt).z, portee.player_ceiling_m(keeper)
+    above = height > ceiling
     rank = flight.rank if shots is not None else -1
     reaction, standing, dive = flight.keeper_profile or keeper_profile(None, False)
     # tir masqué (ticket v2-realisme/05k) : il voit le ballon en retard, selon l'angle du tir avec sa ligne au tireur
@@ -548,7 +549,7 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
         shots[rank] = replace(shots[rank], keeper_time_s=elapsed, keeper_gap_m=gap,
                               keeper_speed_mps=ball.velocity.length(),  # vitesse au début du pas (réserve A4, 05h)
                               keeper_toward_mps=toward,
-                              post_shot_xg=1.0 if above else post_shot_xg(gap, elapsed, toward),  # ticket 06a
+                              post_shot_xg=1.0 if above else post_shot_xg(gap, elapsed, toward, height),  # ticket 06a
                               screen_delay_s=delay,
                               keeper_read=None if flight.keeper_read is None else
                               (KEEPER_READ_RIGHT if flight.keeper_read else KEEPER_WRONG_FOOTED),
@@ -557,9 +558,12 @@ def _keeper_reaches(ball: BallState, flight: ShotFlight, start: Vec2, end: Vec2,
     # ticket L37b : plongeon (ou contre-pied) : au sol `gardien.ground_time_s`, sauf ballon capté (posé plus bas)
     diving = not above and keeper_reaction(elapsed, gap, reaction + delay, standing,
                                            flight.keeper_read is False) in (KEEPER_DIVE, KEEPER_WRONG_FOOTED)
-    if above and _falls_back(ball, flight, keeper, at, elapsed - share * dt, reaction + delay, standing, dive):
+    reach = keeper_reach_m(elapsed, toward, reaction + delay, standing, dive)
+    beaten = gap > lateral_reach_m(reach, height)  # un ballon haut s'atteint moins loin (`format-court/03j`)
+    if (above or beaten and gap <= reach) and _falls_back(ball, flight, keeper, at, elapsed - share * dt, reaction + delay,
+                                                             standing, dive, point):
         return False  # il recule sur sa ligne : jugé là, plus loin sur le trajet
-    if above or gap > keeper_reach_m(elapsed, toward, reaction + delay, standing, dive):
+    if above or beaten:
         if diving:
             _keeper_down(ball, keeper, now_s)
         return False
@@ -614,8 +618,9 @@ def _stops_goal_bound(ball: BallState, start: Vec2, out: tuple[str, Vec2] | None
     reaction, standing, dive = keeper_profile(keeper, False)
     # temps écoulé depuis la passe, à sa vitesse actuelle : un peu surestimé, le ballon a freiné (la portée plafonne vite)
     elapsed = 0.0 if ball.pass_from is None else ball.pass_from.distance_to(at) / speed
-    if keeper.position.distance_to(at) > keeper_reach_m(elapsed, 0.0, reaction, standing, dive) \
-            or hauteur.step_height(z0, vz0, share * length / speed).z > portee.player_ceiling_m(keeper):
+    height = hauteur.step_height(z0, vz0, share * length / speed).z
+    if height > portee.player_ceiling_m(keeper) or keeper.position.distance_to(at) > lateral_reach_m(
+            min(KEEPER_DIVE_REACH_M, keeper_reach_m(elapsed, 0.0, reaction, standing, dive)), height):  # ses pas, il les a déjà faits
         return False
     handling, theirs = keeper_handling(keeper), ball.last_pass_team != keeper.team
     outcome = save_outcome(0.0, start, goal, handling) if theirs else PARRIED
@@ -630,9 +635,9 @@ def _stops_goal_bound(ball: BallState, start: Vec2, out: tuple[str, Vec2] | None
 
 
 def _falls_back(ball: BallState, flight: ShotFlight, keeper: PlayerState, at: Vec2, started_s: float, reaction_s: float,
-                standing_m: float, dive_mps: float) -> bool:
-    """Frappe qui passe au-dessus des mains du gardien : s'il a le temps, il recule (`shooting.keeper_return_s`) jusqu'au premier
-    point, au plus loin sa ligne, où le ballon redescendu est à sa hauteur (`format-court/03h`). Le temps de sa course retarde
+                standing_m: float, dive_mps: float, passing: Vec2) -> bool:
+    """Frappe trop haute pour le gardien quand elle passe à sa hauteur, en `passing` : s'il a le temps, il recule (`shooting.keeper_return_s`) jusqu'au premier
+    point, au plus loin sa ligne, où le ballon redescendu est à sa portée (`format-court/03h`, `03j`). Le temps de sa course retarde
     d'autant son plongeon. `started_s` : temps de vol au début du pas. Rend vrai s'il recule ; le tir est alors rejugé là."""
     goal = _OPPONENT_GOAL[flight.team]
     depth = abs(at.x - goal.x)
@@ -646,7 +651,11 @@ def _falls_back(ball: BallState, flight: ShotFlight, keeper: PlayerState, at: Ve
         along = line_m if k == steps else (x - flight.origin.x) / heading.x
         when = freinage.travel_time_s(along, flight.speed_mps, TICK_SECONDS, airborne=True)
         ready = reaction_s + keeper_return_s(keeper, depth * k / steps)
-        if when is None or when <= ready or hauteur.step_height(ball.z, ball.vz, when - started_s).z > ceiling:
+        if when is None or when <= ready:
+            continue
+        height = hauteur.step_height(ball.z, ball.vz, when - started_s).z
+        side = abs(passing.y + heading.y / heading.x * (x - passing.x) - at.y)
+        if height > ceiling or side > lateral_reach_m(keeper_reach_m(when, 0.0, ready, standing_m, dive_mps), height):
             continue
         flight.keeper_at_m, flight.keeper_from, flight.keeper_velocity = along, Vec2(x, at.y), None
         flight.keeper_profile, flight.screens = (ready, standing_m, dive_mps), ()
@@ -1137,7 +1146,7 @@ def _dive_contact(ball: BallState, holder: PlayerState, keeper: PlayerState, sta
         share = k / _DIVE_SAMPLES
         at = start + (ball.position - start) * share
         elapsed = max(0.0, now_s - dt * (1.0 - share) - since_s)
-        if keeper.position.distance_to(at) <= keeper_reach_m(elapsed, 0.0, reaction, standing, dive):
+        if keeper.position.distance_to(at) <= min(KEEPER_DIVE_REACH_M, keeper_reach_m(elapsed, 0.0, reaction, standing, dive)):
             return at
     return None
 

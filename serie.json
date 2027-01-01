@@ -1,0 +1,37 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "buts-k50",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-k50",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "buts-k45",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie} plonge=4.5",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes-k45",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} plonge=4.5",
+   "reunir": ""
+  }
+ ]
+}
