@@ -74,14 +74,14 @@ def test_scored_shot_counts_only_when_the_ball_reaches_the_goal_line(monkeypatch
     assert ball.position == shooter.position
 
     results, positions = [], []
-    for _ in range(20):  # 8 m à 30 m/s : trois pas de 0,1 s
+    for _ in range(20):  # 8 m à 19 m/s environ : cinq pas de 0,1 s
         results.append(_step_ball(ball, 0.1, [shooter, keeper]))
         positions.append(ball.position)
         if results[-1] is not None:
             break
     assert results[-1] == "home"
     assert results[:-1] == [None] * (len(results) - 1)
-    assert 2 <= len(results) <= 4  # ni instantané, ni interminable
+    assert 3 <= len(results) <= 6  # ni instantané, ni interminable
     assert all(a.x < b.x for a, b in zip(positions, positions[1:-1]))  # le ballon avance vers le but adverse
     assert positions[-2].x > shooter.position.x
     # l'équipe qui a encaissé engage, du centre (ticket v2-collectif/29)
@@ -107,7 +107,7 @@ def test_missed_shot_gives_ball_to_the_opposing_keeper(monkeypatch) -> None:
     monkeypatch.setattr("v2engine.match.draw_shot_error", lambda *args: (0.0, 0.0))  # tir en vol droit sur le gardien
     monkeypatch.setattr("v2engine.match.save_outcome", lambda *args: "capté")  # arrêt capté (ticket v2-collectif/28b)
     results = []
-    for i in range(5):  # 8 m de vol : le gardien, sur sa ligne, l'arrête à son passage
+    for i in range(9):  # 8 m de vol : le gardien, sur sa ligne, l'arrête à son passage
         results.append(_step_ball(ball, 0.1, [shooter, keeper], i * 0.1))
         if ball.holder == "Gardien":
             break

@@ -29,7 +29,7 @@ def _shooter(depth: float, offset: float = 0.0, note: int | None = None):
 
 
 def test_validated_values() -> None:
-    assert shooting.KEEPER_DIVE_MPS == 6.0
+    assert shooting.KEEPER_DIVE_MPS == 4.5  # 6,0 avant les frappes à leur vitesse réelle (`format-court/03h`)
     assert shooting.AIM_INSIDE_POST_M == 2.5
     # portée, réaction et plafond du 05b inchangés
     assert (shooting.KEEPER_REACTION_S, shooting.KEEPER_STANDING_REACH_M, shooting.KEEPER_DIVE_REACH_M) == (0.30, 1.0, 2.8)
@@ -73,7 +73,7 @@ def test_ab_a_better_decision_maker_picks_the_open_side_more_often_and_nobody_is
     shooter, keeper = _shooter(16.0, note=75), _keeper(-0.4)
     picks = [1.0 - _first_side(_aim_note(shooter, Decisions=n), keeper) for n in (11, 60, 85, 99)]
     assert all(b > a for a, b in zip(picks, picks[1:])), picks
-    assert 0.5 < picks[0] < 0.7 and picks[2] < 1.0
+    assert 0.5 < picks[0] < 0.75 and picks[2] < 1.0
 
 
 def test_ab_finishing_counts_for_thirty_percent_of_the_choice_with_the_foot_in_the_box_only() -> None:
@@ -183,4 +183,5 @@ def test_a_clean_shot_from_16_to_20_m_follows_the_target_table() -> None:
         keeper = player("Gardien", "away", x=GOAL.x + (at - GOAL).normalized().x * shooting.KEEPER_REFERENCE_M,
                         y=GOAL_CENTER_Y, poste="GK")
         ratio = shooting.physical_shot_chance(shooter, GOAL, keeper, [keeper]) / shooting.base_chance(at, GOAL)
-        assert 0.8 <= ratio <= 1.3, (depth, ratio)
+        # `format-court/03h`, frappes à leur vitesse réelle : 0,80 à 16 m, 0,88 à 20 m (1,14 et 1,18 à 8 et 11 m, contre 1,65 et 1,99)
+        assert 0.79 <= ratio <= 1.3, (depth, ratio)

@@ -1,0 +1,53 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "match",
+   "ref": "",
+   "debut": 0,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ecran,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/FC2 --sondes banc,trace,ecran,origine"
+  },
+  {
+   "nom": "match2",
+   "ref": "",
+   "debut": 100,
+   "n": 100,
+   "commande": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py jouer {debut} {n} {sortie} --sondes banc,trace,ecran,origine --processus 4",
+   "reunir": "{outils}/.scratch/v2-realisme/mesures/l106_releves.py reunir {debut} {n} {entree} {sortie}/FC2 --sondes banc,trace,ecran,origine"
+  },
+  {
+   "nom": "cotes3c",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "cotes200",
+   "ref": "",
+   "debut": 200,
+   "n": 192,
+   "commande": "{outils}/.scratch/format-court/mesures/cotes.py jouer {debut} {n} {sortie} ",
+   "reunir": ""
+  },
+  {
+   "nom": "buts",
+   "ref": "",
+   "debut": 0,
+   "n": 192,
+   "commande": "{outils}/.scratch/format-court/mesures/buts.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "impr",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/imprudence.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

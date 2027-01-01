@@ -120,9 +120,9 @@ def test_first_control_at_the_standing_reach_only() -> None:
 
 
 def test_reach_grows_with_the_time_since_the_touch_or_since_he_got_up() -> None:
-    """Touche partie depuis 0,6 s, ballon à 2 m : à portée ; le même gardien relevé à l'instant : pas encore."""
+    """Touche partie depuis 0,7 s, ballon à 2 m : à portée ; le même gardien relevé à l'instant : pas encore."""
     holder, keeper, ball = _holder(), _keeper(x=98.4), _ball()
-    ball.touch = conduite.new_touch(holder, NOW - 0.6, ball.position, Vec2(105.0, 34.0), match.CONTROL_RADIUS_M)
+    ball.touch = conduite.new_touch(holder, NOW - 0.7, ball.position, Vec2(105.0, 34.0), match.CONTROL_RADIUS_M)
     assert _dive_contact(ball, holder, keeper, ball.position, DT, NOW) is not None
     ball.touch = replace(ball.touch, carrier="Un autre")  # touche d'un porteur précédent : pas la sienne, portée debout
     assert _dive_contact(ball, holder, keeper, ball.position, DT, NOW) is None
