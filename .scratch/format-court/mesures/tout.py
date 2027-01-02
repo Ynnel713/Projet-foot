@@ -7,6 +7,7 @@ TRACE=('cote','hors_jeu')  # relus sur la trace, sans rejouer (`format-court/1.0
 def un(a):
     k,*reg=a; import scripts.processus
     from v2engine import match
+    for n in ('serre','variete','ligne',*TRACE): importlib.import_module(n)  # avant les relevés qui mettent le dossier du moteur en tête : une révision ancienne prêterait ses outils
     import cotes; lit={'cotes':(cotes.lire,cotes.grappe)}; import couloirs; lit['couloirs']=(cotes.lire,cotes.grappe); cotes.lire,cotes.grappe=lit['cotes']
     vrai=match.simulate_match; R={}; T=[]
     def suivant(i):
