@@ -1,0 +1,104 @@
+# 1.06, grande série : 300 matchs, graines 696 à 995, avant = 090a798 (série neuf113bconf), après = 1.06 (série neuf106conf), GitHub
+300 matchs communs ; * : intervalle excluant 0
+  côté, adversaire au départ de la passe (m)                       9.70 ->   9.50 ; -0.20 [-0.30 ; -0.10] *
+  côté, adversaire à la prise (m)                                  8.10 ->   7.80 ; -0.30 [-0.30 ; -0.20] *
+  côté, serré à 2 m (%)                                           16.79 ->  18.24 ; +1.45 [+0.96 ; +1.95] *
+  partenaires, ballon même côté | 35-60, adversaire (m)            8.14 ->   7.68 ; -0.47 [-0.55 ; -0.39] *
+  partenaires, ballon même côté | 60-90, adversaire (m)            5.86 ->   5.73 ; -0.13 [-0.19 ; -0.08] *
+  partenaires, ballon axe | 35-60, adversaire (m)                 10.30 ->  10.15 ; -0.15 [-0.25 ; -0.07] *
+  partenaires, ballon autre côté | 35-60, adversaire (m)          16.34 ->  16.31 ; -0.03 [-0.16 ; +0.09]
+  partenaires, ballon autre côté | 60-90, adversaire (m)          15.81 ->  15.73 ; -0.08 [-0.19 ; +0.04]
+  partenaires, ballon même côté | 35-60, adversaire à plus de 10 m (%)  31.05 ->  27.34 ; -3.71 [-4.36 ; -3.04] *
+  partenaires, ballon autre côté | 35-60, adversaire à plus de 10 m (%)  86.77 ->  86.35 ; -0.43 [-0.97 ; +0.07]
+  partenaires, ballon autre côté | 60-90, adversaire à plus de 10 m (%)  86.15 ->  85.71 ; -0.44 [-1.00 ; +0.13]
+# graines que l'essai n'a pas vues, 792 à 995
+204 matchs communs ; * : intervalle excluant 0
+  côté, adversaire au départ de la passe (m)                       9.70 ->   9.50 ; -0.20 [-0.30 ; -0.10] *
+  côté, adversaire à la prise (m)                                  8.00 ->   7.80 ; -0.20 [-0.30 ; -0.10] *
+  côté, serré à 2 m (%)                                           16.73 ->  18.23 ; +1.50 [+0.97 ; +2.02] *
+  partenaires, ballon même côté | 35-60, adversaire (m)            8.12 ->   7.67 ; -0.45 [-0.54 ; -0.36] *
+  partenaires, ballon même côté | 60-90, adversaire (m)            5.87 ->   5.71 ; -0.16 [-0.23 ; -0.10] *
+  partenaires, ballon axe | 35-60, adversaire (m)                 10.30 ->  10.18 ; -0.12 [-0.23 ; -0.02] *
+  partenaires, ballon autre côté | 35-60, adversaire (m)          16.35 ->  16.28 ; -0.07 [-0.21 ; +0.08]
+  partenaires, ballon autre côté | 60-90, adversaire (m)          15.78 ->  15.73 ; -0.05 [-0.18 ; +0.08]
+  partenaires, ballon même côté | 35-60, adversaire à plus de 10 m (%)  30.81 ->  27.36 ; -3.45 [-4.30 ; -2.69] *
+  partenaires, ballon autre côté | 35-60, adversaire à plus de 10 m (%)  87.00 ->  86.33 ; -0.67 [-1.27 ; -0.07] *
+  partenaires, ballon autre côté | 60-90, adversaire à plus de 10 m (%)  86.14 ->  85.67 ; -0.47 [-1.19 ; +0.22]
+300 matchs communs ; * : intervalle excluant 0
+  buts : 2.67 -> 2.62 ; -0.05 ± 0.24
+  tirs : 17.27 -> 16.83 ; -0.44 ± 0.62
+  fautes : 6.84 -> 6.51 ; -0.33 ± 0.36
+  penaltys : 0.24 -> 0.23 ; -0.01 ± 0.08
+  pertes : 45.50 -> 46.90 ; +1.40 ± 1.12 *
+  ballons pris ou contrés au tacle : 3.99 -> 4.05 ; +0.06 ± 0.29
+  tacles tentés : 14.22 -> 14.36 ; +0.15 ± 0.50
+  tacles fautes : 5.36 -> 5.09 ; -0.27 ± 0.29
+  perdus serré, chez soi : 2.01 -> 2.12 ; +0.11 ± 0.24
+  perdus serré, axe du milieu : 6.87 -> 6.58 ; -0.30 ± 0.52
+  perdus serré, côtés : 6.16 -> 7.04 ; +0.88 ± 0.44 *
+  perdus serré, devant le but : 3.04 -> 3.10 ; +0.06 ± 0.33
+  cinq joueurs à 8 m (%) : 12.62 -> 13.29 ; +0.67 ± 0.29 *
+  centres par match : 12.70 -> 12.63 ; -0.06 ± 0.52
+== neuf106conf/apres 300 matchs communs
+  porteur seul devant la défense, épisodes par match : 8.52 -> 8.32 ; -0.20 ± 0.46
+  … commencés à 0-16 m, pour 100 min de ballon tenu : 18.70 -> 18.25 ; -0.44 ± 1.56
+  … commencés à 16-25 m, pour 100 min de ballon tenu : 8.63 -> 8.49 ; -0.14 ± 1.07
+  … commencés à 25-40 m, pour 100 min de ballon tenu : 14.08 -> 13.74 ; -0.34 ± 1.25
+  ballon à 16-25 m, dernier homme à plus de 3 m (%) : 44.14 -> 45.08 ; +0.94 ± 1.33
+  ballon à 16-25 m, retard (m) : 3.19 -> 3.19 ; +0.00 ± 0.06
+  ballon à 16-25 m, ligne (m) : 16.93 -> 16.92 ; -0.01 ± 0.15
+  ballon à 16-25 m, axe vide (%) : 5.50 -> 5.55 ; +0.05 ± 0.65
+  ballon à 16-25 m, défenseurs côté but : 3.55 -> 3.54 ; -0.01 ± 0.06
+  ballon à 16-25 m, remis en jeu par le seul dernier : 0.26 -> 0.27 ; +0.01 ± 0.01
+  ballon à 16-25 m, trou de plus de 18 m (%) : 15.24 -> 15.31 ; +0.07 ± 1.06
+  ballon à 25-40 m, dernier homme à plus de 3 m (%) : 38.34 -> 38.08 ; -0.26 ± 0.80
+  ballon à 25-40 m, retard (m) : 2.93 -> 2.90 ; -0.03 ± 0.04
+  ballon à 25-40 m, ligne (m) : 24.21 -> 24.38 ; +0.17 ± 0.14 *
+  ballon à 25-40 m, axe vide (%) : 15.21 -> 15.92 ; +0.71 ± 0.51 *
+  ballon à 25-40 m, défenseurs côté but : 5.28 -> 5.23 ; -0.05 ± 0.05 *
+  ballon à 25-40 m, remis en jeu par le seul dernier : 0.43 -> 0.42 ; -0.01 ± 0.01
+  ballon à 25-40 m, trou de plus de 18 m (%) : 18.14 -> 18.16 ; +0.02 ± 0.61
+  ballon à 40-60 m, dernier homme à plus de 3 m (%) : 25.21 -> 24.73 ; -0.48 ± 0.52
+  ballon à 40-60 m, retard (m) : 2.25 -> 2.23 ; -0.02 ± 0.02
+  ballon à 40-60 m, ligne (m) : 31.66 -> 31.86 ; +0.20 ± 0.16 *
+  ballon à 40-60 m, axe vide (%) : 55.55 -> 56.77 ; +1.23 ± 0.92 *
+  ballon à 40-60 m, défenseurs côté but : 7.67 -> 7.63 ; -0.05 ± 0.03 *
+  ballon à 40-60 m, remis en jeu par le seul dernier : 0.55 -> 0.55 ; -0.00 ± 0.01
+  ballon à 40-60 m, trou de plus de 18 m (%) : 17.14 -> 17.35 ; +0.22 ± 0.42
+  bascules « tient / suit » par match : 83.47 -> 80.30 ; -3.17 ± 3.27
+  demi-tours en profondeur d'un défenseur, par match : 1806.88 -> 1806.82 ; -0.06 ± 16.96
+  … après moins de 1 s dans un sens : 508.31 -> 505.02 ; -3.29 ± 7.13
+  effet de Marking, sans la règle, m pour 10 points : 0.51 [0.47 ; 0.56]
+  effet de Marking, avec : 0.51 [0.47 ; 0.55]
+  effet de Marking, avec, quand il ne tient pas la ligne : 0.53 [0.49 ; 0.57]
+  effet de Marking, part gardée : 0.99 [0.93 ; 1.06]
+  effet de Marking, part gardée quand il ne tient pas : 1.03 [0.97 ; 1.11]
+== neuf113bconf/apres marqueurs près du but : 150964 images, tient la ligne 21% ; distance à l'attaquant selon la note Marking : 0-54 5.15 m (20016 images) ; 55-64 4.39 m (33668 images) ; 65-74 3.65 m (65111 images) ; 75-99 3.30 m (32169 images)
+== neuf106conf/apres marqueurs près du but : 145643 images, tient la ligne 21% ; distance à l'attaquant selon la note Marking : 0-54 5.23 m (18766 images) ; 55-64 4.38 m (33212 images) ; 65-74 3.70 m (62546 images) ; 75-99 3.40 m (31119 images)
+300 matchs appariés
+  ballon à 0-25 : au moins un attaquant à plus de 2 m hors-jeu (%)    4.64 ->    4.83 ; +0.19 ± 0.51
+  ballon à 0-25 : le plus avancé (m)                               15.75 ->   15.78 ; +0.03 ± 0.22
+  ballon à 0-25 : quatre derniers défenseurs (m)                   13.85 ->   13.86 ; +0.01 ± 0.16
+  ballon à 25-40 : au moins un attaquant à plus de 2 m hors-jeu (%)   12.94 ->   12.70 ; -0.23 ± 0.51
+  ballon à 25-40 : le plus avancé (m)                              23.42 ->   23.65 ; +0.22 ± 0.18
+  ballon à 25-40 : quatre derniers défenseurs (m)                  24.44 ->   24.60 ; +0.16 ± 0.14
+  ballon à 40-55 : au moins un attaquant à plus de 2 m hors-jeu (%)   19.08 ->   19.60 ; +0.52 ± 0.51
+  ballon à 40-55 : le plus avancé (m)                              29.12 ->   29.29 ; +0.18 ± 0.19
+  ballon à 40-55 : quatre derniers défenseurs (m)                  31.08 ->   31.28 ; +0.20 ± 0.18
+  ballon à 55-70 : au moins un attaquant à plus de 2 m hors-jeu (%)   19.89 ->   20.51 ; +0.63 ± 0.53
+  ballon à 55-70 : le plus avancé (m)                              39.28 ->   39.24 ; -0.04 ± 0.15
+  ballon à 55-70 : quatre derniers défenseurs (m)                  40.32 ->   40.41 ; +0.09 ± 0.15
+  ballon à 70-85 : au moins un attaquant à plus de 2 m hors-jeu (%)   15.17 ->   15.74 ; +0.57 ± 0.67
+  ballon à 70-85 : le plus avancé (m)                              49.27 ->   49.20 ; -0.07 ± 0.14
+  ballon à 70-85 : quatre derniers défenseurs (m)                  51.46 ->   51.45 ; -0.01 ± 0.12
+  trois attaquants à plat près de la ligne (% des images)           3.94 ->    4.09 ; +0.15 ± 0.16
+  … qui tiennent leur place (%)                                     1.29 ->    1.36 ; +0.07 ± 0.09
+  profondeur entre le plus avancé et le troisième (m)               6.77 ->    6.73 ; -0.04 ± 0.06
+  demi-tours des attaquants                                       386.07 ->  387.28 ; +1.21 ± 4.12
+  … après moins de 1 s                                            179.91 ->  180.82 ; +0.91 ± 2.53
+  1er attaquant, distance moyenne à la ligne (m)                    1.15 ->    1.10 ; -0.06 ± 0.05
+  2e attaquant, distance moyenne à la ligne (m)                     4.53 ->    4.49 ; -0.04 ± 0.06
+  3e attaquant, distance moyenne à la ligne (m)                     7.17 ->    7.11 ; -0.06 ± 0.08
+  hors-jeu sifflés                                                  1.39 ->    1.35 ; -0.04 ± 0.18
+  appels dans le dos                                              423.11 ->  425.01 ; +1.90 ± 4.12
+# banc 100 (graines 0 à 99), distance au-dessus de 19,8 km/h par joueur (m), appariée : DC 176.3 -> 178.0 ± 7.3 ; LB 226.0 -> 227.6 ± 13.1 ; AD 450.0 -> 455.4 ± 20.2 ; MC 273.8 -> 276.2 ± 14.2 ; MDC 238.8 -> 254.6 ± 17.7 ; MOC 381.1 -> 423.0 ± 22.5

@@ -5098,3 +5098,23 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Résultat de l'essai** (96 matchs) : à plat 7,5 → 4,0 %, pour 3,7 au plus exigés ; aucun retrait.
 - **Statut** : proposée par Fred (niveau 3) ; propriétaire, 02/01/2027 : « Garde le 1.13, puis corrige les attaquants trop alignés », puis, le critère manqué lui ayant été présenté : « Oui, garde la correction si confirmé » ; enfin, le résultat et le point non tranché lui ayant été présentés : « Garder le 1.13b ».
 - **Résultat** (300 matchs, graines 696 à 995) : à plat 7,6 → 3,9 % ; échappées 13,3 → 14,1 (+ 0,80 ± 1,26), non tranché ; aucun retrait ; 2e et 3e attaquants pas plus échelonnés. Dettes D-186, D-187, D-188.
+
+### DEC-403 — `1.06` : les milieux axiaux glissent avec le ballon
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.06`, partie défense ; concerne DEC-105 et le choix du propriétaire du 04/12/2026 (côté opposé resserré de 50 %)
+- **Question** : pourquoi l'ailier reçoit-il sans adversaire proche, et que changer ?
+- **Contexte** : part du déplacement du ballon en largeur suivie par les joueurs, moteur contre 20 vrais matchs : défense 0,32 contre 0,32, ailiers 0,30 contre 0,34, pointe 0,38 contre 0,41, milieux axiaux 0,33 contre 0,48.
+- **Décision** : sans ballon, les milieux axiaux (MDC, MC, MOC) suivent le ballon à `MIDFIELD_SLIDE` (0,48), des deux côtés, sans resserrement ni garde de l'axe ; la limite « pas au-delà du ballon » reste côté ballon ; rien ne change pour les autres postes.
+- **Alternatives rejetées** : toutes les lignes (défenseurs déjà au réel, par compensation) ; place lue au point de réception de la passe (l'allure limite pendant les 3 premières secondes) ; allure seule (latéraux trop loin) : D-189.
+- **Critère d'arrêt** : 300 matchs, critères de la fiche ; un retrait atteint ou un gain du côté non établi : tout est retiré. Axe vide : retrait seulement si l'intervalle entier dépasse + 2 points (ballon à 25-40 m) ou + 3 (40-60 m) ; hausse établie en deçà, propriétaire (« Limite chiffrée », 02/01/2027).
+- **Résultat de l'essai** (96 matchs) : adversaire au départ de la passe 9,8 → 9,4 m, partenaires côté ballon 8,20 → 7,69 m, établis, sous l'exigence ; axe vide à 40-60 m 55,3 → 57,1 % (+ 1,8 ± 1,6 ; réel environ 51), à 25-40 m 15,2 → 16,1 % (+ 0,9 ± 0,9 ; réel environ 8) ; aucun retrait.
+- **Statut** : essai cadré par Fred (niveau 3) ; propriétaire, 02/01/2027, les exigences manquées, l'axe plus vide et son choix du 04/12/2026 lui ayant été présentés : « Garder si confirmé » ; puis, les 300 matchs, les coûts et l'avis de Fred lui ayant été présentés : « Garder avec plafond ».
+- **Résultat** (300 matchs, graines 696 à 995) : adversaire au départ de la passe 9,7 → 9,5 m (réel 7,8), partenaires côté ballon 8,14 → 7,68 m (6,3), établis, aussi sur les 204 graines neuves ; axe vide + 0,71 ± 0,51 point à 25-40 m et + 1,23 ± 0,92 à 40-60 m, établis sous leurs limites ; cinq joueurs à 8 m 12,6 → 13,3 % ; aucun retrait. Effet presque invisible à l'écran : base gardée, défaut du côté non corrigé. Plus de réglage de défense avant le 1.13c. Dettes D-189 à D-191.
+
+### DEC-404 — Garde-fou de course rapide des milieux défensifs : référence et plafond au niveau réel
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.06` (dettes n° 4 et 17) ; concerne DEC-155, DEC-401
+- **Contexte** : 231,1 → 254,6 m par match au-dessus de 19,8 km/h (+ 10,2 %, bande 6,9 %) ; contre le 1.13b, + 15,8 ± 17,7, non établi, cause non établie ; réel 9,98 m par minute, soit 287 m pour 28,8 min.
+- **Décision** : référence 254,6 m, plafond 287 m ; diagnostic par rôle si le plafond est dépassé ou si la prochaine hausse est établie.
+- **Alternative rejetée** : relever la référence sans plafond, qui suivrait le moteur de lot en lot.
+- **Statut** : proposée par Fred ; propriétaire, 02/01/2027 : « Garder avec plafond ».
