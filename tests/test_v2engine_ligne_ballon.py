@@ -7,11 +7,13 @@ from __future__ import annotations
 
 import math
 
+import pytest
+
 from v2engine.ball_state import BallState
-from v2engine.bloc import BLOCK_SHIFT, LINE_HEIGHT_M, PRESSURE_STEP_M, Bloc
+from v2engine.bloc import BLOCK_SHIFT, LINE_HEIGHT_M, LINE_TOUCHLINE_M, PRESSURE_STEP_M, Bloc
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
-from v2engine.offside import TRAP_DEPTH_M
+from v2engine.offside import TRAP_DEPTH_M, clamp_to_onside, offside_line
 from v2engine.situation import DEFENSE_PLACEE
 
 
@@ -60,10 +62,10 @@ def _before(ball_x: float, pressure: float = 0.0) -> float:
 
 
 def test_a_pressed_carrier_near_goal_no_longer_pulls_the_line_ahead_of_the_ball() -> None:
-    # ballon à 18 m, porteur pressé (défenseur à 2 m) : avant, 17,75 + 5 = 22,75 m, devant le ballon ; maintenant 18 m
-    assert _before(18.0, PRESSURE_STEP_M) > 18.0
+    # ballon à 9 m, porteur pressé (défenseur à 2 m) : sans la borne, 9,6 m, devant le ballon ; avec elle, 9 m
+    assert _before(9.0, PRESSURE_STEP_M) > 9.0
     for side in ("home", "away"):
-        assert math.isclose(_line(18.0, holder_gap=2.0, side=side)[1], 18.0)
+        assert math.isclose(_line(9.0, holder_gap=2.0, side=side)[1], 9.0)
 
 
 def test_the_floor_of_five_metres_still_holds_when_the_ball_is_on_the_goal_line() -> None:
@@ -72,22 +74,22 @@ def test_the_floor_of_five_metres_still_holds_when_the_ball_is_on_the_goal_line(
 
 
 def test_far_from_goal_the_line_is_unchanged() -> None:
-    # ballon à 40 m, porteur ni pressé ni libre : 28,75 m, sous le ballon, la borne n'agit pas
+    # ballon à 40 m, porteur ni pressé ni libre : 24,1 m, sous le ballon, la borne n'agit pas
     for side in ("home", "away"):
         assert math.isclose(_line(40.0, side=side)[1], _before(40.0))
         assert math.isclose(_line(40.0, holder_gap=2.0, side=side)[1], _before(40.0, PRESSURE_STEP_M))
 
 
 def test_the_offside_trap_is_kept_under_the_ball() -> None:
-    # attaquant à 15 m, ballon à 18 m : le plafond (15 + 5 = 20 m) laisserait la ligne au-dessus du ballon ; elle se
+    # attaquant à 7 m, ballon à 9 m : le plafond (7 + 5 = 12 m) laisserait la ligne au-dessus du ballon ; elle se
     # tient au ballon, toujours au-dessus de l'attaquant : il reste pris dans le piège
-    _, line = _line(18.0, holder_gap=2.0, striker_x=15.0)
-    assert math.isclose(line, 18.0)
-    assert line > 15.0 and line < 15.0 + TRAP_DEPTH_M
-    # attaquant à 22 m, ballon à 35 m : le plafond (27 m) passe sous la hauteur du ballon et de la pression (31,25 m)
+    _, line = _line(9.0, holder_gap=2.0, striker_x=7.0)
+    assert math.isclose(line, 9.0)
+    assert line > 7.0 and line < 7.0 + TRAP_DEPTH_M
+    # attaquant à 18 m, ballon à 35 m : le plafond (23 m) passe sous la hauteur du ballon et de la pression (26,0 m)
     # et sous le ballon : il décide, comme avant le L191
-    _, line = _line(35.0, holder_gap=2.0, striker_x=22.0)
-    assert math.isclose(line, 22.0 + TRAP_DEPTH_M)
+    _, line = _line(35.0, holder_gap=2.0, striker_x=18.0)
+    assert math.isclose(line, 18.0 + TRAP_DEPTH_M)
 
 
 def test_the_line_has_no_jump_as_the_ball_comes_towards_goal() -> None:
@@ -97,7 +99,7 @@ def test_the_line_has_no_jump_as_the_ball_comes_towards_goal() -> None:
 
 
 def test_the_deepest_place_follows_a_carrier_running_at_goal_teamwork_sets_the_delay() -> None:
-    """Porteur qui conduit de 30 à 15 m (6 m/s) : la place du défenseur le plus bas reste au ballon ou derrière lui ;
+    """Porteur qui conduit de 20 à 7 m (6 m/s) : la place du défenseur le plus bas reste au ballon ou derrière lui ;
     celle d'un défenseur au Teamwork faible suit avec son retard (`line_lag_s`), la faille portée par l'attribut."""
     team = _team()
     alert, late = team[2], team[3]
@@ -105,10 +107,83 @@ def test_the_deepest_place_follows_a_carrier_running_at_goal_teamwork_sets_the_d
     late.attributes = {"Teamwork": 11, "Positioning": 99}
     bloc = None
     behind_late = []
-    for step in range(26):
-        ball_x, now = 30.0 - 0.6 * step, 0.1 * step
+    for step in range(23):
+        ball_x, now = 20.0 - 0.6 * step, 0.1 * step
         bloc, _ = _line(ball_x, bloc=bloc, team=team, now_s=now)
         ball = Vec2(ball_x, 34.0)
         assert bloc.reference(alert, ball, DEFENSE_PLACEE, now).x <= ball_x + 1e-9
         behind_late.append(bloc.reference(late, ball, DEFENSE_PLACEE, now).x - ball_x)
     assert max(behind_late) > 1.0  # le retardataire voit une ligne d'il y a 1,5 s : encore devant le ballon
+
+
+# --- Hauteur de ligne lue sur le réel (`format-court/1.13`) ----------------------------------------------------
+
+
+def _height(ball_y: float, side: str = "home", receiver: bool = False, ball_x: float = 52.5) -> float:
+    """Ligne de `side`, ballon à `ball_x` m du but défendu et à la largeur `ball_y`, porteur neutre (défenseur à 6 m) ou,
+    avec `receiver`, passe adverse en vol vers lui."""
+    team = _team(side)
+    def x(v: float) -> float:
+        return v if side == "home" else 105.0 - v
+    for p in team:
+        if p.poste != "GK":
+            p.position = Vec2(x(60.0), 68.0 - ball_y if abs(ball_y - 34.0) > 20.0 else 5.0)
+    team[1].position = Vec2(x(ball_x - 6.0), ball_y)
+    rival = "away" if side == "home" else "home"
+    players = [*team, _p("H", x(ball_x), ball_y, team=rival), _p("S", x(90.0), 30.0, poste="BU", team=rival)]
+    ball = BallState(position=Vec2(x(ball_x), ball_y), velocity=Vec2(0.0, 0.0), holder=None if receiver else "H")
+    if receiver:
+        ball.receiver, ball.last_pass_team = "H", rival
+    bloc = Bloc.from_players(players)
+    bloc.update(players, ball)
+    return bloc.lines[side]
+
+
+def test_the_line_stands_higher_when_the_ball_is_wide_in_proportion_and_on_both_sides() -> None:
+    for side in ("home", "away"):
+        assert math.isclose(_height(34.0, side), LINE_HEIGHT_M)
+        for wide in (0.0, 68.0):
+            assert math.isclose(_height(wide, side), LINE_HEIGHT_M + LINE_TOUCHLINE_M)
+        for half in (17.0, 51.0):
+            assert math.isclose(_height(half, side), LINE_HEIGHT_M + LINE_TOUCHLINE_M / 2.0)
+
+
+def test_the_wide_term_holds_during_a_pass_in_flight() -> None:
+    assert math.isclose(_height(64.0, receiver=True), _height(64.0))
+
+
+def test_the_line_moves_without_a_jump_as_the_ball_crosses_the_pitch() -> None:
+    lines = [_height(y / 2.0) for y in range(0, 137)]
+    assert all(abs(b - a) <= 0.5 * LINE_TOUCHLINE_M / 34.0 + 1e-9 for a, b in zip(lines, lines[1:]))
+
+
+def test_the_line_law_is_the_one_read_on_real_matches() -> None:
+    # 20 matchs SkillCorner, ballon à 25-85 m de son but : 32,0 + 0,66 x (ballon - 52,5) + 3,2 ballon sur la touche (DEC-400)
+    assert (LINE_HEIGHT_M, BLOCK_SHIFT[0], LINE_TOUCHLINE_M) == (32.0, 0.63, 3.2)
+    assert math.isclose(_height(34.0, ball_x=42.5), 32.0 - 6.3)
+
+
+@pytest.mark.parametrize("slow", [False, True])
+def test_a_striker_holding_his_place_onside_lets_the_line_climb_back_and_settle(slow: bool) -> None:
+    """Ligne partie 12 m trop bas, attaquant qui tient sa place au ras d'elle : elle remonte à sa hauteur et s'y pose, sans
+    aller et retour ; des défenseurs un peu plus lents que lui n'y changent rien (le piège de 5 m couvre son avance)."""
+    team = _team()
+    striker, holder = _p("S", 90.0, 30.0, poste="BU", team="away"), _p("H", 52.5, 34.0, team="away")
+    for p in team:
+        p.pace = 50 if slow else 60
+    striker.pace = 75 if slow else 60
+    back, heights = 20.0, []
+    for _ in range(200):
+        for p in team:
+            if p.poste == "DC":
+                p.position = Vec2(back, p.position.y)
+        team[5].position = Vec2(46.5, 34.0)  # un milieu à 6 m du porteur : pression neutre
+        place = clamp_to_onside("away", Vec2(10.0, 30.0), offside_line("away", holder.position, team) or 0.0)
+        striker.position = place
+        players = [*team, holder, striker]
+        bloc = Bloc.from_players(players)
+        bloc.update(players, BallState(position=holder.position, velocity=Vec2(0.0, 0.0), holder="H"))
+        back += max(-0.4, min(0.4, bloc.lines["home"] - back))  # 4 m/s au plus
+        heights.append(back)
+    assert all(b >= a - 1e-9 for a, b in zip(heights, heights[1:]))
+    assert math.isclose(heights[-1], LINE_HEIGHT_M, abs_tol=0.01)

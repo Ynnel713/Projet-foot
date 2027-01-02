@@ -114,8 +114,10 @@ def test_the_blank_trial_lowers_the_line_near_goal_and_gives_the_engine_back() -
     trial = s.play(2, 3.0, follow=0.7)
     assert s.bloc_module.BLOCK_SHIFT == before and trial["empreinte"] != s.play(2, 3.0)["empreinte"]
     cells = [{f: c[i] / c[0] for f, i in s.F.items()} for k, c in trial["lignes"].items() if k.startswith(f"{s.CRAFT_ALL}|") and c[0]]
-    far = [c for c in cells if abs(c["b"] - 52.5) > 15.0]  # loin du centre, 0,5 et 0,7 diffèrent d'au moins 3 m
-    assert far and all(c["base"] == pytest.approx(35.0 + 0.7 * (c["b"] - 52.5), abs=0.6) for c in far)
+    far = [c for c in cells if abs(c["b"] - 52.5) > 15.0]  # loin du centre, 0,63 et 0,7 diffèrent d'au moins 1 m
+    # hauteur au centre, plus de 0 à 3,2 m selon la largeur du ballon, moyenne de la case (`format-court/1.13`)
+    wide = [c["base"] - (s.bloc_module.LINE_HEIGHT_M + 0.7 * (c["b"] - 52.5)) for c in far]
+    assert far and all(-0.6 <= w <= s.bloc_module.LINE_TOUCHLINE_M + 0.6 for w in wide)
     free = [c for c in cells if c["capped"] == 0.0]  # jamais plafonnée : la ligne du moteur est la règle essayée
     assert free and all(c["line"] == pytest.approx(c["base"] + c["press"], abs=1e-3) for c in free)
     assert all(c["line"] <= c["base"] + c["press"] + 1e-3 for c in cells)

@@ -337,6 +337,15 @@ def test_an_appel_that_respects_the_line_is_brought_back_just_behind_it() -> Non
     assert math.isclose(clamp_to_onside("away", Vec2(15.0, 20.0), 80.0).x, 26.0)  # symétrique pour l'extérieur
 
 
+def test_when_the_defence_is_in_the_other_half_the_limit_is_the_halfway_line() -> None:
+    # `format-court/1.13` : sa propre moitié n'est jamais hors-jeu ; au-delà de la médiane, il l'est dès que la ligne est plus basse
+    for line in (40.0, 52.5, 53.0, 53.5):
+        assert clamp_to_onside("home", Vec2(60.0, 20.0), line) == Vec2(52.5, 20.0)
+        assert clamp_to_onside("away", Vec2(45.0, 20.0), line) == Vec2(52.5, 20.0)
+        assert clamp_to_onside("home", Vec2(50.0, 20.0), line) == Vec2(50.0, 20.0)
+    assert math.isclose(clamp_to_onside("home", Vec2(60.0, 20.0), 53.6).x, 52.6)  # aucun saut au passage de la médiane
+
+
 # --- Trace ---------------------------------------------------------------------------------------------------
 def test_the_trace_records_the_whistle_and_where_it_happened() -> None:
     trace = MatchTrace(home="A", away="B", tick_seconds=1.0)

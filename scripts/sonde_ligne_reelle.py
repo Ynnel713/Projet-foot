@@ -159,9 +159,9 @@ class LineProbe(rd.EngineProbe):
         places = [abs(bloc.reference(p, ball, DEFENSE_PLACEE, self.now_s).x - goal) for p in mine]
         seen = [abs(bloc.reference(p, ball, self.intent.get(p.name, (None,) * 4)[3] or DEFENSE_PLACEE, self.now_s).x - goal)
                 for p in mine]
-        base, press, line = ball_term(team, self.ball_x), bloc.release_pressure.get(team, 0.0), bloc.lines[team]
+        base, press, line = ball_term(team, self.ball_x, ball.y), bloc.release_pressure.get(team, 0.0), bloc.lines[team]
         ball_depth = bloc_module._progress(team, self.ball_x)
-        tried = bloc_module.LINE_HEIGHT_M + TRIED * (ball_depth - bloc_module._CENTER.x) + press
+        tried = ball_term(team, self.ball_x, ball.y) + (TRIED - bloc_module.BLOCK_SHIFT[0]) * (ball_depth - bloc_module._CENTER.x) + press
         return (base, press, line, statistics.median(places), statistics.median(seen), float(line < base + press - 1e-6),
                 float(line >= ball_depth - 1e-6), min(tried, line) if tried < base + press else line)
 
