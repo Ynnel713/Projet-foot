@@ -222,6 +222,9 @@ def test_a_real_match_keeps_its_score_and_marks_the_break():
     f = films[0]
     assert plain.shots and [team for _, team in f.shots] == [s.team for s in plain.shots] and played["tirs"] == len(f.shots)
     assert played["passes arrivées"] > 0 and sum(f.keepers) == 2
-    jumps = [n for n in range(1, len(f.pos)) if max(t.gap(p, q) for p, q in zip(f.pos[n - 1], f.pos[n])) > 5.0]
+    moved = {n: sum(t.gap(p, q) > 5.0 for p, q in zip(f.pos[n - 1], f.pos[n])) for n in range(1, len(f.pos))}
+    # seule exception, D-185 : le tireur d'une remise, placé au ballon à l'instant où il la joue
+    played_at = {round((r.minute * 60.0 + r.dead_s) / t.STEP_S) + k for r in plain.restarts for k in (-1, 0, 1)}
+    jumps = [n for n, count in moved.items() if count and not (count == 1 and not f.dead[n] and n in played_at)]
     assert plain.second_half_start_minute is not None and jumps  # la pause replace bien les joueurs d'un coup
     assert all(f.dead[n] for n in jumps)
