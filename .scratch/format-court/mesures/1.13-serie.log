@@ -1,0 +1,186 @@
+Confirmation du 1.13 : 300 matchs, graines 396 à 695, sans et avec (GitHub)
+300 matchs appariés
+  ballon à 0-25 : au moins un attaquant à plus de 2 m hors-jeu (%)    9.51 ->    4.67 ; -4.83 ± 0.63
+  ballon à 0-25 : le plus avancé (m)                               14.70 ->   15.80 ; +1.10 ± 0.20
+  ballon à 0-25 : quatre derniers défenseurs (m)                   13.94 ->   13.87 ; -0.07 ± 0.16
+  ballon à 25-40 : au moins un attaquant à plus de 2 m hors-jeu (%)   38.22 ->   12.27 ; -25.95 ± 1.00
+  ballon à 25-40 : le plus avancé (m)                              18.96 ->   23.40 ; +4.44 ± 0.24
+  ballon à 25-40 : quatre derniers défenseurs (m)                  22.32 ->   24.34 ; +2.02 ± 0.20
+  ballon à 40-55 : au moins un attaquant à plus de 2 m hors-jeu (%)   48.38 ->   19.18 ; -29.20 ± 0.95
+  ballon à 40-55 : le plus avancé (m)                              23.21 ->   29.11 ; +5.90 ± 0.25
+  ballon à 40-55 : quatre derniers défenseurs (m)                  27.22 ->   31.04 ; +3.82 ± 0.23
+  ballon à 55-70 : au moins un attaquant à plus de 2 m hors-jeu (%)   57.02 ->   20.08 ; -36.94 ± 1.03
+  ballon à 55-70 : le plus avancé (m)                              33.50 ->   39.38 ; +5.88 ± 0.20
+  ballon à 55-70 : quatre derniers défenseurs (m)                  36.96 ->   40.38 ; +3.43 ± 0.20
+  ballon à 70-85 : au moins un attaquant à plus de 2 m hors-jeu (%)   52.83 ->   14.81 ; -38.01 ± 1.28
+  ballon à 70-85 : le plus avancé (m)                              44.59 ->   49.31 ; +4.72 ± 0.19
+  ballon à 70-85 : quatre derniers défenseurs (m)                  49.04 ->   51.38 ; +2.34 ± 0.13
+  trois attaquants à plat près de la ligne (% des images)           0.36 ->    7.60 ; +7.24 ± 0.54
+  … qui tiennent leur place (%)                                     0.03 ->    3.90 ; +3.87 ± 0.42
+  profondeur entre le plus avancé et le troisième (m)               9.51 ->    6.72 ; -2.79 ± 0.09
+  demi-tours des attaquants                                       433.06 ->  403.15 ; -29.91 ± 5.09
+  … après moins de 1 s                                            187.84 ->  184.29 ; -3.55 ± 2.77
+  hors-jeu sifflés                                                  1.25 ->    1.38 ; +0.12 ± 0.20
+  appels dans le dos                                              300.71 ->  418.94 ; +118.23 ± 4.66
+== neuf113apres/apres 300 matchs communs
+  porteur seul devant la défense, épisodes par match : 8.56 -> 8.04 ; -0.52 ± 0.46 *
+  … commencés à 0-16 m, pour 100 min de ballon tenu : 20.60 -> 18.77 ; -1.83 ± 1.59 *
+  … commencés à 16-25 m, pour 100 min de ballon tenu : 9.70 -> 8.02 ; -1.68 ± 1.06 *
+  … commencés à 25-40 m, pour 100 min de ballon tenu : 11.44 -> 12.30 ; +0.86 ± 1.20
+  ballon à 16-25 m, dernier homme à plus de 3 m (%) : 46.22 -> 44.16 ; -2.06 ± 1.45 *
+  ballon à 16-25 m, retard (m) : 3.24 -> 3.15 ; -0.09 ± 0.06 *
+  ballon à 16-25 m, ligne (m) : 16.84 -> 16.87 ; +0.03 ± 0.14
+  ballon à 16-25 m, axe vide (%) : 5.32 -> 5.05 ; -0.27 ± 0.56
+  ballon à 16-25 m, défenseurs côté but : 3.45 -> 3.57 ; +0.12 ± 0.06 *
+  ballon à 16-25 m, remis en jeu par le seul dernier : 0.33 -> 0.27 ; -0.06 ± 0.02 *
+  ballon à 16-25 m, trou de plus de 18 m (%) : 16.00 -> 15.24 ; -0.76 ± 1.01
+  ballon à 25-40 m, dernier homme à plus de 3 m (%) : 37.43 -> 38.70 ; +1.26 ± 0.95 *
+  ballon à 25-40 m, retard (m) : 2.85 -> 2.93 ; +0.08 ± 0.05 *
+  ballon à 25-40 m, ligne (m) : 21.96 -> 24.09 ; +2.13 ± 0.20 *
+  ballon à 25-40 m, axe vide (%) : 11.99 -> 15.09 ; +3.10 ± 0.56 *
+  ballon à 25-40 m, défenseurs côté but : 5.95 -> 5.31 ; -0.64 ± 0.07 *
+  ballon à 25-40 m, remis en jeu par le seul dernier : 0.44 -> 0.42 ; -0.01 ± 0.01
+  ballon à 25-40 m, trou de plus de 18 m (%) : 18.80 -> 17.98 ; -0.81 ± 0.67 *
+  ballon à 40-60 m, dernier homme à plus de 3 m (%) : 24.76 -> 26.01 ; +1.25 ± 0.62 *
+  ballon à 40-60 m, retard (m) : 2.21 -> 2.29 ; +0.08 ± 0.03 *
+  ballon à 40-60 m, ligne (m) : 27.86 -> 31.68 ; +3.82 ± 0.22 *
+  ballon à 40-60 m, axe vide (%) : 34.92 -> 55.83 ; +20.91 ± 1.19 *
+  ballon à 40-60 m, défenseurs côté but : 8.22 -> 7.65 ; -0.57 ± 0.04 *
+  ballon à 40-60 m, remis en jeu par le seul dernier : 0.36 -> 0.56 ; +0.20 ± 0.01 *
+  ballon à 40-60 m, trou de plus de 18 m (%) : 16.89 -> 17.21 ; +0.32 ± 0.46
+  bascules « tient / suit » par match : 176.03 -> 86.67 ; -89.36 ± 4.82 *
+  demi-tours en profondeur d'un défenseur, par match : 1737.71 -> 1820.66 ; +82.95 ± 17.68 *
+  … après moins de 1 s dans un sens : 462.15 -> 509.51 ; +47.36 ± 6.89 *
+  effet de Marking, sans la règle, m pour 10 points : 0.47 [0.43 ; 0.52]
+  effet de Marking, avec : 0.50 [0.46 ; 0.54]
+  effet de Marking, avec, quand il ne tient pas la ligne : 0.52 [0.48 ; 0.56]
+  effet de Marking, part gardée : 1.06 [0.99 ; 1.14]
+  effet de Marking, part gardée quand il ne tient pas : 1.10 [1.02 ; 1.19]
+== neuf113avantb/avant marqueurs près du but : 247755 images, tient la ligne 34% ; distance à l'attaquant selon la note Marking : 0-54 5.34 m (23049 images) ; 55-64 4.49 m (49716 images) ; 65-74 3.76 m (112324 images) ; 75-99 3.61 m (62666 images)
+== neuf113apres/apres marqueurs près du but : 150799 images, tient la ligne 22% ; distance à l'attaquant selon la note Marking : 0-54 5.12 m (20016 images) ; 55-64 4.40 m (33649 images) ; 65-74 3.59 m (66256 images) ; 75-99 3.38 m (30878 images)
+300 matchs communs ; * : intervalle excluant 0
+  buts : 2.80 -> 2.51 ; -0.29 ± 0.25 *
+  tirs : 17.74 -> 17.41 ; -0.33 ± 0.63
+  fautes : 6.19 -> 6.60 ; +0.41 ± 0.36 *
+  penaltys : 0.29 -> 0.23 ; -0.07 ± 0.08
+  pertes : 42.55 -> 45.86 ; +3.30 ± 1.06 *
+  ballons pris ou contrés au tacle : 3.40 -> 4.13 ; +0.73 ± 0.28 *
+  tacles tentés : 12.28 -> 13.93 ; +1.65 ± 0.50 *
+  tacles fautes : 4.76 -> 5.12 ; +0.36 ± 0.31 *
+  perdus serré, chez soi : 1.72 -> 1.91 ; +0.19 ± 0.22
+  perdus serré, axe du milieu : 4.97 -> 6.55 ; +1.57 ± 0.45 *
+  perdus serré, côtés : 4.93 -> 6.46 ; +1.53 ± 0.40 *
+  perdus serré, devant le but : 3.03 -> 2.79 ; -0.24 ± 0.26
+
+côtés
+  co-reel  20 m. ; 7.28 prises/min ; serrées 35%, à la prise 12% | à la prise 5.3 m (12% 23% 31% 34%) ; au départ : du receveur 7.8, du point 9.2 ; vol 1.2 s, 14 m ; de l'axe 30%, de l'autre côté 1% ; sans passe 24%
+           1, 2, 3 s après 4.2 3.4 3.0 ; garde 1.2 s (moy. 1.6) ; au lâcher 3.1 m ; avance +1.8 m ; pris à plus de 4 m (65%) : serré ensuite 19%, rapproché en 1 s +2.1 m, garde 1.8 s ; derrière 6.7 ; largeur 25 m ; au départ, plus proche adversaire du receveur : vers son but +3.1, vers l'axe +4.7
+  avant    300 m. ; 5.87 prises/min ; serrées 14%, à la prise 5% | à la prise 8.4 m (5% 9% 23% 63%) ; au départ : du receveur 10.5, du point 10.3 ; vol 1.4 s, 14 m ; de l'axe 44%, de l'autre côté 3% ; sans passe 11%
+           1, 2, 3 s après 6.4 5.2 4.1 ; garde 1.4 s (moy. 1.6) ; au lâcher 5.4 m ; avance +3.0 m ; pris à plus de 4 m (86%) : serré ensuite 6%, rapproché en 1 s +2.4 m, garde 1.7 s ; derrière 7.6 ; largeur 24 m ; au départ, plus proche adversaire du receveur : vers son but +4.5, vers l'axe +6.0
+  apres    300 m. ; 6.22 prises/min ; serrées 17%, à la prise 6% | à la prise 7.7 m (6% 11% 26% 57%) ; au départ : du receveur 9.7, du point 9.6 ; vol 1.4 s, 13 m ; de l'axe 41%, de l'autre côté 3% ; sans passe 12%
+           1, 2, 3 s après 5.9 4.8 4.0 ; garde 1.4 s (moy. 1.7) ; au lâcher 4.9 m ; avance +3.0 m ; pris à plus de 4 m (84%) : serré ensuite 7%, rapproché en 1 s +2.2 m, garde 1.7 s ; derrière 7.1 ; largeur 24 m ; au départ, plus proche adversaire du receveur : vers son but +3.8, vers l'axe +5.5
+
+… près de la touche (l > 24 m)
+  co-reel  20 m. ; 4.18 prises/min ; serrées 35%, à la prise 11% | à la prise 5.6 m (11% 21% 32% 36%) ; au départ : du receveur 8.6, du point 10.1 ; vol 1.4 s, 14 m ; de l'axe 28%, de l'autre côté 1% ; sans passe 25%
+           1, 2, 3 s après 4.1 3.2 2.7 ; garde 1.2 s (moy. 1.7) ; au lâcher 3.1 m ; avance +1.7 m ; pris à plus de 4 m (68%) : serré ensuite 20%, rapproché en 1 s +2.2 m, garde 1.8 s ; derrière 6.5 ; largeur 29 m ; au départ, plus proche adversaire du receveur : vers son but +2.8, vers l'axe +6.2
+  avant    300 m. ; 2.80 prises/min ; serrées 10%, à la prise 4% | à la prise 9.3 m (4% 6% 18% 73%) ; au départ : du receveur 11.5, du point 11.5 ; vol 1.4 s, 14 m ; de l'axe 37%, de l'autre côté 2% ; sans passe 10%
+           1, 2, 3 s après 7.1 5.7 4.7 ; garde 1.6 s (moy. 1.7) ; au lâcher 6.0 m ; avance +3.3 m ; pris à plus de 4 m (90%) : serré ensuite 4%, rapproché en 1 s +2.5 m, garde 1.8 s ; derrière 7.4 ; largeur 28 m ; au départ, plus proche adversaire du receveur : vers son but +4.4, vers l'axe +8.0
+  apres    300 m. ; 2.97 prises/min ; serrées 12%, à la prise 4% | à la prise 8.7 m (4% 7% 22% 67%) ; au départ : du receveur 10.8, du point 10.9 ; vol 1.4 s, 14 m ; de l'axe 33%, de l'autre côté 2% ; sans passe 11%
+           1, 2, 3 s après 6.7 5.4 4.6 ; garde 1.6 s (moy. 1.7) ; au lâcher 5.6 m ; avance +3.4 m ; pris à plus de 4 m (88%) : serré ensuite 5%, rapproché en 1 s +2.4 m, garde 1.8 s ; derrière 7.0 ; largeur 28 m ; au départ, plus proche adversaire du receveur : vers son but +3.9, vers l'axe +7.6
+
+… demi-espace (16-24 m)
+  co-reel  20 m. ; 3.11 prises/min ; serrées 35%, à la prise 13% | à la prise 4.9 m (13% 26% 29% 31%) ; au départ : du receveur 6.8, du point 8.0 ; vol 1.2 s, 13 m ; de l'axe 33%, de l'autre côté 1% ; sans passe 23%
+           1, 2, 3 s après 4.2 3.7 3.5 ; garde 1.2 s (moy. 1.6) ; au lâcher 3.2 m ; avance +2.0 m ; pris à plus de 4 m (61%) : serré ensuite 17%, rapproché en 1 s +1.8 m, garde 1.7 s ; derrière 7.0 ; largeur 20 m ; au départ, plus proche adversaire du receveur : vers son but +3.5, vers l'axe +2.6
+  avant    300 m. ; 3.07 prises/min ; serrées 18%, à la prise 6% | à la prise 7.5 m (6% 11% 28% 55%) ; au départ : du receveur 9.5, du point 9.2 ; vol 1.4 s, 14 m ; de l'axe 50%, de l'autre côté 3% ; sans passe 12%
+           1, 2, 3 s après 5.6 4.5 3.5 ; garde 1.2 s (moy. 1.6) ; au lâcher 4.8 m ; avance +2.8 m ; pris à plus de 4 m (83%) : serré ensuite 9%, rapproché en 1 s +2.2 m, garde 1.6 s ; derrière 7.7 ; largeur 20 m ; au départ, plus proche adversaire du receveur : vers son but +4.6, vers l'axe +4.1
+  apres    300 m. ; 3.25 prises/min ; serrées 22%, à la prise 7% | à la prise 6.9 m (7% 14% 31% 48%) ; au départ : du receveur 8.7, du point 8.4 ; vol 1.4 s, 13 m ; de l'axe 48%, de l'autre côté 3% ; sans passe 14%
+           1, 2, 3 s après 5.1 4.1 3.5 ; garde 1.4 s (moy. 1.6) ; au lâcher 4.3 m ; avance +2.8 m ; pris à plus de 4 m (79%) : serré ensuite 10%, rapproché en 1 s +2.1 m, garde 1.7 s ; derrière 7.3 ; largeur 20 m ; au départ, plus proche adversaire du receveur : vers son but +3.8, vers l'axe +3.6
+
+… x 35-60
+  co-reel  20 m. ; 3.45 prises/min ; serrées 28%, à la prise 10% | à la prise 6.1 m (10% 20% 27% 42%) ; au départ : du receveur 9.2, du point 10.5 ; vol 1.4 s, 14 m ; de l'axe 34%, de l'autre côté 1% ; sans passe 27%
+           1, 2, 3 s après 5.2 4.4 4.3 ; garde 1.2 s (moy. 1.5) ; au lâcher 3.6 m ; avance +1.7 m ; pris à plus de 4 m (70%) : serré ensuite 14%, rapproché en 1 s +2.1 m, garde 1.7 s ; derrière 7.8 ; largeur 25 m ; au départ, plus proche adversaire du receveur : vers son but +4.5, vers l'axe +4.8
+  avant    300 m. ; 3.65 prises/min ; serrées 11%, à la prise 4% | à la prise 9.2 m (4% 6% 19% 71%) ; au départ : du receveur 11.2, du point 10.9 ; vol 1.4 s, 13 m ; de l'axe 42%, de l'autre côté 2% ; sans passe 11%
+           1, 2, 3 s après 7.1 5.7 4.4 ; garde 1.4 s (moy. 1.7) ; au lâcher 6.1 m ; avance +3.1 m ; pris à plus de 4 m (90%) : serré ensuite 6%, rapproché en 1 s +2.4 m, garde 1.7 s ; derrière 8.5 ; largeur 23 m ; au départ, plus proche adversaire du receveur : vers son but +6.1, vers l'axe +5.7
+  apres    300 m. ; 3.91 prises/min ; serrées 14%, à la prise 4% | à la prise 8.4 m (4% 8% 23% 64%) ; au départ : du receveur 10.3, du point 10.1 ; vol 1.4 s, 12 m ; de l'axe 39%, de l'autre côté 2% ; sans passe 13%
+           1, 2, 3 s après 6.6 5.4 4.3 ; garde 1.6 s (moy. 1.7) ; au lâcher 5.6 m ; avance +3.1 m ; pris à plus de 4 m (87%) : serré ensuite 7%, rapproché en 1 s +2.3 m, garde 1.7 s ; derrière 8.1 ; largeur 23 m ; au départ, plus proche adversaire du receveur : vers son but +5.4, vers l'axe +5.2
+
+… x 60-80
+  co-reel  20 m. ; 2.45 prises/min ; serrées 38%, à la prise 12% | à la prise 5.1 m (12% 25% 32% 31%) ; au départ : du receveur 7.5, du point 8.7 ; vol 1.2 s, 13 m ; de l'axe 28%, de l'autre côté 1% ; sans passe 22%
+           1, 2, 3 s après 4.0 3.3 3.0 ; garde 1.2 s (moy. 1.7) ; au lâcher 3.0 m ; avance +2.0 m ; pris à plus de 4 m (63%) : serré ensuite 22%, rapproché en 1 s +2.0 m, garde 1.9 s ; derrière 6.6 ; largeur 26 m ; au départ, plus proche adversaire du receveur : vers son but +2.7, vers l'axe +4.7
+  avant    300 m. ; 1.81 prises/min ; serrées 18%, à la prise 6% | à la prise 7.4 m (6% 11% 28% 54%) ; au départ : du receveur 9.4, du point 9.4 ; vol 1.4 s, 15 m ; de l'axe 45%, de l'autre côté 4% ; sans passe 9%
+           1, 2, 3 s après 5.6 4.5 3.9 ; garde 1.4 s (moy. 1.7) ; au lâcher 4.6 m ; avance +3.1 m ; pris à plus de 4 m (83%) : serré ensuite 7%, rapproché en 1 s +2.2 m, garde 1.7 s ; derrière 6.5 ; largeur 24 m ; au départ, plus proche adversaire du receveur : vers son but +2.6, vers l'axe +6.3
+  apres    300 m. ; 1.96 prises/min ; serrées 21%, à la prise 7% | à la prise 6.7 m (7% 14% 32% 46%) ; au départ : du receveur 8.6, du point 8.6 ; vol 1.4 s, 14 m ; de l'axe 42%, de l'autre côté 4% ; sans passe 10%
+           1, 2, 3 s après 5.1 4.2 3.8 ; garde 1.4 s (moy. 1.7) ; au lâcher 4.2 m ; avance +3.1 m ; pris à plus de 4 m (79%) : serré ensuite 9%, rapproché en 1 s +2.1 m, garde 1.8 s ; derrière 5.8 ; largeur 24 m ; au départ, plus proche adversaire du receveur : vers son but +1.8, vers l'axe +6.0
+
+… x > 80
+  co-reel  20 m. ; 1.38 prises/min ; serrées 47%, à la prise 16% | à la prise 4.4 m (16% 28% 38% 18%) ; au départ : du receveur 5.9, du point 8.1 ; vol 1.2 s, 12 m ; de l'axe 24%, de l'autre côté 2% ; sans passe 21%
+           1, 2, 3 s après 3.2 2.3 2.0 ; garde 1.4 s (moy. 1.7) ; au lâcher 2.5 m ; avance +1.7 m ; pris à plus de 4 m (55%) : serré ensuite 29%, rapproché en 1 s +2.0 m, garde 1.9 s ; derrière 4.4 ; largeur 26 m ; au départ, plus proche adversaire du receveur : vers son but +0.6, vers l'axe +4.4
+  avant    300 m. ; 0.41 prises/min ; serrées 27%, à la prise 12% | à la prise 6.0 m (12% 18% 32% 38%) ; au départ : du receveur 8.8, du point 9.7 ; vol 1.8 s, 20 m ; de l'axe 52%, de l'autre côté 5% ; sans passe 14%
+           1, 2, 3 s après 4.3 3.4 3.1 ; garde 1.2 s (moy. 1.5) ; au lâcher 3.5 m ; avance +2.2 m ; pris à plus de 4 m (70%) : serré ensuite 9%, rapproché en 1 s +2.6 m, garde 1.6 s ; derrière 3.5 ; largeur 24 m ; au départ, plus proche adversaire du receveur : vers son but -1.6, vers l'axe +6.7
+  apres    300 m. ; 0.36 prises/min ; serrées 28%, à la prise 14% | à la prise 5.8 m (14% 17% 32% 37%) ; au départ : du receveur 8.6, du point 9.8 ; vol 1.6 s, 18 m ; de l'axe 53%, de l'autre côté 6% ; sans passe 17%
+           1, 2, 3 s après 4.2 3.4 3.1 ; garde 1.2 s (moy. 1.5) ; au lâcher 3.5 m ; avance +2.2 m ; pris à plus de 4 m (69%) : serré ensuite 9%, rapproché en 1 s +2.5 m, garde 1.6 s ; derrière 3.5 ; largeur 24 m ; au départ, plus proche adversaire du receveur : vers son but -1.8, vers l'axe +6.5
+
+axe du milieu
+  co-reel  20 m. ; 3.67 prises/min ; serrées 25%, à la prise 8% | à la prise 6.3 m (8% 20% 28% 44%) ; au départ : du receveur 8.8, du point 9.8 ; vol 1.2 s, 15 m ; de l'axe 60%, de l'autre côté 8% ; sans passe 24%
+           1, 2, 3 s après 5.7 4.8 4.4 ; garde 1.2 s (moy. 1.5) ; au lâcher 4.0 m ; avance +1.7 m ; pris à plus de 4 m (72%) : serré ensuite 13%, rapproché en 1 s +1.9 m, garde 1.6 s ; derrière 8.1 ; largeur 9 m ; au départ, plus proche adversaire du receveur : vers son but +5.5, vers l'axe +1.5
+  avant    300 m. ; 6.86 prises/min ; serrées 22%, à la prise 7% | à la prise 7.3 m (7% 11% 30% 53%) ; au départ : du receveur 8.8, du point 8.5 ; vol 1.4 s, 13 m ; de l'axe 68%, de l'autre côté 6% ; sans passe 11%
+           1, 2, 3 s après 5.3 4.0 3.2 ; garde 1.2 s (moy. 1.5) ; au lâcher 4.5 m ; avance +2.5 m ; pris à plus de 4 m (82%) : serré ensuite 11%, rapproché en 1 s +2.2 m, garde 1.6 s ; derrière 8.2 ; largeur 8 m ; au départ, plus proche adversaire du receveur : vers son but +4.1, vers l'axe +1.4
+  apres    300 m. ; 6.68 prises/min ; serrées 27%, à la prise 8% | à la prise 6.5 m (8% 15% 34% 43%) ; au départ : du receveur 8.0, du point 7.7 ; vol 1.2 s, 12 m ; de l'axe 69%, de l'autre côté 4% ; sans passe 12%
+           1, 2, 3 s après 4.7 3.5 3.1 ; garde 1.2 s (moy. 1.5) ; au lâcher 3.8 m ; avance +2.4 m ; pris à plus de 4 m (77%) : serré ensuite 14%, rapproché en 1 s +2.0 m, garde 1.6 s ; derrière 7.7 ; largeur 8 m ; au départ, plus proche adversaire du receveur : vers son but +3.2, vers l'axe +1.0
+
+offre : partenaires d'un côté, servis ou non
+  ballon même côté | 35-60    co-reel   23% ; adversaire à 6.3 m, 4 m ou moins 32%, plus de 7 m 36%, plus de 10 m 18% ; vers son but +2.4, vers l'axe +2.1 ; partenaire à 24.1 m de l'axe, adversaire le plus excentré 28.0
+  ballon même côté | 35-60    avant     14% ; adversaire à 8.9 m, 4 m ou moins 17%, plus de 7 m 59%, plus de 10 m 36% ; vers son but +3.7, vers l'axe +3.7 ; partenaire à 23.6 m de l'axe, adversaire le plus excentré 26.0
+  ballon même côté | 35-60    apres     16% ; adversaire à 8.1 m, 4 m ou moins 22%, plus de 7 m 52%, plus de 10 m 31% ; vers son but +3.2, vers l'axe +3.3 ; partenaire à 23.6 m de l'axe, adversaire le plus excentré 26.0
+  ballon même côté | 60-90    co-reel   25% ; adversaire à 5.4 m, 4 m ou moins 42%, plus de 7 m 25%, plus de 10 m 10% ; vers son but +1.4, vers l'axe +2.1 ; partenaire à 24.6 m de l'axe, adversaire le plus excentré 27.4
+  ballon même côté | 60-90    avant     12% ; adversaire à 6.3 m, 4 m ou moins 31%, plus de 7 m 36%, plus de 10 m 15% ; vers son but -0.0, vers l'axe +2.5 ; partenaire à 23.9 m de l'axe, adversaire le plus excentré 25.4
+  ballon même côté | 60-90    apres     12% ; adversaire à 5.9 m, 4 m ou moins 36%, plus de 7 m 31%, plus de 10 m 13% ; vers son but +0.0, vers l'axe +2.3 ; partenaire à 23.9 m de l'axe, adversaire le plus excentré 25.4
+  ballon axe | 35-60          co-reel   20% ; adversaire à 9.6 m, 4 m ou moins 14%, plus de 7 m 66%, plus de 10 m 47% ; vers son but +3.4, vers l'axe +6.3 ; partenaire à 24.0 m de l'axe, adversaire le plus excentré 20.8
+  ballon axe | 35-60          avant     29% ; adversaire à 11.5 m, 4 m ou moins 11%, plus de 7 m 72%, plus de 10 m 54% ; vers son but +5.7, vers l'axe +6.2 ; partenaire à 22.3 m de l'axe, adversaire le plus excentré 19.7
+  ballon axe | 35-60          apres     29% ; adversaire à 10.3 m, 4 m ou moins 13%, plus de 7 m 66%, plus de 10 m 46% ; vers son but +4.3, vers l'axe +5.5 ; partenaire à 22.2 m de l'axe, adversaire le plus excentré 19.8
+  ballon axe | 60-90          co-reel   17% ; adversaire à 8.4 m, 4 m ou moins 19%, plus de 7 m 57%, plus de 10 m 36% ; vers son but +1.2, vers l'axe +6.4 ; partenaire à 24.3 m de l'axe, adversaire le plus excentré 19.8
+  ballon axe | 60-90          avant     30% ; adversaire à 8.5 m, 4 m ou moins 18%, plus de 7 m 57%, plus de 10 m 34% ; vers son but +0.4, vers l'axe +5.6 ; partenaire à 22.5 m de l'axe, adversaire le plus excentré 19.1
+  ballon axe | 60-90          apres     27% ; adversaire à 8.2 m, 4 m ou moins 20%, plus de 7 m 55%, plus de 10 m 32% ; vers son but +0.6, vers l'axe +5.6 ; partenaire à 22.5 m de l'axe, adversaire le plus excentré 19.0
+  ballon autre côté | 35-60   co-reel    7% ; adversaire à 13.4 m, 4 m ou moins 4%, plus de 7 m 89%, plus de 10 m 75% ; vers son but +4.0, vers l'axe +10.8 ; partenaire à 22.6 m de l'axe, adversaire le plus excentré 13.7
+  ballon autre côté | 35-60   avant      7% ; adversaire à 17.1 m, 4 m ou moins 1%, plus de 7 m 95%, plus de 10 m 87% ; vers son but +4.9, vers l'axe +14.3 ; partenaire à 22.0 m de l'axe, adversaire le plus excentré 9.3
+  ballon autre côté | 35-60   apres      8% ; adversaire à 16.3 m, 4 m ou moins 1%, plus de 7 m 95%, plus de 10 m 87% ; vers son but +2.9, vers l'axe +14.2 ; partenaire à 22.0 m de l'axe, adversaire le plus excentré 9.0
+  ballon autre côté | 60-90   co-reel    7% ; adversaire à 12.1 m, 4 m ou moins 4%, plus de 7 m 86%, plus de 10 m 67% ; vers son but +1.8, vers l'axe +10.6 ; partenaire à 22.1 m de l'axe, adversaire le plus excentré 12.3
+  ballon autre côté | 60-90   avant      7% ; adversaire à 16.0 m, 4 m ou moins 2%, plus de 7 m 94%, plus de 10 m 87% ; vers son but -0.1, vers l'axe +14.5 ; partenaire à 22.0 m de l'axe, adversaire le plus excentré 8.8
+  ballon autre côté | 60-90   apres      7% ; adversaire à 15.8 m, 4 m ou moins 2%, plus de 7 m 94%, plus de 10 m 86% ; vers son but +0.2, vers l'axe +14.5 ; partenaire à 21.9 m de l'axe, adversaire le plus excentré 8.6
+  ballon à 32-40 m, axe vide (%) : 15.07 -> 20.05 ; +4.98 ± 0.82 *
+  ballon à 32-40 m, défenseurs côté but : 6.45 -> 5.75 ; -0.71 ± 0.07 *
+  ballon à 32-40 m, ligne (m) : 22.77 -> 25.36 ; +2.60 ± 0.23 *
+  cinq joueurs à 8 m (%) : 9.87 -> 12.53 ; +2.65 ± 0.26 *
+  trois joueurs à 2 m (%) : 1.81 -> 2.06 ; +0.26 ± 0.08 *
+
+hors_jeu.py lire : que font les joueurs à plus de 2 m hors-jeu
+
+== avant : 300 matchs
+  ballon à 0-25  ( 50646) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.19 0.11 0.05 ; au moins un à 2 m 10% ; quatre derniers à 13.8 m, le plus avancé à 14.4, le deuxième à 18.8
+        appel / se démarquer | but visé en jeu 37% ; attaque de la surface / attaquer la surface | but visé au-delà 25% ; appel / se démarquer | but visé au-delà 19% ; tenir sa place / tenir sa place | but visé au-delà 8% ; attaque de la surface / attaquer la surface | but visé en jeu 7% ; tenir sa place / se replacer | but visé en jeu 2% ; tenir sa place / se replacer | but visé au-delà 1%
+  ballon à 25-40 ( 90099) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.66 0.46 0.23 ; au moins un à 2 m 38% ; quatre derniers à 22.4 m, le plus avancé à 19.0, le deuxième à 23.4
+        tenir sa place / tenir sa place | but visé au-delà 44% ; appel / se démarquer | but visé en jeu 18% ; tenir sa place / se replacer | but visé au-delà 12% ; appel / se démarquer | but visé au-delà 11% ; attaque de la surface / attaquer la surface | but visé au-delà 7% ; attaque de la surface / attaquer la surface | but visé en jeu 7% ; tenir sa place / se replacer | but visé en jeu 1%
+  ballon à 40-55 (185891) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.86 0.60 0.31 ; au moins un à 2 m 47% ; quatre derniers à 27.1 m, le plus avancé à 23.1, le deuxième à 27.9
+        tenir sa place / tenir sa place | but visé au-delà 54% ; tenir sa place / se replacer | but visé au-delà 17% ; appel / se démarquer | but visé en jeu 11% ; appel / se démarquer | but visé au-delà 9% ; tenir sa place / tenir sa place | but visé en jeu 4% ; tenir sa place / se replacer | but visé en jeu 2% ; attaque de la surface / attaquer la surface | but visé en jeu 1%
+  ballon à 55-70 (134637) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 1.00 0.75 0.43 ; au moins un à 2 m 57% ; quatre derniers à 36.8 m, le plus avancé à 33.4, le deuxième à 38.8
+        tenir sa place / tenir sa place | but visé au-delà 59% ; tenir sa place / se replacer | but visé au-delà 17% ; appel / se démarquer | but visé au-delà 10% ; appel / se démarquer | but visé en jeu 10% ; tenir sa place / tenir sa place | but visé en jeu 2% ; tenir sa place / se replacer | but visé en jeu 1% ; replacement / tenir sa place | but visé au-delà 0%
+  ballon à 70-85 ( 72092) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.93 0.71 0.42 ; au moins un à 2 m 53% ; quatre derniers à 49.0 m, le plus avancé à 44.5, le deuxième à 51.4
+        tenir sa place / tenir sa place | but visé au-delà 41% ; tenir sa place / se replacer | but visé au-delà 29% ; appel / se démarquer | but visé au-delà 18% ; appel / se démarquer | but visé en jeu 11% ; tenir sa place / se replacer | but visé en jeu 1% ; tenir sa place / tenir sa place | but visé en jeu 0% ; replacement / tenir sa place | but visé au-delà 0%
+  trois attaquants à plat près de la ligne 0.4% des images, dont trois qui tiennent leur place 0.0% ; du plus avancé au troisième 9.5 m
+  par match : sifflés 1.25 ± 0.14 ; appels 300.71 ± 5.53
+  épisodes au-delà de 1 m : 100 par match, médiane 1.0 s, moyenne 1.1, à plus de 3 s 2%
+
+== apres : 300 matchs
+  ballon à 0-25  ( 47020) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.10 0.05 0.02 ; au moins un à 2 m 5% ; quatre derniers à 13.7 m, le plus avancé à 15.4, le deuxième à 19.6
+        attaque de la surface / attaquer la surface | but visé au-delà 37% ; appel / se démarquer | but visé en jeu 29% ; appel / se démarquer | but visé au-delà 22% ; attaque de la surface / attaquer la surface | but visé en jeu 6% ; tenir sa place / se replacer | but visé en jeu 4% ; tenir sa place / tenir sa place | but visé en jeu 1% ; replacement / tenir sa place | but visé au-delà 0%
+  ballon à 25-40 ( 94789) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.24 0.14 0.07 ; au moins un à 2 m 12% ; quatre derniers à 24.3 m, le plus avancé à 23.4, le deuxième à 26.5
+        appel / se démarquer | but visé au-delà 34% ; appel / se démarquer | but visé en jeu 32% ; attaque de la surface / attaquer la surface | but visé au-delà 14% ; tenir sa place / se replacer | but visé en jeu 8% ; attaque de la surface / attaquer la surface | but visé en jeu 6% ; tenir sa place / tenir sa place | but visé en jeu 4% ; replacement / tenir sa place | but visé au-delà 0%
+  ballon à 40-55 (184809) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.42 0.21 0.10 ; au moins un à 2 m 19% ; quatre derniers à 30.9 m, le plus avancé à 29.0, le deuxième à 32.2
+        appel / se démarquer | but visé au-delà 39% ; appel / se démarquer | but visé en jeu 36% ; tenir sa place / se replacer | but visé en jeu 14% ; tenir sa place / tenir sa place | but visé en jeu 6% ; attaque de la surface / attaquer la surface | but visé au-delà 2% ; attaque de la surface / attaquer la surface | but visé en jeu 2% ; replacement / se replacer | but visé au-delà 0%
+  ballon à 55-70 (135504) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.45 0.23 0.12 ; au moins un à 2 m 20% ; quatre derniers à 40.3 m, le plus avancé à 39.3, le deuxième à 42.6
+        appel / se démarquer | but visé au-delà 37% ; appel / se démarquer | but visé en jeu 37% ; tenir sa place / se replacer | but visé en jeu 18% ; tenir sa place / tenir sa place | but visé en jeu 7% ; replacement / tenir sa place | but visé au-delà 1% ; replacement / se replacer | but visé au-delà 1% ; attaque de la surface / attaquer la surface | but visé au-delà 0%
+  ballon à 70-85 ( 74961) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.32 0.17 0.09 ; au moins un à 2 m 15% ; quatre derniers à 51.4 m, le plus avancé à 49.3, le deuxième à 53.9
+        appel / se démarquer | but visé au-delà 40% ; appel / se démarquer | but visé en jeu 34% ; tenir sa place / se replacer | but visé en jeu 17% ; tenir sa place / tenir sa place | but visé en jeu 7% ; replacement / se replacer | but visé au-delà 1% ; replacement / tenir sa place | but visé au-delà 1% ; replacement / se replacer | but visé en jeu 0%
+  trois attaquants à plat près de la ligne 7.6% des images, dont trois qui tiennent leur place 3.9% ; du plus avancé au troisième 6.7 m
+  par match : sifflés 1.38 ± 0.13 ; appels 418.94 ± 5.05
+  épisodes au-delà de 1 m : 86 par match, médiane 1.0 s, moyenne 1.0, à plus de 3 s 1%

@@ -1,0 +1,63 @@
+Loi de hauteur lue sur le réel : hauteur_reelle.py
+20 matchs, 21826 images
+  centre (m)                    31.97 [31.58 ; 32.45]
+  pente (m par m de ballon)      0.66 [0.65 ; 0.67]
+  touche (m)                     3.24 [2.74 ; 3.63]
+  pressé (m)                     4.47 [4.17 ; 4.78]
+  libre (m)                     -4.85 [-5.16 ; -4.54]
+  ballon à 16-25 : axe (< 16 m) 15.4 m, côté 15.6 m
+  ballon à 25-40 : axe (< 16 m) 21.9 m, côté 22.3 m
+  ballon à 40-55 : axe (< 16 m) 29.8 m, côté 31.6 m
+  ballon à 55-70 : axe (< 16 m) 38.7 m, côté 41.0 m
+  ballon à 70-85 : axe (< 16 m) 47.5 m, côté 49.9 m
+
+hors_jeu.py lire, 20 matchs réels
+
+== hj-reel : 20 matchs
+  ballon à 0-25  (  9223) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.11 0.03 0.01 ; au moins un à 2 m 3% ; quatre derniers à 13.1 m, le plus avancé à 13.6, le deuxième à 16.4
+  ballon à 25-40 (  9731) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.13 0.04 0.01 ; au moins un à 2 m 3% ; quatre derniers à 22.2 m, le plus avancé à 22.0, le deuxième à 24.9
+  ballon à 40-55 ( 11349) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.22 0.07 0.02 ; au moins un à 2 m 6% ; quatre derniers à 30.9 m, le plus avancé à 30.4, le deuxième à 33.4
+  ballon à 55-70 ( 12504) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.30 0.09 0.02 ; au moins un à 2 m 8% ; quatre derniers à 40.0 m, le plus avancé à 39.2, le deuxième à 42.6
+  ballon à 70-85 ( 10086) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.31 0.10 0.02 ; au moins un à 2 m 9% ; quatre derniers à 48.7 m, le plus avancé à 47.5, le deuxième à 51.6
+  trois attaquants à plat près de la ligne 0.8% des images, dont trois qui tiennent leur place 0.0% ; du plus avancé au troisième 6.9 m
+  épisodes au-delà de 1 m : 42 par match, médiane 1.0 s, moyenne 1.3, à plus de 3 s 5%
+
+Porteur sans défenseur devant lui, épisodes pour 100 min de ballon tenu, début à 0-16 / 16-25 / 25-40 m (ligne.py debuts)
+  réel     73.5   21.4   12.1
+  avant    23.8    9.8   13.0
+  A        20.8   11.2   20.3
+  B        19.5   10.6   17.0
+  C        19.2    8.9   12.8
+
+Ligne (médiane des quatre derniers, ligne.py), défenseurs côté but et axe vide, ballon dans l'axe / sur un côté (16 m et plus)
+  16-25 m réel   ballon 20.6 ; ligne 15.2 / 15.4 ; côté but 4.83 ; axe vide 6.9 %
+  16-25 m avant  ballon 20.6 ; ligne 17.1 / 16.1 ; place 17.7 / 16.7 ; côté but 3.48 ; axe vide 5.5 %
+  16-25 m A      ballon 20.7 ; ligne 18.2 / 17.1 ; place 18.7 / 17.8 ; côté but 3.04 ; axe vide 4.9 %
+  16-25 m B      ballon 20.7 ; ligne 17.6 / 16.8 ; place 17.3 / 16.2 ; côté but 3.32 ; axe vide 4.9 %
+  16-25 m C      ballon 20.7 ; ligne 17.3 / 16.0 ; place 16.0 / 15.6 ; côté but 3.58 ; axe vide 5.1 %
+  25-32 m réel   ballon 28.4 ; ligne 19.1 / 19.4 ; côté but 6.00 ; axe vide 4.1 %
+  25-32 m avant  ballon 28.7 ; ligne 21.1 / 19.8 ; place 20.5 / 19.9 ; côté but 4.83 ; axe vide 6.3 %
+  25-32 m A      ballon 28.8 ; ligne 24.4 / 22.3 ; place 23.8 / 22.5 ; côté but 3.75 ; axe vide 8.3 %
+  25-32 m B      ballon 28.8 ; ligne 23.5 / 21.9 ; place 22.0 / 20.7 ; côté but 4.10 ; axe vide 6.8 %
+  25-32 m C      ballon 28.7 ; ligne 22.7 / 21.2 ; place 20.2 / 20.0 ; côté but 4.34 ; axe vide 6.3 %
+  32-40 m réel   ballon 36.0 ; ligne 23.6 / 24.2 ; côté but 6.35 ; axe vide 11.1 %
+  32-40 m avant  ballon 36.3 ; ligne 22.5 / 23.3 ; place 21.4 / 22.0 ; côté but 6.40 ; axe vide 15.0 %
+  32-40 m A      ballon 36.3 ; ligne 27.3 / 27.2 ; place 26.0 / 25.6 ; côté but 5.15 ; axe vide 32.0 %
+  32-40 m B      ballon 36.3 ; ligne 26.2 / 26.5 ; place 24.6 / 24.1 ; côté but 5.42 ; axe vide 25.3 %
+  32-40 m C      ballon 36.3 ; ligne 25.1 / 25.6 ; place 23.0 / 23.4 ; côté but 5.73 ; axe vide 20.1 %
+  40-50 m réel   ballon 45.2 ; ligne 27.9 / 29.7 ; côté but 7.15 ; axe vide 35.3 %
+  40-50 m avant  ballon 45.4 ; ligne 24.9 / 25.8 ; place 23.9 / 24.4 ; côté but 7.91 ; axe vide 24.3 %
+  40-50 m A      ballon 45.4 ; ligne 30.6 / 30.6 ; place 29.3 / 28.6 ; côté but 6.88 ; axe vide 53.5 %
+  40-50 m B      ballon 45.4 ; ligne 30.2 / 30.2 ; place 28.6 / 27.8 ; côté but 6.95 ; axe vide 49.7 %
+  40-50 m C      ballon 45.5 ; ligne 28.7 / 29.5 ; place 27.0 / 27.2 ; côté but 7.26 ; axe vide 41.5 %
+  50-60 m réel   ballon 55.0 ; ligne 33.5 / 35.9 ; côté but 7.83 ; axe vide 66.2 %
+  50-60 m avant  ballon 54.7 ; ligne 29.3 / 30.4 ; place 29.1 / 28.8 ; côté but 8.65 ; axe vide 42.3 %
+  50-60 m A      ballon 54.8 ; ligne 34.6 / 35.2 ; place 34.0 / 33.2 ; côté but 7.99 ; axe vide 74.2 %
+  50-60 m B      ballon 54.7 ; ligne 34.8 / 35.5 ; place 34.2 / 33.4 ; côté but 7.88 ; axe vide 72.9 %
+  50-60 m C      ballon 54.7 ; ligne 33.2 / 34.5 ; place 32.3 / 32.7 ; côté but 8.16 ; axe vide 68.2 %
+
+Grappes (cotes.py) : cinq joueurs à 8 m du ballon, % ; 96 matchs
+  avant  9.9
+  A      13.4
+  B      13.9
+  C      12.7

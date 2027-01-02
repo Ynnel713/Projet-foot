@@ -1138,11 +1138,11 @@ _LANE_SCENE = (  # défense placée, configuration d'un instant réel (ticket v2
     ("away", "AD", "A10", 47.85, 11.28, -2.32, 2.31))
 
 
-def _lane_read_on_reception(seed: int = 9, run_s: float = 0.5) -> bytes:
+def _lane_read_on_reception(seed: int = 24, run_s: float = 0.5) -> bytes:
     """Défense placée de l'équipe de « M » (milieu défensif) ; « A3 » a le ballon, puis « P » le reçoit : au pas figé,
     chaque défenseur relit sa ligne de passe vers les partenaires de « P » (un tirage par défenseur, porteur et receveur,
-    `bloc._update_lanes`) ; la ligne de « M » passe près de sa place, le bloc bouge (retard `bloc.line_lag_s`). Graine 9
-    depuis le `format-court/03d` (17 avant : « A3 » y lève maintenant le ballon avant la relecture)."""
+    `bloc._update_lanes`) ; la ligne de « M » passe près de sa place, le bloc bouge (retard `bloc.line_lag_s`). Graine 24
+    depuis le `format-court/1.13` (9 avant : la place de « M » est plus basse, il n'y lit plus cette ligne ; seule de 0 à 59 à montrer la ligne lue et la paire)."""
     players = [replace(player(name, team=team, x=x, y=y, poste=poste), velocity=Vec2(vx, vy))
                for team, poste, name, x, y, vx, vy in _LANE_SCENE]
     seed_scene(seed)
@@ -1199,7 +1199,8 @@ RARE_SCENES = {
     # graines 0 à 31 régénéré par le moteur testé ; `anticipation.receiving_point` inchangé). Taille neutralisée : taille
     # médiane du poste (`portee.player_height_m`).
     (frozenset({"Jumping Reach", "Taille"}), "think.cible@venir au ballon"):
-        (lambda: _cross_to_receiver(5.6), {"Jumping Reach": ("portee",), "Taille": ("portee",)}),
+        (lambda: _cross_to_receiver(7.0),  # 5,6 m avant le `format-court/1.13` ; vue de 6,2 à 7,5 m
+         {"Jumping Reach": ("portee",), "Taille": ("portee",)}),
     # Ligne Anticipation + Teamwork, cible de « tenir sa place » (ticket v2-realisme/L186, décision du propriétaire du
     # 20/12/2026) : Anticipation lit la ligne de passe (contexte `LIGNE_DE_PASSE`, lu par `contextes`), Teamwork le retard
     # à suivre la ligne (`bloc.line_lag_s`). Vue au `L138a` et au `L186`, rare dans l'échantillon (un tirage par lecture).
@@ -1712,9 +1713,9 @@ def test_note_sans_effet_ecartee_dans_tous_les_jeux():
     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
     renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
     à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (instant 2 au format-court/03a, 6 au 03b, autre joueur, 4 au 03h, 7 au 03d ; 6, autre
-    joueur, au 1.04). L'interaction brute d'origine n'apparaît plus (aucune sur les graines 160 à 279, `format-court/1.04`) : Pace agit seule ici,
+    joueur, au 1.04 ; 8, même joueur, au 1.13). L'interaction brute d'origine n'apparaît plus (aucune sur les graines 160 à 279, `format-court/1.04`) : Pace agit seule ici,
     Off the Ball non ; les décalages de tirages restent prouvés par `test_sonde_ecarte_un_pur_decalage_du_flux` et les suivants."""
-    blob, case = scene_instants(160)[6], ("Eric Dier", "Off the Ball", "Pace", "target")
+    blob, case = scene_instants(160)[8], ("Eric Dier", "Off the Ball", "Pace", "target")
     assert classify(cumulated(blob, *case), False) == "conditionnel"
     assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
 

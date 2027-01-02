@@ -51,9 +51,10 @@ PARALLEL_EFFICIENCY = 0.65
 BALL_CAP = "ballon"  # nom du plafond quand c'est le ballon qui borne la ligne (ticket v2-realisme/L191)
 
 
-def ball_term(team: str, ball_x: float) -> float:
+def ball_term(team: str, ball_x: float, ball_y: float = 34.0) -> float:
     """Terme du ballon de `Bloc.update` : hauteur de la ligne sans ballon, porteur ni pressé ni libre, sans plafond."""
-    return bloc_module.LINE_HEIGHT_M + (bloc_module._progress(team, ball_x) - bloc_module._CENTER.x) * bloc_module.BLOCK_SHIFT[0]
+    return bloc_module.LINE_HEIGHT_M + (bloc_module._progress(team, ball_x) - bloc_module._CENTER.x) * bloc_module.BLOCK_SHIFT[0] \
+        + bloc_module.LINE_TOUCHLINE_M * abs(ball_y - bloc_module._CENTER.y) / bloc_module._CENTER.y
 
 
 def _sign(team: str) -> float:
@@ -69,7 +70,7 @@ def components(bloc, team, players, ball, now_s, memory):
     if not own or not rivals:
         return None
     holder = next((p for p in players if p.name == ball.holder), None) if ball.holder else None
-    base = ball_term(team, ball.position.x)
+    base = ball_term(team, ball.position.x, ball.position.y)
     press = 0.0
     state = "sans porteur adverse"
     receiver = next((p for p in players if p.name == ball.receiver), None) if ball.receiver else None
