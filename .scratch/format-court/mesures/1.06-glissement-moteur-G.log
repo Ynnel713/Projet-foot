@@ -1,0 +1,28 @@
+milieux (rangs 5-8 en profondeur) ballon à 45-65 m, rangés depuis le ballon ; ballon côté depuis
+0-1s réel   571   23.8   15.6    5.6   -7.2 | moteur   221   18.8   12.2    4.7   -6.5 | places   26.0   16.4    7.5   -2.3
+1-3s réel   812   25.9   18.6    8.7   -5.3 | moteur   478   21.7   15.7    6.9   -3.7 | places   27.1   17.5    7.7   -2.1
+3-6s réel   652   28.1   22.0   12.3   -3.0 | moteur   361   25.0   19.4    9.3   -1.7 | places   27.7   18.4    8.3   -1.7
+6-99s réel   692   28.9   23.6   15.7    1.1 | moteur   427   26.8   20.9   10.7   -1.2 | places   28.2   19.0    8.6   -1.6
+joueur qui a la 1re puis la 2e place de milieu : écart en largeur (joueur - place), cible - place, par rôle et temps
+ 1e presseur        47% écart   -5.5 ; cible   -4.4 ; profondeur   -0.9 | 0-1s   -8.6 (114) 1-3s   -6.6 (233) 3-6s   -4.2 (152) 6-99s   -3.4 (198)
+ 1e bloc            39% écart   -3.9 ; cible    0.0 ; profondeur   -2.2 | 0-1s   -7.9 (76) 1-3s   -5.9 (187) 3-6s   -2.7 (155) 6-99s   -0.8 (157)
+ 1e couverture      11% écart   -4.2 ; cible   -3.5 ; profondeur   -0.7 | 0-1s   -6.8 (25) 1-3s   -5.2 (45) 3-6s   -4.0 (47) 6-99s   -2.2 (53)
+ 1e marquage         3% écart   -4.1 ; cible   -2.3 ; profondeur   -3.3 | 0-1s   -5.5 (6) 1-3s   -7.4 (13) 3-6s   -0.6 (6) 6-99s   -2.3 (17)
+ 1e compensation     0% écart   -1.8 ; cible   -0.9 ; profondeur   -1.5 | 0-1s      - (0) 1-3s      - (0) 3-6s   -1.6 (1) 6-99s   -1.9 (2)
+ 2e bloc            69% écart   -2.3 ; cible    0.0 ; profondeur   -2.2 | 0-1s   -5.8 (178) 1-3s   -3.6 (337) 3-6s   -0.6 (239) 6-99s    0.0 (271)
+ 2e couverture      15% écart   -0.3 ; cible    2.3 ; profondeur   -1.9 | 0-1s   -4.6 (17) 1-3s   -2.6 (72) 3-6s    0.6 (58) 6-99s    1.9 (83)
+ 2e presseur        11% écart   -0.2 ; cible    1.7 ; profondeur   -2.6 | 0-1s   -4.2 (12) 1-3s   -1.6 (53) 3-6s    0.0 (51) 6-99s    2.4 (43)
+ 2e marquage         5% écart   -2.7 ; cible    2.3 ; profondeur   -2.6 | 0-1s   -6.7 (14) 1-3s   -3.7 (15) 3-6s    2.0 (10) 6-99s   -2.0 (30)
+ 2e compensation     0% écart   -3.0 ; cible   -0.5 ; profondeur    3.7 | 0-1s      - (0) 1-3s   -5.5 (1) 3-6s   -2.1 (3) 6-99s      - (0)
+ 3e bloc            91% écart   -1.9 ; cible    0.0 ; profondeur   -2.3 | 0-1s   -5.0 (197) 1-3s   -2.7 (438) 3-6s   -0.8 (329) 6-99s   -0.3 (386)
+ 3e marquage         5% écart   -1.1 ; cible    3.4 ; profondeur    2.3 | 0-1s   -3.2 (16) 1-3s   -3.0 (19) 3-6s   -0.2 (16) 6-99s    1.2 (24)
+ 3e couverture       2% écart    2.8 ; cible    7.9 ; profondeur   -1.4 | 0-1s    1.1 (5) 1-3s    1.7 (11) 3-6s    4.0 (8) 6-99s    3.7 (10)
+ 3e presseur         1% écart    7.2 ; cible   10.1 ; profondeur   -0.9 | 0-1s  -10.7 (1) 1-3s    6.3 (5) 3-6s   14.0 (6) 6-99s    4.6 (7)
+ 3e compensation     1% écart   -6.3 ; cible   -8.3 ; profondeur    0.3 | 0-1s   -7.5 (2) 1-3s   -6.6 (5) 3-6s   -4.2 (2) 6-99s      - (0)
+part suivie par poste : joueur, place
+  axiaux        73 joueurs : 0.41 0.47 ; rôles {'bloc': 28117, 'presseur': 5220, 'marquage': 3737, 'couverture': 3366, 'zone de surface': 430}
+  centraux      54 joueurs : 0.32 0.39 ; rôles {'bloc': 23216, 'marquage': 3464, 'couverture': 1516, 'compensation': 1427, 'zone de surface': 569}
+  côté AD       21 joueurs : 0.30 0.45 ; rôles {'bloc': 9192, 'presseur': 1730, 'marquage': 660, 'couverture': 298, 'zone de surface': 35}
+  côté AG       21 joueurs : 0.31 0.45 ; rôles {'bloc': 9158, 'presseur': 1676, 'marquage': 542, 'couverture': 271, 'zone de surface': 31}
+  latéraux      45 joueurs : 0.34 0.45 ; rôles {'bloc': 19911, 'marquage': 1819, 'couverture': 1336, 'presseur': 989, 'compensation': 536}
+  pointe        26 joueurs : 0.37 0.31 ; rôles {'bloc': 9787, 'presseur': 3386, 'marquage': 846, 'couverture': 256, 'zone de surface': 20}

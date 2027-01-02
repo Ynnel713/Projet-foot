@@ -170,6 +170,10 @@ SLIDE_BALL_SIDE = 0.45
 SLIDE_FAR_TUCK = 0.5
 _SLIDE_BLEND_M = 10.0
 _SLIDE_AXIS_M = 1.0  # un joueur du côté opposé ne rentre pas à moins de 1 m de l'axe du terrain (garde du ticket 04)
+# Milieux axiaux sans ballon (`format-court/1.06`, lue sur 20 vrais matchs, `glissement_poste.py`) : ils glissent d'un bloc avec
+# le ballon, des deux côtés (0,48 ; intervalle 0,47 à 0,50), sans se resserrer et sans rester de leur côté de l'axe
+MIDFIELD_SLIDE = 0.48
+SLIDING_MIDFIELD = frozenset({"MDC", "MC", "MOC"})
 DEPTH_SPACE_M = 25.0  # couverture de la profondeur (ticket v2-realisme/10c) : espace minimal derrière la ligne
 DEPTH_DROP_M = 3.0  # recul du défenseur couvreur sous la ligne
 # Positioning en défense (ticket v2-attributs-contextes/04b, lot L15) : courbes des deux contextes (baseline, amplitude,
@@ -802,11 +806,13 @@ class Bloc:
         y = cy + offset.y * sy
         if not with_ball:  # coulissement (ticket v2-realisme/10e)
             before = y - _CENTER.y
-            y += slide_offset(offset.y * sy, ball.y - _CENTER.y)
+            midfield = player.poste in SLIDING_MIDFIELD
+            y += ((MIDFIELD_SLIDE - BLOCK_SHIFT[1]) * (ball.y - _CENTER.y) if midfield
+                  else slide_offset(offset.y * sy, ball.y - _CENTER.y))
             if before * (ball.y - _CENTER.y) > 0.0 and abs(y - _CENTER.y) > abs(ball.y - _CENTER.y):
                 # côté ballon : le coulissement ne le pousse pas au-delà du ballon vers la touche (réserve A1 de l'expert)
                 y = _CENTER.y + math.copysign(max(abs(ball.y - _CENTER.y), abs(before)), before)
-            if before * (ball.y - _CENTER.y) < 0.0:  # côté opposé : il reste de son côté de l'axe du terrain (ticket 04)
+            if not midfield and before * (ball.y - _CENTER.y) < 0.0:  # côté opposé : il reste de son côté de l'axe du terrain (ticket 04)
                 keep = min(abs(before), _SLIDE_AXIS_M)
                 if (y - _CENTER.y) * before <= 0.0 or abs(y - _CENTER.y) < keep:
                     y = _CENTER.y + math.copysign(keep, before)

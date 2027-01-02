@@ -91,6 +91,28 @@ def test_the_block_slides_toward_the_ball_side_and_the_far_side_tucks_in() -> No
     assert all(slide_offset(x, 0.0) == 0.0 for x in (-20.0, 0.0, 20.0))
 
 
+def test_the_central_midfield_slides_as_one_line_with_the_ball_and_crosses_the_axis() -> None:
+    # format-court/1.06 : les milieux axiaux suivent le ballon à `MIDFIELD_SLIDE`, des deux côtés, sans se resserrer
+    from v2engine.bloc import MIDFIELD_SLIDE, SLIDING_MIDFIELD
+    assert SLIDING_MIDFIELD == {"MDC", "MC", "MOC"}
+    for poste in sorted(SLIDING_MIDFIELD):
+        team = [dataclasses.replace(p, poste=poste) if p.name.startswith("M") else p for p in TEAM]
+        bloc, mids = Bloc.from_players(team), [p for p in team if p.name.startswith("M")]
+        centre = [bloc.reference(p, CENTER_BALL, DEFENSE_PLACEE) for p in mids]
+        for y in (4.0, 20.0, 48.0, 64.0):
+            moved = [bloc.reference(p, Vec2(52.5, y), DEFENSE_PLACEE) for p in mids]
+            inside = [(a, b) for a, b in zip(centre[1:3], moved[1:3])]  # les deux du centre : jamais au-delà du ballon ici
+            assert all(math.isclose(b.y - a.y, MIDFIELD_SLIDE * (y - 34.0)) for a, b in inside)
+        far = bloc.reference(mids[1], Vec2(52.5, 64.0), DEFENSE_PLACEE)
+        assert far.y > 34.0 > centre[1].y  # ballon sur la touche opposée : il franchit l'axe
+        near = bloc.reference(mids[3], Vec2(52.5, 56.0), DEFENSE_PLACEE)
+        assert math.isclose(near.y, centre[3].y + BLOCK_SHIFT[1] * 22.0)  # déjà au-delà du ballon : le glissement n'ajoute rien
+        with_ball = bloc.reference(mids[1], Vec2(52.5, 64.0), TRANSITION_OFFENSIVE).y - bloc.reference(mids[1], CENTER_BALL, TRANSITION_OFFENSIVE).y
+        assert math.isclose(with_ball, BLOCK_SHIFT[1] * 30.0)  # avec ballon : inchangé
+    back = bloc.reference(TEAM[1], Vec2(52.5, 66.0), DEFENSE_PLACEE)
+    assert back.y <= 33.0 + 1e-9  # un défenseur du côté opposé garde son côté de l'axe
+
+
 def test_the_block_tightens_at_the_loss_and_hands_over_to_set_defence_without_a_jump() -> None:
     # ticket 10m2 (lot L03) : à la perte (transition défensive), la place de référence est déjà la forme sans ballon avec
     # le coulissement du 10e ; au passage en défense placée, elle ne saute pas (même place, moins de 2 m d'écart)
