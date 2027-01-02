@@ -103,7 +103,7 @@ def test_a_player_ahead_of_the_ball_does_not_shuttle_on_his_way_back() -> None:
         defense.update(players, ball, bloc, t, {"home": TRANSITION_DEFENSIVE, "away": "transition offensive"})
         intention = think(milieu, ball, players, t / 60.0, {}, TRANSITION_DEFENSIVE, bloc, defense)
         gap = intention.target.x - milieu.position.x
-        if abs(gap) > 0.05:
+        if abs(gap) > 0.15:  # arrivé, il suit l'erreur de placement qui glisse : 0,11 m au plus (`format-court/1.13`), pas un demi-tour
             signs.append(gap > 0.0)
         milieu = step(milieu, 0.1, intention.target, t / 60.0, speed_factor=intention.intensity or 1.0)
     assert sum(a != b for a, b in zip(signs, signs[1:])) <= 1

@@ -36,11 +36,22 @@ def test_the_ball_cap_of_the_l191_has_its_own_causes() -> None:
 
 
 def test_the_parts_give_back_the_line_of_the_engine_when_the_ball_caps_it() -> None:
-    players = [_player("D0", "home", "DC", 20.0, 30.0), _player("D1", "home", "DC", 20.0, 40.0),
-               _player("A0", "away", "BU", 18.0, 34.0), _player("A1", "away", "MC", 40.0, 34.0)]
-    ball = BallState(position=Vec2(18.0, 34.0), velocity=Vec2(0.0, 0.0), holder="A0")
+    players = [_player("D0", "home", "DC", 10.0, 32.0), _player("D1", "home", "DC", 20.0, 40.0),
+               _player("A0", "away", "BU", 9.0, 34.0), _player("A1", "away", "MC", 40.0, 34.0)]
+    ball = BallState(position=Vec2(9.0, 34.0), velocity=Vec2(0.0, 0.0), holder="A0")
     bloc = Bloc.from_players(players)
     bloc.update(players, ball)
     base, press, cap, applied, name, _ = components(bloc, "home", players, ball, 0.0, None)
     assert applied and name == BALL_CAP
-    assert bloc.lines["home"] == max(min(base + press, cap), 5.0) == 18.0
+    assert bloc.lines["home"] == max(min(base + press, cap), 5.0) == 9.0
+
+
+def test_the_parts_give_back_the_line_of_the_engine_when_the_ball_is_wide() -> None:
+    # terme de la touche (`format-court/1.13`) : aucun plafond, la somme des termes redonne la ligne
+    players = [_player("D0", "home", "DC", 20.0, 30.0), _player("D1", "home", "DC", 46.5, 60.0),
+               _player("A0", "away", "BU", 60.0, 34.0), _player("A1", "away", "MC", 52.5, 60.0)]
+    ball = BallState(position=Vec2(52.5, 60.0), velocity=Vec2(0.0, 0.0), holder="A1")
+    bloc = Bloc.from_players(players)
+    bloc.update(players, ball)
+    base, press, _, applied, _, _ = components(bloc, "home", players, ball, 0.0, None)
+    assert not applied and abs(bloc.lines["home"] - (base + press)) < 1e-9 and abs(base - (32.0 + 3.2 * 26.0 / 34.0)) < 1e-9

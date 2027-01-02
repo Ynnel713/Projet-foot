@@ -10,11 +10,12 @@ import pytest
 
 import v2engine.bloc as bloc_module
 from v2engine.ball_state import BallState
-from v2engine.bloc import LINE_HEIGHT_M, PRESSURE_STEP_M, Bloc
+from v2engine.bloc import LINE_HEIGHT_M, LINE_TOUCHLINE_M, PRESSURE_STEP_M, Bloc
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
 
-BALL = Vec2(52.5, 60.0)  # ballon au centre en longueur : terme du ballon nul, ligne de base à LINE_HEIGHT_M
+BALL = Vec2(52.5, 60.0)  # ballon au centre en longueur : terme du ballon nul ; en largeur, à 26 m de l'axe
+BASE_M = LINE_HEIGHT_M + LINE_TOUCHLINE_M * 26.0 / 34.0  # hauteur de la ligne sans pression
 
 
 def _p(name: str, x: float, y: float, poste: str = "MC", team: str = "home") -> PlayerState:
@@ -51,7 +52,7 @@ def test_the_line_keeps_the_passer_reading_during_the_flight(presser: bool) -> N
     bloc, players = _scene(presser)
     _held(bloc, players)
     before = bloc.lines["home"]
-    assert math.isclose(before, LINE_HEIGHT_M + (PRESSURE_STEP_M if presser else -PRESSURE_STEP_M))
+    assert math.isclose(before, BASE_M + (PRESSURE_STEP_M if presser else -PRESSURE_STEP_M))
     _flight(bloc, players)
     assert math.isclose(bloc.lines["home"], before)  # ni retour à la ligne « neutre » ni saut au départ
 
@@ -62,15 +63,16 @@ def test_one_readjustment_at_the_reception() -> None:
     _flight(bloc, players)
     receiver = next(p for p in players if p.name == "R")
     bloc.update(players, BallState(position=receiver.position, velocity=Vec2(0.0, 0.0), holder="R"), 0.2)
-    # receveur libre, ballon à la même hauteur : une seule variation, la différence des deux lectures (+ 5 -> - 5)
-    assert math.isclose(bloc.lines["home"], LINE_HEIGHT_M - PRESSURE_STEP_M)
+    # receveur libre, ballon à la même hauteur : une seule variation de pression (+ 5 -> - 5), et la largeur du ballon relue
+    wide = LINE_TOUCHLINE_M * abs(receiver.position.y - 34.0) / 34.0
+    assert math.isclose(bloc.lines["home"], LINE_HEIGHT_M + wide - PRESSURE_STEP_M)
 
 
 def test_loose_ball_outside_a_pass_keeps_no_pressure_term() -> None:
     bloc, players = _scene(presser=True)
     _held(bloc, players)
     bloc.update(players, BallState(position=BALL, velocity=Vec2(0.0, 0.0)), 0.1)  # ballon libre, aucun receveur
-    assert math.isclose(bloc.lines["home"], LINE_HEIGHT_M) and "home" not in bloc.release_pressure
+    assert math.isclose(bloc.lines["home"], BASE_M) and "home" not in bloc.release_pressure
 
 
 def test_a_pass_of_our_own_team_holds_nothing() -> None:
@@ -78,7 +80,7 @@ def test_a_pass_of_our_own_team_holds_nothing() -> None:
     _held(bloc, players)
     bloc.update(players, BallState(position=BALL, velocity=Vec2(0.0, 0.0), holder="M1"), 0.1)  # récupération
     _flight(bloc, players, now_s=0.2, team="home", receiver="M2")
-    assert "home" not in bloc.release_pressure and math.isclose(bloc.lines["home"], LINE_HEIGHT_M)
+    assert "home" not in bloc.release_pressure and math.isclose(bloc.lines["home"], BASE_M)
 
 
 def test_the_reading_belongs_to_the_current_possession() -> None:
@@ -87,7 +89,7 @@ def test_the_reading_belongs_to_the_current_possession() -> None:
     _held(bloc, players)
     bloc.update(players, BallState(position=BALL, velocity=Vec2(0.0, 0.0)), 0.1)
     _flight(bloc, players, now_s=0.2)
-    assert math.isclose(bloc.lines["home"], LINE_HEIGHT_M)
+    assert math.isclose(bloc.lines["home"], BASE_M)
 
 
 def test_the_depth_cover_stays_during_the_flight_without_a_new_draw(monkeypatch) -> None:

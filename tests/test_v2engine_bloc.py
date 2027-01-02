@@ -352,7 +352,7 @@ def test_the_line_can_hold_above_an_isolated_attacker_up_to_the_trap_depth() -> 
     """Ticket 23 : la ligne n'est plus tenue derrière l'attaquant le plus avancé (c'était le garde-fou du ticket
     05, faute de hors-jeu) ; elle peut se tenir jusqu'à TRAP_DEPTH_M au-dessus de lui."""
     even, _ = _line_case(None, striker_x=30.0)
-    assert math.isclose(even.lines["home"], LINE_HEIGHT_M)  # 35 m : 5 m au-dessus de l'attaquant, dans le piège
+    assert math.isclose(even.lines["home"], LINE_HEIGHT_M)  # 32 m : 2 m au-dessus de l'attaquant, dans le piège
     slow, _ = _line_case(None, striker_x=30.0, defender_pace=11, striker_pace=99)
     assert slow.lines["home"] < even.lines["home"] - 5.0  # trop lente : elle redescend derrière l'attaquant
 

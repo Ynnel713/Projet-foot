@@ -148,7 +148,9 @@ def test_in_a_full_scene_the_guard_holds_and_covers_the_striker_deterministicall
         # graines, la garde tient autant de fois qu'avant, mais 7 scènes durent les 40 pas (23 avant), dont la graine 0
         # format-court/03b : la graine 0 n'en fait plus partie ; sur 40 graines, 6 scènes entières (7 avant), et la garde tient pareil
         # (trois derrière 40 fois, centraux côté but 40 fois, deux couvrent 33 fois contre 32)
-        seed_scene(6)
+        # format-court/1.13 (ligne adverse plus basse, attaquants en jeu) : 18 scènes entières sur 40, sans la 6, avec la 0 (14 avant) ;
+        # trois derrière 40 fois, centraux côté but 40 fois, deux couvrent 33 fois contre 29
+        seed_scene(0)
         counts: list[tuple[int, int]] = []
         gaps: list[float] = []  # cible des deux centraux moins (adversaire le plus avancé - 3 m), à chaque pas
 

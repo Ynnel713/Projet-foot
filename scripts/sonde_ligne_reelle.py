@@ -141,14 +141,14 @@ class LineProbe(rd.EngineProbe):
     def __init__(self) -> None:
         super().__init__()
         self.reader = LineReader(self.line_terms)
-        self.ball_x = 0.0
+        self.ball_x, self.ball_y = 0.0, 0.0
 
     def bloc_update(self, real):
         inner = super().bloc_update(real)
         probe = self
 
         def wrapped(bloc, players, ball, *args, **kwargs):
-            probe.ball_x = ball.position.x
+            probe.ball_x, probe.ball_y = ball.position.x, ball.position.y
             return inner(bloc, players, ball, *args, **kwargs)
         return wrapped
 
@@ -159,9 +159,9 @@ class LineProbe(rd.EngineProbe):
         places = [abs(bloc.reference(p, ball, DEFENSE_PLACEE, self.now_s).x - goal) for p in mine]
         seen = [abs(bloc.reference(p, ball, self.intent.get(p.name, (None,) * 4)[3] or DEFENSE_PLACEE, self.now_s).x - goal)
                 for p in mine]
-        base, press, line = ball_term(team, self.ball_x), bloc.release_pressure.get(team, 0.0), bloc.lines[team]
+        base, press, line = ball_term(team, self.ball_x, self.ball_y), bloc.release_pressure.get(team, 0.0), bloc.lines[team]
         ball_depth = bloc_module._progress(team, self.ball_x)
-        tried = bloc_module.LINE_HEIGHT_M + TRIED * (ball_depth - bloc_module._CENTER.x) + press
+        tried = ball_term(team, self.ball_x, self.ball_y) + (TRIED - bloc_module.BLOCK_SHIFT[0]) * (ball_depth - bloc_module._CENTER.x) + press
         return (base, press, line, statistics.median(places), statistics.median(seen), float(line < base + press - 1e-6),
                 float(line >= ball_depth - 1e-6), min(tried, line) if tried < base + press else line)
 

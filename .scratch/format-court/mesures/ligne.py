@@ -70,6 +70,11 @@ def lire(vrai, dossiers):
             P = [st.fmean(x["ligne"] for x in m if lo <= x["b"] < hi) for m in X if any(lo <= x["b"] < hi for x in m)]; e = 1.96 * st.stdev(P) / len(P) ** .5
             print(f"  ballon à {lo}-{hi} m ({len(Q)}) : ligne à {st.fmean(f('ligne')):.1f} ± {e:.1f} m" + (f" (place demandée {st.fmean(f('place')):.1f})" if f("place") else "") + f", {st.fmean(f('b')) - st.fmean(f('ligne')):.1f} m devant le ballon ; derrière le ballon {st.fmean(f('derrière')):.1f} ; axe vide {sum(x['axe'] == 0 for x in Q) / len(Q):.0%}" + (f" (places {sum(x['axe place'] == 0 for x in Q if 'axe place' in x) / len(Q):.0%})" if f("axe place") else "")
                   + f", défenseurs {st.fmean(f('axe')):.1f}, attaquants {st.fmean(f('axe att')):.1f} dont libres à 5 m {sum(f('axe libre')) / max(1, sum(f('axe att'))):.0%} ; le plus reculé {st.fmean(f('retard')):.1f} m derrière, à plus de 3 m {sum(v > 3 for v in f('retard')) / len(Q):.0%} ; plus grand trou {st.fmean(f('trou')):.1f} m, plus de 18 m {sum(v > 18 for v in f('trou')) / len(Q):.0%} ; largeur {st.fmean(f('large')):.1f} ; dans la surface {st.fmean(f('surface')):.1f}" + (f" ; attaquants remis en jeu par le seul dernier homme {st.fmean(f('remis')):.2f}" if f("remis") else ""))
+def debuts(m, lo, hi):
+    """Épisodes de `seul` commencés avec le ballon de `lo` à `hi` m de la ligne de but, pour 100 min de ballon tenu (une image par seconde) : à 25-40 m, les échappées (`format-court/1.13`)."""
+    n = 0; p = False
+    for x in m: q = x["b"] < 40 and x["derrière"] == 0; n += q and not p and lo <= x["b"] < hi; p = q
+    return 6000 * n / len(m)
 def seul(m, d_max=40):
     """Face-à-face de course : épisodes où le porteur, à moins de 40 m de la ligne de but, n'a plus aucun défenseur de champ plus près du but que lui (à 1 m près). Distinct du « gardien : face-à-face » du banc, qui compte les tirs."""
     n = 0; p = False
@@ -96,9 +101,10 @@ def ecarts(avant, *apres):
             K = [k for k in Z if k in X and f(Z[k]) is not None and f(X[k]) is not None]; v = [f(X[k]) - f(Z[k]) for k in K]; m = st.fmean(v); i = 1.96 * st.stdev(v) / len(v) ** .5
             print(f"  {nom} : {st.fmean(f(Z[k]) for k in K):.2f} -> {st.fmean(f(X[k]) for k in K):.2f} ; {m:+.2f} ± {i:.2f}{' *' if abs(m) > i else ''}")
         e("porteur seul devant la défense, épisodes par match", seul)
+        for lo, hi in ((0, 16), (16, 25), (25, 40)): e(f"… commencés à {lo}-{hi} m, pour 100 min de ballon tenu", lambda m: debuts(m, lo, hi))
         for lo, hi in ((16, 25), (25, 40), (40, 60)):
             part = lambda g: (lambda m: (lambda v: st.fmean(v) if len(v) > 9 else None)([g(x) for x in m if lo <= x["b"] < hi]))
-            for n, g in (("dernier homme à plus de 3 m (%)", lambda x: 100 * (x["retard"] > 3)), ("retard (m)", lambda x: x["retard"]), ("ligne (m)", lambda x: x["ligne"]), ("remis en jeu par le seul dernier", lambda x: x["remis"]), ("trou de plus de 18 m (%)", lambda x: 100 * (x["trou"] > 18))): e(f"ballon à {lo}-{hi} m, {n}", part(g))
+            for n, g in (("dernier homme à plus de 3 m (%)", lambda x: 100 * (x["retard"] > 3)), ("retard (m)", lambda x: x["retard"]), ("ligne (m)", lambda x: x["ligne"]), ("axe vide (%)", lambda x: 100 * (x["axe"] == 0)), ("défenseurs côté but", lambda x: x["derrière"]), ("remis en jeu par le seul dernier", lambda x: x["remis"]), ("trou de plus de 18 m (%)", lambda x: 100 * (x["trou"] > 18))): e(f"ballon à {lo}-{hi} m, {n}", part(g))
         if any("bascules" in x for m in X.values() for x in m): e("bascules « tient / suit » par match", lambda m: sum(x.get("bascules", 0) for x in m))
         if any("tours" in x for m in X.values() for x in m):
             e("demi-tours en profondeur d'un défenseur, par match", lambda m: sum(x["tours"][0] for x in m)); e("… après moins de 1 s dans un sens", lambda m: sum(x["tours"][1] for x in m))

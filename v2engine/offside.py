@@ -185,10 +185,11 @@ def respects_the_line(player: PlayerState) -> bool:
 
 
 def clamp_to_onside(team: str, point: Vec2, line: float, margin: float = ONSIDE_MARGIN_M) -> Vec2:
-    """Ramène un point visé derrière la ligne du hors-jeu, à `margin` près, en conservant sa largeur. Ne touche à
-    rien dans la moitié défensive (le hors-jeu n'y existe pas)."""
-    limit = line - margin
-    if limit <= PITCH_LENGTH_M / 2.0 or progress(team, point.x) <= limit:
+    """Ramène un point visé derrière la ligne du hors-jeu, à `margin` près, en conservant sa largeur ; derrière la ligne
+    médiane quand la défense est plus haute (`format-court/1.13`). Ne touche à rien dans sa propre moitié : le hors-jeu
+    n'y existe pas."""
+    limit = max(line - margin, PITCH_LENGTH_M / 2.0)
+    if progress(team, point.x) <= limit:
         return point
     x = limit if team == "home" else PITCH_LENGTH_M - limit
     return Vec2(x, point.y)
