@@ -1,0 +1,315 @@
+Essais du format-court/1.05 (li2, GitHub, 96 matchs, graines 0 à 95, mêmes graines sans la règle : Z). A : le marqueur ne suit pas derrière la ligne un attaquant hors-jeu, sauf dans la surface ; B : surface comprise (livrée).
+A-ligne
+  16-25 m, dernier homme à plus de 3 m (%): 54.29 -> 51.48 ; -2.81 ± 2.41 *
+  16-25 m, retard (m): 3.62 -> 3.44 ; -0.19 ± 0.12 *
+  16-25 m, ligne (m): 16.76 -> 16.84 ; +0.09 ± 0.25
+  16-25 m, remis en jeu par le seul dernier: 0.39 -> 0.37 ; -0.02 ± 0.03
+  16-25 m, trou > 18 m (%): 16.64 -> 17.32 ; +0.68 ± 1.67
+  25-40 m, dernier homme à plus de 3 m (%): 50.89 -> 43.37 ; -7.52 ± 1.67 *
+  25-40 m, retard (m): 3.48 -> 3.11 ; -0.37 ± 0.07 *
+  25-40 m, ligne (m): 21.85 -> 22.24 ; +0.39 ± 0.27 *
+  25-40 m, remis en jeu par le seul dernier: 0.57 -> 0.48 ; -0.09 ± 0.02 *
+  25-40 m, trou > 18 m (%): 19.10 -> 18.61 ; -0.49 ± 0.97
+  40-60 m, dernier homme à plus de 3 m (%): 36.66 -> 27.25 ; -9.41 ± 1.35 *
+  40-60 m, retard (m): 2.75 -> 2.31 ; -0.44 ± 0.06 *
+  40-60 m, ligne (m): 27.95 -> 27.99 ; +0.04 ± 0.25
+  40-60 m, remis en jeu par le seul dernier: 0.48 -> 0.37 ; -0.11 ± 0.01 *
+  40-60 m, trou > 18 m (%): 17.37 -> 17.34 ; -0.02 ± 0.77
+  porteur seul devant la défense, épisodes par match: 9.20 -> 9.10 ; -0.09 ± 0.89
+B-ligne
+  16-25 m, dernier homme à plus de 3 m (%): 54.29 -> 44.89 ; -9.40 ± 2.69 *
+  16-25 m, retard (m): 3.62 -> 3.19 ; -0.43 ± 0.12 *
+  16-25 m, ligne (m): 16.76 -> 16.99 ; +0.23 ± 0.25
+  16-25 m, remis en jeu par le seul dernier: 0.39 -> 0.33 ; -0.06 ± 0.03 *
+  16-25 m, trou > 18 m (%): 16.64 -> 15.23 ; -1.41 ± 1.84
+  25-40 m, dernier homme à plus de 3 m (%): 50.89 -> 33.68 ; -17.21 ± 1.94 *
+  25-40 m, retard (m): 3.48 -> 2.68 ; -0.80 ± 0.09 *
+  25-40 m, ligne (m): 21.85 -> 22.00 ; +0.15 ± 0.27
+  25-40 m, remis en jeu par le seul dernier: 0.57 -> 0.40 ; -0.18 ± 0.02 *
+  25-40 m, trou > 18 m (%): 19.10 -> 19.30 ; +0.21 ± 1.05
+  40-60 m, dernier homme à plus de 3 m (%): 36.66 -> 22.27 ; -14.38 ± 1.57 *
+  40-60 m, retard (m): 2.75 -> 2.09 ; -0.66 ± 0.07 *
+  40-60 m, ligne (m): 27.95 -> 27.86 ; -0.09 ± 0.27
+  40-60 m, remis en jeu par le seul dernier: 0.48 -> 0.33 ; -0.14 ± 0.02 *
+  40-60 m, trou > 18 m (%): 17.37 -> 17.38 ; +0.01 ± 0.83
+  porteur seul devant la défense, épisodes par match: 9.20 -> 9.66 ; +0.46 ± 0.80
+#### A, contre le 1.04
+96 matchs communs ; * : intervalle excluant 0
+  buts : 3.09 -> 3.05 ; -0.04 ± 0.46
+  tirs : 19.51 -> 18.18 ; -1.33 ± 1.16 *
+  fautes : 6.51 -> 6.46 ; -0.05 ± 0.56
+  penaltys : 0.29 -> 0.24 ; -0.05 ± 0.14
+  pertes : 42.36 -> 42.83 ; +0.47 ± 1.72
+  ballons pris ou contrés au tacle : 3.68 -> 4.07 ; +0.40 ± 0.52
+  tacles tentés : 12.86 -> 13.69 ; +0.82 ± 0.86
+  tacles fautes : 4.79 -> 4.90 ; +0.10 ± 0.49
+  perdus serré, chez soi : 1.96 -> 1.90 ; -0.06 ± 0.41
+  perdus serré, axe du milieu : 4.99 -> 5.25 ; +0.26 ± 0.69
+  perdus serré, côtés : 5.42 -> 4.96 ; -0.46 ± 0.62
+  perdus serré, devant le but : 3.54 -> 3.08 ; -0.46 ± 0.48
+96 matchs communs (300 avant, 96 après) ; * : l'intervalle exclut 0
+
+== passes (54675 -> 54911)
+  également fréquentes   16.6 -> 16.5 ; écart -0.1 ± 0.3
+  la plus fréquente      17.6 % -> 17.6 % ; écart -0.0 % ± 0.4 %
+  pareilles au hasard    8.45 % -> 8.51 % ; écart 0.07 % ± 0.16 %
+  pareilles de suite     8.7 % -> 8.9 % ; écart 0.2 % ± 0.3 %
+
+== centres (713 -> 672)
+  également fréquentes   13.9 -> 13.8 ; écart -0.1 ± 1.0
+  la plus fréquente      18.4 % -> 17.9 % ; écart -0.5 % ± 5.2 %
+  pareilles au hasard    9.35 % -> 9.32 % ; écart -0.04 % ± 0.96 %
+  pareilles de suite     10.2 % -> 12.5 % ; écart 2.3 % ± 3.6 %
+
+== conduites (21654 -> 21821)
+  également fréquentes   5.0 -> 5.1 ; écart 0.1 ± 0.1
+  la plus fréquente      50.6 % -> 49.8 % ; écart -0.8 % ± 0.9 %
+  pareilles au hasard    31.40 % -> 30.70 % ; écart -0.70 % ± 0.73 %
+  pareilles de suite     32.6 % -> 32.1 % ; écart -0.5 % ± 0.9 %
+
+== courses sans ballon (10723 -> 10886)
+  également fréquentes   69.2 -> 69.4 ; écart 0.2 ± 1.8
+  la plus fréquente      5.1 % -> 5.2 % ; écart 0.1 % ± 0.4 %
+  pareilles au hasard    2.03 % -> 2.04 % ; écart 0.01 % ± 0.07 %
+  pareilles de suite     3.8 % -> 4.0 % ; écart 0.2 % ± 0.5 %
+
+== enchaînements de passes (42558 -> 43035)
+  également fréquentes   778.4 -> 760.8 ; écart -17.5 ± 33.9
+  la plus fréquente      1.8 % -> 1.9 % ; écart 0.1 % ± 0.3 %
+  pareilles au hasard    0.30 % -> 0.31 % ; écart 0.01 % ± 0.02 %
+  pareilles de suite     1.2 % -> 1.2 % ; écart 0.0 % ± 0.2 %
+
+== circuits avant un tir (1727 -> 1599)
+  également fréquentes   561.5 -> 511.6 ; écart -49.9 ± 42.6 *
+  la plus fréquente      3.8 % -> 2.8 % ; écart -1.1 % ± 0.9 % *
+  pareilles au hasard    0.33 % -> 0.30 % ; écart -0.03 % ± 0.06 %
+  pareilles de suite     4.8 % -> 4.6 % ; écart -0.3 % ± 1.7 %
+
+== contrôles (54840 -> 54986)
+  également fréquentes   6.4 -> 6.4 ; écart -0.1 ± 0.1
+  la plus fréquente      32.8 % -> 33.1 % ; écart 0.3 % ± 0.6 %
+  pareilles au hasard    21.51 % -> 21.75 % ; écart 0.24 % ± 0.22 % *
+  pareilles de suite     21.9 % -> 22.1 % ; écart 0.2 % ± 0.5 %
+
+== dribbles (267 -> 293)
+  également fréquentes   20.0 -> 21.4 ; écart 1.4 ± 3.3
+  la plus fréquente      12.4 % -> 13.7 % ; écart 1.3 % ± 6.4 %
+  pareilles au hasard    6.06 % -> 5.62 % ; écart -0.44 % ± 1.47 %
+  pareilles de suite     13.0 % -> 14.8 % ; écart 1.8 % ± 6.0 %
+
+== gestes défensifs (6162 -> 6245)
+  également fréquentes   13.5 -> 13.5 ; écart -0.0 ± 0.5
+  la plus fréquente      29.9 % -> 30.4 % ; écart 0.5 % ± 1.4 %
+  pareilles au hasard    13.51 % -> 13.68 % ; écart 0.17 % ± 0.74 %
+  pareilles de suite     14.1 % -> 14.1 % ; écart -0.0 % ± 1.2 %
+
+== têtes (2677 -> 2712)
+  également fréquentes   4.7 -> 4.8 ; écart 0.1 ± 0.2
+  la plus fréquente      33.6 % -> 33.1 % ; écart -0.5 % ± 2.4 %
+  pareilles au hasard    25.80 % -> 24.77 % ; écart -1.03 % ± 1.17 %
+  pareilles de suite     28.7 % -> 26.9 % ; écart -1.8 % ± 2.1 %
+
+== tirs (1873 -> 1745)
+  également fréquentes   34.2 -> 35.8 ; écart 1.6 ± 1.8
+  la plus fréquente      8.5 % -> 7.6 % ; écart -0.9 % ± 1.6 %
+  pareilles au hasard    3.94 % -> 3.73 % ; écart -0.21 % ± 0.26 %
+  pareilles de suite     3.7 % -> 3.9 % ; écart 0.2 % ± 1.3 %
+
+== buts (280 -> 277)
+  également fréquentes   24.5 -> 24.7 ; écart 0.2 ± 4.9
+  la plus fréquente      9.6 % -> 15.5 % ; écart 5.9 % ± 5.9 %
+  pareilles au hasard    5.07 % -> 5.89 % ; écart 0.82 % ± 1.28 %
+  pareilles de suite     5.2 % -> 4.8 % ; écart -0.4 % ± 3.5 %
+
+== arrêts (396 -> 343)
+  également fréquentes   16.6 -> 16.6 ; écart -0.0 ± 2.4
+  la plus fréquente      13.1 % -> 13.7 % ; écart 0.6 % ± 4.2 %
+  pareilles au hasard    7.73 % -> 7.86 % ; écart 0.13 % ± 1.46 %
+  pareilles de suite     6.0 % -> 6.5 % ; écart 0.5 % ± 4.3 %
+'cinq joueurs à 8 m (%)': 9.91
+#### B, contre le 1.04
+96 matchs communs ; * : intervalle excluant 0
+  buts : 3.09 -> 2.89 ; -0.21 ± 0.45
+  tirs : 19.51 -> 17.96 ; -1.55 ± 1.21 *
+  fautes : 6.51 -> 6.10 ; -0.41 ± 0.58
+  penaltys : 0.29 -> 0.27 ; -0.02 ± 0.15
+  pertes : 42.36 -> 42.47 ; +0.10 ± 1.68
+  ballons pris ou contrés au tacle : 3.68 -> 3.82 ; +0.15 ± 0.52
+  tacles tentés : 12.86 -> 12.92 ; +0.05 ± 0.78
+  tacles fautes : 4.79 -> 4.68 ; -0.11 ± 0.52
+  perdus serré, chez soi : 1.96 -> 1.92 ; -0.04 ± 0.42
+  perdus serré, axe du milieu : 4.99 -> 5.16 ; +0.17 ± 0.68
+  perdus serré, côtés : 5.42 -> 4.66 ; -0.76 ± 0.62 *
+  perdus serré, devant le but : 3.54 -> 3.45 ; -0.09 ± 0.56
+96 matchs communs (300 avant, 96 après) ; * : l'intervalle exclut 0
+
+== passes (54675 -> 55025)
+  également fréquentes   16.6 -> 16.5 ; écart -0.2 ± 0.2
+  la plus fréquente      17.6 % -> 17.5 % ; écart -0.1 % ± 0.4 %
+  pareilles au hasard    8.45 % -> 8.49 % ; écart 0.04 % ± 0.13 %
+  pareilles de suite     8.7 % -> 8.8 % ; écart 0.1 % ± 0.4 %
+
+== centres (713 -> 730)
+  également fréquentes   13.9 -> 12.7 ; écart -1.2 ± 1.0 *
+  la plus fréquente      18.4 % -> 22.3 % ; écart 4.0 % ± 3.8 % *
+  pareilles au hasard    9.35 % -> 10.84 % ; écart 1.49 % ± 1.14 % *
+  pareilles de suite     10.2 % -> 13.4 % ; écart 3.2 % ± 3.9 %
+
+== conduites (21654 -> 21809)
+  également fréquentes   5.0 -> 4.9 ; écart -0.1 ± 0.1 *
+  la plus fréquente      50.6 % -> 51.4 % ; écart 0.8 % ± 1.0 %
+  pareilles au hasard    31.40 % -> 32.05 % ; écart 0.65 % ± 0.75 %
+  pareilles de suite     32.6 % -> 32.8 % ; écart 0.3 % ± 1.0 %
+
+== courses sans ballon (10723 -> 10743)
+  également fréquentes   69.2 -> 66.8 ; écart -2.3 ± 1.4 *
+  la plus fréquente      5.1 % -> 5.2 % ; écart 0.2 % ± 0.5 %
+  pareilles au hasard    2.03 % -> 2.13 % ; écart 0.10 % ± 0.05 % *
+  pareilles de suite     3.8 % -> 3.9 % ; écart 0.0 % ± 0.6 %
+
+== enchaînements de passes (42558 -> 43201)
+  également fréquentes   778.4 -> 753.5 ; écart -24.8 ± 27.3
+  la plus fréquente      1.8 % -> 1.9 % ; écart 0.1 % ± 0.3 %
+  pareilles au hasard    0.30 % -> 0.31 % ; écart 0.01 % ± 0.02 %
+  pareilles de suite     1.2 % -> 1.1 % ; écart -0.0 % ± 0.2 %
+
+== circuits avant un tir (1727 -> 1577)
+  également fréquentes   561.5 -> 541.2 ; écart -20.3 ± 52.7
+  la plus fréquente      3.8 % -> 3.7 % ; écart -0.1 % ± 1.2 %
+  pareilles au hasard    0.33 % -> 0.31 % ; écart -0.02 % ± 0.10 %
+  pareilles de suite     4.8 % -> 4.7 % ; écart -0.2 % ± 1.2 %
+
+== contrôles (54840 -> 55080)
+  également fréquentes   6.4 -> 6.4 ; écart -0.1 ± 0.1
+  la plus fréquente      32.8 % -> 33.5 % ; écart 0.8 % ± 0.6 % *
+  pareilles au hasard    21.51 % -> 21.87 % ; écart 0.36 % ± 0.28 % *
+  pareilles de suite     21.9 % -> 22.4 % ; écart 0.5 % ± 0.6 %
+
+== dribbles (267 -> 287)
+  également fréquentes   20.0 -> 18.0 ; écart -2.0 ± 2.5
+  la plus fréquente      12.4 % -> 14.6 % ; écart 2.3 % ± 6.1 %
+  pareilles au hasard    6.06 % -> 6.71 % ; écart 0.64 % ± 1.26 %
+  pareilles de suite     13.0 % -> 16.2 % ; écart 3.2 % ± 7.4 %
+
+== gestes défensifs (6162 -> 6126)
+  également fréquentes   13.5 -> 13.4 ; écart -0.1 ± 0.7
+  la plus fréquente      29.9 % -> 30.3 % ; écart 0.4 % ± 2.3 %
+  pareilles au hasard    13.51 % -> 13.62 % ; écart 0.11 % ± 1.06 %
+  pareilles de suite     14.1 % -> 13.9 % ; écart -0.2 % ± 1.4 %
+
+== têtes (2677 -> 2634)
+  également fréquentes   4.7 -> 4.8 ; écart 0.2 ± 0.2
+  la plus fréquente      33.6 % -> 32.2 % ; écart -1.4 % ± 2.5 %
+  pareilles au hasard    25.80 % -> 24.48 % ; écart -1.32 % ± 1.35 %
+  pareilles de suite     28.7 % -> 25.8 % ; écart -2.9 % ± 2.6 % *
+
+== tirs (1873 -> 1724)
+  également fréquentes   34.2 -> 35.7 ; écart 1.5 ± 2.0
+  la plus fréquente      8.5 % -> 7.0 % ; écart -1.5 % ± 1.3 % *
+  pareilles au hasard    3.94 % -> 3.66 % ; écart -0.28 % ± 0.28 % *
+  pareilles de suite     3.7 % -> 3.3 % ; écart -0.4 % ± 1.2 %
+
+== buts (280 -> 263)
+  également fréquentes   24.5 -> 25.3 ; écart 0.7 ± 6.1
+  la plus fréquente      9.6 % -> 10.3 % ; écart 0.6 % ± 4.5 %
+  pareilles au hasard    5.07 % -> 4.96 % ; écart -0.11 % ± 1.38 %
+  pareilles de suite     5.2 % -> 6.4 % ; écart 1.2 % ± 5.3 %
+
+== arrêts (396 -> 371)
+  également fréquentes   16.6 -> 16.9 ; écart 0.3 ± 2.1
+  la plus fréquente      13.1 % -> 12.9 % ; écart -0.2 % ± 3.6 %
+  pareilles au hasard    7.73 % -> 7.39 % ; écart -0.34 % ± 1.19 %
+  pareilles de suite     6.0 % -> 8.3 % ; écart 2.3 % ± 3.3 %
+'cinq joueurs à 8 m (%)': 9.98
+hors-jeu sifflés par match : avant 1,08 ; A 1,19 (± 0,31) ; B 1,36 (± 0,31)
+== /tmp/claude-0/s/603955549624/scratchpad/li/reel 20 matchs
+  ballon à 16-25 m (2537) : ligne à 15.4 ± 0.3 m, 5.3 m devant le ballon ; derrière le ballon 4.8 ; axe vide 7%, défenseurs 2.0, attaquants 1.3 dont libres à 5 m 38% ; le plus reculé 1.6 m derrière, à plus de 3 m 11% ; plus grand trou 11.5 m, plus de 18 m 8% ; largeur 22.7 ; dans la surface 2.9 ; attaquants remis en jeu par le seul dernier homme 0.20
+  ballon à 25-30 m (1584) : ligne à 18.7 ± 0.4 m, 8.8 m devant le ballon ; derrière le ballon 5.9 ; axe vide 4%, défenseurs 2.5, attaquants 1.4 dont libres à 5 m 22% ; le plus reculé 1.6 m derrière, à plus de 3 m 12% ; plus grand trou 11.6 m, plus de 18 m 6% ; largeur 24.0 ; dans la surface 1.5 ; attaquants remis en jeu par le seul dernier homme 0.19
+  ballon à 30-35 m (1591) : ligne à 22.0 ± 0.5 m, 10.5 m devant le ballon ; derrière le ballon 6.1 ; axe vide 6%, défenseurs 2.5, attaquants 1.3 dont libres à 5 m 17% ; le plus reculé 1.6 m derrière, à plus de 3 m 13% ; plus grand trou 11.9 m, plus de 18 m 6% ; largeur 25.6 ; dans la surface 0.6 ; attaquants remis en jeu par le seul dernier homme 0.20
+  ballon à 35-40 m (1698) : ligne à 24.9 ± 0.5 m, 12.6 m devant le ballon ; derrière le ballon 6.5 ; axe vide 13%, défenseurs 2.3, attaquants 1.1 dont libres à 5 m 13% ; le plus reculé 1.7 m derrière, à plus de 3 m 14% ; plus grand trou 12.3 m, plus de 18 m 7% ; largeur 27.1 ; dans la surface 0.2 ; attaquants remis en jeu par le seul dernier homme 0.22
+  ballon à 40-50 m (3631) : ligne à 29.1 ± 0.5 m, 16.0 m devant le ballon ; derrière le ballon 7.1 ; axe vide 35%, défenseurs 1.5, attaquants 0.7 dont libres à 5 m 12% ; le plus reculé 1.7 m derrière, à plus de 3 m 15% ; plus grand trou 12.9 m, plus de 18 m 8% ; largeur 28.9 ; dans la surface 0.0 ; attaquants remis en jeu par le seul dernier homme 0.22
+  ballon à 50-60 m (4127) : ligne à 34.8 ± 0.8 m, 20.1 m devant le ballon ; derrière le ballon 7.8 ; axe vide 66%, défenseurs 0.7, attaquants 0.4 dont libres à 5 m 12% ; le plus reculé 1.7 m derrière, à plus de 3 m 15% ; plus grand trou 13.4 m, plus de 18 m 9% ; largeur 30.4 ; dans la surface 0.0 ; attaquants remis en jeu par le seul dernier homme 0.22
+  ballon à 60-75 m (6180) : ligne à 42.5 ± 0.6 m, 24.9 m devant le ballon ; derrière le ballon 8.4 ; axe vide 96%, défenseurs 0.1, attaquants 0.0 dont libres à 5 m 26% ; le plus reculé 2.0 m derrière, à plus de 3 m 20% ; plus grand trou 13.5 m, plus de 18 m 9% ; largeur 31.5 ; dans la surface 0.0 ; attaquants remis en jeu par le seul dernier homme 0.22
+== /tmp/claude-0/s/603955549624/scratchpad/li2/Z-ligne 96 matchs
+  ballon à 16-25 m (5769) : ligne à 16.7 ± 0.3 m (place demandée 17.4), 3.8 m devant le ballon ; derrière le ballon 3.4 ; axe vide 5% (places 0%), défenseurs 2.2, attaquants 0.8 dont libres à 5 m 26% ; le plus reculé 3.6 m derrière, à plus de 3 m 54% ; plus grand trou 13.4 m, plus de 18 m 17% ; largeur 22.9 ; dans la surface 2.1 ; attaquants remis en jeu par le seul dernier homme 0.39
+  ballon à 25-30 m (3823) : ligne à 19.9 ± 0.4 m (place demandée 20.0), 7.7 m devant le ballon ; derrière le ballon 4.6 ; axe vide 6% (places 0%), défenseurs 2.2, attaquants 0.9 dont libres à 5 m 28% ; le plus reculé 3.7 m derrière, à plus de 3 m 54% ; plus grand trou 14.0 m, plus de 18 m 17% ; largeur 24.8 ; dans la surface 1.3 ; attaquants remis en jeu par le seul dernier homme 0.52
+  ballon à 30-35 m (5668) : ligne à 21.5 ± 0.4 m (place demandée 20.9), 11.2 m devant le ballon ; derrière le ballon 5.7 ; axe vide 11% (places 5%), défenseurs 1.9, attaquants 0.8 dont libres à 5 m 29% ; le plus reculé 3.5 m derrière, à plus de 3 m 53% ; plus grand trou 14.5 m, plus de 18 m 19% ; largeur 26.5 ; dans la surface 1.2 ; attaquants remis en jeu par le seul dernier homme 0.54
+  ballon à 35-40 m (8727) : ligne à 22.9 ± 0.5 m (place demandée 21.8), 14.7 m devant le ballon ; derrière le ballon 6.7 ; axe vide 18% (places 10%), défenseurs 1.7, attaquants 0.8 dont libres à 5 m 28% ; le plus reculé 3.4 m derrière, à plus de 3 m 49% ; plus grand trou 15.0 m, plus de 18 m 19% ; largeur 28.0 ; dans la surface 1.0 ; attaquants remis en jeu par le seul dernier homme 0.61
+  ballon à 40-50 m (24709) : ligne à 25.3 ± 0.6 m (place demandée 24.2), 20.1 m devant le ballon ; derrière le ballon 7.9 ; axe vide 27% (places 18%), défenseurs 1.5, attaquants 0.8 dont libres à 5 m 33% ; le plus reculé 3.2 m derrière, à plus de 3 m 45% ; plus grand trou 15.4 m, plus de 18 m 19% ; largeur 29.4 ; dans la surface 0.7 ; attaquants remis en jeu par le seul dernier homme 0.58
+  ballon à 50-60 m (27400) : ligne à 30.1 ± 0.4 m (place demandée 29.3), 24.7 m devant le ballon ; derrière le ballon 8.6 ; axe vide 45% (places 44%), défenseurs 1.1, attaquants 0.7 dont libres à 5 m 38% ; le plus reculé 2.4 m derrière, à plus de 3 m 30% ; plus grand trou 15.6 m, plus de 18 m 16% ; largeur 31.0 ; dans la surface 0.2 ; attaquants remis en jeu par le seul dernier homme 0.39
+  ballon à 60-75 m (23026) : ligne à 41.2 ± 0.3 m (place demandée 38.3), 25.5 m devant le ballon ; derrière le ballon 8.4 ; axe vide 91% (places 91%), défenseurs 0.1, attaquants 0.2 dont libres à 5 m 63% ; le plus reculé 2.0 m derrière, à plus de 3 m 20% ; plus grand trou 16.1 m, plus de 18 m 19% ; largeur 31.7 ; dans la surface 0.0 ; attaquants remis en jeu par le seul dernier homme 0.22
+== /tmp/claude-0/s/603955549624/scratchpad/li2/A-ligne 96 matchs
+  ballon à 16-25 m (5527) : ligne à 16.7 ± 0.3 m (place demandée 17.3), 3.9 m devant le ballon ; derrière le ballon 3.5 ; axe vide 6% (places 0%), défenseurs 2.2, attaquants 0.8 dont libres à 5 m 24% ; le plus reculé 3.4 m derrière, à plus de 3 m 51% ; plus grand trou 13.3 m, plus de 18 m 17% ; largeur 22.6 ; dans la surface 2.1 ; attaquants remis en jeu par le seul dernier homme 0.38
+  ballon à 25-30 m (4051) : ligne à 20.3 ± 0.4 m (place demandée 20.1), 7.3 m devant le ballon ; derrière le ballon 4.4 ; axe vide 5% (places 0%), défenseurs 2.3, attaquants 0.9 dont libres à 5 m 29% ; le plus reculé 3.5 m derrière, à plus de 3 m 52% ; plus grand trou 14.0 m, plus de 18 m 18% ; largeur 24.9 ; dans la surface 1.2 ; attaquants remis en jeu par le seul dernier homme 0.48
+  ballon à 30-35 m (6008) : ligne à 21.9 ± 0.4 m (place demandée 21.2), 10.8 m devant le ballon ; derrière le ballon 5.6 ; axe vide 10% (places 5%), défenseurs 2.0, attaquants 0.9 dont libres à 5 m 29% ; le plus reculé 3.2 m derrière, à plus de 3 m 46% ; plus grand trou 14.5 m, plus de 18 m 19% ; largeur 26.3 ; dans la surface 1.1 ; attaquants remis en jeu par le seul dernier homme 0.47
+  ballon à 35-40 m (8828) : ligne à 23.5 ± 0.4 m (place demandée 22.2), 14.1 m devant le ballon ; derrière le ballon 6.6 ; axe vide 19% (places 11%), défenseurs 1.7, attaquants 0.8 dont libres à 5 m 30% ; le plus reculé 2.9 m derrière, à plus de 3 m 40% ; plus grand trou 14.9 m, plus de 18 m 18% ; largeur 27.9 ; dans la surface 0.8 ; attaquants remis en jeu par le seul dernier homme 0.49
+  ballon à 40-50 m (25409) : ligne à 25.5 ± 0.5 m (place demandée 24.3), 19.9 m devant le ballon ; derrière le ballon 7.9 ; axe vide 26% (places 18%), défenseurs 1.5, attaquants 0.9 dont libres à 5 m 33% ; le plus reculé 2.6 m derrière, à plus de 3 m 33% ; plus grand trou 15.3 m, plus de 18 m 18% ; largeur 29.3 ; dans la surface 0.6 ; attaquants remis en jeu par le seul dernier homme 0.44
+  ballon à 50-60 m (27767) : ligne à 30.0 ± 0.5 m (place demandée 29.2), 24.7 m devant le ballon ; derrière le ballon 8.6 ; axe vide 43% (places 43%), défenseurs 1.1, attaquants 0.7 dont libres à 5 m 40% ; le plus reculé 2.1 m derrière, à plus de 3 m 22% ; plus grand trou 15.6 m, plus de 18 m 17% ; largeur 30.9 ; dans la surface 0.2 ; attaquants remis en jeu par le seul dernier homme 0.30
+  ballon à 60-75 m (23208) : ligne à 41.0 ± 0.3 m (place demandée 38.1), 25.7 m devant le ballon ; derrière le ballon 8.5 ; axe vide 90% (places 90%), défenseurs 0.2, attaquants 0.2 dont libres à 5 m 64% ; le plus reculé 2.0 m derrière, à plus de 3 m 19% ; plus grand trou 16.0 m, plus de 18 m 18% ; largeur 31.8 ; dans la surface 0.0 ; attaquants remis en jeu par le seul dernier homme 0.22
+== /tmp/claude-0/s/603955549624/scratchpad/li2/B-ligne 96 matchs
+  ballon à 16-25 m (5860) : ligne à 16.9 ± 0.2 m (place demandée 17.4), 3.7 m devant le ballon ; derrière le ballon 3.5 ; axe vide 6% (places 0%), défenseurs 2.3, attaquants 0.8 dont libres à 5 m 24% ; le plus reculé 3.2 m derrière, à plus de 3 m 44% ; plus grand trou 13.2 m, plus de 18 m 15% ; largeur 22.5 ; dans la surface 2.0 ; attaquants remis en jeu par le seul dernier homme 0.33
+  ballon à 25-30 m (4183) : ligne à 20.1 ± 0.3 m (place demandée 20.0), 7.4 m devant le ballon ; derrière le ballon 4.6 ; axe vide 5% (places 0%), défenseurs 2.4, attaquants 0.9 dont libres à 5 m 26% ; le plus reculé 3.1 m derrière, à plus de 3 m 42% ; plus grand trou 13.9 m, plus de 18 m 18% ; largeur 24.7 ; dans la surface 1.2 ; attaquants remis en jeu par le seul dernier homme 0.41
+  ballon à 30-35 m (5921) : ligne à 21.5 ± 0.4 m (place demandée 20.7), 11.1 m devant le ballon ; derrière le ballon 5.8 ; axe vide 10% (places 5%), défenseurs 2.1, attaquants 0.9 dont libres à 5 m 28% ; le plus reculé 2.8 m derrière, à plus de 3 m 35% ; plus grand trou 14.5 m, plus de 18 m 19% ; largeur 26.3 ; dans la surface 1.1 ; attaquants remis en jeu par le seul dernier homme 0.39
+  ballon à 35-40 m (8989) : ligne à 23.2 ± 0.4 m (place demandée 21.9), 14.4 m devant le ballon ; derrière le ballon 6.7 ; axe vide 17% (places 10%), défenseurs 1.8, attaquants 0.8 dont libres à 5 m 29% ; le plus reculé 2.4 m derrière, à plus de 3 m 30% ; plus grand trou 15.0 m, plus de 18 m 19% ; largeur 28.0 ; dans la surface 0.8 ; attaquants remis en jeu par le seul dernier homme 0.39
+  ballon à 40-50 m (25775) : ligne à 25.3 ± 0.5 m (place demandée 24.1), 20.1 m devant le ballon ; derrière le ballon 7.9 ; axe vide 25% (places 16%), défenseurs 1.6, attaquants 0.9 dont libres à 5 m 33% ; le plus reculé 2.3 m derrière, à plus de 3 m 25% ; plus grand trou 15.3 m, plus de 18 m 19% ; largeur 29.3 ; dans la surface 0.5 ; attaquants remis en jeu par le seul dernier homme 0.37
+  ballon à 50-60 m (28039) : ligne à 29.9 ± 0.5 m (place demandée 29.0), 24.8 m devant le ballon ; derrière le ballon 8.6 ; axe vide 42% (places 42%), défenseurs 1.2, attaquants 0.7 dont libres à 5 m 38% ; le plus reculé 2.0 m derrière, à plus de 3 m 20% ; plus grand trou 15.6 m, plus de 18 m 17% ; largeur 31.0 ; dans la surface 0.2 ; attaquants remis en jeu par le seul dernier homme 0.30
+  ballon à 60-75 m (22401) : ligne à 41.1 ± 0.3 m (place demandée 38.2), 25.6 m devant le ballon ; derrière le ballon 8.5 ; axe vide 91% (places 90%), défenseurs 0.2, attaquants 0.2 dont libres à 5 m 61% ; le plus reculé 2.0 m derrière, à plus de 3 m 19% ; plus grand trou 16.0 m, plus de 18 m 19% ; largeur 31.8 ; dans la surface 0.0 ; attaquants remis en jeu par le seul dernier homme 0.22
+== /tmp/claude-0/s/603955549624/scratchpad/li2/Z-ligne
+  ballon à 16-25 m : plus de 3 m derrière 54% : couverture 40% (place -1.0 m derrière la ligne, cible 6.7) ; marquage 37% (place -0.3 m derrière la ligne, cible 5.9, tient la ligne 7%) ; zone de surface 12% (place 0.0 m derrière la ligne, cible 11.5) ; bloc 6% (place -0.3 m derrière la ligne, cible 6.1) ; presseur 5% (place 0.0 m derrière la ligne, cible 1.8) ; postes [('DC', '60%'), ('RB', '19%'), ('LB', '10%'), ('MC', '7%')]
+     trou de plus de 18 m 17% : trou des places 16.7 m (hors trou 14.9) ; paires [('DC-LB', '30%'), ('DC-DC', '25%'), ('DC-RB', '16%'), ('LB-MC', '6%')] ; rôles [('bloc+couverture', '23%'), ('couverture+marquage', '14%'), ('bloc+presseur', '14%'), ('bloc+marquage', '14%'), ('marquage+presseur', '7%')]
+     devant le ballon 5.7 par image, dont place derrière le ballon 7% ; postes [('MC', 1.06), ('BU', 1.04), ('AG', 0.84), ('AD', 0.82), ('MOC', 0.61), ('MDC', 0.45)] ; rôles [('bloc', '76%'), ('marquage', '10%'), ('zone de surface', '7%'), ('presseur', '4%')]
+  ballon à 25-40 m : plus de 3 m derrière 52% : marquage 68% (place -0.4 m derrière la ligne, cible 5.6, tient la ligne 23%) ; bloc 11% (place -0.0 m derrière la ligne, cible 3.2) ; couverture 9% (place -0.9 m derrière la ligne, cible 4.5) ; zone de surface 8% (place 0.1 m derrière la ligne, cible 12.8) ; presseur 1% (place -1.4 m derrière la ligne, cible -1.8) ; postes [('DC', '67%'), ('RB', '17%'), ('LB', '9%'), ('MC', '4%')]
+     trou de plus de 18 m 19% : trou des places 16.7 m (hors trou 15.2) ; paires [('DC-DC', '43%'), ('DC-LB', '19%'), ('DC-RB', '15%'), ('DC-MC', '6%')] ; rôles [('bloc+marquage', '34%'), ('bloc+couverture', '14%'), ('bloc+bloc', '8%'), ('marquage+marquage', '8%'), ('couverture+marquage', '7%')]
+     devant le ballon 3.5 par image, dont place derrière le ballon 13% ; postes [('BU', 0.92), ('AD', 0.56), ('MC', 0.55), ('AG', 0.53), ('MOC', 0.39), ('MDC', 0.23)] ; rôles [('bloc', '83%'), ('marquage', '8%'), ('presseur', '6%'), ('couverture', '2%')]
+  ballon à 40-60 m : plus de 3 m derrière 37% : marquage 65% (place -0.3 m derrière la ligne, cible 5.5, tient la ligne 54%) ; bloc 28% (place 0.4 m derrière la ligne, cible 1.9) ; compensation 5% (place 0.3 m derrière la ligne, cible 0.8) ; couverture 1% (place 0.6 m derrière la ligne, cible -1.1) ; presseur 0% (place -0.4 m derrière la ligne, cible -8.2) ; postes [('DC', '74%'), ('RB', '14%'), ('LB', '9%'), ('MC', '2%')]
+     trou de plus de 18 m 17% : trou des places 16.3 m (hors trou 15.1) ; paires [('DC-DC', '53%'), ('DC-LB', '19%'), ('DC-RB', '15%'), ('DC-MC', '4%')] ; rôles [('bloc+marquage', '36%'), ('bloc+bloc', '36%'), ('bloc+compensation', '9%'), ('bloc+couverture', '6%'), ('compensation+marquage', '4%')]
+     devant le ballon 1.4 par image, dont place derrière le ballon 25% ; postes [('BU', 0.57), ('AD', 0.24), ('AG', 0.23), ('MC', 0.13), ('MOC', 0.13), ('MDC', 0.05)] ; rôles [('bloc', '81%'), ('presseur', '10%'), ('marquage', '7%'), ('couverture', '1%')]
+== /tmp/claude-0/s/603955549624/scratchpad/li2/A-ligne
+  ballon à 16-25 m : plus de 3 m derrière 51% : marquage 40% (place -0.3 m derrière la ligne, cible 5.9, tient la ligne 5%) ; couverture 37% (place -1.5 m derrière la ligne, cible 6.6) ; zone de surface 11% (place 0.2 m derrière la ligne, cible 11.1) ; bloc 6% (place -0.4 m derrière la ligne, cible 5.9) ; presseur 5% (place -0.3 m derrière la ligne, cible 1.7) ; postes [('DC', '57%'), ('RB', '19%'), ('LB', '11%'), ('MC', '8%')]
+     trou de plus de 18 m 17% : trou des places 16.5 m (hors trou 14.8) ; paires [('DC-DC', '29%'), ('DC-LB', '26%'), ('DC-RB', '16%'), ('LB-MC', '6%')] ; rôles [('bloc+couverture', '24%'), ('bloc+marquage', '16%'), ('couverture+marquage', '15%'), ('bloc+presseur', '12%'), ('marquage+presseur', '9%')]
+     devant le ballon 5.6 par image, dont place derrière le ballon 7% ; postes [('MC', 1.08), ('BU', 1.04), ('AD', 0.83), ('AG', 0.83), ('MOC', 0.56), ('MDC', 0.42)] ; rôles [('bloc', '76%'), ('marquage', '10%'), ('zone de surface', '7%'), ('presseur', '5%')]
+  ballon à 25-40 m : plus de 3 m derrière 44% : marquage 60% (place -0.6 m derrière la ligne, cible 5.2, tient la ligne 16%) ; bloc 13% (place 0.1 m derrière la ligne, cible 3.0) ; zone de surface 12% (place 0.0 m derrière la ligne, cible 13.1) ; couverture 11% (place -1.0 m derrière la ligne, cible 4.6) ; compensation 2% (place 0.3 m derrière la ligne, cible 1.3) ; postes [('DC', '62%'), ('RB', '19%'), ('LB', '9%'), ('MC', '5%')]
+     trou de plus de 18 m 18% : trou des places 16.7 m (hors trou 15.2) ; paires [('DC-DC', '45%'), ('DC-LB', '19%'), ('DC-RB', '14%'), ('DC-MC', '7%')] ; rôles [('bloc+marquage', '32%'), ('bloc+couverture', '16%'), ('bloc+bloc', '8%'), ('couverture+marquage', '7%'), ('marquage+marquage', '7%')]
+     devant le ballon 3.6 par image, dont place derrière le ballon 13% ; postes [('BU', 0.93), ('MC', 0.58), ('AD', 0.58), ('AG', 0.56), ('MOC', 0.41), ('MDC', 0.23)] ; rôles [('bloc', '83%'), ('marquage', '7%'), ('presseur', '6%'), ('couverture', '2%')]
+  ballon à 40-60 m : plus de 3 m derrière 27% : marquage 53% (place -0.7 m derrière la ligne, cible 4.3, tient la ligne 38%) ; bloc 37% (place 0.4 m derrière la ligne, cible 1.8) ; compensation 7% (place 0.3 m derrière la ligne, cible 1.1) ; couverture 2% (place 0.4 m derrière la ligne, cible -1.1) ; presseur 0% (place -1.9 m derrière la ligne, cible -7.9) ; postes [('DC', '64%'), ('RB', '18%'), ('LB', '11%'), ('MC', '3%')]
+     trou de plus de 18 m 18% : trou des places 16.3 m (hors trou 15.1) ; paires [('DC-DC', '53%'), ('DC-LB', '18%'), ('DC-RB', '15%'), ('DC-MC', '4%')] ; rôles [('bloc+marquage', '37%'), ('bloc+bloc', '36%'), ('bloc+compensation', '9%'), ('bloc+couverture', '6%'), ('compensation+marquage', '3%')]
+     devant le ballon 1.4 par image, dont place derrière le ballon 25% ; postes [('BU', 0.57), ('AD', 0.24), ('AG', 0.24), ('MC', 0.14), ('MOC', 0.13), ('MDC', 0.05)] ; rôles [('bloc', '82%'), ('presseur', '10%'), ('marquage', '7%'), ('couverture', '1%')]
+== /tmp/claude-0/s/603955549624/scratchpad/li2/B-ligne
+  ballon à 16-25 m : plus de 3 m derrière 44% : couverture 44% (place -1.2 m derrière la ligne, cible 6.9) ; marquage 28% (place -1.0 m derrière la ligne, cible 4.1, tient la ligne 59%) ; zone de surface 15% (place -0.5 m derrière la ligne, cible 11.3) ; bloc 7% (place 0.1 m derrière la ligne, cible 5.2) ; presseur 5% (place -0.7 m derrière la ligne, cible 2.2) ; postes [('DC', '52%'), ('RB', '19%'), ('LB', '12%'), ('MC', '8%')]
+     trou de plus de 18 m 15% : trou des places 16.3 m (hors trou 14.9) ; paires [('DC-LB', '28%'), ('DC-DC', '25%'), ('DC-RB', '18%'), ('DC-MC', '6%')] ; rôles [('bloc+couverture', '20%'), ('couverture+marquage', '16%'), ('bloc+marquage', '15%'), ('bloc+presseur', '13%'), ('marquage+presseur', '8%')]
+     devant le ballon 5.6 par image, dont place derrière le ballon 8% ; postes [('BU', 1.05), ('MC', 1.04), ('AG', 0.83), ('AD', 0.83), ('MOC', 0.55), ('MDC', 0.44)] ; rôles [('bloc', '76%'), ('marquage', '9%'), ('zone de surface', '7%'), ('presseur', '5%')]
+  ballon à 25-40 m : plus de 3 m derrière 34% : marquage 52% (place -1.0 m derrière la ligne, cible 3.4, tient la ligne 66%) ; bloc 16% (place -0.0 m derrière la ligne, cible 3.0) ; zone de surface 15% (place -0.1 m derrière la ligne, cible 11.9) ; couverture 13% (place -0.9 m derrière la ligne, cible 4.6) ; presseur 2% (place -0.8 m derrière la ligne, cible -1.6) ; postes [('DC', '57%'), ('RB', '19%'), ('LB', '11%'), ('MC', '6%')]
+     trou de plus de 18 m 19% : trou des places 16.8 m (hors trou 15.2) ; paires [('DC-DC', '44%'), ('DC-LB', '19%'), ('DC-RB', '14%'), ('DC-MC', '6%')] ; rôles [('bloc+marquage', '34%'), ('bloc+couverture', '15%'), ('couverture+marquage', '8%'), ('bloc+bloc', '7%'), ('marquage+marquage', '7%')]
+     devant le ballon 3.4 par image, dont place derrière le ballon 13% ; postes [('BU', 0.93), ('AD', 0.56), ('MC', 0.54), ('AG', 0.54), ('MOC', 0.39), ('MDC', 0.21)] ; rôles [('bloc', '83%'), ('marquage', '7%'), ('presseur', '6%'), ('couverture', '2%')]
+  ballon à 40-60 m : plus de 3 m derrière 22% : bloc 45% (place 0.4 m derrière la ligne, cible 1.5) ; marquage 44% (place -1.0 m derrière la ligne, cible 3.2, tient la ligne 73%) ; compensation 9% (place 0.4 m derrière la ligne, cible 0.9) ; couverture 2% (place 0.2 m derrière la ligne, cible -1.7) ; presseur 0% (place 0.2 m derrière la ligne, cible -6.2) ; postes [('DC', '58%'), ('RB', '19%'), ('LB', '15%'), ('MC', '4%')]
+     trou de plus de 18 m 18% : trou des places 16.4 m (hors trou 15.1) ; paires [('DC-DC', '52%'), ('DC-LB', '18%'), ('DC-RB', '17%'), ('DC-MC', '4%')] ; rôles [('bloc+marquage', '39%'), ('bloc+bloc', '35%'), ('bloc+compensation', '8%'), ('bloc+couverture', '6%'), ('compensation+marquage', '3%')]
+     devant le ballon 1.4 par image, dont place derrière le ballon 25% ; postes [('BU', 0.57), ('AG', 0.23), ('AD', 0.23), ('MC', 0.13), ('MOC', 0.12), ('MDC', 0.05)] ; rôles [('bloc', '81%'), ('presseur', '10%'), ('marquage', '7%'), ('couverture', '1%')]
+
+######## Petit essai de l'outil, 4 matchs (graines 400 à 403), poste cloud : sans la règle (30ec5ee), puis avec
+== p1 4 matchs communs
+  porteur seul devant la défense, épisodes par match : 11.75 -> 11.75 ; +0.00 ± 3.30
+  ballon à 16-25 m, dernier homme à plus de 3 m (%) : 58.19 -> 45.83 ; -12.36 ± 7.75 *
+  ballon à 16-25 m, retard (m) : 3.82 -> 3.03 ; -0.80 ± 0.23 *
+  ballon à 16-25 m, ligne (m) : 17.76 -> 16.41 ; -1.35 ± 1.40
+  ballon à 16-25 m, remis en jeu par le seul dernier : 0.34 -> 0.32 ; -0.03 ± 0.17
+  ballon à 16-25 m, trou de plus de 18 m (%) : 15.09 -> 18.15 ; +3.05 ± 8.96
+  ballon à 25-40 m, dernier homme à plus de 3 m (%) : 49.24 -> 38.60 ; -10.64 ± 7.05 *
+  ballon à 25-40 m, retard (m) : 3.24 -> 2.91 ; -0.34 ± 0.41
+  ballon à 25-40 m, ligne (m) : 22.91 -> 22.02 ; -0.89 ± 0.74 *
+  ballon à 25-40 m, remis en jeu par le seul dernier : 0.51 -> 0.43 ; -0.08 ± 0.19
+  ballon à 25-40 m, trou de plus de 18 m (%) : 14.77 -> 19.86 ; +5.09 ± 5.92
+  ballon à 40-60 m, dernier homme à plus de 3 m (%) : 33.67 -> 20.40 ; -13.27 ± 6.97 *
+  ballon à 40-60 m, retard (m) : 2.55 -> 1.98 ; -0.57 ± 0.32 *
+  ballon à 40-60 m, ligne (m) : 28.96 -> 28.94 ; -0.03 ± 1.17
+  ballon à 40-60 m, remis en jeu par le seul dernier : 0.39 -> 0.28 ; -0.11 ± 0.08 *
+  ballon à 40-60 m, trou de plus de 18 m (%) : 17.12 -> 16.23 ; -0.88 ± 4.78
+  bascules « tient / suit » par match : 0.00 -> 168.00 ; +168.00 ± 51.17 *
+  demi-tours en profondeur d'un défenseur, par match : 1668.25 -> 1750.25 ; +82.00 ± 108.83
+  … après moins de 1 s dans un sens : 418.25 -> 460.25 ; +42.00 ± 32.98 *
+  effet de Marking, sans la règle, m pour 10 points : 0.45 [0.36 ; 0.58]
+  effet de Marking, avec : 0.22 [0.11 ; 0.48]
+  effet de Marking, avec, quand il ne tient pas la ligne : 0.37 [0.23 ; 0.58]
+  effet de Marking, part gardée : 0.49 [0.29 ; 0.92]
+  effet de Marking, part gardée quand il ne tient pas : 0.83 [0.52 ; 1.14]
+== p0 marqueurs près du but : 2813 images, tient la ligne 0% ; distance à l'attaquant selon la note Marking : 0-54 5.09 m (197 images) ; 55-64 4.12 m (348 images) ; 65-74 3.32 m (1143 images) ; 75-99 3.22 m (1125 images)
+== p1 marqueurs près du but : 3189 images, tient la ligne 37% ; distance à l'attaquant selon la note Marking : 0-54 4.59 m (264 images) ; 55-64 4.27 m (210 images) ; 65-74 3.65 m (1436 images) ; 75-99 3.64 m (1279 images)
