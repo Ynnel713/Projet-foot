@@ -149,6 +149,7 @@ if TYPE_CHECKING:
 
 PRESSEUR, COUVERTURE, MARQUAGE, COMPENSATION = "presseur", "couverture", "marquage", "compensation"
 ZONE_SURFACE = "zone de surface"  # ticket v2-realisme/10f
+SOUTIEN = "soutien"  # titulaire d'un partenaire proche du porteur, hors pressing d'équipe (`format-court/1.13a`) ; rôle `MARQUAGE`
 
 COVER_DEPTH_M = 6.0
 DANGER_M = 25.0
@@ -824,7 +825,37 @@ class DefensiveRoles:
                                                            reference=places.get(marker.name))
                 free.remove(marker)
                 self._reserve_coverer(marker, spot, receiver.name, places, goal)
+        elif bloc is not None and (situations or {}).get(team, DEFENSE_PLACEE) == DEFENSE_PLACEE:
+            self._shift_to_supports(players, ball, holder, goal, free, places, bloc, previous, memory, now_s)
         self._remember_exits(players, goal)
+
+    def _shift_to_supports(self, players: list[PlayerState], ball: BallState, holder: PlayerState, goal: Vec2,
+                           free: list[PlayerState], places: dict[str, Vec2], bloc: Bloc, previous: dict[tuple[str, str], str],
+                           memory: PerceptionMemory | None, now_s: float) -> None:
+        """Hors pressing d'équipe (`format-court/1.13a`) : un défenseur du bloc se décale vers le partenaire proche du porteur qui
+        est dans SA zone (`in_zone`), côté but, à `HOLE_FILLED_M` au plus de sa place : il tient toujours sa place, il ne suit pas."""
+        marked = {a.mate for a in self.assignments.values()}
+        supports = sorted((p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"
+                           and p.name not in marked and p.position.distance_to(holder.position) <= FOLLOW_M
+                           and ball.offside_out_until.get(p.name, 0.0) <= now_s),
+                          key=lambda p: p.position.distance_to(goal))
+        for support in supports:
+            candidates = [p for p in free if p.name not in self.reserved and p.name not in bloc.lanes
+                          and p.position.distance_to(places[p.name]) <= HOLE_AWAY_M
+                          and in_zone(p.name, places, support.position, goal)]
+            if not candidates:
+                continue
+            best = self._closest_to(candidates, support, memory, now_s)
+            marker = self._keep(previous, SOUTIEN, support.name, candidates, support.position, best)
+            place = places[marker.name]
+            where, moving = self._seen_at(marker, support, memory, now_s)
+            shift = _goal_side(where, goal, marking_distance_m(marker)) - place
+            bounded = shift.length() > HOLE_FILLED_M
+            if bounded:
+                shift = shift.normalized() * HOLE_FILLED_M
+            self.assignments[marker.name] = Assignment(MARQUAGE, clamp_to_pitch(place + shift), support.name,
+                                                       Vec2(0.0, 0.0) if bounded else moving, reference=place)
+            free.remove(marker)
 
     def _remember_exits(self, players: list[PlayerState], goal: Vec2) -> None:
         """Centraux sortis de leur ligne à ce tick, avec le partenaire visé (ticket v2-realisme/10b) : ils gardent leur

@@ -1,0 +1,121 @@
+Essais du format-court/1.14 (va1, GitHub, 96 matchs, graines 0 à 95, contre cba4c2b = 1.04, mêmes graines). A : doute à la mesure de l'enjeu (gain attendu + perte attendue) ; AB : A, et un partenaire marqué hors de portée de Vision peut être repéré. Actions réelles et lecture du 1.04 : 1.14-amont.log
+######## A
+96 matchs communs ; * : intervalle excluant 0
+  buts : 3.09 -> 2.86 ; -0.23 ± 0.48
+  tirs : 19.51 -> 18.79 ; -0.72 ± 1.16
+  fautes : 6.51 -> 7.76 ; +1.25 ± 0.63 *
+  penaltys : 0.29 -> 0.34 ; +0.05 ± 0.16
+  pertes : 42.36 -> 50.04 ; +7.68 ± 2.04 *
+  ballons pris ou contrés au tacle : 3.68 -> 4.07 ; +0.40 ± 0.52
+  tacles tentés : 12.86 -> 14.86 ; +2.00 ± 0.87 *
+  tacles fautes : 4.79 -> 6.00 ; +1.21 ± 0.60 *
+  perdus serré, chez soi : 1.96 -> 2.29 ; +0.33 ± 0.45
+  perdus serré, axe du milieu : 4.99 -> 7.48 ; +2.49 ± 0.74 *
+  perdus serré, côtés : 5.42 -> 5.88 ; +0.46 ± 0.75
+  perdus serré, devant le but : 3.54 -> 3.79 ; +0.25 ± 0.51
+== passes (54675 -> 55420)
+  également fréquentes   16.6 -> 17.6 ; écart 1.0 ± 0.3 *
+  pareilles au hasard    8.45 % -> 7.87 % ; écart -0.58 % ± 0.16 % *
+== centres (713 -> 710)
+  également fréquentes   13.9 -> 14.1 ; écart 0.2 ± 1.3
+  pareilles au hasard    9.35 % -> 9.08 % ; écart -0.27 % ± 1.13 %
+== contrôles (54840 -> 55320)
+  également fréquentes   6.4 -> 6.8 ; écart 0.4 ± 0.1 *
+  pareilles au hasard    21.51 % -> 20.52 % ; écart -0.99 % ± 0.24 % *
+== têtes (2677 -> 2877)
+  également fréquentes   4.7 -> 4.6 ; écart -0.1 ± 0.2
+  pareilles au hasard    25.80 % -> 26.37 % ; écart 0.56 % ± 1.34 %
+== tirs (1873 -> 1804)
+  également fréquentes   34.2 -> 36.2 ; écart 1.9 ± 2.1
+  pareilles au hasard    3.94 % -> 3.66 % ; écart -0.29 % ± 0.26 % *
+== buts (280 -> 264)
+  également fréquentes   24.5 -> 25.8 ; écart 1.2 ± 6.2
+  pareilles au hasard    5.07 % -> 5.01 % ; écart -0.06 % ± 1.51 %
+levés ('autre', 'gêné') [18113, 2356, 397] lobées et piqués 13.0 %, relances longues et centres 2.2 %
+levés ('autre', 'libre') [8366, 717, 197] lobées et piqués 8.6 %, relances longues et centres 2.4 %
+levés ('défenseur', 'gêné') [8772, 767, 167] lobées et piqués 8.7 %, relances longues et centres 1.9 %
+levés ('défenseur', 'libre') [14332, 893, 188] lobées et piqués 6.2 %, relances longues et centres 1.3 %
+levés ('gardien', 'gêné') [325, 38, 53] lobées et piqués 11.7 %, relances longues et centres 16.3 %
+levés ('gardien', 'libre') [1457, 209, 34] lobées et piqués 14.3 %, relances longues et centres 2.3 %
+jugé ('lobée', 'tous') 4753 jugé 0.770 obtenu 0.785
+jugé ('piqué', 'tous') 5 jugé 0.378 obtenu 0.200
+jugé ('relance', 'tous') 157 jugé 0.578 obtenu 0.516
+  pressé, 0-2 m, partout (3010 / 10215) : perdu réel 42.2%, moteur 27.0% ; écart dû à : partenaires -2.9 (-3.0), choix -2.7 (-1.5), passe -1.4 (-2.7), réception -8.3 (-8.0)
+  pressé, 0-2 m, 35 premiers m (609 / 1924) : perdu réel 51.9%, moteur 15.2% ; écart dû à : partenaires -5.1 (-1.2), choix -6.1 (-4.9), passe -2.9 (-10.3), réception -22.6 (-20.3)
+  pressé, 0-2 m, milieu (1328 / 5524) : perdu réel 34.7%, moteur 23.3% ; écart dû à : partenaires -2.1 (-1.4), choix -2.3 (-1.3), passe -1.0 (-2.2), réception -6.1 (-6.6)
+  pressé, 0-2 m, 35 derniers m (1073 / 2767) : perdu réel 45.4%, moteur 41.9% ; écart dû à : partenaires -3.3 (-2.9), choix +0.4 (+1.4), passe -0.4 (-1.2), réception -0.1 (-0.8)
+  pressé, 2-4 m, partout (5066 / 14051) : perdu réel 39.2%, moteur 25.4% ; écart dû à : partenaires -4.5 (-3.0), choix -2.3 (-1.8), passe -1.9 (-3.6), réception -5.1 (-5.5)
+  pressé, 2-4 m, 35 premiers m (1154 / 1981) : perdu réel 48.9%, moteur 15.3% ; écart dû à : partenaires -5.2 (-1.3), choix -7.9 (-5.3), passe -3.2 (-9.4), réception -17.2 (-17.4)
+  pressé, 2-4 m, milieu (2487 / 8752) : perdu réel 31.1%, moteur 20.7% ; écart dû à : partenaires -3.7 (-1.5), choix -2.4 (-1.3), passe -0.9 (-3.0), réception -3.4 (-4.4)
+  pressé, 2-4 m, 35 derniers m (1425 / 3318) : perdu réel 44.8%, moteur 43.3% ; écart dû à : partenaires -5.2 (-3.5), choix +4.1 (+2.3), passe -1.7 (-2.8), réception +1.3 (+2.5)
+  4-7 m, partout (3656 / 15330) : perdu réel 32.1%, moteur 19.6% ; écart dû à : partenaires -4.2 (-3.4), choix -2.7 (-2.7), passe -1.6 (-2.5), réception -4.0 (-4.0)
+  4-7 m, 35 premiers m (914 / 1995) : perdu réel 37.3%, moteur 10.6% ; écart dû à : partenaires -4.9 (-1.0), choix -6.5 (-3.2), passe -2.9 (-9.5), réception -12.4 (-13.0)
+  4-7 m, milieu (2017 / 11321) : perdu réel 25.9%, moteur 16.1% ; écart dû à : partenaires -3.1 (-1.8), choix -3.5 (-3.1), passe -1.4 (-2.6), réception -1.8 (-2.2)
+  4-7 m, 35 derniers m (725 / 2014) : perdu réel 41.4%, moteur 48.1% ; écart dû à : partenaires -4.4 (-2.3), choix +7.6 (+5.8), passe +1.3 (+0.3), réception +2.1 (+2.8)
+== ballon 35 premiers 2677 5900
+   devant (8 m+)    30 m+    nombre 2.15 / 1.99 ; adversaire le plus proche, médiane 6.0 / 7.1 m ; libres 7 m+ 42% / 50% ; visé 12% / 3% ; quand visé, libre 27% / 80%
+== ballon milieu 5832 25597
+   devant (8 m+)    30 m+    nombre 1.14 / 1.29 ; adversaire le plus proche, médiane 6.6 / 7.2 m ; libres 7 m+ 47% / 51% ; visé 3% / 2% ; quand visé, libre 53% / 65%
+== ballon 35 derniers 3223 8099
+   devant (8 m+)    30 m+    nombre 0.22 / 0.30 ; adversaire le plus proche, médiane 4.3 / 4.6 m ; libres 7 m+ 32% / 38% ; visé 1% / 5% ; quand visé, libre 35% / 13%
+'cinq joueurs à 8 m (%)': 11.25
+######## AB
+96 matchs communs ; * : intervalle excluant 0
+  buts : 3.09 -> 2.55 ; -0.54 ± 0.50 *
+  tirs : 19.51 -> 19.67 ; +0.16 ± 1.19
+  fautes : 6.51 -> 7.04 ; +0.53 ± 0.60
+  penaltys : 0.29 -> 0.24 ; -0.05 ± 0.15
+  pertes : 42.36 -> 51.71 ; +9.34 ± 2.05 *
+  ballons pris ou contrés au tacle : 3.68 -> 4.32 ; +0.65 ± 0.55 *
+  tacles tentés : 12.86 -> 14.94 ; +2.07 ± 0.88 *
+  tacles fautes : 4.79 -> 5.34 ; +0.55 ± 0.58
+  perdus serré, chez soi : 1.96 -> 2.62 ; +0.67 ± 0.43 *
+  perdus serré, axe du milieu : 4.99 -> 8.28 ; +3.29 ± 0.83 *
+  perdus serré, côtés : 5.42 -> 5.95 ; +0.53 ± 0.74
+  perdus serré, devant le but : 3.54 -> 3.67 ; +0.12 ± 0.51
+== passes (54675 -> 55306)
+  également fréquentes   16.6 -> 17.8 ; écart 1.2 ± 0.3 *
+  pareilles au hasard    8.45 % -> 7.79 % ; écart -0.66 % ± 0.16 % *
+== centres (713 -> 660)
+  également fréquentes   13.9 -> 14.6 ; écart 0.7 ± 1.3
+  pareilles au hasard    9.35 % -> 8.72 % ; écart -0.63 % ± 1.13 %
+== contrôles (54840 -> 55327)
+  également fréquentes   6.4 -> 6.9 ; écart 0.5 ± 0.1 *
+  pareilles au hasard    21.51 % -> 20.18 % ; écart -1.33 % ± 0.25 % *
+== têtes (2677 -> 2808)
+  également fréquentes   4.7 -> 4.5 ; écart -0.2 ± 0.2
+  pareilles au hasard    25.80 % -> 27.27 % ; écart 1.46 % ± 1.59 %
+== tirs (1873 -> 1888)
+  également fréquentes   34.2 -> 36.4 ; écart 2.2 ± 2.5
+  pareilles au hasard    3.94 % -> 3.63 % ; écart -0.32 % ± 0.34 %
+== buts (280 -> 230)
+  également fréquentes   24.5 -> 26.3 ; écart 1.8 ± 6.1
+  pareilles au hasard    5.07 % -> 4.78 % ; écart -0.29 % ± 1.49 %
+levés ('autre', 'gêné') [18693, 2420, 383] lobées et piqués 12.9 %, relances longues et centres 2.0 %
+levés ('autre', 'libre') [8128, 649, 179] lobées et piqués 8.0 %, relances longues et centres 2.2 %
+levés ('défenseur', 'gêné') [8719, 758, 194] lobées et piqués 8.7 %, relances longues et centres 2.2 %
+levés ('défenseur', 'libre') [13982, 914, 164] lobées et piqués 6.5 %, relances longues et centres 1.2 %
+levés ('gardien', 'gêné') [290, 32, 35] lobées et piqués 11.0 %, relances longues et centres 12.1 %
+levés ('gardien', 'libre') [1377, 197, 27] lobées et piqués 14.3 %, relances longues et centres 2.0 %
+jugé ('lobée', 'tous') 4744 jugé 0.766 obtenu 0.781
+jugé ('piqué', 'tous') 9 jugé 0.382 obtenu 0.222
+jugé ('relance', 'tous') 143 jugé 0.639 obtenu 0.601
+  pressé, 0-2 m, partout (3010 / 10497) : perdu réel 42.2%, moteur 27.5% ; écart dû à : partenaires -2.9 (-3.0), choix -2.5 (-1.2), passe -1.8 (-3.4), réception -7.5 (-7.2)
+  pressé, 0-2 m, 35 premiers m (609 / 1859) : perdu réel 51.9%, moteur 16.7% ; écart dû à : partenaires -4.8 (-1.9), choix -5.6 (-3.8), passe -3.1 (-9.3), réception -21.7 (-20.2)
+  pressé, 0-2 m, milieu (1328 / 5879) : perdu réel 34.7%, moteur 24.3% ; écart dû à : partenaires -2.0 (-1.2), choix -2.2 (-1.3), passe -1.2 (-2.5), réception -5.0 (-5.4)
+  pressé, 0-2 m, 35 derniers m (1073 / 2759) : perdu réel 45.4%, moteur 40.9% ; écart dû à : partenaires -3.4 (-3.3), choix +0.6 (+1.4), passe -1.6 (-2.1), réception -0.1 (-0.6)
+  pressé, 2-4 m, partout (5066 / 14296) : perdu réel 39.2%, moteur 26.1% ; écart dû à : partenaires -4.4 (-2.8), choix -2.0 (-1.3), passe -2.0 (-3.7), réception -4.7 (-5.4)
+  pressé, 2-4 m, 35 premiers m (1154 / 2013) : perdu réel 48.9%, moteur 16.8% ; écart dû à : partenaires -5.1 (-2.0), choix -7.5 (-5.7), passe -3.7 (-9.4), réception -15.7 (-15.0)
+  pressé, 2-4 m, milieu (2487 / 8896) : perdu réel 31.1%, moteur 21.3% ; écart dû à : partenaires -3.6 (-1.4), choix -1.8 (-1.0), passe -1.0 (-3.0), réception -3.4 (-4.4)
+  pressé, 2-4 m, 35 derniers m (1425 / 3387) : perdu réel 44.8%, moteur 43.8% ; écart dû à : partenaires -5.2 (-3.1), choix +4.1 (+2.3), passe -1.8 (-3.0), réception +1.8 (+2.8)
+  4-7 m, partout (3656 / 15232) : perdu réel 32.1%, moteur 19.9% ; écart dû à : partenaires -4.1 (-3.0), choix -2.7 (-2.9), passe -1.5 (-2.6), réception -3.9 (-3.7)
+  4-7 m, 35 premiers m (914 / 2153) : perdu réel 37.3%, moteur 11.2% ; écart dû à : partenaires -4.6 (-0.7), choix -6.2 (-4.3), passe -2.8 (-8.8), réception -12.5 (-12.4)
+  4-7 m, milieu (2017 / 11053) : perdu réel 25.9%, moteur 16.7% ; écart dû à : partenaires -3.0 (-1.7), choix -3.3 (-3.0), passe -1.1 (-2.4), réception -1.8 (-2.1)
+  4-7 m, 35 derniers m (725 / 2026) : perdu réel 41.4%, moteur 46.6% ; écart dû à : partenaires -4.2 (-2.5), choix +5.9 (+4.1), passe +0.4 (-1.0), réception +3.1 (+4.6)
+== ballon 35 premiers 2677 6025
+   devant (8 m+)    30 m+    nombre 2.15 / 1.97 ; adversaire le plus proche, médiane 6.0 / 7.1 m ; libres 7 m+ 42% / 50% ; visé 12% / 3% ; quand visé, libre 27% / 73%
+== ballon milieu 5832 25828
+   devant (8 m+)    30 m+    nombre 1.14 / 1.24 ; adversaire le plus proche, médiane 6.6 / 7.4 m ; libres 7 m+ 47% / 52% ; visé 3% / 3% ; quand visé, libre 53% / 53%
+== ballon 35 derniers 3223 8172
+   devant (8 m+)    30 m+    nombre 0.22 / 0.29 ; adversaire le plus proche, médiane 4.3 / 4.6 m ; libres 7 m+ 32% / 40% ; visé 1% / 4% ; quand visé, libre 35% / 15%
+'cinq joueurs à 8 m (%)': 12.0

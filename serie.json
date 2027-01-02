@@ -1,0 +1,45 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "S-tout",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "S-amont",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/amont.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "S-lobees_loi",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/lobees_loi.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "S-soutien",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/soutien.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "base-soutien",
+   "ref": "cba4c2bacad0eb56c7061d9b9952853687d0f1a0",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/soutien.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}
