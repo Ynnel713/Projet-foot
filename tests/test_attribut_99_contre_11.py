@@ -1004,8 +1004,8 @@ def _second_player_gaps(seeds: tuple[int, ...]) -> tuple[dict, dict]:
 def test_notes_du_second_joueur_d_un_duel_declarees():
     """D-149 : les notes du second joueur (défenseur, porteur, gardien, receveur) qui changent ensemble une même sortie
     sont exactement celles de la table de la carte."""
-    # un match de plus (graine 4, `format-court/1.04`) : sur les quatre premiers, aucun instant n'a plus un défenseur sur la ligne du tir
-    undeclared, unused = _second_player_gaps((*SCENE_SEEDS, 4))
+    # quatre matchs de plus (graines 4 à 7, `format-court/1.04` et `1.05`) : trop peu d'instants des premiers ont un défenseur sur la ligne du tir
+    undeclared, unused = _second_player_gaps(tuple(range(8)))
     assert not undeclared and not unused, f"hors de la table : {undeclared} ; n'agissent plus : {unused}"
 
 
