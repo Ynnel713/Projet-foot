@@ -1,0 +1,48 @@
+diff --git a/v2engine/bloc.py b/v2engine/bloc.py
+index 26cea72..17c919a 100644
+--- a/v2engine/bloc.py
++++ b/v2engine/bloc.py
+@@ -136,7 +136,7 @@ from v2engine.situation import DEFENSE_PLACEE, DERNIER_TIERS, FINAL_THIRD_M, POS
+ if TYPE_CHECKING:
+     from v2engine.perception_memory import PerceptionMemory
+ 
+-BLOCK_SHIFT = (0.5, 0.3)  # part du décalage du ballon suivie par le bloc : longueur, largeur
++BLOCK_SHIFT = (0.63, 0.3)  # part du décalage du ballon suivie par le bloc : longueur, largeur
+ SHAPE_WITHOUT_BALL = (32.0, 40.0)  # longueur, largeur visées (m)
+ SHAPE_WITH_BALL = (42.0, 46.0)
+ POSITIONING_REDRAW_S = 5.0
+diff --git a/v2engine/cerveau.py b/v2engine/cerveau.py
+index 58acedb..1d97e2c 100644
+--- a/v2engine/cerveau.py
++++ b/v2engine/cerveau.py
+@@ -544,6 +544,10 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
+                         reason="en possession, il rejoint sa place")
+         # loi de retour à la place (ticket v2-realisme/L119) : allure selon l'écart, même loi que sans ballon
+         place = bloc.replacement(player, ball.position, situation, minute * 60.0)
++        # il n'attend pas hors-jeu (loi 11, `format-court/1.06`) : partir trop tôt est une faute d'appel, pas de place
++        line = offside_line(player.team, ball.position, [p for p in players if p.team != player.team])
++        if line is not None:
++            place = clamp_to_onside(player.team, place, line)
+         phase = _build_up_note(bloc, player)  # phase de construction tracée (ticket v2-realisme/25b)
+         holding = holds_place(player, place)
+         return make(role, "tenir sa place" if holding else "se replacer", place,
+diff --git a/v2engine/offside.py b/v2engine/offside.py
+index ef9e861..0499618 100644
+--- a/v2engine/offside.py
++++ b/v2engine/offside.py
+@@ -185,10 +185,11 @@ def respects_the_line(player: PlayerState) -> bool:
+ 
+ 
+ def clamp_to_onside(team: str, point: Vec2, line: float, margin: float = ONSIDE_MARGIN_M) -> Vec2:
+-    """Ramène un point visé derrière la ligne du hors-jeu, à `margin` près, en conservant sa largeur. Ne touche à
+-    rien dans la moitié défensive (le hors-jeu n'y existe pas)."""
+-    limit = line - margin
+-    if limit <= PITCH_LENGTH_M / 2.0 or progress(team, point.x) <= limit:
++    """Ramène un point visé derrière la ligne du hors-jeu, à `margin` près, en conservant sa largeur ; derrière la ligne
++    médiane quand la défense est plus haute (`format-court/1.06`). Ne touche à rien dans sa propre moitié : le hors-jeu
++    n'y existe pas."""
++    limit = max(line - margin, PITCH_LENGTH_M / 2.0)
++    if progress(team, point.x) <= limit:
+         return point
+     x = limit if team == "home" else PITCH_LENGTH_M - limit
+     return Vec2(x, point.y)

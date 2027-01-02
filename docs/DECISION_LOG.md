@@ -5058,3 +5058,22 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Limite** : réutiliser les mêmes graines d'un lot à l'autre ajuste peu à peu le moteur à ces matchs ; un critère décisif se lit sur des graines neuves, dit dans la fiche.
 - **À vérifier** : durée réelle au prochain lot ; relevé identique seul ou groupé (`tout.py verifier`).
 - **Statut** : décision du propriétaire du 02/01/2027 (citation ci-dessus), sur proposition de Claude.
+
+### DEC-399 — Ordre : le lot 1.13 avant la reprise du 1.06
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.06`, `format-court/1.13`
+- **Question** : le test d'amont du 1.06 désigne trois défauts liés du 1.13 (attaquants qui attendent hors-jeu, hauteur de la ligne, couvreur trop bas) ; changer l'ordre ?
+- **Citation** : « Oui, fais le 1.13 d'abord ».
+- **Décision** : 1.13, puis reprise du 1.06, du 1.14 et de la suite dans l'ordre. Le 3.14 reste en fin de priorité 3 (« Laisse le 3.14 en fin de priorité 3 »).
+- **Statut** : décision du propriétaire du 02/01/2027, sur proposition de Claude.
+
+### DEC-400 — `1.13` : qui tient sa place reste en jeu, hauteur de ligne sans ballon lue sur le réel
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.13` (D-161, D-86, D-87) ; concerne DEC-234, DEC-268, DEC-269, DEC-270, DEC-397
+- **Question** : comment empêcher les attaquants d'attendre hors-jeu sans ouvrir le dos de la défense ?
+- **Contexte** : 96 matchs par essai. A (place tenue en jeu) : hors-jeu 48 → 24 %, échappées 13 → 20 pour 100 min de ballon tenu, retiré. B (A et part du ballon 0,63) : échappées 17, retiré. C : hors-jeu 19 %, échappées 12,8, porteur seul 9,55 → 8,38 par match ; deux limites de retrait franchies (défenseurs côté but 5,90 → 5,26 ; axe vide 12,0 → 15,7 %).
+- **Décision** : C. En possession, la place tenue est ramenée à `ONSIDE_MARGIN_M` (1 m) derrière la ligne du hors-jeu, jamais au-delà de la médiane. Sans ballon, dernière ligne à 32 m au lieu de 35 ballon au centre (`LINE_HEIGHT_M`), part du ballon 0,63 au lieu de 0,50 (`BLOCK_SHIFT[0]`), jusqu'à 3,2 m de plus ballon sur la touche (`LINE_TOUCHLINE_M`). Valeurs lues sur 20 matchs SkillCorner.
+- **Revient sur** : DEC-268 et DEC-269, qui gardaient 35 m (« niveau juste au centre »).
+- **Alternatives rejetées** : tirage d'Off the Ball ; ligne calée sur les seuls attaquants en jeu ; recul plus rapide des défenseurs (hypothèse vérifiée fausse).
+- **Critère d'arrêt** : 300 matchs neufs, conditions de la fiche ; une seule manquée : tout est retiré.
+- **Statut** : proposée par Claude, essais cadrés par Fred (niveau 3) ; propriétaire, 02/01/2027 : « Garder si confirmé », les trois valeurs et les deux limites franchies lui ayant été présentées.

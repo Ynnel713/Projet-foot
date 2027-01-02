@@ -35,8 +35,8 @@ avec ballon raccourcit en conséquence (il n'est pas remis à 42 m).
 Hauteur de la ligne défensive sans ballon (ticket v2-collectif/05, revue par le ticket v2-collectif/23 le
 28/10/2026) : le bloc se place pour que sa dernière ligne soit à la plus basse de deux hauteurs, jamais à moins
 de 5 m de son but :
-- 35 m de son but ballon au centre, suivant le ballon comme le bloc (ligne médiane 45 m, moyenne 47 m, dans
-  arXiv 2511.06191) ; + 5 m si le porteur adverse est pressé (adversaire à moins de 3 m), - 5 m s'il est libre
+- 32 m de son but ballon au centre, suivant le ballon comme le bloc, jusqu'à 3,2 m de plus quand il est sur la touche
+  (`format-court/1.13`, DEC-400 : lu sur 20 matchs SkillCorner) ; + 5 m si le porteur adverse est pressé (adversaire à moins de 3 m), - 5 m s'il est libre
   (le plus proche à 9 m ou plus), progressif entre les deux. Pendant le vol d'une passe adverse (ticket
   v2-realisme/L51b, DEC-061), la ligne garde la lecture faite sur le passeur au dernier pas où il avait le ballon,
   et relit au contrôle du receveur : pas de retour à une position « neutre » pendant le vol (0 sans lecture de la
@@ -136,7 +136,7 @@ from v2engine.situation import DEFENSE_PLACEE, DERNIER_TIERS, FINAL_THIRD_M, POS
 if TYPE_CHECKING:
     from v2engine.perception_memory import PerceptionMemory
 
-BLOCK_SHIFT = (0.5, 0.3)  # part du décalage du ballon suivie par le bloc : longueur, largeur
+BLOCK_SHIFT = (0.63, 0.3)  # part du décalage du ballon suivie par le bloc : longueur, largeur
 SHAPE_WITHOUT_BALL = (32.0, 40.0)  # longueur, largeur visées (m)
 SHAPE_WITH_BALL = (42.0, 46.0)
 POSITIONING_REDRAW_S = 5.0
@@ -144,7 +144,8 @@ POSITIONING_REDRAW_S = 5.0
 _POSITIONING_ERROR_M = (2.5, 2.0, 0.5, 4.0)
 _TEAMWORK_TOLERANCE_M = (6.0, 4.0, 2.0, 9.0)
 ARRIVAL_M = 1.0  # place atteinte à 1 m près (pas une constante produit : l'erreur de Positioning va de 0,5 à 4 m)
-LINE_HEIGHT_M = 35.0  # dernière ligne, depuis son but, ballon au centre et porteur ni pressé ni libre
+LINE_HEIGHT_M = 32.0  # dernière ligne, depuis son but, ballon au centre du terrain et porteur ni pressé ni libre
+LINE_TOUCHLINE_M = 3.2  # elle se tient d'autant plus haut quand le ballon est sur la touche, en proportion de son écart à l'axe
 # Avec ballon (ticket v2-realisme/09j, validées le 16/11/2026) : dernière ligne ballon au centre, suivi du ballon, plancher,
 # plafond (2,5 m au-delà de la ligne médiane, atteint ballon à 40 m du but adverse). Recalés au `format-court/03a` sur 20 vrais
 # matchs (SkillCorner) : le défenseur le plus reculé y est à 10 m derrière un ballon au centre, 3 m derrière un ballon à 22 m de son
@@ -616,7 +617,8 @@ class Bloc:
             if not own or not rivals:
                 self.lines.pop(team, None)
                 continue
-            height = LINE_HEIGHT_M + (_progress(team, ball.position.x) - _CENTER.x) * BLOCK_SHIFT[0]
+            height = LINE_HEIGHT_M + (_progress(team, ball.position.x) - _CENTER.x) * BLOCK_SHIFT[0] \
+                + LINE_TOUCHLINE_M * abs(ball.position.y - _CENTER.y) / _CENTER.y
             # passe adverse en vol (ticket v2-realisme/L51b, DEC-061) : la ligne garde la lecture faite sur le passeur
             in_flight = receiver is not None and receiver.team != team and ball.last_pass_team == receiver.team
             if holder is not None and holder.team != team:

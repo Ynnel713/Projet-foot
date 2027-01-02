@@ -451,6 +451,40 @@ def test_teamwork_decides_whether_a_holder_s_mate_returns_to_his_place_in_posses
         assert intention.role == cerveau.TENIR and intention.action == expected
 
 
+def _holding(place: Vec2, team: str, line: float, ball_x: float = 50.0) -> cerveau.Intention:
+    """Attaquant de `team` qui tient `place` (x mesuré depuis son propre but), avant-dernier adversaire à `line` m de ce but."""
+    from types import SimpleNamespace
+
+    from v2engine.situation import POSSESSION_INSTALLEE
+
+    rival = "away" if team == "home" else "home"
+    def x(v: float) -> float:
+        return v if team == "home" else 105.0 - v
+    asked = Vec2(x(place.x), place.y)
+    player = _p("S", team=team, x=x(place.x), y=place.y - 4.0, poste="BU", attributes={"Off the Ball": 11, "Teamwork": 60})
+    holder = _p("H", team=team, x=x(ball_x))
+    rivals = [_p("K", team=rival, x=x(103.0), poste="GK"), *(_p(f"R{i}", team=rival, x=x(line - i), y=15.0 * i) for i in range(4))]
+    ball = _ball(x(ball_x), 34.0, holder="H")
+    bloc = SimpleNamespace(replacement=lambda *a: asked, in_build_up=lambda team: False)
+    players = [player, holder, *rivals]
+    return cerveau.decide(player, cerveau.TENIR, ball, cerveau.perceive(player, ball, players), players, 1.0, {}, bloc=bloc,
+                          situation=POSSESSION_INSTALLEE)
+
+
+def test_a_player_holding_his_place_never_waits_offside() -> None:
+    """`format-court/1.13` : sa place au-delà de la ligne est ramenée 1 m derrière elle, sans tirage (même à Off the Ball 11)."""
+    for team in ("home", "away"):
+        x = (lambda v: v) if team == "home" else (lambda v: 105.0 - v)
+        for _ in range(20):
+            held = _holding(Vec2(78.0, 30.0), team, line=70.0)
+            assert abs(held.target.x - x(69.0)) < 1e-9 and held.target.y == 30.0
+        assert abs(held.distance_m - ((78.0 - 69.0) ** 2 + 16.0) ** 0.5) < 1e-9  # étiquette et allure lisent la place ramenée
+        assert _holding(Vec2(66.0, 30.0), team, line=70.0).target == Vec2(x(66.0), 30.0)  # déjà en jeu : intacte
+        assert abs(_holding(Vec2(60.0, 30.0), team, line=45.0).target.x - 52.5) < 1e-9  # défense haute : la médiane
+        ahead = _holding(Vec2(78.0, 30.0), team, line=70.0, ball_x=82.0)  # derrière le ballon, il est en jeu
+        assert ahead.target == Vec2(x(78.0), 30.0)
+
+
 def test_a_player_holding_his_place_keeps_doing_so_until_he_has_seen_the_loss() -> None:
     from v2engine.situation import POSSESSION_INSTALLEE
 
