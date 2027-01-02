@@ -5036,3 +5036,14 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Alternatives rejetées** : garder le doute malgré ses gains de variété (il défait le 1.04) ; une seconde valeur du décalage.
 - **Conséquence** : le critère de sortie de D-182 n'est pas atteint ; `LOB_ERROR_FACTOR` (DEC-393) reste à 2,6 en attendant le propriétaire (avis de l'expert), à trancher au prochain match regardé.
 - **Statut** : appliquée sous la délégation du propriétaire (DEC-395), sur avis de Fred (essais) et de l'expert (retrait du premier) ; provisoire, à lui présenter.
+
+### DEC-397 — `1.05` : le marqueur ne suit pas derrière la ligne un attaquant hors-jeu
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.05` (D-87) ; concerne DEC-272, DEC-276, DEC-330
+- **Question** : comment aligner la défense près de son but sans livrer des face-à-face ?
+- **Décision** : un central ou un latéral qui marque près du but garde la profondeur de sa place quand son attaquant serait hors-jeu si la ligne tenait (loi 11, marqueurs qui suivent pris en compte jusqu'à stabilité) ; passe partie, seulement face à un attaquant hors-jeu au départ ; il remonte après son délai de réaction, redécroche aussitôt. Surface comprise.
+- **Revient sur** : le choix du propriétaire du 30/10/2026 (marquage côté but, sans tenir la ligne) et celui du 25/12/2026 (rien ne change dans la surface). Appuyé sur son constat du 28/12/2026 (défenseurs derrière la ligne « qui remettent tous les attaquants adverses en jeu »).
+- **Différence avec DEC-272** : le marqueur n'est jamais borné à la ligne face à un attaquant en jeu.
+- **Alternatives rejetées** : la même règle hors de la surface seulement (− 7,5 points pour 8 exigés) ; borner tout marqueur à la ligne ; ne plus marquer l'attaquant hors-jeu ; changer `DANGER_M`.
+- **Critère d'arrêt** : face-à-face en hausse établie, buts hors de 2,3 à 3,5, Marking sans effet.
+- **Statut** : proposée par Fred (niveau 3), qui recommandait l'accord du propriétaire pour la surface ; décidée par le propriétaire le 02/01/2027 : « Oui, garde la règle surface comprise », à la condition présentée dans la question : pas de hausse des face-à-face à la grande série.

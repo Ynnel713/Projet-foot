@@ -222,6 +222,7 @@ def test_a_real_match_keeps_its_score_and_marks_the_break():
     f = films[0]
     assert plain.shots and [team for _, team in f.shots] == [s.team for s in plain.shots] and played["tirs"] == len(f.shots)
     assert played["passes arrivées"] > 0 and sum(f.keepers) == 2
-    jumps = [n for n in range(1, len(f.pos)) if max(t.gap(p, q) for p, q in zip(f.pos[n - 1], f.pos[n])) > 5.0]
+    # plusieurs joueurs d'un coup : le tireur d'une touche, placé au ballon quand il la joue (7 m, `format-court/1.05`), n'est pas une pause
+    jumps = [n for n in range(1, len(f.pos)) if sum(t.gap(p, q) > 5.0 for p, q in zip(f.pos[n - 1], f.pos[n])) > 1]
     assert plain.second_half_start_minute is not None and jumps  # la pause replace bien les joueurs d'un coup
     assert all(f.dead[n] for n in jumps)
