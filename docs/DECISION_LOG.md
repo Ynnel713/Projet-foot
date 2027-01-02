@@ -5027,3 +5027,12 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Citation** : « Continue automatiquement. Je valide les recommandations des experts donc ne me sollicite pas » ; puis, le même jour : « Continue tant que je ne donne pas d'indication contraire ».
 - **Décision** : les réserves de fond de l'expert sur ces lots sont acceptées quand sa recommandation est suivie ; constantes choisies sur recommandation de Fred ou de l'expert, provisoires, présentées en fin de lot ; l'ordre suit le test d'amont (DEC-394). Jamais `main`. Cesse dès que le propriétaire le dit.
 - **Statut** : décision du propriétaire du 01/01/2027 (citation ci-dessus).
+
+### DEC-396 — `1.14` : deux essais retirés, dette, on avance au 1.05
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.14a` (D-139, D-175, D-182, D-183, D-184)
+- **Question** : pourquoi un joueur pressé perd-il trop peu le ballon, et que corriger ?
+- **Décision** : aucun changement du jeu. Test d'amont : partenaires trop libres, choix trop prudent, suite de la réception trop facile (le plus gros écart, lot 1.16) ; passe elle-même : − 2 à − 3 points, davantage dans ses 35 premiers mètres (− 5 à − 15, part mal séparée des autres maillons). « Doute à la mesure de l'enjeu » et « décalage vers le partenaire proche » atteignent leur arrêt écrit d'avance : retirés. Cinq séries sur la même question : dette, lot suivant 1.05.
+- **Alternatives rejetées** : garder le doute malgré ses gains de variété (il défait le 1.04) ; une seconde valeur du décalage.
+- **Conséquence** : le critère de sortie de D-182 n'est pas atteint ; `LOB_ERROR_FACTOR` (DEC-393) reste à 2,6 en attendant le propriétaire (avis de l'expert), à trancher au prochain match regardé.
+- **Statut** : appliquée sous la délégation du propriétaire (DEC-395), sur avis de Fred (essais) et de l'expert (retrait du premier) ; provisoire, à lui présenter.

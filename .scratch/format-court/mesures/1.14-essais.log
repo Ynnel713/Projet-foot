@@ -1,0 +1,219 @@
+(Lecture `amont.py` de ce relevé : réel dans sa première définition, surestimé ; voir 1.14-amont.log. « à … m de sa place » pour un joueur du bloc ou une compensation : invalide, place de formation ; corrigé depuis dans soutien.py.)
+Essais du format-court/1.14 (va1, GitHub, 96 matchs, graines 0 à 95, contre cba4c2b = 1.04, mêmes graines). A : doute à la mesure de l'enjeu (gain attendu + perte attendue) ; AB : A, et un partenaire marqué hors de portée de Vision peut être repéré. Actions réelles et lecture du 1.04 : 1.14-amont.log
+######## A
+96 matchs communs ; * : intervalle excluant 0
+  buts : 3.09 -> 2.86 ; -0.23 ± 0.48
+  tirs : 19.51 -> 18.79 ; -0.72 ± 1.16
+  fautes : 6.51 -> 7.76 ; +1.25 ± 0.63 *
+  penaltys : 0.29 -> 0.34 ; +0.05 ± 0.16
+  pertes : 42.36 -> 50.04 ; +7.68 ± 2.04 *
+  ballons pris ou contrés au tacle : 3.68 -> 4.07 ; +0.40 ± 0.52
+  tacles tentés : 12.86 -> 14.86 ; +2.00 ± 0.87 *
+  tacles fautes : 4.79 -> 6.00 ; +1.21 ± 0.60 *
+  perdus serré, chez soi : 1.96 -> 2.29 ; +0.33 ± 0.45
+  perdus serré, axe du milieu : 4.99 -> 7.48 ; +2.49 ± 0.74 *
+  perdus serré, côtés : 5.42 -> 5.88 ; +0.46 ± 0.75
+  perdus serré, devant le but : 3.54 -> 3.79 ; +0.25 ± 0.51
+== passes (54675 -> 55420)
+  également fréquentes   16.6 -> 17.6 ; écart 1.0 ± 0.3 *
+  pareilles au hasard    8.45 % -> 7.87 % ; écart -0.58 % ± 0.16 % *
+== centres (713 -> 710)
+  également fréquentes   13.9 -> 14.1 ; écart 0.2 ± 1.3
+  pareilles au hasard    9.35 % -> 9.08 % ; écart -0.27 % ± 1.13 %
+== contrôles (54840 -> 55320)
+  également fréquentes   6.4 -> 6.8 ; écart 0.4 ± 0.1 *
+  pareilles au hasard    21.51 % -> 20.52 % ; écart -0.99 % ± 0.24 % *
+== têtes (2677 -> 2877)
+  également fréquentes   4.7 -> 4.6 ; écart -0.1 ± 0.2
+  pareilles au hasard    25.80 % -> 26.37 % ; écart 0.56 % ± 1.34 %
+== tirs (1873 -> 1804)
+  également fréquentes   34.2 -> 36.2 ; écart 1.9 ± 2.1
+  pareilles au hasard    3.94 % -> 3.66 % ; écart -0.29 % ± 0.26 % *
+== buts (280 -> 264)
+  également fréquentes   24.5 -> 25.8 ; écart 1.2 ± 6.2
+  pareilles au hasard    5.07 % -> 5.01 % ; écart -0.06 % ± 1.51 %
+levés ('autre', 'gêné') [18113, 2356, 397] lobées et piqués 13.0 %, relances longues et centres 2.2 %
+levés ('autre', 'libre') [8366, 717, 197] lobées et piqués 8.6 %, relances longues et centres 2.4 %
+levés ('défenseur', 'gêné') [8772, 767, 167] lobées et piqués 8.7 %, relances longues et centres 1.9 %
+levés ('défenseur', 'libre') [14332, 893, 188] lobées et piqués 6.2 %, relances longues et centres 1.3 %
+levés ('gardien', 'gêné') [325, 38, 53] lobées et piqués 11.7 %, relances longues et centres 16.3 %
+levés ('gardien', 'libre') [1457, 209, 34] lobées et piqués 14.3 %, relances longues et centres 2.3 %
+jugé ('lobée', 'tous') 4753 jugé 0.770 obtenu 0.785
+jugé ('piqué', 'tous') 5 jugé 0.378 obtenu 0.200
+jugé ('relance', 'tous') 157 jugé 0.578 obtenu 0.516
+  pressé, 0-2 m, partout (3010 / 10215) : perdu réel 42.2%, moteur 27.0% ; écart dû à : partenaires -2.9 (-3.0), choix -2.7 (-1.5), passe -1.4 (-2.7), réception -8.3 (-8.0)
+  pressé, 0-2 m, 35 premiers m (609 / 1924) : perdu réel 51.9%, moteur 15.2% ; écart dû à : partenaires -5.1 (-1.2), choix -6.1 (-4.9), passe -2.9 (-10.3), réception -22.6 (-20.3)
+  pressé, 0-2 m, milieu (1328 / 5524) : perdu réel 34.7%, moteur 23.3% ; écart dû à : partenaires -2.1 (-1.4), choix -2.3 (-1.3), passe -1.0 (-2.2), réception -6.1 (-6.6)
+  pressé, 0-2 m, 35 derniers m (1073 / 2767) : perdu réel 45.4%, moteur 41.9% ; écart dû à : partenaires -3.3 (-2.9), choix +0.4 (+1.4), passe -0.4 (-1.2), réception -0.1 (-0.8)
+  pressé, 2-4 m, partout (5066 / 14051) : perdu réel 39.2%, moteur 25.4% ; écart dû à : partenaires -4.5 (-3.0), choix -2.3 (-1.8), passe -1.9 (-3.6), réception -5.1 (-5.5)
+  pressé, 2-4 m, 35 premiers m (1154 / 1981) : perdu réel 48.9%, moteur 15.3% ; écart dû à : partenaires -5.2 (-1.3), choix -7.9 (-5.3), passe -3.2 (-9.4), réception -17.2 (-17.4)
+  pressé, 2-4 m, milieu (2487 / 8752) : perdu réel 31.1%, moteur 20.7% ; écart dû à : partenaires -3.7 (-1.5), choix -2.4 (-1.3), passe -0.9 (-3.0), réception -3.4 (-4.4)
+  pressé, 2-4 m, 35 derniers m (1425 / 3318) : perdu réel 44.8%, moteur 43.3% ; écart dû à : partenaires -5.2 (-3.5), choix +4.1 (+2.3), passe -1.7 (-2.8), réception +1.3 (+2.5)
+  4-7 m, partout (3656 / 15330) : perdu réel 32.1%, moteur 19.6% ; écart dû à : partenaires -4.2 (-3.4), choix -2.7 (-2.7), passe -1.6 (-2.5), réception -4.0 (-4.0)
+  4-7 m, 35 premiers m (914 / 1995) : perdu réel 37.3%, moteur 10.6% ; écart dû à : partenaires -4.9 (-1.0), choix -6.5 (-3.2), passe -2.9 (-9.5), réception -12.4 (-13.0)
+  4-7 m, milieu (2017 / 11321) : perdu réel 25.9%, moteur 16.1% ; écart dû à : partenaires -3.1 (-1.8), choix -3.5 (-3.1), passe -1.4 (-2.6), réception -1.8 (-2.2)
+  4-7 m, 35 derniers m (725 / 2014) : perdu réel 41.4%, moteur 48.1% ; écart dû à : partenaires -4.4 (-2.3), choix +7.6 (+5.8), passe +1.3 (+0.3), réception +2.1 (+2.8)
+== ballon 35 premiers 2677 5900
+   devant (8 m+)    30 m+    nombre 2.15 / 1.99 ; adversaire le plus proche, médiane 6.0 / 7.1 m ; libres 7 m+ 42% / 50% ; visé 12% / 3% ; quand visé, libre 27% / 80%
+== ballon milieu 5832 25597
+   devant (8 m+)    30 m+    nombre 1.14 / 1.29 ; adversaire le plus proche, médiane 6.6 / 7.2 m ; libres 7 m+ 47% / 51% ; visé 3% / 2% ; quand visé, libre 53% / 65%
+== ballon 35 derniers 3223 8099
+   devant (8 m+)    30 m+    nombre 0.22 / 0.30 ; adversaire le plus proche, médiane 4.3 / 4.6 m ; libres 7 m+ 32% / 38% ; visé 1% / 5% ; quand visé, libre 35% / 13%
+'cinq joueurs à 8 m (%)': 11.25
+######## AB
+96 matchs communs ; * : intervalle excluant 0
+  buts : 3.09 -> 2.55 ; -0.54 ± 0.50 *
+  tirs : 19.51 -> 19.67 ; +0.16 ± 1.19
+  fautes : 6.51 -> 7.04 ; +0.53 ± 0.60
+  penaltys : 0.29 -> 0.24 ; -0.05 ± 0.15
+  pertes : 42.36 -> 51.71 ; +9.34 ± 2.05 *
+  ballons pris ou contrés au tacle : 3.68 -> 4.32 ; +0.65 ± 0.55 *
+  tacles tentés : 12.86 -> 14.94 ; +2.07 ± 0.88 *
+  tacles fautes : 4.79 -> 5.34 ; +0.55 ± 0.58
+  perdus serré, chez soi : 1.96 -> 2.62 ; +0.67 ± 0.43 *
+  perdus serré, axe du milieu : 4.99 -> 8.28 ; +3.29 ± 0.83 *
+  perdus serré, côtés : 5.42 -> 5.95 ; +0.53 ± 0.74
+  perdus serré, devant le but : 3.54 -> 3.67 ; +0.12 ± 0.51
+== passes (54675 -> 55306)
+  également fréquentes   16.6 -> 17.8 ; écart 1.2 ± 0.3 *
+  pareilles au hasard    8.45 % -> 7.79 % ; écart -0.66 % ± 0.16 % *
+== centres (713 -> 660)
+  également fréquentes   13.9 -> 14.6 ; écart 0.7 ± 1.3
+  pareilles au hasard    9.35 % -> 8.72 % ; écart -0.63 % ± 1.13 %
+== contrôles (54840 -> 55327)
+  également fréquentes   6.4 -> 6.9 ; écart 0.5 ± 0.1 *
+  pareilles au hasard    21.51 % -> 20.18 % ; écart -1.33 % ± 0.25 % *
+== têtes (2677 -> 2808)
+  également fréquentes   4.7 -> 4.5 ; écart -0.2 ± 0.2
+  pareilles au hasard    25.80 % -> 27.27 % ; écart 1.46 % ± 1.59 %
+== tirs (1873 -> 1888)
+  également fréquentes   34.2 -> 36.4 ; écart 2.2 ± 2.5
+  pareilles au hasard    3.94 % -> 3.63 % ; écart -0.32 % ± 0.34 %
+== buts (280 -> 230)
+  également fréquentes   24.5 -> 26.3 ; écart 1.8 ± 6.1
+  pareilles au hasard    5.07 % -> 4.78 % ; écart -0.29 % ± 1.49 %
+levés ('autre', 'gêné') [18693, 2420, 383] lobées et piqués 12.9 %, relances longues et centres 2.0 %
+levés ('autre', 'libre') [8128, 649, 179] lobées et piqués 8.0 %, relances longues et centres 2.2 %
+levés ('défenseur', 'gêné') [8719, 758, 194] lobées et piqués 8.7 %, relances longues et centres 2.2 %
+levés ('défenseur', 'libre') [13982, 914, 164] lobées et piqués 6.5 %, relances longues et centres 1.2 %
+levés ('gardien', 'gêné') [290, 32, 35] lobées et piqués 11.0 %, relances longues et centres 12.1 %
+levés ('gardien', 'libre') [1377, 197, 27] lobées et piqués 14.3 %, relances longues et centres 2.0 %
+jugé ('lobée', 'tous') 4744 jugé 0.766 obtenu 0.781
+jugé ('piqué', 'tous') 9 jugé 0.382 obtenu 0.222
+jugé ('relance', 'tous') 143 jugé 0.639 obtenu 0.601
+  pressé, 0-2 m, partout (3010 / 10497) : perdu réel 42.2%, moteur 27.5% ; écart dû à : partenaires -2.9 (-3.0), choix -2.5 (-1.2), passe -1.8 (-3.4), réception -7.5 (-7.2)
+  pressé, 0-2 m, 35 premiers m (609 / 1859) : perdu réel 51.9%, moteur 16.7% ; écart dû à : partenaires -4.8 (-1.9), choix -5.6 (-3.8), passe -3.1 (-9.3), réception -21.7 (-20.2)
+  pressé, 0-2 m, milieu (1328 / 5879) : perdu réel 34.7%, moteur 24.3% ; écart dû à : partenaires -2.0 (-1.2), choix -2.2 (-1.3), passe -1.2 (-2.5), réception -5.0 (-5.4)
+  pressé, 0-2 m, 35 derniers m (1073 / 2759) : perdu réel 45.4%, moteur 40.9% ; écart dû à : partenaires -3.4 (-3.3), choix +0.6 (+1.4), passe -1.6 (-2.1), réception -0.1 (-0.6)
+  pressé, 2-4 m, partout (5066 / 14296) : perdu réel 39.2%, moteur 26.1% ; écart dû à : partenaires -4.4 (-2.8), choix -2.0 (-1.3), passe -2.0 (-3.7), réception -4.7 (-5.4)
+  pressé, 2-4 m, 35 premiers m (1154 / 2013) : perdu réel 48.9%, moteur 16.8% ; écart dû à : partenaires -5.1 (-2.0), choix -7.5 (-5.7), passe -3.7 (-9.4), réception -15.7 (-15.0)
+  pressé, 2-4 m, milieu (2487 / 8896) : perdu réel 31.1%, moteur 21.3% ; écart dû à : partenaires -3.6 (-1.4), choix -1.8 (-1.0), passe -1.0 (-3.0), réception -3.4 (-4.4)
+  pressé, 2-4 m, 35 derniers m (1425 / 3387) : perdu réel 44.8%, moteur 43.8% ; écart dû à : partenaires -5.2 (-3.1), choix +4.1 (+2.3), passe -1.8 (-3.0), réception +1.8 (+2.8)
+  4-7 m, partout (3656 / 15232) : perdu réel 32.1%, moteur 19.9% ; écart dû à : partenaires -4.1 (-3.0), choix -2.7 (-2.9), passe -1.5 (-2.6), réception -3.9 (-3.7)
+  4-7 m, 35 premiers m (914 / 2153) : perdu réel 37.3%, moteur 11.2% ; écart dû à : partenaires -4.6 (-0.7), choix -6.2 (-4.3), passe -2.8 (-8.8), réception -12.5 (-12.4)
+  4-7 m, milieu (2017 / 11053) : perdu réel 25.9%, moteur 16.7% ; écart dû à : partenaires -3.0 (-1.7), choix -3.3 (-3.0), passe -1.1 (-2.4), réception -1.8 (-2.1)
+  4-7 m, 35 derniers m (725 / 2026) : perdu réel 41.4%, moteur 46.6% ; écart dû à : partenaires -4.2 (-2.5), choix +5.9 (+4.1), passe +0.4 (-1.0), réception +3.1 (+4.6)
+== ballon 35 premiers 2677 6025
+   devant (8 m+)    30 m+    nombre 2.15 / 1.97 ; adversaire le plus proche, médiane 6.0 / 7.1 m ; libres 7 m+ 42% / 50% ; visé 12% / 3% ; quand visé, libre 27% / 73%
+== ballon milieu 5832 25828
+   devant (8 m+)    30 m+    nombre 1.14 / 1.24 ; adversaire le plus proche, médiane 6.6 / 7.4 m ; libres 7 m+ 47% / 52% ; visé 3% / 3% ; quand visé, libre 53% / 53%
+== ballon 35 derniers 3223 8172
+   devant (8 m+)    30 m+    nombre 0.22 / 0.29 ; adversaire le plus proche, médiane 4.3 / 4.6 m ; libres 7 m+ 32% / 40% ; visé 1% / 4% ; quand visé, libre 35% / 15%
+'cinq joueurs à 8 m (%)': 12.0
+
+######## S : hors pressing d'équipe, un défenseur du bloc se décale vers le partenaire proche du porteur, 5 m au plus (so1, 96 matchs, graines 0 à 95, contre cba4c2b) ; 1.14-soutien-retire.patch
+######## S
+96 matchs communs ; * : intervalle excluant 0
+  buts : 3.09 -> 2.69 ; -0.41 ± 0.46
+  tirs : 19.51 -> 18.10 ; -1.41 ± 1.28 *
+  fautes : 6.51 -> 6.40 ; -0.11 ± 0.61
+  penaltys : 0.29 -> 0.29 ; +0.00 ± 0.14
+  pertes : 42.36 -> 43.40 ; +1.03 ± 1.68
+  ballons pris ou contrés au tacle : 3.68 -> 3.55 ; -0.12 ± 0.48
+  tacles tentés : 12.86 -> 13.19 ; +0.32 ± 0.87
+  tacles fautes : 4.79 -> 4.81 ; +0.02 ± 0.49
+  perdus serré, chez soi : 1.96 -> 1.75 ; -0.21 ± 0.46
+  perdus serré, axe du milieu : 4.99 -> 4.93 ; -0.06 ± 0.65
+  perdus serré, côtés : 5.42 -> 4.67 ; -0.75 ± 0.57 *
+  perdus serré, devant le but : 3.54 -> 3.19 ; -0.35 ± 0.53
+== passes (54675 -> 54416)
+  également fréquentes   16.6 -> 16.7 ; écart 0.1 ± 0.2
+  pareilles au hasard    8.45 % -> 8.36 % ; écart -0.09 % ± 0.11 %
+== centres (713 -> 704)
+  également fréquentes   13.9 -> 13.1 ; écart -0.8 ± 1.2
+  pareilles au hasard    9.35 % -> 9.65 % ; écart 0.30 % ± 1.18 %
+== contrôles (54840 -> 54463)
+  également fréquentes   6.4 -> 6.5 ; écart 0.1 ± 0.1
+  pareilles au hasard    21.51 % -> 21.43 % ; écart -0.08 % ± 0.26 %
+== têtes (2677 -> 2697)
+  également fréquentes   4.7 -> 4.7 ; écart 0.0 ± 0.2
+  pareilles au hasard    25.80 % -> 25.68 % ; écart -0.13 % ± 1.08 %
+== tirs (1873 -> 1738)
+  également fréquentes   34.2 -> 35.0 ; écart 0.8 ± 2.6
+  pareilles au hasard    3.94 % -> 3.91 % ; écart -0.03 % ± 0.36 %
+== buts (280 -> 239)
+  également fréquentes   24.5 -> 26.2 ; écart 1.7 ± 6.2
+  pareilles au hasard    5.07 % -> 5.18 % ; écart 0.10 % ± 1.47 %
+levés ('autre', 'gêné') [15913, 1756, 476] lobées et piqués 11.0 %, relances longues et centres 3.0 %
+levés ('autre', 'libre') [8137, 599, 236] lobées et piqués 7.4 %, relances longues et centres 2.9 %
+levés ('défenseur', 'gêné') [8428, 605, 192] lobées et piqués 7.2 %, relances longues et centres 2.3 %
+levés ('défenseur', 'libre') [16149, 811, 214] lobées et piqués 5.0 %, relances longues et centres 1.3 %
+levés ('gardien', 'gêné') [308, 41, 47] lobées et piqués 13.3 %, relances longues et centres 15.3 %
+levés ('gardien', 'libre') [1584, 136, 20] lobées et piqués 8.6 %, relances longues et centres 1.3 %
+jugé ('lobée', 'tous') 3767 jugé 0.784 obtenu 0.782
+jugé ('piqué', 'tous') 5 jugé 0.378 obtenu 0.200
+jugé ('relance', 'tous') 137 jugé 0.619 obtenu 0.599
+  pressé, 0-2 m, partout (3010 / 8900) : perdu réel 42.2%, moteur 23.7% ; écart dû à : partenaires -2.8 (-3.1), choix -3.6 (-2.8), passe -2.2 (-4.0), réception -9.9 (-8.5)
+  pressé, 0-2 m, 35 premiers m (609 / 1829) : perdu réel 51.9%, moteur 12.0% ; écart dû à : partenaires -5.3 (-2.1), choix -5.7 (-3.4), passe -4.0 (-12.4), réception -25.0 (-22.0)
+  pressé, 0-2 m, milieu (1328 / 4704) : perdu réel 34.7%, moteur 18.9% ; écart dû à : partenaires -2.2 (-1.2), choix -3.4 (-2.4), passe -1.8 (-4.0), réception -8.4 (-8.1)
+  pressé, 0-2 m, 35 derniers m (1073 / 2367) : perdu réel 45.4%, moteur 41.6% ; écart dû à : partenaires -2.8 (-2.9), choix -0.3 (+0.5), passe -1.3 (-2.1), réception +0.6 (+0.7)
+  pressé, 2-4 m, partout (5066 / 12929) : perdu réel 39.2%, moteur 23.0% ; écart dû à : partenaires -3.8 (-2.5), choix -3.6 (-2.9), passe -2.4 (-4.2), réception -6.4 (-6.6)
+  pressé, 2-4 m, 35 premiers m (1154 / 1893) : perdu réel 48.9%, moteur 12.3% ; écart dû à : partenaires -5.1 (-1.4), choix -8.5 (-3.5), passe -4.5 (-13.7), réception -18.5 (-17.9)
+  pressé, 2-4 m, milieu (2487 / 7988) : perdu réel 31.1%, moteur 17.7% ; écart dû à : partenaires -3.0 (-1.1), choix -3.9 (-2.7), passe -1.6 (-4.1), réception -5.0 (-5.6)
+  pressé, 2-4 m, 35 derniers m (1425 / 3048) : perdu réel 44.8%, moteur 43.5% ; écart dû à : partenaires -3.9 (-2.4), choix +3.3 (+1.9), passe -1.2 (-2.7), réception +0.5 (+1.9)
+  4-7 m, partout (3656 / 15725) : perdu réel 32.1%, moteur 17.7% ; écart dû à : partenaires -3.7 (-2.9), choix -4.4 (-4.4), passe -1.4 (-2.2), réception -4.9 (-4.8)
+  4-7 m, 35 premiers m (914 / 2086) : perdu réel 37.3%, moteur 7.3% ; écart dû à : partenaires -4.5 (-0.5), choix -7.6 (-4.4), passe -2.7 (-9.5), réception -15.2 (-15.6)
+  4-7 m, milieu (2017 / 11638) : perdu réel 25.9%, moteur 14.2% ; écart dû à : partenaires -2.7 (-1.4), choix -5.0 (-4.1), passe -1.4 (-3.0), réception -2.6 (-3.1)
+  4-7 m, 35 derniers m (725 / 2001) : perdu réel 41.4%, moteur 48.8% ; écart dû à : partenaires -3.4 (-1.1), choix +6.4 (+3.4), passe +2.1 (+1.0), réception +2.3 (+4.1)
+== ballon 35 premiers 2677 5808
+   devant (8 m+)    30 m+    nombre 2.15 / 2.02 ; adversaire le plus proche, médiane 6.0 / 7.1 m ; libres 7 m+ 42% / 50% ; visé 12% / 3% ; quand visé, libre 27% / 81%
+== ballon milieu 5832 24330
+   devant (8 m+)    30 m+    nombre 1.14 / 1.38 ; adversaire le plus proche, médiane 6.6 / 7.0 m ; libres 7 m+ 47% / 49% ; visé 3% / 2% ; quand visé, libre 53% / 68%
+== ballon 35 derniers 3223 7416
+   devant (8 m+)    30 m+    nombre 0.22 / 0.34 ; adversaire le plus proche, médiane 4.3 / 3.9 m ; libres 7 m+ 32% / 35% ; visé 1% / 5% ; quand visé, libre 35% / 10%
+'cinq joueurs à 8 m (%)': 10.3
+== /tmp/claude-0/s/603955549624/scratchpad/so1/base-soutien 118564 images ; réel 28751
+  35 premiers m  réel     7306 images ; adversaires à 5 m 0.50, 10 m 1.31, 15 m 2.36, 20 m 3.56, 25 m 4.78, 30 m 5.99 ; derrière le ballon 9.0 ; soutiens 1.71, libres à 7 m 22%, à 4 m 56%, écart moyen 5.1 m
+  35 premiers m  moteur  20900 images ; adversaires à 5 m 0.42, 10 m 1.21, 15 m 2.02, 20 m 3.02, 25 m 4.33, 30 m 5.90 ; derrière le ballon 8.9 ; soutiens 1.89, libres à 7 m 36%, à 4 m 67%, écart moyen 6.2 m
+       moteur, pressing d'équipe non (73% des images) : libres 40% ; adversaire le plus proche : presseur 52% (écart 6.9 m, à 10.2 m de sa place) ; bloc 48% (écart 6.5 m, à 37.4 m de sa place) ; compensation 0% (écart 12.0 m, à 39.1 m de sa place)
+       moteur, pressing d'équipe oui (27% des images) : libres 29% ; adversaire le plus proche : marquage 39% (écart 4.7 m, à 14.7 m de sa place) ; presseur 39% (écart 5.4 m, à 11.0 m de sa place) ; bloc 22% (écart 6.5 m, à 44.7 m de sa place) ; compensation 0% (écart 7.1 m, à 41.1 m de sa place)
+  milieu         réel    13626 images ; adversaires à 5 m 0.62, 10 m 1.67, 15 m 3.06, 20 m 4.64, 25 m 6.20, 30 m 7.66 ; derrière le ballon 7.9 ; soutiens 1.72, libres à 7 m 22%, à 4 m 56%, écart moyen 5.1 m
+  milieu         moteur  77529 images ; adversaires à 5 m 0.40, 10 m 1.43, 15 m 2.69, 20 m 4.11, 25 m 5.76, 30 m 7.38 ; derrière le ballon 8.3 ; soutiens 1.80, libres à 7 m 39%, à 4 m 71%, écart moyen 6.6 m
+       moteur, pressing d'équipe non (85% des images) : libres 42% ; adversaire le plus proche : bloc 47% (écart 6.4 m, à 17.4 m de sa place) ; presseur 43% (écart 7.5 m, à 10.6 m de sa place) ; couverture 9% (écart 5.7 m, à 9.1 m de sa place) ; compensation 0% (écart 6.5 m, à 22.0 m de sa place) ; marquage 0% (écart 4.4 m, à 7.0 m de sa place) ; zone de surface 0% (écart 5.0 m, à 10.0 m de sa place)
+       moteur, pressing d'équipe oui (15% des images) : libres 27% ; adversaire le plus proche : marquage 45% (écart 4.9 m, à 8.9 m de sa place) ; presseur 31% (écart 6.2 m, à 9.6 m de sa place) ; bloc 14% (écart 5.6 m, à 25.3 m de sa place) ; couverture 9% (écart 4.9 m, à 8.6 m de sa place) ; compensation 1% (écart 5.9 m, à 28.0 m de sa place)
+  35 derniers m  réel     7819 images ; adversaires à 5 m 1.14, 10 m 2.57, 15 m 4.09, 20 m 5.51, 25 m 6.81, 30 m 7.98 ; derrière le ballon 5.1 ; soutiens 1.76, libres à 7 m 12%, à 4 m 40%, écart moyen 4.0 m
+  35 derniers m  moteur  20135 images ; adversaires à 5 m 1.09, 10 m 2.63, 15 m 4.07, 20 m 5.56, 25 m 7.02, 30 m 8.29 ; derrière le ballon 4.4 ; soutiens 1.07, libres à 7 m 17%, à 4 m 45%, écart moyen 4.4 m
+       moteur, pressing d'équipe non (67% des images) : libres 20% ; adversaire le plus proche : bloc 34% (écart 5.2 m, à 10.3 m de sa place) ; presseur 25% (écart 5.6 m, à 7.9 m de sa place) ; marquage 23% (écart 3.0 m, à 8.9 m de sa place) ; couverture 16% (écart 4.6 m, à 9.4 m de sa place) ; zone de surface 2% (écart 4.9 m, à 7.6 m de sa place) ; compensation 0% (écart 6.9 m, à 11.3 m de sa place)
+       moteur, pressing d'équipe oui (33% des images) : libres 12% ; adversaire le plus proche : marquage 58% (écart 3.5 m, à 8.1 m de sa place) ; presseur 19% (écart 4.4 m, à 7.0 m de sa place) ; couverture 15% (écart 4.1 m, à 9.3 m de sa place) ; bloc 6% (écart 4.7 m, à 11.5 m de sa place) ; zone de surface 1% (écart 4.5 m, à 7.3 m de sa place) ; compensation 0% (écart 8.0 m, à 13.9 m de sa place)
+== /tmp/claude-0/s/603955549624/scratchpad/so1/S-soutien 117770 images ; réel 28751
+  35 premiers m  réel     7306 images ; adversaires à 5 m 0.50, 10 m 1.31, 15 m 2.36, 20 m 3.56, 25 m 4.78, 30 m 5.99 ; derrière le ballon 9.0 ; soutiens 1.71, libres à 7 m 22%, à 4 m 56%, écart moyen 5.1 m
+  35 premiers m  moteur  20742 images ; adversaires à 5 m 0.41, 10 m 1.21, 15 m 2.04, 20 m 3.04, 25 m 4.34, 30 m 5.91 ; derrière le ballon 8.9 ; soutiens 1.90, libres à 7 m 34%, à 4 m 66%, écart moyen 6.1 m
+       moteur, pressing d'équipe non (75% des images) : libres 38% ; adversaire le plus proche : presseur 50% (écart 6.8 m, à 9.9 m de sa place) ; bloc 38% (écart 6.5 m, à 39.3 m de sa place) ; marquage 12% (écart 5.1 m, à 4.5 m de sa place) ; compensation 0% (écart 12.2 m, à 31.5 m de sa place)
+       moteur, pressing d'équipe oui (25% des images) : libres 28% ; adversaire le plus proche : presseur 39% (écart 5.4 m, à 10.9 m de sa place) ; marquage 38% (écart 4.7 m, à 14.7 m de sa place) ; bloc 23% (écart 6.4 m, à 45.6 m de sa place) ; compensation 0% (écart 8.1 m, à 37.5 m de sa place)
+  milieu         réel    13626 images ; adversaires à 5 m 0.62, 10 m 1.67, 15 m 3.06, 20 m 4.64, 25 m 6.20, 30 m 7.66 ; derrière le ballon 7.9 ; soutiens 1.72, libres à 7 m 22%, à 4 m 56%, écart moyen 5.1 m
+  milieu         moteur  77648 images ; adversaires à 5 m 0.40, 10 m 1.43, 15 m 2.72, 20 m 4.12, 25 m 5.71, 30 m 7.31 ; derrière le ballon 8.4 ; soutiens 1.81, libres à 7 m 36%, à 4 m 67%, écart moyen 6.3 m
+       moteur, pressing d'équipe non (84% des images) : libres 38% ; adversaire le plus proche : presseur 42% (écart 7.4 m, à 10.8 m de sa place) ; bloc 27% (écart 6.7 m, à 19.5 m de sa place) ; marquage 23% (écart 5.1 m, à 4.4 m de sa place) ; couverture 8% (écart 5.6 m, à 9.0 m de sa place) ; compensation 0% (écart 7.1 m, à 22.6 m de sa place) ; zone de surface 0% (écart 5.4 m, à 8.0 m de sa place)
+       moteur, pressing d'équipe oui (16% des images) : libres 27% ; adversaire le plus proche : marquage 46% (écart 4.7 m, à 9.0 m de sa place) ; presseur 30% (écart 6.2 m, à 9.7 m de sa place) ; bloc 14% (écart 5.4 m, à 25.8 m de sa place) ; couverture 9% (écart 4.7 m, à 9.3 m de sa place) ; compensation 0% (écart 5.8 m, à 29.2 m de sa place) ; zone de surface 0% (écart 7.2 m, à 5.3 m de sa place)
+  35 derniers m  réel     7819 images ; adversaires à 5 m 1.14, 10 m 2.57, 15 m 4.09, 20 m 5.51, 25 m 6.81, 30 m 7.98 ; derrière le ballon 5.1 ; soutiens 1.76, libres à 7 m 12%, à 4 m 40%, écart moyen 4.0 m
+  35 derniers m  moteur  19380 images ; adversaires à 5 m 1.10, 10 m 2.67, 15 m 4.13, 20 m 5.56, 25 m 6.97, 30 m 8.26 ; derrière le ballon 4.4 ; soutiens 1.05, libres à 7 m 15%, à 4 m 41%, écart moyen 4.1 m
+       moteur, pressing d'équipe non (67% des images) : libres 17% ; adversaire le plus proche : marquage 42% (écart 3.5 m, à 6.9 m de sa place) ; presseur 24% (écart 5.4 m, à 8.0 m de sa place) ; bloc 17% (écart 5.2 m, à 11.9 m de sa place) ; couverture 16% (écart 4.5 m, à 9.1 m de sa place) ; zone de surface 2% (écart 4.6 m, à 6.7 m de sa place) ; compensation 0% (écart 8.1 m, à 11.7 m de sa place)
+       moteur, pressing d'équipe oui (33% des images) : libres 11% ; adversaire le plus proche : marquage 60% (écart 3.4 m, à 8.3 m de sa place) ; presseur 18% (écart 4.1 m, à 7.3 m de sa place) ; couverture 15% (écart 3.9 m, à 9.6 m de sa place) ; bloc 6% (écart 4.6 m, à 11.7 m de sa place) ; zone de surface 1% (écart 4.2 m, à 8.2 m de sa place) ; compensation 0% (écart 6.3 m, à 9.3 m de sa place)
+Écart apparié (soutien.py lire REEL base-soutien S-soutien), partenaires proches libres à 7 m : ballon à moins de 70 m de son but - 3,0 ± 0,5 points ; 35 derniers m - 2,5 ± 0,8
+
+######## soutien.py corrigé (place lue par bloc.reference), 1 match, graine 0
+       moteur, pressing d'équipe non (76% des images) : libres 38% ; adversaire le plus proche : presseur 60% (écart 6.5 m, à 11.0 m de sa place) ; bloc 40% (écart 6.7 m, à 8.9 m de sa place)
+       moteur, pressing d'équipe oui (24% des images) : libres 31% ; adversaire le plus proche : marquage 43% (écart 4.8 m, à 12.5 m de sa place) ; presseur 39% (écart 5.5 m, à 11.6 m de sa place) ; bloc 18% (écart 6.1 m, à 11.6 m de sa place)
+       moteur, pressing d'équipe non (86% des images) : libres 40% ; adversaire le plus proche : bloc 50% (écart 6.6 m, à 7.5 m de sa place) ; presseur 40% (écart 7.1 m, à 10.4 m de sa place) ; couverture 9% (écart 5.4 m, à 8.3 m de sa place) ; marquage 0% (écart 2.6 m, à 7.3 m de sa place)
+       moteur, pressing d'équipe oui (14% des images) : libres 19% ; adversaire le plus proche : marquage 46% (écart 4.9 m, à 8.0 m de sa place) ; presseur 31% (écart 5.7 m, à 9.8 m de sa place) ; bloc 12% (écart 4.7 m, à 7.2 m de sa place) ; couverture 8% (écart 6.1 m, à 8.4 m de sa place) ; compensation 2% (écart 4.2 m, à 9.1 m de sa place)
+       moteur, pressing d'équipe non (60% des images) : libres 18% ; adversaire le plus proche : presseur 37% (écart 5.0 m, à 7.9 m de sa place) ; bloc 33% (écart 5.4 m, à 5.5 m de sa place) ; marquage 17% (écart 2.7 m, à 7.9 m de sa place) ; couverture 12% (écart 3.7 m, à 6.0 m de sa place) ; zone de surface 1% (écart 6.9 m, à 20.5 m de sa place)
+       moteur, pressing d'équipe oui (40% des images) : libres 9% ; adversaire le plus proche : marquage 63% (écart 3.4 m, à 7.4 m de sa place) ; presseur 22% (écart 4.7 m, à 9.0 m de sa place) ; couverture 15% (écart 4.1 m, à 8.0 m de sa place)

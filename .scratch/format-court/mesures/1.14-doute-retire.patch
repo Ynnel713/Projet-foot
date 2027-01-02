@@ -1,0 +1,165 @@
+diff --git a/v2engine/decision.py b/v2engine/decision.py
+index 9fc5ace..b2305a7 100644
+--- a/v2engine/decision.py
++++ b/v2engine/decision.py
+@@ -287,6 +287,7 @@ _FREE_SPOT = (0.25, 0.25, 0.05, 0.5)  # baseline, amplitude, min, max
+ # réelle (la même échelle que son erreur de perception) : note du contexte « goût du risque » 99 -> + 0,15, 55 -> 0,
+ # 11 -> - 0,15, linéaire et bornée. Le joueur sans goût du risque joue simple ; la valeur réelle et le meilleur choix
+ # factuel ne changent pas.
++NET_DOUBT, FREE_ONLY = 0.0, 1.0  # essais du 1.14, à retirer
+ RISK_APPETITE_SPAN = 0.15
+ RISK_APPETITE_NEUTRAL = 55.0
+ RISK_APPETITE_HALF_RANGE = 44.0
+@@ -384,6 +385,7 @@ class Action:
+     # effet sur le jeu : coéquipiers vus (Vision), puis non jugés hors-jeu, puis candidats ; options évaluées ; valeur
+     # perçue sans erreur de l'option choisie
+     audit: tuple = field(default=(), compare=False, repr=False)
++    cost: float = 0.0  # part attendue de la perte dans `value` (en moins) : l'enjeu de l'option, gain et perte ajoutés, en découle (`1.14`)
+ 
+ 
+ def turn_angle_deg(facing: Vec2, direction: Vec2) -> float:
+@@ -533,7 +535,7 @@ def visible_teammates(holder: PlayerState, teammates: list[PlayerState], goal: V
+             length = holder.position.distance_to(mate.position)
+             if length > reach:
+                 if opponents is not None and mate.poste != "GK" and length <= max_pass_reach_m() \
+-                        and all(o.position.distance_to(mate.position) >= FREE_M for o in opponents) \
++                        and (not FREE_ONLY or all(o.position.distance_to(mate.position) >= FREE_M for o in opponents)) \
+                         and PERCEPTION.random() < free_spot_probability(vision):
+                     seen.append(mate)  # joueur libre repéré au-delà de la portée (L42b)
+                 continue
+@@ -612,7 +614,8 @@ def evaluate_options(holder: PlayerState, players: list[PlayerState], goal: Vec2
+         if seen_opponents is not None:  # même tir, adversaires perçus (08d)
+             seen_chance, seen_blocked = shot_outcome_shares(holder, goal, keeper, seen_opponents, mates)
+             seen_value = with_rotation(shot_value(holder, mode, seen_chance, seen_blocked, goal), holder, mode, keep_turn)
+-        options.append(Action("shot", value, rotation_s=turn, seen_value=seen_value))
++        # part de la perte : ce que le tir vaut en moins de la chance de but
++        options.append(Action("shot", value, rotation_s=turn, seen_value=seen_value, cost=keep_turn * goal_chance - value))
+     # suite du receveur (ticket 13) : meilleure passe suivante vers un coéquipier que le porteur voit lui-même ; le
+     # passeur n'en fait pas partie (pas d'aller-retour) ; pas de suite en contre-attaque (on joue vite vers l'avant)
+     share = 0.0 if mode == CONTRE_ATTAQUE else _FOLLOW_UP_SHARE
+@@ -940,11 +943,12 @@ def _pass_option(holder: PlayerState, mate: PlayerState, opponents: list[PlayerS
+                                                 (holder.position.y + mate.position.y) / 2.0)
+     # zone visée saturée, receveur sans adversaire à 5 m (lot v2-collectif/L43a) ; passes au sol seulement
+     crowd = SATURATED_EXTRA_LOSS_PASS if not (lofted or cross) and pressure(mate, opponents) == 0.0 else 0.0
+-    value = with_rotation(option_value(holder, mode, keep, reached, lost_at)
+-                          - zone_penalty(holder, mode, keep, reached, mate.position, opponents, crowd), holder, mode,
+-                          rotation_keep_probability(holder, gene, turn))
++    crowded = zone_penalty(holder, mode, keep, reached, mate.position, opponents, crowd)
++    turned = rotation_keep_probability(holder, gene, turn)
++    value = with_rotation(option_value(holder, mode, keep, reached, lost_at) - crowded, holder, mode, turned)
++    cost = turned_cost(loss_share(holder, mode, keep, lost_at) + crowded, holder, mode, turned)
+     return Action("pass", value, mate, follow=follow, rotation_s=turn, backheel=backheel, one_touch=one_touch,
+-                  lofted=lofted, cross=cross)
++                  lofted=lofted, cross=cross, cost=cost)
+ 
+ 
+ def pressure_on_arrival(mate: PlayerState, opponents: list[PlayerState], flight_s: float) -> float:
+@@ -975,6 +979,16 @@ def option_value(holder: PlayerState, mode: str | None, keep: float, reached: fl
+     return keep * (here + gain_weight * (reached - here)) - (1.0 - keep) * loss_weight * loss_cost(lost_at, holder.team)
+ 
+ 
++def loss_share(holder: PlayerState, mode: str | None, keep: float, lost_at: Vec2) -> float:
++    """Part de la perte dans `option_value` : ce qu'il perd s'il perd le ballon en `lost_at`, à la chance de le perdre."""
++    return (1.0 - keep) * _TRANSITION_WEIGHTS[mode][1] * loss_cost(lost_at, holder.team)
++
++
++def turned_cost(cost: float, holder: PlayerState, mode: str | None, keep: float) -> float:
++    """`Action.cost` après une rotation : même loi que `with_rotation`."""
++    return keep * cost + (1.0 - keep) * _TRANSITION_WEIGHTS[mode][1] * loss_cost(holder.position, holder.team)
++
++
+ def shot_value(holder: PlayerState, mode: str | None, goal_chance: float, blocked: float, goal: Vec2) -> float:
+     """Valeur du tir dans la monnaie commune (ticket v2-realisme/18k) : la chance de but, moins ce que coûte un tir non
+     marqué, comme la perte d'une passe ou d'une conduite (`loss_cost`, pondérée par la transition) : contré, le ballon est
+@@ -1097,12 +1111,13 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
+         if entry is not None:
+             lost = dribble_loss_probability(holder, gene, entry[1])
+             options.append(Action("dribble", (1.0 - lost) - lost * loss_weight * loss_cost(holder.position, holder.team),
+-                                  point=entry[0]))
++                                  point=entry[0], cost=loss_share(holder, mode, 1.0 - lost, holder.position)))
+             continue
+         point = reached or holder.position + heading * DRIBBLE_STEP_M
+         out = exit_point(holder.position, point)
+         if out is not None and (out[0] == "touche" or abs(out[1].y - PITCH_WIDTH_M / 2.0) >= GOAL_WIDTH_M / 2.0):
+-            options.append(Action("dribble", -loss_weight * loss_cost(out[1], holder.team), point=point))
++            options.append(Action("dribble", -loss_weight * loss_cost(out[1], holder.team), point=point,
++                                  cost=loss_share(holder, mode, 0.0, out[1])))
+             continue
+         end = reached or holder.position
+         gained = danger(end, holder.team)
+@@ -1111,11 +1126,11 @@ def dribble_options(holder: PlayerState, opponents: list[PlayerState], gene: flo
+         speed = max_speed_mps(effective_rating(holder, "Pace")) * speed_factor
+         bother = pressure_on_arrival(replace(holder, position=point), opponents, holder.position.distance_to(point) / speed)
+         held = keep * (1.0 - PRESSURE_KEEP_SHARE * bother)
+-        value = (option_value(holder, mode, held, gained, holder.position)
+-                 - zone_penalty(holder, mode, held, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY))
++        crowded = zone_penalty(holder, mode, held, gained, end, opponents, SATURATED_EXTRA_LOSS_CARRY)
+         if holder.poste == "GK":
+-            value -= empty_goal_cost(holder, point, speed)
+-        options.append(Action("dribble", value, point=point))
++            crowded += empty_goal_cost(holder, point, speed)
++        options.append(Action("dribble", option_value(holder, mode, held, gained, holder.position) - crowded, point=point,
++                              cost=loss_share(holder, mode, held, holder.position) + crowded))
+     return options
+ 
+ 
+@@ -1214,9 +1229,10 @@ def _duel_gesture_options(kind: str, point_of, chance_of, holder: PlayerState, o
+             continue
+         seen_value = None if seen_defender is None else _duel_gesture_value(
+             holder, mode, chance_of(holder, seen_defender, side), point, seen_opponents)
+-        options.append(Action(kind, _duel_gesture_value(holder, mode, chance_of(holder, defender, side), point,
+-                                                        opponents),
+-                              target=defender, point=point, seen_value=seen_value))
++        chance = chance_of(holder, defender, side)
++        crowded = zone_penalty(holder, mode, chance, danger(point, holder.team), point, opponents, SATURATED_EXTRA_LOSS_CARRY)
++        options.append(Action(kind, _duel_gesture_value(holder, mode, chance, point, opponents), target=defender, point=point,
++                              seen_value=seen_value, cost=loss_share(holder, mode, chance, holder.position) + crowded))
+     return options
+ 
+ 
+@@ -1347,9 +1363,10 @@ def choose_action(holder: PlayerState, players: list[PlayerState], goal: Vec2, k
+         seen_value += taste
+         base = seen_value - taste - (appetite if appetite and is_risky_option(holder, option, goal) else 0.0) \
+             + (margin if option.kind == "shot" else 0.0)  # valeur perçue sans goût du risque ni marge (L42a)
+-        # erreur à la mesure de ce qu'il juge (`format-court/03h`), au plus celle de la meilleure option : sinon une passe sans
+-        # intérêt se croit aussi bonne qu'un tir face au but vide
+-        doubt = min(sigma, error * max(abs(choice_value(option)), 1e-3))
++        # erreur à la mesure de ce qui est en jeu (`format-court/03h`, puis `1.14`) : ce qu'il peut gagner et ce qu'il peut perdre, ajoutés ;
++        # sinon l'option où ils se compensent, la plus incertaine, serait la mieux jugée. Au plus celle de la meilleure option : sinon
++        # une passe sans intérêt se croit aussi bonne qu'un tir face au but vide
++        doubt = min(sigma, error * max(abs(choice_value(option)) if NET_DOUBT else option.value + 2.0 * option.cost, 1e-3))
+         perceived.append((seen_value + PERCEPTION.gauss(0.0, doubt), option, seen.point, base))
+     _, chosen, point, seen_chosen = max(perceived, key=lambda t: t[0])
+     # valeur perdue, en part de la meilleure ; une option presque équivalente compte comme le meilleur choix
+@@ -1399,8 +1416,11 @@ def foot_clearance_options(holder: PlayerState, players: list[PlayerState], mode
+     def valued(opponents: list[PlayerState]) -> float:
+         block = LAUNCH_BLOCK_PROBABILITY if launch_blocked(holder, point, opponents) else 0.0
+         return (1.0 - block) * clear + block * option_value(holder, mode, 0.0, 0.0, holder.position)
+-    return [Action("clearance", valued([p for p in players if p.team != holder.team]), point=point,
+-                   seen_value=None if seen_opponents is None else valued(seen_opponents))]
++    rivals = [p for p in players if p.team != holder.team]
++    block = LAUNCH_BLOCK_PROBABILITY if launch_blocked(holder, point, rivals) else 0.0
++    return [Action("clearance", valued(rivals), point=point, seen_value=None if seen_opponents is None else valued(seen_opponents),
++                   cost=(1.0 - block) * loss_share(holder, mode, CLEARANCE_KEEP_SHARE, point)
++                   + block * loss_share(holder, mode, 0.0, holder.position))]
+ 
+ 
+ def first_time_clearance(player: PlayerState, players: list[PlayerState], mode: str | None, ball_velocity: Vec2,
+@@ -1463,7 +1483,7 @@ def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode:
+         if not header_gesture(o):  # amorti (laisser descendre, 43i), puis jeu au pied
+             if not cushion:
+                 continue
+-            o = replace(o, value=cushioned(o.value),
++            o = replace(o, value=cushioned(o.value), cost=-cushioned(-o.cost),
+                         seen_value=None if o.seen_value is None else cushioned(o.seen_value))
+         kept.append(o)
+     speed, reach = header_clearance_reach(holder, clearance_direction(holder), ball_velocity, header_z_m)
+@@ -1473,7 +1493,7 @@ def header_options(holder: PlayerState, options: list[Action], goal: Vec2, mode:
+     if clears and (in_own_half(holder) or (not cushion and not kept)):  # disputé sans autre geste : il dégage
+         point = clearance_point(holder, reach)
+         value = option_value(holder, mode, CLEARANCE_KEEP_SHARE, danger(point, holder.team), point)
+-        kept.append(Action("clearance", value, point=point))
++        kept.append(Action("clearance", value, point=point, cost=loss_share(holder, mode, CLEARANCE_KEEP_SHARE, point)))
+     return sorted(kept, key=lambda a: a.value, reverse=True)
+ 
+ 
