@@ -138,9 +138,10 @@ from v2engine.ball_state import BallState
 from v2engine.bloc import ARRIVAL_M, POSITIONING_REDRAW_S, Bloc, return_time_s
 from v2engine.decision import dribble_speed_factor
 from v2engine.flux import DEFENSE
-from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch
+from v2engine.geometry import PENALTY_AREA_WIDTH_M, PITCH_LENGTH_M, PITCH_WIDTH_M, Vec2, clamp_to_pitch, in_penalty_area
 from v2engine.movement import (PlayerState, accel_tau_s, distance_covered_m, max_speed_mps, time_to_meet_s,
                                turn_rate_rad_s)
+from v2engine.offside import is_offside_position
 from v2engine.possession import MISS_RETRY_S, pressure
 from v2engine.situation import DEFENSE_PLACEE, TRANSITION_DEFENSIVE
 
@@ -198,6 +199,7 @@ _STOP_M = (1.2, -0.4, 0.8, 1.6)  # Aggression
 _FOLLOWS = (0.8, 0.25, 0.55, 0.95)  # Teamwork
 PRESS_BURST_S = 5.0
 SHADOW_M = 1.5
+HOLD = 1.0  # essais du 1.05, à retirer : 0 sans, 1 hors de la surface, 2 surface comprise
 # Pressing d'équipe après un déclencheur (`format-court/03c`, provisoire ; 5 s avant) : sur 20 vrais matchs, un défenseur s'engage 1,5
 # à 2 s sur un porteur ; à 5 s, l'équipe pressait presque la moitié du temps et restait au contact sans disputer le ballon.
 TRIGGER_S = 3.0
@@ -549,6 +551,7 @@ class DefensiveRoles:
     # la compensation quel que soit le porteur, tant que la sortie dure (expert, passage 2)
     exit_cover: dict[str, tuple[str, str]] = field(default_factory=dict)
     reserved: set[str] = field(default_factory=set)  # couvreurs retenus à ce tick (10b2) : seule la compensation
+    holding: dict[str, tuple[str, float]] = field(default_factory=dict)  # marqueur qui tient la ligne -> (attaquant, depuis)
     zones_held: dict[str, frozenset[str]] = field(default_factory=dict)  # équipe -> zones actives (10f, réserve A2)
     # porteur sur lequel les rôles de ce tick sont attribués : le vrai porteur, ou pendant une passe en vol le receveur à
     # son point de réception (réserve A2) ; None sur un ballon libre. Source unique lue par `cerveau` pour le joueur sans
@@ -758,6 +761,7 @@ class DefensiveRoles:
         dangerous = sorted((p for p in players if p.team == holder.team and p.name != holder.name and p.poste != "GK"
                             and p.position.distance_to(goal) <= DANGER_M and ball.offside_out_until.get(p.name, 0.0) <= now_s),
                            key=lambda p: p.position.distance_to(goal))
+        markers: dict[str, PlayerState] = {}
         for attacker in dangerous:
             if not free:
                 break
@@ -772,6 +776,7 @@ class DefensiveRoles:
             spot = _goal_side(where, goal, marking_distance_m(marker))
             self.assignments[marker.name] = Assignment(MARQUAGE, spot, attacker.name, moving,
                                                        reference=places.get(marker.name))
+            markers[marker.name] = attacker
             free.remove(marker)
             self._reserve_coverer(marker, spot, attacker.name, places, goal)
         if bloc is not None:  # niveaux de cascade gardés tant qu'aucun tick ne les recalcule (ballon libre)
@@ -825,6 +830,43 @@ class DefensiveRoles:
                 free.remove(marker)
                 self._reserve_coverer(marker, spot, receiver.name, places, goal)
         self._remember_exits(players, goal)
+        self._hold_the_line(markers, players, ball, holder, goal, places, memory, now_s)
+
+    def _hold_the_line(self, markers: dict[str, PlayerState], players: list[PlayerState], ball: BallState, holder: PlayerState,
+                       goal: Vec2, places: dict[str, Vec2], memory: PerceptionMemory | None, now_s: float) -> None:
+        """Le marqueur ne suit pas derrière la ligne un attaquant que la ligne tenue met hors-jeu (`format-court/1.05`, loi 11) : il
+        garde la profondeur de sa place. On part de « tous tiennent » : un marqueur qui suit un attaquant en jeu remet les
+        autres en jeu, jusqu'à stabilité. Passe partie : il ne tient que face à un attaquant hors-jeu au départ."""
+        by_name = {p.name: p for p in players}
+        depth = lambda point: abs(point.x - goal.x)
+        holds = {n: a for n, a in markers.items() if by_name[n].poste in _HOLE_POSTES and n in places
+                 and depth(places[n]) > depth(self.assignments[n].target)}
+        if HOLD < 2.0:
+            holds = {n: a for n, a in holds.items()
+                     if not in_penalty_area(holder.team, self._seen_at(by_name[n], a, memory, now_s)[0])}
+        if ball.holder is None:
+            holds = {n: a for n, a in holds.items() if a.name in ball.offside_watch}
+        else:
+            rivals = [p for p in players if p.team != holder.team]
+            while holds:
+                line = [replace(p, position=places[p.name]) if p.name in holds
+                        else replace(p, position=self.assignments[p.name].target) if p.name in markers else p for p in rivals]
+                kept = {n: a for n, a in holds.items() if is_offside_position(
+                    holder.team, self._seen_at(by_name[n], a, memory, now_s)[0], holder.position, line)}
+                if len(kept) == len(holds):
+                    break
+                holds = kept
+        self.would_hold = set(holds)
+        if HOLD == 0.0:
+            return
+        self.holding = {n: self.holding[n] if n in self.holding and self.holding[n][0] == a.name else (a.name, now_s)
+                        for n, a in holds.items()}
+        for name, (_, since) in self.holding.items():
+            if now_s - since < reaction_delay_s(by_name[name]):
+                continue  # il s'en rend compte avant de remonter ; il redécroche aussitôt
+            kept_role = self.assignments[name]
+            self.assignments[name] = replace(kept_role, target=Vec2(places[name].x, kept_role.target.y),
+                                             target_velocity=Vec2(0.0, kept_role.target_velocity.y))
 
     def _remember_exits(self, players: list[PlayerState], goal: Vec2) -> None:
         """Centraux sortis de leur ligne à ce tick, avec le partenaire visé (ticket v2-realisme/10b) : ils gardent leur

@@ -1,0 +1,45 @@
+{
+ "par_machine": 12,
+ "series": [
+  {
+   "nom": "A-tout",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie} defense.HOLD=1",
+   "reunir": ""
+  },
+  {
+   "nom": "A-ligne",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/ligne.py jouer {debut} {n} {sortie} defense.HOLD=1",
+   "reunir": ""
+  },
+  {
+   "nom": "B-tout",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie} defense.HOLD=2",
+   "reunir": ""
+  },
+  {
+   "nom": "B-ligne",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/ligne.py jouer {debut} {n} {sortie} defense.HOLD=2",
+   "reunir": ""
+  },
+  {
+   "nom": "Z-ligne",
+   "ref": "",
+   "debut": 0,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/ligne.py jouer {debut} {n} {sortie} defense.HOLD=0",
+   "reunir": ""
+  }
+ ]
+}
