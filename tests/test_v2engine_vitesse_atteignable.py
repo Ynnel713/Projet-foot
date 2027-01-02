@@ -68,11 +68,11 @@ def test_the_fresh_team_mate_presses_instead_of_the_exhausted_one() -> None:
 
 
 def _line(defender_energy: float, striker_energy: float) -> float:
-    """Dernière ligne à 18 m, attaquant isolé à 30 m : hauteur de la ligne de `home` (même Pace partout)."""
+    """Dernière ligne à 18 m, attaquant isolé à 25 m : hauteur de la ligne de `home` (même Pace partout)."""
     team = [_p("GK", 5.0, 34.0, poste="GK", energy=defender_energy)]
     team += [_p(f"D{i}", 18.0, y, poste="DC", energy=defender_energy) for i, y in enumerate((16, 28, 40, 52))]
     team += [_p(f"M{i}", 32.0, y, energy=defender_energy) for i, y in enumerate((16, 28, 40, 52))]
-    players = [*team, _p("H", 52.5, 34.0, team="away"), _p("S", 30.0, 34.0, poste="BU", team="away", energy=striker_energy)]
+    players = [*team, _p("H", 52.5, 34.0, team="away"), _p("S", 25.0, 34.0, poste="BU", team="away", energy=striker_energy)]
     bloc = Bloc.from_players(players)
     bloc.update(players, BallState(position=Vec2(52.5, 34.0), velocity=Vec2(0.0, 0.0), holder=None))
     return bloc.lines["home"]
@@ -80,7 +80,7 @@ def _line(defender_energy: float, striker_energy: float) -> float:
 
 def test_a_tired_last_line_drops_and_a_tired_striker_lets_it_hold() -> None:
     even = _line(1.0, 1.0)
-    assert math.isclose(even, 30.0 + TRAP_DEPTH_M)  # mêmes vitesses : la ligne tient au-dessus de l'attaquant
+    assert math.isclose(even, 25.0 + TRAP_DEPTH_M)  # mêmes vitesses : la ligne tient au-dessus de l'attaquant
     tired_line = _line(0.2, 1.0)
     assert tired_line < even - 5.0  # défenseurs vidés : la ligne redescend derrière l'attaquant frais
     assert math.isclose(_line(1.0, 0.2), even)  # attaquant vidé : la ligne n'a pas à reculer (gain nul)
