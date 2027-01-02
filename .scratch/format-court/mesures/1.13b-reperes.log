@@ -1,0 +1,25 @@
+Repères du 1.13b
+
+hors_jeu.py lire, 20 matchs réels
+  ballon à 70-85 ( 10086) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.31 0.10 0.02 ; au moins un à 2 m 9% ; quatre derniers à 48.7 m, le plus avancé à 47.5, le deuxième à 51.6
+  trois attaquants à plat près de la ligne 0.8% des images, dont trois qui tiennent leur place 0.0% ; du plus avancé au troisième 6.9 m
+  distance à la ligne, médianes du 1er, 2e, 3e attaquant : 1.0 / 3.5 / 7.0 m
+  épisodes au-delà de 1 m : 42 par match, médiane 1.0 s, moyenne 1.3, à plus de 3 s 5%
+
+Échelonnement, réel et moteur d'après le 1.13 (4 matchs, graines 0 à 3)
+réel 21830 images ; distance à la ligne (déciles 1,3,5,7,9) du 1er, 2e, 3e, 4e : [[-1.5, 0.1, 1.1, 2.2, 5.6], [0.6, 2.1, 3.6, 6.0, 11.6], [2.5, 4.7, 6.9, 10.1, 16.7], [5.0, 8.1, 11.1, 15.2, 22.6]]
+   écart entre voisins 1-2, 2-3 (déciles) [[0.4, 1.3, 2.4, 4.0, 7.5], [0.4, 1.4, 2.5, 4.2, 7.5]] ; moins de 0,5 m [0.126, 0.121, 0.099] écart en largeur 1-2 [6.0, 11.8, 16.9, 23.2, 32.2]
+   densité des cinq premiers par mètre {-5: 0.0, -4: 0.0, -3: 0.01, -2: 0.02, -1: 0.04, 0: 0.06, 1: 0.08, 2: 0.07, 3: 0.06, 4: 0.06, 5: 0.05, 6: 0.05, 7: 0.05, 8: 0.04, 9: 0.42}
+moteur 3344 images ; distance à la ligne (déciles 1,3,5,7,9) du 1er, 2e, 3e, 4e : [[-4.3, -0.8, 0.8, 2.1, 5.7], [-0.4, 1.3, 2.6, 4.7, 10.8], [0.8, 2.6, 4.8, 8.5, 15.6], [2.4, 7.1, 11.3, 15.3, 22.7]]
+   écart entre voisins 1-2, 2-3 (déciles) [[0.2, 0.7, 1.7, 3.7, 9.1], [0.1, 0.6, 1.5, 3.3, 7.1]] ; moins de 0,5 m [0.243, 0.255, 0.138] écart en largeur 1-2 [4.4, 12.4, 17.1, 22.1, 35.3]
+   densité des cinq premiers par mètre {-5: 0.02, -4: 0.01, -3: 0.01, -2: 0.02, -1: 0.05, 0: 0.07, 1: 0.1, 2: 0.08, 3: 0.06, 4: 0.04, 5: 0.04, 6: 0.03, 7: 0.03, 8: 0.03, 9: 0.4}
+à plat 0.07476076555023924 [(('AD', 'AG', 'BU'), 92), (('AG', 'BU', 'MOC'), 48), (('AD', 'BU', 'MOC'), 37), (('AD', 'AG', 'MOC'), 35), (('AG', 'BU', 'BU'), 19), (('AD', 'AG', 'MC'), 10), (('AD', 'BU', 'MC'), 5), (('AG', 'BU', 'MC'), 2)]
+[('tenir sa place', 637), ('appel', 220), ('attaque de la surface', 4)]
+
+Place naturelle avant d'être ramenée en jeu (place_naturelle.py, 4 matchs) ; négatif : au-delà de la ligne
+6807 images
+1 e place naturelle derrière la ligne [-14.8, -9.1, -3.9, 2.0, 14.6]
+2 e place naturelle derrière la ligne [-8.7, -1.0, 5.7, 12.6, 24.2]
+3 e place naturelle derrière la ligne [0.6, 9.1, 14.2, 19.6, 29.0]
+4 e place naturelle derrière la ligne [9.6, 15.1, 19.1, 24.2, 32.4]
+nombre au-delà de la limite (1 m) {0: 0.33, 1: 0.3, 2: 0.26, 3: 0.09, 4: 0.01, 5: 0.0}

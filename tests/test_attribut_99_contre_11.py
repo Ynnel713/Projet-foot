@@ -1713,11 +1713,14 @@ def test_note_sans_effet_ecartee_dans_tous_les_jeux():
     défenseurs. Le rejeu brut en faisait une interaction conditionnelle, qui employait une ligne de la carte. Instant
     renouvelé au ticket v2-realisme/L204 (le moteur engendre la scène ; avant : graine 934, instant 5) : première graine
     à partir de 160 où le même faux effet demande les `PROBE_GAMES` jeux (instant 2 au format-court/03a, 6 au 03b, autre joueur, 4 au 03h, 7 au 03d ; 6, autre
-    joueur, au 1.04 ; 8, même joueur, au 1.13). L'interaction brute d'origine n'apparaît plus (aucune sur les graines 160 à 279, `format-court/1.04`) : Pace agit seule ici,
+    joueur, au 1.04 ; 8, même joueur, au 1.13 ; cherché depuis le 1.13b). L'interaction brute d'origine n'apparaît plus (aucune sur les graines 160 à 279, `format-court/1.04`) : Pace agit seule ici,
     Off the Ball non ; les décalages de tirages restent prouvés par `test_sonde_ecarte_un_pur_decalage_du_flux` et les suivants."""
-    blob, case = scene_instants(160)[8], ("Eric Dier", "Off the Ball", "Pace", "target")
-    assert classify(cumulated(blob, *case), False) == "conditionnel"
-    assert probed_games(blob, *case) == ["écarté"] * PROBE_GAMES
+    cases = [(blob, name, "Off the Ball", "Pace", "target") for name in ("Eric Dier", "Denis Zakaria") for blob in scene_instants(160)]
+    # l'instant changeait à chaque lot : il est cherché, l'exigence reste la même sur tous ceux qui demandent les `PROBE_GAMES` jeux
+    full = [(case, games) for case in cases if len(games := probed_games(*case)) == PROBE_GAMES]
+    assert full
+    for case, games in full:
+        assert classify(cumulated(*case), False) == "conditionnel" and games == ["écarté"] * PROBE_GAMES
 
 
 def test_classement_des_profils_sondes():
