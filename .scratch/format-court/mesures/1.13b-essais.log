@@ -1,0 +1,185 @@
+1.13b, essai D = 6, 96 matchs appariés (graines 396 à 491)
+96 matchs appariés
+  ballon à 0-25 : au moins un attaquant à plus de 2 m hors-jeu (%)    4.95 ->    4.80 ; -0.15 ± 0.95
+  ballon à 0-25 : le plus avancé (m)                               15.88 ->   15.90 ; +0.03 ± 0.33
+  ballon à 0-25 : quatre derniers défenseurs (m)                   13.96 ->   13.98 ; +0.02 ± 0.28
+  ballon à 25-40 : au moins un attaquant à plus de 2 m hors-jeu (%)   12.15 ->   13.39 ; +1.25 ± 1.03
+  ballon à 25-40 : le plus avancé (m)                              23.44 ->   23.34 ; -0.10 ± 0.35
+  ballon à 25-40 : quatre derniers défenseurs (m)                  24.37 ->   24.42 ; +0.05 ± 0.28
+  ballon à 40-55 : au moins un attaquant à plus de 2 m hors-jeu (%)   19.29 ->   19.53 ; +0.24 ± 0.85
+  ballon à 40-55 : le plus avancé (m)                              29.24 ->   29.00 ; -0.23 ± 0.29
+  ballon à 40-55 : quatre derniers défenseurs (m)                  31.18 ->   31.03 ; -0.15 ± 0.28
+  ballon à 55-70 : au moins un attaquant à plus de 2 m hors-jeu (%)   20.04 ->   20.51 ; +0.46 ± 0.94
+  ballon à 55-70 : le plus avancé (m)                              39.30 ->   39.18 ; -0.11 ± 0.28
+  ballon à 55-70 : quatre derniers défenseurs (m)                  40.33 ->   40.26 ; -0.07 ± 0.28
+  ballon à 70-85 : au moins un attaquant à plus de 2 m hors-jeu (%)   15.10 ->   15.79 ; +0.69 ± 1.25
+  ballon à 70-85 : le plus avancé (m)                              49.34 ->   49.18 ; -0.16 ± 0.26
+  ballon à 70-85 : quatre derniers défenseurs (m)                  51.37 ->   51.35 ; -0.02 ± 0.23
+  trois attaquants à plat près de la ligne (% des images)           7.49 ->    4.03 ; -3.47 ± 0.49
+  … qui tiennent leur place (%)                                     3.81 ->    1.34 ; -2.47 ± 0.48
+  profondeur entre le plus avancé et le troisième (m)               6.72 ->    6.73 ; +0.01 ± 0.12
+  demi-tours des attaquants                                       402.94 ->  393.14 ; -9.80 ± 7.46
+  … après moins de 1 s                                            183.39 ->  183.49 ; +0.10 ± 4.75
+  hors-jeu sifflés                                                  1.26 ->    1.44 ; +0.18 ± 0.31
+  appels dans le dos                                              420.30 ->  424.35 ; +4.05 ± 6.76
+  cinq joueurs à 8 m (%) : 12.45 -> 12.38 ; -0.07 ± 0.41
+
+== avant : 96 matchs
+  ballon à 0-25  ( 14849) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.10 0.05 0.02 ; au moins un à 2 m 5% ; quatre derniers à 13.8 m, le plus avancé à 15.5, le deuxième à 19.7
+        attaque de la surface / attaquer la surface | but visé au-delà 41% ; appel / se démarquer | but visé en jeu 29% ; appel / se démarquer | but visé au-delà 18% ; attaque de la surface / attaquer la surface | but visé en jeu 7% ; tenir sa place / se replacer | but visé en jeu 5% ; tenir sa place / tenir sa place | but visé en jeu 0% ; replacement / se replacer | but visé au-delà 0%
+  ballon à 25-40 ( 30577) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.24 0.13 0.06 ; au moins un à 2 m 12% ; quatre derniers à 24.4 m, le plus avancé à 23.4, le deuxième à 26.5
+        appel / se démarquer | but visé au-delà 33% ; appel / se démarquer | but visé en jeu 33% ; attaque de la surface / attaquer la surface | but visé au-delà 13% ; tenir sa place / se replacer | but visé en jeu 9% ; attaque de la surface / attaquer la surface | but visé en jeu 6% ; tenir sa place / tenir sa place | but visé en jeu 4% ; replacement / tenir sa place | but visé au-delà 0%
+  ballon à 40-55 ( 58842) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.42 0.21 0.10 ; au moins un à 2 m 19% ; quatre derniers à 31.1 m, le plus avancé à 29.2, le deuxième à 32.4
+        appel / se démarquer | but visé au-delà 39% ; appel / se démarquer | but visé en jeu 36% ; tenir sa place / se replacer | but visé en jeu 14% ; tenir sa place / tenir sa place | but visé en jeu 6% ; attaque de la surface / attaquer la surface | but visé au-delà 2% ; attaque de la surface / attaquer la surface | but visé en jeu 2% ; replacement / se replacer | but visé au-delà 1%
+  ballon à 55-70 ( 43832) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.45 0.23 0.12 ; au moins un à 2 m 20% ; quatre derniers à 40.2 m, le plus avancé à 39.2, le deuxième à 42.6
+        appel / se démarquer | but visé en jeu 37% ; appel / se démarquer | but visé au-delà 36% ; tenir sa place / se replacer | but visé en jeu 19% ; tenir sa place / tenir sa place | but visé en jeu 6% ; replacement / tenir sa place | but visé au-delà 1% ; replacement / se replacer | but visé au-delà 1% ; repli / se replier | but visé en jeu 0%
+  ballon à 70-85 ( 23715) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.32 0.18 0.10 ; au moins un à 2 m 15% ; quatre derniers à 51.3 m, le plus avancé à 49.3, le deuxième à 54.0
+        appel / se démarquer | but visé au-delà 39% ; appel / se démarquer | but visé en jeu 35% ; tenir sa place / se replacer | but visé en jeu 16% ; tenir sa place / tenir sa place | but visé en jeu 8% ; replacement / se replacer | but visé au-delà 1% ; replacement / tenir sa place | but visé au-delà 1% ; replacement / se replacer | but visé en jeu 0%
+  trois attaquants à plat près de la ligne 7.5% des images, dont trois qui tiennent leur place 3.9% ; du plus avancé au troisième 6.7 m
+  par match : sifflés 1.26 ± 0.24 ; appels 420.30 ± 8.88
+  épisodes au-delà de 1 m : 86 par match, médiane 1.0 s, moyenne 1.0, à plus de 3 s 1%
+
+== apres : 96 matchs
+  ballon à 0-25  ( 14908) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.10 0.05 0.02 ; au moins un à 2 m 5% ; quatre derniers à 13.8 m, le plus avancé à 15.6, le deuxième à 19.9
+        attaque de la surface / attaquer la surface | but visé au-delà 37% ; appel / se démarquer | but visé en jeu 31% ; appel / se démarquer | but visé au-delà 21% ; attaque de la surface / attaquer la surface | but visé en jeu 5% ; tenir sa place / se replacer | but visé en jeu 4% ; tenir sa place / tenir sa place | but visé en jeu 1% ; repli / se replier | but visé en jeu 0%
+  ballon à 25-40 ( 30509) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.26 0.15 0.07 ; au moins un à 2 m 13% ; quatre derniers à 24.4 m, le plus avancé à 23.3, le deuxième à 26.5
+        appel / se démarquer | but visé au-delà 34% ; appel / se démarquer | but visé en jeu 33% ; attaque de la surface / attaquer la surface | but visé au-delà 13% ; tenir sa place / se replacer | but visé en jeu 8% ; attaque de la surface / attaquer la surface | but visé en jeu 6% ; tenir sa place / tenir sa place | but visé en jeu 5% ; replacement / tenir sa place | but visé au-delà 0%
+  ballon à 40-55 ( 59750) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.44 0.22 0.10 ; au moins un à 2 m 19% ; quatre derniers à 30.9 m, le plus avancé à 28.9, le deuxième à 32.1
+        appel / se démarquer | but visé au-delà 39% ; appel / se démarquer | but visé en jeu 36% ; tenir sa place / se replacer | but visé en jeu 13% ; tenir sa place / tenir sa place | but visé en jeu 7% ; attaque de la surface / attaquer la surface | but visé en jeu 2% ; attaque de la surface / attaquer la surface | but visé au-delà 2% ; replacement / se replacer | but visé au-delà 0%
+  ballon à 55-70 ( 44517) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.47 0.24 0.12 ; au moins un à 2 m 20% ; quatre derniers à 40.2 m, le plus avancé à 39.1, le deuxième à 42.4
+        appel / se démarquer | but visé au-delà 37% ; appel / se démarquer | but visé en jeu 36% ; tenir sa place / se replacer | but visé en jeu 17% ; tenir sa place / tenir sa place | but visé en jeu 8% ; replacement / tenir sa place | but visé au-delà 1% ; replacement / se replacer | but visé au-delà 1% ; attaque de la surface / attaquer la surface | but visé au-delà 0%
+  ballon à 70-85 ( 23695) : attaquants hors-jeu de plus de 0,5 / 2 / 4 m 0.34 0.18 0.10 ; au moins un à 2 m 16% ; quatre derniers à 51.3 m, le plus avancé à 49.1, le deuxième à 53.7
+        appel / se démarquer | but visé au-delà 40% ; appel / se démarquer | but visé en jeu 35% ; tenir sa place / se replacer | but visé en jeu 16% ; tenir sa place / tenir sa place | but visé en jeu 8% ; replacement / se replacer | but visé au-delà 1% ; replacement / tenir sa place | but visé au-delà 0% ; repli / se replier | but visé au-delà 0%
+  trois attaquants à plat près de la ligne 4.0% des images, dont trois qui tiennent leur place 1.4% ; du plus avancé au troisième 6.7 m
+  distance à la ligne, médianes du 1er, 2e, 3e attaquant : 1.0 / 3.0 / 5.0 m ; joueurs à plat : tenir sa place 70%, appel 28%, attaque de la surface 2%
+  par match : sifflés 1.44 ± 0.21 ; appels 424.35 ± 9.63
+  épisodes au-delà de 1 m : 93 par match, médiane 1.0 s, moyenne 1.0, à plus de 3 s 1%
+== plat113a/apres 96 matchs communs
+  porteur seul devant la défense, épisodes par match : 7.98 -> 8.47 ; +0.49 ± 0.76
+  … commencés à 0-16 m, pour 100 min de ballon tenu : 18.32 -> 20.04 ; +1.73 ± 2.74
+  … commencés à 16-25 m, pour 100 min de ballon tenu : 8.87 -> 7.53 ; -1.34 ± 1.53
+  … commencés à 25-40 m, pour 100 min de ballon tenu : 11.57 -> 13.43 ; +1.86 ± 2.05
+  ballon à 16-25 m, dernier homme à plus de 3 m (%) : 43.74 -> 44.45 ; +0.71 ± 2.35
+  ballon à 16-25 m, retard (m) : 3.15 -> 3.14 ; -0.01 ± 0.10
+  ballon à 16-25 m, ligne (m) : 16.89 -> 16.87 ; -0.03 ± 0.25
+  ballon à 16-25 m, axe vide (%) : 5.01 -> 4.96 ; -0.05 ± 1.08
+  ballon à 16-25 m, défenseurs côté but : 3.52 -> 3.59 ; +0.07 ± 0.10
+  ballon à 16-25 m, remis en jeu par le seul dernier : 0.27 -> 0.26 ; -0.01 ± 0.03
+  ballon à 16-25 m, trou de plus de 18 m (%) : 15.57 -> 13.98 ; -1.59 ± 1.76
+  ballon à 25-40 m, dernier homme à plus de 3 m (%) : 39.06 -> 38.76 ; -0.30 ± 1.58
+  ballon à 25-40 m, retard (m) : 2.95 -> 2.94 ; -0.00 ± 0.07
+  ballon à 25-40 m, ligne (m) : 24.13 -> 24.17 ; +0.04 ± 0.27
+  ballon à 25-40 m, axe vide (%) : 15.14 -> 15.45 ; +0.31 ± 1.05
+  ballon à 25-40 m, défenseurs côté but : 5.31 -> 5.30 ; -0.01 ± 0.08
+  ballon à 25-40 m, remis en jeu par le seul dernier : 0.43 -> 0.42 ; -0.00 ± 0.02
+  ballon à 25-40 m, trou de plus de 18 m (%) : 18.15 -> 17.20 ; -0.95 ± 1.21
+  ballon à 40-60 m, dernier homme à plus de 3 m (%) : 25.62 -> 25.16 ; -0.46 ± 0.93
+  ballon à 40-60 m, retard (m) : 2.29 -> 2.25 ; -0.03 ± 0.04
+  ballon à 40-60 m, ligne (m) : 31.76 -> 31.67 ; -0.09 ± 0.23
+  ballon à 40-60 m, axe vide (%) : 56.38 -> 56.11 ; -0.27 ± 1.22
+  ballon à 40-60 m, défenseurs côté but : 7.63 -> 7.69 ; +0.06 ± 0.05 *
+  ballon à 40-60 m, remis en jeu par le seul dernier : 0.56 -> 0.56 ; -0.01 ± 0.02
+  ballon à 40-60 m, trou de plus de 18 m (%) : 17.21 -> 17.09 ; -0.12 ± 0.77
+  bascules « tient / suit » par match : 87.76 -> 82.68 ; -5.08 ± 5.69
+  demi-tours en profondeur d'un défenseur, par match : 1820.17 -> 1827.62 ; +7.46 ± 29.51
+  … après moins de 1 s dans un sens : 507.61 -> 512.21 ; +4.59 ± 12.58
+  effet de Marking, sans la règle, m pour 10 points : 0.50 [0.43 ; 0.57]
+  effet de Marking, avec : 0.51 [0.44 ; 0.60]
+  effet de Marking, avec, quand il ne tient pas la ligne : 0.55 [0.48 ; 0.63]
+  effet de Marking, part gardée : 1.03 [0.92 ; 1.16]
+  effet de Marking, part gardée quand il ne tient pas : 1.10 [0.97 ; 1.24]
+== plat113a/avant marqueurs près du but : 47574 images, tient la ligne 22% ; distance à l'attaquant selon la note Marking : 0-54 5.16 m (6440 images) ; 55-64 4.43 m (10826 images) ; 65-74 3.65 m (20889 images) ; 75-99 3.45 m (9419 images)
+== plat113a/apres marqueurs près du but : 47868 images, tient la ligne 21% ; distance à l'attaquant selon la note Marking : 0-54 5.13 m (6352 images) ; 55-64 4.36 m (11480 images) ; 65-74 3.65 m (20471 images) ; 75-99 3.35 m (9565 images)
+96 matchs communs ; * : intervalle excluant 0
+  buts : 2.77 -> 2.73 ; -0.04 ± 0.47
+  tirs : 17.72 -> 17.28 ; -0.44 ± 1.07
+  fautes : 6.69 -> 6.75 ; +0.06 ± 0.61
+  penaltys : 0.27 -> 0.29 ; +0.02 ± 0.17
+  pertes : 46.52 -> 45.79 ; -0.73 ± 1.84
+  ballons pris ou contrés au tacle : 4.34 -> 4.09 ; -0.25 ± 0.55
+  tacles tentés : 14.04 -> 14.33 ; +0.29 ± 0.94
+  tacles fautes : 5.10 -> 5.22 ; +0.11 ± 0.50
+  perdus serré, chez soi : 1.91 -> 1.94 ; +0.03 ± 0.42
+  perdus serré, axe du milieu : 6.41 -> 6.61 ; +0.21 ± 0.88
+  perdus serré, côtés : 6.57 -> 6.35 ; -0.22 ± 0.81
+  perdus serré, devant le but : 2.92 -> 2.62 ; -0.29 ± 0.45
+
+96 matchs communs (96 avant, 96 après) ; * : l'intervalle exclut 0
+
+== passes (55274 -> 55238)
+  également fréquentes   16.3 -> 16.2 ; écart -0.1 ± 0.2
+  la plus fréquente      16.1 % -> 16.3 % ; écart 0.1 % ± 0.3 %
+  pareilles au hasard    8.51 % -> 8.61 % ; écart 0.10 % ± 0.15 %
+  pareilles de suite     9.0 % -> 9.3 % ; écart 0.3 % ± 0.2 % *
+
+== centres (596 -> 616)
+  également fréquentes   12.2 -> 11.8 ; écart -0.4 ± 1.2
+  la plus fréquente      23.2 % -> 24.5 % ; écart 1.4 % ± 5.5 %
+  pareilles au hasard    11.76 % -> 11.76 % ; écart -0.00 % ± 1.72 %
+  pareilles de suite     12.3 % -> 14.0 % ; écart 1.7 % ± 4.5 %
+
+== conduites (21743 -> 21984)
+  également fréquentes   5.3 -> 5.2 ; écart -0.1 ± 0.1
+  la plus fréquente      48.7 % -> 49.2 % ; écart 0.5 % ± 0.9 %
+  pareilles au hasard    29.55 % -> 29.93 % ; écart 0.38 % ± 0.71 %
+  pareilles de suite     30.6 % -> 30.7 % ; écart 0.1 % ± 0.7 %
+
+== courses sans ballon (11473 -> 11406)
+  également fréquentes   71.4 -> 71.1 ; écart -0.3 ± 1.8
+  la plus fréquente      5.1 % -> 4.9 % ; écart -0.1 % ± 0.7 %
+  pareilles au hasard    1.96 % -> 1.98 % ; écart 0.02 % ± 0.07 %
+  pareilles de suite     4.2 % -> 4.2 % ; écart 0.0 % ± 0.5 %
+
+== enchaînements de passes (42674 -> 42790)
+  également fréquentes   721.6 -> 711.7 ; écart -10.0 ± 27.5
+  la plus fréquente      2.4 % -> 2.4 % ; écart -0.0 % ± 0.2 %
+  pareilles au hasard    0.33 % -> 0.34 % ; écart 0.01 % ± 0.01 %
+  pareilles de suite     1.4 % -> 1.5 % ; écart 0.0 % ± 0.2 %
+
+== circuits avant un tir (1561 -> 1504)
+  également fréquentes   560.3 -> 583.7 ; écart 23.4 ± 59.5
+  la plus fréquente      3.7 % -> 4.3 % ; écart 0.7 % ± 1.2 %
+  pareilles au hasard    0.30 % -> 0.32 % ; écart 0.03 % ± 0.11 %
+  pareilles de suite     4.4 % -> 4.2 % ; écart -0.2 % ± 1.6 %
+
+== contrôles (55280 -> 55247)
+  également fréquentes   6.5 -> 6.5 ; écart -0.0 ± 0.1
+  la plus fréquente      33.3 % -> 33.1 % ; écart -0.2 % ± 0.6 %
+  pareilles au hasard    21.51 % -> 21.57 % ; écart 0.06 % ± 0.27 %
+  pareilles de suite     22.1 % -> 22.2 % ; écart 0.0 % ± 0.5 %
+
+== dribbles (285 -> 315)
+  également fréquentes   18.7 -> 18.8 ; écart 0.2 ± 2.3
+  la plus fréquente      14.7 % -> 11.7 % ; écart -3.0 % ± 5.0 %
+  pareilles au hasard    6.65 % -> 6.40 % ; écart -0.25 % ± 1.39 %
+  pareilles de suite     17.8 % -> 18.0 % ; écart 0.2 % ± 8.7 %
+
+== gestes défensifs (6474 -> 6388)
+  également fréquentes   13.0 -> 13.0 ; écart 0.0 ± 0.5
+  la plus fréquente      29.2 % -> 29.0 % ; écart -0.2 % ± 1.2 %
+  pareilles au hasard    14.13 % -> 13.97 % ; écart -0.17 % ± 0.66 %
+  pareilles de suite     14.6 % -> 13.4 % ; écart -1.2 % ± 1.3 %
+
+== têtes (2748 -> 2686)
+  également fréquentes   4.6 -> 4.7 ; écart 0.1 ± 0.2
+  la plus fréquente      35.8 % -> 35.9 % ; écart 0.0 % ± 2.1 %
+  pareilles au hasard    26.65 % -> 25.78 % ; écart -0.86 % ± 1.28 %
+  pareilles de suite     28.8 % -> 27.9 % ; écart -0.9 % ± 2.7 %
+
+== tirs (1701 -> 1659)
+  également fréquentes   37.1 -> 35.4 ; écart -1.7 ± 2.1
+  la plus fréquente      6.9 % -> 7.0 % ; écart 0.1 % ± 1.4 %
+  pareilles au hasard    3.49 % -> 3.69 % ; écart 0.21 % ± 0.30 %
+  pareilles de suite     3.9 % -> 3.4 % ; écart -0.5 % ± 1.4 %
+
+== buts (250 -> 250)
+  également fréquentes   25.0 -> 24.9 ; écart -0.2 ± 5.4
+  la plus fréquente      10.8 % -> 12.8 % ; écart 2.0 % ± 5.8 %
+  pareilles au hasard    5.13 % -> 5.45 % ; écart 0.32 % ± 1.57 %
+  pareilles de suite     4.3 % -> 5.5 % ; écart 1.2 % ± 4.6 %
+
+== arrêts (377 -> 359)
+  également fréquentes   16.3 -> 18.1 ; écart 1.7 ± 1.4 *
+  la plus fréquente      17.5 % -> 13.4 % ; écart -4.1 % ± 4.1 %
+  pareilles au hasard    7.79 % -> 7.18 % ; écart -0.60 % ± 0.93 %
+  pareilles de suite     4.6 % -> 5.6 % ; écart 1.0 % ± 3.4 %

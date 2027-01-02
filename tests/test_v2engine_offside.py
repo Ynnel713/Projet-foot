@@ -15,7 +15,7 @@ from v2engine.match import _award_offside_free_kick, _clear_offside, _step_ball
 from v2engine.movement import PlayerState
 from v2engine.offside import (
     OFFSIDE_OUT_S, OFFSIDE_TOLERANCE_M, PASS_MARGIN_REFERENCE_VISION,
-    PASS_OFFSIDE_MARGIN_M, clamp_to_onside, is_clearly_offside, is_offside_position, keep_onside_probability,
+    HOLD_EASE_M, PASS_OFFSIDE_MARGIN_M, clamp_to_onside, hold_onside, is_clearly_offside, is_offside_position, keep_onside_probability,
     line_read_error_m, offside_at_pass, offside_line, pass_margin_m, perceived_defence_line, respects_the_line,
     second_last_defender_progress, sees_the_flag_probability,
 )
@@ -344,6 +344,35 @@ def test_when_the_defence_is_in_the_other_half_the_limit_is_the_halfway_line() -
         assert clamp_to_onside("away", Vec2(45.0, 20.0), line) == Vec2(52.5, 20.0)
         assert clamp_to_onside("home", Vec2(50.0, 20.0), line) == Vec2(50.0, 20.0)
     assert math.isclose(clamp_to_onside("home", Vec2(60.0, 20.0), 53.6).x, 52.6)  # aucun saut au passage de la médiane
+
+
+def _held(behind: float, line: float = 80.0, team: str = "home") -> float:
+    """Distance derrière la ligne (à `line` m du but de `team`) d'une place demandée `behind` m derrière elle."""
+    x = (lambda v: v) if team == "home" else (lambda v: 105.0 - v)
+    held = hold_onside(team, Vec2(x(line - behind), 20.0), line)
+    assert held.y == 20.0
+    return line - (held.x if team == "home" else 105.0 - held.x)
+
+
+def test_a_held_place_near_the_line_keeps_its_rank_and_never_goes_offside() -> None:
+    """`format-court/1.13b` : trois attaquants dont la place dépasse la ligne ne finissent plus sur la même profondeur."""
+    for team in ("home", "away"):
+        asked = [v / 4.0 for v in range(-80, 61)]
+        kept = [_held(v, team=team) for v in asked]
+        assert all(b > a for a, b in zip(kept, kept[1:]))  # croissante : l'ordre des places est gardé
+        assert all(k > 0.0 for k in kept)  # jamais sur la ligne ni au-delà
+        assert all(b - a <= 0.25 + 1e-9 for a, b in zip(kept, kept[1:]))  # jamais plus vite que la place demandée : aucun saut
+        assert all(math.isclose(k, v) for k, v in zip(kept, asked) if v >= HOLD_EASE_M)  # loin de la ligne : intacte
+        assert math.isclose(_held(0.0, team=team), HOLD_EASE_M / math.e)
+    spread = [_held(v) for v in (-5.0, -3.0, 0.0)]  # buteur axial, avant-centre, ailier sans avance
+    assert min(b - a for a, b in zip(spread, spread[1:])) > 0.3
+
+
+def test_a_held_place_is_read_from_the_halfway_line_when_the_defence_is_higher() -> None:
+    for line in (30.0, 52.5):
+        assert hold_onside("home", Vec2(60.0, 20.0), line) == hold_onside("home", Vec2(60.0, 20.0), 52.5)
+        assert hold_onside("home", Vec2(60.0, 20.0), line).x < 52.5
+    assert abs(hold_onside("home", Vec2(60.0, 20.0), 52.6).x - hold_onside("home", Vec2(60.0, 20.0), 52.5).x) < 0.1
 
 
 # --- Trace ---------------------------------------------------------------------------------------------------
