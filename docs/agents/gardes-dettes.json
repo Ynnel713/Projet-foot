@@ -1,13 +1,13 @@
 {
   "contrat": "docs/agents/portes.md, section « Batterie de non-dégradation et gardes des dettes » (DEC-155, 19/12/2026) ; lu par tests/test_gardes_dettes.py ; tout diff de ce registre est relu par l'expert et le QC",
   "série courante": {
-    "fichier": ".scratch/format-court/mesures/FC1.13b-banc-100.json",
-    "empreinte v2engine": "106ea0ad6320c7f46848062487d19f41dfc3c7822f675992a2eb6905f3d21db3",
-    "moteur": "14c9445 + format-court/1.13b (attaquants échelonnés près de la ligne du hors-jeu)",
+    "fichier": ".scratch/format-court/mesures/FC1.06-banc-100.json",
+    "empreinte v2engine": "8437f4424050dc7ba0d0dc84707b3190790a13d0bb28094499bab8164d0f294e",
+    "moteur": "090a798 + format-court/1.06 (les milieux axiaux glissent avec le ballon)",
     "graines": "0 à 99",
     "machine": "cloud",
     "processus": 4,
-    "ticket": "format-court/1.13b ; série neuf113bconf jouée sur GitHub (DEC-305)"
+    "ticket": "format-court/1.06 ; série neuf106conf jouée sur GitHub (DEC-305)"
   },
   "dettes": [
     {
@@ -47,11 +47,12 @@
     {
       "dette": "n° 4 et 17, MDC (course rapide MDC)",
       "clé": "distance au-dessus de 19,8 km/h par joueur (m) : MDC",
-      "référence": ".scratch/format-court/mesures/FC3d-banc-100.json",
-      "moteur": "b7dc3b4 + format-court/03d",
+      "référence": ".scratch/format-court/mesures/FC1.06-banc-100.json",
+      "plafond": 287.0,
+      "moteur": "090a798 + format-court/1.06",
       "graines": "0 à 99",
       "machine": "cloud",
-      "décision": "Nouvelle référence au format-court/03d (01/01/2027 ; 209,2 -> 231,1) : niveau réel : 239 m en 24 min (`03d-courses-reelles.log`) ; accord du propriétaire du 01/01/2027 : « Oui pour la feuille de route et le garde-fou » ; Nouvelle référence au format-court/03b (DEC-381, 31/12/2026 ; 229,8 -> 209,2, - 9,0 %) : passes plus rapides, moins de courses pour les couper ; propriétaire, 31/12/2026 : « Oui, livrer » ; Nouvelle référence au format-court/03i (DEC-380, 31/12/2026 ; 207,8 -> 229,8) : effet mécanique de la durée jouée (28,8 min au lieu de 26,4, demande du propriétaire : « Accélére encore un peu le jeu de 10% ») ; par minute jouée - 2,2 ± 8,6 % (200 matchs, f36-par-minute.log), rien n'a changé dans le jeu ; Nouvelle référence au format-court/03c (DEC-378, 31/12/2026 ; 225,2 -> 207,8, - 7,8 %) : pressing d'équipe plus court ; propriétaire, 31/12/2026, sur une baisse de 11 % de la variante mesurée d'abord : « Oui, nouveaux repères » ; Nouvelle référence au format-court/03a (DEC-376, 31/12/2026 ; 206,1 -> 225,2, + 9,3 %) : propriétaire, 31/12/2026 : « Oui, nouveaux repères » ; à relire au lot pressing ; Nouvelle référence au format-court/01 (DEC-366, 31/12/2026) : un match court ne se compare plus aux séries de 90 min (206.1 par match court) ; DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; ré-acceptée au L188 comme effet attendu du correctif (705,0 -> 661,8, - 6,1 % ; rejeu 100 à 199 - 2,3 % ; dont 36,2 m par match de poursuites retirées), DEC-214 ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; ré-acceptée au L164d (661,8 -> 697,6, + 5,4 % contre le L188 ; rejeu 100 à 199 + 4,3 %, non confirmé ; 200 graines + 4,8 %, hausse réelle), cause non établie ; référence L164c2 (680,8 m) et non la série du L164d, plus stricte ; pas de second déplacement vers le haut avant la porte 3 sans diagnostic par rôle ; DEC-289, sur recommandation de Fred, appliquée sous la délégation du propriétaire du 26/12/2026 ; ré-acceptée à titre provisoire au L206 (694,2 -> 581,4, - 16,3 % contre L164c2-cloud-100.json), dans la condition de la DEC-356 (propriétaire le 30/12/2026 : « Oui »), chiffre signalé au rapport ; remise en service au L208 (581,4 -> 580,6, dans la bande), DEC-364, propriétaire le 31/12/2026 : « Oui, remets le L206 et le L207 et change la méthode »",
+      "décision": "Nouvelle référence au format-court/1.06 (02/01/2027 ; 231,1 -> 254,6) et plafond 287 m : niveau réel à durée de jeu égale (9,98 m par minute, 28,8 min ; `03d-courses-reelles.log`) ; cause de la hausse non établie (contre le 1.13b, + 15,8 ± 17,7) ; diagnostic par rôle dû si le plafond est dépassé ou si la prochaine hausse est établie ; DEC-404, propriétaire, 02/01/2027 : « Garder avec plafond » ; Nouvelle référence au format-court/03d (01/01/2027 ; 209,2 -> 231,1) : niveau réel : 239 m en 24 min (`03d-courses-reelles.log`) ; accord du propriétaire du 01/01/2027 : « Oui pour la feuille de route et le garde-fou » ; Nouvelle référence au format-court/03b (DEC-381, 31/12/2026 ; 229,8 -> 209,2, - 9,0 %) : passes plus rapides, moins de courses pour les couper ; propriétaire, 31/12/2026 : « Oui, livrer » ; Nouvelle référence au format-court/03i (DEC-380, 31/12/2026 ; 207,8 -> 229,8) : effet mécanique de la durée jouée (28,8 min au lieu de 26,4, demande du propriétaire : « Accélére encore un peu le jeu de 10% ») ; par minute jouée - 2,2 ± 8,6 % (200 matchs, f36-par-minute.log), rien n'a changé dans le jeu ; Nouvelle référence au format-court/03c (DEC-378, 31/12/2026 ; 225,2 -> 207,8, - 7,8 %) : pressing d'équipe plus court ; propriétaire, 31/12/2026, sur une baisse de 11 % de la variante mesurée d'abord : « Oui, nouveaux repères » ; Nouvelle référence au format-court/03a (DEC-376, 31/12/2026 ; 206,1 -> 225,2, + 9,3 %) : propriétaire, 31/12/2026 : « Oui, nouveaux repères » ; à relire au lot pressing ; Nouvelle référence au format-court/01 (DEC-366, 31/12/2026) : un match court ne se compare plus aux séries de 90 min (206.1 par match court) ; DEC-154, propriétaire le 19/12/2026 : « A : trois dettes, relues porte 2 (Recommandé) » ; garde : DEC-155 ; ré-acceptée à titre provisoire au L164b (793,4 -> 705,0, - 11,1 % contre L142-cand-banc-100.json), DEC-211, propriétaire le 21/12/2026 : « A : garder, ticket (Recommandé) » ; ticket L188 avant la porte 2 ; ré-acceptée au L188 comme effet attendu du correctif (705,0 -> 661,8, - 6,1 % ; rejeu 100 à 199 - 2,3 % ; dont 36,2 m par match de poursuites retirées), DEC-214 ; DEC-215, propriétaire le 21/12/2026 : « A, comme Fred » ; ré-acceptée au L164d (661,8 -> 697,6, + 5,4 % contre le L188 ; rejeu 100 à 199 + 4,3 %, non confirmé ; 200 graines + 4,8 %, hausse réelle), cause non établie ; référence L164c2 (680,8 m) et non la série du L164d, plus stricte ; pas de second déplacement vers le haut avant la porte 3 sans diagnostic par rôle ; DEC-289, sur recommandation de Fred, appliquée sous la délégation du propriétaire du 26/12/2026 ; ré-acceptée à titre provisoire au L206 (694,2 -> 581,4, - 16,3 % contre L164c2-cloud-100.json), dans la condition de la DEC-356 (propriétaire le 30/12/2026 : « Oui »), chiffre signalé au rapport ; remise en service au L208 (581,4 -> 580,6, dans la bande), DEC-364, propriétaire le 31/12/2026 : « Oui, remets le L206 et le L207 et change la méthode »",
       "référence précédente": ".scratch/v2-realisme/mesures/L164c2-cloud-100.json (moteur 6d52f4a0) ; avant : .scratch/v2-realisme/mesures/L188-apres-100.json (moteur fee27bc2 + L188) ; avant : .scratch/v2-realisme/mesures/L142-cand-banc-100.json (moteur 236986c)",
       "référence du PC": ".scratch/v2-realisme/mesures/L164c2-banc-100.json (même révision livrée, mêmes graines ; rejouée dans le cloud, DEC-304)",
       "référence avant le match court": ".scratch/v2-realisme/mesures/L206-banc-100.json",
@@ -59,7 +60,8 @@
       "référence avant le format-court/03c": ".scratch/format-court/mesures/FC3a-banc-100.json (moteur de32e64 + format-court/03a)",
       "référence avant le format-court/03i": ".scratch/format-court/mesures/FC3c-banc-100.json (moteur 9502601 + format-court/03c)",
       "référence avant le format-court/03b": ".scratch/format-court/mesures/FC3i-banc-100.json (moteur af15bf5 + format-court/03i)",
-      "référence avant le format-court/03d": ".scratch/format-court/mesures/FC3b-banc-100.json (moteur ccfd88b + format-court/03b)"
+      "référence avant le format-court/03d": ".scratch/format-court/mesures/FC3b-banc-100.json (moteur ccfd88b + format-court/03b)",
+      "référence avant le format-court/1.06": ".scratch/format-court/mesures/FC3d-banc-100.json (moteur b7dc3b4 + format-court/03d)"
     }
   ]
 }

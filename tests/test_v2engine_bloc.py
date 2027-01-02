@@ -91,6 +91,39 @@ def test_the_block_slides_toward_the_ball_side_and_the_far_side_tucks_in() -> No
     assert all(slide_offset(x, 0.0) == 0.0 for x in (-20.0, 0.0, 20.0))
 
 
+def test_the_central_midfield_slides_as_one_line_with_the_ball_and_crosses_the_axis() -> None:
+    # format-court/1.06 : les milieux axiaux suivent le ballon à `MIDFIELD_SLIDE`, des deux côtés, sans se resserrer
+    from v2engine.bloc import MIDFIELD_SLIDE, SLIDING_MIDFIELD
+    assert SLIDING_MIDFIELD == {"MDC", "MC", "MOC"}
+    for poste in sorted(SLIDING_MIDFIELD):
+        team = [dataclasses.replace(p, poste=poste) if p.name.startswith("M") else p for p in TEAM]
+        bloc, mids = Bloc.from_players(team), [p for p in team if p.name.startswith("M")]
+        centre = [bloc.reference(p, CENTER_BALL, DEFENSE_PLACEE) for p in mids]
+        for y in (4.0, 20.0, 48.0, 64.0):
+            moved = [bloc.reference(p, Vec2(52.5, y), DEFENSE_PLACEE) for p in mids]
+            inside = [(a, b) for a, b in zip(centre[1:3], moved[1:3])]  # les deux du centre : jamais au-delà du ballon ici
+            assert all(math.isclose(b.y - a.y, MIDFIELD_SLIDE * (y - 34.0)) for a, b in inside)
+        # parti plus loin de l'axe, `BLOCK_SHIFT` seul ne le lui fait pas franchir, et l'ancienne garde le ramènerait à 33 m
+        own = [dataclasses.replace(p, home_target=Vec2(32, 22)) if p.name == "M1" else p for p in team]
+        wide, mover = Bloc.from_players(own), next(p for p in own if p.name == "M1")
+        still, far = (wide.reference(mover, Vec2(52.5, y), DEFENSE_PLACEE).y for y in (34.0, 64.0))
+        assert still + BLOCK_SHIFT[1] * 30.0 < 33.0 and math.isclose(far - still, MIDFIELD_SLIDE * 30.0) and far > 34.0  # il franchit l'axe
+        near = bloc.reference(mids[3], Vec2(52.5, 56.0), DEFENSE_PLACEE)
+        assert math.isclose(near.y, centre[3].y + BLOCK_SHIFT[1] * 22.0)  # déjà au-delà du ballon : le glissement n'ajoute rien
+        with_ball = bloc.reference(mids[1], Vec2(52.5, 64.0), TRANSITION_OFFENSIVE).y - bloc.reference(mids[1], CENTER_BALL, TRANSITION_OFFENSIVE).y
+        assert math.isclose(with_ball, BLOCK_SHIFT[1] * 30.0)  # avec ballon : inchangé
+    away = [dataclasses.replace(p, team="away", home_target=Vec2(105.0 - p.home_target.x, 68.0 - p.home_target.y)) for p in TEAM]
+    other, home = Bloc.from_players(away), Bloc.from_players(TEAM)
+    for p, q in zip(TEAM, away):  # même loi pour l'équipe à l'extérieur, en miroir
+        a, b = home.reference(p, Vec2(52.5, 64.0), DEFENSE_PLACEE), other.reference(q, Vec2(52.5, 4.0), DEFENSE_PLACEE)
+        assert p.poste == "GK" or math.isclose(a.y, 68.0 - b.y)
+    bloc = Bloc.from_players(TEAM)
+    walk = [bloc.reference(TEAM[8], Vec2(52.5, 34.0 + 0.1 * k), DEFENSE_PLACEE).y for k in range(341)]  # aucun saut, limite côté ballon comprise
+    assert all(0.0 <= v - u <= 0.1 + 1e-9 for u, v in zip(walk, walk[1:]))
+    back = bloc.reference(TEAM[1], Vec2(52.5, 66.0), DEFENSE_PLACEE)
+    assert back.y <= 33.0 + 1e-9  # un défenseur du côté opposé garde son côté de l'axe
+
+
 def test_the_block_tightens_at_the_loss_and_hands_over_to_set_defence_without_a_jump() -> None:
     # ticket 10m2 (lot L03) : à la perte (transition défensive), la place de référence est déjà la forme sans ballon avec
     # le coulissement du 10e ; au passage en défense placée, elle ne saute pas (même place, moins de 2 m d'écart)
