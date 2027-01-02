@@ -544,6 +544,10 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                         reason="en possession, il rejoint sa place")
         # loi de retour à la place (ticket v2-realisme/L119) : allure selon l'écart, même loi que sans ballon
         place = bloc.replacement(player, ball.position, situation, minute * 60.0)
+        # il n'attend pas hors-jeu (loi 11, `format-court/1.06`) : partir trop tôt est une faute d'appel, pas de place
+        line = offside_line(player.team, ball.position, [p for p in players if p.team != player.team])
+        if line is not None:
+            place = clamp_to_onside(player.team, place, line)
         phase = _build_up_note(bloc, player)  # phase de construction tracée (ticket v2-realisme/25b)
         holding = holds_place(player, place)
         return make(role, "tenir sa place" if holding else "se replacer", place,
