@@ -5058,3 +5058,11 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Limite** : réutiliser les mêmes graines d'un lot à l'autre ajuste peu à peu le moteur à ces matchs ; un critère décisif se lit sur des graines neuves, dit dans la fiche.
 - **À vérifier** : durée réelle au prochain lot ; relevé identique seul ou groupé (`tout.py verifier`).
 - **Statut** : décision du propriétaire du 02/01/2027 (citation ci-dessus), sur proposition de Claude.
+
+### DEC-399 — Ordre : le lot 1.13 avant la reprise du 1.06
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.06`, `format-court/1.13`
+- **Question** : le test d'amont du 1.06 désigne trois défauts liés du 1.13 (attaquants qui attendent hors-jeu, hauteur de la ligne, couvreur trop bas) ; changer l'ordre ?
+- **Citation** : « Oui, fais le 1.13 d'abord ».
+- **Décision** : 1.13, puis reprise du 1.06, du 1.14 et de la suite dans l'ordre. Le 3.14 reste en fin de priorité 3 (« Laisse le 3.14 en fin de priorité 3 »).
+- **Statut** : décision du propriétaire du 02/01/2027, sur proposition de Claude.

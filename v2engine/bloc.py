@@ -136,7 +136,7 @@ from v2engine.situation import DEFENSE_PLACEE, DERNIER_TIERS, FINAL_THIRD_M, POS
 if TYPE_CHECKING:
     from v2engine.perception_memory import PerceptionMemory
 
-BLOCK_SHIFT = (0.5, 0.3)  # part du décalage du ballon suivie par le bloc : longueur, largeur
+BLOCK_SHIFT = (0.63, 0.3)  # part du décalage du ballon suivie par le bloc : longueur, largeur
 SHAPE_WITHOUT_BALL = (32.0, 40.0)  # longueur, largeur visées (m)
 SHAPE_WITH_BALL = (42.0, 46.0)
 POSITIONING_REDRAW_S = 5.0
