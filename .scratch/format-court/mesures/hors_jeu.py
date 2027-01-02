@@ -27,7 +27,7 @@ def relever(I):
     return {"R": dict(R), "E": E, "quoi": dict(quoi)}
 def moteur(k, t):
     X = lambda p: (p.team, p.position.x, p.position.y, p.poste == "GK", getattr(p.intention, "role", "?") + " / " + getattr(p.intention, "action", "?") if p.intention else "?", getattr(getattr(p.intention, "target", None), "x", None))
-    return {"k": k, "sifflés": len(t.offsides), "appels": appels(t), "plat": plat(t), "tours": tours(t)} | relever([(x.minute * 60, next((p.team for p in x.players if p.name == x.ball.holder), None), x.ball.holder, {p.name: X(p) for p in x.players}, x.ball.dead) for x in t.ticks[::round(.5 / t.tick_seconds)]])
+    return {"k": k, "sifflés": len(t.offsides), "appels": appels(t), "plat": plat(t), "tours": tours(t), "rangs": rangs(t)} | relever([(x.minute * 60, next((p.team for p in x.players if p.name == x.ball.holder), None), x.ball.holder, {p.name: X(p) for p in x.players}, x.ball.dead) for x in t.ticks[::round(.5 / t.tick_seconds)]])
 def plat(t):
     """Attaquants à plat, une image par seconde de ballon tenu : images ; au moins trois joueurs de champ sans ballon à 0,5 m de profondeur ou moins l'un de l'autre, à 3 m ou moins de la ligne du hors-jeu ; et, parmi
     elles, trois qui « tiennent leur place » ; écart de profondeur entre le plus avancé et le troisième."""
@@ -37,6 +37,21 @@ def plat(t):
         if h is None or x.ball.dead or h.poste == "GK": continue
         R = [a + b for a, b in zip(R, a_plat([(p.team, p.position.x, p.poste == "GK", p.intention is not None and p.intention.role == "tenir sa place", p.name == h.name) for p in x.players], h.team))]
     return R
+def rangs(t):
+    """Ballon à 25-85 m, une image par seconde : distance à la ligne du hors-jeu des trois partenaires de champ les plus avancés, en demi-mètres (-10 à 40) ; et les joueurs à plat par rôle (`format-court/1.13b`)."""
+    R = [Counter(), Counter(), Counter()]; P = Counter()
+    for x in t.ticks[::round(1 / t.tick_seconds)]:
+        h = next((p for p in x.players if p.name == x.ball.holder), None)
+        if h is None or x.ball.dead or h.poste == "GK": continue
+        r = du_rang([(p.team, p.position.x, p.poste == "GK", p.intention.role if p.intention else "?", p.name == h.name) for p in x.players], h.team)
+        if r is None: continue
+        for i in range(3): R[i][str(max(-20, min(80, round(2 * r[i][0]))))] += 1
+        j = next((i for i in range(len(r) - 2) if r[i + 2][0] - r[i][0] <= .5 and r[i][0] <= 3), None)
+        if j is not None: P.update(a[1] for a in r[j:j + 3])
+    return {"rangs": [dict(c) for c in R], "à plat": dict(P)}
+def du_rang(J, e):
+    g = (lambda v: 105 - v) if e == "home" else (lambda v: v); b = next(g(q[1]) for q in J if q[4]); D = sorted(g(q[1]) for q in J if q[0] != e)
+    return None if not 25 <= b < 85 or len(D) < 9 else sorted((g(q[1]) - min(D[1], b, 52.5), q[3]) for q in J if q[0] == e and not q[2] and not q[4])[:5]
 def a_plat(J, e):
     g = (lambda v: 105 - v) if e == "home" else (lambda v: v); b = next(g(q[1]) for q in J if q[4]); D = sorted(g(q[1]) for q in J if q[0] != e); ligne = min(D[1], b, 52.5)
     A = sorted((g(q[1]), q[3]) for q in J if q[0] == e and not q[2] and not q[4]); P = [a for a in A if a[0] - ligne <= 3]; T = [a for a in P if a[1]]
@@ -78,7 +93,12 @@ def reel(m):
     P = [0, 0, 0, 0.0]
     for t, e, h, J, mort in I[::2]:
         if not mort and h in J and not J[h][3] and sum(q[0] != e for q in J.values()) > 8: P = [a + b for a, b in zip(P, a_plat([(q[0], q[1], q[3], False, n == h) for n, q in J.items()], e))]
-    return {"k": int(m), "plat": P} | relever(I)
+    G = [Counter(), Counter(), Counter()]
+    for t, e, h, J, mort in I[::2]:
+        r = None if mort or h not in J or J[h][3] else du_rang([(q[0], q[1], q[3], "", n == h) for n, q in J.items()], e)
+        if r:
+            for i in range(3): G[i][str(max(-20, min(80, round(2 * r[i][0]))))] += 1
+    return {"k": int(m), "plat": P, "rangs": {"rangs": [dict(c) for c in G], "à plat": {}}} | relever(I)
 def lire(dossiers):
     for d in dossiers:
         M = [m for f in glob.glob(os.path.join(d, "**", "hj-*.json"), recursive=True) for m in json.load(open(f, encoding="utf-8"))]; R = sum((Counter(m["R"]) for m in M), Counter()); Q = sum((Counter(m["quoi"]) for m in M), Counter()); E = sorted(v for m in M for v in m["E"]); print(f"\n== {os.path.basename(d.rstrip('/'))} : {len(M)} matchs")
@@ -88,6 +108,10 @@ def lire(dossiers):
             q = Counter({x[len(k) + 3:]: v for x, v in Q.items() if x.startswith(k + " |")}); s = sum(q.values())
             if s: print("        " + " ; ".join(f"{x} {v / s:.0%}" for x, v in q.most_common(7)))
         if "plat" in M[0]: n = [sum(m["plat"][i] for m in M) for i in range(4)]; print(f"  trois attaquants à plat près de la ligne {n[1] / n[0]:.1%} des images, dont trois qui tiennent leur place {n[2] / n[0]:.1%} ; du plus avancé au troisième {n[3] / n[0]:.1f} m")
+        if "rangs" in M[0]:
+            C = [sum((Counter(m["rangs"]["rangs"][i]) for m in M), Counter()) for i in range(3)]; Z = sum((Counter(m["rangs"]["à plat"]) for m in M), Counter())
+            med = lambda c: (lambda v: v[len(v) // 2] / 2)(sorted(int(k) for k, n in c.items() for _ in range(n)))
+            print("  distance à la ligne, médianes du 1er, 2e, 3e attaquant : " + " / ".join(f"{med(c):.1f}" for c in C) + " m" + (" ; joueurs à plat : " + ", ".join(f"{k} {v / sum(Z.values()):.0%}" for k, v in Z.most_common(4)) if Z else ""))
         if "sifflés" in M[0]: print("  par match : " + " ; ".join(f"{q} {st.fmean(m[q] for m in M):.2f}" + (f" ± {1.96 * st.stdev(m[q] for m in M) / len(M) ** .5:.2f}" if len(M) > 1 else "") for q in ("sifflés", "appels")))
         if E: print(f"  épisodes au-delà de 1 m : {len(E) / len(M):.0f} par match, médiane {st.median(E):.1f} s, moyenne {st.fmean(E):.1f}, à plus de 3 s {sum(v > 3 for v in E) / len(E):.0%}")
 def ecarts(avant, apres):

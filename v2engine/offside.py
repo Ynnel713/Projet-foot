@@ -48,6 +48,7 @@ gardien sans toucher le ballon.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 
 from v2engine.attributes import success_probability
@@ -80,6 +81,9 @@ PASS_MARGIN_REFERENCE_VISION = 63.4
 # le flux aléatoire du match : changer cette amplitude décale les scores des matchs suivants, donc les écarts entre
 # deux réglages ne sont pas attribuables (mesuré le 28/10/2026).
 _LINE_READ_ERROR_M = (0.05, 0.25)
+# Place tenue près de la ligne (`format-court/1.13b`, DEC-402, provisoire) : à moins de 6 m derrière elle, ou au-delà, elle s'en approche
+# sans l'atteindre, et chacun garde son rang. Valeur lue sur 20 vrais matchs : premier attaquant à 1,1 m de la ligne en médiane.
+HOLD_EASE_M = 6.0
 ONSIDE_MARGIN_M = 1.0  # marge visée derrière la ligne par un attaquant qui règle son appel
 # Respect de la ligne (Off the Ball) : baseline, amplitude, min, max -> 99 : 95 %, 55 : 75 %, 11 : 55 %.
 _KEEP_ONSIDE = (0.75, 0.20, 0.40, 0.97)
@@ -193,6 +197,17 @@ def clamp_to_onside(team: str, point: Vec2, line: float, margin: float = ONSIDE_
         return point
     x = limit if team == "home" else PITCH_LENGTH_M - limit
     return Vec2(x, point.y)
+
+
+def hold_onside(team: str, place: Vec2, line: float) -> Vec2:
+    """Place tenue en possession, toujours en jeu (loi 11, `format-court/1.13b`) : inchangée à `HOLD_EASE_M` ou plus derrière la
+    ligne du hors-jeu (ou la médiane, si la défense est plus haute) ; plus haut, elle s'en approche de plus en plus lentement
+    sans l'atteindre. Continue, pente comprise, et croissante : le plus avancé des places reste le plus avancé."""
+    behind = max(line, PITCH_LENGTH_M / 2.0) - progress(team, place.x)
+    if behind >= HOLD_EASE_M:
+        return place
+    eased = HOLD_EASE_M * math.exp(behind / HOLD_EASE_M - 1.0) - behind  # recul, en mètres
+    return Vec2(place.x - eased if team == "home" else place.x + eased, place.y)
 
 
 def sees_the_flag_probability(anticipation: float) -> float:

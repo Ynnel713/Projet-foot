@@ -5086,3 +5086,13 @@ Amorçage des décisions historiques : DEC-002 à DEC-020 (ticket `.scratch/agen
 - **Décision** : référence 175,5 m, plafond 188 m.
 - **Alternative rejetée** : chercher la cause avant la clôture.
 - **Statut** : décision du propriétaire du 02/01/2027 : « Oui, relève le plafond à 188 m », sur proposition de Claude.
+
+### DEC-402 — `1.13b` : des attaquants échelonnés près de la ligne du hors-jeu
+- **Date** : 02/01/2027
+- **Ticket** : `format-court/1.13b` (D-186)
+- **Question** : comment éviter que les attaquants dont la place dépasse la ligne finissent tous à la même profondeur ?
+- **Contexte** : trois attaquants à plat 7,6 % des images (réel 0,8) depuis le 1.13 ; place naturelle du plus avancé 3,9 m au-delà de la ligne en médiane.
+- **Décision** : place tenue à moins de `HOLD_EASE_M` (6 m) derrière la ligne, ou au-delà : distance = 6 × exp(d / 6 − 1). Remplace, pour ce rôle, la marge fixe de 1 m de DEC-400.
+- **Alternatives rejetées** : resserrer toute la forme avec ballon, ou sa partie avant ; tirage ou décalage de décor.
+- **Critère d'arrêt** : ceux de la fiche ; second réglage écrit d'avance, 8 m, seulement si « à plat » reste entre 3 % et la moitié de la base.
+- **Statut** : proposée par Fred (niveau 3) ; propriétaire, 02/01/2027 : « Garde le 1.13, puis corrige les attaquants trop alignés » ; essai applicable sous DEC-395, constante provisoire à lui présenter.

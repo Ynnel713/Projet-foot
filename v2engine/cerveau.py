@@ -33,7 +33,7 @@ from v2engine.couloirs import half_space, into_lane
 from v2engine.off_ball import (COUNTER_RUN_DEPTH_M, RUN_INTERVAL_S, SPACE_HOLD_MAX_S, SPACE_REACHED_M,
                                HALF_SPACE_ROLES, arc_point, arc_side, choose_space, depth_run, full_lanes, holder_ready,
                                player_call_delay_s, run_intensity)
-from v2engine.offside import HESITATION_INTENSITY, clamp_to_onside, offside_line, respects_the_line
+from v2engine.offside import HESITATION_INTENSITY, clamp_to_onside, hold_onside, offside_line, respects_the_line
 from v2engine.possession import RECEPTION_SPEED_FACTOR, pressure
 from v2engine.restart import KICKOFF, REPLACING_INTENSITY, place
 from v2engine.roles import DEFAULT_ROLE
@@ -544,10 +544,10 @@ def decide(player: PlayerState, role: str, ball: BallState, seen: Perception, pl
                         reason="en possession, il rejoint sa place")
         # loi de retour à la place (ticket v2-realisme/L119) : allure selon l'écart, même loi que sans ballon
         place = bloc.replacement(player, ball.position, situation, minute * 60.0)
-        # il n'attend pas hors-jeu (loi 11, `format-court/1.13`) : partir trop tôt est une faute d'appel, pas de place
+        # il n'attend pas hors-jeu (loi 11, `format-court/1.13`) : partir trop tôt est une faute d'appel, pas de place ; chacun garde son rang (1.13b)
         line = offside_line(player.team, ball.position, [p for p in players if p.team != player.team])
         if line is not None:
-            place = clamp_to_onside(player.team, place, line)
+            place = hold_onside(player.team, place, line)
         phase = _build_up_note(bloc, player)  # phase de construction tracée (ticket v2-realisme/25b)
         holding = holds_place(player, place)
         return make(role, "tenir sa place" if holding else "se replacer", place,

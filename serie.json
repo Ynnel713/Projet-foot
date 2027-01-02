@@ -1,0 +1,21 @@
+{
+ "par_machine": 8,
+ "series": [
+  {
+   "nom": "avant",
+   "ref": "14c9445e2803f29a9971d2d1119f65e1b2097b5a",
+   "debut": 396,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  },
+  {
+   "nom": "apres",
+   "ref": "",
+   "debut": 396,
+   "n": 96,
+   "commande": "{outils}/.scratch/format-court/mesures/tout.py jouer {debut} {n} {sortie}",
+   "reunir": ""
+  }
+ ]
+}

@@ -3,6 +3,7 @@ décisions, et séparation voir / choisir / réussir."""
 
 from __future__ import annotations
 
+import math
 import random
 
 from v2engine import cerveau, gardien
@@ -11,6 +12,7 @@ from v2engine.ball_state import BallState
 from v2engine.decision import DRIBBLE_DIRECTIONS_DEG, choose_action
 from v2engine.geometry import Vec2
 from v2engine.movement import PlayerState
+from v2engine.offside import HOLD_EASE_M
 from v2engine.possession import pass_velocity
 from v2engine.trace import DecisionRecord, MatchTrace, PlayerSnapshot
 
@@ -476,21 +478,24 @@ def _holding(place: Vec2, team: str, line: float, ball_x: float = 50.0, player: 
 
 
 def test_a_player_holding_his_place_never_waits_offside() -> None:
-    """`format-court/1.13` : sa place au-delà de la ligne est ramenée 1 m derrière elle, sans tirage (même à Off the Ball 11)."""
+    """`format-court/1.13` : sa place au-delà de la ligne est ramenée derrière elle, sans tirage (même à Off the Ball 11) ;
+    `format-court/1.13b` : d'autant plus près que sa place était haute (`offside.hold_onside`)."""
+    kept = HOLD_EASE_M * math.exp(-8.0 / HOLD_EASE_M - 1.0)  # place demandée 8 m au-delà de la ligne : 0,6 m derrière elle
     for team in ("home", "away"):
         x = (lambda v: v) if team == "home" else (lambda v: 105.0 - v)
         for _ in range(20):
             held = _holding(Vec2(78.0, 30.0), team, line=70.0)
-            assert abs(held.target.x - x(69.0)) < 1e-9 and held.target.y == 30.0
-        assert abs(held.distance_m - ((78.0 - 69.0) ** 2 + 16.0) ** 0.5) < 1e-9
+            assert abs(held.target.x - x(70.0 - kept)) < 1e-9 and held.target.y == 30.0
+        assert abs(held.distance_m - ((8.0 + kept) ** 2 + 16.0) ** 0.5) < 1e-9
         # étiquette et allure lisent la place ramenée : arrivé sur elle, il la tient à l'arrêt ; 9 m plus haut, il y revient
-        player, there = held_player(team, x(78.0), 26.0), held_player(team, x(69.0), 30.0)
+        player, there = held_player(team, x(78.0), 26.0), held_player(team, x(70.0 - kept), 30.0)
         assert _holding(Vec2(78.0, 30.0), team, 70.0, player=there).intensity < 1e-9 < held.intensity
         assert _holding(Vec2(78.0, 30.0), team, 70.0, player=there).action == "tenir sa place"
         assert _holding(Vec2(78.0, 30.0), team, 70.0, player=player).action == "se replacer"
-        assert _holding(Vec2(66.0, 30.0), team, line=70.0).target == Vec2(x(66.0), 30.0)  # déjà en jeu : intacte
-        assert abs(_holding(Vec2(60.0, 30.0), team, line=45.0).target.x - 52.5) < 1e-9  # défense haute : la médiane
-        ahead = _holding(Vec2(78.0, 30.0), team, line=70.0, ball_x=82.0)  # derrière le ballon, il est en jeu
+        assert _holding(Vec2(63.0, 30.0), team, line=70.0).target == Vec2(x(63.0), 30.0)  # loin de la ligne : intacte
+        high = _holding(Vec2(60.0, 30.0), team, line=45.0).target.x  # défense haute : la médiane
+        assert abs(high - x(52.5 - HOLD_EASE_M * math.exp(-7.5 / HOLD_EASE_M - 1.0))) < 1e-9
+        ahead = _holding(Vec2(78.0, 30.0), team, line=70.0, ball_x=85.0)  # derrière le ballon, il est en jeu
         assert ahead.target == Vec2(x(78.0), 30.0)
 
 
